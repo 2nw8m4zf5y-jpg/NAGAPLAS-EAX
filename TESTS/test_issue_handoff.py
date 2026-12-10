@@ -485,6 +485,7 @@ class ExchangeEndToEndTests(ProtocolFixture):
         accepted = handoff_event(
             "EAX-HANDOFF-EVENT-E2E-ACCEPT", "ACCEPTED", 2, "AUDITOR"
         )
+        accepted["responds_to_event_id"] = created["event_id"]
         accepted["source_document_ids"] = [response_id]
         self.add_handoff(directory, accepted, "E2E-ACCEPT", "EAX-DOC-HANDOFF-E2E-CREATE")
         accepted_path = directory / "EAX-DOC-HANDOFF-E2E-ACCEPT.meta.json"
