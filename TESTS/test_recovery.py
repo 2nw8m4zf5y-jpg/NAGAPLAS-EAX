@@ -78,7 +78,7 @@ class RecoveryCheckpointTests(ProtocolFixture):
                 continue
             files.append({"path": rel, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
         manifest = {"schema_version": "1.0.0", "files": files}
-        return (json.dumps(manifest, sort_keys=True, separators=(",", ":")) + "\\n").encode()
+        return (json.dumps(manifest, sort_keys=True, separators=(",", ":")) + "\n").encode()
 
     def test_checkpoint_recovers_valid_post_checkpoint_issue_events(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -148,7 +148,7 @@ class RecoveryCheckpointTests(ProtocolFixture):
             # A new baseline may change protected files, but it must carry a
             # fresh complete manifest and a new checkpoint in the next commit.
             schema_path = root / "SCHEMAS" / "issue-transition.schema.json"
-            schema_path.write_bytes(schema_path.read_bytes() + b"\\n")
+            schema_path.write_bytes(schema_path.read_bytes() + b"\n")
             manifest_bytes = self.manifest_bytes_for(root)
             (root / "GOVERNANCE" / "MANIFEST.json").write_bytes(manifest_bytes)
             second_verified = self.commit(root, "test: create second verified baseline")
@@ -170,7 +170,7 @@ class RecoveryCheckpointTests(ProtocolFixture):
                     "conclusion": "SUCCESS",
                 },
             }
-            checkpoint_path.write_text(json.dumps(checkpoint, sort_keys=True) + "\\n", encoding="utf-8")
+            checkpoint_path.write_text(json.dumps(checkpoint, sort_keys=True) + "\n", encoding="utf-8")
             self.commit(root, "test: append second immutable checkpoint")
 
             result = recover_exchange(root)
@@ -200,7 +200,7 @@ class RecoveryCheckpointTests(ProtocolFixture):
 
             result = recover_exchange(root)
             self.assertEqual(result["status"], "BLOCKED")
-            self.assertTrue(any("checkpoint or Git HEAD unavailable" in item for item in result["discrepancies"]))
+            self.assertTrue(any("Git repository state unavailable" in item for item in result["discrepancies"]))
 
 
 if __name__ == "__main__":
