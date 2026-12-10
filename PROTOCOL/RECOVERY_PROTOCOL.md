@@ -11,9 +11,9 @@ Recover the exchange state from an explicit verified repository commit and its m
 
 1. Commit C contains the baseline documents, metadata, registries, schemas, protocol/validator sources, and `GOVERNANCE/MANIFEST.json`.
 2. The manifest records a SHA-256 digest for every file in the protected baseline paths. The manifest does not hash itself.
-3. After the configured CI checks have succeeded on exact commit C, a separate single-parent commit D adds `GOVERNANCE/CHECKPOINT.json`.
-4. The checkpoint records the exact `verified_commit_sha=C`, canonical manifest path, manifest SHA-256, and CI run reference whose head SHA must equal C.
-5. The checkpoint commit must be the immediate single-parent successor of C. Do not use `HEAD~1`.
+3. After the configured CI checks have succeeded on exact commit C, a separate single-parent commit D adds an immutable checkpoint record. The first record may use `GOVERNANCE/CHECKPOINT.json`; later generations use `GOVERNANCE/CHECKPOINTS/<C>.json`.
+4. Each checkpoint records the exact `verified_commit_sha=C`, canonical manifest path, manifest SHA-256, and CI run reference whose head SHA must equal C.
+5. Each checkpoint commit must be the immediate single-parent successor of its own C. Do not use `HEAD~1`. New generations are appended; previous checkpoint records are not overwritten.
 
 ## Recovery procedure
 
@@ -25,7 +25,7 @@ The recovery validator:
 - verifies that C is an ancestor of current HEAD;
 - verifies the manifest bytes and every listed baseline file at C;
 - checks manifest completeness for the protected repository paths;
-- verifies that the checkpoint was added once in a separate commit whose sole parent is C and was not later edited;
+- selects the newest valid immutable checkpoint generation and verifies that it was added once in a separate commit whose sole parent is C and was not later edited;
 - permits only append-only additions under `EXCHANGE/` and `REGISTRIES/` after C;
 - rejects modification/deletion of baseline files and unrelated post-checkpoint changes;
 - runs the current repository validator against all current documents and registries;
