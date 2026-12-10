@@ -47,7 +47,7 @@ def validate_repository(root: Path) -> list[str]:
             errors.append(f"{md_path.relative_to(root)}: missing paired metadata")
 
     for meta_path in metadata_files:
-        md_path = meta_path.with_suffix(".md")
+        md_path = meta_path.with_name(meta_path.name.removesuffix(".meta.json") + ".md")
         if not md_path.is_file():
             errors.append(f"{meta_path.relative_to(root)}: missing paired Markdown document")
             continue
