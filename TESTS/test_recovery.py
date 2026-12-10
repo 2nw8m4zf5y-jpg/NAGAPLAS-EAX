@@ -152,6 +152,9 @@ class RecoveryCheckpointTests(ProtocolFixture):
             manifest_bytes = self.manifest_bytes_for(root)
             (root / "GOVERNANCE" / "MANIFEST.json").write_bytes(manifest_bytes)
             second_verified = self.commit(root, "test: create second verified baseline")
+            candidate = recover_exchange(root, allow_baseline_candidate=True)
+            self.assertEqual(candidate["status"], "BASELINE_CANDIDATE", candidate)
+            self.assertEqual(candidate["head_commit_sha"], second_verified)
 
             checkpoint_path = root / "GOVERNANCE" / "CHECKPOINTS" / f"{second_verified}.json"
             checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
