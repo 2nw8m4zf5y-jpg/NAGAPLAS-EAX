@@ -73,8 +73,18 @@ def recover_exchange(root: Path) -> dict[str, Any]:
         status = _git(root, "status", "--porcelain", "--untracked-files=all").decode()
     except ValueError as exc:
         return _blocked(f"cannot inspect working tree: {exc}")
-    if status.strip():
-        return _blocked("working tree is not clean; uncommitted or untracked content cannot be recovered")
+    dirty_entries = [
+        line for line in status.splitlines()
+        if not (
+            line.startswith("?? ")
+            and ("__pycache__/" in line or line.endswith(".pyc"))
+        )
+    ]
+    if dirty_entries:
+        return _blocked(
+            "working tree is not clean; uncommitted or untracked content cannot be recovered: "
+            + "; ".join(dirty_entries)
+        )
 
     try:
         _git(root, "merge-base", "--is-ancestor", verified_commit, head)
