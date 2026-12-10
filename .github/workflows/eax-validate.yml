@@ -66,7 +66,7 @@ jobs:
       - name: Recover from verified checkpoint when initialized
         run: |
           if [ -f GOVERNANCE/CHECKPOINT.json ]; then
-            python ORCHESTRATOR/recovery.py . --allow-baseline-candidate
+            python ORCHESTRATOR/recovery.py .
           else
             echo "Recovery checkpoint: NOT INITIALIZED"
           fi
