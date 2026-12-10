@@ -123,7 +123,7 @@
     },
     {
       "path": "TESTS/test_recovery.py",
-      "sha256": "661c8cc9cbb6e9d8a0665089852043668dd92011cf07165359ad56e4294ccacd"
+      "sha256": "790216fa15c82eacd1af17cdd62e1d6973bf4b05ed14138620c47efdd0ae4ca9"
     },
     {
       "path": "TESTS/test_validate_eax.py",
