@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nagaplas.dev/eax/conversation-record.schema.json",
+  "title": "NAGAPLAS EAX Conversation Archive Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol_version",
+    "record_id",
+    "conversation_id",
+    "turn_id",
+    "sequence",
+    "actor",
+    "role",
+    "record_kind",
+    "source_plugin",
+    "created_at",
+    "previous_record_id",
+    "previous_record_blob_sha",
+    "content_format",
+    "content"
+  ],
+  "properties": {
+    "protocol_version": {
+      "const": "0.1.0"
+    },
+    "record_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{7,127}$"
+    },
+    "conversation_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "turn_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "actor": {
+      "enum": [
+        "owner",
+        "engineer",
+        "auditor"
+      ]
+    },
+    "role": {
+      "enum": [
+        "user",
+        "assistant"
+      ]
+    },
+    "record_kind": {
+      "enum": [
+        "user_message",
+        "assistant_message"
+      ]
+    },
+    "source_plugin": {
+      "enum": [
+        "nagaplas-engineering-assistant",
+        "nagaplas-independent-auditor",
+        "chatgpt-owner"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "previous_record_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 128
+    },
+    "previous_record_blob_sha": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "content_format": {
+      "const": "text/markdown"
+    },
+    "content": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100000
+    },
+    "attachment_refs": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "string",
+        "maxLength": 1024
+      }
+    },
+    "redactions": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "string",
+        "maxLength": 256
+      }
+    }
+  }
+}
