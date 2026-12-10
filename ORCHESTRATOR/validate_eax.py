@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from jsonschema import Draft202012Validator, FormatChecker
+from protocol_validation import validate_issue_handoff
 
 SCHEMA_PATH = Path("SCHEMAS/document-metadata.schema.json")
 EXCHANGE_PATH = Path("EXCHANGE")
@@ -172,6 +173,12 @@ def validate_repository(root: Path) -> list[str]:
                     if isinstance(ref, str) and ref not in registry_ids["evidence"]:
                         errors.append(f"{rel}: unresolved evidence reference {ref}")
 
+    errors.extend(validate_issue_handoff(
+        root=root,
+        known_documents=known_documents,
+        evidence_records=registry_records["evidence"],
+        issue_records=registry_records["issues"],
+    ))
     return sorted(set(errors))
 
 

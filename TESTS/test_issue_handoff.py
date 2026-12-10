@@ -1,0 +1,443 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "ORCHESTRATOR"))
+from protocol_validation import render_handoff_marker
+from validate_eax import validate_repository
+
+
+def metadata_for(document_id: str, content: bytes, role: str = "ENGINEER") -> dict:
+    return {
+        "document_id": document_id,
+        "task_id": "TASK-PROTOCOL-TEST",
+        "author_role": role,
+        "author_identity": f"claimed-{role.lower()}",
+        "created_at": "2026-12-10T00:00:00Z",
+        "document_type": "ENGINEERING_REPORT",
+        "parent_document_ids": [],
+        "reply_to": None,
+        "related_document_ids": [],
+        "source_repository": "owner/repository",
+        "source_commit_sha": "a" * 40,
+        "content_sha256": hashlib.sha256(content).hexdigest(),
+        "claim_state": "CLAIMED",
+        "review_state": "UNREVIEWED",
+        "evidence_state": "AVAILABLE",
+        "risk_class_claimed": "STANDARD",
+        "required_next_actor": "AUDITOR",
+        "required_next_action": "Review the source",
+        "unresolved_items": [],
+        "schema_version": "1.0.0",
+    }
+
+
+def evidence_for(ev_id: str = "EV-PROTOCOL-001") -> dict:
+    return {
+        "ev_id": ev_id,
+        "evidence_type": "TEST_REPORT",
+        "related_task_ids": ["TASK-PROTOCOL-TEST"],
+        "related_document_ids": [],
+        "artifact_location": "https://example.invalid/evidence",
+        "artifact_sha256": "b" * 64,
+        "source_commit_sha": "a" * 40,
+        "source_blob_shas": [],
+        "method": "Run the configured protocol tests",
+        "environment": "Python 3.12",
+        "reproduction_steps": ["Run the test suite"],
+        "expected_result": "All protocol invariants pass",
+        "observed_result": "All protocol invariants pass",
+        "independence": "NOT_INDEPENDENT",
+        "status": "AVAILABLE",
+        "limitations": ["Fixture evidence only"],
+        "schema_version": "1.0.0",
+    }
+
+
+def issue_for(issue_id: str = "EAX-ISSUE-PROTOCOL-001") -> dict:
+    return {
+        "issue_id": issue_id,
+        "task_id": "TASK-PROTOCOL-TEST",
+        "title": "Protocol test issue",
+        "status": "OPEN",
+        "opened_at": "2026-12-10T00:00:00Z",
+        "opened_by": "claimed-owner",
+        "source_document_ids": [],
+        "evidence_ids": [],
+        "unresolved_items": [],
+        "schema_version": "1.0.0",
+    }
+
+
+def transition(event_id: str, sequence: int, from_status: str, to_status: str,
+               docs=None, reverification_docs=None) -> dict:
+    return {
+        "event_id": event_id,
+        "issue_id": "EAX-ISSUE-PROTOCOL-001",
+        "sequence": sequence,
+        "from_status": from_status,
+        "to_status": to_status,
+        "occurred_at": f"2026-12-10T00:0{sequence}:00Z",
+        "actor_role": "AUDITOR" if to_status in {"REVERIFICATION", "VERIFIED_CLOSED"} else "ENGINEER",
+        "actor_identity": "claimed-test-actor",
+        "reason": f"Recorded {to_status} transition",
+        "source_document_ids": docs or [],
+        "evidence_ids": [],
+        "reverification_document_ids": reverification_docs or [],
+    }
+
+
+def handoff_event(event_id: str, event_type: str, sequence: int,
+                  actor_role: str = "ENGINEER", decision_reason=None) -> dict:
+    return {
+        "event_id": event_id,
+        "handoff_id": "EAX-HANDOFF-PROTOCOL-001",
+        "sequence": sequence,
+        "event_type": event_type,
+        "task_id": "TASK-PROTOCOL-TEST",
+        "issue_id": "EAX-ISSUE-PROTOCOL-001",
+        "source_role": "ENGINEER",
+        "target_role": "AUDITOR",
+        "actor_role": actor_role,
+        "actor_identity": f"claimed-{actor_role.lower()}",
+        "occurred_at": f"2026-12-10T00:0{sequence}:00Z",
+        "source_document_ids": ["EAX-DOC-PROTOCOL-SOURCE"],
+        "evidence_ids": ["EV-PROTOCOL-001"],
+        "required_response_type": "INDEPENDENT_REVIEW",
+        "task_state": "VALIDATED_FOR_HANDOFF",
+        "blocked_by": [],
+        "unresolved_items": ["ROLE_AUTHENTICATION"],
+        "next_action": "Review the exact source document and evidence",
+        "responds_to_event_id": "EAX-HANDOFF-EVENT-CREATE-001" if sequence == 2 else None,
+        "decision_reason": decision_reason,
+    }
+
+
+class ProtocolFixture(unittest.TestCase):
+    def make_repo(self, root: Path) -> Path:
+        (root / "SCHEMAS").mkdir(parents=True)
+        for name in (
+            "document-metadata.schema.json",
+            "evidence-record.schema.json",
+            "decision-record.schema.json",
+            "issue-record.schema.json",
+            "issue-transition.schema.json",
+            "handoff-event.schema.json",
+        ):
+            (root / "SCHEMAS" / name).write_bytes((ROOT / "SCHEMAS" / name).read_bytes())
+        for name in ("evidence", "decisions", "issues"):
+            (root / "REGISTRIES" / name).mkdir(parents=True)
+        exchange = root / "EXCHANGE/ISSUES"
+        exchange.mkdir(parents=True)
+        self.write_registry(root, "issues", "EAX-ISSUE-PROTOCOL-001", issue_for())
+        return exchange
+
+    def write_pair(self, directory: Path, doc_id: str, content: bytes, metadata: dict):
+        (directory / f"{doc_id}.md").write_bytes(content)
+        (directory / f"{doc_id}.meta.json").write_text(json.dumps(metadata), encoding="utf-8")
+
+    def write_registry(self, root: Path, kind: str, record_id: str, record: dict):
+        (root / "REGISTRIES" / kind / f"{record_id}.json").write_text(
+            json.dumps(record), encoding="utf-8"
+        )
+
+    def add_source_doc(self, directory: Path, doc_id: str):
+        content = f"# {doc_id}\n".encode()
+        metadata = metadata_for(doc_id, content)
+        self.write_pair(directory, doc_id, content, metadata)
+
+    def add_evidence(self, root: Path):
+        self.write_registry(root, "evidence", "EV-PROTOCOL-001", evidence_for())
+
+    def add_transition(self, directory: Path, event: dict, doc_suffix: str):
+        doc_id = f"EAX-DOC-TRANS-{doc_suffix}"
+        content = f"# ISSUE transition {event['event_id']}\n".encode()
+        role = event["actor_role"]
+        metadata = metadata_for(doc_id, content, role)
+        metadata["document_type"] = "ISSUE_TRANSITION"
+        metadata["issue_transition"] = event
+        self.write_pair(directory, doc_id, content, metadata)
+
+    def add_handoff(self, directory: Path, event: dict, doc_suffix: str, parent_doc=None):
+        doc_id = f"EAX-DOC-HANDOFF-{doc_suffix}"
+        content = f"# Handoff event {event['event_id']}\n".encode()
+        role = event["actor_role"]
+        metadata = metadata_for(doc_id, content, role)
+        metadata["document_type"] = "HANDOFF_EVENT"
+        metadata["handoff_event"] = event
+        metadata["required_next_actor"] = event["target_role"] if event["event_type"] == "CREATED" else "ENGINEER"
+        metadata["required_next_action"] = event["next_action"]
+        if parent_doc:
+            metadata["parent_document_ids"] = [parent_doc]
+            metadata["reply_to"] = parent_doc
+        self.write_pair(directory, doc_id, content, metadata)
+        return doc_id
+
+
+class IssueTransitionTests(ProtocolFixture):
+    def _valid_sequence(self, directory: Path, edges):
+        docs = []
+        for i, (start, end) in enumerate(edges, 1):
+            source_docs = []
+            reverification_docs = []
+            if end == "RESPONSE_PUBLISHED":
+                doc = "EAX-DOC-RESPONSE-001"
+                source_docs = [doc]
+                if doc not in docs:
+                    self.add_source_doc(directory, doc)
+                    docs.append(doc)
+            if end == "REVERIFICATION":
+                doc = "EAX-DOC-REVERIFY-001"
+                source_docs = [doc]
+                if doc not in docs:
+                    self.add_source_doc(directory, doc)
+                    docs.append(doc)
+            if end == "VERIFIED_CLOSED":
+                reverification_docs = ["EAX-DOC-REVERIFY-001"]
+            event = transition(f"EAX-TRANS-{i:03d}", i, start, end, source_docs, reverification_docs)
+            self.add_transition(directory, event, f"{i:03d}")
+        return validate_repository(directory.parents[1])
+
+    def test_all_six_contract_edges_are_accepted(self):
+        paths = [
+            [("OPEN", "RESPONSE_PUBLISHED")],
+            [("OPEN", "RESPONSE_PUBLISHED"), ("RESPONSE_PUBLISHED", "REVERIFICATION")],
+            [("OPEN", "RESPONSE_PUBLISHED"), ("RESPONSE_PUBLISHED", "REVERIFICATION"), ("REVERIFICATION", "VERIFIED_CLOSED")],
+            [("OPEN", "DISPUTED")],
+            [("OPEN", "RESPONSE_PUBLISHED"), ("RESPONSE_PUBLISHED", "REVERIFICATION"), ("REVERIFICATION", "DISPUTED")],
+            [("OPEN", "DISPUTED"), ("DISPUTED", "ESCALATED")],
+        ]
+        for index, path in enumerate(paths):
+            with self.subTest(path=path), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                directory = self.make_repo(root)
+                self.assertEqual(self._valid_sequence(directory, path), [])
+
+    def test_every_other_edge_is_rejected(self):
+        states = ["OPEN", "RESPONSE_PUBLISHED", "REVERIFICATION", "VERIFIED_CLOSED", "DISPUTED", "ESCALATED"]
+        prefixes = {
+            "OPEN": [],
+            "RESPONSE_PUBLISHED": [("OPEN", "RESPONSE_PUBLISHED")],
+            "REVERIFICATION": [("OPEN", "RESPONSE_PUBLISHED"), ("RESPONSE_PUBLISHED", "REVERIFICATION")],
+            "VERIFIED_CLOSED": [("OPEN", "RESPONSE_PUBLISHED"), ("RESPONSE_PUBLISHED", "REVERIFICATION"), ("REVERIFICATION", "VERIFIED_CLOSED")],
+            "DISPUTED": [("OPEN", "DISPUTED")],
+            "ESCALATED": [("OPEN", "DISPUTED"), ("DISPUTED", "ESCALATED")],
+        }
+        allowed = {
+            ("OPEN", "RESPONSE_PUBLISHED"), ("RESPONSE_PUBLISHED", "REVERIFICATION"),
+            ("REVERIFICATION", "VERIFIED_CLOSED"), ("OPEN", "DISPUTED"),
+            ("REVERIFICATION", "DISPUTED"), ("DISPUTED", "ESCALATED"),
+        }
+        for start in states:
+            for end in states:
+                if (start, end) in allowed:
+                    continue
+                with self.subTest(edge=(start, end)), tempfile.TemporaryDirectory() as temp:
+                    root = Path(temp)
+                    directory = self.make_repo(root)
+                    path = prefixes[start] + [(start, end)]
+                    errors = self._valid_sequence(directory, path)
+                    self.assertTrue(any("forbidden ISSUE transition" in e or "from_status does not match" in e for e in errors), errors)
+
+    def test_missing_response_document_fails(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            directory = self.make_repo(root)
+            self.add_transition(directory, transition("EAX-TRANS-001", 1, "OPEN", "RESPONSE_PUBLISHED"), "001")
+            self.assertTrue(any("requires at least one response document" in e for e in validate_repository(root)))
+
+    def test_missing_reverification_document_fails(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            directory = self.make_repo(root)
+            self._valid_sequence(directory, [("OPEN", "RESPONSE_PUBLISHED"), ("RESPONSE_PUBLISHED", "REVERIFICATION")])
+            # Replace the second event with an empty source list while preserving its metadata hash.
+            path = directory / "EAX-DOC-TRANS-002.meta.json"
+            meta = json.loads(path.read_text())
+            meta["issue_transition"]["source_document_ids"] = []
+            path.write_text(json.dumps(meta))
+            errors = validate_repository(root)
+            self.assertTrue(any("REVERIFICATION requires at least one reverification document" in e for e in errors))
+
+    def test_closure_requires_preceding_reverification_reference(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            directory = self.make_repo(root)
+            errors = self._valid_sequence(directory, [
+                ("OPEN", "RESPONSE_PUBLISHED"),
+                ("RESPONSE_PUBLISHED", "REVERIFICATION"),
+                ("REVERIFICATION", "VERIFIED_CLOSED"),
+            ])
+            self.assertEqual(errors, [])
+
+    def test_duplicate_transition_id_fails(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            directory = self.make_repo(root)
+            event1 = transition("EAX-TRANS-DUP", 1, "OPEN", "DISPUTED")
+            event2 = transition("EAX-TRANS-DUP", 2, "DISPUTED", "ESCALATED")
+            self.add_transition(directory, event1, "001")
+            self.add_transition(directory, event2, "002")
+            self.assertTrue(any("duplicate event_id" in e for e in validate_repository(root)))
+
+    def test_unknown_issue_and_document_references_fail(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            directory = self.make_repo(root)
+            event = transition("EAX-TRANS-001", 1, "OPEN", "RESPONSE_PUBLISHED", ["EAX-DOC-NOT-FOUND"])
+            event["issue_id"] = "EAX-ISSUE-NOT-FOUND"
+            self.add_transition(directory, event, "001")
+            errors = validate_repository(root)
+            self.assertTrue(any("unresolved document reference" in e for e in errors))
+            self.assertTrue(any("unknown ISSUE" in e for e in errors))
+
+    def test_sequence_gap_fails(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            directory = self.make_repo(root)
+            self._valid_sequence(directory, [("OPEN", "DISPUTED")])
+            path = directory / "EAX-DOC-TRANS-001.meta.json"
+            meta = json.loads(path.read_text())
+            meta["issue_transition"]["sequence"] = 2
+            path.write_text(json.dumps(meta))
+            self.assertTrue(any("sequence must be unique and contiguous" in e for e in validate_repository(root)))
+
+
+class HandoffTests(ProtocolFixture):
+    def _base(self, root: Path, directory: Path):
+        self.add_source_doc(directory, "EAX-DOC-PROTOCOL-SOURCE")
+        self.add_evidence(root)
+        created = handoff_event("EAX-HANDOFF-EVENT-CREATE-001", "CREATED", 1)
+        self.add_handoff(directory, created, "001")
+        return created
+
+    def test_created_handoff_passes_and_marker_binds_exact_hash(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            directory = self.make_repo(root)
+            self._base(root, directory)
+            self.assertEqual(validate_repository(root), [])
+            marker = render_handoff_marker(root, "EAX-HANDOFF-PROTOCOL-001")
+            meta = json.loads((directory / "EAX-DOC-HANDOFF-001.meta.json").read_text())
+            self.assertIn(f"DOCUMENT_SHA256: {meta['content_sha256']}", marker)
+            self.assertIn("TARGET_ROLE: AUDITOR", marker)
+            self.assertIn("END_EAX_HANDOFF", marker)
+
+    def test_acceptance_passes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            directory = self.make_repo(root)
+            self._base(root, directory)
+            accepted = handoff_event("EAX-HANDOFF-EVENT-ACCEPT-001", "ACCEPTED", 2, "AUDITOR")
+            self.add_handoff(directory, accepted, "002", "EAX-DOC-HANDOFF-001")
+            self.assertEqual(validate_repository(root), [])
+
+    def test_rejection_passes_with_reason(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            directory = self.make_repo(root)
+            self._base(root, directory)
+            rejected = handoff_event("EAX-HANDOFF-EVENT-REJECT-001", "REJECTED", 2, "AUDITOR", "Missing required context")
+            self.add_handoff(directory, rejected, "002", "EAX-DOC-HANDOFF-001")
+            self.assertEqual(validate_repository(root), [])
+
+    def test_resolution_without_creation_fails(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            directory = self.make_repo(root)
+            self.add_source_doc(directory, "EAX-DOC-PROTOCOL-SOURCE")
+            self.add_evidence(root)
+            accepted = handoff_event("EAX-HANDOFF-EVENT-ACCEPT-001", "ACCEPTED", 2, "AUDITOR")
+            self.add_handoff(directory, accepted, "002")
+            self.assertTrue(any("exactly one CREATED event" in e for e in validate_repository(root)))
+
+    def test_duplicate_creation_for_same_handoff_fails(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            directory = self.make_repo(root)
+            self._base(root, directory)
+            duplicate = handoff_event("EAX-HANDOFF-EVENT-CREATE-002", "CREATED", 1)
+            self.add_handoff(directory, duplicate, "002")
+            self.assertTrue(any("exactly one CREATED event" in e for e in validate_repository(root)))
+
+    def test_multiple_resolutions_fail(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            directory = self.make_repo(root)
+            self._base(root, directory)
+            accepted = handoff_event("EAX-HANDOFF-EVENT-ACCEPT-001", "ACCEPTED", 2, "AUDITOR")
+            rejected = handoff_event("EAX-HANDOFF-EVENT-REJECT-001", "REJECTED", 2, "AUDITOR", "Rejected")
+            self.add_handoff(directory, accepted, "002", "EAX-DOC-HANDOFF-001")
+            self.add_handoff(directory, rejected, "003", "EAX-DOC-HANDOFF-001")
+            self.assertTrue(any("only one terminal" in e for e in validate_repository(root)))
+
+    def test_missing_evidence_fails(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            directory = self.make_repo(root)
+            self.add_source_doc(directory, "EAX-DOC-PROTOCOL-SOURCE")
+            created = handoff_event("EAX-HANDOFF-EVENT-CREATE-001", "CREATED", 1)
+            created["evidence_ids"] = []
+            self.add_handoff(directory, created, "001")
+            errors = validate_repository(root)
+            self.assertTrue(any("minItems" in e or "evidence_ids" in e for e in errors))
+
+    def test_unavailable_evidence_fails(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            directory = self.make_repo(root)
+            self.add_source_doc(directory, "EAX-DOC-PROTOCOL-SOURCE")
+            evidence = evidence_for()
+            evidence["status"] = "INCOMPLETE"
+            self.write_registry(root, "evidence", "EV-PROTOCOL-001", evidence)
+            created = handoff_event("EAX-HANDOFF-EVENT-CREATE-001", "CREATED", 1)
+            self.add_handoff(directory, created, "001")
+            self.assertTrue(any("not AVAILABLE or REPRODUCIBLE" in e for e in validate_repository(root)))
+
+    def test_wrong_actor_role_claim_fails(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            directory = self.make_repo(root)
+            self._base(root, directory)
+            accepted = handoff_event("EAX-HANDOFF-EVENT-ACCEPT-001", "ACCEPTED", 2, "ENGINEER")
+            self.add_handoff(directory, accepted, "002", "EAX-DOC-HANDOFF-001")
+            self.assertTrue(any("resolution actor_role must match claimed target_role" in e for e in validate_repository(root)))
+
+    def test_changed_bundle_on_resolution_fails(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            directory = self.make_repo(root)
+            self._base(root, directory)
+            accepted = handoff_event("EAX-HANDOFF-EVENT-ACCEPT-001", "ACCEPTED", 2, "AUDITOR")
+            accepted["source_document_ids"] = ["EAX-DOC-OTHER"]
+            self.add_handoff(directory, accepted, "002", "EAX-DOC-HANDOFF-001")
+            self.assertTrue(any("source_document_ids differs" in e for e in validate_repository(root)))
+
+    def test_rejected_handoff_requires_reason(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            directory = self.make_repo(root)
+            self._base(root, directory)
+            rejected = handoff_event("EAX-HANDOFF-EVENT-REJECT-001", "REJECTED", 2, "AUDITOR")
+            rejected["decision_reason"] = None
+            self.add_handoff(directory, rejected, "002", "EAX-DOC-HANDOFF-001")
+            self.assertTrue(any("decision_reason" in e for e in validate_repository(root)))
+
+    def test_duplicate_handoff_event_id_fails(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            directory = self.make_repo(root)
+            self._base(root, directory)
+            duplicate = handoff_event("EAX-HANDOFF-EVENT-CREATE-001", "CREATED", 1)
+            self.add_handoff(directory, duplicate, "002")
+            self.assertTrue(any("duplicate event_id" in e for e in validate_repository(root)))
+
+
+if __name__ == "__main__":
+    unittest.main()
