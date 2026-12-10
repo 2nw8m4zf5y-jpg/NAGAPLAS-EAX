@@ -26,7 +26,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: eax-validate-\${{ github.workflow }}-\${{ github.ref }}
+  group: eax-validate-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
