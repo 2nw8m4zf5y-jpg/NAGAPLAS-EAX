@@ -64,6 +64,22 @@ class RecoveryCheckpointTests(ProtocolFixture):
         checkpoint_commit = self.commit(root, "test: anchor checkpoint to verified baseline")
         return directory, verified_commit, checkpoint_commit
 
+    def manifest_bytes_for(self, root: Path) -> bytes:
+        protected = (
+            "CORE/", "SCHEMAS/", "PROTOCOL/", "ORCHESTRATOR/", "REGISTRIES/",
+            "EXCHANGE/", "GOVERNANCE/", "TESTS/", ".github/workflows/",
+        )
+        files = []
+        for path in sorted(p for p in root.rglob("*") if p.is_file() and ".git" not in p.parts):
+            rel = path.relative_to(root).as_posix()
+            if rel == "GOVERNANCE/MANIFEST.json" or not (
+                rel.startswith(protected) or rel == "requirements-ci.txt"
+            ):
+                continue
+            files.append({"path": rel, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
+        manifest = {"schema_version": "1.0.0", "files": files}
+        return (json.dumps(manifest, sort_keys=True, separators=(",", ":")) + "\\n").encode()
+
     def test_checkpoint_recovers_valid_post_checkpoint_issue_events(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -123,6 +139,42 @@ class RecoveryCheckpointTests(ProtocolFixture):
             result = recover_exchange(root)
             self.assertEqual(result["status"], "BLOCKED")
             self.assertTrue(any("not append-only/allowed" in item for item in result["discrepancies"]))
+
+    def test_new_immutable_checkpoint_supersedes_an_older_baseline(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            _, first_verified, _ = self.checkpointed_repo(root)
+
+            # A new baseline may change protected files, but it must carry a
+            # fresh complete manifest and a new checkpoint in the next commit.
+            schema_path = root / "SCHEMAS" / "issue-transition.schema.json"
+            schema_path.write_bytes(schema_path.read_bytes() + b"\\n")
+            manifest_bytes = self.manifest_bytes_for(root)
+            (root / "GOVERNANCE" / "MANIFEST.json").write_bytes(manifest_bytes)
+            second_verified = self.commit(root, "test: create second verified baseline")
+
+            checkpoint_path = root / "GOVERNANCE" / "CHECKPOINTS" / f"{second_verified}.json"
+            checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
+            checkpoint = {
+                "schema_version": "1.0.0",
+                "verified_commit_sha": second_verified,
+                "manifest_path": "GOVERNANCE/MANIFEST.json",
+                "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
+                "verification": {
+                    "workflow_run_id": "fixture-run-002",
+                    "workflow_url": "https://example.invalid/fixture-run-002",
+                    "head_sha": second_verified,
+                    "conclusion": "SUCCESS",
+                },
+            }
+            checkpoint_path.write_text(json.dumps(checkpoint, sort_keys=True) + "\\n", encoding="utf-8")
+            self.commit(root, "test: append second immutable checkpoint")
+
+            result = recover_exchange(root)
+            self.assertEqual(result["status"], "RECOVERED", result)
+            self.assertEqual(result["verified_commit_sha"], second_verified)
+            self.assertNotEqual(result["verified_commit_sha"], first_verified)
+            self.assertEqual(result["checkpoint_path"], f"GOVERNANCE/CHECKPOINTS/{second_verified}.json")
 
     def test_untracked_python_bytecode_does_not_block_recovery(self):
         with tempfile.TemporaryDirectory() as temp:
