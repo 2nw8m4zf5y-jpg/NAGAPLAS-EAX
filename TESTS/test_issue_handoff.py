@@ -467,6 +467,21 @@ class ExchangeEndToEndTests(ProtocolFixture):
         self.add_evidence(root)
         source_commit = "a" * 40
 
+        issue_opening_id = "EAX-DOC-ISSUE-OPENING-001"
+        self.add_source_doc(directory, issue_opening_id)
+        opening_meta_path = directory / f"{issue_opening_id}.meta.json"
+        opening_meta = json.loads(opening_meta_path.read_text(encoding="utf-8"))
+        opening_meta["document_type"] = "ISSUE"
+        opening_meta["source_commit_sha"] = source_commit
+        opening_meta["required_next_actor"] = "ENGINEER"
+        opening_meta["required_next_action"] = "Publish engineering response"
+        opening_meta_path.write_text(json.dumps(opening_meta), encoding="utf-8")
+        issue_record_path = root / "REGISTRIES" / "issues" / "EAX-ISSUE-PROTOCOL-001.json"
+        issue_record = json.loads(issue_record_path.read_text(encoding="utf-8"))
+        issue_record["source_document_ids"] = [issue_opening_id]
+        issue_record["evidence_ids"] = ["EV-PROTOCOL-001"]
+        issue_record_path.write_text(json.dumps(issue_record), encoding="utf-8")
+
         response_id = "EAX-DOC-ENGINEERING-RESPONSE-001"
         self.add_source_doc(directory, response_id)
         response_event = transition(
