@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nagaplas.dev/eax/schemas/issue-transition.schema.json",
+  "title": "NAGAPLAS EAX ISSUE transition event",
+  "description": "Implementation proposal for the ISSUE lifecycle stated in NAGAPLAS-EAX-MC-001 v1.1.0-DRAFT; validates structure, not actor authority.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "issue_id",
+    "sequence",
+    "from_status",
+    "to_status",
+    "occurred_at",
+    "actor_role",
+    "actor_identity",
+    "reason",
+    "source_document_ids",
+    "evidence_ids",
+    "reverification_document_ids"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "pattern": "^EAX-TRANS-[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "issue_id": {
+      "type": "string",
+      "pattern": "^EAX-ISSUE-[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "from_status": {
+      "type": "string",
+      "enum": [
+        "OPEN",
+        "RESPONSE_PUBLISHED",
+        "REVERIFICATION",
+        "VERIFIED_CLOSED",
+        "DISPUTED",
+        "ESCALATED"
+      ]
+    },
+    "to_status": {
+      "type": "string",
+      "enum": [
+        "OPEN",
+        "RESPONSE_PUBLISHED",
+        "REVERIFICATION",
+        "VERIFIED_CLOSED",
+        "DISPUTED",
+        "ESCALATED"
+      ]
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "actor_role": {
+      "type": "string",
+      "enum": [
+        "ENGINEER",
+        "AUDITOR",
+        "OWNER",
+        "ORCHESTRATOR"
+      ]
+    },
+    "actor_identity": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_document_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^EAX-DOC-[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+      },
+      "uniqueItems": true
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^EV-[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+      },
+      "uniqueItems": true
+    },
+    "reverification_document_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^EAX-DOC-[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+      },
+      "uniqueItems": true
+    },
+    "escalation_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

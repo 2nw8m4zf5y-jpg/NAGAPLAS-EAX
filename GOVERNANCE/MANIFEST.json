@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0.0",
+  "files": [
+    {
+      "path": ".github/workflows/eax-validate.yml",
+      "sha256": "0f4e6e33323cba4fdef69050251c9ef3c5db32971c1e6d35bf40d5ecd85fa74b"
+    },
+    {
+      "path": "CORE/CORE_RULES.md",
+      "sha256": "ac03aee1a950a2ecf3f9a8d7f1cc98dad7c8cb1a27b40bd1c26ca75d7fbe5a24"
+    },
+    {
+      "path": "EXCHANGE/ENGINEERING/EAX-DOC-BOOTSTRAP-0001.md",
+      "sha256": "f8a6dec338806e19b0d5883027b91d2b0d4b6cb0a4b29abb37be0a719f8f5df8"
+    },
+    {
+      "path": "EXCHANGE/ENGINEERING/EAX-DOC-BOOTSTRAP-0001.meta.json",
+      "sha256": "44c337762e611df7dacb2ab7d36a93795d0704861353de76b99a9d6352deee9a"
+    },
+    {
+      "path": "EXCHANGE/ENGINEERING/EAX-DOC-EVIDENCE-SCHEMA-FIX-0001.md",
+      "sha256": "f4bd1b2362514be25dd71c62e124f0516ffd5be502b3fc5a6a3745d025932f0a"
+    },
+    {
+      "path": "EXCHANGE/ENGINEERING/EAX-DOC-EVIDENCE-SCHEMA-FIX-0001.meta.json",
+      "sha256": "f2bbf0911e3e0fb46a98a43ee6fd6030cee59615a7b458a6da0ec5730924d3b6"
+    },
+    {
+      "path": "EXCHANGE/ENGINEERING/EAX-DOC-ISSUE-HANDOFF-001.md",
+      "sha256": "a1c33c2f35ff71ed59e4064f732f3910fb3af2c0ba6a2c07d5af3a4216ee85a3"
+    },
+    {
+      "path": "EXCHANGE/ENGINEERING/EAX-DOC-ISSUE-HANDOFF-001.meta.json",
+      "sha256": "e5a9d8d3fac611eec9db36b5e419bc9c03c27f7a67f8030cf1728c55ce3d3da8"
+    },
+    {
+      "path": "EXCHANGE/ENGINEERING/EAX-DOC-REGISTRY-0001.md",
+      "sha256": "6f3c31c95bab5c1ecedcf087ac857ff210ac0275d536b2bdd5ab34a46f2fc9b6"
+    },
+    {
+      "path": "EXCHANGE/ENGINEERING/EAX-DOC-REGISTRY-0001.meta.json",
+      "sha256": "0a9ef269658fac22008a3f8fed771f2756cf163737fa72017779299b0754307a"
+    },
+    {
+      "path": "GOVERNANCE/BOOTSTRAP_SCOPE.md",
+      "sha256": "157a9d7119db209f21a41182b4c08916aa0e9f295535a694d4910a1894f1d3e8"
+    },
+    {
+      "path": "GOVERNANCE/CHECKPOINT.json",
+      "sha256": "692f999b99e71de63dbf7b7e8b8755ca9c010c388978efaa54b3d4dcf2c53728"
+    },
+    {
+      "path": "ORCHESTRATOR/check_append_only.py",
+      "sha256": "53ac928dcb401baf177931fc4054b35a51465c272e768e32889c750281b407e1"
+    },
+    {
+      "path": "ORCHESTRATOR/protocol_validation.py",
+      "sha256": "17251c1604bf435d15b2dbd2e7205d659a2aceb555b8ca402e035c6d5bc0beb2"
+    },
+    {
+      "path": "ORCHESTRATOR/recovery.py",
+      "sha256": "4f721a5b9d3cf22970b053d411629e681488405f1df2c98f3c336872814fcf94"
+    },
+    {
+      "path": "ORCHESTRATOR/render_handoff_marker.py",
+      "sha256": "072f3b73e3bd37ad1d6036fcc879f8c662a477365ebf91fa602483a289a2741e"
+    },
+    {
+      "path": "ORCHESTRATOR/validate_eax.py",
+      "sha256": "75e050697e9229584b003fab7f9504f8dae2461bc474b19b55b67329cb193f6d"
+    },
+    {
+      "path": "PROTOCOL/ISSUE_HANDOFF_PROTOCOL.md",
+      "sha256": "b869d143a6707b2877fa85d9f16a6a408c540a624c89bb3b8185564504f459c9"
+    },
+    {
+      "path": "PROTOCOL/RECOVERY_PROTOCOL.md",
+      "sha256": "ea729476a935ea6346806d1403f6d6a0c2c874c7c78bb0fef3cffef1850ba1e1"
+    },
+    {
+      "path": "REGISTRIES/README.md",
+      "sha256": "ae96fe133cb5d3e03bc3c8869c2af05fe3d909592d4d9eadf050607a504ced55"
+    },
+    {
+      "path": "requirements-ci.txt",
+      "sha256": "cb9e5058abe248be8579db704a1c9e30e655b30cb7d5dd093bebf97f44766591"
+    },
+    {
+      "path": "SCHEMAS/decision-record.schema.json",
+      "sha256": "4508c9ac4f5d35c87de619c29b2c066751d831d148f3643c7d3475a96d966f0a"
+    },
+    {
+      "path": "SCHEMAS/document-metadata.schema.json",
+      "sha256": "faa0aaf26287fe6c8329cf0806e4f7658ccd7ff49582f67632960cd8f4d34188"
+    },
+    {
+      "path": "SCHEMAS/evidence-record.schema.json",
+      "sha256": "94d07a7d94d8ec68b00844ea2fc2de6b23d752c847756e90fff8efa1c743c1ea"
+    },
+    {
+      "path": "SCHEMAS/handoff-event.schema.json",
+      "sha256": "3af64262a86fe1eeebf4251b687db17d166429789d5902488da3d941b4bed1c6"
+    },
+    {
+      "path": "SCHEMAS/issue-record.schema.json",
+      "sha256": "66610168bc58ff105e3c515e0cdbb44c871b9c88f400bc8a130232132304789a"
+    },
+    {
+      "path": "SCHEMAS/issue-transition.schema.json",
+      "sha256": "7153630504b26b1e3d0ab77d72f1d46b4de074835327c0fcb288f38556a2abd5"
+    },
+    {
+      "path": "TESTS/test_append_only.py",
+      "sha256": "43ac847ef1d7a4e93762f7dd198675e96f68a92cd54be521ecb2a1198ea2a872"
+    },
+    {
+      "path": "TESTS/test_issue_handoff.py",
+      "sha256": "43ef4870742cf4b6e9f1a27980f6f37ca89674f720bc505c8e7676a9ed032d3d"
+    },
+    {
+      "path": "TESTS/test_protocol_append_only.py",
+      "sha256": "bbe640f1cca9866d627b1aaea86886e229911f8f93436f973b227784ed2e7a8a"
+    },
+    {
+      "path": "TESTS/test_recovery.py",
+      "sha256": "744f63bc580c652f311e757062171992c47092abb25108487eb026d87bcd7d29"
+    },
+    {
+      "path": "TESTS/test_validate_eax.py",
+      "sha256": "3014ffb52d2546f8efdbdcdf91aa0eac560195176eb4d5e0429efeb27956a05f"
+    }
+  ]
+}

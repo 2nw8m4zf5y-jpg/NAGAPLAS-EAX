@@ -1,0 +1,26 @@
+{
+  "document_id": "EAX-DOC-EVIDENCE-SCHEMA-FIX-0001",
+  "task_id": "EAX-EVIDENCE-SCHEMA-001",
+  "author_role": "ORCHESTRATOR",
+  "author_identity": "GitHub actor: 2nw8m4zf5y-jpg; LLM session attribution: NOT_VERIFIED",
+  "created_at": "2026-12-10T08:14:41Z",
+  "document_type": "ENGINEERING_REPORT",
+  "parent_document_ids": ["EAX-DOC-REGISTRY-0001"],
+  "reply_to": null,
+  "related_document_ids": ["EAX-DOC-REGISTRY-0001"],
+  "source_repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+  "source_commit_sha": "1f39f0daf3c6934664fc82da4b4bb08fd9abd755",
+  "content_sha256": "f4bd1b2362514be25dd71c62e124f0516ffd5be502b3fc5a6a3745d025932f0a",
+  "claim_state": "CLAIMED",
+  "review_state": "UNREVIEWED",
+  "evidence_state": "AVAILABLE",
+  "risk_class_claimed": "STANDARD",
+  "required_next_actor": "OWNER",
+  "required_next_action": "Review the evidence schema proposal and its conditional artifact requirements; no approval is implied.",
+  "unresolved_items": [
+    "Evidence independence classification",
+    "Owner approval of registry schemas",
+    "Independent reproducibility procedure"
+  ],
+  "schema_version": "1.0.0"
+}
