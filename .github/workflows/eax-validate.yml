@@ -6,6 +6,7 @@ on:
       - "CORE/**"
       - "SCHEMAS/**"
       - "EXCHANGE/**"
+      - "GOVERNANCE/**"
       - "PROTOCOL/**"
       - "ORCHESTRATOR/**"
       - "TESTS/**"
@@ -18,6 +19,7 @@ on:
       - "CORE/**"
       - "SCHEMAS/**"
       - "EXCHANGE/**"
+      - "GOVERNANCE/**"
       - "PROTOCOL/**"
       - "ORCHESTRATOR/**"
       - "TESTS/**"
@@ -61,3 +63,10 @@ jobs:
           fi
       - name: Validate repository exchange
         run: python ORCHESTRATOR/validate_eax.py .
+      - name: Recover from verified checkpoint when initialized
+        run: |
+          if [ -f GOVERNANCE/CHECKPOINT.json ]; then
+            python ORCHESTRATOR/recovery.py .
+          else
+            echo "Recovery checkpoint: NOT INITIALIZED"
+          fi
