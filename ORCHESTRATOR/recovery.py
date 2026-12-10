@@ -126,10 +126,10 @@ def recover_exchange(root: Path) -> dict[str, Any]:
         baseline_paths = _git(root, "ls-tree", "-r", "--name-only", verified_commit).decode().splitlines()
     except ValueError as exc:
         return _blocked(f"cannot enumerate verified baseline tree: {exc}")
-    protected_roots = ("CORE/", "SCHEMAS/", "PROTOCOL/", "ORCHESTRATOR/", "REGISTRIES/", "EXCHANGE/", "GOVERNANCE/")
+    protected_roots = ("CORE/", "SCHEMAS/", "PROTOCOL/", "ORCHESTRATOR/", "REGISTRIES/", "EXCHANGE/", "GOVERNANCE/", "TESTS/", ".github/workflows/")
     required_manifest_paths = {
         path for path in baseline_paths
-        if path.startswith(protected_roots) and path not in {MANIFEST_PATH, CHECKPOINT_PATH}
+        if (path.startswith(protected_roots) or path == "requirements-ci.txt") and path not in {MANIFEST_PATH, CHECKPOINT_PATH}
     }
     missing_manifest_paths = sorted(required_manifest_paths - seen)
     if missing_manifest_paths:
