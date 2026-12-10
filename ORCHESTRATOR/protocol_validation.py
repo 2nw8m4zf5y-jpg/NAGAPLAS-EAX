@@ -43,7 +43,8 @@ def _validate_refs(errors: list[str], label: str, docs: list[Any], evs: list[Any
 
 def validate_issue_handoff(root: Path, known_documents: set[str],
                            evidence_records: list[tuple[str, dict[str, Any], Path]],
-                           issue_records: list[tuple[str, dict[str, Any], Path]]) -> list[str]:
+                           issue_records: list[tuple[str, dict[str, Any], Path]],
+                           expected_source_commit_sha: str | None = None) -> list[str]:
     errors: list[str] = []
     issue_schema = _load_schema(root, "issue-transition.schema.json", errors)
     handoff_schema = _load_schema(root, "handoff-event.schema.json", errors)
@@ -58,6 +59,16 @@ def validate_issue_handoff(root: Path, known_documents: set[str],
 
     exchange = root / "EXCHANGE"
     metadata_paths = sorted(exchange.rglob("*.meta.json")) if exchange.exists() else []
+    document_hashes: dict[str, str] = {}
+    for candidate in metadata_paths:
+        try:
+            candidate_metadata = json.loads(candidate.read_text(encoding="utf-8"))
+            candidate_id = candidate_metadata.get("document_id") if isinstance(candidate_metadata, dict) else None
+            candidate_md = candidate.with_name(candidate.name.removesuffix(".meta.json") + ".md")
+            if isinstance(candidate_id, str) and candidate_md.is_file():
+                document_hashes[candidate_id] = hashlib.sha256(candidate_md.read_bytes()).hexdigest()
+        except (OSError, UnicodeError, json.JSONDecodeError):
+            continue
     for meta_path in metadata_paths:
         try:
             metadata = json.loads(meta_path.read_text(encoding="utf-8"))
@@ -192,8 +203,20 @@ def validate_issue_handoff(root: Path, known_documents: set[str],
             errors.append(f"{create_path.relative_to(root)}: required_next_actor does not match target_role")
         if create_metadata.get("required_next_action") != create_event.get("next_action"):
             errors.append(f"{create_path.relative_to(root)}: required_next_action does not match handoff next_action")
-        if create_metadata.get("source_commit_sha") is None:
+        source_commit_sha = create_metadata.get("source_commit_sha")
+        if not isinstance(source_commit_sha, str) or len(source_commit_sha) not in {40, 64}:
             errors.append(f"{create_path.relative_to(root)}: CREATED handoff requires an exact source_commit_sha")
+        elif expected_source_commit_sha is not None and source_commit_sha != expected_source_commit_sha:
+            errors.append(f"{create_path.relative_to(root)}: stale source_commit_sha; expected pinned baseline {expected_source_commit_sha}")
+        bundle_hashes = create_event.get("source_document_sha256", {})
+        bundle_ids = set(create_event.get("source_document_ids", []))
+        if not isinstance(bundle_hashes, dict) or set(bundle_hashes) != bundle_ids:
+            errors.append(f"{create_path.relative_to(root)}: source_document_sha256 must bind every and only source_document_ids")
+        elif isinstance(bundle_hashes, dict):
+            for document_id, expected_digest in bundle_hashes.items():
+                actual_digest = document_hashes.get(document_id)
+                if actual_digest is None or actual_digest != expected_digest:
+                    errors.append(f"{create_path.relative_to(root)}: source_document_sha256 mismatch for {document_id}")
         for ev_id in create_event.get("evidence_ids", []):
             evidence = evidence_map.get(ev_id)
             if evidence is not None and evidence.get("status") not in {"AVAILABLE", "REPRODUCIBLE"}:
@@ -210,7 +233,7 @@ def validate_issue_handoff(root: Path, known_documents: set[str],
                 errors.append(f"{label}: resolution must identify the CREATED event")
             if resolution.get("task_id") != create_event.get("task_id") or resolution.get("issue_id") != create_event.get("issue_id"):
                 errors.append(f"{label}: resolution task/ISSUE reference differs from CREATED event")
-            for field in ("source_role", "target_role", "source_document_ids", "evidence_ids"):
+            for field in ("source_role", "target_role", "source_document_ids", "source_document_sha256", "evidence_ids"):
                 if resolution.get(field) != create_event.get(field):
                     errors.append(f"{label}: resolution {field} differs from CREATED event")
             if resolution_metadata.get("source_commit_sha") != create_metadata.get("source_commit_sha"):
@@ -221,6 +244,71 @@ def validate_issue_handoff(root: Path, known_documents: set[str],
                 errors.append(f"{label}: REJECTED handoff requires decision_reason")
     return sorted(set(errors))
 
+
+
+def derive_exchange_state(root: Path) -> dict[str, Any]:
+    """Rebuild ISSUE and Handoff state from the complete event journal; fail closed."""
+    root = root.resolve()
+    issues_dir = root / "REGISTRIES" / "issues"
+    exchange = root / "EXCHANGE"
+    issue_states: dict[str, str] = {}
+    for record_path in sorted(issues_dir.glob("*.json")) if issues_dir.exists() else []:
+        try:
+            record = json.loads(record_path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            raise ValueError(f"cannot read ISSUE registry record {record_path}: {exc}") from exc
+        issue_id = record.get("issue_id") if isinstance(record, dict) else None
+        if not isinstance(issue_id, str) or record.get("status") != "OPEN":
+            raise ValueError(f"invalid immutable ISSUE opening record: {record_path}")
+        issue_states[issue_id] = "OPEN"
+
+    issue_events: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    handoff_events: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for meta_path in sorted(exchange.rglob("*.meta.json")) if exchange.exists() else []:
+        try:
+            metadata = json.loads(meta_path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            raise ValueError(f"corrupt exchange history at {meta_path}: {exc}") from exc
+        if not isinstance(metadata, dict):
+            raise ValueError(f"invalid exchange metadata root at {meta_path}")
+        transition = metadata.get("issue_transition")
+        handoff = metadata.get("handoff_event")
+        if isinstance(transition, dict):
+            issue_id = transition.get("issue_id")
+            if issue_id not in issue_states:
+                raise ValueError(f"transition references unknown ISSUE {issue_id}")
+            issue_events[issue_id].append(transition)
+        if isinstance(handoff, dict):
+            handoff_id = handoff.get("handoff_id")
+            if not isinstance(handoff_id, str):
+                raise ValueError(f"handoff event has no valid handoff_id at {meta_path}")
+            handoff_events[handoff_id].append(handoff)
+
+    for issue_id, events in issue_events.items():
+        ordered = sorted(events, key=lambda event: event.get("sequence", 0))
+        if [event.get("sequence") for event in ordered] != list(range(1, len(ordered) + 1)):
+            raise ValueError(f"ISSUE {issue_id} history has a sequence gap or duplicate")
+        current = "OPEN"
+        for event in ordered:
+            edge = (event.get("from_status"), event.get("to_status"))
+            if event.get("from_status") != current or edge not in ISSUE_EDGES:
+                raise ValueError(f"ISSUE {issue_id} history is not a valid transition chain")
+            current = event["to_status"]
+        issue_states[issue_id] = current
+
+    handoff_states: dict[str, str] = {}
+    for handoff_id, events in handoff_events.items():
+        created = [event for event in events if event.get("event_type") == "CREATED"]
+        resolutions = [event for event in events if event.get("event_type") in {"ACCEPTED", "REJECTED"}]
+        if len(created) != 1 or len(resolutions) > 1:
+            raise ValueError(f"HANDOFF {handoff_id} history is ambiguous")
+        handoff_states[handoff_id] = resolutions[0]["event_type"] if resolutions else "CREATED"
+
+    return {
+        "issues": dict(sorted(issue_states.items())),
+        "handoffs": dict(sorted(handoff_states.items())),
+        "identity_state": "UNVERIFIED",
+    }
 
 def render_handoff_marker(root: Path, handoff_id: str) -> str:
     root = root.resolve()
