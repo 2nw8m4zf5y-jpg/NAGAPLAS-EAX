@@ -203,7 +203,73 @@ def _verify_candidate(root: Path, head: str, checkpoint_path: str) -> dict[str, 
     }
 
 
-def recover_exchange(root: Path) -> dict[str, Any]:
+def _verify_current_manifest_candidate(root: Path, head: str) -> dict[str, Any]:
+    """Validate a new baseline before its required next-commit checkpoint is added."""
+    try:
+        manifest_bytes = _git(root, "show", f"HEAD:{MANIFEST_PATH}")
+        manifest = json.loads(manifest_bytes)
+    except (ValueError, UnicodeError, json.JSONDecodeError) as exc:
+        return _blocked(f"baseline candidate manifest unavailable or corrupt: {exc}")
+    if not isinstance(manifest, dict) or manifest.get("schema_version") != "1.0.0":
+        return _blocked("baseline candidate manifest schema/version is invalid")
+    entries = manifest.get("files")
+    if not isinstance(entries, list) or not entries:
+        return _blocked("baseline candidate manifest must contain a non-empty files list")
+
+    seen: set[str] = set()
+    for entry in entries:
+        if not isinstance(entry, dict):
+            return _blocked("baseline candidate manifest contains a non-object file entry")
+        path, digest = entry.get("path"), entry.get("sha256")
+        if (
+            not isinstance(path, str) or path.startswith("/") or ".." in Path(path).parts
+            or path in seen or not isinstance(digest, str)
+            or not re.fullmatch(r"[0-9a-f]{64}", digest)
+        ):
+            return _blocked(f"baseline candidate manifest has invalid entry: {entry!r}")
+        seen.add(path)
+        try:
+            current_bytes = _git(root, "show", f"HEAD:{path}")
+        except ValueError:
+            return _blocked(f"baseline candidate file is missing: {path}")
+        if hashlib.sha256(current_bytes).hexdigest() != digest:
+            return _blocked(f"baseline candidate hash mismatch: {path}")
+
+    try:
+        current_paths = _git(root, "ls-tree", "-r", "--name-only", head).decode().splitlines()
+    except ValueError as exc:
+        return _blocked(f"cannot enumerate baseline candidate tree: {exc}")
+    protected_roots = (
+        "CORE/", "SCHEMAS/", "PROTOCOL/", "ORCHESTRATOR/", "REGISTRIES/",
+        "EXCHANGE/", "GOVERNANCE/", "TESTS/", ".github/workflows/",
+    )
+    required = {
+        path for path in current_paths
+        if (path.startswith(protected_roots) or path == "requirements-ci.txt")
+        and path != MANIFEST_PATH
+    }
+    missing = sorted(required - seen)
+    if missing:
+        return _blocked("baseline candidate manifest omits files: " + ", ".join(missing))
+
+    errors = validate_repository(root)
+    if errors:
+        return _blocked(*(f"baseline candidate validation: {item}" for item in errors))
+    try:
+        state = derive_exchange_state(root)
+    except ValueError as exc:
+        return _blocked(f"baseline candidate state replay failed: {exc}")
+    return {
+        "status": "BASELINE_CANDIDATE",
+        "head_commit_sha": head,
+        "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
+        "derived_state": state,
+        "discrepancies": [],
+        "trust_limit": "Candidate baseline only. It is not a recovery checkpoint until a separate next commit anchors this exact commit and manifest after successful CI.",
+    }
+
+
+def recover_exchange(root: Path, allow_baseline_candidate: bool = False) -> dict[str, Any]:
     """Select the newest valid immutable checkpoint and replay all later journal additions."""
     root = root.resolve()
     try:
@@ -232,6 +298,8 @@ def recover_exchange(root: Path) -> dict[str, Any]:
         or (path.startswith(CHECKPOINTS_PREFIX) and path.endswith(".json"))
     ]
     if not checkpoint_paths:
+        if allow_baseline_candidate:
+            return _verify_current_manifest_candidate(root, head)
         return _blocked("no checkpoint record exists; recovery must not guess a baseline")
 
     candidates: list[tuple[int, str]] = []
@@ -249,6 +317,11 @@ def recover_exchange(root: Path) -> dict[str, Any]:
         if result.get("status") == "RECOVERED":
             return result
         discrepancies.extend(result.get("discrepancies", []))
+    if allow_baseline_candidate:
+        candidate = _verify_current_manifest_candidate(root, head)
+        if candidate.get("status") == "BASELINE_CANDIDATE":
+            return candidate
+        discrepancies.extend(candidate.get("discrepancies", []))
     return _blocked(*discrepancies)
 
 
@@ -257,7 +330,14 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("repository_root", nargs="?", default=".", type=Path)
+    parser.add_argument(
+        "--allow-baseline-candidate", action="store_true",
+        help="allow a fully validated manifest candidate while a new checkpoint commit is pending",
+    )
     args = parser.parse_args()
-    result = recover_exchange(args.repository_root)
+    result = recover_exchange(args.repository_root, args.allow_baseline_candidate)
     print(json.dumps(result, indent=2, sort_keys=True))
-    raise SystemExit(0 if result["status"] == "RECOVERED" else 1)
+    success = result["status"] == "RECOVERED" or (
+        args.allow_baseline_candidate and result["status"] == "BASELINE_CANDIDATE"
+    )
+    raise SystemExit(0 if success else 1)
