@@ -57,6 +57,24 @@ def recover_exchange(root: Path) -> dict[str, Any]:
         return _blocked("checkpoint manifest_sha256 is missing or malformed")
     if checkpoint.get("manifest_path") != MANIFEST_PATH:
         return _blocked("checkpoint manifest_path must identify the canonical manifest")
+    verification = checkpoint.get("verification")
+    if (
+        not isinstance(verification, dict)
+        or verification.get("conclusion") != "SUCCESS"
+        or verification.get("head_sha") != verified_commit
+        or not isinstance(verification.get("workflow_run_id"), (str, int))
+        or not str(verification.get("workflow_run_id")).strip()
+        or not isinstance(verification.get("workflow_url"), str)
+        or not verification.get("workflow_url").startswith("https://")
+    ):
+        return _blocked("checkpoint must carry a successful CI record bound to verified_commit_sha")
+
+    try:
+        status = _git(root, "status", "--porcelain", "--untracked-files=all").decode()
+    except ValueError as exc:
+        return _blocked(f"cannot inspect working tree: {exc}")
+    if status.strip():
+        return _blocked("working tree is not clean; uncommitted or untracked content cannot be recovered")
 
     try:
         _git(root, "merge-base", "--is-ancestor", verified_commit, head)
@@ -103,6 +121,19 @@ def recover_exchange(root: Path) -> dict[str, Any]:
             return _blocked(f"manifest baseline file is missing at verified commit: {path}")
         if hashlib.sha256(baseline_bytes).hexdigest() != digest:
             return _blocked(f"manifest baseline hash mismatch: {path}")
+
+    try:
+        baseline_paths = _git(root, "ls-tree", "-r", "--name-only", verified_commit).decode().splitlines()
+    except ValueError as exc:
+        return _blocked(f"cannot enumerate verified baseline tree: {exc}")
+    protected_roots = ("CORE/", "SCHEMAS/", "PROTOCOL/", "ORCHESTRATOR/", "REGISTRIES/", "EXCHANGE/", "GOVERNANCE/")
+    required_manifest_paths = {
+        path for path in baseline_paths
+        if path.startswith(protected_roots) and path not in {MANIFEST_PATH, CHECKPOINT_PATH}
+    }
+    missing_manifest_paths = sorted(required_manifest_paths - seen)
+    if missing_manifest_paths:
+        return _blocked("manifest omits baseline files: " + ", ".join(missing_manifest_paths))
 
     # The checkpoint must be a separate, single-parent commit immediately after C.
     try:
