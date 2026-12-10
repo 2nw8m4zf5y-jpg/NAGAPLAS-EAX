@@ -200,7 +200,7 @@ class RecoveryCheckpointTests(ProtocolFixture):
 
             result = recover_exchange(root)
             self.assertEqual(result["status"], "BLOCKED")
-            self.assertTrue(any("Git repository state unavailable" in item for item in result["discrepancies"]))
+            self.assertTrue(any("no checkpoint record exists" in item for item in result["discrepancies"]))
 
 
 if __name__ == "__main__":
