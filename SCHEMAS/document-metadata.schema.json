@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nagaplas.dev/eax/schemas/document-metadata.schema.json",
+  "title": "NAGAPLAS EAX document metadata",
+  "description": "Bootstrap proposal derived from NAGAPLAS-EAX-MC-001 v1.1.0-DRAFT; not owner-approved.",
+  "type": "object",
+  "required": ["document_id", "task_id", "author_role", "author_identity", "created_at", "document_type", "parent_document_ids", "reply_to", "related_document_ids", "source_repository", "source_commit_sha", "content_sha256", "claim_state", "review_state", "evidence_state", "risk_class_claimed", "required_next_actor", "required_next_action", "unresolved_items", "schema_version"],
+  "properties": {
+    "document_id": {"type": "string", "pattern": "^EAX-DOC-[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"},
+    "task_id": {"type": "string", "minLength": 1},
+    "author_role": {"type": "string", "enum": ["ENGINEER", "AUDITOR", "OWNER", "ORCHESTRATOR"]},
+    "author_identity": {"type": "string", "minLength": 1},
+    "created_at": {"type": "string", "format": "date-time"},
+    "document_type": {"type": "string", "enum": ["ENGINEERING_REPORT", "AUDIT_REPORT", "ISSUE", "DECISION", "EVIDENCE_RECORD", "HANDOFF", "RECOVERY_RECORD", "OTHER"]},
+    "parent_document_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "reply_to": {"type": ["string", "null"]},
+    "related_document_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "source_repository": {"type": "string", "minLength": 1},
+    "source_commit_sha": {"type": ["string", "null"], "pattern": "^[0-9a-f]{40}([0-9a-f]{24})?$"},
+    "content_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "claim_state": {"type": "string", "enum": ["CLAIMED", "ARGUED", "PROVEN", "REFUTED"]},
+    "review_state": {"type": "string", "enum": ["UNREVIEWED", "PARTIALLY_VERIFIED", "VERIFIED", "REJECTED", "DISPUTED"]},
+    "evidence_state": {"type": "string", "enum": ["MISSING", "INCOMPLETE", "AVAILABLE", "REPRODUCIBLE", "INVALID"]},
+    "risk_class_claimed": {"type": ["string", "null"], "enum": ["TRIVIAL", "STANDARD", "CRITICAL", null]},
+    "required_next_actor": {"type": "string", "enum": ["ENGINEER", "AUDITOR", "OWNER", "ORCHESTRATOR", "NONE"]},
+    "required_next_action": {"type": "string", "minLength": 1},
+    "unresolved_items": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "schema_version": {"type": "string", "const": "1.0.0"}
+  },
+  "additionalProperties": true
+}
