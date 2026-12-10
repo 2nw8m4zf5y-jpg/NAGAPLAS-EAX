@@ -3,7 +3,7 @@
   "files": [
     {
       "path": ".github/workflows/eax-validate.yml",
-      "sha256": "b718dec8eaab493b069fade00d16fa8aedb5d07d561c51d55c474d1257deb5cb"
+      "sha256": "0f4e6e33323cba4fdef69050251c9ef3c5db32971c1e6d35bf40d5ecd85fa74b"
     },
     {
       "path": "CORE/CORE_RULES.md",
@@ -46,6 +46,10 @@
       "sha256": "157a9d7119db209f21a41182b4c08916aa0e9f295535a694d4910a1894f1d3e8"
     },
     {
+      "path": "GOVERNANCE/CHECKPOINT.json",
+      "sha256": "692f999b99e71de63dbf7b7e8b8755ca9c010c388978efaa54b3d4dcf2c53728"
+    },
+    {
       "path": "ORCHESTRATOR/check_append_only.py",
       "sha256": "53ac928dcb401baf177931fc4054b35a51465c272e768e32889c750281b407e1"
     },
@@ -55,7 +59,7 @@
     },
     {
       "path": "ORCHESTRATOR/recovery.py",
-      "sha256": "edd10d1e0f52cf9345d78bfec0057cc7ddf25710437eb1fddf2850d843118765"
+      "sha256": "4f721a5b9d3cf22970b053d411629e681488405f1df2c98f3c336872814fcf94"
     },
     {
       "path": "ORCHESTRATOR/render_handoff_marker.py",
@@ -71,7 +75,7 @@
     },
     {
       "path": "PROTOCOL/RECOVERY_PROTOCOL.md",
-      "sha256": "f17b5113a8249cfd9335bf284e9646872087a3d4d8af425151cdcb377cacb21f"
+      "sha256": "ea729476a935ea6346806d1403f6d6a0c2c874c7c78bb0fef3cffef1850ba1e1"
     },
     {
       "path": "REGISTRIES/README.md",
@@ -119,7 +123,7 @@
     },
     {
       "path": "TESTS/test_recovery.py",
-      "sha256": "a791e41c5c18b2333d30c450baa6769dfa2492c871354e249b96fa9b5ee6c20a"
+      "sha256": "661c8cc9cbb6e9d8a0665089852043668dd92011cf07165359ad56e4294ccacd"
     },
     {
       "path": "TESTS/test_validate_eax.py",
