@@ -98,6 +98,8 @@ class ValidatorTests(unittest.TestCase):
             "evidence-record.schema.json",
             "decision-record.schema.json",
             "issue-record.schema.json",
+            "issue-transition.schema.json",
+            "handoff-event.schema.json",
         ):
             (root / "SCHEMAS" / schema_name).write_bytes(
                 (ROOT / "SCHEMAS" / schema_name).read_bytes()
