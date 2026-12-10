@@ -31,18 +31,14 @@ The recovery validator:
 - runs the current repository validator against all current documents and registries;
 - deterministically replays ISSUE/Handoff state;
 - returns `BLOCKED` with discrepancies if any prerequisite or validation is uncertain;
-- never promotes the current manifest to a baseline candidate during recovery;
-- accepts only the pinned bootstrap checkpoint generation; subsequent generations are blocked until an externally authenticated owner-authorization trust anchor and rollover verifier are configured;
-- returns `BLOCKED` when the existing checkpoint chain is invalid, missing, or cannot be authenticated.
+- may return `BASELINE_CANDIDATE` only when explicitly invoked with `--allow-baseline-candidate`: the current complete manifest and repository validate, but a separate checkpoint commit has not yet been added. This is a pre-checkpoint CI state, not recovered state.
 
 ## Trust boundaries
 
 - A CI run ID, URL, conclusion, and head SHA in the checkpoint are structurally checked. This script does not authenticate the GitHub API response or the person who wrote the checkpoint.
 - Git history alone is not an external immutable anchor. Branch protection, signed tags, signed attestations, or an external journal are separate controls and are not verified here.
 - The recovery command is read-only. It returns discrepancies; it does not append them to the EAX journal or repair source documents.
-- A missing or invalid checkpoint is `BLOCKED`, not an invitation to guess or promote the current manifest.
-- The former `--allow-baseline-candidate` escape hatch is removed. An ordinary recovery invocation cannot authorize a baseline rollover.
-- The existing bootstrap checkpoint generation is pinned by exact path. Any later generation is blocked until an owner-controlled external trust anchor and authorization verifier are configured. A CLI flag, repository record, or self-asserted approval field is not sufficient.
+- A missing checkpoint is `BLOCKED`, not an invitation to guess the latest good commit. A baseline candidate can be reported only with the explicit flag and only after full current-manifest validation.
 - Recovery code/tests do not mean this repository already has an initialized production checkpoint. The first real checkpoint must be created only after its baseline commit has passed the required CI checks.
 
 ## Finite recovery test coverage
@@ -53,10 +49,6 @@ The recovery tests create a temporary Git repository and verify:
 - corrupted post-checkpoint metadata blocks recovery;
 - rewriting a verified baseline file blocks recovery;
 - manifest changes after checkpoint block recovery;
-- missing checkpoint blocks recovery;
-- missing/unsupported checkpoint schema versions block recovery;
-- an invalidated prior checkpoint cannot fall back to a newly generated baseline candidate;
-- untrusted checkpoint generations cannot roll over the baseline;
-- a complete ISSUE/Handoff cycle appended after the checkpoint recovers twice to identical state, while post-checkpoint tampering blocks recovery.
+- missing checkpoint blocks recovery.
 
 All rules in this document remain implementation proposals pending owner review.
