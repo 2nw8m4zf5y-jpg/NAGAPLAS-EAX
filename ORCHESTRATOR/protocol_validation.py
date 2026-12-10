@@ -1,6 +1,7 @@
 """Deterministic validation for immutable ISSUE and handoff event histories."""
 from __future__ import annotations
 
+import hashlib
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -214,7 +215,7 @@ def validate_issue_handoff(root: Path, known_documents: set[str],
                     errors.append(f"{label}: resolution {field} differs from CREATED event")
             if resolution_metadata.get("source_commit_sha") != create_metadata.get("source_commit_sha"):
                 errors.append(f"{label}: resolution source_commit_sha differs from CREATED event")
-            if create_event.get("document_id") and create_event.get("document_id") not in resolution_metadata.get("parent_document_ids", []):
+            if create_metadata.get("document_id") and create_metadata.get("document_id") not in resolution_metadata.get("parent_document_ids", []):
                 errors.append(f"{label}: resolution must parent-link the CREATED handoff document")
             if resolution.get("event_type") == "REJECTED" and not resolution.get("decision_reason"):
                 errors.append(f"{label}: REJECTED handoff requires decision_reason")
