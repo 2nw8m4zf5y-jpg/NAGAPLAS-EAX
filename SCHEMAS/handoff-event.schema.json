@@ -18,6 +18,7 @@
     "actor_identity",
     "occurred_at",
     "source_document_ids",
+    "source_document_sha256",
     "evidence_ids",
     "required_response_type",
     "task_state",
@@ -165,6 +166,17 @@
         "string",
         "null"
       ]
+    },
+    "source_document_sha256": {
+      "type": "object",
+      "description": "Exact SHA-256 snapshot of every source document in this handoff bundle.",
+      "propertyNames": {
+        "pattern": "^EAX-DOC-[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
     }
   },
   "allOf": [
