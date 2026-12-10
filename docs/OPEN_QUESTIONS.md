@@ -12,5 +12,8 @@ Status: OPEN. This file records unresolved choices and does not resolve them.
 8. Audit independence: what independence is actually achievable with the connected identities and tools?
 9. Branch protection: required rules, checks, reviews, bypass policy, and whether current tooling can configure and verify them?
 10. Checkpoint anchoring: are protected tags, attestations, or an external retained head hash required for the pilot?
+11. Issue lifecycle permissions: which roles may publish each transition, and what evidence is required for VERIFIED_CLOSED?
+12. Decision status vocabulary: which statuses are authoritative, and which decision types require explicit owner approval?
+13. Evidence independence vocabulary: how is independence classified and verified without conflating GitHub actor authentication with LLM-session attribution?
 
-Affected capabilities remain NOT_VERIFIED or BLOCKED until evidence or an owner decision resolves them. These questions do not block the read-only bootstrap validator.
+Affected capabilities remain NOT_VERIFIED or BLOCKED until evidence or an owner decision resolves them. Registry schemas in this branch are bootstrap proposals, not owner-approved normative contracts.
