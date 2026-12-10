@@ -521,7 +521,7 @@ class ExchangeEndToEndTests(ProtocolFixture):
             "EAX-TRANS-E2E-002", 2, "RESPONSE_PUBLISHED", "REVERIFICATION", [reverification_id]
         )
         reverification["actor_role"] = "ENGINEER"
-        reverification["actor_identity"] = "claimed-engineer-identity"
+        reverification["actor_identity"] = "claimed-engineer"
         self.add_transition(directory, reverification, "E2E-002")
         close = transition(
             "EAX-TRANS-E2E-003", 3, "REVERIFICATION", "VERIFIED_CLOSED",
