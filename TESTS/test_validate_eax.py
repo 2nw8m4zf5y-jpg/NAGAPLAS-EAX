@@ -183,6 +183,29 @@ class ValidatorTests(unittest.TestCase):
             self.write_registry(root, "evidence", "EV-T001", record)
             self.assertTrue(any("artifact_sha256" in e for e in validate_repository(root)))
 
+    def test_missing_evidence_may_have_no_artifact(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self.make_repo(root)
+            record = evidence_for()
+            record["status"] = "MISSING"
+            record["artifact_location"] = None
+            record["artifact_sha256"] = None
+            record["source_commit_sha"] = None
+            record["source_blob_shas"] = []
+            self.write_registry(root, "evidence", "EV-T001", record)
+            self.assertEqual(validate_repository(root), [])
+
+    def test_reproducible_evidence_requires_reproduction_steps(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self.make_repo(root)
+            record = evidence_for()
+            record["status"] = "REPRODUCIBLE"
+            record["reproduction_steps"] = []
+            self.write_registry(root, "evidence", "EV-T001", record)
+            self.assertTrue(any("reproduction_steps" in e for e in validate_repository(root)))
+
     def test_evidence_document_reference_must_resolve(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

@@ -4,25 +4,175 @@
   "title": "NAGAPLAS EAX evidence record",
   "description": "Bootstrap proposal derived from NAGAPLAS-EAX-MC-001 v1.1.0-DRAFT; not owner-approved.",
   "type": "object",
-  "required": ["ev_id", "evidence_type", "related_task_ids", "related_document_ids", "artifact_location", "artifact_sha256", "source_commit_sha", "source_blob_shas", "method", "environment", "reproduction_steps", "expected_result", "observed_result", "independence", "status", "limitations", "schema_version"],
+  "required": [
+    "ev_id",
+    "evidence_type",
+    "related_task_ids",
+    "related_document_ids",
+    "artifact_location",
+    "artifact_sha256",
+    "source_commit_sha",
+    "source_blob_shas",
+    "method",
+    "environment",
+    "reproduction_steps",
+    "expected_result",
+    "observed_result",
+    "independence",
+    "status",
+    "limitations",
+    "schema_version"
+  ],
   "properties": {
-    "ev_id": {"type": "string", "pattern": "^EV-[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"},
-    "evidence_type": {"type": "string", "minLength": 1},
-    "related_task_ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
-    "related_document_ids": {"type": "array", "items": {"type": "string", "pattern": "^EAX-DOC-[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"}, "uniqueItems": true},
-    "artifact_location": {"type": "string", "minLength": 1},
-    "artifact_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-    "source_commit_sha": {"type": ["string", "null"], "pattern": "^[0-9a-f]{40}([0-9a-f]{24})?$"},
-    "source_blob_shas": {"type": "array", "items": {"type": "string", "pattern": "^[0-9a-f]{40}([0-9a-f]{24})?$"}, "uniqueItems": true},
-    "method": {"type": "string", "minLength": 1},
-    "environment": {"type": "string", "minLength": 1},
-    "reproduction_steps": {"type": "array", "items": {"type": "string", "minLength": 1}},
-    "expected_result": {"type": "string", "minLength": 1},
-    "observed_result": {"type": "string", "minLength": 1},
-    "independence": {"type": "string", "minLength": 1},
-    "status": {"type": "string", "enum": ["MISSING", "INCOMPLETE", "AVAILABLE", "REPRODUCIBLE", "INVALID"]},
-    "limitations": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
-    "schema_version": {"type": "string", "const": "1.0.0"}
+    "ev_id": {
+      "type": "string",
+      "pattern": "^EV-[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "evidence_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "related_task_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "related_document_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^EAX-DOC-[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+      },
+      "uniqueItems": true
+    },
+    "artifact_location": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "artifact_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_commit_sha": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{40}([0-9a-f]{24})?$"
+    },
+    "source_blob_shas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{40}([0-9a-f]{24})?$"
+      },
+      "uniqueItems": true
+    },
+    "method": {
+      "type": "string",
+      "minLength": 1
+    },
+    "environment": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reproduction_steps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "expected_result": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_result": {
+      "type": "string",
+      "minLength": 1
+    },
+    "independence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "MISSING",
+        "INCOMPLETE",
+        "AVAILABLE",
+        "REPRODUCIBLE",
+        "INVALID"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    }
   },
-  "additionalProperties": true
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "AVAILABLE",
+              "REPRODUCIBLE"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "artifact_location": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "REPRODUCIBLE"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reproduction_steps": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
 }
