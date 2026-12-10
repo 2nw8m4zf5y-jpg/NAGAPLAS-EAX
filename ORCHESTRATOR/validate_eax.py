@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from jsonschema import Draft202012Validator, FormatChecker
-from protocol_validation import validate_issue_handoff
+from protocol_validation import derive_exchange_state, validate_issue_handoff
 
 SCHEMA_PATH = Path("SCHEMAS/document-metadata.schema.json")
 EXCHANGE_PATH = Path("EXCHANGE")
@@ -40,7 +40,7 @@ def build_validator(root: Path, schema_path: Path, errors: list[str]):
     return Draft202012Validator(schema, format_checker=FormatChecker())
 
 
-def validate_repository(root: Path) -> list[str]:
+def validate_repository(root: Path, expected_source_commit_sha: str | None = None) -> list[str]:
     root = root.resolve()
     errors: list[str] = []
     metadata_validator = build_validator(root, SCHEMA_PATH, errors)
@@ -178,6 +178,7 @@ def validate_repository(root: Path) -> list[str]:
         known_documents=known_documents,
         evidence_records=registry_records["evidence"],
         issue_records=registry_records["issues"],
+        expected_source_commit_sha=expected_source_commit_sha,
     ))
     return sorted(set(errors))
 
@@ -185,14 +186,21 @@ def validate_repository(root: Path) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("repository_root", nargs="?", default=".", type=Path)
+    parser.add_argument("--expected-source-commit", help="trusted pinned source commit SHA; freshness is not checked when omitted")
     args = parser.parse_args()
-    errors = validate_repository(args.repository_root)
+    errors = validate_repository(args.repository_root, args.expected_source_commit)
     if errors:
         print("EAX validation: FAILED")
         for item in errors:
             print(f"- {item}")
         return 1
     print("EAX validation: PASSED")
+    if args.expected_source_commit:
+        print(f"Source commit pin: VERIFIED ({args.expected_source_commit})")
+    else:
+        print("Source commit freshness: NOT CHECKED (no trusted --expected-source-commit supplied)")
+    print("Derived exchange state:")
+    print(json.dumps(derive_exchange_state(args.repository_root), indent=2, sort_keys=True))
     return 0
 
 
