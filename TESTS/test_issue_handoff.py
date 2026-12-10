@@ -166,6 +166,11 @@ class ProtocolFixture(unittest.TestCase):
 
     def add_handoff(self, directory: Path, event: dict, doc_suffix: str, parent_doc=None):
         doc_id = f"EAX-DOC-HANDOFF-{doc_suffix}"
+        event["source_document_sha256"] = {}
+        for source_id in event.get("source_document_ids", []):
+            source_path = directory / f"{source_id}.md"
+            if source_path.is_file():
+                event["source_document_sha256"][source_id] = hashlib.sha256(source_path.read_bytes()).hexdigest()
         content = f"# Handoff event {event['event_id']}\n".encode()
         role = event["actor_role"]
         metadata = metadata_for(doc_id, content, role)
@@ -454,3 +459,116 @@ class HandoffTests(ProtocolFixture):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ExchangeEndToEndTests(ProtocolFixture):
+    def _build_complete_cycle(self, root: Path):
+        directory = self.make_repo(root)
+        self.add_evidence(root)
+        source_commit = "a" * 40
+
+        response_id = "EAX-DOC-ENGINEERING-RESPONSE-001"
+        self.add_source_doc(directory, response_id)
+        response_event = transition(
+            "EAX-TRANS-E2E-001", 1, "OPEN", "RESPONSE_PUBLISHED", [response_id]
+        )
+        self.add_transition(directory, response_event, "E2E-001")
+
+        created = handoff_event("EAX-HANDOFF-EVENT-E2E-CREATE", "CREATED", 1)
+        created["source_document_ids"] = [response_id]
+        self.add_handoff(directory, created, "E2E-CREATE")
+        created_path = directory / "EAX-DOC-HANDOFF-E2E-CREATE.meta.json"
+        created_meta = json.loads(created_path.read_text(encoding="utf-8"))
+        created_meta["source_commit_sha"] = source_commit
+        created_path.write_text(json.dumps(created_meta), encoding="utf-8")
+
+        accepted = handoff_event(
+            "EAX-HANDOFF-EVENT-E2E-ACCEPT", "ACCEPTED", 2, "AUDITOR"
+        )
+        accepted["source_document_ids"] = [response_id]
+        self.add_handoff(directory, accepted, "E2E-ACCEPT", "EAX-DOC-HANDOFF-E2E-CREATE")
+        accepted_path = directory / "EAX-DOC-HANDOFF-E2E-ACCEPT.meta.json"
+        accepted_meta = json.loads(accepted_path.read_text(encoding="utf-8"))
+        accepted_meta["source_commit_sha"] = source_commit
+        accepted_path.write_text(json.dumps(accepted_meta), encoding="utf-8")
+
+        audit_id = "EAX-DOC-AUDITOR-RESULT-001"
+        self.add_source_doc(directory, audit_id)
+        audit_meta_path = directory / f"{audit_id}.meta.json"
+        audit_meta = json.loads(audit_meta_path.read_text(encoding="utf-8"))
+        audit_meta["author_role"] = "AUDITOR"
+        audit_meta["author_identity"] = "claimed-auditor-identity"
+        audit_meta["document_type"] = "AUDIT_REPORT"
+        audit_meta["reply_to"] = response_id
+        audit_meta["parent_document_ids"] = [response_id]
+        audit_meta["source_commit_sha"] = source_commit
+        audit_meta["required_next_actor"] = "ENGINEER"
+        audit_meta["required_next_action"] = "Publish reverification"
+        audit_meta["content_sha256"] = hashlib.sha256((directory / f"{audit_id}.md").read_bytes()).hexdigest()
+        audit_meta_path.write_text(json.dumps(audit_meta), encoding="utf-8")
+
+        reverification_id = "EAX-DOC-ENGINEERING-REVERIFICATION-001"
+        self.add_source_doc(directory, reverification_id)
+        reverification_meta_path = directory / f"{reverification_id}.meta.json"
+        reverification_meta = json.loads(reverification_meta_path.read_text(encoding="utf-8"))
+        reverification_meta["reply_to"] = audit_id
+        reverification_meta["parent_document_ids"] = [audit_id]
+        reverification_meta["source_commit_sha"] = source_commit
+        reverification_meta_path.write_text(json.dumps(reverification_meta), encoding="utf-8")
+
+        reverification = transition(
+            "EAX-TRANS-E2E-002", 2, "RESPONSE_PUBLISHED", "REVERIFICATION", [reverification_id]
+        )
+        reverification["actor_role"] = "ENGINEER"
+        reverification["actor_identity"] = "claimed-engineer-identity"
+        self.add_transition(directory, reverification, "E2E-002")
+        close = transition(
+            "EAX-TRANS-E2E-003", 3, "REVERIFICATION", "VERIFIED_CLOSED",
+            reverification_docs=[reverification_id]
+        )
+        self.add_transition(directory, close, "E2E-003")
+        return directory, source_commit, response_id
+
+    def test_complete_engineer_auditor_cycle_replays_deterministically(self):
+        from protocol_validation import derive_exchange_state
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self._build_complete_cycle(root)
+            self.assertEqual(validate_repository(root), [])
+            first = derive_exchange_state(root)
+            second = derive_exchange_state(root)
+            self.assertEqual(first, second)
+            self.assertEqual(first["issues"]["EAX-ISSUE-PROTOCOL-001"], "VERIFIED_CLOSED")
+            self.assertEqual(first["handoffs"]["EAX-HANDOFF-PROTOCOL-001"], "ACCEPTED")
+            self.assertEqual(first["identity_state"], "UNVERIFIED")
+
+    def test_changed_handoff_source_document_is_rejected_even_if_metadata_hash_is_updated(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            directory, _, response_id = self._build_complete_cycle(root)
+            response_path = directory / f"{response_id}.md"
+            response_path.write_bytes(response_path.read_bytes() + b"\nchanged after handoff\n")
+            response_meta_path = directory / f"{response_id}.meta.json"
+            response_meta = json.loads(response_meta_path.read_text(encoding="utf-8"))
+            response_meta["content_sha256"] = hashlib.sha256(response_path.read_bytes()).hexdigest()
+            response_meta_path.write_text(json.dumps(response_meta), encoding="utf-8")
+            errors = validate_repository(root)
+            self.assertTrue(any("source_document_sha256 mismatch" in item for item in errors), errors)
+
+    def test_stale_source_commit_is_blocked_against_explicit_pinned_baseline(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self._build_complete_cycle(root)
+            errors = validate_repository(root, expected_source_commit_sha="b" * 40)
+            self.assertTrue(any("stale source_commit_sha" in item for item in errors), errors)
+
+    def test_corrupted_event_history_fails_closed_without_derived_state(self):
+        from protocol_validation import derive_exchange_state
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            directory, _, _ = self._build_complete_cycle(root)
+            damaged = directory / "EAX-DOC-TRANS-E2E-002.meta.json"
+            damaged.write_text("{corrupted", encoding="utf-8")
+            self.assertTrue(validate_repository(root))
+            with self.assertRaises(ValueError):
+                derive_exchange_state(root)
