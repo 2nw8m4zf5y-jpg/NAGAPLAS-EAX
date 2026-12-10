@@ -30,14 +30,15 @@ The recovery validator:
 - rejects modification/deletion of baseline files and unrelated post-checkpoint changes;
 - runs the current repository validator against all current documents and registries;
 - deterministically replays ISSUE/Handoff state;
-- returns `BLOCKED` with discrepancies if any prerequisite or validation is uncertain.
+- returns `BLOCKED` with discrepancies if any prerequisite or validation is uncertain;
+- may return `BASELINE_CANDIDATE` only when explicitly invoked with `--allow-baseline-candidate`: the current complete manifest and repository validate, but a separate checkpoint commit has not yet been added. This is a pre-checkpoint CI state, not recovered state.
 
 ## Trust boundaries
 
 - A CI run ID, URL, conclusion, and head SHA in the checkpoint are structurally checked. This script does not authenticate the GitHub API response or the person who wrote the checkpoint.
 - Git history alone is not an external immutable anchor. Branch protection, signed tags, signed attestations, or an external journal are separate controls and are not verified here.
 - The recovery command is read-only. It returns discrepancies; it does not append them to the EAX journal or repair source documents.
-- A missing checkpoint is `BLOCKED`, not an invitation to guess the latest good commit.
+- A missing checkpoint is `BLOCKED`, not an invitation to guess the latest good commit. A baseline candidate can be reported only with the explicit flag and only after full current-manifest validation.
 - Recovery code/tests do not mean this repository already has an initialized production checkpoint. The first real checkpoint must be created only after its baseline commit has passed the required CI checks.
 
 ## Finite recovery test coverage
