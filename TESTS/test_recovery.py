@@ -124,6 +124,16 @@ class RecoveryCheckpointTests(ProtocolFixture):
             self.assertEqual(result["status"], "BLOCKED")
             self.assertTrue(any("not append-only/allowed" in item for item in result["discrepancies"]))
 
+    def test_untracked_python_bytecode_does_not_block_recovery(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            _, _, _ = self.checkpointed_repo(root)
+            cache = root / "ORCHESTRATOR" / "__pycache__"
+            cache.mkdir(parents=True)
+            (cache / "ephemeral.cpython-312.pyc").write_bytes(b"cache")
+            result = recover_exchange(root)
+            self.assertEqual(result["status"], "RECOVERED", result)
+
     def test_missing_checkpoint_is_blocked_not_guessed(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
