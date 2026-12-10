@@ -286,16 +286,18 @@ class IssueTransitionTests(ProtocolFixture):
             self.add_transition(directory, event2, "002")
             self.assertTrue(any("duplicate event_id" in e for e in validate_repository(root)))
 
-    def test_unknown_issue_and_document_references_fail(self):
+    def test_unknown_issue_document_and_evidence_references_fail(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             directory = self.make_repo(root)
             event = transition("EAX-TRANS-001", 1, "OPEN", "RESPONSE_PUBLISHED", ["EAX-DOC-NOT-FOUND"])
             event["issue_id"] = "EAX-ISSUE-NOT-FOUND"
+            event["evidence_ids"] = ["EV-NOT-FOUND"]
             self.add_transition(directory, event, "001")
             errors = validate_repository(root)
             self.assertTrue(any("unresolved document reference" in e for e in errors))
             self.assertTrue(any("unknown ISSUE" in e for e in errors))
+            self.assertTrue(any("unresolved evidence reference EV-NOT-FOUND" in e for e in errors))
 
     def test_sequence_gap_fails(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -328,6 +330,17 @@ class HandoffTests(ProtocolFixture):
             self.assertIn(f"DOCUMENT_SHA256: {meta['content_sha256']}", marker)
             self.assertIn("TARGET_ROLE: AUDITOR", marker)
             self.assertIn("END_EAX_HANDOFF", marker)
+
+    def test_resolved_handoff_does_not_render_pending_marker(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            directory = self.make_repo(root)
+            self._base(root, directory)
+            accepted = handoff_event("EAX-HANDOFF-EVENT-ACCEPT-001", "ACCEPTED", 2, "AUDITOR")
+            self.add_handoff(directory, accepted, "002", "EAX-DOC-HANDOFF-001")
+            self.assertEqual(validate_repository(root), [])
+            with self.assertRaisesRegex(ValueError, "already resolved"):
+                render_handoff_marker(root, "EAX-HANDOFF-PROTOCOL-001")
 
     def test_acceptance_passes(self):
         with tempfile.TemporaryDirectory() as temp:
