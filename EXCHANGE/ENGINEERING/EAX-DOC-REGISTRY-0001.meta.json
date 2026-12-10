@@ -1,0 +1,29 @@
+{
+  "document_id": "EAX-DOC-REGISTRY-0001",
+  "task_id": "EAX-REGISTRY-FOUNDATION-001",
+  "author_role": "ORCHESTRATOR",
+  "author_identity": "GitHub actor: 2nw8m4zf5y-jpg; LLM session attribution: NOT_VERIFIED",
+  "created_at": "2026-12-10T08:12:14Z",
+  "document_type": "ENGINEERING_REPORT",
+  "parent_document_ids": ["EAX-DOC-BOOTSTRAP-0001"],
+  "reply_to": null,
+  "related_document_ids": ["EAX-DOC-BOOTSTRAP-0001"],
+  "source_repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+  "source_commit_sha": "64485e13f6731fb9954def8dbb37665eda249187",
+  "content_sha256": "6f3c31c95bab5c1ecedcf087ac857ff210ac0275d536b2bdd5ab34a46f2fc9b6",
+  "claim_state": "CLAIMED",
+  "review_state": "UNREVIEWED",
+  "evidence_state": "AVAILABLE",
+  "risk_class_claimed": "STANDARD",
+  "required_next_actor": "OWNER",
+  "required_next_action": "Review the bootstrap registry schema proposals and unresolved authority questions; no approval is implied.",
+  "unresolved_items": [
+    "ISSUE transition permissions and closure evidence",
+    "Decision status vocabulary and owner authority",
+    "Task registry and task reference validation",
+    "Risk calculation and escalation policy",
+    "Evidence independence classification",
+    "Checkpoint and end-to-end recovery"
+  ],
+  "schema_version": "1.0.0"
+}
