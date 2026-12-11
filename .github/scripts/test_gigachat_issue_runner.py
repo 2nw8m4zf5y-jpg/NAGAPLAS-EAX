@@ -105,13 +105,13 @@ class ContractOutputGateTests(unittest.TestCase):
         self.assertTrue(any("R-17, R-22" in issue for issue in issues))
 
     def test_recognizes_severity_heading_with_parenthesized_finding_id(self):
-        answer = "\\n".join([
+        answer = "\n".join([
             "## FINDINGS",
             "### BLOCKER (ID: C02-B01): convex sector counterexample",
             "Evidence PART-003.md:7-28.",
             "ЦИТАТА: «Это неверно для разрешённых предложением произвольных положительных»"
         ])
-        source = "\\n".join(
+        source = "\n".join(
             f"{i:04d} | {line}" for i, line in enumerate(
                 ["Предложение §3.1.A утверждает", "для любого выпуклого сектора",
                  "Это неверно для разрешённых предложением произвольных положительных",
@@ -129,21 +129,21 @@ class ContractOutputGateTests(unittest.TestCase):
 
     def test_rejects_severity_heading_without_finding_id(self):
         issues = runner.contract_output_issues(
-            "### OBSERVATION\\nEvidence PART-001.md:1-1.\\nЦИТАТА: «source»",
+            "### OBSERVATION\nEvidence PART-001.md:1-1.\nЦИТАТА: «source»",
             [("PART-001.md", "0001 | source")]
         )
         self.assertTrue(any("не имеет уникального ID" in issue for issue in issues))
 
     def test_rejects_multiline_quote_for_finding(self):
         issues = runner.contract_output_issues(
-            "### BLOCKER (ID: C02-B01): title\\nEvidence PART-001.md:1-2.\\nЦИТАТА: «source\\nquote»",
-            [("PART-001.md", "0001 | source\\n0002 | quote")]
+            "### BLOCKER (ID: C02-B01): title\nEvidence PART-001.md:1-2.\nЦИТАТА: «source\nquote»",
+            [("PART-001.md", "0001 | source\n0002 | quote")]
         )
         self.assertTrue(any("однострочную дословную цитату" in issue for issue in issues))
 
     def test_requires_exact_citation_for_each_transmitted_part(self):
         issues = runner.contract_output_issues(
-            "### BLOCKER (ID: C02-B01): title\\nEvidence PART-001.md:1-1.\\nЦИТАТА: «source»",
+            "### BLOCKER (ID: C02-B01): title\nEvidence PART-001.md:1-1.\nЦИТАТА: «source»",
             [
                 ("PART-001.md", "0001 | source"),
                 ("PART-002.md", "0001 | other")
@@ -153,8 +153,8 @@ class ContractOutputGateTests(unittest.TestCase):
 
     def test_rejects_gap_inside_cited_source_interval(self):
         issues = runner.contract_output_issues(
-            "**ID: B01**\\nEvidence PART-001.md:1-3.\\nЦИТАТА: «first»",
-            [("PART-001.md", "0001 | first\\n0003 | third")]
+            "**ID: B01**\nEvidence PART-001.md:1-3.\nЦИТАТА: «first»",
+            [("PART-001.md", "0001 | first\n0003 | third")]
         )
         self.assertTrue(any("содержит отсутствующие строки" in issue for issue in issues))
 

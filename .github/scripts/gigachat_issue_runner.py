@@ -178,10 +178,10 @@ def contract_output_issues(answer_text, files):
     source_by_name = {
         os.path.basename(path): text
         for path, text in files
-        if re.fullmatch(r"PART-\\d{3}\\.md", os.path.basename(path))
+        if re.fullmatch(r"PART-\d{3}\.md", os.path.basename(path))
     }
     # Contract-review citations must name the exact transmitted PART file and line interval.
-    citation_pattern = re.compile(r"\\b(PART-\\d{3}\\.md)\\s*:\\s*(\\d+)\\s*[-–]\\s*(\\d+)\\b")
+    citation_pattern = re.compile(r"\b(PART-\d{3}\.md)\s*:\s*(\d+)\s*[-–]\s*(\d+)\b")
     citations = list(citation_pattern.finditer(answer_text or ""))
     issues = []
     cited_parts = {m.group(1) for m in citations}
@@ -193,7 +193,7 @@ def contract_output_issues(answer_text, files):
     for part, source_text in source_by_name.items():
         numbered = {}
         for line in source_text.splitlines():
-            prefix = re.match(r"^(\\d{4})\\s*\\|\\s?(.*)$", line)
+            prefix = re.match(r"^(\d{4})\s*\|\s?(.*)$", line)
             if prefix:
                 numbered[int(prefix.group(1))] = prefix.group(2)
         numbered_sources[part] = numbered
@@ -213,15 +213,15 @@ def contract_output_issues(answer_text, files):
     # ### BLOCKER (ID: C02-B01): title
     # Retain support for the older **ID: B01** format.
     severity_pattern = re.compile(
-        r"(?im)^\\s*#{1,6}\\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)\\b"
-        r"(?:\\s*\\(\\s*ID:\\s*([A-Za-z0-9_-]+)\\s*\\))?"
-        r"(?:\\s*[:：].*)?\\s*$"
+        r"(?im)^\s*#{1,6}\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)\b"
+        r"(?:\s*\(\s*ID:\s*([A-Za-z0-9_-]+)\s*\))?"
+        r"(?:\s*[:：].*)?\s*$"
     )
     severity_findings = list(severity_pattern.finditer(answer_text or ""))
     if severity_findings:
         findings = [(m.start(), m.group(2), m.group(1)) for m in severity_findings]
     else:
-        legacy_pattern = re.compile(r"(?im)^\\s*(?:\\d+\\.\\s*)?(?:\\*\\*)?ID:\\s*([A-Za-z0-9_-]+)(?:\\*\\*)?\\s*$")
+        legacy_pattern = re.compile(r"(?im)^\s*(?:\d+\.\s*)?(?:\*\*)?ID:\s*([A-Za-z0-9_-]+)(?:\*\*)?\s*$")
         findings = [(m.start(), m.group(1), "FINDING") for m in legacy_pattern.finditer(answer_text or "")]
 
     for index, (block_start, finding_id, severity) in enumerate(findings):
@@ -234,11 +234,11 @@ def contract_output_issues(answer_text, files):
         if not finding_citations:
             issues.append("Finding " + finding_id + " не содержит точную ссылку PART-NNN.md:строка-строка")
             continue
-        quote_match = re.search(r'(?im)^\\s*ЦИТАТА\\s*:\\s*[«"](.+?)[»"]\\s*$', block)
+        quote_match = re.search(r'(?im)^\s*ЦИТАТА\s*:\s*[«"](.+?)[»"]\s*$', block)
         if not quote_match:
             issues.append("Finding " + finding_id + " не содержит отдельную однострочную дословную цитату")
             continue
-        quote = re.sub(r"\\s+", " ", quote_match.group(1)).strip()
+        quote = re.sub(r"\s+", " ", quote_match.group(1)).strip()
         quote_verified = False
         for citation in finding_citations:
             part = citation.group(1)
@@ -246,7 +246,7 @@ def contract_output_issues(answer_text, files):
                 continue
             first, last = int(citation.group(2)), int(citation.group(3))
             cited_text = re.sub(
-                r"\\s+", " ",
+                r"\s+", " ",
                 " ".join(numbered_sources[part].get(n, "") for n in range(first, last + 1))
             ).strip()
             if quote and quote in cited_text:
@@ -261,31 +261,31 @@ def contract_output_issues(answer_text, files):
         issues.append("В отчёте отсутствуют точные ссылки на переданные части: " + ", ".join(missing_part_citations))
 
     def payload_line(line):
-        return re.sub(r"^\\d{4}\\s*\\|\\s?", "", line)
+        return re.sub(r"^\d{4}\s*\|\s?", "", line)
 
     expected_ids = set()
     in_source_register = False
     for line in source_by_name.get("PART-001.md", "").splitlines():
         content = payload_line(line)
-        if re.match(r"^##\\s*3\\.\\s*Реестр требований", content):
+        if re.match(r"^##\s*3\.\s*Реестр требований", content):
             in_source_register = True
             continue
-        if in_source_register and re.match(r"^##\\s", content):
+        if in_source_register and re.match(r"^##\s", content):
             break
         if in_source_register:
-            match_id = re.search(r"\\|\\s*(R-\\d{2})\\s*\\|", content)
+            match_id = re.search(r"\|\s*(R-\d{2})\s*\|", content)
             if match_id:
                 expected_ids.add(match_id.group(1))
 
     report_register_lines = []
     in_report_register = False
     for line in (answer_text or "").splitlines():
-        if re.match(r"^\\s*(?:#{1,6}\\s*)?CLAUSE\\s+REGISTER\\s*$", line, re.I):
+        if re.match(r"^\s*(?:#{1,6}\s*)?CLAUSE\s+REGISTER\s*$", line, re.I):
             in_report_register = True
             continue
         if in_report_register and (
-            re.match(r"^\\s*#{1,6}\\s", line)
-            or re.match(r"^\\s*(?:НАЙДЕННЫЕ ПРОБЛЕМЫ|FINDINGS|ВОПРОСЫ ВЛАДЕЛЬЦУ|OWNER DECISIONS)\\s*$", line, re.I)
+            re.match(r"^\s*#{1,6}\s", line)
+            or re.match(r"^\s*(?:НАЙДЕННЫЕ ПРОБЛЕМЫ|FINDINGS|ВОПРОСЫ ВЛАДЕЛЬЦУ|OWNER DECISIONS)\s*$", line, re.I)
         ):
             break
         if in_report_register:
@@ -293,7 +293,7 @@ def contract_output_issues(answer_text, files):
     if expected_ids and not in_report_register:
         issues.append("Отсутствует отдельный раздел CLAUSE REGISTER для полного реестра требований PART-001")
     elif expected_ids:
-        covered = set(re.findall(r"\\bR-\\d{2}\\b", "\\n".join(report_register_lines)))
+        covered = set(re.findall(r"\bR-\d{2}\b", "\n".join(report_register_lines)))
         missing_ids = sorted(expected_ids - covered)
         if missing_ids:
             issues.append("В CLAUSE REGISTER пропущены исходные ID: " + ", ".join(missing_ids))
