@@ -218,7 +218,7 @@ def contract_output_issues(answer_text, files):
         if not finding_citations:
             issues.append("Finding " + finding_id + " не содержит точной ссылки PART-NNN.md:строка-строка")
             continue
-        quote_match = re.search(r'(?im)^\s*ЦИТАТА\s*:\s*[«"](.+?)[»"]\s*
+        quote_match = re.search(r'(?im)^\s*ЦИТАТА\s*:\s*[«"](.+?)[»"]\s*$', block)
         if not quote_match:
             issues.append("Finding " + finding_id + " не содержит дословную проверяемую цитату")
             continue
