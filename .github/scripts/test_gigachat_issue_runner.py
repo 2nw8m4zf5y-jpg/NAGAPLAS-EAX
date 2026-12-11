@@ -12,29 +12,29 @@ class ContractOutputGateTests(unittest.TestCase):
     def test_rejects_findings_without_line_citations(self):
         issues = runner.contract_output_issues(
             "## FINDINGS\n**ID: B01**\nProblem and consequence.",
-            [("docs/audit/PART-001.md", "source")]
+            [("docs/audit/PART-001.md", "0018 | The source evidence line.\n0019 | another source line")]
         )
         self.assertTrue(any("ссылки" in issue for issue in issues))
         self.assertTrue(any("B01" in issue for issue in issues))
 
     def test_accepts_exact_line_citation_for_each_finding_and_part(self):
-        answer = "## FINDINGS\n**ID: B01**\nEvidence PART-001.md:18-22."
+        answer = "## FINDINGS\n**ID: B01**\nEvidence PART-001.md:18-19.\nЦИТАТА: «The source evidence line.»"
         self.assertEqual([], runner.contract_output_issues(
-            answer, [("docs/audit/PART-001.md", "source")]
+            answer, [("docs/audit/PART-001.md", "0018 | The source evidence line.\n0019 | another source line")]
         ))
 
     def test_accepts_part_reference_without_md_extension(self):
-        answer = "**ID: B01**\\nEvidence PART-001:18-22."
+        answer = "**ID: B01**\nEvidence PART-001:18-19.\nЦИТАТА: «The source evidence line.»"
         self.assertEqual([], runner.contract_output_issues(
-            answer, [("docs/audit/PART-001.md", "source")]
+            answer, [("docs/audit/PART-001.md", "0018 | The source evidence line.\n0019 | another source line")]
         ))
 
     def test_does_not_require_irrelevant_transmitted_parts_to_be_cited(self):
-        answer = "**ID: B01**\nEvidence PART-003:10-15."
+        answer = "**ID: B01**\nEvidence PART-003:10-11.\nЦИТАТА: «The source evidence line.»"
         self.assertEqual([], runner.contract_output_issues(answer, [
             ("docs/audit/PART-001.md", "one"),
             ("docs/audit/PART-002.md", "two"),
-            ("docs/audit/PART-003.md", "three"),
+            ("docs/audit/PART-003.md", "0010 | The source evidence line.\n0011 | three"),
             ("docs/audit/PART-004.md", "four")
         ]))
 
@@ -57,6 +57,8 @@ class ContractOutputGateTests(unittest.TestCase):
             "0064 | ## 3. Реестр требований R-07…R-29",
             "0070 | | R-07 | JoinPriority |",
             "0071 | | R-08 | X-junction |",
+            "0080 | | R-17 | Semantic no-op |",
+            "0085 | | R-22 | Visual snap indicators |",
             "0093 | ## 4. Mathematical review"
         ])
         answer = "\n".join([
@@ -64,7 +66,7 @@ class ContractOutputGateTests(unittest.TestCase):
             "| R-07 | JoinPriority | PROVEN | PART-001.md:70-70 |",
             "## FINDINGS",
             "**ID: B01**",
-            "Problem PART-001.md:70-71"
+            "Problem PART-001.md:70-71.", "ЦИТАТА: «JoinPriority»"
         ])
         issues = runner.contract_output_issues(answer, [("PART-001.md", source)])
         self.assertTrue(any("R-08" in issue for issue in issues))
@@ -74,17 +76,33 @@ class ContractOutputGateTests(unittest.TestCase):
             "0064 | ## 3. Реестр требований R-07…R-29",
             "0070 | | R-07 | JoinPriority |",
             "0071 | | R-08 | X-junction |",
+            "0080 | | R-17 | Semantic no-op |",
+            "0085 | | R-22 | Visual snap indicators |",
             "0093 | ## 4. Mathematical review"
         ])
         answer = "\n".join([
             "## CLAUSE REGISTER",
             "| R-07 | JoinPriority | PROVEN | PART-001.md:70-70 |",
             "| R-08 | X-junction | UNDERSPECIFIED | PART-001.md:71-71 |",
+            "| R-17 | Semantic no-op | UNKNOWN | PART-001.md:80-80 |",
+            "| R-22 | Visual snap indicators | UNDERSPECIFIED | PART-001.md:85-85 |",
             "## FINDINGS",
             "**ID: B01**",
-            "Problem PART-001.md:70-71"
+            "Problem PART-001.md:70-71.", "ЦИТАТА: «JoinPriority»"
         ])
         self.assertEqual([], runner.contract_output_issues(answer, [("PART-001.md", source)]))
+
+
+    def test_rejects_quote_not_present_in_cited_line_range(self):
+        answer = "\n".join(["## FINDINGS", "**ID: B01**", "Evidence PART-003.md:1-3.", "ЦИТАТА: «A claim that is not in this excerpt.»"])
+        issues = runner.contract_output_issues(answer, [("docs/audit/PART-003.md", "0001 | First source line.\n0002 | Second source line\n0003 | Third source line")])
+        self.assertTrue(any("отсутствующую в указанном диапазоне" in issue for issue in issues))
+
+    def test_rejects_missing_r17_and_r22_under_plain_heading(self):
+        source = "\n".join(["0064 | ## 3. Реестр требований R-07…R-29", "0070 | | R-07 | JoinPriority |", "0080 | | R-17 | Semantic no-op |", "0085 | | R-22 | Visual snap indicators |", "0093 | ## 4. Mathematical review"])
+        answer = "\n".join(["CLAUSE REGISTER", "| R-07 | JoinPriority | PROVEN | PART-001.md:70-70 |", "НАЙДЕННЫЕ ПРОБЛЕМЫ", "**ID: B01**", "Evidence PART-001.md:70-70. ЦИТАТА: «JoinPriority»"])
+        issues = runner.contract_output_issues(answer, [("PART-001.md", source)])
+        self.assertTrue(any("R-17, R-22" in issue for issue in issues))
 
 class ModeSelectionTests(unittest.TestCase):
     def test_private_control_repository_uses_authenticated_checkout_remote(self):

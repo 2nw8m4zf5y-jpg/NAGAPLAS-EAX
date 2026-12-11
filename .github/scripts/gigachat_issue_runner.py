@@ -29,7 +29,7 @@ CONTRACT_SYSTEM = (
     "Не требуй исходный код как условие аудита самого контракта и не отвечай, что аудит невозможен без реализации. "
     "Разделяй VERIFIED (факт наличия в переданном тексте), PROVEN (математически доказано только при явно перечисленных предпосылках), "
     "REPORTED, INFERRED, HYPOTHESIS, UNDERSPECIFIED, UNKNOWN и CONTRADICTED. "
-    "Для каждого существенного finding укажи уникальный ID, severity BLOCKER/MAJOR/MINOR/OBSERVATION и точную ссылку строго в формате PART-NNN.md:СТРОКА-СТРОКА. " 
+    "Для каждого существенного finding укажи уникальный ID, severity BLOCKER/MAJOR/MINOR/OBSERVATION, точную ссылку строго в формате PART-NNN.md:СТРОКА-СТРОКА и отдельную строку `ЦИТАТА: «дословный фрагмент из процитированного диапазона»`. Цитата должна буквально присутствовать внутри указанного диапазона исходного PART-файла; не пересказывай её. " 
     "Если в PART-001 передан явный реестр требований R-xx, перенеси в CLAUSE REGISTER каждый ID этого реестра без пропусков. "
     "проблему, контрпример или сценарий, последствие, недостающую предпосылку и минимальную кандидатную правку контракта. "
     "Не принимай решения за владельца: tolerance, rounding bounds, degenerate policy, product semantics и нормативный приоритет "
@@ -214,8 +214,32 @@ def contract_output_issues(answer_text, files):
         block_end = findings[index + 1].start() if index + 1 < len(findings) else len(answer_text)
         block = answer_text[match.start():block_end]
         finding_id = match.group(1) or match.group(2)
-        if not citation_pattern.search(block):
+        finding_citations = list(citation_pattern.finditer(block))
+        if not finding_citations:
             issues.append("Finding " + finding_id + " не содержит точной ссылки PART-NNN.md:строка-строка")
+            continue
+        quote_match = re.search(r'(?im)^\s*ЦИТАТА\s*:\s*[«"](.+?)[»"]\s*$', block)
+        if not quote_match:
+            issues.append("Finding " + finding_id + " не содержит дословную проверяемую цитату")
+            continue
+        quote = re.sub(r"\s+", " ", quote_match.group(1)).strip()
+        quote_verified = False
+        for citation in finding_citations:
+            part = citation.group(1) + ".md"
+            if part not in source_by_name:
+                continue
+            first, last = int(citation.group(2)), int(citation.group(3))
+            numbered_source = {}
+            for source_line in source_by_name[part].splitlines():
+                prefix = re.match(r"^(\d{4})\s*\|\s?(.*)$", source_line)
+                if prefix:
+                    numbered_source[int(prefix.group(1))] = prefix.group(2)
+            cited_text = re.sub(r"\s+", " ", " ".join(numbered_source.get(n, "") for n in range(first, last + 1))).strip()
+            if quote and quote in cited_text:
+                quote_verified = True
+                break
+        if not quote_verified:
+            issues.append("Finding " + finding_id + " содержит цитату, отсутствующую в указанном диапазоне")
 
     def payload_line(line):
         return re.sub(r"^\d{4}\s*\|\s?", "", line)
@@ -237,10 +261,10 @@ def contract_output_issues(answer_text, files):
     report_register_lines = []
     in_report_register = False
     for line in (answer_text or "").splitlines():
-        if re.match(r"^\s*#{1,6}\s*.*CLAUSE\s+REGISTER", line, re.I):
+        if re.match(r"^\s*(?:#{1,6}\s*)?CLAUSE\s+REGISTER\s*$", line, re.I):
             in_report_register = True
             continue
-        if in_report_register and re.match(r"^\s*#{1,6}\s", line):
+        if in_report_register and (re.match(r"^\s*#{1,6}\s", line) or re.match(r"^\s*(?:НАЙДЕННЫЕ ПРОБЛЕМЫ|FINDINGS|ВОПРОСЫ ВЛАДЕЛЬЦУ|OWNER DECISIONS)\s*$", line, re.I)):
             break
         if in_report_register:
             report_register_lines.append(line)
@@ -512,7 +536,7 @@ def main():
         if output_issues:
             repair_user_text = (
                 user_text + "\n\nКРИТИЧЕСКАЯ ПРОВЕРКА КАЧЕСТВА: предыдущий ответ не прошёл обязательную проверку ссылок. "
-                "Перепиши отчёт целиком. Каждое finding с ID обязано содержать точную ссылку на строки в формате PART-NNN.md:СТРОКА-СТРОКА. "
+                "Перепиши отчёт целиком. Каждое finding с ID обязано содержать точную ссылку на строки в формате PART-NNN.md:СТРОКА-СТРОКА и отдельную дословную строку `ЦИТАТА: «...»`, которая реально присутствует внутри указанного диапазона. "
                 "Каждый реально переданный PART-файл должен быть процитирован. Не выдумывай номера строк: сверяй их только с переданным текстом. "
                 "Не удаляй findings ради прохождения проверки. Если точная ссылка не подтверждается, пометь finding как UNKNOWN/UNDERSPECIFIED и объясни почему. "
                 "\nОшибки предыдущего ответа: " + "; ".join(output_issues) +
