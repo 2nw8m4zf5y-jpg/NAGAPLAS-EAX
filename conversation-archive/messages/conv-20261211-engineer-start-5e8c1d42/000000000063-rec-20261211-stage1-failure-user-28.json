@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261211-stage1-failure-user-28",
+  "conversation_id": "conv-20261211-engineer-start-5e8c1d42",
+  "turn_id": "turn-20261211-stage1-failure-28",
+  "sequence": 63,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-11T18:53:13.454Z",
+  "previous_record_id": "rec-20261211-pr11-merge-assistant-27",
+  "previous_record_blob_sha": "0c8486991b6b171c30139bf8d87c98c8c13d7d08",
+  "content_format": "text/markdown",
+  "content": "Run set -euo pipefail\nGIGACHAT=FAIL; error=ValueError\nTraceback (most recent call last):\n  File \"/home/runner/work/NAGAPLAS-EAX/NAGAPLAS-EAX/.github/scripts/gigachat_issue_runner.py\", line 653, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/NAGAPLAS-EAX/NAGAPLAS-EAX/.github/scripts/gigachat_issue_runner.py\", line 606, in main\n    raise ValueError(\"CONTRACT_REVIEW_QUALITY_GATE: \" + \"; \".join(remaining_issues))\nValueError: CONTRACT_REVIEW_QUALITY_GATE: В отчёте отсутствуют точные ссылки на переданные части: PART-001.md, PART-002.md, PART-004.md\nError: Process completed with exit code 1."
+}
