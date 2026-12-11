@@ -41,7 +41,7 @@ class ContractOutputGateTests(unittest.TestCase):
         self.assertTrue(any("PART-001.md" in issue and "PART-004.md" in issue for issue in issues))
 
     def test_rejects_citation_to_untransmitted_part(self):
-        answer = "**ID: B01**\nEvidence PART-005:10-15."
+        answer = "**ID: B01**\nEvidence PART-005.md:10-15."
         issues = runner.contract_output_issues(answer, [("docs/audit/PART-001.md", "one")])
         self.assertTrue(any("непереданный файл" in issue for issue in issues))
 
