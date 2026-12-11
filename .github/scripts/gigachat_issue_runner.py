@@ -330,12 +330,19 @@ def priority(path):
     return 5
 
 
+def source_remote(repository, control_repository):
+    """Use the authenticated checkout remote for private EAX sources; public Bimob uses HTTPS."""
+    if repository == control_repository:
+        return "origin"
+    return "https://github.com/" + repository + ".git"
+
+
 def read_files(repository, ref, wanted):
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository or ""):
         raise ValueError("SOURCE_REPOSITORY должен иметь формат owner/repository.")
     subprocess.run(["git", "check-ref-format", "--branch", ref], check=True,
                    capture_output=True, text=True, timeout=10)
-    source_url = "https://github.com/" + repository + ".git"
+    source_url = source_remote(repository, os.environ.get("GITHUB_REPOSITORY", ""))
     subprocess.run(["git", "fetch", "--no-tags", "--depth=1", source_url, ref], check=True,
                    capture_output=True, text=True, timeout=90)
     sha = subprocess.run(["git", "rev-parse", "FETCH_HEAD"], check=True,

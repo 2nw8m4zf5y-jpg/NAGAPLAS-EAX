@@ -87,6 +87,18 @@ class ContractOutputGateTests(unittest.TestCase):
         self.assertEqual([], runner.contract_output_issues(answer, [("PART-001.md", source)]))
 
 class ModeSelectionTests(unittest.TestCase):
+    def test_private_control_repository_uses_authenticated_checkout_remote(self):
+        self.assertEqual("origin", runner.source_remote(
+            "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+            "2nw8m4zf5y-jpg/NAGAPLAS-EAX"
+        ))
+
+    def test_public_product_repository_uses_https_remote(self):
+        self.assertEqual(
+            "https://github.com/2nw8m4zf5y-jpg/Bimob.git",
+            runner.source_remote("2nw8m4zf5y-jpg/Bimob", "2nw8m4zf5y-jpg/NAGAPLAS-EAX")
+        )
+
     def test_default_source_repository_is_product_repository(self):
         self.assertEqual("2nw8m4zf5y-jpg/Bimob", runner.target_repository("ordinary task"))
 

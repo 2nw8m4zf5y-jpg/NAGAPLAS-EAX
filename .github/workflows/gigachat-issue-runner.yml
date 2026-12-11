@@ -48,7 +48,7 @@ jobs:
       - name: Checkout EAX control plane and runner
         uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          persist-credentials: true
 
       - name: Require an exact standalone owner command
         id: command
