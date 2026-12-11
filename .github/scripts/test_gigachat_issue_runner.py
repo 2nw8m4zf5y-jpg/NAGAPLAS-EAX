@@ -40,6 +40,47 @@ class ContractOutputGateTests(unittest.TestCase):
         ])
         self.assertTrue(any("PART-001.md" in issue and "PART-004.md" in issue for issue in issues))
 
+    def test_missing_part_names_accepts_only_missing_coverage_issues(self):
+        issues = ["В отчёте отсутствуют точные ссылки на переданные части: PART-001.md, PART-004.md"]
+        self.assertEqual(["PART-001.md", "PART-004.md"], runner.missing_part_names(issues))
+        self.assertIsNone(runner.missing_part_names(issues + ["Finding B01 has no quote"]))
+        self.assertIsNone(runner.missing_part_names(["другая ошибка"]))
+
+    def test_source_coverage_repair_prompt_contains_only_missing_parts(self):
+        files = [
+            ("docs/PART-001.md", "0001 | First part heading"),
+            ("docs/PART-002.md", "0001 | Second part heading"),
+            ("docs/PART-003.md", "0001 | Third part heading"),
+            ("docs/PART-004.md", "0001 | Fourth part heading")
+        ]
+        prompt = runner.source_coverage_repair_prompt(["PART-001.md", "PART-004.md"], files)
+        self.assertIn("PART-001.md", prompt)
+        self.assertIn("PART-004.md", prompt)
+        self.assertNotIn("SOURCE FILE: PART-002.md", prompt)
+        self.assertNotIn("SOURCE FILE: PART-003.md", prompt)
+        self.assertIn("Не переписывай", prompt)
+
+    def test_source_coverage_repair_prompt_rejects_missing_source(self):
+        with self.assertRaises(ValueError):
+            runner.source_coverage_repair_prompt(["PART-004.md"], [("PART-001.md", "source")])
+
+    def test_appended_source_coverage_satisfies_only_missing_part_citations(self):
+        files = [
+            ("PART-001.md", "0001 | Part one heading"),
+            ("PART-002.md", "0001 | Part two heading"),
+            ("PART-003.md", "0001 | Part three evidence"),
+            ("PART-004.md", "0001 | Part four heading")
+        ]
+        answer = "\n".join([
+            "## FINDINGS", "**ID: B01**",
+            "Evidence PART-003.md:1-1.", "ЦИТАТА: «Part three evidence»",
+            "## SOURCE COVERAGE ADDENDUM",
+            "PART-001.md:1-1", "ЦИТАТА: «Part one heading»",
+            "PART-002.md:1-1", "ЦИТАТА: «Part two heading»",
+            "PART-004.md:1-1", "ЦИТАТА: «Part four heading»"
+        ])
+        self.assertEqual([], runner.contract_output_issues(answer, files))
+
     def test_rejects_citation_to_untransmitted_part(self):
         answer = "**ID: B01**\nEvidence PART-005.md:10-15."
         issues = runner.contract_output_issues(answer, [("docs/audit/PART-001.md", "one")])
