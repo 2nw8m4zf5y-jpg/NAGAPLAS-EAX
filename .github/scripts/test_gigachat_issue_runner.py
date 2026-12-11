@@ -1,6 +1,10 @@
 import importlib.util
+import json
+import os
 import pathlib
+import tempfile
 import unittest
+from unittest.mock import patch
 
 MODULE_PATH = pathlib.Path(__file__).with_name("gigachat_issue_runner.py")
 SPEC = importlib.util.spec_from_file_location("gigachat_issue_runner", MODULE_PATH)
@@ -94,6 +98,32 @@ class ContractOutputGateTests(unittest.TestCase):
         ])
         issues = runner.contract_output_issues(answer, files)
         self.assertTrue(any("цитату вне указанного диапазона" in issue for issue in issues))
+
+    def test_failure_diagnostics_preserve_finish_reason_and_redact_secrets(self):
+        secret_sample = "api_key = " + '"' + ("A" * 24) + '"'
+        with tempfile.TemporaryDirectory() as temp_dir:
+            env = {
+                "RUNNER_TEMP": temp_dir,
+                "GITHUB_RUN_ID": "12345",
+                "GITHUB_SERVER_URL": "https://github.com",
+                "GITHUB_REPOSITORY": "owner/repo"
+            }
+            with patch.dict(os.environ, env), patch.object(runner, "comment") as comment_mock:
+                runner.write_contract_failure_diagnostics(
+                    3, "unused-token", "<!-- run -->", "owner/source", "abc123",
+                    "main", "GigaChat", [("PART-001.md", "0001 | source")],
+                    100, secret_sample, "stop", {"completion_tokens": 10},
+                    ["missing citation"], "repair output", "length",
+                    {"completion_tokens": 20}
+                )
+            diagnostic_path = pathlib.Path(temp_dir) / "gigachat-contract-review-diagnostics.json"
+            diagnostics = json.loads(diagnostic_path.read_text(encoding="utf-8"))
+        self.assertEqual("REJECTED_NOT_ACCEPTED", diagnostics["status"])
+        self.assertEqual("stop", diagnostics["initial_finish_reason"])
+        self.assertEqual("length", diagnostics["repair_finish_reason"])
+        self.assertIn("REDACTED", diagnostics["initial_answer"])
+        self.assertEqual(["missing citation"], diagnostics["validation_issues"])
+        comment_mock.assert_called_once()
 
     def test_rejects_citation_to_untransmitted_part(self):
         answer = "**ID: B01**\nEvidence PART-005.md:10-15."
