@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261211-adr006-auditor-activation-assistant-01",
+  "conversation_id": "conv-20261210-adr006-cont-4f2c9a71",
+  "turn_id": "turn-20261211-adr006-auditor-activation-01",
+  "sequence": 24,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-11T05:35:00Z",
+  "previous_record_id": "rec-20261211-adr006-auditor-activation-user-01",
+  "previous_record_blob_sha": "56ea437dcb70fa7ec1d9da23323902bc11158c23",
+  "content_format": "text/markdown",
+  "content": "Плагин NAGAPLAS Independent Auditor активирован.\n\n**EAX recovery:** ветка `conversation-archive/bootstrap` прочитана; логический поток ADR-006 `conv-20261210-adr006-cont-4f2c9a71` найден. Архив содержит последовательность до `sequence=22`; цепочка последних записей 21 → 22 и их predecessor SHA согласованы. Последняя доступная в этом потоке полная ревизия аудита — V7. Архивная история содержит известное ограничение sequence 9 (`[ARCHIVAL LIMITATION]`), поэтому полнота RAW_TRANSCRIPT остаётся PARTIAL.\n\nВ доступном контексте недавних чатов упоминаются ревизии V8–V12, но соответствующие исходные записи пока не подтверждены в восстановленном EAX-потоке. Я не буду выдавать их за восстановленные или реконструировать нормативные требования по кратким пересказам.\n\nРежим аудитора: **DESIGN ONLY / READ-ONLY**. Продуктовый репозиторий, ветки, коммиты и файлы не изменялись. Для продолжения ADR-006 необходима проверка актуального исходного текста ревизии V12 и базового файла `ADR-006_Rev2.1_working_copy.md`; до этого новые выводы по V12 не объявляются проверенными."
+}
