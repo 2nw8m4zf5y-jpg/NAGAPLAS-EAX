@@ -107,7 +107,7 @@ class ContractOutputGateTests(unittest.TestCase):
         self.assertTrue(any("R-17, R-22" in issue for issue in issues))
 
     def test_recognizes_severity_heading_with_parenthesized_finding_id(self):
-        answer = "\\n".join([
+        answer = "\n".join([
             "## FINDINGS",
             "### BLOCKER (ID: C02-B01): convex sector counterexample",
             "Evidence PART-003.md:7-28.",
@@ -116,7 +116,7 @@ class ContractOutputGateTests(unittest.TestCase):
         ])
         part3_lines = [f"source line {i}" for i in range(1, 29)]
         part3_lines[11] = "Это неверно для разрешённых предложением произвольных положительных"
-        source3 = "\\n".join(f"{i:04d} | {line}" for i, line in enumerate(part3_lines, 1))
+        source3 = "\n".join(f"{i:04d} | {line}" for i, line in enumerate(part3_lines, 1))
         issues = runner.contract_output_issues(answer, [
             ("PART-001.md", "0001 | clause"),
             ("PART-002.md", "0001 | source"),
