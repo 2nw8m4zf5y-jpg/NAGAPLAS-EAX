@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261211-gigachat-runner-assistant-02",
+  "conversation_id": "conv-20261211-engineer-start-5e8c1d42",
+  "turn_id": "turn-20261211-gigachat-runner-03",
+  "sequence": 12,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-11T12:04:00.000Z",
+  "previous_record_id": "rec-20261211-gigachat-runner-user-02",
+  "previous_record_blob_sha": "5bdc88833ca00428059fd13e42c9d5e86d5bd6eb",
+  "content_format": "text/markdown",
+  "content": "PR открыт: [#28 — Add read-only GigaChat Issue Runner](https://github.com/2nw8m4zf5y-jpg/Bimob/pull/28).\n\n**Что находится в PR:**\n- `.github/scripts/gigachat_issue_runner.py`\n- `.github/workflows/gigachat-issue-runner.yml`\n- `.github/workflows/gigachat-oauth-check.yml`\n\nСравнение с `main` подтверждает: 3 новых инфраструктурных файла, 436 добавленных строк, удалений нет. Исходники приложения не затронуты.\n\n**Границы соблюдены:** PR направлен из `integration/gigachat-readonly` в `main`; `main` не изменялся, PR не слит. Слияние остаётся за тобой.\n\nЧтобы `/gigachat analyze` начал запускаться из Issues, нужно вручную слить PR #28 в `main`. После этого можно будет провести первый контролируемый тест генерации GigaChat. До него генерационные токены не расходовались; прежние проверки подтверждают только синтаксис Python и OAuth/каталог моделей, но не полный запрос генерации.\n\nАрхив EAX: запись этого шага будет подтверждена отдельно после проверки сохранённых записей."
+}
