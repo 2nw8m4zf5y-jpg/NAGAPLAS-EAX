@@ -18,19 +18,19 @@ class ContractOutputGateTests(unittest.TestCase):
         self.assertTrue(any("B01" in issue for issue in issues))
 
     def test_accepts_exact_line_citation_for_each_finding_and_part(self):
-        answer = "## FINDINGS\n**ID: B01**\nEvidence PART-001.md:18-22.\nЦИТАТА: «The source evidence line.»"
+        answer = "## FINDINGS\n**ID: B01**\nEvidence PART-001.md:18-19.\nЦИТАТА: «The source evidence line.»"
         self.assertEqual([], runner.contract_output_issues(
             answer, [("docs/audit/PART-001.md", "0018 | The source evidence line.\n0019 | another source line")]
         ))
 
     def test_accepts_part_reference_without_md_extension(self):
-        answer = "**ID: B01**\nEvidence PART-001:18-22.\nЦИТАТА: «The source evidence line.»"
+        answer = "**ID: B01**\nEvidence PART-001:18-19.\nЦИТАТА: «The source evidence line.»"
         self.assertEqual([], runner.contract_output_issues(
             answer, [("docs/audit/PART-001.md", "0018 | The source evidence line.\n0019 | another source line")]
         ))
 
     def test_does_not_require_irrelevant_transmitted_parts_to_be_cited(self):
-        answer = "**ID: B01**\nEvidence PART-003:10-15.\nЦИТАТА: «The source evidence line.»"
+        answer = "**ID: B01**\nEvidence PART-003:10-11.\nЦИТАТА: «The source evidence line.»"
         self.assertEqual([], runner.contract_output_issues(answer, [
             ("docs/audit/PART-001.md", "one"),
             ("docs/audit/PART-002.md", "two"),
@@ -66,7 +66,7 @@ class ContractOutputGateTests(unittest.TestCase):
             "| R-07 | JoinPriority | PROVEN | PART-001.md:70-70 |",
             "## FINDINGS",
             "**ID: B01**",
-            "Problem PART-001.md:70-71. ЦИТАТА: «JoinPriority»"
+            "Problem PART-001.md:70-71.", "ЦИТАТА: «JoinPriority»"
         ])
         issues = runner.contract_output_issues(answer, [("PART-001.md", source)])
         self.assertTrue(any("R-08" in issue for issue in issues))
@@ -88,7 +88,7 @@ class ContractOutputGateTests(unittest.TestCase):
             "| R-22 | Visual snap indicators | UNDERSPECIFIED | PART-001.md:85-85 |",
             "## FINDINGS",
             "**ID: B01**",
-            "Problem PART-001.md:70-71. ЦИТАТА: «JoinPriority»"
+            "Problem PART-001.md:70-71.", "ЦИТАТА: «JoinPriority»"
         ])
         self.assertEqual([], runner.contract_output_issues(answer, [("PART-001.md", source)]))
 
