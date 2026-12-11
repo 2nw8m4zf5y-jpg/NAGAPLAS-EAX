@@ -56,6 +56,7 @@ class ContractOutputGateTests(unittest.TestCase):
         prompt = runner.source_coverage_repair_prompt(["PART-001.md", "PART-004.md"], files)
         self.assertIn("PART-001.md", prompt)
         self.assertIn("PART-004.md", prompt)
+        self.assertIn("### PART-NNN.md", prompt)
         self.assertNotIn("SOURCE FILE: PART-002.md", prompt)
         self.assertNotIn("SOURCE FILE: PART-003.md", prompt)
         self.assertIn("Не переписывай", prompt)
