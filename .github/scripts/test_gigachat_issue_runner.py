@@ -23,23 +23,25 @@ class ContractOutputGateTests(unittest.TestCase):
             answer, [("docs/audit/PART-001.md", "0018 | The source evidence line.\n0019 | another source line")]
         ))
 
-    def test_accepts_part_reference_without_md_extension(self):
+    def test_rejects_part_reference_without_md_extension(self):
         answer = "**ID: B01**\nEvidence PART-001:18-19.\nЦИТАТА: «The source evidence line.»"
-        self.assertEqual([], runner.contract_output_issues(
+        issues = runner.contract_output_issues(
             answer, [("docs/audit/PART-001.md", "0018 | The source evidence line.\n0019 | another source line")]
-        ))
+        )
+        self.assertTrue(any("точную ссылку" in issue for issue in issues))
 
-    def test_does_not_require_irrelevant_transmitted_parts_to_be_cited(self):
-        answer = "**ID: B01**\nEvidence PART-003:10-11.\nЦИТАТА: «The source evidence line.»"
-        self.assertEqual([], runner.contract_output_issues(answer, [
-            ("docs/audit/PART-001.md", "one"),
-            ("docs/audit/PART-002.md", "two"),
+    def test_requires_every_transmitted_part_to_be_cited(self):
+        answer = "**ID: B01**\nEvidence PART-003.md:10-11.\nЦИТАТА: «The source evidence line.»"
+        issues = runner.contract_output_issues(answer, [
+            ("docs/audit/PART-001.md", "0001 | one"),
+            ("docs/audit/PART-002.md", "0001 | two"),
             ("docs/audit/PART-003.md", "0010 | The source evidence line.\n0011 | three"),
-            ("docs/audit/PART-004.md", "four")
-        ]))
+            ("docs/audit/PART-004.md", "0001 | four")
+        ])
+        self.assertTrue(any("PART-001.md" in issue and "PART-004.md" in issue for issue in issues))
 
     def test_rejects_citation_to_untransmitted_part(self):
-        answer = "**ID: B01**\nEvidence PART-005:10-15."
+        answer = "**ID: B01**\nEvidence PART-005.md:10-15."
         issues = runner.contract_output_issues(answer, [("docs/audit/PART-001.md", "one")])
         self.assertTrue(any("непереданный файл" in issue for issue in issues))
 
@@ -50,7 +52,7 @@ class ContractOutputGateTests(unittest.TestCase):
             "**ID: B01**\nEvidence PART-001.md:1-99.",
             [("docs/audit/PART-001.md", "0001 | one line\n0002 | second line")]
         )
-        self.assertTrue(any("выходит за допустимые строки" in issue for issue in issues))
+        self.assertTrue(any("содержит отсутствующие строки" in issue for issue in issues))
 
     def test_rejects_missing_requirement_ids_from_source_register(self):
         source = "\n".join([
@@ -103,6 +105,63 @@ class ContractOutputGateTests(unittest.TestCase):
         answer = "\n".join(["CLAUSE REGISTER", "| R-07 | JoinPriority | PROVEN | PART-001.md:70-70 |", "НАЙДЕННЫЕ ПРОБЛЕМЫ", "**ID: B01**", "Evidence PART-001.md:70-70. ЦИТАТА: «JoinPriority»"])
         issues = runner.contract_output_issues(answer, [("PART-001.md", source)])
         self.assertTrue(any("R-17, R-22" in issue for issue in issues))
+
+    def test_recognizes_severity_heading_with_parenthesized_finding_id(self):
+        answer = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER (ID: C02-B01): convex sector counterexample",
+            "Evidence PART-003.md:7-28.",
+            "ЦИТАТА: «Это неверно для разрешённых предложением произвольных положительных»",
+            "SCOPE: PART-001.md:1-1; PART-002.md:1-1; PART-004.md:1-1"
+        ])
+        part3_lines = [f"source line {i}" for i in range(1, 29)]
+        part3_lines[11] = "Это неверно для разрешённых предложением произвольных положительных"
+        source3 = "\n".join(f"{i:04d} | {line}" for i, line in enumerate(part3_lines, 1))
+        issues = runner.contract_output_issues(answer, [
+            ("PART-001.md", "0001 | clause"),
+            ("PART-002.md", "0001 | source"),
+            ("PART-003.md", source3),
+            ("PART-004.md", "0001 | source")
+        ])
+        self.assertEqual([], issues)
+
+    def test_rejects_severity_heading_without_citation(self):
+        issues = runner.contract_output_issues(
+            "### BLOCKER (ID: C02-B01): title\\nNo source reference.",
+            [("PART-001.md", "0001 | source")]
+        )
+        self.assertTrue(any("Finding C02-B01 не содержит точную ссылку" in issue for issue in issues))
+
+    def test_rejects_severity_heading_without_finding_id(self):
+        issues = runner.contract_output_issues(
+            "### OBSERVATION\nEvidence PART-001.md:1-1.\nЦИТАТА: «source»",
+            [("PART-001.md", "0001 | source")]
+        )
+        self.assertTrue(any("не имеет уникального ID" in issue for issue in issues))
+
+    def test_rejects_multiline_quote_for_finding(self):
+        issues = runner.contract_output_issues(
+            "### BLOCKER (ID: C02-B01): title\nEvidence PART-001.md:1-2.\nЦИТАТА: «source\nquote»",
+            [("PART-001.md", "0001 | source\n0002 | quote")]
+        )
+        self.assertTrue(any("однострочную дословную цитату" in issue for issue in issues))
+
+    def test_requires_exact_citation_for_each_transmitted_part(self):
+        issues = runner.contract_output_issues(
+            "### BLOCKER (ID: C02-B01): title\nEvidence PART-001.md:1-1.\nЦИТАТА: «source»",
+            [
+                ("PART-001.md", "0001 | source"),
+                ("PART-002.md", "0001 | other")
+            ]
+        )
+        self.assertTrue(any("PART-002.md" in issue for issue in issues))
+
+    def test_rejects_gap_inside_cited_source_interval(self):
+        issues = runner.contract_output_issues(
+            "**ID: B01**\nEvidence PART-001.md:1-3.\nЦИТАТА: «first»",
+            [("PART-001.md", "0001 | first\n0003 | third")]
+        )
+        self.assertTrue(any("содержит отсутствующие строки" in issue for issue in issues))
 
 class ModeSelectionTests(unittest.TestCase):
     def test_private_control_repository_uses_authenticated_checkout_remote(self):
