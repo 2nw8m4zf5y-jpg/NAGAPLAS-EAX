@@ -29,11 +29,12 @@ The workflow uses the repository-scoped `GITHUB_TOKEN) only for EAX Issues. It d
 
 ## Issue format: ADR-006
 
-Use:
+Create an Issue with the following fields and file list. Put `/gigachat analyze` on its own standalone line outside any code fence:
 
-```text
 GIGACHAT_MODE: contract_review
+
 SOURCE_REPOSITORY: 2nw8m4zf5y-jpg/NAGAPLAS-EAX
+
 branch: data/adr006-source
 
 ## Файлы для анализа
@@ -43,7 +44,6 @@ branch: data/adr006-source
 - docs/gigachat/adr006/source/PART-004.md
 
 /gigachat analyze
-```
 
 The command must be a standalone line outside Markdown code fences and HTML comments. Only the repository owner can trigger execution.
 
