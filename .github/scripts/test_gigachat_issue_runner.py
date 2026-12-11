@@ -52,7 +52,7 @@ class ContractOutputGateTests(unittest.TestCase):
             "**ID: B01**\nEvidence PART-001.md:1-99.",
             [("docs/audit/PART-001.md", "0001 | one line\n0002 | second line")]
         )
-        self.assertTrue(any("выходит за допустимые строки" in issue for issue in issues))
+        self.assertTrue(any("содержит отсутствующие строки" in issue for issue in issues))
 
     def test_rejects_missing_requirement_ids_from_source_register(self):
         source = "\n".join([
