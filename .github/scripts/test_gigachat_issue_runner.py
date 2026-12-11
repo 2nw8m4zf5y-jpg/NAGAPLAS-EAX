@@ -106,6 +106,45 @@ class ContractOutputGateTests(unittest.TestCase):
         issues = runner.contract_output_issues(answer, [("PART-001.md", source)])
         self.assertTrue(any("R-17, R-22" in issue for issue in issues))
 
+    def test_accepts_id_line_inside_severity_section(self):
+        answer = "\n".join([
+            "### BLOCKER",
+            "**ID: C02-B01**",
+            "Evidence PART-001.md:1-1.",
+            "ЦИТАТА: «source evidence»"
+        ])
+        issues = runner.contract_output_issues(answer, [("PART-001.md", "0001 | source evidence")])
+        self.assertEqual([], issues)
+
+    def test_accepts_multiple_id_lines_inside_one_severity_section(self):
+        answer = "\n".join([
+            "### MAJOR",
+            "**ID: M-01**",
+            "Evidence PART-001.md:1-1.",
+            "ЦИТАТА: «first evidence»",
+            "**ID: M-02**",
+            "Evidence PART-002.md:1-1.",
+            "ЦИТАТА: «second evidence»"
+        ])
+        issues = runner.contract_output_issues(answer, [
+            ("PART-001.md", "0001 | first evidence"),
+            ("PART-002.md", "0001 | second evidence")
+        ])
+        self.assertEqual([], issues)
+
+    def test_rejects_duplicate_finding_ids_in_severity_section(self):
+        answer = "\n".join([
+            "### BLOCKER",
+            "ID: B-01",
+            "Evidence PART-001.md:1-1.",
+            "ЦИТАТА: «source evidence»",
+            "ID: B-01",
+            "Evidence PART-001.md:1-1.",
+            "ЦИТАТА: «source evidence»"
+        ])
+        issues = runner.contract_output_issues(answer, [("PART-001.md", "0001 | source evidence")])
+        self.assertTrue(any("дублируется" in issue for issue in issues))
+
     def test_recognizes_severity_heading_with_parenthesized_finding_id(self):
         answer = "\n".join([
             "## FINDINGS",

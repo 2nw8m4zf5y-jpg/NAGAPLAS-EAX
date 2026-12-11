@@ -174,18 +174,17 @@ def target_repository(body):
 
 
 def contract_output_issues(answer_text, files):
-    """Validate finding headings, exact source citations/quotes, and clause-register coverage."""
+    """Validate finding IDs, exact source citations/quotes, and clause-register coverage."""
+    answer_text = answer_text or ""
     source_by_name = {
         os.path.basename(path): text
         for path, text in files
         if re.fullmatch(r"PART-\d{3}\.md", os.path.basename(path))
     }
-    # Contract-review citations must name the exact transmitted PART file and line interval.
     citation_pattern = re.compile(r"\b(PART-\d{3}\.md)\s*:\s*(\d+)\s*[-–]\s*(\d+)\b")
-    citations = list(citation_pattern.finditer(answer_text or ""))
+    citations = list(citation_pattern.finditer(answer_text))
     issues = []
     cited_parts = {m.group(1) for m in citations}
-
     for part in sorted(cited_parts - set(source_by_name)):
         issues.append("Ссылка ведёт на непереданный файл " + part)
 
@@ -206,35 +205,58 @@ def contract_output_issues(answer_text, files):
         available = numbered_sources[part]
         if first > last:
             issues.append(f"Ссылка {part}:{first}-{last} имеет обратный диапазон")
-        elif first not in available or last not in available or any(n not in available for n in range(first, last + 1)):
+        elif first not in available or last not in available or any(
+            n not in available for n in range(first, last + 1)
+        ):
             issues.append(f"Ссылка {part}:{first}-{last} содержит отсутствующие строки источника")
 
-    # The model's actual finding headings use forms such as:
-    # ### BLOCKER (ID: C02-B01): title
-    # Retain support for the older **ID: B01** format.
     severity_pattern = re.compile(
         r"(?im)^\s*#{1,6}\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)\b"
-        r"(?:\s*\(\s*ID:\s*([A-Za-z0-9_-]+)\s*\))?"
+        r"(?:\s*\(\s*ID:\s*([A-Za-z0-9][A-Za-z0-9_-]*)\s*\))?"
         r"(?:\s*[:：].*)?\s*$"
     )
-    severity_findings = list(severity_pattern.finditer(answer_text or ""))
-    if severity_findings:
-        findings = [(m.start(), m.group(2), m.group(1)) for m in severity_findings]
+    id_line_pattern = re.compile(
+        r"(?im)^\s*(?:\*\*)?(?:FINDING\s+)?ID\s*:\s*"
+        r"([A-Za-z0-9][A-Za-z0-9_-]*)\s*(?:\*\*)?\s*$"
+    )
+    severity_headers = list(severity_pattern.finditer(answer_text))
+    findings = []
+    if severity_headers:
+        for index, header in enumerate(severity_headers):
+            section_end = severity_headers[index + 1].start() if index + 1 < len(severity_headers) else len(answer_text)
+            if header.group(2):
+                findings.append((header.start(), header.group(2), header.group(1)))
+                continue
+            section = answer_text[header.end():section_end]
+            section_ids = list(id_line_pattern.finditer(section))
+            if not section_ids:
+                issues.append(f"Раздел {header.group(1)} не имеет уникального ID finding")
+                continue
+            for match in section_ids:
+                findings.append((header.end() + match.start(), match.group(1), header.group(1)))
     else:
-        legacy_pattern = re.compile(r"(?im)^\s*(?:\d+\.\s*)?(?:\*\*)?ID:\s*([A-Za-z0-9_-]+)(?:\*\*)?\s*$")
-        findings = [(m.start(), m.group(1), "FINDING") for m in legacy_pattern.finditer(answer_text or "")]
+        legacy_pattern = re.compile(
+            r"(?im)^\s*(?:\d+\.\s*)?(?:\*\*)?ID:\s*"
+            r"([A-Za-z0-9][A-Za-z0-9_-]*)\s*(?:\*\*)?\s*$"
+        )
+        findings = [(m.start(), m.group(1), "FINDING") for m in legacy_pattern.finditer(answer_text)]
 
+    findings.sort(key=lambda item: item[0])
+    seen_ids = set()
     for index, (block_start, finding_id, severity) in enumerate(findings):
-        block_end = findings[index + 1][0] if index + 1 < len(findings) else len(answer_text or "")
-        block = (answer_text or "")[block_start:block_end]
-        if not finding_id:
-            issues.append(f"Раздел {severity} не имеет уникального ID finding")
-            continue
+        if finding_id in seen_ids:
+            issues.append("Finding ID дублируется: " + finding_id)
+        seen_ids.add(finding_id)
+        block_end = findings[index + 1][0] if index + 1 < len(findings) else len(answer_text)
+        block = answer_text[block_start:block_end]
         finding_citations = list(citation_pattern.finditer(block))
         if not finding_citations:
             issues.append("Finding " + finding_id + " не содержит точную ссылку PART-NNN.md:строка-строка")
             continue
-        quote_match = re.search(r'(?im)^\s*ЦИТАТА\s*:\s*[«"](.+?)[»"]\s*$', block)
+        quote_match = re.search(
+            r'(?im)^\s*ЦИТАТА\s*:\s*[«"](.+?)[»"]\s*$',
+            block
+        )
         if not quote_match:
             issues.append("Finding " + finding_id + " не содержит отдельную однострочную дословную цитату")
             continue
@@ -255,7 +277,6 @@ def contract_output_issues(answer_text, files):
         if not quote_verified:
             issues.append("Finding " + finding_id + " содержит цитату, отсутствующую в указанном диапазоне")
 
-    # Every transmitted source part must be represented by at least one exact citation.
     missing_part_citations = sorted(set(source_by_name) - cited_parts)
     if missing_part_citations:
         issues.append("В отчёте отсутствуют точные ссылки на переданные части: " + ", ".join(missing_part_citations))
@@ -273,13 +294,13 @@ def contract_output_issues(answer_text, files):
         if in_source_register and re.match(r"^##\s", content):
             break
         if in_source_register:
-            match_id = re.search(r"\|\s*(R-\d{2})\s*\|", content)
-            if match_id:
-                expected_ids.add(match_id.group(1))
+            match = re.search(r"\|\s*(R-\d{2})\s*\|", content)
+            if match:
+                expected_ids.add(match.group(1))
 
     report_register_lines = []
     in_report_register = False
-    for line in (answer_text or "").splitlines():
+    for line in answer_text.splitlines():
         if re.match(r"^\s*(?:#{1,6}\s*)?CLAUSE\s+REGISTER\s*$", line, re.I):
             in_report_register = True
             continue
@@ -298,6 +319,7 @@ def contract_output_issues(answer_text, files):
         if missing_ids:
             issues.append("В CLAUSE REGISTER пропущены исходные ID: " + ", ".join(missing_ids))
     return issues
+
 
 def requested_mode(body):
     """Select one allow-listed runner mode from an explicit issue field."""
@@ -558,8 +580,8 @@ def main():
         if output_issues:
             repair_user_text = (
                 user_text + "\n\nКРИТИЧЕСКАЯ ПРОВЕРКА КАЧЕСТВА: предыдущий ответ не прошёл обязательную проверку ссылок. "
-                "Перепиши отчёт целиком. Каждое finding с ID обязано содержать точную ссылку на строки в формате PART-NNN.md:СТРОКА-СТРОКА и отдельную дословную строку `ЦИТАТА: «...»`, которая реально присутствует внутри указанного диапазона. "
-                "Каждый реально переданный PART-файл должен быть процитирован. Не выдумывай номера строк: сверяй их только с переданным текстом. "
+                "Перепиши отчёт целиком. Каждый finding должен начинаться с заголовка строго в формате `### BLOCKER (ID: C02-B01)` с фактическим severity и уникальным ID; не используй общие заголовки severity без ID. Каждое finding обязано содержать точную ссылку на строки в формате PART-NNN.md:СТРОКА-СТРОКА и отдельную дословную строку `ЦИТАТА: «...»`, которая реально присутствует внутри указанного диапазона. "
+                "Каждый реально переданный PART-файл должен быть процитирован точной ссылкой с расширением `.md`, включая ссылки в CLAUSE REGISTER; для этой партии обязательны PART-001.md, PART-002.md, PART-003.md и PART-004.md. Не выдумывай номера строк: сверяй их только с переданным текстом. "
                 "Не удаляй findings ради прохождения проверки. Если точная ссылка не подтверждается, пометь finding как UNKNOWN/UNDERSPECIFIED и объясни почему. "
                 "\nОшибки предыдущего ответа: " + "; ".join(output_issues) +
                 "\nПРЕДЫДУЩИЙ ОТВЕТ ДЛЯ ИСПРАВЛЕНИЯ:\n" + answer_text
