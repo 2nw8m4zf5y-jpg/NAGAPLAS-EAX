@@ -107,27 +107,30 @@ class ContractOutputGateTests(unittest.TestCase):
         self.assertTrue(any("R-17, R-22" in issue for issue in issues))
 
     def test_recognizes_severity_heading_with_parenthesized_finding_id(self):
-        answer = "\n".join([
+        answer = "\\n".join([
             "## FINDINGS",
             "### BLOCKER (ID: C02-B01): convex sector counterexample",
             "Evidence PART-003.md:7-28.",
-            "ЦИТАТА: «Это неверно для разрешённых предложением произвольных положительных»"
+            "ЦИТАТА: «Это неверно для разрешённых предложением произвольных положительных»",
+            "SCOPE: PART-001.md:1-1; PART-002.md:1-1; PART-004.md:1-1"
         ])
-        source = "\n".join(
-            f"{i:04d} | {line}" for i, line in enumerate(
-                ["Предложение §3.1.A утверждает", "для любого выпуклого сектора",
-                 "Это неверно для разрешённых предложением произвольных положительных",
-                 "контрпример"], 1
-            )
-        )
+        part3_lines = [f"source line {i}" for i in range(1, 29)]
+        part3_lines[11] = "Это неверно для разрешённых предложением произвольных положительных"
+        source3 = "\\n".join(f"{i:04d} | {line}" for i, line in enumerate(part3_lines, 1))
         issues = runner.contract_output_issues(answer, [
             ("PART-001.md", "0001 | clause"),
             ("PART-002.md", "0001 | source"),
-            ("PART-003.md", source),
+            ("PART-003.md", source3),
             ("PART-004.md", "0001 | source")
         ])
-        self.assertTrue(any("отсутствующие строки" in issue for issue in issues))
-        self.assertFalse(any("Finding C02-B01 не содержит точную ссылку" in issue for issue in issues))
+        self.assertEqual([], issues)
+
+    def test_rejects_severity_heading_without_citation(self):
+        issues = runner.contract_output_issues(
+            "### BLOCKER (ID: C02-B01): title\\nNo source reference.",
+            [("PART-001.md", "0001 | source")]
+        )
+        self.assertTrue(any("Finding C02-B01 не содержит точную ссылку" in issue for issue in issues))
 
     def test_rejects_severity_heading_without_finding_id(self):
         issues = runner.contract_output_issues(
