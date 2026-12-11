@@ -174,104 +174,126 @@ def target_repository(body):
 
 
 def contract_output_issues(answer_text, files):
-    """Validate contract-review citations and coverage of an explicit source clause register."""
+    """Validate finding headings, exact source citations/quotes, and clause-register coverage."""
     source_by_name = {
         os.path.basename(path): text
         for path, text in files
-        if re.fullmatch(r"PART-\d{3}\.md", os.path.basename(path))
+        if re.fullmatch(r"PART-\\d{3}\\.md", os.path.basename(path))
     }
-    citation_pattern = re.compile(r"\b(PART-\d{3})(?:\.md)?\s*:\s*(\d+)\s*[-–]\s*(\d+)\b")
+    # Contract-review citations must name the exact transmitted PART file and line interval.
+    citation_pattern = re.compile(r"\\b(PART-\\d{3}\\.md)\\s*:\\s*(\\d+)\\s*[-–]\\s*(\\d+)\\b")
     citations = list(citation_pattern.finditer(answer_text or ""))
     issues = []
-    cited_parts = {m.group(1) + ".md" for m in citations}
+    cited_parts = {m.group(1) for m in citations}
+
     for part in sorted(cited_parts - set(source_by_name)):
         issues.append("Ссылка ведёт на непереданный файл " + part)
 
-    for citation in citations:
-        part = citation.group(1) + ".md"
-        if part not in source_by_name:
-            continue
-        numbered_lines = []
-        for line in source_by_name[part].splitlines():
-            prefix = re.match(r"^(\d{4})\s*\|", line)
+    numbered_sources = {}
+    for part, source_text in source_by_name.items():
+        numbered = {}
+        for line in source_text.splitlines():
+            prefix = re.match(r"^(\\d{4})\\s*\\|\\s?(.*)$", line)
             if prefix:
-                numbered_lines.append(int(prefix.group(1)))
-        if not numbered_lines:
+                numbered[int(prefix.group(1))] = prefix.group(2)
+        numbered_sources[part] = numbered
+
+    for citation in citations:
+        part = citation.group(1)
+        if part not in numbered_sources:
             continue
         first, last = int(citation.group(2)), int(citation.group(3))
-        min_line, max_line = min(numbered_lines), max(numbered_lines)
-        if first < min_line or last < first or last > max_line:
-            issues.append(
-                f"Ссылка {part}:{first}-{last} выходит за допустимые строки {min_line}-{max_line}"
-            )
+        available = numbered_sources[part]
+        if first > last:
+            issues.append(f"Ссылка {part}:{first}-{last} имеет обратный диапазон")
+        elif first not in available or last not in available or any(n not in available for n in range(first, last + 1)):
+            issues.append(f"Ссылка {part}:{first}-{last} содержит отсутствующие строки источника")
 
-    findings = list(re.finditer(
-        r"(?im)^\s*(?:\d+\.\s*)?(?:\*\*)?ID:\s*([A-Za-z0-9_-]+)"
-        r"|^\s*#{1,6}\s*(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s+([A-Z][A-Z0-9_-]+)",
-        answer_text or ""
-    ))
-    for index, match in enumerate(findings):
-        block_end = findings[index + 1].start() if index + 1 < len(findings) else len(answer_text)
-        block = answer_text[match.start():block_end]
-        finding_id = match.group(1) or match.group(2)
+    # The model's actual finding headings use forms such as:
+    # ### BLOCKER (ID: C02-B01): title
+    # Retain support for the older **ID: B01** format.
+    severity_pattern = re.compile(
+        r"(?im)^\\s*#{1,6}\\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)\\b"
+        r"(?:\\s*\\(\\s*ID:\\s*([A-Za-z0-9_-]+)\\s*\\))?"
+        r"(?:\\s*[:：].*)?\\s*$"
+    )
+    severity_findings = list(severity_pattern.finditer(answer_text or ""))
+    if severity_findings:
+        findings = [(m.start(), m.group(2), m.group(1)) for m in severity_findings]
+    else:
+        legacy_pattern = re.compile(r"(?im)^\\s*(?:\\d+\\.\\s*)?(?:\\*\\*)?ID:\\s*([A-Za-z0-9_-]+)(?:\\*\\*)?\\s*$")
+        findings = [(m.start(), m.group(1), "FINDING") for m in legacy_pattern.finditer(answer_text or "")]
+
+    for index, (block_start, finding_id, severity) in enumerate(findings):
+        block_end = findings[index + 1][0] if index + 1 < len(findings) else len(answer_text or "")
+        block = (answer_text or "")[block_start:block_end]
+        if not finding_id:
+            issues.append(f"Раздел {severity} не имеет уникального ID finding")
+            continue
         finding_citations = list(citation_pattern.finditer(block))
         if not finding_citations:
-            issues.append("Finding " + finding_id + " не содержит точной ссылки PART-NNN.md:строка-строка")
+            issues.append("Finding " + finding_id + " не содержит точную ссылку PART-NNN.md:строка-строка")
             continue
-        quote_match = re.search(r'(?im)^\s*ЦИТАТА\s*:\s*[«"](.+?)[»"]\s*$', block)
+        quote_match = re.search(r'(?im)^\\s*ЦИТАТА\\s*:\\s*[«"](.+?)[»"]\\s*$', block)
         if not quote_match:
-            issues.append("Finding " + finding_id + " не содержит дословную проверяемую цитату")
+            issues.append("Finding " + finding_id + " не содержит отдельную однострочную дословную цитату")
             continue
-        quote = re.sub(r"\s+", " ", quote_match.group(1)).strip()
+        quote = re.sub(r"\\s+", " ", quote_match.group(1)).strip()
         quote_verified = False
         for citation in finding_citations:
-            part = citation.group(1) + ".md"
-            if part not in source_by_name:
+            part = citation.group(1)
+            if part not in numbered_sources:
                 continue
             first, last = int(citation.group(2)), int(citation.group(3))
-            numbered_source = {}
-            for source_line in source_by_name[part].splitlines():
-                prefix = re.match(r"^(\d{4})\s*\|\s?(.*)$", source_line)
-                if prefix:
-                    numbered_source[int(prefix.group(1))] = prefix.group(2)
-            cited_text = re.sub(r"\s+", " ", " ".join(numbered_source.get(n, "") for n in range(first, last + 1))).strip()
+            cited_text = re.sub(
+                r"\\s+", " ",
+                " ".join(numbered_sources[part].get(n, "") for n in range(first, last + 1))
+            ).strip()
             if quote and quote in cited_text:
                 quote_verified = True
                 break
         if not quote_verified:
             issues.append("Finding " + finding_id + " содержит цитату, отсутствующую в указанном диапазоне")
 
+    # Every transmitted source part must be represented by at least one exact citation.
+    missing_part_citations = sorted(set(source_by_name) - cited_parts)
+    if missing_part_citations:
+        issues.append("В отчёте отсутствуют точные ссылки на переданные части: " + ", ".join(missing_part_citations))
+
     def payload_line(line):
-        return re.sub(r"^\d{4}\s*\|\s?", "", line)
+        return re.sub(r"^\\d{4}\\s*\\|\\s?", "", line)
 
     expected_ids = set()
     in_source_register = False
     for line in source_by_name.get("PART-001.md", "").splitlines():
         content = payload_line(line)
-        if re.match(r"^##\s*3\.\s*Реестр требований", content):
+        if re.match(r"^##\\s*3\\.\\s*Реестр требований", content):
             in_source_register = True
             continue
-        if in_source_register and re.match(r"^##\s", content):
+        if in_source_register and re.match(r"^##\\s", content):
             break
         if in_source_register:
-            match_id = re.search(r"\|\s*(R-\d{2})\s*\|", content)
+            match_id = re.search(r"\\|\\s*(R-\\d{2})\\s*\\|", content)
             if match_id:
                 expected_ids.add(match_id.group(1))
 
     report_register_lines = []
     in_report_register = False
     for line in (answer_text or "").splitlines():
-        if re.match(r"^\s*(?:#{1,6}\s*)?CLAUSE\s+REGISTER\s*$", line, re.I):
+        if re.match(r"^\\s*(?:#{1,6}\\s*)?CLAUSE\\s+REGISTER\\s*$", line, re.I):
             in_report_register = True
             continue
-        if in_report_register and (re.match(r"^\s*#{1,6}\s", line) or re.match(r"^\s*(?:НАЙДЕННЫЕ ПРОБЛЕМЫ|FINDINGS|ВОПРОСЫ ВЛАДЕЛЬЦУ|OWNER DECISIONS)\s*$", line, re.I)):
+        if in_report_register and (
+            re.match(r"^\\s*#{1,6}\\s", line)
+            or re.match(r"^\\s*(?:НАЙДЕННЫЕ ПРОБЛЕМЫ|FINDINGS|ВОПРОСЫ ВЛАДЕЛЬЦУ|OWNER DECISIONS)\\s*$", line, re.I)
+        ):
             break
         if in_report_register:
             report_register_lines.append(line)
     if expected_ids and not in_report_register:
         issues.append("Отсутствует отдельный раздел CLAUSE REGISTER для полного реестра требований PART-001")
     elif expected_ids:
-        covered = set(re.findall(r"\bR-\d{2}\b", "\n".join(report_register_lines)))
+        covered = set(re.findall(r"\\bR-\\d{2}\\b", "\\n".join(report_register_lines)))
         missing_ids = sorted(expected_ids - covered)
         if missing_ids:
             issues.append("В CLAUSE REGISTER пропущены исходные ID: " + ", ".join(missing_ids))
