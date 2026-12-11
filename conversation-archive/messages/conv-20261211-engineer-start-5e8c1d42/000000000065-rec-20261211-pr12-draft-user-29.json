@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261211-pr12-draft-user-29",
+  "conversation_id": "conv-20261211-engineer-start-5e8c1d42",
+  "turn_id": "turn-20261211-pr12-draft-29",
+  "sequence": 65,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-11T19:05:15.408Z",
+  "previous_record_id": "rec-20261211-stage1-failure-assistant-28",
+  "previous_record_blob_sha": "6a5edf79f5aa6003453c7b19d5fbcd9a6d27a8c1",
+  "content_format": "text/markdown",
+  "content": "Разрешаю!"
+}
