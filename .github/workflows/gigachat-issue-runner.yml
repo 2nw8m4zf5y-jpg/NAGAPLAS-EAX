@@ -73,6 +73,19 @@ jobs:
           openssl x509 -in "$CA_BUNDLE" -noout -text | grep -q "CA:TRUE"
           echo "RUSSIAN_ROOT_CA=VERIFIED; TLS_VERIFICATION_REMAINS_ENABLED"
 
+      - name: Verify GigaChat repository secret is available (value never printed)
+        if: steps.command.outputs.triggered == 'true'
+        shell: bash
+        env:
+          GIGACHAT_AUTH_KEY: \${{ secrets.GIGACHAT_AUTH_KEY }}
+        run: |
+          set -euo pipefail
+          if [[ -z "\${GIGACHAT_AUTH_KEY}" ]]; then
+            echo "::error::Repository secret GIGACHAT_AUTH_KEY is unavailable to this workflow. Add it under Settings > Secrets and variables > Actions > Repository secrets."
+            exit 1
+          fi
+          echo "GIGACHAT_AUTH_KEY_PRESENT=true"
+
       - name: Run read-only GigaChat analysis
         if: steps.command.outputs.triggered == 'true'
         shell: bash
