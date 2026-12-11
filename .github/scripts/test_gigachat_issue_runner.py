@@ -75,11 +75,24 @@ class ContractOutputGateTests(unittest.TestCase):
             "## FINDINGS", "**ID: B01**",
             "Evidence PART-003.md:1-1.", "ЦИТАТА: «Part three evidence»",
             "## SOURCE COVERAGE ADDENDUM",
-            "PART-001.md:1-1", "ЦИТАТА: «Part one heading»",
-            "PART-002.md:1-1", "ЦИТАТА: «Part two heading»",
-            "PART-004.md:1-1", "ЦИТАТА: «Part four heading»"
+            "### PART-001.md", "PART-001.md:1-1", "ЦИТАТА: «Part one heading»",
+            "### PART-002.md", "PART-002.md:1-1", "ЦИТАТА: «Part two heading»",
+            "### PART-004.md", "PART-004.md:1-1", "ЦИТАТА: «Part four heading»"
         ])
         self.assertEqual([], runner.contract_output_issues(answer, files))
+
+    def test_appended_source_coverage_rejects_quote_outside_cited_range(self):
+        files = [
+            ("PART-001.md", "0001 | Part one heading"),
+            ("PART-002.md", "0001 | Part two heading")
+        ]
+        answer = "\n".join([
+            "## SOURCE COVERAGE ADDENDUM",
+            "### PART-001.md", "PART-001.md:1-1", "ЦИТАТА: «fabricated quote»",
+            "### PART-002.md", "PART-002.md:1-1", "ЦИТАТА: «Part two heading»"
+        ])
+        issues = runner.contract_output_issues(answer, files)
+        self.assertTrue(any("цитату вне указанного диапазона" in issue for issue in issues))
 
     def test_rejects_citation_to_untransmitted_part(self):
         answer = "**ID: B01**\nEvidence PART-005.md:10-15."

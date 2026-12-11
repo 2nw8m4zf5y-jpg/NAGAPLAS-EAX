@@ -277,6 +277,571 @@ def contract_output_issues(answer_text, files):
         if not quote_verified:
             issues.append("Finding " + finding_id + " содержит цитату, отсутствующую в указанном диапазоне")
 
+    coverage_heading = re.search(r"(?im)^##\s+SOURCE COVERAGE ADDENDUM\s*$", answer_text)
+    if coverage_heading:
+        coverage_text = answer_text[coverage_heading.end():]
+        coverage_headers = list(re.finditer(
+            r"(?im)^###\s+(PART-\d{3}\.md)\s*$", coverage_text
+        ))
+        for index, header in enumerate(coverage_headers):
+            part = header.group(1)
+            block_end = coverage_headers[index + 1].start() if index + 1 < len(coverage_headers) else len(coverage_text)
+            block = coverage_text[header.end():block_end]
+            if part not in numbered_sources:
+                issues.append("SOURCE COVERAGE ADDENDUM ссылается на непереданный файл " + part)
+                continue
+            part_citations = [
+                citation for citation in citation_pattern.finditer(block)
+                if citation.group(1) == part
+            ]
+            if not part_citations:
+                issues.append("SOURCE COVERAGE ADDENDUM для " + part + " не содержит точную ссылку")
+                continue
+            quote_match = re.search(
+                r'(?im)^\s*ЦИТАТА\s*:\s*[«"](.+?)[»"]\s*
+    if missing_part_citations:
+        issues.append("В отчёте отсутствуют точные ссылки на переданные части: " + ", ".join(missing_part_citations))
+
+    def payload_line(line):
+        return re.sub(r"^\d{4}\s*\|\s?", "", line)
+
+    expected_ids = set()
+    in_source_register = False
+    for line in source_by_name.get("PART-001.md", "").splitlines():
+        content = payload_line(line)
+        if re.match(r"^##\s*3\.\s*Реестр требований", content):
+            in_source_register = True
+            continue
+        if in_source_register and re.match(r"^##\s", content):
+            break
+        if in_source_register:
+            match = re.search(r"\|\s*(R-\d{2})\s*\|", content)
+            if match:
+                expected_ids.add(match.group(1))
+
+    report_register_lines = []
+    in_report_register = False
+    for line in answer_text.splitlines():
+        if re.match(r"^\s*(?:#{1,6}\s*)?CLAUSE\s+REGISTER\s*$", line, re.I):
+            in_report_register = True
+            continue
+        if in_report_register and (
+            re.match(r"^\s*#{1,6}\s", line)
+            or re.match(r"^\s*(?:НАЙДЕННЫЕ ПРОБЛЕМЫ|FINDINGS|ВОПРОСЫ ВЛАДЕЛЬЦУ|OWNER DECISIONS)\s*$", line, re.I)
+        ):
+            break
+        if in_report_register:
+            report_register_lines.append(line)
+    if expected_ids and not in_report_register:
+        issues.append("Отсутствует отдельный раздел CLAUSE REGISTER для полного реестра требований PART-001")
+    elif expected_ids:
+        covered = set(re.findall(r"\bR-\d{2}\b", "\n".join(report_register_lines)))
+        missing_ids = sorted(expected_ids - covered)
+        if missing_ids:
+            issues.append("В CLAUSE REGISTER пропущены исходные ID: " + ", ".join(missing_ids))
+    return issues
+
+
+
+def missing_part_names(issues):
+    """Return missing transmitted PART names only when no other gate defect is present."""
+    prefix = "В отчёте отсутствуют точные ссылки на переданные части:"
+    if not issues:
+        return None
+    names = []
+    for issue in issues:
+        if not issue.startswith(prefix):
+            return None
+        values = re.findall(r"PART-\d{3}\.md", issue[len(prefix):])
+        if not values or ", ".join(values) != issue[len(prefix):].strip():
+            return None
+        names.extend(values)
+    return sorted(set(names))
+
+
+def source_coverage_repair_prompt(missing_parts, files):
+    """Build a bounded, append-only prompt from only the source parts lacking citations."""
+    wanted = set(missing_parts)
+    source_by_name = {
+        os.path.basename(path): text
+        for path, text in files
+        if os.path.basename(path) in wanted
+    }
+    if set(source_by_name) != wanted:
+        raise ValueError("Невозможно построить дополнение: один или несколько PART-файлов отсутствуют.")
+    source_context = "\n\n".join(
+        "===== SOURCE FILE: " + name + " =====\n" + source_by_name[name]
+        for name in missing_parts
+    )
+    manifest = ", ".join(missing_parts)
+    return (
+        "Подготовь только короткое ДОПОЛНЕНИЕ К ИСТОЧНИКАМ для уже существующего аудиторского отчёта. "
+        "Не переписывай, не пересказывай и не повторяй исходный отчёт. Не создавай findings, severity-заголовки или новые ID. "
+        "Твоя единственная задача — явно подтвердить ознакомление с каждым переданным ниже источником и добавить точные ссылки. "
+        "Выведи заголовок SOURCE COVERAGE ADDENDUM, затем отдельный заголовок строго в формате ### PART-NNN.md для каждого файла из списка: " + manifest + ". "
+        "Для каждого файла приведи одну или несколько точных ссылок формата PART-NNN.md:СТРОКА-СТРОКА и отдельную строку "
+        "ЦИТАТА: «дословный однострочный фрагмент»; цитата обязана буквально находиться внутри указанного диапазона. "
+        "Используй только фактические номера строк и содержимое ниже. Предпочитай заголовок или короткий фрагмент, "
+        "который достоверно показывает содержание части. Не делай выводов, которые не подтверждаются цитатой. "
+        "Если источник не позволяет сформулировать содержательное описание, прямо напиши UNKNOWN, но всё равно процитируй "
+        "доступный заголовок или иной фактический текст. Не меняй и не дублируй существующие findings.\n\n"
+        "ПЕРЕДАННЫЕ ИСХОДНЫЕ ФРАГМЕНТЫ С НУМЕРАЦИЕЙ СТРОК:\n" + source_context
+    )
+
+
+def write_contract_failure_diagnostics(
+    issue_number, token, marker, source_repo, source_sha, ref, model, files,
+    prompt_tokens, initial_answer, initial_finish_reason, initial_usage,
+    validation_issues, repair_answer=None, repair_finish_reason=None, repair_usage=None
+):
+    """Persist non-accepted model output and safe metadata for the Actions artifact."""
+    def safe_text(value):
+        value = value or ""
+        if secret_findings(value):
+            return "[REDACTED: output matched the credential scanner]"
+        return value
+
+    diagnostics = {
+        "status": "REJECTED_NOT_ACCEPTED",
+        "issue": issue_number,
+        "source_repository": source_repo,
+        "source_ref": ref,
+        "source_commit": source_sha,
+        "model": model,
+        "transmitted_files": [path for path, _ in files],
+        "input_tokens": prompt_tokens,
+        "initial_finish_reason": initial_finish_reason or "UNKNOWN",
+        "initial_usage": initial_usage or {},
+        "initial_answer": safe_text(initial_answer),
+        "repair_finish_reason": repair_finish_reason or "NOT_ATTEMPTED",
+        "repair_usage": repair_usage or {},
+        "repair_answer": safe_text(repair_answer),
+        "validation_issues": validation_issues,
+    }
+    runner_temp = os.environ.get("RUNNER_TEMP", ".")
+    diagnostic_path = os.path.join(runner_temp, "gigachat-contract-review-diagnostics.json")
+    with open(diagnostic_path, "w", encoding="utf-8") as diagnostic_file:
+        json.dump(diagnostics, diagnostic_file, ensure_ascii=False, indent=2)
+        diagnostic_file.write("\n")
+
+    run_id = os.environ.get("GITHUB_RUN_ID", "")
+    server = os.environ.get("GITHUB_SERVER_URL", "https://github.com").rstrip("/")
+    repository = os.environ.get("GITHUB_REPOSITORY", "")
+    run_url = f"{server}/{repository}/actions/runs/{run_id}" if run_id else ""
+    summary = (
+        marker + "\n**GigaChat: CONTRACT_REVIEW_QUALITY_GATE = FAIL / NOT ACCEPTED**\n\n"
+        "Отчёт не прошёл строгую проверку. Текст отклонённых ответов и метаданные генерации сохранены "
+        "в диагностическом артефакте этого запуска; они не считаются принятым аудитом.\n\n"
+        "**Ошибки проверки:**\n" + "\n".join("- " + item for item in validation_issues)
+    )
+    if run_url:
+        summary += "\n\n[Открыть GitHub Actions run](" + run_url + ")"
+    try:
+        comment(repository, issue_number, token, summary)
+    except Exception as exc:
+        print("DIAGNOSTIC_COMMENT=FAILED; error=" + error_name(exc))
+    print("DIAGNOSTIC_ARTIFACT=" + diagnostic_path)
+
+def requested_mode(body):
+    """Select one allow-listed runner mode from an explicit issue field."""
+    values = [
+        line.split(":", 1)[1].strip().lower()
+        for line in (body or "").splitlines()
+        if line.strip().lower().startswith("gigachat_mode:")
+    ]
+    if not values:
+        return "implementation_review"
+    if len(values) != 1:
+        raise ValueError("Укажи ровно одно поле GIGACHAT_MODE.")
+    if values[0] not in ("implementation_review", "contract_review"):
+        raise ValueError("GIGACHAT_MODE должен быть implementation_review или contract_review.")
+    return values[0]
+
+
+def requested_paths(body):
+    m = re.search(r"(?ims)^#{1,4}\s*(?:файлы для анализа|files to analyze)\s*\n(.*?)(?=^#{1,4}\s|\Z)", body or "")
+    if not m:
+        return []
+    result = []
+    for line in m.group(1).splitlines():
+        path = re.sub(r"^\s*[-*]\s*", "", line.strip()).strip(chr(96) + " ")
+        if path and not path.startswith("http"):
+            result.append(path)
+    return list(dict.fromkeys(result))
+
+
+def allowed(path):
+    if not path or path.startswith(("/", "\\")) or "\\" in path:
+        return False
+    parts = path.split("/")
+    if any(x in ("", ".", "..") for x in parts):
+        return False
+    p = path.lower()
+    if any(x in {".git", "build", ".gradle", "node_modules", "vendor", "dist"} for x in parts):
+        return False
+    if any(x in p for x in (
+        "secret", "credential", "keystore", "local.properties", ".env",
+        "private_key", "password", "token", ".netrc", ".npmrc", "id_rsa"
+    )) or p.endswith("gradle.properties"):
+        return False
+    if p.endswith((".pem", ".key", ".p12", ".jks", ".keystore", ".png", ".jpg", ".jpeg",
+                   ".pdf", ".apk", ".aab", ".zip", ".jar", ".class", ".so", ".bin")):
+        return False
+    return p.endswith((".md", ".txt", ".csv", ".json", ".kt", ".kts", ".java", ".cpp",
+                       ".hpp", ".h", ".c", ".cmake", ".xml", ".yml", ".yaml", ".gradle"))
+
+
+def secret_findings(text):
+    findings = []
+    for category, pattern in SECRET_PATTERNS:
+        for match in pattern.finditer(text):
+            if category == "credential_assignment":
+                value = (match.group(1) or "").strip().strip("\"'").lower()
+                if value in PLACEHOLDER_VALUES or value.startswith(("your_", "replace_", "example_", "secrets.", "vars.", "env.", "os.environ", "os.getenv", "buildconfig.", "system.getenv", "json.load", "response.", "token.")):
+                    continue
+            findings.append(category)
+            break
+    return sorted(set(findings))
+
+
+def priority(path):
+    p = path.lower()
+    if any(x in p for x in ("master_prompt", "roadmap", "contract", "registry")):
+        return 0
+    if p.startswith(("docs/", "native-core/")):
+        return 1
+    if "/test" in p or p.startswith("tests/"):
+        return 2
+    if p.startswith("app/src/"):
+        return 3
+    if p.startswith(".github/"):
+        return 4
+    return 5
+
+
+def source_remote(repository, control_repository):
+    """Use the authenticated checkout remote for private EAX sources; public Bimob uses HTTPS."""
+    if repository == control_repository:
+        return "origin"
+    return "https://github.com/" + repository + ".git"
+
+
+def read_files(repository, ref, wanted):
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository or ""):
+        raise ValueError("SOURCE_REPOSITORY должен иметь формат owner/repository.")
+    subprocess.run(["git", "check-ref-format", "--branch", ref], check=True,
+                   capture_output=True, text=True, timeout=10)
+    source_url = source_remote(repository, os.environ.get("GITHUB_REPOSITORY", ""))
+    subprocess.run(["git", "fetch", "--no-tags", "--depth=1", source_url, ref], check=True,
+                   capture_output=True, text=True, timeout=90)
+    sha = subprocess.run(["git", "rev-parse", "FETCH_HEAD"], check=True,
+                         capture_output=True, text=True, timeout=10).stdout.strip()
+    names = subprocess.run(["git", "ls-tree", "-r", "--name-only", sha], check=True,
+                           capture_output=True, text=True, timeout=30).stdout.splitlines()
+    known = set(names)
+    missing = [p for p in wanted if p not in known]
+    excluded = [p for p in wanted if p in known and not allowed(p)]
+    chosen = [p for p in wanted if p in known and allowed(p)] if wanted else sorted(
+        (p for p in names if allowed(p)), key=lambda p: (priority(p), p)
+    )[:MAX_FILES]
+    result, total = [], 0
+    for path in chosen:
+        if len(result) >= MAX_FILES or total >= MAX_CONTEXT_CHARS:
+            excluded.append(path + " [лимит контекста]")
+            continue
+        data = subprocess.run(["git", "show", f"{sha}:{path}"], capture_output=True,
+                              timeout=20, check=False).stdout
+        if not data or b"\x00" in data:
+            excluded.append(path + " [пустой или бинарный файл]")
+            continue
+        if len(data) > MAX_RAW_FILE_BYTES:
+            excluded.append(path + " [превышен лимит безопасного сканирования]")
+            continue
+        try:
+            text = data.decode("utf-8")
+        except UnicodeDecodeError:
+            excluded.append(path + " [не UTF-8]")
+            continue
+        findings = secret_findings(text)
+        if findings:
+            raise ValueError("Потенциальные секреты обнаружены в файле " + path
+                             + " (категории: " + ", ".join(findings) + "). Передача контекста отменена.")
+        numbered = "\n".join(f"{i:04d} | {line}" for i, line in enumerate(text.splitlines(), 1))
+        if len(numbered) > MAX_FILE_CHARS:
+            numbered = numbered[:MAX_FILE_CHARS] + "\n[FILE TRUNCATED: per-file limit]"
+        room = MAX_CONTEXT_CHARS - total
+        if len(numbered) > room:
+            numbered = numbered[:room] + "\n[FILE TRUNCATED: total context limit]"
+        result.append((path, numbered))
+        total += len(numbered)
+    return sha, result, missing, excluded
+
+
+def count_tokens(token, model, text, tls):
+    result = request_json(f"{GIGA}/v1/tokens/count", "POST", {"model": model, "input": [text]},
+                          {"Authorization": f"Bearer {token}"}, tls)
+
+    def walk(value):
+        if isinstance(value, dict):
+            for key, item in value.items():
+                if key in ("tokens", "token_count", "count"):
+                    if isinstance(item, int):
+                        return item
+                    if isinstance(item, list) and item and all(isinstance(x, (int, float)) for x in item):
+                        return len(item)
+                found = walk(item)
+                if found is not None:
+                    return found
+        elif isinstance(value, list):
+            for item in value:
+                found = walk(item)
+                if found is not None:
+                    return found
+        return None
+
+    return walk(result)
+
+
+def main():
+    event = event_data()
+    event_name = os.environ.get("GITHUB_EVENT_NAME", "")
+    repo = os.environ["GITHUB_REPOSITORY"]
+    if not is_authorized_trigger(event, event_name, repo):
+        print("TRIGGER=IGNORED")
+        return
+    token = os.environ["GITHUB_TOKEN"]
+    issue = event.get("issue") or {}
+    number = issue.get("number")
+    if not number:
+        raise ValueError("Не найден номер Issue.")
+    issue_data = gh(repo, f"issues/{number}", token)
+    issue_body = issue_data.get("body") or ""
+    ref = target_ref(issue_body)
+    files_wanted = requested_paths(issue_body)
+    source_repo = target_repository(issue_body)
+    mode = requested_mode(issue_body)
+    system_prompt = CONTRACT_SYSTEM if mode == "contract_review" else SYSTEM
+    trigger = str((event.get("comment") or {}).get("id")
+                  or str(issue.get("id") or number) + "-" + str(issue.get("updated_at", "")))
+    marker = f"<!-- nagaplas-gigachat-run:{trigger} -->"
+    old_comments = gh(repo, f"issues/{number}/comments?per_page=100", token)
+    if isinstance(old_comments, list) and any(marker in (x.get("body") or "") for x in old_comments):
+        print("DUPLICATE_EVENT=SKIPPED")
+        return
+    comment(repo, number, token,
+            marker + "\n**GigaChat:** команда принята. Выполняю READ-ONLY анализ ветки " + ref + ".")
+    sha, files, missing, excluded = read_files(source_repo, ref, files_wanted)
+    if not files:
+        raise ValueError("Не найдено доступных текстовых файлов. Проверь ветку и раздел «Файлы для анализа».")
+    auth_key = os.environ.get("GIGACHAT_AUTH_KEY", "")
+    if not auth_key:
+        raise ValueError("Не задан Secret GIGACHAT_AUTH_KEY.")
+    tls = ssl.create_default_context(cafile=os.environ["GIGACHAT_CA_BUNDLE"])
+    auth = Request(
+        "https://ngw.devices.sberbank.ru:9443/api/v2/oauth",
+        data=urlencode({"scope": os.environ.get("GIGACHAT_SCOPE", "GIGACHAT_API_PERS")}).encode("ascii"),
+        headers={"Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json",
+                 "RqUID": str(uuid.uuid4()), "Authorization": f"Basic {auth_key}",
+                 "User-Agent": "NAGAPLAS-GigaChat-Bridge/1.1"},
+        method="POST",
+    )
+    with urlopen(auth, timeout=30, context=tls) as response:
+        access = json.load(response).get("access_token")
+    if not access:
+        raise ValueError("OAuth не вернул Access Token.")
+    models = request_json(f"{GIGA}/v1/models", headers={"Authorization": f"Bearer {access}"}, context=tls)
+    ids = [x.get("id") for x in models.get("data", []) if isinstance(x, dict) and x.get("id")]
+    preferred = os.environ.get("GIGACHAT_MODEL", "")
+    if preferred and preferred not in ids:
+        raise ValueError("GIGACHAT_MODEL отсутствует в каталоге доступных моделей.")
+    model = preferred or ("GigaChat" if "GigaChat" in ids else (ids[0] if ids else ""))
+    if not model:
+        raise ValueError("Каталог GigaChat не содержит моделей.")
+    context = "\n\n".join("===== FILE: " + p + " =====\n" + t for p, t in files)
+    file_manifest = "\n".join("- " + p for p, _ in files)
+    task_instruction = (
+        "Проведи аудит нормативного контракта как частичной партии. Оцени внутреннюю полноту, непротиворечивость, математику, "
+        "предпосылки и доказательства самого текста. Не требуй код для аудита контракта. Не делай вывод о реализации, если код не передан."
+        if mode == "contract_review" else
+        "Проведи анализ текущей реализации относительно задания Issue. Для каждого дефекта укажи path:line-line, ожидаемое и фактическое "
+        "поведение, влияние, воспроизводимый сценарий и минимальную корректировку. Если файлы не содержат реализации, укажи, что аудит "
+        "реализации невозможен."
+    )
+    user_text = (
+        f"GitHub Issue #{number}: {issue_data.get('title', '')}\n\n"
+        f"MODE: {mode}\n"
+        f"SOURCE_REPOSITORY: {source_repo}\n"
+        "ЗАДАНИЕ ВЛАДЕЛЬЦА:\n"
+        f"{issue_body}\n\nВЕТКА: {ref}\nCOMMIT: {sha}\n\n"
+        f"ФАЙЛЫ, ФАКТИЧЕСКИ ПЕРЕДАННЫЕ МОДЕЛИ:\n{file_manifest}\n\n"
+        f"СОДЕРЖИМОЕ ФАЙЛОВ С НУМЕРАЦИЕЙ СТРОК:\n{context}\n\n"
+        f"{task_instruction} "
+        "Перечисли подтверждённые факты, гипотезы, неизвестное, зависимости и недостающие источники. "
+        "Не утверждай, что тесты запускались без доказательств."
+    )
+    prompt_tokens = count_tokens(access, model, system_prompt + "\n\n" + user_text, tls)
+    if prompt_tokens is None:
+        raise ValueError("GigaChat token-count API не вернул точное число токенов. Генерация отменена.")
+    if prompt_tokens > MAX_PROMPT_TOKENS:
+        raise ValueError(f"Контекст превышает лимит защиты {MAX_PROMPT_TOKENS} токенов: {prompt_tokens}. Уточни список файлов.")
+    answer = request_json(
+        f"{GIGA}/v1/chat/completions", "POST",
+        {"model": model, "messages": [{"role": "system", "content": system_prompt},
+                                      {"role": "user", "content": user_text}],
+         "stream": False, "temperature": 0.1, "max_tokens": MAX_CONTRACT_OUTPUT_TOKENS if mode == "contract_review" else MAX_OUTPUT_TOKENS, "repetition_penalty": 1},
+        {"Authorization": f"Bearer {access}"}, tls, timeout=180
+    )
+    choices = answer.get("choices") or []
+    answer_text = (choices[0].get("message") or {}).get("content", "").strip() if choices else ""
+    initial_finish_reason = choices[0].get("finish_reason") if choices else None
+    if not answer_text:
+        raise ValueError("GigaChat вернул пустой ответ.")
+    usage_first = answer.get("usage") or {}
+    if mode == "contract_review" and initial_finish_reason != "stop":
+        incomplete_issue = ["Первичная генерация не завершена (finish_reason=" + str(initial_finish_reason or "UNKNOWN") + ")."]
+        write_contract_failure_diagnostics(
+            number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
+            answer_text, initial_finish_reason, usage_first, incomplete_issue
+        )
+        raise ValueError("CONTRACT_REVIEW_QUALITY_GATE: первичная генерация не завершена.")
+    if mode == "contract_review":
+        output_issues = contract_output_issues(answer_text, files)
+        if output_issues:
+            missing_parts = missing_part_names(output_issues)
+            repair_answer = None
+            repair_finish_reason = None
+            repair_usage = {}
+            if missing_parts is not None:
+                repair_user_text = source_coverage_repair_prompt(missing_parts, files)
+            else:
+                repair_user_text = (
+                    user_text + "\n\nКРИТИЧЕСКАЯ ПРОВЕРКА КАЧЕСТВА: предыдущий ответ не прошёл обязательную проверку. "
+                    "Исправь только перечисленные нарушения, сохрани все подтверждённые findings и все их ID. "
+                    "Не удаляй findings ради прохождения проверки. Каждое finding должно иметь точную ссылку PART-NNN.md:СТРОКА-СТРОКА "
+                    "и отдельную дословную строку ЦИТАТА, реально присутствующую в диапазоне. "
+                    "Не выдумывай номера строк и не ослабляй критерии. "
+                    "\nОшибки предыдущего ответа: " + "; ".join(output_issues) +
+                    "\nПРЕДЫДУЩИЙ ОТВЕТ ДЛЯ ИСПРАВЛЕНИЯ:\n" + answer_text
+                )
+            repair_tokens = count_tokens(access, model, system_prompt + "\n\n" + repair_user_text, tls)
+            if repair_tokens is None or repair_tokens > MAX_PROMPT_TOKENS:
+                write_contract_failure_diagnostics(
+                    number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
+                    answer_text, initial_finish_reason, usage_first, output_issues
+                )
+                raise ValueError("CONTRACT_REVIEW_QUALITY_GATE: невозможно безопасно выполнить целевое исправление в лимите токенов.")
+            repair = request_json(
+                f"{GIGA}/v1/chat/completions", "POST",
+                {"model": model, "messages": [{"role": "system", "content": system_prompt},
+                                              {"role": "user", "content": repair_user_text}],
+                 "stream": False, "temperature": 0.1,
+                 "max_tokens": MAX_CONTRACT_OUTPUT_TOKENS, "repetition_penalty": 1},
+                {"Authorization": f"Bearer {access}"}, tls, timeout=180
+            )
+            repair_choices = repair.get("choices") or []
+            repair_answer = (repair_choices[0].get("message") or {}).get("content", "").strip() if repair_choices else ""
+            repair_finish_reason = repair_choices[0].get("finish_reason") if repair_choices else None
+            repair_usage = repair.get("usage") or {}
+            if not repair_answer or repair_finish_reason != "stop":
+                write_contract_failure_diagnostics(
+                    number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
+                    answer_text, initial_finish_reason, usage_first, output_issues,
+                    repair_answer, repair_finish_reason, repair_usage
+                )
+                raise ValueError("CONTRACT_REVIEW_QUALITY_GATE: целевое исправление пустое или генерация не завершена (finish_reason="
+                                 + str(repair_finish_reason or "UNKNOWN") + ").")
+            if missing_parts is not None:
+                answer_text = answer_text + "\n\n" + repair_answer
+            else:
+                answer_text = repair_answer
+            remaining_issues = contract_output_issues(answer_text, files)
+            if remaining_issues:
+                write_contract_failure_diagnostics(
+                    number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
+                    answer_text, initial_finish_reason, usage_first, remaining_issues,
+                    repair_answer, repair_finish_reason, repair_usage
+                )
+                raise ValueError("CONTRACT_REVIEW_QUALITY_GATE: " + "; ".join(remaining_issues))
+            usage = {
+                key: (usage_first.get(key, 0) if isinstance(usage_first.get(key, 0), int) else 0)
+                     + (repair_usage.get(key, 0) if isinstance(repair_usage.get(key, 0), int) else 0)
+                for key in ("prompt_tokens", "completion_tokens", "total_tokens")
+            }
+            prompt_tokens += repair_tokens
+        else:
+            usage = usage_first
+    else:
+        usage = usage_first
+    missing_list = "\n".join("- " + p for p in missing) or "- Нет"
+    excluded_list = "\n".join("- " + p for p in excluded) or "- Нет"
+    report = (
+        marker + "\n## GigaChat: результат инженерного анализа\n\n"
+        f"**Режим:** {mode}  \n**Исходный репозиторий:** {source_repo}  \n**Ветка:** {ref}  \n**Commit:** {sha}  \n"
+        f"**Файлов передано:** {len(files)}  \n**Входные токены:** {prompt_tokens} (API /tokens/count)  \n"
+        f"**Фактический usage:** prompt {usage.get('prompt_tokens', 'UNKNOWN')}, "
+        f"completion {usage.get('completion_tokens', 'UNKNOWN')}, total {usage.get('total_tokens', 'UNKNOWN')}\n\n"
+        f"### Анализ\n\n{answer_text}\n\n### Переданные файлы\n{file_manifest}\n\n"
+        f"### Запрошенные, но не найденные файлы\n{missing_list}\n\n### Исключённые файлы\n{excluded_list}\n\n"
+        "_READ-ONLY: репозиторий не изменялся. Выводы относятся только к указанному commit и перечисленным файлам._"
+    )
+    if len(report) > 60000:
+        report = report[:59000] + "\n\n[Ответ сокращён до лимита комментария GitHub.]"
+    comment(repo, number, token, report)
+    print(f"GIGACHAT=PASS; issue={number}; model={model}; source_sha={sha}; files={len(files)}")
+    print("TOKEN_USAGE=" + json.dumps(usage, ensure_ascii=False, sort_keys=True))
+
+
+def error_name(exc):
+    if isinstance(exc, HTTPError):
+        return "HTTP " + str(exc.code)
+    if isinstance(exc, URLError):
+        return "network/TLS " + type(exc.reason).__name__
+    return type(exc).__name__
+
+
+if __name__ == "__main__":
+    try:
+        if sys.argv[1:] == ["--check-trigger"]:
+            event = event_data()
+            write_trigger_output(is_authorized_trigger(
+                event, os.environ.get("GITHUB_EVENT_NAME", ""), os.environ.get("GITHUB_REPOSITORY", "")
+            ))
+        else:
+            main()
+    except Exception as exc:
+        print("GIGACHAT=FAIL; error=" + error_name(exc))
+        try:
+            event = event_data()
+            number = (event.get("issue") or {}).get("number")
+            repo = os.environ.get("GITHUB_REPOSITORY", "")
+            token = os.environ.get("GITHUB_TOKEN", "")
+            if number and repo and token:
+                comment(repo, number, token,
+                        "**GigaChat Bridge: ошибка выполнения.**\n\nТип ошибки: "
+                        + error_name(exc) + ". Секреты и тела ответов API не публикуются.")
+        except Exception:
+            pass
+        raise
+,
+                block
+            )
+            if not quote_match:
+                issues.append("SOURCE COVERAGE ADDENDUM для " + part + " не содержит отдельную дословную цитату")
+                continue
+            quote = re.sub(r"\s+", " ", quote_match.group(1)).strip()
+            quote_verified = False
+            for citation in part_citations:
+                first, last = int(citation.group(2)), int(citation.group(3))
+                cited_text = re.sub(
+                    r"\s+", " ",
+                    " ".join(numbered_sources[part].get(n, "") for n in range(first, last + 1))
+                ).strip()
+                if quote and quote in cited_text:
+                    quote_verified = True
+                    break
+            if not quote_verified:
+                issues.append("SOURCE COVERAGE ADDENDUM для " + part + " содержит цитату вне указанного диапазона")
+
     missing_part_citations = sorted(set(source_by_name) - cited_parts)
     if missing_part_citations:
         issues.append("В отчёте отсутствуют точные ссылки на переданные части: " + ", ".join(missing_part_citations))
