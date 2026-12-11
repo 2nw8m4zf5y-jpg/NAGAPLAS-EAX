@@ -77,10 +77,10 @@ jobs:
         if: steps.command.outputs.triggered == 'true'
         shell: bash
         env:
-          GIGACHAT_AUTH_KEY: \${{ secrets.GIGACHAT_AUTH_KEY }}
+          GIGACHAT_AUTH_KEY: ${{ secrets.GIGACHAT_AUTH_KEY }}
         run: |
           set -euo pipefail
-          if [[ -z "\${GIGACHAT_AUTH_KEY}" ]]; then
+          if [[ -z "${GIGACHAT_AUTH_KEY}" ]]; then
             echo "::error::Repository secret GIGACHAT_AUTH_KEY is unavailable to this workflow. Add it under Settings > Secrets and variables > Actions > Repository secrets."
             exit 1
           fi

@@ -20,13 +20,13 @@ class ContractOutputGateTests(unittest.TestCase):
     def test_accepts_exact_line_citation_for_each_finding_and_part(self):
         answer = "## FINDINGS\n**ID: B01**\nEvidence PART-001.md:18-22.\nЦИТАТА: «The source evidence line.»"
         self.assertEqual([], runner.contract_output_issues(
-            answer, [("docs/audit/PART-001.md", "source")]
+            answer, [("docs/audit/PART-001.md", "0018 | The source evidence line.\n0019 | another source line")]
         ))
 
     def test_accepts_part_reference_without_md_extension(self):
-        answer = "**ID: B01**\\nEvidence PART-001:18-22."
+        answer = "**ID: B01**\nEvidence PART-001:18-22.\nЦИТАТА: «The source evidence line.»"
         self.assertEqual([], runner.contract_output_issues(
-            answer, [("docs/audit/PART-001.md", "source")]
+            answer, [("docs/audit/PART-001.md", "0018 | The source evidence line.\n0019 | another source line")]
         ))
 
     def test_does_not_require_irrelevant_transmitted_parts_to_be_cited(self):
@@ -76,6 +76,8 @@ class ContractOutputGateTests(unittest.TestCase):
             "0064 | ## 3. Реестр требований R-07…R-29",
             "0070 | | R-07 | JoinPriority |",
             "0071 | | R-08 | X-junction |",
+            "0080 | | R-17 | Semantic no-op |",
+            "0085 | | R-22 | Visual snap indicators |",
             "0093 | ## 4. Mathematical review"
         ])
         answer = "\n".join([
@@ -86,7 +88,7 @@ class ContractOutputGateTests(unittest.TestCase):
             "| R-22 | Visual snap indicators | UNDERSPECIFIED | PART-001.md:85-85 |",
             "## FINDINGS",
             "**ID: B01**",
-            "Problem PART-001.md:70-71"
+            "Problem PART-001.md:70-71. ЦИТАТА: «JoinPriority»"
         ])
         self.assertEqual([], runner.contract_output_issues(answer, [("PART-001.md", source)]))
 
