@@ -230,7 +230,7 @@ def contract_output_issues(answer_text, files):
             section = answer_text[header.end():section_end]
             section_ids = list(id_line_pattern.finditer(section))
             if not section_ids:
-                issues.append(f"Раздел {header.group(1)} не содержит отдельного уникального ID finding")
+                issues.append(f"Раздел {header.group(1)} не имеет уникального ID finding")
                 continue
             for match in section_ids:
                 findings.append((header.end() + match.start(), match.group(1), header.group(1)))
