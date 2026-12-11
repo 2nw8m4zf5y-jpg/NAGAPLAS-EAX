@@ -23,20 +23,22 @@ class ContractOutputGateTests(unittest.TestCase):
             answer, [("docs/audit/PART-001.md", "0018 | The source evidence line.\n0019 | another source line")]
         ))
 
-    def test_accepts_part_reference_without_md_extension(self):
+    def test_rejects_part_reference_without_md_extension(self):
         answer = "**ID: B01**\nEvidence PART-001:18-19.\nЦИТАТА: «The source evidence line.»"
-        self.assertEqual([], runner.contract_output_issues(
+        issues = runner.contract_output_issues(
             answer, [("docs/audit/PART-001.md", "0018 | The source evidence line.\n0019 | another source line")]
-        ))
+        )
+        self.assertTrue(any("точную ссылку" in issue for issue in issues))
 
-    def test_does_not_require_irrelevant_transmitted_parts_to_be_cited(self):
-        answer = "**ID: B01**\nEvidence PART-003:10-11.\nЦИТАТА: «The source evidence line.»"
-        self.assertEqual([], runner.contract_output_issues(answer, [
-            ("docs/audit/PART-001.md", "one"),
-            ("docs/audit/PART-002.md", "two"),
+    def test_requires_every_transmitted_part_to_be_cited(self):
+        answer = "**ID: B01**\nEvidence PART-003.md:10-11.\nЦИТАТА: «The source evidence line.»"
+        issues = runner.contract_output_issues(answer, [
+            ("docs/audit/PART-001.md", "0001 | one"),
+            ("docs/audit/PART-002.md", "0001 | two"),
             ("docs/audit/PART-003.md", "0010 | The source evidence line.\n0011 | three"),
-            ("docs/audit/PART-004.md", "four")
-        ]))
+            ("docs/audit/PART-004.md", "0001 | four")
+        ])
+        self.assertTrue(any("PART-001.md" in issue and "PART-004.md" in issue for issue in issues))
 
     def test_rejects_citation_to_untransmitted_part(self):
         answer = "**ID: B01**\nEvidence PART-005:10-15."
