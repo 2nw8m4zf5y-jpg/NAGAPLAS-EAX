@@ -304,13 +304,13 @@ def target_repository(body):
 def contract_group_finding_markers(section_text):
     """Parse numbered Finding IDs inside severity groups without treating requirement IDs as findings."""
     pattern = re.compile(
-        r"(?im)^\\s*\\d+\\.\\s+(?:\\*\\*)?"
-        r"(?:(BLOCKER|MAJOR|MINOR|OBSERVATION)\\s+)?"
-        r"(?:FINDING\\s+)?(?:ID\\s*:\\s*)?(?!ID\\s*:)"
+        r"(?im)^\s*\d+\.\s+(?:\*\*)?"
+        r"(?:(BLOCKER|MAJOR|MINOR|OBSERVATION)\s+)?"
+        r"(?:FINDING\s+)?(?:ID\s*:\s*)?(?!ID\s*:)"
         r"([A-Za-z0-9][A-Za-z0-9_-]*)"
-        r"(?:\\s*\\([^)]*\\))?(?:\\*\\*)?"
-        r"(?:\\s*[-–—]\\s*(?:\\*\\*)?Severity\\s*:\\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)(?:\\*\\*)?)?"
-        r"(?:\\s*[:：].*)?\\s*$"
+        r"(?:\s*\([^)]*\))?(?:\*\*)?"
+        r"(?:\s*[-–—]\s*(?:\*\*)?Severity\s*:\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)(?:\*\*)?)?"
+        r"(?:\s*[:：].*)?\s*$"
     )
     return [
         (match.start(2), match.group(2), match.group(1), match.group(3))
@@ -910,13 +910,13 @@ def contract_normalize_duplicate_finding_ids(answer_text):
     )
     markers = []
     group_headers = list(re.finditer(
-        r"(?im)^#{1,6}\\s*(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\\s+FINDINGS?\\b[^\\n]*$",
+        r"(?im)^#{1,6}\s*(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s+FINDINGS?\b[^\n]*$",
         report_text
     ))
     if group_headers:
         for index, group_header in enumerate(group_headers):
             next_group = group_headers[index + 1].start() if index + 1 < len(group_headers) else len(report_text)
-            next_heading = re.search(r"(?im)^#{1,6}\\s+", report_text[group_header.end():next_group])
+            next_heading = re.search(r"(?im)^#{1,6}\s+", report_text[group_header.end():next_group])
             section_end = group_header.end() + next_heading.start() if next_heading else next_group
             section = report_text[group_header.end():section_end]
             markers.extend(
@@ -988,13 +988,13 @@ def contract_finding_blocks(original_answer):
     report_text = (original_answer or "")[:min(boundaries)] if boundaries else (original_answer or "")
     markers = []
     group_headers = list(re.finditer(
-        r"(?im)^#{1,6}\\s*(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\\s+FINDINGS?\\b[^\\n]*$",
+        r"(?im)^#{1,6}\s*(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s+FINDINGS?\b[^\n]*$",
         report_text
     ))
     if group_headers:
         for index, group_header in enumerate(group_headers):
             next_group = group_headers[index + 1].start() if index + 1 < len(group_headers) else len(report_text)
-            next_heading = re.search(r"(?im)^#{1,6}\\s+", report_text[group_header.end():next_group])
+            next_heading = re.search(r"(?im)^#{1,6}\s+", report_text[group_header.end():next_group])
             section_end = group_header.end() + next_heading.start() if next_heading else next_group
             section = report_text[group_header.end():section_end]
             markers.extend(
@@ -1011,19 +1011,19 @@ def contract_finding_blocks(original_answer):
             )
         else:
             patterns = (
-                re.compile(r"(?im)^\\s*(?:\\d+\\.\\s*)?(?:\\*\\*)?(ID-FINDING-\\d+)(?:\\*\\*)?\\s*$"),
+                re.compile(r"(?im)^\s*(?:\d+\.\s*)?(?:\*\*)?(ID-FINDING-\d+)(?:\*\*)?\s*$"),
                 re.compile(
-                    r"(?im)^\\s*(?:[-*+]\\s+)?(?:\\d+\\.\\s*)?(?:\\*\\*)?(?:FINDING\\s+)?ID\\s*:\\s*"
+                    r"(?im)^\s*(?:[-*+]\s+)?(?:\d+\.\s*)?(?:\*\*)?(?:FINDING\s+)?ID\s*:\s*"
                     r"([A-Za-z0-9][A-Za-z0-9_-]*)"
-                    r"(?:\\s*\\([^)]*\\))?\\s*(?:\\*\\*)?\\s*$"
+                    r"(?:\s*\([^)]*\))?\s*(?:\*\*)?\s*$"
                 ),
                 re.compile(
-                    r"(?im)^\\s*[-*+]\\s+(?:\\*\\*)?(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\\s+"
-                    r"([A-Za-z0-9][A-Za-z0-9_-]*)(?:\\*\\*)?\\s*[:：].*$"
+                    r"(?im)^\s*[-*+]\s+(?:\*\*)?(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s+"
+                    r"([A-Za-z0-9][A-Za-z0-9_-]*)(?:\*\*)?\s*[:：].*$"
                 ),
                 re.compile(
-                    r"(?im)^\\s*#{1,6}\\s*(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\\s*"
-                    r"\\(\\s*ID:\\s*([A-Za-z0-9][A-Za-z0-9_-]*)\\s*\\)(?:\\s*[:：].*)?$"
+                    r"(?im)^\s*#{1,6}\s*(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s*"
+                    r"\(\s*ID:\s*([A-Za-z0-9][A-Za-z0-9_-]*)\s*\)(?:\s*[:：].*)?$"
                 )
             )
             for pattern in patterns:
