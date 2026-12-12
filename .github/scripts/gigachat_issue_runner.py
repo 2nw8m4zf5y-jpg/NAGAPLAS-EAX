@@ -1876,6 +1876,69 @@ def contract_normalize_source_coverage_entries(entries, files):
         )
     return normalized
 
+def contract_normalize_source_coverage_response(answer_text, part, files):
+    """Canonicalize one model coverage response from its validated local citations."""
+    if not answer_text or not re.search(
+        r"(?im)^##\s+SOURCE COVERAGE ADDENDUM\s*$", answer_text
+    ):
+        raise ValueError("Ответ source coverage не содержит ровно ожидаемый раздел.")
+    if re.search(r"\bUNREVIEWED\s*(?:[:(]|$)", answer_text, re.IGNORECASE):
+        raise ValueError("Ответ source coverage содержит UNREVIEWED и не подтверждает фактическое изучение части.")
+
+    source_by_name = {
+        os.path.basename(path): text
+        for path, text in files
+        if re.fullmatch(r"PART-\d{3}\.md", os.path.basename(path))
+    }
+    if part not in source_by_name:
+        raise ValueError("Отсутствует переданный PART-файл для source coverage: " + part)
+
+    numbered = {}
+    for source_line in source_by_name[part].splitlines():
+        match = re.match(r"^(\d{4})\s*\|\s?(.*)$", source_line)
+        if match:
+            numbered[int(match.group(1))] = match.group(2)
+    if not numbered:
+        raise ValueError("Переданный PART-файл не содержит локальной нумерации строк: " + part)
+
+    citation_pattern = re.compile(
+        r"\b(PART-\d{3}\.md)\s*:\s*(\d+)\s*[-–]\s*(\d+)\b"
+    )
+    citations = list(citation_pattern.finditer(answer_text))
+    if not citations:
+        raise ValueError("Ответ source coverage не содержит локальных ссылок на исходник.")
+    if any(match.group(1) != part for match in citations):
+        raise ValueError("Ответ source coverage содержит ссылки на посторонние PART-файлы.")
+
+    # Validate every model-selected candidate first. A valid candidate cannot
+    # hide an invalid/global range elsewhere in the same response.
+    for citation in citations:
+        first, last = int(citation.group(2)), int(citation.group(3))
+        if (
+            first > last
+            or first not in numbered
+            or last not in numbered
+            or last - first + 1 > len(numbered)
+            or any(number not in numbered for number in range(first, last + 1))
+        ):
+            raise ValueError("Ответ source coverage содержит диапазон вне локальных границ " + part + ".")
+
+    # Select the first candidate that yields a substantive <=10-line excerpt.
+    # Heading-only/metadata candidates are skipped, never silently accepted.
+    candidate_errors = []
+    for citation in citations:
+        first, last = int(citation.group(2)), int(citation.group(3))
+        entry = "### " + part + "\n" + part + ":" + str(first) + "-" + str(last)
+        try:
+            return contract_normalize_source_coverage_entries([entry], files)
+        except ValueError as exc:
+            candidate_errors.append(str(exc))
+    raise ValueError(
+        "Ни один локальный диапазон source coverage не содержит допустимого содержательного фрагмента: "
+        + "; ".join(candidate_errors)
+    )
+
+
 def contract_source_coverage_retry_prompt(original_prompt, previous_answer, part, validation_issues, files=None):
     """Build one bounded retry from the exact local numbered PART file, without rejected model output."""
     if not original_prompt or not part or not validation_issues:
@@ -2572,6 +2635,18 @@ def main():
                         part_entries = contract_normalize_source_coverage_entries(part_entries, files)
                     except ValueError as exc:
                         validation_issues = [str(exc)]
+                        # GigaChat may emit several valid local candidate citations without
+                        # the canonical PART heading. Salvage only when every candidate is
+                        # within this exact PART and at least one yields a substantive quote.
+                        try:
+                            part_entries = contract_normalize_source_coverage_response(
+                                part_answer, part, files
+                            )
+                            validation_issues = []
+                        except ValueError as fallback_exc:
+                            validation_issues.append(
+                                "Source coverage candidate normalization failed: " + str(fallback_exc)
+                            )
 
                 retry_used = False
                 retry_answer = ""

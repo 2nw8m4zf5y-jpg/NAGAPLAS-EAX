@@ -1705,6 +1705,52 @@ class ContractOutputGateTests(unittest.TestCase):
                 ["range invalid"], [("PART-002.md", "0001 | Different part.")]
             )
 
+    def test_source_coverage_response_selects_first_substantive_valid_local_candidate(self):
+        lines = [f"Context line {number} with enough substantive source text." for number in range(1, 69)]
+        lines.extend([
+            "| ID | Requirement area |",
+            "| R-07 | JoinPriority tuple; canonical ordering and NaN behavior. |",
+            "A later substantive source line for a separate requirement."
+        ])
+        source = "\n".join(f"{number:04d} | {line}" for number, line in enumerate(lines, start=1))
+        answer = "\n".join([
+            "## SOURCE COVERAGE ADDENDUM",
+            "PART-001.md:1-10 — header-only candidate",
+            "PART-001.md:69-70 — verified R-07 register row",
+            "PART-001.md:89-90 — verified semantic no-op row"
+        ])
+        entries = runner.contract_normalize_source_coverage_response(
+            answer, "PART-001.md", [("PART-001.md", source)]
+        )
+        self.assertIn("PART-001.md:69-70", entries[0])
+        self.assertIn("R-07 | JoinPriority tuple", entries[0])
+        self.assertNotIn("PART-001.md:1-10", entries[0])
+
+    def test_source_coverage_response_rejects_global_or_out_of_file_ranges(self):
+        source = "\n".join(
+            f"{number:04d} | Substantive local source statement {number}."
+            for number in range(1, 100)
+        )
+        answer = (
+            "## SOURCE COVERAGE ADDENDUM\n"
+            "PART-001.md:68-109 — global range"
+        )
+        with self.assertRaisesRegex(ValueError, "вне локальных границ"):
+            runner.contract_normalize_source_coverage_response(
+                answer, "PART-001.md", [("PART-001.md", source)]
+            )
+
+    def test_source_coverage_response_rejects_unreviewed_even_if_range_exists(self):
+        source = "0001 | Substantive local source statement with enough detail."
+        answer = (
+            "## SOURCE COVERAGE ADDENDUM\n"
+            "PART-001.md:1-1 — UNREVIEWED because the part seems irrelevant."
+        )
+        with self.assertRaisesRegex(ValueError, "UNREVIEWED"):
+            runner.contract_normalize_source_coverage_response(
+                answer, "PART-001.md", [("PART-001.md", source)]
+            )
+
     def test_source_coverage_normalizer_rejects_heading_only_and_missing_ranges(self):
         files = [("PART-004.md", "0001 | # Heading only\n0002 | Substantive content for source coverage.")]
         with self.assertRaisesRegex(ValueError, "только заголовок"):
