@@ -98,6 +98,49 @@ class FindingEvidenceRepairTests(unittest.TestCase):
             entries
         )
 
+    def test_extract_addendum_accepts_one_matching_finding_heading_before_section(self):
+        response = "\n".join([
+            "### ID-FIND-001",
+            "## FINDING EVIDENCE ADDENDUM",
+            "### ID-FIND-001",
+            "PART-003.md:9-11",
+            "ЦИТАТА: «An exact source quote that supports this finding.»"
+        ])
+        entries = runner.contract_extract_addendum_entries(
+            response, "## FINDING EVIDENCE ADDENDUM", ["ID-FIND-001"]
+        )
+        self.assertEqual(
+            ["### ID-FIND-001\nPART-003.md:9-11\nЦИТАТА: «An exact source quote that supports this finding.»"],
+            entries
+        )
+
+    def test_extract_addendum_rejects_mismatched_finding_heading_before_section(self):
+        response = "\n".join([
+            "### C02-B01",
+            "## FINDING EVIDENCE ADDENDUM",
+            "### ID-FIND-001",
+            "PART-003.md:9-11"
+        ])
+        with self.assertRaisesRegex(ValueError, "Перед разделом addendum"):
+            runner.contract_extract_addendum_entries(
+                response, "## FINDING EVIDENCE ADDENDUM", ["ID-FIND-001"]
+            )
+
+    def test_evidence_repair_prompt_uses_requested_id_instead_of_fixed_example(self):
+        files = [("PART-003.md", "0009 | An exact source sentence supporting this finding.")]
+        original = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER FINDINGS",
+            "1. **ID-FIND-001: C02-B01 — finding title**",
+            "- Severity: BLOCKER",
+            "PART-003.md:9-9"
+        ])
+        prompt = runner.contract_evidence_repair_prompt(
+            ["ID-FIND-001"], [], files, original
+        )
+        self.assertIn("Пример заголовка для текущего пакета: `### ID-FIND-001`", prompt)
+        self.assertNotIn("Пример заголовка: `### C02-B01`", prompt)
+
     def test_extract_addendum_accepts_sectionless_single_finding_retry(self):
         response = "\n".join([
             "### C02-B01",

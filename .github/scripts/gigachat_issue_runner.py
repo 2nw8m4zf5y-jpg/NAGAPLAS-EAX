@@ -1088,8 +1088,15 @@ def contract_extract_addendum_entries(response_text, section_heading, expected_h
     section_id = matches[0].group(1) if section_heading == "## FINDING EVIDENCE ADDENDUM" else None
     if section_id and (not expected_headers or section_id != expected_headers[0]):
         raise ValueError("ID в заголовке FINDING EVIDENCE ADDENDUM не совпадает с первым запрошенным Finding ID.")
-    if (response_text or "")[:matches[0].start()].strip():
-        raise ValueError("Перед разделом addendum обнаружен посторонний текст.")
+    prefix = (response_text or "")[:matches[0].start()]
+    if prefix.strip():
+        prefix_lines = [line.strip() for line in prefix.splitlines() if line.strip()]
+        expected_duplicate = "### " + expected_headers[0] if len(expected_headers) == 1 else None
+        if len(prefix_lines) == 1 and expected_duplicate and prefix_lines[0] == expected_duplicate:
+            response_text = (response_text or "")[matches[0].start():]
+            matches = list(re.finditer(heading_pattern, response_text))
+        else:
+            raise ValueError("Перед разделом addendum обнаружен посторонний текст.")
     section_start = matches[0].end()
     next_section = re.search(r"(?im)^##\s+", (response_text or "")[section_start:])
     if next_section:
@@ -1525,6 +1532,7 @@ def contract_finding_evidence_retry_prompt(original_prompt, previous_answer, fin
         original_prompt
         + "\n\nЭТО ОДНА ПОВТОРНАЯ ПОПЫТКА ДЛЯ ТОГО ЖЕ ПАКЕТА. "
         + "Исправь только перечисленные ошибки, не расширяй состав Findings. "
+        + "Первая непустая строка ответа должна быть ровно `## FINDING EVIDENCE ADDENDUM`; не выводи заголовки Finding до этого раздела. "
         + "Верни ровно один раздел ## FINDING EVIDENCE ADDENDUM и ровно эти блоки в этом порядке: "
         + manifest + ". Например, первый заголовок должен быть ровно ### " + finding_ids[0]
         + "; остальные заголовки должны использовать соответствующий ID из списка. Не пиши ID: перед ID. "
@@ -1611,7 +1619,7 @@ def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_
             "запрошенного Finding ID, строго в указанном порядке. Заголовок каждого блока должен "
             "содержать ровно один префикс Markdown `### ` и затем точный Finding ID из списка. "
             "Не пиши дополнительные символы решётки перед ID, не добавляй слово ID или двоеточие. "
-            "Пример заголовка: `### C02-B01`. Не добавляй и не повторяй ID. "
+            "Пример заголовка для текущего пакета: `### " + finding_ids[0] + "`. Не добавляй и не повторяй ID. "
             "Для каждого подтверждённого Finding укажи PART: PART-NNN.md и одну строку ЦИТАТА: «...» длиной 20–500 символов, "
             "которая является одним непрерывным фрагментом исходного текста. Не объединяй несколько предложений или пунктов списка, "
             "не заменяй переносы строк точками с запятой, не удаляй маркеры списка и не пересказывай текст. Выбери одно предложение "
@@ -2320,6 +2328,7 @@ def main():
                                 batch_validation_issues = retry_issues
                             else:
                                 batch_entries = retry_entries
+                                batch_validation_issues = []
 
                 if batch_validation_issues:
                     repair_metadata["failed_finding_batch"] = {
