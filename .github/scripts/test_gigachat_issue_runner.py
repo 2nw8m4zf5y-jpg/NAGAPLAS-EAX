@@ -1123,6 +1123,41 @@ class GigaChatSeverityGroupFindingTests(unittest.TestCase):
         )
 
 
+class SourceCoverageCaseNormalizationTests(unittest.TestCase):
+    def test_case_only_model_quote_difference_is_canonicalized_to_exact_source(self):
+        files = [("PART-001.md", "0001 | NAGAPLAS / BIMOB — INDEPENDENT ENGINEERING AUDIT REPORT (V2).")]
+        raw = ["\\n".join([
+            "### PART-001.md",
+            "ЦИТАТА: «NAGAPLAS / Bimob — INDEPENDENT ENGINEERING AUDIT REPORT (V2)»"
+        ])]
+        normalized = runner.contract_normalize_source_coverage_entries(raw, files)
+        self.assertEqual(
+            ["### PART-001.md\\nPART-001.md:1-1\\nЦИТАТА: «NAGAPLAS / BIMOB — INDEPENDENT ENGINEERING AUDIT REPORT (V2).»"],
+            normalized
+        )
+
+    def test_quote_resolver_remains_case_sensitive_by_default(self):
+        files = [("PART-001.md", "0001 | NAGAPLAS / BIMOB — INDEPENDENT ENGINEERING AUDIT REPORT (V2).")]
+        with self.assertRaises(ValueError):
+            runner.contract_resolve_quote_to_source(
+                "NAGAPLAS / Bimob — INDEPENDENT ENGINEERING AUDIT REPORT (V2)", files
+            )
+
+class InvalidCitationRepairTargetTests(unittest.TestCase):
+    def test_missing_local_source_range_is_attributed_to_owning_finding(self):
+        report = "\\n".join([
+            "## FINDINGS",
+            "### BLOCKER FINDINGS",
+            "1. **B01: finding with invalid source range**",
+            "ЦИТАТА: «An exact source quote that supports this finding.»",
+            "ССЫЛКА: PART-003.md:114-116"
+        ])
+        files = [("PART-003.md", "0114 | Available source line one.\\n0115 | Available source line two.")]
+        issues = runner.contract_output_issues(report, files)
+        targets, missing = runner.contract_repair_targets(issues)
+        self.assertIn("B01", targets)
+        self.assertEqual([], missing)
+
 class SourceDerivedClauseRegisterTests(unittest.TestCase):
     def source(self):
         rows = [
