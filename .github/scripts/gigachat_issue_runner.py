@@ -399,13 +399,18 @@ def contract_output_issues(answer_text, files):
             next_heading = re.search(r"(?im)^#{1,6}\s+", report_text[header.end():])
             if next_heading:
                 section_end = min(section_end, header.end() + next_heading.start())
-            if header.group(2):
+            if header.group(2) and not re.fullmatch(r"[A-Z]+X+", header.group(2), re.IGNORECASE):
                 findings.append((header.start(), header.group(2), header.group(1)))
                 continue
             section = report_text[header.end():section_end]
             # Prefer explicit numbered/list Finding markers. A subordinate "ID: R-08"
             # is often a requirement reference and must not override "C02-B01: R-08".
             section_ids = list(finding_list_severity_pattern.finditer(section))
+            if not section_ids:
+                numbered_short_id_pattern = re.compile(
+                    r"(?im)^\s*\d+\.\s+(?:\*\*)?([A-Za-z][A-Za-z0-9_-]*)(?:\*\*)?\s*[:：].*$"
+                )
+                section_ids = list(numbered_short_id_pattern.finditer(section))
             if not section_ids:
                 section_ids = list(finding_list_pattern.finditer(section))
             if not section_ids:
@@ -940,37 +945,55 @@ def contract_finding_blocks(original_answer):
     ]
     report_text = (original_answer or "")[:min(boundaries)] if boundaries else (original_answer or "")
     markers = []
-    severity_markers = contract_severity_list_finding_markers(report_text)
-    if severity_markers:
-        # Requirement-reference ID lines inside severity-list Findings are not Finding markers.
-        markers.extend(
-            (id_start, finding_id)
-            for _, id_start, _, finding_id, _ in severity_markers
+    group_headers = list(re.finditer(
+        r"(?im)^#{1,6}\s*(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s+FINDINGS?\b[^\n]*$",
+        report_text
+    ))
+    if group_headers:
+        numbered_short_id_pattern = re.compile(
+            r"(?im)^\s*\d+\.\s+(?:\*\*)?([A-Za-z][A-Za-z0-9_-]*)(?:\*\*)?\s*[:：].*$"
         )
-    else:
-        patterns = (
-            re.compile(
-                r"(?im)^\s*(?:\d+\.\s*)?(?:\*\*)?(ID-FINDING-\d+)(?:\*\*)?\s*$"
-            ),
-            re.compile(
-                r"(?im)^\s*(?:[-*+]\s+)?(?:\d+\.\s*)?(?:\*\*)?(?:FINDING\s+)?ID\s*:\s*"
-                r"([A-Za-z0-9][A-Za-z0-9_-]*)"
-                r"(?:\s*\([^)]*\))?\s*(?:\*\*)?\s*$"
-            ),
-            re.compile(
-                r"(?im)^\s*[-*+]\s+(?:\*\*)?"
-                r"(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s+"
-                r"([A-Za-z0-9][A-Za-z0-9_-]*)"
-                r"(?:\*\*)?\s*[:：].*$"
-            ),
-            re.compile(
-                r"(?im)^\s*#{1,6}\s*(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s*"
-                r"\(\s*ID:\s*([A-Za-z0-9][A-Za-z0-9_-]*)\s*\)"
-                r"(?:\s*[:：].*)?$"
+        for index, group_header in enumerate(group_headers):
+            next_group = group_headers[index + 1].start() if index + 1 < len(group_headers) else len(report_text)
+            next_heading = re.search(r"(?im)^#{1,6}\s+", report_text[group_header.end():next_group])
+            section_end = group_header.end() + next_heading.start() if next_heading else next_group
+            section = report_text[group_header.end():section_end]
+            markers.extend(
+                (group_header.end() + match.start(1), match.group(1))
+                for match in numbered_short_id_pattern.finditer(section)
             )
-        )
-        for pattern in patterns:
-            markers.extend((match.start(1), match.group(1)) for match in pattern.finditer(report_text))
+    else:
+        severity_markers = contract_severity_list_finding_markers(report_text)
+        if severity_markers:
+            # Requirement-reference ID lines inside severity-list Findings are not Finding markers.
+            markers.extend(
+                (id_start, finding_id)
+                for _, id_start, _, finding_id, _ in severity_markers
+            )
+        else:
+            patterns = (
+                re.compile(
+                    r"(?im)^\s*(?:\d+\.\s*)?(?:\*\*)?(ID-FINDING-\d+)(?:\*\*)?\s*$"
+                ),
+                re.compile(
+                    r"(?im)^\s*(?:[-*+]\s+)?(?:\d+\.\s*)?(?:\*\*)?(?:FINDING\s+)?ID\s*:\s*"
+                    r"([A-Za-z0-9][A-Za-z0-9_-]*)"
+                    r"(?:\s*\([^)]*\))?\s*(?:\*\*)?\s*$"
+                ),
+                re.compile(
+                    r"(?im)^\s*[-*+]\s+(?:\*\*)?"
+                    r"(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s+"
+                    r"([A-Za-z0-9][A-Za-z0-9_-]*)"
+                    r"(?:\*\*)?\s*[:：].*$"
+                ),
+                re.compile(
+                    r"(?im)^\s*#{1,6}\s*(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s*"
+                    r"\(\s*ID:\s*([A-Za-z0-9][A-Za-z0-9_-]*)\s*\)"
+                    r"(?:\s*[:：].*)?$"
+                )
+            )
+            for pattern in patterns:
+                markers.extend((match.start(1), match.group(1)) for match in pattern.finditer(report_text))
     markers.sort(key=lambda item: item[0])
     unique = []
     seen_positions = set()
@@ -1143,16 +1166,15 @@ def contract_resolve_quote_prefix_to_source(quote, files):
 def contract_finding_source_ranges(original_answer):
     """Return source ranges explicitly attached to each original Finding block."""
     citation_pattern = re.compile(
-        r"\b(PART-\d{3}\.md)\s*:\s*(\d+)\s*[-–]\s*(\d+)\b"
+        r"\b(PART-\d{3})(?:\.md)?\s*:\s*(\d+)\s*[-–]\s*(\d+)\b"
     )
     allowed = {}
     for finding_id, block in contract_finding_blocks(original_answer or "").items():
         allowed[finding_id] = [
-            (match.group(1), int(match.group(2)), int(match.group(3)))
+            (match.group(1) + ".md", int(match.group(2)), int(match.group(3)))
             for match in citation_pattern.finditer(block)
         ]
     return allowed
-
 
 def contract_normalize_finding_addendum_entries(entries, files, original_answer=None):
     """Resolve exact model quotes to local source lines; preserve unsupported dispositions."""
@@ -1184,8 +1206,11 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
             raise ValueError("Finding evidence block имеет некорректный ID header.")
         finding_id = header.group(1)
         original_block = original_blocks.get(finding_id, "")
+        original_citation_pattern = re.compile(
+            r"\b(PART-\d{3})(?:\.md)?\s*:\s*(\d+)\s*[-–]\s*(\d+)\b"
+        )
         original_parts = list(dict.fromkeys(
-            match.group(1) for match in citation_pattern.finditer(original_block)
+            match.group(1) + ".md" for match in original_citation_pattern.finditer(original_block)
         ))
         valid_original_ranges = []
         for allowed_part, allowed_first, allowed_last in allowed_source_ranges.get(finding_id, []):
