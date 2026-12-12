@@ -164,7 +164,7 @@ Hence \(t_{ij}^{\max}\) is the maximum of the linear objective \(vc-r\sigma\) ov
 -h_i^R\le v\sigma+rc\le h_i^L.
 \]
 
-The feasible region is a compact convex polygonal set with at most six extreme points; it may be lower-dimensional (a segment or point) or empty. If nonempty, its maximum is attained at an extreme point. A finite exact algorithm can therefore:
+The feasible region is the intersection of the four rectangle half-planes and the two strip half-planes, hence it is a bounded intersection of at most six closed half-planes. Under the positive-domain assumptions proved in Lemma 2 it has nonempty interior; its boundary therefore has at most six sides and at most six vertices. If degenerate cases are admitted outside those assumptions, the intersection may instead be a segment, point, or empty set, each with at most two extreme points. If nonempty, the linear objective attains its maximum at an extreme point. A finite exact algorithm can therefore:
 
 1. construct the rectangle;
 2. clip it by the two strip half-planes;
