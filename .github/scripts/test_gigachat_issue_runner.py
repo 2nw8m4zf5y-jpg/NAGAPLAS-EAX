@@ -91,6 +91,37 @@ class ContractOutputGateTests(unittest.TestCase):
         ])
         self.assertEqual([], runner.contract_output_issues(answer, files))
 
+    def test_source_coverage_entries_are_exact_and_pass_the_strict_gate(self):
+        files = [
+            ("docs/PART-004.md", "0001 | **Header row**\\n0002 | Second source line")
+        ]
+        entries = runner.contract_source_coverage_entries(["PART-004.md"], files)
+        self.assertEqual(
+            ["### PART-004.md\\nPART-004.md:1-1\\nЦИТАТА: «**Header row**»"],
+            entries
+        )
+        answer = "## SOURCE COVERAGE ADDENDUM\\n\\n" + "\\n\\n".join(entries)
+        self.assertEqual([], runner.contract_output_issues(answer, files))
+
+    def test_source_coverage_entries_skip_ambiguous_quote_delimiters(self):
+        files = [
+            ("PART-004.md", '0001 | ambiguous "quoted" line\\n0002 | Safe source line')
+        ]
+        self.assertEqual(
+            ["### PART-004.md\\nPART-004.md:2-2\\nЦИТАТА: «Safe source line»"],
+            runner.contract_source_coverage_entries(["PART-004.md"], files)
+        )
+
+    def test_source_coverage_entries_reject_missing_or_unquotable_source(self):
+        with self.assertRaises(ValueError):
+            runner.contract_source_coverage_entries(
+                ["PART-004.md"], [("PART-001.md", "0001 | other")]
+            )
+        with self.assertRaises(ValueError):
+            runner.contract_source_coverage_entries(
+                ["PART-004.md"], [("PART-004.md", '0001 | "only ambiguous"')]
+            )
+
     def test_appended_source_coverage_rejects_quote_outside_cited_range(self):
         files = [
             ("PART-001.md", "0001 | Part one heading"),

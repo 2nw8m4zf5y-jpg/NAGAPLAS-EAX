@@ -595,6 +595,38 @@ def contract_extract_addendum_entries(response_text, section_heading, expected_h
     return entries
 
 
+def contract_source_coverage_entries(missing_parts, files):
+    """Build source-coverage citations mechanically from exact numbered source lines."""
+    source_by_name = {
+        os.path.basename(path): text
+        for path, text in files
+        if re.fullmatch(r"PART-\\d{3}\\.md", os.path.basename(path))
+    }
+    entries = []
+    for part in missing_parts:
+        if part not in source_by_name:
+            raise ValueError("Отсутствует исходная часть для source coverage: " + part)
+        selected = None
+        for line in source_by_name[part].splitlines():
+            match = re.match(r"^(\\d{4})\\s*\\|\\s?(.*)$", line)
+            if not match:
+                continue
+            quote = match.group(2).strip()
+            # Keep the one-line quote parser unambiguous and copy source text verbatim.
+            if quote and "»" not in quote and '"' not in quote:
+                selected = (int(match.group(1)), quote)
+                break
+        if selected is None:
+            raise ValueError("В исходной части нет безопасной однострочной цитаты: " + part)
+        line_number, quote = selected
+        entries.append(
+            "### " + part + "\\n"
+            + part + ":" + str(line_number) + "-" + str(line_number) + "\\n"
+            + "ЦИТАТА: «" + quote + "»"
+        )
+    return entries
+
+
 def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_answer):
     """Request one bounded addendum type using only the selected finding blocks and sources."""
     if finding_ids and missing_parts:
@@ -1104,113 +1136,51 @@ def main():
                 repair_answer = finding_addendum
                 repair_finish_reason = "stop"
 
-            # Request source coverage separately, one source part per bounded response.
+            # Source coverage is a mechanical provenance check, not a semantic Finding.
+            # Build exact line citations locally from the transmitted source bytes instead
+            # of asking the language model to reproduce a trivial reference format.
             _, remaining_parts = contract_repair_targets(
                 contract_output_issues(answer_text, files)
             )
-            coverage_entries = []
-            for part in remaining_parts:
-                coverage_user_text = contract_evidence_repair_prompt(
-                    [], [part], files, answer_text
+            try:
+                coverage_entries = contract_source_coverage_entries(remaining_parts, files)
+            except ValueError as exc:
+                repair_metadata["source_coverage_followup"] = [{
+                    "requested_parts": remaining_parts,
+                    "status": "BLOCKED_SOURCE_FORMAT",
+                    "reason": str(exc)
+                }]
+                write_contract_failure_diagnostics(
+                    number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
+                    answer_text, initial_finish_reason, usage_first,
+                    ["Deterministic source coverage generation failed: " + str(exc)],
+                    repair_answer, repair_finish_reason, repair_usage, repair_metadata
                 )
-                part_tokens = count_tokens(
-                    access, model, system_prompt + "\n\n" + coverage_user_text, tls
-                )
-                if part_tokens is None or part_tokens > MAX_PROMPT_TOKENS:
-                    write_contract_failure_diagnostics(
-                        number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
-                        answer_text, initial_finish_reason, usage_first,
-                        ["Source coverage repair exceeded the safe prompt token limit."],
-                        repair_answer, repair_finish_reason, repair_usage, repair_metadata
-                    )
-                    raise ValueError(
-                        "CONTRACT_REVIEW_QUALITY_GATE: source coverage превышает безопасный лимит токенов."
-                    )
-                coverage_tokens += part_tokens
-                coverage_response = request_json(
-                    f"{GIGA}/v1/chat/completions", "POST",
-                    {"model": model,
-                     "messages": [{"role": "system", "content": system_prompt},
-                                  {"role": "user", "content": coverage_user_text}],
-                     "stream": False, "temperature": 0.1,
-                     "max_tokens": MAX_CONTRACT_OUTPUT_TOKENS, "repetition_penalty": 1},
-                    {"Authorization": f"Bearer {access}"}, tls, timeout=180
-                )
-                coverage_choices = coverage_response.get("choices") or []
-                part_answer = (
-                    (coverage_choices[0].get("message") or {}).get("content", "").strip()
-                    if coverage_choices else ""
-                )
-                part_finish_reason = (
-                    coverage_choices[0].get("finish_reason") if coverage_choices else None
-                )
-                part_usage = coverage_response.get("usage") or {}
-                coverage_usage = {
-                    key: (coverage_usage.get(key, 0) if isinstance(coverage_usage.get(key, 0), int) else 0)
-                         + (part_usage.get(key, 0) if isinstance(part_usage.get(key, 0), int) else 0)
-                    for key in ("prompt_tokens", "completion_tokens", "total_tokens")
-                }
-                if not part_answer or part_finish_reason != "stop":
-                    repair_metadata["source_coverage_followup"].append({
-                        "requested_part": part,
-                        "finish_reason": part_finish_reason,
-                        "status": "INCOMPLETE"
-                    })
-                    write_contract_failure_diagnostics(
-                        number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
-                        answer_text, initial_finish_reason, usage_first,
-                        ["Source coverage response is empty or incomplete for " + part],
-                        repair_answer + "\n\n" + part_answer, part_finish_reason,
-                        repair_usage, repair_metadata
-                    )
-                    raise ValueError(
-                        "CONTRACT_REVIEW_QUALITY_GATE: source coverage для " + part + " пустой или не завершён."
-                    )
-                try:
-                    coverage_entries.extend(contract_extract_addendum_entries(
-                        part_answer, "## SOURCE COVERAGE ADDENDUM", [part]
-                    ))
-                except ValueError as exc:
-                    repair_metadata["source_coverage_followup"].append({
-                        "requested_part": part,
-                        "finish_reason": part_finish_reason,
-                        "reason": str(exc),
-                        "status": "INVALID"
-                    })
-                    write_contract_failure_diagnostics(
-                        number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
-                        answer_text, initial_finish_reason, usage_first,
-                        ["Source coverage structure is invalid for " + part + ": " + str(exc)],
-                        repair_answer + "\n\n" + part_answer, part_finish_reason,
-                        repair_usage, repair_metadata
-                    )
-                    raise ValueError(
-                        "CONTRACT_REVIEW_QUALITY_GATE: структура source coverage для " + part + " некорректна."
-                    ) from exc
-                repair_metadata["source_coverage_followup"].append({
-                    "requested_part": part,
-                    "finish_reason": part_finish_reason,
-                    "usage": part_usage,
-                    "status": "RECEIVED"
-                })
+                raise ValueError(
+                    "CONTRACT_REVIEW_QUALITY_GATE: невозможно построить точное source coverage."
+                ) from exc
 
             if coverage_entries:
                 coverage_addendum = (
-                    "## SOURCE COVERAGE ADDENDUM\n\n" + "\n\n".join(coverage_entries)
+                    "## SOURCE COVERAGE ADDENDUM\\n\\n" + "\\n\\n".join(coverage_entries)
                 )
-                answer_text = answer_text + "\n\n" + coverage_addendum
+                answer_text = answer_text + "\\n\\n" + coverage_addendum
                 coverage_answer = coverage_addendum
                 repair_answer = (
-                    repair_answer + "\n\n" + coverage_addendum
+                    repair_answer + "\\n\\n" + coverage_addendum
                     if repair_answer else coverage_addendum
                 )
-                coverage_finish_reason = "stop"
+                coverage_finish_reason = "deterministic"
                 repair_finish_reason = repair_finish_reason or coverage_finish_reason
-                repair_usage = {
-                    key: (repair_usage.get(key, 0) if isinstance(repair_usage.get(key, 0), int) else 0)
-                         + (coverage_usage.get(key, 0) if isinstance(coverage_usage.get(key, 0), int) else 0)
-                    for key in ("prompt_tokens", "completion_tokens", "total_tokens")
-                }
+                repair_metadata["source_coverage_followup"] = [
+                    {
+                        "requested_part": part,
+                        "status": "GENERATED_DETERMINISTICALLY",
+                        "citation": entry.splitlines()[1]
+                    }
+                    for part, entry in zip(remaining_parts, coverage_entries)
+                ]
+
             remaining_issues = contract_output_issues(answer_text, files)
             if remaining_issues:
                 write_contract_failure_diagnostics(
