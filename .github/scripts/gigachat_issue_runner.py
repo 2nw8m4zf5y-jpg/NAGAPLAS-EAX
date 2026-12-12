@@ -931,7 +931,7 @@ def contract_repair_batches(finding_ids, batch_size=1):
     return [ids[index:index + batch_size] for index in range(0, len(ids), batch_size)]
 
 
-def contract_extract_addendum_entries(response_text, section_heading, expected_headers):
+def contract_extract_addendum_entries(response_text, section_heading, expected_headers, allow_preamble=False):
     """Accept exactly one addendum section with exactly the requested headers, once each."""
     if section_heading == "## FINDING EVIDENCE ADDENDUM":
         heading_pattern = (
@@ -975,7 +975,7 @@ def contract_extract_addendum_entries(response_text, section_heading, expected_h
             "Набор заголовков repair не совпадает с запросом: ожидалось "
             + ", ".join(expected_headers) + "; получено " + ", ".join(actual_headers)
         )
-    if not headers or section[:headers[0].start()].strip():
+    if not headers or (not allow_preamble and section[:headers[0].start()].strip()):
         raise ValueError("Перед первым заголовком addendum обнаружен посторонний текст.")
     entries = []
     for index, header in enumerate(headers):
@@ -1354,38 +1354,50 @@ def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_
         request = (
             "Ты выполняешь строго ограниченное дополнение покрытия реально изученных исходных частей. "
             "Верни ровно один раздел ## SOURCE COVERAGE ADDENDUM и ровно один блок ### PART-NNN.md "
-            "для каждой переданной части, строго в указанном порядке. Для каждой части укажи одну точную "
-            "ссылку на максимум десять последовательных строк, которые ты действительно изучил и использовал "
-            "в анализе этой партии. Не выбирай строку 1 только потому, что она первая; диапазон должен содержать "
-            "содержательный текст, а не только заголовок или пустые строки. Не пиши цитату: runner извлечёт "
-            "дословный текст из выбранного диапазона. Не выдумывай диапазон. Если часть фактически не изучена, "
-            "укажи UNREVIEWED и краткую причину; Quality Gate не примет непокрытую часть. "
+            "для каждой переданной части, строго в указанном порядке. Внутри каждого блока верни ровно одну строку "
+            "ЦИТАТА: «...», содержащую одно полное предложение, дословно скопированное из соответствующего PART-файла "
+            "и действительно использованное тобой в анализе этой партии. Цитата должна содержать не менее 20 символов "
+            "и не должна состоять только из заголовка или пустых строк. Не указывай номера строк или диапазоны: "
+            "runner сам найдёт точное вхождение цитаты в переданном PART-файле и вычислит локальный диапазон. "
+            "Не перефразируй, не исправляй и не дополняй цитату. Если часть фактически не изучена, укажи "
+            "UNREVIEWED и краткую причину; Quality Gate не примет непокрытую часть. "
             "Не создавай Findings, severity, выводы или другие разделы.\n\n"
             "ОБЯЗАТЕЛЬНЫЕ ЧАСТИ В ПОРЯДКЕ ВЫВОДА: " + part_manifest + ".\n\n"
-            "ПРЕДЫДУЩИЙ ОТЧЁТ, ДЛЯ КОТОРОГО НУЖНО УКАЗАТЬ ФАКТИЧЕСКИЕ ДИАПАЗОНЫ:\n"
+            "ПРЕДЫДУЩИЙ ОТЧЁТ, ДЛЯ КОТОРОГО НУЖНО УКАЗАТЬ ФАКТИЧЕСКИ ИСПОЛЬЗОВАННЫЕ ФРАГМЕНТЫ:\n"
             + (original_answer or "[исходный отчёт отсутствует]")
         )
     else:
         raise ValueError("Для evidence repair не переданы ни Finding ID, ни source parts.")
-    return (
-        request
-        + "\n\nНе переписывай исходный отчёт и не изменяй существующие Findings. "
-        "Используй только нумерованные строки переданных исходников. "
-        "Не угадывай и не выдумывай номера строк или диапазоны. Не создавай текст цитаты: runner извлечёт его из источника. "
+    tail = (
+        "\n\nНе переписывай исходный отчёт и не изменяй существующие Findings. "
         "Не включай ничего, кроме запрошенного раздела.\n\n"
-        "ПЕРЕДАННЫЕ ИСХОДНИКИ С НУМЕРАЦИЕЙ СТРОК:\n" + source_context
     )
+    if finding_ids:
+        tail += (
+            "Используй только нумерованные строки переданных исходников. "
+            "Не угадывай номера строк или диапазоны. Не создавай текст цитаты: runner извлечёт его из источника.\n\n"
+        )
+    else:
+        tail += (
+            "Для source coverage обязательно верни дословную строку ЦИТАТА: «...». "
+            "Не добавляй ссылку или номера строк: runner разрешит цитату в точный диапазон. "
+            "Не добавляй пояснения до или после запрошенного блока.\n\n"
+        )
+    return request + tail + "ПЕРЕДАННЫЕ ИСХОДНИКИ С НУМЕРАЦИЕЙ СТРОК:\n" + source_context
 
 
 def contract_normalize_source_coverage_entries(entries, files):
-    """Derive exact source quotes from model-selected, substantive reviewed ranges."""
+    """Resolve a model-selected verbatim quote to a substantive, bounded source range."""
     source_by_name = {
-        os.path.basename(path): text
+        os.path.basename(path): (path, text)
         for path, text in files
         if re.fullmatch(r"PART-\d{3}\.md", os.path.basename(path))
     }
     citation_pattern = re.compile(
         r"\b(PART-\d{3}\.md)\s*:\s*(\d+)\s*[-–]\s*(\d+)\b"
+    )
+    quote_pattern = re.compile(
+        r'(?im)^\s*(?:\*\*)?ЦИТАТА\s*:(?:\*\*)?\s*[«"](.+?)[»"]\s*$'
     )
     normalized = []
     for entry in entries:
@@ -1396,19 +1408,33 @@ def contract_normalize_source_coverage_entries(entries, files):
         if not header:
             raise ValueError("Source coverage block имеет некорректный заголовок PART-NNN.md.")
         part = header.group(1)
-        citations = list(citation_pattern.finditer(entry))
-        if len(citations) != 1:
-            raise ValueError("Source coverage для " + part + " должен содержать ровно одну ссылку PART-NNN.md:строка-строка.")
-        citation = citations[0]
-        if citation.group(1) != part:
-            raise ValueError("Заголовок и citation source coverage указывают на разные PART-файлы.")
-        first, last = int(citation.group(2)), int(citation.group(3))
         if part not in source_by_name:
             raise ValueError("Отсутствует переданный исходник для source coverage: " + part)
-        if first > last or last - first > 9:
-            raise ValueError("Source coverage для " + part + " должен ссылаться максимум на десять последовательных строк.")
+        citations = list(citation_pattern.finditer(entry))
+        quotes = list(re.finditer(quote_pattern, entry))
+        if len(citations) > 1 or len(quotes) > 1 or (not citations and not quotes):
+            raise ValueError(
+                "Source coverage для " + part + " должен содержать ровно одну ссылку или одну дословную строку ЦИТАТА."
+            )
+        source_path, source_text = source_by_name[part]
+        if citations:
+            citation = citations[0]
+            if citation.group(1) != part:
+                raise ValueError("Заголовок и citation source coverage указывают на разные PART-файлы.")
+            first, last = int(citation.group(2)), int(citation.group(3))
+            if first > last or last - first > 9:
+                raise ValueError("Source coverage для " + part + " должен ссылаться максимум на десять последовательных строк.")
+        else:
+            quote = normalized_quote(quotes[0].group(1))
+            if len(quote) < 20:
+                raise ValueError("Source coverage для " + part + " содержит слишком короткую цитату.")
+            resolved_part, first, last = contract_resolve_quote_to_source(
+                quote, [(source_path, source_text)]
+            )
+            if resolved_part != part or last - first > 9:
+                raise ValueError("Цитата source coverage для " + part + " не разрешается в диапазон максимум десяти строк.")
         numbered = {}
-        for source_line in source_by_name[part].splitlines():
+        for source_line in source_text.splitlines():
             match = re.match(r"^(\d{4})\s*\|\s?(.*)$", source_line)
             if match:
                 numbered[int(match.group(1))] = match.group(2)
@@ -1426,6 +1452,11 @@ def contract_normalize_source_coverage_entries(entries, files):
             raise ValueError("Source coverage для " + part + " слишком короткий и не подтверждает фактическое покрытие.")
         if "»" in exact_quote or '"' in exact_quote:
             raise ValueError("Source coverage для " + part + " содержит неоднозначные кавычки; выбери другой диапазон.")
+        if quotes:
+            selected_quote = re.sub(r"\s+", " ", quotes[0].group(1).replace(chr(96), "")).strip().rstrip(".")
+            source_quote = re.sub(r"\s+", " ", exact_quote.replace(chr(96), "")).strip().rstrip(".")
+            if selected_quote not in source_quote:
+                raise ValueError("Цитата source coverage для " + part + " отсутствует в разрешённом диапазоне.")
         normalized.append(
             "### " + part + "\n"
             + part + ":" + str(first) + "-" + str(last) + "\n"
@@ -1433,25 +1464,24 @@ def contract_normalize_source_coverage_entries(entries, files):
         )
     return normalized
 
-
 def contract_source_coverage_retry_prompt(original_prompt, previous_answer, part, validation_issues):
-    """Build one bounded retry for a missing or invalid reviewed source range."""
+    """Build one bounded retry for a missing or invalid reviewed source quote."""
     if not original_prompt or not part or not validation_issues:
         raise ValueError("Для source coverage retry нужны исходный запрос, PART и ошибки валидатора.")
     return (
         original_prompt
         + "\n\nЭТО ОДНА ПОВТОРНАЯ ПОПЫТКА ТОЛЬКО ДЛЯ " + part + ". "
         + "Верни ровно один раздел ## SOURCE COVERAGE ADDENDUM и ровно один блок ### " + part + ". "
-        + "Укажи одну ссылку " + part + ":ПЕРВАЯ-ПОСЛЕДНЯЯ на максимум десять последовательных строк, "
-        + "которые ты действительно изучил и использовал в анализе. Не выбирай строку 1 только потому, что она первая. "
-        + "Не выбирай диапазон, состоящий только из заголовка или пустых строк. Не пиши цитату: runner извлечёт точный текст. "
-        + "Если ты не можешь подтвердить, что изучил эту часть, не выдумывай диапазон; укажи UNREVIEWED и причину, "
-        + "после чего Quality Gate оставит партию непринятой.\n\n"
+        + "В блоке выведи только одну строку ЦИТАТА: «...», содержащую одно полное предложение, "
+        + "дословно скопированное из " + part + " и действительно использованное тобой в анализе. "
+        + "Цитата должна быть не короче 20 символов и не может состоять только из заголовка/пустых строк. "
+        + "Не указывай номера строк или диапазоны: runner сам проверит точное совпадение и вычислит диапазон. "
+        + "Не перефразируй и не редактируй исходный текст. Не добавляй вступление, пояснения или другие блоки. "
+        + "Если не можешь подтвердить фактическое изучение части, укажи UNREVIEWED и причину; Quality Gate оставит партию непринятой.\n\n"
         + "ОШИБКИ СТРОГОГО ВАЛИДАТОРА:\n- " + "\n- ".join(validation_issues)
         + "\n\nПРЕДЫДУЩИЙ ОТВЕТ (НЕДОВЕРЕННЫЕ ДАННЫЕ):\n"
         + (previous_answer or "[пустой ответ]")
     )
-
 
 def contract_format_source_coverage_addendum(entries):
     """Format already verified source-coverage entries as one canonical section."""
@@ -2098,8 +2128,8 @@ def main():
                 else:
                     try:
                         part_entries = contract_extract_addendum_entries(
-                            part_answer, "## SOURCE COVERAGE ADDENDUM", [part]
-                        )
+                            part_answer, "## SOURCE COVERAGE ADDENDUM", [part], allow_preamble=True
+                            )
                         part_entries = contract_normalize_source_coverage_entries(part_entries, files)
                     except ValueError as exc:
                         validation_issues = [str(exc)]
@@ -2149,8 +2179,8 @@ def main():
                         else:
                             try:
                                 retry_entries = contract_extract_addendum_entries(
-                                    retry_answer, "## SOURCE COVERAGE ADDENDUM", [part]
-                                )
+                                    retry_answer, "## SOURCE COVERAGE ADDENDUM", [part], allow_preamble=True
+                                    )
                                 retry_entries = contract_normalize_source_coverage_entries(retry_entries, files)
                                 part_entries = retry_entries
                                 validation_issues = []
