@@ -1,0 +1,64 @@
+# ADR-006 — Finite Candidate Acceptance Test Register
+
+**Date:** 2026-12-12  
+**Status:** candidate specification; NOT FROZEN; all tests NOT EXECUTED against NAGAPLAS production code.  
+**Purpose:** finite deterministic oracles linked to candidate requirements and findings. This file is not a claim that tests ran.
+
+| Test ID | Requirement / finding | Input / setup | Expected oracle result | Layer / status |
+|---|---|---|---|---|
+| SRC-001 | Source provenance | Read manifest and all 19 PART files from one pinned commit | Each file matches manifest path/size/line range; concatenation digest equals source SHA-256 | Source integrity / NOT EXECUTED |
+| SRC-002 | Part coverage | Enumerate PART-001…PART-019 | Exactly 19 unique parts, no gaps/duplicates; source lines 1–1649 covered | Source integrity / manifest VERIFIED, recomputation NOT EXECUTED |
+| MATH-001 | F-001 / R-08 | Exact rational convex-sector fixture, unequal positive half-thicknesses | Miter parameter lambda=-5/8; universal positive-parameter claim rejected | Exact math oracle / proof in existing source report; no product test |
+| MATH-002 | F-002 / R-08 | Substitute the two described perpendicular lines and candidate V_out | Described intersection is N; proposed V_out is not on both lines | Exact algebra / PROVEN by substitution |
+| MATH-003 | F-003 / R-08,R-16 | theta=pi-eps/2 and theta=pi+eps/2 for eps>0 | Overlap of STRAIGHT with CONVEX/REFLEX detected | Predicate oracle / PROVEN |
+| GEO-001 | S1 / R-08 | Finite half-strip, L>0, hL>0, hR>0 | Every point's radial segment from N remains in the same footprint | Exact geometry property / PROVEN under premises |
+| GEO-002 | S2/S3 / R-08 | Two arbitrary directed half-strips with common N and positive two-sided thickness | Angular supports intersect; union interior connected | Exact geometry property / PROVEN under premises |
+| GEO-003 | S4 / R-08 | Finite set of common-N half-strips, all L>0 and hL,hR>0 | Exact union has one simple polygonal boundary | Exact geometry theorem / PROVEN under premises |
+| GEO-004 | D-01 / R-08 | Opposing rays with one-sided thickness: P0=[0,1]x[0,1], P180=[-1,0]x[-1,0] | Intersection is {N}; two interior components; one simple Jordan boundary is false | Exact counterexample / PROVEN |
+| GEO-005 | F-004 | Permute all incident half-edge inputs, IDs fixed | Canonical geometry unchanged; metadata tie-break unchanged | Property test / NOT EXECUTED |
+| GEO-006 | R-08 | k=0, k=1, k=2, opposing rays, same-ray duplicate, X/T/L/multi-ray | Each case follows explicit domain/degeneracy policy; no implicit k>=3 assumption | Geometry/topology / NOT EXECUTED |
+| GEO-007 | R-08 | B01 internal-chord fixture | Internal chord is absent from exposed union boundary | Exact set oracle / PROVEN by convexity; product test NOT EXECUTED |
+| OWN-001 | R-08,R-27 | One wall with two endpoint nodes and finite trims | Neither local junction emits remote wall cap; regular body starts at exact port | Local ownership / NOT EXECUTED |
+| OWN-002 | R-08,R-27 | tau_A+tau_B<L | Endpoint intervals and regular body cover edge without gap or positive-length overlap | Exact interval oracle / NOT EXECUTED |
+| OWN-003 | R-08,R-27 | tau_A+tau_B=L | Empty regular-body interval; exactly one shared seam identity or selected rejection | Ownership/persistence / OWNER DECISION OPEN |
+| OWN-004 | R-08,R-27 | tau_A+tau_B>L | Strict rejection or approved cluster; never clamp silently | Transaction / OWNER DECISION OPEN |
+| EPC-001 | R-08 | Exact pairwise footprint/port fixture | Relative-interior port is disjoint from every other closed clipped footprint | Exact pairwise oracle / mathematical oracle exists |
+| EPC-002 | R-08 | Endpoint-only contact fixture | Accept only with explicit endpoint owner; otherwise reject | Ownership / OWNER DECISION OPEN |
+| EPC-003 | R-08 | Foreign arrangement vertex on port relative interior | Clause 2 rejects unless primitive inventory proves clause-1 implication | Arrangement / NOT EXECUTED |
+| EPC-004 | R-08 | Coincident boundary interval on port | Reject or route to approved cluster; never silently expose as full port | Arrangement / NOT EXECUTED |
+| EPC-005 | R-08 | Same-direction duplicate rays | Certified infeasibility of independent strict port inequalities | Exact feasibility / PROVEN under assumptions |
+| EPC-006 | R-08,R-27 | Reversed endpoint orientation and asymmetric thickness | Exact port equality after hL/hR swap using shared station/interface object | Exact geometry / PROVEN under premises |
+| EPC-007 | R-08,R-27 | Fast sufficient station test fails but a valid endpoint-owned solution exists | Invoke complete solver; do not report infeasible from fast-path failure | Solver integration / NOT EXECUTED |
+| EPC-008 | R-08,R-27 | Exact rational sweep of f_ij(tau_j) | Monotonicity and piecewise-linear breakpoints agree with exact oracle | Solver math / NOT EXECUTED |
+| EPC-009 | R-08,R-27 | Short-wall boundary tau_A+tau_B=L and overrun >L | Shared seam for equality; policy-controlled rejection/cluster for overrun | Owner semantics / OPEN |
+| SAT-001 | R-08,R-28 | Convex quadrilateral vs segment, adversarial orientation | All four edge normals plus segment normal evaluated | SAT oracle / PROVEN axis-set theorem; implementation NOT EXECUTED |
+| SAT-002 | R-08,R-28 | Exact exported vertices and requested d_phys | CERTIFIED only if one outward lower gap >= upward d_phys*norm_hi; else NOT CERTIFIED | Interval oracle / NOT EXECUTED |
+| SAT-003 | R-08,R-28 | Invalid/non-convex/collapsed exported quadrilateral | INVALID_INPUT or NOT CERTIFIED; never reconstruct ideal primitive silently | Validation / NOT EXECUTED |
+| NUM-001 | R-24 | -0.0 and +0.0 | Numeric equality treats them as equal; canonical serialization uses one zero representation | Numeric policy / candidate |
+| NUM-002 | R-24 | NaN, +Inf, -Inf in any geometric field | Reject before geometry/ordering/serialization | Input validation / NOT EXECUTED |
+| NUM-003 | R-08 | Extreme finite dx,dy where naive squares overflow/underflow | Scaled norm or deterministic rejection; no false finite norm | Numerical / NOT EXECUTED |
+| NUM-004 | R-08 | Outward interval product/add/square/div/sqrt with exact dyadic oracle | Every returned interval contains exact result; zero-containing divisor returns NOT CERTIFIED | Interval arithmetic / NOT EXECUTED |
+| NUM-005 | R-08 | TwoSum over stated |a|,|b|<=2^1020 domain and exact rational oracle | Exact x+y=s+e; all intermediates finite under stated RNE/gradual-underflow/no-reassociation assumptions | Math oracle / conditional theorem; product test NOT EXECUTED |
+| NUM-006 | R-08 | IntervalAdd at exact sum, positive residual, negative residual, zero and subnormal boundaries | Lower uses nextDown only for e<0; upper uses nextUp only for e>0; containment holds | Exact interval oracle / conditional on TwoSum |
+| NUM-007 | R-08 | [M,M]+[M,M] then feed result to another M-bounded call | First result [2M,2M] is finite; second consumer rejected by runtime guard before TwoSum | Composition / PROVEN counterexample |
+| NUM-008 | R-08 | Cancellation [M,M]+[-M,-M] then next call | Static coarse bound may exceed M; runtime guard accepts actual [0,0] if within domain | Composition / candidate |
+| NUM-009 | R-08 | Terminal result >M not consumed by another TwoSum | Apply terminal certificate policy, not downstream input guard | Range policy / OWNER DECISION OPEN |
+| NUM-010 | R-08 | Compiler/runtime on each supported ABI | Verify RNE, gradual underflow, no FTZ/DAZ, no unsafe reassociation/FMA, exact operation graph and test output | Platform conformance / NOT EXECUTED |
+| TX-001 | R-19 | Inject failure at each transaction phase | Geometry/topology/trim/index/revision/Undo unchanged | Transaction / NOT EXECUTED |
+| TX-002 | R-17 | Reapply operation yielding same canonical state | No revision increment and no Undo entry | Semantic no-op / OWNER DEFINITION OPEN |
+| TX-003 | R-20 | Edit, Cancel, Undo, Redo | Canonical state returns exactly to expected snapshots | Transaction / NOT EXECUTED |
+| TX-004 | R-21,R-22 | Change model revision during preview | Preview invalidated or deterministically rebuilt; stale preview cannot commit | Integration / OWNER POLICY OPEN |
+| PERSIST-001 | R-13,R-15,R-23 | Save/reopen detach, pin, IDs and topology | Declared canonical state preserved | Persistence / OWNER POLICY OPEN |
+| PERSIST-002 | R-23 | Strict import and Recovery import with malformed topology | Each mode follows separate declared policy and reports deterministic diagnostics | Persistence / OWNER POLICY OPEN |
+| SNAP-001 | R-11,R-25,R-26 | Equal snap candidates, rotated view, zoom and non-uniform transform | Stable selection according to approved priority/tie-break and declared units | UI/OSNAP / OWNER POLICY OPEN |
+| OPEN-001 | R-28 | Attachment point outside opening but full trim zone intersects opening | Full protected physical interval test rejects conflict | Geometry / mathematical counterexample; implementation NOT EXECUTED |
+| PERF-001 | R-29 | Benchmark fixed approved dataset/environment | Compare to owner-approved latency/memory budgets | Performance / BLOCKED: Appendix E missing and targets unapproved |
+
+## Execution summary
+
+- Mathematical proofs/counterexamples: limited to the exact claims explicitly marked PROVEN in the candidate and source notes.
+- Proposed finite test register: NOT FROZEN.
+- NAGAPLAS production tests: NOT EXECUTED.
+- Native/Kotlin parity: NOT EXECUTED.
+- Compiler/ABI conformance: NOT EXECUTED.
+- No test result in this table is represented as a product PASS.
