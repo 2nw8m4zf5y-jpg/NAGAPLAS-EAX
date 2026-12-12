@@ -251,7 +251,7 @@ class ContractOutputGateTests(unittest.TestCase):
 
     def test_rejects_severity_heading_without_citation(self):
         issues = runner.contract_output_issues(
-            "### BLOCKER (ID: C02-B01): title\\nNo source reference.",
+            "### BLOCKER (ID: C02-B01): title\nNo source reference.",
             [("PART-001.md", "0001 | source")]
         )
         self.assertTrue(any("Finding C02-B01 не содержит точную ссылку" in issue for issue in issues))
@@ -317,7 +317,7 @@ class ContractOutputGateTests(unittest.TestCase):
         self.assertIn("## SOURCE COVERAGE ADDENDUM", prompt)
         self.assertIn("PART-001.md, PART-004.md", prompt)
         self.assertIn("INITIAL REPORT WITH FINDINGS", prompt)
-        self.assertIn("Не переписывать", prompt)
+        self.assertIn("Не переписывай", prompt)
         self.assertNotIn("Создай новый полный отчёт", prompt)
 
     def test_finding_evidence_addendum_repairs_missing_and_reversed_citations(self):
@@ -327,13 +327,13 @@ class ContractOutputGateTests(unittest.TestCase):
             ("PART-003.md", "0001 | Part three evidence"),
             ("PART-004.md", "0001 | Part four heading")
         ]
-        original = "\\n".join([
+        original = "\n".join([
             "## FINDINGS", "### BLOCKER (ID: B01): first",
             "Evidence PART-003:1-1.", "ЦИТАТА: «Part three evidence»",
             "### MAJOR (ID: B02): second",
             "Evidence PART-003.md:1-0.", "ЦИТАТА: «Part three evidence»"
         ])
-        addendum = "\\n".join([
+        addendum = "\n".join([
             "## FINDING EVIDENCE ADDENDUM",
             "### B01", "PART-003.md:1-1", "ЦИТАТА: «Part three evidence»",
             "### B02", "PART-003.md:1-1", "ЦИТАТА: «Part three evidence»",
@@ -342,10 +342,10 @@ class ContractOutputGateTests(unittest.TestCase):
             "### PART-002.md", "PART-002.md:1-1", "ЦИТАТА: «Part two heading»",
             "### PART-004.md", "PART-004.md:1-1", "ЦИТАТА: «Part four heading»"
         ])
-        self.assertEqual([], runner.contract_output_issues(original + "\\n\\n" + addendum, files))
+        self.assertEqual([], runner.contract_output_issues(original + "\n\n" + addendum, files))
 
     def test_finding_evidence_addendum_rejects_unknown_finding_id(self):
-        answer = "\\n".join([
+        answer = "\n".join([
             "## FINDINGS", "### BLOCKER (ID: B01): first",
             "Evidence PART-001.md:1-1.", "ЦИТАТА: «source one»",
             "## FINDING EVIDENCE ADDENDUM",
@@ -355,17 +355,17 @@ class ContractOutputGateTests(unittest.TestCase):
         self.assertTrue(any("неизвестный Finding ID" in issue for issue in issues))
 
     def test_finding_evidence_addendum_rejects_quote_outside_exact_range(self):
-        answer = "\\n".join([
+        answer = "\n".join([
             "## FINDINGS", "### BLOCKER (ID: B01): first",
             "No inline source evidence.",
             "## FINDING EVIDENCE ADDENDUM",
             "### B01", "PART-001.md:1-1", "ЦИТАТА: «source two»"
         ])
-        issues = runner.contract_output_issues(answer, [("PART-001.md", "0001 | source one\\n0002 | source two")])
+        issues = runner.contract_output_issues(answer, [("PART-001.md", "0001 | source one\n0002 | source two")])
         self.assertTrue(any("цитату, отсутствующую" in issue for issue in issues))
 
     def test_finding_evidence_addendum_must_cover_each_finding_without_inline_evidence(self):
-        answer = "\\n".join([
+        answer = "\n".join([
             "## FINDINGS",
             "### BLOCKER (ID: B01): first", "No source.",
             "### MAJOR (ID: B02): second", "No source.",
@@ -377,7 +377,7 @@ class ContractOutputGateTests(unittest.TestCase):
 
     def test_bad_inline_range_is_superseded_only_by_valid_matching_finding_addendum(self):
         files = [("PART-001.md", "0001 | source one")]
-        answer = "\\n".join([
+        answer = "\n".join([
             "## FINDINGS",
             "### BLOCKER (ID: B01): first",
             "Evidence PART-001.md:9-1.", "ЦИТАТА: «source one»",
@@ -390,11 +390,11 @@ class ContractOutputGateTests(unittest.TestCase):
         self.assertTrue(any("FINDING EVIDENCE ADDENDUM" in issue for issue in issues))
 
     def test_replayed_full_report_is_not_accepted_as_evidence_addendum(self):
-        report = "\\n".join([
+        report = "\n".join([
             "## FINDINGS", "### BLOCKER (ID: B01): first",
             "No source evidence."
         ])
-        replayed = report + "\\n\\n" + report
+        replayed = report + "\n\n" + report
         issues = runner.contract_output_issues(
             replayed, [("PART-001.md", "0001 | source one")]
         )

@@ -505,23 +505,23 @@ def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_
     part_manifest = ", ".join(missing_parts) if missing_parts else "нет"
     return (
         "Ты выполняешь строго ограниченное исправление уже сгенерированного отчёта CONTRACT_REVIEW. "
-        "Верни ТОЛЬКО append-only evidence addenda. Запрещено переписывать, повторять, сокращать, менять или пересказывать исходный отчёт. "
-        "Не создавай новые findings, severity-заголовки, ID, выводы или решения владельца.\\n\\n"
-        "FINDING ID, которым не хватает проверяемых доказательств: " + finding_manifest + ".\\n"
-        "Переданные части, которым не хватает покрытия: " + part_manifest + ".\\n\\n"
+        "Верни ТОЛЬКО append-only evidence addenda. Не переписывай, не повторяй, не сокращай, не меняй и не пересказывай исходный отчёт. "
+        "Не создавай новые findings, severity-заголовки, ID, выводы или решения владельца.\n\n"
+        "FINDING ID, которым не хватает проверяемых доказательств: " + finding_manifest + ".\n"
+        "Переданные части, которым не хватает покрытия: " + part_manifest + ".\n\n"
         "Если список Finding ID не пуст, выведи раздел ## FINDING EVIDENCE ADDENDUM. "
         "Для каждого и только каждого ID выведи отдельный заголовок ### ID, затем точную ссылку PART-NNN.md:СТРОКА-СТРОКА "
         "и отдельную строку ЦИТАТА: «дословный однострочный фрагмент». Ссылка и цитата должны подтверждать именно соответствующий finding; "
         "цитата обязана буквально находиться внутри указанного диапазона. Не используй диапазон с пропущенными строками или обратный диапазон. "
         "Если источник не подтверждает finding, не подбирай несвязанную цитату: напиши под этим ID UNSUPPORTED и краткую причину; "
-        "quality gate должен остаться непройденным.\\n\\n"
+        "quality gate должен остаться непройденным.\n\n"
         "Если список непокрытых частей не пуст, выведи раздел ## SOURCE COVERAGE ADDENDUM. "
         "Для каждой и только каждой части из списка выведи заголовок ### PART-NNN.md, точную ссылку на строки этой части "
-        "и отдельную дословную строку ЦИТАТА.\\n\\n"
+        "и отдельную дословную строку ЦИТАТА.\n\n"
         "Не включай ничего, кроме требуемых разделов дополнения. Используй только номера строк и содержимое переданных ниже файлов. "
-        "Не угадывай номера строк. Не считай finish_reason=stop доказательством корректности.\\n\\n"
-        "ИСХОДНЫЙ ОТЧЁТ ДЛЯ КОНТЕКСТА (НЕ ПОВТОРЯТЬ):\\n" + original_answer +
-        "\\n\\nПЕРЕДАННЫЕ ИСХОДНИКИ С НУМЕРАЦИЕЙ СТРОК:\\n" + source_context
+        "Не угадывай номера строк. Не считай finish_reason=stop доказательством корректности.\n\n"
+        "ИСХОДНЫЙ ОТЧЁТ ДЛЯ КОНТЕКСТА (НЕ ПОВТОРЯТЬ):\n" + original_answer +
+        "\n\nПЕРЕДАННЫЕ ИСХОДНИКИ С НУМЕРАЦИЕЙ СТРОК:\n" + source_context
     )
 
 
@@ -871,7 +871,8 @@ def main():
             if repair_tokens is None or repair_tokens > MAX_PROMPT_TOKENS:
                 write_contract_failure_diagnostics(
                     number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
-                    answer_text, initial_finish_reason, usage_first, output_issues
+                    answer_text, initial_finish_reason, usage_first, output_issues,
+                    repair_metadata=repair_metadata
                 )
                 raise ValueError("CONTRACT_REVIEW_QUALITY_GATE: невозможно безопасно выполнить целевое исправление в лимите токенов.")
             repair = request_json(
@@ -890,7 +891,7 @@ def main():
                 write_contract_failure_diagnostics(
                     number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
                     answer_text, initial_finish_reason, usage_first, output_issues,
-                    repair_answer, repair_finish_reason, repair_usage
+                    repair_answer, repair_finish_reason, repair_usage, repair_metadata
                 )
                 raise ValueError("CONTRACT_REVIEW_QUALITY_GATE: целевое исправление пустое или генерация не завершена (finish_reason="
                                  + str(repair_finish_reason or "UNKNOWN") + ").")
