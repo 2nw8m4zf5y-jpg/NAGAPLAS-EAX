@@ -82,6 +82,90 @@ class FindingIdNormalizationTests(unittest.TestCase):
         self.assertTrue(normalized.endswith("### C02-B03\nC02-B03:2-2"))
 
 
+class FindingEvidenceRepairTests(unittest.TestCase):
+    def test_extract_addendum_accepts_explicit_id_prefix_but_normalizes_header(self):
+        response = "\n".join([
+            "## FINDING EVIDENCE ADDENDUM",
+            "### ID: C02-B01",
+            "PART-003.md:9-26",
+            "ЦИТАТА: «exact source quote»"
+        ])
+        entries = runner.contract_extract_addendum_entries(
+            response, "## FINDING EVIDENCE ADDENDUM", ["C02-B01"]
+        )
+        self.assertEqual(
+            ["### C02-B01\nPART-003.md:9-26\nЦИТАТА: «exact source quote»"],
+            entries
+        )
+
+    def test_extract_addendum_still_rejects_missing_or_reordered_finding_ids(self):
+        response = "\n".join([
+            "## FINDING EVIDENCE ADDENDUM",
+            "### ID: C02-B03",
+            "PART-003.md:32-43",
+            "ЦИТАТА: «quote»"
+        ])
+        with self.assertRaises(ValueError):
+            runner.contract_extract_addendum_entries(
+                response, "## FINDING EVIDENCE ADDENDUM",
+                ["C02-B01", "C02-B03"]
+            )
+
+    def test_finding_retry_prompt_contains_exact_errors_and_one_attempt_constraint(self):
+        prompt = runner.contract_finding_evidence_retry_prompt(
+            "original bounded prompt",
+            "### ID: C02-B01\nЦИТАТА: «duplicate quote»",
+            ["C02-B01", "C02-B03"],
+            ["C02-B01 has two quote lines"]
+        )
+        self.assertIn("ОДНА ПОВТОРНАЯ ПОПЫТКА", prompt)
+        self.assertIn("### ID без префикса ID:", prompt)
+        self.assertIn("C02-B01, C02-B03", prompt)
+        self.assertIn("C02-B01 has two quote lines", prompt)
+        self.assertIn("duplicate quote", prompt)
+
+    def test_finding_addendum_validator_rejects_multiple_quotes(self):
+        original = "\n".join([
+            "FINDINGS",
+            "- **BLOCKER C02-B01:** defect"
+        ])
+        entries = [
+            "\n".join([
+                "### C02-B01", "PART-003.md:1-1",
+                "ЦИТАТА: «source line one»",
+                "ЦИТАТА: «source line one repeated»"
+            ])
+        ]
+        files = [("PART-003.md", "0001 | source line one")]
+        issues = runner.contract_finding_addendum_validation_issues(
+            original, entries, ["C02-B01"], files
+        )
+        self.assertTrue(any("одну однострочную цитату" in issue for issue in issues))
+
+    def test_finding_addendum_validator_accepts_exact_single_quote(self):
+        original = "\n".join([
+            "FINDINGS",
+            "- **BLOCKER C02-B01:** defect"
+        ])
+        entries = ["\n".join([
+            "### C02-B01", "PART-003.md:1-1",
+            "ЦИТАТА: «source line one»"
+        ])]
+        files = [("PART-003.md", "0001 | source line one")]
+        self.assertEqual(
+            [],
+            runner.contract_finding_addendum_validation_issues(
+                original, entries, ["C02-B01"], files
+            )
+        )
+
+    def test_repair_batches_can_be_bounded_to_two_findings(self):
+        self.assertEqual(
+            [["F01", "F02"], ["F03", "F04"], ["F05"]],
+            runner.contract_repair_batches(["F01", "F02", "F03", "F04", "F05"], 2)
+        )
+
+
 class ContractOutputGateTests(unittest.TestCase):
     def test_rejects_findings_without_line_citations(self):
         issues = runner.contract_output_issues(
