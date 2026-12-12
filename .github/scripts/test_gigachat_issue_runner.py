@@ -235,6 +235,48 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         self.assertIn("0026 | Exact source line", context)
         self.assertNotIn("PART-999.md", context)
 
+    def test_initial_finding_evidence_prompt_includes_all_parts_when_original_range_is_invalid(self):
+        files = [
+            ("PART-004.md", "\n".join(f"{number:04d} | Part four line {number}." for number in range(1, 38))),
+            ("PART-003.md", "\n".join(f"{number:04d} | Part three line {number}." for number in range(1, 115)))
+        ]
+        original = "\n".join([
+            "### MAJOR FINDINGS",
+            "**ID: C02-B06**",
+            "The required test coverage is missing.",
+            "PART-004.md:100-101"
+        ])
+        prompt = runner.contract_evidence_repair_prompt(["C02-B06"], [], files, original)
+        self.assertIn("0091 | Part three line 91.", prompt)
+        self.assertIn("0001 | Part four line 1.", prompt)
+        self.assertIn("исходная ссылка не существует в локальной нумерации", prompt)
+        self.assertIn("любого переданного PART-файла", prompt)
+
+    def test_finding_retry_prompt_allows_source_remap_only_when_original_range_is_invalid(self):
+        files = [
+            ("PART-004.md", "\n".join(f"{number:04d} | Part four line {number}." for number in range(1, 38))),
+            ("PART-003.md", "\n".join(f"{number:04d} | Part three line {number}." for number in range(1, 115)))
+        ]
+        original_prompt = "\n".join([
+            "===== ORIGINAL FINDING: C02-B06 =====",
+            "**ID: C02-B06**",
+            "PART-004.md:100-101",
+            "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:",
+            "===== SOURCE FILE: PART-004.md ====="
+        ])
+        prompt = runner.contract_finding_evidence_retry_prompt(
+            original_prompt,
+            "rejected answer",
+            ["C02-B06"],
+            ["Finding C02-B06 contains an invalid local source range."],
+            files
+        )
+        self.assertIn("исходная ссылка этого Finding недействительна", prompt)
+        self.assertIn("Доступные PART-файлы: PART-003.md, PART-004.md", prompt)
+        self.assertIn("любого переданного PART-файла", prompt)
+        self.assertIn("UNSUPPORTED: <содержательная причина не короче 15 символов>", prompt)
+        self.assertNotIn("rejected answer", prompt)
+
     def test_initial_finding_evidence_prompt_requests_range_not_model_authored_quote(self):
         files = [("PART-003.md", "0007 | Exact source line supporting the finding.")]
         original = "\n".join([
@@ -643,6 +685,61 @@ class DeterministicFindingCitationTests(unittest.TestCase):
             ["### C02-B01\nPART-003.md:26-27\nЦИТАТА: «Exact source sentence here. Additional exact source line.»"],
             normalized
         )
+
+    def test_finding_entry_normalizer_allows_corrected_part_when_original_range_is_invalid(self):
+        original = "\n".join([
+            "### MAJOR FINDINGS",
+            "**ID: C02-B06**",
+            "The test coverage recommendation is in the source.",
+            "PART-004.md:100-101"
+        ])
+        part_three_lines = [
+            f"{number:04d} | Part three context line {number}."
+            for number in range(1, 115)
+        ]
+        part_three_lines[90:98] = [
+            "R08-01: Add an independent oracle for the convex miter counterexample.",
+            "R08-02: Add a differential test for the offset-line intersection.",
+            "R08-03: Add a property-based test for orientation classification.",
+            "R08-04: Add an exact arithmetic test for the coordinate construction.",
+            "R08-05: Add a regression test for the source range boundary.",
+            "R08-06: Add a deterministic test for degenerate geometry.",
+            "R08-07: Add a test for endpoint ownership and contact.",
+            "R08-08: Add a test for repeated and coincident rays."
+        ]
+        files = [
+            ("PART-003.md", "\n".join(part_three_lines)),
+            ("PART-004.md", "\n".join(
+                f"{number:04d} | Part four context line {number}."
+                for number in range(1, 38)
+            ))
+        ]
+        normalized = runner.contract_normalize_finding_addendum_entries(
+            ["### C02-B06\nPART-003.md:91-98"], files, original
+        )
+        self.assertIn("PART-003.md:91-98", normalized[0])
+        self.assertIn("R08-01: Add an independent oracle", normalized[0])
+        self.assertNotIn("PART-004.md:100-101", normalized[0])
+
+    def test_finding_entry_normalizer_rejects_part_remap_when_original_range_is_valid(self):
+        original = "\n".join([
+            "### MAJOR FINDINGS",
+            "**ID: C02-B06**",
+            "A claim with a valid original range.",
+            "PART-004.md:10-15"
+        ])
+        files = [
+            ("PART-003.md", "\n".join(
+                f"{number:04d} | Part three line {number}." for number in range(1, 115)
+            )),
+            ("PART-004.md", "\n".join(
+                f"{number:04d} | Part four line {number}." for number in range(1, 38)
+            ))
+        ]
+        with self.assertRaisesRegex(ValueError, "leaves its originally cited PART file"):
+            runner.contract_normalize_finding_addendum_entries(
+                ["### C02-B06\nPART-003.md:91-98"], files, original
+            )
 
     def test_finding_entry_normalizer_canonicalizes_shorthand_part_single_line_citation(self):
         original = "\n".join([
