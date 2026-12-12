@@ -2065,6 +2065,7 @@ def main():
                 repair_finish_reason = repair_finish_reason or coverage_finish_reason
                 repair_metadata["source_coverage_followup"] = coverage_metadata
 
+            repair_metadata["coverage_usage"] = coverage_usage
             remaining_issues = contract_output_issues(answer_text, files)
             if remaining_issues:
                 write_contract_failure_diagnostics(

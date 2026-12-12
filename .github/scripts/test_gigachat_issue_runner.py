@@ -890,6 +890,18 @@ class ContractOutputGateTests(unittest.TestCase):
         self.assertEqual([], runner.contract_output_issues(addendum, files))
         self.assertEqual("", runner.contract_format_source_coverage_addendum([]))
 
+    def test_source_coverage_retry_prompt_includes_exact_validator_error_and_one_part_scope(self):
+        prompt = runner.contract_source_coverage_retry_prompt(
+            "original prompt with numbered source lines",
+            "### PART-004.md\nPART-004.md:1-1",
+            "PART-004.md",
+            ["Source coverage selected only a heading."]
+        )
+        self.assertIn("ОДНА ПОВТОРНАЯ ПОПЫТКА", prompt)
+        self.assertIn("PART-004.md", prompt)
+        self.assertIn("Source coverage selected only a heading.", prompt)
+        self.assertIn("Не выбирай строку 1 только потому, что она первая", prompt)
+
     def test_source_coverage_normalizer_rejects_heading_only_and_missing_ranges(self):
         files = [("PART-004.md", "0001 | # Heading only\n0002 | Substantive content for source coverage.")]
         with self.assertRaisesRegex(ValueError, "только заголовок"):
@@ -1152,7 +1164,7 @@ class ContractOutputGateTests(unittest.TestCase):
         )
         self.assertIn("## SOURCE COVERAGE ADDENDUM", coverage_prompt)
         self.assertIn("PART-001.md, PART-004.md", coverage_prompt)
-        self.assertNotIn("First finding evidence.", coverage_prompt)
+        self.assertIn("First finding evidence.", coverage_prompt)
         self.assertIn("не выбирай строку 1 только потому, что она первая", coverage_prompt)
         self.assertIn("runner извлечёт", coverage_prompt)
         self.assertNotIn("SOURCE FILE: PART-002.md", coverage_prompt)
