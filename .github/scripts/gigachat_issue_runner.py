@@ -1262,7 +1262,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
             quote_line_citations = []
             for citation in citations:
                 line_start = entry.rfind("\n", 0, citation.start()) + 1
-                line_end = entry.find("\\n", citation.end())
+                line_end = entry.find("\n", citation.end())
                 evidence_line = entry[line_start:line_end if line_end >= 0 else len(entry)]
                 if re.search(r"ЦИТАТА", evidence_line, re.IGNORECASE):
                     quote_line_citations.append(citation)
