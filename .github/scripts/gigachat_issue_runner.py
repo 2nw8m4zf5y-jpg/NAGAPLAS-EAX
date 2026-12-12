@@ -880,11 +880,33 @@ def contract_resolve_quote_to_source(quote, files):
     )
 
 
+def contract_resolve_quote_prefix_to_source(quote, files):
+    """Keep the longest complete leading sentence that occurs verbatim in a PART source."""
+    normalized_quote = re.sub(r"\s+", " ", quote or "").strip()
+    boundaries = [
+        match.end()
+        for match in re.finditer(r"(?<!\d)[.!?](?=\s+[А-ЯЁA-Z0-9])", normalized_quote)
+    ]
+    for end in reversed(boundaries):
+        candidate = normalized_quote[:end].strip()
+        if len(candidate) < 20:
+            continue
+        try:
+            part, first_line, last_line = contract_resolve_quote_to_source(candidate, files)
+            return part, first_line, last_line, candidate
+        except ValueError:
+            continue
+    raise ValueError(
+        "В цитате Finding нет полного начального предложения, дословно присутствующего в PART-файлах: "
+        + normalized_quote[:120]
+    )
+
+
 def contract_normalize_finding_addendum_entries(entries, files):
     """Discard model-supplied line references and derive verified citations from exact quotes."""
     normalized_entries = []
     quote_pattern = re.compile(
-        r"(?im)^\s*(?:[-*+]\s+)?(?:\*\*)?ЦИТАТА\s*:(?:\*\*)?\s*[«\"](.+?)[»\"]\s*$"
+        r"(?im)^\s*(?:[-*+]\s+)?(?:\*\*)?ЦИТАТА\s*:(?:\*\*)?\s*[«“\"](.+?)[»”\"](?:[.,;:!?])?\s*$"
     )
     for entry in entries:
         lines = (entry or "").splitlines()
@@ -893,7 +915,7 @@ def contract_normalize_finding_addendum_entries(entries, files):
         header = re.fullmatch(r"###\s+([A-Za-z0-9][A-Za-z0-9_-]*)", lines[0].strip())
         if not header:
             raise ValueError("Finding evidence block имеет некорректный ID header.")
-        if re.search(r"(?im)^\s*(?:\*\*)?UNSUPPORTED(?:\*\*)?\s*$", entry):
+        if re.search(r"(?i)\bUNSUPPORTED\b", entry):
             raise ValueError(
                 "Finding " + header.group(1) + " marked UNSUPPORTED by the model; evidence cannot be promoted."
             )
@@ -903,11 +925,15 @@ def contract_normalize_finding_addendum_entries(entries, files):
                 "Finding " + header.group(1) + " должен содержать ровно одну однострочную цитату."
             )
         quote = quotes[0].group(1).strip()
-        part, first_line, last_line = contract_resolve_quote_to_source(quote, files)
+        try:
+            part, first_line, last_line = contract_resolve_quote_to_source(quote, files)
+            verified_quote = quote
+        except ValueError:
+            part, first_line, last_line, verified_quote = contract_resolve_quote_prefix_to_source(quote, files)
         normalized_entries.append(
             "### " + header.group(1) + "\n"
             + part + ":" + str(first_line) + "-" + str(last_line) + "\n"
-            + "ЦИТАТА: «" + quote + "»"
+            + "ЦИТАТА: «" + verified_quote + "»"
         )
     return normalized_entries
 
