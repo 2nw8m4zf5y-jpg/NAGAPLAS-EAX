@@ -1291,7 +1291,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
         original_parts = list(dict.fromkeys(
             match.group(1) + ".md" for match in original_part_pattern.finditer(original_block)
         ))
-        declared_original_ranges = valid_original_ranges
+        declared_original_ranges = allowed_source_ranges.get(finding_id, [])
         valid_original_ranges = []
         for allowed_part, allowed_first, allowed_last in declared_original_ranges:
             numbered_allowed = source_by_name.get(allowed_part, {}).get("numbered", {})
