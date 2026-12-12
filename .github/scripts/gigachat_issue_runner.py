@@ -1039,6 +1039,8 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
             reason_parts = []
             if unsupported_marker.group(1).strip():
                 reason_parts.append(unsupported_marker.group(1).strip())
+            if unsupported_marker.group(1).strip():
+                reason_parts.append(unsupported_marker.group(1).strip())
             for line in lines[1:]:
                 if citation_pattern.search(line):
                     continue

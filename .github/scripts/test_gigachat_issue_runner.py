@@ -597,6 +597,19 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         self.assertIn("REVIEWED SOURCE RANGE: PART-003.md:13-28", normalized[0])
         self.assertNotIn("ЦИТАТА:", normalized[0])
 
+    def test_finding_entry_normalizer_accepts_inline_unsupported_reason(self):
+        original = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **BLOCKER C02-B01: R-08 — first**",
+            "PART-003.md:7-28"
+        ])
+        files = [("PART-003.md", "\n".join(
+            [f"{number:04d} | source line {number}" for number in range(7, 29)]
+        ))]
+        raw = ["### C02-B01\nUNSUPPORTED: This source does not establish the asserted universal condition.\nPART-003.md:13-28"]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw, files, original)
+        self.assertIn("UNSUPPORTED: This source does not establish the asserted universal condition.", normalized[0])
+
     def test_finding_entry_normalizer_rejects_unsupported_without_reason(self):
         original = "\n".join([
             "### BLOCKER FINDINGS",
