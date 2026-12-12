@@ -49,7 +49,7 @@ Let each footprint be P_i={N+s*u_i+q*n_i | 0<=s<=L_i, -h_i^R<=q<=h_i^L}, with L_
 For x=N+s*u_i+q*n_i in P_i and any alpha in [0,1], N+alpha(x-N)=N+(alpha*s)u_i+(alpha*q)n_i. Since the longitudinal interval and transverse interval are convex and contain zero, this point remains in P_i. Therefore each P_i is star-shaped with respect to N, and so is U because every point's radial segment lies in the same P_i.
 
 **Status:** PROVEN under exact common-N half-strip premises.  
-**Source:** PART-006.md:41-111 and PART-007.md:1-3.
+**Source:** PART-006.md:90-106 and PART-007.md:1-3.
 
 ### P-005 — angular support is connected
 

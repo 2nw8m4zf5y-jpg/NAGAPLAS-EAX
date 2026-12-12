@@ -93,7 +93,7 @@ PART-005.md:40-100 and PART-006.md:1-39 replace sector-local cap/miter construct
 
 ### 4.3 S1–S4 theorem results
 
-PART-006.md:41-111 and PART-007.md:1-67 establish:
+PART-006.md:90-106 and PART-007.md:1-67 establish:
 - each non-degenerate half-strip is star-shaped with respect to common node N;
 - the angular support of each footprint is a closed semicircle;
 - any two such semicircles intersect, so their finite union is connected;
