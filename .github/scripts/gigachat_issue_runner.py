@@ -608,10 +608,11 @@ def contract_output_issues(answer_text, files):
             )
             if valid_finding_addenda.get(owning_finding) is True:
                 continue
+            finding_prefix = ("Finding " + owning_finding + " ") if owning_finding else ""
             if first > last:
-                issues.append(f"Ссылка {part}:{first}-{last} имеет обратный диапазон")
+                issues.append(finding_prefix + f"Ссылка {part}:{first}-{last} имеет обратный диапазон")
             else:
-                issues.append(f"Ссылка {part}:{first}-{last} содержит отсутствующие строки источника")
+                issues.append(finding_prefix + f"Ссылка {part}:{first}-{last} содержит отсутствующие строки источника")
             continue
         valid_report_parts.add(part)
 
@@ -1139,7 +1140,7 @@ def contract_extract_addendum_entries(response_text, section_heading, expected_h
     return entries
 
 
-def contract_resolve_quote_to_source(quote, files):
+def contract_resolve_quote_to_source(quote, files, case_sensitive=True):
     """Locate a verbatim quote in numbered PART sources and derive its local line span."""
     # Normalize only Markdown presentation and a missing terminal period.
     # Words, operators, symbols, and their order must still match exactly.
@@ -1181,7 +1182,11 @@ def contract_resolve_quote_to_source(quote, files):
         normalized_source = "".join(normalized_chars)
         search_from = 0
         while True:
-            position = normalized_source.find(normalized_quote, search_from)
+            if case_sensitive:
+                position = normalized_source.find(normalized_quote, search_from)
+            else:
+                match = re.search(re.escape(normalized_quote), normalized_source[search_from:], re.IGNORECASE)
+                position = search_from + match.start() if match else -1
             if position < 0:
                 break
             end_position = position + len(normalized_quote) - 1
@@ -1736,7 +1741,7 @@ def contract_normalize_source_coverage_entries(entries, files):
                 raise ValueError("Source coverage для " + part + " содержит слишком короткую цитату.")
             try:
                 resolved_part, first, last = contract_resolve_quote_to_source(
-                    quote, [(source_path, source_text)]
+                    quote, [(source_path, source_text)], case_sensitive=False
                 )
             except ValueError as exc:
                 raise ValueError(
@@ -1767,7 +1772,7 @@ def contract_normalize_source_coverage_entries(entries, files):
         if quotes:
             selected_quote = re.sub(r"\s+", " ", quotes[0].group(1).replace(chr(96), "")).strip().rstrip(".")
             source_quote = re.sub(r"\s+", " ", exact_quote.replace(chr(96), "")).strip().rstrip(".")
-            if selected_quote not in source_quote:
+            if not re.search(re.escape(selected_quote), source_quote, re.IGNORECASE):
                 raise ValueError("Цитата source coverage для " + part + " отсутствует в разрешённом диапазоне.")
         normalized.append(
             "### " + part + "\n"
