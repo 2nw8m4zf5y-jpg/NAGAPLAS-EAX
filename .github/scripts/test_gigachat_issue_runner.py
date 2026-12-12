@@ -655,8 +655,7 @@ class DeterministicFindingCitationTests(unittest.TestCase):
             raw_entries, files, original
         )
         self.assertEqual(
-            ["### C02-B08\nUNSUPPORTED: The reviewed source does not establish a numeric threshold value. "
-             "The reviewed instruction appears in PART-003.md:99.\n"
+            ["### C02-B08\nUNSUPPORTED: The reviewed source does not establish a numeric threshold value.\n"
              "REVIEWED SOURCE RANGE: PART-003.md:99-99"],
             normalized
         )
@@ -682,7 +681,7 @@ class DeterministicFindingCitationTests(unittest.TestCase):
             "PART-003.md:90",
             "REVIEWED SOURCE RANGE: PART-003.md:99-99"
         ])]
-        with self.assertRaisesRegex(ValueError, "single source range"):
+        with self.assertRaisesRegex(ValueError, "должен содержать ровно одну ссылку"):
             runner.contract_normalize_finding_addendum_entries(
                 raw_entries, files, original
             )
