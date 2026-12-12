@@ -9,11 +9,29 @@ on:
     types: [opened, edited]
   issue_comment:
     types: [created]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: "Next ADR-006 batch issue number (internal continuation only)"
+        required: true
+        type: number
+      root_run_id:
+        description: "Owner-authorized root run ID"
+        required: true
+        type: string
+      parent_run_id:
+        description: "Successful preceding batch run ID"
+        required: true
+        type: string
+      parent_issue_number:
+        description: "Issue number completed by the preceding run"
+        required: true
+        type: number
 
 permissions: {}
 
 concurrency:
-  group: gigachat-issue-${{ github.event.issue.number || github.ref }}
+  group: gigachat-contract-pipeline-${{ github.repository }}
   cancel-in-progress: false
 
 jobs:
@@ -32,16 +50,20 @@ jobs:
 
   analyze:
     if: >-
-      github.event_name != 'pull_request' &&
-      github.event.issue.pull_request == null &&
-      github.event.sender.login == github.repository_owner &&
+      github.event_name == 'workflow_dispatch' ||
       (
-        (github.event_name == 'issues' && contains(github.event.issue.body, '/gigachat analyze')) ||
-        (github.event_name == 'issue_comment' && contains(github.event.comment.body, '/gigachat analyze'))
+        github.event_name != 'pull_request' &&
+        github.event.issue.pull_request == null &&
+        github.event.sender.login == github.repository_owner &&
+        (
+          (github.event_name == 'issues' && contains(github.event.issue.body, '/gigachat analyze')) ||
+          (github.event_name == 'issue_comment' && contains(github.event.comment.body, '/gigachat analyze'))
+        )
       )
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     permissions:
+      actions: write
       contents: read
       issues: write
     steps:
@@ -56,6 +78,8 @@ jobs:
         env:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 .github/scripts/gigachat_issue_runner.py --check-trigger
 
       - name: Install and verify official Russian Trusted Root CA

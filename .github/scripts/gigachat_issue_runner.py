@@ -14,6 +14,10 @@ MAX_RAW_FILE_BYTES = 1_000_000
 MAX_PROMPT_TOKENS, MAX_OUTPUT_TOKENS = 28000, 3000
 MAX_CONTRACT_OUTPUT_TOKENS = 8000
 
+CONTRACT_BATCH_NEXT = {3: 5, 5: 6, 6: 7, 7: 8}
+CONTRACT_BATCH_PREVIOUS = {5: 3, 6: 5, 7: 6, 8: 7}
+CONTRACT_WORKFLOW_PATH = ".github/workflows/gigachat-issue-runner.yml"
+
 SYSTEM = (
     "Ты независимый read-only инженерный аналитик NAGAPLAS. Анализируй фактическое состояние переданных исходников относительно задания Issue, "
     "а не пересказывай Issue и не повторяй общие рекомендации. Сначала сформулируй конкретный инженерный вопрос, затем сопоставь требования Issue "
@@ -149,6 +153,118 @@ def is_authorized_trigger(event, event_name, repository):
     owner = (repository or "").split("/", 1)[0].casefold()
     sender = ((event.get("sender") or {}).get("login") or "").casefold()
     return bool(owner and sender == owner and has_explicit_command(command_body(event, event_name)))
+
+
+def contract_batch_next_issue(issue_number):
+    """Return the next bounded ADR-006 source batch, or None after Stage 5."""
+    return CONTRACT_BATCH_NEXT.get(int(issue_number))
+
+
+def contract_dispatch_context(event, actor):
+    """Parse only bot-authored, sequential continuation dispatches."""
+    if actor != "github-actions[bot]":
+        return None
+    inputs = event.get("inputs") or {}
+    try:
+        issue_number = int(inputs.get("issue_number", ""))
+        root_run_id = int(inputs.get("root_run_id", ""))
+        parent_run_id = int(inputs.get("parent_run_id", ""))
+        parent_issue_number = int(inputs.get("parent_issue_number", ""))
+    except (TypeError, ValueError):
+        return None
+    if min(issue_number, root_run_id, parent_run_id, parent_issue_number) <= 0:
+        return None
+    if CONTRACT_BATCH_PREVIOUS.get(issue_number) != parent_issue_number:
+        return None
+    return {
+        "issue_number": issue_number,
+        "root_run_id": root_run_id,
+        "parent_run_id": parent_run_id,
+        "parent_issue_number": parent_issue_number,
+    }
+
+
+def contract_run_succeeded(run):
+    return bool(
+        isinstance(run, dict)
+        and run.get("path") == CONTRACT_WORKFLOW_PATH
+        and run.get("head_branch") == "main"
+        and run.get("status") == "completed"
+        and run.get("conclusion") == "success"
+    )
+
+
+def is_authorized_workflow_continuation(event, repository, token, actor=None):
+    """Verify bot continuation against successful owner-rooted runs and immutable stage markers."""
+    context = contract_dispatch_context(
+        event, actor if actor is not None else os.environ.get("GITHUB_ACTOR", "")
+    )
+    if context is None:
+        return False
+    owner = (repository or "").split("/", 1)[0].casefold()
+    root = gh(repository, f"actions/runs/{context['root_run_id']}", token)
+    parent = gh(repository, f"actions/runs/{context['parent_run_id']}", token)
+    if not contract_run_succeeded(root) or not contract_run_succeeded(parent):
+        return False
+    if ((root.get("actor") or {}).get("login") or "").casefold() != owner:
+        return False
+    if root.get("event") not in ("issues", "issue_comment"):
+        return False
+    if context["root_run_id"] != context["parent_run_id"] and parent.get("event") != "workflow_dispatch":
+        return False
+
+    def has_success_marker(issue_number, marker):
+        comments = gh(repository, f"issues/{issue_number}/comments?per_page=100", token)
+        return any(
+            marker in (item.get("body") or "")
+            and ((item.get("user") or {}).get("login") == "github-actions[bot]")
+            for item in (comments if isinstance(comments, list) else [])
+        )
+
+    root_marker = (
+        "<!-- nagaplas-contract-stage-success:3:"
+        + str(context["root_run_id"]) + ":" + str(context["root_run_id"]) + " -->"
+    )
+    parent_marker = (
+        "<!-- nagaplas-contract-stage-success:"
+        + str(context["parent_issue_number"]) + ":"
+        + str(context["root_run_id"]) + ":"
+        + str(context["parent_run_id"]) + " -->"
+    )
+    return (
+        has_success_marker(3, root_marker)
+        and has_success_marker(context["parent_issue_number"], parent_marker)
+    )
+
+
+def dispatch_contract_workflow(repository, token, issue_number, root_run_id, parent_run_id, parent_issue_number):
+    """Dispatch one next batch; GitHub returns HTTP 204 with an empty body."""
+    payload = {
+        "ref": "main",
+        "inputs": {
+            "issue_number": str(issue_number),
+            "root_run_id": str(root_run_id),
+            "parent_run_id": str(parent_run_id),
+            "parent_issue_number": str(parent_issue_number),
+        },
+    }
+    data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    request = Request(
+        f"{API}/repos/{repository}/actions/workflows/gigachat-issue-runner.yml/dispatches",
+        data=data,
+        headers={
+            "Accept": "application/vnd.github+json",
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "User-Agent": "NAGAPLAS-GigaChat-Bridge/1.1",
+        },
+        method="POST",
+    )
+    with urlopen(request, timeout=30) as response:
+        if response.status != 204:
+            raise RuntimeError("GitHub workflow dispatch returned unexpected HTTP status " + str(response.status))
+    return True
 
 
 def write_trigger_output(triggered):
@@ -1583,14 +1699,36 @@ def main():
     event = event_data()
     event_name = os.environ.get("GITHUB_EVENT_NAME", "")
     repo = os.environ["GITHUB_REPOSITORY"]
-    if not is_authorized_trigger(event, event_name, repo):
-        print("TRIGGER=IGNORED")
-        return
-    token = os.environ["GITHUB_TOKEN"]
-    issue = event.get("issue") or {}
-    number = issue.get("number")
-    if not number:
-        raise ValueError("Не найден номер Issue.")
+    token = os.environ.get("GITHUB_TOKEN", "")
+    dispatch_context = None
+    if event_name == "workflow_dispatch":
+        dispatch_context = contract_dispatch_context(
+            event, os.environ.get("GITHUB_ACTOR", "")
+        )
+        if not dispatch_context or not is_authorized_workflow_continuation(
+            event, repo, token, os.environ.get("GITHUB_ACTOR", "")
+        ):
+            print("TRIGGER=IGNORED")
+            return
+        number = dispatch_context["issue_number"]
+        root_run_id = str(dispatch_context["root_run_id"])
+        auto_continue = True
+        trigger = "dispatch-" + str(dispatch_context["parent_run_id"]) + "-" + str(number)
+        issue = {}
+    else:
+        if not is_authorized_trigger(event, event_name, repo):
+            print("TRIGGER=IGNORED")
+            return
+        issue = event.get("issue") or {}
+        number = issue.get("number")
+        if not number:
+            raise ValueError("Не найден номер Issue.")
+        root_run_id = os.environ.get("GITHUB_RUN_ID", "") if int(number) == 3 else ""
+        auto_continue = int(number) == 3
+        trigger = str((event.get("comment") or {}).get("id")
+                      or str(issue.get("id") or number) + "-" + str(issue.get("updated_at", "")))
+    if not token:
+        raise ValueError("Не задан GITHUB_TOKEN.")
     issue_data = gh(repo, f"issues/{number}", token)
     issue_body = issue_data.get("body") or ""
     ref = target_ref(issue_body)
@@ -1598,8 +1736,8 @@ def main():
     mode = requested_mode(issue_body)
     files_wanted = contract_scope_paths(mode, issue_body)
     system_prompt = CONTRACT_SYSTEM if mode == "contract_review" else SYSTEM
-    trigger = str((event.get("comment") or {}).get("id")
-                  or str(issue.get("id") or number) + "-" + str(issue.get("updated_at", "")))
+    if mode != "contract_review":
+        auto_continue = False
     marker = f"<!-- nagaplas-gigachat-run:{trigger} -->"
     old_comments = gh(repo, f"issues/{number}/comments?per_page=100", token)
     if isinstance(old_comments, list) and any(marker in (x.get("body") or "") for x in old_comments):
@@ -2100,6 +2238,36 @@ def main():
     if len(report) > 60000:
         report = report[:59000] + "\n\n[Ответ сокращён до лимита комментария GitHub.]"
     comment(repo, number, token, report)
+    if auto_continue:
+        run_id = os.environ.get("GITHUB_RUN_ID", "")
+        if not run_id or not root_run_id:
+            raise ValueError("CONTRACT_CONTINUATION_CONTEXT_MISSING: run/root run ID unavailable.")
+        stage_marker = (
+            "<!-- nagaplas-contract-stage-success:" + str(number) + ":"
+            + str(root_run_id) + ":" + str(run_id) + " -->"
+        )
+        comment(
+            repo, number, token,
+            stage_marker + "\n**ADR-006 batch accepted by Quality Gate.** "
+            "This marker records successful completion of this bounded batch only."
+        )
+        next_issue = contract_batch_next_issue(number)
+        if next_issue is not None:
+            dispatch_contract_workflow(
+                repo, token, next_issue, root_run_id, run_id, number
+            )
+            print(
+                "CONTRACT_CONTINUATION=DISPATCHED; "
+                + f"completed_issue={number}; next_issue={next_issue}; root_run={root_run_id}"
+            )
+        else:
+            comment(
+                repo, 9, token,
+                "<!-- nagaplas-contract-batches-ready:" + str(root_run_id) + " -->\n"
+                "**Все пять пакетных проверок ADR-006 завершены и прошли Quality Gate.** "
+                "Это ещё не финальный синтез и не означает завершение Candidate Contract Rev 2.1."
+            )
+            print("CONTRACT_BATCHES=ALL_FIVE_ACCEPTED; FINAL_SYNTHESIS=NOT_EXECUTED")
     print(f"GIGACHAT=PASS; issue={number}; model={model}; source_sha={sha}; files={len(files)}")
     print("TOKEN_USAGE=" + json.dumps(usage, ensure_ascii=False, sort_keys=True))
 
@@ -2116,9 +2284,16 @@ if __name__ == "__main__":
     try:
         if sys.argv[1:] == ["--check-trigger"]:
             event = event_data()
-            write_trigger_output(is_authorized_trigger(
-                event, os.environ.get("GITHUB_EVENT_NAME", ""), os.environ.get("GITHUB_REPOSITORY", "")
-            ))
+            event_name = os.environ.get("GITHUB_EVENT_NAME", "")
+            repository = os.environ.get("GITHUB_REPOSITORY", "")
+            if event_name == "workflow_dispatch":
+                token = os.environ.get("GITHUB_TOKEN", "")
+                triggered = bool(token) and is_authorized_workflow_continuation(
+                    event, repository, token, os.environ.get("GITHUB_ACTOR", "")
+                )
+            else:
+                triggered = is_authorized_trigger(event, event_name, repository)
+            write_trigger_output(triggered)
         else:
             main()
     except Exception as exc:

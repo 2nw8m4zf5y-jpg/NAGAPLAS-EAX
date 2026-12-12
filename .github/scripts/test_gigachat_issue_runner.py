@@ -1675,5 +1675,135 @@ class PathSafetyTests(unittest.TestCase):
         self.assertTrue(runner.allowed("docs/ADR-006.md"))
 
 
+class ContractContinuationTests(unittest.TestCase):
+    def test_batch_chain_is_strictly_sequential_and_finite(self):
+        self.assertEqual(5, runner.contract_batch_next_issue(3))
+        self.assertEqual(6, runner.contract_batch_next_issue(5))
+        self.assertEqual(7, runner.contract_batch_next_issue(6))
+        self.assertEqual(8, runner.contract_batch_next_issue(7))
+        self.assertIsNone(runner.contract_batch_next_issue(8))
+        self.assertIsNone(runner.contract_batch_next_issue(9))
+
+    def test_dispatch_context_requires_bot_and_exact_predecessor(self):
+        event = {"inputs": {
+            "issue_number": "6",
+            "root_run_id": "100",
+            "parent_run_id": "101",
+            "parent_issue_number": "5"
+        }}
+        self.assertIsNone(runner.contract_dispatch_context(event, "owner"))
+        self.assertEqual(
+            {
+                "issue_number": 6,
+                "root_run_id": 100,
+                "parent_run_id": 101,
+                "parent_issue_number": 5
+            },
+            runner.contract_dispatch_context(event, "github-actions[bot]")
+        )
+        wrong_parent = {"inputs": dict(event["inputs"], parent_issue_number="3")}
+        self.assertIsNone(
+            runner.contract_dispatch_context(wrong_parent, "github-actions[bot]")
+        )
+
+    def test_dispatch_context_rejects_nonpositive_and_unknown_issue_numbers(self):
+        for inputs in (
+            {"issue_number": "9", "root_run_id": "1", "parent_run_id": "2", "parent_issue_number": "8"},
+            {"issue_number": "6", "root_run_id": "0", "parent_run_id": "2", "parent_issue_number": "5"},
+            {"issue_number": "six", "root_run_id": "1", "parent_run_id": "2", "parent_issue_number": "5"}
+        ):
+            self.assertIsNone(
+                runner.contract_dispatch_context({"inputs": inputs}, "github-actions[bot]")
+            )
+
+    def test_contract_run_success_requires_expected_workflow_main_and_success(self):
+        valid = {
+            "path": runner.CONTRACT_WORKFLOW_PATH,
+            "head_branch": "main",
+            "status": "completed",
+            "conclusion": "success"
+        }
+        self.assertTrue(runner.contract_run_succeeded(valid))
+        for changed in (
+            dict(valid, path=".github/workflows/other.yml"),
+            dict(valid, head_branch="feature/branch"),
+            dict(valid, status="in_progress"),
+            dict(valid, conclusion="failure")
+        ):
+            self.assertFalse(runner.contract_run_succeeded(changed))
+
+    @patch.object(runner, "gh")
+    def test_continuation_requires_owner_root_and_both_success_markers(self, mock_gh):
+        event = {"inputs": {
+            "issue_number": "6",
+            "root_run_id": "100",
+            "parent_run_id": "101",
+            "parent_issue_number": "5"
+        }}
+        root = {
+            "path": runner.CONTRACT_WORKFLOW_PATH,
+            "head_branch": "main",
+            "status": "completed",
+            "conclusion": "success",
+            "event": "issue_comment",
+            "actor": {"login": "2nw8m4zf5y-jpg"}
+        }
+        parent = {
+            "path": runner.CONTRACT_WORKFLOW_PATH,
+            "head_branch": "main",
+            "status": "completed",
+            "conclusion": "success",
+            "event": "workflow_dispatch",
+            "actor": {"login": "github-actions[bot]"}
+        }
+        root_marker = "<!-- nagaplas-contract-stage-success:3:100:100 -->"
+        parent_marker = "<!-- nagaplas-contract-stage-success:5:100:101 -->"
+        mock_gh.side_effect = [
+            root,
+            parent,
+            [{"user": {"login": "github-actions[bot]"}, "body": parent_marker}],
+            [{"user": {"login": "github-actions[bot]"}, "body": root_marker}]
+        ]
+        self.assertTrue(
+            runner.is_authorized_workflow_continuation(
+                event, "2nw8m4zf5y-jpg/NAGAPLAS-EAX", "token", "github-actions[bot]"
+            )
+        )
+
+    @patch.object(runner, "gh")
+    def test_continuation_rejects_missing_parent_success_marker(self, mock_gh):
+        event = {"inputs": {
+            "issue_number": "6",
+            "root_run_id": "100",
+            "parent_run_id": "101",
+            "parent_issue_number": "5"
+        }}
+        root = {
+            "path": runner.CONTRACT_WORKFLOW_PATH,
+            "head_branch": "main",
+            "status": "completed",
+            "conclusion": "success",
+            "event": "issue_comment",
+            "actor": {"login": "2nw8m4zf5y-jpg"}
+        }
+        parent = {
+            "path": runner.CONTRACT_WORKFLOW_PATH,
+            "head_branch": "main",
+            "status": "completed",
+            "conclusion": "success",
+            "event": "workflow_dispatch"
+        }
+        mock_gh.side_effect = [
+            root, parent,
+            [{"user": {"login": "github-actions[bot]"}, "body": "wrong marker"}],
+            [{"user": {"login": "github-actions[bot]"}, "body": "<!-- nagaplas-contract-stage-success:3:100:100 -->"}]
+        ]
+        self.assertFalse(
+            runner.is_authorized_workflow_continuation(
+                event, "2nw8m4zf5y-jpg/NAGAPLAS-EAX", "token", "github-actions[bot]"
+            )
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
