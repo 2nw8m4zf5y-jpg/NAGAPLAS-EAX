@@ -600,7 +600,7 @@ def contract_source_coverage_entries(missing_parts, files):
     source_by_name = {
         os.path.basename(path): text
         for path, text in files
-        if re.fullmatch(r"PART-\\d{3}\\.md", os.path.basename(path))
+        if re.fullmatch(r"PART-\d{3}\.md", os.path.basename(path))
     }
     entries = []
     for part in missing_parts:
@@ -608,7 +608,7 @@ def contract_source_coverage_entries(missing_parts, files):
             raise ValueError("Отсутствует исходная часть для source coverage: " + part)
         selected = None
         for line in source_by_name[part].splitlines():
-            match = re.match(r"^(\\d{4})\\s*\\|\\s?(.*)$", line)
+            match = re.match(r"^(\d{4})\s*\|\s?(.*)$", line)
             if not match:
                 continue
             quote = match.group(2).strip()
@@ -620,8 +620,8 @@ def contract_source_coverage_entries(missing_parts, files):
             raise ValueError("В исходной части нет безопасной однострочной цитаты: " + part)
         line_number, quote = selected
         entries.append(
-            "### " + part + "\\n"
-            + part + ":" + str(line_number) + "-" + str(line_number) + "\\n"
+            "### " + part + "\n"
+            + part + ":" + str(line_number) + "-" + str(line_number) + "\n"
             + "ЦИТАТА: «" + quote + "»"
         )
     return entries
