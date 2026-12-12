@@ -256,7 +256,7 @@ The exact strip is -1/20 ≤ vσ + rc ≤ 1/25. Exact rational Sutherland–Hodg
 
 Here t=vc-rσ. All clipping intersections, coordinates, and objective evaluations were performed using exact rational arithmetic. These fixtures demonstrate that the stated strip clipping and vertex objective calculation produce the tabulated exact results for these two inputs. They remain finite examples, not a proof of the clipping algorithm for every input, not a production test, and not acceptance evidence.
 
-The following standard-library Python reference reproduces the two §7.7 fixtures using exact `Fraction` arithmetic. It is an audit oracle for these finite examples, not production code:
+The following standard-library Python reference reproduces the §7.7 and §7.8 fixtures using exact `Fraction` arithmetic. It is an audit oracle for these finite examples, not production code:
 
 ```python
 from fractions import Fraction as F
@@ -287,10 +287,7 @@ def clip(poly, a, b, c):
     return clean
 
 
-def fixture(c, sigma):
-    tau = F(7, 5)
-    h_i_r, h_i_l = F(1, 20), F(1, 25)
-    h_j_r, h_j_l = F(1, 5), F(2, 9)
+def fixture(c, sigma, tau, h_i_r, h_i_l, h_j_r, h_j_l):
     polygon = [(F(0), -h_j_r), (tau, -h_j_r),
                (tau, h_j_l), (F(0), h_j_l)]
     polygon = clip(polygon, sigma, c, h_i_l)
@@ -299,12 +296,12 @@ def fixture(c, sigma):
     return polygon, values, max(values)
 
 cases = [
-    (F(9999, 10001), F(200, 10001), 4, F(70057, 49995)),
-    (F(-9999, 10001), F(200, 10001), 4, F(8, 9999)),
-    (F(-35, 37), F(12, 37), 6, F(108, 851)),
+    (F(9999, 10001), F(200, 10001), F(7, 5), F(1, 20), F(1, 25), F(1, 5), F(2, 9), 4, F(70057, 49995)),
+    (F(-9999, 10001), F(200, 10001), F(7, 5), F(1, 20), F(1, 25), F(1, 5), F(2, 9), 4, F(8, 9999)),
+    (F(-35, 37), F(12, 37), F(5, 4), F(1, 13), F(2, 5), F(9, 23), F(2, 5), 6, F(108, 851)),
 ]
-for c, sigma, expected_count, expected_maximum in cases:
-    vertices, values, maximum = fixture(c, sigma)
+for c, sigma, tau, h_i_r, h_i_l, h_j_r, h_j_l, expected_count, expected_maximum in cases:
+    vertices, values, maximum = fixture(c, sigma, tau, h_i_r, h_i_l, h_j_r, h_j_l)
     assert len(vertices) == expected_count
     assert maximum == expected_maximum
     print(vertices, values, maximum)
