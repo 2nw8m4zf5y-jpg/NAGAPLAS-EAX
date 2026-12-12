@@ -970,6 +970,25 @@ class DeterministicFindingCitationTests(unittest.TestCase):
 
 
 class FindingIdFindingFormatTests(unittest.TestCase):
+    def test_finding_blocks_recognize_bold_id_labels_without_capturing_requirement_ids(self):
+        original = "\n".join([
+            "### BLOCKER FINDINGS",
+            "**ID: C02-B01**",
+            "**Тип:** BLOCKER",
+            "The convex miter claim is contradicted.",
+            "**ID: R-08**",
+            "This is a requirement identifier, not a Finding.",
+            "### MAJOR FINDINGS",
+            "**ID: M01**",
+            "**Тип:** MAJOR",
+            "The bevel construction needs correction."
+        ])
+        blocks = runner.contract_finding_blocks(original)
+        self.assertEqual(["C02-B01", "M01"], list(blocks))
+        self.assertIn("The convex miter claim is contradicted.", blocks["C02-B01"])
+        self.assertIn("The bevel construction needs correction.", blocks["M01"])
+        self.assertNotIn("R-08", blocks)
+
     def test_finding_blocks_recognize_numbered_id_finding_markers(self):
         original = "\n".join([
             "## FINDINGS",
