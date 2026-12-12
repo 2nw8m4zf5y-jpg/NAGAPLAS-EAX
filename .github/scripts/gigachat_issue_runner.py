@@ -1758,13 +1758,13 @@ def contract_normalize_source_coverage_entries(entries, files):
             raise ValueError("Source coverage для " + part + " содержит отсутствующие или непоследовательные строки.")
         selected_lines = [numbered[number].strip() for number in range(first, last + 1)]
         metadata_pattern = re.compile(
-            r"(?i)^\\*\\*(?:Рабочий документ|Статус|Дата создания|Репозиторий|"
-            r"Зафиксированная база аудита|Tree SHA)\\b"
+            r"(?i)^\*\*(?:Рабочий документ|Статус|Дата создания|Репозиторий|"
+            r"Зафиксированная база аудита|Tree SHA)\b"
         )
         substantive_lines = [
             line for line in selected_lines
             if line
-            and not re.fullmatch(r"#{1,6}\\s+.*", line)
+            and not re.fullmatch(r"#{1,6}\s+.*", line)
             and not metadata_pattern.match(line)
         ]
         if not substantive_lines:
