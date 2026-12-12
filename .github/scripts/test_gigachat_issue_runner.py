@@ -191,6 +191,87 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         )
 
 
+class SeverityListFindingTests(unittest.TestCase):
+    def test_output_gate_extracts_ids_from_numbered_items_inside_severity_sections(self):
+        report = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER",
+            "1. **C02-B01 (R-08):** defect",
+            "PART-003.md:26-26",
+            "ЦИТАТА: «source sentence»",
+            "### MAJOR",
+            "1. **C02-M01 (R-28):** another defect",
+            "PART-003.md:26-26",
+            "ЦИТАТА: «source sentence»"
+        ])
+        files = [("PART-003.md", "0026 | source sentence")]
+        issues = runner.contract_output_issues(report, files)
+        self.assertFalse(any("не имеет уникального ID finding" in issue for issue in issues))
+        self.assertFalse(any("Finding C02-B01" in issue for issue in issues))
+        self.assertFalse(any("Finding C02-M01" in issue for issue in issues))
+
+    def test_finding_blocks_extracts_numbered_ids_only_within_severity_sections(self):
+        report = "\n".join([
+            "### BLOCKER",
+            "1. **C02-B01 (R-08):** defect",
+            "### MAJOR",
+            "1. **C02-M01 (R-28):** another defect",
+            "## TEST ORACLE PROPOSALS",
+            "1. **R08-09:** test proposal"
+        ])
+        blocks = runner.contract_finding_blocks(report)
+        self.assertEqual(["C02-B01", "C02-M01"], list(blocks))
+        self.assertNotIn("R08-09", blocks)
+
+    def test_duplicate_finding_ids_in_severity_lists_are_normalized(self):
+        report = "\n".join([
+            "### BLOCKER",
+            "1. **C02-B01 (R-08):** first defect",
+            "2. **C02-B01 (R-09):** second defect"
+        ])
+        normalized, changes = runner.contract_normalize_duplicate_finding_ids(report)
+        self.assertIn("C02-B01-DUP-02", normalized)
+        self.assertEqual("C02-B01-DUP-02", changes[0]["normalized_id"])
+        self.assertEqual(
+            ["C02-B01", "C02-B01-DUP-02"],
+            list(runner.contract_finding_blocks(normalized))
+        )
+
+
+class ScopeCoverageNormalizationTests(unittest.TestCase):
+    def test_scope_coverage_replaces_global_ranges_with_exact_transmitted_parts(self):
+        report = "\n".join([
+            "## SCOPE / SOURCE COVERAGE",
+            "- PART-001.md: 1–99",
+            "- PART-002.md: 100–248",
+            "## CLAUSE REGISTER",
+            "| R-07 | Requirement |"
+        ])
+        files = [
+            ("docs/PART-001.md", "0001 | first"),
+            ("docs/PART-002.md", "0001 | second")
+        ]
+        normalized, changed = runner.contract_normalize_scope_coverage(report, files)
+        self.assertTrue(changed)
+        self.assertIn("- PART-001.md", normalized)
+        self.assertIn("- PART-002.md", normalized)
+        self.assertNotIn("100–248", normalized)
+        self.assertIn("## CLAUSE REGISTER", normalized)
+        self.assertIn("каждая часть имеет собственную локальную нумерацию строк", normalized)
+
+    def test_scope_coverage_normalization_does_not_change_other_report_citations(self):
+        report = "\n".join([
+            "## SCOPE / SOURCE COVERAGE",
+            "- PART-001.md: 1–99",
+            "## FINDINGS",
+            "C02-B01: PART-001.md:26-26"
+        ])
+        files = [("PART-001.md", "0001 | source")]
+        normalized, changed = runner.contract_normalize_scope_coverage(report, files)
+        self.assertTrue(changed)
+        self.assertIn("C02-B01: PART-001.md:26-26", normalized)
+
+
 class ContractOutputGateTests(unittest.TestCase):
     def test_rejects_findings_without_line_citations(self):
         issues = runner.contract_output_issues(

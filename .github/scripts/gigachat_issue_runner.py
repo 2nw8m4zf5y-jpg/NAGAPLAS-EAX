@@ -41,6 +41,9 @@ CONTRACT_SYSTEM = (
     "оставляя запас до технического лимита генерации. Все 10 разделов формата ответа обязательны, "
     "но формулировки должны быть компактными и без повторов. "
     "CLAUSE REGISTER должен включать каждый исходный ID без пропусков. "
+    "Каждый PART-файл имеет собственную локальную нумерацию строк с четырёхзначным префиксом; "
+    "никогда не используй сквозную нумерацию между PART-файлами. В SCOPE / SOURCE COVERAGE перечисляй только имена частей, "
+    "без диапазонов строк; фактическое покрытие и точные диапазоны добавляются runner отдельно. "
     "TEST ORACLE PROPOSALS: не более 12 уникальных тестов; объединяй повторяющиеся и родственные сценарии, "
     "сохраняя существенное покрытие и ссылки на исходные тестовые предложения вместо их дословного перечисления. "
     "FINDINGS разделяй только по самостоятельным дефектам, не дублируй один дефект под разными формулировками. "
@@ -248,6 +251,11 @@ def contract_output_issues(answer_text, files):
         r"([A-Za-z0-9][A-Za-z0-9_-]*)"
             r"(?:\s*\((?:BLOCKER|MAJOR|MINOR|OBSERVATION)\))?\s*(?:\*\*)?\s*$"
     )
+    finding_list_pattern = re.compile(
+        r"(?im)^\s*(?:[-*+]\s+|\d+\.\s+)(?:\*\*)?"
+        r"([A-Za-z0-9][A-Za-z0-9_-]*)"
+        r"(?:\s*\([^)]*\))?\s*[:：](?:\*\*)?.*$"
+    )
     severity_headers = sorted(
         [*severity_pattern.finditer(report_text),
          *severity_bullet_pattern.finditer(report_text)],
@@ -257,11 +265,16 @@ def contract_output_issues(answer_text, files):
     if severity_headers:
         for index, header in enumerate(severity_headers):
             section_end = severity_headers[index + 1].start() if index + 1 < len(severity_headers) else len(report_text)
+            next_heading = re.search(r"(?im)^#{1,6}\s+", report_text[header.end():])
+            if next_heading:
+                section_end = min(section_end, header.end() + next_heading.start())
             if header.group(2):
                 findings.append((header.start(), header.group(2), header.group(1)))
                 continue
             section = report_text[header.end():section_end]
             section_ids = list(id_line_pattern.finditer(section))
+            if not section_ids:
+                section_ids = list(finding_list_pattern.finditer(section))
             if not section_ids:
                 issues.append(f"Раздел {header.group(1)} не имеет уникального ID finding")
                 continue
@@ -511,6 +524,65 @@ def contract_repair_targets(issues):
     return sorted(finding_ids), sorted(missing_parts)
 
 
+def contract_severity_list_finding_markers(report_text):
+    """Find numbered/list Finding IDs only inside explicit severity sections."""
+    severity_headers = list(re.finditer(
+        r"(?im)^#{1,6}\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)\s*$",
+        report_text or ""
+    ))
+    finding_pattern = re.compile(
+        r"(?im)^\s*(?:[-*+]\s+|\d+\.\s+)(?:\*\*)?"
+        r"([A-Za-z0-9][A-Za-z0-9_-]*)"
+        r"(?:\s*\([^)]*\))?\s*[:：](?:\*\*)?.*$"
+    )
+    markers = []
+    for header in severity_headers:
+        next_heading = re.search(r"(?im)^#{1,6}\s+", (report_text or "")[header.end():])
+        section_end = (
+            header.end() + next_heading.start()
+            if next_heading else len(report_text or "")
+        )
+        section = (report_text or "")[header.end():section_end]
+        for match in finding_pattern.finditer(section):
+            markers.append((
+                header.end() + match.start(),
+                header.end() + match.start(1),
+                header.end() + match.end(1),
+                match.group(1),
+                header.group(1)
+            ))
+    return markers
+
+
+def contract_normalize_scope_coverage(answer_text, files):
+    """Replace model-invented global line spans with the exact transmitted source file list."""
+    answer_text = answer_text or ""
+    matches = list(re.finditer(
+        r"(?im)^##\s+SCOPE\s*/\s*SOURCE COVERAGE\s*$",
+        answer_text
+    ))
+    if len(matches) != 1:
+        return answer_text, False
+    start = matches[0].start()
+    section_start = matches[0].end()
+    next_heading = re.search(r"(?im)^##\s+", answer_text[section_start:])
+    end = section_start + next_heading.start() if next_heading else len(answer_text)
+    source_names = sorted({
+        os.path.basename(path)
+        for path, _ in files
+        if re.fullmatch(r"PART-\d{3}\.md", os.path.basename(path))
+    })
+    if not source_names:
+        return answer_text, False
+    replacement = (
+        "## SCOPE / SOURCE COVERAGE\n"
+        + "Переданные исходные части (каждая часть имеет собственную локальную нумерацию строк):\n"
+        + "\n".join("- " + name for name in source_names)
+        + "\n"
+    )
+    return answer_text[:start] + replacement + answer_text[end:], True
+
+
 def contract_normalize_duplicate_finding_ids(answer_text):
     """Give repeated generated Finding markers deterministic, traceable unique IDs."""
     answer_text = answer_text or ""
@@ -546,6 +618,10 @@ def contract_normalize_duplicate_finding_ids(answer_text):
             (match.start(), match.start(1), match.end(1), match.group(1))
             for match in pattern.finditer(report_text)
         )
+    markers.extend(
+        (position, id_start, id_end, finding_id)
+        for position, id_start, id_end, finding_id, _ in contract_severity_list_finding_markers(report_text)
+    )
     markers.sort(key=lambda item: item[0])
     unique_markers = []
     seen_positions = set()
@@ -612,6 +688,10 @@ def contract_finding_blocks(original_answer):
     )
     for pattern in patterns:
         markers.extend((match.start(), match.group(1)) for match in pattern.finditer(report_text))
+    markers.extend(
+        (position, finding_id)
+        for position, _, _, finding_id, _ in contract_severity_list_finding_markers(report_text)
+    )
     markers.sort(key=lambda item: item[0])
     unique = []
     seen_positions = set()
@@ -1160,8 +1240,10 @@ def main():
         raise ValueError("GigaChat вернул пустой ответ.")
     usage_first = answer.get("usage") or {}
     finding_id_normalizations = []
+    scope_coverage_normalized = False
     if mode == "contract_review":
         answer_text, finding_id_normalizations = contract_normalize_duplicate_finding_ids(answer_text)
+        answer_text, scope_coverage_normalized = contract_normalize_scope_coverage(answer_text, files)
     if mode == "contract_review" and initial_finish_reason != "stop":
         incomplete_issue = ["Первичная генерация не завершена (finish_reason=" + str(initial_finish_reason or "UNKNOWN") + ")."]
         write_contract_failure_diagnostics(
@@ -1176,6 +1258,7 @@ def main():
             repair_metadata = {
                 "strategy": "append_only_evidence_addenda",
                 "finding_id_normalizations": finding_id_normalizations,
+                "scope_coverage_normalized": scope_coverage_normalized,
                 "requested_finding_ids": repair_finding_ids,
                 "requested_missing_parts": repair_missing_parts,
                 "initial_validation_issues": output_issues
