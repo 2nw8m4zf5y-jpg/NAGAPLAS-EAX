@@ -1113,7 +1113,7 @@ class GigaChatBoldFindingTitleTests(unittest.TestCase):
 
 class GigaChatSeverityGroupFindingTests(unittest.TestCase):
     def test_numbered_verified_findings_with_dash_titles_ignore_nested_requirement_ids(self):
-        report = "\\n".join([
+        report = "\n".join([
             "## FINDINGS",
             "### BLOCKER FINDINGS",
             "1. **C02-B01 (VERIFIED)** - First finding title.",
@@ -1125,7 +1125,7 @@ class GigaChatSeverityGroupFindingTests(unittest.TestCase):
             "   - Ссылка: PART-003.md:8-8",
             "   - ЦИТАТА: «Exact evidence two.»"
         ])
-        source = "\\n".join([
+        source = "\n".join([
             "0007 | Exact evidence one.",
             "0008 | Exact evidence two."
         ])
