@@ -174,7 +174,7 @@ def target_repository(body):
 
 
 def contract_output_issues(answer_text, files):
-    """Validate finding IDs, exact source citations/quotes, and clause-register coverage."""
+    """Validate finding evidence, append-only evidence addenda, and source coverage."""
     answer_text = answer_text or ""
     source_by_name = {
         os.path.basename(path): text
@@ -182,11 +182,17 @@ def contract_output_issues(answer_text, files):
         if re.fullmatch(r"PART-\d{3}\.md", os.path.basename(path))
     }
     citation_pattern = re.compile(r"\b(PART-\d{3}\.md)\s*:\s*(\d+)\s*[-–]\s*(\d+)\b")
-    citations = list(citation_pattern.finditer(answer_text))
+    finding_addendum_heading = re.search(
+        r"(?im)^##\s+FINDING EVIDENCE ADDENDUM\s*$", answer_text
+    )
+    coverage_heading = re.search(
+        r"(?im)^##\s+SOURCE COVERAGE ADDENDUM\s*$", answer_text
+    )
+    boundaries = [
+        match.start() for match in (finding_addendum_heading, coverage_heading) if match
+    ]
+    report_text = answer_text[:min(boundaries)] if boundaries else answer_text
     issues = []
-    cited_parts = {m.group(1) for m in citations}
-    for part in sorted(cited_parts - set(source_by_name)):
-        issues.append("Ссылка ведёт на непереданный файл " + part)
 
     numbered_sources = {}
     for part, source_text in source_by_name.items():
@@ -197,18 +203,20 @@ def contract_output_issues(answer_text, files):
                 numbered[int(prefix.group(1))] = prefix.group(2)
         numbered_sources[part] = numbered
 
-    for citation in citations:
-        part = citation.group(1)
-        if part not in numbered_sources:
-            continue
-        first, last = int(citation.group(2)), int(citation.group(3))
+    def normalized_quote(value):
+        return re.sub(r"\s+", " ", value or "").strip()
+
+    def range_text(part, first, last):
+        if part not in numbered_sources or first > last:
+            return None
         available = numbered_sources[part]
-        if first > last:
-            issues.append(f"Ссылка {part}:{first}-{last} имеет обратный диапазон")
-        elif first not in available or last not in available or any(
-            n not in available for n in range(first, last + 1)
+        if first not in available or last not in available or any(
+            number not in available for number in range(first, last + 1)
         ):
-            issues.append(f"Ссылка {part}:{first}-{last} содержит отсутствующие строки источника")
+            return None
+        return normalized_quote(
+            " ".join(available[number] for number in range(first, last + 1))
+        )
 
     severity_pattern = re.compile(
         r"(?im)^\s*#{1,6}\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)\b"
@@ -219,15 +227,15 @@ def contract_output_issues(answer_text, files):
         r"(?im)^\s*(?:\*\*)?(?:FINDING\s+)?ID\s*:\s*"
         r"([A-Za-z0-9][A-Za-z0-9_-]*)\s*(?:\*\*)?\s*$"
     )
-    severity_headers = list(severity_pattern.finditer(answer_text))
+    severity_headers = list(severity_pattern.finditer(report_text))
     findings = []
     if severity_headers:
         for index, header in enumerate(severity_headers):
-            section_end = severity_headers[index + 1].start() if index + 1 < len(severity_headers) else len(answer_text)
+            section_end = severity_headers[index + 1].start() if index + 1 < len(severity_headers) else len(report_text)
             if header.group(2):
                 findings.append((header.start(), header.group(2), header.group(1)))
                 continue
-            section = answer_text[header.end():section_end]
+            section = report_text[header.end():section_end]
             section_ids = list(id_line_pattern.finditer(section))
             if not section_ids:
                 issues.append(f"Раздел {header.group(1)} не имеет уникального ID finding")
@@ -239,16 +247,108 @@ def contract_output_issues(answer_text, files):
             r"(?im)^\s*(?:\d+\.\s*)?(?:\*\*)?ID:\s*"
             r"([A-Za-z0-9][A-Za-z0-9_-]*)\s*(?:\*\*)?\s*$"
         )
-        findings = [(m.start(), m.group(1), "FINDING") for m in legacy_pattern.finditer(answer_text)]
+        findings = [(match.start(), match.group(1), "FINDING") for match in legacy_pattern.finditer(report_text)]
 
     findings.sort(key=lambda item: item[0])
+    finding_blocks = []
     seen_ids = set()
     for index, (block_start, finding_id, severity) in enumerate(findings):
         if finding_id in seen_ids:
             issues.append("Finding ID дублируется: " + finding_id)
         seen_ids.add(finding_id)
-        block_end = findings[index + 1][0] if index + 1 < len(findings) else len(answer_text)
-        block = answer_text[block_start:block_end]
+        block_end = findings[index + 1][0] if index + 1 < len(findings) else len(report_text)
+        finding_blocks.append((finding_id, block_start, block_end, report_text[block_start:block_end]))
+
+    # Parse a bounded addendum keyed to existing Finding IDs. It never replaces the report.
+    valid_finding_addenda = {}
+    finding_addendum_citations = []
+    if finding_addendum_heading:
+        addendum_end = (
+            coverage_heading.start()
+            if coverage_heading and coverage_heading.start() > finding_addendum_heading.start()
+            else len(answer_text)
+        )
+        addendum_text = answer_text[finding_addendum_heading.end():addendum_end]
+        headers = list(re.finditer(
+            r"(?im)^###\s+(?:FINDING\s+)?([A-Za-z0-9][A-Za-z0-9_-]*)\s*$",
+            addendum_text
+        ))
+        for index, header in enumerate(headers):
+            finding_id = header.group(1)
+            block_end = headers[index + 1].start() if index + 1 < len(headers) else len(addendum_text)
+            block = addendum_text[header.end():block_end]
+            if finding_id not in seen_ids:
+                issues.append("FINDING EVIDENCE ADDENDUM содержит неизвестный Finding ID: " + finding_id)
+                continue
+            if finding_id in valid_finding_addenda:
+                issues.append("FINDING EVIDENCE ADDENDUM дублирует Finding ID: " + finding_id)
+                continue
+            citations = list(citation_pattern.finditer(block))
+            quote_matches = list(re.finditer(
+                r'(?im)^\s*ЦИТАТА\s*:\s*[«"](.+?)[»"]\s*$',
+                block
+            ))
+            if not citations:
+                issues.append("FINDING EVIDENCE ADDENDUM для " + finding_id + " не содержит точную ссылку PART-NNN.md:строка-строка")
+                continue
+            if not quote_matches:
+                issues.append("FINDING EVIDENCE ADDENDUM для " + finding_id + " не содержит отдельную дословную цитату")
+                continue
+            if len(quote_matches) != 1:
+                issues.append("FINDING EVIDENCE ADDENDUM для " + finding_id + " должен содержать одну однострочную цитату")
+                continue
+            quote = normalized_quote(quote_matches[0].group(1))
+            quote_verified = False
+            citations_valid = True
+            for citation in citations:
+                part = citation.group(1)
+                first, last = int(citation.group(2)), int(citation.group(3))
+                finding_addendum_citations.append(citation)
+                if part not in numbered_sources:
+                    issues.append("FINDING EVIDENCE ADDENDUM для " + finding_id + " ссылается на непереданный файл " + part)
+                    citations_valid = False
+                    continue
+                cited_text = range_text(part, first, last)
+                if cited_text is None:
+                    issues.append("FINDING EVIDENCE ADDENDUM для " + finding_id + " содержит недопустимый диапазон " + f"{part}:{first}-{last}")
+                    citations_valid = False
+                    continue
+                if quote and quote in cited_text:
+                    quote_verified = True
+            if citations_valid and quote_verified:
+                valid_finding_addenda[finding_id] = True
+            elif citations_valid:
+                issues.append("FINDING EVIDENCE ADDENDUM для " + finding_id + " содержит цитату, отсутствующую в указанном диапазоне")
+
+    # Validate report citations. A valid addendum may explicitly supersede a bad legacy
+    # citation inside the same finding, but cannot suppress errors elsewhere in the report.
+    report_citations = list(citation_pattern.finditer(report_text))
+    valid_report_parts = set()
+    for citation in report_citations:
+        part = citation.group(1)
+        first, last = int(citation.group(2)), int(citation.group(3))
+        if part not in numbered_sources:
+            issues.append("Ссылка ведёт на непереданный файл " + part)
+            continue
+        if range_text(part, first, last) is None:
+            owning_finding = next(
+                (finding_id for finding_id, begin, finish, _ in finding_blocks
+                 if begin <= citation.start() < finish),
+                None
+            )
+            if owning_finding in valid_finding_addenda:
+                continue
+            if first > last:
+                issues.append(f"Ссылка {part}:{first}-{last} имеет обратный диапазон")
+            else:
+                issues.append(f"Ссылка {part}:{first}-{last} содержит отсутствующие строки источника")
+            continue
+        valid_report_parts.add(part)
+
+    # Every original finding must have valid inline evidence or a valid addendum entry.
+    for finding_id, _, _, block in finding_blocks:
+        if finding_id in valid_finding_addenda:
+            continue
         finding_citations = list(citation_pattern.finditer(block))
         if not finding_citations:
             issues.append("Finding " + finding_id + " не содержит точную ссылку PART-NNN.md:строка-строка")
@@ -260,33 +360,34 @@ def contract_output_issues(answer_text, files):
         if not quote_match:
             issues.append("Finding " + finding_id + " не содержит отдельную однострочную дословную цитату")
             continue
-        quote = re.sub(r"\s+", " ", quote_match.group(1)).strip()
+        quote = normalized_quote(quote_match.group(1))
         quote_verified = False
         for citation in finding_citations:
             part = citation.group(1)
-            if part not in numbered_sources:
-                continue
             first, last = int(citation.group(2)), int(citation.group(3))
-            cited_text = re.sub(
-                r"\s+", " ",
-                " ".join(numbered_sources[part].get(n, "") for n in range(first, last + 1))
-            ).strip()
-            if quote and quote in cited_text:
+            cited_text = range_text(part, first, last)
+            if cited_text is not None and quote and quote in cited_text:
                 quote_verified = True
                 break
         if not quote_verified:
             issues.append("Finding " + finding_id + " содержит цитату, отсутствующую в указанном диапазоне")
 
-    coverage_heading = re.search(r"(?im)^##\s+SOURCE COVERAGE ADDENDUM\s*$", answer_text)
+    # Validate the optional source-coverage addendum independently.
+    valid_coverage_parts = set()
     if coverage_heading:
         coverage_text = answer_text[coverage_heading.end():]
         coverage_headers = list(re.finditer(
             r"(?im)^###\s+(PART-\d{3}\.md)\s*$", coverage_text
         ))
+        seen_coverage_parts = set()
         for index, header in enumerate(coverage_headers):
             part = header.group(1)
             block_end = coverage_headers[index + 1].start() if index + 1 < len(coverage_headers) else len(coverage_text)
             block = coverage_text[header.end():block_end]
+            if part in seen_coverage_parts:
+                issues.append("SOURCE COVERAGE ADDENDUM дублирует " + part)
+                continue
+            seen_coverage_parts.add(part)
             if part not in numbered_sources:
                 issues.append("SOURCE COVERAGE ADDENDUM ссылается на непереданный файл " + part)
                 continue
@@ -304,20 +405,24 @@ def contract_output_issues(answer_text, files):
             if not quote_match:
                 issues.append("SOURCE COVERAGE ADDENDUM для " + part + " не содержит отдельную дословную цитату")
                 continue
-            quote = re.sub(r"\s+", " ", quote_match.group(1)).strip()
+            quote = normalized_quote(quote_match.group(1))
             quote_verified = False
             for citation in part_citations:
                 first, last = int(citation.group(2)), int(citation.group(3))
-                cited_text = re.sub(
-                    r"\s+", " ",
-                    " ".join(numbered_sources[part].get(n, "") for n in range(first, last + 1))
-                ).strip()
-                if quote and quote in cited_text:
+                cited_text = range_text(part, first, last)
+                if cited_text is not None and quote and quote in cited_text:
                     quote_verified = True
-                    break
-            if not quote_verified:
+            if quote_verified:
+                valid_coverage_parts.add(part)
+            else:
                 issues.append("SOURCE COVERAGE ADDENDUM для " + part + " содержит цитату вне указанного диапазона")
 
+    addendum_parts = {
+        citation.group(1)
+        for citation in finding_addendum_citations
+        if range_text(citation.group(1), int(citation.group(2)), int(citation.group(3))) is not None
+    }
+    cited_parts = valid_report_parts | addendum_parts | valid_coverage_parts
     missing_part_citations = sorted(set(source_by_name) - cited_parts)
     if missing_part_citations:
         issues.append("В отчёте отсутствуют точные ссылки на переданные части: " + ", ".join(missing_part_citations))
@@ -341,7 +446,7 @@ def contract_output_issues(answer_text, files):
 
     report_register_lines = []
     in_report_register = False
-    for line in answer_text.splitlines():
+    for line in report_text.splitlines():
         if re.match(r"^\s*(?:#{1,6}\s*)?CLAUSE\s+REGISTER\s*$", line, re.I):
             in_report_register = True
             continue
@@ -362,57 +467,69 @@ def contract_output_issues(answer_text, files):
     return issues
 
 
-
-def missing_part_names(issues):
-    """Return missing transmitted PART names only when no other gate defect is present."""
-    prefix = "В отчёте отсутствуют точные ссылки на переданные части:"
-    if not issues:
-        return None
-    names = []
+def contract_repair_targets(issues):
+    """Extract finding IDs and uncovered source parts for append-only evidence repair."""
+    finding_ids = set()
+    missing_parts = set()
     for issue in issues:
-        if not issue.startswith(prefix):
-            return None
-        values = re.findall(r"PART-\d{3}\.md", issue[len(prefix):])
-        if not values or ", ".join(values) != issue[len(prefix):].strip():
-            return None
-        names.extend(values)
-    return sorted(set(names))
+        match = re.match(r"Finding\s+([A-Za-z0-9][A-Za-z0-9_-]*)\s+", issue)
+        if match:
+            finding_ids.add(match.group(1))
+        if issue.startswith("В отчёте отсутствуют точные ссылки на переданные части:"):
+            suffix = issue.split(":", 1)[1].strip()
+            names = re.findall(r"PART-\d{3}\.md", suffix)
+            if names and ", ".join(names) == suffix:
+                missing_parts.update(names)
+    return sorted(finding_ids), sorted(missing_parts)
 
 
-def source_coverage_repair_prompt(missing_parts, files):
-    """Build a bounded, append-only prompt from only the source parts lacking citations."""
-    wanted = set(missing_parts)
+def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_answer):
+    """Request only evidence addenda; never ask the model to regenerate the audit report."""
+    source_names = set(missing_parts)
+    if finding_ids:
+        source_names.update(os.path.basename(path) for path, _ in files
+                            if re.fullmatch(r"PART-\d{3}\.md", os.path.basename(path)))
     source_by_name = {
         os.path.basename(path): text
         for path, text in files
-        if os.path.basename(path) in wanted
+        if os.path.basename(path) in source_names
     }
-    if set(source_by_name) != wanted:
-        raise ValueError("Невозможно построить дополнение: один или несколько PART-файлов отсутствуют.")
+    if set(source_by_name) != source_names:
+        raise ValueError("Невозможно построить evidence addendum: один или несколько исходных PART-файлов отсутствуют.")
+    ordered_names = sorted(source_names)
     source_context = "\n\n".join(
         "===== SOURCE FILE: " + name + " =====\n" + source_by_name[name]
-        for name in missing_parts
+        for name in ordered_names
     )
-    manifest = ", ".join(missing_parts)
+    finding_manifest = ", ".join(finding_ids) if finding_ids else "нет"
+    part_manifest = ", ".join(missing_parts) if missing_parts else "нет"
     return (
-        "Подготовь только короткое ДОПОЛНЕНИЕ К ИСТОЧНИКАМ для уже существующего аудиторского отчёта. "
-        "Не переписывай, не пересказывай и не повторяй исходный отчёт. Не создавай findings, severity-заголовки или новые ID. "
-        "Твоя единственная задача — явно подтвердить ознакомление с каждым переданным ниже источником и добавить точные ссылки. "
-        "Выведи заголовок SOURCE COVERAGE ADDENDUM, затем отдельный заголовок строго в формате ### PART-NNN.md для каждого файла из списка: " + manifest + ". "
-        "Для каждого файла приведи одну или несколько точных ссылок формата PART-NNN.md:СТРОКА-СТРОКА и отдельную строку "
-        "ЦИТАТА: «дословный однострочный фрагмент»; цитата обязана буквально находиться внутри указанного диапазона. "
-        "Используй только фактические номера строк и содержимое ниже. Предпочитай заголовок или короткий фрагмент, "
-        "который достоверно показывает содержание части. Не делай выводов, которые не подтверждаются цитатой. "
-        "Если источник не позволяет сформулировать содержательное описание, прямо напиши UNKNOWN, но всё равно процитируй "
-        "доступный заголовок или иной фактический текст. Не меняй и не дублируй существующие findings.\n\n"
-        "ПЕРЕДАННЫЕ ИСХОДНЫЕ ФРАГМЕНТЫ С НУМЕРАЦИЕЙ СТРОК:\n" + source_context
+        "Ты выполняешь строго ограниченное исправление уже сгенерированного отчёта CONTRACT_REVIEW. "
+        "Верни ТОЛЬКО append-only evidence addenda. Запрещено переписывать, повторять, сокращать, менять или пересказывать исходный отчёт. "
+        "Не создавай новые findings, severity-заголовки, ID, выводы или решения владельца.\\n\\n"
+        "FINDING ID, которым не хватает проверяемых доказательств: " + finding_manifest + ".\\n"
+        "Переданные части, которым не хватает покрытия: " + part_manifest + ".\\n\\n"
+        "Если список Finding ID не пуст, выведи раздел ## FINDING EVIDENCE ADDENDUM. "
+        "Для каждого и только каждого ID выведи отдельный заголовок ### ID, затем точную ссылку PART-NNN.md:СТРОКА-СТРОКА "
+        "и отдельную строку ЦИТАТА: «дословный однострочный фрагмент». Ссылка и цитата должны подтверждать именно соответствующий finding; "
+        "цитата обязана буквально находиться внутри указанного диапазона. Не используй диапазон с пропущенными строками или обратный диапазон. "
+        "Если источник не подтверждает finding, не подбирай несвязанную цитату: напиши под этим ID UNSUPPORTED и краткую причину; "
+        "quality gate должен остаться непройденным.\\n\\n"
+        "Если список непокрытых частей не пуст, выведи раздел ## SOURCE COVERAGE ADDENDUM. "
+        "Для каждой и только каждой части из списка выведи заголовок ### PART-NNN.md, точную ссылку на строки этой части "
+        "и отдельную дословную строку ЦИТАТА.\\n\\n"
+        "Не включай ничего, кроме требуемых разделов дополнения. Используй только номера строк и содержимое переданных ниже файлов. "
+        "Не угадывай номера строк. Не считай finish_reason=stop доказательством корректности.\\n\\n"
+        "ИСХОДНЫЙ ОТЧЁТ ДЛЯ КОНТЕКСТА (НЕ ПОВТОРЯТЬ):\\n" + original_answer +
+        "\\n\\nПЕРЕДАННЫЕ ИСХОДНИКИ С НУМЕРАЦИЕЙ СТРОК:\\n" + source_context
     )
 
 
 def write_contract_failure_diagnostics(
     issue_number, token, marker, source_repo, source_sha, ref, model, files,
     prompt_tokens, initial_answer, initial_finish_reason, initial_usage,
-    validation_issues, repair_answer=None, repair_finish_reason=None, repair_usage=None
+    validation_issues, repair_answer=None, repair_finish_reason=None, repair_usage=None,
+    repair_metadata=None
 ):
     """Persist non-accepted model output and safe metadata for the Actions artifact."""
     def safe_text(value):
@@ -436,6 +553,7 @@ def write_contract_failure_diagnostics(
         "repair_finish_reason": repair_finish_reason or "NOT_ATTEMPTED",
         "repair_usage": repair_usage or {},
         "repair_answer": safe_text(repair_answer),
+        "repair_metadata": repair_metadata or {},
         "validation_issues": validation_issues,
     }
     runner_temp = os.environ.get("RUNNER_TEMP", ".")
@@ -727,21 +845,27 @@ def main():
     if mode == "contract_review":
         output_issues = contract_output_issues(answer_text, files)
         if output_issues:
-            missing_parts = missing_part_names(output_issues)
+            repair_finding_ids, repair_missing_parts = contract_repair_targets(output_issues)
+            repair_metadata = {
+                "strategy": "append_only_evidence_addenda",
+                "requested_finding_ids": repair_finding_ids,
+                "requested_missing_parts": repair_missing_parts,
+                "initial_validation_issues": output_issues
+            }
             repair_answer = None
             repair_finish_reason = None
             repair_usage = {}
-            if missing_parts is not None:
-                repair_user_text = source_coverage_repair_prompt(missing_parts, files)
+            if repair_finding_ids or repair_missing_parts:
+                repair_user_text = contract_evidence_repair_prompt(
+                    repair_finding_ids, repair_missing_parts, files, answer_text
+                )
             else:
                 repair_user_text = (
                     user_text + "\n\nКРИТИЧЕСКАЯ ПРОВЕРКА КАЧЕСТВА: предыдущий ответ не прошёл обязательную проверку. "
-                    "Исправь только перечисленные нарушения, сохрани все подтверждённые findings и все их ID. "
-                    "Не удаляй findings ради прохождения проверки. Каждое finding должно иметь точную ссылку PART-NNN.md:СТРОКА-СТРОКА "
-                    "и отдельную дословную строку ЦИТАТА, реально присутствующую в диапазоне. "
+                    "Верни только append-only исправление соответствующего раздела, не переписывай findings и не удаляй доказательства. "
                     "Не выдумывай номера строк и не ослабляй критерии. "
                     "\nОшибки предыдущего ответа: " + "; ".join(output_issues) +
-                    "\nПРЕДЫДУЩИЙ ОТВЕТ ДЛЯ ИСПРАВЛЕНИЯ:\n" + answer_text
+                    "\nПРЕДЫДУЩИЙ ОТВЕТ ДЛЯ КОНТЕКСТА (НЕ ПОВТОРЯТЬ):\n" + answer_text
                 )
             repair_tokens = count_tokens(access, model, system_prompt + "\n\n" + repair_user_text, tls)
             if repair_tokens is None or repair_tokens > MAX_PROMPT_TOKENS:
@@ -770,16 +894,22 @@ def main():
                 )
                 raise ValueError("CONTRACT_REVIEW_QUALITY_GATE: целевое исправление пустое или генерация не завершена (finish_reason="
                                  + str(repair_finish_reason or "UNKNOWN") + ").")
-            if missing_parts is not None:
-                answer_text = answer_text + "\n\n" + repair_answer
-            else:
-                answer_text = repair_answer
+            repair_metadata["identical_to_initial"] = repair_answer.strip() == answer_text.strip()
+            if repair_metadata["identical_to_initial"]:
+                write_contract_failure_diagnostics(
+                    number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
+                    answer_text, initial_finish_reason, usage_first,
+                    ["Repair response replayed the initial report verbatim; append-only evidence addendum was not produced."],
+                    repair_answer, repair_finish_reason, repair_usage, repair_metadata
+                )
+                raise ValueError("CONTRACT_REVIEW_QUALITY_GATE: целевое исправление повторило исходный отчёт без дополнения доказательств.")
+            answer_text = answer_text + "\n\n" + repair_answer
             remaining_issues = contract_output_issues(answer_text, files)
             if remaining_issues:
                 write_contract_failure_diagnostics(
                     number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
                     answer_text, initial_finish_reason, usage_first, remaining_issues,
-                    repair_answer, repair_finish_reason, repair_usage
+                    repair_answer, repair_finish_reason, repair_usage, repair_metadata
                 )
                 raise ValueError("CONTRACT_REVIEW_QUALITY_GATE: " + "; ".join(remaining_issues))
             usage = {
