@@ -277,3 +277,19 @@ A second independent execution identified a limitation in the first §7.6 ration
 - EPC note was fetched back from the branch and matched the submitted content exactly.
 
 This is a finite exact-arithmetic verification of the two listed fixtures only. It does not prove general clipping correctness, validate a production implementation, close EPC clauses 2–5, or change any acceptance/authorization state.
+
+
+## 9. Exact six-vertex clipping bound fixture and oracle correction (2026-12-12)
+
+The EPC note now includes an exact-rational fixture that attains six clipped vertices, exercising the upper bound stated in its linear-optimization section.
+
+- EPC note previous blob: 1cf0cb3642b007225080a68c5babcd409b4f722a
+- EPC note intermediate six-vertex blob: 1d109da17ecf83a1391df453cbd1cc94cfac5c98
+- EPC note latest blob: 93886d8f31bafb190bc35cdad06d04fa4400a191
+- Latest EPC note commit: 1c71dd91dc180bf8281c86a4e9a40510b2d5cd71
+- Exact six-vertex fixture: c=-35/37, σ=12/37, τ_j=5/4, h_i^R=1/13, h_i^L=2/5, h_j^R=9/23, h_j^L=2/5. Exact clipping yields six vertices and t_max=108/851.
+- The embedded Python reference oracle was generalized to accept per-fixture τ and thickness parameters. This corrects an intermediate documentation defect where the newly added six-vertex case had been inserted into the case list but the fixture function still hardcoded the §7.7 dimensions.
+- The generalized exact-rational oracle was executed; all three assertions passed (two clipped quadrilaterals and one six-vertex polygon).
+- Latest EPC note was fetched back and compared exactly with submitted content.
+
+Evidence remains limited to these three exact rational fixtures. The general upper-bound proof still rests on the geometric argument that clipping a rectangle by two parallel half-planes yields at most six extreme points; the finite fixture demonstrates attainability, not the universal bound. No production tests or implementation were run.
