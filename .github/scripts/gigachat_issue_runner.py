@@ -234,6 +234,7 @@ def contract_output_issues(answer_text, files):
 
     severity_pattern = re.compile(
         r"(?im)^\s*#{1,6}\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)\b"
+        r"(?:\s+FINDINGS?)?"
         r"(?:\s*\(\s*ID:\s*([A-Za-z0-9][A-Za-z0-9_-]*)\s*\))?"
         r"(?:\s*[:：].*)?\s*$"
     )
@@ -249,12 +250,16 @@ def contract_output_issues(answer_text, files):
     id_line_pattern = re.compile(
         r"(?im)^\s*(?:\*\*)?(?:FINDING\s+)?ID\s*:\s*"
         r"([A-Za-z0-9][A-Za-z0-9_-]*)"
-            r"(?:\s*\([^)]*\))?\s*(?:\*\*)?\s*$"
+        r"(?:\s*\([^)]*\))?\s*(?:\*\*)?"
+        r"(?:\s*[-–—]\s*(?:\*\*)?Severity\s*:\s*(?:BLOCKER|MAJOR|MINOR|OBSERVATION)(?:\*\*)?)?\s*$"
     )
     finding_list_pattern = re.compile(
         r"(?im)^\s*(?:[-*+]\s+|\d+\.\s+)(?:\*\*)?"
+        r"(?:(?:FINDING\s+)?ID\s*:\s*)?"
         r"([A-Za-z0-9][A-Za-z0-9_-]*)"
-        r"(?:\s*\([^)]*\))?\s*[:：](?:\*\*)?.*$"
+        r"(?:\s*\([^)]*\))?(?:\*\*)?"
+        r"(?:\s*[-–—]\s*(?:\*\*)?Severity\s*:\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)(?:\*\*)?)?"
+        r"(?:\s*[:：](?:\*\*)?.*)?\s*$"
     )
     severity_headers = sorted(
         [*severity_pattern.finditer(report_text),
@@ -279,6 +284,11 @@ def contract_output_issues(answer_text, files):
                 issues.append(f"Раздел {header.group(1)} не имеет уникального ID finding")
                 continue
             for match in section_ids:
+                if match.lastindex and match.lastindex >= 2 and match.group(2) and match.group(2) != header.group(1):
+                    issues.append(
+                        "Finding " + match.group(1) + " имеет Severity, не совпадающий с разделом "
+                        + header.group(1)
+                    )
                 findings.append((header.end() + match.start(), match.group(1), header.group(1)))
     else:
         # Accept both the canonical standalone ID line and GigaChat's
@@ -528,13 +538,16 @@ def contract_repair_targets(issues):
 def contract_severity_list_finding_markers(report_text):
     """Find numbered/list Finding IDs only inside explicit severity sections."""
     severity_headers = list(re.finditer(
-        r"(?im)^#{1,6}\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)\s*$",
+        r"(?im)^#{1,6}\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)(?:\s+FINDINGS?)?\s*$",
         report_text or ""
     ))
     finding_pattern = re.compile(
         r"(?im)^\s*(?:[-*+]\s+|\d+\.\s+)(?:\*\*)?"
+        r"(?:(?:FINDING\s+)?ID\s*:\s*)?"
         r"([A-Za-z0-9][A-Za-z0-9_-]*)"
-        r"(?:\s*\([^)]*\))?\s*[:：](?:\*\*)?.*$"
+        r"(?:\s*\([^)]*\))?(?:\*\*)?"
+        r"(?:\s*[-–—]\s*(?:\*\*)?Severity\s*:\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)(?:\*\*)?)?"
+        r"(?:\s*[:：](?:\*\*)?.*)?\s*$"
     )
     markers = []
     for header in severity_headers:
