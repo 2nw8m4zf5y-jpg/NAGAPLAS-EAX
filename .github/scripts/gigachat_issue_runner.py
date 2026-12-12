@@ -1759,7 +1759,7 @@ def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_
 
 
 def contract_normalize_source_coverage_entries(entries, files):
-    """Resolve a model-selected verbatim quote to a substantive, bounded source range."""
+    """Resolve a model-selected reviewed range to a substantive, bounded source excerpt."""
     source_by_name = {
         os.path.basename(path): (path, text)
         for path, text in files
@@ -1782,22 +1782,29 @@ def contract_normalize_source_coverage_entries(entries, files):
         part = header.group(1)
         if part not in source_by_name:
             raise ValueError("Отсутствует переданный исходник для source coverage: " + part)
+
+        source_path, source_text = source_by_name[part]
+        numbered = {}
+        for source_line in source_text.splitlines():
+            match = re.match(r"^(\d{4})\s*\|\s?(.*)$", source_line)
+            if match:
+                numbered[int(match.group(1))] = match.group(2)
+        if not numbered:
+            raise ValueError("Source coverage для " + part + " не содержит нумерованных строк исходника.")
+
         citations = list(citation_pattern.finditer(entry))
         quotes = list(re.finditer(quote_pattern, entry))
         if len(citations) > 1 or len(quotes) > 1 or (not citations and not quotes):
             raise ValueError(
                 "Source coverage для " + part + " должен содержать ровно одну ссылку или одну дословную строку ЦИТАТА."
             )
-        source_path, source_text = source_by_name[part]
         if citations:
             citation = citations[0]
             if citation.group(1) != part:
                 raise ValueError("Заголовок и citation source coverage указывают на разные PART-файлы.")
             first, last = int(citation.group(2)), int(citation.group(3))
-            if first > last or last - first > 29:
-                raise ValueError("Source coverage для " + part + " может ссылаться максимум на 30 строк до безопасной нормализации.")
         else:
-            quote = re.sub(r"\\s+", " ", quotes[0].group(1).replace(chr(96), "")).strip().rstrip(".")
+            quote = re.sub(r"\s+", " ", quotes[0].group(1).replace(chr(96), "")).strip().rstrip(".")
             if len(quote) < 20:
                 raise ValueError("Source coverage для " + part + " содержит слишком короткую цитату.")
             try:
@@ -1811,13 +1818,21 @@ def contract_normalize_source_coverage_entries(entries, files):
                 ) from exc
             if resolved_part != part or last - first > 9:
                 raise ValueError("Цитата source coverage для " + part + " не разрешается в диапазон максимум десяти строк.")
-        numbered = {}
-        for source_line in source_text.splitlines():
-            match = re.match(r"^(\d{4})\s*\|\s?(.*)$", source_line)
-            if match:
-                numbered[int(match.group(1))] = match.group(2)
+
+        # Validate against the actual local file before iterating the requested range.
+        # This accepts a model-reviewed broad range, then deterministically narrows it
+        # to a safe <=10-line excerpt. The span check prevents unbounded iteration.
+        if first > last:
+            raise ValueError("Source coverage для " + part + " содержит обратный диапазон.")
+        if (
+            first not in numbered
+            or last not in numbered
+            or last - first + 1 > len(numbered)
+        ):
+            raise ValueError("Source coverage для " + part + " выходит за границы переданного файла.")
         if any(number not in numbered for number in range(first, last + 1)):
             raise ValueError("Source coverage для " + part + " содержит отсутствующие или непоследовательные строки.")
+
         metadata_pattern = re.compile(
             r"(?i)^\*\*(?:Рабочий документ|Статус|Дата создания|Репозиторий|"
             r"Зафиксированная база аудита|Tree SHA)\b"

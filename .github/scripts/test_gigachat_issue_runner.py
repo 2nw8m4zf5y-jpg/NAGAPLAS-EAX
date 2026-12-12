@@ -1566,6 +1566,47 @@ class ContractOutputGateTests(unittest.TestCase):
             entries
         )
 
+    def test_source_coverage_normalizer_shrinks_reviewed_range_over_thirty_lines(self):
+        # Every preceding 10-line window contains a quote or metadata and is unsafe.
+        source_lines = [
+            "# Heading only",
+            "**Статус:** metadata only",
+            "A nested «quoted phrase» that cannot be emitted.",
+            'A nested "quoted phrase" that cannot be emitted.',
+            "A nested «another quoted phrase» that cannot be emitted."
+        ] + [
+            f"Substantive reviewed source statement number {number} with enough text."
+            for number in range(6, 46)
+        ]
+        source = "\n".join(
+            f"{number:04d} | {line}" for number, line in enumerate(source_lines, start=1)
+        )
+        entries = runner.contract_normalize_source_coverage_entries(
+            ["### PART-004.md\nPART-004.md:1-45"], [("PART-004.md", source)]
+        )
+        self.assertIn("PART-004.md:6-15", entries[0])
+        self.assertNotIn("PART-004.md:1-45", entries[0])
+        self.assertIn("Substantive reviewed source statement number 6", entries[0])
+
+    def test_source_coverage_normalizer_rejects_range_outside_file_without_unbounded_iteration(self):
+        files = [("PART-004.md", "0001 | # Heading only\n0002 | Substantive source passage with enough text.")]
+        with self.assertRaisesRegex(ValueError, "границы переданного файла"):
+            runner.contract_normalize_source_coverage_entries(
+                ["### PART-004.md\nPART-004.md:1-999999999"], files
+            )
+
+    def test_source_coverage_quote_normalizer_collapses_repeated_whitespace(self):
+        files = [(
+            "PART-004.md",
+            "0001 | This is the exact source passage with single spaces between words."
+        )]
+        entries = runner.contract_normalize_source_coverage_entries(
+            ["### PART-004.md\nЦИТАТА: «This  is the exact source passage with single spaces between words.»"],
+            files
+        )
+        self.assertIn("PART-004.md:1-1", entries[0])
+        self.assertIn("This is the exact source passage with single spaces between words.", entries[0])
+
     def test_source_coverage_normalizer_rejects_non_verbatim_quote(self):
         files = [("PART-004.md", "0001 | A substantive passage from the source document.")]
         with self.assertRaisesRegex(ValueError, "не найдена"):
