@@ -98,6 +98,33 @@ class FindingEvidenceRepairTests(unittest.TestCase):
             entries
         )
 
+    def test_extract_addendum_normalizes_one_redundant_markdown_heading_prefix(self):
+        response = "\n".join([
+            "## FINDING EVIDENCE ADDENDUM",
+            "### ### C02-B01",
+            "PART-003.md:26-26",
+            "ЦИТАТА: «Значит, пересечение находится позади первого луча, хотя сектор выпуклый и θ=170°.»"
+        ])
+        entries = runner.contract_extract_addendum_entries(
+            response, "## FINDING EVIDENCE ADDENDUM", ["C02-B01"]
+        )
+        self.assertEqual(
+            ["### C02-B01\nPART-003.md:26-26\nЦИТАТА: «Значит, пересечение находится позади первого луча, хотя сектор выпуклый и θ=170°.»"],
+            entries
+        )
+
+    def test_extract_addendum_rejects_multiple_redundant_heading_prefixes(self):
+        response = "\n".join([
+            "## FINDING EVIDENCE ADDENDUM",
+            "### ### ### C02-B01",
+            "PART-003.md:26-26",
+            "ЦИТАТА: «quote»"
+        ])
+        with self.assertRaises(ValueError):
+            runner.contract_extract_addendum_entries(
+                response, "## FINDING EVIDENCE ADDENDUM", ["C02-B01"]
+            )
+
     def test_extract_addendum_rejects_section_suffix_for_wrong_finding_id(self):
         response = "\n".join([
             "## FINDING EVIDENCE ADDENDUM: C02-B03",
