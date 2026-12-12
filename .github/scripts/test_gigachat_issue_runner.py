@@ -150,6 +150,36 @@ class FindingEvidenceRepairTests(unittest.TestCase):
                 ["C02-B01", "C02-B03"]
             )
 
+    def test_retry_source_context_expands_cited_ranges_from_exact_numbered_sources(self):
+        previous = "C02-B01: PART-003.md:26-28\nЦИТАТА: «invented paraphrase»"
+        files = [("PART-003.md", "\n".join([
+            "0026 | Exact source line twenty-six",
+            "0027 | Exact source line twenty-seven",
+            "0028 | Exact source line twenty-eight"
+        ]))]
+        context = runner.contract_retry_source_context(previous, files)
+        self.assertIn("EXACT SOURCE RANGE: PART-003.md:26-28", context)
+        self.assertIn("0026 | Exact source line twenty-six", context)
+        self.assertIn("0028 | Exact source line twenty-eight", context)
+
+    def test_retry_source_context_ignores_invalid_or_unavailable_ranges(self):
+        previous = "PART-003.md:28-26\nPART-999.md:1-1\nPART-003.md:1-99"
+        files = [("PART-003.md", "0026 | Exact source line")]
+        self.assertEqual("", runner.contract_retry_source_context(previous, files))
+
+    def test_finding_retry_prompt_includes_exact_source_lines_for_model_citations(self):
+        files = [("PART-003.md", "0026 | Exact source line twenty-six")]
+        prompt = runner.contract_finding_evidence_retry_prompt(
+            "original bounded prompt",
+            "C02-B01: PART-003.md:26-26\nЦИТАТА: «invented paraphrase»",
+            ["C02-B01"],
+            ["quote is not verbatim"],
+            files
+        )
+        self.assertIn("ТОЧНЫЕ СТРОКИ ИСХОДНИКА", prompt)
+        self.assertIn("0026 | Exact source line twenty-six", prompt)
+        self.assertIn("посимвольно", prompt)
+
     def test_finding_retry_prompt_contains_exact_errors_and_one_attempt_constraint(self):
         prompt = runner.contract_finding_evidence_retry_prompt(
             "original bounded prompt",
