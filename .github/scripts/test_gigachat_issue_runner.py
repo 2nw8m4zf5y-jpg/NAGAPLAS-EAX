@@ -633,6 +633,59 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         self.assertIn("UNSUPPORTED: source does not establish this claim", normalized[0])
         self.assertIn("REVIEWED SOURCE RANGE: PART-003.md:26-26", normalized[0])
 
+    def test_unsupported_duplicate_identical_citations_are_collapsed_safely(self):
+        original = "\n".join([
+            "## FINDINGS",
+            "### MAJOR FINDINGS",
+            "1. **ID: C02-B08 (MAJOR)**",
+            "Owner-controlled thresholds remain unresolved.",
+            "PART-003.md:89-100"
+        ])
+        files = [("PART-003.md", "\n".join(
+            f"{number:04d} | Source line {number}." for number in range(89, 101)
+        ))]
+        raw_entries = ["\n".join([
+            "### C02-B08",
+            "UNSUPPORTED: The reviewed source does not establish a numeric threshold value.",
+            "The reviewed instruction appears in PART-003.md:99.",
+            "ЦИТАТА: «Source line 99.»",
+            "Ссылка: PART-003.md:99"
+        ])]
+        normalized = runner.contract_normalize_finding_addendum_entries(
+            raw_entries, files, original
+        )
+        self.assertEqual(
+            ["### C02-B08\nUNSUPPORTED: The reviewed source does not establish a numeric threshold value.\n"
+             "REVIEWED SOURCE RANGE: PART-003.md:99-99"],
+            normalized
+        )
+        issues = runner.contract_finding_addendum_validation_issues(
+            original, normalized, ["C02-B08"], files
+        )
+        self.assertEqual([], issues)
+
+    def test_unsupported_distinct_citations_are_not_silently_collapsed(self):
+        original = "\n".join([
+            "## FINDINGS",
+            "### MAJOR FINDINGS",
+            "1. **ID: C02-B08 (MAJOR)**",
+            "Owner-controlled thresholds remain unresolved.",
+            "PART-003.md:89-100"
+        ])
+        files = [("PART-003.md", "\n".join(
+            f"{number:04d} | Source line {number}." for number in range(89, 101)
+        ))]
+        raw_entries = ["\n".join([
+            "### C02-B08",
+            "UNSUPPORTED: The reviewed source does not establish a numeric threshold value.",
+            "PART-003.md:90",
+            "REVIEWED SOURCE RANGE: PART-003.md:99-99"
+        ])]
+        with self.assertRaisesRegex(ValueError, "должен содержать ровно одну ссылку"):
+            runner.contract_normalize_finding_addendum_entries(
+                raw_entries, files, original
+            )
+
     def test_unsupported_addendum_discards_quoted_sentence_with_terminal_period(self):
         original = "\n".join([
             "## FINDINGS",
