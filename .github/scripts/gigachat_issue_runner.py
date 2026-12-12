@@ -1224,7 +1224,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
                 numbered[int(match.group(1))] = match.group(2)
         source_by_name[part] = {"path": path, "text": source_text, "numbered": numbered}
 
-    citation_pattern = re.compile(r"\b(PART-\d{3}\.md)\s*:\s*(\d+)\s*[-–]\s*(\d+)\b")
+    citation_pattern = re.compile(r"\b(PART-\d{3}\.md)\s*:\s*(\d+)(?:\s*[-–]\s*(\d+))?\b")
     part_pattern = re.compile(r"(?im)^\s*(?:\*\*)?PART\s*:(?:\*\*)?\s*(PART-\d{3}\.md)\s*$")
     quote_pattern = re.compile(r'(?im)^\s*(?:\*\*)?ЦИТАТА\s*:(?:\*\*)?\s*[«"](.+?)[»"]\s*$')
     original_blocks = contract_finding_blocks(original_answer) if original_answer else {}
@@ -1267,7 +1267,8 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
             if len(citations) != 1:
                 raise ValueError("Finding " + finding_id + " marked UNSUPPORTED must include one reviewed local source range.")
             part = citations[0].group(1)
-            first_line, last_line = int(citations[0].group(2)), int(citations[0].group(3))
+            first_line = int(citations[0].group(2))
+            last_line = int(citations[0].group(3) or citations[0].group(2))
             if part not in source_by_name:
                 raise ValueError("Finding " + finding_id + " ссылается на непереданный источник " + part)
             if original_parts and part not in original_parts:
@@ -1337,7 +1338,8 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
             if len(citations) != 1:
                 raise ValueError("Finding " + finding_id + " должен содержать ровно одну ссылку или одно дословное поле PART/ЦИТАТА.")
             part = citations[0].group(1)
-            first_line, last_line = int(citations[0].group(2)), int(citations[0].group(3))
+            first_line = int(citations[0].group(2))
+            last_line = int(citations[0].group(3) or citations[0].group(2))
             if part not in source_by_name:
                 raise ValueError("Finding " + finding_id + " ссылается на непереданный источник " + part)
             if part_matches and (len(part_matches) != 1 or part_matches[0].group(1) != part):
@@ -1375,12 +1377,14 @@ def contract_retry_source_context(previous_answer, files):
         if re.fullmatch(r"PART-\d{3}\.md", os.path.basename(path))
     }
     citation_pattern = re.compile(
-        r"\b(PART-\d{3}\.md)\s*:\s*(\d+)\s*[-–]\s*(\d+)\b"
+        r"\b(PART-\d{3})(?:\.md)?\s*:\s*(\d+)(?:\s*[-–]\s*(\d+))?\b"
     )
     blocks = []
     seen = set()
     for match in citation_pattern.finditer(previous_answer or ""):
-        part, first, last = match.group(1), int(match.group(2)), int(match.group(3))
+        part = match.group(1) + ".md"
+        first = int(match.group(2))
+        last = int(match.group(3) or match.group(2))
         key = (part, first, last)
         if key in seen:
             continue
