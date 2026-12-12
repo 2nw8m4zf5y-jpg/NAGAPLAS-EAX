@@ -44,20 +44,23 @@ class ContractOutputGateTests(unittest.TestCase):
         ])
         self.assertTrue(any("PART-001.md" in issue and "PART-004.md" in issue for issue in issues))
 
-    def test_missing_part_names_accepts_only_missing_coverage_issues(self):
+    def test_repair_targets_extract_missing_parts_without_finding_ids(self):
         issues = ["В отчёте отсутствуют точные ссылки на переданные части: PART-001.md, PART-004.md"]
-        self.assertEqual(["PART-001.md", "PART-004.md"], runner.missing_part_names(issues))
-        self.assertIsNone(runner.missing_part_names(issues + ["Finding B01 has no quote"]))
-        self.assertIsNone(runner.missing_part_names(["другая ошибка"]))
+        self.assertEqual(
+            ([], ["PART-001.md", "PART-004.md"]),
+            runner.contract_repair_targets(issues)
+        )
 
-    def test_source_coverage_repair_prompt_contains_only_missing_parts(self):
+    def test_evidence_repair_prompt_contains_only_missing_parts_when_no_findings_need_repair(self):
         files = [
             ("docs/PART-001.md", "0001 | First part heading"),
             ("docs/PART-002.md", "0001 | Second part heading"),
             ("docs/PART-003.md", "0001 | Third part heading"),
             ("docs/PART-004.md", "0001 | Fourth part heading")
         ]
-        prompt = runner.source_coverage_repair_prompt(["PART-001.md", "PART-004.md"], files)
+        prompt = runner.contract_evidence_repair_prompt(
+            [], ["PART-001.md", "PART-004.md"], files, "existing report"
+        )
         self.assertIn("PART-001.md", prompt)
         self.assertIn("PART-004.md", prompt)
         self.assertIn("### PART-NNN.md", prompt)
@@ -65,9 +68,11 @@ class ContractOutputGateTests(unittest.TestCase):
         self.assertNotIn("SOURCE FILE: PART-003.md", prompt)
         self.assertIn("Не переписывай", prompt)
 
-    def test_source_coverage_repair_prompt_rejects_missing_source(self):
+    def test_evidence_repair_prompt_rejects_missing_source(self):
         with self.assertRaises(ValueError):
-            runner.source_coverage_repair_prompt(["PART-004.md"], [("PART-001.md", "source")])
+            runner.contract_evidence_repair_prompt(
+                [], ["PART-004.md"], [("PART-001.md", "source")], "existing report"
+            )
 
     def test_appended_source_coverage_satisfies_only_missing_part_citations(self):
         files = [
@@ -251,7 +256,7 @@ class ContractOutputGateTests(unittest.TestCase):
 
     def test_rejects_severity_heading_without_citation(self):
         issues = runner.contract_output_issues(
-            "### BLOCKER (ID: C02-B01): title\\nNo source reference.",
+            "### BLOCKER (ID: C02-B01): title\nNo source reference.",
             [("PART-001.md", "0001 | source")]
         )
         self.assertTrue(any("Finding C02-B01 не содержит точную ссылку" in issue for issue in issues))
@@ -286,6 +291,121 @@ class ContractOutputGateTests(unittest.TestCase):
             [("PART-001.md", "0001 | first\n0003 | third")]
         )
         self.assertTrue(any("содержит отсутствующие строки" in issue for issue in issues))
+
+
+
+    def test_contract_repair_targets_extracts_findings_and_missing_parts_together(self):
+        issues = [
+            "Finding C02-B01 не содержит точную ссылку PART-NNN.md:строка-строка",
+            "Finding R08-14 содержит цитату, отсутствующую в указанном диапазоне",
+            "В отчёте отсутствуют точные ссылки на переданные части: PART-001.md, PART-004.md"
+        ]
+        self.assertEqual(
+            (["C02-B01", "R08-14"], ["PART-001.md", "PART-004.md"]),
+            runner.contract_repair_targets(issues)
+        )
+
+    def test_evidence_repair_prompt_is_append_only_and_contains_requested_sources(self):
+        files = [
+            ("docs/PART-001.md", "0001 | First part heading"),
+            ("docs/PART-002.md", "0001 | Second part heading"),
+            ("docs/PART-003.md", "0001 | Third part evidence"),
+            ("docs/PART-004.md", "0001 | Fourth part heading")
+        ]
+        prompt = runner.contract_evidence_repair_prompt(
+            ["C02-B01", "R08-14"], ["PART-001.md", "PART-004.md"], files,
+            "INITIAL REPORT WITH FINDINGS"
+        )
+        self.assertIn("## FINDING EVIDENCE ADDENDUM", prompt)
+        self.assertIn("### ID", prompt)
+        self.assertIn("C02-B01, R08-14", prompt)
+        self.assertIn("## SOURCE COVERAGE ADDENDUM", prompt)
+        self.assertIn("PART-001.md, PART-004.md", prompt)
+        self.assertIn("INITIAL REPORT WITH FINDINGS", prompt)
+        self.assertIn("Не переписывай", prompt)
+        self.assertNotIn("Создай новый полный отчёт", prompt)
+
+    def test_finding_evidence_addendum_repairs_missing_and_reversed_citations(self):
+        files = [
+            ("PART-001.md", "0001 | Part one heading"),
+            ("PART-002.md", "0001 | Part two heading"),
+            ("PART-003.md", "0001 | Part three evidence"),
+            ("PART-004.md", "0001 | Part four heading")
+        ]
+        original = "\n".join([
+            "## FINDINGS", "### BLOCKER (ID: B01): first",
+            "Evidence PART-003:1-1.", "ЦИТАТА: «Part three evidence»",
+            "### MAJOR (ID: B02): second",
+            "Evidence PART-003.md:1-0.", "ЦИТАТА: «Part three evidence»"
+        ])
+        addendum = "\n".join([
+            "## FINDING EVIDENCE ADDENDUM",
+            "### B01", "PART-003.md:1-1", "ЦИТАТА: «Part three evidence»",
+            "### B02", "PART-003.md:1-1", "ЦИТАТА: «Part three evidence»",
+            "## SOURCE COVERAGE ADDENDUM",
+            "### PART-001.md", "PART-001.md:1-1", "ЦИТАТА: «Part one heading»",
+            "### PART-002.md", "PART-002.md:1-1", "ЦИТАТА: «Part two heading»",
+            "### PART-004.md", "PART-004.md:1-1", "ЦИТАТА: «Part four heading»"
+        ])
+        self.assertEqual([], runner.contract_output_issues(original + "\n\n" + addendum, files))
+
+    def test_finding_evidence_addendum_rejects_unknown_finding_id(self):
+        answer = "\n".join([
+            "## FINDINGS", "### BLOCKER (ID: B01): first",
+            "Evidence PART-001.md:1-1.", "ЦИТАТА: «source one»",
+            "## FINDING EVIDENCE ADDENDUM",
+            "### NOT-A-FINDING", "PART-001.md:1-1", "ЦИТАТА: «source one»"
+        ])
+        issues = runner.contract_output_issues(answer, [("PART-001.md", "0001 | source one")])
+        self.assertTrue(any("неизвестный Finding ID" in issue for issue in issues))
+
+    def test_finding_evidence_addendum_rejects_quote_outside_exact_range(self):
+        answer = "\n".join([
+            "## FINDINGS", "### BLOCKER (ID: B01): first",
+            "No inline source evidence.",
+            "## FINDING EVIDENCE ADDENDUM",
+            "### B01", "PART-001.md:1-1", "ЦИТАТА: «source two»"
+        ])
+        issues = runner.contract_output_issues(answer, [("PART-001.md", "0001 | source one\n0002 | source two")])
+        self.assertTrue(any("цитату, отсутствующую" in issue for issue in issues))
+
+    def test_finding_evidence_addendum_must_cover_each_finding_without_inline_evidence(self):
+        answer = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER (ID: B01): first", "No source.",
+            "### MAJOR (ID: B02): second", "No source.",
+            "## FINDING EVIDENCE ADDENDUM",
+            "### B01", "PART-001.md:1-1", "ЦИТАТА: «source one»"
+        ])
+        issues = runner.contract_output_issues(answer, [("PART-001.md", "0001 | source one")])
+        self.assertTrue(any("Finding B02 не содержит точную ссылку" in issue for issue in issues))
+
+    def test_bad_inline_range_is_superseded_only_by_valid_matching_finding_addendum(self):
+        files = [("PART-001.md", "0001 | source one")]
+        answer = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER (ID: B01): first",
+            "Evidence PART-001.md:9-1.", "ЦИТАТА: «source one»",
+            "## FINDING EVIDENCE ADDENDUM",
+            "### B01", "PART-001.md:1-1", "ЦИТАТА: «source one»"
+        ])
+        self.assertEqual([], runner.contract_output_issues(answer, files))
+        bad_addendum = answer.replace("PART-001.md:1-1", "PART-001.md:1-9")
+        issues = runner.contract_output_issues(bad_addendum, files)
+        self.assertTrue(any("FINDING EVIDENCE ADDENDUM" in issue for issue in issues))
+
+    def test_replayed_full_report_is_not_accepted_as_evidence_addendum(self):
+        report = "\n".join([
+            "## FINDINGS", "### BLOCKER (ID: B01): first",
+            "No source evidence."
+        ])
+        replayed = report + "\n\n" + report
+        issues = runner.contract_output_issues(
+            replayed, [("PART-001.md", "0001 | source one")]
+        )
+        self.assertTrue(any("дублируется" in issue for issue in issues))
+        self.assertTrue(any("не содержит точную ссылку" in issue for issue in issues))
+
 
 class ModeSelectionTests(unittest.TestCase):
     def test_private_control_repository_uses_authenticated_checkout_remote(self):
