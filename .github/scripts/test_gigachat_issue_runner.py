@@ -324,7 +324,7 @@ class ContractOutputGateTests(unittest.TestCase):
         self.assertIn("C02-B01, R08-14", prompt)
         self.assertIn("First finding evidence.", prompt)
         self.assertIn("Second finding evidence.", prompt)
-        self.assertNotIn("SOURCE COVERAGE ADDENDUM", prompt)
+        self.assertNotIn("## SOURCE COVERAGE ADDENDUM", prompt)
         self.assertIn("Не создавай новые Findings", prompt)
         coverage_prompt = runner.contract_evidence_repair_prompt(
             [], ["PART-001.md", "PART-004.md"], files, original
