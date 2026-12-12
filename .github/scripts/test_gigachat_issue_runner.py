@@ -1688,7 +1688,7 @@ class ContractOutputGateTests(unittest.TestCase):
         )
         self.assertIn("ОДНА ПОВТОРНАЯ ПОПЫТКА", prompt)
         self.assertIn("PART-001.md", prompt)
-        self.assertIn("68-109", prompt)  # validator error is grounded in the rejected range
+        self.assertNotIn("68-109", prompt)  # rejected model output is intentionally omitted
         self.assertIn("локальные номера 1-99", prompt)
         self.assertIn("0001 | Substantive local source statement 1.", prompt)
         self.assertIn("0099 | Substantive local source statement 99.", prompt)
@@ -1702,7 +1702,7 @@ class ContractOutputGateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "отсутствует переданный PART-файл"):
             runner.contract_source_coverage_retry_prompt(
                 "original prompt", "rejected answer", "PART-001.md",
-                ["range invalid"], []
+                ["range invalid"], [("PART-002.md", "0001 | Different part.")]
             )
 
     def test_source_coverage_normalizer_rejects_heading_only_and_missing_ranges(self):
