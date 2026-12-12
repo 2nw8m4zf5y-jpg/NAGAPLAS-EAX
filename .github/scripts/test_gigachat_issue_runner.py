@@ -445,8 +445,9 @@ class ContractOutputGateTests(unittest.TestCase):
         issues = runner.contract_output_issues(combined, files)
         finding_ids, missing_parts = runner.contract_repair_targets(issues)
         self.assertEqual([], finding_ids)
+        # PART-003 is already covered by the exact finding evidence citation.
         self.assertEqual(
-            ["PART-001.md", "PART-002.md", "PART-003.md", "PART-004.md"],
+            ["PART-001.md", "PART-002.md", "PART-004.md"],
             missing_parts
         )
         prompt = runner.contract_evidence_repair_prompt(
@@ -454,7 +455,7 @@ class ContractOutputGateTests(unittest.TestCase):
         )
         self.assertIn("## SOURCE COVERAGE ADDENDUM", prompt)
         self.assertNotIn("## FINDING EVIDENCE ADDENDUM", prompt)
-        self.assertIn("PART-001.md, PART-002.md, PART-003.md, PART-004.md", prompt)
+        self.assertIn("PART-001.md, PART-002.md, PART-004.md", prompt)
 
     def test_contract_parser_accepts_gigachat_markdown_finding_and_quote_format(self):
         files = [
