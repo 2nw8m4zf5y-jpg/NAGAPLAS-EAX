@@ -18,10 +18,10 @@ Let (J(x,y)=(-y,x)). For each ray (i), assume exact orthonormal unit vectors (u_
 For a fixed pair (i,j), define:
 
 [
-c=u_i\cdot u_j,\qquad s=u_i\times u_j.
+c=u_i\cdot u_j,\qquad \sigma=u_i\times u_j.
 ]
 
-Because both directions are unit vectors, (c^2+s^2=1), and the exact rotation identities are:
+Because both directions are unit vectors, (c^2+\sigma^2=1), and the exact rotation identities are:
 
 [
 u_j=c,u_i+s,n_i,\
@@ -53,8 +53,8 @@ X=N+t u_i+q n_i.
 Expressing the same point in the orthonormal basis ((u_j,n_j)) gives:
 
 [
-v=X_N\cdot u_j=t c+q s,\
-r=X_N\cdot n_j=-t s+q c,
+v=X_N\cdot u_j=t c+q\sigma,\
+r=X_N\cdot n_j=-t\sigma+q c,
 ]
 
 where (X_N=X-N).
@@ -68,11 +68,11 @@ C_i(t)\cap Q_j(τ_j)\ne\varnothing
 if and only if there exists (q\in[-h_i^R,h_i^L]) satisfying all four scalar inequalities:
 
 [
-0\le t c+q s\le τ_j,
+0\le t c+q\sigma\le τ_j,
 ]
 
 [
--h_j^R\le -t s+q c\le h_j^L.
+-h_j^R\le -t\sigma+q c\le h_j^L.
 ]
 
 **Proof.** The coordinate transformation is a rotation, so the two displayed expressions are exactly the longitudinal and transverse coordinates of (X) in the (j)-basis. Membership in (Q_j) is precisely the conjunction of its longitudinal and transverse interval constraints. The port parameter already constrains (q) to the (i)-th cross-section interval. No division by (s) or (c) is used, so parallel, anti-parallel, perpendicular, and near-parallel directions require no special denominator branch.
@@ -98,8 +98,8 @@ For fixed (τ_j), define the set of all cross-section/footprint intersections:
 [
 F_{ij}(τ_j)=\{(t,q)\mid
 -h_i^R\le q\le h_i^L,;
-0\le tc+qs\le τ_j,;
--h_j^R\le-ts+qc\le h_j^L\}.
+0\le tc+q\sigma\le τ_j,;
+-h_j^R\le-t\sigma+qc\le h_j^L\}.
 ]
 
 This is the intersection of finitely many closed half-planes in ((t,q)), hence a closed convex set. It is bounded: the map ((t,q)\mapsto(v,r)=(tc+qs,-ts+qc)) is an invertible rotation, and ((v,r)) is restricted to the bounded rectangle ([0,τ_j]\times[-h_j^R,h_j^L]).
@@ -145,19 +145,19 @@ The same collision set can be parameterized in the (j)-footprint coordinates ((v
 ]
 
 [
--h_i^R\le v s+r c\le h_i^L.
+-h_i^R\le v\sigma+r c\le h_i^L.
 ]
 
 The station coordinate in the (i)-basis is:
 
 [
-t=v c-r s.
+t=v c-r\sigma.
 ]
 
-Hence (t_{ij}^{max}) is the maximum of the linear objective (v c-r s) over the rectangle ([0,τ_j]\times[-h_j^R,h_j^L]) clipped by the two parallel strip boundaries:
+Hence (t_{ij}^{max}) is the maximum of the linear objective (v c-r\sigma) over the rectangle ([0,τ_j]\times[-h_j^R,h_j^L]) clipped by the two parallel strip boundaries:
 
 [
--h_i^R\le v s+r c\le h_i^L.
+-h_i^R\le v\sigma+r c\le h_i^L.
 ]
 
 The feasible region is a compact convex polygon with at most six vertices (or is empty). Its maximum is attained at a vertex. A finite exact algorithm can therefore:
@@ -165,7 +165,7 @@ The feasible region is a compact convex polygon with at most six vertices (or is
 1. construct the rectangle;
 2. clip it by the two strip half-planes;
 3. enumerate the resulting polygon vertices;
-4. evaluate (v c-r s) at each vertex;
+4. evaluate (v c-r\sigma) at each vertex;
 5. select the maximum using exact/certified comparisons.
 
 This avoids division by small (sin θ) or (cos θ), and naturally handles parallel and perpendicular cases. If the exact model uses algebraic unit directions derived from endpoint normalization, the production verifier must use certified interval/algebraic comparisons; an ordinary unverified binary64 comparison is not sufficient.
@@ -174,17 +174,17 @@ This avoids division by small (sin θ) or (cos θ), and naturally handles parall
 
 ### 7.1 Perpendicular rays
 
-Let (u_i=(1,0)), (u_j=(0,1)), so (c=0,s=1). A port point at station (t>0) has (j)-coordinates (v=q), (r=-t). If the thickness intervals overlap in the (q)-range, intersection with (Q_j) is possible exactly while (t\le h_j^R). Thus (t_{ij}^{max}=h_j^R) for the ordinary positive-width case, and (τ_i>h_j^R) isolates the port from (Q_j).
+Let (u_i=(1,0)), (u_j=(0,1)), so (c=0,\sigma=1). A port point at station (t>0) has (j)-coordinates (v=q), (r=-t). If the thickness intervals overlap in the (q)-range, intersection with (Q_j) is possible exactly while (t\le h_j^R). Thus (t_{ij}^{max}=h_j^R) for the ordinary positive-width case, and (τ_i>h_j^R) isolates the port from (Q_j).
 
 ### 7.2 Same-direction duplicate rays
 
-Let (u_j=u_i), so (c=1,s=0). Then (v=t), (r=q). With positive thicknesses, the transverse intervals overlap around zero, and the collision station interval is ([0,τ_j]). Therefore (t_{ij}^{max}=τ_j).
+Let (u_j=u_i), so (c=1,\sigma=0). Then (v=t), (r=q). With positive thicknesses, the transverse intervals overlap around zero, and the collision station interval is ([0,τ_j]). Therefore (t_{ij}^{max}=τ_j).
 
 If two duplicate same-direction primitives both require strict isolation, they require (τ_i>τ_j) and (τ_j>τ_i), which is impossible. This exposes why duplicate/coincident rays must be rejected, merged, or handled by an explicit owner-approved policy before independent-port decomposition.
 
 ### 7.3 Opposite-direction rays
 
-Let (u_j=-u_i), so (c=-1,s=0). Then (v=-t). For any (t>0), (v<0), so the port does not intersect (Q_j). The collision interval reaches at most (t=0); any positive (τ_i) isolates the port from the opposite ray's clipped footprint.
+Let (u_j=-u_i), so (c=-1,\sigma=0). Then (v=-t). For any (t>0), (v<0), so the port does not intersect (Q_j). The collision interval reaches at most (t=0); any positive (τ_i) isolates the port from the opposite ray's clipped footprint.
 
 ### 7.4 Endpoint-only contact
 
