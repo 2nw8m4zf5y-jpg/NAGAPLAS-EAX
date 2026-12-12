@@ -832,6 +832,30 @@ class FindingIdFindingFormatTests(unittest.TestCase):
             normalized
         )
 
+    def test_finding_quote_accepts_bold_part_label_and_long_exact_excerpt(self):
+        original = "\n".join([
+            "## FINDINGS",
+            "1. **ID-FINDING-01**",
+            "Evidence PART-003.md:999-1000."
+        ])
+        quote = (
+            "The source states that the geometric construction must preserve the specified supporting-line "
+            "conditions for every permitted positive offset, and that the resulting intersection must remain "
+            "within the required sector."
+        )
+        self.assertGreater(len(quote), 120)
+        files = [("PART-003.md", "0026 | " + quote)]
+        raw = ["\n".join([
+            "### ID-FINDING-01",
+            "**PART:** PART-003.md",
+            "**ЦИТАТА:** «" + quote + "»"
+        ])]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw, files, original)
+        self.assertEqual(
+            ["### ID-FINDING-01\nPART-003.md:26-26\nЦИТАТА: «" + quote + "»"],
+            normalized
+        )
+
     def test_finding_quote_must_remain_inside_valid_original_range(self):
         original = "\n".join([
             "## FINDINGS",
