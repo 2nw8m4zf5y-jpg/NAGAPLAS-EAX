@@ -373,19 +373,17 @@ def contract_output_issues(answer_text, files):
         r"(?im)^\s*(?:[-*+]\s+|\d+\.\s+)(?:\*\*)?"
         r"(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s+"
         r"(?:(?:FINDING\s+)?ID\s*:\s*)?"
-        r"([A-Za-z0-9][A-Za-z0-9_]*-[A-Za-z0-9][A-Za-z0-9_-]*)"
+        r"([A-Za-z0-9][A-Za-z0-9_-]*)"
         r"(?:\s*\([^)]*\))?(?:\*\*)?"
-        r"(?:\s*[-–—]\s*(?:\*\*)?Severity\s*:\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)(?:\*\*)?)?"
-        r"(?:\s*[:：](?:\*\*)?.*)?\s*$"
+        r"(?:\s*(?:[-–—]|[:：])\s*.*)?\s*$"
     )
     finding_list_pattern = re.compile(
         r"(?im)^\s*(?:[-*+]\s+|\d+\.\s+)(?:\*\*)?"
         r"(?:(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s+)?"
         r"(?:(?:FINDING\s+)?ID\s*:\s*)?"
-        r"([A-Za-z0-9][A-Za-z0-9_]*-[A-Za-z0-9][A-Za-z0-9_-]*)"
+        r"([A-Za-z0-9][A-Za-z0-9_-]*)"
         r"(?:\s*\([^)]*\))?(?:\*\*)?"
-        r"(?:\s*[-–—]\s*(?:\*\*)?Severity\s*:\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)(?:\*\*)?)?"
-        r"(?:\s*[:：](?:\*\*)?.*)?\s*$"
+        r"(?:\s*(?:[-–—]|[:：])\s*.*)?\s*$"
     )
     severity_headers = sorted(
         [*severity_pattern.finditer(report_text),
@@ -705,25 +703,24 @@ def contract_repair_targets(issues):
 def contract_severity_list_finding_markers(report_text):
     """Find numbered/list Finding IDs only inside explicit severity sections."""
     severity_headers = list(re.finditer(
-        r"(?im)^#{1,6}\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)(?:\s+FINDINGS?)?\s*$",
+        r"(?im)^#{1,6}\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)(?:\s+FINDINGS?)?"
+        r"(?:\s*\(\s*ID\s*:\s*[A-Za-z0-9][A-Za-z0-9_-]*(?:\s*[–—-]\s*[A-Za-z0-9][A-Za-z0-9_-]*)?\s*\))?\s*$",
         report_text or ""
     ))
     severity_finding_pattern = re.compile(
         r"(?im)^\s*(?:[-*+]\s+|\d+\.\s+)(?:\*\*)?"
         r"(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s+"
         r"(?:(?:FINDING\s+)?ID\s*:\s*)?"
-        r"([A-Za-z0-9][A-Za-z0-9_]*-[A-Za-z0-9][A-Za-z0-9_-]*)"
+        r"([A-Za-z0-9][A-Za-z0-9_-]*)"
         r"(?:\s*\([^)]*\))?(?:\*\*)?"
-        r"(?:\s*[-–—]\s*(?:\*\*)?Severity\s*:\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)(?:\*\*)?)?"
-        r"(?:\s*[:：](?:\*\*)?.*)?\s*$"
+        r"(?:\s*(?:[-–—]|[:：])\s*.*)?\s*$"
     )
     finding_pattern = re.compile(
         r"(?im)^\s*(?:[-*+]\s+|\d+\.\s+)(?:\*\*)?"
         r"(?:(?:FINDING\s+)?ID\s*:\s*)?"
-        r"([A-Za-z0-9][A-Za-z0-9_]*-[A-Za-z0-9][A-Za-z0-9_-]*)"
+        r"([A-Za-z0-9][A-Za-z0-9_-]*)"
         r"(?:\s*\([^)]*\))?(?:\*\*)?"
-        r"(?:\s*[-–—]\s*(?:\*\*)?Severity\s*:\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)(?:\*\*)?)?"
-        r"(?:\s*[:：](?:\*\*)?.*)?\s*$"
+        r"(?:\s*(?:[-–—]|[:：])\s*.*)?\s*$"
     )
     markers = []
     for header in severity_headers:
@@ -740,6 +737,9 @@ def contract_severity_list_finding_markers(report_text):
             else list(finding_pattern.finditer(section))
         )
         for match in selected_matches:
+            # Requirement references such as R-08 are not Finding identifiers.
+            if re.fullmatch(r"R-\d{2}|R\d{2}-\d{2}", match.group(1), re.I):
+                continue
             markers.append((
                 header.end() + match.start(),
                 header.end() + match.start(1),
@@ -987,6 +987,72 @@ def contract_extract_addendum_entries(response_text, section_heading, expected_h
     return entries
 
 
+def contract_extract_source_coverage_entries(response_text, expected_part, files):
+    """Resolve a model-selected verbatim excerpt to the actual local line range."""
+    if not re.fullmatch(r"PART-\d{3}\.md", expected_part or ""):
+        raise ValueError("Ожидается точное имя PART-NNN.md.")
+    text = response_text or ""
+    section_matches = list(re.finditer(
+        r"(?im)^##\s+SOURCE COVERAGE ADDENDUM\s*$", text
+    ))
+    if len(section_matches) != 1:
+        raise ValueError("Ответ coverage должен содержать ровно один раздел SOURCE COVERAGE ADDENDUM.")
+    section_start = section_matches[0].end()
+    next_section = re.search(r"(?im)^##\s+", text[section_start:])
+    section_end = section_start + next_section.start() if next_section else len(text)
+    section = text[section_start:section_end]
+    headers = list(re.finditer(r"(?im)^###\s+(PART-\d{3}\.md)\s*$", section))
+    if len(headers) != 1 or headers[0].group(1) != expected_part:
+        raise ValueError(
+            "Ответ coverage должен содержать ровно один блок ### " + expected_part + "."
+        )
+    block = section[headers[0].end():]
+    source_files = [
+        (path, source_text) for path, source_text in files
+        if os.path.basename(path) == expected_part
+    ]
+    if not source_files:
+        raise ValueError("Отсутствует исходный файл для coverage: " + expected_part)
+
+    quote_matches = list(re.finditer(
+        r"(?im)^\s*(?:\*\*)?ЦИТАТА\s*:(?:\*\*)?\s*[«\"](.+?)[»\"]\s*$",
+        block
+    ))
+    numbered_lines = list(re.finditer(r"(?m)^(\d{4})\s*\|\s?(.*)$", block))
+    citations = list(re.finditer(
+        r"\b(PART-\d{3}\.md)\s*:\s*(\d+)\s*[-–]\s*(\d+)\b",
+        block
+    ))
+    if len(quote_matches) > 1 or len(citations) > 1:
+        raise ValueError("Ответ coverage содержит неоднозначные цитаты или диапазоны.")
+    if quote_matches:
+        selected_quote = quote_matches[0].group(1)
+        part, first_line, last_line = contract_resolve_quote_to_source(
+            selected_quote, source_files
+        )
+    elif numbered_lines:
+        selected_quote = " ".join(
+            match.group(2).strip() for match in numbered_lines if match.group(2).strip()
+        )
+        part, first_line, last_line = contract_resolve_quote_to_source(
+            selected_quote, source_files
+        )
+    elif len(citations) == 1:
+        part = citations[0].group(1)
+        first_line = int(citations[0].group(2))
+        last_line = int(citations[0].group(3))
+    else:
+        raise ValueError(
+            "Coverage block must contain one verbatim quote or exact numbered source excerpt; "
+            "model-invented line ranges are not accepted."
+        )
+    if part != expected_part:
+        raise ValueError("Coverage quote resolved to an unexpected PART file.")
+    if first_line > last_line or last_line - first_line > 9:
+        raise ValueError("Coverage quote must resolve to no more than ten consecutive local lines.")
+    return ["### " + part + "\n" + part + ":" + str(first_line) + "-" + str(last_line)]
+
+
 def contract_resolve_quote_to_source(quote, files):
     """Locate a verbatim quote in numbered PART sources and derive its local line span."""
     # Normalize only Markdown presentation and a missing terminal period.
@@ -1081,8 +1147,9 @@ def contract_finding_source_ranges(original_answer):
 
 
 def contract_normalize_finding_addendum_entries(entries, files, original_answer=None):
-    """Derive exact source quotes for supported findings; preserve explicit unsupported dispositions."""
+    """Derive exact source citations from verified local ranges or verbatim source quotes."""
     source_by_name = {}
+    source_files_by_name = {}
     for path, source_text in files:
         part = os.path.basename(path)
         if not re.fullmatch(r"PART-\d{3}\.md", part):
@@ -1093,13 +1160,23 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
             if match:
                 numbered[int(match.group(1))] = match.group(2)
         source_by_name[part] = numbered
+        source_files_by_name.setdefault(part, []).append((path, source_text))
 
     citation_pattern = re.compile(
         r"\b(PART-\d{3}\.md)\s*:\s*(\d+)\s*[-–]\s*(\d+)\b"
     )
-    quote_pattern = re.compile(r"(?im)^\s*(?:\*\*)?ЦИТАТА\s*:(?:\*\*)?")
-    allowed_source_ranges = contract_finding_source_ranges(original_answer) if original_answer else {}
+    quote_line_pattern = re.compile(
+        r"(?im)^\s*(?:\*\*)?ЦИТАТА\s*:(?:\*\*)?\s*[«\"](.+?)[»\"]\s*$"
+    )
+    reviewed_quote_pattern = re.compile(
+        r"(?im)^\s*(?:\*\*)?REVIEWED EXCERPT\s*:(?:\*\*)?\s*[«\"](.+?)[»\"]\s*$"
+    )
+    source_part_pattern = re.compile(
+        r"(?im)^\s*(?:SOURCE PART|ИСХОДНАЯ ЧАСТЬ)\s*:\s*(PART-\d{3}\.md)\s*$"
+    )
+    original_ranges_by_finding = contract_finding_source_ranges(original_answer) if original_answer else {}
     normalized_entries = []
+
     for entry in entries:
         lines = (entry or "").splitlines()
         if not lines:
@@ -1113,28 +1190,75 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
             entry
         )
         citations = list(citation_pattern.finditer(entry))
-        if len(citations) != 1:
-            raise ValueError(
-                "Finding " + finding_id + " должен содержать ровно одну ссылку PART-NNN.md:строка-строка."
+        if len(citations) > 1:
+            raise ValueError("Finding " + finding_id + " должен содержать не более одной ссылки PART-NNN.md:строка-строка.")
+
+        original_ranges = original_ranges_by_finding.get(finding_id, [])
+        original_parts = {part for part, _, _ in original_ranges}
+        valid_original_ranges = []
+        for original_part, original_first, original_last in original_ranges:
+            numbered_original = source_by_name.get(original_part, {})
+            if (
+                original_first <= original_last
+                and all(number in numbered_original for number in range(original_first, original_last + 1))
+            ):
+                valid_original_ranges.append((original_part, original_first, original_last))
+
+        if citations:
+            part = citations[0].group(1)
+            first_line = int(citations[0].group(2))
+            last_line = int(citations[0].group(3))
+        else:
+            quote_matches = list(
+                reviewed_quote_pattern.finditer(entry)
+                if unsupported_marker else quote_line_pattern.finditer(entry)
             )
-        part = citations[0].group(1)
-        first_line = int(citations[0].group(2))
-        last_line = int(citations[0].group(3))
+            if len(quote_matches) != 1:
+                required = "REVIEWED EXCERPT" if unsupported_marker else "ЦИТАТА"
+                raise ValueError(
+                    "Finding " + finding_id + " без citation должен содержать ровно одну дословную строку " + required + "."
+                )
+            source_part_matches = list(source_part_pattern.finditer(entry))
+            if len(source_part_matches) > 1:
+                raise ValueError("Finding " + finding_id + " содержит несколько SOURCE PART.")
+            if source_part_matches:
+                requested_part = source_part_matches[0].group(1)
+            elif len(original_parts) == 1:
+                requested_part = next(iter(original_parts))
+            else:
+                raise ValueError("Finding " + finding_id + " должен явно указать SOURCE PART.")
+            if original_parts and requested_part not in original_parts:
+                raise ValueError(
+                    "Finding " + finding_id + " должен оставаться в исходном PART-файле: "
+                    + ", ".join(sorted(original_parts))
+                )
+            source_files = source_files_by_name.get(requested_part)
+            if not source_files:
+                raise ValueError("Finding " + finding_id + " ссылается на непереданный источник " + requested_part)
+            part, first_line, last_line = contract_resolve_quote_to_source(
+                quote_matches[0].group(1), source_files
+            )
+
         if part not in source_by_name:
             raise ValueError("Finding " + finding_id + " ссылается на непереданный источник " + part)
-        allowed_ranges = allowed_source_ranges.get(finding_id, [])
-        if allowed_ranges and not any(
+        if original_parts and part not in original_parts:
+            raise ValueError(
+                "Finding " + finding_id + " должен оставаться в исходном PART-файле: "
+                + ", ".join(sorted(original_parts))
+            )
+        if valid_original_ranges and not any(
             allowed_part == part and first_line >= allowed_first and last_line <= allowed_last
-            for allowed_part, allowed_first, allowed_last in allowed_ranges
+            for allowed_part, allowed_first, allowed_last in valid_original_ranges
         ):
             allowed_text = ", ".join(
                 f"{allowed_part}:{allowed_first}-{allowed_last}"
-                for allowed_part, allowed_first, allowed_last in allowed_ranges
+                for allowed_part, allowed_first, allowed_last in valid_original_ranges
             )
             raise ValueError(
                 "Finding " + finding_id + " citation " + f"{part}:{first_line}-{last_line}"
                 + " is outside its original Finding source range(s): " + allowed_text
             )
+
         numbered = source_by_name[part]
         if first_line > last_line or any(
             number not in numbered for number in range(first_line, last_line + 1)
@@ -1145,7 +1269,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
             )
 
         if unsupported_marker:
-            if quote_pattern.search(entry):
+            if quote_line_pattern.search(entry):
                 raise ValueError(
                     "Finding " + finding_id + " marked UNSUPPORTED must not include a supporting quote."
                 )
@@ -1157,7 +1281,9 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
             if unsupported_marker.group(1).strip():
                 reason_parts.append(unsupported_marker.group(1).strip())
             for line in lines[1:]:
-                if citation_pattern.search(line):
+                if citation_pattern.search(line) or source_part_pattern.search(line):
+                    continue
+                if reviewed_quote_pattern.search(line):
                     continue
                 if re.match(r"(?i)^\s*(?:Ссылка|Источник|REVIEWED SOURCE RANGE)\s*:", line):
                     continue
@@ -1192,6 +1318,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
             + "ЦИТАТА: «" + exact_quote + "»"
         )
     return normalized_entries
+
 
 
 def contract_retry_source_context(previous_answer, files):
@@ -2097,8 +2224,8 @@ def main():
                     validation_issues = ["Source coverage response for " + part + " is empty or incomplete."]
                 else:
                     try:
-                        part_entries = contract_extract_addendum_entries(
-                            part_answer, "## SOURCE COVERAGE ADDENDUM", [part]
+                        part_entries = contract_extract_source_coverage_entries(
+                            part_answer, part, files
                         )
                         part_entries = contract_normalize_source_coverage_entries(part_entries, files)
                     except ValueError as exc:
@@ -2148,8 +2275,8 @@ def main():
                             validation_issues = ["Source coverage retry for " + part + " is empty or incomplete."]
                         else:
                             try:
-                                retry_entries = contract_extract_addendum_entries(
-                                    retry_answer, "## SOURCE COVERAGE ADDENDUM", [part]
+                                retry_entries = contract_extract_source_coverage_entries(
+                                    retry_answer, part, files
                                 )
                                 retry_entries = contract_normalize_source_coverage_entries(retry_entries, files)
                                 part_entries = retry_entries
