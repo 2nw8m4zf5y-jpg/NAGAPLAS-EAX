@@ -1291,7 +1291,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
         # UNSUPPORTED is a non-supporting disposition. If the model also emits a
         # quoted passage, retain only the reviewed source range and discard that
         # quote; it must never be treated as evidence supporting the Finding.
-        if quote_matches:
+        if quote_matches and not unsupported_marker:
             if len(quote_matches) != 1:
                 raise ValueError("Finding " + finding_id + " должен содержать ровно одну дословную цитату.")
             declared_parts = {match.group(1) for match in citations}
