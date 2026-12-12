@@ -325,10 +325,24 @@ def contract_group_finding_markers(section_text):
         r"(?!(?:ID|BLOCKER|MAJOR|MINOR|OBSERVATION)\b|R-\d+\b)"
         r"([A-Za-z0-9][A-Za-z0-9_-]*)\s*[:：].*?\*\*\s*$"
     )
+    # GigaChat may emit a standalone bold ID field inside a severity group:
+    # **ID: C02-B01**. Parse it as a Finding marker, but never treat R-08
+    # requirement references as Finding IDs.
+    id_label_pattern = re.compile(
+        r"(?im)^\s*(?:[-*+]\s+|\d+\.\s+)?\*\*ID\s*:\s*"
+        r"([A-Za-z0-9][A-Za-z0-9_-]*)\s*\*\*\s*$"
+    )
     existing_positions = {marker[0] for marker in markers}
     for match in bold_title_pattern.finditer(section_text or ""):
         if match.start(1) not in existing_positions:
             markers.append((match.start(1), match.group(1), None, None))
+            existing_positions.add(match.start(1))
+    for match in id_label_pattern.finditer(section_text or ""):
+        finding_id = match.group(1)
+        if re.fullmatch(r"R-\d+", finding_id, re.IGNORECASE):
+            continue
+        if match.start(1) not in existing_positions:
+            markers.append((match.start(1), finding_id, None, None))
             existing_positions.add(match.start(1))
     return sorted(markers, key=lambda item: item[0])
 
