@@ -1706,12 +1706,30 @@ class ContractOutputGateTests(unittest.TestCase):
             )
 
     def test_source_coverage_response_selects_first_substantive_valid_local_candidate(self):
-        lines = [f"Context line {number} with enough substantive source text." for number in range(1, 69)]
+        lines = [
+            "# ADR-006 title",
+            "",
+            "**Рабочий документ:** provenance metadata",
+            "**Статус:** metadata only",
+            "**Дата создания:** date metadata",
+            "**Репозиторий:** repository metadata",
+            "**Зафиксированная база аудита:** base metadata",
+            "**Tree SHA из отчёта:** tree metadata",
+            "",
+            "---"
+        ]
+        lines.extend(
+            f"Context line {number} with enough substantive source text."
+            for number in range(11, 69)
+        )
         lines.extend([
             "| ID | Requirement area |",
-            "| R-07 | JoinPriority tuple; canonical ordering and NaN behavior. |",
-            "A later substantive source line for a separate requirement."
+            "| R-07 | JoinPriority tuple; canonical ordering and NaN behavior. |"
         ])
+        lines.extend(
+            f"Additional substantive source line {number}."
+            for number in range(71, 100)
+        )
         source = "\n".join(f"{number:04d} | {line}" for number, line in enumerate(lines, start=1))
         answer = "\n".join([
             "## SOURCE COVERAGE ADDENDUM",
@@ -1756,6 +1774,14 @@ class ContractOutputGateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "только заголовок"):
             runner.contract_normalize_source_coverage_entries(
                 ["### PART-004.md\nPART-004.md:1-1"], files
+            )
+        structural_files = [(
+            "PART-004.md",
+            "0001 | # Heading only\n0002 | **Статус:** metadata only\n0003 | ---"
+        )]
+        with self.assertRaisesRegex(ValueError, "только заголовок"):
+            runner.contract_normalize_source_coverage_entries(
+                ["### PART-004.md\nPART-004.md:1-3"], structural_files
             )
         with self.assertRaisesRegex(ValueError, "ровно одну ссылку"):
             runner.contract_normalize_source_coverage_entries(
