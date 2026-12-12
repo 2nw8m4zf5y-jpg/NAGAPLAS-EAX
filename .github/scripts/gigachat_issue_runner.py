@@ -342,7 +342,7 @@ def contract_output_issues(answer_text, files):
     }
     citation_pattern = re.compile(r"\b(PART-\d{3}\.md)\s*:\s*(\d+)\s*[-–]\s*(\d+)\b")
     # Markdown may bold the complete label ("**ЦИТАТА:**") or leave it plain.
-    quote_pattern = re.compile(r'(?im)^\s*(?:\*\*)?ЦИТАТА\s*:(?:\*\*)?\s*[«"](.+?)[»"]\s*$')
+    quote_pattern = re.compile(r'(?im)^\s*(?:\*\*)?ЦИТАТА\s*:(?:\*\*)?\s*[«"](.+?)[»"]\s*[.!?]?\s*$')
     finding_addendum_heading = re.search(
         r"(?im)^##\s+FINDING EVIDENCE ADDENDUM\s*$", answer_text
     )
@@ -1252,7 +1252,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
 
     citation_pattern = re.compile(r"\b(PART-\d{3}\.md)\s*:\s*(\d+)(?:\s*[-–]\s*(\d+))?\b")
     part_pattern = re.compile(r"(?im)^\s*(?:\*\*)?PART\s*:(?:\*\*)?\s*(PART-\d{3}\.md)\s*$")
-    quote_pattern = re.compile(r'(?im)^\s*(?:\*\*)?ЦИТАТА\s*:(?:\*\*)?\s*[«"](.+?)[»"]\s*$')
+    quote_pattern = re.compile(r'(?im)^\s*(?:\*\*)?ЦИТАТА\s*:(?:\*\*)?\s*[«"](.+?)[»"]\s*[.!?]?\s*$')
     original_blocks = contract_finding_blocks(original_answer) if original_answer else {}
     allowed_source_ranges = contract_finding_source_ranges(original_answer) if original_answer else {}
     normalized_entries = []
@@ -1288,9 +1288,10 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
         # Model-generated line numbers are provisional. Prefer resolving an exact
         # quote against the declared original PART file; otherwise retain the safe
         # legacy path that derives source text from a valid original cited range.
-        if unsupported_marker and quote_matches:
-            raise ValueError("Finding " + finding_id + " marked UNSUPPORTED must not include a supporting quote.")
-        if quote_matches:
+        # UNSUPPORTED is a non-supporting disposition. If the model also emits a
+        # quoted passage, retain only the reviewed source range and discard that
+        # quote; it must never be treated as evidence supporting the Finding.
+        if quote_matches and not unsupported_marker:
             if len(quote_matches) != 1:
                 raise ValueError("Finding " + finding_id + " должен содержать ровно одну дословную цитату.")
             declared_parts = {match.group(1) for match in citations}
@@ -1388,8 +1389,6 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
                     )
             citations = [selected]
         if unsupported_marker:
-            if quote_matches:
-                raise ValueError("Finding " + finding_id + " marked UNSUPPORTED must not include a supporting quote.")
             if len(citations) != 1:
                 raise ValueError("Finding " + finding_id + " marked UNSUPPORTED must include one reviewed local source range.")
             part = citations[0].group(1)
@@ -1413,6 +1412,8 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
             if unsupported_marker.group(1).strip():
                 reason_parts.append(unsupported_marker.group(1).strip())
             for line in lines[1:]:
+                if quote_pattern.match(line):
+                    continue
                 if citation_pattern.search(line) or part_pattern.match(line):
                     continue
                 if re.match(r"(?i)^\s*(?:Ссылка|Источник|REVIEWED SOURCE RANGE)\s*:", line):
@@ -1708,7 +1709,7 @@ def contract_normalize_source_coverage_entries(entries, files):
         r"\b(PART-\d{3}\.md)\s*:\s*(\d+)\s*[-–]\s*(\d+)\b"
     )
     quote_pattern = re.compile(
-        r'(?im)^\s*(?:\*\*)?ЦИТАТА\s*:(?:\*\*)?\s*[«"](.+?)[»"]\s*$'
+        r'(?im)^\s*(?:\*\*)?ЦИТАТА\s*:(?:\*\*)?\s*[«"](.+?)[»"]\s*[.!?]?\s*$'
     )
     normalized = []
     for entry in entries:
