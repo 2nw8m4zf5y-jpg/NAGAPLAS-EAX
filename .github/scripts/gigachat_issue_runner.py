@@ -1325,8 +1325,8 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
                     raise ValueError("Finding " + finding_id + " source range is empty.")
 
             normalized_entries.append(
-                "### " + finding_id + "\\n"
-                + part + ":" + str(first_line) + "-" + str(last_line) + "\\n"
+                "### " + finding_id + "\n"
+                + part + ":" + str(first_line) + "-" + str(last_line) + "\n"
                 + "ЦИТАТА: «" + exact_quote + "»"
             )
             continue
