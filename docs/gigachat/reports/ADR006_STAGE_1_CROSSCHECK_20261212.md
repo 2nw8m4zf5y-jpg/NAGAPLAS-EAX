@@ -1,0 +1,203 @@
+# ADR-006 Stage 1 — independent engineering cross-check and execution baseline
+
+**Date:** 2026-12-12  
+**Mode:** DESIGN ONLY / READ-ONLY with respect to ADR source and product implementation  
+**Disposition:** `PRELIMINARY CROSS-CHECK / STAGE 1 NOT ACCEPTED`  
+**Master mission:** [Issue #9](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/9)  
+**Stage 1:** [Issue #3](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/3)  
+**Runner correction:** [PR #60](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/pull/60)
+
+## 1. Authority, source identity, and scope
+
+The only source used for this cross-check is the ADR-006 working document and its 19 split PART files in `NAGAPLAS-EAX`. The working document is not silently promoted to an approved normative contract. This report does not search for or require a separate historical file.
+
+Source identity recorded by the Stage 1 issue:
+
+- Source file: `ADR-006_Rev2.1_working_copy.md`
+- SHA-256: `4e441480c853f6fd9930b50bcc6d484d1a259b2b05432d7c473533ec597a9f78`
+- Size: 187,685 bytes
+- Declared source length: 1,649 lines
+- Read-only source branch: `data/adr006-source`
+- Commit used by the failed Stage 1 run: `9605858e5eeaabcd611b8c28835841541011b283`
+
+The source file and all 19 PART files remain unchanged by this work. This cross-check covers Stage 1 only (PART-001…PART-004), then records cross-part dependencies found in the later sections of the same working document. It is not a complete review of all five batches.
+
+## 2. Execution evidence and current batch state
+
+### Stage 1
+
+Two recent live attempts are recorded:
+
+| Run | Result | Evidence |
+|---|---|---|
+| [48967727495](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/48967727495) | `FAIL / NOT ACCEPTED` | Source-coverage quote for PART-001 differed in exact case (`Bimob` vs `BIMOB`). |
+| [48968256131](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/48968256131) | `FAIL / NOT ACCEPTED` | Finding IDs in severity groups were not parsed; PART-003 ranges 114–118 and 119–127 were outside the actual local source range. |
+
+The repository-secret preflight step succeeded in both runs. The workflow did not print the secret value. Therefore the observed failures are not evidence of a missing API key.
+
+PR #59 was merged and addressed exact source-coverage case normalization. The second attempt's diagnostics show the source-coverage addenda for PART-001, PART-002, and PART-004 passed. The remaining second-run failures were Finding parsing and invalid local citations.
+
+PR #60 addresses the observed bold-ID parser form and routes invalid citations to bounded evidence repair using the original PART source. Its validation run [48972740449](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/48972740449) passed Python syntax and the complete regression suite (187 tests). The `analyze` job was skipped because this was a pull-request validation run; no live GigaChat analysis was performed after the fix. PR #60 remains open and Draft.
+
+**Conclusion:** Stage 1 has not passed the GigaChat quality gate on the corrected Runner, and it has not passed independent engineering acceptance.
+
+### Stage 2
+
+Issue #5 contains an earlier rejected attempt for a missing separate Clause Register, followed by a GigaChat report comment for PART-005…PART-008 (comment ID `7647037854`; reported usage 12,223 tokens). The report was generated before Stage 1 had been accepted, so execution was out of the master mission's required sequence. No independent acceptance artifact for Stage 2 is recorded in the repository.
+
+**Disposition:** preserve the report as preliminary evidence; do not count Stage 2 as accepted or complete.
+
+### Stages 3–5
+
+Issues #6, #7, and #8 remain held. No accepted GigaChat report or independent acceptance record was found for PART-009…PART-019.
+
+### Batch status
+
+| Stage | Source | Current disposition |
+|---|---|---|
+| 1 | PART-001…004 | Rejected attempts; corrected Runner PR pending; independent acceptance not passed |
+| 2 | PART-005…008 | Report comment exists; out of sequence; independent acceptance absent |
+| 3 | PART-009…012 | Not run |
+| 4 | PART-013…016 | Not run |
+| 5 | PART-017…019 | Not run |
+
+The master status remains `INCOMPLETE / NOT ACCEPTED`.
+
+## 3. Stage 1 source cross-check
+
+### 3.1 Clause register completeness
+
+PART-001 contains 23 rows, R-07 through R-29, at local lines 68–92. The older committed report `ADR006_STAGE_1_GIGACHAT_REPORT_20261211.md` omitted R-17 and R-22, which are present at PART-001 lines 80 and 85. The accompanying independent acceptance correctly rejected that report.
+
+The later live attempt (run 48968256131) included both R-17 and R-22 and contained all 23 rows. This corrects the old report's omission, but does not make the later attempt accepted: its quality gate failed for separate parser and citation defects.
+
+### 3.2 C02-B01 — convex sector with unequal positive half-thicknesses
+
+The older committed report incorrectly described B01 as a reflex-sector finding and cited PART-003 lines 1–3. That is a different example: the 0°/6°/12° fan has sectors 6°, 6°, and 348°.
+
+The actual B01 counterexample is the **convex** 170° sector with unequal positive half-thicknesses, PART-003 lines 7–28. Under the line equations stated in the source:
+
+`s_i = (h_{i+1}^R + h_i^L cos θ) / sin θ`.
+
+For `θ=170°`, `h_i^L=1.0`, and `h_{i+1}^R=0.01`, the numerator is negative while `sin θ` is positive. Thus `s_i<0`; numerically `s_i≈−5.613694 m` and `s_{i+1}≈5.702058 m`. This verifies the counterexample under the stated candidate geometry. It does not establish which fallback the product must choose; that remains a contract/owner decision.
+
+The later live attempt corrected the B01 description and cited PART-003 lines 9–28. That correction is substantively appropriate.
+
+### 3.3 C02-B02 — V_out construction
+
+PART-003 lines 30–47 describe the inconsistency. If `C_i^L=N+h_i^L n_i^L`, then the line through `C_i^L` perpendicular to the supporting line has direction `n_i^L` and passes through `N`. The corresponding line through `C_{i+1}^R) also passes through `N`. For non-parallel normals, their unique intersection is `N`, not the stated vector sum `V_out`. The finding is valid under the geometry described in the source.
+
+### 3.4 C02-B03 — sector classification around π
+
+PART-003 lines 49–63 describe overlapping predicates when `eps_straight>0`: angles just below π can satisfy both CONVEX and STRAIGHT; angles just above π can satisfy both REFLEX and STRAIGHT. The predicates need mutually exclusive domains or an explicit canonicalization rule. A report citation ending at line 62 omits the source's final warning at line 63.
+
+### 3.5 C02-B04 — global simple boundary and local ownership
+
+The Stage 1 finding is valid as a warning that the local sector rules in the reviewed proposal do not, by themselves, prove a correct global physical boundary.
+
+However, the full working document later adds a conditional theorem: §16 (source lines 648–686) claims a single simple polygonal boundary for the exact finite common-node half-strip union under strictly positive left/right thicknesses and positive finite lengths. That later theorem must be independently audited; it cannot be ignored or treated as already accepted.
+
+More importantly, §19 (source lines 815–916) corrects the scope: the boundary of the whole-edge footprint union is not itself a junction-owned output because it can include remote wall caps and geometry owned by neighboring nodes. The local solver's proposed output is exposed boundary fragments plus exact interface ports, not a closed standalone polygon. Therefore final synthesis must distinguish:
+- the mathematical boundary theorem for the full common-node union;
+- the local junction ownership/trim partition;
+- the open port and regular-wall-body conformity obligations.
+
+A Stage 1 report that merely repeats “global simple polygon not proven” without reconciling §§16 and 19 is incomplete as a full-document conclusion.
+
+### 3.6 C02-B05 — determinism
+
+PART-003 lines 78–87 states that angular sorting alone does not prove bitwise determinism and lists additional requirements: stable unique IDs, duplicate/coincident-ray policy, canonical cycle start, orientation, vertex normalization, serialization, and a defined numeric reproducibility profile. The latest live report cited lines 78–85, which omit the direct conclusion at line 87. A complete citation should include lines 78–87.
+
+Later §18.3 defines a candidate canonical output ordering, but later numerical sections still leave compiler/FENV/FTZ/DAZ/ABI conformance unknown. Therefore bitwise cross-platform determinism is not closed.
+
+### 3.7 B06–B08 and mathematical review citations
+
+The latest live report's local citations need the following correction before any acceptance:
+
+| Finding | Reported citation | Cross-check |
+|---|---|---|
+| C02-B06, additional test obligations | PART-003:103–113 | The actual test proposals are PART-003:91–100. |
+| C02-B07, physical model/global oracle | PART-003:114–118 | Invalid local range; PART-003 has only 115 local lines. The relevant discussion is PART-003:65–76. |
+| C02-B08, unresolved thresholds | PART-003:119–127 | Invalid local range. The relevant source is PART-003:89–100, especially line 100. |
+| M01, bevel radial scaling | PART-003:29–39 | Wrong PART. The source is PART-002:27–41. |
+| M02, minimum angle/reflex complement | PART-003:48–51 | Wrong PART. The source is PART-002:43–51. |
+
+The strict gate correctly rejects the out-of-range B07/B08 references. The M01/M02 errors are semantic source-attribution defects: their cited PART-003 lines exist, but they do not contain the claimed bevel/minimum-angle material. A line-existence validator alone cannot establish semantic relevance.
+
+## 4. Corrected local evidence map for a Stage 1 rerun
+
+The following ranges were checked against the actual local PART files. They are evidence guidance, not a replacement for the model's substantive reasoning:
+
+| Finding/topic | Correct source range |
+|---|---|
+| C02-B01 — convex 170° unequal-thickness counterexample | PART-003.md:7–28 |
+| C02-B02 — V_out / perpendicular-line inconsistency | PART-003.md:30–47 |
+| C02-B03 — overlapping sector classifications | PART-003.md:49–63 |
+| C02-B04 — missing premises for global boundary claim | PART-003.md:65–76 |
+| C02-B05 — limits of angular sorting / determinism | PART-003.md:78–87 |
+| C02-B06 — required R08-09…R08-14 test additions | PART-003.md:91–100 |
+| C02-B07 — physical model and independent union oracle | PART-003.md:65–76 |
+| C02-B08 — owner-controlled thresholds | PART-003.md:89–100 |
+| M01 — bevel radial scaling | PART-002.md:27–41 |
+| M02 — minimum angle and reflex complement | PART-002.md:43–51 |
+
+Do not cite PART-003.md:114–127. Those ranges exceed the file's local line count and cannot support any finding.
+
+## 5. Current whole-document closure blockers discovered in the same source
+
+The later sections of the working document show that C-02/R-08 is not merely waiting for a better Stage 1 report. The current candidate has several independent closure obligations:
+
+1. **Local ownership and trim stations (§19.2):** the partition invariant `τ_A+τ_B≤ℓ_e` is stated, but the exact rule computing/limiting each `τ` remains underspecified and must reconcile R-07, R-10, and R-27.
+2. **Interface ports (§19.3, §20.2–20.3):** exact port clearance, unsplit exposure, canonical segment identity, and exact conformity with the regular wall body remain proposed, not accepted.
+3. **Short-wall regime (§20.4):** strict atomic fail-fast versus super-junction clustering is an explicit owner decision. Blind clamping is prohibited by the candidate.
+4. **Projection error (§21.2):** the proposed operation-level binary64 projection error bound is explicitly not proven.
+5. **SAT error budget (§22.3–22.4):** the submitted `eps_dir`, `eps_cs`, and `E_sat_total` expressions were rejected as proven bounds; operation-level derivation is required.
+6. **TwoSum and IntervalAdd (§23.10–23.13):** the proof provenance and composition/range transfer obligations remain conditional or open; a single-call endpoint bound is not automatically closed under arbitrary composition.
+7. **Complete arithmetic/SAT DAG (§23.14):** transfer functions are proposed/formalized, but the complete SAT-DAG transfer table and exact outward binary64 primitives are not complete.
+8. **Target conformance:** compiler, FENV, FMA/reassociation, gradual-underflow, FTZ/DAZ, ABI and runtime behavior remain `UNKNOWN / NOT VERIFIED`.
+9. **Acceptance evidence:** candidate tests remain `NOT FROZEN` or `NOT EXECUTED`; production and Android ABI conformance evidence is absent.
+
+The source's latest status at §23.14.9 is explicit: exact outward binary64 primitives are underspecified; the complete SAT-DAG transfer table is not complete; compiler/FENV/FTZ/DAZ/ABI conformance is unknown; tests are not executed; C-02/R-08 is `OPEN / BLOCKED`; Implementation Gate is `NOT AUTHORIZED`.
+
+## 6. Required owner decisions versus engineering obligations
+
+Do not ask the owner to decide matters that can be proven mathematically. Keep the following separate:
+
+**Owner/source decisions still required**
+- Approval of the physical wall-footprint and thickness semantics as the product contract.
+- Acceptance of strict positive half-thickness inputs, or an explicit alternative for degenerate/one-sided footprints.
+- Choice of short-wall behavior: strict fail-fast or a formally specified super-junction mode.
+- Approval of the local trim/port ownership policy and the production algorithm family (bounded local arrangement or a proven analytic solver).
+- Acceptance of world-space output/clearance budgets and any normative thresholds.
+- Policy for the external TwoSum theorem and the approved numerical/compiler target profile.
+
+**Engineering work that must be completed without delegating the proof to the owner**
+- Derive and verify every arithmetic/SAT error bound against an explicit operation graph.
+- Complete the interval transfer table for every consumer node and prove the composition rules.
+- Specify exact outward binary64 enclosure primitives and all exceptional-range behavior.
+- Prove local port isolation/conformity properties from the accepted definitions.
+- Build independent finite oracles and adversarial fixtures; mark unexecuted tests honestly.
+- Verify actual target compiler/runtime/FENV behavior before claiming conformance.
+
+## 7. Execution sequence from this checkpoint
+
+1. Keep the ADR working document and all 19 PART files read-only.
+2. Complete human review of PR #60. Do not weaken source/citation validation. Its passing unit suite is not a live GigaChat pass.
+3. After PR #60 is merged under the mission's authorization rules, rerun Stage 1 only. The corrected Stage 1 prompt must use the evidence map in §4 and preserve all 23 R-07…R-29 rows.
+4. Independently review the corrected Stage 1 output. A GigaChat quality-gate pass is necessary but not sufficient.
+5. Only after Stage 1 is accepted, rerun/reconcile the existing Stage 2 report and then execute Stages 3, 4, and 5 in order.
+6. Produce a cross-part dependency matrix and one candidate consolidated contract only after all five accepted batch inputs exist.
+7. Freeze the finite test/oracle register, close owner decisions, then conduct independent final review. Keep Implementation Gate `NOT AUTHORIZED` until the required evidence exists and the owner authorizes the next stage.
+
+## 8. Final disposition
+
+- ADR-006 full review: `INCOMPLETE / NOT ACCEPTED`.
+- Stage 1: `NOT ACCEPTED`; rerun required after PR #60 is merged.
+- Stage 2: preliminary report exists, but no independent acceptance; rerun/reconcile after Stage 1.
+- Stages 3–5: not run.
+- C-02/R-08: `OPEN / BLOCKED`.
+- Source PART files and working document: unchanged.
+- Product implementation: not started or authorized by this work.
+- Implementation Gate: `NOT AUTHORIZED`.
+
+This report is an independent cross-check and workstream checkpoint. It is not an approval, a normative ADR amendment, a completed audit, or evidence that any production test ran.
