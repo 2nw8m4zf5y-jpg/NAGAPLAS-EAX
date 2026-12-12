@@ -633,6 +633,37 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         self.assertIn("UNSUPPORTED: source does not establish this claim", normalized[0])
         self.assertIn("REVIEWED SOURCE RANGE: PART-003.md:26-26", normalized[0])
 
+    def test_unsupported_addendum_discards_quoted_sentence_with_terminal_period(self):
+        original = "\\n".join([
+            "## FINDINGS",
+            "### OBSERVATION FINDINGS",
+            "1. **ID: C02-B12 (OBSERVATION)**",
+            "A source passage was reviewed but does not establish the asserted rule."
+        ])
+        files = [("PART-002.md", "\\n".join(
+            f"{number:04d} | Exact source line {number}." for number in range(63, 73)
+        ))]
+        raw = "\\n".join([
+            "## FINDING EVIDENCE ADDENDUM",
+            "### C02-B12",
+            "**ID: C02-B12 (OBSERVATION)**",
+            "**Описание:** Недостающие уточнения по bevel endpoints.",
+            "**Ссылка:** PART-002.md:63-72",
+            "**ЦИТАТА:** «Отчёт предлагает пересечение offset supporting lines с bevel cutoff line, но это предложение не утверждено».",
+            "UNSUPPORTED: The reviewed passage describes a proposal, not an accepted normative rule."
+        ])
+        entries = runner.contract_extract_addendum_entries(
+            raw, "## FINDING EVIDENCE ADDENDUM", ["C02-B12"]
+        )
+        normalized = runner.contract_normalize_finding_addendum_entries(entries, files, original)
+        self.assertIn("UNSUPPORTED: The reviewed passage describes a proposal", normalized[0])
+        self.assertIn("REVIEWED SOURCE RANGE: PART-002.md:63-72", normalized[0])
+        self.assertNotIn("ЦИТАТА:", normalized[0])
+        issues = runner.contract_finding_addendum_validation_issues(
+            original, normalized, ["C02-B12"], files
+        )
+        self.assertEqual([], issues)
+
     def test_finding_entry_normalizer_preserves_unsupported_reason_and_reviewed_range(self):
         original = "\n".join([
             "### BLOCKER FINDINGS",
