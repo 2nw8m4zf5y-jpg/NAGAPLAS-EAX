@@ -130,7 +130,9 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         files = [("PART-003.md", "0009 | An exact source sentence supporting this finding.")]
         original = "\n".join([
             "## FINDINGS",
+            "### BLOCKER FINDINGS",
             "1. **ID-FIND-001: C02-B01 — finding title**",
+            "- Severity: BLOCKER",
             "PART-003.md:9-9"
         ])
         prompt = runner.contract_evidence_repair_prompt(
