@@ -722,7 +722,7 @@ class DeterministicFindingCitationTests(unittest.TestCase):
             ["### C02-B06\nPART-003.md:91-98"], files, original
         )
         self.assertIn("PART-003.md:91-98", normalized[0])
-        self.assertIn("R08-01: Add an independent oracle", normalized[0])
+        self.assertIn("R08-01: Add a regression test", normalized[0])
         self.assertNotIn("PART-004.md:100-101", normalized[0])
 
     def test_finding_entry_normalizer_rejects_part_remap_when_original_range_is_valid(self):
