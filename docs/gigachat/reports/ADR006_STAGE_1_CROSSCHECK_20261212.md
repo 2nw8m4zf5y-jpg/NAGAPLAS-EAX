@@ -85,7 +85,7 @@ The later live attempt corrected the B01 description and cited PART-003 lines 9�
 
 ### 3.3 C02-B02 — V_out construction
 
-PART-003 lines 30–47 describe the inconsistency. If `C_i^L=N+h_i^L n_i^L`, then the line through `C_i^L` perpendicular to the supporting line has direction `n_i^L` and passes through `N`. The corresponding line through `C_{i+1}^R) also passes through `N`. For non-parallel normals, their unique intersection is `N`, not the stated vector sum `V_out`. The finding is valid under the geometry described in the source.
+PART-003 lines 30–47 describe the inconsistency. If `C_i^L=N+h_i^L n_i^L`, then the line through `C_i^L` perpendicular to the supporting line has direction `n_i^L` and passes through `N`. The corresponding line through `C_{i+1}^R` also passes through `N`. For non-parallel normals, their unique intersection is `N`, not the stated vector sum `V_out`. The finding is valid under the geometry described in the source.
 
 ### 3.4 C02-B03 — sector classification around π
 
