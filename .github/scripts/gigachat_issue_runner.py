@@ -627,6 +627,13 @@ def contract_source_coverage_entries(missing_parts, files):
     return entries
 
 
+def contract_format_source_coverage_addendum(entries):
+    """Format already verified source-coverage entries as one canonical section."""
+    if not entries:
+        return ""
+    return "## SOURCE COVERAGE ADDENDUM\n\n" + "\n\n".join(entries)
+
+
 def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_answer):
     """Request one bounded addendum type using only the selected finding blocks and sources."""
     if finding_ids and missing_parts:
@@ -1160,14 +1167,12 @@ def main():
                     "CONTRACT_REVIEW_QUALITY_GATE: невозможно построить точное source coverage."
                 ) from exc
 
-            if coverage_entries:
-                coverage_addendum = (
-                    "## SOURCE COVERAGE ADDENDUM\\n\\n" + "\\n\\n".join(coverage_entries)
-                )
-                answer_text = answer_text + "\\n\\n" + coverage_addendum
+            coverage_addendum = contract_format_source_coverage_addendum(coverage_entries)
+            if coverage_addendum:
+                answer_text = answer_text + "\n\n" + coverage_addendum
                 coverage_answer = coverage_addendum
                 repair_answer = (
-                    repair_answer + "\\n\\n" + coverage_addendum
+                    repair_answer + "\n\n" + coverage_addendum
                     if repair_answer else coverage_addendum
                 )
                 coverage_finish_reason = "deterministic"

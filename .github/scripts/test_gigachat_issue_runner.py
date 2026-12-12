@@ -103,6 +103,17 @@ class ContractOutputGateTests(unittest.TestCase):
         answer = "## SOURCE COVERAGE ADDENDUM\n\n" + "\n\n".join(entries)
         self.assertEqual([], runner.contract_output_issues(answer, files))
 
+    def test_source_coverage_formatter_uses_real_line_breaks_and_passes_gate(self):
+        files = [("PART-004.md", "0001 | Source heading")]
+        entries = runner.contract_source_coverage_entries(["PART-004.md"], files)
+        addendum = runner.contract_format_source_coverage_addendum(entries)
+        self.assertEqual(
+            "## SOURCE COVERAGE ADDENDUM\n\n### PART-004.md\nPART-004.md:1-1\nЦИТАТА: «Source heading»",
+            addendum
+        )
+        self.assertEqual([], runner.contract_output_issues(addendum, files))
+        self.assertEqual("", runner.contract_format_source_coverage_addendum([]))
+
     def test_source_coverage_entries_skip_ambiguous_quote_delimiters(self):
         files = [
             ("PART-004.md", '0001 | ambiguous "quoted" line\n0002 | Safe source line')
