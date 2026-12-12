@@ -884,6 +884,49 @@ class FindingIdFindingFormatTests(unittest.TestCase):
             runner.contract_normalize_finding_addendum_entries(raw, files, original)
 
 
+class NestedEvidenceCitationTests(unittest.TestCase):
+    def test_quote_line_citation_is_selected_from_nested_enclosing_range(self):
+        original = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER (ID: C02-B01)",
+            "Evidence PART-003:9-26."
+        ])
+        numbered = "\n".join(
+            f"{line:04d} | source line {line} is part of the original bounded evidence range."
+            for line in range(9, 27)
+        )
+        files = [("PART-003.md", numbered)]
+        raw = ["\n".join([
+            "### C02-B01",
+            "PART-003.md:9-26",
+            "- **ЦИТАТА:** «Model quote is not trusted as source text.» (PART-003.md:13-13)"
+        ])]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw, files, original)
+        self.assertEqual(
+            ["### C02-B01\nPART-003.md:13-13\nЦИТАТА: «source line 13 is part of the original bounded evidence range.»"],
+            normalized
+        )
+
+    def test_quote_line_citation_outside_enclosing_range_is_rejected(self):
+        original = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER (ID: C02-B01)",
+            "Evidence PART-003:9-12."
+        ])
+        numbered = "\n".join(
+            f"{line:04d} | source line {line} exists in the file."
+            for line in range(9, 27)
+        )
+        files = [("PART-003.md", numbered)]
+        raw = ["\n".join([
+            "### C02-B01",
+            "PART-003.md:9-12",
+            "- **ЦИТАТА:** «Model quote.» (PART-003.md:13-13)"
+        ])]
+        with self.assertRaisesRegex(ValueError, "nested inside the enclosing source range"):
+            runner.contract_normalize_finding_addendum_entries(raw, files, original)
+
+
 class SingleLineEvidenceCitationTests(unittest.TestCase):
     def test_single_line_citation_is_normalized_to_exact_local_source_quote(self):
         original = "\n".join([
