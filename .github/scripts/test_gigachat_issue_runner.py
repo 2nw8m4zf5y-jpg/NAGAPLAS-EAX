@@ -436,6 +436,92 @@ class FindingSeverityHeaderTests(unittest.TestCase):
         self.assertTrue(any("Severity, не совпадающий" in issue for issue in issues))
 
 
+class DeterministicFindingCitationTests(unittest.TestCase):
+    def test_quote_resolver_finds_exact_single_line_quote(self):
+        files = [("PART-003.md", "0026 | Exact source sentence here")]
+        self.assertEqual(
+            ("PART-003.md", 26, 26),
+            runner.contract_resolve_quote_to_source("Exact source sentence here", files)
+        )
+
+    def test_quote_resolver_maps_multiline_quote_to_local_line_span(self):
+        files = [("PART-003.md", "0026 | First exact sentence\n0027 | second exact sentence")]
+        self.assertEqual(
+            ("PART-003.md", 26, 27),
+            runner.contract_resolve_quote_to_source(
+                "First exact sentence second exact sentence", files
+            )
+        )
+
+    def test_quote_resolver_rejects_non_verbatim_or_unavailable_quote(self):
+        files = [("PART-003.md", "0026 | Exact source sentence here")]
+        with self.assertRaises(ValueError):
+            runner.contract_resolve_quote_to_source("Paraphrased source sentence", files)
+
+    def test_quote_resolver_chooses_first_deterministic_source_match(self):
+        files = [
+            ("PART-004.md", "0004 | repeated exact phrase"),
+            ("PART-003.md", "0008 | repeated exact phrase")
+        ]
+        self.assertEqual(
+            ("PART-003.md", 8, 8),
+            runner.contract_resolve_quote_to_source("repeated exact phrase", files)
+        )
+
+    def test_finding_entry_normalizer_discards_model_line_placeholder(self):
+        raw_entries = ["\n".join([
+            "### C02-B01",
+            "**ID: C02-B01 (R-08)**",
+            "**ЦИТАТА:** «Exact source sentence here»",
+            "**Ссылка:** PART-003.md:СТРОКА-30"
+        ])]
+        files = [("PART-003.md", "0026 | Exact source sentence here")]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw_entries, files)
+        self.assertEqual(
+            ["### C02-B01\nPART-003.md:26-26\nЦИТАТА: «Exact source sentence here»"],
+            normalized
+        )
+        self.assertNotIn("СТРОКА-30", normalized[0])
+
+    def test_finding_entry_normalizer_rejects_unsupported_status_even_with_quote(self):
+        raw_entries = ["\n".join([
+            "### C02-B01",
+            "**UNSUPPORTED**",
+            "ЦИТАТА: «Exact source sentence here»"
+        ])]
+        files = [("PART-003.md", "0026 | Exact source sentence here")]
+        with self.assertRaisesRegex(ValueError, "marked UNSUPPORTED"):
+            runner.contract_normalize_finding_addendum_entries(raw_entries, files)
+
+    def test_verified_label_does_not_override_non_verbatim_quote(self):
+        raw_entries = ["\n".join([
+            "### C02-B01",
+            "**VERIFIED**",
+            "ЦИТАТА: «invented quote»"
+        ])]
+        files = [("PART-003.md", "0026 | Exact source sentence here")]
+        with self.assertRaisesRegex(ValueError, "не найдена"):
+            runner.contract_normalize_finding_addendum_entries(raw_entries, files)
+
+    def test_finding_entry_normalizer_rejects_quote_not_found_in_sources(self):
+        raw_entries = ["\n".join([
+            "### C02-B01",
+            "ЦИТАТА: «invented quote»"
+        ])]
+        files = [("PART-003.md", "0026 | Exact source sentence here")]
+        with self.assertRaises(ValueError):
+            runner.contract_normalize_finding_addendum_entries(raw_entries, files)
+
+    def test_retry_prompt_requests_quote_only_and_runner_generated_citation(self):
+        prompt = runner.contract_finding_evidence_retry_prompt(
+            "original bounded prompt", "previous answer", ["C02-B01"],
+            ["quote must be verbatim"], []
+        )
+        self.assertIn("runner вычислит диапазон сам", prompt)
+        self.assertIn("Не указывай ссылки, диапазоны", prompt)
+        self.assertIn("дословным непрерывным фрагментом", prompt)
+
+
 class ContractOutputGateTests(unittest.TestCase):
     def test_rejects_findings_without_line_citations(self):
         issues = runner.contract_output_issues(
