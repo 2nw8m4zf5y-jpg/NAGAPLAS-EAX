@@ -455,6 +455,17 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             runner.contract_normalize_finding_addendum_entries(raw_entries, files)
 
+    def test_addendum_parser_rejects_multiple_redundant_heading_prefixes(self):
+        response = "\n".join([
+            "## FINDING EVIDENCE ADDENDUM",
+            "### ### ### C02-B01",
+            "ЦИТАТА: «Exact source sentence here»"
+        ])
+        with self.assertRaises(ValueError):
+            runner.contract_extract_addendum_entries(
+                response, "## FINDING EVIDENCE ADDENDUM", ["C02-B01"]
+            )
+
     def test_addendum_parser_accepts_repeated_heading_marker_and_normalizes_it(self):
         response = "\n".join([
             "## FINDING EVIDENCE ADDENDUM",
