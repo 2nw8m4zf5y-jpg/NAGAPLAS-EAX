@@ -356,7 +356,7 @@ class ContractOutputGateTests(unittest.TestCase):
             ("PART-003.md", "0001 | Part three exact evidence"),
             ("PART-004.md", "0001 | Part four exact evidence")
         ]
-        original = "\\n".join([
+        original = "\n".join([
             "EXECUTIVE RESULT",
             "## FINDINGS",
             "- **BLOCKER C02-B01:** First blocker",
@@ -396,7 +396,7 @@ class ContractOutputGateTests(unittest.TestCase):
                 part + ":1-1",
                 "**ЦИТАТА:** «" + quote + "»"
             ])
-        repaired = original + "\\n\\n" + "\\n".join(addendum_lines)
+        repaired = original + "\n\n" + "\n".join(addendum_lines)
         self.assertEqual([], runner.contract_output_issues(repaired, files))
 
     def test_contract_parser_accepts_gigachat_markdown_finding_and_quote_format(self):
