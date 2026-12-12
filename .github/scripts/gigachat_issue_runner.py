@@ -770,8 +770,8 @@ def contract_finding_blocks(original_answer):
     return blocks
 
 
-def contract_repair_batches(finding_ids, batch_size=4):
-    """Split finding evidence repair into bounded, deterministic batches."""
+def contract_repair_batches(finding_ids, batch_size=1):
+    """Default to one Finding per request to prevent model omission across multi-ID batches."""
     if batch_size < 1:
         raise ValueError("Размер пакета repair должен быть положительным.")
     ids = list(finding_ids)
@@ -1496,7 +1496,7 @@ def main():
             repair_metadata["source_coverage_followup"] = []
 
             finding_entries = []
-            for finding_batch in contract_repair_batches(repair_finding_ids, 2):
+            for finding_batch in contract_repair_batches(repair_finding_ids, 1):
                 try:
                     repair_user_text = contract_evidence_repair_prompt(
                         finding_batch, [], files, answer_text

@@ -241,6 +241,12 @@ class FindingEvidenceRepairTests(unittest.TestCase):
             )
         )
 
+    def test_repair_batches_default_to_one_finding_per_request(self):
+        self.assertEqual(
+            [["C02-B01"], ["C02-B02"], ["C02-B03"]],
+            runner.contract_repair_batches(["C02-B01", "C02-B02", "C02-B03"])
+        )
+
     def test_repair_batches_can_be_bounded_to_two_findings(self):
         self.assertEqual(
             [["F01", "F02"], ["F03", "F04"], ["F05"]],
