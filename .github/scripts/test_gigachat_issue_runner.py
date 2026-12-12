@@ -312,17 +312,28 @@ class ContractOutputGateTests(unittest.TestCase):
             ("docs/PART-003.md", "0001 | Third part evidence"),
             ("docs/PART-004.md", "0001 | Fourth part heading")
         ]
+        original = "\n".join([
+            "## FINDINGS",
+            "**ID: C02-B01**", "First finding evidence.",
+            "**ID: R08-14**", "Second finding evidence."
+        ])
         prompt = runner.contract_evidence_repair_prompt(
-            ["C02-B01", "R08-14"], ["PART-001.md", "PART-004.md"], files,
-            "INITIAL REPORT WITH FINDINGS"
+            ["C02-B01", "R08-14"], [], files, original
         )
         self.assertIn("## FINDING EVIDENCE ADDENDUM", prompt)
-        self.assertIn("### ID", prompt)
         self.assertIn("C02-B01, R08-14", prompt)
-        self.assertIn("## SOURCE COVERAGE ADDENDUM", prompt)
-        self.assertIn("PART-001.md, PART-004.md", prompt)
-        self.assertIn("INITIAL REPORT WITH FINDINGS", prompt)
-        self.assertIn("Не переписывай", prompt)
+        self.assertIn("First finding evidence.", prompt)
+        self.assertIn("Second finding evidence.", prompt)
+        self.assertNotIn("## SOURCE COVERAGE ADDENDUM", prompt)
+        self.assertIn("Не создавай новые Findings", prompt)
+        coverage_prompt = runner.contract_evidence_repair_prompt(
+            [], ["PART-001.md", "PART-004.md"], files, original
+        )
+        self.assertIn("## SOURCE COVERAGE ADDENDUM", coverage_prompt)
+        self.assertIn("PART-001.md, PART-004.md", coverage_prompt)
+        self.assertNotIn("First finding evidence.", coverage_prompt)
+        self.assertNotIn("SOURCE FILE: PART-002.md", coverage_prompt)
+        self.assertNotIn("SOURCE FILE: PART-003.md", coverage_prompt)
         self.assertNotIn("Создай новый полный отчёт", prompt)
 
     def test_finding_evidence_addendum_repairs_missing_and_reversed_citations(self):
@@ -348,6 +359,93 @@ class ContractOutputGateTests(unittest.TestCase):
             "### PART-004.md", "PART-004.md:1-1", "ЦИТАТА: «Part four heading»"
         ])
         self.assertEqual([], runner.contract_output_issues(original + "\n\n" + addendum, files))
+
+    def test_contract_repair_batches_preserve_order_and_bound_response_size(self):
+        ids = ["C02-B01", "C02-B02", "C02-B03", "C02-B04", "C02-B05", "C02-B06", "C02-B07"]
+        self.assertEqual(
+            [["C02-B01", "C02-B02", "C02-B03", "C02-B04"],
+             ["C02-B05", "C02-B06", "C02-B07"]],
+            runner.contract_repair_batches(ids, 4)
+        )
+        with self.assertRaises(ValueError):
+            runner.contract_repair_batches(["B01", "B01"], 4)
+        with self.assertRaises(ValueError):
+            runner.contract_repair_batches(ids, 0)
+
+    def test_repair_prompt_contains_only_requested_original_finding_blocks(self):
+        files = [
+            ("PART-001.md", "0001 | First source"),
+            ("PART-002.md", "0001 | Second source")
+        ]
+        original = "\n".join([
+            "## FINDINGS",
+            "**ID: B01**", "Only finding one context.", "PART-001.md:1-1",
+            "**ID: B02**", "Only finding two context.", "PART-002.md:1-1",
+            "**ID: B03**", "Unrequested finding context."
+        ])
+        prompt = runner.contract_evidence_repair_prompt(["B01", "B02"], [], files, original)
+        self.assertIn("Only finding one context.", prompt)
+        self.assertIn("Only finding two context.", prompt)
+        self.assertNotIn("Unrequested finding context.", prompt)
+        self.assertIn("SOURCE FILE: PART-001.md", prompt)
+        self.assertIn("SOURCE FILE: PART-002.md", prompt)
+
+    def test_contract_finding_blocks_supports_legacy_severity_suffix(self):
+        original = "\n".join([
+            "## FINDINGS",
+            "1. **ID: C02-B01 (BLOCKER)**",
+            "First finding text.",
+            "- **ID: C02-B02 (MAJOR)**",
+            "Second finding text."
+        ])
+        blocks = runner.contract_finding_blocks(original)
+        self.assertIn("First finding text.", blocks["C02-B01"])
+        self.assertIn("Second finding text.", blocks["C02-B02"])
+        self.assertNotIn("Second finding text.", blocks["C02-B01"])
+
+    def test_repair_prompt_rejects_missing_original_finding_context(self):
+        with self.assertRaises(ValueError):
+            runner.contract_evidence_repair_prompt(
+                ["MISSING"], [], [("PART-001.md", "0001 | source")],
+                "## FINDINGS\n**ID: B01**\nExisting finding."
+            )
+
+    def test_addendum_response_requires_exact_requested_ids_once(self):
+        response = "\n".join([
+            "## FINDING EVIDENCE ADDENDUM",
+            "### B01", "PART-001.md:1-1", "ЦИТАТА: «source one»",
+            "### B02", "PART-002.md:1-1", "ЦИТАТА: «source two»"
+        ])
+        entries = runner.contract_extract_addendum_entries(
+            response, "## FINDING EVIDENCE ADDENDUM", ["B01", "B02"]
+        )
+        self.assertEqual(["### B01", "### B02"], [entry.splitlines()[0] for entry in entries])
+        with self.assertRaises(ValueError):
+            runner.contract_extract_addendum_entries(
+                response, "## FINDING EVIDENCE ADDENDUM", ["B01", "B02", "B03"]
+            )
+        duplicate = response.replace("### B02", "### B01")
+        with self.assertRaises(ValueError):
+            runner.contract_extract_addendum_entries(
+                duplicate, "## FINDING EVIDENCE ADDENDUM", ["B01", "B02"]
+            )
+        repeated = response + "\n\n## FINDING EVIDENCE ADDENDUM\n\n### B01\nrepeat"
+        with self.assertRaises(ValueError):
+            runner.contract_extract_addendum_entries(
+                repeated, "## FINDING EVIDENCE ADDENDUM", ["B01", "B02"]
+            )
+
+    def test_addendum_response_rejects_unrequested_extra_section(self):
+        response = "\n".join([
+            "## FINDING EVIDENCE ADDENDUM",
+            "### B01", "PART-001.md:1-1", "ЦИТАТА: «source one»",
+            "## SOURCE COVERAGE ADDENDUM",
+            "### PART-001.md", "PART-001.md:1-1", "ЦИТАТА: «source one»"
+        ])
+        with self.assertRaises(ValueError):
+            runner.contract_extract_addendum_entries(
+                response, "## FINDING EVIDENCE ADDENDUM", ["B01"]
+            )
 
     def test_contract_parser_recognizes_gigachat_bold_severity_bullet_findings(self):
         files = [
@@ -454,7 +552,8 @@ class ContractOutputGateTests(unittest.TestCase):
             [], missing_parts, files, combined
         )
         self.assertIn("## SOURCE COVERAGE ADDENDUM", prompt)
-        self.assertIn("FINDING ID, которым не хватает проверяемых доказательств: нет.", prompt)
+        self.assertIn("PART-001.md", prompt)
+        self.assertNotIn("Finding description.", prompt)
         self.assertIn("PART-001.md, PART-002.md, PART-004.md", prompt)
 
     def test_contract_parser_accepts_gigachat_markdown_finding_and_quote_format(self):
