@@ -355,6 +355,18 @@ class FindingSeverityHeaderTests(unittest.TestCase):
         finding_ids, _ = runner.contract_repair_targets(issues)
         self.assertIn("C02-B08", finding_ids)
 
+    def test_severity_bullet_is_not_misclassified_as_a_finding_id(self):
+        report = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B01 (R-08)** - **Severity: BLOCKER**",
+            "- **Severity:** BLOCKER",
+            "PART-003.md:26-26",
+            "ЦИТАТА: «source sentence»"
+        ])
+        blocks = runner.contract_finding_blocks(report)
+        self.assertEqual(["C02-B01"], list(blocks))
+        self.assertNotIn("Severity", blocks)
+
     def test_severity_mismatch_is_rejected(self):
         report = "\n".join([
             "### BLOCKER FINDINGS",

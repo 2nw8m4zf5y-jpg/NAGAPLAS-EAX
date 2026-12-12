@@ -256,7 +256,7 @@ def contract_output_issues(answer_text, files):
     finding_list_pattern = re.compile(
         r"(?im)^\s*(?:[-*+]\s+|\d+\.\s+)(?:\*\*)?"
         r"(?:(?:FINDING\s+)?ID\s*:\s*)?"
-        r"([A-Za-z0-9][A-Za-z0-9_-]*)"
+        r"([A-Za-z0-9][A-Za-z0-9_]*-[A-Za-z0-9][A-Za-z0-9_-]*)"
         r"(?:\s*\([^)]*\))?(?:\*\*)?"
         r"(?:\s*[-–—]\s*(?:\*\*)?Severity\s*:\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)(?:\*\*)?)?"
         r"(?:\s*[:：](?:\*\*)?.*)?\s*$"
@@ -544,7 +544,7 @@ def contract_severity_list_finding_markers(report_text):
     finding_pattern = re.compile(
         r"(?im)^\s*(?:[-*+]\s+|\d+\.\s+)(?:\*\*)?"
         r"(?:(?:FINDING\s+)?ID\s*:\s*)?"
-        r"([A-Za-z0-9][A-Za-z0-9_-]*)"
+        r"([A-Za-z0-9][A-Za-z0-9_]*-[A-Za-z0-9][A-Za-z0-9_-]*)"
         r"(?:\s*\([^)]*\))?(?:\*\*)?"
         r"(?:\s*[-–—]\s*(?:\*\*)?Severity\s*:\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)(?:\*\*)?)?"
         r"(?:\s*[:：](?:\*\*)?.*)?\s*$"
@@ -636,13 +636,13 @@ def contract_normalize_duplicate_finding_ids(answer_text):
         (position, id_start, id_end, finding_id)
         for position, id_start, id_end, finding_id, _ in contract_severity_list_finding_markers(report_text)
     )
-    markers.sort(key=lambda item: item[0])
+    markers.sort(key=lambda item: item[1])
     unique_markers = []
     seen_positions = set()
     for marker in markers:
-        if marker[0] not in seen_positions:
+        if marker[1] not in seen_positions:
             unique_markers.append(marker)
-            seen_positions.add(marker[0])
+            seen_positions.add(marker[1])
     all_ids = {marker[3] for marker in unique_markers}
     occurrences = {}
     replacements = []
@@ -701,21 +701,26 @@ def contract_finding_blocks(original_answer):
         )
     )
     for pattern in patterns:
-        markers.extend((match.start(), match.group(1)) for match in pattern.finditer(report_text))
+        markers.extend((match.start(1), match.group(1)) for match in pattern.finditer(report_text))
     markers.extend(
-        (position, finding_id)
-        for position, _, _, finding_id, _ in contract_severity_list_finding_markers(report_text)
+        (id_start, finding_id)
+        for _, id_start, _, finding_id, _ in contract_severity_list_finding_markers(report_text)
     )
     markers.sort(key=lambda item: item[0])
     unique = []
     seen_positions = set()
-    for position, finding_id in markers:
-        if position not in seen_positions:
-            unique.append((position, finding_id))
-            seen_positions.add(position)
+    for id_position, finding_id in markers:
+        if id_position not in seen_positions:
+            unique.append((id_position, finding_id))
+            seen_positions.add(id_position)
     blocks = {}
-    for index, (start, finding_id) in enumerate(unique):
-        end = unique[index + 1][0] if index + 1 < len(unique) else len(report_text)
+    for index, (id_position, finding_id) in enumerate(unique):
+        start = report_text.rfind("\n", 0, id_position) + 1
+        if index + 1 < len(unique):
+            next_id_position = unique[index + 1][0]
+            end = report_text.rfind("\n", 0, next_id_position) + 1
+        else:
+            end = len(report_text)
         if finding_id in blocks:
             raise ValueError("Исходный отчёт содержит дублирующийся Finding ID: " + finding_id)
         block = report_text[start:end].strip()
