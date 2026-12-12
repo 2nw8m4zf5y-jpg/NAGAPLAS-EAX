@@ -1439,9 +1439,9 @@ class ContractOutputGateTests(unittest.TestCase):
         entries = runner.contract_normalize_source_coverage_entries(
             ["### PART-004.md\nPART-004.md:18-37"], [("PART-004.md", source)]
         )
-        self.assertIn("PART-004.md:22-28", entries[0])
+        self.assertIn("PART-004.md:30-37", entries[0])
         self.assertNotIn("PART-004.md:18-37", entries[0])
-        self.assertIn("Safe substantive owner clarification line twenty-two", entries[0])
+        self.assertIn("Additional substantive text line thirty.", entries[0])
 
     def test_source_coverage_normalizer_ignores_model_quote_when_valid_range_supplied(self):
         files = [(

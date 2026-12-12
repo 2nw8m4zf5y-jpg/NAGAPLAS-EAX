@@ -1782,7 +1782,7 @@ def contract_normalize_source_coverage_entries(entries, files):
             if selected:
                 break
         if not selected:
-            raise ValueError("Source coverage для " + part + " не содержит безопасного содержательного поддиапазона максимум из десяти строк.")
+            raise ValueError("Source coverage для " + part + " выбрал только заголовок, метаданные или пустые строки либо не содержит безопасного содержательного поддиапазона максимум из десяти строк.")
         first, last, selected_lines, exact_quote = selected
         # A supplied local citation is authoritative for source coverage. Any
         # model-generated quote is discarded; exact text is rebuilt from the
