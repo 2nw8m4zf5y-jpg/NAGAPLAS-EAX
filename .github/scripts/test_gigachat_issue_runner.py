@@ -91,65 +91,47 @@ class ContractOutputGateTests(unittest.TestCase):
         ])
         self.assertEqual([], runner.contract_output_issues(answer, files))
 
-    def test_source_coverage_retry_prompt_includes_exact_failure_context_and_numbered_source(self):
-        files = [("PART-004.md", "0001 | Owner-proposed context.\n0002 | Recovery copy only.")]
-        issues = ["SOURCE COVERAGE ADDENDUM для PART-004.md не содержит точную ссылку"]
-        prompt = runner.contract_source_coverage_retry_prompt(
-            "PART-004.md", files,
-            "### PART-004.md\nЦИТАТА: «Owner-proposed context.»",
-            issues
-        )
-        self.assertIn("PART-004.md:СТРОКА-СТРОКА", prompt)
-        self.assertIn("ЦИТАТА: «Owner-proposed context.»", prompt)
-        self.assertIn(issues[0], prompt)
-        self.assertIn("0001 | Owner-proposed context.", prompt)
-        self.assertIn("ОДНА адресная повторная попытка", prompt)
-
-    def test_source_coverage_retry_prompt_rejects_missing_source_or_validation_issue(self):
-        with self.assertRaises(ValueError):
-            runner.contract_source_coverage_retry_prompt(
-                "PART-004.md", [], "bad response", ["missing citation"]
-            )
-        with self.assertRaises(ValueError):
-            runner.contract_source_coverage_retry_prompt(
-                "PART-004.md", [("PART-004.md", "0001 | source")], "bad response", []
-            )
-
-    def test_source_coverage_validation_rejects_missing_line_reference(self):
-        files = [("PART-004.md", "0001 | exact source quote")]
-        entries, issues = runner.contract_source_coverage_validation(
-            "## SOURCE COVERAGE ADDENDUM\n### PART-004.md\nЦИТАТА: «exact source quote»",
-            "PART-004.md", files
-        )
-        self.assertEqual([], entries)
-        self.assertTrue(any("не содержит точную ссылку" in issue for issue in issues))
-
-    def test_source_coverage_validation_rejects_quote_outside_exact_range(self):
-        files = [("PART-004.md", "0001 | actual source quote")]
-        answer = "\n".join([
-            "## SOURCE COVERAGE ADDENDUM", "### PART-004.md",
-            "PART-004.md:1-1", "ЦИТАТА: «invented quote»"
-        ])
-        entries, issues = runner.contract_source_coverage_validation(
-            answer, "PART-004.md", files
-        )
-        self.assertEqual([], entries)
-        self.assertTrue(any("цитату вне указанного диапазона" in issue for issue in issues))
-
-    def test_source_coverage_validation_accepts_exact_range_and_verbatim_quote(self):
-        files = [("PART-004.md", "0001 | actual source quote")]
-        answer = "\n".join([
-            "## SOURCE COVERAGE ADDENDUM", "### PART-004.md",
-            "PART-004.md:1-1", "ЦИТАТА: «actual source quote»"
-        ])
-        entries, issues = runner.contract_source_coverage_validation(
-            answer, "PART-004.md", files
-        )
-        self.assertEqual([], issues)
+    def test_source_coverage_entries_are_exact_and_pass_the_strict_gate(self):
+        files = [
+            ("docs/PART-004.md", "0001 | **Header row**\n0002 | Second source line")
+        ]
+        entries = runner.contract_source_coverage_entries(["PART-004.md"], files)
         self.assertEqual(
-            ["### PART-004.md\nPART-004.md:1-1\nЦИТАТА: «actual source quote»"],
+            ["### PART-004.md\nPART-004.md:1-1\nЦИТАТА: «**Header row**»"],
             entries
         )
+        answer = "## SOURCE COVERAGE ADDENDUM\n\n" + "\n\n".join(entries)
+        self.assertEqual([], runner.contract_output_issues(answer, files))
+
+    def test_source_coverage_formatter_uses_real_line_breaks_and_passes_gate(self):
+        files = [("PART-004.md", "0001 | Source heading")]
+        entries = runner.contract_source_coverage_entries(["PART-004.md"], files)
+        addendum = runner.contract_format_source_coverage_addendum(entries)
+        self.assertEqual(
+            "## SOURCE COVERAGE ADDENDUM\n\n### PART-004.md\nPART-004.md:1-1\nЦИТАТА: «Source heading»",
+            addendum
+        )
+        self.assertEqual([], runner.contract_output_issues(addendum, files))
+        self.assertEqual("", runner.contract_format_source_coverage_addendum([]))
+
+    def test_source_coverage_entries_skip_ambiguous_quote_delimiters(self):
+        files = [
+            ("PART-004.md", '0001 | ambiguous "quoted" line\n0002 | Safe source line')
+        ]
+        self.assertEqual(
+            ["### PART-004.md\nPART-004.md:2-2\nЦИТАТА: «Safe source line»"],
+            runner.contract_source_coverage_entries(["PART-004.md"], files)
+        )
+
+    def test_source_coverage_entries_reject_missing_or_unquotable_source(self):
+        with self.assertRaises(ValueError):
+            runner.contract_source_coverage_entries(
+                ["PART-004.md"], [("PART-001.md", "0001 | other")]
+            )
+        with self.assertRaises(ValueError):
+            runner.contract_source_coverage_entries(
+                ["PART-004.md"], [("PART-004.md", '0001 | "only ambiguous"')]
+            )
 
     def test_appended_source_coverage_rejects_quote_outside_cited_range(self):
         files = [
