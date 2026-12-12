@@ -280,6 +280,38 @@ class SeverityListFindingTests(unittest.TestCase):
         self.assertEqual(["C02-B01", "C02-M01"], list(blocks))
         self.assertNotIn("R08-09", blocks)
 
+    def test_severity_prefix_and_requirement_reference_are_not_misread_as_finding_id(self):
+        report = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER FINDINGS",
+            "1. **BLOCKER C02-B01: R-08 — first defect**",
+            "- ID: R-08",
+            "2. **BLOCKER C02-B03: R-08 — second defect**",
+            "- ID: R-08"
+        ])
+        blocks = runner.contract_finding_blocks(report)
+        self.assertEqual(["C02-B01", "C02-B03"], list(blocks))
+        normalized, changes = runner.contract_normalize_duplicate_finding_ids(report)
+        self.assertEqual([], changes)
+        self.assertIn("- ID: R-08", normalized)
+        self.assertNotIn("R-08-DUP", normalized)
+
+    def test_output_gate_targets_actual_finding_ids_not_requirement_references(self):
+        report = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER FINDINGS",
+            "1. **BLOCKER C02-B01: R-08 — first defect**",
+            "- ID: R-08",
+            "2. **BLOCKER C02-B03: R-08 — second defect**",
+            "- ID: R-08"
+        ])
+        issues = runner.contract_output_issues(report, [])
+        self.assertTrue(any("Finding C02-B01" in issue for issue in issues))
+        self.assertTrue(any("Finding C02-B03" in issue for issue in issues))
+        self.assertFalse(any("Finding R-08" in issue for issue in issues))
+        ids, _ = runner.contract_repair_targets(issues)
+        self.assertEqual(["C02-B01", "C02-B03"], ids)
+
     def test_duplicate_finding_ids_in_severity_lists_are_normalized(self):
         report = "\n".join([
             "### BLOCKER",
