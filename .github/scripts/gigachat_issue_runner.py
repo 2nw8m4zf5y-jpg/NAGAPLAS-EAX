@@ -887,7 +887,7 @@ def contract_resolve_quote_prefix_to_source(quote, files):
     ]
     for end in reversed(boundaries):
         candidate = normalized_quote[:end].strip()
-        if len(candidate) < 40:
+        if len(candidate) < 20:
             continue
         try:
             part, first_line, last_line = contract_resolve_quote_to_source(candidate, files)

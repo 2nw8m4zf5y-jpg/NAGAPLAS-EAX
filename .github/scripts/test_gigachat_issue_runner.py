@@ -532,7 +532,7 @@ class DeterministicFindingCitationTests(unittest.TestCase):
             "ЦИТАТА: «invented quote»"
         ])]
         files = [("PART-003.md", "0026 | Exact source sentence here")]
-        with self.assertRaisesRegex(ValueError, "не найдена"):
+        with self.assertRaisesRegex(ValueError, "нет полного начального предложения"):
             runner.contract_normalize_finding_addendum_entries(raw_entries, files)
 
     def test_finding_entry_normalizer_rejects_quote_not_found_in_sources(self):
