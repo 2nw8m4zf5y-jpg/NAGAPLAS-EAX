@@ -708,14 +708,8 @@ class DeterministicFindingCitationTests(unittest.TestCase):
             for number in range(1, 115)
         ]
         part_three_lines[90:98] = [
-            "R08-01: Add an independent oracle for the convex miter counterexample.",
-            "R08-02: Add a differential test for the offset-line intersection.",
-            "R08-03: Add a property-based test for orientation classification.",
-            "R08-04: Add an exact arithmetic test for the coordinate construction.",
-            "R08-05: Add a regression test for the source range boundary.",
-            "R08-06: Add a deterministic test for degenerate geometry.",
-            "R08-07: Add a test for endpoint ownership and contact.",
-            "R08-08: Add a test for repeated and coincident rays."
+            f"{number:04d} | R08-{number - 90:02d}: Add a regression test for the specified geometry case."
+            for number in range(91, 99)
         ]
         files = [
             ("PART-003.md", "\n".join(part_three_lines)),
@@ -974,10 +968,13 @@ class DeterministicFindingCitationTests(unittest.TestCase):
             "1. **BLOCKER C02-B01: R-08 — first**",
             "PART-003.md:7-28"
         ])
-        files = [("PART-003.md", "\n".join([
-            "0030 | Valid source line but outside the original Finding range.",
-            "0031 | Another line."
-        ]))]
+        files = [("PART-003.md", "\n".join(
+            [f"{number:04d} | Original valid source line {number}." for number in range(7, 29)]
+            + [
+                "0030 | Valid source line but outside the original Finding range.",
+                "0031 | Another line."
+            ]
+        ))]
         with self.assertRaisesRegex(ValueError, "outside its original Finding source range"):
             runner.contract_normalize_finding_addendum_entries(
                 ["### C02-B01\nPART-003.md:30-31"], files, original
