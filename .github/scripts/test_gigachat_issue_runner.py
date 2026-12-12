@@ -205,7 +205,7 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         self.assertIn("ТОЧНЫЕ СТРОКИ ИСХОДНИКА", prompt)
         self.assertIn("0026 | Exact source line twenty-six", prompt)
         self.assertIn("ТОЧНЫЕ СТРОКИ ИСХОДНИКА ДЛЯ ВЫБОРА ДИАПАЗОНА", prompt)
-        self.assertIn("Выбери из этих строк ровно один диапазон", prompt)
+        self.assertIn("Выбери диапазон внутри исходной ссылки этого Finding", prompt)
         self.assertIn("runner сам извлечёт точный текст", prompt)
         self.assertNotIn("посимвольно", prompt)
 

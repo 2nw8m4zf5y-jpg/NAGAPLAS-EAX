@@ -994,7 +994,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
         finding_id = header.group(1)
         unsupported_marker = re.search(
             r"(?im)^[ \t]*(?:\*\*)?UNSUPPORTED(?:\*\*)?[ \t]*:?[ \t]*(.*)$",
-        )
+            entry
         citations = list(citation_pattern.finditer(entry))
         if len(citations) != 1:
             raise ValueError(
