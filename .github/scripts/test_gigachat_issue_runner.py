@@ -178,7 +178,10 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         )
         self.assertIn("ТОЧНЫЕ СТРОКИ ИСХОДНИКА", prompt)
         self.assertIn("0026 | Exact source line twenty-six", prompt)
-        self.assertIn("посимвольно", prompt)
+        self.assertIn("ТОЧНЫЕ СТРОКИ ИСХОДНИКА ДЛЯ ВЫБОРА ДИАПАЗОНА", prompt)
+        self.assertIn("Выбери из этих строк ровно один диапазон", prompt)
+        self.assertIn("runner сам извлечёт точный текст", prompt)
+        self.assertNotIn("посимвольно", prompt)
 
     def test_finding_retry_prompt_contains_exact_errors_and_one_attempt_constraint(self):
         prompt = runner.contract_finding_evidence_retry_prompt(
