@@ -227,10 +227,13 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         self.assertIn("0026 | Exact source line twenty-six", context)
         self.assertIn("0028 | Exact source line twenty-eight", context)
 
-    def test_retry_source_context_ignores_invalid_or_unavailable_ranges(self):
+    def test_retry_source_context_uses_full_same_part_fallback_for_invalid_ranges(self):
         previous = "PART-003.md:28-26\nPART-999.md:1-1\nPART-003.md:1-99"
         files = [("PART-003.md", "0026 | Exact source line")]
-        self.assertEqual("", runner.contract_retry_source_context(previous, files))
+        context = runner.contract_retry_source_context(previous, files)
+        self.assertIn("FULL ORIGINAL SOURCE PART (invalid model range): PART-003.md", context)
+        self.assertIn("0026 | Exact source line", context)
+        self.assertNotIn("PART-999.md", context)
 
     def test_finding_retry_prompt_includes_exact_source_lines_for_model_citations(self):
         files = [("PART-003.md", "0026 | Exact source line twenty-six")]
