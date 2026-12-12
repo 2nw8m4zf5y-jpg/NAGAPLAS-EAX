@@ -29,8 +29,8 @@ class FindingIdNormalizationTests(unittest.TestCase):
             "PART-003.md:2-2"
         ])
         normalized, changes = runner.contract_normalize_duplicate_finding_ids(report)
-        self.assertIn("BLOCKER C02-B03:", normalized)
-        self.assertIn("MAJOR C02-B03-DUP-02:", normalized)
+        self.assertIn("BLOCKER C02-B03:**", normalized)
+        self.assertIn("MAJOR C02-B03-DUP-02:**", normalized)
         self.assertEqual(
             [{
                 "original_id": "C02-B03",
@@ -62,7 +62,7 @@ class FindingIdNormalizationTests(unittest.TestCase):
             "- **MINOR C02-B03-DUP-02:** already used"
         ])
         normalized, changes = runner.contract_normalize_duplicate_finding_ids(report)
-        self.assertIn("C02-B03-DUP-02-2:", normalized)
+        self.assertIn("C02-B03-DUP-02-2:**", normalized)
         self.assertEqual("C02-B03-DUP-02-2", changes[0]["normalized_id"])
         self.assertEqual(
             ["C02-B03", "C02-B03-DUP-02-2", "C02-B03-DUP-02"],
