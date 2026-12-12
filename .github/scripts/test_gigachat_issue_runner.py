@@ -1762,7 +1762,7 @@ class ContractOutputGateTests(unittest.TestCase):
         source = "0001 | Substantive local source statement with enough detail."
         answer = (
             "## SOURCE COVERAGE ADDENDUM\n"
-            "PART-001.md:1-1 — UNREVIEWED because the part seems irrelevant."
+            "PART-001.md:1-1 — UNREVIEWED (because the part seems irrelevant)."
         )
         with self.assertRaisesRegex(ValueError, "UNREVIEWED"):
             runner.contract_normalize_source_coverage_response(
