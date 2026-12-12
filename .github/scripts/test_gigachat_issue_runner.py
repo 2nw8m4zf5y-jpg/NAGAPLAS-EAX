@@ -299,7 +299,7 @@ class FindingReferenceTagTests(unittest.TestCase):
         issues = runner.contract_output_issues(report, files)
         finding_ids, missing_parts = runner.contract_repair_targets(issues)
         self.assertIn("C02-B08", finding_ids)
-        self.assertEqual([], missing_parts)
+        self.assertEqual(["PART-003.md"], missing_parts)
 
     def test_duplicate_normalization_recognizes_requirement_reference_tags(self):
         report = "\n".join([
