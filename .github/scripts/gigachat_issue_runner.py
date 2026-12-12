@@ -1217,7 +1217,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
                 allowed_part == part and first_line >= allowed_first and last_line <= allowed_last
                 for allowed_part, allowed_first, allowed_last in valid_original_ranges
             ):
-                raise ValueError("Finding " + finding_id + " reviewed range is outside its valid original source range.")
+                raise ValueError("Finding " + finding_id + " reviewed range is outside its original Finding source range.")
             numbered = source_by_name[part]["numbered"]
             if first_line > last_line or last_line - first_line > 29 or any(
                 number not in numbered for number in range(first_line, last_line + 1)
@@ -1276,7 +1276,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
                 raise ValueError("Finding " + finding_id + " quote does not match the exact source excerpt.")
         else:
             if len(citations) != 1:
-                raise ValueError("Finding " + finding_id + " должен содержать одну ссылку или одно дословное поле PART/ЦИТАТА.")
+                raise ValueError("Finding " + finding_id + " должен содержать ровно одну ссылку или одно дословное поле PART/ЦИТАТА.")
             part = citations[0].group(1)
             first_line, last_line = int(citations[0].group(2)), int(citations[0].group(3))
             if part not in source_by_name:
@@ -1285,11 +1285,12 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
                 raise ValueError("Finding " + finding_id + " PART field does not match its citation.")
             if original_parts and part not in original_parts:
                 raise ValueError("Finding " + finding_id + " citation leaves its originally cited PART file.")
-            if valid_original_ranges and not any(
+            original_ranges = allowed_source_ranges.get(finding_id, [])
+            if original_ranges and not any(
                 allowed_part == part and first_line >= allowed_first and last_line <= allowed_last
-                for allowed_part, allowed_first, allowed_last in valid_original_ranges
+                for allowed_part, allowed_first, allowed_last in original_ranges
             ):
-                raise ValueError("Finding " + finding_id + " citation is outside its valid original Finding source range(s).")
+                raise ValueError("Finding " + finding_id + " citation is outside its original Finding source range(s).")
             numbered = source_by_name[part]["numbered"]
             if first_line > last_line or any(
                 number not in numbered for number in range(first_line, last_line + 1)
