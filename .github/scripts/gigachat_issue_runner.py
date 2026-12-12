@@ -324,10 +324,11 @@ def contract_group_finding_markers(section_text):
         r"(?!(?:ID|BLOCKER|MAJOR|MINOR|OBSERVATION)\b|R-\d+\b)"
         r"([A-Za-z0-9][A-Za-z0-9_-]*)\s*[:：].*?\*\*\s*$"
     )
-    markers.extend(
-        (match.start(1), match.group(1), None, None)
-        for match in bold_title_pattern.finditer(section_text or "")
-    )
+    existing_positions = {marker[0] for marker in markers}
+    for match in bold_title_pattern.finditer(section_text or ""):
+        if match.start(1) not in existing_positions:
+            markers.append((match.start(1), match.group(1), None, None))
+            existing_positions.add(match.start(1))
     return sorted(markers, key=lambda item: item[0])
 
 
