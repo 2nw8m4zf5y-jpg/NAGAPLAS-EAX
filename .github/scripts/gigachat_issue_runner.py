@@ -379,7 +379,9 @@ def contract_output_issues(answer_text, files):
                     issues.append("FINDING EVIDENCE ADDENDUM для " + finding_id + " содержит недопустимый диапазон " + f"{part}:{first}-{last}")
                     citations_valid = False
                     continue
-                if quote and quote in cited_text:
+                quote_for_comparison = re.sub(r"\s+", " ", (quote or "").replace(chr(96), "")).strip().rstrip(".")
+                normalized_cited_text = re.sub(r"\s+", " ", (cited_text or "").replace(chr(96), "")).strip()
+                if quote_for_comparison and quote_for_comparison in normalized_cited_text:
                     quote_verified = True
             if citations_valid and quote_verified:
                 valid_finding_addenda[finding_id] = True

@@ -602,6 +602,32 @@ class FindingQuotePrefixTests(unittest.TestCase):
             runner.contract_normalize_finding_addendum_entries(raw_entries, files)
 
 
+class MarkdownQuoteComparisonTests(unittest.TestCase):
+    def _report_with_addendum(self, quote):
+        return "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B01 (R-08)** - **Severity: BLOCKER**",
+            "## FINDING EVIDENCE ADDENDUM",
+            "### C02-B01",
+            "PART-003.md:26-26",
+            "ЦИТАТА: «" + quote + "»"
+        ])
+
+    def test_final_validator_ignores_inline_code_delimiters_and_terminal_period(self):
+        tick = chr(96)
+        files = [("PART-003.md", "0026 | It is " + tick + "θ=170°" + tick + " and the formula " + tick + "s_i,s_{i+1}>0" + tick + " is false.")]
+        quote = "It is θ=170° and the formula s_i,s_{i+1}>0 is false"
+        issues = runner.contract_output_issues(self._report_with_addendum(quote), files)
+        self.assertFalse(any("цитату, отсутствующую" in issue for issue in issues))
+
+    def test_final_validator_does_not_normalize_internal_operator_changes(self):
+        tick = chr(96)
+        files = [("PART-003.md", "0026 | The exact result is " + tick + "s_i>0" + tick + ".")]
+        quote = "The exact result is s_i>=0"
+        issues = runner.contract_output_issues(self._report_with_addendum(quote), files)
+        self.assertTrue(any("цитату, отсутствующую" in issue for issue in issues))
+
+
 class ContractOutputGateTests(unittest.TestCase):
     def test_rejects_findings_without_line_citations(self):
         issues = runner.contract_output_issues(
