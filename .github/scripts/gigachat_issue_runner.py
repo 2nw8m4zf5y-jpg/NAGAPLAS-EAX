@@ -1261,14 +1261,14 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
         if len(citations) > 1:
             quote_line_citations = []
             for citation in citations:
-                line_start = entry.rfind("\\n", 0, citation.start()) + 1
+                line_start = entry.rfind("\n", 0, citation.start()) + 1
                 line_end = entry.find("\\n", citation.end())
                 evidence_line = entry[line_start:line_end if line_end >= 0 else len(entry)]
                 if re.search(r"ЦИТАТА", evidence_line, re.IGNORECASE):
                     quote_line_citations.append(citation)
             if len(quote_line_citations) != 1:
                 raise ValueError(
-                    "Finding " + finding_id + " must have one evidence citation, attached to its ЦИТАТА line."
+                    "Finding " + finding_id + " должен содержать ровно одну ссылку; при нескольких ссылках единственная ссылка должна находиться на строке ЦИТАТА."
                 )
             selected = quote_line_citations[0]
             selected_part = selected.group(1)
