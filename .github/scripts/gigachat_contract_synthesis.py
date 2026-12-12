@@ -4,6 +4,7 @@ import json
 import os
 import re
 import ssl
+import sys
 import uuid
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -117,9 +118,15 @@ def validate_batch_reports(reports):
 def synthesis_output_issues(answer, source_citations):
     answer = answer or ""
     issues = []
+    heading_positions = []
     for heading in REQUIRED_HEADINGS:
-        if heading.casefold() not in answer.casefold():
+        position = answer.casefold().find(heading.casefold())
+        if position < 0:
             issues.append("Отсутствует обязательный deliverable: " + heading)
+        heading_positions.append(position)
+    present_positions = [position for position in heading_positions if position >= 0]
+    if len(present_positions) == len(REQUIRED_HEADINGS) and present_positions != sorted(present_positions):
+        issues.append("Восемь обязательных deliverables расположены не в нормативном порядке.")
     missing_requirements = [
         f"R-{number:02d}" for number in range(7, 30)
         if not re.search(r"\bR-" + f"{number:02d}" + r"\b", answer)
@@ -147,6 +154,8 @@ def synthesis_output_issues(answer, source_citations):
         answer,
     ):
         issues.append("Синтез недопустимо утверждает IMPLEMENTATION AUTHORIZED.")
+    if runner.secret_findings(answer):
+        issues.append("Финальный синтез не прошёл credential scan; публикация запрещена.")
     return issues
 
 
@@ -392,7 +401,6 @@ def main():
         })
         raise ValueError("ADR006_SYNTHESIS_OUTPUT_LIMIT: final synthesis exceeds GitHub comment limit.")
 
-    runner.comment(repository, 9, token, report)
     artifact_path = os.path.join(
         os.environ.get("RUNNER_TEMP", "."),
         "ADR-006_Candidate_Contract_Rev2.1.md",
@@ -408,15 +416,43 @@ def main():
     print("TOKEN_USAGE=" + json.dumps(usage, ensure_ascii=False, sort_keys=True))
 
 
+def publish_report():
+    repository = os.environ.get("GITHUB_REPOSITORY", "")
+    token = os.environ.get("GITHUB_TOKEN", "")
+    artifact_path = os.path.join(
+        os.environ.get("RUNNER_TEMP", "."),
+        "ADR-006_Candidate_Contract_Rev2.1.md",
+    )
+    if not repository or not token or not os.path.isfile(artifact_path):
+        raise ValueError("ADR006_SYNTHESIS_PUBLISH: artifact or GitHub credentials unavailable.")
+    with open(artifact_path, "r", encoding="utf-8") as stream:
+        report = stream.read()
+    if len(report) > 60000 or not re.search(
+        r"<!-- nagaplas-contract-synthesis-success:\d+:\d+:[0-9a-f]{40} -->",
+        report,
+    ):
+        raise ValueError("ADR006_SYNTHESIS_PUBLISH: artifact marker or size check failed.")
+    if runner.secret_findings(report):
+        raise ValueError("ADR006_SYNTHESIS_PUBLISH: credential scan failed.")
+    runner.comment(repository, 9, token, report)
+    print("SYNTHESIS_REPORT=PUBLISHED; issue=9; chars=" + str(len(report)))
+
+
 if __name__ == "__main__":
     try:
-        main()
+        if sys.argv[1:] == ["--publish"]:
+            publish_report()
+        elif not sys.argv[1:]:
+            main()
+        else:
+            raise ValueError("Unsupported command-line arguments.")
     except Exception as exc:
         print("GIGACHAT_SYNTHESIS=FAIL; error=" + runner.error_name(exc))
         try:
             event = runner.event_data()
             context = runner.contract_dispatch_context(
-                event, os.environ.get("GITHUB_ACTOR", "")
+                event, os.environ.get("GITHUB_ACTOR", ""),
+                os.environ.get("GITHUB_REPOSITORY", ""),
             )
             repository = os.environ.get("GITHUB_REPOSITORY", "")
             token = os.environ.get("GITHUB_TOKEN", "")

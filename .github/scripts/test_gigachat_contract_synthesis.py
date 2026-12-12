@@ -101,6 +101,14 @@ class ContractSynthesisOutputTests(unittest.TestCase):
         self.assertTrue(any("PART-010.md" in item for item in issues))
         self.assertTrue(any("ссылки" in item for item in issues))
 
+    def test_output_gate_rejects_reordered_deliverables(self):
+        answer = self.valid_report()
+        first = "## " + synthesis.REQUIRED_HEADINGS[0]
+        second = "## " + synthesis.REQUIRED_HEADINGS[1]
+        answer = answer.replace(first, "## TEMP", 1).replace(second, first, 1).replace("## TEMP", second, 1)
+        issues = synthesis.synthesis_output_issues(answer, {"PART-001.md:1-1"})
+        self.assertTrue(any("нормативном порядке" in item for item in issues))
+
     def test_output_gate_rejects_implementation_authorization(self):
         answer = self.valid_report() + "\nIMPLEMENTATION AUTHORIZED"
         issues = synthesis.synthesis_output_issues(answer, {"PART-001.md:1-1"})

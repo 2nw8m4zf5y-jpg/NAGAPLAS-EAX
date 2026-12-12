@@ -160,9 +160,11 @@ def contract_batch_next_issue(issue_number):
     return CONTRACT_BATCH_NEXT.get(int(issue_number))
 
 
-def contract_dispatch_context(event, actor):
-    """Parse only bot-authored, sequential continuation dispatches."""
-    if actor != "github-actions[bot]":
+def contract_dispatch_context(event, actor, repository=None):
+    """Parse owner- or bot-authored, sequential continuation dispatches."""
+    owner = ((repository or os.environ.get("GITHUB_REPOSITORY", "")).split("/", 1)[0]).casefold()
+    actor_name = (actor or "").casefold()
+    if actor_name != "github-actions[bot]" and (not owner or actor_name != owner):
         return None
     inputs = event.get("inputs") or {}
     try:
@@ -197,7 +199,9 @@ def contract_run_succeeded(run):
 def is_authorized_workflow_continuation(event, repository, token, actor=None):
     """Verify bot continuation against successful owner-rooted runs and immutable stage markers."""
     context = contract_dispatch_context(
-        event, actor if actor is not None else os.environ.get("GITHUB_ACTOR", "")
+        event,
+        actor if actor is not None else os.environ.get("GITHUB_ACTOR", ""),
+        repository,
     )
     if context is None:
         return False
@@ -1703,7 +1707,7 @@ def main():
     dispatch_context = None
     if event_name == "workflow_dispatch":
         dispatch_context = contract_dispatch_context(
-            event, os.environ.get("GITHUB_ACTOR", "")
+            event, os.environ.get("GITHUB_ACTOR", ""), repo
         )
         if not dispatch_context or not is_authorized_workflow_continuation(
             event, repo, token, os.environ.get("GITHUB_ACTOR", "")

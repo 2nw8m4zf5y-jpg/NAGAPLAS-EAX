@@ -154,6 +154,17 @@ jobs:
           path: ${{ runner.temp }}/ADR-006_Candidate_Contract_Rev2.1.md
           if-no-files-found: error
           retention-days: 90
+
+      - name: Publish accepted ADR-006 synthesis to Issue #9
+        if: >-
+          success() &&
+          steps.command.outputs.triggered == 'true' &&
+          github.event_name == 'workflow_dispatch' &&
+          github.event.inputs.issue_number == '9'
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/scripts/gigachat_contract_synthesis.py --publish
       - name: Upload rejected GigaChat diagnostics (if generated)
         if: always() && steps.command.outputs.triggered == 'true'
         uses: actions/upload-artifact@v4

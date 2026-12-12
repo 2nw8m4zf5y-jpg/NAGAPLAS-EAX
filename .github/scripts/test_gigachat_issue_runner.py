@@ -1691,7 +1691,7 @@ class ContractContinuationTests(unittest.TestCase):
             "parent_run_id": "101",
             "parent_issue_number": "5"
         }}
-        self.assertIsNone(runner.contract_dispatch_context(event, "owner"))
+        self.assertIsNone(runner.contract_dispatch_context(event, "contributor", "2nw8m4zf5y-jpg/NAGAPLAS-EAX"))
         self.assertEqual(
             {
                 "issue_number": 6,
@@ -1699,12 +1699,26 @@ class ContractContinuationTests(unittest.TestCase):
                 "parent_run_id": 101,
                 "parent_issue_number": 5
             },
-            runner.contract_dispatch_context(event, "github-actions[bot]")
+            runner.contract_dispatch_context(event, "github-actions[bot]", "2nw8m4zf5y-jpg/NAGAPLAS-EAX")
         )
         wrong_parent = {"inputs": dict(event["inputs"], parent_issue_number="3")}
         self.assertIsNone(
             runner.contract_dispatch_context(wrong_parent, "github-actions[bot]")
         )
+
+    def test_owner_can_manually_resume_a_valid_continuation(self):
+        event = {"inputs": {
+            "issue_number": "6",
+            "root_run_id": "100",
+            "parent_run_id": "101",
+            "parent_issue_number": "5"
+        }}
+        self.assertIsNotNone(
+            runner.contract_dispatch_context(
+                event, "2nw8m4zf5y-jpg", "2nw8m4zf5y-jpg/NAGAPLAS-EAX"
+            )
+        )
+
 
     def test_dispatch_context_rejects_nonpositive_and_unknown_issue_numbers(self):
         for inputs in (
