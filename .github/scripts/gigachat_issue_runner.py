@@ -1005,7 +1005,7 @@ def contract_finding_blocks(original_answer):
     report_text = (original_answer or "")[:min(boundaries)] if boundaries else (original_answer or "")
     markers = []
     group_headers = list(re.finditer(
-        r"(?im)^#{1,6}\s*(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s+FINDINGS?\b[^\n]*$",
+        r"(?im)^#{1,6}\s*(?:BLOCKER|MAJOR|MINOR|OBSERVATION)(?:\s+FINDINGS?)?(?:\s*\([^)]*\))?\s*$",
         report_text
     ))
     if group_headers:

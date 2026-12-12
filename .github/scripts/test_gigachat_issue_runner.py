@@ -1113,7 +1113,7 @@ class GigaChatBoldFindingTitleTests(unittest.TestCase):
 
 class GigaChatSeverityGroupFindingTests(unittest.TestCase):
     def test_severity_headers_with_parenthetical_labels_parse_all_top_level_finding_ids(self):
-        report = "\\n".join([
+        report = "\n".join([
             "## FINDINGS",
             "### BLOCKER (CRITICAL)",
             "1. **ID: C02-B01 (BLOCKER)** - First blocker.",
