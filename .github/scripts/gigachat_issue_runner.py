@@ -374,7 +374,7 @@ def contract_output_issues(answer_text, files):
         r"(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s+"
         r"(?:(?:FINDING\s+)?ID\s*:\s*)?"
         r"([A-Za-z0-9][A-Za-z0-9_-]*)"
-        r"(?:\s*\([^)]*\))?(?:\*\*)?"
+        r"(?:\*\*)?(?:\s*\([^)]*\))?(?:\*\*)?"
         r"(?:\s*(?:[-–—]|[:：])\s*.*)?\s*$"
     )
     finding_list_pattern = re.compile(
@@ -382,7 +382,7 @@ def contract_output_issues(answer_text, files):
         r"(?:(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s+)?"
         r"(?:(?:FINDING\s+)?ID\s*:\s*)?"
         r"([A-Za-z0-9][A-Za-z0-9_-]*)"
-        r"(?:\s*\([^)]*\))?(?:\*\*)?"
+        r"(?:\*\*)?(?:\s*\([^)]*\))?(?:\*\*)?"
         r"(?:\s*(?:[-–—]|[:：])\s*.*)?\s*$"
     )
     severity_headers = sorted(
@@ -712,14 +712,14 @@ def contract_severity_list_finding_markers(report_text):
         r"(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s+"
         r"(?:(?:FINDING\s+)?ID\s*:\s*)?"
         r"([A-Za-z0-9][A-Za-z0-9_-]*)"
-        r"(?:\s*\([^)]*\))?(?:\*\*)?"
+        r"(?:\*\*)?(?:\s*\([^)]*\))?(?:\*\*)?"
         r"(?:\s*(?:[-–—]|[:：])\s*.*)?\s*$"
     )
     finding_pattern = re.compile(
         r"(?im)^\s*(?:[-*+]\s+|\d+\.\s+)(?:\*\*)?"
         r"(?:(?:FINDING\s+)?ID\s*:\s*)?"
         r"([A-Za-z0-9][A-Za-z0-9_-]*)"
-        r"(?:\s*\([^)]*\))?(?:\*\*)?"
+        r"(?:\*\*)?(?:\s*\([^)]*\))?(?:\*\*)?"
         r"(?:\s*(?:[-–—]|[:：])\s*.*)?\s*$"
     )
     markers = []

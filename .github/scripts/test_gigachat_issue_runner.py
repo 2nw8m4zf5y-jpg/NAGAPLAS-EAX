@@ -302,6 +302,29 @@ class SeverityListFindingTests(unittest.TestCase):
         self.assertFalse(any("Finding C02-B01" in issue for issue in issues))
         self.assertFalse(any("Finding C02-M01" in issue for issue in issues))
 
+    def test_severity_list_parser_recognizes_simple_ids_and_id_range_heading(self):
+        report = "\n".join([
+            "### BLOCKER FINDINGS (ID: B01–B02)",
+            "1. **B01** (PART-003.md:99-112) — first blocker",
+            "2. **B02** (PART-003.md:30-47) — second blocker",
+            "- ID: R-08"
+        ])
+        blocks = runner.contract_finding_blocks(report)
+        self.assertEqual(["B01", "B02"], list(blocks))
+        self.assertNotIn("R-08", blocks)
+
+    def test_invalid_simple_finding_citation_targets_short_id_for_repair(self):
+        report = "\n".join([
+            "### BLOCKER FINDINGS (ID: B01–B01)",
+            "1. **B01** (PART-003.md:148-187) — invalid local range",
+            "ЦИТАТА: «invented quote»"
+        ])
+        files = [("PART-003.md", "0001 | Actual source line.\n0002 | Another actual line.")]
+        issues = runner.contract_output_issues(report, files)
+        finding_ids, _ = runner.contract_repair_targets(issues)
+        self.assertEqual(["B01"], finding_ids)
+
+
     def test_finding_blocks_extracts_numbered_ids_only_within_severity_sections(self):
         report = "\n".join([
             "### BLOCKER",
@@ -551,6 +574,33 @@ class DeterministicFindingCitationTests(unittest.TestCase):
             runner.contract_resolve_quote_to_source("repeated exact phrase", files)
         )
 
+    def test_finding_entry_normalizer_resolves_exact_quote_to_local_lines_without_model_citation(self):
+        original = "\n".join([
+            "### BLOCKER FINDINGS (ID: B01–B01)",
+            "1. **B01** (PART-003.md:148-187) — invalid original local range"
+        ])
+        files = [("PART-003.md", "0001 | First line.\n0002 | Exact source sentence here.\n0003 | Last line.")]
+        normalized = runner.contract_normalize_finding_addendum_entries(
+            ["### B01\nSOURCE PART: PART-003.md\nЦИТАТА: «Exact source sentence here.»"],
+            files, original
+        )
+        self.assertEqual(
+            ["### B01\nPART-003.md:2-2\nЦИТАТА: «Exact source sentence here.»"],
+            normalized
+        )
+
+    def test_finding_entry_normalizer_rejects_quote_from_a_different_original_part(self):
+        original = "### BLOCKER FINDINGS\n1. **B01** (PART-003.md:1-1) — finding"
+        files = [
+            ("PART-001.md", "0001 | Exact source sentence here."),
+            ("PART-003.md", "0001 | Other source.")
+        ]
+        with self.assertRaisesRegex(ValueError, "исходном PART-файле"):
+            runner.contract_normalize_finding_addendum_entries(
+                ["### B01\nSOURCE PART: PART-001.md\nЦИТАТА: «Exact source sentence here.»"],
+                files, original
+            )
+
     def test_finding_entry_normalizer_derives_quote_from_valid_short_source_range(self):
         raw_entries = ["\n".join([
             "### C02-B01",
@@ -751,16 +801,16 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "ровно одну ссылку"):
             runner.contract_normalize_finding_addendum_entries(raw, files)
 
-    def test_retry_prompt_requests_short_source_range_not_model_quote(self):
+    def test_retry_prompt_requests_verbatim_quote_not_model_line_numbers(self):
         prompt = runner.contract_finding_evidence_retry_prompt(
             "original bounded prompt", "previous answer", ["C02-B01"],
             ["range must be no more than ten lines"], []
         )
-        self.assertIn("максимум на десять строк", prompt)
-        self.assertIn("runner извлечёт дословный текст", prompt)
-        self.assertNotIn("Не указывай ссылки", prompt)
+        self.assertIn("дословную ЦИТАТУ", prompt)
+        self.assertIn("не указывай номера строк", prompt)
+        self.assertIn("runner разрешит цитату в локальный диапазон", prompt)
 
-    def test_retry_prompt_includes_exact_source_lines_and_requests_only_a_range(self):
+    def test_retry_prompt_includes_exact_source_lines_and_requests_only_a_quote(self):
         files = [("PART-003.md", "\n".join([
             "0026 | Exact source line one.",
             "0027 | Exact source line two."
@@ -777,9 +827,9 @@ class DeterministicFindingCitationTests(unittest.TestCase):
             files
         )
         self.assertIn("0026 | Exact source line one.", prompt)
-        self.assertIn("Выбери диапазон внутри исходной ссылки этого Finding", prompt)
-        self.assertIn("Верни только ссылку PART-NNN.md", prompt)
-        self.assertIn("runner сам извлечёт точный текст", prompt)
+        self.assertIn("SOURCE PART", prompt)
+        self.assertIn("дословную ЦИТАТУ", prompt)
+        self.assertIn("runner определит их сам", prompt)
 
 
 
@@ -862,6 +912,40 @@ class ContractOutputGateTests(unittest.TestCase):
             "### PART-004.md", "PART-004.md:1-1", "ЦИТАТА: «Part four heading»"
         ])
         self.assertEqual([], runner.contract_output_issues(answer, files))
+
+    def test_source_coverage_parser_resolves_model_global_line_numbers_by_verbatim_content(self):
+        files = [("PART-001.md", "\n".join([
+            "0003 | ## 3. Реестр требований R-07…R-29",
+            "0004 |",
+            "0005 | **Важно:** таблица фиксирует только то, что явно присутствует в аудиторском отчёте."
+        ]))]
+        response = "\n".join([
+            "## SOURCE COVERAGE ADDENDUM",
+            "PART-001.md",
+            "- Изучены строки: 1–46, 51–187",
+            "### PART-001.md",
+            "0185 | ## 3. Реестр требований R-07…R-29",
+            "0186 |",
+            "0187 | **Важно:** таблица фиксирует только то, что явно присутствует в аудиторском отчёте."
+        ])
+        entries = runner.contract_extract_source_coverage_entries(
+            response, "PART-001.md", files
+        )
+        self.assertEqual(["### PART-001.md\nPART-001.md:3-5"], entries)
+        normalized = runner.contract_normalize_source_coverage_entries(entries, files)
+        self.assertIn("PART-001.md:3-5", normalized[0])
+
+    def test_source_coverage_parser_rejects_nonverbatim_model_excerpt(self):
+        files = [("PART-001.md", "0001 | Actual source content.")]
+        response = "\n".join([
+            "## SOURCE COVERAGE ADDENDUM",
+            "### PART-001.md",
+            "0185 | Invented source content."
+        ])
+        with self.assertRaisesRegex(ValueError, "не найдена"):
+            runner.contract_extract_source_coverage_entries(
+                response, "PART-001.md", files
+            )
 
     def test_source_coverage_normalizer_derives_quote_from_selected_substantive_range(self):
         files = [(
