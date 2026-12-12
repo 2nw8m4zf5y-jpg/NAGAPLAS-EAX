@@ -251,6 +251,8 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         self.assertIn("Выбери короткий точный фрагмент из этого же PART-файла", prompt)
         self.assertIn("runner сам вычислит локальный диапазон", prompt)
         self.assertIn("не более десяти последовательных локальных строк", prompt)
+        self.assertIn("PART-NNN.md:ПЕРВАЯ-ПОСЛЕДНЯЯ", prompt)
+        self.assertIn("PART-001.md:16-16", prompt)
         self.assertIn("предпочтительно выбери одну исходную строку", prompt)
         self.assertNotIn("посимвольно", prompt)
 
@@ -623,6 +625,28 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         normalized = runner.contract_normalize_finding_addendum_entries(raw_entries, files)
         self.assertEqual(
             ["### C02-B01\nPART-003.md:26-27\nЦИТАТА: «Exact source sentence here. Additional exact source line.»"],
+            normalized
+        )
+
+    def test_finding_entry_normalizer_canonicalizes_shorthand_part_single_line_citation(self):
+        original = "\n".join([
+            "## FINDINGS",
+            "### MAJOR FINDINGS",
+            "1. **ID: C02-B10 (MAJOR)**",
+            "Owner decision remains open.",
+            "PART-001.md:16-16"
+        ])
+        raw_entries = ["\n".join([
+            "### C02-B10",
+            "ЦИТАТА: «Exact owner decision source sentence.»",
+            "PART-001:16"
+        ])]
+        files = [("PART-001.md", "0016 | Exact owner decision source sentence.")]
+        normalized = runner.contract_normalize_finding_addendum_entries(
+            raw_entries, files, original
+        )
+        self.assertEqual(
+            ["### C02-B10\nPART-001.md:16-16\nЦИТАТА: «Exact owner decision source sentence.»"],
             normalized
         )
 
