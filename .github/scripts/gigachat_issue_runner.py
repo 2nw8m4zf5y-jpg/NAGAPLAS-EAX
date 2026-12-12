@@ -29,7 +29,7 @@ CONTRACT_SYSTEM = (
     "Не требуй исходный код как условие аудита самого контракта и не отвечай, что аудит невозможен без реализации. "
     "Разделяй VERIFIED (факт наличия в переданном тексте), PROVEN (математически доказано только при явно перечисленных предпосылках), "
     "REPORTED, INFERRED, HYPOTHESIS, UNDERSPECIFIED, UNKNOWN и CONTRADICTED. "
-    "Для каждого существенного finding укажи уникальный ID, severity BLOCKER/MAJOR/MINOR/OBSERVATION, точную ссылку строго в формате PART-NNN.md:СТРОКА-СТРОКА и отдельную строку `ЦИТАТА: «дословный фрагмент из процитированного диапазона»`. Цитата должна буквально присутствовать внутри указанного диапазона исходного PART-файла; не пересказывай её. " 
+    "Для каждого существенного finding укажи уникальный ID, severity BLOCKER/MAJOR/MINOR/OBSERVATION, точную ссылку строго в формате PART-NNN.md:СТРОКА-СТРОКА и отдельную строку `ЦИТАТА: «дословный фрагмент из процитированного диапазона»`. Цитата должна буквально присутствовать внутри указанного диапазона исходного PART-файла; не пересказывай её. Никогда не повторяй Finding ID для разных блоков. " 
     "Если в PART-001 передан явный реестр требований R-xx, перенеси в CLAUSE REGISTER каждый ID этого реестра без пропусков. "
     "проблему, контрпример или сценарий, последствие, недостающую предпосылку и минимальную кандидатную правку контракта. "
     "Не принимай решения за владельца: tolerance, rounding bounds, degenerate policy, product semantics и нормативный приоритет "
@@ -509,6 +509,77 @@ def contract_repair_targets(issues):
             if names and ", ".join(names) == suffix:
                 missing_parts.update(names)
     return sorted(finding_ids), sorted(missing_parts)
+
+
+def contract_normalize_duplicate_finding_ids(answer_text):
+    """Give repeated generated Finding markers deterministic, traceable unique IDs."""
+    answer_text = answer_text or ""
+    boundaries = [
+        match.start() for match in (
+            re.search(r"(?im)^##\s+FINDING EVIDENCE ADDENDUM\s*$", answer_text),
+            re.search(r"(?im)^##\s+SOURCE COVERAGE ADDENDUM\s*$", answer_text)
+        ) if match
+    ]
+    report_end = min(boundaries) if boundaries else len(answer_text)
+    report_text = answer_text[:report_end]
+    patterns = (
+        re.compile(
+            r"(?im)^\s*(?:[-*+]\s+)?(?:\d+\.\s*)?(?:\*\*)?(?:FINDING\s+)?ID\s*:\s*"
+            r"([A-Za-z0-9][A-Za-z0-9_-]*)"
+            r"(?:\s*\((?:BLOCKER|MAJOR|MINOR|OBSERVATION)\))?\s*(?:\*\*)?\s*$"
+        ),
+        re.compile(
+            r"(?im)^\s*[-*+]\s+(?:\*\*)?"
+            r"(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s+"
+            r"([A-Za-z0-9][A-Za-z0-9_-]*)"
+            r"(?:\*\*)?\s*[:：].*$"
+        ),
+        re.compile(
+            r"(?im)^\s*#{1,6}\s*(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s*"
+            r"\(\s*ID:\s*([A-Za-z0-9][A-Za-z0-9_-]*)\s*\)"
+            r"(?:\s*[:：].*)?$"
+        )
+    )
+    markers = []
+    for pattern in patterns:
+        markers.extend(
+            (match.start(), match.start(1), match.end(1), match.group(1))
+            for match in pattern.finditer(report_text)
+        )
+    markers.sort(key=lambda item: item[0])
+    unique_markers = []
+    seen_positions = set()
+    for marker in markers:
+        if marker[0] not in seen_positions:
+            unique_markers.append(marker)
+            seen_positions.add(marker[0])
+    all_ids = {marker[3] for marker in unique_markers}
+    occurrences = {}
+    replacements = []
+    normalizations = []
+    used_ids = set(all_ids)
+    for position, id_start, id_end, finding_id in unique_markers:
+        occurrence = occurrences.get(finding_id, 0) + 1
+        occurrences[finding_id] = occurrence
+        if occurrence == 1:
+            continue
+        candidate = finding_id + "-DUP-" + str(occurrence).zfill(2)
+        collision = 1
+        while candidate in used_ids:
+            collision += 1
+            candidate = finding_id + "-DUP-" + str(occurrence).zfill(2) + "-" + str(collision)
+        used_ids.add(candidate)
+        replacements.append((id_start, id_end, candidate))
+        normalizations.append({
+            "original_id": finding_id,
+            "normalized_id": candidate,
+            "occurrence": occurrence,
+            "reason": "duplicate model-generated Finding ID; marker renamed deterministically"
+        })
+    normalized = answer_text
+    for start, end, replacement in reversed(replacements):
+        normalized = normalized[:start] + replacement + normalized[end:]
+    return normalized, normalizations
 
 
 def contract_finding_blocks(original_answer):
@@ -1037,6 +1108,9 @@ def main():
     if not answer_text:
         raise ValueError("GigaChat вернул пустой ответ.")
     usage_first = answer.get("usage") or {}
+    finding_id_normalizations = []
+    if mode == "contract_review":
+        answer_text, finding_id_normalizations = contract_normalize_duplicate_finding_ids(answer_text)
     if mode == "contract_review" and initial_finish_reason != "stop":
         incomplete_issue = ["Первичная генерация не завершена (finish_reason=" + str(initial_finish_reason or "UNKNOWN") + ")."]
         write_contract_failure_diagnostics(
@@ -1050,6 +1124,7 @@ def main():
             repair_finding_ids, repair_missing_parts = contract_repair_targets(output_issues)
             repair_metadata = {
                 "strategy": "append_only_evidence_addenda",
+                "finding_id_normalizations": finding_id_normalizations,
                 "requested_finding_ids": repair_finding_ids,
                 "requested_missing_parts": repair_missing_parts,
                 "initial_validation_issues": output_issues
@@ -1067,9 +1142,24 @@ def main():
 
             finding_entries = []
             for finding_batch in contract_repair_batches(repair_finding_ids, 4):
-                repair_user_text = contract_evidence_repair_prompt(
-                    finding_batch, [], files, answer_text
-                )
+                try:
+                    repair_user_text = contract_evidence_repair_prompt(
+                        finding_batch, [], files, answer_text
+                    )
+                except ValueError as exc:
+                    repair_metadata["failed_finding_batch"] = {
+                        "requested_ids": finding_batch,
+                        "reason": str(exc)
+                    }
+                    write_contract_failure_diagnostics(
+                        number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
+                        answer_text, initial_finish_reason, usage_first,
+                        ["Finding evidence prompt construction failed: " + str(exc)],
+                        repair_answer, repair_finish_reason, repair_usage, repair_metadata
+                    )
+                    raise ValueError(
+                        "CONTRACT_REVIEW_QUALITY_GATE: невозможно построить пакет Finding evidence."
+                    ) from exc
                 batch_tokens = count_tokens(
                     access, model, system_prompt + "\n\n" + repair_user_text, tls
                 )
