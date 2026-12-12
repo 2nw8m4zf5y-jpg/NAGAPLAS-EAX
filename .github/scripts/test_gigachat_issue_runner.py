@@ -872,6 +872,49 @@ class FindingIdFindingFormatTests(unittest.TestCase):
             runner.contract_normalize_finding_addendum_entries(raw, files, original)
 
 
+class GigaChatSeverityGroupFindingTests(unittest.TestCase):
+    def report(self):
+        return "\n".join([
+            "## FINDINGS",
+            "### BLOCKER FINDINGS (ID: BXX)",
+            "1. **B01: first blocker finding**",
+            "- ID: R-10",
+            "Evidence PART-003:28-30.",
+            "2. **B02: second blocker finding**",
+            "- ID: R-08",
+            "Evidence PART-003:31-33.",
+            "### MAJOR FINDINGS (ID: MXX)",
+            "1. **M01: first major finding**",
+            "- ID: R-10",
+            "Evidence PART-003:34-36."
+        ])
+
+    def test_group_placeholders_are_not_findings_and_requirement_ids_are_not_renamed(self):
+        report = self.report()
+        blocks = runner.contract_finding_blocks(report)
+        self.assertEqual(["B01", "B02", "M01"], list(blocks))
+        normalized, changes = runner.contract_normalize_duplicate_finding_ids(report)
+        self.assertEqual([], changes)
+        self.assertEqual(report, normalized)
+
+    def test_group_finding_ids_become_repair_targets(self):
+        report = self.report()
+        issues = runner.contract_output_issues(
+            report,
+            [("PART-003.md", "0028 | First evidence line.\n0029 | Second evidence line.\n0030 | Third evidence line.")]
+        )
+        targets, missing = runner.contract_repair_targets(issues)
+        self.assertEqual(["B01", "B02", "M01"], targets)
+        self.assertIn("PART-003.md", missing)
+
+    def test_source_ranges_accept_part_reference_without_md_suffix(self):
+        allowed = runner.contract_finding_source_ranges(self.report())
+        self.assertEqual(
+            [("PART-003.md", 28, 30)],
+            allowed["B01"]
+        )
+
+
 class SourceDerivedClauseRegisterTests(unittest.TestCase):
     def source(self):
         rows = [
