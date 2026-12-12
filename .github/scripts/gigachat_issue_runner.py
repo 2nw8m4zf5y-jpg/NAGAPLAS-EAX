@@ -1425,7 +1425,7 @@ def contract_normalize_source_coverage_entries(entries, files):
             if first > last or last - first > 9:
                 raise ValueError("Source coverage для " + part + " должен ссылаться максимум на десять последовательных строк.")
         else:
-            quote = normalized_quote(quotes[0].group(1))
+            quote = re.sub(r"\\s+", " ", quotes[0].group(1).replace(chr(96), "")).strip().rstrip(".")
             if len(quote) < 20:
                 raise ValueError("Source coverage для " + part + " содержит слишком короткую цитату.")
             resolved_part, first, last = contract_resolve_quote_to_source(
