@@ -205,8 +205,8 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         self.assertIn("ТОЧНЫЕ СТРОКИ ИСХОДНИКА", prompt)
         self.assertIn("0026 | Exact source line twenty-six", prompt)
         self.assertIn("ТОЧНЫЕ СТРОКИ ИСХОДНИКА ДЛЯ ВЫБОРА ДИАПАЗОНА", prompt)
-        self.assertIn("Выбери диапазон внутри исходной ссылки этого Finding", prompt)
-        self.assertIn("runner сам извлечёт точный текст", prompt)
+        self.assertIn("Выбери короткий точный фрагмент из этого же PART-файла", prompt)
+        self.assertIn("runner сам вычислит локальный диапазон", prompt)
         self.assertNotIn("посимвольно", prompt)
 
     def test_finding_retry_prompt_contains_exact_errors_and_one_attempt_constraint(self):
@@ -661,7 +661,7 @@ class DeterministicFindingCitationTests(unittest.TestCase):
             "ЦИТАТА: «Exact source sentence here.»"
         ])]
         files = [("PART-003.md", "0026 | Exact source sentence here.")]
-        with self.assertRaisesRegex(ValueError, "ровно одну ссылку"):
+        with self.assertRaisesRegex(ValueError, "PART: PART-NNN.md"):
             runner.contract_normalize_finding_addendum_entries(raw_entries, files)
 
     def test_finding_source_ranges_are_extracted_per_original_finding(self):
@@ -722,7 +722,7 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         )
         self.assertIn("0007 | source line 7", prompt)
         self.assertNotIn("0030 | Invalid model-selected range", prompt)
-        self.assertIn("только внутри исходной ссылки этого Finding", prompt)
+        self.assertIn("если исходный диапазон валиден", prompt)
 
     def test_finding_entry_normalizer_rejects_invalid_or_too_wide_source_range(self):
         files = [("PART-003.md", "\n".join(
@@ -756,8 +756,8 @@ class DeterministicFindingCitationTests(unittest.TestCase):
             "original bounded prompt", "previous answer", ["C02-B01"],
             ["range must be no more than ten lines"], []
         )
-        self.assertIn("максимум на десять строк", prompt)
-        self.assertIn("runner извлечёт дословный текст", prompt)
+        self.assertIn("20–120 символов", prompt)
+        self.assertIn("runner разрешит цитату в локальный диапазон", prompt)
         self.assertNotIn("Не указывай ссылки", prompt)
 
     def test_retry_prompt_includes_exact_source_lines_and_requests_only_a_range(self):
@@ -777,11 +777,114 @@ class DeterministicFindingCitationTests(unittest.TestCase):
             files
         )
         self.assertIn("0026 | Exact source line one.", prompt)
-        self.assertIn("Выбери диапазон внутри исходной ссылки этого Finding", prompt)
-        self.assertIn("Верни только ссылку PART-NNN.md", prompt)
-        self.assertIn("runner сам извлечёт точный текст", prompt)
+        self.assertIn("Выбери короткий точный фрагмент из этого же PART-файла", prompt)
+        self.assertIn("Верни PART: PART-NNN.md", prompt)
+        self.assertIn("runner сам вычислит локальный диапазон", prompt)
 
 
+
+
+class FindingIdFindingFormatTests(unittest.TestCase):
+    def test_finding_blocks_recognize_numbered_id_finding_markers(self):
+        original = "\n".join([
+            "## FINDINGS",
+            "1. **ID-FINDING-01**",
+            "**Severity:** BLOCKER",
+            "Evidence PART-003.md:999-1000.",
+            "2. **ID-FINDING-02**",
+            "**Severity:** MAJOR",
+            "Evidence PART-004.md:888-900."
+        ])
+        blocks = runner.contract_finding_blocks(original)
+        self.assertEqual(["ID-FINDING-01", "ID-FINDING-02"], list(blocks))
+        self.assertIn("PART-003.md:999-1000", blocks["ID-FINDING-01"])
+
+    def test_invalid_citation_is_attributed_to_finding_and_becomes_repair_target(self):
+        report = "\n".join([
+            "## FINDINGS",
+            "1. **ID-FINDING-01**",
+            "**Severity:** BLOCKER",
+            "Evidence PART-003.md:999-1000."
+        ])
+        issues = runner.contract_output_issues(
+            report,
+            [("PART-003.md", "0001 | Exact source line.")]
+        )
+        self.assertTrue(any("Finding ID-FINDING-01" in issue for issue in issues))
+        self.assertEqual((["ID-FINDING-01"], ["PART-003.md"]), runner.contract_repair_targets(issues))
+
+    def test_finding_quote_resolves_when_original_local_range_is_invalid(self):
+        original = "\n".join([
+            "## FINDINGS",
+            "1. **ID-FINDING-01**",
+            "**Severity:** BLOCKER",
+            "Evidence PART-003.md:999-1000."
+        ])
+        files = [("PART-003.md", "0026 | Exact source sentence used to support the finding.")]
+        raw = ["\n".join([
+            "### ID-FINDING-01",
+            "PART: PART-003.md",
+            "ЦИТАТА: «Exact source sentence used to support the finding.»"
+        ])]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw, files, original)
+        self.assertEqual(
+            ["### ID-FINDING-01\nPART-003.md:26-26\nЦИТАТА: «Exact source sentence used to support the finding.»"],
+            normalized
+        )
+
+    def test_finding_quote_must_remain_inside_valid_original_range(self):
+        original = "\n".join([
+            "## FINDINGS",
+            "1. **ID-FINDING-01**",
+            "Evidence PART-003.md:26-26."
+        ])
+        files = [("PART-003.md", "0026 | Original source line.\n0027 | Another exact sentence supporting the finding.")]
+        raw = ["\n".join([
+            "### ID-FINDING-01",
+            "PART: PART-003.md",
+            "ЦИТАТА: «Another exact sentence supporting the finding.»"
+        ])]
+        with self.assertRaisesRegex(ValueError, "outside its valid original source range"):
+            runner.contract_normalize_finding_addendum_entries(raw, files, original)
+
+
+class SourceDerivedClauseRegisterTests(unittest.TestCase):
+    def source(self):
+        rows = [
+            "0001 | ## 3. Реестр требований R-07…R-29",
+            "0002 |",
+            "0003 | **Важно:** таблица фиксирует только явно присутствующее в аудиторском отчёте.",
+            "0004 |",
+            "0005 | | ID | Название | Статус |",
+            "0006 | |---|---|---|"
+        ]
+        rows.extend(
+            f"{number + 7:04d} | | R-{number:02d} | Requirement {number} | UNKNOWN |"
+            for number in range(7, 30)
+        )
+        rows.append("0031 | ## 4. Следующий раздел")
+        return "\n".join(rows)
+
+    def test_clause_register_is_copied_verbatim_from_part_001(self):
+        register = runner.contract_build_clause_register([("PART-001.md", self.source())])
+        self.assertIn("## CLAUSE REGISTER", register)
+        self.assertIn("**Важно:** таблица фиксирует только явно присутствующее в аудиторском отчёте.", register)
+        for number in range(7, 30):
+            self.assertIn(f"| R-{number:02d} | Requirement {number} | UNKNOWN |", register)
+
+    def test_clause_register_is_inserted_before_findings(self):
+        answer = "## SCOPE\nCoverage.\n\n## FINDINGS\nNo findings."
+        updated, changed = runner.contract_apply_clause_register(answer, [("PART-001.md", self.source())])
+        self.assertTrue(changed)
+        self.assertLess(updated.index("## CLAUSE REGISTER"), updated.index("## FINDINGS"))
+        self.assertIn("| R-29 | Requirement 29 | UNKNOWN |", updated)
+
+    def test_incomplete_clause_register_is_replaced_with_source_register(self):
+        answer = "## CLAUSE REGISTER\n| R-07 | incomplete |\n\n## FINDINGS\nNo findings."
+        updated, changed = runner.contract_apply_clause_register(answer, [("PART-001.md", self.source())])
+        self.assertTrue(changed)
+        self.assertIn("| R-29 | Requirement 29 | UNKNOWN |", updated)
+        self.assertNotIn("| R-07 | incomplete |", updated)
 
 
 class ContractOutputGateTests(unittest.TestCase):
