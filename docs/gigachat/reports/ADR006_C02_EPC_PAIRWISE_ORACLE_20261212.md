@@ -235,3 +235,23 @@ The calculation used exact rational arithmetic for clipping and objective evalua
 These results address only EPC clause 1 (pairwise disjointness of the port's relative interior from each other closed clipped footprint) and the stated sufficient station bound. They do not establish EPC clauses 2–5, exact port conformity, local arrangement correctness, or global boundary correctness.
 
 **Disposition:** this is a candidate semantic oracle for §20.2, not a normative amendment and not proof that the current implementation satisfies EPC. C-02/R-08 remains OPEN / BLOCKED; Implementation Gate remains NOT AUTHORIZED.
+
+
+### 7.7 Nontrivial exact-rational clipping fixtures (2026-12-12)
+
+The two initial rational fixtures in §7.6 are valid checks of the objective evaluation, but their strip constraints are redundant: all four original rectangle corners satisfy the strip inequalities. They therefore do not exercise clipping. The following additional fixtures exercise actual clipping and supersede §7.6 for assessing the clipping step.
+
+Use the same rational unit directions, with:
+
+- τ_j = 7/5
+- h_i^R = 1/20, h_i^L = 1/25
+- h_j^R = 1/5, h_j^L = 2/9
+
+The exact strip is -1/20 ≤ vσ + rc ≤ 1/25. Exact rational Sutherland–Hodgman clipping of the rectangle produces four vertices in each case; none of the original rectangle corners survives:
+
+| Case | Exact clipped vertices (v,r) | Exact t values at listed vertices | Exact t_max |
+|---|---|---|---|
+| Near-parallel, c=9999/10001, σ=200/10001 | (7/5, -15601/199980); (7/5, 3001/249975); (0, 10001/249975); (0, -10001/199980) | 70057/49995; 69967/49995; -8/9999; 10/9999 | 70057/49995 |
+| Near-antiparallel, c=-9999/10001, σ=200/10001 | (7/5, 15601/199980); (0, 10001/199980); (0, -10001/249975); (7/5, -3001/249975) | -70057/49995; -10/9999; 8/9999; -69967/49995 | 8/9999 |
+
+Here t=vc-rσ. All clipping intersections, coordinates, and objective evaluations were performed using exact rational arithmetic. These fixtures demonstrate that the stated strip clipping and vertex objective calculation produce the tabulated exact results for these two inputs. They remain finite examples, not a proof of the clipping algorithm for every input, not a production test, and not acceptance evidence.
