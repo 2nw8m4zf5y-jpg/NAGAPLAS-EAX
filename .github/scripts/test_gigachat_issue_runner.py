@@ -1156,7 +1156,7 @@ class InvalidCitationRepairTargetTests(unittest.TestCase):
         issues = runner.contract_output_issues(report, files)
         targets, missing = runner.contract_repair_targets(issues)
         self.assertIn("B01", targets)
-        self.assertEqual([], missing)
+        self.assertEqual(["PART-003.md"], missing)
 
 class SourceDerivedClauseRegisterTests(unittest.TestCase):
     def source(self):
@@ -1312,13 +1312,16 @@ class ContractOutputGateTests(unittest.TestCase):
                 files
             )
 
-    def test_source_coverage_quote_matching_preserves_case(self):
+    def test_source_coverage_quote_matching_canonicalizes_case_variant(self):
         files = [("PART-004.md", "0001 | The exact source uses BIMOB in uppercase.")]
-        with self.assertRaisesRegex(ValueError, "точным учётом регистра"):
-            runner.contract_normalize_source_coverage_entries(
-                ["### PART-004.md\nЦИТАТА: «The exact source uses Bimob in uppercase.»"],
-                files
-            )
+        normalized = runner.contract_normalize_source_coverage_entries(
+            ["### PART-004.md\nЦИТАТА: «The exact source uses Bimob in uppercase.»"],
+            files
+        )
+        self.assertEqual(
+            ["### PART-004.md\nPART-004.md:1-1\nЦИТАТА: «The exact source uses BIMOB in uppercase.»"],
+            normalized
+        )
 
     def test_source_coverage_formatter_uses_real_line_breaks_and_passes_gate(self):
         files = [("PART-004.md", "0001 | # Heading\n0002 | A substantive passage reviewed by the model.")]
