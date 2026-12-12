@@ -308,7 +308,7 @@ def contract_group_finding_markers(section_text):
         r"(?:(BLOCKER|MAJOR|MINOR|OBSERVATION)\s+)?"
         r"(?:FINDING\s+)?(?:ID\s*:\s*)?(?!ID\s*:)"
         r"([A-Za-z0-9][A-Za-z0-9_-]*)"
-        r"(?:\s*\([^)]*\))?(?:\*\*)?"
+        r"(?:\*\*)?(?:\s*\([^)]*\))?(?:\*\*)?"
         r"(?:\s*[-–—]\s*(?:\*\*)?Severity\s*:\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)(?:\*\*)?)?"
         r"(?:\s*[:：].*)?\s*$"
     )
@@ -1507,23 +1507,39 @@ def contract_retry_source_context(previous_answer, files):
     )
     blocks = []
     seen = set()
+    full_source_parts = set()
     for match in citation_pattern.finditer(previous_answer or ""):
         part = match.group(1) + ".md"
         first = int(match.group(2))
         last = int(match.group(3) or match.group(2))
         key = (part, first, last)
-        if key in seen:
+        if key in seen or part in full_source_parts:
             continue
         seen.add(key)
         source = source_by_name.get(part)
-        if source is None or first > last or last - first > 30:
+        if source is None:
             continue
         numbered = {}
         for line in source.splitlines():
             item = re.match(r"^(\d{4})\s*\|\s?(.*)$", line)
             if item:
                 numbered[int(item.group(1))] = item.group(2)
-        if any(number not in numbered for number in range(first, last + 1)):
+        if first > last or last - first > 30 or any(
+            number not in numbered for number in range(first, last + 1)
+        ):
+            # An invalid model citation cannot provide a trustworthy narrow window.
+            # Supply the complete original PART (once) so the repair can select
+            # verbatim evidence from that same source without inventing line numbers.
+            if numbered:
+                full_source_parts.add(part)
+                source_lines = [
+                    f"{number:04d} | {content}"
+                    for number, content in sorted(numbered.items())
+                ]
+                blocks.append(
+                    f"===== FULL ORIGINAL SOURCE PART (invalid model range): {part} =====\n"
+                    + "\n".join(source_lines)
+                )
             continue
         lines = [
             f"{number:04d} | {numbered[number]}"

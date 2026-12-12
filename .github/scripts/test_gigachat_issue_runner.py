@@ -1122,6 +1122,48 @@ class GigaChatSeverityGroupFindingTests(unittest.TestCase):
             allowed["B01"]
         )
 
+    def test_bold_id_prefix_before_parenthesized_citation_is_parsed(self):
+        report = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B07** (PART-003.md:114-118)",
+            "Описание первого Finding.",
+            "### MAJOR FINDINGS",
+            "1. **ID: C02-B08** (PART-003.md:119-127)",
+            "Описание второго Finding."
+        ])
+        source = "\n".join(
+            f"{number:04d} | Source line {number}."
+            for number in range(1, 116)
+        )
+        files = [("PART-003.md", source)]
+        blocks = runner.contract_finding_blocks(report)
+        self.assertEqual(["C02-B07", "C02-B08"], list(blocks))
+        issues = runner.contract_output_issues(report, files)
+        self.assertTrue(any("Finding C02-B07" in issue for issue in issues))
+        self.assertTrue(any("Finding C02-B08" in issue for issue in issues))
+        finding_ids, _ = runner.contract_repair_targets(issues)
+        self.assertEqual(["C02-B07", "C02-B08"], finding_ids)
+
+    def test_invalid_original_ranges_supply_full_same_part_context_for_repair(self):
+        report = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B07** (PART-003.md:114-118)",
+            "### MAJOR FINDINGS",
+            "1. **ID: C02-B08** (PART-003.md:119-127)"
+        ])
+        source = "\n".join(
+            f"{number:04d} | Source line {number}."
+            for number in range(1, 116)
+        )
+        context = runner.contract_retry_source_context(
+            report, [("PART-003.md", source)]
+        )
+        self.assertIn("FULL ORIGINAL SOURCE PART (invalid model range): PART-003.md", context)
+        self.assertIn("0001 | Source line 1.", context)
+        self.assertIn("0115 | Source line 115.", context)
+        self.assertEqual(1, context.count("FULL ORIGINAL SOURCE PART"))
+
 
 class SourceCoverageCaseNormalizationTests(unittest.TestCase):
     def test_case_only_model_quote_difference_is_canonicalized_to_exact_source(self):
