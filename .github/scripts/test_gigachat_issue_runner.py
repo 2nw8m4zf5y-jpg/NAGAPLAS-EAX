@@ -1761,8 +1761,8 @@ class ContractContinuationTests(unittest.TestCase):
         mock_gh.side_effect = [
             root,
             parent,
-            [{"user": {"login": "github-actions[bot]"}, "body": parent_marker}],
-            [{"user": {"login": "github-actions[bot]"}, "body": root_marker}]
+            [{"user": {"login": "github-actions[bot]"}, "body": root_marker}],
+            [{"user": {"login": "github-actions[bot]"}, "body": parent_marker}]
         ]
         self.assertTrue(
             runner.is_authorized_workflow_continuation(
@@ -1795,8 +1795,8 @@ class ContractContinuationTests(unittest.TestCase):
         }
         mock_gh.side_effect = [
             root, parent,
-            [{"user": {"login": "github-actions[bot]"}, "body": "wrong marker"}],
-            [{"user": {"login": "github-actions[bot]"}, "body": "<!-- nagaplas-contract-stage-success:3:100:100 -->"}]
+            [{"user": {"login": "github-actions[bot]"}, "body": "<!-- nagaplas-contract-stage-success:3:100:100 -->"}],
+            [{"user": {"login": "github-actions[bot]"}, "body": "wrong marker"}]
         ]
         self.assertFalse(
             runner.is_authorized_workflow_continuation(
