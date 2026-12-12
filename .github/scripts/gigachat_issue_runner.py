@@ -1495,7 +1495,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
         )
     return normalized_entries
 
-def contract_retry_source_context(previous_answer, files, include_full_invalid_parts=False):
+def contract_retry_source_context(previous_answer, files):
     """Expand only model-cited ranges into exact numbered source lines for a focused retry."""
     source_by_name = {
         os.path.basename(path): text
@@ -1507,38 +1507,23 @@ def contract_retry_source_context(previous_answer, files, include_full_invalid_p
     )
     blocks = []
     seen = set()
-    full_source_parts = set()
     for match in citation_pattern.finditer(previous_answer or ""):
         part = match.group(1) + ".md"
         first = int(match.group(2))
         last = int(match.group(3) or match.group(2))
         key = (part, first, last)
-        if key in seen or part in full_source_parts:
+        if key in seen:
             continue
         seen.add(key)
         source = source_by_name.get(part)
-        if source is None:
+        if source is None or first > last or last - first > 30:
             continue
         numbered = {}
         for line in source.splitlines():
             item = re.match(r"^(\d{4})\s*\|\s?(.*)$", line)
             if item:
                 numbered[int(item.group(1))] = item.group(2)
-        if first > last or last - first > 30 or any(
-            number not in numbered for number in range(first, last + 1)
-        ):
-            # An invalid model citation cannot provide a trustworthy narrow window.
-            # Only targeted Finding repairs may receive the complete original PART.
-            if include_full_invalid_parts and numbered:
-                full_source_parts.add(part)
-                source_lines = [
-                    f"{number:04d} | {content}"
-                    for number, content in sorted(numbered.items())
-                ]
-                blocks.append(
-                    f"===== FULL ORIGINAL SOURCE PART (invalid model range): {part} =====\n"
-                    + "\n".join(source_lines)
-                )
+        if any(number not in numbered for number in range(first, last + 1)):
             continue
         lines = [
             f"{number:04d} | {numbered[number]}"
@@ -1644,9 +1629,7 @@ def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_
         "===== SOURCE FILE: " + name + " =====\n" + source_by_name[name]
         for name in ordered_names
     )
-    targeted_source_context = contract_retry_source_context(
-        finding_context, files, include_full_invalid_parts=bool(finding_ids)
-    ) if finding_context else ""
+    targeted_source_context = contract_retry_source_context(finding_context, files) if finding_context else ""
     if finding_ids:
         finding_manifest = ", ".join(finding_ids)
         request = (
