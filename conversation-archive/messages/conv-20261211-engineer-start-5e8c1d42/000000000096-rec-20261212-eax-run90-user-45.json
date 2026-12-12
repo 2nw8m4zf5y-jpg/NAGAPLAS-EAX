@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261212-eax-run90-user-45",
+  "conversation_id": "conv-20261211-engineer-start-5e8c1d42",
+  "turn_id": "turn-20261212-eax-run90-45",
+  "sequence": 96,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-12T06:09:35.000Z",
+  "previous_record_id": "rec-20261212-pr19-stage1-assistant-44",
+  "previous_record_blob_sha": "8eef40198e42f7ad962c319d4d179fd82b7c3e5b",
+  "content_format": "text/markdown",
+  "content": "Хорошо, действуй, исправляй все, если нужно слияние можешь сливать!"
+}
