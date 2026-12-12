@@ -14,8 +14,8 @@ MAX_RAW_FILE_BYTES = 1_000_000
 MAX_PROMPT_TOKENS, MAX_OUTPUT_TOKENS = 28000, 3000
 MAX_CONTRACT_OUTPUT_TOKENS = 8000
 
-CONTRACT_BATCH_NEXT = {3: 5, 5: 6, 6: 7, 7: 8}
-CONTRACT_BATCH_PREVIOUS = {5: 3, 6: 5, 7: 6, 8: 7}
+CONTRACT_BATCH_NEXT = {3: 5, 5: 6, 6: 7, 7: 8, 8: 9}
+CONTRACT_BATCH_PREVIOUS = {5: 3, 6: 5, 7: 6, 8: 7, 9: 8}
 CONTRACT_WORKFLOW_PATH = ".github/workflows/gigachat-issue-runner.yml"
 
 SYSTEM = (
@@ -2262,13 +2262,7 @@ def main():
                 + f"completed_issue={number}; next_issue={next_issue}; root_run={root_run_id}"
             )
         else:
-            comment(
-                repo, 9, token,
-                "<!-- nagaplas-contract-batches-ready:" + str(root_run_id) + " -->\n"
-                "**Все пять пакетных проверок ADR-006 завершены и прошли Quality Gate.** "
-                "Это ещё не финальный синтез и не означает завершение Candidate Contract Rev 2.1."
-            )
-            print("CONTRACT_BATCHES=ALL_FIVE_ACCEPTED; FINAL_SYNTHESIS=NOT_EXECUTED")
+            raise ValueError("CONTRACT_CONTINUATION_SEQUENCE_INVALID: batch stage has no configured successor.")
     print(f"GIGACHAT=PASS; issue={number}; model={model}; source_sha={sha}; files={len(files)}")
     print("TOKEN_USAGE=" + json.dumps(usage, ensure_ascii=False, sort_keys=True))
 
