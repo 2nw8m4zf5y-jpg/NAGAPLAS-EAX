@@ -1597,6 +1597,53 @@ class SecretScannerTests(unittest.TestCase):
             self.assertEqual([], runner.secret_findings(path.read_text(encoding="utf-8")), str(path))
 
 
+class RequestedPathsTests(unittest.TestCase):
+    def test_requested_paths_parses_plain_files_to_analyze_label_inside_batch_scope(self):
+        body = "\n".join([
+            "## Batch scope",
+            "Original ADR-006 source lines: 400–785",
+            "Files to analyze:",
+            "- docs/gigachat/adr006/source/PART-005.md",
+            "- docs/gigachat/adr006/source/PART-006.md",
+            "- docs/gigachat/adr006/source/PART-007.md",
+            "- docs/gigachat/adr006/source/PART-008.md",
+            "",
+            "## Required response",
+            "1. EXECUTIVE RESULT"
+        ])
+        self.assertEqual(
+            [
+                "docs/gigachat/adr006/source/PART-005.md",
+                "docs/gigachat/adr006/source/PART-006.md",
+                "docs/gigachat/adr006/source/PART-007.md",
+                "docs/gigachat/adr006/source/PART-008.md"
+            ],
+            runner.requested_paths(body)
+        )
+
+    def test_requested_paths_parses_markdown_heading_variant(self):
+        body = "\n".join([
+            "## Files to analyze",
+            "- docs/gigachat/adr006/source/PART-001.md",
+            "- docs/gigachat/adr006/source/PART-002.md",
+            "## Required response"
+        ])
+        self.assertEqual(
+            [
+                "docs/gigachat/adr006/source/PART-001.md",
+                "docs/gigachat/adr006/source/PART-002.md"
+            ],
+            runner.requested_paths(body)
+        )
+
+    def test_contract_review_scope_fails_closed_when_explicit_paths_are_missing(self):
+        with self.assertRaisesRegex(ValueError, "CONTRACT_REVIEW_SCOPE_MISSING"):
+            runner.contract_scope_paths("contract_review", "## Batch scope\nNo file list.")
+
+    def test_non_contract_review_can_keep_default_file_selection(self):
+        self.assertEqual([], runner.contract_scope_paths("code_review", "No explicit file list."))
+
+
 class PathSafetyTests(unittest.TestCase):
     def test_path_traversal_is_rejected(self):
         self.assertFalse(runner.allowed("../.env"))

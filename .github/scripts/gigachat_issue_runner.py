@@ -1367,15 +1367,35 @@ def requested_mode(body):
 
 
 def requested_paths(body):
-    m = re.search(r"(?ims)^#{1,4}\s*(?:файлы для анализа|files to analyze)\s*\n(.*?)(?=^#{1,4}\s|\Z)", body or "")
-    if not m:
+    """Read only explicit file paths from a Files to analyze label or heading."""
+    match = re.search(
+        r"(?ims)^\s*(?:#{1,4}\s*)?(?:\*\*)?"
+        r"(?:файлы для анализа|files to analyze):?(?:\*\*)?\s*:?\s*\n"
+        r"(.*?)(?=^#{1,4}\s|\Z)",
+        body or ""
+    )
+    if not match:
         return []
     result = []
-    for line in m.group(1).splitlines():
+    for line in match.group(1).splitlines():
         path = re.sub(r"^\s*[-*]\s*", "", line.strip()).strip(chr(96) + " ")
-        if path and not path.startswith("http"):
+        if (
+            path and not path.startswith("http")
+            and re.fullmatch(r"[A-Za-z0-9_./-]+\.[A-Za-z0-9]+", path)
+        ):
             result.append(path)
     return list(dict.fromkeys(result))
+
+
+def contract_scope_paths(mode, body):
+    """Fail closed for contract reviews when the issue has no explicit analysis scope."""
+    wanted = requested_paths(body)
+    if mode == "contract_review" and not wanted:
+        raise ValueError(
+            "CONTRACT_REVIEW_SCOPE_MISSING: явный список Files to analyze не найден; "
+            "отказ от автоматического сканирования произвольных файлов репозитория."
+        )
+    return wanted
 
 
 def allowed(path):
@@ -1525,9 +1545,9 @@ def main():
     issue_data = gh(repo, f"issues/{number}", token)
     issue_body = issue_data.get("body") or ""
     ref = target_ref(issue_body)
-    files_wanted = requested_paths(issue_body)
     source_repo = target_repository(issue_body)
     mode = requested_mode(issue_body)
+    files_wanted = contract_scope_paths(mode, issue_body)
     system_prompt = CONTRACT_SYSTEM if mode == "contract_review" else SYSTEM
     trigger = str((event.get("comment") or {}).get("id")
                   or str(issue.get("id") or number) + "-" + str(issue.get("updated_at", "")))
