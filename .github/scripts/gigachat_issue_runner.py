@@ -643,12 +643,19 @@ def contract_repair_batches(finding_ids, batch_size=4):
 
 def contract_extract_addendum_entries(response_text, section_heading, expected_headers):
     """Accept exactly one addendum section with exactly the requested headers, once each."""
-    matches = list(re.finditer(
-        r"(?im)^" + re.escape(section_heading) + r"\s*$",
-        response_text or ""
-    ))
+    if section_heading == "## FINDING EVIDENCE ADDENDUM":
+        heading_pattern = (
+            r"(?im)^##\s+FINDING EVIDENCE ADDENDUM"
+            r"(?:\s*:\s*([A-Za-z0-9][A-Za-z0-9_-]*))?\s*$"
+        )
+    else:
+        heading_pattern = r"(?im)^" + re.escape(section_heading) + r"\s*$"
+    matches = list(re.finditer(heading_pattern, response_text or ""))
     if len(matches) != 1:
         raise ValueError("Ответ repair должен содержать ровно один раздел " + section_heading + ".")
+    section_id = matches[0].group(1) if section_heading == "## FINDING EVIDENCE ADDENDUM" else None
+    if section_id and (not expected_headers or section_id != expected_headers[0]):
+        raise ValueError("ID в заголовке FINDING EVIDENCE ADDENDUM не совпадает с первым запрошенным Finding ID.")
     if (response_text or "")[:matches[0].start()].strip():
         raise ValueError("Перед разделом addendum обнаружен посторонний текст.")
     section_start = matches[0].end()
@@ -657,7 +664,8 @@ def contract_extract_addendum_entries(response_text, section_heading, expected_h
         raise ValueError("Ответ repair содержит незапрошенный дополнительный раздел.")
     section = (response_text or "")[section_start:]
     headers = list(re.finditer(
-        r"(?im)^###\s+(?:(?:FINDING\s+)?ID\s*:\s*)?([A-Za-z0-9][A-Za-z0-9_.-]*)\s*$",
+        r"(?im)^###\s+(?:(?:FINDING\s+)?ID\s*:\s*)?([A-Za-z0-9][A-Za-z0-9_.-]*)"
+        r"(?:\s*\((?:BLOCKER|MAJOR|MINOR|OBSERVATION)\))?\s*$",
         section
     ))
     actual_headers = [match.group(1) for match in headers]
