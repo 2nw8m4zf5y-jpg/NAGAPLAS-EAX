@@ -83,20 +83,32 @@ class FindingIdNormalizationTests(unittest.TestCase):
 
 
 class FindingEvidenceRepairTests(unittest.TestCase):
-    def test_extract_addendum_accepts_explicit_id_prefix_but_normalizes_header(self):
+    def test_extract_addendum_accepts_section_id_and_severity_suffix_but_normalizes_header(self):
         response = "\n".join([
-            "## FINDING EVIDENCE ADDENDUM",
-            "### ID: C02-B01",
-            "PART-003.md:9-26",
-            "ЦИТАТА: «exact source quote»"
+            "## FINDING EVIDENCE ADDENDUM: C02-B01",
+            "### C02-B01 (BLOCKER)",
+            "PART-003.md:26-26",
+            "**ЦИТАТА:** «Значит, пересечение находится позади первого луча, хотя сектор выпуклый и θ=170°.»"
         ])
         entries = runner.contract_extract_addendum_entries(
             response, "## FINDING EVIDENCE ADDENDUM", ["C02-B01"]
         )
         self.assertEqual(
-            ["### C02-B01\nPART-003.md:9-26\nЦИТАТА: «exact source quote»"],
+            ["### C02-B01\nPART-003.md:26-26\n**ЦИТАТА:** «Значит, пересечение находится позади первого луча, хотя сектор выпуклый и θ=170°.»"],
             entries
         )
+
+    def test_extract_addendum_rejects_section_suffix_for_wrong_finding_id(self):
+        response = "\n".join([
+            "## FINDING EVIDENCE ADDENDUM: C02-B03",
+            "### C02-B01 (BLOCKER)",
+            "PART-003.md:26-26",
+            "ЦИТАТА: «quote»"
+        ])
+        with self.assertRaises(ValueError):
+            runner.contract_extract_addendum_entries(
+                response, "## FINDING EVIDENCE ADDENDUM", ["C02-B01"]
+            )
 
     def test_extract_addendum_still_rejects_missing_or_reordered_finding_ids(self):
         response = "\n".join([
@@ -142,6 +154,18 @@ class FindingEvidenceRepairTests(unittest.TestCase):
             original, entries, ["C02-B01"], files
         )
         self.assertTrue(any("одну однострочную цитату" in issue for issue in issues))
+
+    def test_finding_addendum_validator_rejects_quote_not_in_cited_range(self):
+        original = "\n".join(["FINDINGS", "- **BLOCKER C02-B01:** defect"])
+        entries = ["\n".join([
+            "### C02-B01", "PART-003.md:26-26",
+            "ЦИТАТА: «invented quote»"
+        ])]
+        files = [("PART-003.md", "0026 | Значит, пересечение находится позади первого луча.")]
+        issues = runner.contract_finding_addendum_validation_issues(
+            original, entries, ["C02-B01"], files
+        )
+        self.assertTrue(any("цитату, отсутствующую в указанном диапазоне" in issue for issue in issues))
 
     def test_finding_addendum_validator_accepts_exact_single_quote(self):
         original = "\n".join([
