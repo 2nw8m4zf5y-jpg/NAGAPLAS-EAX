@@ -454,7 +454,7 @@ class ContractOutputGateTests(unittest.TestCase):
             [], missing_parts, files, combined
         )
         self.assertIn("## SOURCE COVERAGE ADDENDUM", prompt)
-        self.assertNotIn("## FINDING EVIDENCE ADDENDUM", prompt)
+        self.assertIn("FINDING ID, которым не хватает проверяемых доказательств: нет.", prompt)
         self.assertIn("PART-001.md, PART-002.md, PART-004.md", prompt)
 
     def test_contract_parser_accepts_gigachat_markdown_finding_and_quote_format(self):
