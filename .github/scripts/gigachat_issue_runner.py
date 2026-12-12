@@ -844,7 +844,32 @@ def contract_normalize_finding_addendum_entries(entries, files):
     """Discard model-supplied line references and derive verified citations from exact quotes."""
     normalized_entries = []
     quote_pattern = re.compile(
-        r'(?im)^\s*(?:[-*+]\s+)?(?:\*\*)?ЦИТАТА\s*:(?:\*\*)?\s*[«"](.+?)[»"]\s*    """Build exactly one focused retry for a malformed finding evidence batch."""
+        r"(?im)^\s*(?:[-*+]\s+)?(?:\*\*)?ЦИТАТА\s*:(?:\*\*)?\s*[«\"](.+?)[»\"]\s*$"
+    )
+    for entry in entries:
+        lines = (entry or "").splitlines()
+        if not lines:
+            raise ValueError("Finding evidence block пустой.")
+        header = re.fullmatch(r"###\s+([A-Za-z0-9][A-Za-z0-9_-]*)", lines[0].strip())
+        if not header:
+            raise ValueError("Finding evidence block имеет некорректный ID header.")
+        quotes = list(quote_pattern.finditer(entry))
+        if len(quotes) != 1:
+            raise ValueError(
+                "Finding " + header.group(1) + " должен содержать ровно одну однострочную цитату."
+            )
+        quote = quotes[0].group(1).strip()
+        part, first_line, last_line = contract_resolve_quote_to_source(quote, files)
+        normalized_entries.append(
+            "### " + header.group(1) + "\n"
+            + part + ":" + str(first_line) + "-" + str(last_line) + "\n"
+            + "ЦИТАТА: «" + quote + "»"
+        )
+    return normalized_entries
+
+
+def contract_finding_evidence_retry_prompt(original_prompt, previous_answer, finding_ids, validation_issues):
+    """Build exactly one focused retry for a malformed finding evidence batch."""
     if not original_prompt or not finding_ids or not validation_issues:
         raise ValueError("Для повторного Finding evidence repair нужны исходный запрос, ID и ошибки.")
     manifest = ", ".join(finding_ids)
