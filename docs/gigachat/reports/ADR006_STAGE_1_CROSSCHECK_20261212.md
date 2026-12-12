@@ -205,7 +205,7 @@ and the exact maximum is safely enclosed by
 
 `max_i(a_i) ∈ [max_i(a_i^-), max_i(a_i^+)]`.
 
-**Proof for the minimum:** every `a_i≥a_i^-≥min_j(a_j^-)`, so `min_i(a_i)≥min_j(a_j^-)`. Choose an index `k` attaining `min_j(a_j^+`; then `min_i(a_i)≤a_k≤a_k^+=min_j(a_j^+)`. The maximum proof is symmetric. These are valid conservative enclosures even when the projection intervals are correlated; correlation may make them wider, but cannot make them unsound.
+**Proof for the minimum:** every `a_i≥a_i^-≥min_j(a_j^-)`, so `min_i(a_i)≥min_j(a_j^-)`. Choose an index `k` attaining `min_j(a_j^+)`; then `min_i(a_i)≤a_k≤a_k^+=min_j(a_j^+)`. The maximum proof is symmetric. These are valid conservative enclosures even when the projection intervals are correlated; correlation may make them wider, but cannot make them unsound.
 
 The source first says that `A_min=[min_i a_i^-, min_i a_i^+]` “is not a correct formula” and then defines `minA_lo=min_i a_i^-`, `minA_hi=min_i a_i^+`, which is the same formula. The sentence is internally inconsistent. It should say that the two extrema must be computed independently from the lower and upper bounds, not selected from one common vertex index.
 
