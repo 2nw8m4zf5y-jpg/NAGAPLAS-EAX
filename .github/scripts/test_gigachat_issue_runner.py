@@ -1165,7 +1165,7 @@ class ContractOutputGateTests(unittest.TestCase):
         self.assertIn("## SOURCE COVERAGE ADDENDUM", coverage_prompt)
         self.assertIn("PART-001.md, PART-004.md", coverage_prompt)
         self.assertIn("First finding evidence.", coverage_prompt)
-        self.assertIn("не выбирай строку 1 только потому, что она первая", coverage_prompt)
+        self.assertIn("Не выбирай строку 1 только потому, что она первая", coverage_prompt)
         self.assertIn("runner извлечёт", coverage_prompt)
         self.assertNotIn("SOURCE FILE: PART-002.md", coverage_prompt)
         self.assertNotIn("SOURCE FILE: PART-003.md", coverage_prompt)
@@ -1388,7 +1388,7 @@ class ContractOutputGateTests(unittest.TestCase):
         )
         self.assertIn("## SOURCE COVERAGE ADDENDUM", prompt)
         self.assertIn("PART-001.md", prompt)
-        self.assertNotIn("Finding description.", prompt)
+        self.assertIn("Finding description.", prompt)
         self.assertIn("PART-001.md, PART-002.md, PART-004.md", prompt)
 
     def test_contract_parser_accepts_gigachat_markdown_finding_and_quote_format(self):
