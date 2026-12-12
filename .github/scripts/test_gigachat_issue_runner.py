@@ -910,6 +910,30 @@ class FindingIdFindingFormatTests(unittest.TestCase):
         )
 
 
+class MultilineExactQuoteResolutionTests(unittest.TestCase):
+    def test_exact_quote_with_blank_source_line_normalizes_whitespace(self):
+        original = "\n".join([
+            "## FINDINGS",
+            "1. **ID-FINDING-01**",
+            "Evidence PART-003:28-30."
+        ])
+        files = [("PART-003.md", "\n".join([
+            "0009 | First exact source sentence.",
+            "0010 |",
+            "0011 | Second exact source sentence."
+        ]))]
+        raw = ["\n".join([
+            "### ID-FINDING-01",
+            "ЦИТАТА: «First exact source sentence. Second exact source sentence.»",
+            "ССЫЛКА: PART-003.md:10-12"
+        ])]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw, files, original)
+        self.assertEqual(
+            ["### ID-FINDING-01\nPART-003.md:9-11\nЦИТАТА: «First exact source sentence.  Second exact source sentence.»"],
+            normalized
+        )
+
+
 class NestedEvidenceCitationTests(unittest.TestCase):
     def test_quote_line_citation_is_selected_from_nested_enclosing_range(self):
         original = "\n".join([
