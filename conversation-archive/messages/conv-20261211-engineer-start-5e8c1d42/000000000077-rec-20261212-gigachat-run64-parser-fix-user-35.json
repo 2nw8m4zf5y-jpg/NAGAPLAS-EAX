@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261212-gigachat-run64-parser-fix-user-35",
+  "conversation_id": "conv-20261211-engineer-start-5e8c1d42",
+  "turn_id": "turn-20261212-gigachat-run64-parser-fix-35",
+  "sequence": 77,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-12T05:18:33.305Z",
+  "previous_record_id": "rec-20261212-pr14-merge-gigachat-run-assistant-34",
+  "previous_record_blob_sha": "6e22a51adeb743a7038db9671ee234d3315ebd94",
+  "content_format": "text/markdown",
+  "content": "ValueError: CONTRACT_REVIEW_QUALITY_GATE: FINDING EVIDENCE ADDENDUM содержит неизвестный Finding ID: C02-B01; FINDING EVIDENCE ADDENDUM содержит неизвестный Finding ID: C02-B02; FINDING EVIDENCE ADDENDUM содержит неизвестный Finding ID: C02-B03; SOURCE COVERAGE ADDENDUM для PART-001.md не содержит отдельную дословную цитату; SOURCE COVERAGE ADDENDUM для PART-002.md не содержит отдельную дословную цитату; SOURCE COVERAGE ADDENDUM для PART-004.md не содержит отдельную дословную цитату; В отчёте отсутствуют точные ссылки на переданные части: PART-001.md, PART-002.md, PART-004.md\nError: Process completed with exit code 1."
+}
