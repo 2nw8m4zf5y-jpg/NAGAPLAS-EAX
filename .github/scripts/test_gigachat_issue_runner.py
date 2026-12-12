@@ -1181,7 +1181,7 @@ class GigaChatSeverityGroupFindingTests(unittest.TestCase):
             for number in range(1, 116)
         )
         context = runner.contract_retry_source_context(
-            report, [("PART-003.md", source)]
+            report, [("PART-003.md", source)], include_full_invalid_parts=True
         )
         self.assertIn("FULL ORIGINAL SOURCE PART (invalid model range): PART-003.md", context)
         self.assertIn("0001 | Source line 1.", context)

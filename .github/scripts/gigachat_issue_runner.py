@@ -1644,7 +1644,9 @@ def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_
         "===== SOURCE FILE: " + name + " =====\n" + source_by_name[name]
         for name in ordered_names
     )
-    targeted_source_context = contract_retry_source_context(\n        finding_context, files, include_full_invalid_parts=bool(finding_ids)\n    ) if finding_context else ""
+    targeted_source_context = contract_retry_source_context(
+        finding_context, files, include_full_invalid_parts=bool(finding_ids)
+    ) if finding_context else ""
     if finding_ids:
         finding_manifest = ", ".join(finding_ids)
         request = (
