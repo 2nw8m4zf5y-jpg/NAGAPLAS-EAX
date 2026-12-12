@@ -272,6 +272,65 @@ class ScopeCoverageNormalizationTests(unittest.TestCase):
         self.assertIn("C02-B01: PART-001.md:26-26", normalized)
 
 
+class FindingReferenceTagTests(unittest.TestCase):
+    def test_output_gate_extracts_id_with_requirement_reference_parenthesis(self):
+        report = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B01 (R-08)**",
+            "- **Severity:** BLOCKER",
+            "PART-003.md:26-26",
+            "ЦИТАТА: «source sentence»"
+        ])
+        files = [("PART-003.md", "0026 | source sentence")]
+        issues = runner.contract_output_issues(report, files)
+        self.assertFalse(any("Finding C02-B01" in issue for issue in issues))
+        self.assertFalse(any("не имеет уникального ID finding" in issue for issue in issues))
+        self.assertEqual(["C02-B01"], list(runner.contract_finding_blocks(report)))
+
+    def test_invalid_local_range_with_requirement_tag_targets_the_finding_for_repair(self):
+        report = "\n".join([
+            "### MINOR FINDINGS",
+            "1. **ID: C02-B08 (R-08)**",
+            "- **Severity:** MINOR",
+            "PART-003.md:113-119",
+            "ЦИТАТА: «source sentence»"
+        ])
+        files = [("PART-003.md", "0026 | source sentence")]
+        issues = runner.contract_output_issues(report, files)
+        finding_ids, missing_parts = runner.contract_repair_targets(issues)
+        self.assertIn("C02-B08", finding_ids)
+        self.assertEqual(["PART-003.md"], missing_parts)
+
+    def test_duplicate_normalization_recognizes_requirement_reference_tags(self):
+        report = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B01 (R-08)**",
+            "2. **ID: C02-B01 (R-09)**"
+        ])
+        normalized, changes = runner.contract_normalize_duplicate_finding_ids(report)
+        self.assertIn("ID: C02-B01-DUP-02 (R-09)", normalized)
+        self.assertEqual("C02-B01-DUP-02", changes[0]["normalized_id"])
+        self.assertEqual(
+            ["C02-B01", "C02-B01-DUP-02"],
+            list(runner.contract_finding_blocks(normalized))
+        )
+
+    def test_repair_addendum_header_normalizes_requirement_reference_suffix(self):
+        response = "\n".join([
+            "## FINDING EVIDENCE ADDENDUM",
+            "### ID: C02-B01 (R-08)",
+            "PART-003.md:26-26",
+            "ЦИТАТА: «source sentence»"
+        ])
+        entries = runner.contract_extract_addendum_entries(
+            response, "## FINDING EVIDENCE ADDENDUM", ["C02-B01"]
+        )
+        self.assertEqual(
+            ["### C02-B01\nPART-003.md:26-26\nЦИТАТА: «source sentence»"],
+            entries
+        )
+
+
 class ContractOutputGateTests(unittest.TestCase):
     def test_rejects_findings_without_line_citations(self):
         issues = runner.contract_output_issues(

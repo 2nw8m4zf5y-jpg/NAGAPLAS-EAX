@@ -249,7 +249,7 @@ def contract_output_issues(answer_text, files):
     id_line_pattern = re.compile(
         r"(?im)^\s*(?:\*\*)?(?:FINDING\s+)?ID\s*:\s*"
         r"([A-Za-z0-9][A-Za-z0-9_-]*)"
-            r"(?:\s*\((?:BLOCKER|MAJOR|MINOR|OBSERVATION)\))?\s*(?:\*\*)?\s*$"
+            r"(?:\s*\([^)]*\))?\s*(?:\*\*)?\s*$"
     )
     finding_list_pattern = re.compile(
         r"(?im)^\s*(?:[-*+]\s+|\d+\.\s+)(?:\*\*)?"
@@ -286,7 +286,7 @@ def contract_output_issues(answer_text, files):
         legacy_pattern = re.compile(
             r"(?im)^\s*(?:[-*+]\s+)?(?:\d+\.\s*)?(?:\*\*)?ID\s*:\s*"
             r"([A-Za-z0-9][A-Za-z0-9_-]*)"
-            r"(?:\s*\((?:BLOCKER|MAJOR|MINOR|OBSERVATION)\))?\s*(?:\*\*)?\s*$"
+            r"(?:\s*\([^)]*\))?\s*(?:\*\*)?\s*$"
         )
         findings = [(match.start(), match.group(1), "FINDING") for match in legacy_pattern.finditer(report_text)]
 
@@ -311,7 +311,8 @@ def contract_output_issues(answer_text, files):
         )
         addendum_text = answer_text[finding_addendum_heading.end():addendum_end]
         headers = list(re.finditer(
-            r"(?im)^###\s+(?:FINDING\s+)?([A-Za-z0-9][A-Za-z0-9_-]*)\s*$",
+            r"(?im)^###\s+(?:FINDING\s+)?([A-Za-z0-9][A-Za-z0-9_-]*)"
+            r"(?:\s*\([^)]*\))?\s*$",
             addendum_text
         ))
         for index, header in enumerate(headers):
@@ -598,7 +599,7 @@ def contract_normalize_duplicate_finding_ids(answer_text):
         re.compile(
             r"(?im)^\s*(?:[-*+]\s+)?(?:\d+\.\s*)?(?:\*\*)?(?:FINDING\s+)?ID\s*:\s*"
             r"([A-Za-z0-9][A-Za-z0-9_-]*)"
-            r"(?:\s*\((?:BLOCKER|MAJOR|MINOR|OBSERVATION)\))?\s*(?:\*\*)?\s*$"
+            r"(?:\s*\([^)]*\))?\s*(?:\*\*)?\s*$"
         ),
         re.compile(
             r"(?im)^\s*[-*+]\s+(?:\*\*)?"
@@ -672,7 +673,7 @@ def contract_finding_blocks(original_answer):
         re.compile(
             r"(?im)^\s*(?:[-*+]\s+)?(?:\d+\.\s*)?(?:\*\*)?(?:FINDING\s+)?ID\s*:\s*"
             r"([A-Za-z0-9][A-Za-z0-9_-]*)"
-            r"(?:\s*\((?:BLOCKER|MAJOR|MINOR|OBSERVATION)\))?\s*(?:\*\*)?\s*$"
+            r"(?:\s*\([^)]*\))?\s*(?:\*\*)?\s*$"
         ),
         re.compile(
             r"(?im)^\s*[-*+]\s+(?:\*\*)?"
@@ -745,7 +746,7 @@ def contract_extract_addendum_entries(response_text, section_heading, expected_h
     section = (response_text or "")[section_start:]
     headers = list(re.finditer(
         r"(?im)^###\s+(?:(?:FINDING\s+)?ID\s*:\s*)?([A-Za-z0-9][A-Za-z0-9_.-]*)"
-        r"(?:\s*\((?:BLOCKER|MAJOR|MINOR|OBSERVATION)\))?\s*$",
+        r"(?:\s*\([^)]*\))?\s*$",
         section
     ))
     actual_headers = [match.group(1) for match in headers]
