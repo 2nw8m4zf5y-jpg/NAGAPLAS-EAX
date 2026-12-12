@@ -903,7 +903,7 @@ class ContractOutputGateTests(unittest.TestCase):
         files = [("PART-004.md", "0001 | The exact source uses BIMOB in uppercase.")]
         with self.assertRaisesRegex(ValueError, "точным учётом регистра"):
             runner.contract_normalize_source_coverage_entries(
-                ["### PART-004.md\\nЦИТАТА: «The exact source uses Bimob in uppercase.»"],
+                ["### PART-004.md\nЦИТАТА: «The exact source uses Bimob in uppercase.»"],
                 files
             )
 
