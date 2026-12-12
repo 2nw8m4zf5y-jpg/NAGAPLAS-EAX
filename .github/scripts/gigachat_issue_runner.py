@@ -1671,6 +1671,7 @@ def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_
             "использовал в анализе этой партии. Выбирай обычный содержательный текст, а не заголовок, метаданные или пустые строки. "
             "Не возвращай цитату и не пересказывай содержимое: runner извлечёт точный текст выбранного диапазона из исходника "
             "и сам сформирует дословную цитату. Укажи только существующий локальный диапазон; runner проверит его границы. "
+            "Если часть фактически не изучена, укажи UNREVIEWED и краткую причину; Quality Gate не примет непокрытую часть. "
             "UNREVIEWED и краткую причину; Quality Gate не примет непокрытую часть. "
             "Не создавай Findings, severity, выводы или другие разделы.\n\n"
             "ОБЯЗАТЕЛЬНЫЕ ЧАСТИ В ПОРЯДКЕ ВЫВОДА: " + part_manifest + ".\n\n"
@@ -1768,7 +1769,7 @@ def contract_normalize_source_coverage_entries(entries, files):
             and not metadata_pattern.match(line)
         ]
         if not substantive_lines:
-            raise ValueError("Source coverage для " + part + " выбрал только заголовки/метаданные/пустые строки, а не содержимое.")
+            raise ValueError("Source coverage для " + part + " выбрал только заголовок, метаданные или пустые строки, а не содержимое.")
         exact_quote = " ".join(selected_lines).strip()
         if len(exact_quote) < 20:
             raise ValueError("Source coverage для " + part + " слишком короткий и не подтверждает фактическое покрытие.")

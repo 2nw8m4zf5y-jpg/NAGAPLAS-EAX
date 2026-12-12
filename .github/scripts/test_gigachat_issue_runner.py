@@ -1409,7 +1409,7 @@ class ContractOutputGateTests(unittest.TestCase):
             "0001 | # ADR-006 title\n0002 | \n0003 | **Рабочий документ восстановления источника. Не является историческим оригиналом ADR-006 Rev 2.**\n0004 | **Статус:** RECOVERY WORKING COPY / NON-NORMATIVE / NOT APPROVED"
         )]
         raw_entries = ["### PART-001.md\nPART-001.md:1-4"]
-        with self.assertRaisesRegex(ValueError, "заголовки/метаданные/пустые строки"):
+        with self.assertRaisesRegex(ValueError, "заголовок, метаданные или пустые строки"):
             runner.contract_normalize_source_coverage_entries(raw_entries, files)
 
     def test_source_coverage_normalizer_resolves_verbatim_quote_to_exact_range(self):
@@ -1735,10 +1735,10 @@ class ContractOutputGateTests(unittest.TestCase):
         self.assertIn("## SOURCE COVERAGE ADDENDUM", coverage_prompt)
         self.assertIn("PART-001.md, PART-004.md", coverage_prompt)
         self.assertIn("First finding evidence.", coverage_prompt)
-        self.assertIn("сохранив регистр", coverage_prompt)
+        self.assertIn("локальную ссылку вида PART-NNN.md:line-line", coverage_prompt)
         self.assertIn("обычный содержательный текст", coverage_prompt)
-        self.assertIn("Не указывай номера строк или диапазоны", coverage_prompt)
-        self.assertIn("runner сам найдёт", coverage_prompt)
+        self.assertIn("Не возвращай цитату", coverage_prompt)
+        self.assertIn("runner извлечёт точный текст", coverage_prompt)
         self.assertNotIn("SOURCE FILE: PART-002.md", coverage_prompt)
         self.assertNotIn("SOURCE FILE: PART-003.md", coverage_prompt)
         self.assertNotIn("Создай новый полный отчёт", prompt)
