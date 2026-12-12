@@ -1039,8 +1039,6 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
             reason_parts = []
             if unsupported_marker.group(1).strip():
                 reason_parts.append(unsupported_marker.group(1).strip())
-            if unsupported_marker.group(1).strip():
-                reason_parts.append(unsupported_marker.group(1).strip())
             for line in lines[1:]:
                 if citation_pattern.search(line):
                     continue
@@ -1143,7 +1141,7 @@ def contract_finding_evidence_retry_prompt(original_prompt, previous_answer, fin
         + (previous_answer or "[пустой ответ]")
         + (("\n\nТОЧНЫЕ СТРОКИ ИСХОДНИКА ДЛЯ ВЫБОРА ДИАПАЗОНА:\n"
             + exact_source_context
-            + "\nВыбери из этих строк ровно один диапазон длиной не более десяти последовательных строк. "
+             + "\nВыбери диапазон внутри исходной ссылки этого Finding: до десяти строк для подтверждённого Finding и до тридцати для UNSUPPORTED. "
             "Верни только ссылку PART-NNN.md:ПЕРВАЯ-ПОСЛЕДНЯЯ. Не цитируй и не пересказывай исходник: "
             "runner сам извлечёт точный текст.")
            if exact_source_context else "")
