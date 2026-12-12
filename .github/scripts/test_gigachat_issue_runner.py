@@ -483,6 +483,25 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         )
         self.assertNotIn("СТРОКА-30", normalized[0])
 
+    def test_finding_entry_normalizer_rejects_unsupported_with_explanation(self):
+        raw_entries = ["\n".join([
+            "### C02-B01",
+            "**UNSUPPORTED: source does not establish this claim**",
+            "ЦИТАТА: «Exact source sentence here»"
+        ])]
+        files = [("PART-003.md", "0026 | Exact source sentence here")]
+        with self.assertRaisesRegex(ValueError, "marked UNSUPPORTED"):
+            runner.contract_normalize_finding_addendum_entries(raw_entries, files)
+
+    def test_finding_entry_normalizer_accepts_punctuation_after_closing_quote(self):
+        raw_entries = ["\n".join([
+            "### C02-B01",
+            "ЦИТАТА: «Exact source sentence here»."
+        ])]
+        files = [("PART-003.md", "0026 | Exact source sentence here")]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw_entries, files)
+        self.assertIn("PART-003.md:26-26", normalized[0])
+
     def test_finding_entry_normalizer_rejects_unsupported_status_even_with_quote(self):
         raw_entries = ["\n".join([
             "### C02-B01",

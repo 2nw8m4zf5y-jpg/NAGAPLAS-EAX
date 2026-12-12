@@ -844,7 +844,7 @@ def contract_normalize_finding_addendum_entries(entries, files):
     """Discard model-supplied line references and derive verified citations from exact quotes."""
     normalized_entries = []
     quote_pattern = re.compile(
-        r"(?im)^\s*(?:[-*+]\s+)?(?:\*\*)?ЦИТАТА\s*:(?:\*\*)?\s*[«\"](.+?)[»\"]\s*$"
+        r"(?im)^\s*(?:[-*+]\s+)?(?:\*\*)?ЦИТАТА\s*:(?:\*\*)?\s*[«“\"](.+?)[»”\"](?:[.,;:!?])?\s*$"
     )
     for entry in entries:
         lines = (entry or "").splitlines()
@@ -853,7 +853,7 @@ def contract_normalize_finding_addendum_entries(entries, files):
         header = re.fullmatch(r"###\s+([A-Za-z0-9][A-Za-z0-9_-]*)", lines[0].strip())
         if not header:
             raise ValueError("Finding evidence block имеет некорректный ID header.")
-        if re.search(r"(?im)^\s*(?:\*\*)?UNSUPPORTED(?:\*\*)?\s*$", entry):
+        if re.search(r"(?i)\bUNSUPPORTED\b", entry):
             raise ValueError(
                 "Finding " + header.group(1) + " marked UNSUPPORTED by the model; evidence cannot be promoted."
             )
