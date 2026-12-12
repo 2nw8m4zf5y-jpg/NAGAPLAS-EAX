@@ -880,14 +880,14 @@ class ContractOutputGateTests(unittest.TestCase):
     def test_source_coverage_normalizer_resolves_verbatim_quote_to_exact_range(self):
         files = [(
             "docs/PART-004.md",
-            "0001 | # Heading only\\n0002 | This is the substantive source passage selected during the audit."
+            "0001 | # Heading only\n0002 | This is the substantive source passage selected during the audit."
         )]
         raw_entries = [
-            "### PART-004.md\\nЦИТАТА: «This is the substantive source passage selected during the audit.»"
+            "### PART-004.md\nЦИТАТА: «This is the substantive source passage selected during the audit.»"
         ]
         entries = runner.contract_normalize_source_coverage_entries(raw_entries, files)
         self.assertEqual(
-            ["### PART-004.md\\nPART-004.md:2-2\\nЦИТАТА: «This is the substantive source passage selected during the audit.»"],
+            ["### PART-004.md\nPART-004.md:2-2\nЦИТАТА: «This is the substantive source passage selected during the audit.»"],
             entries
         )
 
@@ -895,7 +895,7 @@ class ContractOutputGateTests(unittest.TestCase):
         files = [("PART-004.md", "0001 | A substantive passage from the source document.")]
         with self.assertRaisesRegex(ValueError, "не найдена"):
             runner.contract_normalize_source_coverage_entries(
-                ["### PART-004.md\\nЦИТАТА: «A different sentence not present in the source document.»"],
+                ["### PART-004.md\nЦИТАТА: «A different sentence not present in the source document.»"],
                 files
             )
 
@@ -1188,7 +1188,8 @@ class ContractOutputGateTests(unittest.TestCase):
         self.assertIn("## SOURCE COVERAGE ADDENDUM", coverage_prompt)
         self.assertIn("PART-001.md, PART-004.md", coverage_prompt)
         self.assertIn("First finding evidence.", coverage_prompt)
-        self.assertIn("Не выбирай строку 1 только потому, что она первая", coverage_prompt)
+        self.assertIn("дословно скопированное", coverage_prompt)
+        self.assertIn("Не указывай номера строк или диапазоны", coverage_prompt)
         self.assertIn("runner извлечёт", coverage_prompt)
         self.assertNotIn("SOURCE FILE: PART-002.md", coverage_prompt)
         self.assertNotIn("SOURCE FILE: PART-003.md", coverage_prompt)
