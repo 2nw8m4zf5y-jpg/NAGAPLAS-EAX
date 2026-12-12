@@ -24,6 +24,11 @@ The source file and all 19 PART files remain unchanged by this work. This cross-
 
 ### 1.1 Roadmap alignment
 
+### 1.2 Repository integrity note
+
+During authoring, one GitHub contents-API update unexpectedly created a single documentation-only commit on `main` (`629b0a013abe5db8d0614aae64525b49acb6e567`) instead of the work branch. The only changed path was `docs/gigachat/reports/ADR006_C02_EPC_PAIRWISE_ORACLE_20261212.md`; no ADR source, PART file, Runner, CI, secret, or product file was changed. The commit was immediately reverted by normal fast-forward commit `ed71fda357cc2e9c1a908595b9d45834afc4eb7f`, whose tree SHA `33f3d2c7c6615ec27e09d2dbf4739da2155e2ee2` exactly matches the pre-incident main tree. The EPC note now resides on this work branch. Main's content tree is restored; its history retains the transparent add/revert pair.
+
+
 The latest located roadmap artifact is `NAGAPLAS_MASTER_ROADMAP_v2.1_2026-12-07_PARTIALLY_UPDATED.docx`. It labels itself `PARTIALLY UPDATED / NOT FINAL` and records acceptance as `NOT ACCEPTED`. It defines a Stage 0 called “Contract & Geometry Evidence” around PC-018.2, but a text search of this artifact found no explicit `ADR-006` or `C-02/R-08` mapping.
 
 Accordingly, this task is treated as the owner's explicitly assigned **AUDIT / DESIGN ONLY** work in NAGAPLAS-EAX. I do not invent a roadmap stage, axis, group, or function mapping for ADR-006. Roadmap alignment for this exact contract is `BLOCKED / NOT VERIFIED` until an owner-approved roadmap source explicitly maps it. This does not block the bounded read-only contract review; it blocks claims of product-roadmap alignment or product execution.
@@ -211,7 +216,7 @@ The source first says that `A_min=[min_i a_i^-, min_i a_i^+]` “is not a correc
 
 The subsequent lower gap formula `g_AB_lo=down(minB_lo-maxA_hi)` is a sound lower enclosure of `min(B)-max(A)`, provided every projection interval is a genuine outward enclosure and `down` is a correctly directed primitive.
 
-One additional semantics point remains: §22.2 states the physical-clearance target using `gap ≥ d_phys`, while §23.14.8 requires the strict inequality `g_lo > d_phys*norm_hi`. The latter is conservative and sound, but rejects the equality boundary. If exact equality is intended to satisfy “at least (d_phys),” the comparison should use a proven outward upper bound for the threshold and a non-strict comparison; otherwise the contract must explicitly define strict separation. This is a contract-completeness issue, not evidence that the current strict test can falsely certify an unsafe result.
+One additional semantics point remains: §22.2 states the physical-clearance target using `gap ≥ d_phys`, while §23.14.8 requires the strict inequality `g_lo > d_phys*norm_hi`. The latter is conservative and sound, but rejects the equality boundary. If exact equality is intended to satisfy “at least d_phys,” the comparison should use a proven outward upper bound for the threshold and a non-strict comparison; otherwise the contract must explicitly define strict separation. This is a contract-completeness issue, not evidence that the current strict test can falsely certify an unsafe result.
 
 **Disposition:** extrema enclosure equations are `PROVEN SOUND` as conservative interval bounds; §23.14.8 wording is `NEEDS CLARIFICATION`; equality policy is `UNDERSPECIFIED`; actual directed-rounding primitives remain `NOT SPECIFIED / NOT IMPLEMENTED`.
 
