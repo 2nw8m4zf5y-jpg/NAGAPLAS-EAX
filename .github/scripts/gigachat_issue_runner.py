@@ -1389,8 +1389,6 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
                     )
             citations = [selected]
         if unsupported_marker:
-            if quote_matches:
-                raise ValueError("Finding " + finding_id + " marked UNSUPPORTED must not include a supporting quote.")
             if len(citations) != 1:
                 raise ValueError("Finding " + finding_id + " marked UNSUPPORTED must include one reviewed local source range.")
             part = citations[0].group(1)
