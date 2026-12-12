@@ -119,7 +119,8 @@ class FindingEvidenceRepairTests(unittest.TestCase):
             ["C02-B01 has two quote lines"]
         )
         self.assertIn("ОДНА ПОВТОРНАЯ ПОПЫТКА", prompt)
-        self.assertIn("### ID без префикса ID:", prompt)
+        self.assertIn("### C02-B01", prompt)
+        self.assertIn("Не пиши ID: перед ID.", prompt)
         self.assertIn("C02-B01, C02-B03", prompt)
         self.assertIn("C02-B01 has two quote lines", prompt)
         self.assertIn("duplicate quote", prompt)
