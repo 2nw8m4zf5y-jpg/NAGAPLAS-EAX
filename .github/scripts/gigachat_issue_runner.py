@@ -1495,7 +1495,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
         )
     return normalized_entries
 
-def contract_retry_source_context(previous_answer, files):
+def contract_retry_source_context(previous_answer, files, include_full_invalid_parts=False):
     """Expand only model-cited ranges into exact numbered source lines for a focused retry."""
     source_by_name = {
         os.path.basename(path): text
@@ -1528,9 +1528,8 @@ def contract_retry_source_context(previous_answer, files):
             number not in numbered for number in range(first, last + 1)
         ):
             # An invalid model citation cannot provide a trustworthy narrow window.
-            # Supply the complete original PART (once) so the repair can select
-            # verbatim evidence from that same source without inventing line numbers.
-            if numbered:
+            # Only targeted Finding repairs may receive the complete original PART.
+            if include_full_invalid_parts and numbered:
                 full_source_parts.add(part)
                 source_lines = [
                     f"{number:04d} | {content}"
@@ -1645,7 +1644,7 @@ def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_
         "===== SOURCE FILE: " + name + " =====\n" + source_by_name[name]
         for name in ordered_names
     )
-    targeted_source_context = contract_retry_source_context(finding_context, files) if finding_context else ""
+    targeted_source_context = contract_retry_source_context(\n        finding_context, files, include_full_invalid_parts=bool(finding_ids)\n    ) if finding_context else ""
     if finding_ids:
         finding_manifest = ", ".join(finding_ids)
         request = (

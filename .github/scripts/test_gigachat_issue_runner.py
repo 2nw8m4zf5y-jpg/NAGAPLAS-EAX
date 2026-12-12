@@ -227,13 +227,34 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         self.assertIn("0026 | Exact source line twenty-six", context)
         self.assertIn("0028 | Exact source line twenty-eight", context)
 
-    def test_retry_source_context_uses_full_same_part_fallback_for_invalid_ranges(self):
+    def test_retry_source_context_ignores_invalid_or_unavailable_ranges(self):
         previous = "PART-003.md:28-26\nPART-999.md:1-1\nPART-003.md:1-99"
         files = [("PART-003.md", "0026 | Exact source line")]
-        context = runner.contract_retry_source_context(previous, files)
+        self.assertEqual("", runner.contract_retry_source_context(previous, files))
+
+    def test_targeted_finding_repair_uses_full_same_part_fallback_for_invalid_ranges(self):
+        previous = "PART-003.md:28-26\nPART-999.md:1-1\nPART-003.md:1-99"
+        files = [("PART-003.md", "0026 | Exact source line")]
+        context = runner.contract_retry_source_context(
+            previous, files, include_full_invalid_parts=True
+        )
         self.assertIn("FULL ORIGINAL SOURCE PART (invalid model range): PART-003.md", context)
         self.assertIn("0026 | Exact source line", context)
         self.assertNotIn("PART-999.md", context)
+
+    def test_finding_repair_prompt_includes_full_part_for_invalid_original_range(self):
+        files = [("PART-003.md", "0001 | Exact source line one.\n0002 | Exact source line two.")]
+        original = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B01** (PART-003.md:99-101)",
+            "Description of the original Finding."
+        ])
+        prompt = runner.contract_evidence_repair_prompt(
+            ["C02-B01"], [], files, original
+        )
+        self.assertIn("FULL ORIGINAL SOURCE PART (invalid model range): PART-003.md", prompt)
+        self.assertIn("0001 | Exact source line one.", prompt)
+        self.assertIn("0002 | Exact source line two.", prompt)
 
     def test_finding_retry_prompt_includes_exact_source_lines_for_model_citations(self):
         files = [("PART-003.md", "0026 | Exact source line twenty-six")]
