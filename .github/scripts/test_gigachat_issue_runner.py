@@ -12,6 +12,13 @@ runner = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(runner)
 
 
+class ContractOutputBudgetTests(unittest.TestCase):
+    def test_contract_review_has_safe_output_headroom_and_compact_report_budget(self):
+        self.assertEqual(8000, runner.MAX_CONTRACT_OUTPUT_TOKENS)
+        self.assertIn("не более 5 500 токенов", runner.CONTRACT_SYSTEM)
+        self.assertIn("не более 12 уникальных тестов", runner.CONTRACT_SYSTEM)
+        self.assertIn("каждый исходный ID без пропусков", runner.CONTRACT_SYSTEM)
+
 class ContractOutputGateTests(unittest.TestCase):
     def test_rejects_findings_without_line_citations(self):
         issues = runner.contract_output_issues(
