@@ -320,9 +320,9 @@ def contract_group_finding_markers(section_text):
     # list item: **C02-B01: finding title**. This is still a Finding marker inside
     # a severity group, but requirement IDs such as R-08 must not be captured.
     bold_title_pattern = re.compile(
-        r"(?im)^\\s*(?:[-*+]\\s+|\\d+\\.\\s+)?\\*\\*"
-        r"(?!(?:ID|BLOCKER|MAJOR|MINOR|OBSERVATION)\\b|R-\\d+\\b)"
-        r"([A-Za-z0-9][A-Za-z0-9_-]*)\\s*[:：].*?\\*\\*\\s*$"
+        r"(?im)^\s*(?:[-*+]\s+|\d+\.\s+)?\*\*"
+        r"(?!(?:ID|BLOCKER|MAJOR|MINOR|OBSERVATION)\b|R-\d+\b)"
+        r"([A-Za-z0-9][A-Za-z0-9_-]*)\s*[:：].*?\*\*\s*$"
     )
     markers.extend(
         (match.start(1), match.group(1), None, None)

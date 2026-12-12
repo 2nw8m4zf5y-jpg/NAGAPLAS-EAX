@@ -1050,7 +1050,7 @@ class SingleLineEvidenceCitationTests(unittest.TestCase):
 
 class GigaChatBoldFindingTitleTests(unittest.TestCase):
     def test_bold_finding_titles_are_parsed_without_misclassifying_requirement_ids(self):
-        report = "\\n".join([
+        report = "\n".join([
             "## FINDINGS",
             "### BLOCKER FINDINGS",
             "**C02-B01: first blocker finding**",
@@ -1066,7 +1066,7 @@ class GigaChatBoldFindingTitleTests(unittest.TestCase):
         ])
         blocks = runner.contract_finding_blocks(report)
         self.assertEqual(["C02-B01", "C02-M01"], list(blocks))
-        files = [("PART-003.md", "\\n".join([
+        files = [("PART-003.md", "\n".join([
             "0028 | An exact source quote that supports this finding.",
             "0029 | A second exact source quote that supports this finding."
         ]))]
@@ -1074,7 +1074,7 @@ class GigaChatBoldFindingTitleTests(unittest.TestCase):
         self.assertEqual([], issues)
 
     def test_bold_title_parser_does_not_capture_requirement_ids(self):
-        markers = runner.contract_group_finding_markers("\\n".join([
+        markers = runner.contract_group_finding_markers("\n".join([
             "**R-08: requirement reference**",
             "**C02-B01: actual finding**"
         ]))
