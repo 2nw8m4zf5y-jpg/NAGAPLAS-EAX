@@ -634,16 +634,16 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         self.assertIn("REVIEWED SOURCE RANGE: PART-003.md:26-26", normalized[0])
 
     def test_unsupported_addendum_discards_quoted_sentence_with_terminal_period(self):
-        original = "\\n".join([
+        original = "\n".join([
             "## FINDINGS",
             "### OBSERVATION FINDINGS",
             "1. **ID: C02-B12 (OBSERVATION)**",
             "A source passage was reviewed but does not establish the asserted rule."
         ])
-        files = [("PART-002.md", "\\n".join(
+        files = [("PART-002.md", "\n".join(
             f"{number:04d} | Exact source line {number}." for number in range(63, 73)
         ))]
-        raw = "\\n".join([
+        raw = "\n".join([
             "## FINDING EVIDENCE ADDENDUM",
             "### C02-B12",
             "**ID: C02-B12 (OBSERVATION)**",
