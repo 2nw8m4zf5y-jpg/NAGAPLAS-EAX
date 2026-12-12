@@ -1,0 +1,493 @@
+# ADR-006 Rev 2.1 — Master Closure Roadmap
+
+**Document kind:** Engineering control roadmap  
+**Date:** 2026-12-12  
+**Status:** WORKING ROADMAP / NOT A CONTRACT AMENDMENT / NOT OWNER-APPROVED  
+**Repository:** 2nw8m4zf5y-jpg/NAGAPLAS-EAX  
+**Source mirror:** docs/gigachat/adr006/source/PART-001.md … PART-019.md  
+**Source manifest SHA-256:** 4e441480c853f6fd9930b50bcc6d484d1a259b2b05432d7c473533ec597a9f78  
+**Source extent:** 19 parts; 1,649 source lines; 148,267 Unicode characters  
+**Related candidate baseline:** ADR006_CANDIDATE_CONTRACT_REV2.1.md  
+**Related synthesis:** ADR006_ENGINEERING_SYNTHESIS_20261212.md
+
+> This roadmap organizes the work required to reach a defensible ADR-006 closure decision. It does not restore the historical original, amend source PART files, approve candidate semantics, prove production conformance, or authorize implementation. The source remains labelled RECOVERY WORKING COPY / NON-NORMATIVE / NOT APPROVED.
+
+---
+
+## 1. Mission and closure objective
+
+The objective is to move ADR-006 from a partially recovered working source and a set of candidate engineering conclusions to a complete, traceable, independently reviewed and owner-accepted contract.
+
+The roadmap covers five engineering stages and all 19 source parts:
+
+1. Requirements, provenance and initial contradictions — PART-001…PART-004.
+2. Global physical geometry and mathematical theorem scope — PART-005…PART-008.
+3. Local junction ownership, ports and coupled station feasibility — PART-009…PART-012.
+4. Exported geometry, clearance certification and floating-point obligations — PART-013…PART-016.
+5. TwoSum, interval arithmetic and compositional range assurance — PART-017…PART-019.
+
+The final outcome is not merely a report. It is a controlled closure package containing a reviewed contract candidate, stable requirement register, resolved owner decisions, mathematical proof dossier, independent oracles, finite acceptance tests, implementation-conformance evidence where applicable, independent audit, provenance record and explicit owner acceptance.
+
+## 2. Authority, source and precedence
+
+### 2.1 Source authority
+
+The current source mirror is the selected working source for this workstream. Its provenance label is preserved. It is not represented as the historical original ADR-006 Rev 2.1.
+
+The source manifest identifies 19 line-boundary parts and the source digest above. The engineering synthesis records that the five batches cover original source lines 1–399, 400–785, 786–1111, 1112–1411 and 1412–1649 respectively.
+
+### 2.2 Precedence rules
+
+When sources disagree, preserve the conflict and apply this order:
+
+1. The owner's latest explicit decision controls authorization and product-semantic choices.
+2. The selected source mirror controls what the current working source actually says.
+3. The candidate contract controls only proposed consolidated semantics; it is not normative until explicitly adopted.
+4. Mathematical proof controls only claims under its stated premises.
+5. Tests and CI control only the exact behavior actually executed against the exact identified artifact.
+6. Independent audit controls the independent-review verdict, not owner approval.
+
+Do not infer missing Appendix B, D, E or F content. Do not silently convert working R-07…R-29 labels into historically verified normative IDs. Do not silently promote C-01…C-14 or candidate defaults into approved requirements.
+
+### 2.3 Scope boundaries
+
+This is contract closure, not authorization to modify product implementation. Source PART files, the recovery working copy, product code and CI workflows remain protected unless a separate explicit authorization covers a specific change.
+
+A successful EAX Runner regression suite is not proof of geometry correctness. A mathematical proof is not proof that production code implements it. A GigaChat report is not an acceptance decision.
+
+## 3. Verified baseline at roadmap creation
+
+The following baseline is recorded from the current engineering workstream:
+
+| Item | State | Meaning |
+|---|---|---|
+| Source decomposition | VERIFIED AS REPOSITORY MANIFEST | PART-001…PART-019 are present in the source mirror |
+| Engineering review | REVIEWED | All five source batches were reviewed in the independent engineering synthesis |
+| GigaChat review of this five-stage synthesis | NOT EXECUTED | The latest five-stage engineering pass was completed without GigaChat |
+| Earlier GigaChat Stage 1 reports | REJECTED | Earlier failed reports are not retroactively accepted |
+| Candidate engineering contract | CREATED / NOT OWNER-APPROVED | Consolidated candidate exists in the related PR |
+| Mathematical dossier | PARTIALLY PROVEN | Proofs are conditional on explicitly stated premises |
+| Numerical assurance | INCOMPLETE | Several operation-level and target-conformance obligations remain |
+| Owner decisions | OPEN | Non-derivable product and numeric decisions remain |
+| Production geometry tests | NOT EXECUTED | EAX Runner tests do not count as production geometry tests |
+| Native/Kotlin and target ABI parity | NOT EXECUTED | Requires target-specific evidence |
+| Independent auditor acceptance | NOT CONDUCTED | Engineering review is not an independent auditor verdict |
+| Implementation Gate | NOT AUTHORIZED | No implementation permission follows from this roadmap |
+
+The EAX workflow run 49017241884 for the candidate PR completed with conclusion SUCCESS on head SHA ff433ed2060034736fb93240370d763bb139a745. Its scope is the configured EAX validation workflow; it does not prove ADR-006 geometry or production conformance.
+
+## 4. Five-stage roadmap
+
+### Stage 1 of 5 — Requirements, provenance and initial contradictions
+
+**Source:** PART-001…PART-004  
+**Original source lines:** 1–399  
+**Primary objective:** establish the traceable requirement model and identify contradictions without inventing missing normative text.
+
+#### Work packages
+
+- Build the source manifest and verify the identity, order, line boundaries and complete coverage of all 19 parts.
+- Extract the working requirement register R-07…R-29 and preserve the distinction between working traceability anchors and historically verified normative IDs.
+- Define the vocabulary and model terms only to the extent supported by source evidence.
+- Reconcile source claims, audit findings, candidate corrections and owner additions.
+- Reproduce the initial mathematical counterexamples:
+  - F-001: asymmetric convex miter does not guarantee positive intersection parameters.
+  - F-002: the V_out formula does not match the described perpendicular-line intersection.
+  - F-003: angle-class predicates overlap around pi.
+  - F-004: angular sorting alone does not establish deterministic output.
+  - F-005: distinguish the global boundary theorem from local junction ownership.
+- Cross-check R-09, R-10, R-16, R-18, R-24, R-28 and the other R-ID summaries against exact source ranges.
+- Build a stable Finding identity and source-citation manifest. Run-local aliases such as C02-Bxx must not be mistaken for permanent Finding IDs.
+- Record every unresolved term, absent appendix, unknown threshold and owner decision.
+
+#### Required artifacts
+
+1. Source provenance and coverage report.
+2. Stable working R-ID register.
+3. Finding register with stable IDs.
+4. Requirement-to-source-to-evidence traceability matrix.
+5. Contradiction and counterexample register.
+6. Owner decision and unknowns register.
+
+#### Exit gate S1
+
+- All four PART files are covered by exact, valid source references.
+- Every Finding has stable identity and a traceable source range or an explicit unsupported disposition.
+- No Finding relies on nonexistent lines, unsupported paraphrase or a citation outside its declared source range.
+- The distinction between source fact, mathematical result, candidate proposal and owner decision is explicit.
+- All material gaps and missing source material are recorded.
+
+**Current disposition:** Engineering review completed for this batch. Earlier GigaChat Stage 1 reports remain rejected. Formal Stage 1 acceptance is not claimed.
+
+### Stage 2 of 5 — Global physical geometry and theorem scope
+
+**Source:** PART-005…PART-008  
+**Original source lines:** 400–785  
+**Primary objective:** define the mathematical physical-footprint model and state exactly what its theorems do and do not prove.
+
+#### Work packages
+
+- Reconcile common acceptance properties: permutation invariance, atomic failure, no-op stability, edit reversibility, persistence round-trip, incremental/full equivalence, independent integrity oracle and preview/commit consistency.
+- Define the candidate finite half-strip footprint and its input domain.
+- Define the union U and exposed-boundary semantics without relying on an unqualified sector-local miter construction.
+- Review the planar arrangement predicates, coincident edges, vertex-on-edge cases, canonical boundary representation and output rounding requirements.
+- Verify the S1–S4 proof chain under its exact premises:
+  - radial/star-shaped property;
+  - angular support connectivity;
+  - connected interior;
+  - one simple polygonal boundary for the exact finite union.
+- Preserve the theorem's restrictions: common node, finite half-strips, positive finite lengths, strictly positive left and right half-thicknesses, exact mathematical geometry.
+- Reproduce the one-sided-thickness degeneracy counterexample D-01.
+- Decide how unsupported and degenerate inputs are represented: controlled rejection, a separately specified boundary-graph mode, or another explicitly approved policy. Do not invent epsilon geometry.
+- Separate physical union semantics from logical topology, host/branch identity, trim ownership and local node output.
+
+#### Required artifacts
+
+1. Formal definitions and assumption ledger.
+2. S1–S4 proof dossier with explicit hypotheses and conclusions.
+3. D-01 exact counterexample record.
+4. Independent set-membership and boundary oracle specification.
+5. Degeneracy and input-domain decision record.
+6. Canonical boundary and numeric construction obligations.
+
+#### Exit gate S2
+
+- Each theorem has a complete proof under explicit premises.
+- Every conclusion is limited to those premises.
+- Degenerate cases have explicit candidate behavior and owner disposition.
+- The independent oracle does not duplicate the production algorithm.
+- No global-union theorem is used as proof of local junction ownership.
+- The owner has accepted the physical footprint and degeneracy semantics before they become normative.
+
+**Current disposition:** Engineering review completed. S1–S4 are mathematical results under candidate assumptions, not proof of production arrangement correctness or historical source conformance.
+
+### Stage 3 of 5 — Local ownership, interface ports and coupled feasibility
+
+**Source:** PART-009…PART-012  
+**Original source lines:** 786–1111  
+**Primary objective:** turn global physical geometry into a correct local junction contract with explicit endpoint ownership and port constraints.
+
+#### Work packages
+
+- Define the local output domain and clip incident footprints to endpoint-owned trim intervals.
+- Define boundary fragments, interface ports and the regular wall-body interval.
+- Prove and test interval ownership:
+  - endpoint trims are nonnegative;
+  - trim sum does not exceed wall length;
+  - endpoint intervals and regular body cover the edge without gaps or positive-length double ownership.
+- Separate physical boundary geometry from logical Wall/Node identity and host/branch ownership.
+- Define Exact Port Clearance (EPC) as separate obligations:
+  1. relative-interior port disjointness from every other closed clipped footprint;
+  2. no forbidden arrangement vertex, crossing or coincident interval on the port;
+  3. exact canonical full-port representation and seam ownership.
+- Preserve the exact pairwise oracle and the distinction between a strict sufficient station threshold and a complete endpoint-owned feasibility definition.
+- Specify the coupled station-feasibility system. A fast sufficient test must not report infeasibility merely because its sufficient inequality fails.
+- Prove the active-piece/disjunctive solver's completeness only if all feasible pieces are enumerated and the objective and deterministic tie-break are specified.
+- Define duplicate same-direction ray behavior. Do not silently merge logical identities.
+- Define short-wall behavior:
+  - trim equality: one shared seam identity or an explicitly selected rejection;
+  - trim overrun: atomic rejection or an explicitly approved joint-cluster model.
+- Define deterministic output under input permutation and stable logical IDs.
+- Connect R-07 priority, R-08 local geometry, R-10 bevel, R-12 eligibility, R-19 transactions and R-27 edge intervals.
+
+#### Required artifacts
+
+1. Local ownership contract.
+2. Port and EPC formal contract.
+3. Pairwise exact oracle and adversarial fixtures.
+4. Coupled station-feasibility proof and finite solver specification.
+5. Duplicate-ray and short-wall decision records.
+6. Differential test register for local arrangement and any analytic fast path.
+
+#### Exit gate S3
+
+- Every local fragment and port has unambiguous ownership.
+- No remote wall cap leaks into a local junction result.
+- Port clearance and full-port conformity are separately checked.
+- The coupled solver is complete for the declared finite domain, or returns NOT CERTIFIED rather than false infeasibility.
+- Short-wall and duplicate-ray policies are explicit and deterministic.
+- Independent oracle fixtures cover the boundary cases and are not derived from production output alone.
+- Owner decisions affecting logical ownership and product semantics are accepted.
+
+**Current disposition:** Engineering review completed. Candidate local ownership and EPC work exists; solver completeness, owner decisions and executable production verification remain separate gates.
+
+### Stage 4 of 5 — Exported geometry, clearance certification and floating-point obligations
+
+**Source:** PART-013…PART-016  
+**Original source lines:** 1112–1411  
+**Primary objective:** make the clearance certificate and numeric assumptions sound for the exact geometry that is actually exported.
+
+#### Work packages
+
+- Define the exact exported-geometry validation gate. Validate serialized/exported vertices, not reconstructed ideal geometry.
+- Validate finite coordinates, coordinate bounds if approved, nonzero ports and nondegenerate convex quadrilaterals.
+- Establish SAT axis completeness for a convex quadrilateral versus a segment: four quadrilateral edge normals plus the segment normal, at most five axes.
+- Define outward-rounded projection extrema and both oriented separation gaps.
+- Define certificate states precisely:
+  - CERTIFIED only when a valid outward lower bound proves the selected clearance;
+  - NOT CERTIFIED when the finite certificate cannot prove clearance;
+  - INVALID_INPUT for invalid exported primitives.
+- Do not interpret NOT CERTIFIED as proof of geometric infeasibility.
+- Define whether d_phys means exact physical clearance or a computational separation margin, and specify equality semantics.
+- Re-derive every operation-level error bound for direction normalization, vertex construction, trim station and projection comparison. The earlier E_proj/E_sat_total claim must not be labelled proven unless all error sources are included.
+- Specify scaled norm or safe range guards to avoid overflow and underflow.
+- Specify robust/exact predicates for orientation, convexity, collinearity and near-degenerate geometry.
+- Specify the required floating-point profile: rounding mode, gradual underflow, FTZ/DAZ, reassociation, FMA contraction and compiler/runtime assumptions.
+- Verify the exact operation graph and target ABI behavior separately from mathematical proof.
+- Use exact dyadic or otherwise proven outward arithmetic as the oracle for interval comparisons.
+
+#### Required artifacts
+
+1. Exported-geometry validity contract.
+2. Five-axis SAT theorem and implementation specification.
+3. Exact/outward interval oracle.
+4. Complete operation-level error derivation.
+5. Numeric-domain and failure taxonomy.
+6. Per-target floating-point conformance test plan and evidence.
+
+#### Exit gate S4
+
+- The clearance target and units are owner-approved.
+- Every numerical bound is derived for the actual operation graph.
+- Rounding and compiler assumptions are explicit.
+- CERTIFIED is sound for the exported geometry.
+- Uncertainty produces NOT CERTIFIED, never a false pass.
+- Each supported target ABI has reproducible conformance evidence before implementation parity is claimed.
+
+**Current disposition:** Engineering review completed. The current projection error budget is not accepted as a proven bound; target compiler/runtime/ABI conformance remains NOT EXECUTED.
+
+### Stage 5 of 5 — TwoSum, interval arithmetic and compositional range assurance
+
+**Source:** PART-017…PART-019  
+**Original source lines:** 1412–1649  
+**Primary objective:** close the arithmetic proof and ensure that local numeric guards remain valid when operations are composed.
+
+#### Work packages
+
+- Map the specified TwoSum operation graph to the cited theorem and decide whether the contract adopts the external theorem or includes a self-contained proof.
+- State every premise needed for exact transformation: finite inputs, rounding mode, gradual underflow, no overflow and the exact operation graph.
+- Separate verification of the published theorem from verification of compiler and target execution.
+- Define IntervalAdd endpoint construction using the exact residual sign and outward predecessor/successor behavior.
+- Reproduce the composition counterexample: a valid call can produce an interval outside the next call's input bound.
+- Define terminal-output range separately from next-call input range.
+- Build static range transfer functions for addition, multiplication, square, division, square root, normalization, projection and SAT.
+- Require runtime consumer guards before operations whose preconditions are not statically established.
+- Use exact dyadic or proven upward-rounded bound arithmetic; ordinary unqualified RNE addition of bounds is insufficient.
+- Define denominator-zero, overflow, underflow, non-finite and unprovable-range behavior.
+- Propagate NOT CERTIFIED through the dependent computation without partial certificates.
+- Verify every transfer primitive against an independent exact-rational oracle.
+
+#### Required artifacts
+
+1. TwoSum theorem mapping and accepted proof record.
+2. IntervalAdd exact enclosure proof.
+3. Composition counterexample and consumer-guard contract.
+4. Transfer-function specification and range DAG rules.
+5. Exact-rational test oracle and adversarial test register.
+6. Target conformance evidence for the selected operation graph.
+
+#### Exit gate S5
+
+- TwoSum premises and proof policy are explicit.
+- IntervalAdd encloses exact results under the declared profile.
+- Composition is safe for every permitted consumer path.
+- Every transfer function has a proven outward enclosure or returns NOT CERTIFIED.
+- No unsafe arithmetic is performed before the guard.
+- Compiler/runtime/ABI conformance is verified for each supported target.
+
+**Current disposition:** Engineering review completed. The composition defect is identified; full executable transfer-function and target conformance evidence remains outstanding.
+
+## 5. PART-by-PART work map
+
+The following map is a navigation and accountability index, not a claim that every source paragraph is a separate normative requirement.
+
+| Part | Source lines | Primary review focus | Stage |
+|---|---:|---|---|
+| PART-001 | 1–? | Source identity, terminology, R-07…R-29 working register and common acceptance properties | 1 |
+| PART-002 | within 1–399 | Initial geometry examples and R-09/R-10/R-16/R-18/R-24/R-28 counterexamples | 1 |
+| PART-003 | within 1–399 | C-02 mathematical contradictions: asymmetric miter, V_out, angle overlap, determinism and proof scope | 1 |
+| PART-004 | within 1–399 | Remaining source mapping, missing material and owner-supplied clarifications | 1 |
+| PART-005 | within 400–785 | Common acceptance properties and physical footprint union direction | 2 |
+| PART-006 | within 400–785 | Exposed boundary, arrangement and mathematical model requirements | 2 |
+| PART-007 | within 400–785 | S1–S4 theorem chain and one-sided-thickness degeneracy counterexample | 2 |
+| PART-008 | within 400–785 | Strict-validity domain and consolidated candidate R-08 input policy | 2 |
+| PART-009 | within 786–1111 | Candidate R-08 contract, local ownership and acceptance obligations | 3 |
+| PART-010 | within 786–1111 | Endpoint ownership, trim intervals, interface ports and EPC clauses | 3 |
+| PART-011 | within 786–1111 | Pairwise EPC oracle, coupled station constraints and projection-error concerns | 3/4 boundary |
+| PART-012 | within 786–1111 | Margin-scaled thresholds, projection error budget and required numerical revisions | 4 |
+| PART-013 | within 1112–1411 | Exported-geometry SAT certificate and numerical range hazards | 4 |
+| PART-014 | within 1112–1411 | SAT implementation premises, exported primitive validation and floating-point environment | 4 |
+| PART-015 | within 1112–1411 | TwoSum/IntervalAdd revision material and exact fixture corrections | 4/5 boundary |
+| PART-016 | within 1112–1411 | TwoSum theorem provenance, assumptions and no-overflow proof obligations | 5 |
+| PART-017 | within 1412–1649 | IntervalAdd composition counterexample and compositional range obligations | 5 |
+| PART-018 | within 1412–1649 | Static range propagation, consumer guards and transfer-function requirements | 5 |
+| PART-019 | within 1412–1649 | Multiplication, square, division, square root, projection and SAT transfer functions | 5 |
+
+The question mark and broad line-range labels above are intentional where a part-specific line boundary was not established in the synthesis table. Before a PART is submitted to GigaChat or cited in a Finding, its exact local line count and manifest boundary must be read from manifest.json. Do not turn these navigation labels into invented line references.
+
+## 6. Cross-stage dependency order
+
+The following are engineering dependencies, not permission to skip stages:
+
+- R-07 priority and stable identity affect coincident-edge ownership, EPC endpoint ownership and R-25 tie-breaking.
+- R-08 local footprint and ports depend on R-12 eligibility and feed R-10 bevel and R-27 logical edge intervals.
+- R-10 trim construction affects R-08 local clipping and R-28 full physical clearance.
+- R-16 numeric/domain rejection must be compatible with R-08 arrangement and R-19 atomic rollback.
+- R-19 transaction semantics govern R-13 detach, R-14 move, R-15 pin, R-20 Undo/Redo and R-21 index lifecycle.
+- R-23 persistence governs the durable state of detach, pin, semantic no-op and Undo history.
+- R-24 numeric profile affects R-08 predicates, R-16 validation, R-25 snapping, R-28 clearance and the interval verifier.
+- R-27 logical trim intervals affect R-08 ports, R-10 bevel and short-wall behavior.
+- R-29 performance limits affect arrangement and interval-verifier architecture; Appendix E is unavailable.
+
+If a dependency is blocked, continue independent work that does not assume its unresolved result. Do not silently replace a hard dependency with a guessed default.
+
+## 7. Standard execution pipeline for every PART
+
+Every PART follows the same finite sequence:
+
+1. **Source inspection:** fetch the exact PART and manifest from a pinned repository revision; record blob SHA, line count and source boundaries.
+2. **Requirement extraction:** identify exact source statements, definitions, assumptions, MUST/SHOULD/MAY semantics and unresolved terms.
+3. **Traceability:** connect each claim to stable requirement and Finding IDs with exact source line ranges.
+4. **Independent analysis:** challenge the claim, search for counterexamples, boundary cases, hidden assumptions and contradictions.
+5. **Proof/oracle:** provide a formal proof where mathematical, plus an independent oracle that does not duplicate the production algorithm.
+6. **GigaChat review, when assigned:** request a bounded independent review of the exact source batch and evidence packet. Do not ask it to invent IDs, requirements, decisions or missing source.
+7. **Correction:** fix only defects within the authorized EAX tooling/documentation scope. Contract-source amendments require their own explicit approval.
+8. **Regression and evidence:** run relevant tests; preserve exact stdout, stderr, exit code, workflow run, commit SHA and artifact references.
+9. **Acceptance decision:** record ACCEPTED, NEEDS REVISION, BLOCKED or NOT SUPPORTED with precise evidence and rationale.
+10. **Read-back:** fetch the saved artifact from the repository and verify the exact persisted content and revision.
+
+No PART advances merely because a model response exists. A PART with an unresolved blocker remains open. A PART may be accepted with explicitly bounded unsupported subclaims only if the acceptance policy permits that disposition and the owner decision is recorded.
+
+## 8. GigaChat and Engineering role separation
+
+### GigaChat
+
+- Performs bounded independent source review, adversarial challenge and evidence critique.
+- Must receive the exact source files, exact line numbering, stable Finding manifest and finite output schema.
+- Must not invent source ranges, requirements, stable IDs, thresholds or owner decisions.
+- Must cite one-to-ten consecutive local source lines for each supported Finding, with verbatim source text extracted by Runner rather than model-authored quotation.
+- For unsupported claims, must provide a substantive reason and an exact reviewed source range.
+- Must not be allowed to mark a PART ACCEPTED or authorize implementation.
+
+### Engineering Assistant
+
+- Maintains the roadmap, source manifest, Runner, quality gate and evidence package.
+- Implements bounded EAX Runner corrections when authorized.
+- Independently checks mathematical derivations and builds exact oracles.
+- Verifies GigaChat output against source and acceptance criteria.
+- Preserves rejected runs and historical evidence; does not relabel them as accepted.
+- Produces the final candidate and traceable delivery package.
+
+### Independent Auditor and owner
+
+- The Independent Auditor reviews the exact final artifact/SHA and challenges the evidence independently.
+- The owner decides product semantics and accepts or rejects the contract.
+- Engineering cannot self-certify the independent audit.
+- Neither Engineering nor GigaChat can perform owner-only acceptance.
+
+## 9. Strict quality and evidence policy
+
+Every result must use the following evidence distinctions:
+
+- **PROVEN:** a valid mathematical proof under explicit premises.
+- **VERIFIED:** directly checked against an identified source, artifact or procedure.
+- **OBSERVED:** behavior directly observed in a named execution.
+- **REPORTED:** stated by a tool or prior record but not independently reproduced.
+- **HYPOTHESIS:** plausible but unproved.
+- **UNDERSPECIFIED:** required definition, premise or policy is missing.
+- **UNKNOWN:** evidence is unavailable.
+- **NOT EXECUTED:** the required check has not run.
+- **BLOCKED:** a known prerequisite prevents progress.
+
+Do not conflate:
+
+- Runner regression pass with contract-quality pass;
+- contract-quality pass with PART acceptance;
+- PART acceptance with stage acceptance;
+- mathematical proof with implementation correctness;
+- CI success with production geometry correctness;
+- independent audit with owner acceptance;
+- contract closure with Implementation Gate authorization.
+
+A timeout is not a pass. An absent Finding is not automatically a resolved Finding. An UNSUPPORTED disposition is not proof that the underlying claim is false or true. Every source citation must resolve against the exact source snapshot used for that run.
+
+## 10. Owner decisions that must be resolved
+
+The Owner Decision Register is the controlling list. At roadmap creation, the following decision groups remain material:
+
+1. R-07 JoinPriority tuple and stable total ordering.
+2. R-11 OSNAP radius, transform and hysteresis thresholds.
+3. R-12 cross-level, plane and layer eligibility beyond the selected conservative candidate restriction.
+4. R-13/R-15 persisted detach and pin semantics.
+5. R-14/R-20 command, gesture, Undo and stale-revision boundaries.
+6. R-23 canonical persistence schema, strict/recovery import and migrations.
+7. R-24 numeric domain and scale limits.
+8. R-28 physical clearance target, units and d_phys value.
+9. R-29 performance and memory budgets; Appendix E is missing.
+10. Public error identifiers and payloads.
+11. Output rounding and any accepted world-space error budget.
+12. Target floating-point execution profile and supported ABI list.
+
+Engineering-selected conservative v1 defaults in the candidate contract are proposals prepared under the owner's request to make a bounded engineering choice. They are not historical facts and are not owner-ratified normative requirements until explicitly accepted.
+
+## 11. Final ADR-006 closure package
+
+The closure package must contain:
+
+1. Pinned source manifest and verified source-part coverage.
+2. Final candidate contract with change history and explicit normative adoption status.
+3. Stable R-ID and Finding register.
+4. Complete requirement-to-source-to-test traceability matrix.
+5. Mathematical proof dossier with premises and limitations.
+6. Counterexample and adversarial fixture suite.
+7. Independent geometric and numeric oracles.
+8. Frozen finite acceptance test register.
+9. Reproducible test logs with stdout, stderr, exit codes and exact SHA.
+10. Native/Kotlin and target ABI conformance reports, if required by the accepted contract.
+11. Persistence, transaction and performance evidence.
+12. Independent Auditor report tied to the exact final artifact SHA.
+13. Owner decision record and explicit acceptance.
+14. Separate Implementation Gate decision.
+
+## 12. Global closure gates
+
+| Gate | Required result | Cannot be substituted by |
+|---|---|---|
+| G0 Source integrity | Pinned and verified 19-part source manifest and provenance | A chat summary |
+| G1 Requirements | Complete traceability and stable IDs | A model-generated overview |
+| G2 Mathematics | Proofs and exact counterexamples under explicit assumptions | Passing unit tests alone |
+| G3 Geometry/topology | Local ownership, ports, trim and degeneracy semantics accepted | Global union theorem alone |
+| G4 Numerical assurance | Sound outward bounds and target profile | An unproved epsilon or error budget |
+| G5 Transactions/persistence | Atomicity, history and import/export semantics verified | A design statement |
+| G6 Test evidence | Frozen tests executed with logs against identified artifacts | A test list marked PASS |
+| G7 Independent audit | Auditor verdict on exact final SHA | Engineering self-review |
+| G8 Owner acceptance | Explicit owner decision | CI success or assistant recommendation |
+
+Only when all mandatory gates are satisfied may the contract be presented for final owner acceptance. The final state is ADR-006 ACCEPTED/CLOSED only after the owner accepts the identified revision. Implementation Gate remains a separate decision.
+
+## 13. Change control and roadmap maintenance
+
+- This roadmap is a living control artifact with append-only decision history.
+- Every material change to source interpretation, requirement mapping, proof, candidate semantics, test, result, owner decision or acceptance state must update the affected register and this roadmap where the sequence or exit criteria change.
+- Never silently rewrite source PART files or historical audit results.
+- Every accepted change must identify the exact before/after artifact, rationale, dependency, test evidence and commit SHA.
+- If a new finding invalidates a prior proof or test, preserve the old result as historical and mark it superseded or at risk with the reason.
+- Keep the 19-PART decomposition unless an owner-approved source or scope change requires a revision.
+- The roadmap is not permission for product-code changes, source-contract mutation, merge, release or implementation.
+
+## 14. Immediate next actions
+
+1. Keep PR #81 as the current candidate engineering package; this roadmap is added to that same workstream rather than creating a duplicate contract branch.
+2. Verify this roadmap file and its source references after persistence.
+3. Run the existing EAX validation workflow on the updated PR head and inspect the exact workflow result.
+4. Keep PR #81 in draft until its document review and required acceptance decisions are complete.
+5. Resolve the outstanding owner decisions and freeze the finite acceptance register.
+6. Begin the next bounded review task only after the corresponding source packet, Runner quality gate and acceptance criteria are pinned.
+7. Conduct the independent audit against the final candidate SHA.
+8. Present the exact final revision and evidence package for owner acceptance.
+
+---
+
+**Current roadmap state:** CREATED IN PR BRANCH / NOT MERGED / NOT OWNER-APPROVED.  
+**Current contract state:** CANDIDATE / OPEN.  
+**Implementation Gate:** NOT AUTHORIZED.
