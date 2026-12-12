@@ -235,6 +235,23 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         self.assertIn("0026 | Exact source line", context)
         self.assertNotIn("PART-999.md", context)
 
+    def test_initial_finding_evidence_prompt_requests_range_not_model_authored_quote(self):
+        files = [("PART-003.md", "0007 | Exact source line supporting the finding.")]
+        original = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B01 — example finding**",
+            "PART-003.md:7-7"
+        ])
+        prompt = runner.contract_evidence_repair_prompt(
+            ["C02-B01"], [], files, original
+        )
+        self.assertIn("ровно одну локальную ссылку вида PART-NNN.md:ПЕРВАЯ-ПОСЛЕДНЯЯ", prompt)
+        self.assertIn("одну–десять последовательных строк", prompt)
+        self.assertIn("Не возвращай поле PART:, ЦИТАТА или пересказ", prompt)
+        self.assertIn("runner проверит диапазон", prompt)
+        self.assertNotIn("одну строку ЦИТАТА: «...» длиной 20–500", prompt)
+
     def test_finding_retry_prompt_includes_exact_source_lines_for_model_citations(self):
         files = [("PART-003.md", "0026 | Exact source line twenty-six")]
         original_prompt = (
@@ -251,14 +268,13 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         self.assertIn("ТОЧНЫЕ СТРОКИ ИСХОДНИКА", prompt)
         self.assertIn("0026 | Exact source line twenty-six", prompt)
         self.assertIn("ТОЧНЫЕ СТРОКИ ИСХОДНИКА ДЛЯ ВЫБОРА ДИАПАЗОНА", prompt)
-        self.assertIn("Выбери короткий точный фрагмент из этого же PART-файла", prompt)
+        self.assertIn("Выбери один короткий диапазон из этих строк", prompt)
         self.assertIn("FULL NUMBERED SOURCE FILE", prompt)
-        self.assertIn("не повторяй его", prompt)
-        self.assertIn("runner сам вычислит локальный диапазон", prompt)
-        self.assertIn("не более десяти последовательных локальных строк", prompt)
+        self.assertIn("Не возвращай ЦИТАТА", prompt)
+        self.assertIn("runner проверит диапазон", prompt)
+        self.assertIn("одну–десять последовательных строк", prompt)
         self.assertIn("PART-NNN.md:ПЕРВАЯ-ПОСЛЕДНЯЯ", prompt)
-        self.assertIn("PART-001.md:16-16", prompt)
-        self.assertIn("предпочтительно выбери одну исходную строку", prompt)
+        self.assertNotIn("invented paraphrase", prompt)
         self.assertNotIn("посимвольно", prompt)
 
     def test_finding_retry_prompt_contains_exact_errors_and_one_attempt_constraint(self):
@@ -273,7 +289,7 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         self.assertIn("Не пиши ID: перед ID.", prompt)
         self.assertIn("C02-B01, C02-B03", prompt)
         self.assertIn("C02-B01 has two quote lines", prompt)
-        self.assertIn("duplicate quote", prompt)
+        self.assertNotIn("duplicate quote", prompt)
 
     def test_finding_retry_prompt_requires_one_contiguous_source_excerpt(self):
         prompt = runner.contract_finding_evidence_retry_prompt(
@@ -282,12 +298,11 @@ class FindingEvidenceRepairTests(unittest.TestCase):
             ["C02-B05"],
             ["quote is not a continuous source excerpt"]
         )
-        self.assertIn("одним непрерывным фрагментом исходного текста", prompt)
-        self.assertIn("не склеивай соседние предложения или пункты списка", prompt)
-        self.assertIn("Выбери одно предложение или один пункт списка", prompt)
-        self.assertIn("Диапазон цитаты не должен превышать десяти последовательных локальных строк", prompt)
-        self.assertIn("При ошибке invalid local source range выбери новый точный фрагмент", prompt)
-        self.assertIn("Не повторяй отклонённую цитату", prompt)
+        self.assertIn("одну–десять последовательных строк", prompt)
+        self.assertIn("внутри исходного диапазона соответствующего Finding", prompt)
+        self.assertIn("runner проверит диапазон", prompt)
+        self.assertIn("Отклонённый ответ модели не передаётся повторно", prompt)
+        self.assertNotIn("previous rejected quote", prompt)
 
     def test_finding_addendum_validator_rejects_multiple_quotes(self):
         original = "\n".join([
