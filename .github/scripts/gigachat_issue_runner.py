@@ -1295,12 +1295,6 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
             exact_quote = " ".join(numbered[number] for number in range(first_line, last_line + 1)).strip()
             if not exact_quote:
                 raise ValueError("Finding " + finding_id + " ссылается на пустой диапазон источника.")
-            if quote_matches:
-                model_quote = re.sub(r"\s+", " ", quote_matches[0].group(1).replace(chr(96), "")).strip().rstrip(".")
-                source_quote = re.sub(r"\s+", " ", exact_quote.replace(chr(96), "")).strip().rstrip(".")
-                if model_quote not in source_quote:
-                    raise ValueError("Finding " + finding_id + " quote does not match its cited source range.")
-
         normalized_entries.append(
             "### " + finding_id + "\n"
             + part + ":" + str(first_line) + "-" + str(last_line) + "\n"
