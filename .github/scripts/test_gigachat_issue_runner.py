@@ -863,46 +863,65 @@ class ContractOutputGateTests(unittest.TestCase):
         ])
         self.assertEqual([], runner.contract_output_issues(answer, files))
 
-    def test_source_coverage_entries_are_exact_and_pass_the_strict_gate(self):
-        files = [
-            ("docs/PART-004.md", "0001 | **Header row**\n0002 | Second source line")
-        ]
-        entries = runner.contract_source_coverage_entries(["PART-004.md"], files)
+    def test_source_coverage_normalizer_derives_quote_from_selected_substantive_range(self):
+        files = [(
+            "docs/PART-004.md",
+            "0001 | # Heading only\n0002 | This is the substantive source passage selected during the audit."
+        )]
+        raw_entries = ["### PART-004.md\nPART-004.md:2-2"]
+        entries = runner.contract_normalize_source_coverage_entries(raw_entries, files)
         self.assertEqual(
-            ["### PART-004.md\nPART-004.md:1-1\nЦИТАТА: «**Header row**»"],
+            ["### PART-004.md\nPART-004.md:2-2\nЦИТАТА: «This is the substantive source passage selected during the audit.»"],
             entries
         )
-        answer = "## SOURCE COVERAGE ADDENDUM\n\n" + "\n\n".join(entries)
+        answer = runner.contract_format_source_coverage_addendum(entries)
         self.assertEqual([], runner.contract_output_issues(answer, files))
 
     def test_source_coverage_formatter_uses_real_line_breaks_and_passes_gate(self):
-        files = [("PART-004.md", "0001 | Source heading")]
-        entries = runner.contract_source_coverage_entries(["PART-004.md"], files)
+        files = [("PART-004.md", "0001 | # Heading\n0002 | A substantive passage reviewed by the model.")]
+        entries = runner.contract_normalize_source_coverage_entries(
+            ["### PART-004.md\nPART-004.md:2-2"], files
+        )
         addendum = runner.contract_format_source_coverage_addendum(entries)
         self.assertEqual(
-            "## SOURCE COVERAGE ADDENDUM\n\n### PART-004.md\nPART-004.md:1-1\nЦИТАТА: «Source heading»",
+            "## SOURCE COVERAGE ADDENDUM\n\n### PART-004.md\nPART-004.md:2-2\nЦИТАТА: «A substantive passage reviewed by the model.»",
             addendum
         )
         self.assertEqual([], runner.contract_output_issues(addendum, files))
         self.assertEqual("", runner.contract_format_source_coverage_addendum([]))
 
-    def test_source_coverage_entries_skip_ambiguous_quote_delimiters(self):
-        files = [
-            ("PART-004.md", '0001 | ambiguous "quoted" line\n0002 | Safe source line')
-        ]
-        self.assertEqual(
-            ["### PART-004.md\nPART-004.md:2-2\nЦИТАТА: «Safe source line»"],
-            runner.contract_source_coverage_entries(["PART-004.md"], files)
+    def test_source_coverage_retry_prompt_includes_exact_validator_error_and_one_part_scope(self):
+        prompt = runner.contract_source_coverage_retry_prompt(
+            "original prompt with numbered source lines",
+            "### PART-004.md\nPART-004.md:1-1",
+            "PART-004.md",
+            ["Source coverage selected only a heading."]
         )
+        self.assertIn("ОДНА ПОВТОРНАЯ ПОПЫТКА", prompt)
+        self.assertIn("PART-004.md", prompt)
+        self.assertIn("Source coverage selected only a heading.", prompt)
+        self.assertIn("Не выбирай строку 1 только потому, что она первая", prompt)
 
-    def test_source_coverage_entries_reject_missing_or_unquotable_source(self):
+    def test_source_coverage_normalizer_rejects_heading_only_and_missing_ranges(self):
+        files = [("PART-004.md", "0001 | # Heading only\n0002 | Substantive content for source coverage.")]
+        with self.assertRaisesRegex(ValueError, "только заголовок"):
+            runner.contract_normalize_source_coverage_entries(
+                ["### PART-004.md\nPART-004.md:1-1"], files
+            )
+        with self.assertRaisesRegex(ValueError, "ровно одну ссылку"):
+            runner.contract_normalize_source_coverage_entries(
+                ["### PART-004.md\nUNREVIEWED: not reviewed"], files
+            )
+
+    def test_source_coverage_normalizer_rejects_missing_or_unquotable_source(self):
         with self.assertRaises(ValueError):
-            runner.contract_source_coverage_entries(
-                ["PART-004.md"], [("PART-001.md", "0001 | other")]
+            runner.contract_normalize_source_coverage_entries(
+                ["### PART-004.md\nPART-004.md:1-1"], [("PART-001.md", "0001 | other")]
             )
         with self.assertRaises(ValueError):
-            runner.contract_source_coverage_entries(
-                ["PART-004.md"], [("PART-004.md", '0001 | "only ambiguous"')]
+            runner.contract_normalize_source_coverage_entries(
+                ["### PART-004.md\nPART-004.md:1-1"],
+                [("PART-004.md", "0001 | # Heading only")]
             )
 
     def test_appended_source_coverage_rejects_quote_outside_cited_range(self):
@@ -1145,7 +1164,9 @@ class ContractOutputGateTests(unittest.TestCase):
         )
         self.assertIn("## SOURCE COVERAGE ADDENDUM", coverage_prompt)
         self.assertIn("PART-001.md, PART-004.md", coverage_prompt)
-        self.assertNotIn("First finding evidence.", coverage_prompt)
+        self.assertIn("First finding evidence.", coverage_prompt)
+        self.assertIn("Не выбирай строку 1 только потому, что она первая", coverage_prompt)
+        self.assertIn("runner извлечёт", coverage_prompt)
         self.assertNotIn("SOURCE FILE: PART-002.md", coverage_prompt)
         self.assertNotIn("SOURCE FILE: PART-003.md", coverage_prompt)
         self.assertNotIn("Создай новый полный отчёт", prompt)
@@ -1367,7 +1388,7 @@ class ContractOutputGateTests(unittest.TestCase):
         )
         self.assertIn("## SOURCE COVERAGE ADDENDUM", prompt)
         self.assertIn("PART-001.md", prompt)
-        self.assertNotIn("Finding description.", prompt)
+        self.assertIn("Finding description.", prompt)
         self.assertIn("PART-001.md, PART-002.md, PART-004.md", prompt)
 
     def test_contract_parser_accepts_gigachat_markdown_finding_and_quote_format(self):
@@ -1652,6 +1673,136 @@ class PathSafetyTests(unittest.TestCase):
 
     def test_normal_document_is_allowed(self):
         self.assertTrue(runner.allowed("docs/ADR-006.md"))
+
+
+class ContractContinuationTests(unittest.TestCase):
+    def test_batch_chain_is_strictly_sequential_and_finite(self):
+        self.assertEqual(5, runner.contract_batch_next_issue(3))
+        self.assertEqual(6, runner.contract_batch_next_issue(5))
+        self.assertEqual(7, runner.contract_batch_next_issue(6))
+        self.assertEqual(8, runner.contract_batch_next_issue(7))
+        self.assertEqual(9, runner.contract_batch_next_issue(8))
+        self.assertIsNone(runner.contract_batch_next_issue(9))
+
+    def test_dispatch_context_requires_bot_and_exact_predecessor(self):
+        event = {"inputs": {
+            "issue_number": "6",
+            "root_run_id": "100",
+            "parent_run_id": "101",
+            "parent_issue_number": "5"
+        }}
+        self.assertIsNone(runner.contract_dispatch_context(event, "owner"))
+        self.assertEqual(
+            {
+                "issue_number": 6,
+                "root_run_id": 100,
+                "parent_run_id": 101,
+                "parent_issue_number": 5
+            },
+            runner.contract_dispatch_context(event, "github-actions[bot]")
+        )
+        wrong_parent = {"inputs": dict(event["inputs"], parent_issue_number="3")}
+        self.assertIsNone(
+            runner.contract_dispatch_context(wrong_parent, "github-actions[bot]")
+        )
+
+    def test_dispatch_context_rejects_nonpositive_and_unknown_issue_numbers(self):
+        for inputs in (
+            {"issue_number": "10", "root_run_id": "1", "parent_run_id": "2", "parent_issue_number": "9"},
+            {"issue_number": "6", "root_run_id": "0", "parent_run_id": "2", "parent_issue_number": "5"},
+            {"issue_number": "six", "root_run_id": "1", "parent_run_id": "2", "parent_issue_number": "5"}
+        ):
+            self.assertIsNone(
+                runner.contract_dispatch_context({"inputs": inputs}, "github-actions[bot]")
+            )
+
+    def test_contract_run_success_requires_expected_workflow_main_and_success(self):
+        valid = {
+            "path": runner.CONTRACT_WORKFLOW_PATH,
+            "head_branch": "main",
+            "status": "completed",
+            "conclusion": "success"
+        }
+        self.assertTrue(runner.contract_run_succeeded(valid))
+        for changed in (
+            dict(valid, path=".github/workflows/other.yml"),
+            dict(valid, head_branch="feature/branch"),
+            dict(valid, status="in_progress"),
+            dict(valid, conclusion="failure")
+        ):
+            self.assertFalse(runner.contract_run_succeeded(changed))
+
+    @patch.object(runner, "gh")
+    def test_continuation_requires_owner_root_and_both_success_markers(self, mock_gh):
+        event = {"inputs": {
+            "issue_number": "6",
+            "root_run_id": "100",
+            "parent_run_id": "101",
+            "parent_issue_number": "5"
+        }}
+        root = {
+            "path": runner.CONTRACT_WORKFLOW_PATH,
+            "head_branch": "main",
+            "status": "completed",
+            "conclusion": "success",
+            "event": "issue_comment",
+            "actor": {"login": "2nw8m4zf5y-jpg"}
+        }
+        parent = {
+            "path": runner.CONTRACT_WORKFLOW_PATH,
+            "head_branch": "main",
+            "status": "completed",
+            "conclusion": "success",
+            "event": "workflow_dispatch",
+            "actor": {"login": "github-actions[bot]"}
+        }
+        root_marker = "<!-- nagaplas-contract-stage-success:3:100:100 -->"
+        parent_marker = "<!-- nagaplas-contract-stage-success:5:100:101 -->"
+        mock_gh.side_effect = [
+            root,
+            parent,
+            [{"user": {"login": "github-actions[bot]"}, "body": root_marker}],
+            [{"user": {"login": "github-actions[bot]"}, "body": parent_marker}]
+        ]
+        self.assertTrue(
+            runner.is_authorized_workflow_continuation(
+                event, "2nw8m4zf5y-jpg/NAGAPLAS-EAX", "token", "github-actions[bot]"
+            )
+        )
+
+    @patch.object(runner, "gh")
+    def test_continuation_rejects_missing_parent_success_marker(self, mock_gh):
+        event = {"inputs": {
+            "issue_number": "6",
+            "root_run_id": "100",
+            "parent_run_id": "101",
+            "parent_issue_number": "5"
+        }}
+        root = {
+            "path": runner.CONTRACT_WORKFLOW_PATH,
+            "head_branch": "main",
+            "status": "completed",
+            "conclusion": "success",
+            "event": "issue_comment",
+            "actor": {"login": "2nw8m4zf5y-jpg"}
+        }
+        parent = {
+            "path": runner.CONTRACT_WORKFLOW_PATH,
+            "head_branch": "main",
+            "status": "completed",
+            "conclusion": "success",
+            "event": "workflow_dispatch"
+        }
+        mock_gh.side_effect = [
+            root, parent,
+            [{"user": {"login": "github-actions[bot]"}, "body": "<!-- nagaplas-contract-stage-success:3:100:100 -->"}],
+            [{"user": {"login": "github-actions[bot]"}, "body": "wrong marker"}]
+        ]
+        self.assertFalse(
+            runner.is_authorized_workflow_continuation(
+                event, "2nw8m4zf5y-jpg/NAGAPLAS-EAX", "token", "github-actions[bot]"
+            )
+        )
 
 
 if __name__ == "__main__":

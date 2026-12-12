@@ -9,12 +9,26 @@ on:
     types: [opened, edited]
   issue_comment:
     types: [created]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: "Next ADR-006 batch issue number (internal continuation only)"
+        required: true
+        type: number
+      root_run_id:
+        description: "Owner-authorized root run ID"
+        required: true
+        type: string
+      parent_run_id:
+        description: "Successful preceding batch run ID"
+        required: true
+        type: string
+      parent_issue_number:
+        description: "Issue number completed by the preceding run"
+        required: true
+        type: number
 
 permissions: {}
-
-concurrency:
-  group: gigachat-issue-${{ github.event.issue.number || github.ref }}
-  cancel-in-progress: false
 
 jobs:
   validate:
@@ -26,22 +40,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Validate Python syntax
-        run: python3 -m py_compile .github/scripts/gigachat_issue_runner.py
+        run: python3 -m py_compile .github/scripts/gigachat_issue_runner.py .github/scripts/gigachat_contract_synthesis.py
       - name: Run complete regression suite
         run: python3 -m unittest discover -s .github/scripts -p 'test_*.py' -v
 
   analyze:
     if: >-
-      github.event_name != 'pull_request' &&
-      github.event.issue.pull_request == null &&
-      github.event.sender.login == github.repository_owner &&
+      github.event_name == 'workflow_dispatch' ||
       (
-        (github.event_name == 'issues' && contains(github.event.issue.body, '/gigachat analyze')) ||
-        (github.event_name == 'issue_comment' && contains(github.event.comment.body, '/gigachat analyze'))
+        github.event_name != 'pull_request' &&
+        github.event.issue.pull_request == null &&
+        github.event.sender.login == github.repository_owner &&
+        (
+          (github.event_name == 'issues' && contains(github.event.issue.body, '/gigachat analyze')) ||
+          (github.event_name == 'issue_comment' && contains(github.event.comment.body, '/gigachat analyze'))
+        )
       )
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    concurrency:
+      group: gigachat-contract-pipeline-${{ github.repository }}
+      cancel-in-progress: false
+    timeout-minutes: 30
     permissions:
+      actions: write
       contents: read
       issues: write
     steps:
@@ -56,6 +77,8 @@ jobs:
         env:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 .github/scripts/gigachat_issue_runner.py --check-trigger
 
       - name: Install and verify official Russian Trusted Root CA
@@ -86,11 +109,31 @@ jobs:
           fi
           echo "GIGACHAT_AUTH_KEY_PRESENT=true"
 
-      - name: Run read-only GigaChat analysis
-        if: steps.command.outputs.triggered == 'true'
+      - name: Run read-only GigaChat contract synthesis
+        if: >-
+          steps.command.outputs.triggered == 'true' &&
+          github.event_name == 'workflow_dispatch' &&
+          github.event.inputs.issue_number == '9'
         shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_ACTOR: ${{ github.actor }}
+          GIGACHAT_AUTH_KEY: ${{ secrets.GIGACHAT_AUTH_KEY }}
+          GIGACHAT_CA_BUNDLE: ${{ runner.temp }}/russian_trusted_root_ca_pem.crt
+          GIGACHAT_SCOPE: GIGACHAT_API_PERS
+        run: |
+          set -euo pipefail
+          python3 -m py_compile .github/scripts/gigachat_contract_synthesis.py
+          python3 .github/scripts/gigachat_contract_synthesis.py
+
+      - name: Run read-only GigaChat batch analysis
+        if: >-
+          steps.command.outputs.triggered == 'true' &&
+          (github.event_name != 'workflow_dispatch' || github.event.inputs.issue_number != '9')
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_ACTOR: ${{ github.actor }}
           GIGACHAT_AUTH_KEY: ${{ secrets.GIGACHAT_AUTH_KEY }}
           GIGACHAT_CA_BUNDLE: ${{ runner.temp }}/russian_trusted_root_ca_pem.crt
           GIGACHAT_SCOPE: GIGACHAT_API_PERS
@@ -98,6 +141,19 @@ jobs:
           set -euo pipefail
           python3 -m py_compile .github/scripts/gigachat_issue_runner.py
           python3 .github/scripts/gigachat_issue_runner.py
+
+      - name: Upload accepted ADR-006 candidate contract
+        if: >-
+          success() &&
+          steps.command.outputs.triggered == 'true' &&
+          github.event_name == 'workflow_dispatch' &&
+          github.event.inputs.issue_number == '9'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ADR-006-Candidate-Contract-Rev2.1-${{ github.run_id }}
+          path: ${{ runner.temp }}/ADR-006_Candidate_Contract_Rev2.1.md
+          if-no-files-found: error
+          retention-days: 90
       - name: Upload rejected GigaChat diagnostics (if generated)
         if: always() && steps.command.outputs.triggered == 'true'
         uses: actions/upload-artifact@v4
