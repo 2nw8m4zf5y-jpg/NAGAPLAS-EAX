@@ -1850,9 +1850,15 @@ def contract_normalize_source_coverage_entries(entries, files):
             for window_start in range(first, last - window_size + 2):
                 window_end = window_start + window_size - 1
                 candidate_lines = [numbered[number].strip() for number in range(window_start, window_end + 1)]
+                structural_pattern = re.compile(
+                    r"(?i)^\s*(?:-{3,}|\*{3,}|_{3,}|\|(?:\s*:?-+:?\s*\|)+)\s*$"
+                )
                 substantive = [
                     line for line in candidate_lines
-                    if line and not re.fullmatch(r"#{1,6}\s+.*", line) and not metadata_pattern.match(line)
+                    if line
+                    and not re.fullmatch(r"#{1,6}\s+.*", line)
+                    and not metadata_pattern.match(line)
+                    and not structural_pattern.match(line)
                 ]
                 candidate_quote = " ".join(candidate_lines).strip()
                 if not substantive or len(candidate_quote) < 20:
