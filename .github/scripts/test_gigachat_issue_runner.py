@@ -722,7 +722,7 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         )
         self.assertIn("0007 | source line 7", prompt)
         self.assertNotIn("0030 | Invalid model-selected range", prompt)
-        self.assertIn("только внутри исходной ссылки этого Finding", prompt)
+        self.assertIn("если исходный диапазон валиден", prompt)
 
     def test_finding_entry_normalizer_rejects_invalid_or_too_wide_source_range(self):
         files = [("PART-003.md", "\n".join(
@@ -811,7 +811,7 @@ class FindingIdFindingFormatTests(unittest.TestCase):
             [("PART-003.md", "0001 | Exact source line.")]
         )
         self.assertTrue(any("Finding ID-FINDING-01" in issue for issue in issues))
-        self.assertEqual((["ID-FINDING-01"], []), runner.contract_repair_targets(issues))
+        self.assertEqual((["ID-FINDING-01"], ["PART-003.md"]), runner.contract_repair_targets(issues))
 
     def test_finding_quote_resolves_when_original_local_range_is_invalid(self):
         original = "\n".join([
