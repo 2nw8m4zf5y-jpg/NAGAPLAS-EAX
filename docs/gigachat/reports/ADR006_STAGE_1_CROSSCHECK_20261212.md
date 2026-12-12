@@ -263,3 +263,17 @@ New proof: for every eligible pair under 0<τ_j<∞ and strictly positive half-t
 An exploratory exact-rational calculation also checked near-parallel and near-antiparallel Pythagorean direction pairs with asymmetric widths. It returned four clipped-region vertices in each fixture and exact t_max values 70193/50005 and 40/10001 respectively. These are recorded as two reproducible sanity fixtures only, not as a general proof or production test.
 
 Status remains PROPOSED / NOT OWNER-APPROVED. The proof still covers only EPC clause 1 and the sufficient station bound; clauses 2–5 and production conformity remain open. No ADR source/PART file, product code, tests, or CI configuration was changed.
+
+
+## 8. Stronger exact-rational EPC clipping fixtures (2026-12-12)
+
+A second independent execution identified a limitation in the first §7.6 rational fixtures: their strip constraints were redundant, so those examples checked objective evaluation but did not exercise polygon clipping. The EPC note preserves them as historical sanity checks and adds nontrivial fixtures in §7.7.
+
+- EPC note previous blob: 4db3f31f55dd9ca4003681e73a588b2a69024696
+- EPC note current blob: 1cf0cb3642b007225080a68c5babcd409b4f722a
+- EPC note update commit: 92c1bc70f10eaf2cee8e5cf81e6176d066fc1bea
+- Exact rational reference implementation is embedded in §7.7; it uses only Python's standard-library Fraction type.
+- The embedded reference was executed independently and both exact assertions passed: near-parallel t_max = 70057/49995; near-antiparallel t_max = 8/9999. Each clipped quadrilateral has four newly generated vertices; none of the original rectangle corners survives.
+- EPC note was fetched back from the branch and matched the submitted content exactly.
+
+This is a finite exact-arithmetic verification of the two listed fixtures only. It does not prove general clipping correctness, validate a production implementation, close EPC clauses 2–5, or change any acceptance/authorization state.
