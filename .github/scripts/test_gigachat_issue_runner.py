@@ -205,7 +205,7 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         self.assertIn("ТОЧНЫЕ СТРОКИ ИСХОДНИКА", prompt)
         self.assertIn("0026 | Exact source line twenty-six", prompt)
         self.assertIn("ТОЧНЫЕ СТРОКИ ИСХОДНИКА ДЛЯ ВЫБОРА ДИАПАЗОНА", prompt)
-        self.assertIn("Выбери из этих строк ровно один диапазон", prompt)
+        self.assertIn("Выбери диапазон внутри исходной ссылки этого Finding", prompt)
         self.assertIn("runner сам извлечёт точный текст", prompt)
         self.assertNotIn("посимвольно", prompt)
 
@@ -567,15 +567,93 @@ class DeterministicFindingCitationTests(unittest.TestCase):
             normalized
         )
 
-    def test_finding_entry_normalizer_rejects_unsupported_status_even_with_valid_range(self):
+    def test_finding_entry_normalizer_preserves_unsupported_status_even_with_valid_range(self):
         raw_entries = ["\n".join([
             "### C02-B01",
             "UNSUPPORTED: source does not establish this claim",
             "PART-003.md:26-26"
         ])]
         files = [("PART-003.md", "0026 | Exact source sentence here.")]
-        with self.assertRaisesRegex(ValueError, "marked UNSUPPORTED"):
-            runner.contract_normalize_finding_addendum_entries(raw_entries, files)
+        normalized = runner.contract_normalize_finding_addendum_entries(raw_entries, files)
+        self.assertIn("UNSUPPORTED: source does not establish this claim", normalized[0])
+        self.assertIn("REVIEWED SOURCE RANGE: PART-003.md:26-26", normalized[0])
+
+    def test_finding_entry_normalizer_preserves_unsupported_reason_and_reviewed_range(self):
+        original = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **BLOCKER C02-B01: R-08 — first**",
+            "PART-003.md:7-28"
+        ])
+        files = [("PART-003.md", "\n".join(
+            [f"{number:04d} | source line {number}" for number in range(7, 29)]
+        ))]
+        raw = ["\n".join([
+            "### C02-B01",
+            "**UNSUPPORTED**",
+            "Ссылка: PART-003.md:13-28",
+            "The cited counterexample does not establish the universal claim."
+        ])]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw, files, original)
+        self.assertIn("UNSUPPORTED: The cited counterexample does not establish the universal claim.", normalized[0])
+        self.assertIn("REVIEWED SOURCE RANGE: PART-003.md:13-28", normalized[0])
+        self.assertNotIn("ЦИТАТА:", normalized[0])
+
+    def test_finding_entry_normalizer_accepts_inline_unsupported_reason(self):
+        original = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **BLOCKER C02-B01: R-08 — first**",
+            "PART-003.md:7-28"
+        ])
+        files = [("PART-003.md", "\n".join(
+            [f"{number:04d} | source line {number}" for number in range(7, 29)]
+        ))]
+        raw = ["### C02-B01\nUNSUPPORTED: This source does not establish the asserted universal condition.\nPART-003.md:13-28"]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw, files, original)
+        self.assertIn("UNSUPPORTED: This source does not establish the asserted universal condition.", normalized[0])
+
+    def test_finding_entry_normalizer_rejects_unsupported_without_reason(self):
+        original = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **BLOCKER C02-B01: R-08 — first**",
+            "PART-003.md:7-28"
+        ])
+        files = [("PART-003.md", "\n".join(
+            [f"{number:04d} | source line {number}" for number in range(7, 29)]
+        ))]
+        raw = ["### C02-B01\nUNSUPPORTED\nPART-003.md:13-28"]
+        with self.assertRaisesRegex(ValueError, "substantive reason"):
+            runner.contract_normalize_finding_addendum_entries(raw, files, original)
+
+    def test_finding_entry_normalizer_rejects_unsupported_range_outside_original(self):
+        original = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **BLOCKER C02-B01: R-08 — first**",
+            "PART-003.md:7-28"
+        ])
+        files = [("PART-003.md", "\n".join(
+            [f"{number:04d} | source line {number}" for number in range(7, 41)]
+        ))]
+        raw = ["### C02-B01\nUNSUPPORTED: reason is sufficiently detailed here.\nPART-003.md:30-35"]
+        with self.assertRaisesRegex(ValueError, "outside its original Finding source range"):
+            runner.contract_normalize_finding_addendum_entries(raw, files, original)
+
+    def test_output_gate_accepts_unsupported_disposition_without_supporting_quote(self):
+        original = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **BLOCKER C02-B01: R-08 — first**",
+            "PART-003.md:7-28"
+        ])
+        files = [("PART-003.md", "\n".join(
+            [f"{number:04d} | source line {number}" for number in range(7, 29)]
+        ))]
+        addendum = "\n".join([
+            "## FINDING EVIDENCE ADDENDUM",
+            "### C02-B01",
+            "UNSUPPORTED: The cited counterexample does not establish the universal claim.",
+            "REVIEWED SOURCE RANGE: PART-003.md:13-28"
+        ])
+        issues = runner.contract_output_issues(original + "\n\n" + addendum, files)
+        self.assertEqual([], [issue for issue in issues if "C02-B01" in issue or "FINDING EVIDENCE ADDENDUM" in issue])
 
     def test_finding_entry_normalizer_rejects_missing_citation_even_with_quote(self):
         raw_entries = ["\n".join([
@@ -678,7 +756,7 @@ class DeterministicFindingCitationTests(unittest.TestCase):
             "original bounded prompt", "previous answer", ["C02-B01"],
             ["range must be no more than ten lines"], []
         )
-        self.assertIn("не более десяти соседних строк", prompt)
+        self.assertIn("максимум на десять строк", prompt)
         self.assertIn("runner извлечёт дословный текст", prompt)
         self.assertNotIn("Не указывай ссылки", prompt)
 
@@ -699,7 +777,7 @@ class DeterministicFindingCitationTests(unittest.TestCase):
             files
         )
         self.assertIn("0026 | Exact source line one.", prompt)
-        self.assertIn("Выбери из этих строк ровно один диапазон", prompt)
+        self.assertIn("Выбери диапазон внутри исходной ссылки этого Finding", prompt)
         self.assertIn("Верни только ссылку PART-NNN.md", prompt)
         self.assertIn("runner сам извлечёт точный текст", prompt)
 
