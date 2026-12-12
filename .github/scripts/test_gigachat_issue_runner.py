@@ -1112,6 +1112,27 @@ class GigaChatBoldFindingTitleTests(unittest.TestCase):
         self.assertEqual(["C02-B01"], [item[1] for item in markers])
 
 class GigaChatSeverityGroupFindingTests(unittest.TestCase):
+    def test_severity_headers_with_parenthetical_labels_parse_all_top_level_finding_ids(self):
+        report = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER (CRITICAL)",
+            "1. **ID: C02-B01 (BLOCKER)** - First blocker.",
+            "   - ID: R-08",
+            "### MAJOR",
+            "6. **ID: C02-B06 (MAJOR)** - Major finding.",
+            "   - ID: R-08",
+            "### MINOR",
+            "9. **ID: M01 (MINOR)** - Minor finding.",
+            "   - ID: R-08",
+            "### OBSERVATION",
+            "11. **ID: UNDERSPECIFIED (OBSERVATION)** - Observation."
+        ])
+        blocks = runner.contract_finding_blocks(report)
+        self.assertEqual(
+            ["C02-B01", "C02-B06", "M01", "UNDERSPECIFIED"],
+            list(blocks)
+        )
+
     def test_numbered_verified_findings_with_dash_titles_ignore_nested_requirement_ids(self):
         report = "\n".join([
             "## FINDINGS",
