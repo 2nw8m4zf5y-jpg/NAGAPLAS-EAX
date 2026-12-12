@@ -1252,6 +1252,20 @@ def contract_finding_source_ranges(original_answer):
         ]
     return allowed
 
+def contract_duplicate_source_range_ids(original_answer):
+    """Return Finding IDs whose exact original source range is reused by another Finding."""
+    ranges_by_finding = contract_finding_source_ranges(original_answer or "")
+    owners = {}
+    for owner_id, ranges in ranges_by_finding.items():
+        for source_range in ranges:
+            owners.setdefault(source_range, set()).add(owner_id)
+    return {
+        finding_id
+        for finding_id, ranges in ranges_by_finding.items()
+        if any(len(owners.get(source_range, set())) > 1 for source_range in ranges)
+    }
+
+
 def contract_normalize_finding_addendum_entries(entries, files, original_answer=None):
     """Resolve exact model quotes to local source lines; preserve unsupported dispositions."""
     source_by_name = {}
@@ -1303,6 +1317,8 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
         # transmitted PART, but only when none of the original ranges resolves
         # in local numbering. Valid original ranges remain strict boundaries.
         original_range_invalid = bool(declared_original_ranges) and not valid_original_ranges
+        duplicate_original_range = finding_id in contract_duplicate_source_range_ids(original_answer)
+        source_reassignment_allowed = original_range_invalid or duplicate_original_range
 
         unsupported_marker = re.search(
             r"(?im)^[ \t]*(?:\*\*)?UNSUPPORTED(?:\*\*)?[ \t]*:?[ \t]*(.*)$", entry
@@ -1343,7 +1359,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
             part = next(iter(declared_parts))
             if part not in source_by_name:
                 raise ValueError("Finding " + finding_id + " quote ссылается на непереданный источник " + part)
-            if original_parts and part not in original_parts and not original_range_invalid:
+            if original_parts and part not in original_parts and not source_reassignment_allowed:
                 raise ValueError("Finding " + finding_id + " quote must remain in its originally cited PART file.")
             quote = re.sub(r"\s+", " ", quote_matches[0].group(1).replace(chr(96), "")).strip().rstrip(".")
             if len(quote) < 20 or len(quote) > 500:
@@ -1376,7 +1392,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
                 first_line = int(citations[0].group(2))
                 last_line = int(citations[0].group(3) or citations[0].group(2))
                 original_ranges = valid_original_ranges
-                if original_ranges and not any(
+                if not source_reassignment_allowed and original_ranges and not any(
                     allowed_part == part and first_line >= allowed_first and last_line <= allowed_last
                     for allowed_part, allowed_first, allowed_last in original_ranges
                 ):
@@ -1434,13 +1450,21 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
             last_line = int(citations[0].group(3) or citations[0].group(2))
             if part not in source_by_name:
                 raise ValueError("Finding " + finding_id + " ссылается на непереданный источник " + part)
-            if original_parts and part not in original_parts and not original_range_invalid:
+            if original_parts and part not in original_parts and not source_reassignment_allowed:
                 raise ValueError("Finding " + finding_id + " UNSUPPORTED range leaves its originally cited PART file.")
-            if valid_original_ranges and not any(
+            if not source_reassignment_allowed and valid_original_ranges and not any(
                 allowed_part == part and first_line >= allowed_first and last_line <= allowed_last
                 for allowed_part, allowed_first, allowed_last in valid_original_ranges
             ):
                 raise ValueError("Finding " + finding_id + " reviewed range is outside its original Finding source range.")
+            if duplicate_original_range:
+                for original_part, original_first, original_last in declared_original_ranges:
+                    if part == original_part and not (
+                        last_line < original_first or first_line > original_last
+                    ):
+                        raise ValueError(
+                            "Finding " + finding_id + " reviewed range reuses duplicated original source range."
+                        )
             numbered = source_by_name[part]["numbered"]
             if first_line > last_line or last_line - first_line > 29 or any(
                 number not in numbered for number in range(first_line, last_line + 1)
@@ -1478,7 +1502,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
             part = part_matches[0].group(1)
             if part not in source_by_name:
                 raise ValueError("Finding " + finding_id + " quote ссылается на непереданный источник " + part)
-            if original_parts and part not in original_parts and not original_range_invalid:
+            if original_parts and part not in original_parts and not source_reassignment_allowed:
                 raise ValueError("Finding " + finding_id + " quote must remain in its originally cited PART file.")
             quote = re.sub(r"\s+", " ", quote_matches[0].group(1).replace(chr(96), "")).strip().rstrip(".")
             if len(quote) < 20 or len(quote) > 500:
@@ -1488,11 +1512,19 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
             )
             if resolved_part != part or last_line - first_line > 9:
                 raise ValueError("Finding " + finding_id + " quote resolves outside the ten-line evidence bound.")
-            if valid_original_ranges and not any(
+            if not source_reassignment_allowed and valid_original_ranges and not any(
                 allowed_part == part and first_line >= allowed_first and last_line <= allowed_last
                 for allowed_part, allowed_first, allowed_last in valid_original_ranges
             ):
                 raise ValueError("Finding " + finding_id + " quote is outside its valid original source range.")
+            if duplicate_original_range:
+                for original_part, original_first, original_last in declared_original_ranges:
+                    if part == original_part and not (
+                        last_line < original_first or first_line > original_last
+                    ):
+                        raise ValueError(
+                            "Finding " + finding_id + " quote reuses duplicated original source range."
+                        )
             numbered = source_by_name[part]["numbered"]
             exact_quote = " ".join(numbered[number] for number in range(first_line, last_line + 1)).strip()
             model_quote = re.sub(r"\s+", " ", quote_matches[0].group(1).replace(chr(96), "")).strip().rstrip(".")
@@ -1509,10 +1541,10 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
                 raise ValueError("Finding " + finding_id + " ссылается на непереданный источник " + part)
             if part_matches and (len(part_matches) != 1 or part_matches[0].group(1) != part):
                 raise ValueError("Finding " + finding_id + " PART field does not match its citation.")
-            if original_parts and part not in original_parts and not original_range_invalid:
+            if original_parts and part not in original_parts and not source_reassignment_allowed:
                 raise ValueError("Finding " + finding_id + " citation leaves its originally cited PART file.")
             original_ranges = valid_original_ranges
-            if original_ranges and not any(
+            if not source_reassignment_allowed and original_ranges and not any(
                 allowed_part == part and first_line >= allowed_first and last_line <= allowed_last
                 for allowed_part, allowed_first, allowed_last in original_ranges
             ):
@@ -1522,6 +1554,14 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
                 number not in numbered for number in range(first_line, last_line + 1)
             ):
                 raise ValueError("Finding " + finding_id + " содержит недопустимый диапазон " + f"{part}:{first_line}-{last_line}.")
+            if duplicate_original_range:
+                for original_part, original_first, original_last in declared_original_ranges:
+                    if part == original_part and not (
+                        last_line < original_first or first_line > original_last
+                    ):
+                        raise ValueError(
+                            "Finding " + finding_id + " citation reuses duplicated original source range."
+                        )
             if last_line - first_line > 9:
                 raise ValueError("Finding " + finding_id + " должен ссылаться максимум на десять последовательных строк.")
             exact_quote = " ".join(numbered[number] for number in range(first_line, last_line + 1)).strip()
@@ -1656,7 +1696,8 @@ def contract_prompt_original_source_policy(original_prompt, finding_id, files):
         ):
             has_valid = True
             break
-    return (not has_valid), original_parts, available_parts
+    duplicate_marker = "===== DUPLICATED SOURCE RANGE FOR FINDING: " + finding_id + " ====="
+    return (not has_valid or duplicate_marker in (original_prompt or "")), original_parts, available_parts
 
 
 def contract_finding_evidence_retry_prompt(original_prompt, previous_answer, finding_ids, validation_issues, files=None):
@@ -1675,8 +1716,8 @@ def contract_finding_evidence_retry_prompt(original_prompt, previous_answer, fin
     if invalid_original_range:
         exact_source_context = ""
         range_policy = (
-            "Исходная ссылка этого Finding недействительна в локальной нумерации. Не повторяй её. "
-            "Исправь привязку: выбери одну локальную ссылку из любого переданного PART-файла, который непосредственно подтверждает Finding. "
+            "Исходная ссылка этого Finding недействительна или повторно используется другим Finding. Не повторяй её. "
+            "Исправь привязку: выбери одну новую локальную ссылку из любого переданного PART-файла, который непосредственно подтверждает Finding. "
             "Доступные PART-файлы: " + ", ".join(available_parts) + ". "
             "Полные исходники этих PART-файлов уже включены в исходный запрос выше. "
         )
@@ -1769,14 +1810,13 @@ def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_
             r"\b(PART-\d{3}\.md)\s*:\s*\d+\s*[-–]\s*\d+\b",
             finding_context
         ))
-        invalid_original_range_ids = []
+        source_reassignment_ids = []
+        duplicate_range_ids = contract_duplicate_source_range_ids(original_answer)
         original_citation_pattern = re.compile(
             r"\b(PART-\d{3}\.md)\s*:\s*(\d+)\s*[-–]\s*(\d+)\b"
         )
         for finding_id, block in selected_blocks:
             original_citations = list(original_citation_pattern.finditer(block))
-            if not original_citations:
-                continue
             has_valid_local_range = False
             for citation in original_citations:
                 part = citation.group(1)
@@ -1796,13 +1836,16 @@ def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_
                 ):
                     has_valid_local_range = True
                     break
-            if not has_valid_local_range:
-                invalid_original_range_ids.append(finding_id)
+            if (original_citations and not has_valid_local_range) or finding_id in duplicate_range_ids:
+                source_reassignment_ids.append(finding_id)
+                if finding_id in duplicate_range_ids:
+                    finding_context += (
+                        "\n\n===== DUPLICATED SOURCE RANGE FOR FINDING: " + finding_id + " =====\n"
+                        + "The original source range is also assigned to another Finding. "
+                        + "Do not reuse this range; choose a different, directly supporting source range."
+                    )
 
-        if invalid_original_range_ids:
-            # If every original citation for a Finding is invalid in local
-            # PART numbering, provide all source PARTs so the model can repair
-            # a wrong part mapping rather than being trapped in the bad file.
+        if source_reassignment_ids:
             source_names.update(available_sources)
         elif referenced_parts and referenced_parts.issubset(available_sources):
             source_names.update(referenced_parts)
@@ -1837,10 +1880,10 @@ def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_
             "Пример заголовка для текущего пакета: `### " + finding_ids[0] + "`. Не добавляй и не повторяй ID. "
             "Для каждого подтверждённого Finding укажи ровно одну локальную ссылку вида PART-NNN.md:ПЕРВАЯ-ПОСЛЕДНЯЯ на одну–десять последовательных строк. "
             + (
-                "Для Finding ID " + ", ".join(invalid_original_range_ids)
-                + " исходная ссылка не существует в локальной нумерации. Исправь привязку: выбери подтверждающий диапазон из любого переданного PART-файла; "
-                + "не повторяй ошибочную ссылку. Доступные PART-файлы: " + ", ".join(ordered_names) + ". "
-                if invalid_original_range_ids else
+                "Для Finding ID " + ", ".join(source_reassignment_ids)
+                + " исходная ссылка недействительна или повторно используется другим Finding. Исправь привязку: выбери новый подтверждающий диапазон из любого переданного PART-файла, не повторяя исходный диапазон. "
+                + "Доступные PART-файлы: " + ", ".join(ordered_names) + ". "
+                if source_reassignment_ids else
                 "Диапазон должен находиться в том же PART-файле и внутри исходного диапазона этого Finding. "
             )
             + "Выбирай только существующие нумерованные строки, которые непосредственно подтверждают исходное утверждение; не включай заголовки, метаданные или пустые строки. "
@@ -1851,9 +1894,9 @@ def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_
             "Если источник не подтверждает Finding, верни ровно две строки: UNSUPPORTED: <содержательная причина не короче 15 символов> "
             "и REVIEWED SOURCE RANGE: PART-NNN.md:ПЕРВАЯ-ПОСЛЕДНЯЯ. Не возвращай одиночное UNSUPPORTED без причины. "
             + (
-                "Для Finding ID " + ", ".join(invalid_original_range_ids)
+                "Для Finding ID " + ", ".join(source_reassignment_ids)
                 + " reviewed source range может находиться в любом переданном PART-файле, поскольку исходная ссылка недействительна. "
-                if invalid_original_range_ids else
+                if source_reassignment_ids else
                 "Reviewed source range должен оставаться внутри исходной ссылки этого Finding. "
             )
             + "Диапазон проверки не должен превышать тридцати последовательных локальных строк. "
