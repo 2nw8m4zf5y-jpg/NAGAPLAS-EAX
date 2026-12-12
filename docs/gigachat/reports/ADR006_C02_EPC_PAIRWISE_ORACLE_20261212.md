@@ -299,13 +299,37 @@ def fixture(c, sigma):
     return polygon, values, max(values)
 
 cases = [
-    (F(9999, 10001), F(200, 10001), F(70057, 49995)),
-    (F(-9999, 10001), F(200, 10001), F(8, 9999)),
+    (F(9999, 10001), F(200, 10001), 4, F(70057, 49995)),
+    (F(-9999, 10001), F(200, 10001), 4, F(8, 9999)),
+    (F(-35, 37), F(12, 37), 6, F(108, 851)),
 ]
-for c, sigma, expected in cases:
+for c, sigma, expected_count, expected_maximum in cases:
     vertices, values, maximum = fixture(c, sigma)
-    assert len(vertices) == 4
-    assert maximum == expected
+    assert len(vertices) == expected_count
+    assert maximum == expected_maximum
     print(vertices, values, maximum)
 ```
 
+
+
+### 7.8 Six-vertex extremal clipping fixture
+
+A further exact-rational fixture exercises the maximum vertex count claimed in §6. Use:
+
+- c = -35/37, σ = 12/37 (so c²+σ²=1 exactly)
+- τ_j = 5/4
+- h_i^R = 1/13, h_i^L = 2/5
+- h_j^R = 9/23, h_j^L = 2/5
+
+Exact clipping produces six vertices:
+
+| Vertex (v,r) | Exact t = vc-rσ |
+|---|---:|
+| (5/4, 1/175) | -829/700 |
+| (5/4, 2/5) | -971/740 |
+| (145/156, 2/5) | -787/780 |
+| (0, 37/455) | -12/455 |
+| (0, -9/23) | 108/851 |
+| (127/1380, -9/23) | 11/276 |
+
+Thus the exact maximum is `108/851`. The embedded `Fraction` reference oracle in §7.7 now includes this case and asserts both the six-vertex count and exact maximum. This demonstrates that six vertices are attainable for the stated rectangle/strip geometry; it is still a finite fixture, not a proof that no input can produce more than six vertices.
