@@ -347,7 +347,7 @@ class FindingEvidenceRepairTests(unittest.TestCase):
             [("PART-003.md", source)]
         )
         self.assertIn("одну–десять последовательных строк", prompt)
-        self.assertIn("внутри исходного диапазона соответствующего Finding", prompt)
+        self.assertIn("внутри исходного диапазона этого Finding", prompt)
         self.assertIn("runner проверит диапазон", prompt)
         self.assertIn("Отклонённый ответ модели не передаётся повторно", prompt)
         self.assertNotIn("previous rejected quote", prompt)
@@ -1014,7 +1014,7 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         )
         self.assertIn("0007 | source line 7", prompt)
         self.assertNotIn("0030 | Invalid model-selected range", prompt)
-        self.assertIn("внутри исходного диапазона соответствующего Finding", prompt)
+        self.assertIn("внутри исходного диапазона этого Finding", prompt)
         self.assertNotIn("PART-003.md:30-39", prompt)
     def test_finding_entry_normalizer_rejects_invalid_or_too_wide_source_range(self):
         files = [("PART-003.md", "\n".join(
