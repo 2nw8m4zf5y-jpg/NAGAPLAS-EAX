@@ -993,7 +993,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
             raise ValueError("Finding evidence block имеет некорректный ID header.")
         finding_id = header.group(1)
         unsupported_marker = re.search(
-            r"(?im)^\s*(?:\*\*)?UNSUPPORTED(?:\*\*)?\s*:?\s*(.*)$", entry
+            r"(?im)^[ \t]*(?:\*\*)?UNSUPPORTED(?:\*\*)?[ \t]*:?[ \t]*(.*)$",
         )
         citations = list(citation_pattern.finditer(entry))
         if len(citations) != 1:

@@ -567,15 +567,16 @@ class DeterministicFindingCitationTests(unittest.TestCase):
             normalized
         )
 
-    def test_finding_entry_normalizer_rejects_unsupported_status_even_with_valid_range(self):
+    def test_finding_entry_normalizer_preserves_unsupported_status_even_with_valid_range(self):
         raw_entries = ["\n".join([
             "### C02-B01",
             "UNSUPPORTED: source does not establish this claim",
             "PART-003.md:26-26"
         ])]
         files = [("PART-003.md", "0026 | Exact source sentence here.")]
-        with self.assertRaisesRegex(ValueError, "marked UNSUPPORTED"):
-            runner.contract_normalize_finding_addendum_entries(raw_entries, files)
+        normalized = runner.contract_normalize_finding_addendum_entries(raw_entries, files)
+        self.assertIn("UNSUPPORTED: source does not establish this claim", normalized[0])
+        self.assertIn("REVIEWED SOURCE RANGE: PART-003.md:26-26", normalized[0])
 
     def test_finding_entry_normalizer_preserves_unsupported_reason_and_reviewed_range(self):
         original = "\n".join([
@@ -755,7 +756,7 @@ class DeterministicFindingCitationTests(unittest.TestCase):
             "original bounded prompt", "previous answer", ["C02-B01"],
             ["range must be no more than ten lines"], []
         )
-        self.assertIn("не более десяти соседних строк", prompt)
+        self.assertIn("максимум на десять строк", prompt)
         self.assertIn("runner извлечёт дословный текст", prompt)
         self.assertNotIn("Не указывай ссылки", prompt)
 
