@@ -251,6 +251,22 @@ The following are accepted as mathematical/engineering conclusions under their s
 
 These conclusions do not prove any production implementation.
 
+## 10.1 Engineering-selected conservative v1 defaults
+
+The user authorized Engineering to choose candidate defaults. The consolidated draft therefore now selects:
+- strictly positive two-sided half-strips; unsupported degeneracies are rejected;
+- local clipped arrangement output, not a whole-wall global contour;
+- closed-port EPC; endpoint-only contact is rejected in v1;
+- same-direction duplicate rays rejected before solving;
+- a finite active-piece coupled solver, maximizing common positive slack, then minimizing total trim, then stable-ID lexicographic selection;
+- exact trim equality represented by one shared seam identity; trim overrun rejected atomically;
+- exact exported binary64 geometry as the clearance target, with physical minimum d_phys and conservative five-axis interval SAT;
+- Knuth TwoSum theorem accepted as an external mathematical lemma, while target arithmetic conformance remains a separate gate;
+- static range analysis plus runtime consumer guards;
+- same-level/same-plane eligibility, stale-revision abort, atomic gesture transactions, and persisted detach/pin state.
+
+These are Engineering-selected candidate defaults, not historical facts or owner-approved normative decisions. Remaining numeric parameters, schemas, R-07 priority and performance budgets are still open.
+
 ## 11. Remaining owner and evidence gates
 
 The unresolved decisions are enumerated in ADR006_OWNER_DECISIONS_20261212.md. The finite verification obligations are in ADR006_FINITE_ACCEPTANCE_TEST_REGISTER_20261212.md.

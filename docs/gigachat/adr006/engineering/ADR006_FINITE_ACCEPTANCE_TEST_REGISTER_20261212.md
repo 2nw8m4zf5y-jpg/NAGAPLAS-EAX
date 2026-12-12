@@ -22,17 +22,18 @@
 | OWN-002 | R-08,R-27 | tau_A+tau_B<L | Endpoint intervals and regular body cover edge without gap or positive-length overlap | Exact interval oracle / NOT EXECUTED |
 | OWN-003 | R-08,R-27 | tau_A+tau_B=L | Empty regular-body interval; exactly one shared seam identity or selected rejection | Ownership/persistence / OWNER DECISION OPEN |
 | OWN-004 | R-08,R-27 | tau_A+tau_B>L | Strict rejection or approved cluster; never clamp silently | Transaction / OWNER DECISION OPEN |
-| EPC-001 | R-08 | Exact pairwise footprint/port fixture | Relative-interior port is disjoint from every other closed clipped footprint | Exact pairwise oracle / mathematical oracle exists |
-| EPC-002 | R-08 | Endpoint-only contact fixture | Accept only with explicit endpoint owner; otherwise reject | Ownership / OWNER DECISION OPEN |
+| EPC-001 | R-08 | Exact pairwise footprint/port fixture | Complete closed port is disjoint from every other closed clipped footprint | Exact pairwise oracle / mathematical oracle exists |
+| EPC-002 | R-08 | Endpoint-only contact fixture | Reject every endpoint-only contact in candidate v1 | Ownership / OWNER DECISION OPEN |
 | EPC-003 | R-08 | Foreign arrangement vertex on port relative interior | Clause 2 rejects unless primitive inventory proves clause-1 implication | Arrangement / NOT EXECUTED |
 | EPC-004 | R-08 | Coincident boundary interval on port | Reject or route to approved cluster; never silently expose as full port | Arrangement / NOT EXECUTED |
-| EPC-005 | R-08 | Same-direction duplicate rays | Certified infeasibility of independent strict port inequalities | Exact feasibility / PROVEN under assumptions |
+| EPC-005 | R-08 | Same-direction duplicate rays | Reject same-direction duplicate rays before station solving; no implicit merge | Exact feasibility / PROVEN under assumptions |
 | EPC-006 | R-08,R-27 | Reversed endpoint orientation and asymmetric thickness | Exact port equality after hL/hR swap using shared station/interface object | Exact geometry / PROVEN under premises |
-| EPC-007 | R-08,R-27 | Fast sufficient station test fails but a valid endpoint-owned solution exists | Invoke complete solver; do not report infeasible from fast-path failure | Solver integration / NOT EXECUTED |
+| EPC-007 | R-08,R-27 | Fast sufficient station test fails but a valid endpoint-owned solution exists | Invoke complete active-piece solver; fast-path failure alone must never report infeasible | Solver integration / NOT EXECUTED |
 | EPC-008 | R-08,R-27 | Exact rational sweep of f_ij(tau_j) | Monotonicity and piecewise-linear breakpoints agree with exact oracle | Solver math / NOT EXECUTED |
-| EPC-009 | R-08,R-27 | Short-wall boundary tau_A+tau_B=L and overrun >L | Shared seam for equality; policy-controlled rejection/cluster for overrun | Owner semantics / OPEN |
+| EPC-009 | R-08,R-27 | Short-wall boundary tau_A+tau_B=L and overrun >L | Exactly one shared seam identity and empty regular body for equality; atomic rejection for overrun | Owner semantics / OPEN |
+| EPC-010 | R-08,R-27 | Exact active-piece enumeration with multiple feasible station vectors | Maximize common positive slack, then minimize total trim, then lexicographically select by stable half-edge ID; if complete piece coverage is not certified, return NOT CERTIFIED | Solver determinism / NOT EXECUTED |
 | SAT-001 | R-08,R-28 | Convex quadrilateral vs segment, adversarial orientation | All four edge normals plus segment normal evaluated | SAT oracle / PROVEN axis-set theorem; implementation NOT EXECUTED |
-| SAT-002 | R-08,R-28 | Exact exported vertices and requested d_phys | CERTIFIED only if one outward lower gap >= upward d_phys*norm_hi; else NOT CERTIFIED | Interval oracle / NOT EXECUTED |
+| SAT-002 | R-08,R-28 | Exact exported vertices and requested d_phys | CERTIFIED only if one outward lower gap >= upward d_phys*norm_hi; equality accepted; else NOT CERTIFIED | Interval oracle / NOT EXECUTED |
 | SAT-003 | R-08,R-28 | Invalid/non-convex/collapsed exported quadrilateral | INVALID_INPUT or NOT CERTIFIED; never reconstruct ideal primitive silently | Validation / NOT EXECUTED |
 | NUM-001 | R-24 | -0.0 and +0.0 | Numeric equality treats them as equal; canonical serialization uses one zero representation | Numeric policy / candidate |
 | NUM-002 | R-24 | NaN, +Inf, -Inf in any geometric field | Reject before geometry/ordering/serialization | Input validation / NOT EXECUTED |
@@ -47,10 +48,10 @@
 | TX-001 | R-19 | Inject failure at each transaction phase | Geometry/topology/trim/index/revision/Undo unchanged | Transaction / NOT EXECUTED |
 | TX-002 | R-17 | Reapply operation yielding same canonical state | No revision increment and no Undo entry | Semantic no-op / OWNER DEFINITION OPEN |
 | TX-003 | R-20 | Edit, Cancel, Undo, Redo | Canonical state returns exactly to expected snapshots | Transaction / NOT EXECUTED |
-| TX-004 | R-21,R-22 | Change model revision during preview | Preview invalidated or deterministically rebuilt; stale preview cannot commit | Integration / OWNER POLICY OPEN |
-| PERSIST-001 | R-13,R-15,R-23 | Save/reopen detach, pin, IDs and topology | Declared canonical state preserved | Persistence / OWNER POLICY OPEN |
-| PERSIST-002 | R-23 | Strict import and Recovery import with malformed topology | Each mode follows separate declared policy and reports deterministic diagnostics | Persistence / OWNER POLICY OPEN |
-| SNAP-001 | R-11,R-25,R-26 | Equal snap candidates, rotated view, zoom and non-uniform transform | Stable selection according to approved priority/tie-break and declared units | UI/OSNAP / OWNER POLICY OPEN |
+| TX-004 | R-21,R-22 | Change model revision during preview | Abort stale preview/commit, rebuild index on current revision, require fresh preview | Integration / OWNER POLICY OPEN |
+| PERSIST-001 | R-13,R-15,R-23 | Save/reopen preserves detach and pin as canonical state, IDs and topology | Declared canonical state preserved | Persistence / OWNER POLICY OPEN |
+| PERSIST-002 | R-23 | Strict import and Recovery import with malformed topology | Strict import rejects invalid topology; Recovery import preserves salvageable data only in explicit non-valid recovery state | Persistence / OWNER POLICY OPEN |
+| SNAP-001 | R-11,R-25,R-26 | Equal snap candidates, rotated view, zoom and non-uniform transform | OSNAP > ORTHO > GRID; stable candidate-ID tie-break; screen-space radius/hysteresis thresholds remain owner parameters | UI/OSNAP / OWNER POLICY OPEN |
 | OPEN-001 | R-28 | Attachment point outside opening but full trim zone intersects opening | Full protected physical interval test rejects conflict | Geometry / mathematical counterexample; implementation NOT EXECUTED |
 | PERF-001 | R-29 | Benchmark fixed approved dataset/environment | Compare to owner-approved latency/memory budgets | Performance / BLOCKED: Appendix E missing and targets unapproved |
 

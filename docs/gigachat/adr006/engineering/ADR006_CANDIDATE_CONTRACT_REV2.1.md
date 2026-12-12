@@ -62,7 +62,7 @@ A physical polygon union MUST NOT be used to infer or rewrite logical identities
 
 ### 1.4 Eligibility filtering
 
-R-12 eligibility filtering MUST occur before local footprint construction. Geometry from different levels or planes MUST NOT be combined as if it were one junction. The precise vertical-overlap, touching, layer and cross-level semantics remain unresolved owner decisions.
+R-12 eligibility filtering MUST occur before local footprint construction. Geometry from different levels or planes MUST NOT be combined as if it were one junction. Candidate v1 rejects cross-level, vertical-overlap and layer joins. Any broader semantics require a separate approved contract.
 
 ## 2. Requirement register R-07…R-29
 
@@ -74,8 +74,8 @@ The IDs below are working traceability anchors, not verified historical normativ
 | R-08 X/multi-ray topology | PARTIALLY FORMALIZED | Use local clipped physical footprints, exposed-boundary fragments and explicit interface ports. Mathematical results are conditional; EPC, numeric and owner gates remain open. |
 | R-09 Collinear continuation | CONTRADICTED AS SIMPLE PARALLEL-OVERLAP TEST | Direction parallelism and projected overlap alone do not prove collinearity. Include transverse-distance semantics; threshold remains owner/source decision. |
 | R-10 Bevel | CONTRADICTED AS RADIAL ENDPOINT SCALING | A bevel endpoint must remain on its required offset supporting line. Exact bevel cut-line and trim ownership remain open. |
-| R-11 OSNAP radius/hysteresis | UNDERSPECIFIED | Define screen-to-world transform, radius units, hysteresis entry/exit thresholds, equal-candidate tie-break and zoom/rotation behavior. Numeric values are owner decisions. |
-| R-12 Level/JoinPolicy | UNDERSPECIFIED | Filter eligible levels/planes before geometry. Define vertical interval overlap, touching and layer semantics. |
+| R-11 OSNAP radius/hysteresis | PARTIALLY FORMALIZED | Candidate v1 uses a screen-space radius transformed through the current view; separate entry/exit hysteresis values and stable candidate-ID tie-break are required. Numeric thresholds remain open. |
+| R-12 Level/JoinPolicy | CANDIDATE V1 RESTRICTION | Only same-level, same-plane geometry is eligible. Cross-level, vertical-overlap and layer joins are rejected until separately specified. |
 | R-13 Detach/Attach | UNDERSPECIFIED | Define detach lifetime, AutoJoin exclusion, explicit Attach, persistence and Undo/Redo. Detach must not be silently erased by recomputation. |
 | R-14 Move operations | UNDERSPECIFIED | Define affected graph objects, interior attachments, constraint resolution, overconstraint failure and rollback for each operation. |
 | R-15 Pinned nodes | UNDERSPECIFIED | Define pin scope, allowed edits, release, persistence and overconstraint semantics. |
@@ -89,7 +89,7 @@ The IDs below are working traceability anchors, not verified historical normativ
 | R-23 Canonical persistence | UNDERSPECIFIED | Define explicit versus derived topology, Strict versus Recovery import, migration and save/reopen invariants. |
 | R-24 Float64 parity | PARTIALLY FORMALIZED | Reject non-finite values; canonicalize signed zero if adopted; do not use Double.compare as numeric equality for all coordinate semantics. |
 | R-25 Anchor group snapping | UNDERSPECIFIED | Preserve the selected anchor relation; define stable candidate identity and deterministic equal-candidate tie-break. |
-| R-26 OSNAP/ORTHO/GRID | REPORTED / NOT HISTORICALLY VERIFIED | OSNAP > ORTHO > GRID is present as a working proposal only. Confirm priority and override behavior with owner/source. |
+| R-26 OSNAP/ORTHO/GRID | CANDIDATE V1 DEFAULT | OSNAP > ORTHO > GRID; stable candidate-ID tie-break; explicit user lock is the only override. Historical source conformance remains unverified. |
 | R-27 T-junction logical intervals | UNDERSPECIFIED | Define mapping from logical half-edge intervals to physical trim intervals and endpoint ownership; reconcile with R-10 and R-08 ports. |
 | R-28 Opening clearance | COUNTEREXAMPLE PROVEN | Validate the full physical trim interval/zone against opening clearance when that physical zone is the protected object; exact expansion and clearance remain owner decisions. |
 | R-29 Performance/memory | UNKNOWN | Appendix E is missing. Do not invent numeric performance or memory acceptance limits. |
@@ -257,9 +257,11 @@ The transfer rules for MulI, SquareI, DivI, SqrtI, DotI and SAT are selected as 
 
 5.5. Spatial indexes: every index snapshot is revision-bound. Candidate v1 aborts a stale preview/commit, rebuilds the index from the current revision, and requires a fresh preview. Automatic rebase is not permitted.
 
-5.6. Persistence: save/load preserves stable IDs, logical topology, constraints, detach/pin state, accepted parameters and the declared canonical representation. Strict import rejects invalid or inconsistent topology. Recovery import may preserve salvageable data only with explicit diagnostics and a non-valid/recovery state; it must not silently convert recovered data into a valid committed model. Format schema and migration rules remain open.
+5.6. Persistence: save/load preserves stable IDs, logical topology, constraints, detach/pin state, accepted parameters and the declared canonical representation. Detached relations are excluded from AutoJoin until an explicit Attach command commits them. Strict import rejects invalid or inconsistent topology. Recovery import may preserve salvageable data only with explicit diagnostics and a non-valid/recovery state; it must not silently convert recovered data into a valid committed model. Format schema and migration rules remain open.
 
 5.7. Determinism: for identical canonical input state and numeric profile, candidate output must be invariant under input permutation. Candidate v1 rejects unresolved coincident geometry and uses stable unique IDs for remaining equal-event tie-breaks. Canonical physical boundaries are oriented CCW with material interior on the left; exact vertices are ordered deterministically. R-07 host/branch priority remains unresolved; if ownership cannot be uniquely determined from explicit model state, the edit fails with OWNERSHIP_CONFLICT.
+
+5.8. Pinning: a pinned node is excluded from automatic movement, AutoJoin relocation and automatic trim-driven displacement. A command that would move a pinned node fails atomically unless the user explicitly unpins it in a separate committed operation.
 
 ## 6. Failure result taxonomy
 
