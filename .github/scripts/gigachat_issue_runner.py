@@ -1169,7 +1169,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
         source_by_name[part] = {"path": path, "text": source_text, "numbered": numbered}
 
     citation_pattern = re.compile(r"\b(PART-\d{3}\.md)\s*:\s*(\d+)\s*[-–]\s*(\d+)\b")
-    part_pattern = re.compile(r"(?im)^\s*(?:\*\*)?PART(?:\*\*)?\s*:\s*(PART-\d{3}\.md)\s*$")
+    part_pattern = re.compile(r"(?im)^\s*(?:\*\*)?PART\s*:(?:\*\*)?\s*(PART-\d{3}\.md)\s*$")
     quote_pattern = re.compile(r'(?im)^\s*(?:\*\*)?ЦИТАТА\s*:(?:\*\*)?\s*[«"](.+?)[»"]\s*$')
     original_blocks = contract_finding_blocks(original_answer) if original_answer else {}
     allowed_source_ranges = contract_finding_source_ranges(original_answer) if original_answer else {}
