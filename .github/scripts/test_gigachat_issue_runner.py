@@ -265,18 +265,14 @@ class FindingEvidenceRepairTests(unittest.TestCase):
             ["quote is not verbatim"],
             files
         )
-        self.assertIn("ТОЧНЫЕ СТРОКИ ИСХОДНИКА", prompt)
+        self.assertIn("ТОЧНЫЕ НУМЕРОВАННЫЕ СТРОКИ ДЛЯ ВЫБОРА ДИАПАЗОНА", prompt)
         self.assertIn("0026 | Exact source line twenty-six", prompt)
-        self.assertIn("ТОЧНЫЕ СТРОКИ ИСХОДНИКА ДЛЯ ВЫБОРА ДИАПАЗОНА", prompt)
         self.assertIn("Выбери один короткий диапазон из этих строк", prompt)
-        self.assertIn("FULL NUMBERED SOURCE FILE", prompt)
         self.assertIn("Не возвращай ЦИТАТА", prompt)
         self.assertIn("runner проверит диапазон", prompt)
         self.assertIn("одну–десять последовательных строк", prompt)
-        self.assertIn("PART-NNN.md:ПЕРВАЯ-ПОСЛЕДНЯЯ", prompt)
         self.assertNotIn("invented paraphrase", prompt)
         self.assertNotIn("посимвольно", prompt)
-
     def test_finding_retry_prompt_contains_exact_errors_and_one_attempt_constraint(self):
         prompt = runner.contract_finding_evidence_retry_prompt(
             "original bounded prompt",
@@ -909,8 +905,8 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         )
         self.assertIn("0007 | source line 7", prompt)
         self.assertNotIn("0030 | Invalid model-selected range", prompt)
-        self.assertIn("если исходный диапазон валиден", prompt)
-
+        self.assertIn("внутри исходного диапазона соответствующего Finding", prompt)
+        self.assertNotIn("PART-003.md:30-39", prompt)
     def test_finding_entry_normalizer_rejects_invalid_or_too_wide_source_range(self):
         files = [("PART-003.md", "\n".join(
             f"{number:04d} | Source line {number}." for number in range(26, 37)
@@ -943,10 +939,11 @@ class DeterministicFindingCitationTests(unittest.TestCase):
             "original bounded prompt", "previous answer", ["C02-B01"],
             ["range must be no more than ten lines"], []
         )
-        self.assertIn("20–500 символов", prompt)
-        self.assertIn("runner разрешит цитату в локальный диапазон", prompt)
-        self.assertNotIn("Не указывай ссылки", prompt)
-
+        self.assertIn("одну–десять последовательных строк", prompt)
+        self.assertIn("Не возвращай поле PART:, ЦИТАТА", prompt)
+        self.assertIn("runner проверит диапазон", prompt)
+        self.assertNotIn("20–500 символов", prompt)
+        self.assertNotIn("runner разрешит цитату в локальный диапазон", prompt)
     def test_retry_prompt_includes_exact_source_lines_and_requests_only_a_range(self):
         files = [("PART-003.md", "\n".join([
             "0026 | Exact source line one.",
@@ -964,10 +961,11 @@ class DeterministicFindingCitationTests(unittest.TestCase):
             files
         )
         self.assertIn("0026 | Exact source line one.", prompt)
-        self.assertIn("Выбери короткий точный фрагмент из этого же PART-файла", prompt)
-        self.assertIn("Верни PART: PART-NNN.md", prompt)
-        self.assertIn("runner сам вычислит локальный диапазон", prompt)
-
+        self.assertIn("Выбери один короткий диапазон из этих строк", prompt)
+        self.assertIn("Не возвращай поле PART:, ЦИТАТА", prompt)
+        self.assertIn("runner проверит диапазон", prompt)
+        self.assertNotIn("Верни PART: PART-NNN.md", prompt)
+        self.assertNotIn("runner сам вычислит локальный диапазон", prompt)
 
 
 
