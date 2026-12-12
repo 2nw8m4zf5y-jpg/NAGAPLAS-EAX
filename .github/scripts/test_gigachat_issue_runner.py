@@ -756,7 +756,7 @@ class DeterministicFindingCitationTests(unittest.TestCase):
             "original bounded prompt", "previous answer", ["C02-B01"],
             ["range must be no more than ten lines"], []
         )
-        self.assertIn("20–120 символов", prompt)
+        self.assertIn("20–500 символов", prompt)
         self.assertIn("runner разрешит цитату в локальный диапазон", prompt)
         self.assertNotIn("Не указывай ссылки", prompt)
 
