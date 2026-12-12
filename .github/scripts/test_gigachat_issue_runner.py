@@ -1572,7 +1572,7 @@ class ContractOutputGateTests(unittest.TestCase):
             "**Статус:** metadata only",
             "A nested «quoted phrase» that cannot be emitted.",
             'A nested "quoted phrase" that cannot be emitted.',
-            ""
+            "A nested «another quoted phrase» that cannot be emitted."
         ] + [
             f"Substantive reviewed source statement number {number} with enough text."
             for number in range(6, 46)
