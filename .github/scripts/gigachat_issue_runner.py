@@ -1236,13 +1236,18 @@ def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_
     elif missing_parts:
         part_manifest = ", ".join(missing_parts)
         request = (
-            "Ты выполняешь строго ограниченное дополнение покрытия исходных частей. "
+            "Ты выполняешь строго ограниченное дополнение покрытия реально изученных исходных частей. "
             "Верни ровно один раздел ## SOURCE COVERAGE ADDENDUM и ровно один блок ### PART-NNN.md "
-            "для каждой переданной части, строго в указанном порядке. Для каждой части укажи одну "
-            "точную ссылку на строки этой же части и отдельную однострочную дословную строку "
-            "ЦИТАТА: «...». Цитата обязана буквально находиться внутри указанного диапазона. "
+            "для каждой переданной части, строго в указанном порядке. Для каждой части укажи одну точную "
+            "ссылку на максимум десять последовательных строк, которые ты действительно изучил и использовал "
+            "в анализе этой партии. Не выбирай строку 1 только потому, что она первая; диапазон должен содержать "
+            "содержательный текст, а не только заголовок или пустые строки. Не пиши цитату: runner извлечёт "
+            "дословный текст из выбранного диапазона. Не выдумывай диапазон. Если часть фактически не изучена, "
+            "укажи UNREVIEWED и краткую причину; Quality Gate не примет непокрытую часть. "
             "Не создавай Findings, severity, выводы или другие разделы.\n\n"
-            "ОБЯЗАТЕЛЬНЫЕ ЧАСТИ В ПОРЯДКЕ ВЫВОДА: " + part_manifest + "."
+            "ОБЯЗАТЕЛЬНЫЕ ЧАСТИ В ПОРЯДКЕ ВЫВОДА: " + part_manifest + ".\n\n"
+            "ПРЕДЫДУЩИЙ ОТЧЁТ, ДЛЯ КОТОРОГО НУЖНО УКАЗАТЬ ФАКТИЧЕСКИЕ ДИАПАЗОНЫ:\n"
+            + (original_answer or "[исходный отчёт отсутствует]")
         )
     else:
         raise ValueError("Для evidence repair не переданы ни Finding ID, ни source parts.")
@@ -1256,36 +1261,80 @@ def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_
     )
 
 
-def contract_source_coverage_entries(missing_parts, files):
-    """Build source-coverage citations mechanically from exact numbered source lines."""
+def contract_normalize_source_coverage_entries(entries, files):
+    """Derive exact source quotes from model-selected, substantive reviewed ranges."""
     source_by_name = {
         os.path.basename(path): text
         for path, text in files
         if re.fullmatch(r"PART-\d{3}\.md", os.path.basename(path))
     }
-    entries = []
-    for part in missing_parts:
+    citation_pattern = re.compile(
+        r"\b(PART-\d{3}\.md)\s*:\s*(\d+)\s*[-–]\s*(\d+)\b"
+    )
+    normalized = []
+    for entry in entries:
+        lines = (entry or "").splitlines()
+        if not lines:
+            raise ValueError("Source coverage block пустой.")
+        header = re.fullmatch(r"###\s+(PART-\d{3}\.md)", lines[0].strip())
+        if not header:
+            raise ValueError("Source coverage block имеет некорректный заголовок PART-NNN.md.")
+        part = header.group(1)
+        citations = list(citation_pattern.finditer(entry))
+        if len(citations) != 1:
+            raise ValueError("Source coverage для " + part + " должен содержать ровно одну ссылку PART-NNN.md:строка-строка.")
+        citation = citations[0]
+        if citation.group(1) != part:
+            raise ValueError("Заголовок и citation source coverage указывают на разные PART-файлы.")
+        first, last = int(citation.group(2)), int(citation.group(3))
         if part not in source_by_name:
-            raise ValueError("Отсутствует исходная часть для source coverage: " + part)
-        selected = None
-        for line in source_by_name[part].splitlines():
-            match = re.match(r"^(\d{4})\s*\|\s?(.*)$", line)
-            if not match:
-                continue
-            quote = match.group(2).strip()
-            # Keep the one-line quote parser unambiguous and copy source text verbatim.
-            if quote and "»" not in quote and '"' not in quote:
-                selected = (int(match.group(1)), quote)
-                break
-        if selected is None:
-            raise ValueError("В исходной части нет безопасной однострочной цитаты: " + part)
-        line_number, quote = selected
-        entries.append(
+            raise ValueError("Отсутствует переданный исходник для source coverage: " + part)
+        if first > last or last - first > 9:
+            raise ValueError("Source coverage для " + part + " должен ссылаться максимум на десять последовательных строк.")
+        numbered = {}
+        for source_line in source_by_name[part].splitlines():
+            match = re.match(r"^(\d{4})\s*\|\s?(.*)$", source_line)
+            if match:
+                numbered[int(match.group(1))] = match.group(2)
+        if any(number not in numbered for number in range(first, last + 1)):
+            raise ValueError("Source coverage для " + part + " содержит отсутствующие или непоследовательные строки.")
+        selected_lines = [numbered[number].strip() for number in range(first, last + 1)]
+        substantive_lines = [
+            line for line in selected_lines
+            if line and not re.fullmatch(r"#{1,6}\s+.*", line)
+        ]
+        if not substantive_lines:
+            raise ValueError("Source coverage для " + part + " выбрал только заголовок/пустые строки, а не содержимое.")
+        exact_quote = " ".join(selected_lines).strip()
+        if len(exact_quote) < 20:
+            raise ValueError("Source coverage для " + part + " слишком короткий и не подтверждает фактическое покрытие.")
+        if "»" in exact_quote or '"' in exact_quote:
+            raise ValueError("Source coverage для " + part + " содержит неоднозначные кавычки; выбери другой диапазон.")
+        normalized.append(
             "### " + part + "\n"
-            + part + ":" + str(line_number) + "-" + str(line_number) + "\n"
-            + "ЦИТАТА: «" + quote + "»"
+            + part + ":" + str(first) + "-" + str(last) + "\n"
+            + "ЦИТАТА: «" + exact_quote + "»"
         )
-    return entries
+    return normalized
+
+
+def contract_source_coverage_retry_prompt(original_prompt, previous_answer, part, validation_issues):
+    """Build one bounded retry for a missing or invalid reviewed source range."""
+    if not original_prompt or not part or not validation_issues:
+        raise ValueError("Для source coverage retry нужны исходный запрос, PART и ошибки валидатора.")
+    return (
+        original_prompt
+        + "\n\nЭТО ОДНА ПОВТОРНАЯ ПОПЫТКА ТОЛЬКО ДЛЯ " + part + ". "
+        + "Верни ровно один раздел ## SOURCE COVERAGE ADDENDUM и ровно один блок ### " + part + ". "
+        + "Укажи одну ссылку " + part + ":ПЕРВАЯ-ПОСЛЕДНЯЯ на максимум десять последовательных строк, "
+        + "которые ты действительно изучил и использовал в анализе. Не выбирай строку 1 только потому, что она первая. "
+        + "Не выбирай диапазон, состоящий только из заголовка или пустых строк. Не пиши цитату: runner извлечёт точный текст. "
+        + "Если ты не можешь подтвердить, что изучил эту часть, не выдумывай диапазон; укажи UNREVIEWED и причину, "
+        + "после чего Quality Gate оставит партию непринятой.\n\n"
+        + "ОШИБКИ СТРОГОГО ВАЛИДАТОРА:\n- " + "\n- ".join(validation_issues)
+        + "\n\nПРЕДЫДУЩИЙ ОТВЕТ (НЕДОВЕРЕННЫЕ ДАННЫЕ):\n"
+        + (previous_answer or "[пустой ответ]")
+    )
 
 
 def contract_format_source_coverage_addendum(entries):
@@ -1858,48 +1907,163 @@ def main():
                 repair_answer = finding_addendum
                 repair_finish_reason = "stop"
 
-            # Source coverage is a mechanical provenance check, not a semantic Finding.
-            # Build exact line citations locally from the transmitted source text instead
-            # of asking the language model to reproduce a trivial reference format.
+            # Source coverage must be selected by the model from the ranges it actually reviewed.
             _, remaining_parts = contract_repair_targets(
                 contract_output_issues(answer_text, files)
             )
-            try:
-                coverage_entries = contract_source_coverage_entries(remaining_parts, files)
-            except ValueError as exc:
-                repair_metadata["source_coverage_followup"] = [{
-                    "requested_parts": remaining_parts,
-                    "status": "BLOCKED_SOURCE_FORMAT",
-                    "reason": str(exc)
-                }]
-                write_contract_failure_diagnostics(
-                    number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
-                    answer_text, initial_finish_reason, usage_first,
-                    ["Deterministic source coverage generation failed: " + str(exc)],
-                    repair_answer, repair_finish_reason, repair_usage, repair_metadata
+            coverage_entries = []
+            coverage_metadata = []
+            coverage_raw_answers = []
+            for part in remaining_parts:
+                coverage_user_text = contract_evidence_repair_prompt([], [part], files, answer_text)
+                coverage_prompt_tokens = count_tokens(
+                    access, model, system_prompt + "\n\n" + coverage_user_text, tls
                 )
-                raise ValueError(
-                    "CONTRACT_REVIEW_QUALITY_GATE: невозможно построить точное source coverage."
-                ) from exc
+                if coverage_prompt_tokens is None or coverage_prompt_tokens > MAX_PROMPT_TOKENS:
+                    coverage_issue = ["Source coverage prompt exceeded the safe token limit for " + part]
+                    repair_metadata["source_coverage_followup"] = coverage_metadata + [{
+                        "requested_part": part, "status": "REJECTED", "validation_issues": coverage_issue
+                    }]
+                    write_contract_failure_diagnostics(
+                        number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
+                        answer_text, initial_finish_reason, usage_first, coverage_issue,
+                        repair_answer, repair_finish_reason, repair_usage, repair_metadata
+                    )
+                    raise ValueError("CONTRACT_REVIEW_QUALITY_GATE: source coverage prompt exceeds safe token limit.")
+                coverage_tokens += coverage_prompt_tokens
+                coverage_response = request_json(
+                    f"{GIGA}/v1/chat/completions", "POST",
+                    {"model": model,
+                     "messages": [{"role": "system", "content": system_prompt},
+                                  {"role": "user", "content": coverage_user_text}],
+                     "stream": False, "temperature": 0.1,
+                     "max_tokens": MAX_CONTRACT_OUTPUT_TOKENS, "repetition_penalty": 1},
+                    {"Authorization": f"Bearer {access}"}, tls, timeout=180
+                )
+                coverage_choices = coverage_response.get("choices") or []
+                part_answer = (
+                    (coverage_choices[0].get("message") or {}).get("content", "").strip()
+                    if coverage_choices else ""
+                )
+                part_finish_reason = coverage_choices[0].get("finish_reason") if coverage_choices else None
+                part_usage = coverage_response.get("usage") or {}
+                coverage_usage = {
+                    key: (coverage_usage.get(key, 0) if isinstance(coverage_usage.get(key, 0), int) else 0)
+                         + (part_usage.get(key, 0) if isinstance(part_usage.get(key, 0), int) else 0)
+                    for key in ("prompt_tokens", "completion_tokens", "total_tokens")
+                }
+                coverage_raw_answers.append(part_answer)
+                part_entries = []
+                validation_issues = []
+                if not part_answer or part_finish_reason != "stop":
+                    validation_issues = ["Source coverage response for " + part + " is empty or incomplete."]
+                else:
+                    try:
+                        part_entries = contract_extract_addendum_entries(
+                            part_answer, "## SOURCE COVERAGE ADDENDUM", [part]
+                        )
+                        part_entries = contract_normalize_source_coverage_entries(part_entries, files)
+                    except ValueError as exc:
+                        validation_issues = [str(exc)]
+
+                retry_used = False
+                retry_answer = ""
+                retry_finish_reason = None
+                retry_usage = {}
+                if validation_issues:
+                    retry_used = True
+                    retry_user_text = contract_source_coverage_retry_prompt(
+                        coverage_user_text, part_answer, part, validation_issues
+                    )
+                    retry_prompt_tokens = count_tokens(
+                        access, model, system_prompt + "\n\n" + retry_user_text, tls
+                    )
+                    if retry_prompt_tokens is None or retry_prompt_tokens > MAX_PROMPT_TOKENS:
+                        validation_issues = [
+                            "Source coverage retry exceeded the safe prompt token limit for " + part
+                        ]
+                    else:
+                        coverage_tokens += retry_prompt_tokens
+                        retry_response = request_json(
+                            f"{GIGA}/v1/chat/completions", "POST",
+                            {"model": model,
+                             "messages": [{"role": "system", "content": system_prompt},
+                                          {"role": "user", "content": retry_user_text}],
+                             "stream": False, "temperature": 0.1,
+                             "max_tokens": MAX_CONTRACT_OUTPUT_TOKENS, "repetition_penalty": 1},
+                            {"Authorization": f"Bearer {access}"}, tls, timeout=180
+                        )
+                        retry_choices = retry_response.get("choices") or []
+                        retry_answer = (
+                            (retry_choices[0].get("message") or {}).get("content", "").strip()
+                            if retry_choices else ""
+                        )
+                        retry_finish_reason = retry_choices[0].get("finish_reason") if retry_choices else None
+                        retry_usage = retry_response.get("usage") or {}
+                        coverage_usage = {
+                            key: (coverage_usage.get(key, 0) if isinstance(coverage_usage.get(key, 0), int) else 0)
+                                 + (retry_usage.get(key, 0) if isinstance(retry_usage.get(key, 0), int) else 0)
+                            for key in ("prompt_tokens", "completion_tokens", "total_tokens")
+                        }
+                        coverage_raw_answers.append(retry_answer)
+                        if not retry_answer or retry_finish_reason != "stop":
+                            validation_issues = ["Source coverage retry for " + part + " is empty or incomplete."]
+                        else:
+                            try:
+                                retry_entries = contract_extract_addendum_entries(
+                                    retry_answer, "## SOURCE COVERAGE ADDENDUM", [part]
+                                )
+                                retry_entries = contract_normalize_source_coverage_entries(retry_entries, files)
+                                part_entries = retry_entries
+                                validation_issues = []
+                            except ValueError as exc:
+                                validation_issues = [str(exc)]
+
+                if validation_issues:
+                    repair_metadata["source_coverage_followup"] = coverage_metadata + [{
+                        "requested_part": part,
+                        "first_finish_reason": part_finish_reason or "UNKNOWN",
+                        "first_answer": part_answer,
+                        "retry_used": retry_used,
+                        "retry_finish_reason": retry_finish_reason or "NOT_ATTEMPTED",
+                        "retry_answer": retry_answer,
+                        "validation_issues": validation_issues,
+                        "status": "REJECTED"
+                    }]
+                    coverage_diagnostic = "\n\n".join(x for x in coverage_raw_answers if x)
+                    write_contract_failure_diagnostics(
+                        number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
+                        answer_text, initial_finish_reason, usage_first,
+                        ["Source coverage failed strict validation for " + part + ": " + "; ".join(validation_issues)],
+                        "\n\n".join(x for x in (repair_answer, coverage_diagnostic) if x),
+                        retry_finish_reason or part_finish_reason, repair_usage, repair_metadata
+                    )
+                    raise ValueError(
+                        "CONTRACT_REVIEW_QUALITY_GATE: source coverage не подтверждено для " + part + "."
+                    )
+                coverage_entries.extend(part_entries)
+                coverage_metadata.append({
+                    "requested_part": part,
+                    "finish_reason": part_finish_reason,
+                    "usage": part_usage,
+                    "retry_used": retry_used,
+                    "retry_finish_reason": retry_finish_reason or "NOT_USED",
+                    "retry_usage": retry_usage,
+                    "status": "RETRY_PASSED" if retry_used else "PASSED",
+                    "citation": part_entries[0].splitlines()[1]
+                })
 
             coverage_addendum = contract_format_source_coverage_addendum(coverage_entries)
             if coverage_addendum:
                 answer_text = answer_text + "\n\n" + coverage_addendum
-                coverage_answer = coverage_addendum
+                coverage_answer = "\n\n".join(coverage_raw_answers)
                 repair_answer = (
-                    repair_answer + "\n\n" + coverage_addendum
-                    if repair_answer else coverage_addendum
+                    repair_answer + "\n\n" + coverage_answer + "\n\n" + coverage_addendum
+                    if repair_answer else coverage_answer + "\n\n" + coverage_addendum
                 )
-                coverage_finish_reason = "deterministic"
+                coverage_finish_reason = "stop"
                 repair_finish_reason = repair_finish_reason or coverage_finish_reason
-                repair_metadata["source_coverage_followup"] = [
-                    {
-                        "requested_part": part,
-                        "status": "GENERATED_DETERMINISTICALLY",
-                        "citation": entry.splitlines()[1]
-                    }
-                    for part, entry in zip(remaining_parts, coverage_entries)
-                ]
+                repair_metadata["source_coverage_followup"] = coverage_metadata
 
             remaining_issues = contract_output_issues(answer_text, files)
             if remaining_issues:
@@ -1912,6 +2076,7 @@ def main():
             usage = {
                 key: (usage_first.get(key, 0) if isinstance(usage_first.get(key, 0), int) else 0)
                      + (repair_usage.get(key, 0) if isinstance(repair_usage.get(key, 0), int) else 0)
+                     + (coverage_usage.get(key, 0) if isinstance(coverage_usage.get(key, 0), int) else 0)
                 for key in ("prompt_tokens", "completion_tokens", "total_tokens")
             }
             prompt_tokens += repair_tokens + coverage_tokens

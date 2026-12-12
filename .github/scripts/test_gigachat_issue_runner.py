@@ -863,46 +863,53 @@ class ContractOutputGateTests(unittest.TestCase):
         ])
         self.assertEqual([], runner.contract_output_issues(answer, files))
 
-    def test_source_coverage_entries_are_exact_and_pass_the_strict_gate(self):
-        files = [
-            ("docs/PART-004.md", "0001 | **Header row**\n0002 | Second source line")
-        ]
-        entries = runner.contract_source_coverage_entries(["PART-004.md"], files)
+    def test_source_coverage_normalizer_derives_quote_from_selected_substantive_range(self):
+        files = [(
+            "docs/PART-004.md",
+            "0001 | # Heading only\n0002 | This is the substantive source passage selected during the audit."
+        )]
+        raw_entries = ["### PART-004.md\nPART-004.md:2-2"]
+        entries = runner.contract_normalize_source_coverage_entries(raw_entries, files)
         self.assertEqual(
-            ["### PART-004.md\nPART-004.md:1-1\nЦИТАТА: «**Header row**»"],
+            ["### PART-004.md\nPART-004.md:2-2\nЦИТАТА: «This is the substantive source passage selected during the audit.»"],
             entries
         )
-        answer = "## SOURCE COVERAGE ADDENDUM\n\n" + "\n\n".join(entries)
+        answer = runner.contract_format_source_coverage_addendum(entries)
         self.assertEqual([], runner.contract_output_issues(answer, files))
 
     def test_source_coverage_formatter_uses_real_line_breaks_and_passes_gate(self):
-        files = [("PART-004.md", "0001 | Source heading")]
-        entries = runner.contract_source_coverage_entries(["PART-004.md"], files)
+        files = [("PART-004.md", "0001 | # Heading\n0002 | A substantive passage reviewed by the model.")]
+        entries = runner.contract_normalize_source_coverage_entries(
+            ["### PART-004.md\nPART-004.md:2-2"], files
+        )
         addendum = runner.contract_format_source_coverage_addendum(entries)
         self.assertEqual(
-            "## SOURCE COVERAGE ADDENDUM\n\n### PART-004.md\nPART-004.md:1-1\nЦИТАТА: «Source heading»",
+            "## SOURCE COVERAGE ADDENDUM\n\n### PART-004.md\nPART-004.md:2-2\nЦИТАТА: «A substantive passage reviewed by the model.»",
             addendum
         )
         self.assertEqual([], runner.contract_output_issues(addendum, files))
         self.assertEqual("", runner.contract_format_source_coverage_addendum([]))
 
-    def test_source_coverage_entries_skip_ambiguous_quote_delimiters(self):
-        files = [
-            ("PART-004.md", '0001 | ambiguous "quoted" line\n0002 | Safe source line')
-        ]
-        self.assertEqual(
-            ["### PART-004.md\nPART-004.md:2-2\nЦИТАТА: «Safe source line»"],
-            runner.contract_source_coverage_entries(["PART-004.md"], files)
-        )
+    def test_source_coverage_normalizer_rejects_heading_only_and_missing_ranges(self):
+        files = [("PART-004.md", "0001 | # Heading only\n0002 | Substantive content for source coverage.")]
+        with self.assertRaisesRegex(ValueError, "только заголовок"):
+            runner.contract_normalize_source_coverage_entries(
+                ["### PART-004.md\nPART-004.md:1-1"], files
+            )
+        with self.assertRaisesRegex(ValueError, "ровно одну ссылку"):
+            runner.contract_normalize_source_coverage_entries(
+                ["### PART-004.md\nUNREVIEWED: not reviewed"], files
+            )
 
-    def test_source_coverage_entries_reject_missing_or_unquotable_source(self):
+    def test_source_coverage_normalizer_rejects_missing_or_unquotable_source(self):
         with self.assertRaises(ValueError):
-            runner.contract_source_coverage_entries(
-                ["PART-004.md"], [("PART-001.md", "0001 | other")]
+            runner.contract_normalize_source_coverage_entries(
+                ["### PART-004.md\nPART-004.md:1-1"], [("PART-001.md", "0001 | other")]
             )
         with self.assertRaises(ValueError):
-            runner.contract_source_coverage_entries(
-                ["PART-004.md"], [("PART-004.md", '0001 | "only ambiguous"')]
+            runner.contract_normalize_source_coverage_entries(
+                ["### PART-004.md\nPART-004.md:1-1"],
+                [("PART-004.md", "0001 | # Heading only")]
             )
 
     def test_appended_source_coverage_rejects_quote_outside_cited_range(self):
@@ -1146,6 +1153,8 @@ class ContractOutputGateTests(unittest.TestCase):
         self.assertIn("## SOURCE COVERAGE ADDENDUM", coverage_prompt)
         self.assertIn("PART-001.md, PART-004.md", coverage_prompt)
         self.assertNotIn("First finding evidence.", coverage_prompt)
+        self.assertIn("не выбирай строку 1 только потому, что она первая", coverage_prompt)
+        self.assertIn("runner извлечёт", coverage_prompt)
         self.assertNotIn("SOURCE FILE: PART-002.md", coverage_prompt)
         self.assertNotIn("SOURCE FILE: PART-003.md", coverage_prompt)
         self.assertNotIn("Создай новый полный отчёт", prompt)
