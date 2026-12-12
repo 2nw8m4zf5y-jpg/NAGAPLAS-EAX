@@ -1681,7 +1681,7 @@ class ContractContinuationTests(unittest.TestCase):
         self.assertEqual(6, runner.contract_batch_next_issue(5))
         self.assertEqual(7, runner.contract_batch_next_issue(6))
         self.assertEqual(8, runner.contract_batch_next_issue(7))
-        self.assertIsNone(runner.contract_batch_next_issue(8))
+        self.assertEqual(9, runner.contract_batch_next_issue(8))
         self.assertIsNone(runner.contract_batch_next_issue(9))
 
     def test_dispatch_context_requires_bot_and_exact_predecessor(self):
@@ -1708,7 +1708,7 @@ class ContractContinuationTests(unittest.TestCase):
 
     def test_dispatch_context_rejects_nonpositive_and_unknown_issue_numbers(self):
         for inputs in (
-            {"issue_number": "9", "root_run_id": "1", "parent_run_id": "2", "parent_issue_number": "8"},
+            {"issue_number": "10", "root_run_id": "1", "parent_run_id": "2", "parent_issue_number": "9"},
             {"issue_number": "6", "root_run_id": "0", "parent_run_id": "2", "parent_issue_number": "5"},
             {"issue_number": "six", "root_run_id": "1", "parent_run_id": "2", "parent_issue_number": "5"}
         ):

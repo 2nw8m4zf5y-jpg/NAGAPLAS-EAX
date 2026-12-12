@@ -44,7 +44,11 @@ class ContractSynthesisInputTests(unittest.TestCase):
 
     def test_validate_batch_reports_requires_all_five_and_one_source_commit(self):
         reports = [
-            {"issue": n, "source_sha": "c" * 40, "body": "PART-001.md:1-1"}
+            {
+                "issue": n,
+                "source_sha": "c" * 40,
+                "body": " ".join(synthesis.BATCH_PARTS[n]) + " PART-001.md:1-1",
+            }
             for n in (3, 5, 6, 7, 8)
         ]
         sha, citations = synthesis.validate_batch_reports(reports)
@@ -60,7 +64,11 @@ class ContractSynthesisInputTests(unittest.TestCase):
             synthesis.validate_batch_reports([])
         with self.assertRaisesRegex(ValueError, "порядок"):
             synthesis.validate_batch_reports([
-                {"issue": n, "source_sha": "c" * 40, "body": "PART-001.md:1-1"}
+                {
+                    "issue": n,
+                    "source_sha": "c" * 40,
+                    "body": " ".join(synthesis.BATCH_PARTS[n]) + " PART-001.md:1-1",
+                }
                 for n in (5, 3, 6, 7, 8)
             ])
 
