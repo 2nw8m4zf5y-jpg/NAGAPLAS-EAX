@@ -399,6 +399,63 @@ class ContractOutputGateTests(unittest.TestCase):
         repaired = original + "\n\n" + "\n".join(addendum_lines)
         self.assertEqual([], runner.contract_output_issues(repaired, files))
 
+    def test_contract_parser_recognizes_bulleted_gigachat_id_severity_lines(self):
+        files = [
+            ("PART-001.md", "0001 | First part exact evidence"),
+            ("PART-002.md", "0001 | Second part exact evidence"),
+            ("PART-003.md", "0001 | Third part exact evidence"),
+            ("PART-004.md", "0001 | Fourth part exact evidence")
+        ]
+        original = "\n".join([
+            "## FINDINGS",
+            "- **ID: C02-B01 (BLOCKER)**",
+            "**Title:** First blocker",
+            "- **ID: C02-B03 (BLOCKER)**",
+            "**Title:** Third blocker",
+            "- **ID: C02-B04 (BLOCKER)**",
+            "**Title:** Fourth blocker"
+        ])
+        issues = runner.contract_output_issues(original, files)
+        finding_ids, missing_parts = runner.contract_repair_targets(issues)
+        self.assertEqual(["C02-B01", "C02-B03", "C02-B04"], finding_ids)
+        self.assertEqual(
+            ["PART-001.md", "PART-002.md", "PART-003.md", "PART-004.md"],
+            missing_parts
+        )
+
+    def test_source_coverage_followup_is_isolated_from_finding_repair(self):
+        files = [
+            ("PART-001.md", "0001 | Part one exact evidence"),
+            ("PART-002.md", "0001 | Part two exact evidence"),
+            ("PART-003.md", "0001 | Part three exact evidence"),
+            ("PART-004.md", "0001 | Part four exact evidence")
+        ]
+        original = "\n".join([
+            "## FINDINGS",
+            "- **ID: C02-B01 (BLOCKER)**",
+            "Finding description."
+        ])
+        finding_addendum = "\n".join([
+            "## FINDING EVIDENCE ADDENDUM",
+            "### C02-B01",
+            "PART-003.md:1-1",
+            "ЦИТАТА: «Part three exact evidence»"
+        ])
+        combined = original + "\n\n" + finding_addendum
+        issues = runner.contract_output_issues(combined, files)
+        finding_ids, missing_parts = runner.contract_repair_targets(issues)
+        self.assertEqual([], finding_ids)
+        self.assertEqual(
+            ["PART-001.md", "PART-002.md", "PART-003.md", "PART-004.md"],
+            missing_parts
+        )
+        prompt = runner.contract_evidence_repair_prompt(
+            [], missing_parts, files, combined
+        )
+        self.assertIn("## SOURCE COVERAGE ADDENDUM", prompt)
+        self.assertNotIn("## FINDING EVIDENCE ADDENDUM", prompt)
+        self.assertIn("PART-001.md, PART-002.md, PART-003.md, PART-004.md", prompt)
+
     def test_contract_parser_accepts_gigachat_markdown_finding_and_quote_format(self):
         files = [
             ("PART-001.md", "0001 | First part exact phrase"),

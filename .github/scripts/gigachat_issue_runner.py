@@ -261,7 +261,7 @@ def contract_output_issues(answer_text, files):
         # Accept both the canonical standalone ID line and GigaChat's
         # numbered Markdown form: "1. **ID: C02-B01 (BLOCKER)**".
         legacy_pattern = re.compile(
-            r"(?im)^\s*(?:\d+\.\s*)?(?:\*\*)?ID\s*:\s*"
+            r"(?im)^\s*(?:[-*+]\s+)?(?:\d+\.\s*)?(?:\*\*)?ID\s*:\s*"
             r"([A-Za-z0-9][A-Za-z0-9_-]*)"
             r"(?:\s*\((?:BLOCKER|MAJOR|MINOR|OBSERVATION)\))?\s*(?:\*\*)?\s*$"
         )
@@ -924,6 +924,62 @@ def main():
                 raise ValueError("CONTRACT_REVIEW_QUALITY_GATE: целевое исправление повторило исходный отчёт без дополнения доказательств.")
             answer_text = answer_text + "\n\n" + repair_answer
             remaining_issues = contract_output_issues(answer_text, files)
+
+            # GigaChat may satisfy finding evidence but omit the independent source
+            # coverage section. Request that remaining section in a separate,
+            # narrowly scoped completion instead of treating one model response as
+            # proof that every requested addendum was produced.
+            _, remaining_parts = contract_repair_targets(remaining_issues)
+            coverage_usage = {}
+            coverage_tokens = 0
+            coverage_answer = ""
+            coverage_finish_reason = None
+            if remaining_parts:
+                coverage_user_text = contract_evidence_repair_prompt(
+                    [], remaining_parts, files, answer_text
+                )
+                coverage_tokens = count_tokens(
+                    access, model, system_prompt + "\n\n" + coverage_user_text, tls
+                )
+                if coverage_tokens is None or coverage_tokens > MAX_PROMPT_TOKENS:
+                    repair_metadata["source_coverage_followup"] = {
+                        "requested_missing_parts": remaining_parts,
+                        "status": "BLOCKED_TOKEN_LIMIT"
+                    }
+                else:
+                    coverage_repair = request_json(
+                        f"{GIGA}/v1/chat/completions", "POST",
+                        {"model": model,
+                         "messages": [{"role": "system", "content": system_prompt},
+                                      {"role": "user", "content": coverage_user_text}],
+                         "stream": False, "temperature": 0.1,
+                         "max_tokens": MAX_CONTRACT_OUTPUT_TOKENS, "repetition_penalty": 1},
+                        {"Authorization": f"Bearer {access}"}, tls, timeout=180
+                    )
+                    coverage_choices = coverage_repair.get("choices") or []
+                    coverage_answer = (
+                        (coverage_choices[0].get("message") or {}).get("content", "").strip()
+                        if coverage_choices else ""
+                    )
+                    coverage_finish_reason = (
+                        coverage_choices[0].get("finish_reason") if coverage_choices else None
+                    )
+                    coverage_usage = coverage_repair.get("usage") or {}
+                    repair_metadata["source_coverage_followup"] = {
+                        "requested_missing_parts": remaining_parts,
+                        "finish_reason": coverage_finish_reason,
+                        "usage": coverage_usage
+                    }
+                    if coverage_answer and coverage_finish_reason == "stop":
+                        answer_text = answer_text + "\n\n" + coverage_answer
+                        repair_answer = repair_answer + "\n\n" + coverage_answer
+                        repair_usage = {
+                            key: (repair_usage.get(key, 0) if isinstance(repair_usage.get(key, 0), int) else 0)
+                                 + (coverage_usage.get(key, 0) if isinstance(coverage_usage.get(key, 0), int) else 0)
+                            for key in ("prompt_tokens", "completion_tokens", "total_tokens")
+                        }
+
+            remaining_issues = contract_output_issues(answer_text, files)
             if remaining_issues:
                 write_contract_failure_diagnostics(
                     number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
@@ -936,7 +992,7 @@ def main():
                      + (repair_usage.get(key, 0) if isinstance(repair_usage.get(key, 0), int) else 0)
                 for key in ("prompt_tokens", "completion_tokens", "total_tokens")
             }
-            prompt_tokens += repair_tokens
+            prompt_tokens += repair_tokens + coverage_tokens
         else:
             usage = usage_first
     else:
