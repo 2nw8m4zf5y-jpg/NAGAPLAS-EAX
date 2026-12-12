@@ -1112,6 +1112,29 @@ class GigaChatBoldFindingTitleTests(unittest.TestCase):
         self.assertEqual(["C02-B01"], [item[1] for item in markers])
 
 class GigaChatSeverityGroupFindingTests(unittest.TestCase):
+    def test_numbered_verified_findings_with_dash_titles_ignore_nested_requirement_ids(self):
+        report = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER FINDINGS",
+            "1. **C02-B01 (VERIFIED)** - First finding title.",
+            "   - ID: R-08",
+            "   - Ссылка: PART-003.md:7-7",
+            "   - ЦИТАТА: «Exact evidence one.»",
+            "2. **C02-B02 (VERIFIED)** - Second finding title.",
+            "   - ID: R-08",
+            "   - Ссылка: PART-003.md:8-8",
+            "   - ЦИТАТА: «Exact evidence two.»"
+        ])
+        source = "\n".join([
+            "0007 | Exact evidence one.",
+            "0008 | Exact evidence two."
+        ])
+        files = [("PART-003.md", source)]
+        blocks = runner.contract_finding_blocks(report)
+        self.assertEqual(["C02-B01", "C02-B02"], list(blocks))
+        issues = runner.contract_output_issues(report, files)
+        self.assertEqual([], issues)
+
     def report(self):
         return "\n".join([
             "## FINDINGS",

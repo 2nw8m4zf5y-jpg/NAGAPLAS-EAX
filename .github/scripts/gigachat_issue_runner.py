@@ -310,6 +310,7 @@ def contract_group_finding_markers(section_text):
         r"([A-Za-z0-9][A-Za-z0-9_-]*)"
         r"(?:\*\*)?(?:\s*\([^)]*\))?(?:\*\*)?"
         r"(?:\s*[-–—]\s*(?:\*\*)?Severity\s*:\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)(?:\*\*)?)?"
+        r"(?:\s*[-–—]\s+.*)?"
         r"(?:\s*[:：].*)?\s*$"
     )
     markers = [
@@ -342,7 +343,7 @@ def contract_output_issues(answer_text, files):
     }
     citation_pattern = re.compile(r"\b(PART-\d{3}\.md)\s*:\s*(\d+)\s*[-–]\s*(\d+)\b")
     # Markdown may bold the complete label ("**ЦИТАТА:**") or leave it plain.
-    quote_pattern = re.compile(r'(?im)^\s*(?:\*\*)?ЦИТАТА\s*:(?:\*\*)?\s*[«"](.+?)[»"]\s*[.!?]?\s*$')
+    quote_pattern = re.compile(r'(?im)^\s*(?:[-*+]\s+)?(?:\*\*)?ЦИТАТА\s*:(?:\*\*)?\s*[«"](.+?)[»"]\s*[.!?]?\s*$')
     finding_addendum_heading = re.search(
         r"(?im)^##\s+FINDING EVIDENCE ADDENDUM\s*$", answer_text
     )
@@ -1252,7 +1253,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
 
     citation_pattern = re.compile(r"\b(PART-\d{3}\.md)\s*:\s*(\d+)(?:\s*[-–]\s*(\d+))?\b")
     part_pattern = re.compile(r"(?im)^\s*(?:\*\*)?PART\s*:(?:\*\*)?\s*(PART-\d{3}\.md)\s*$")
-    quote_pattern = re.compile(r'(?im)^\s*(?:\*\*)?ЦИТАТА\s*:(?:\*\*)?\s*[«"](.+?)[»"]\s*[.!?]?\s*$')
+    quote_pattern = re.compile(r'(?im)^\s*(?:[-*+]\s+)?(?:\*\*)?ЦИТАТА\s*:(?:\*\*)?\s*[«"](.+?)[»"]\s*[.!?]?\s*$')
     original_blocks = contract_finding_blocks(original_answer) if original_answer else {}
     allowed_source_ranges = contract_finding_source_ranges(original_answer) if original_answer else {}
     normalized_entries = []
@@ -1709,7 +1710,7 @@ def contract_normalize_source_coverage_entries(entries, files):
         r"\b(PART-\d{3}\.md)\s*:\s*(\d+)\s*[-–]\s*(\d+)\b"
     )
     quote_pattern = re.compile(
-        r'(?im)^\s*(?:\*\*)?ЦИТАТА\s*:(?:\*\*)?\s*[«"](.+?)[»"]\s*[.!?]?\s*$'
+        r'(?im)^\s*(?:[-*+]\s+)?(?:\*\*)?ЦИТАТА\s*:(?:\*\*)?\s*[«"](.+?)[»"]\s*[.!?]?\s*$'
     )
     normalized = []
     for entry in entries:
