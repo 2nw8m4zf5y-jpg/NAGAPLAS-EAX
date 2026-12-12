@@ -155,8 +155,8 @@ Port seams are excluded from external contour output. The regular wall body MUST
 
 For every eligible pair i != j, let Port_i(tau_i) be the complete closed port segment and Q_j(tau_j) the other clipped closed footprint.
 
-Candidate EPC clause 1:
-The relative interior of Port_i(tau_i) is disjoint from Q_j(tau_j). Endpoint-only contact is permitted only if a separate deterministic, permutation-invariant endpoint/port ownership rule assigns that contact exactly once.
+Candidate EPC v1 clause 1 (conservative default selected by Engineering):
+The complete closed port Port_i(tau_i) is disjoint from every other eligible closed clipped footprint Q_j(tau_j). Endpoint-only contact is rejected in v1. This is stricter than relative-interior EPC, avoids a separate endpoint-ownership ambiguity, and can be relaxed only by a later explicit contract revision.
 
 Candidate EPC clause 2:
 No foreign arrangement vertex, crossing or coincident boundary interval lies in the relative interior of the port. This follows from clause 1 only if the arrangement inventory is restricted to the boundaries/ports of the same clipped footprints. The complete primitive inventory must be stated.
@@ -176,19 +176,15 @@ The strict pairwise station condition tau_i > f_ij(tau_j), where f_ij is the las
 
 3.5.1. The pairwise threshold f_ij is nondecreasing and piecewise linear under the exact orthonormal unit-ray model. The pairwise strict sufficient system is coupled because each tau_i depends on other stations.
 
-3.5.2. A complete solver MUST NOT treat the whole system as one ordinary LP without handling branch-dependent max/min terms. A finite active-piece/disjunctive-linear enumeration with a common positive slack delta is a candidate complete method, subject to proof of piece enumeration, exact/certified comparisons and deterministic selection.
+3.5.2. A complete solver MUST NOT treat the whole system as one ordinary LP without handling branch-dependent max/min terms. Candidate v1 selects finite active-piece/disjunctive-linear enumeration with a common positive slack delta. The solver maximizes delta first, then minimizes the sum of trim stations, then selects the lexicographically smallest station vector ordered by stable half-edge ID. Every active-piece region and boundary transition must be covered exactly/certifiably. If this finite coverage cannot be proved, return NOT CERTIFIED rather than a local optimum.
 
 3.5.3. Failure of the fast sufficient test does not prove infeasibility. It MUST route to the complete coupled feasibility solver or return an explicitly uncertified status.
 
-3.5.4. Same-direction duplicate rays make the two strict independent-port inequalities mutually inconsistent under positive thickness. This is a geometric infeasibility result for independent-port decomposition, not a tolerance problem. Duplicate rays must be rejected, merged under an approved identity policy, or routed through a separately specified joint-domain policy.
+3.5.4. Same-direction duplicate rays make the two strict independent-port inequalities mutually inconsistent under positive thickness. Candidate v1 rejects duplicate/coincident same-direction rays before station solving. It does not merge logical identities or silently cluster them. A future merge/cluster behavior requires a separate identity-preserving contract.
 
-3.5.5. If tau_A + tau_B = L_e, the regular body interval is empty and the coincident cross-section requires one canonical shared seam identity referenced by both endpoints.
+3.5.5. If tau_A + tau_B = L_e, candidate v1 represents the regular body as an empty interval and creates exactly one shared seam identity derived from the stable Wall ID and exact shared station. Both endpoint records reference that same seam object; neither endpoint emits it as an external contour edge.
 
-3.5.6. If tau_A + tau_B > L_e, separate endpoint-owned intervals are infeasible. The only coherent product policies are:
-- strict atomic rejection; or
-- a separately specified super-junction/cluster transformation with explicit identity preservation and no internal port between clustered nodes.
-
-The owner must select one. Silent clamping is prohibited.
+3.5.6. If tau_A + tau_B > L_e, separate endpoint-owned intervals are infeasible. Candidate v1 selects strict atomic rejection. Super-junction clustering is outside v1 and requires a separately specified identity-preserving transformation. Silent clamping is prohibited.
 
 ## 4. Numerical and clearance candidate contract
 
@@ -208,9 +204,9 @@ The owner must select one. Silent clamping is prohibited.
 
 4.2.3. Project every vertex onto each candidate axis using sound outward intervals. Compute conservative projection minima and maxima. Compute both oriented gaps with downward rounding.
 
-4.2.4. For an axis a, let g_lo be the proven lower bound on the positive projection gap and norm_hi the proven upper bound on the exact norm of a. A physical clearance d_phys is certified only if at least one valid axis proves g_lo >= upward_round(d_phys * norm_hi). If no axis proves the bound, return NOT CERTIFIED. NOT CERTIFIED does not mean infeasible or overlapping.
+4.2.4. For an axis a, let g_lo be the proven lower bound on the positive projection gap and norm_hi the proven upper bound on the exact norm of a. Candidate v1 defines d_phys as the minimum clearance of the exact exported geometry. Certification requires at least one valid axis with g_lo >= upward_round(d_phys * norm_hi). Equality is accepted because the requirement is a non-strict minimum clearance. If no axis proves the bound, return NOT CERTIFIED. NOT CERTIFIED does not mean infeasible or overlapping.
 
-4.2.5. Exact comparator semantics at equality, whether d_phys means a physical minimum or a computational separation target, and the accepted d_phys domain are owner decisions. Do not mix the two interpretations.
+4.2.5. Candidate v1 uses physical minimum clearance of the exact exported set, not a computational separation target. The numeric range and value of d_phys remain owner parameters; do not invent them.
 
 ### 4.3 Interval arithmetic primitives
 
@@ -228,7 +224,7 @@ A plain round-to-nearest result is not an interval enclosure unless a separate p
 
 ### 4.4 TwoSum and IntervalAdd
 
-The candidate TwoSum operation graph is the exact six-operation sequence mapped to Knuth Algorithm 2.4, with explicit rounding points. Its mathematical identity is conditional on the published theorem's floating-point premises. The owner must either accept the external theorem as a normative mathematical lemma with source citation, or require a self-contained derivation in the contract package.
+Candidate v1 accepts the published Knuth TwoSum theorem as an external mathematical lemma, citing the supplied paper Fast High Precision Summation, Algorithm 2.4 and equation (2.11). The candidate operation graph must match every intermediate and rounding point exactly. This acceptance is a specification choice, not proof that the target compiler/runtime preserves the graph.
 
 For the stated input domain |a|,|b| <= 2^1020, finite binary64 operands, round-to-nearest, gradual underflow and no reassociation, the source derives finite intermediate bounds through db. Final residual safety relies on the exact-transform theorem, not on the loose sum of residual operand magnitudes.
 
@@ -247,7 +243,7 @@ Before a result is consumed by another TwoSum call whose precondition is |endpoi
 
 All intermediate values and certificates remain staged until every DAG node and consumer guard passes. A partial certificate is not externally observable. Terminal-output range is defined by the terminal certificate's own contract; do not automatically apply a downstream TwoSum input limit to a terminal value that is never consumed by TwoSum.
 
-The transfer rules for MulI, SquareI, DivI, SqrtI, DotI and SAT remain proposed until outward binary64 primitives, exact bound arithmetic and target conformance are specified and tested.
+The transfer rules for MulI, SquareI, DivI, SqrtI, DotI and SAT are selected as the candidate semantic API. Their concrete outward binary64 primitives, exact bound arithmetic and target conformance remain implementation blockers. Any primitive that cannot prove a finite enclosure returns NOT CERTIFIED.
 
 ## 5. Transactions, model integrity and determinism
 
@@ -255,15 +251,15 @@ The transfer rules for MulI, SquareI, DivI, SqrtI, DotI and SAT remain proposed 
 
 5.2. Semantic no-op: an operation that leaves the canonical model state unchanged does not create a revision or Undo entry. The canonical state definition must include all persisted logical state and exclude only explicitly declared derived state.
 
-5.3. Undo/Redo: Undo restores the prior canonical committed state; Redo restores the corresponding committed state. Cancel gesture restores the state at gesture start. Gesture grouping and external invalidation policy remain owner decisions.
+5.3. Undo/Redo: Undo restores the prior canonical committed state; Redo restores the corresponding committed state. Candidate v1 treats one completed user gesture as one atomic history entry; Cancel restores the state at gesture start and creates no history entry. A compound operation must be one explicit transaction.
 
 5.4. Preview/commit: preview and commit use the same model revision, candidate stations, ports, topology and numeric profile. If any relevant input changes, preview is invalidated before commit.
 
-5.5. Spatial indexes: every index snapshot is revision-bound. A stale snapshot cannot be used for commit. Whether stale state triggers abort, rebuild or rebase must be selected by the owner.
+5.5. Spatial indexes: every index snapshot is revision-bound. Candidate v1 aborts a stale preview/commit, rebuilds the index from the current revision, and requires a fresh preview. Automatic rebase is not permitted.
 
-5.6. Persistence: save/load preserves stable IDs, logical topology, constraints, detach/pin state, accepted parameters and the declared canonical representation. Strict import and Recovery import must have separate explicit behavior. Format schema and migration rules remain open.
+5.6. Persistence: save/load preserves stable IDs, logical topology, constraints, detach/pin state, accepted parameters and the declared canonical representation. Strict import rejects invalid or inconsistent topology. Recovery import may preserve salvageable data only with explicit diagnostics and a non-valid/recovery state; it must not silently convert recovered data into a valid committed model. Format schema and migration rules remain open.
 
-5.7. Determinism: for identical canonical input state and numeric profile, candidate output must be invariant under input permutation. Stable IDs and owner-approved tie-breaks are required for coincident or equal geometric events. Canonical physical boundaries are oriented CCW with material interior on the left; exact vertices are ordered deterministically. Metadata ownership remains a separate R-07 decision.
+5.7. Determinism: for identical canonical input state and numeric profile, candidate output must be invariant under input permutation. Candidate v1 rejects unresolved coincident geometry and uses stable unique IDs for remaining equal-event tie-breaks. Canonical physical boundaries are oriented CCW with material interior on the left; exact vertices are ordered deterministically. R-07 host/branch priority remains unresolved; if ownership cannot be uniquely determined from explicit model state, the edit fails with OWNERSHIP_CONFLICT.
 
 ## 6. Failure result taxonomy
 
@@ -296,4 +292,4 @@ NOT_CERTIFIED MUST NOT be reported as INFEASIBLE. A failed fast sufficient condi
 | Owner decisions | OPEN |
 | Implementation Gate | NOT AUTHORIZED |
 
-This candidate is suitable for owner review and independent red-team review only after the open decisions are resolved. It is not an approved implementation contract.
+This candidate is suitable for owner review and independent red-team review. Conservative v1 defaults have been selected where a safe deterministic policy is derivable; remaining product parameters and semantics are listed in the Owner Decision Register. It is not an approved implementation contract.

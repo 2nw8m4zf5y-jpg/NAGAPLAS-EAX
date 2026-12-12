@@ -4,6 +4,28 @@
 **Status:** OPEN — decisions cannot be derived from mathematics alone.  
 **Rule:** no option is silently selected by Engineering.
 
+## Engineering-selected candidate defaults (v1)
+
+The current user has authorized Engineering to choose a conservative candidate direction rather than merely list alternatives. The following defaults are therefore selected in the candidate draft. They are still subject to owner ratification before they become normative or implementation-authorizing.
+
+1. Physical model: common-node finite half-strips with strictly positive left/right half-thicknesses.
+2. Degeneracies: reject zero length, zero/one-sided thickness, non-finite inputs and unresolved collapsed output.
+3. R-08 solver: bounded local arrangement over clipped footprints; any analytic implementation must be differentially equivalent to that semantic oracle.
+4. EPC: require closed-port disjointness in v1; reject endpoint-only contact.
+5. Coincident same-direction rays: reject before station solving; no implicit merge.
+6. Short walls: accept exact trim equality only as one shared seam identity and empty regular body; reject trim overrun atomically; no v1 super-junction clustering.
+7. Coupled station solver: finite active-piece/disjunctive-linear enumeration; maximize common positive slack, then minimize total trim, then lexicographically select by stable half-edge ID. If complete piece coverage is not certified, return NOT CERTIFIED.
+8. Clearance: certify the exact exported binary64 geometry against a physical minimum d_phys; use the five-axis interval SAT certificate and accept the non-strict equality bound.
+9. Interval composition: static range analysis plus runtime consumer guards; no partial certificate.
+10. TwoSum: accept Knuth Algorithm 2.4 / equation (2.11) as an external mathematical lemma; target conformance remains a separate gate.
+11. Floating point: require RNE, gradual underflow, no FTZ/DAZ, no unsafe reassociation and no unproved FMA contraction for the selected operation graph.
+12. Transactions: all-or-nothing; one completed gesture is one history transaction; stale revision aborts and requires fresh preview.
+13. Persistence: detach/pin are canonical state; Strict import rejects invalid topology; Recovery import remains explicitly non-valid until repaired.
+14. Eligibility: same-level/same-plane only in v1; cross-level/layer joins are rejected until separately specified.
+15. Ownership: do not infer host/branch priority from geometry or input order. If existing explicit state and stable IDs do not determine one owner, return OWNERSHIP_CONFLICT.
+
+These choices reduce ambiguity but do not close R-07/R-11/R-12/R-23/R-29 numeric and schema parameters, nor do they establish production implementation correctness.
+
 | ID | Decision required | Option A | Option B / alternatives | Why owner decision is required | Dependencies |
 |---|---|---|---|---|---|
 | OD-01 | Physical wall footprint and thickness semantics | Adopt the candidate half-strip with independent left/right positive half-thicknesses | Define another physical wall-solid model | This is product geometry semantics, not derivable from the audit examples | R-08, R-10, R-28 |
@@ -34,4 +56,4 @@
 
 ## Minimum decision set to unblock R-08
 
-The smallest decisions that materially unblock the R-08 candidate are OD-01, OD-02, OD-03, OD-04, OD-05, OD-07, OD-08, OD-09, OD-10, OD-12, OD-13 and OD-14. Other R-IDs remain independently underspecified and must not be marked closed merely because R-08 progresses.
+Candidate v1 defaults are selected for the R-08 geometry/ownership path, but owner ratification is still required before normative adoption. The remaining non-derivable items are primarily R-07 ownership semantics, R-11 snap thresholds, R-12 cross-level policy beyond the v1 same-plane restriction, R-23 schema/migration, R-29 performance budgets, and numeric values such as d_phys. Other R-IDs remain independently open.
