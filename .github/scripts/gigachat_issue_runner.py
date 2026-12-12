@@ -236,7 +236,8 @@ def contract_output_issues(answer_text, files):
     )
     id_line_pattern = re.compile(
         r"(?im)^\s*(?:\*\*)?(?:FINDING\s+)?ID\s*:\s*"
-        r"([A-Za-z0-9][A-Za-z0-9_-]*)\s*(?:\*\*)?\s*$"
+        r"([A-Za-z0-9][A-Za-z0-9_-]*)"
+            r"(?:\s*\((?:BLOCKER|MAJOR|MINOR|OBSERVATION)\))?\s*(?:\*\*)?\s*$"
     )
     severity_headers = sorted(
         [*severity_pattern.finditer(report_text),
@@ -567,10 +568,13 @@ def contract_extract_addendum_entries(response_text, section_heading, expected_h
     ))
     if len(matches) != 1:
         raise ValueError("Ответ repair должен содержать ровно один раздел " + section_heading + ".")
+    if (response_text or "")[:matches[0].start()].strip():
+        raise ValueError("Перед разделом addendum обнаружен посторонний текст.")
     section_start = matches[0].end()
     next_section = re.search(r"(?im)^##\s+", (response_text or "")[section_start:])
-    section_end = section_start + next_section.start() if next_section else len(response_text or "")
-    section = (response_text or "")[section_start:section_end]
+    if next_section:
+        raise ValueError("Ответ repair содержит незапрошенный дополнительный раздел.")
+    section = (response_text or "")[section_start:]
     headers = list(re.finditer(r"(?im)^###\s+([A-Za-z0-9][A-Za-z0-9_.-]*)\s*$", section))
     actual_headers = [match.group(1) for match in headers]
     if actual_headers != list(expected_headers):
