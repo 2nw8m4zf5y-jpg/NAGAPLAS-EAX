@@ -515,7 +515,8 @@ def contract_finding_blocks(original_answer):
     patterns = (
         re.compile(
             r"(?im)^\s*(?:[-*+]\s+)?(?:\d+\.\s*)?(?:\*\*)?(?:FINDING\s+)?ID\s*:\s*"
-            r"([A-Za-z0-9][A-Za-z0-9_-]*)\s*(?:\*\*)?\s*$"
+            r"([A-Za-z0-9][A-Za-z0-9_-]*)"
+            r"(?:\s*\((?:BLOCKER|MAJOR|MINOR|OBSERVATION)\))?\s*(?:\*\*)?\s*$"
         ),
         re.compile(
             r"(?im)^\s*[-*+]\s+(?:\*\*)?"
