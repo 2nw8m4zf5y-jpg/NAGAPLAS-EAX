@@ -1263,6 +1263,11 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
             )
             if resolved_part != part or last_line - first_line > 9:
                 raise ValueError("Finding " + finding_id + " quote resolves outside the ten-line evidence bound.")
+            if valid_original_ranges and not any(
+                allowed_part == part and first_line >= allowed_first and last_line <= allowed_last
+                for allowed_part, allowed_first, allowed_last in valid_original_ranges
+            ):
+                raise ValueError("Finding " + finding_id + " quote is outside its valid original source range.")
             numbered = source_by_name[part]["numbered"]
             exact_quote = " ".join(numbered[number] for number in range(first_line, last_line + 1)).strip()
             model_quote = re.sub(r"\s+", " ", quote_matches[0].group(1).replace(chr(96), "")).strip().rstrip(".")
@@ -1366,9 +1371,9 @@ def contract_finding_evidence_retry_prompt(original_prompt, previous_answer, fin
         + (previous_answer or "[пустой ответ]")
         + (("\n\nТОЧНЫЕ СТРОКИ ИСХОДНИКА ДЛЯ ВЫБОРА ДИАПАЗОНА:\n"
             + exact_source_context
-             + "\nВыбери диапазон внутри исходной ссылки этого Finding: до десяти строк для подтверждённого Finding и до тридцати для UNSUPPORTED. "
-            "Верни только ссылку PART-NNN.md:ПЕРВАЯ-ПОСЛЕДНЯЯ. Не цитируй и не пересказывай исходник: "
-            "runner сам извлечёт точный текст.")
+             + "\nВыбери короткий точный фрагмент из этого же PART-файла; если исходный диапазон валиден, фрагмент должен находиться внутри него. "
+            "Верни PART: PART-NNN.md и дословную строку ЦИТАТА: «...», сохранив регистр и пунктуацию. Не указывай номера строк: "
+            "runner сам вычислит локальный диапазон.")
            if exact_source_context else "")
     )
 
