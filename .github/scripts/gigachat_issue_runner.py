@@ -182,6 +182,8 @@ def contract_output_issues(answer_text, files):
         if re.fullmatch(r"PART-\d{3}\.md", os.path.basename(path))
     }
     citation_pattern = re.compile(r"\b(PART-\d{3}\.md)\s*:\s*(\d+)\s*[-–]\s*(\d+)\b")
+    # Markdown may bold the complete label ("**ЦИТАТА:**") or leave it plain.
+    quote_pattern = re.compile(r'(?im)^\s*(?:\*\*)?ЦИТАТА\s*:(?:\*\*)?\s*[«"](.+?)[»"]\s*$')
     finding_addendum_heading = re.search(
         r"(?im)^##\s+FINDING EVIDENCE ADDENDUM\s*$", answer_text
     )
@@ -243,9 +245,12 @@ def contract_output_issues(answer_text, files):
             for match in section_ids:
                 findings.append((header.end() + match.start(), match.group(1), header.group(1)))
     else:
+        # Accept both the canonical standalone ID line and GigaChat's
+        # numbered Markdown form: "1. **ID: C02-B01 (BLOCKER)**".
         legacy_pattern = re.compile(
-            r"(?im)^\s*(?:\d+\.\s*)?(?:\*\*)?ID:\s*"
-            r"([A-Za-z0-9][A-Za-z0-9_-]*)\s*(?:\*\*)?\s*$"
+            r"(?im)^\s*(?:\d+\.\s*)?(?:\*\*)?ID\s*:\s*"
+            r"([A-Za-z0-9][A-Za-z0-9_-]*)"
+            r"(?:\s*\((?:BLOCKER|MAJOR|MINOR|OBSERVATION)\))?\s*(?:\*\*)?\s*$"
         )
         findings = [(match.start(), match.group(1), "FINDING") for match in legacy_pattern.finditer(report_text)]
 
@@ -285,7 +290,7 @@ def contract_output_issues(answer_text, files):
                 continue
             citations = list(citation_pattern.finditer(block))
             quote_matches = list(re.finditer(
-                r'(?im)^\s*ЦИТАТА\s*:\s*[«"](.+?)[»"]\s*$',
+                quote_pattern,
                 block
             ))
             if not citations:
@@ -354,7 +359,7 @@ def contract_output_issues(answer_text, files):
             issues.append("Finding " + finding_id + " не содержит точную ссылку PART-NNN.md:строка-строка")
             continue
         quote_match = re.search(
-            r'(?im)^\s*ЦИТАТА\s*:\s*[«"](.+?)[»"]\s*$',
+            quote_pattern,
             block
         )
         if not quote_match:
@@ -399,7 +404,7 @@ def contract_output_issues(answer_text, files):
                 issues.append("SOURCE COVERAGE ADDENDUM для " + part + " не содержит точную ссылку")
                 continue
             quote_match = re.search(
-                r'(?im)^\s*ЦИТАТА\s*:\s*[«"](.+?)[»"]\s*$',
+                quote_pattern,
                 block
             )
             if not quote_match:

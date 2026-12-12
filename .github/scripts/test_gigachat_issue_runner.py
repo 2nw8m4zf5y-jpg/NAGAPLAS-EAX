@@ -349,6 +349,42 @@ class ContractOutputGateTests(unittest.TestCase):
         ])
         self.assertEqual([], runner.contract_output_issues(original + "\n\n" + addendum, files))
 
+    def test_contract_parser_accepts_gigachat_markdown_finding_and_quote_format(self):
+        files = [
+            ("PART-001.md", "0001 | First part exact phrase"),
+            ("PART-002.md", "0001 | Second part exact phrase"),
+            ("PART-003.md", "0001 | Third part exact phrase"),
+            ("PART-004.md", "0001 | Fourth part exact phrase")
+        ]
+        original = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B01 (BLOCKER)**",
+            "**Title:** First finding",
+            "2. **ID: C02-B02 (BLOCKER)**",
+            "**Title:** Second finding",
+            "3. **ID: C02-B03 (BLOCKER)**",
+            "**Title:** Third finding"
+        ])
+        initial_issues = runner.contract_output_issues(original, files)
+        finding_ids, missing_parts = runner.contract_repair_targets(initial_issues)
+        self.assertEqual(["C02-B01", "C02-B02", "C02-B03"], finding_ids)
+        self.assertEqual(
+            ["PART-001.md", "PART-002.md", "PART-003.md", "PART-004.md"],
+            missing_parts
+        )
+        addendum = "\n".join([
+            "## FINDING EVIDENCE ADDENDUM",
+            "### C02-B01", "PART-003.md:1-1", "**ЦИТАТА:** «Third part exact phrase»",
+            "### C02-B02", "PART-003.md:1-1", "**ЦИТАТА:** «Third part exact phrase»",
+            "### C02-B03", "PART-003.md:1-1", "**ЦИТАТА:** «Third part exact phrase»",
+            "## SOURCE COVERAGE ADDENDUM",
+            "### PART-001.md", "PART-001.md:1-1", "**ЦИТАТА:** «First part exact phrase»",
+            "### PART-002.md", "PART-002.md:1-1", "**ЦИТАТА:** «Second part exact phrase»",
+            "### PART-004.md", "PART-004.md:1-1", "**ЦИТАТА:** «Fourth part exact phrase»"
+        ])
+        self.assertEqual([], runner.contract_output_issues(original + "\n\n" + addendum, files))
+
     def test_finding_evidence_addendum_rejects_unknown_finding_id(self):
         answer = "\n".join([
             "## FINDINGS", "### BLOCKER (ID: B01): first",
