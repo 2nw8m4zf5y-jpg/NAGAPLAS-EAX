@@ -1787,6 +1787,7 @@ def contract_normalize_source_coverage_entries(entries, files):
         # A supplied local citation is authoritative for source coverage. Any
         # model-generated quote is discarded; exact text is rebuilt from the
         # validated numbered source lines, preventing quote hallucinations.
+        normalized.append(
             "### " + part + "\n"
             + part + ":" + str(first) + "-" + str(last) + "\n"
             + "ЦИТАТА: «" + exact_quote + "»"
