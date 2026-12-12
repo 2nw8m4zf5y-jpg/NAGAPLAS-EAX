@@ -29,7 +29,7 @@ CONTRACT_SYSTEM = (
     "Не требуй исходный код как условие аудита самого контракта и не отвечай, что аудит невозможен без реализации. "
     "Разделяй VERIFIED (факт наличия в переданном тексте), PROVEN (математически доказано только при явно перечисленных предпосылках), "
     "REPORTED, INFERRED, HYPOTHESIS, UNDERSPECIFIED, UNKNOWN и CONTRADICTED. "
-    "Для каждого существенного finding укажи уникальный ID, severity BLOCKER/MAJOR/MINOR/OBSERVATION и одну точную ссылку PART-NNN.md:СТРОКА-СТРОКА на диапазон не более десяти соседних строк, непосредственно подтверждающих Finding. Не создавай текст цитаты: runner извлечёт точный исходный текст из выбранного диапазона. Никогда не повторяй Finding ID для разных блоков. "
+    "Для каждого существенного finding укажи уникальный ID, severity BLOCKER/MAJOR/MINOR/OBSERVATION и одну точную ссылку PART-NNN.md:СТРОКА-СТРОКА на диапазон не более десяти соседних строк, непосредственно подтверждающих Finding. Если исходник не подтверждает Finding, явно пометь его UNSUPPORTED, дай краткое обоснование и укажи проверенный диапазон внутри исходной ссылки этого Finding. Не создавай текст цитаты: runner извлечёт точный исходный текст для подтверждённых Findings. Никогда не повторяй Finding ID для разных блоков. "
     "Если в PART-001 передан явный реестр требований R-xx, перенеси в CLAUSE REGISTER каждый ID этого реестра без пропусков. "
     "проблему, контрпример или сценарий, последствие, недостающую предпосылку и минимальную кандидатную правку контракта. "
     "Не принимай решения за владельца: tolerance, rounding bounds, degenerate policy, product semantics и нормативный приоритет "
@@ -350,10 +350,44 @@ def contract_output_issues(answer_text, files):
                 issues.append("FINDING EVIDENCE ADDENDUM дублирует Finding ID: " + finding_id)
                 continue
             citations = list(citation_pattern.finditer(block))
-            quote_matches = list(re.finditer(
-                quote_pattern,
-                block
-            ))
+            quote_matches = list(re.finditer(quote_pattern, block))
+            unsupported_match = re.search(
+                r"(?im)^\s*UNSUPPORTED\s*:\s*(.+?)\s*$", block
+            )
+            if unsupported_match:
+                reason = unsupported_match.group(1).strip()
+                if not reason:
+                    issues.append("FINDING EVIDENCE ADDENDUM для " + finding_id + " помечен UNSUPPORTED без причины")
+                    continue
+                if quote_matches:
+                    issues.append("FINDING EVIDENCE ADDENDUM для " + finding_id + " помечен UNSUPPORTED, но содержит supporting quote")
+                    continue
+                if len(citations) != 1:
+                    issues.append("FINDING EVIDENCE ADDENDUM для " + finding_id + " должен содержать одну ссылку reviewed source range")
+                    continue
+                citation = citations[0]
+                part = citation.group(1)
+                first, last = int(citation.group(2)), int(citation.group(3))
+                finding_addendum_citations.append(citation)
+                if part not in numbered_sources:
+                    issues.append("FINDING EVIDENCE ADDENDUM для " + finding_id + " ссылается на непереданный файл " + part)
+                    continue
+                if last - first > 29:
+                    issues.append("FINDING EVIDENCE ADDENDUM для " + finding_id + " reviewed source range превышает 30 строк")
+                    continue
+                if range_text(part, first, last) is None:
+                    issues.append("FINDING EVIDENCE ADDENDUM для " + finding_id + " содержит недопустимый reviewed source range")
+                    continue
+                allowed_ranges = contract_finding_source_ranges(report_text).get(finding_id, [])
+                if allowed_ranges and not any(
+                    allowed_part == part and first >= allowed_first and last <= allowed_last
+                    for allowed_part, allowed_first, allowed_last in allowed_ranges
+                ):
+                    issues.append("FINDING EVIDENCE ADDENDUM для " + finding_id + " reviewed source range выходит за исходный диапазон Finding")
+                    continue
+                valid_finding_addenda[finding_id] = "UNSUPPORTED"
+                continue
+
             if not citations:
                 issues.append("FINDING EVIDENCE ADDENDUM для " + finding_id + " не содержит точную ссылку PART-NNN.md:строка-строка")
                 continue
@@ -388,6 +422,7 @@ def contract_output_issues(answer_text, files):
             elif citations_valid:
                 issues.append("FINDING EVIDENCE ADDENDUM для " + finding_id + " содержит цитату, отсутствующую в указанном диапазоне")
 
+
     # Validate report citations. A valid addendum may explicitly supersede a bad legacy
     # citation inside the same finding, but cannot suppress errors elsewhere in the report.
     report_citations = list(citation_pattern.finditer(report_text))
@@ -404,7 +439,7 @@ def contract_output_issues(answer_text, files):
                  if begin <= citation.start() < finish),
                 None
             )
-            if owning_finding in valid_finding_addenda:
+            if valid_finding_addenda.get(owning_finding) is True:
                 continue
             if first > last:
                 issues.append(f"Ссылка {part}:{first}-{last} имеет обратный диапазон")
@@ -930,7 +965,7 @@ def contract_finding_source_ranges(original_answer):
 
 
 def contract_normalize_finding_addendum_entries(entries, files, original_answer=None):
-    """Derive a literal quote from one model-selected, verified short source range."""
+    """Derive exact source quotes for supported findings; preserve explicit unsupported dispositions."""
     source_by_name = {}
     for path, source_text in files:
         part = os.path.basename(path)
@@ -946,6 +981,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
     citation_pattern = re.compile(
         r"\b(PART-\d{3}\.md)\s*:\s*(\d+)\s*[-–]\s*(\d+)\b"
     )
+    quote_pattern = re.compile(r"(?im)^\s*(?:\*\*)?ЦИТАТА\s*:(?:\*\*)?")
     allowed_source_ranges = contract_finding_source_ranges(original_answer) if original_answer else {}
     normalized_entries = []
     for entry in entries:
@@ -956,10 +992,9 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
         if not header:
             raise ValueError("Finding evidence block имеет некорректный ID header.")
         finding_id = header.group(1)
-        if re.search(r"(?i)\bUNSUPPORTED\b", entry):
-            raise ValueError(
-                "Finding " + finding_id + " marked UNSUPPORTED by the model; evidence cannot be promoted."
-            )
+        unsupported_marker = re.search(
+            r"(?im)^\s*(?:\*\*)?UNSUPPORTED(?:\*\*)?\s*:?\s*(.*)$", entry
+        )
         citations = list(citation_pattern.finditer(entry))
         if len(citations) != 1:
             raise ValueError(
@@ -983,15 +1018,51 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
                 "Finding " + finding_id + " citation " + f"{part}:{first_line}-{last_line}"
                 + " is outside its original Finding source range(s): " + allowed_text
             )
-        if first_line > last_line or last_line - first_line > 9:
-            raise ValueError(
-                "Finding " + finding_id + " должен ссылаться максимум на десять последовательных строк."
-            )
         numbered = source_by_name[part]
-        if any(number not in numbered for number in range(first_line, last_line + 1)):
+        if first_line > last_line or any(
+            number not in numbered for number in range(first_line, last_line + 1)
+        ):
             raise ValueError(
                 "Finding " + finding_id + " содержит недопустимый диапазон "
                 + f"{part}:{first_line}-{last_line}."
+            )
+
+        if unsupported_marker:
+            if quote_pattern.search(entry):
+                raise ValueError(
+                    "Finding " + finding_id + " marked UNSUPPORTED must not include a supporting quote."
+                )
+            if last_line - first_line > 29:
+                raise ValueError(
+                    "Finding " + finding_id + " reviewed source range must not exceed thirty lines."
+                )
+            reason_parts = []
+            if unsupported_marker.group(1).strip():
+                reason_parts.append(unsupported_marker.group(1).strip())
+            for line in lines[1:]:
+                if citation_pattern.search(line):
+                    continue
+                if re.match(r"(?i)^\s*(?:Ссылка|Источник|REVIEWED SOURCE RANGE)\s*:", line):
+                    continue
+                if re.match(r"(?i)^\s*(?:\*\*)?UNSUPPORTED(?:\*\*)?\s*:?", line):
+                    continue
+                if line.strip():
+                    reason_parts.append(line.strip())
+            reason = " ".join(reason_parts).strip()
+            if len(reason) < 15:
+                raise ValueError(
+                    "Finding " + finding_id + " marked UNSUPPORTED must include a substantive reason."
+                )
+            normalized_entries.append(
+                "### " + finding_id + "\n"
+                + "UNSUPPORTED: " + reason + "\n"
+                + "REVIEWED SOURCE RANGE: " + part + ":" + str(first_line) + "-" + str(last_line)
+            )
+            continue
+
+        if last_line - first_line > 9:
+            raise ValueError(
+                "Finding " + finding_id + " должен ссылаться максимум на десять последовательных строк."
             )
         exact_quote = " ".join(
             numbered[number] for number in range(first_line, last_line + 1)
@@ -1741,6 +1812,11 @@ def main():
                         "CONTRACT_REVIEW_QUALITY_GATE: пакет Finding evidence не прошёл проверку после одной повторной попытки."
                     )
                 finding_entries.extend(batch_entries)
+                unsupported_ids = [
+                    entry.splitlines()[0].replace("### ", "", 1).strip()
+                    for entry in batch_entries
+                    if re.search(r"(?im)^UNSUPPORTED\s*:", entry)
+                ]
                 repair_metadata["finding_batches"].append({
                     "requested_ids": finding_batch,
                     "finish_reason": batch_finish_reason,
@@ -1748,7 +1824,8 @@ def main():
                     "retry_used": retry_used,
                     "retry_finish_reason": retry_finish_reason or "NOT_USED",
                     "retry_usage": retry_usage,
-                    "status": "RETRY_PASSED" if retry_used else "PASSED"
+                    "status": "REVIEWED_WITH_UNSUPPORTED" if unsupported_ids else ("RETRY_PASSED" if retry_used else "PASSED"),
+                    "unsupported_ids": unsupported_ids
                 })
 
             if finding_entries:
