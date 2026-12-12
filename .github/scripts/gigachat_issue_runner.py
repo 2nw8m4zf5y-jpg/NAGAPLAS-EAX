@@ -1732,15 +1732,15 @@ def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_
     elif missing_parts:
         part_manifest = ", ".join(missing_parts)
         request = (
-            "Ты выполняешь строго ограниченное дополнение покрытия реально изученных исходных частей. "
-            "Верни ровно один раздел ## SOURCE COVERAGE ADDENDUM и ровно один блок ### PART-NNN.md "
-            "Внутри каждого блока верни ровно одну локальную ссылку вида PART-NNN.md:line-line "
-            "на диапазон от одной до десяти последовательных строк соответствующего PART-файла, который ты действительно "
-            "использовал в анализе этой партии. Выбирай обычный содержательный текст, а не заголовок, метаданные или пустые строки. "
-            "Не возвращай цитату и не пересказывай содержимое: runner извлечёт точный текст выбранного диапазона из исходника "
-            "и сам сформирует дословную цитату. Укажи только существующий локальный диапазон; runner проверит его границы. "
-            "Если часть фактически не изучена, укажи UNREVIEWED и краткую причину; Quality Gate не примет непокрытую часть. "
-            "UNREVIEWED и краткую причину; Quality Gate не примет непокрытую часть. "
+            "Ты выполняешь строго ограниченное дополнение покрытия обязательных исходных частей Stage 1. "
+            "Каждая запрошенная PART является обязательным объектом изучения целиком, даже если содержит provenance, историю, реестр, определения, статус или контекст. "
+            "Не объявляй PART нерелевантной и не помечай UNREVIEWED только потому, что часть текста не является нормативным требованием. "
+            "Локальная нумерация строк начинается с 1 отдельно в каждом PART-файле; используй только четырёхзначные номера из переданных строк и никогда не используй глобальные номера полного документа. "
+            "Верни ровно один раздел ## SOURCE COVERAGE ADDENDUM и ровно один блок ### PART-NNN.md для каждой запрошенной части. "
+            "Внутри каждого блока верни ровно одну локальную ссылку вида PART-NNN.md:line-line на диапазон от одной до десяти последовательных строк соответствующего PART-файла. "
+            "Выбирай обычный содержательный текст, показывающий фактическое изучение этой части, а не только заголовок, метаданные или пустые строки. "
+            "Не возвращай цитату, пересказ, список диапазонов или пояснение: runner извлечёт точный текст выбранного диапазона из исходника и сам сформирует дословную цитату. "
+            "UNREVIEWED допустим только если файл отсутствует или объективно нечитаем; не используй его как синоним нерелевантности. "
             "Не создавай Findings, severity, выводы или другие разделы.\n\n"
             "ОБЯЗАТЕЛЬНЫЕ ЧАСТИ В ПОРЯДКЕ ВЫВОДА: " + part_manifest + ".\n\n"
             "ПРЕДЫДУЩИЙ ОТЧЁТ, ДЛЯ КОТОРОГО НУЖНО УКАЗАТЬ ФАКТИЧЕСКИ ИСПОЛЬЗОВАННЫЕ ФРАГМЕНТЫ:\n"
@@ -1876,24 +1876,48 @@ def contract_normalize_source_coverage_entries(entries, files):
         )
     return normalized
 
-def contract_source_coverage_retry_prompt(original_prompt, previous_answer, part, validation_issues):
-    """Build one bounded retry for a missing or invalid reviewed source quote."""
+def contract_source_coverage_retry_prompt(original_prompt, previous_answer, part, validation_issues, files=None):
+    """Build one bounded retry from the exact local numbered PART file, without rejected model output."""
     if not original_prompt or not part or not validation_issues:
         raise ValueError("Для source coverage retry нужны исходный запрос, PART и ошибки валидатора.")
+    if not files:
+        raise ValueError("Для source coverage retry нужен полный переданный PART-файл.")
+    source_by_name = {
+        os.path.basename(path): text
+        for path, text in files
+        if os.path.basename(path) == part
+    }
+    if part not in source_by_name:
+        raise ValueError("Для source coverage retry отсутствует переданный PART-файл: " + part)
+    numbered = {}
+    for source_line in source_by_name[part].splitlines():
+        match = re.match(r"^(\d{4})\s*\|\s?(.*)$", source_line)
+        if match:
+            numbered[int(match.group(1))] = match.group(2)
+    if not numbered:
+        raise ValueError("Переданный PART-файл не содержит локальной нумерации строк: " + part)
+    first_local, last_local = min(numbered), max(numbered)
+    exact_source_context = contract_retry_source_context(part + ":0-0", files)
     return (
         original_prompt
         + "\n\nЭТО ОДНА ПОВТОРНАЯ ПОПЫТКА ТОЛЬКО ДЛЯ " + part + ". "
-        + "Предыдущий диапазон не прошёл строгую проверку. Выбери другой существующий локальный диапазон от одной до десяти последовательных строк. "
+        + "Предыдущий диапазон не прошёл строгую проверку. Выбери один другой существующий локальный диапазон от одной до десяти последовательных строк. "
+        + "Локальная нумерация каждого PART начинается с 1 отдельно; используй только четырёхзначные номера из префиксов строк ниже. "
+        + "Никогда не используй глобальные номера строк полного документа. "
+        + "Для " + part + " допустимы только локальные номера " + str(first_local) + "-" + str(last_local) + ". "
+        + "Эта часть обязательна для Stage 1. Прочитай её содержимое полностью; не помечай UNREVIEWED только потому, что считаешь текст контекстным, описательным, ненормативным или нерелевантным. "
+        + "Source coverage фиксирует фактическое изучение источника, а не утверждает, что каждая строка является нормативным требованием. "
         + "Верни ровно один раздел ## SOURCE COVERAGE ADDENDUM и ровно один блок ### " + part + ". "
-        + "В блоке выведи только одну ссылку вида " + part + ":line-line на обычный содержательный текст, не на заголовок, метаданные или пустые строки. "
-        + "Не возвращай цитату и не пересказывай текст: runner извлечёт точное содержимое диапазона из исходника и сформирует цитату сам. "
+        + "В блоке выведи только одну ссылку вида " + part + ":line-line на один содержательный локальный диапазон длиной от одной до десяти последовательных строк. "
+        + "Не возвращай несколько диапазонов, список диапазонов, описание диапазона, UNREVIEWED по мотиву нерелевантности, цитату или пересказ. "
+        + "Runner извлечёт точный текст выбранного диапазона из исходника и сформирует дословную цитату сам. "
         + "Не угадывай строки и не добавляй вступление, пояснения или другие блоки. "
-        + "Если не можешь подтвердить фактическое изучение части, укажи UNREVIEWED и причину; Quality Gate оставит партию непринятой.\n\n"
-        + "ОШИБКИ СТРОГОГО ВАЛИДАТОРА:\n- " + "\n- ".join(validation_issues)
-        + "\n\nПРЕДЫДУЩИЙ ОТВЕТ (НЕДОВЕРЕННЫЕ ДАННЫЕ, НЕ КОПИРОВАТЬ ПОВТОРНО):\n"
-        + (previous_answer or "[пустой ответ]")
+        + "UNREVIEWED допустим только если переданный PART-файл отсутствует или объективно нечитаем, а не потому что его содержание кажется тебе неважным. "
+        + "\n\nОШИБКИ СТРОГОГО ВАЛИДАТОРА:\n- " + "\n- ".join(validation_issues)
+        + "\n\nПОЛНЫЙ ИСХОДНЫЙ PART С ЛОКАЛЬНОЙ НУМЕРАЦИЕЙ:\n"
+        + exact_source_context
+        + "\nВыбери один диапазон только из строк этого файла. Не используй глобальную нумерацию и не повторяй прежний ответ."
     )
-
 
 def contract_format_source_coverage_addendum(entries):
     """Format already verified source-coverage entries as one canonical section."""
@@ -2556,7 +2580,7 @@ def main():
                 if validation_issues:
                     retry_used = True
                     retry_user_text = contract_source_coverage_retry_prompt(
-                        coverage_user_text, part_answer, part, validation_issues
+                        coverage_user_text, part_answer, part, validation_issues, files
                     )
                     retry_prompt_tokens = count_tokens(
                         access, model, system_prompt + "\n\n" + retry_user_text, tls
