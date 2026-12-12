@@ -44,20 +44,23 @@ class ContractOutputGateTests(unittest.TestCase):
         ])
         self.assertTrue(any("PART-001.md" in issue and "PART-004.md" in issue for issue in issues))
 
-    def test_missing_part_names_accepts_only_missing_coverage_issues(self):
+    def test_repair_targets_extract_missing_parts_without_finding_ids(self):
         issues = ["В отчёте отсутствуют точные ссылки на переданные части: PART-001.md, PART-004.md"]
-        self.assertEqual(["PART-001.md", "PART-004.md"], runner.missing_part_names(issues))
-        self.assertIsNone(runner.missing_part_names(issues + ["Finding B01 has no quote"]))
-        self.assertIsNone(runner.missing_part_names(["другая ошибка"]))
+        self.assertEqual(
+            ([], ["PART-001.md", "PART-004.md"]),
+            runner.contract_repair_targets(issues)
+        )
 
-    def test_source_coverage_repair_prompt_contains_only_missing_parts(self):
+    def test_evidence_repair_prompt_contains_only_missing_parts_when_no_findings_need_repair(self):
         files = [
             ("docs/PART-001.md", "0001 | First part heading"),
             ("docs/PART-002.md", "0001 | Second part heading"),
             ("docs/PART-003.md", "0001 | Third part heading"),
             ("docs/PART-004.md", "0001 | Fourth part heading")
         ]
-        prompt = runner.source_coverage_repair_prompt(["PART-001.md", "PART-004.md"], files)
+        prompt = runner.contract_evidence_repair_prompt(
+            [], ["PART-001.md", "PART-004.md"], files, "existing report"
+        )
         self.assertIn("PART-001.md", prompt)
         self.assertIn("PART-004.md", prompt)
         self.assertIn("### PART-NNN.md", prompt)
@@ -65,9 +68,11 @@ class ContractOutputGateTests(unittest.TestCase):
         self.assertNotIn("SOURCE FILE: PART-003.md", prompt)
         self.assertIn("Не переписывай", prompt)
 
-    def test_source_coverage_repair_prompt_rejects_missing_source(self):
+    def test_evidence_repair_prompt_rejects_missing_source(self):
         with self.assertRaises(ValueError):
-            runner.source_coverage_repair_prompt(["PART-004.md"], [("PART-001.md", "source")])
+            runner.contract_evidence_repair_prompt(
+                [], ["PART-004.md"], [("PART-001.md", "source")], "existing report"
+            )
 
     def test_appended_source_coverage_satisfies_only_missing_part_citations(self):
         files = [
