@@ -1516,7 +1516,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
     return normalized_entries
 
 def contract_retry_source_context(previous_answer, files):
-    """Expand only model-cited ranges into exact numbered source lines for a focused retry."""
+    """Expand cited ranges; if a cited range is invalid, expose the full numbered PART file."""
     source_by_name = {
         os.path.basename(path): text
         for path, text in files
@@ -1527,6 +1527,7 @@ def contract_retry_source_context(previous_answer, files):
     )
     blocks = []
     seen = set()
+    seen_full = set()
     for match in citation_pattern.finditer(previous_answer or ""):
         part = match.group(1) + ".md"
         first = int(match.group(2))
@@ -1536,22 +1537,53 @@ def contract_retry_source_context(previous_answer, files):
             continue
         seen.add(key)
         source = source_by_name.get(part)
-        if source is None or first > last or last - first > 30:
+        if source is None:
             continue
         numbered = {}
         for line in source.splitlines():
             item = re.match(r"^(\d{4})\s*\|\s?(.*)$", line)
             if item:
                 numbered[int(item.group(1))] = item.group(2)
-        if any(number not in numbered for number in range(first, last + 1)):
+        if not numbered:
             continue
-        lines = [
+        valid_range = (
+            first <= last
+            and last - first <= 30
+            and all(number in numbered for number in range(first, last + 1))
+        )
+        if valid_range:
+            lines = [
+                f"{number:04d} | {numbered[number]}"
+                for number in range(first, last + 1)
+            ]
+            blocks.append(
+                f"===== EXACT SOURCE RANGE: {part}:{first}-{last} =====\n"
+                + "\n".join(lines)
+            )
+            continue
+
+        # A hallucinated/out-of-bounds citation cannot provide useful retry
+        # context. Supply the complete current source file (when bounded) so
+        # the model can select a real local range or mark the Finding
+        # unsupported. Never silently clip the source or reuse the bad range.
+        if part in seen_full:
+            continue
+        seen_full.add(part)
+        if len(numbered) > 250:
+            blocks.append(
+                f"===== FULL SOURCE FILE UNAVAILABLE FOR RETRY: {part}; "
+                f"{len(numbered)} numbered lines exceeds the 250-line context bound ====="
+            )
+            continue
+        full_lines = [
             f"{number:04d} | {numbered[number]}"
-            for number in range(first, last + 1)
+            for number in sorted(numbered)
         ]
+        first_available = min(numbered)
+        last_available = max(numbered)
         blocks.append(
-            f"===== EXACT SOURCE RANGE: {part}:{first}-{last} =====\n"
-            + "\n".join(lines)
+            f"===== FULL NUMBERED SOURCE FILE: {part}:{first_available}-{last_available} =====\n"
+            + "\n".join(full_lines)
         )
     return "\n\n".join(blocks)
 
@@ -1587,7 +1619,7 @@ def contract_finding_evidence_retry_prompt(original_prompt, previous_answer, fin
         + (previous_answer or "[пустой ответ]")
         + (("\n\nТОЧНЫЕ СТРОКИ ИСХОДНИКА ДЛЯ ВЫБОРА ДИАПАЗОНА:\n"
             + exact_source_context
-             + "\nВыбери короткий точный фрагмент из этого же PART-файла; если исходный диапазон валиден, фрагмент должен находиться внутри него. "
+             + "\nВыбери короткий точный фрагмент из этого же PART-файла; если исходный диапазон валиден, фрагмент должен находиться внутри него. Если исходный диапазон отсутствует или не существует в переданном файле, не повторяй его: используй только строки из приложенного FULL NUMBERED SOURCE FILE. Если источник не подтверждает Finding, укажи UNSUPPORTED и один действительный reviewed source range в этом же PART-файле. "
             "Верни PART: PART-NNN.md и дословную строку ЦИТАТА: «...», сохранив регистр и пунктуацию. Не указывай номера строк: "
             "runner сам вычислит локальный диапазон.")
            if exact_source_context else "")
