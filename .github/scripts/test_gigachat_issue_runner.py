@@ -1048,6 +1048,38 @@ class SingleLineEvidenceCitationTests(unittest.TestCase):
         self.assertIn("0029 | exact source line 29", context)
 
 
+class GigaChatBoldFindingTitleTests(unittest.TestCase):
+    def test_bold_finding_titles_are_parsed_without_misclassifying_requirement_ids(self):
+        report = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER FINDINGS",
+            "**C02-B01: first blocker finding**",
+            "- **ID:** C02-B01",
+            "ЦИТАТА: «An exact source quote that supports this finding.»",
+            "ССЫЛКА: PART-003.md:28-28",
+            "**R-08: requirement reference, not a finding**",
+            "### MAJOR FINDINGS",
+            "**C02-M01: first major finding**",
+            "- **ID:** C02-M01",
+            "ЦИТАТА: «A second exact source quote that supports this finding.»",
+            "ССЫЛКА: PART-003.md:29-29"
+        ])
+        blocks = runner.contract_finding_blocks(report)
+        self.assertEqual(["C02-B01", "C02-M01"], list(blocks))
+        files = [("PART-003.md", "\n".join([
+            "0028 | An exact source quote that supports this finding.",
+            "0029 | A second exact source quote that supports this finding."
+        ]))]
+        issues = runner.contract_output_issues(report, files)
+        self.assertEqual([], issues)
+
+    def test_bold_title_parser_does_not_capture_requirement_ids(self):
+        markers = runner.contract_group_finding_markers("\n".join([
+            "**R-08: requirement reference**",
+            "**C02-B01: actual finding**"
+        ]))
+        self.assertEqual(["C02-B01"], [item[1] for item in markers])
+
 class GigaChatSeverityGroupFindingTests(unittest.TestCase):
     def report(self):
         return "\n".join([

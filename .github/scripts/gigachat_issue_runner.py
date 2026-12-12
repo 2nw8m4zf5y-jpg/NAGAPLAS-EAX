@@ -312,10 +312,24 @@ def contract_group_finding_markers(section_text):
         r"(?:\s*[-–—]\s*(?:\*\*)?Severity\s*:\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)(?:\*\*)?)?"
         r"(?:\s*[:：].*)?\s*$"
     )
-    return [
+    markers = [
         (match.start(2), match.group(2), match.group(1), match.group(3))
         for match in pattern.finditer(section_text or "")
     ]
+    # Some GigaChat responses use a bold standalone title instead of a numbered
+    # list item: **C02-B01: finding title**. This is still a Finding marker inside
+    # a severity group, but requirement IDs such as R-08 must not be captured.
+    bold_title_pattern = re.compile(
+        r"(?im)^\s*(?:[-*+]\s+|\d+\.\s+)?\*\*"
+        r"(?!(?:ID|BLOCKER|MAJOR|MINOR|OBSERVATION)\b|R-\d+\b)"
+        r"([A-Za-z0-9][A-Za-z0-9_-]*)\s*[:：].*?\*\*\s*$"
+    )
+    existing_positions = {marker[0] for marker in markers}
+    for match in bold_title_pattern.finditer(section_text or ""):
+        if match.start(1) not in existing_positions:
+            markers.append((match.start(1), match.group(1), None, None))
+            existing_positions.add(match.start(1))
+    return sorted(markers, key=lambda item: item[0])
 
 
 def contract_output_issues(answer_text, files):
