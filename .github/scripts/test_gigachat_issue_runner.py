@@ -191,8 +191,12 @@ class FindingEvidenceRepairTests(unittest.TestCase):
 
     def test_finding_retry_prompt_includes_exact_source_lines_for_model_citations(self):
         files = [("PART-003.md", "0026 | Exact source line twenty-six")]
+        original_prompt = (
+            "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:\n"
+            "===== EXACT SOURCE RANGE: PART-003.md:26-26 =====\n"
+        )
         prompt = runner.contract_finding_evidence_retry_prompt(
-            "original bounded prompt",
+            original_prompt,
             "C02-B01: PART-003.md:26-26\nЦИТАТА: «invented paraphrase»",
             ["C02-B01"],
             ["quote is not verbatim"],
@@ -582,6 +586,66 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "ровно одну ссылку"):
             runner.contract_normalize_finding_addendum_entries(raw_entries, files)
 
+    def test_finding_source_ranges_are_extracted_per_original_finding(self):
+        original = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **BLOCKER C02-B01: R-08 — first**",
+            "PART-003.md:7-28",
+            "2. **BLOCKER C02-B03: R-09 — second**",
+            "PART-003.md:30-47"
+        ])
+        self.assertEqual(
+            {"C02-B01": [("PART-003.md", 7, 28)],
+             "C02-B03": [("PART-003.md", 30, 47)]},
+            runner.contract_finding_source_ranges(original)
+        )
+
+    def test_finding_normalizer_rejects_range_outside_original_finding_reference(self):
+        original = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **BLOCKER C02-B01: R-08 — first**",
+            "PART-003.md:7-28"
+        ])
+        files = [("PART-003.md", "\n".join([
+            "0030 | Valid source line but outside the original Finding range.",
+            "0031 | Another line."
+        ]))]
+        with self.assertRaisesRegex(ValueError, "outside its original Finding source range"):
+            runner.contract_normalize_finding_addendum_entries(
+                ["### C02-B01\nPART-003.md:30-31"], files, original
+            )
+
+    def test_finding_normalizer_accepts_subrange_inside_original_finding_reference(self):
+        original = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **BLOCKER C02-B01: R-08 — first**",
+            "PART-003.md:7-28"
+        ])
+        files = [("PART-003.md", "0026 | Exact source line.")]
+        normalized = runner.contract_normalize_finding_addendum_entries(
+            ["### C02-B01\nPART-003.md:26-26"], files, original
+        )
+        self.assertIn("PART-003.md:26-26", normalized[0])
+        self.assertIn("Exact source line.", normalized[0])
+
+    def test_retry_prompt_uses_original_finding_ranges_not_invalid_model_range(self):
+        original_prompt = (
+            "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:\n"
+            "===== EXACT SOURCE RANGE: PART-003.md:7-28 =====\n"
+        )
+        previous_answer = "PART-003.md:30-39"
+        files = [("PART-003.md", "\n".join(
+            [f"{number:04d} | source line {number}" for number in range(7, 29)]
+            + ["0030 | Invalid model-selected range"]
+        ))]
+        prompt = runner.contract_finding_evidence_retry_prompt(
+            original_prompt, previous_answer, ["C02-B01"],
+            ["range outside original Finding source range"], files
+        )
+        self.assertIn("0007 | source line 7", prompt)
+        self.assertNotIn("0030 | Invalid model-selected range", prompt)
+        self.assertIn("только внутри исходной ссылки этого Finding", prompt)
+
     def test_finding_entry_normalizer_rejects_invalid_or_too_wide_source_range(self):
         files = [("PART-003.md", "\n".join(
             f"{number:04d} | Source line {number}." for number in range(26, 37)
@@ -623,8 +687,12 @@ class DeterministicFindingCitationTests(unittest.TestCase):
             "0026 | Exact source line one.",
             "0027 | Exact source line two."
         ]))]
+        original_prompt = (
+            "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:\n"
+            "===== EXACT SOURCE RANGE: PART-003.md:26-27 =====\n"
+        )
         prompt = runner.contract_finding_evidence_retry_prompt(
-            "original bounded prompt",
+            original_prompt,
             "C02-B01: PART-003.md:26-27",
             ["C02-B01"],
             ["range must be no more than ten lines"],
