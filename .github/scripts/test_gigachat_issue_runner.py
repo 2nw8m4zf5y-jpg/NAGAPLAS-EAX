@@ -178,7 +178,10 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         )
         self.assertIn("ТОЧНЫЕ СТРОКИ ИСХОДНИКА", prompt)
         self.assertIn("0026 | Exact source line twenty-six", prompt)
-        self.assertIn("посимвольно", prompt)
+        self.assertIn("ТОЧНЫЕ СТРОКИ ИСХОДНИКА ДЛЯ ВЫБОРА ДИАПАЗОНА", prompt)
+        self.assertIn("Выбери из этих строк ровно один диапазон", prompt)
+        self.assertIn("runner сам извлечёт точный текст", prompt)
+        self.assertNotIn("посимвольно", prompt)
 
     def test_finding_retry_prompt_contains_exact_errors_and_one_attempt_constraint(self):
         prompt = runner.contract_finding_evidence_retry_prompt(
@@ -522,116 +525,88 @@ class DeterministicFindingCitationTests(unittest.TestCase):
             runner.contract_resolve_quote_to_source("repeated exact phrase", files)
         )
 
-    def test_finding_entry_normalizer_discards_model_line_placeholder(self):
+    def test_finding_entry_normalizer_derives_quote_from_valid_short_source_range(self):
         raw_entries = ["\n".join([
             "### C02-B01",
-            "**ID: C02-B01 (R-08)**",
-            "**ЦИТАТА:** «Exact source sentence here»",
-            "**Ссылка:** PART-003.md:СТРОКА-30"
+            "ЦИТАТА: «model paraphrase ignored»",
+            "Источник: PART-003.md:26-27"
         ])]
-        files = [("PART-003.md", "0026 | Exact source sentence here")]
+        files = [("PART-003.md", "\n".join([
+            "0026 | Exact source sentence here.",
+            "0027 | Additional exact source line."
+        ]))]
         normalized = runner.contract_normalize_finding_addendum_entries(raw_entries, files)
         self.assertEqual(
-            ["### C02-B01\nPART-003.md:26-26\nЦИТАТА: «Exact source sentence here»"],
-            normalized
-        )
-        self.assertNotIn("СТРОКА-30", normalized[0])
-
-    def test_finding_entry_normalizer_rejects_unsupported_status_even_with_quote(self):
-        raw_entries = ["\n".join([
-            "### C02-B01",
-            "**UNSUPPORTED**",
-            "ЦИТАТА: «Exact source sentence here»"
-        ])]
-        files = [("PART-003.md", "0026 | Exact source sentence here")]
-        with self.assertRaisesRegex(ValueError, "marked UNSUPPORTED"):
-            runner.contract_normalize_finding_addendum_entries(raw_entries, files)
-
-    def test_verified_label_does_not_override_non_verbatim_quote(self):
-        raw_entries = ["\n".join([
-            "### C02-B01",
-            "**VERIFIED**",
-            "ЦИТАТА: «invented quote»"
-        ])]
-        files = [("PART-003.md", "0026 | Exact source sentence here")]
-        with self.assertRaisesRegex(ValueError, "нет полного начального предложения"):
-            runner.contract_normalize_finding_addendum_entries(raw_entries, files)
-
-    def test_finding_entry_normalizer_rejects_quote_not_found_in_sources(self):
-        raw_entries = ["\n".join([
-            "### C02-B01",
-            "ЦИТАТА: «invented quote»"
-        ])]
-        files = [("PART-003.md", "0026 | Exact source sentence here")]
-        with self.assertRaises(ValueError):
-            runner.contract_normalize_finding_addendum_entries(raw_entries, files)
-
-    def test_retry_prompt_requests_quote_only_and_runner_generated_citation(self):
-        prompt = runner.contract_finding_evidence_retry_prompt(
-            "original bounded prompt", "previous answer", ["C02-B01"],
-            ["quote must be verbatim"], []
-        )
-        self.assertIn("runner вычислит диапазон сам", prompt)
-        self.assertIn("Не указывай ссылки, диапазоны", prompt)
-        self.assertIn("дословным непрерывным фрагментом", prompt)
-
-
-class FindingQuotePrefixTests(unittest.TestCase):
-    def test_prefix_resolver_keeps_longest_complete_exact_sentence(self):
-        files = [("PART-003.md", "0026 | Exact source sentence here. Another source sentence follows.")]
-        quote = "Exact source sentence here. This appended explanation is not in the source."
-        self.assertEqual(
-            ("PART-003.md", 26, 26, "Exact source sentence here."),
-            runner.contract_resolve_quote_prefix_to_source(quote, files)
-        )
-
-    def test_normalizer_trims_appended_commentary_to_exact_source_sentence(self):
-        raw_entries = ["\n".join([
-            "### C02-B01",
-            "ЦИТАТА: «Exact source sentence here. This appended explanation is not in the source.»."
-        ])]
-        files = [("PART-003.md", "0026 | Exact source sentence here.")]
-        normalized = runner.contract_normalize_finding_addendum_entries(raw_entries, files)
-        self.assertEqual(
-            ["### C02-B01\nPART-003.md:26-26\nЦИТАТА: «Exact source sentence here.»"],
+            ["### C02-B01\nPART-003.md:26-27\nЦИТАТА: «Exact source sentence here. Additional exact source line.»"],
             normalized
         )
 
-    def test_normalizer_rejects_unsupported_marker_with_reason(self):
+    def test_finding_entry_normalizer_rejects_unsupported_status_even_with_valid_range(self):
         raw_entries = ["\n".join([
             "### C02-B01",
             "UNSUPPORTED: source does not establish this claim",
-            "ЦИТАТА: «Exact source sentence here.»"
+            "PART-003.md:26-26"
         ])]
         files = [("PART-003.md", "0026 | Exact source sentence here.")]
         with self.assertRaisesRegex(ValueError, "marked UNSUPPORTED"):
             runner.contract_normalize_finding_addendum_entries(raw_entries, files)
 
-
-class MarkdownQuoteComparisonTests(unittest.TestCase):
-    def _report_with_addendum(self, quote):
-        return "\n".join([
-            "### BLOCKER FINDINGS",
-            "1. **ID: C02-B01 (R-08)** - **Severity: BLOCKER**",
-            "## FINDING EVIDENCE ADDENDUM",
+    def test_finding_entry_normalizer_rejects_missing_citation_even_with_quote(self):
+        raw_entries = ["\n".join([
             "### C02-B01",
-            "PART-003.md:26-26",
-            "ЦИТАТА: «" + quote + "»"
-        ])
+            "ЦИТАТА: «Exact source sentence here.»"
+        ])]
+        files = [("PART-003.md", "0026 | Exact source sentence here.")]
+        with self.assertRaisesRegex(ValueError, "ровно одну ссылку"):
+            runner.contract_normalize_finding_addendum_entries(raw_entries, files)
 
-    def test_final_validator_ignores_inline_code_delimiters_and_terminal_period(self):
-        tick = chr(96)
-        files = [("PART-003.md", "0026 | It is " + tick + "θ=170°" + tick + " and the formula " + tick + "s_i,s_{i+1}>0" + tick + " is false.")]
-        quote = "It is θ=170° and the formula s_i,s_{i+1}>0 is false"
-        issues = runner.contract_output_issues(self._report_with_addendum(quote), files)
-        self.assertFalse(any("цитату, отсутствующую" in issue for issue in issues))
+    def test_finding_entry_normalizer_rejects_invalid_or_too_wide_source_range(self):
+        files = [("PART-003.md", "\n".join([
+            "0026 | Exact source sentence here.",
+            "0027 | Second exact line.",
+            "0028 | Third exact line.",
+            "0029 | Fourth exact line."
+        ]))]
+        for citation in ("PART-003.md:29-26", "PART-003.md:26-29", "PART-003.md:30-30"):
+            with self.subTest(citation=citation):
+                with self.assertRaises(ValueError):
+                    runner.contract_normalize_finding_addendum_entries(
+                        ["### C02-B01\n" + citation], files
+                    )
 
-    def test_final_validator_does_not_normalize_internal_operator_changes(self):
-        tick = chr(96)
-        files = [("PART-003.md", "0026 | The exact result is " + tick + "s_i>0" + tick + ".")]
-        quote = "The exact result is s_i>=0"
-        issues = runner.contract_output_issues(self._report_with_addendum(quote), files)
-        self.assertTrue(any("цитату, отсутствующую" in issue for issue in issues))
+    def test_finding_entry_normalizer_rejects_multiple_source_ranges(self):
+        raw = ["### C02-B01\nPART-003.md:26-26\nPART-003.md:27-27"]
+        files = [("PART-003.md", "0026 | First.\n0027 | Second.")]
+        with self.assertRaisesRegex(ValueError, "ровно одну ссылку"):
+            runner.contract_normalize_finding_addendum_entries(raw, files)
+
+    def test_retry_prompt_requests_short_source_range_not_model_quote(self):
+        prompt = runner.contract_finding_evidence_retry_prompt(
+            "original bounded prompt", "previous answer", ["C02-B01"],
+            ["range must be no more than three lines"], []
+        )
+        self.assertIn("не более трёх соседних строк", prompt)
+        self.assertIn("runner извлечёт дословный текст", prompt)
+        self.assertNotIn("Не указывай ссылки", prompt)
+
+    def test_retry_prompt_includes_exact_source_lines_and_requests_only_a_range(self):
+        files = [("PART-003.md", "\n".join([
+            "0026 | Exact source line one.",
+            "0027 | Exact source line two."
+        ]))]
+        prompt = runner.contract_finding_evidence_retry_prompt(
+            "original bounded prompt",
+            "C02-B01: PART-003.md:26-27",
+            ["C02-B01"],
+            ["range must be no more than three lines"],
+            files
+        )
+        self.assertIn("0026 | Exact source line one.", prompt)
+        self.assertIn("Выбери из этих строк ровно один диапазон", prompt)
+        self.assertIn("Верни только ссылку PART-NNN.md", prompt)
+        self.assertIn("runner сам извлечёт точный текст", prompt)
+
+
 
 
 class ContractOutputGateTests(unittest.TestCase):
