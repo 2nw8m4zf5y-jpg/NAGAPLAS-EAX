@@ -899,6 +899,14 @@ class ContractOutputGateTests(unittest.TestCase):
                 files
             )
 
+    def test_source_coverage_quote_matching_preserves_case(self):
+        files = [("PART-004.md", "0001 | The exact source uses BIMOB in uppercase.")]
+        with self.assertRaisesRegex(ValueError, "точным учётом регистра"):
+            runner.contract_normalize_source_coverage_entries(
+                ["### PART-004.md\\nЦИТАТА: «The exact source uses Bimob in uppercase.»"],
+                files
+            )
+
     def test_source_coverage_formatter_uses_real_line_breaks_and_passes_gate(self):
         files = [("PART-004.md", "0001 | # Heading\n0002 | A substantive passage reviewed by the model.")]
         entries = runner.contract_normalize_source_coverage_entries(
@@ -922,7 +930,8 @@ class ContractOutputGateTests(unittest.TestCase):
         self.assertIn("ОДНА ПОВТОРНАЯ ПОПЫТКА", prompt)
         self.assertIn("PART-004.md", prompt)
         self.assertIn("Source coverage selected only a heading.", prompt)
-        self.assertIn("дословно скопированное", prompt)
+        self.assertIn("сохранив каждую заглавную/строчную букву", prompt)
+        self.assertIn("Не повторяй её", prompt)
         self.assertIn("Не указывай номера строк или диапазоны", prompt)
 
     def test_source_coverage_normalizer_rejects_heading_only_and_missing_ranges(self):
@@ -1188,7 +1197,8 @@ class ContractOutputGateTests(unittest.TestCase):
         self.assertIn("## SOURCE COVERAGE ADDENDUM", coverage_prompt)
         self.assertIn("PART-001.md, PART-004.md", coverage_prompt)
         self.assertIn("First finding evidence.", coverage_prompt)
-        self.assertIn("дословно скопированное", coverage_prompt)
+        self.assertIn("сохранив регистр", coverage_prompt)
+        self.assertIn("обычный содержательный текст", coverage_prompt)
         self.assertIn("Не указывай номера строк или диапазоны", coverage_prompt)
         self.assertIn("runner сам найдёт", coverage_prompt)
         self.assertNotIn("SOURCE FILE: PART-002.md", coverage_prompt)
