@@ -390,6 +390,19 @@ class ContractOutputGateTests(unittest.TestCase):
         self.assertIn("SOURCE FILE: PART-001.md", prompt)
         self.assertIn("SOURCE FILE: PART-002.md", prompt)
 
+    def test_contract_finding_blocks_supports_legacy_severity_suffix(self):
+        original = "\n".join([
+            "## FINDINGS",
+            "1. **ID: C02-B01 (BLOCKER)**",
+            "First finding text.",
+            "- **ID: C02-B02 (MAJOR)**",
+            "Second finding text."
+        ])
+        blocks = runner.contract_finding_blocks(original)
+        self.assertIn("First finding text.", blocks["C02-B01"])
+        self.assertIn("Second finding text.", blocks["C02-B02"])
+        self.assertNotIn("Second finding text.", blocks["C02-B01"])
+
     def test_repair_prompt_rejects_missing_original_finding_context(self):
         with self.assertRaises(ValueError):
             runner.contract_evidence_repair_prompt(
