@@ -98,6 +98,28 @@ class FindingEvidenceRepairTests(unittest.TestCase):
             entries
         )
 
+    def test_extract_addendum_accepts_sectionless_single_finding_retry(self):
+        response = "\n".join([
+            "### C02-B01",
+            "PART-003.md:30-39"
+        ])
+        entries = runner.contract_extract_addendum_entries(
+            response, "## FINDING EVIDENCE ADDENDUM", ["C02-B01"]
+        )
+        self.assertEqual(["### C02-B01\nPART-003.md:30-39"], entries)
+
+    def test_extract_addendum_rejects_sectionless_multi_finding_response(self):
+        response = "\n".join([
+            "### C02-B01",
+            "PART-003.md:30-39",
+            "### C02-B02",
+            "PART-003.md:40-42"
+        ])
+        with self.assertRaises(ValueError):
+            runner.contract_extract_addendum_entries(
+                response, "## FINDING EVIDENCE ADDENDUM", ["C02-B01", "C02-B02"]
+            )
+
     def test_extract_addendum_normalizes_one_redundant_markdown_heading_prefix(self):
         response = "\n".join([
             "## FINDING EVIDENCE ADDENDUM",
@@ -561,18 +583,25 @@ class DeterministicFindingCitationTests(unittest.TestCase):
             runner.contract_normalize_finding_addendum_entries(raw_entries, files)
 
     def test_finding_entry_normalizer_rejects_invalid_or_too_wide_source_range(self):
-        files = [("PART-003.md", "\n".join([
-            "0026 | Exact source sentence here.",
-            "0027 | Second exact line.",
-            "0028 | Third exact line.",
-            "0029 | Fourth exact line."
-        ]))]
-        for citation in ("PART-003.md:29-26", "PART-003.md:26-29", "PART-003.md:30-30"):
+        files = [("PART-003.md", "\n".join(
+            f"{number:04d} | Source line {number}." for number in range(26, 37)
+        ))]
+        for citation in ("PART-003.md:29-26", "PART-003.md:26-36", "PART-003.md:37-37"):
             with self.subTest(citation=citation):
                 with self.assertRaises(ValueError):
                     runner.contract_normalize_finding_addendum_entries(
                         ["### C02-B01\n" + citation], files
                     )
+
+    def test_finding_entry_normalizer_accepts_ten_consecutive_source_lines(self):
+        files = [("PART-003.md", "\n".join(
+            f"{number:04d} | Source line {number}." for number in range(26, 36)
+        ))]
+        normalized = runner.contract_normalize_finding_addendum_entries(
+            ["### C02-B01\nPART-003.md:26-35"], files
+        )
+        self.assertIn("PART-003.md:26-35", normalized[0])
+        self.assertIn("Source line 35.", normalized[0])
 
     def test_finding_entry_normalizer_rejects_multiple_source_ranges(self):
         raw = ["### C02-B01\nPART-003.md:26-26\nPART-003.md:27-27"]
@@ -583,9 +612,9 @@ class DeterministicFindingCitationTests(unittest.TestCase):
     def test_retry_prompt_requests_short_source_range_not_model_quote(self):
         prompt = runner.contract_finding_evidence_retry_prompt(
             "original bounded prompt", "previous answer", ["C02-B01"],
-            ["range must be no more than three lines"], []
+            ["range must be no more than ten lines"], []
         )
-        self.assertIn("не более трёх соседних строк", prompt)
+        self.assertIn("не более десяти соседних строк", prompt)
         self.assertIn("runner извлечёт дословный текст", prompt)
         self.assertNotIn("Не указывай ссылки", prompt)
 
@@ -598,7 +627,7 @@ class DeterministicFindingCitationTests(unittest.TestCase):
             "original bounded prompt",
             "C02-B01: PART-003.md:26-27",
             ["C02-B01"],
-            ["range must be no more than three lines"],
+            ["range must be no more than ten lines"],
             files
         )
         self.assertIn("0026 | Exact source line one.", prompt)
