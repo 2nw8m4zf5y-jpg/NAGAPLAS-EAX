@@ -255,3 +255,57 @@ The exact strip is -1/20 ≤ vσ + rc ≤ 1/25. Exact rational Sutherland–Hodg
 | Near-antiparallel, c=-9999/10001, σ=200/10001 | (7/5, 15601/199980); (0, 10001/199980); (0, -10001/249975); (7/5, -3001/249975) | -70057/49995; -10/9999; 8/9999; -69967/49995 | 8/9999 |
 
 Here t=vc-rσ. All clipping intersections, coordinates, and objective evaluations were performed using exact rational arithmetic. These fixtures demonstrate that the stated strip clipping and vertex objective calculation produce the tabulated exact results for these two inputs. They remain finite examples, not a proof of the clipping algorithm for every input, not a production test, and not acceptance evidence.
+
+The following standard-library Python reference reproduces the two §7.7 fixtures using exact `Fraction` arithmetic. It is an audit oracle for these finite examples, not production code:
+
+```python
+from fractions import Fraction as F
+
+def clip(poly, a, b, c):
+    out = []
+    value = lambda p: a * p[0] + b * p[1] - c
+    for start, end in zip(poly, poly[1:] + poly[:1]):
+        fs, fe = value(start), value(end)
+        inside_s, inside_e = fs <= 0, fe <= 0
+        if inside_s and inside_e:
+            out.append(end)
+        elif inside_s and not inside_e:
+            k = fs / (fs - fe)
+            out.append((start[0] + k * (end[0] - start[0]),
+                        start[1] + k * (end[1] - start[1])))
+        elif not inside_s and inside_e:
+            k = fs / (fs - fe)
+            out.append((start[0] + k * (end[0] - start[0]),
+                        start[1] + k * (end[1] - start[1])))
+            out.append(end)
+    clean = []
+    for point in out:
+        if not clean or clean[-1] != point:
+            clean.append(point)
+    if len(clean) > 1 and clean[0] == clean[-1]:
+        clean.pop()
+    return clean
+
+
+def fixture(c, sigma):
+    tau = F(7, 5)
+    h_i_r, h_i_l = F(1, 20), F(1, 25)
+    h_j_r, h_j_l = F(1, 5), F(2, 9)
+    polygon = [(F(0), -h_j_r), (tau, -h_j_r),
+               (tau, h_j_l), (F(0), h_j_l)]
+    polygon = clip(polygon, sigma, c, h_i_l)
+    polygon = clip(polygon, -sigma, -c, h_i_r)
+    values = [v * c - r * sigma for v, r in polygon]
+    return polygon, values, max(values)
+
+cases = [
+    (F(9999, 10001), F(200, 10001), F(70057, 49995)),
+    (F(-9999, 10001), F(200, 10001), F(8, 9999)),
+]
+for c, sigma, expected in cases:
+    vertices, values, maximum = fixture(c, sigma)
+    assert len(vertices) == 4
+    assert maximum == expected
+    print(vertices, values, maximum)
+```
+
