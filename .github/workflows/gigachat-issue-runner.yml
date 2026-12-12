@@ -30,10 +30,6 @@ on:
 
 permissions: {}
 
-concurrency:
-  group: gigachat-contract-pipeline-${{ github.repository }}
-  cancel-in-progress: false
-
 jobs:
   validate:
     if: github.event_name == 'pull_request' || github.event_name == 'push'
@@ -61,6 +57,9 @@ jobs:
         )
       )
     runs-on: ubuntu-latest
+    concurrency:
+      group: gigachat-contract-pipeline-${{ github.repository }}
+      cancel-in-progress: false
     timeout-minutes: 30
     permissions:
       actions: write

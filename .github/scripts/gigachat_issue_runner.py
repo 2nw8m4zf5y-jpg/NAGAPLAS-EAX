@@ -2237,7 +2237,6 @@ def main():
     )
     if len(report) > 60000:
         report = report[:59000] + "\n\n[Ответ сокращён до лимита комментария GitHub.]"
-    comment(repo, number, token, report)
     if auto_continue:
         run_id = os.environ.get("GITHUB_RUN_ID", "")
         if not run_id or not root_run_id:
@@ -2246,11 +2245,13 @@ def main():
             "<!-- nagaplas-contract-stage-success:" + str(number) + ":"
             + str(root_run_id) + ":" + str(run_id) + " -->"
         )
-        comment(
-            repo, number, token,
-            stage_marker + "\n**ADR-006 batch accepted by Quality Gate.** "
-            "This marker records successful completion of this bounded batch only."
+        report_marker = (
+            "<!-- nagaplas-contract-batch-report:" + str(number) + ":"
+            + str(root_run_id) + ":" + str(run_id) + ":" + sha + " -->"
         )
+        report += "\n\n" + stage_marker + "\n" + report_marker
+    comment(repo, number, token, report)
+    if auto_continue:
         next_issue = contract_batch_next_issue(number)
         if next_issue is not None:
             dispatch_contract_workflow(
