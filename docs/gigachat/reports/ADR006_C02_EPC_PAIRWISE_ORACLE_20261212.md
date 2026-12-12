@@ -13,7 +13,7 @@ This note derives an exact pairwise predicate for that property under the source
 
 ## 2. Definitions
 
-Let \(J(x,y)=(-y,x)\). For each ray \(i\), assume exact orthonormal unit vectors \(u_i,n_i\), with \(n_i=Ju_i\). Let \(h_i^L,h_i^R>0\) be physical half-thicknesses.
+Let \(J(x,y)=(-y,x)\). For each ray \(i\), assume exact orthonormal unit vectors \(u_i,n_i\), with \(n_i=Ju_i\). Let \(h_i^L,h_i^R>0\) be physical half-thicknesses. For this pairwise construction assume finite positive stations \(0<\tau_i,\tau_j<\infty\), a common node \(N\), and the exact footprint model stated below.
 
 For a fixed pair \(i,j\), define:
 
@@ -136,7 +136,7 @@ For all eligible incident primitives, the sufficient construction condition is:
 \tau_i>\max_{j\ne i}t_{ij}^{\max}(\tau_j),
 \]
 
-with empty pairwise collision sets omitted from the maximum.
+with empty pairwise collision sets omitted from the maximum. If every pairwise collision set is empty, the pairwise isolation constraints are vacuous; no maximum over an empty set is evaluated.
 
 **Important:** \(t_{ij}^{\max}\) depends on \(\tau_j\). The conditions for all rays are therefore coupled. This lemma does not, by itself, define a complete station-selection algorithm.
 
@@ -164,7 +164,7 @@ Hence \(t_{ij}^{\max}\) is the maximum of the linear objective \(vc-r\sigma\) ov
 -h_i^R\le v\sigma+rc\le h_i^L.
 \]
 
-The feasible region is a compact convex polygon with at most six vertices (or is empty). Its maximum is attained at a vertex. A finite exact algorithm can therefore:
+The feasible region is a compact convex polygonal set with at most six extreme points; it may be lower-dimensional (a segment or point) or empty. If nonempty, its maximum is attained at an extreme point. A finite exact algorithm can therefore:
 
 1. construct the rectangle;
 2. clip it by the two strip half-planes;
@@ -172,7 +172,7 @@ The feasible region is a compact convex polygon with at most six vertices (or is
 4. evaluate \(vc-r\sigma\) at each vertex;
 5. select the maximum using exact/certified comparisons.
 
-This avoids division by small \(\sin\theta\) or \(\cos\theta\), and naturally handles parallel and perpendicular cases. If the exact model uses algebraic unit directions derived from endpoint normalization, the production verifier must use certified interval/algebraic comparisons; an ordinary unverified binary64 comparison is not sufficient.
+The pairwise feasibility predicate above uses no division by \(\sigma\) or \(c\). However, a polygon-clipping implementation may require line/edge intersection arithmetic. It must classify parallel/zero-denominator cases exactly or with certified predicates, preserve lower-dimensional feasible sets, and compare candidate objective values exactly or with certified enclosures. An unguarded floating-point clip is not justified by this derivation. If the exact model uses algebraic unit directions derived from endpoint normalization, the production verifier must use certified interval/algebraic comparisons; an ordinary unverified binary64 comparison is not sufficient.
 
 ## 7. Sanity fixtures
 
@@ -216,5 +216,7 @@ Use angles on both sides of zero and \(\pi\), with unequal \(h_i^L,h_i^R,h_j^L,h
 - conformity of the regular wall body to the port and local arrangement output;
 - global arrangement correctness and non-incident crossing policy;
 - frozen tests and production/Android target verification.
+
+These results address only EPC clause 1 (pairwise disjointness of the port's relative interior from each other closed clipped footprint) and the stated sufficient station bound. They do not establish EPC clauses 2–5, exact port conformity, local arrangement correctness, or global boundary correctness.
 
 **Disposition:** this is a candidate semantic oracle for §20.2, not a normative amendment and not proof that the current implementation satisfies EPC. C-02/R-08 remains OPEN / BLOCKED; Implementation Gate remains NOT AUTHORIZED.
