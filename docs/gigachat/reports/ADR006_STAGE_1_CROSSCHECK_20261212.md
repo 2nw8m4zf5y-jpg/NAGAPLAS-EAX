@@ -247,3 +247,19 @@ The EPC note received a documentation-only precision update after a second mathe
 Exact delta: the pairwise derivation now states the finite-positive station domain explicitly; recognizes lower-dimensional feasible sets (segments/points) as well as polygons; requires exact/certified handling of parallel line-edge cases and objective comparisons rather than implying that a generic polygon clip is division-free; defines the all-pairs-empty case without taking a maximum over an empty set; and explicitly limits the proof to EPC clause 1 plus its sufficient station bound. EPC clauses 2–5, port conformity, local arrangement correctness, and global boundary correctness remain unproved by this note.
 
 The updated file was fetched back from the same branch and compared byte-for-byte with the submitted content (readbackExact=true). This was a textual persistence check only; no executable geometric test suite was run. The update remains PROPOSED, is not owner-approved normative text, and does not change C-02/R-08 or Implementation Gate status.
+
+
+## 7. EPC non-emptiness proof and exact-rational fixture log (2026-12-12)
+
+The EPC pairwise oracle was refined again after deriving a consequence of its own stated domain assumptions.
+
+- EPC note previous blob SHA: e90eff14feebd0c9ecd000562b30e3ed01e5dfaf
+- EPC note updated blob SHA: 4db3f31f55dd9ca4003681e73a588b2a69024696
+- EPC note commit: 7b8b5a7e6224c98a2b3a8603a2318a1b3b58c451
+- EPC note read-back: exact content comparison succeeded.
+
+New proof: for every eligible pair under 0<τ_j<∞ and strictly positive half-thicknesses, choose r=0 and sufficiently small v=δ>0 in the j-footprint coordinates. Then (v,r) lies strictly inside the rectangle and both strip inequalities. The basis transform is an invertible rotation, so F_ij has nonempty interior. Its t-axis projection is therefore a nondegenerate closed interval, and t_ij^max exists for every eligible pair. The earlier empty-pair-set branch was removed; the only vacuous case is when there is no other eligible incident primitive.
+
+An exploratory exact-rational calculation also checked near-parallel and near-antiparallel Pythagorean direction pairs with asymmetric widths. It returned four clipped-region vertices in each fixture and exact t_max values 70193/50005 and 40/10001 respectively. These are recorded as two reproducible sanity fixtures only, not as a general proof or production test.
+
+Status remains PROPOSED / NOT OWNER-APPROVED. The proof still covers only EPC clause 1 and the sufficient station bound; clauses 2–5 and production conformity remain open. No ADR source/PART file, product code, tests, or CI configuration was changed.
