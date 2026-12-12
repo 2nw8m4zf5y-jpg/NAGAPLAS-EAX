@@ -1190,7 +1190,7 @@ class ContractOutputGateTests(unittest.TestCase):
         self.assertIn("First finding evidence.", coverage_prompt)
         self.assertIn("дословно скопированное", coverage_prompt)
         self.assertIn("Не указывай номера строк или диапазоны", coverage_prompt)
-        self.assertIn("runner извлечёт", coverage_prompt)
+        self.assertIn("runner сам найдёт", coverage_prompt)
         self.assertNotIn("SOURCE FILE: PART-002.md", coverage_prompt)
         self.assertNotIn("SOURCE FILE: PART-003.md", coverage_prompt)
         self.assertNotIn("Создай новый полный отчёт", prompt)
