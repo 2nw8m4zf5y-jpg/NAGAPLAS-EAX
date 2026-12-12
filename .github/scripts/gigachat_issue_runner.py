@@ -1734,8 +1734,8 @@ def contract_normalize_source_coverage_entries(entries, files):
             if citation.group(1) != part:
                 raise ValueError("Заголовок и citation source coverage указывают на разные PART-файлы.")
             first, last = int(citation.group(2)), int(citation.group(3))
-            if first > last or last - first > 9:
-                raise ValueError("Source coverage для " + part + " должен ссылаться максимум на десять последовательных строк.")
+            if first > last or last - first > 29:
+                raise ValueError("Source coverage для " + part + " может ссылаться максимум на 30 строк до безопасной нормализации.")
         else:
             quote = re.sub(r"\\s+", " ", quotes[0].group(1).replace(chr(96), "")).strip().rstrip(".")
             if len(quote) < 20:
@@ -1758,28 +1758,35 @@ def contract_normalize_source_coverage_entries(entries, files):
                 numbered[int(match.group(1))] = match.group(2)
         if any(number not in numbered for number in range(first, last + 1)):
             raise ValueError("Source coverage для " + part + " содержит отсутствующие или непоследовательные строки.")
-        selected_lines = [numbered[number].strip() for number in range(first, last + 1)]
         metadata_pattern = re.compile(
             r"(?i)^\*\*(?:Рабочий документ|Статус|Дата создания|Репозиторий|"
             r"Зафиксированная база аудита|Tree SHA)\b"
         )
-        substantive_lines = [
-            line for line in selected_lines
-            if line
-            and not re.fullmatch(r"#{1,6}\s+.*", line)
-            and not metadata_pattern.match(line)
-        ]
-        if not substantive_lines:
-            raise ValueError("Source coverage для " + part + " выбрал только заголовок, метаданные или пустые строки, а не содержимое.")
-        exact_quote = " ".join(selected_lines).strip()
-        if len(exact_quote) < 20:
-            raise ValueError("Source coverage для " + part + " слишком короткий и не подтверждает фактическое покрытие.")
-        if "»" in exact_quote or '"' in exact_quote:
-            raise ValueError("Source coverage для " + part + " содержит неоднозначные кавычки; выбери другой диапазон.")
+        selected = None
+        max_window = min(10, last - first + 1)
+        for window_size in range(max_window, 0, -1):
+            for window_start in range(first, last - window_size + 2):
+                window_end = window_start + window_size - 1
+                candidate_lines = [numbered[number].strip() for number in range(window_start, window_end + 1)]
+                substantive = [
+                    line for line in candidate_lines
+                    if line and not re.fullmatch(r"#{1,6}\s+.*", line) and not metadata_pattern.match(line)
+                ]
+                candidate_quote = " ".join(candidate_lines).strip()
+                if not substantive or len(candidate_quote) < 20:
+                    continue
+                if "»" in candidate_quote or '"' in candidate_quote:
+                    continue
+                selected = (window_start, window_end, candidate_lines, candidate_quote)
+                break
+            if selected:
+                break
+        if not selected:
+            raise ValueError("Source coverage для " + part + " не содержит безопасного содержательного поддиапазона максимум из десяти строк.")
+        first, last, selected_lines, exact_quote = selected
         # A supplied local citation is authoritative for source coverage. Any
         # model-generated quote is discarded; exact text is rebuilt from the
         # validated numbered source lines, preventing quote hallucinations.
-        normalized.append(
             "### " + part + "\n"
             + part + ":" + str(first) + "-" + str(last) + "\n"
             + "ЦИТАТА: «" + exact_quote + "»"
