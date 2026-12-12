@@ -22,6 +22,12 @@ Source identity recorded by the Stage 1 issue:
 
 The source file and all 19 PART files remain unchanged by this work. This cross-check covers Stage 1 only (PART-001…PART-004), then records cross-part dependencies found in the later sections of the same working document. It is not a complete review of all five batches.
 
+### 1.1 Roadmap alignment
+
+The latest located roadmap artifact is `NAGAPLAS_MASTER_ROADMAP_v2.1_2026-12-07_PARTIALLY_UPDATED.docx`. It labels itself `PARTIALLY UPDATED / NOT FINAL` and records acceptance as `NOT ACCEPTED`. It defines a Stage 0 called “Contract & Geometry Evidence” around PC-018.2, but a text search of this artifact found no explicit `ADR-006` or `C-02/R-08` mapping.
+
+Accordingly, this task is treated as the owner's explicitly assigned **AUDIT / DESIGN ONLY** work in NAGAPLAS-EAX. I do not invent a roadmap stage, axis, group, or function mapping for ADR-006. Roadmap alignment for this exact contract is `BLOCKED / NOT VERIFIED` until an owner-approved roadmap source explicitly maps it. This does not block the bounded read-only contract review; it blocks claims of product-roadmap alignment or product execution.
+
 ## 2. Execution evidence and current batch state
 
 ### Stage 1
@@ -189,7 +195,27 @@ Do not ask the owner to decide matters that can be proven mathematically. Keep t
 6. Produce a cross-part dependency matrix and one candidate consolidated contract only after all five accepted batch inputs exist.
 7. Freeze the finite test/oracle register, close owner decisions, then conduct independent final review. Keep Implementation Gate `NOT AUTHORIZED` until the required evidence exists and the owner authorizes the next stage.
 
-## 8. Final disposition
+## 9. Additional algebraic cross-check — §23.14.8 SAT extrema
+
+The interval-extrema statement in §23.14.8 needs a wording correction. Let each exact projection value satisfy `a_i∈[a_i^-,a_i^+]`. Then the exact minimum is safely enclosed by
+
+`min_i(a_i) ∈ [min_i(a_i^-), min_i(a_i^+)]`,
+
+and the exact maximum is safely enclosed by
+
+`max_i(a_i) ∈ [max_i(a_i^-), max_i(a_i^+)]`.
+
+**Proof for the minimum:** every `a_i≥a_i^-≥min_j(a_j^-)`, so `min_i(a_i)≥min_j(a_j^-)`. Choose an index `k` attaining `min_j(a_j^+`; then `min_i(a_i)≤a_k≤a_k^+=min_j(a_j^+)`. The maximum proof is symmetric. These are valid conservative enclosures even when the projection intervals are correlated; correlation may make them wider, but cannot make them unsound.
+
+The source first says that `A_min=[min_i a_i^-, min_i a_i^+]` “is not a correct formula” and then defines `minA_lo=min_i a_i^-`, `minA_hi=min_i a_i^+`, which is the same formula. The sentence is internally inconsistent. It should say that the two extrema must be computed independently from the lower and upper bounds, not selected from one common vertex index.
+
+The subsequent lower gap formula `g_AB_lo=down(minB_lo-maxA_hi)` is a sound lower enclosure of `min(B)-max(A)`, provided every projection interval is a genuine outward enclosure and `down` is a correctly directed primitive.
+
+One additional semantics point remains: §22.2 states the physical-clearance target using `gap ≥ d_phys`, while §23.14.8 requires the strict inequality `g_lo > d_phys*norm_hi`. The latter is conservative and sound, but rejects the equality boundary. If exact equality is intended to satisfy “at least (d_phys),” the comparison should use a proven outward upper bound for the threshold and a non-strict comparison; otherwise the contract must explicitly define strict separation. This is a contract-completeness issue, not evidence that the current strict test can falsely certify an unsafe result.
+
+**Disposition:** extrema enclosure equations are `PROVEN SOUND` as conservative interval bounds; §23.14.8 wording is `NEEDS CLARIFICATION`; equality policy is `UNDERSPECIFIED`; actual directed-rounding primitives remain `NOT SPECIFIED / NOT IMPLEMENTED`.
+
+## 10. Final disposition
 
 - ADR-006 full review: `INCOMPLETE / NOT ACCEPTED`.
 - Stage 1: `NOT ACCEPTED`; rerun required after PR #60 is merged.
