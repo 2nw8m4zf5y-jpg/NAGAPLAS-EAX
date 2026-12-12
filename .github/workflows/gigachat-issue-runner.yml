@@ -133,6 +133,7 @@ jobs:
         shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_ACTOR: ${{ github.actor }}
           GIGACHAT_AUTH_KEY: ${{ secrets.GIGACHAT_AUTH_KEY }}
           GIGACHAT_CA_BUNDLE: ${{ runner.temp }}/russian_trusted_root_ca_pem.crt
           GIGACHAT_SCOPE: GIGACHAT_API_PERS

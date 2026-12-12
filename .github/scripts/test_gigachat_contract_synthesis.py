@@ -99,5 +99,12 @@ class ContractSynthesisOutputTests(unittest.TestCase):
         self.assertTrue(any("IMPLEMENTATION AUTHORIZED" in item for item in issues))
 
 
+    def test_output_gate_allows_explicit_non_authorization_statement(self):
+        answer = self.valid_report() + "\nImplementation Gate: NOT AUTHORIZED. IMPLEMENTATION AUTHORIZED is not granted."
+        self.assertEqual([], synthesis.synthesis_output_issues(
+            answer, {"PART-001.md:1-1"}
+        ))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -142,7 +142,10 @@ def synthesis_output_issues(answer, source_citations):
         issues.append("Не подтверждён статус Implementation Gate: NOT AUTHORIZED.")
     if not re.search(r"CANDIDATE CONTRACT COMPLETE / DESIGN REVIEW COMPLETE|INCOMPLETE / BLOCKED", answer):
         issues.append("Не указан один из допустимых итоговых статусов синтеза.")
-    if "IMPLEMENTATION AUTHORIZED" in answer:
+    if re.search(
+        r"(?im)^\s*(?:(?:IMPLEMENTATION\s+GATE|STATUS|СТАТУС)\s*[:：—-]\s*)?IMPLEMENTATION\s+AUTHORIZED\s*$",
+        answer,
+    ):
         issues.append("Синтез недопустимо утверждает IMPLEMENTATION AUTHORIZED.")
     return issues
 
