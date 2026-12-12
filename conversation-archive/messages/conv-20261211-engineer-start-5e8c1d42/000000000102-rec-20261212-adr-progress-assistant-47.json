@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261212-adr-progress-assistant-47",
+  "conversation_id": "conv-20261211-engineer-start-5e8c1d42",
+  "turn_id": "turn-20261212-adr-progress-47",
+  "sequence": 102,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-12T08:18:01Z",
+  "previous_record_id": "rec-20261212-adr-progress-user-47",
+  "previous_record_blob_sha": "00c7682c515b295a3473cf2d96373590c32110de",
+  "content_format": "text/markdown",
+  "content": "Да, продвижение отражено, но **не как разрешение автоматически перейти к реализации**.\n\n- В текущем файле `ADR-006_Rev2.1_working_copy(1).md` указан показатель `Specification/analysis progress: 97%`. Это прогресс спецификации и анализа, а не 97% готовности реализации или утверждения контракта.\n- Текущие блокирующие статусы: `TwoSum = OPEN`; применимость доказательства к полному домену = `OPEN`; compiler/runtime conformance = `UNKNOWN / NOT VERIFIED`; production tests = `NOT EXECUTED`; `C-02/R-08 = OPEN / BLOCKED`.\n- Поэтому `Implementation Gate = NOT AUTHORIZED`. Переход к реализации пока не разрешён.\n\nОтдельно: **EAX Stage 1 уже прошёл** в Run #107 после PR #27. Но это продвижение контура автоматизированного аудита, а не утверждение ADR-006. Stage 2–5 ещё не запускались.\n\nПоправка к моему предыдущему сообщению: перечисленные мной шесть работ относятся к ранее согласованной последовательности, но я не должен был представлять их как формальную лестницу продвижения, прямо установленную текущим текстом ADR.\n\n**Итог:** прогресс есть и он измеряется; контракт всё ещё не закрыт и не допущен к реализации."
+}
