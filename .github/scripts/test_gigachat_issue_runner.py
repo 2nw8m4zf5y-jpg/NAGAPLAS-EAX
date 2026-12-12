@@ -1567,6 +1567,7 @@ class ContractOutputGateTests(unittest.TestCase):
         )
 
     def test_source_coverage_normalizer_shrinks_reviewed_range_over_thirty_lines(self):
+        # Every preceding 10-line window contains a quote or metadata and is unsafe.
         source_lines = [
             "# Heading only",
             "**Статус:** metadata only",
