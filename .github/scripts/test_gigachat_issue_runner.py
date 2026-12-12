@@ -868,7 +868,7 @@ class FindingIdFindingFormatTests(unittest.TestCase):
             normalized
         )
 
-    def test_finding_quote_must_remain_inside_valid_original_range(self):
+    def test_finding_quote_is_resolved_inside_original_part_even_if_model_range_is_wrong(self):
         original = "\n".join([
             "## FINDINGS",
             "1. **ID-FINDING-01**",
@@ -880,8 +880,34 @@ class FindingIdFindingFormatTests(unittest.TestCase):
             "PART: PART-003.md",
             "ЦИТАТА: «Another exact sentence supporting the finding.»"
         ])]
-        with self.assertRaisesRegex(ValueError, "outside its valid original source range"):
-            runner.contract_normalize_finding_addendum_entries(raw, files, original)
+        normalized = runner.contract_normalize_finding_addendum_entries(raw, files, original)
+        self.assertEqual(
+            ["### ID-FINDING-01\nPART-003.md:27-27\nЦИТАТА: «Another exact sentence supporting the finding.»"],
+            normalized
+        )
+
+    def test_separate_quote_and_model_citation_are_resolved_from_exact_source_text(self):
+        original = "\n".join([
+            "## FINDINGS",
+            "1. **ID-FINDING-01**",
+            "Evidence PART-003:28-30."
+        ])
+        files = [("PART-003.md", "\n".join([
+            "0009 | Exact source evidence sentence for this finding.",
+            "0010 |",
+            "0011 | Another supporting source sentence."
+        ]))]
+        raw = ["\n".join([
+            "### ID-FINDING-01",
+            "**VERIFIED**",
+            "ЦИТАТА: «Exact source evidence sentence for this finding.»",
+            "ССЫЛКА: PART-003.md:10-12"
+        ])]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw, files, original)
+        self.assertEqual(
+            ["### ID-FINDING-01\nPART-003.md:9-9\nЦИТАТА: «Exact source evidence sentence for this finding.»"],
+            normalized
+        )
 
 
 class NestedEvidenceCitationTests(unittest.TestCase):
