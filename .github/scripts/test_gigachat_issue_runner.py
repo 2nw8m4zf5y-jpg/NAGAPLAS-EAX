@@ -777,7 +777,7 @@ class DeterministicFindingCitationTests(unittest.TestCase):
             files
         )
         self.assertIn("0026 | Exact source line one.", prompt)
-        self.assertIn("Выбери из этих строк ровно один диапазон", prompt)
+        self.assertIn("Выбери диапазон внутри исходной ссылки этого Finding", prompt)
         self.assertIn("Верни только ссылку PART-NNN.md", prompt)
         self.assertIn("runner сам извлечёт точный текст", prompt)
 
