@@ -19,6 +19,69 @@ class ContractOutputBudgetTests(unittest.TestCase):
         self.assertIn("не более 12 уникальных тестов", runner.CONTRACT_SYSTEM)
         self.assertIn("каждый исходный ID без пропусков", runner.CONTRACT_SYSTEM)
 
+class FindingIdNormalizationTests(unittest.TestCase):
+    def test_duplicate_finding_ids_are_renamed_deterministically_and_traceably(self):
+        report = "\n".join([
+            "FINDINGS",
+            "- **BLOCKER C02-B03:** first defect",
+            "PART-003.md:1-1",
+            "- **MAJOR C02-B03:** second defect",
+            "PART-003.md:2-2"
+        ])
+        normalized, changes = runner.contract_normalize_duplicate_finding_ids(report)
+        self.assertIn("BLOCKER C02-B03:", normalized)
+        self.assertIn("MAJOR C02-B03-DUP-02:", normalized)
+        self.assertEqual(
+            [{
+                "original_id": "C02-B03",
+                "normalized_id": "C02-B03-DUP-02",
+                "occurrence": 2,
+                "reason": "duplicate model-generated Finding ID; marker renamed deterministically"
+            }],
+            changes
+        )
+        self.assertEqual(
+            ["C02-B03", "C02-B03-DUP-02"],
+            list(runner.contract_finding_blocks(normalized))
+        )
+
+    def test_unique_finding_ids_are_left_byte_identical(self):
+        report = "\n".join([
+            "FINDINGS",
+            "- **BLOCKER C02-B01:** first defect",
+            "- **MAJOR C02-B02:** second defect"
+        ])
+        normalized, changes = runner.contract_normalize_duplicate_finding_ids(report)
+        self.assertEqual(report, normalized)
+        self.assertEqual([], changes)
+
+    def test_duplicate_normalization_avoids_existing_suffix_collision(self):
+        report = "\n".join([
+            "- **BLOCKER C02-B03:** first",
+            "- **MAJOR C02-B03:** second",
+            "- **MINOR C02-B03-DUP-02:** already used"
+        ])
+        normalized, changes = runner.contract_normalize_duplicate_finding_ids(report)
+        self.assertIn("C02-B03-DUP-02-2:", normalized)
+        self.assertEqual("C02-B03-DUP-02-2", changes[0]["normalized_id"])
+        self.assertEqual(
+            ["C02-B03", "C02-B03-DUP-02-2", "C02-B03-DUP-02"],
+            list(runner.contract_finding_blocks(normalized))
+        )
+
+    def test_duplicate_normalization_does_not_change_existing_addenda(self):
+        report = "\n".join([
+            "- **BLOCKER C02-B03:** first",
+            "- **MAJOR C02-B03:** second",
+            "## FINDING EVIDENCE ADDENDUM",
+            "### C02-B03",
+            "C02-B03:2-2"
+        ])
+        normalized, changes = runner.contract_normalize_duplicate_finding_ids(report)
+        self.assertEqual(1, len(changes))
+        self.assertTrue(normalized.endswith("### C02-B03\nC02-B03:2-2"))
+
+
 class ContractOutputGateTests(unittest.TestCase):
     def test_rejects_findings_without_line_citations(self):
         issues = runner.contract_output_issues(
