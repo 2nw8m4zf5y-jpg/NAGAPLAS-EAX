@@ -293,3 +293,16 @@ The EPC note now includes an exact-rational fixture that attains six clipped ver
 - Latest EPC note was fetched back and compared exactly with submitted content.
 
 Evidence remains limited to these three exact rational fixtures. The general upper-bound proof still rests on the geometric argument that clipping a rectangle by two parallel half-planes yields at most six extreme points; the finite fixture demonstrates attainability, not the universal bound. No production tests or implementation were run.
+
+
+## 10. Six-half-plane proof for the EPC clipping vertex bound (2026-12-12)
+
+The EPC note now gives the general vertex-count argument explicitly: the clipped feasible set is the intersection of four rectangle half-planes and two strip half-planes. Under Lemma 2's positive-domain assumptions it has nonempty interior, so its bounded convex polygon has at most six sides and at most six vertices. If degeneracies outside those assumptions are admitted, a segment, point, or empty set has at most two extreme points.
+
+- EPC note previous blob: 93886d8f31bafb190bc35cdad06d04fa4400a191
+- EPC note latest blob: 69df7d62e5f06af9a8bfa8a84d61410fa21fc44c
+- EPC note update commit: 17e4c9428c8ed8df775d840f627b3e7071a8b7b3
+- Exact six-vertex fixture from §7.8 demonstrates that the bound is attainable; it is not used as a substitute for the six-half-plane proof.
+- The updated EPC note was fetched back and matched exactly.
+
+Current proof status: `PROVEN` for the at-most-six vertex bound under the stated half-plane model; the exact rational fixtures are `VERIFIED` for their listed inputs only. This still does not establish the coupled trim solver or EPC clauses 2–5.
