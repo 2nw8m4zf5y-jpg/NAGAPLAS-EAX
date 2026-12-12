@@ -223,6 +223,18 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         self.assertIn("C02-B01 has two quote lines", prompt)
         self.assertIn("duplicate quote", prompt)
 
+    def test_finding_retry_prompt_requires_one_contiguous_source_excerpt(self):
+        prompt = runner.contract_finding_evidence_retry_prompt(
+            "original bounded prompt",
+            "previous rejected quote",
+            ["C02-B05"],
+            ["quote is not a continuous source excerpt"]
+        )
+        self.assertIn("одним непрерывным фрагментом исходного текста", prompt)
+        self.assertIn("не склеивай соседние предложения или пункты списка", prompt)
+        self.assertIn("Выбери одно предложение или один пункт списка", prompt)
+        self.assertIn("Не повторяй отклонённую цитату", prompt)
+
     def test_finding_addendum_validator_rejects_multiple_quotes(self):
         original = "\n".join([
             "FINDINGS",
