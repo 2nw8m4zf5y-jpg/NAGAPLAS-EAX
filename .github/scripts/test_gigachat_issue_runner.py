@@ -1410,6 +1410,39 @@ class ContractOutputGateTests(unittest.TestCase):
         answer = runner.contract_format_source_coverage_addendum(entries)
         self.assertEqual([], runner.contract_output_issues(answer, files))
 
+    def test_source_coverage_normalizer_shrinks_oversized_range_to_longest_safe_subrange(self):
+        source_lines = [
+            "| Table header",
+            "|---|",
+            "Row with nested quote «not safe»",
+            "Another row with nested quote «not safe»",
+            "Safe substantive owner clarification line twenty-two with enough text.",
+            "Safe substantive owner clarification line twenty-three with enough text.",
+            "Safe substantive owner clarification line twenty-four with enough text.",
+            "Safe substantive owner clarification line twenty-five with enough text.",
+            "Safe substantive owner clarification line twenty-six with enough text.",
+            "Safe substantive owner clarification line twenty-seven with enough text.",
+            "Safe substantive owner clarification line twenty-eight with enough text.",
+            "Later row with nested quote «not safe»",
+            "Additional substantive text line thirty.",
+            "Additional substantive text line thirty-one.",
+            "Additional substantive text line thirty-two.",
+            "Additional substantive text line thirty-three.",
+            "Additional substantive text line thirty-four.",
+            "Additional substantive text line thirty-five.",
+            "Additional substantive text line thirty-six.",
+            "Additional substantive text line thirty-seven."
+        ]
+        source = "\n".join(
+            f"{number:04d} | {line}" for number, line in enumerate(source_lines, start=18)
+        )
+        entries = runner.contract_normalize_source_coverage_entries(
+            ["### PART-004.md\nPART-004.md:18-37"], [("PART-004.md", source)]
+        )
+        self.assertIn("PART-004.md:30-37", entries[0])
+        self.assertNotIn("PART-004.md:18-37", entries[0])
+        self.assertIn("Additional substantive text line thirty.", entries[0])
+
     def test_source_coverage_normalizer_ignores_model_quote_when_valid_range_supplied(self):
         files = [(
             "docs/PART-001.md",
