@@ -232,3 +232,18 @@ One additional semantics point remains: §22.2 states the physical-clearance tar
 - Implementation Gate: `NOT AUTHORIZED`.
 
 This report is an independent cross-check and workstream checkpoint. It is not an approval, a normative ADR amendment, a completed audit, or evidence that any production test ran.
+
+
+## 6. EPC pairwise-oracle revision log (2026-12-12)
+
+The EPC note received a documentation-only precision update after a second mathematical review.
+
+- File: docs/gigachat/reports/ADR006_C02_EPC_PAIRWISE_ORACLE_20261212.md
+- Previous blob SHA: bdee4a2d1705ad39b7e6871c37c0d539b0d3316c
+- Updated blob SHA: e90eff14feebd0c9ecd000562b30e3ed01e5dfaf
+- Commit: 2ac69507cc222d412f662284f789da6fb674ad18
+- Branch: work/adr006-stage1-crosscheck-20261212
+
+Exact delta: the pairwise derivation now states the finite-positive station domain explicitly; recognizes lower-dimensional feasible sets (segments/points) as well as polygons; requires exact/certified handling of parallel line-edge cases and objective comparisons rather than implying that a generic polygon clip is division-free; defines the all-pairs-empty case without taking a maximum over an empty set; and explicitly limits the proof to EPC clause 1 plus its sufficient station bound. EPC clauses 2–5, port conformity, local arrangement correctness, and global boundary correctness remain unproved by this note.
+
+The updated file was fetched back from the same branch and compared byte-for-byte with the submitted content (readbackExact=true). This was a textual persistence check only; no executable geometric test suite was run. The update remains PROPOSED, is not owner-approved normative text, and does not change C-02/R-08 or Implementation Gate status.
