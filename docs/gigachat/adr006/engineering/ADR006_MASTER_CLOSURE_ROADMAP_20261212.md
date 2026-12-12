@@ -303,27 +303,27 @@ The following map is a navigation and accountability index, not a claim that eve
 
 | Part | Source lines | Primary review focus | Stage |
 |---|---:|---|---|
-| PART-001 | 1–? | Source identity, terminology, R-07…R-29 working register and common acceptance properties | 1 |
-| PART-002 | within 1–399 | Initial geometry examples and R-09/R-10/R-16/R-18/R-24/R-28 counterexamples | 1 |
-| PART-003 | within 1–399 | C-02 mathematical contradictions: asymmetric miter, V_out, angle overlap, determinism and proof scope | 1 |
-| PART-004 | within 1–399 | Remaining source mapping, missing material and owner-supplied clarifications | 1 |
-| PART-005 | within 400–785 | Common acceptance properties and physical footprint union direction | 2 |
-| PART-006 | within 400–785 | Exposed boundary, arrangement and mathematical model requirements | 2 |
-| PART-007 | within 400–785 | S1–S4 theorem chain and one-sided-thickness degeneracy counterexample | 2 |
-| PART-008 | within 400–785 | Strict-validity domain and consolidated candidate R-08 input policy | 2 |
-| PART-009 | within 786–1111 | Candidate R-08 contract, local ownership and acceptance obligations | 3 |
-| PART-010 | within 786–1111 | Endpoint ownership, trim intervals, interface ports and EPC clauses | 3 |
-| PART-011 | within 786–1111 | Pairwise EPC oracle, coupled station constraints and projection-error concerns | 3/4 boundary |
-| PART-012 | within 786–1111 | Margin-scaled thresholds, projection error budget and required numerical revisions | 4 |
-| PART-013 | within 1112–1411 | Exported-geometry SAT certificate and numerical range hazards | 4 |
-| PART-014 | within 1112–1411 | SAT implementation premises, exported primitive validation and floating-point environment | 4 |
-| PART-015 | within 1112–1411 | TwoSum/IntervalAdd revision material and exact fixture corrections | 4/5 boundary |
-| PART-016 | within 1112–1411 | TwoSum theorem provenance, assumptions and no-overflow proof obligations | 5 |
-| PART-017 | within 1412–1649 | IntervalAdd composition counterexample and compositional range obligations | 5 |
-| PART-018 | within 1412–1649 | Static range propagation, consumer guards and transfer-function requirements | 5 |
-| PART-019 | within 1412–1649 | Multiplication, square, division, square root, projection and SAT transfer functions | 5 |
+| PART-001 | 1–99 | Source identity, terminology, R-07…R-29 working register and common acceptance properties | 1 |
+| PART-002 | 100–248 | Initial geometry examples and R-09/R-10/R-16/R-18/R-24/R-28 counterexamples | 1 |
+| PART-003 | 249–362 | C-02 mathematical contradictions: asymmetric miter, V_out, angle overlap, determinism and proof scope | 1 |
+| PART-004 | 363–399 | Remaining source mapping, missing material and owner-supplied clarifications | 1 |
+| PART-005 | 400–509 | Common acceptance properties and physical footprint union direction | 2 |
+| PART-006 | 510–614 | Exposed boundary, arrangement and mathematical model requirements | 2 |
+| PART-007 | 615–699 | S1–S4 theorem chain and one-sided-thickness degeneracy counterexample | 2 |
+| PART-008 | 700–785 | Strict-validity domain and consolidated candidate R-08 input policy | 2 |
+| PART-009 | 786–880 | Candidate R-08 contract, local ownership and acceptance obligations | 3 |
+| PART-010 | 881–974 | Endpoint ownership, trim intervals, interface ports and EPC clauses | 3 |
+| PART-011 | 975–1046 | Pairwise EPC oracle, coupled station constraints and projection-error concerns | 3/4 boundary |
+| PART-012 | 1047–1111 | Margin-scaled thresholds, projection error budget and required numerical revisions | 4 |
+| PART-013 | 1112–1186 | Exported-geometry SAT certificate and numerical range hazards | 4 |
+| PART-014 | 1187–1242 | SAT implementation premises, exported primitive validation and floating-point environment | 4 |
+| PART-015 | 1243–1314 | TwoSum/IntervalAdd revision material and exact fixture corrections | 4/5 boundary |
+| PART-016 | 1315–1411 | TwoSum theorem provenance, assumptions and no-overflow proof obligations | 5 |
+| PART-017 | 1412–1513 | IntervalAdd composition counterexample and compositional range obligations | 5 |
+| PART-018 | 1514–1602 | Static range propagation, consumer guards and transfer-function requirements | 5 |
+| PART-019 | 1603–1649 | Multiplication, square, division, square root, projection and SAT transfer functions | 5 |
 
-The question mark and broad line-range labels above are intentional where a part-specific line boundary was not established in the synthesis table. Before a PART is submitted to GigaChat or cited in a Finding, its exact local line count and manifest boundary must be read from manifest.json. Do not turn these navigation labels into invented line references.
+The line ranges above are the exact manifest boundaries for the source snapshot identified in this roadmap. They are source-global line numbers, not local line numbers within each PART file. Any Finding citation must still use the local line numbering required by the Runner and be validated against the exact PART blob SHA.
 
 ## 6. Cross-stage dependency order
 
