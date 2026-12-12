@@ -271,7 +271,7 @@ class FindingEvidenceRepairTests(unittest.TestCase):
             ["Finding C02-B06 contains an invalid local source range."],
             files
         )
-        self.assertIn("исходная ссылка этого Finding недействительна", prompt)
+        self.assertIn("Исходная ссылка этого Finding недействительна", prompt)
         self.assertIn("Доступные PART-файлы: PART-003.md, PART-004.md", prompt)
         self.assertIn("любого переданного PART-файла", prompt)
         self.assertIn("UNSUPPORTED: <содержательная причина не короче 15 символов>", prompt)
@@ -330,11 +330,21 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         self.assertNotIn("duplicate quote", prompt)
 
     def test_finding_retry_prompt_requires_one_contiguous_source_excerpt(self):
+        source = "\n".join(
+            f"{number:04d} | Exact local source line {number}." for number in range(7, 29)
+        )
+        original_prompt = "\n".join([
+            "===== ORIGINAL FINDING: C02-B05 =====",
+            "PART-003.md:7-28",
+            "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:",
+            "===== EXACT SOURCE RANGE: PART-003.md:7-28 ====="
+        ])
         prompt = runner.contract_finding_evidence_retry_prompt(
-            "original bounded prompt",
+            original_prompt,
             "previous rejected quote",
             ["C02-B05"],
-            ["quote is not a continuous source excerpt"]
+            ["quote is not a continuous source excerpt"],
+            [("PART-003.md", source)]
         )
         self.assertIn("одну–десять последовательных строк", prompt)
         self.assertIn("внутри исходного диапазона соответствующего Finding", prompt)
@@ -988,6 +998,8 @@ class DeterministicFindingCitationTests(unittest.TestCase):
 
     def test_retry_prompt_uses_original_finding_ranges_not_invalid_model_range(self):
         original_prompt = (
+            "===== ORIGINAL FINDING: C02-B01 =====\n"
+            "PART-003.md:7-28\n"
             "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:\n"
             "===== EXACT SOURCE RANGE: PART-003.md:7-28 =====\n"
         )
