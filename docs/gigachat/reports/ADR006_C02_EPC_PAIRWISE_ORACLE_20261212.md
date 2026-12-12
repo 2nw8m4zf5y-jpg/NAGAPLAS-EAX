@@ -108,7 +108,7 @@ F_{ij}(\tau_j)=
 
 This is the intersection of finitely many closed half-planes in \((t,q)\), hence a closed convex set. It is bounded: the map \((t,q)\mapsto(v,r)=(tc+q\sigma,-t\sigma+qc)\) is an invertible rotation, and \((v,r)\) is restricted to the bounded rectangle \([0,\tau_j]\times[-h_j^R,h_j^L]\).
 
-The projection of a compact convex set onto the \(t\)-axis is a compact convex subset of \(\mathbb R\). Therefore it is either empty or one closed interval:
+Under the stated positive-domain assumptions, the feasible set is nonempty and has nonempty interior. In (v,r) coordinates choose r=0 and a sufficiently small v=δ>0 such that δ<τ_j and δ|σ|<min(h_i^L,h_i^R) when σ≠0. Since h_j^L,h_j^R>0, this point lies strictly inside the rectangle and both strip constraints. The coordinate map is an invertible rotation, so F_ij has nonempty interior in (t,q) as well. Thus the collision set is not empty. The projection of a compact convex set onto the \(t\)-axis is a compact convex subset of \(\mathbb R\). Therefore it is one nondegenerate closed interval:
 
 \[
 T_{ij}(\tau_j)=[t_{ij}^{\min},t_{ij}^{\max}].
@@ -118,7 +118,7 @@ Thus the set of stations along ray \(i\) whose cross-section intersects \(Q_j(\t
 
 ## 5. Lemma 3 — exact “last station” sufficient condition
 
-If \(F_{ij}(\tau_j)\) is empty, no cross-section of ray \(i\) intersects \(Q_j\).
+Under the stated positive-domain assumptions, F_ij is nonempty by Lemma 2, so t_ij^max is defined for every eligible pair.
 
 Otherwise, if
 
@@ -136,7 +136,7 @@ For all eligible incident primitives, the sufficient construction condition is:
 \tau_i>\max_{j\ne i}t_{ij}^{\max}(\tau_j),
 \]
 
-with empty pairwise collision sets omitted from the maximum. If every pairwise collision set is empty, the pairwise isolation constraints are vacuous; no maximum over an empty set is evaluated.
+Because every eligible pairwise collision set is nonempty under the stated assumptions, no empty-set omission is needed. If there are no other eligible incident primitives, the pairwise isolation condition is vacuous and no maximum is evaluated.
 
 **Important:** \(t_{ij}^{\max}\) depends on \(\tau_j\). The conditions for all rays are therefore coupled. This lemma does not, by itself, define a complete station-selection algorithm.
 
@@ -197,6 +197,21 @@ Construct a fixture where the feasible \(q\)-set at \(t=\tau_i\) is exactly \(\{
 ### 7.5 Near-parallel and asymmetric widths
 
 Use angles on both sides of zero and \(\pi\), with unequal \(h_i^L,h_i^R,h_j^L,h_j^R\). The predicate must remain stable without dividing by the small sine. The exact/interval oracle must distinguish a certified collision, a certified disjoint port, and a not-certified comparison.
+
+### 7.6 Exact rational-arithmetic cross-check (exploratory, not a product test)
+
+A separate exact-rational polygon-clipping calculation was run for two unit directions represented by the Pythagorean rational pair c=9999/10001, σ=200/10001, with the same asymmetric dimensions in both cases:
+
+- τ_j = 7/5
+- h_i^R = 2/7, h_i^L = 3/8
+- h_j^R = 1/5, h_j^L = 2/9
+
+| Direction case | c | σ | Clipped-region vertices | Exact t_ij^max |
+|---|---:|---:|---:|---:|
+| Near-parallel | 9999/10001 | 200/10001 | 4 | 70193/50005 |
+| Near-antiparallel | -9999/10001 | 200/10001 | 4 | 40/10001 |
+
+The calculation used exact rational arithmetic for clipping and objective evaluation. It is a reproducible sanity check for these two fixtures only; it is not a proof of the clipping algorithm for all inputs, not a test of the production implementation, and not an acceptance result.
 
 ## 8. What this closes and what it does not
 
