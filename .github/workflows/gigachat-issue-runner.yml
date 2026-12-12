@@ -98,3 +98,11 @@ jobs:
           set -euo pipefail
           python3 -m py_compile .github/scripts/gigachat_issue_runner.py
           python3 .github/scripts/gigachat_issue_runner.py
+      - name: Upload rejected GigaChat diagnostics (if generated)
+        if: always() && steps.command.outputs.triggered == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gigachat-contract-review-diagnostics-${{ github.run_id }}
+          path: ${{ runner.temp }}/gigachat-contract-review-diagnostics.json
+          if-no-files-found: ignore
+          retention-days: 7

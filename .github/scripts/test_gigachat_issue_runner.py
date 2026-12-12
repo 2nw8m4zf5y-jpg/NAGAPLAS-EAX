@@ -1,6 +1,10 @@
 import importlib.util
+import json
+import os
 import pathlib
+import tempfile
 import unittest
+from unittest.mock import patch
 
 MODULE_PATH = pathlib.Path(__file__).with_name("gigachat_issue_runner.py")
 SPEC = importlib.util.spec_from_file_location("gigachat_issue_runner", MODULE_PATH)
@@ -39,6 +43,87 @@ class ContractOutputGateTests(unittest.TestCase):
             ("docs/audit/PART-004.md", "0001 | four")
         ])
         self.assertTrue(any("PART-001.md" in issue and "PART-004.md" in issue for issue in issues))
+
+    def test_missing_part_names_accepts_only_missing_coverage_issues(self):
+        issues = ["В отчёте отсутствуют точные ссылки на переданные части: PART-001.md, PART-004.md"]
+        self.assertEqual(["PART-001.md", "PART-004.md"], runner.missing_part_names(issues))
+        self.assertIsNone(runner.missing_part_names(issues + ["Finding B01 has no quote"]))
+        self.assertIsNone(runner.missing_part_names(["другая ошибка"]))
+
+    def test_source_coverage_repair_prompt_contains_only_missing_parts(self):
+        files = [
+            ("docs/PART-001.md", "0001 | First part heading"),
+            ("docs/PART-002.md", "0001 | Second part heading"),
+            ("docs/PART-003.md", "0001 | Third part heading"),
+            ("docs/PART-004.md", "0001 | Fourth part heading")
+        ]
+        prompt = runner.source_coverage_repair_prompt(["PART-001.md", "PART-004.md"], files)
+        self.assertIn("PART-001.md", prompt)
+        self.assertIn("PART-004.md", prompt)
+        self.assertIn("### PART-NNN.md", prompt)
+        self.assertNotIn("SOURCE FILE: PART-002.md", prompt)
+        self.assertNotIn("SOURCE FILE: PART-003.md", prompt)
+        self.assertIn("Не переписывай", prompt)
+
+    def test_source_coverage_repair_prompt_rejects_missing_source(self):
+        with self.assertRaises(ValueError):
+            runner.source_coverage_repair_prompt(["PART-004.md"], [("PART-001.md", "source")])
+
+    def test_appended_source_coverage_satisfies_only_missing_part_citations(self):
+        files = [
+            ("PART-001.md", "0001 | Part one heading"),
+            ("PART-002.md", "0001 | Part two heading"),
+            ("PART-003.md", "0001 | Part three evidence"),
+            ("PART-004.md", "0001 | Part four heading")
+        ]
+        answer = "\n".join([
+            "## FINDINGS", "**ID: B01**",
+            "Evidence PART-003.md:1-1.", "ЦИТАТА: «Part three evidence»",
+            "## SOURCE COVERAGE ADDENDUM",
+            "### PART-001.md", "PART-001.md:1-1", "ЦИТАТА: «Part one heading»",
+            "### PART-002.md", "PART-002.md:1-1", "ЦИТАТА: «Part two heading»",
+            "### PART-004.md", "PART-004.md:1-1", "ЦИТАТА: «Part four heading»"
+        ])
+        self.assertEqual([], runner.contract_output_issues(answer, files))
+
+    def test_appended_source_coverage_rejects_quote_outside_cited_range(self):
+        files = [
+            ("PART-001.md", "0001 | Part one heading"),
+            ("PART-002.md", "0001 | Part two heading")
+        ]
+        answer = "\n".join([
+            "## SOURCE COVERAGE ADDENDUM",
+            "### PART-001.md", "PART-001.md:1-1", "ЦИТАТА: «fabricated quote»",
+            "### PART-002.md", "PART-002.md:1-1", "ЦИТАТА: «Part two heading»"
+        ])
+        issues = runner.contract_output_issues(answer, files)
+        self.assertTrue(any("цитату вне указанного диапазона" in issue for issue in issues))
+
+    def test_failure_diagnostics_preserve_finish_reason_and_redact_secrets(self):
+        secret_sample = "api_key = " + '"' + ("A" * 24) + '"'
+        with tempfile.TemporaryDirectory() as temp_dir:
+            env = {
+                "RUNNER_TEMP": temp_dir,
+                "GITHUB_RUN_ID": "12345",
+                "GITHUB_SERVER_URL": "https://github.com",
+                "GITHUB_REPOSITORY": "owner/repo"
+            }
+            with patch.dict(os.environ, env), patch.object(runner, "comment") as comment_mock:
+                runner.write_contract_failure_diagnostics(
+                    3, "unused-token", "<!-- run -->", "owner/source", "abc123",
+                    "main", "GigaChat", [("PART-001.md", "0001 | source")],
+                    100, secret_sample, "stop", {"completion_tokens": 10},
+                    ["missing citation"], "repair output", "length",
+                    {"completion_tokens": 20}
+                )
+            diagnostic_path = pathlib.Path(temp_dir) / "gigachat-contract-review-diagnostics.json"
+            diagnostics = json.loads(diagnostic_path.read_text(encoding="utf-8"))
+        self.assertEqual("REJECTED_NOT_ACCEPTED", diagnostics["status"])
+        self.assertEqual("stop", diagnostics["initial_finish_reason"])
+        self.assertEqual("length", diagnostics["repair_finish_reason"])
+        self.assertIn("REDACTED", diagnostics["initial_answer"])
+        self.assertEqual(["missing citation"], diagnostics["validation_issues"])
+        comment_mock.assert_called_once()
 
     def test_rejects_citation_to_untransmitted_part(self):
         answer = "**ID: B01**\nEvidence PART-005.md:10-15."

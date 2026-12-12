@@ -277,6 +277,47 @@ def contract_output_issues(answer_text, files):
         if not quote_verified:
             issues.append("Finding " + finding_id + " содержит цитату, отсутствующую в указанном диапазоне")
 
+    coverage_heading = re.search(r"(?im)^##\s+SOURCE COVERAGE ADDENDUM\s*$", answer_text)
+    if coverage_heading:
+        coverage_text = answer_text[coverage_heading.end():]
+        coverage_headers = list(re.finditer(
+            r"(?im)^###\s+(PART-\d{3}\.md)\s*$", coverage_text
+        ))
+        for index, header in enumerate(coverage_headers):
+            part = header.group(1)
+            block_end = coverage_headers[index + 1].start() if index + 1 < len(coverage_headers) else len(coverage_text)
+            block = coverage_text[header.end():block_end]
+            if part not in numbered_sources:
+                issues.append("SOURCE COVERAGE ADDENDUM ссылается на непереданный файл " + part)
+                continue
+            part_citations = [
+                citation for citation in citation_pattern.finditer(block)
+                if citation.group(1) == part
+            ]
+            if not part_citations:
+                issues.append("SOURCE COVERAGE ADDENDUM для " + part + " не содержит точную ссылку")
+                continue
+            quote_match = re.search(
+                r'(?im)^\s*ЦИТАТА\s*:\s*[«"](.+?)[»"]\s*$',
+                block
+            )
+            if not quote_match:
+                issues.append("SOURCE COVERAGE ADDENDUM для " + part + " не содержит отдельную дословную цитату")
+                continue
+            quote = re.sub(r"\s+", " ", quote_match.group(1)).strip()
+            quote_verified = False
+            for citation in part_citations:
+                first, last = int(citation.group(2)), int(citation.group(3))
+                cited_text = re.sub(
+                    r"\s+", " ",
+                    " ".join(numbered_sources[part].get(n, "") for n in range(first, last + 1))
+                ).strip()
+                if quote and quote in cited_text:
+                    quote_verified = True
+                    break
+            if not quote_verified:
+                issues.append("SOURCE COVERAGE ADDENDUM для " + part + " содержит цитату вне указанного диапазона")
+
     missing_part_citations = sorted(set(source_by_name) - cited_parts)
     if missing_part_citations:
         issues.append("В отчёте отсутствуют точные ссылки на переданные части: " + ", ".join(missing_part_citations))
@@ -320,6 +361,106 @@ def contract_output_issues(answer_text, files):
             issues.append("В CLAUSE REGISTER пропущены исходные ID: " + ", ".join(missing_ids))
     return issues
 
+
+
+def missing_part_names(issues):
+    """Return missing transmitted PART names only when no other gate defect is present."""
+    prefix = "В отчёте отсутствуют точные ссылки на переданные части:"
+    if not issues:
+        return None
+    names = []
+    for issue in issues:
+        if not issue.startswith(prefix):
+            return None
+        values = re.findall(r"PART-\d{3}\.md", issue[len(prefix):])
+        if not values or ", ".join(values) != issue[len(prefix):].strip():
+            return None
+        names.extend(values)
+    return sorted(set(names))
+
+
+def source_coverage_repair_prompt(missing_parts, files):
+    """Build a bounded, append-only prompt from only the source parts lacking citations."""
+    wanted = set(missing_parts)
+    source_by_name = {
+        os.path.basename(path): text
+        for path, text in files
+        if os.path.basename(path) in wanted
+    }
+    if set(source_by_name) != wanted:
+        raise ValueError("Невозможно построить дополнение: один или несколько PART-файлов отсутствуют.")
+    source_context = "\n\n".join(
+        "===== SOURCE FILE: " + name + " =====\n" + source_by_name[name]
+        for name in missing_parts
+    )
+    manifest = ", ".join(missing_parts)
+    return (
+        "Подготовь только короткое ДОПОЛНЕНИЕ К ИСТОЧНИКАМ для уже существующего аудиторского отчёта. "
+        "Не переписывай, не пересказывай и не повторяй исходный отчёт. Не создавай findings, severity-заголовки или новые ID. "
+        "Твоя единственная задача — явно подтвердить ознакомление с каждым переданным ниже источником и добавить точные ссылки. "
+        "Выведи заголовок SOURCE COVERAGE ADDENDUM, затем отдельный заголовок строго в формате ### PART-NNN.md для каждого файла из списка: " + manifest + ". "
+        "Для каждого файла приведи одну или несколько точных ссылок формата PART-NNN.md:СТРОКА-СТРОКА и отдельную строку "
+        "ЦИТАТА: «дословный однострочный фрагмент»; цитата обязана буквально находиться внутри указанного диапазона. "
+        "Используй только фактические номера строк и содержимое ниже. Предпочитай заголовок или короткий фрагмент, "
+        "который достоверно показывает содержание части. Не делай выводов, которые не подтверждаются цитатой. "
+        "Если источник не позволяет сформулировать содержательное описание, прямо напиши UNKNOWN, но всё равно процитируй "
+        "доступный заголовок или иной фактический текст. Не меняй и не дублируй существующие findings.\n\n"
+        "ПЕРЕДАННЫЕ ИСХОДНЫЕ ФРАГМЕНТЫ С НУМЕРАЦИЕЙ СТРОК:\n" + source_context
+    )
+
+
+def write_contract_failure_diagnostics(
+    issue_number, token, marker, source_repo, source_sha, ref, model, files,
+    prompt_tokens, initial_answer, initial_finish_reason, initial_usage,
+    validation_issues, repair_answer=None, repair_finish_reason=None, repair_usage=None
+):
+    """Persist non-accepted model output and safe metadata for the Actions artifact."""
+    def safe_text(value):
+        value = value or ""
+        if secret_findings(value):
+            return "[REDACTED: output matched the credential scanner]"
+        return value
+
+    diagnostics = {
+        "status": "REJECTED_NOT_ACCEPTED",
+        "issue": issue_number,
+        "source_repository": source_repo,
+        "source_ref": ref,
+        "source_commit": source_sha,
+        "model": model,
+        "transmitted_files": [path for path, _ in files],
+        "input_tokens": prompt_tokens,
+        "initial_finish_reason": initial_finish_reason or "UNKNOWN",
+        "initial_usage": initial_usage or {},
+        "initial_answer": safe_text(initial_answer),
+        "repair_finish_reason": repair_finish_reason or "NOT_ATTEMPTED",
+        "repair_usage": repair_usage or {},
+        "repair_answer": safe_text(repair_answer),
+        "validation_issues": validation_issues,
+    }
+    runner_temp = os.environ.get("RUNNER_TEMP", ".")
+    diagnostic_path = os.path.join(runner_temp, "gigachat-contract-review-diagnostics.json")
+    with open(diagnostic_path, "w", encoding="utf-8") as diagnostic_file:
+        json.dump(diagnostics, diagnostic_file, ensure_ascii=False, indent=2)
+        diagnostic_file.write("\n")
+
+    run_id = os.environ.get("GITHUB_RUN_ID", "")
+    server = os.environ.get("GITHUB_SERVER_URL", "https://github.com").rstrip("/")
+    repository = os.environ.get("GITHUB_REPOSITORY", "")
+    run_url = f"{server}/{repository}/actions/runs/{run_id}" if run_id else ""
+    summary = (
+        marker + "\n**GigaChat: CONTRACT_REVIEW_QUALITY_GATE = FAIL / NOT ACCEPTED**\n\n"
+        "Отчёт не прошёл строгую проверку. Текст отклонённых ответов и метаданные генерации сохранены "
+        "в диагностическом артефакте этого запуска; они не считаются принятым аудитом.\n\n"
+        "**Ошибки проверки:**\n" + "\n".join("- " + item for item in validation_issues)
+    )
+    if run_url:
+        summary += "\n\n[Открыть GitHub Actions run](" + run_url + ")"
+    try:
+        comment(repository, issue_number, token, summary)
+    except Exception as exc:
+        print("DIAGNOSTIC_COMMENT=FAILED; error=" + error_name(exc))
+    print("DIAGNOSTIC_ARTIFACT=" + diagnostic_path)
 
 def requested_mode(body):
     """Select one allow-listed runner mode from an explicit issue field."""
@@ -572,23 +713,43 @@ def main():
     )
     choices = answer.get("choices") or []
     answer_text = (choices[0].get("message") or {}).get("content", "").strip() if choices else ""
+    initial_finish_reason = choices[0].get("finish_reason") if choices else None
     if not answer_text:
         raise ValueError("GigaChat вернул пустой ответ.")
     usage_first = answer.get("usage") or {}
+    if mode == "contract_review" and initial_finish_reason != "stop":
+        incomplete_issue = ["Первичная генерация не завершена (finish_reason=" + str(initial_finish_reason or "UNKNOWN") + ")."]
+        write_contract_failure_diagnostics(
+            number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
+            answer_text, initial_finish_reason, usage_first, incomplete_issue
+        )
+        raise ValueError("CONTRACT_REVIEW_QUALITY_GATE: первичная генерация не завершена.")
     if mode == "contract_review":
         output_issues = contract_output_issues(answer_text, files)
         if output_issues:
-            repair_user_text = (
-                user_text + "\n\nКРИТИЧЕСКАЯ ПРОВЕРКА КАЧЕСТВА: предыдущий ответ не прошёл обязательную проверку ссылок. "
-                "Перепиши отчёт целиком. Каждый finding должен начинаться с заголовка строго в формате `### BLOCKER (ID: C02-B01)` с фактическим severity и уникальным ID; не используй общие заголовки severity без ID. Каждое finding обязано содержать точную ссылку на строки в формате PART-NNN.md:СТРОКА-СТРОКА и отдельную дословную строку `ЦИТАТА: «...»`, которая реально присутствует внутри указанного диапазона. "
-                "Каждый реально переданный PART-файл должен быть процитирован точной ссылкой с расширением `.md`, включая ссылки в CLAUSE REGISTER; для этой партии обязательны PART-001.md, PART-002.md, PART-003.md и PART-004.md. Не выдумывай номера строк: сверяй их только с переданным текстом. "
-                "Не удаляй findings ради прохождения проверки. Если точная ссылка не подтверждается, пометь finding как UNKNOWN/UNDERSPECIFIED и объясни почему. "
-                "\nОшибки предыдущего ответа: " + "; ".join(output_issues) +
-                "\nПРЕДЫДУЩИЙ ОТВЕТ ДЛЯ ИСПРАВЛЕНИЯ:\n" + answer_text
-            )
+            missing_parts = missing_part_names(output_issues)
+            repair_answer = None
+            repair_finish_reason = None
+            repair_usage = {}
+            if missing_parts is not None:
+                repair_user_text = source_coverage_repair_prompt(missing_parts, files)
+            else:
+                repair_user_text = (
+                    user_text + "\n\nКРИТИЧЕСКАЯ ПРОВЕРКА КАЧЕСТВА: предыдущий ответ не прошёл обязательную проверку. "
+                    "Исправь только перечисленные нарушения, сохрани все подтверждённые findings и все их ID. "
+                    "Не удаляй findings ради прохождения проверки. Каждое finding должно иметь точную ссылку PART-NNN.md:СТРОКА-СТРОКА "
+                    "и отдельную дословную строку ЦИТАТА, реально присутствующую в диапазоне. "
+                    "Не выдумывай номера строк и не ослабляй критерии. "
+                    "\nОшибки предыдущего ответа: " + "; ".join(output_issues) +
+                    "\nПРЕДЫДУЩИЙ ОТВЕТ ДЛЯ ИСПРАВЛЕНИЯ:\n" + answer_text
+                )
             repair_tokens = count_tokens(access, model, system_prompt + "\n\n" + repair_user_text, tls)
             if repair_tokens is None or repair_tokens > MAX_PROMPT_TOKENS:
-                raise ValueError("CONTRACT_REVIEW_QUALITY_GATE: невозможно безопасно повторить ответ в лимите токенов.")
+                write_contract_failure_diagnostics(
+                    number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
+                    answer_text, initial_finish_reason, usage_first, output_issues
+                )
+                raise ValueError("CONTRACT_REVIEW_QUALITY_GATE: невозможно безопасно выполнить целевое исправление в лимите токенов.")
             repair = request_json(
                 f"{GIGA}/v1/chat/completions", "POST",
                 {"model": model, "messages": [{"role": "system", "content": system_prompt},
@@ -598,13 +759,29 @@ def main():
                 {"Authorization": f"Bearer {access}"}, tls, timeout=180
             )
             repair_choices = repair.get("choices") or []
-            answer_text = (repair_choices[0].get("message") or {}).get("content", "").strip() if repair_choices else ""
-            if not answer_text:
-                raise ValueError("CONTRACT_REVIEW_QUALITY_GATE: повторный ответ пуст.")
+            repair_answer = (repair_choices[0].get("message") or {}).get("content", "").strip() if repair_choices else ""
+            repair_finish_reason = repair_choices[0].get("finish_reason") if repair_choices else None
+            repair_usage = repair.get("usage") or {}
+            if not repair_answer or repair_finish_reason != "stop":
+                write_contract_failure_diagnostics(
+                    number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
+                    answer_text, initial_finish_reason, usage_first, output_issues,
+                    repair_answer, repair_finish_reason, repair_usage
+                )
+                raise ValueError("CONTRACT_REVIEW_QUALITY_GATE: целевое исправление пустое или генерация не завершена (finish_reason="
+                                 + str(repair_finish_reason or "UNKNOWN") + ").")
+            if missing_parts is not None:
+                answer_text = answer_text + "\n\n" + repair_answer
+            else:
+                answer_text = repair_answer
             remaining_issues = contract_output_issues(answer_text, files)
             if remaining_issues:
+                write_contract_failure_diagnostics(
+                    number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
+                    answer_text, initial_finish_reason, usage_first, remaining_issues,
+                    repair_answer, repair_finish_reason, repair_usage
+                )
                 raise ValueError("CONTRACT_REVIEW_QUALITY_GATE: " + "; ".join(remaining_issues))
-            repair_usage = repair.get("usage") or {}
             usage = {
                 key: (usage_first.get(key, 0) if isinstance(usage_first.get(key, 0), int) else 0)
                      + (repair_usage.get(key, 0) if isinstance(repair_usage.get(key, 0), int) else 0)
