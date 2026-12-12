@@ -1259,10 +1259,9 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
         part_matches = list(part_pattern.finditer(entry))
         quote_matches = list(re.finditer(quote_pattern, entry))
 
-        # Model-generated line numbers are provisional. When the model supplies an
-        # exact quote, resolve that quote against the declared original PART file and
-        # derive the canonical local line range from source bytes. Do not let an
-        # inaccurate model range prevent recovery of a verbatim, same-file citation.
+        # Model-generated line numbers are provisional. Prefer resolving an exact
+        # quote against the declared original PART file; otherwise retain the safe
+        # legacy path that derives source text from a valid original cited range.
         if unsupported_marker and quote_matches:
             raise ValueError("Finding " + finding_id + " marked UNSUPPORTED must not include a supporting quote.")
         if quote_matches:
@@ -1270,6 +1269,8 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
                 raise ValueError("Finding " + finding_id + " должен содержать ровно одну дословную цитату.")
             declared_parts = {match.group(1) for match in citations}
             declared_parts.update(match.group(1) for match in part_matches)
+            if not declared_parts:
+                raise ValueError("Finding " + finding_id + " должен указать PART: PART-NNN.md или одну ссылку PART-NNN.md:строка-строка.")
             if len(declared_parts) != 1:
                 raise ValueError(
                     "Finding " + finding_id + " exact quote must identify exactly one original PART file."
@@ -1279,23 +1280,53 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
                 raise ValueError("Finding " + finding_id + " quote ссылается на непереданный источник " + part)
             if original_parts and part not in original_parts:
                 raise ValueError("Finding " + finding_id + " quote must remain in its originally cited PART file.")
-            quote = re.sub(r"\s+", " ", quote_matches[0].group(1).replace(chr(96), "")).strip().rstrip(".")
+            quote = re.sub(r"\\s+", " ", quote_matches[0].group(1).replace(chr(96), "")).strip().rstrip(".")
             if len(quote) < 20 or len(quote) > 500:
                 raise ValueError("Finding " + finding_id + " quote must contain 20–500 characters.")
-            resolved_part, first_line, last_line = contract_resolve_quote_to_source(
-                quote, [(source_by_name[part]["path"], source_by_name[part]["text"])]
-            )
-            if resolved_part != part or last_line - first_line > 9:
-                raise ValueError("Finding " + finding_id + " quote resolves outside the ten-line evidence bound.")
+
+            resolved = None
+            try:
+                resolved = contract_resolve_quote_to_source(
+                    quote, [(source_by_name[part]["path"], source_by_name[part]["text"])]
+                )
+            except ValueError:
+                resolved = None
+
             numbered = source_by_name[part]["numbered"]
-            exact_quote = " ".join(numbered[number] for number in range(first_line, last_line + 1)).strip()
-            model_quote = re.sub(r"\s+", " ", quote_matches[0].group(1).replace(chr(96), "")).strip().rstrip(".")
-            source_quote = re.sub(r"\s+", " ", exact_quote.replace(chr(96), "")).strip().rstrip(".")
-            if model_quote not in source_quote:
-                raise ValueError("Finding " + finding_id + " quote does not match the exact source excerpt.")
+            if resolved is not None:
+                resolved_part, first_line, last_line = resolved
+                if resolved_part != part or last_line - first_line > 9:
+                    raise ValueError("Finding " + finding_id + " quote resolves outside the ten-line evidence bound.")
+                exact_quote = " ".join(numbered[number] for number in range(first_line, last_line + 1)).strip()
+                model_quote = re.sub(r"\\s+", " ", quote_matches[0].group(1).replace(chr(96), "")).strip().rstrip(".")
+                source_quote = re.sub(r"\\s+", " ", exact_quote.replace(chr(96), "")).strip().rstrip(".")
+                if model_quote not in source_quote:
+                    raise ValueError("Finding " + finding_id + " quote does not match the exact source excerpt.")
+            else:
+                # A paraphrase is never accepted as a quote. If the model supplied a
+                # valid citation inside its original bounded range, derive the exact
+                # source text from that range instead, preserving prior safe behavior.
+                if len(citations) != 1:
+                    raise ValueError("Finding " + finding_id + " quote is not verbatim and has no single valid source range.")
+                first_line = int(citations[0].group(2))
+                last_line = int(citations[0].group(3) or citations[0].group(2))
+                original_ranges = allowed_source_ranges.get(finding_id, [])
+                if original_ranges and not any(
+                    allowed_part == part and first_line >= allowed_first and last_line <= allowed_last
+                    for allowed_part, allowed_first, allowed_last in original_ranges
+                ):
+                    raise ValueError("Finding " + finding_id + " citation is outside its original Finding source range(s).")
+                if first_line > last_line or last_line - first_line > 9 or any(
+                    number not in numbered for number in range(first_line, last_line + 1)
+                ):
+                    raise ValueError("Finding " + finding_id + " contains an invalid local source range.")
+                exact_quote = " ".join(numbered[number] for number in range(first_line, last_line + 1)).strip()
+                if not exact_quote:
+                    raise ValueError("Finding " + finding_id + " source range is empty.")
+
             normalized_entries.append(
-                "### " + finding_id + "\n"
-                + part + ":" + str(first_line) + "-" + str(last_line) + "\n"
+                "### " + finding_id + "\\n"
+                + part + ":" + str(first_line) + "-" + str(last_line) + "\\n"
                 + "ЦИТАТА: «" + exact_quote + "»"
             )
             continue
