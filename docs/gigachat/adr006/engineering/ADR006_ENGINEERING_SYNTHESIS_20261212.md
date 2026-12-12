@@ -199,6 +199,30 @@ MulI, SquareI, DivI, SqrtI, projection and SAT transfer equations are formalized
 | F-016 IntervalAdd composition domain | BLOCKER | local input guard not closed under composition | PART-016.md:66-92; PART-017.md:1-50 |
 | F-017 exact outward interval primitives | BLOCKER | transfer rules proposed; implementation primitives unverified | PART-018.md:72-90; PART-019.md:1-47 |
 
+## 8.1 Exact evidence excerpts for the consolidated findings
+
+The excerpts below are literal source text within the cited ranges. They are included to make the finding-to-source relation directly auditable.
+
+| Finding | Exact excerpt | Source |
+|---|---|---|
+| F-001 | “Это опровергает универсальное утверждение s_i,s_{i+1}>0.” | PART-003.md:26 |
+| F-002 | “При непараллельных нормалях их пересечение — N, а не приведённая сумма V_out.” | PART-003.md:43 |
+| F-003 | “При eps_straight > 0 области CONVEX и STRAIGHT перекрываются слева от π, а STRAIGHT и REFLEX — справа.” | PART-003.md:56 |
+| F-004 | “Одна сортировка не гарантирует побитово одинаковый результат при разных порядках суммирования, ветвлениях, платформах и реализациях atan2/тригонометрии.” | PART-003.md:87 |
+| F-005 | “That set boundary is a valid physical-union semantic object, but it is not by itself the output contract of a local junction solver.” | PART-009.md:42 |
+| F-006 | “The union has two interior components and two rectangular lobes touching at N; its boundary is not one simple Jordan curve.” | PART-007.md:82 |
+| F-007 | “no arrangement vertex, crossing, or coincident boundary interval of another primitive lies in the relative interior of the port” | PART-010.md:65 |
+| F-008 | “that strict test is not necessary for EPC when endpoint-only contact is permitted by clause 1” | ADR006_C02_EPC_CLAUSES_2_5_AND_SHORT_WALL_20261212.md:13 |
+| F-009 | “This is a formal infeasibility result for independent-port decomposition of duplicate same-direction rays.” | ADR006_C02_EPC_COUPLED_STATION_CONSTRAINTS_20261212.md:74 |
+| F-010 | “there is no regular-body interval that satisfies both isolated junction contracts.” | PART-010.md:90 |
+| F-011 | “Failure of its inequality does not prove that the joint station-feasibility problem is infeasible.” | PART-011.md:49 |
+| F-012 | “It is not currently PROVEN.” | PART-011.md:62 |
+| F-013 | “the normals of all four quadrilateral edges plus the segment normal (at most five axes)” | PART-013.md:25 |
+| F-014 | “G1's dx*dx + dy*dy may overflow or underflow even when the true edge length is finite and representable.” | PART-013.md:56 |
+| F-015 | “The external theorem does not prove that implementation fact.” | PART-016.md:16 |
+| F-016 | “результат не удовлетворяет тому же предусловию |endpoint|≤M и не может быть без дополнительного правила подан на следующий вызов IntervalAdd.” | PART-017.md:1 |
+| F-017 | “формулы являются математическими transfer rules, но не исполнимой binary64-спецификацией.” | PART-018.md:82 |
+
 ## 9. Cross-part dependency map
 
 - R-07 priority tuple -> R-08 coincident edges, EPC endpoint ownership, R-25 equal-candidate selection.
