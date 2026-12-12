@@ -301,6 +301,23 @@ def target_repository(body):
     return values[0]
 
 
+def contract_group_finding_markers(section_text):
+    """Parse numbered Finding IDs inside severity groups without treating requirement IDs as findings."""
+    pattern = re.compile(
+        r"(?im)^\\s*\\d+\\.\\s+(?:\\*\\*)?"
+        r"(?:(BLOCKER|MAJOR|MINOR|OBSERVATION)\\s+)?"
+        r"(?:FINDING\\s+)?(?:ID\\s*:\\s*)?(?!ID\\s*:)"
+        r"([A-Za-z0-9][A-Za-z0-9_-]*)"
+        r"(?:\\s*\\([^)]*\\))?(?:\\*\\*)?"
+        r"(?:\\s*[-–—]\\s*(?:\\*\\*)?Severity\\s*:\\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)(?:\\*\\*)?)?"
+        r"(?:\\s*[:：].*)?\\s*$"
+    )
+    return [
+        (match.start(2), match.group(2), match.group(1), match.group(3))
+        for match in pattern.finditer(section_text or "")
+    ]
+
+
 def contract_output_issues(answer_text, files):
     """Validate finding evidence, append-only evidence addenda, and source coverage."""
     answer_text = answer_text or ""
@@ -407,10 +424,17 @@ def contract_output_issues(answer_text, files):
             # is often a requirement reference and must not override "C02-B01: R-08".
             section_ids = list(finding_list_severity_pattern.finditer(section))
             if not section_ids:
-                numbered_short_id_pattern = re.compile(
-                    r"(?im)^\s*\d+\.\s+(?:\*\*)?(?:(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s+)?(?:ID\s*:\s*)?([A-Za-z][A-Za-z0-9_-]*)(?:\s*\([^)]*\))?(?:\*\*)?\s*(?:[:：].*)?$"
-                )
-                section_ids = list(numbered_short_id_pattern.finditer(section))
+                group_markers = contract_group_finding_markers(section)
+                if group_markers:
+                    for id_start, finding_id, prefix_severity, suffix_severity in group_markers:
+                        explicit_severity = suffix_severity or prefix_severity
+                        if explicit_severity and explicit_severity != header.group(1):
+                            issues.append(
+                                "Finding " + finding_id + " имеет Severity, не совпадающий с разделом "
+                                + header.group(1)
+                            )
+                        findings.append((header.end() + id_start, finding_id, header.group(1)))
+                    continue
             if not section_ids:
                 section_ids = list(finding_list_pattern.finditer(section))
             if not section_ids:
@@ -886,32 +910,27 @@ def contract_normalize_duplicate_finding_ids(answer_text):
     )
     markers = []
     group_headers = list(re.finditer(
-        r"(?im)^#{1,6}\s*(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s+FINDINGS?\b[^\n]*$",
+        r"(?im)^#{1,6}\\s*(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\\s+FINDINGS?\\b[^\\n]*$",
         report_text
     ))
     if group_headers:
-        numbered_pattern = re.compile(
-            r"(?im)^\s*\d+\.\s+(?:\*\*)?(?:(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s+)?(?:ID\s*:\s*)?([A-Za-z][A-Za-z0-9_-]*)(?:\s*\([^)]*\))?(?:\*\*)?\s*(?:[:：].*)?$"
-        )
         for index, group_header in enumerate(group_headers):
             next_group = group_headers[index + 1].start() if index + 1 < len(group_headers) else len(report_text)
-            next_heading = re.search(r"(?im)^#{1,6}\s+", report_text[group_header.end():next_group])
+            next_heading = re.search(r"(?im)^#{1,6}\\s+", report_text[group_header.end():next_group])
             section_end = group_header.end() + next_heading.start() if next_heading else next_group
             section = report_text[group_header.end():section_end]
             markers.extend(
                 (
-                    group_header.end() + match.start(1),
-                    group_header.end() + match.start(1),
-                    group_header.end() + match.end(1),
-                    match.group(1)
+                    group_header.end() + id_start,
+                    group_header.end() + id_start,
+                    group_header.end() + id_start + len(finding_id),
+                    finding_id
                 )
-                for match in numbered_pattern.finditer(section)
+                for id_start, finding_id, _, _ in contract_group_finding_markers(section)
             )
     else:
         severity_markers = contract_severity_list_finding_markers(report_text)
         if severity_markers:
-            # In a severity-list report, numbered markers identify Findings.
-            # A subordinate "ID: R-08" line is a requirement reference, not another Finding.
             markers.extend(
                 (position, id_start, id_end, finding_id)
                 for position, id_start, id_end, finding_id, _ in severity_markers
@@ -969,21 +988,18 @@ def contract_finding_blocks(original_answer):
     report_text = (original_answer or "")[:min(boundaries)] if boundaries else (original_answer or "")
     markers = []
     group_headers = list(re.finditer(
-        r"(?im)^#{1,6}\s*(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s+FINDINGS?\b[^\n]*$",
+        r"(?im)^#{1,6}\\s*(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\\s+FINDINGS?\\b[^\\n]*$",
         report_text
     ))
     if group_headers:
-        numbered_short_id_pattern = re.compile(
-            r"(?im)^\s*\d+\.\s+(?:\*\*)?(?:(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s+)?(?:ID\s*:\s*)?([A-Za-z][A-Za-z0-9_-]*)(?:\s*\([^)]*\))?(?:\*\*)?\s*(?:[:：].*)?$"
-        )
         for index, group_header in enumerate(group_headers):
             next_group = group_headers[index + 1].start() if index + 1 < len(group_headers) else len(report_text)
-            next_heading = re.search(r"(?im)^#{1,6}\s+", report_text[group_header.end():next_group])
+            next_heading = re.search(r"(?im)^#{1,6}\\s+", report_text[group_header.end():next_group])
             section_end = group_header.end() + next_heading.start() if next_heading else next_group
             section = report_text[group_header.end():section_end]
             markers.extend(
-                (group_header.end() + match.start(1), match.group(1))
-                for match in numbered_short_id_pattern.finditer(section)
+                (group_header.end() + id_start, finding_id)
+                for id_start, finding_id, _, _ in contract_group_finding_markers(section)
             )
     else:
         severity_markers = contract_severity_list_finding_markers(report_text)
@@ -995,24 +1011,19 @@ def contract_finding_blocks(original_answer):
             )
         else:
             patterns = (
+                re.compile(r"(?im)^\\s*(?:\\d+\\.\\s*)?(?:\\*\\*)?(ID-FINDING-\\d+)(?:\\*\\*)?\\s*$"),
                 re.compile(
-                    r"(?im)^\s*(?:\d+\.\s*)?(?:\*\*)?(ID-FINDING-\d+)(?:\*\*)?\s*$"
-                ),
-                re.compile(
-                    r"(?im)^\s*(?:[-*+]\s+)?(?:\d+\.\s*)?(?:\*\*)?(?:FINDING\s+)?ID\s*:\s*"
+                    r"(?im)^\\s*(?:[-*+]\\s+)?(?:\\d+\\.\\s*)?(?:\\*\\*)?(?:FINDING\\s+)?ID\\s*:\\s*"
                     r"([A-Za-z0-9][A-Za-z0-9_-]*)"
-                    r"(?:\s*\([^)]*\))?\s*(?:\*\*)?\s*$"
+                    r"(?:\\s*\\([^)]*\\))?\\s*(?:\\*\\*)?\\s*$"
                 ),
                 re.compile(
-                    r"(?im)^\s*[-*+]\s+(?:\*\*)?"
-                    r"(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s+"
-                    r"([A-Za-z0-9][A-Za-z0-9_-]*)"
-                    r"(?:\*\*)?\s*[:：].*$"
+                    r"(?im)^\\s*[-*+]\\s+(?:\\*\\*)?(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\\s+"
+                    r"([A-Za-z0-9][A-Za-z0-9_-]*)(?:\\*\\*)?\\s*[:：].*$"
                 ),
                 re.compile(
-                    r"(?im)^\s*#{1,6}\s*(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s*"
-                    r"\(\s*ID:\s*([A-Za-z0-9][A-Za-z0-9_-]*)\s*\)"
-                    r"(?:\s*[:：].*)?$"
+                    r"(?im)^\\s*#{1,6}\\s*(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\\s*"
+                    r"\\(\\s*ID:\\s*([A-Za-z0-9][A-Za-z0-9_-]*)\\s*\\)(?:\\s*[:：].*)?$"
                 )
             )
             for pattern in patterns:
