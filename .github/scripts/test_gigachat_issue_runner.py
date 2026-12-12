@@ -1346,6 +1346,8 @@ class ContractOutputGateTests(unittest.TestCase):
         self.assertIn("PART-001.md", prompt)
         self.assertIn("PART-004.md", prompt)
         self.assertIn("### PART-NNN.md", prompt)
+        self.assertIn("локальную ссылку вида PART-NNN.md:line-line", prompt)
+        self.assertIn("Не возвращай цитату", prompt)
         self.assertNotIn("SOURCE FILE: PART-002.md", prompt)
         self.assertNotIn("SOURCE FILE: PART-003.md", prompt)
         self.assertIn("Не переписывай", prompt)
@@ -1386,6 +1388,29 @@ class ContractOutputGateTests(unittest.TestCase):
         )
         answer = runner.contract_format_source_coverage_addendum(entries)
         self.assertEqual([], runner.contract_output_issues(answer, files))
+
+    def test_source_coverage_normalizer_ignores_model_quote_when_valid_range_supplied(self):
+        files = [(
+            "docs/PART-001.md",
+            "0001 | # ADR-006 title\\n0002 | This is the exact substantive source passage selected for coverage.\\n0003 | Another exact source line."
+        )]
+        raw_entries = [
+            "### PART-001.md\\nPART-001.md:2-3\\nЦИТАТА: «A fabricated sentence that is not present in the source.»"
+        ]
+        entries = runner.contract_normalize_source_coverage_entries(raw_entries, files)
+        self.assertEqual(
+            ["### PART-001.md\\nPART-001.md:2-3\\nЦИТАТА: «This is the exact substantive source passage selected for coverage. Another exact source line.»"],
+            entries
+        )
+
+    def test_source_coverage_rejects_recovery_metadata_only_range(self):
+        files = [(
+            "PART-001.md",
+            "0001 | # ADR-006 title\\n0002 | \\n0003 | **Рабочий документ восстановления источника. Не является историческим оригиналом ADR-006 Rev 2.**\\n0004 | **Статус:** RECOVERY WORKING COPY / NON-NORMATIVE / NOT APPROVED"
+        )]
+        raw_entries = ["### PART-001.md\\nPART-001.md:1-4"]
+        with self.assertRaisesRegex(ValueError, "заголовки/метаданные/пустые строки"):
+            runner.contract_normalize_source_coverage_entries(raw_entries, files)
 
     def test_source_coverage_normalizer_resolves_verbatim_quote_to_exact_range(self):
         files = [(
@@ -1443,9 +1468,9 @@ class ContractOutputGateTests(unittest.TestCase):
         self.assertIn("ОДНА ПОВТОРНАЯ ПОПЫТКА", prompt)
         self.assertIn("PART-004.md", prompt)
         self.assertIn("Source coverage selected only a heading.", prompt)
-        self.assertIn("сохранив каждую заглавную/строчную букву", prompt)
-        self.assertIn("Не повторяй её", prompt)
-        self.assertIn("Не указывай номера строк или диапазоны", prompt)
+        self.assertIn("локальный диапазон от одной до десяти последовательных строк", prompt)
+        self.assertIn("Не возвращай цитату", prompt)
+        self.assertIn("runner извлечёт точное содержимое диапазона", prompt)
 
     def test_source_coverage_normalizer_rejects_heading_only_and_missing_ranges(self):
         files = [("PART-004.md", "0001 | # Heading only\n0002 | Substantive content for source coverage.")]
