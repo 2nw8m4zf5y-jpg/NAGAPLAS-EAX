@@ -225,11 +225,24 @@ def contract_output_issues(answer_text, files):
         r"(?:\s*\(\s*ID:\s*([A-Za-z0-9][A-Za-z0-9_-]*)\s*\))?"
         r"(?:\s*[:：].*)?\s*$"
     )
+    # GigaChat also emits findings as Markdown list items, e.g.
+    # "- **BLOCKER C02-B01:** description". Parse these as findings so
+    # their IDs reach the append-only evidence repair planner.
+    severity_bullet_pattern = re.compile(
+        r"(?im)^\s*[-*+]\s+(?:\*\*)?"
+        r"(BLOCKER|MAJOR|MINOR|OBSERVATION)\s+"
+        r"([A-Za-z0-9][A-Za-z0-9_-]*)"
+        r"(?:\*\*)?\s*[:：].*$"
+    )
     id_line_pattern = re.compile(
         r"(?im)^\s*(?:\*\*)?(?:FINDING\s+)?ID\s*:\s*"
         r"([A-Za-z0-9][A-Za-z0-9_-]*)\s*(?:\*\*)?\s*$"
     )
-    severity_headers = list(severity_pattern.finditer(report_text))
+    severity_headers = sorted(
+        [*severity_pattern.finditer(report_text),
+         *severity_bullet_pattern.finditer(report_text)],
+        key=lambda match: match.start()
+    )
     findings = []
     if severity_headers:
         for index, header in enumerate(severity_headers):

@@ -349,6 +349,56 @@ class ContractOutputGateTests(unittest.TestCase):
         ])
         self.assertEqual([], runner.contract_output_issues(original + "\n\n" + addendum, files))
 
+    def test_contract_parser_recognizes_gigachat_bold_severity_bullet_findings(self):
+        files = [
+            ("PART-001.md", "0001 | Part one exact evidence"),
+            ("PART-002.md", "0001 | Part two exact evidence"),
+            ("PART-003.md", "0001 | Part three exact evidence"),
+            ("PART-004.md", "0001 | Part four exact evidence")
+        ]
+        original = "\n".join([
+            "EXECUTIVE RESULT",
+            "## FINDINGS",
+            "- **BLOCKER C02-B01:** First blocker",
+            "- **BLOCKER C02-B02:** Second blocker",
+            "- **BLOCKER C02-B03:** Third blocker",
+            "- **BLOCKER C02-B04:** Fourth blocker",
+            "- **BLOCKER C02-B05:** Fifth blocker"
+        ])
+
+        initial_issues = runner.contract_output_issues(original, files)
+        finding_ids, missing_parts = runner.contract_repair_targets(initial_issues)
+        self.assertEqual(
+            ["C02-B01", "C02-B02", "C02-B03", "C02-B04", "C02-B05"],
+            finding_ids
+        )
+        self.assertEqual(
+            ["PART-001.md", "PART-002.md", "PART-003.md", "PART-004.md"],
+            missing_parts
+        )
+
+        addendum_lines = ["## FINDING EVIDENCE ADDENDUM"]
+        for finding_id in finding_ids:
+            addendum_lines.extend([
+                "### " + finding_id,
+                "PART-003.md:1-1",
+                "**ЦИТАТА:** «Part three exact evidence»"
+            ])
+        addendum_lines.append("## SOURCE COVERAGE ADDENDUM")
+        for part, quote in [
+            ("PART-001.md", "Part one exact evidence"),
+            ("PART-002.md", "Part two exact evidence"),
+            ("PART-003.md", "Part three exact evidence"),
+            ("PART-004.md", "Part four exact evidence")
+        ]:
+            addendum_lines.extend([
+                "### " + part,
+                part + ":1-1",
+                "**ЦИТАТА:** «" + quote + "»"
+            ])
+        repaired = original + "\n\n" + "\n".join(addendum_lines)
+        self.assertEqual([], runner.contract_output_issues(repaired, files))
+
     def test_contract_parser_accepts_gigachat_markdown_finding_and_quote_format(self):
         files = [
             ("PART-001.md", "0001 | First part exact phrase"),
