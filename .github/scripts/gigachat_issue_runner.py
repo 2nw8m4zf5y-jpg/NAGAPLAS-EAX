@@ -1264,7 +1264,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
         # some model responses. Source filenames are always PART-NNN.md;
         # a single line is later serialized as line-line. This does not relax
         # quote verification or the original Finding source-range boundary.
-        entry = re.sub(r"\b(PART-\d{3})(?=\s*:\s*\d)", r"\\1.md", entry or "")
+        entry = re.sub(r"\b(PART-\d{3})(?=\s*:\s*\d)", lambda match: match.group(1) + ".md", entry or "")
         lines = entry.splitlines()
         if not lines:
             raise ValueError("Finding evidence block пустой.")
