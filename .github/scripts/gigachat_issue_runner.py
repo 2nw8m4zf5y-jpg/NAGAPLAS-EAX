@@ -253,6 +253,15 @@ def contract_output_issues(answer_text, files):
         r"(?:\s*\([^)]*\))?\s*(?:\*\*)?"
         r"(?:\s*[-–—]\s*(?:\*\*)?Severity\s*:\s*(?:BLOCKER|MAJOR|MINOR|OBSERVATION)(?:\*\*)?)?\s*$"
     )
+    finding_list_severity_pattern = re.compile(
+        r"(?im)^\s*(?:[-*+]\s+|\d+\.\s+)(?:\*\*)?"
+        r"(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s+"
+        r"(?:(?:FINDING\s+)?ID\s*:\s*)?"
+        r"([A-Za-z0-9][A-Za-z0-9_]*-[A-Za-z0-9][A-Za-z0-9_-]*)"
+        r"(?:\s*\([^)]*\))?(?:\*\*)?"
+        r"(?:\s*[-–—]\s*(?:\*\*)?Severity\s*:\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)(?:\*\*)?)?"
+        r"(?:\s*[:：](?:\*\*)?.*)?\s*$"
+    )
     finding_list_pattern = re.compile(
         r"(?im)^\s*(?:[-*+]\s+|\d+\.\s+)(?:\*\*)?"
         r"(?:(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s+)?"
@@ -280,7 +289,9 @@ def contract_output_issues(answer_text, files):
             section = report_text[header.end():section_end]
             # Prefer explicit numbered/list Finding markers. A subordinate "ID: R-08"
             # is often a requirement reference and must not override "C02-B01: R-08".
-            section_ids = list(finding_list_pattern.finditer(section))
+            section_ids = list(finding_list_severity_pattern.finditer(section))
+            if not section_ids:
+                section_ids = list(finding_list_pattern.finditer(section))
             if not section_ids:
                 section_ids = list(id_line_pattern.finditer(section))
             if not section_ids:
@@ -544,9 +555,17 @@ def contract_severity_list_finding_markers(report_text):
         r"(?im)^#{1,6}\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)(?:\s+FINDINGS?)?\s*$",
         report_text or ""
     ))
+    severity_finding_pattern = re.compile(
+        r"(?im)^\s*(?:[-*+]\s+|\d+\.\s+)(?:\*\*)?"
+        r"(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s+"
+        r"(?:(?:FINDING\s+)?ID\s*:\s*)?"
+        r"([A-Za-z0-9][A-Za-z0-9_]*-[A-Za-z0-9][A-Za-z0-9_-]*)"
+        r"(?:\s*\([^)]*\))?(?:\*\*)?"
+        r"(?:\s*[-–—]\s*(?:\*\*)?Severity\s*:\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)(?:\*\*)?)?"
+        r"(?:\s*[:：](?:\*\*)?.*)?\s*$"
+    )
     finding_pattern = re.compile(
         r"(?im)^\s*(?:[-*+]\s+|\d+\.\s+)(?:\*\*)?"
-        r"(?:(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s+)?"
         r"(?:(?:FINDING\s+)?ID\s*:\s*)?"
         r"([A-Za-z0-9][A-Za-z0-9_]*-[A-Za-z0-9][A-Za-z0-9_-]*)"
         r"(?:\s*\([^)]*\))?(?:\*\*)?"
@@ -561,7 +580,13 @@ def contract_severity_list_finding_markers(report_text):
             if next_heading else len(report_text or "")
         )
         section = (report_text or "")[header.end():section_end]
-        for match in finding_pattern.finditer(section):
+        explicit_matches = list(severity_finding_pattern.finditer(section))
+        selected_matches = (
+            explicit_matches
+            if explicit_matches
+            else list(finding_pattern.finditer(section))
+        )
+        for match in selected_matches:
             markers.append((
                 header.end() + match.start(),
                 header.end() + match.start(1),
