@@ -250,6 +250,8 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         self.assertIn("ТОЧНЫЕ СТРОКИ ИСХОДНИКА ДЛЯ ВЫБОРА ДИАПАЗОНА", prompt)
         self.assertIn("Выбери короткий точный фрагмент из этого же PART-файла", prompt)
         self.assertIn("runner сам вычислит локальный диапазон", prompt)
+        self.assertIn("не более десяти последовательных локальных строк", prompt)
+        self.assertIn("предпочтительно выбери одну исходную строку", prompt)
         self.assertNotIn("посимвольно", prompt)
 
     def test_finding_retry_prompt_contains_exact_errors_and_one_attempt_constraint(self):
@@ -276,6 +278,8 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         self.assertIn("одним непрерывным фрагментом исходного текста", prompt)
         self.assertIn("не склеивай соседние предложения или пункты списка", prompt)
         self.assertIn("Выбери одно предложение или один пункт списка", prompt)
+        self.assertIn("Диапазон цитаты не должен превышать десяти последовательных локальных строк", prompt)
+        self.assertIn("При ошибке invalid local source range выбери новый точный фрагмент", prompt)
         self.assertIn("Не повторяй отклонённую цитату", prompt)
 
     def test_finding_addendum_validator_rejects_multiple_quotes(self):
