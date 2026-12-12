@@ -308,7 +308,7 @@ def contract_group_finding_markers(section_text):
         r"(?:(BLOCKER|MAJOR|MINOR|OBSERVATION)\s+)?"
         r"(?:FINDING\s+)?(?:ID\s*:\s*)?(?!ID\s*:)"
         r"([A-Za-z0-9][A-Za-z0-9_-]*)"
-        r"(?:\s*\([^)]*\))?(?:\*\*)?"
+        r"(?:\*\*)?(?:\s*\([^)]*\))?(?:\*\*)?"
         r"(?:\s*[-–—]\s*(?:\*\*)?Severity\s*:\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)(?:\*\*)?)?"
         r"(?:\s*[:：].*)?\s*$"
     )
