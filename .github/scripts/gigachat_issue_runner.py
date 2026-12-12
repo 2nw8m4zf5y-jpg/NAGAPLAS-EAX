@@ -825,7 +825,9 @@ def contract_extract_addendum_entries(response_text, section_heading, expected_h
 
 def contract_resolve_quote_to_source(quote, files):
     """Locate a verbatim quote in numbered PART sources and derive its local line span."""
-    normalized_quote = re.sub(r"\s+", " ", quote or "").strip()
+    # Normalize only Markdown presentation and a missing terminal period.
+    # Words, operators, symbols, and their order must still match exactly.
+    normalized_quote = re.sub(r"\\s+", " ", (quote or "").replace("\\x60", "")).strip().rstrip(".")
     if not normalized_quote:
         raise ValueError("Finding quote пустая.")
     for path, source_text in sorted(files, key=lambda item: os.path.basename(item[0])):
@@ -847,7 +849,7 @@ def contract_resolve_quote_to_source(quote, files):
                 pending_space = True
                 if pending_line is None:
                     pending_line = line_number
-            for character in content:
+            for character in content.replace("\\x60", ""):
                 if character.isspace():
                     if not pending_space:
                         pending_space = True

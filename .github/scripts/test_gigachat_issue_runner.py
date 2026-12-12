@@ -485,6 +485,22 @@ class DeterministicFindingCitationTests(unittest.TestCase):
             )
         )
 
+    def test_quote_resolver_ignores_inline_code_delimiters_and_missing_terminal_period(self):
+        files = [("PART-003.md", "0026 | It is \x60θ=170°\x60 and the formula \x60s_i,s_{i+1}>0\x60 is false.")]
+        self.assertEqual(
+            ("PART-003.md", 26, 26),
+            runner.contract_resolve_quote_to_source(
+                "It is θ=170° and the formula s_i,s_{i+1}>0 is false", files
+            )
+        )
+
+    def test_quote_resolver_does_not_normalize_internal_words_or_operators(self):
+        files = [("PART-003.md", "0026 | The exact result is \x60θ=170°\x60 and \x60s_i>0\x60.")]
+        with self.assertRaises(ValueError):
+            runner.contract_resolve_quote_to_source(
+                "The exact result is θ=171° and s_i>0", files
+            )
+
     def test_quote_resolver_rejects_non_verbatim_or_unavailable_quote(self):
         files = [("PART-003.md", "0026 | Exact source sentence here")]
         with self.assertRaises(ValueError):
