@@ -877,6 +877,28 @@ class ContractOutputGateTests(unittest.TestCase):
         answer = runner.contract_format_source_coverage_addendum(entries)
         self.assertEqual([], runner.contract_output_issues(answer, files))
 
+    def test_source_coverage_normalizer_resolves_verbatim_quote_to_exact_range(self):
+        files = [(
+            "docs/PART-004.md",
+            "0001 | # Heading only\\n0002 | This is the substantive source passage selected during the audit."
+        )]
+        raw_entries = [
+            "### PART-004.md\\nЦИТАТА: «This is the substantive source passage selected during the audit.»"
+        ]
+        entries = runner.contract_normalize_source_coverage_entries(raw_entries, files)
+        self.assertEqual(
+            ["### PART-004.md\\nPART-004.md:2-2\\nЦИТАТА: «This is the substantive source passage selected during the audit.»"],
+            entries
+        )
+
+    def test_source_coverage_normalizer_rejects_non_verbatim_quote(self):
+        files = [("PART-004.md", "0001 | A substantive passage from the source document.")]
+        with self.assertRaisesRegex(ValueError, "не найдена"):
+            runner.contract_normalize_source_coverage_entries(
+                ["### PART-004.md\\nЦИТАТА: «A different sentence not present in the source document.»"],
+                files
+            )
+
     def test_source_coverage_formatter_uses_real_line_breaks_and_passes_gate(self):
         files = [("PART-004.md", "0001 | # Heading\n0002 | A substantive passage reviewed by the model.")]
         entries = runner.contract_normalize_source_coverage_entries(
@@ -900,7 +922,8 @@ class ContractOutputGateTests(unittest.TestCase):
         self.assertIn("ОДНА ПОВТОРНАЯ ПОПЫТКА", prompt)
         self.assertIn("PART-004.md", prompt)
         self.assertIn("Source coverage selected only a heading.", prompt)
-        self.assertIn("Не выбирай строку 1 только потому, что она первая", prompt)
+        self.assertIn("дословно скопированное", prompt)
+        self.assertIn("Не указывай номера строк или диапазоны", prompt)
 
     def test_source_coverage_normalizer_rejects_heading_only_and_missing_ranges(self):
         files = [("PART-004.md", "0001 | # Heading only\n0002 | Substantive content for source coverage.")]
