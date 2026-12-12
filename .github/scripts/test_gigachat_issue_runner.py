@@ -554,6 +554,38 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         self.assertIn("дословным непрерывным фрагментом", prompt)
 
 
+class FindingQuotePrefixTests(unittest.TestCase):
+    def test_prefix_resolver_keeps_longest_complete_exact_sentence(self):
+        files = [("PART-003.md", "0026 | Exact source sentence here. Another source sentence follows.")]
+        quote = "Exact source sentence here. This appended explanation is not in the source."
+        self.assertEqual(
+            ("PART-003.md", 26, 26, "Exact source sentence here."),
+            runner.contract_resolve_quote_prefix_to_source(quote, files)
+        )
+
+    def test_normalizer_trims_appended_commentary_to_exact_source_sentence(self):
+        raw_entries = ["\n".join([
+            "### C02-B01",
+            "ЦИТАТА: «Exact source sentence here. This appended explanation is not in the source.»."
+        ])]
+        files = [("PART-003.md", "0026 | Exact source sentence here.")]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw_entries, files)
+        self.assertEqual(
+            ["### C02-B01\nPART-003.md:26-26\nЦИТАТА: «Exact source sentence here.»"],
+            normalized
+        )
+
+    def test_normalizer_rejects_unsupported_marker_with_reason(self):
+        raw_entries = ["\n".join([
+            "### C02-B01",
+            "UNSUPPORTED: source does not establish this claim",
+            "ЦИТАТА: «Exact source sentence here.»"
+        ])]
+        files = [("PART-003.md", "0026 | Exact source sentence here.")]
+        with self.assertRaisesRegex(ValueError, "marked UNSUPPORTED"):
+            runner.contract_normalize_finding_addendum_entries(raw_entries, files)
+
+
 class ContractOutputGateTests(unittest.TestCase):
     def test_rejects_findings_without_line_citations(self):
         issues = runner.contract_output_issues(
