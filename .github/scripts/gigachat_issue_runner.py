@@ -501,45 +501,175 @@ def contract_repair_targets(issues):
     return sorted(finding_ids), sorted(missing_parts)
 
 
+def contract_finding_blocks(original_answer):
+    """Return exact original finding blocks keyed by ID, excluding existing addenda."""
+    boundaries = [
+        match.start() for match in (
+            re.search(r"(?im)^##\s+FINDING EVIDENCE ADDENDUM\s*$", original_answer or ""),
+            re.search(r"(?im)^##\s+SOURCE COVERAGE ADDENDUM\s*$", original_answer or "")
+        ) if match
+    ]
+    report_text = (original_answer or "")[:min(boundaries)] if boundaries else (original_answer or "")
+    markers = []
+    patterns = (
+        re.compile(
+            r"(?im)^\s*(?:[-*+]\s+)?(?:\d+\.\s*)?(?:\*\*)?(?:FINDING\s+)?ID\s*:\s*"
+            r"([A-Za-z0-9][A-Za-z0-9_-]*)\s*(?:\*\*)?\s*$"
+        ),
+        re.compile(
+            r"(?im)^\s*[-*+]\s+(?:\*\*)?"
+            r"(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s+"
+            r"([A-Za-z0-9][A-Za-z0-9_-]*)"
+            r"(?:\*\*)?\s*[:：].*$"
+        ),
+        re.compile(
+            r"(?im)^\s*#{1,6}\s*(?:BLOCKER|MAJOR|MINOR|OBSERVATION)\s*"
+            r"\(\s*ID:\s*([A-Za-z0-9][A-Za-z0-9_-]*)\s*\)"
+            r"(?:\s*[:：].*)?$"
+        )
+    )
+    for pattern in patterns:
+        markers.extend((match.start(), match.group(1)) for match in pattern.finditer(report_text))
+    markers.sort(key=lambda item: item[0])
+    unique = []
+    seen_positions = set()
+    for position, finding_id in markers:
+        if position not in seen_positions:
+            unique.append((position, finding_id))
+            seen_positions.add(position)
+    blocks = {}
+    for index, (start, finding_id) in enumerate(unique):
+        end = unique[index + 1][0] if index + 1 < len(unique) else len(report_text)
+        if finding_id in blocks:
+            raise ValueError("Исходный отчёт содержит дублирующийся Finding ID: " + finding_id)
+        block = report_text[start:end].strip()
+        if not block:
+            raise ValueError("Пустой исходный блок Finding ID: " + finding_id)
+        blocks[finding_id] = block
+    return blocks
+
+
+def contract_repair_batches(finding_ids, batch_size=4):
+    """Split finding evidence repair into bounded, deterministic batches."""
+    if batch_size < 1:
+        raise ValueError("Размер пакета repair должен быть положительным.")
+    ids = list(finding_ids)
+    if len(ids) != len(set(ids)):
+        raise ValueError("Список Finding ID для repair содержит дубликаты.")
+    return [ids[index:index + batch_size] for index in range(0, len(ids), batch_size)]
+
+
+def contract_extract_addendum_entries(response_text, section_heading, expected_headers):
+    """Accept exactly one addendum section with exactly the requested headers, once each."""
+    matches = list(re.finditer(
+        r"(?im)^" + re.escape(section_heading) + r"\s*$",
+        response_text or ""
+    ))
+    if len(matches) != 1:
+        raise ValueError("Ответ repair должен содержать ровно один раздел " + section_heading + ".")
+    section_start = matches[0].end()
+    next_section = re.search(r"(?im)^##\s+", (response_text or "")[section_start:])
+    section_end = section_start + next_section.start() if next_section else len(response_text or "")
+    section = (response_text or "")[section_start:section_end]
+    headers = list(re.finditer(r"(?im)^###\s+([A-Za-z0-9][A-Za-z0-9_.-]*)\s*$", section))
+    actual_headers = [match.group(1) for match in headers]
+    if actual_headers != list(expected_headers):
+        raise ValueError(
+            "Набор заголовков repair не совпадает с запросом: ожидалось "
+            + ", ".join(expected_headers) + "; получено " + ", ".join(actual_headers)
+        )
+    if not headers or section[:headers[0].start()].strip():
+        raise ValueError("Перед первым заголовком addendum обнаружен посторонний текст.")
+    entries = []
+    for index, header in enumerate(headers):
+        end = headers[index + 1].start() if index + 1 < len(headers) else len(section)
+        body = section[header.end():end].strip()
+        if not body:
+            raise ValueError("Пустой блок addendum для " + header.group(1) + ".")
+        entries.append("### " + header.group(1) + "\n" + body)
+    return entries
+
+
 def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_answer):
-    """Request only evidence addenda; never ask the model to regenerate the audit report."""
-    source_names = set(missing_parts)
-    if finding_ids:
-        source_names.update(os.path.basename(path) for path, _ in files
-                            if re.fullmatch(r"PART-\d{3}\.md", os.path.basename(path)))
-    source_by_name = {
+    """Request one bounded addendum type using only the selected finding blocks and sources."""
+    if finding_ids and missing_parts:
+        raise ValueError("Finding evidence и source coverage должны запрашиваться раздельно.")
+    available_sources = {
         os.path.basename(path): text
         for path, text in files
-        if os.path.basename(path) in source_names
+        if re.fullmatch(r"PART-\d{3}\.md", os.path.basename(path))
+    }
+    source_names = set(missing_parts)
+    finding_context = ""
+    if finding_ids:
+        blocks = contract_finding_blocks(original_answer)
+        absent_ids = [finding_id for finding_id in finding_ids if finding_id not in blocks]
+        if absent_ids:
+            raise ValueError("В исходном отчёте не найдены Finding ID: " + ", ".join(absent_ids))
+        selected_blocks = [(finding_id, blocks[finding_id]) for finding_id in finding_ids]
+        finding_context = "\n\n".join(
+            "===== ORIGINAL FINDING: " + finding_id + " =====\n" + block
+            for finding_id, block in selected_blocks
+        )
+        referenced_parts = set(re.findall(
+            r"\b(PART-\d{3}\.md)\s*:\s*\d+\s*[-–]\s*\d+\b",
+            finding_context
+        ))
+        if referenced_parts and referenced_parts.issubset(available_sources):
+            source_names.update(referenced_parts)
+        else:
+            source_names.update(available_sources)
+    source_by_name = {
+        name: available_sources[name]
+        for name in source_names
+        if name in available_sources
     }
     if set(source_by_name) != source_names:
-        raise ValueError("Невозможно построить evidence addendum: один или несколько исходных PART-файлов отсутствуют.")
+        raise ValueError(
+            "Невозможно построить evidence addendum: отсутствуют исходные файлы "
+            + ", ".join(sorted(source_names - set(source_by_name))) + "."
+        )
     ordered_names = sorted(source_names)
     source_context = "\n\n".join(
         "===== SOURCE FILE: " + name + " =====\n" + source_by_name[name]
         for name in ordered_names
     )
-    finding_manifest = ", ".join(finding_ids) if finding_ids else "нет"
-    part_manifest = ", ".join(missing_parts) if missing_parts else "нет"
+    if finding_ids:
+        finding_manifest = ", ".join(finding_ids)
+        request = (
+            "Ты выполняешь строго ограниченное исправление доказательств уже созданных Findings. "
+            "Верни ровно один раздел ## FINDING EVIDENCE ADDENDUM и ровно один блок ### ID для каждого "
+            "запрошенного Finding ID, строго в указанном порядке. Не добавляй и не повторяй ID. "
+            "Для каждого блока укажи одну точную ссылку PART-NNN.md:СТРОКА-СТРОКА и одну отдельную "
+            "однострочную дословную строку ЦИТАТА: «...». Цитата обязана буквально находиться внутри "
+            "указанного диапазона. Ссылка и цитата должны подтверждать именно исходный Finding. "
+            "Если источник не подтверждает Finding, напиши UNSUPPORTED и краткую причину; не подбирай "
+            "несвязанную цитату. В этом случае quality gate должен остаться непройденным. "
+            "Не создавай новые Findings, severity, выводы или решения владельца. "
+            "Не возвращай SOURCE COVERAGE ADDENDUM и никакие другие разделы.\n\n"
+            "ОБЯЗАТЕЛЬНЫЕ FINDING ID В ПОРЯДКЕ ВЫВОДА: " + finding_manifest + ".\n\n"
+            "ТОЧНЫЕ ИСХОДНЫЕ БЛОКИ ДЛЯ ЭТИХ FINDINGS (НЕ ПЕРЕСКАЗЫВАТЬ):\n"
+            + finding_context
+        )
+    elif missing_parts:
+        part_manifest = ", ".join(missing_parts)
+        request = (
+            "Ты выполняешь строго ограниченное дополнение покрытия исходных частей. "
+            "Верни ровно один раздел ## SOURCE COVERAGE ADDENDUM и ровно один блок ### PART-NNN.md "
+            "для каждой переданной части, строго в указанном порядке. Для каждой части укажи одну "
+            "точную ссылку на строки этой же части и отдельную однострочную дословную строку "
+            "ЦИТАТА: «...». Цитата обязана буквально находиться внутри указанного диапазона. "
+            "Не создавай Findings, severity, выводы или другие разделы.\n\n"
+            "ОБЯЗАТЕЛЬНЫЕ ЧАСТИ В ПОРЯДКЕ ВЫВОДА: " + part_manifest + "."
+        )
+    else:
+        raise ValueError("Для evidence repair не переданы ни Finding ID, ни source parts.")
     return (
-        "Ты выполняешь строго ограниченное исправление уже сгенерированного отчёта CONTRACT_REVIEW. "
-        "Верни ТОЛЬКО append-only evidence addenda. Не переписывай, не повторяй, не сокращай, не меняй и не пересказывай исходный отчёт. "
-        "Не создавай новые findings, severity-заголовки, ID, выводы или решения владельца.\n\n"
-        "FINDING ID, которым не хватает проверяемых доказательств: " + finding_manifest + ".\n"
-        "Переданные части, которым не хватает покрытия: " + part_manifest + ".\n\n"
-        "Если список Finding ID не пуст, выведи раздел ## FINDING EVIDENCE ADDENDUM. "
-        "Для каждого и только каждого ID выведи отдельный заголовок ### ID, затем точную ссылку PART-NNN.md:СТРОКА-СТРОКА "
-        "и отдельную строку ЦИТАТА: «дословный однострочный фрагмент». Ссылка и цитата должны подтверждать именно соответствующий finding; "
-        "цитата обязана буквально находиться внутри указанного диапазона. Не используй диапазон с пропущенными строками или обратный диапазон. "
-        "Если источник не подтверждает finding, не подбирай несвязанную цитату: напиши под этим ID UNSUPPORTED и краткую причину; "
-        "quality gate должен остаться непройденным.\n\n"
-        "Если список непокрытых частей не пуст, выведи раздел ## SOURCE COVERAGE ADDENDUM. "
-        "Для каждой и только каждой части из списка выведи заголовок ### PART-NNN.md, точную ссылку на строки этой части "
-        "и отдельную дословную строку ЦИТАТА.\n\n"
-        "Не включай ничего, кроме требуемых разделов дополнения. Используй только номера строк и содержимое переданных ниже файлов. "
-        "Не угадывай номера строк. Не считай finish_reason=stop доказательством корректности.\n\n"
-        "ИСХОДНЫЙ ОТЧЁТ ДЛЯ КОНТЕКСТА (НЕ ПОВТОРЯТЬ):\n" + original_answer +
-        "\n\nПЕРЕДАННЫЕ ИСХОДНИКИ С НУМЕРАЦИЕЙ СТРОК:\n" + source_context
+        request
+        + "\n\nИспользуй только нумерованные строки переданных исходников. "
+        "Не угадывай номера строк. Не выдумывай и не перефразируй цитаты. "
+        "Не включай ничего, кроме запрошенного раздела.\n\n"
+        "ПЕРЕДАННЫЕ ИСХОДНИКИ С НУМЕРАЦИЕЙ СТРОК:\n" + source_context
     )
 
 
@@ -870,115 +1000,211 @@ def main():
                 "requested_missing_parts": repair_missing_parts,
                 "initial_validation_issues": output_issues
             }
-            repair_answer = None
+            repair_answer = ""
             repair_finish_reason = None
             repair_usage = {}
-            if repair_finding_ids or repair_missing_parts:
-                repair_user_text = contract_evidence_repair_prompt(
-                    repair_finding_ids, repair_missing_parts, files, answer_text
-                )
-            else:
-                repair_user_text = (
-                    user_text + "\n\nКРИТИЧЕСКАЯ ПРОВЕРКА КАЧЕСТВА: предыдущий ответ не прошёл обязательную проверку. "
-                    "Верни только append-only исправление соответствующего раздела, не переписывай findings и не удаляй доказательства. "
-                    "Не выдумывай номера строк и не ослабляй критерии. "
-                    "\nОшибки предыдущего ответа: " + "; ".join(output_issues) +
-                    "\nПРЕДЫДУЩИЙ ОТВЕТ ДЛЯ КОНТЕКСТА (НЕ ПОВТОРЯТЬ):\n" + answer_text
-                )
-            repair_tokens = count_tokens(access, model, system_prompt + "\n\n" + repair_user_text, tls)
-            if repair_tokens is None or repair_tokens > MAX_PROMPT_TOKENS:
-                write_contract_failure_diagnostics(
-                    number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
-                    answer_text, initial_finish_reason, usage_first, output_issues,
-                    repair_metadata=repair_metadata
-                )
-                raise ValueError("CONTRACT_REVIEW_QUALITY_GATE: невозможно безопасно выполнить целевое исправление в лимите токенов.")
-            repair = request_json(
-                f"{GIGA}/v1/chat/completions", "POST",
-                {"model": model, "messages": [{"role": "system", "content": system_prompt},
-                                              {"role": "user", "content": repair_user_text}],
-                 "stream": False, "temperature": 0.1,
-                 "max_tokens": MAX_CONTRACT_OUTPUT_TOKENS, "repetition_penalty": 1},
-                {"Authorization": f"Bearer {access}"}, tls, timeout=180
-            )
-            repair_choices = repair.get("choices") or []
-            repair_answer = (repair_choices[0].get("message") or {}).get("content", "").strip() if repair_choices else ""
-            repair_finish_reason = repair_choices[0].get("finish_reason") if repair_choices else None
-            repair_usage = repair.get("usage") or {}
-            if not repair_answer or repair_finish_reason != "stop":
-                write_contract_failure_diagnostics(
-                    number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
-                    answer_text, initial_finish_reason, usage_first, output_issues,
-                    repair_answer, repair_finish_reason, repair_usage, repair_metadata
-                )
-                raise ValueError("CONTRACT_REVIEW_QUALITY_GATE: целевое исправление пустое или генерация не завершена (finish_reason="
-                                 + str(repair_finish_reason or "UNKNOWN") + ").")
-            repair_metadata["identical_to_initial"] = repair_answer.strip() == answer_text.strip()
-            if repair_metadata["identical_to_initial"]:
-                write_contract_failure_diagnostics(
-                    number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
-                    answer_text, initial_finish_reason, usage_first,
-                    ["Repair response replayed the initial report verbatim; append-only evidence addendum was not produced."],
-                    repair_answer, repair_finish_reason, repair_usage, repair_metadata
-                )
-                raise ValueError("CONTRACT_REVIEW_QUALITY_GATE: целевое исправление повторило исходный отчёт без дополнения доказательств.")
-            answer_text = answer_text + "\n\n" + repair_answer
-            remaining_issues = contract_output_issues(answer_text, files)
-
-            # GigaChat may satisfy finding evidence but omit the independent source
-            # coverage section. Request that remaining section in a separate,
-            # narrowly scoped completion instead of treating one model response as
-            # proof that every requested addendum was produced.
-            _, remaining_parts = contract_repair_targets(remaining_issues)
-            coverage_usage = {}
+            repair_tokens = 0
             coverage_tokens = 0
             coverage_answer = ""
             coverage_finish_reason = None
-            if remaining_parts:
-                coverage_user_text = contract_evidence_repair_prompt(
-                    [], remaining_parts, files, answer_text
+            coverage_usage = {}
+            repair_metadata["finding_batches"] = []
+            repair_metadata["source_coverage_followup"] = []
+
+            finding_entries = []
+            for finding_batch in contract_repair_batches(repair_finding_ids, 4):
+                repair_user_text = contract_evidence_repair_prompt(
+                    finding_batch, [], files, answer_text
                 )
-                coverage_tokens = count_tokens(
+                batch_tokens = count_tokens(
+                    access, model, system_prompt + "\n\n" + repair_user_text, tls
+                )
+                if batch_tokens is None or batch_tokens > MAX_PROMPT_TOKENS:
+                    write_contract_failure_diagnostics(
+                        number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
+                        answer_text, initial_finish_reason, usage_first, output_issues,
+                        repair_answer, repair_finish_reason, repair_usage, repair_metadata
+                    )
+                    raise ValueError(
+                        "CONTRACT_REVIEW_QUALITY_GATE: пакет evidence repair превышает безопасный лимит токенов."
+                    )
+                repair_tokens += batch_tokens
+                batch_response = request_json(
+                    f"{GIGA}/v1/chat/completions", "POST",
+                    {"model": model,
+                     "messages": [{"role": "system", "content": system_prompt},
+                                  {"role": "user", "content": repair_user_text}],
+                     "stream": False, "temperature": 0.1,
+                     "max_tokens": MAX_CONTRACT_OUTPUT_TOKENS, "repetition_penalty": 1},
+                    {"Authorization": f"Bearer {access}"}, tls, timeout=180
+                )
+                batch_choices = batch_response.get("choices") or []
+                batch_answer = (
+                    (batch_choices[0].get("message") or {}).get("content", "").strip()
+                    if batch_choices else ""
+                )
+                batch_finish_reason = (
+                    batch_choices[0].get("finish_reason") if batch_choices else None
+                )
+                batch_usage = batch_response.get("usage") or {}
+                repair_usage = {
+                    key: (repair_usage.get(key, 0) if isinstance(repair_usage.get(key, 0), int) else 0)
+                         + (batch_usage.get(key, 0) if isinstance(batch_usage.get(key, 0), int) else 0)
+                    for key in ("prompt_tokens", "completion_tokens", "total_tokens")
+                }
+                if not batch_answer or batch_finish_reason != "stop":
+                    repair_metadata["failed_finding_batch"] = {
+                        "requested_ids": finding_batch,
+                        "finish_reason": batch_finish_reason
+                    }
+                    write_contract_failure_diagnostics(
+                        number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
+                        answer_text, initial_finish_reason, usage_first,
+                        ["Finding evidence batch is empty or incomplete."],
+                        batch_answer, batch_finish_reason, repair_usage, repair_metadata
+                    )
+                    raise ValueError(
+                        "CONTRACT_REVIEW_QUALITY_GATE: пакет Finding evidence пустой или не завершён."
+                    )
+                try:
+                    finding_entries.extend(contract_extract_addendum_entries(
+                        batch_answer, "## FINDING EVIDENCE ADDENDUM", finding_batch
+                    ))
+                except ValueError as exc:
+                    repair_metadata["failed_finding_batch"] = {
+                        "requested_ids": finding_batch,
+                        "reason": str(exc)
+                    }
+                    write_contract_failure_diagnostics(
+                        number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
+                        answer_text, initial_finish_reason, usage_first,
+                        ["Finding evidence batch structure is invalid: " + str(exc)],
+                        batch_answer, batch_finish_reason, repair_usage, repair_metadata
+                    )
+                    raise ValueError(
+                        "CONTRACT_REVIEW_QUALITY_GATE: структура пакета Finding evidence некорректна."
+                    ) from exc
+                repair_metadata["finding_batches"].append({
+                    "requested_ids": finding_batch,
+                    "finish_reason": batch_finish_reason,
+                    "usage": batch_usage
+                })
+
+            if finding_entries:
+                finding_addendum = (
+                    "## FINDING EVIDENCE ADDENDUM\n\n" + "\n\n".join(finding_entries)
+                )
+                answer_text = answer_text + "\n\n" + finding_addendum
+                repair_answer = finding_addendum
+                repair_finish_reason = "stop"
+
+            # Request source coverage separately, one source part per bounded response.
+            _, remaining_parts = contract_repair_targets(
+                contract_output_issues(answer_text, files)
+            )
+            coverage_entries = []
+            for part in remaining_parts:
+                coverage_user_text = contract_evidence_repair_prompt(
+                    [], [part], files, answer_text
+                )
+                part_tokens = count_tokens(
                     access, model, system_prompt + "\n\n" + coverage_user_text, tls
                 )
-                if coverage_tokens is None or coverage_tokens > MAX_PROMPT_TOKENS:
-                    repair_metadata["source_coverage_followup"] = {
-                        "requested_missing_parts": remaining_parts,
-                        "status": "BLOCKED_TOKEN_LIMIT"
-                    }
-                else:
-                    coverage_repair = request_json(
-                        f"{GIGA}/v1/chat/completions", "POST",
-                        {"model": model,
-                         "messages": [{"role": "system", "content": system_prompt},
-                                      {"role": "user", "content": coverage_user_text}],
-                         "stream": False, "temperature": 0.1,
-                         "max_tokens": MAX_CONTRACT_OUTPUT_TOKENS, "repetition_penalty": 1},
-                        {"Authorization": f"Bearer {access}"}, tls, timeout=180
+                if part_tokens is None or part_tokens > MAX_PROMPT_TOKENS:
+                    write_contract_failure_diagnostics(
+                        number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
+                        answer_text, initial_finish_reason, usage_first,
+                        ["Source coverage repair exceeded the safe prompt token limit."],
+                        repair_answer, repair_finish_reason, repair_usage, repair_metadata
                     )
-                    coverage_choices = coverage_repair.get("choices") or []
-                    coverage_answer = (
-                        (coverage_choices[0].get("message") or {}).get("content", "").strip()
-                        if coverage_choices else ""
+                    raise ValueError(
+                        "CONTRACT_REVIEW_QUALITY_GATE: source coverage превышает безопасный лимит токенов."
                     )
-                    coverage_finish_reason = (
-                        coverage_choices[0].get("finish_reason") if coverage_choices else None
+                coverage_tokens += part_tokens
+                coverage_response = request_json(
+                    f"{GIGA}/v1/chat/completions", "POST",
+                    {"model": model,
+                     "messages": [{"role": "system", "content": system_prompt},
+                                  {"role": "user", "content": coverage_user_text}],
+                     "stream": False, "temperature": 0.1,
+                     "max_tokens": MAX_CONTRACT_OUTPUT_TOKENS, "repetition_penalty": 1},
+                    {"Authorization": f"Bearer {access}"}, tls, timeout=180
+                )
+                coverage_choices = coverage_response.get("choices") or []
+                part_answer = (
+                    (coverage_choices[0].get("message") or {}).get("content", "").strip()
+                    if coverage_choices else ""
+                )
+                part_finish_reason = (
+                    coverage_choices[0].get("finish_reason") if coverage_choices else None
+                )
+                part_usage = coverage_response.get("usage") or {}
+                coverage_usage = {
+                    key: (coverage_usage.get(key, 0) if isinstance(coverage_usage.get(key, 0), int) else 0)
+                         + (part_usage.get(key, 0) if isinstance(part_usage.get(key, 0), int) else 0)
+                    for key in ("prompt_tokens", "completion_tokens", "total_tokens")
+                }
+                if not part_answer or part_finish_reason != "stop":
+                    repair_metadata["source_coverage_followup"].append({
+                        "requested_part": part,
+                        "finish_reason": part_finish_reason,
+                        "status": "INCOMPLETE"
+                    })
+                    write_contract_failure_diagnostics(
+                        number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
+                        answer_text, initial_finish_reason, usage_first,
+                        ["Source coverage response is empty or incomplete for " + part],
+                        repair_answer + "\n\n" + part_answer, part_finish_reason,
+                        repair_usage, repair_metadata
                     )
-                    coverage_usage = coverage_repair.get("usage") or {}
-                    repair_metadata["source_coverage_followup"] = {
-                        "requested_missing_parts": remaining_parts,
-                        "finish_reason": coverage_finish_reason,
-                        "usage": coverage_usage
-                    }
-                    if coverage_answer and coverage_finish_reason == "stop":
-                        answer_text = answer_text + "\n\n" + coverage_answer
-                        repair_answer = repair_answer + "\n\n" + coverage_answer
-                        repair_usage = {
-                            key: (repair_usage.get(key, 0) if isinstance(repair_usage.get(key, 0), int) else 0)
-                                 + (coverage_usage.get(key, 0) if isinstance(coverage_usage.get(key, 0), int) else 0)
-                            for key in ("prompt_tokens", "completion_tokens", "total_tokens")
-                        }
+                    raise ValueError(
+                        "CONTRACT_REVIEW_QUALITY_GATE: source coverage для " + part + " пустой или не завершён."
+                    )
+                try:
+                    coverage_entries.extend(contract_extract_addendum_entries(
+                        part_answer, "## SOURCE COVERAGE ADDENDUM", [part]
+                    ))
+                except ValueError as exc:
+                    repair_metadata["source_coverage_followup"].append({
+                        "requested_part": part,
+                        "finish_reason": part_finish_reason,
+                        "reason": str(exc),
+                        "status": "INVALID"
+                    })
+                    write_contract_failure_diagnostics(
+                        number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
+                        answer_text, initial_finish_reason, usage_first,
+                        ["Source coverage structure is invalid for " + part + ": " + str(exc)],
+                        repair_answer + "\n\n" + part_answer, part_finish_reason,
+                        repair_usage, repair_metadata
+                    )
+                    raise ValueError(
+                        "CONTRACT_REVIEW_QUALITY_GATE: структура source coverage для " + part + " некорректна."
+                    ) from exc
+                repair_metadata["source_coverage_followup"].append({
+                    "requested_part": part,
+                    "finish_reason": part_finish_reason,
+                    "usage": part_usage,
+                    "status": "RECEIVED"
+                })
 
+            if coverage_entries:
+                coverage_addendum = (
+                    "## SOURCE COVERAGE ADDENDUM\n\n" + "\n\n".join(coverage_entries)
+                )
+                answer_text = answer_text + "\n\n" + coverage_addendum
+                coverage_answer = coverage_addendum
+                repair_answer = (
+                    repair_answer + "\n\n" + coverage_addendum
+                    if repair_answer else coverage_addendum
+                )
+                coverage_finish_reason = "stop"
+                repair_finish_reason = repair_finish_reason or coverage_finish_reason
+                repair_usage = {
+                    key: (repair_usage.get(key, 0) if isinstance(repair_usage.get(key, 0), int) else 0)
+                         + (coverage_usage.get(key, 0) if isinstance(coverage_usage.get(key, 0), int) else 0)
+                    for key in ("prompt_tokens", "completion_tokens", "total_tokens")
+                }
             remaining_issues = contract_output_issues(answer_text, files)
             if remaining_issues:
                 write_contract_failure_diagnostics(
