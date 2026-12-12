@@ -331,6 +331,54 @@ class FindingReferenceTagTests(unittest.TestCase):
         )
 
 
+class FindingSeverityHeaderTests(unittest.TestCase):
+    def test_severity_findings_heading_and_inline_id_severity_are_parsed(self):
+        report = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B01 (R-08)** - **Severity: BLOCKER**",
+            "PART-003.md:26-26",
+            "ЦИТАТА: «source sentence»"
+        ])
+        files = [("PART-003.md", "0026 | source sentence")]
+        issues = runner.contract_output_issues(report, files)
+        self.assertEqual([], issues)
+        self.assertEqual(["C02-B01"], list(runner.contract_finding_blocks(report)))
+
+    def test_missing_citation_in_inline_id_severity_format_targets_finding(self):
+        report = "\n".join([
+            "### MINOR FINDINGS",
+            "1. **ID: C02-B08 (R-08)** - **Severity: MINOR**",
+            "ЦИТАТА: «source sentence»"
+        ])
+        files = [("PART-003.md", "0026 | source sentence")]
+        issues = runner.contract_output_issues(report, files)
+        finding_ids, _ = runner.contract_repair_targets(issues)
+        self.assertIn("C02-B08", finding_ids)
+
+    def test_severity_bullet_is_not_misclassified_as_a_finding_id(self):
+        report = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B01 (R-08)** - **Severity: BLOCKER**",
+            "- **Severity:** BLOCKER",
+            "PART-003.md:26-26",
+            "ЦИТАТА: «source sentence»"
+        ])
+        blocks = runner.contract_finding_blocks(report)
+        self.assertEqual(["C02-B01"], list(blocks))
+        self.assertNotIn("Severity", blocks)
+
+    def test_severity_mismatch_is_rejected(self):
+        report = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B01 (R-08)** - **Severity: MAJOR**",
+            "PART-003.md:26-26",
+            "ЦИТАТА: «source sentence»"
+        ])
+        files = [("PART-003.md", "0026 | source sentence")]
+        issues = runner.contract_output_issues(report, files)
+        self.assertTrue(any("Severity, не совпадающий" in issue for issue in issues))
+
+
 class ContractOutputGateTests(unittest.TestCase):
     def test_rejects_findings_without_line_citations(self):
         issues = runner.contract_output_issues(
