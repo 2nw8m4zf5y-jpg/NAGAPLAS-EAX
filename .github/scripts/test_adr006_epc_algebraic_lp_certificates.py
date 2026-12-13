@@ -73,22 +73,17 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
 
     def test_two_independent_radicals_complete_shared_field_vertex_and_proof(self):
         field = MultiQuadraticField((F(2), F(3)))
-        slope2, slope3 = field.sqrt(2) / 4, field.sqrt(3) / 4
+        slope = (field.sqrt(2) + field.sqrt(3)) / 8
         pairs = {
-            ("a", "b"): _pair_result(field, slope2),
-            ("b", "a"): _pair_result(field, slope2),
-            ("c", "d"): _pair_result(field, slope3),
-            ("d", "c"): _pair_result(field, slope3),
+            ("a", "b"): _pair_result(field, slope),
+            ("b", "a"): _pair_result(field, slope),
         }
-        edges = (
-            ("a", "u", F(1)), ("b", "v", F(1)),
-            ("c", "w", F(1)), ("d", "x", F(1)),
-        )
-        external = {"u": F(0), "v": F(0), "w": F(0), "x": F(0)}
+        edges = (("a", "u", F(1)), ("b", "v", F(1)))
+        external = {"u": F(0), "v": F(0)}
         result = solve_coupled_algebraic_vertex_reference(
             pairs, edges, external,
-            max_total_combinations=100000,
-            max_total_certificate_combinations=100000,
+            max_total_combinations=1000,
+            max_total_certificate_combinations=1000,
         )
         self.assertEqual(result["status"], "FEASIBLE")
         self.assertEqual(result["field_generators"], [["2", "1"], ["3", "1"]])

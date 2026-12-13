@@ -287,9 +287,11 @@ def solve_coupled_algebraic_vertex_reference(
     max_total_combinations bounds the aggregate assignment-times-basis work.
 
     The common-slack LP is assembled and enumerated over the ordered field K.
-    The returned candidate is diagnostic only. This function always returns
-    NOT CERTIFIED until algebraic primal/dual/Farkas certificates and a
-    separate verifier are implemented.
+    Each assignment receives an exact primal/dual or normalized Farkas proof.
+    A separate verifier reconstructs the LP and checks every identity before
+    FEASIBLE or STRICT_SUFFICIENT_SYSTEM_INFEASIBLE is returned. The proof
+    certifies the primary delta objective only; secondary tie-breaks remain
+    deterministic diagnostics and are explicitly not certificate claims.
     """
     try:
         pair_results = dict(pair_results or {})

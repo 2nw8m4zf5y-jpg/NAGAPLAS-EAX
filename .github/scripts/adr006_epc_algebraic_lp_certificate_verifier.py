@@ -416,6 +416,9 @@ def verify_coupled_algebraic_certificate(pair_results, edges,
         if bundle.get("schema") != "nagaplas.epc-coupled-algebraic-lp-certificate.v1":
             return False
         generators = _validate_generators(bundle.get("field_generators"))
+        if result.get("field_generators") != [
+                _encode_q(value) for value in generators]:
+            return False
         station_ids, ordered_pairs, pair_map, normalized_edges, fixed, _ = (
             _normalize_inputs(pair_results, edges, external_stations, generators)
         )
@@ -455,6 +458,9 @@ def verify_coupled_algebraic_certificate(pair_results, edges,
                 return False
             if record.get("status") == "INFEASIBLE":
                 if proof.get("kind") != "ALGEBRAIC_FARKAS_INFEASIBILITY":
+                    return False
+                if proof.get("normalization") != _encode_element(
+                        _rational(-1, generators)):
                     return False
                 if "primal_point" in record or "objective_value" in record:
                     return False
@@ -543,6 +549,22 @@ def verify_coupled_algebraic_certificate(pair_results, edges,
         expected_status = ("FEASIBLE" if _sign(maximum, generators) > 0
                            else "STRICT_SUFFICIENT_SYSTEM_INFEASIBLE")
         if result.get("status") != expected_status:
+            return False
+        if result.get("assignment_count") != assignment_count:
+            return False
+        if result.get("feasible_assignments") != len(feasible):
+            return False
+        if result.get("station_ids") != list(station_ids):
+            return False
+        if result.get("pair_count") != len(ordered_pairs):
+            return False
+        if result.get("nonparticipant_ids") != sorted(set(
+                station for edge in normalized_edges for station in edge[:2]
+        ) - set(station_ids)):
+            return False
+        if result.get("candidate_status") != (
+                "POSITIVE_SLACK_CANDIDATE" if _sign(maximum, generators) > 0
+                else "NONPOSITIVE_SLACK_CANDIDATE"):
             return False
         if bundle.get("selection_semantics") != "PRIMARY_DELTA_CERTIFIED; SECONDARY_TIE_BREAK_NOT_CERTIFIED":
             return False
