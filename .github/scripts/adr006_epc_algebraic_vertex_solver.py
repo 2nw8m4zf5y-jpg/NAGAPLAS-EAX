@@ -143,7 +143,8 @@ def _normalize_piece_cover(pieces, station_length, field):
 
 def solve_coupled_algebraic_vertex_reference(
         pair_results, edges, external_stations,
-        max_assignments=10000, max_combinations=250000):
+        max_assignments=10000, max_combinations=250000,
+        max_total_combinations=250000):
     """Enumerate exact algebraic LP vertices but fail closed pending certificates.
 
     pair_results maps (i_id, j_id) to a PairwiseAlgebraicResult. Both
@@ -174,6 +175,10 @@ def solve_coupled_algebraic_vertex_reference(
     if (not isinstance(max_combinations, int) or isinstance(max_combinations, bool)
             or max_combinations <= 0):
         return {"status": NOT_CERTIFIED, "reason": "INVALID_VERTEX_LIMIT"}
+    if (not isinstance(max_total_combinations, int)
+            or isinstance(max_total_combinations, bool)
+            or max_total_combinations <= 0):
+        return {"status": NOT_CERTIFIED, "reason": "INVALID_TOTAL_VERTEX_LIMIT"}
 
     try:
         first_result = next(iter(pair_results.values()))
@@ -321,6 +326,26 @@ def solve_coupled_algebraic_vertex_reference(
                 "status": NOT_CERTIFIED,
                 "reason": "ALGEBRAIC_REFERENCE_ASSIGNMENT_LIMIT",
                 "assignment_count": assignment_count,
+            }
+        candidate_bases_per_assignment = comb(
+            len(base) + 3 * len(ordered_pairs), variable_count
+        )
+        if candidate_bases_per_assignment > max_combinations:
+            return {
+                "status": NOT_CERTIFIED,
+                "reason": "ALGEBRAIC_REFERENCE_VERTEX_ENUMERATION_LIMIT",
+                "assignment_count": assignment_count,
+                "candidate_bases_per_assignment": candidate_bases_per_assignment,
+            }
+        total_candidate_bases = assignment_count * candidate_bases_per_assignment
+        if total_candidate_bases > max_total_combinations:
+            return {
+                "status": NOT_CERTIFIED,
+                "reason": "ALGEBRAIC_REFERENCE_TOTAL_VERTEX_ENUMERATION_LIMIT",
+                "assignment_count": assignment_count,
+                "candidate_bases_per_assignment": candidate_bases_per_assignment,
+                "total_candidate_bases": total_candidate_bases,
+                "max_total_combinations": max_total_combinations,
             }
 
         best_key = None
