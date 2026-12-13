@@ -178,7 +178,7 @@ def _encoded_constraints(rows):
     ]
 
 
-def _verify_multipliers(rows, objective, entries, kind):
+def _verify_multipliers(rows, objective, entries, kind, expected_value=None):
     if not isinstance(entries, list) or not entries:
         return False
     seen = set()
@@ -205,7 +205,8 @@ def _verify_multipliers(rows, objective, entries, kind):
             row_sum[coordinate] += value * coefficient
         bound_sum += value * bound
     if kind == "DUAL_OPTIMALITY":
-        return tuple(row_sum) == tuple(objective) and bound_sum >= 0
+        return (tuple(row_sum) == tuple(objective) and
+                expected_value is not None and bound_sum == expected_value)
     if kind == "FARKAS_INFEASIBILITY":
         return not any(row_sum) and bound_sum == -1
     return False
@@ -280,7 +281,7 @@ def verify_coupled_certificate(pairs, edges, external_stations, result):
                 if proof.get("kind") != "DUAL_OPTIMALITY":
                     return False
                 if not _verify_multipliers(rows, objective, proof.get("multipliers"),
-                                           "DUAL_OPTIMALITY"):
+                                           "DUAL_OPTIMALITY", objective_value):
                     return False
                 if _decode(proof.get("objective_value")) != objective_value:
                     return False
@@ -311,7 +312,7 @@ def verify_coupled_certificate(pairs, edges, external_stations, result):
             return False
         if _decode(global_optimum.get("objective_value")) != maximum:
             return False
-        if _decode(result.get("delta")) != maximum:
+        if _q(result.get("delta")) != maximum:
             return False
         if result.get("assignment_index") != best_index:
             return False
