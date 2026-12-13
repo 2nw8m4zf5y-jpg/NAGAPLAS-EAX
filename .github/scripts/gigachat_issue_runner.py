@@ -451,7 +451,7 @@ def contract_output_issues(answer_text, files):
             if next_heading:
                 section_end = min(section_end, header.end() + next_heading.start())
             if header.group(2) and not re.fullmatch(r"[A-Z]+X+", header.group(2), re.IGNORECASE):
-                findings.append((header.start(), header.group(2), header.group(1)))
+                findings.append((header.start(), header.group(2), header.group(1), section_end))
                 continue
             section = report_text[header.end():section_end]
             # Prefer explicit numbered/list Finding markers. A subordinate "ID: R-08"
@@ -467,7 +467,7 @@ def contract_output_issues(answer_text, files):
                                 "Finding " + finding_id + " имеет Severity, не совпадающий с разделом "
                                 + header.group(1)
                             )
-                        findings.append((header.end() + id_start, finding_id, header.group(1)))
+                        findings.append((header.end() + id_start, finding_id, header.group(1), section_end))
                     continue
             if not section_ids:
                 section_ids = list(finding_list_pattern.finditer(section))
@@ -482,7 +482,7 @@ def contract_output_issues(answer_text, files):
                         "Finding " + match.group(1) + " имеет Severity, не совпадающий с разделом "
                         + header.group(1)
                     )
-                findings.append((header.end() + match.start(), match.group(1), header.group(1)))
+                findings.append((header.end() + match.start(), match.group(1), header.group(1), section_end))
     else:
         # Accept both the canonical standalone ID line and GigaChat's
         # numbered Markdown form: "1. **ID: C02-B01 (BLOCKER)**".
@@ -490,7 +490,7 @@ def contract_output_issues(answer_text, files):
             r"(?im)^\s*(?:\d+\.\s*)?(?:\*\*)?(ID-FINDING-\d+)(?:\*\*)?\s*$"
         )
         findings = [
-            (match.start(), match.group(1), "FINDING")
+            (match.start(), match.group(1), "FINDING", len(report_text))
             for match in model_finding_pattern.finditer(report_text)
         ]
         if not findings:
@@ -499,16 +499,17 @@ def contract_output_issues(answer_text, files):
                 r"([A-Za-z0-9][A-Za-z0-9_-]*)"
                 r"(?:\s*\([^)]*\))?\s*(?:\*\*)?\s*$"
             )
-            findings = [(match.start(), match.group(1), "FINDING") for match in legacy_pattern.finditer(report_text)]
+            findings = [(match.start(), match.group(1), "FINDING", len(report_text)) for match in legacy_pattern.finditer(report_text)]
 
     findings.sort(key=lambda item: item[0])
     finding_blocks = []
     seen_ids = set()
-    for index, (block_start, finding_id, severity) in enumerate(findings):
+    for index, (block_start, finding_id, severity, finding_section_end) in enumerate(findings):
         if finding_id in seen_ids:
             issues.append("Finding ID дублируется: " + finding_id)
         seen_ids.add(finding_id)
-        block_end = findings[index + 1][0] if index + 1 < len(findings) else len(report_text)
+        next_finding_start = findings[index + 1][0] if index + 1 < len(findings) else len(report_text)
+        block_end = min(next_finding_start, finding_section_end)
         finding_blocks.append((finding_id, block_start, block_end, report_text[block_start:block_end]))
 
     # Parse a bounded addendum keyed to existing Finding IDs. It never replaces the report.
@@ -1034,17 +1035,32 @@ def contract_finding_blocks(original_answer):
             section_end = group_header.end() + next_heading.start() if next_heading else next_group
             section = report_text[group_header.end():section_end]
             markers.extend(
-                (group_header.end() + id_start, finding_id)
+                (group_header.end() + id_start, finding_id, section_end)
                 for id_start, finding_id, _, _ in contract_group_finding_markers(section)
             )
     else:
         severity_markers = contract_severity_list_finding_markers(report_text)
         if severity_markers:
             # Requirement-reference ID lines inside severity-list Findings are not Finding markers.
-            markers.extend(
-                (id_start, finding_id)
-                for _, id_start, _, finding_id, _ in severity_markers
-            )
+            for _, id_start, _, finding_id, severity in severity_markers:
+                severity_headers = list(re.finditer(
+                    r"(?im)^#{1,6}\s*" + re.escape(severity) + r"(?:\s+FINDINGS?)?(?:\s*\([^)]*\))?\s*$",
+                    report_text
+                ))
+                matching_header = next(
+                    (header for header in reversed(severity_headers) if header.start() <= id_start),
+                    None
+                )
+                next_heading = (
+                    re.search(r"(?im)^#{1,6}\s+", report_text[matching_header.end():])
+                    if matching_header else None
+                )
+                section_end = (
+                    matching_header.end() + next_heading.start()
+                    if matching_header and next_heading else
+                    len(report_text)
+                )
+                markers.append((id_start, finding_id, section_end))
         else:
             patterns = (
                 re.compile(r"(?im)^\s*(?:\d+\.\s*)?(?:\*\*)?(ID-FINDING-\d+)(?:\*\*)?\s*$"),
@@ -1063,22 +1079,23 @@ def contract_finding_blocks(original_answer):
                 )
             )
             for pattern in patterns:
-                markers.extend((match.start(1), match.group(1)) for match in pattern.finditer(report_text))
+                markers.extend((match.start(1), match.group(1), len(report_text)) for match in pattern.finditer(report_text))
     markers.sort(key=lambda item: item[0])
     unique = []
     seen_positions = set()
-    for id_position, finding_id in markers:
+    for id_position, finding_id, section_end in markers:
         if id_position not in seen_positions:
-            unique.append((id_position, finding_id))
+            unique.append((id_position, finding_id, section_end))
             seen_positions.add(id_position)
     blocks = {}
-    for index, (id_position, finding_id) in enumerate(unique):
+    for index, (id_position, finding_id, finding_section_end) in enumerate(unique):
         start = report_text.rfind("\n", 0, id_position) + 1
         if index + 1 < len(unique):
             next_id_position = unique[index + 1][0]
-            end = report_text.rfind("\n", 0, next_id_position) + 1
+            next_start = report_text.rfind("\n", 0, next_id_position) + 1
         else:
-            end = len(report_text)
+            next_start = len(report_text)
+        end = min(next_start, finding_section_end)
         if finding_id in blocks:
             raise ValueError("Исходный отчёт содержит дублирующийся Finding ID: " + finding_id)
         block = report_text[start:end].strip()
