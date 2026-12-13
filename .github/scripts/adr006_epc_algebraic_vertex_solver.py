@@ -412,7 +412,6 @@ def solve_coupled_algebraic_vertex_reference(
                     _station_id_key(value)
             except ValueError:
                 return {"status": NOT_CERTIFIED, "reason": "INVALID_DIRECTED_PAIR_ID_UTF8"}
-                return {"status": NOT_CERTIFIED, "reason": "INVALID_DIRECTED_PAIR_ID"}
             i_id, j_id = raw_pair
             if i_id == j_id:
                 return {"status": NOT_CERTIFIED, "reason": "INVALID_DIRECTED_PAIR_ID"}
