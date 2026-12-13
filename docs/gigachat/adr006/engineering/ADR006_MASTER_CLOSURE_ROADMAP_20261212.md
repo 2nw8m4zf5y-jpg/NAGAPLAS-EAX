@@ -731,3 +731,13 @@ Only when all mandatory gates are satisfied may the contract be presented for fi
 - **Branch-and-bound rule:** dropping unassigned pair constraints is a relaxation; only certified infeasibility or a certified strict primary-slack upper bound permits pruning. Equal primary bounds cannot be pruned while secondary lexicographic objectives remain unresolved.
 - **A–Z mapping:** research activity only; no item state transition.
 - **Disposition:** pair-local Q(sqrt(D)) primitive IMPLEMENTED / CI PENDING; general compositum and branch-and-bound PROPOSED / NOT IMPLEMENTED. Stage 3 OPEN; ADR-006 OPEN; Implementation Gate NOT AUTHORIZED.
+
+
+### EC-ADR006-20261213-20 — quadratic-surd operator correction and exact CI verification
+
+- **Observed on:** 2026-12-13.
+- **Related event:** EC-ADR006-20261213-19.
+- **Initial failure:** workflow run 49118438430 on commit 30e297130692d69fc026894c6334cabba90d783f completed with one failure among 297 tests. The rational-left-operand coercion path in the quadratic-surd field helper incorrectly substituted the rational operand for the quadratic denominator.
+- **Correction:** the same-field coercion now preserves the non-rational operand; reverse division is explicitly supported. Tests assert the exact inverse of 1+sqrt(2), its product with the original value, and rational-left addition/division.
+- **Exact CI evidence:** workflow run 49118643366 on exact commit 03bb2dd892c11861212c05f84826ab6f032f925b; validate SUCCESS; Python syntax validation SUCCESS; full suite **297 tests in 47.850 seconds, OK**; all 11 methods in test_adr006_quadratic_surd.py returned ok. Analyze SKIPPED by pull_request policy; no independent audit was performed.
+- **Disposition:** pair-local Q(sqrt(D)) arithmetic primitive CI-VERIFIED as an isolated research module. It is not integrated into active-piece generation and does not provide the multi-pair compositum. The general algebraic backend and branch-and-bound remain PROPOSED / NOT IMPLEMENTED. Stage 3 OPEN; ADR-006 OPEN; Implementation Gate NOT AUTHORIZED.

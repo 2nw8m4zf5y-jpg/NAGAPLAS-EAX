@@ -145,7 +145,7 @@ A node/time/memory cap leaves an explicit frontier and returns NOT CERTIFIED. A 
 
 ## 7. Current status and non-claims
 
-**IMPLEMENTED, pending exact-commit CI:** pair-local quadratic-surd arithmetic and exact binary64 endpoint decoding.
+**IMPLEMENTED / CI-VERIFIED:** pair-local quadratic-surd arithmetic and exact binary64 endpoint decoding on commit 03bb2dd892c11861212c05f84826ab6f032f925b, workflow run 49118643366 (297 tests PASS; 11 dedicated methods PASS).
 
 **PROPOSED:** general real-algebraic representation, compositum arithmetic, root-isolation equality/sign backend, safe branch-and-bound, search-tree certificate format.
 
