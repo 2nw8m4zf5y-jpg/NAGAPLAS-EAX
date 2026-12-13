@@ -82,7 +82,7 @@ The full Stage 3 reference suite (pairwise oracle + nonparticipant scope + coupl
 - Opaque station IDs are not reserved strings. The internal slack coordinate is represented by a separate indexed coefficient, not a string sentinel.
 - The solver consumes pairwise pieces; it does not independently prove their active-envelope construction. That is the responsibility of the pairwise oracle and proof dossier.
 - Search is combinatorial. Assignment and vertex-combination caps deliberately return NOT CERTIFIED.
-- No production primal/dual certificate generator or portable proof object is emitted.
+- A research JSON-safe primary-objective certificate bundle and separate exact verifier are now implemented; see ADR006_STAGE3_COUPLED_LP_CERTIFICATES_20261213.md. Production-scale certificates, algebraic coefficients, and secondary lexicographic-objective dual witnesses remain outside this artifact.
 - No safe branch-and-bound, performance budget, arrangement/port output, geometry mutation, persistence, Android/Native integration or Kotlin parity.
 - R-10/R-27 still do not provide the general exact values/admissible-set semantics for I_N. The solver only accepts fixed rational inputs and refuses missing/float values.
 - This research solver does not close Stage 3 or ADR-006.
@@ -92,7 +92,7 @@ The full Stage 3 reference suite (pairwise oracle + nonparticipant scope + coupl
 - Pairwise active-piece construction: PROVEN under stated exact premises.
 - Rational pairwise oracle: VERIFIED in tested rational domain.
 - Coupled rational reference solver: VERIFIED for finite small rational fixtures.
-- Production coupled solver / exact algebraic backend / portable primal-dual evidence: NOT IMPLEMENTED / NOT VERIFIED.
+- Production coupled solver and exact algebraic backend: NOT IMPLEMENTED / NOT VERIFIED. Research primary-slack primal/dual/Farkas bundle: IMPLEMENTED; exact-commit CI PENDING.
 - R-10/R-27 nonparticipant station generation: UNDERSPECIFIED / OWNER INPUT REQUIRED.
 - GigaChat independent mathematical acceptance: NOT ACCEPTED.
 - Independent Auditor acceptance: NOT CONDUCTED.

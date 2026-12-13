@@ -318,6 +318,42 @@ The reference implementation is restricted to exact rational coordinates, positi
 
 This is a research primitive, not an approved R-10 cutoff-generation policy, an R-27 persistence contract, or production geometry conformance. See ADR006_STAGE3_OBLIQUE_PORT_PAIRWISE_ORACLE_20261213.md and the exact-rational reference/test modules. The research module and all 15 regression methods are CI-VERIFIED on commit 09b48ae5ac73458a03776e48f7c1bb99e69713e9 (run 49112821169); the analyze job was skipped and no independent audit is claimed.
 
+
+### 3.5.11 Exact primal/dual certificates for finite rational multi-pair assignments (research reference)
+
+For a fixed finite active-piece assignment, write the closed rational LP as
+
+\[
+\max c^Tx\quad\text{subject to }Ax\le b,
+\]
+
+where \(x\) contains the pair-participant stations and the common slack \(\delta\), and \(c\) selects \(\delta\).
+
+A feasible assignment MAY be accompanied by:
+- a primal witness \(x^*\) with \(Ax^*\le b\);
+- nonnegative dual multipliers \(y\ge0\) satisfying \(A^Ty=c\);
+- exact equality \(b^Ty=c^Tx^*\).
+
+These conditions prove that \(x^*\) attains the maximum \(\delta\) for that assignment by weak duality. An infeasible assignment MAY instead be accompanied by a Farkas witness \(z\ge0\) satisfying
+
+\[
+A^Tz=0,\qquad b^Tz=-1.
+\]
+
+The latter identity is an exact contradiction to \(Ax\le b\) and proves that the assignment polytope is empty.
+
+A complete finite certificate bundle MUST account for every Cartesian-product active-piece assignment. Each assignment record contains the exact constraint matrix/bounds, its piece-index tuple, and either a primal/dual optimality witness or a Farkas infeasibility witness. The global primary-slack optimum is certified when:
+1. every assignment has exactly one verified record;
+2. every feasible assignment has a valid primal/dual pair;
+3. every infeasible assignment has a valid Farkas witness;
+4. the maximum of all assignment dual bounds equals the objective value of the selected global primal witness.
+
+The research certificate representation uses JSON-safe reduced rational pairs encoded as decimal numerator/positive-denominator strings. The independent verifier reconstructs each assignment LP from the supplied pairwise pieces, edge-ownership domain, and fixed nonparticipant stations; it does not import the solver or its linear-algebra routines.
+
+For a feasible bounded LP in \(n\) variables, a dual certificate can be chosen with at most \(n\) nonzero multipliers by the conic Carathéodory theorem applied to the active constraint normals. For an infeasible LP, Farkas' lemma and an extreme-point argument on the normalized multiplier polyhedron yield a certificate with at most \(n+1\) nonzero multipliers. The reference generator searches these finite supports exactly and returns NOT CERTIFIED if its configured certificate-search cap is exhausted or no witness is found.
+
+**Proof boundary:** this bundle certifies the primary maximum common slack \(\delta\) over the finite rational assignment union. The existing exhaustive vertex enumeration still selects the secondary minimum-total-trim and stable-ID lexicographic tie-break; this certificate version does not emit separate dual witnesses for those secondary objectives. It is not a production certificate format, algebraic/binary64 backend, R-10/R-27 generation rule, or product conformance claim. Owner policy, independent audit and Implementation Gate remain separate.
+
 ## 4. Numerical and clearance candidate contract
 
 ### 4.1 Exact semantic model versus implementation

@@ -438,6 +438,8 @@ The following A–Z items were materially exercised by the ADR-006 Stage 3 resea
 
 **Additional Stage 3 evidence (EC-ADR006-20261213-16):** exact segment/convex-footprint clipping for fixed rational oblique ports; 15/15 new test methods CI-VERIFIED on commit 09b48ae5ac73458a03776e48f7c1bb99e69713e9, run 49112821169; full suite 280 tests PASS. Activity mapping only, no state transitions. Relevant existing mappings: L01, L17, O01, O07, O09, P03, P07, P08, Q02, Q03, Q08, Q09, S01, S05, S06, W04, W05, W06, W09, V06, V08, V09, Y05, Y06, Y10.
 
+**Additional Stage 3 evidence (EC-ADR006-20261213-17):** exact primal/dual optimality witnesses and normalized Farkas infeasibility witnesses for every finite rational active-piece assignment; independent constraint reconstruction/verifier; five dedicated regression methods. Activity mapping only, no A–Z state transition. Relevant existing mappings: L01, L17, O01, O03, O07, O09, O11, P03, P07, P08, P09, Q02, Q03, Q08, Q09, S01, S02, S03, S05, S06, S07, S08, S09, V01, V06, V07, V08, V09, V10, W04, W05, W06, W09, W10, Y03, Y04, Y05, Y06, Y10.
+
 ## 5. Append-only transition history
 
 | Date | Event | State changes | Evidence |

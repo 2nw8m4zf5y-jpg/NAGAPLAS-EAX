@@ -9,6 +9,13 @@ from fractions import Fraction
 from itertools import product, combinations
 from math import comb, prod
 
+from adr006_epc_lp_certificates import (
+    build_dual_certificate,
+    build_farkas_certificate,
+    encode_constraints,
+    encode_rational,
+)
+
 FEASIBLE = "FEASIBLE"
 BASE_INFEASIBLE = "INFEASIBLE"
 STRICT_INFEASIBLE = "STRICT_SUFFICIENT_SYSTEM_INFEASIBLE"
@@ -111,7 +118,8 @@ def _normalize_piece_cover(pieces, station_length):
 
 
 def solve_coupled_reference(pairs, edges, external_stations,
-                            max_assignments=10000, max_combinations=250000):
+                            max_assignments=10000, max_combinations=250000,
+                            max_certificate_combinations=250000):
     """Solve a small exact-rational coupled EPC instance.
 
     pairs: iterable of (i_id, j_id, tuple[AffinePiece, ...]); both directions
@@ -237,6 +245,9 @@ def solve_coupled_reference(pairs, edges, external_stations,
 
         best_key = None
         best = None
+        assignment_certificates = []
+        objective = tuple(Fraction(1) if index == delta_index else Fraction(0)
+                          for index in range(variable_count))
         feasible_assignments = 0
         vertices_checked = 0
         piece_index_products = product(*(range(len(pair_map[key])) for key in ordered_pairs))
@@ -259,8 +270,55 @@ def solve_coupled_reference(pairs, edges, external_stations,
             vertices = _enumerate_vertices(variable_count, constraints, max_combinations)
             vertices_checked += len(vertices)
             if not vertices:
+                farkas, certificate_error = build_farkas_certificate(
+                    constraints, variable_count, max_certificate_combinations
+                )
+                if farkas is None:
+                    return {
+                        "status": NOT_CERTIFIED,
+                        "reason": certificate_error,
+                        "assignment_index": assignment_index,
+                        "assignment_count": assignment_count,
+                    }
+                assignment_certificates.append({
+                    "assignment_index": assignment_index,
+                    "piece_indices": list(selected_piece_indices),
+                    "status": "INFEASIBLE",
+                    "constraints": encode_constraints(constraints),
+                    "certificate": farkas,
+                })
                 continue
+
             feasible_assignments += 1
+            assignment_best = max(
+                vertices,
+                key=lambda point: (
+                    point[delta_index],
+                    -sum(point[:delta_index], Fraction(0)),
+                    tuple(-value for value in point[:delta_index]),
+                ),
+            )
+            dual, certificate_error = build_dual_certificate(
+                constraints, objective, assignment_best,
+                max_certificate_combinations,
+            )
+            if dual is None:
+                return {
+                    "status": NOT_CERTIFIED,
+                    "reason": certificate_error,
+                    "assignment_index": assignment_index,
+                    "assignment_count": assignment_count,
+                }
+            assignment_certificates.append({
+                "assignment_index": assignment_index,
+                "piece_indices": list(selected_piece_indices),
+                "status": "OPTIMAL",
+                "constraints": encode_constraints(constraints),
+                "primal_point": [encode_rational(value) for value in assignment_best],
+                "objective_value": encode_rational(assignment_best[delta_index]),
+                "certificate": dual,
+            })
+
             for point in vertices:
                 station_values = {station: point[station_index[station]] for station in station_ids}
                 delta = point[delta_index]
@@ -279,11 +337,25 @@ def solve_coupled_reference(pairs, edges, external_stations,
                             pair: index for pair, index in zip(ordered_pairs, selected_piece_indices)
                         },
                         "assignment_index": assignment_index,
+                        "primal_point": tuple(point),
                     }
 
     except (TypeError, ValueError, ZeroDivisionError, OverflowError) as error:
         return {"status": NOT_CERTIFIED, "reason": str(error)}
 
+    certificate_bundle = {
+        "schema": "nagaplas.epc-coupled-lp-certificate.v1",
+        "variable_count": variable_count,
+        "station_ids": list(station_ids),
+        "objective_coefficients": [encode_rational(value) for value in objective],
+        "assignment_count": assignment_count,
+        "assignments": assignment_certificates,
+        "global_optimum": None if best is None else {
+            "assignment_index": best["assignment_index"],
+            "primal_point": [encode_rational(value) for value in best["primal_point"]],
+            "objective_value": encode_rational(best["delta"]),
+        },
+    }
     if best is None:
         return {
             "status": STRICT_INFEASIBLE,
@@ -291,6 +363,7 @@ def solve_coupled_reference(pairs, edges, external_stations,
             "assignment_count": assignment_count,
             "feasible_assignments": feasible_assignments,
             "vertices_checked": vertices_checked,
+            "certificate_bundle": certificate_bundle,
         }
     status = FEASIBLE if best["delta"] > 0 else STRICT_INFEASIBLE
     return {
@@ -303,4 +376,5 @@ def solve_coupled_reference(pairs, edges, external_stations,
         "assignment_count": assignment_count,
         "feasible_assignments": feasible_assignments,
         "vertices_checked": vertices_checked,
+        "certificate_bundle": certificate_bundle,
     }

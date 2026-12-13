@@ -115,7 +115,7 @@ This proof establishes completeness of the finite exact-rational reference enume
 - completeness of R-10/R-27 station generation or admissible-set semantics;
 - correctness of the pairwise active-piece construction outside its exact rational unit-pair domain;
 - an exact algebraic-number or certified binary64 direction backend;
-- portable primal/dual certificates;
+- production-scale/target-independent primal/dual certificates. A bounded exact-rational research certificate bundle and independent verifier are now specified in §3.5.11 and ADR006_STAGE3_COUPLED_LP_CERTIFICATES_20261213.md; they certify the primary maximum slack, not the secondary lexicographic objectives;
 - a production-scale branch-and-bound strategy or acceptable performance budget;
 - local arrangement, emitted ports, exported geometry, Native/Kotlin parity, target ABI behavior or production acceptance.
 

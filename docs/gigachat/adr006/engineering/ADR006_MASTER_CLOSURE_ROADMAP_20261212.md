@@ -692,3 +692,16 @@ Only when all mandatory gates are satisfied may the contract be presented for fi
 - **Limitations:** fixed rational footprints only; no R-10 cutoff selection, no R-27 persistence semantics, no endpoint-contact policy, no multi-ray arrangement clipping, no coupled optimization over this predicate, no algebraic/binary64 backend, and no production conformance.
 - **A–Z mapping:** research activity only; no A–Z state transition.
 - **Disposition:** pairwise exact predicate PROPOSED / CI-VERIFIED AS A RESEARCH PRIMITIVE on the exact commit above. This does not establish full EPC feasibility, independent audit, owner approval, or production conformance. Stage 3 OPEN; ADR-006 OPEN; Implementation Gate NOT AUTHORIZED.
+
+
+### EC-ADR006-20261213-17 — exact primal/dual and Farkas certificates for multi-pair rational EPC assignments
+
+- **Observed on:** 2026-12-13.
+- **Baseline:** Candidate Rev 2.7; coupled reference solver at branch head 7539f8acb149400ee9902a9085f0af63250cf543; exact-rational finite multi-pair assignment LP.
+- **Gap:** the vertex-enumeration proof and reference solver established the primary optimum under finite rational premises but did not emit a portable witness for each feasible or infeasible active-piece assignment.
+- **Correction:** added exact dual-certificate generation for feasible assignment LPs (y>=0, A^T y=c, b^T y=c^T x*) and normalized Farkas witnesses for infeasible assignments (z>=0, A^T z=0, b^T z=-1). The certificate bundle accounts for the complete Cartesian assignment set and includes exact JSON-safe rational rows and multipliers.
+- **Independent verification:** added a separate verifier that reconstructs the LP constraints from raw pairwise piece, edge, and fixed nonparticipant inputs; it imports neither the solver nor its linear algebra. It checks all assignment records, primal feasibility, dual identities, Farkas identities, and the global maximum-slack witness.
+- **Research tests:** five dedicated certificate tests cover a feasible two-station problem, mixed feasible/infeasible piece assignments, dual tampering, Farkas tampering/missing assignment, zero-slack classification, and a four-station multi-pair case. Exact-commit CI is pending.
+- **Proof boundary:** certificate bundle proves the primary maximum slack only. Secondary total-trim and stable-ID lexicographic tie-breaks remain established by exhaustive vertex enumeration, not by separate secondary dual certificates. The certificate search is finite and capped; cap exhaustion returns NOT CERTIFIED.
+- **A–Z mapping:** research activity only; no item state transition.
+- **Disposition:** exact rational research certificate generator and independent verifier PROPOSED / IMPLEMENTED; CI and exact-commit read-back pending. EPC-017/019 certificate evidence remains NOT VERIFIED until CI. Stage 3 OPEN; ADR-006 OPEN; Implementation Gate NOT AUTHORIZED.
