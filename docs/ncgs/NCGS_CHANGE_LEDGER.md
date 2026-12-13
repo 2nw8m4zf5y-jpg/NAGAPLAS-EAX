@@ -105,3 +105,4 @@ EAX head `08ee40cc12e8eb64de1e7af4c814e339c3bb6b23`: push run 49177495876 SUCCES
 
 Status: VERIFIED IN EAX RESEARCH BRANCH. EAX head `351b65676d360899ce35f766c178e15aa5c996b8`: push run 49177737891 SUCCESS (341 tests); PR run 49177743557 SUCCESS (351 tests). All nine integrated relation-policy tests and 15 existing relation-oracle tests passed. No Documents source changed.
 
+| NCGS-CHG-024 | Add raw-byte lifecycle event-chain verifier and RFC 8785 cross-implementation test suite | CANDIDATE ADDED / CI PENDING | NCGS-F-016; §24.3/§24.4; HRA-011 | EAX oracle/tests/workflow only | CI PENDING | Persistent append-only storage, authority integration and cross-platform CI remain open |

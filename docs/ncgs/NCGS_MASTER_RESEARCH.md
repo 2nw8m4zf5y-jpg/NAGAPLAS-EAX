@@ -95,36 +95,14 @@
 
 | NCGS-E-049 | F-014 / T-093..T-106 | Owner-decision provenance candidate exact-head CI | EAX head fe8be2d629bbe3fd6d112ddfb18db179dd5e5a8e; push run 49176267898/job 151278397373; PR run 49176273031/job 151278412879 | SUCCESS / SUCCESS; push 312 tests in 0.519s; PR 322 tests in 0.394s | All 14 owner-decision tests passed in both. Push checked out exact head fe8be2... with parent 49e2b2...; PR merge checkout ac6f7cd... with parents 46ffe... + fe8be2..., Git Data API confirmed. Candidate covers reject, reopen_for_revision, withdraw and reinstate; all seven withdraw source states tested. |
 
-| NCGS-E-051 | F-015 / T-107..T-125 | Graph-governance lifecycle impact oracle candidate | EAX paths `.github/scripts/ncgs_graph_governance_oracle.py`, `.github/scripts/test_ncgs_graph_governance_oracle.py`, `docs/ncgs/reports/NCGS_HRA_009_GRAPH_GOVERNANCE_ORACLE.md` | CI PENDING | Candidate adds supersession cycles, configured reciprocity, hard-prerequisite readiness/bootstrap and lifecycle impact conflicts. No persistence or owner policy inferred. |
+| NCGS-E-050 | F-014 / T-093..T-106 | Owner-decision candidate documentation exact-head CI | EAX head a143eeb9448550b0e71b6cfa2250e3d03465b0cf; push run 49176452134/job 151278976331; PR run 49176460287/job 151278998978 | SUCCESS / SUCCESS; push 312 tests in 0.878s; PR 322 tests in 0.810s | All 14 owner-decision tests passed in both. This exact head includes the owner-decision candidate and its updated research registers. |
 
-## HRA-009 exact-head CI result
+| NCGS-E-052 | F-015 / T-107..T-126 | Graph governance and lifecycle impact oracle exact-head CI | EAX head f7f45bacafd7fbe7733afa06343fb7c938eceea2; push run 49177256815/job 151281525860; PR run 49177263838/job 151281549326 | SUCCESS / SUCCESS; push 332 tests in 0.726s; PR 342 tests in 0.889s | All 20 graph-governance tests passed in both. Push checked out exact head f7f45...; PR merge checkout df1d352f9e621ee8d19e920c4f262943bae1c057 has parents 46ffe... + f7f45..., Git Data API confirmed. |
 
-On EAX head `f7f45bacafd7fbe7733afa06343fb7c938eceea2`:
-- Push run `49177256815`, job `151281525860`: SUCCESS; 332 tests in 0.726s.
-- PR run `49177263838`, job `151281549326`: SUCCESS; 342 tests in 0.889s.
-- All 20 graph-governance tests passed in both.
-- Push checked out exact head f7f45....
-- PR merge checkout `df1d352f9e621ee8d19e920c4f262943bae1c057`, parents `46ffe107036aee3b8078387722dc10f7a75d6b98` + `f7f45bacafd7fbe7733afa06343fb7c938eceea2`; Git Data API confirms.
-- Reciprocity matrix, non-hard dependency resolution, migration compatibility proof, append-only conflict persistence and requirement-risk projection remain open.
+| NCGS-E-053 | F-010/F-007 / T-127..T-135 | Integrated relation completeness + extension policy candidate | EAX files `contract-record-relations-strict.schema.json`, `contract-record-relations-namespaced-extensions.schema.json`, `test_ncgs_relation_policy_integration.py` | CI PENDING | Combines source/target requirement IDs and exit_condition with F-007 strict closure or namespaced x-* extension policy; harmonizes AI provenance constraints. dependency_type remains optional. |
 
-## HRA-010 — Integrate F-010 relation fields with F-007 schema policy
+| NCGS-E-054 | F-015 / T-107..T-126 | Corrected graph-governance test source exact-head CI | EAX head 08ee40cc12e8eb64de1e7af4c814e339c3bb6b23; push run 49177495876/job 151282293072; PR run 49177499960/job 151282306410 | SUCCESS / SUCCESS; push 332 tests in 0.568s; PR 342 tests in 0.890s | All 20 graph-governance tests passed in both after correcting relation fixtures to use valid source/target requirement IDs. Push checkout 08ee40...; PR merge checkout cdd109... parents 46ffe... + 08ee40..., Git Data API confirmed. |
 
-The original relation completeness candidate was open and carried older AI provenance constraints. Two integrated full contract-record candidates now combine F-010 required source/target requirement IDs and exit_condition with F-007 strict closure or namespaced extensions. Both harmonize AI provenance minimum lengths. dependency_type remains optional pending owner interpretation of §24.2. Nine integration tests added; CI pending. No Documents source changed.
+| NCGS-E-055 | F-010/F-007 / T-127..T-135 | Integrated relation/schema policy exact-head CI | EAX head 351b65676d360899ce35f766c178e15aa5c996b8; push run 49177737891/job 151283061167; PR run 49177743557/job 151283078163 | SUCCESS / SUCCESS; push 341 tests in 0.640s; PR 351 tests in 0.405s | All nine integration tests and all 15 existing relation-oracle tests passed in both. Push checkout 351b656...; PR merge checkout 24b13dd... parents 46ffe... + 351b656..., Git Data API confirmed. |
 
-## HRA-009 corrected-fixture CI verification
-
-On EAX head `08ee40cc12e8eb64de1e7af4c814e339c3bb6b23`:
-- Push run `49177495876`, job `151282293072`: SUCCESS; 332 tests in 0.568s.
-- PR run `49177499960`, job `151282306410`: SUCCESS; 342 tests in 0.890s.
-- All 20 graph-governance tests passed after correcting source/target requirement endpoints in supersession fixtures.
-- PR merge checkout `cdd1097eae92d7d7da32150e0a07f90dcdba766c`, parents 46ffe... + 08ee40..., Git Data API confirms.
-
-## HRA-010 exact-head CI result
-
-On EAX head `351b65676d360899ce35f766c178e15aa5c996b8`:
-- Push run `49177737891`, job `151283061167`: SUCCESS; 341 tests in 0.640s.
-- PR run `49177743557`, job `151283078163`: SUCCESS; 351 tests in 0.405s.
-- All nine integrated relation-policy tests and 15 existing relation-oracle tests passed in both.
-- PR merge checkout `24b13dd32b7570a5173d8cd07d7048f23ccc1781`, parents 46ffe... + 351b656..., Git Data API confirms.
-- dependency_type remains optional pending owner policy.
-
+| NCGS-E-057 | F-016 / T-136..T-160 | Event-chain/JCS verifier candidate | EAX files `.github/scripts/ncgs_event_chain_oracle.py`, `jcs_reference_oracle.mjs`, `test_ncgs_event_chain_oracle.py`, workflow pins rfc8785==0.1.4 and Node 22 | CI PENDING | Verifies supplied event chain with RFC 8785 SHA-256 rules; append-only persistence, authority and cross-platform verification remain open. |

@@ -40,7 +40,11 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install pinned schema validator
-        run: python -m pip install --disable-pip-version-check 'jsonschema[format]==4.23.0'
+      - name: Set up Node JCS reference runtime
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install pinned schema and JCS validators
+        run: python -m pip install --disable-pip-version-check 'jsonschema[format]==4.23.0' 'rfc8785==0.1.4'
       - name: Run EAX Python regression suite including NCGS oracles
         run: python -m unittest discover -s .github/scripts -p "test_*.py" -v

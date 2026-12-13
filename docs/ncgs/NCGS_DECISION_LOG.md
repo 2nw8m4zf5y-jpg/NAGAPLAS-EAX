@@ -128,3 +128,9 @@ Status: POLICY UNDERSPECIFIED / RESEARCH ORACLE PARAMETERIZED / NOT NORMATIVE.
 
 Status: UNDERSPECIFIED / CANDIDATE PRESERVES CURRENT AMBIGUITY.
 
+## D-022 — Use pinned JCS library plus independent ECMAScript reference for research verification
+
+Research CI pins rfc8785 0.1.4 (Apache-2.0) and compares it with a separate Node 22 ECMAScript canonicalizer on RFC vectors and representative Unicode/property-order cases. This is a candidate verification method, not a normative implementation selection. Cross-platform CI, package maintenance acceptance and production dependency approval remain open.
+
+Status: RESEARCH DEPENDENCY PINNED / OWNER REVIEW REQUIRED / NOT NORMATIVE.
+

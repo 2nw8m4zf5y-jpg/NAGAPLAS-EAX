@@ -209,3 +209,28 @@ Verified on EAX head `08ee40cc12e8eb64de1e7af4c814e339c3bb6b23`: push run 491774
 
 Verified on EAX head `351b65676d360899ce35f766c178e15aa5c996b8`: push run 49177737891/job 151283061167 SUCCESS (341 tests, 0.640s); PR run 49177743557/job 151283078163 SUCCESS (351 tests, 0.405s). All nine integration tests and all 15 relation-oracle tests passed in both. PR merge checkout `24b13dd32b7570a5173d8cd07d7048f23ccc1781` parents 46ffe... + 351b656..., Git Data API confirmed.
 
+| NCGS-T-136 | MANDATORY | F-016/AC-017 | RFC 8785 Appendix B binary64 number vectors | All finite vectors canonicalize to exact expected bytes | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-137 | MANDATORY | F-016/AC-017 | RFC §3.2.2 primitive serialization example | Exact JCS bytes match RFC example | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-138 | MANDATORY | F-016/AC-017 | UTF-16 code-unit property ordering | Supplementary key sorts before U+E000 | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-139 | MANDATORY | F-016/AC-017 | Non-finite numbers rejected | NaN and infinities rejected | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-140 | MANDATORY | F-016/AC-017 | Lone surrogate rejected | Invalid Unicode rejected | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-141 | MANDATORY | F-016/AC-017 | Node/Python parity on RFC primitive sample | Identical canonical bytes | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-142 | MANDATORY | F-016/AC-017 | Node/Python parity on Appendix B number edge cases | Identical canonical bytes | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-143 | MANDATORY | F-016/AC-017 | Node/Python parity on UTF-16 property order | Identical canonical bytes | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-144 | MANDATORY | F-016/AC-016 | Valid two-event hash chain | No chain errors; expected head hash | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-145 | MANDATORY | F-016/AC-016 | event_hash omitted from its own hash input | Changing event_hash alone does not change computed digest | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-146 | MANDATORY | F-016/AC-016 | previous_event_hash retained in hash input | Changing previous hash changes computed digest | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-147 | MANDATORY | F-016/AC-016 | Previous hash linkage break | PREVIOUS_EVENT_HASH_MISMATCH | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-148 | MANDATORY | F-016/AC-016 | Event body tampering | EVENT_HASH_MISMATCH | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-149 | MANDATORY | F-016/AC-016 | Sequence gap | SEQUENCE_NOT_CONTIGUOUS | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-150 | MANDATORY | F-016/AC-016 | Genesis must be INITIALIZE | GENESIS_NOT_INITIALIZE | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-151 | MANDATORY | F-016/AC-016 | Duplicate event ID rejected | DUPLICATE_EVENT_ID | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-152 | MANDATORY | F-016/AC-016 | Contract/revision/spec_hash identity fixed within chain | CHAIN_IDENTITY_MISMATCH | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-153 | MANDATORY | F-016/AC-016 | Duplicate JSON keys rejected | DuplicatePropertyError | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-154 | MANDATORY | F-016/AC-016 | Invalid UTF-8 rejected | UnicodeDecodeError | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-155 | MANDATORY | F-016/AC-016 | Empty chain rejected | EMPTY_EVENT_CHAIN | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-156 | MANDATORY | F-016/AC-016 | Input order is not silently sorted | Genesis/linkage errors on reversed input | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-157 | MANDATORY | F-016/AC-016 | Genesis previous_event_hash field explicitly present and null | Missing field rejected | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-158 | MANDATORY | F-016/AC-016 | Genesis from_state field explicitly present and null | Missing field rejected | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-159 | MANDATORY | F-016/AC-016 | Non-finite number in raw event rejected | INVALID_EVENT_JSON | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-160 | MANDATORY | F-016/AC-016 | Lone surrogate in raw event rejected by JCS | JCS_CANONICALIZATION_FAILED | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |

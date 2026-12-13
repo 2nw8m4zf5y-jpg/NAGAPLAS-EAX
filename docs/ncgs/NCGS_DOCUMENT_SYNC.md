@@ -117,3 +117,12 @@ EAX candidate-only files:
 
 These combine source/target requirement IDs and exit_condition with F-007 strict closure or namespaced extension behavior and AI provenance harmonization. `dependency_type` remains optional pending owner policy. No Documents source changed.
 
+## F-016 event-chain/JCS verifier synchronization
+
+EAX candidate-only files:
+- .github/scripts/ncgs_event_chain_oracle.py
+- .github/scripts/jcs_reference_oracle.mjs
+- .github/scripts/test_ncgs_event_chain_oracle.py
+
+Research CI pins rfc8785==0.1.4 and Node 22. No Documents schema, normative text or lifecycle event storage was changed. The candidate verifies supplied event-chain snapshots only; append-only persistence and cross-platform runs remain open.
+

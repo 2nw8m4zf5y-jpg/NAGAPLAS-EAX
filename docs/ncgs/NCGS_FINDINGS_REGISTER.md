@@ -211,3 +211,11 @@ All 20 graph-governance tests passed on EAX head `08ee40cc12e8eb64de1e7af4c814e3
 
 Status: INTEGRATED CANDIDATE TESTS PASS / OWNER POLICY OPEN / NOT NORMATIVE. Both strict and namespaced relation schemas pass Draft 2020-12 validation, retain the three required relation fields, enforce closed relation objects, preserve AI provenance harmonization and validate their respective extension behavior. All nine integration tests and 15 relation-oracle tests passed on EAX head `351b65676d360899ce35f766c178e15aa5c996b8` (E-055). dependency_type remains optional pending owner decision. No Documents source changed.
 
+## NCGS-F-016 — Event hash-chain integrity not covered by lifecycle oracle
+
+The existing lifecycle oracle validates state/event/target transitions but does not calculate event_hash or verify previous_event_hash linkage, contiguous sequence, duplicate event IDs or chain identity. Candidate raw-byte verifier added with RFC 8785 JCS and SHA-256; it omits only event_hash and retains previous_event_hash, matching §24.4. It rejects duplicate JSON keys, non-finite numbers, invalid UTF-8/Unicode and malformed chains.
+
+Added independent Node 22 ECMAScript canonicalization reference and pinned Python rfc8785 0.1.4 implementation. Test suite includes RFC Appendix B number vectors, RFC primitive serialization sample, UTF-16 property ordering, cross-implementation parity and chain corruption cases.
+
+Status: CANDIDATE CREATED / CI PENDING / PRODUCTION NOT VERIFIED. AC-016 remains NOT EXECUTED until append-only storage and authorization/transition integration are verified. AC-017 remains NOT EXECUTED until cross-platform vector runs are retained.
+
