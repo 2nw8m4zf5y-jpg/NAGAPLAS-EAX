@@ -666,3 +666,16 @@ Only when all mandatory gates are satisfied may the contract be presented for fi
 - **ADR-006 linkage:** Stage 3 research activity is mapped to the applicable A–Z IDs in the operational ledger. No A–Z item state was transitioned by the mapping.
 - **Implementation and CI:** ledger integrity tests are to be executed against the exact commit before the ledger is treated as CI-verified.
 - **Roadmap status:** Stage 3 remains OPEN; all unresolved Stage 3 owner decisions and solver obligations remain as previously recorded. Implementation Gate NOT AUTHORIZED.
+
+
+### EC-ADR006-20261213-15 — A–Z ledger integrity CI verification
+
+- **Observed on:** 2026-12-13.
+- **Correction:** initial ledger bootstrap commit `a29c15a4381f2b41a53620448be95eefa230a031` ran the new integrity suite and exposed one test assertion defect: the test expected the literal `v0.3.8`, while the historical snapshot correctly states `0.3.8`. The six structural/reconciliation checks passed; the provenance assertion failed due to the test's extra leading `v`, not because the snapshot was missing or malformed.
+- **Fix:** corrected the assertion in `.github/scripts/test_completion_ledger.py` without changing the historical snapshot, registry, or any of the 306 states.
+- **Exact CI:** commit `9cd4d00e12bfff52d238ea2cba37136549b18344`; workflow run `49098131496`; validate SUCCESS; Python syntax validation SUCCESS; full regression suite **265 tests passed in 27.671 seconds**; all seven ledger integrity tests returned `ok`.
+- **Analysis job:** SKIPPED by pull_request policy. This is not a GigaChat review or Independent Auditor acceptance.
+- **Ledger state:** operational ledger is now CI-VERIFIED for ID reconciliation, wording, baseline-state preservation and count integrity. This does not freshly revalidate the historical 24 DONE item acceptance conditions and does not change any A–Z state.
+- **PR / branch:** EAX PR #81 remains OPEN / DRAFT; branch `engineering/adr006-candidate-contract-20261212`. Main remains unchanged.
+- **ADR-006 linkage:** Candidate Rev 2.7 §A.10 and Documents main-contract working copy §A.10 now reference the shared A–Z ledger as an external governance control, not as geometric semantics.
+- **Roadmap status:** Stage 3 remains OPEN; all technical obligations and owner decisions remain open as previously recorded. Implementation Gate NOT AUTHORIZED.

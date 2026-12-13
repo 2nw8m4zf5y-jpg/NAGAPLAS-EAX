@@ -442,6 +442,7 @@ The following A–Z items were materially exercised by the ADR-006 Stage 3 resea
 |---|---|---|---|
 | 2026-12-13 | `AZ-LEDGER-BOOTSTRAP-001`: imported the historical v0.3.8 baseline into this operational ledger after exact 306-ID and wording reconciliation. | **None.** All 306 states preserved exactly as found in the baseline. | `docs/engineering/source/COMPLETION-STATUS_v0.3.8_snapshot.md`; `docs/engineering/a-z-program.md`; bootstrap commit containing this ledger. |
 | 2026-12-13 | `ADR006-STAGE3-ACTIVITY-001`: mapped research activity to the item IDs listed in §4. | **None.** Activity mapping is not acceptance. | ADR-006 Candidate Rev 2.7, proof dossiers, exact-rational tests, CI run `49088868157`. |
+| 2026-12-13 | `AZ-LEDGER-CI-VERIFY-001`: exact ledger reconciliation tests passed on commit `9cd4d00e12bfff52d238ea2cba37136549b18344`. | **None.** CI verifies ledger integrity only; no A–Z item state changed. | Workflow run `49098131496`; validate SUCCESS; 265 tests passed; all 7 `test_completion_ledger` methods `ok`; analyze SKIPPED. |
 
 Future entries must record previous state, new state, reason, exact acceptance procedure, artifact identity, test/CI evidence, and limitations. Never erase prior transitions.
 
@@ -455,5 +456,5 @@ Future entries must record previous state, new state, reason, exact acceptance p
 6. The Independent Auditor remains a separate role. Engineering self-review and CI are not independent audit acceptance.
 7. Do not write to protected `main`, merge PRs, or change releases without separate explicit authorization.
 
-**Current ledger integrity:** 306/306 IDs reconciled; 0 wording mismatches; imported counts computed from the recovered snapshot.  
-**Current persistence status:** this file is being added on the existing authorized engineering feature branch; it is not present on `main` until a separately authorized merge.
+**Current ledger integrity:** 306/306 IDs reconciled; 0 wording mismatches; 7 integrity tests CI-VERIFIED on commit `9cd4d00e12bfff52d238ea2cba37136549b18344`, workflow run `49098131496` (validate SUCCESS; 265 tests passed). The analyze job was SKIPPED by pull_request policy; this is not an independent audit.  
+**Current persistence status:** committed on the existing engineering feature branch; it is not present on `main` until a separately authorized merge.
