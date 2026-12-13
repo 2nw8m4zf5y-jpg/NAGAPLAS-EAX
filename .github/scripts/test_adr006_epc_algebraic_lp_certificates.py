@@ -340,6 +340,39 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
             pairs, edges, external, damaged
         ))
 
+    def test_station_id_order_uses_strict_utf8_bytes(self):
+        field = MultiQuadraticField(())
+        piece = _pair_result(field, field.rational(F(0)))
+        first = "\\uE000"
+        second = "\\U00010000"
+        pairs = {
+            (first, second): piece,
+            (second, first): piece,
+        }
+        edges = ((first, "u", F(1)), (second, "v", F(1)))
+        external = {"u": F(0), "v": F(0)}
+        result = solve_coupled_algebraic_vertex_reference(pairs, edges, external)
+        self.assertEqual(result["status"], "FEASIBLE")
+        self.assertEqual(result["station_ids"], [first, second])
+        self.assertTrue(verify_coupled_algebraic_certificate(
+            pairs, edges, external, result
+        ))
+
+    def test_station_id_with_unpaired_surrogate_is_rejected(self):
+        field = MultiQuadraticField(())
+        piece = _pair_result(field, field.rational(F(0)))
+        invalid = "\\ud800"
+        pairs = {
+            (invalid, "b"): piece,
+            ("b", invalid): piece,
+        }
+        result = solve_coupled_algebraic_vertex_reference(
+            pairs, ((invalid, "u", F(1)), ("b", "v", F(1))),
+            {"u": F(0), "v": F(0)}
+        )
+        self.assertEqual(result["status"], "NOT_CERTIFIED")
+        self.assertEqual(result["reason"], "INVALID_STATION_ID_UTF8")
+
     def test_invalid_certificate_budget_fails_closed(self):
         field = MultiQuadraticField(())
         slope = field.rational(F(1, 2))
