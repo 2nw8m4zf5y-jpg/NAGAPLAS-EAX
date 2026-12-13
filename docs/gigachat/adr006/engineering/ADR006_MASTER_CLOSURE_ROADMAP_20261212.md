@@ -611,3 +611,15 @@ Only when all mandatory gates are satisfied may the contract be presented for fi
 - **Results:** `validate` SUCCESS; Python syntax validation PASS; complete EAX regression suite **236 tests PASS**. The run log explicitly includes both EPC-020 and EPC-021 regression methods, including the independent 100-fixture Cramer's-rule oracle.
 - **`analyze`:** SKIPPED by workflow design for pull_request events; this is CI verification, not an independent GigaChat review.
 - **Interpretation:** current PR head is CI-VERIFIED. Stage 3 remains OPEN; production solver remains NOT IMPLEMENTED; Implementation Gate NOT AUTHORIZED; independent mathematical acceptance and owner acceptance remain NOT PERFORMED.
+
+
+### EC-ADR006-20261213-10 — independent three-station exact rational oracle
+
+- **Observed on:** 2026-12-13.
+- **Scope:** three pair-participant stations; six directed pairwise affine inequalities; four LP variables including common slack.
+- **Method:** independent 4x4 determinant/Cramer's-rule vertex enumeration. The oracle does not call the coupled solver's Gaussian elimination or vertex enumeration. It independently checks 13 rational inequalities and compares maximum delta, minimum total station trim, and lexicographic station values.
+- **Fixtures:** five deterministic exact-rational fixtures.
+- **Result:** all five match the coupled reference solver. Coupled solver suite: 17 test methods PASS. Full Stage 3 reference suite: 26 tests PASS. Python syntax compilation PASS.
+- **Local mounted-copy hashes:** source `8c4b58261c8512d3193b3bc1cb07394292e53c4756c0b41c0bb491623f06efd0`; tests `f56bc5db0b7aa707974f006fb4d014c5f366b40df7751007c4a118845e0c8a7c`. Exact branch hashes are in the Rev 2.6.3 snapshot.
+- **GigaChat:** Issue #95 / run `49077562451` partially confirmed the exact normalization but did not inspect the supplied test snapshot; full independent audit NOT ACCEPTED.
+- **Status:** EPC-022 VERIFIED locally; GitHub Actions for this test-snapshot update PENDING; Stage 3 OPEN; production solver NOT IMPLEMENTED; Implementation Gate NOT AUTHORIZED.

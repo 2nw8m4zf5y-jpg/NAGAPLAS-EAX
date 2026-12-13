@@ -37,6 +37,42 @@ def _cramers_vertex(matrix, rhs):
     return tuple(result)
 
 
+
+def _det4(matrix):
+    total = F(0)
+    for column in range(4):
+        minor = [row[:column] + row[column + 1:] for row in matrix[1:]]
+        total += (F(-1) if column % 2 else F(1)) * matrix[0][column] * _det3(minor)
+    return total
+
+
+def _cramers_vertex4(matrix, rhs):
+    determinant = _det4(matrix)
+    if determinant == 0:
+        return None
+    result = []
+    for column in range(4):
+        replaced = [list(row) for row in matrix]
+        for row in range(4):
+            replaced[row][column] = rhs[row]
+        result.append(_det4(replaced) / determinant)
+    return tuple(result)
+
+
+def _independent_four_variable_vertices(inequalities):
+    vertices = set()
+    for active in combinations(range(len(inequalities)), 4):
+        matrix = [inequalities[index][0] for index in active]
+        rhs = [inequalities[index][1] for index in active]
+        point = _cramers_vertex4(matrix, rhs)
+        if point is not None and all(
+            sum(coefficient * value for coefficient, value in zip(row, point)) <= bound
+            for row, bound in inequalities
+        ):
+            vertices.add(point)
+    return vertices
+
+
 def _independent_three_variable_vertices(inequalities):
     vertices = set()
     for active in combinations(range(len(inequalities)), 3):
@@ -169,6 +205,76 @@ class CoupledReferenceSolverTests(unittest.TestCase):
             self.assertEqual(result["delta"], oracle[2], case_index)
             self.assertEqual(result["pair_station_values"], {
                 "a": oracle[0], "b": oracle[1]
+            }, case_index)
+            self.assertIsInstance(result["delta"], F, case_index)
+            self.assertTrue(all(
+                isinstance(value, F) for value in result["pair_station_values"].values()
+            ), case_index)
+
+    def test_random_three_station_lp_matches_independent_cramers_oracle(self):
+        rng = Random(20261214)
+        station_ids = ("a", "b", "c")
+        external_ids = ("u", "v", "w")
+        for case_index in range(5):
+            external = {
+                external_id: F(rng.randrange(0, 5), 4)
+                for external_id in external_ids
+            }
+            functions = {}
+            pairs = []
+            for i in station_ids:
+                for j in station_ids:
+                    if i == j:
+                        continue
+                    intercept = F(rng.randrange(0, 5), 4)
+                    slope = F(rng.randrange(0, 5), 4)
+                    functions[(i, j)] = (intercept, slope)
+                    pairs.append((i, j, (SimpleNamespace(
+                        lower=F(0), upper=F(1), intercept=intercept, slope=slope
+                    ),)))
+            edges = tuple(
+                (station, external_id, F(1))
+                for station, external_id in zip(station_ids, external_ids)
+            )
+            result = solve_coupled_reference(tuple(pairs), edges, external)
+
+            # Independent 4D oracle: nonnegative station values, fixed edge
+            # ownership, nonnegative delta, and all six directed pair inequalities.
+            inequalities = []
+            for index, station in enumerate(station_ids):
+                row = [F(0)] * 4
+                row[index] = F(-1)
+                inequalities.append((tuple(row), F(0)))
+                row = [F(0)] * 4
+                row[index] = F(1)
+                inequalities.append((tuple(row), F(1) - external[external_ids[index]]))
+            row = [F(0)] * 4
+            row[3] = F(-1)
+            inequalities.append((tuple(row), F(0)))
+            for (i, j), (intercept, slope) in functions.items():
+                row = [F(0)] * 4
+                row[station_ids.index(i)] = F(-1)
+                row[station_ids.index(j)] += slope
+                row[3] = F(1)
+                inequalities.append((tuple(row), -intercept))
+
+            vertices = _independent_four_variable_vertices(inequalities)
+            if not vertices:
+                self.assertEqual(result["status"], STRICT_INFEASIBLE, case_index)
+                self.assertEqual(result["feasible_assignments"], 0, case_index)
+                continue
+            oracle = max(
+                vertices,
+                key=lambda point: (
+                    point[3], -(point[0] + point[1] + point[2]),
+                    -point[0], -point[1], -point[2]
+                ),
+            )
+            expected_status = FEASIBLE if oracle[3] > 0 else STRICT_INFEASIBLE
+            self.assertEqual(result["status"], expected_status, case_index)
+            self.assertEqual(result["delta"], oracle[3], case_index)
+            self.assertEqual(result["pair_station_values"], {
+                station: oracle[index] for index, station in enumerate(station_ids)
             }, case_index)
             self.assertIsInstance(result["delta"], F, case_index)
             self.assertTrue(all(

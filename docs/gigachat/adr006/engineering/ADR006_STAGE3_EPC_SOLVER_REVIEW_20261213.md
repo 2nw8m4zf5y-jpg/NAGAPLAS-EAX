@@ -118,3 +118,14 @@ The pre-fix `_solve_square` initialized its augmented matrix by copying row coef
 Exact counterexample: two participants a,b; unit physical edges; fixed external stations u=0 and v=3/4; pairwise functions f_ab(x)=x/2 and f_ba(x)=3x/4. The exact optimum is a=3/14, b=1/4, delta=5/56. The pre-fix solver returned STRICT_SUFFICIENT_SYSTEM_INFEASIBLE with delta=0 and omitted the exact optimum. The regression test fails against the old implementation and passes after normalizing every matrix/RHS entry through _fraction before Gaussian elimination.
 
 Independent test evidence: 100 deterministic two-station rational LP fixtures are compared against a separate Cramer's-rule vertex enumerator (no use of the solver's _solve_square or _enumerate_vertices); all 100 match the exact optimum and lexicographic station vector. Coupled solver suite: 16 test methods PASS. Full Stage 3 reference suite: 25 tests PASS. GitHub Actions run `49077134099` on commit `8ba32e2b6324240a791984710aa834d37492ed1b` reports 236 EAX regression tests PASS. This is research-reference verification only.
+
+
+### EPC-SOLVER-12 — GigaChat Issue #95 partial review
+
+GigaChat Issue #95 / run `49077562451` confirmed that the Rev 2.6.2 `_solve_square` implementation normalizes matrix and RHS entries through `_fraction` before division (snapshot lines 39-63). This limited source observation is consistent with the committed correction.
+
+The same report marked the exact fixture VERIFIED by referring to documentation, but marked the Cramer's-rule oracle and 100-fixture test UNKNOWN/INFERRED despite the separate test snapshot being listed among the five transmitted files. It stated that the test implementation was missing when the test snapshot actually contains the helper and test methods. Therefore the report is PARTIAL and NOT ACCEPTED as an independent test audit. The exact test source is preserved in the Rev 2.6.3 test snapshot; independent verification remains the local test and CI evidence, not GigaChat's assertion.
+
+### EPC-SOLVER-13 — independent four-variable Cramer's-rule oracle
+
+Added a deterministic five-fixture three-station test for the six-directed-pair coupled LP. The independent oracle enumerates 4D vertices using a 4x4 determinant/Cramer's rule, checks all 13 inequalities, and applies the same lexicographic objective. It does not call the solver's `_solve_square` or `_enumerate_vertices`. All five fixtures match the exact coupled solver result. This extends independent differential coverage beyond the two-station case; it remains a finite research test, not a proof of all possible instances.

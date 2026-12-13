@@ -55,7 +55,7 @@ A search cap never becomes an infeasibility result.
 
 ## 5. Executed fixtures and results
 
-Sixteen exact-rational coupled-solver tests PASS:
+Seventeen exact-rational coupled-solver tests PASS:
 1. empty pair-set bypass;
 2. missing nonparticipant input => NOT CERTIFIED;
 3. antiparallel pair with fixed external station u=3/4 => delta*=1/4;
@@ -122,7 +122,7 @@ Exact regression: participants a,b; unit edges; fixed external stations u=0, v=3
 
 An independent Cramer's-rule vertex enumerator (not using the solver's Gaussian elimination or vertex enumeration functions) was compared on 100 deterministic rational two-station fixtures. All 100 optima and lexicographic station vectors matched the corrected research solver.
 
-Local mounted-copy verification: coupled solver 16 test methods PASS; full Stage 3 reference suite 25 tests PASS; Python syntax compilation PASS. The exact branch source/test SHA-256 values are in the Rev 2.6.2 snapshot. GitHub Actions on the exact code commit is recorded below.
+Local mounted-copy verification: coupled solver 17 test methods PASS; full Stage 3 reference suite 25 tests PASS; Python syntax compilation PASS. The exact branch source/test SHA-256 values are in the Rev 2.6.2 snapshot. GitHub Actions on the exact code commit is recorded below.
 
 
 ## 10. GitHub Actions verification of exact-rational correction
@@ -137,3 +137,10 @@ Local mounted-copy verification: coupled solver 16 test methods PASS; full Stage
 ## 11. Current PR-head CI confirmation
 
 The documentation/roadmap commit `657f8208a004a0548d14a598feac5bf8c1fd878b` was also checked by GitHub Actions run `49077230585`: SUCCESS, 236 EAX regression tests PASS, including EPC-020 and EPC-021. The analysis job was skipped for the pull_request event. The current PR head is therefore CI-VERIFIED; this does not change the independent audit or implementation-gate status.
+
+
+## 12. Independent three-station coupled-LP oracle
+
+A second independent Cramer's-rule oracle was added for a four-variable LP with three pair-participant stations and all six directed pair constraints. Five deterministic rational fixtures are checked against the coupled reference solver. The oracle independently enumerates 4-constraint bases, solves them by a 4x4 determinant/Cramer's rule, checks every inequality, and compares the lexicographic objective. It does not call the production solver's Gaussian elimination or vertex enumeration.
+
+Local result: 5 three-station fixtures PASS; coupled solver 17 test methods PASS; full Stage 3 reference suite 26 tests PASS. GitHub Actions for the test-snapshot update is pending.
