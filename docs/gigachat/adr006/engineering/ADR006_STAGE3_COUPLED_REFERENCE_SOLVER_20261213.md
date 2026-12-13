@@ -154,3 +154,14 @@ Local result: 5 three-station fixtures PASS; coupled solver 17 test methods PASS
 - The CI log explicitly includes both `test_random_two_station_lp_matches_independent_cramers_oracle` and `test_random_three_station_lp_matches_independent_cramers_oracle`.
 - `analyze` was skipped by design for pull_request events.
 - This verifies the current code/test/docs PR head under configured CI; it does not constitute an independent GigaChat mathematical audit, production readiness, or ADR-006 closure.
+
+
+### EPC-SOLVER-15 — finite multi-pair completeness proof and four-station oracle
+
+A formal proof now establishes boundedness, exact finite-union coverage by the Cartesian product of closed pairwise affine pieces, vertex-enumeration completeness, and capture of the full lexicographic optimum. The proof is limited to exact-rational inputs, complete continuous piece covers, finite directed pair sets, fixed nonparticipant station values, and the declared edge-ownership constraints.
+
+A new independent test uses four participant stations, six directed pair inequalities and a five-variable LP. Its oracle enumerates 5x5 bases using determinants/Cramer's rule, checks the rational inequalities independently, compares the exact lexicographic optimum, and repeats the solver with permuted input order. It does not call the solver's Gaussian elimination or vertex enumeration.
+
+Proof artifact: ADR006_STAGE3_COUPLED_SOLVER_COMPLETENESS_PROOF_20261213.md. Test artifact: .github/scripts/test_adr006_epc_four_station_oracle.py.
+
+The mathematical proof is PROVEN under its stated premises. The new test is PENDING CI until executed on the exact new commit. R-10/R-27 station-generation semantics, algebraic/binary64 coefficients, portable certificates, production solver and production acceptance remain OPEN. Stage 3 remains OPEN; Implementation Gate NOT AUTHORIZED.

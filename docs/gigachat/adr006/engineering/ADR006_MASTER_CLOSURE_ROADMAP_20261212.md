@@ -632,3 +632,13 @@ Only when all mandatory gates are satisfied may the contract be presented for fi
 - **Results:** SUCCESS; Python syntax validation PASS; full EAX regression suite **237 tests PASS**. The exact log includes the 100-fixture two-station oracle and the five-fixture three-station oracle.
 - **Analysis job:** SKIPPED by workflow design for pull_request events.
 - **Interpretation:** EPC-022 is CI-VERIFIED on the exact current branch head. The GigaChat review remains partial/not accepted as a full independent audit. Stage 3 remains OPEN; production solver NOT IMPLEMENTED; Implementation Gate NOT AUTHORIZED.
+
+
+### EC-ADR006-20261213-12 — finite coupled-solver completeness proof and four-station oracle
+
+- **Scope:** Stage 3 / PART-009…PART-012; exact-rational finite multi-pair active-piece/disjunctive LP.
+- **Proof result:** PROVEN under explicit premises. Every participant station is bounded by its edge-ownership constraint; delta is bounded by delta <= tau_i. The finite Cartesian product of closed pairwise piece covers gives an exact union of assignment polytopes. Each assignment polytope is compact; linear delta optimization and the sequential lexicographic objectives attain their optima at vertices. Enumerating all nonsingular full-rank active bases therefore captures the global lexicographic optimum.
+- **New independent regression:** four participant stations, six directed pair inequalities, five LP variables, independent 5x5 Cramer's-rule oracle, plus pair/edge/external-input permutation check. Test file: .github/scripts/test_adr006_epc_four_station_oracle.py.
+- **New proof artifact:** ADR006_STAGE3_COUPLED_SOLVER_COMPLETENESS_PROOF_20261213.md.
+- **Verification boundary:** test execution is PENDING until CI runs on the exact new commit. This proof is limited to the exact-rational finite reference model and does not resolve R-10/R-27 station-generation semantics, algebraic/binary64 backend, production solver or certificates.
+- **Stage disposition:** mathematical completeness proof added; Stage 3 remains OPEN pending test CI, owner/source station semantics, independent audit, and remaining production obligations. Implementation Gate NOT AUTHORIZED.
