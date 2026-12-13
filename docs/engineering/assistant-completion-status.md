@@ -450,6 +450,8 @@ The following A–Z items were materially exercised by the ADR-006 Stage 3 resea
 
 **Additional Stage 3 evidence (EC-ADR006-20261213-22):** exact dyadic endpoint-to-active-piece pipeline and pairwise multiquadratic active-piece oracle CI-VERIFIED on commit a80739d3bcee9520a571f51437a062f873a44bc7, run 49120049880; 317 tests PASS, including eight dedicated active-piece integration methods. Activity mapping only, no A–Z state transition. Relevant existing mappings: L01, L17, O01, O07, O09, P03, P07, P08, Q02, Q03, Q08, Q09, S01, S05, S06, W04, W05, W06, W09, V06, V08, V09, Y05, Y06, Y10.
 
+**A–Z activity mapping for EC-16 through EC-23:** A03, A07, E13, E14, E15, E16, F05, F06, F07, F08, F09, F12, G06, G07, G08, G09, G14, G15, L01, L17, O01, O03, O07, O09, O11, P03, P07, P08, P09, Q02, Q03, Q08, Q09, R01, R02, R03, R04, R05, R07, R08, R09, R10, R11, R12, S01, S02, S03, S05, S06, S07, S08, S09, S10, T01, T02, T03, T05, T06, T08, T09, T10, U01, U02, U08, U09, V01, V06, V07, V08, V09, V10, W04, W05, W06, W07, W08, W09, W10, X03, X04, X05, X06, X07, X10, X11, X12, Y01, Y02, Y03, Y04, Y05, Y06, Y08, Y09, Y10. This is activity mapping only, not acceptance. No A–Z item state transition occurred.
+
 ## 5. Append-only transition history
 
 | Date | Event | State changes | Evidence |
@@ -475,5 +477,5 @@ Future entries must record previous state, new state, reason, exact acceptance p
 6. The Independent Auditor remains a separate role. Engineering self-review and CI are not independent audit acceptance.
 7. Do not write to protected `main`, merge PRs, or change releases without separate explicit authorization.
 
-**Current ledger integrity:** 306/306 IDs reconciled; 0 wording mismatches; 7 integrity tests CI-VERIFIED on commit `9cd4d00e12bfff52d238ea2cba37136549b18344`, workflow run `49098131496` (validate SUCCESS; 265 tests passed). The analyze job was SKIPPED by pull_request policy; this is not an independent audit.  
-**Current persistence status:** committed on the existing engineering feature branch; it is not present on `main` until a separately authorized merge.
+**Current ledger integrity:** 306/306 IDs reconciled; 0 wording mismatches; recalculated states DONE 24, IMPLEMENTED_NOT_VERIFIED 2, BLOCKED 1, NOT_STARTED 279, NOT_APPLICABLE 0; seven integrity tests CI-VERIFIED on final PR-head commit `85ecf7ae6f8a67d475f80f6af493c8e0f7b754f5`, workflow run `49120388397` (validate SUCCESS; full suite 317 tests passed). The analyze job was SKIPPED by pull_request policy; this is not an independent audit.  
+**Current persistence status:** committed on branch `engineering/adr006-candidate-contract-20261212`; final head `85ecf7ae6f8a67d475f80f6af493c8e0f7b754f5`. It is not present on `main` until a separately authorized merge.

@@ -768,3 +768,14 @@ Only when all mandatory gates are satisfied may the contract be presented for fi
 - **Scope boundary:** this integrates only the pairwise active-piece oracle. It does not integrate the multi-pair coupled LP, algebraic primal/dual/Farkas certificates, or safe branch-and-bound. No R-10/R-27 policy or production conformance is claimed.
 - **A–Z mapping:** research activity only; no item state transition.
 - **Disposition:** pairwise multiquadratic active-piece oracle and single-pair endpoint-to-piece pipeline CI-VERIFIED. Multi-pair coupled-LP integration and branch-and-bound remain OPEN. Stage 3 OPEN; ADR-006 OPEN; Implementation Gate NOT AUTHORIZED.
+
+
+### EC-ADR006-20261213-23 — final PR-head verification and A–Z reconciliation
+
+- **Observed on:** 2026-12-13.
+- **Final EAX branch head:** 85ecf7ae6f8a67d475f80f6af493c8e0f7b754f5.
+- **PR:** #81 OPEN / DRAFT; head matches the final branch head; not merged.
+- **Protected branch:** EAX main remains 5a913d3b42721c7be047d9f1177a9f023a0c4c2c; unchanged.
+- **Final-head CI:** workflow run 49120388397; validate SUCCESS; full suite **317 tests in 35.145 seconds, OK**; eight pairwise algebraic active-piece tests, twelve multiquadratic field tests, six certificate tests, and seven A–Z ledger integrity tests all PASS. Analyze SKIPPED by pull_request policy.
+- **A–Z reconciliation:** canonical registry and operational ledger remain 306/306 IDs with zero wording mismatches. Recalculated states: DONE 24; IMPLEMENTED_NOT_VERIFIED 2; BLOCKED 1; NOT_STARTED 279; NOT_APPLICABLE 0. No item state changed in this research batch.
+- **Disposition:** final PR-head code/docs/test suite CI-VERIFIED. Independent audit NOT CONDUCTED; owner acceptance NOT RECORDED; Stage 3 OPEN; ADR-006 OPEN; Implementation Gate NOT AUTHORIZED.

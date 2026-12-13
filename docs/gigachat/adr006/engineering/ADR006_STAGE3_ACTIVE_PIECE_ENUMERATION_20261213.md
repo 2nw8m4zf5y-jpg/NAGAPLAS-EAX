@@ -237,3 +237,8 @@ The pairwise generator has a small finite upper bound, but the complete assignme
 ## 11. Pair-local algebraic direction extension boundary
 
 Exact normalized direction coefficients from finite binary64 endpoints are represented in a pair-local Q(sqrt(D)) field; the multiquadratic compositum and pairwise active-piece integration are now CI-VERIFIED. The end-to-end wrapper enumerate_active_pieces_from_binary64_endpoints feeds exact dyadic endpoint coordinates into the multiquadratic active-piece oracle. Exact commit a80739d3bcee9520a571f51437a062f873a44bc7, workflow run 49120049880: 317 tests PASS, including eight active-piece integration tests. See ADR006_STAGE3_ALGEBRAIC_BACKEND_AND_SAFE_BRANCH_BOUND_20261213.md, ADR006_STAGE3_MULTQUADRATIC_COMPOSITUM_20261213.md and the corresponding reference modules. The coupled multi-pair LP and algebraic certificate verifier remain rational-only.
+
+
+## 6. Final PR-head CI
+
+The final documentation-integrated PR head is 85ecf7ae6f8a67d475f80f6af493c8e0f7b754f5. Workflow run 49120388397 completed SUCCESS: 317 tests in 35.145 seconds, including all eight algebraic active-piece integration tests, all twelve multiquadratic-field tests, all six LP certificate tests, and all seven A–Z ledger integrity tests. Analyze was skipped by pull_request policy. The exact code integration itself was also run on commit a80739d3bcee9520a571f51437a062f873a44bc7 in run 49120049880 (317 tests, 50.080 seconds).

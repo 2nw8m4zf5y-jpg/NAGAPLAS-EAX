@@ -1,0 +1,21 @@
+ADR-006 STAGE 3 — FINAL PR-HEAD CI LOG
+Date: 2026-12-13
+Repository: 2nw8m4zf5y-jpg/NAGAPLAS-EAX
+Branch: engineering/adr006-candidate-contract-20261212
+Final PR-head commit: 85ecf7ae6f8a67d475f80f6af493c8e0f7b754f5
+PR: #81 OPEN / DRAFT
+
+Workflow run: 49120388397
+Validation job: 151100118294 — SUCCESS
+Python syntax validation: SUCCESS
+Complete regression suite: 317 tests in 35.145 seconds — OK
+Included acceptance suites:
+- oblique port/footprint pairwise oracle: 15 methods PASS
+- coupled LP primal/dual/Farkas certificates: 6 methods PASS
+- pair-local quadratic-surd direction arithmetic: 11 methods PASS
+- multiquadratic compositum arithmetic: 12 methods PASS
+- multiquadratic pairwise active-piece integration: 8 methods PASS
+- A–Z completion ledger integrity: 7 methods PASS
+Analyze job: SKIPPED by pull_request policy.
+Protected EAX main remains 5a913d3b42721c7be047d9f1177a9f023a0c4c2c and was not changed.
+This is final-head CI evidence only. Independent audit was not conducted. No user acceptance or Implementation Gate authorization is implied.

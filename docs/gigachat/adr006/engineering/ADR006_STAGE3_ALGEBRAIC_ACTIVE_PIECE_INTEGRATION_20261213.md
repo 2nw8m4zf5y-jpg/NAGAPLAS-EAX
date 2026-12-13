@@ -61,3 +61,8 @@ Eight dedicated methods cover:
 - No Native/Kotlin integration, performance budget, or production geometry conformance is claimed.
 
 Stage 3 remains OPEN. ADR-006 remains OPEN. Implementation Gate remains NOT AUTHORIZED.
+
+
+## 6. Final PR-head verification
+
+The final documentation-integrated branch head 85ecf7ae6f8a67d475f80f6af493c8e0f7b754f5 was CI-VERIFIED by workflow run 49120388397. The validate job completed SUCCESS; the full suite ran **317 tests in 35.145 seconds, OK**. The eight pairwise algebraic active-piece tests, twelve multiquadratic tests, six LP certificate tests and seven A–Z ledger integrity tests all passed. Analyze was skipped by pull_request policy. The code integration itself remains tied to exact source commit a80739d3bcee9520a571f51437a062f873a44bc7 and its run 49120049880.
