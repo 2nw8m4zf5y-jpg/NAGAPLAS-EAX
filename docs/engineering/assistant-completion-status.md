@@ -458,6 +458,8 @@ The following A–Z items were materially exercised by the ADR-006 Stage 3 resea
 
 **Additional Stage 3 evidence (EC-ADR006-20261213-25):** separate multiquadratic coupled-LP reference path; exact field constraint assembly and Gaussian vertex enumeration; exact Q(sqrt(2)) optimum candidate; rational-field comparison against the existing rational solver; two-independent-radical shared-field assembly with explicit cap and NOT CERTIFIED; commit 7bae4a8660cf59f7fd16127f7a22264663acf867, run 49139865261, 332 tests PASS, seven dedicated methods PASS. Analyze SKIPPED. Activity mapping only, no state transition; the multi-radical vertex search, algebraic certificates and independent verifier remain OPEN. Relevant IDs: L01, O01, O03, O07, O11, S01, S02, S05, S06, V01, V06, V08, W09, Y03, Y04, Y10.
 
+**Additional Stage 3 evidence (EC-ADR006-20261213-26):** aggregate exact-search budget added to the algebraic coupled-LP reference path; assignment-count × candidate-bases preflight cap, separate per-assignment and total limits, invalid boolean limit rejection; exact code/test commit 5960f0ce22aa8b8277cb2bc26d6958e69a6186b5, run 49140922668, 333 tests PASS, eight dedicated methods PASS. Activity mapping only, no A–Z state transition. Relevant IDs: O01, O03, O07, O11, S01, S02, S05, S06, V01, V06, V08, W09, Y03, Y04, Y10.
+
 ## 5. Append-only transition history
 
 | Date | Event | State changes | Evidence |
@@ -481,6 +483,7 @@ The following A–Z items were materially exercised by the ADR-006 Stage 3 resea
 | 2026-12-13 | \`EC-ADR006-20261213-23\`: final PR-head verification and A–Z reconciliation checkpoint. | **None.** 306 IDs reconciled; states unchanged. | Commit \`85ecf7ae6f8a67d475f80f6af493c8e0f7b754f5\`; run \`49120388397\`; 317 tests PASS; seven ledger integrity methods PASS. |
 | 2026-12-13 | \`EC-ADR006-20261213-24\`: shared multiquadratic field for directed pair sets with reverse-frame and half-thickness consistency. | **None.** Research activity only; no A–Z state transition. | Commit \`ecbb60b1d5e468e4c41f42fe58a5703da5531c92\`; run \`49121392910\`; 325 tests PASS; eight pair-set methods PASS. |
 | 2026-12-13 | `EC-ADR006-20261213-25`: first multiquadratic coupled-LP constraint/vertex integration slice; exact Q(sqrt(2)) vertex, rational-field differential comparison, shared two-radical assembly and fail-closed cap. | **None.** Research activity only; no A–Z state transition. | Commit `7bae4a8660cf59f7fd16127f7a22264663acf867`; run `49139865261`; validate SUCCESS; 332 tests PASS; seven dedicated algebraic coupled-vertex methods PASS; analyze SKIPPED. Multi-radical full vertex search and algebraic certificates remain open. |
+| 2026-12-13 | `EC-ADR006-20261213-26`: aggregate algebraic vertex-search work cap; preflight assignment-count × candidate-basis budget and invalid-limit rejection. | **None.** Research activity only; no A–Z state transition. | Commit `5960f0ce22aa8b8277cb2bc26d6958e69a6186b5`; run `49140922668`; validate SUCCESS; 333 tests PASS; eight dedicated algebraic coupled-vertex methods PASS; analyze SKIPPED. |
 
 Future entries must record previous state, new state, reason, exact acceptance procedure, artifact identity, test/CI evidence, and limitations. Never erase prior transitions.
 

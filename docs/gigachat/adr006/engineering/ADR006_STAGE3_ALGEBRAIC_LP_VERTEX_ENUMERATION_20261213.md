@@ -86,3 +86,10 @@ The next bounded work item is algebraic primal/dual/Farkas proof-object generati
 - Analyze job: SKIPPED by pull_request policy.
 - The earlier uncapped stress-fixture run 49139303948 was cancelled after the bounded-cap test replacement and is not counted as a pass or failure.
 
+
+
+## 7. Aggregate search-budget correction
+
+The first integration slice exposed a resource-accounting gap: a cap on bases per assignment did not bound the product of the number of active-piece assignments and the number of bases per assignment. The solver now computes that product before enumeration and applies a separate max_total_combinations budget (default 250,000). Exceeding it returns NOT CERTIFIED without partial results.
+
+Exact code/test commit 5960f0ce22aa8b8277cb2bc26d6958e69a6186b5; workflow run 49140922668; validate SUCCESS; 333 tests in 30.510 seconds, terminal result OK; all eight dedicated algebraic coupled-vertex methods passed. The two-independent-radical fixture reaches shared-field LP assembly and the aggregate cap; it does not claim a full multi-radical vertex search. The default budget is a finite guard, not a measured performance optimum.

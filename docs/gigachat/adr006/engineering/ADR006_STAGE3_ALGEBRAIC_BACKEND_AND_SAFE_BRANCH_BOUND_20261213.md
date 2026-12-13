@@ -178,3 +178,21 @@ The public status is deliberately always NOT CERTIFIED. A candidate vertex is di
 Exact-head evidence: commit 7bae4a8660cf59f7fd16127f7a22264663acf867, workflow run 49139865261, validate SUCCESS, 332 tests in 34.484 seconds, OK; all seven dedicated methods passed. The Q(sqrt(2)) synthetic LP returned the exact candidate delta 1-sqrt(2)/4 at station vector (1,1). The rational-field case matched the existing rational coupled solver. Two independent radicands passed shared-field LP assembly and then hit an explicit vertex cap, returning NOT CERTIFIED.
 
 This does not close EPC-025/027/028/029. Full multi-radical vertex enumeration with an independent oracle, algebraic primal/dual/Farkas certificates, and a separate verifier remain open. Safe branch-and-bound remains prohibited until the certificate verifier is complete. Stage 3 OPEN; ADR-006 OPEN; Implementation Gate NOT AUTHORIZED.
+
+
+## 10. Aggregate finite-search budget
+
+A per-assignment candidate-basis limit does not bound total work when the Cartesian product contains many active-piece assignments. The algebraic reference path now computes
+
+\[
+N_{\mathrm{basis,total}}
+=
+N_{\mathrm{assignments}}
+\binom{N_{\mathrm{constraints\ per\ assignment}}}{N_{\mathrm{variables}}}
+\]
+
+before enumerating any candidate basis. It applies separate limits for assignment count, candidate bases per assignment, and aggregate candidate bases. The aggregate default is 250,000. Invalid or exceeded limits return NOT CERTIFIED without partial results being promoted.
+
+Exact CI: commit 5960f0ce22aa8b8277cb2bc26d6958e69a6186b5, run 49140922668, validate SUCCESS, 333 tests in 30.510 seconds, OK; eight dedicated algebraic coupled-vertex tests PASS. The two-independent-radical fixture reaches LP assembly and is rejected by the aggregate cap before vertex enumeration.
+
+This is a finite-work guard, not a performance benchmark or proof that 250,000 is the optimal budget. Production-scale benchmarking remains open. Stage 3 OPEN; ADR-006 OPEN; Implementation Gate NOT AUTHORIZED.
