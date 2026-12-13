@@ -105,3 +105,16 @@ This closes the identified research-reference implementation defect only. It doe
 ### EPC-SOLVER-09 — GigaChat audit attempt 1 / evidence gate
 
 Issue #91 / run `49076249067` successfully reached GigaChat, but the strict contract-review quality gate rejected the report because source-coverage repair for PART-002.md returned no recognized file block. The runner failed closed and uploaded diagnostics artifact `16660257410`. No findings from this run are accepted as independent evidence. A narrower retry will transmit PART-001.md as the only original PART file; any PART-002-only claim remains UNKNOWN unless separately evidenced.
+
+
+### EPC-SOLVER-10 — GigaChat implementation review #94 not accepted
+
+GigaChat Issue #94 / run `49076676541` returned a successful workflow, but the report is NOT ACCEPTED as independent verification. It claimed that all Gaussian elimination arithmetic used exact rational values while quoting the pre-fix lines where the augmented matrix copied integer coefficients unchanged and divided with Python `/`. The report did not recognize that `int / int` produces binary float. It also did not provide a complete test-file audit and made generic VERIFIED claims without test-to-claim traceability. The review was performed on commit `65d1af738244f0675a094b199f937eb78f56d682`, before EPC-SOLVER-11 correction. Its no-defect conclusion is contradicted by the exact counterexample below and is not accepted.
+
+### EPC-SOLVER-11 — integer division leaks binary float into exact rational LP
+
+The pre-fix `_solve_square` initialized its augmented matrix by copying row coefficients and RHS values without rational normalization, then divided each row entry by the pivot. Some constraint rows are built from integer literals (the station-domain lower/upper rows). When an active basis contains integer-only coefficients, Python performs integer true division as binary float. These float coordinates can then enter feasibility checks and vertex comparison, violating the exact-rational solver contract.
+
+Exact counterexample: two participants a,b; unit physical edges; fixed external stations u=0 and v=3/4; pairwise functions f_ab(x)=x/2 and f_ba(x)=3x/4. The exact optimum is a=3/14, b=1/4, delta=5/56. The pre-fix solver returned STRICT_SUFFICIENT_SYSTEM_INFEASIBLE with delta=0 and omitted the exact optimum. The regression test fails against the old implementation and passes after normalizing every matrix/RHS entry through _fraction before Gaussian elimination.
+
+Independent test evidence: 100 deterministic two-station rational LP fixtures are compared against a separate Cramer's-rule vertex enumerator (no use of the solver's _solve_square or _enumerate_vertices); all 100 match the exact optimum and lexicographic station vector. Coupled solver suite: 16 test methods PASS. Full Stage 3 reference suite: 25 tests PASS. GitHub Actions run `49077134099` on commit `8ba32e2b6324240a791984710aa834d37492ed1b` reports 236 EAX regression tests PASS. This is research-reference verification only.

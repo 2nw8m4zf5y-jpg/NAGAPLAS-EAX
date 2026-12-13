@@ -589,3 +589,16 @@ Only when all mandatory gates are satisfied may the contract be presented for fi
 - **Interpretation:** no independent mathematical findings were accepted or established. This is not a GigaChat API availability failure and not a contract verdict.
 - **Correction to review procedure:** retry the bounded Stage 3 review with PART-001 as the sole transmitted original PART source, retaining the candidate contract and exact solver snapshot. PART-002-specific source claims will remain explicitly UNKNOWN/UNDERSPECIFIED in that attempt unless supported by other transmitted evidence.
 - **Status:** GigaChat independent acceptance NOT ACCEPTED; retry pending; Stage 3 OPEN; Implementation Gate NOT AUTHORIZED.
+
+
+### EC-ADR006-20261213-08 — exact-rational Gaussian elimination defect and independent oracle
+
+- **Observed on:** 2026-12-13.
+- **Pre-fix reviewed commit:** `65d1af738244f0675a094b199f937eb78f56d682`.
+- **Defect:** `_solve_square` copied integer constraint coefficients into the augmented matrix and used true division during pivot normalization. Python `int / int` produces binary float, so the claimed exact-rational solver could silently generate float vertices and reject or mis-rank exact feasible points.
+- **Counterexample:** participants a,b; unit edges; fixed external stations u=0, v=3/4; f_ab(x)=x/2 and f_ba(x)=3x/4. Exact optimum: a=3/14, b=1/4, delta=5/56. Pre-fix output: STRICT_SUFFICIENT_SYSTEM_INFEASIBLE, delta=0.
+- **Correction:** every matrix coefficient and RHS value is normalized through `_fraction` before elimination. Integer inputs become exact Fraction values; bool/float inputs remain rejected by the existing exact-input guard.
+- **Regression evidence:** EPC-021 exact counterexample and 100 deterministic two-station rational fixtures compared against an independent Cramer's-rule vertex enumerator. Old implementation fails the exact counterexample and randomized oracle; corrected local copy passes. Coupled solver: 16 test methods PASS. Full Stage 3 suite: 25 tests PASS. Python syntax compilation PASS.
+- **Local verification hashes:** source `8c4b58261c8512d3193b3bc1cb07394292e53c4756c0b41c0bb491623f06efd0`; test `bd55a91e6287b2efa882b56ab8b0ed03dba020319b68fa103be56a1db1ca6eab`. Exact branch-source/test hashes are recorded in the Rev 2.6.2 snapshot.
+- **GigaChat review quality:** Issue #94 / run `49076676541` is NOT ACCEPTED; it marked the old arithmetic VERIFIED while missing the reproducible int/int float defect. The two contract-review attempts also failed strict source-citation quality gates. No independent audit is accepted.
+- **Status:** exact-rational integer normalization VERIFIED locally and CI-VERIFIED on commit `8ba32e2b6324240a791984710aa834d37492ed1b`; Stage 3 OPEN; production solver NOT IMPLEMENTED; Implementation Gate NOT AUTHORIZED.

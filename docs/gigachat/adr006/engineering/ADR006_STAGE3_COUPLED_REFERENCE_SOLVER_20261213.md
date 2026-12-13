@@ -55,7 +55,7 @@ A search cap never becomes an infeasibility result.
 
 ## 5. Executed fixtures and results
 
-Fourteen exact-rational coupled-solver tests PASS:
+Sixteen exact-rational coupled-solver tests PASS:
 1. empty pair-set bypass;
 2. missing nonparticipant input => NOT CERTIFIED;
 3. antiparallel pair with fixed external station u=3/4 => delta*=1/4;
@@ -112,3 +112,23 @@ The corrected source and EPC-020 regression were checked on the exact branch com
 - The separate owner-triggered GigaChat contract audit is tracked by Issue #91 and run `49076249067`; its result is not yet available at this record.
 
 CI success establishes only the configured checks on the exact commit above. It does not establish production solver correctness, independent mathematical acceptance, owner acceptance, or ADR-006 closure.
+
+
+## 9. Exact-rational arithmetic correction
+
+The pre-fix solver could perform Python integer true division during Gaussian elimination because the augmented matrix copied integer constraint coefficients unchanged. This was corrected in commit `8ba32e2b6324240a791984710aa834d37492ed1b` by normalizing every matrix coefficient and RHS value through `_fraction` before pivot division.
+
+Exact regression: participants a,b; unit edges; fixed external stations u=0, v=3/4; f_ab(x)=x/2 and f_ba(x)=3x/4. The exact optimum is a=3/14, b=1/4, delta=5/56. The old code returned STRICT_SUFFICIENT_SYSTEM_INFEASIBLE with delta=0. The new EPC-021 regression passes.
+
+An independent Cramer's-rule vertex enumerator (not using the solver's Gaussian elimination or vertex enumeration functions) was compared on 100 deterministic rational two-station fixtures. All 100 optima and lexicographic station vectors matched the corrected research solver.
+
+Local mounted-copy verification: coupled solver 16 test methods PASS; full Stage 3 reference suite 25 tests PASS; Python syntax compilation PASS. The exact branch source/test SHA-256 values are in the Rev 2.6.2 snapshot. GitHub Actions on the exact code commit is recorded below.
+
+
+## 10. GitHub Actions verification of exact-rational correction
+
+- Code/test/snapshot commit: `8ba32e2b6324240a791984710aa834d37492ed1b`.
+- GitHub Actions run `49077134099`: SUCCESS.
+- `validate`: SUCCESS; Python syntax validation PASS; complete EAX regression suite: **236 tests PASS**.
+- `analyze`: skipped for pull_request events by design.
+- The CI run is bound to the exact code commit above. It is not a GigaChat independent audit and does not establish production solver conformance or ADR-006 closure.
