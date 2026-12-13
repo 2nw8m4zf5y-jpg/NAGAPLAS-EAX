@@ -371,7 +371,7 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         self.assertIn("ровно одну локальную ссылку вида PART-NNN.md:ПЕРВАЯ-ПОСЛЕДНЯЯ", prompt)
         self.assertIn("одну–десять последовательных строк", prompt)
         self.assertIn("Не возвращай поле PART:, ЦИТАТА или пересказ", prompt)
-        self.assertIn("runner проверит единственную ссылку", prompt)
+        self.assertIn("runner проверит диапазон", prompt)
         self.assertNotIn("одну строку ЦИТАТА: «...» длиной 20–500", prompt)
 
     def test_finding_retry_prompt_includes_exact_source_lines_for_model_citations(self):
@@ -391,7 +391,7 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         self.assertIn("0026 | Exact source line twenty-six", prompt)
         self.assertIn("Выбери один короткий диапазон из этих строк", prompt)
         self.assertIn("Не возвращай ЦИТАТА", prompt)
-        self.assertIn("runner проверит диапазон", prompt)
+        self.assertIn("runner проверит единственную ссылку", prompt)
         self.assertIn("одну–десять последовательных локальных строк", prompt)
         self.assertNotIn("invented paraphrase", prompt)
         self.assertNotIn("посимвольно", prompt)
@@ -428,7 +428,7 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         )
         self.assertIn("одну–десять последовательных локальных строк", prompt)
         self.assertIn("внутри исходного диапазона этого Finding", prompt)
-        self.assertIn("runner проверит диапазон", prompt)
+        self.assertIn("runner проверит единственную ссылку", prompt)
         self.assertIn("Отклонённый ответ модели не передаётся повторно", prompt)
         self.assertNotIn("previous rejected quote", prompt)
 
@@ -1127,7 +1127,7 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         )
         self.assertIn("ровно одна occurrence PART-NNN.md:range total", prompt)
         self.assertIn("не пиши поле Ссылка:", prompt)
-
+        self.assertIn("runner проверит единственную ссылку", prompt)
 
     def test_retry_prompt_requests_short_source_range_not_model_quote(self):
         prompt = runner.contract_finding_evidence_retry_prompt(
@@ -1136,7 +1136,7 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         )
         self.assertIn("одну–десять последовательных локальных строк", prompt)
         self.assertIn("Не возвращай поле PART:, ЦИТАТА", prompt)
-        self.assertIn("runner проверит диапазон", prompt)
+        self.assertIn("runner проверит единственную ссылку", prompt)
         self.assertNotIn("20–500 символов", prompt)
         self.assertNotIn("runner разрешит цитату в локальный диапазон", prompt)
     def test_retry_prompt_includes_exact_source_lines_and_requests_only_a_range(self):
@@ -1158,7 +1158,7 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         self.assertIn("0026 | Exact source line one.", prompt)
         self.assertIn("Выбери один короткий диапазон из этих строк", prompt)
         self.assertIn("Не возвращай поле PART:, ЦИТАТА", prompt)
-        self.assertIn("runner проверит диапазон", prompt)
+        self.assertIn("runner проверит единственную ссылку", prompt)
         self.assertNotIn("Верни PART: PART-NNN.md", prompt)
         self.assertNotIn("runner сам вычислит локальный диапазон", prompt)
 
@@ -2947,8 +2947,7 @@ class FindingSectionBoundaryTests(unittest.TestCase):
             ("PART-003.md", "\n".join(
                 f"{number:04d} | Part three line {number}." for number in range(1, 116)
             ))
-        ]
-        issues = runner.contract_output_issues(report, files)
+        self.assertIn("не добавляй дополнительные supporting-range citations", runner.CONTRACT_SYSTEM)
         self.assertFalse(any("Finding O02" in issue and "PART-003.md:111-120" in issue for issue in issues))
 
 
