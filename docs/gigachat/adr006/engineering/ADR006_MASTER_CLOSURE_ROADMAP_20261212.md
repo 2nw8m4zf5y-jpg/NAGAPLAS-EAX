@@ -484,7 +484,7 @@ Only when all mandatory gates are satisfied may the contract be presented for fi
 5. Resolve the outstanding owner decisions and freeze the finite acceptance register.
 6. Run GigaChat contract review against the exact Rev 2.3 and active-piece artifact commit; reconcile every Finding with source-local citations.
 7. Implement and verify the complete rational multi-pair LP enumerator and primal/dual certificates on bounded graph fixtures. **Research milestone completed for the primary maximum-slack objective:** see EC-ADR006-20261213-17 and correction/CI verification EC-ADR006-20261213-18. Production-scale certificates and secondary-objective dual witnesses remain open.
-8. Specify the exact algebraic/certified comparison backend and safe branch-and-bound; benchmark only after correctness certificates exist.
+8. Specify the exact algebraic/certified comparison backend and safe branch-and-bound; benchmark only after correctness certificates exist. **Research design and pair-local Q(sqrt(D)) prototype recorded:** see EC-ADR006-20261213-19. Multi-pair compositum, integrated active-piece support and branch-and-bound implementation remain open.
 9. Begin the next bounded review task only after the corresponding source packet, Runner quality gate and acceptance criteria are pinned.
 10. Conduct the independent audit against the final candidate SHA.
 11. Present the exact final revision and evidence package for owner acceptance.
@@ -718,3 +718,16 @@ Only when all mandatory gates are satisfied may the contract be presented for fi
 - **Certificate boundary:** primary maximum common slack is certified for each finite rational active-piece assignment. Secondary minimum-total-trim and stable-ID lexicographic objectives are still selected by exhaustive vertex enumeration and are not separately dual-certified. Algebraic/binary64, production-scale and product conformance remain open.
 - **A–Z mapping:** activity/evidence only; no item state transition.
 - **Disposition:** bounded rational primary-objective certificate bundle and independent verifier CI-VERIFIED on the exact commit above. Stage 3 OPEN; ADR-006 OPEN; Implementation Gate NOT AUTHORIZED.
+
+
+### EC-ADR006-20261213-19 — pair-local algebraic direction prototype and safe branch-and-bound design
+
+- **Observed on:** 2026-12-13.
+- **Baseline:** Candidate Rev 2.7 §3.5.7; exact-rational active-piece generator; roadmap immediate action 8.
+- **Mathematical result:** exact dyadic endpoint coordinates \(v_i,v_j\) with positive squared norms \(Q_i,Q_j\) give \(D=Q_iQ_j\), \(c=(v_i\cdot v_j)/D\sqrt D\), and \(\sigma=(v_i\times v_j)/D\sqrt D\). Thus one directed pair's normalized coefficients belong to \(\mathbb Q(\sqrt D)\) and satisfy \(c^2+\sigma^2=1\) exactly.
+- **Prototype:** added a pair-local quadratic-surd arithmetic module and tests. It forms endpoint differences before normalization, performs exact sign decisions in one field, collapses rational-square radicands, and rejects non-finite, boolean, zero-length and cross-field operations. CI is pending.
+- **Multi-pair limitation:** coupled LP operations combine coefficients from multiple pair radicands; the field compositum can have degree up to \(2^r\) for r independent square classes. The pair-local primitive is not a coupled algebraic backend and is not integrated into active-piece generation.
+- **Design artifact:** ADR006_STAGE3_ALGEBRAIC_BACKEND_AND_SAFE_BRANCH_BOUND_20261213.md proposes a general real-algebraic representation, exact equality/sign handling, fail-closed degree/resource caps, and a branch-and-bound tree whose relaxations carry dual/Farkas certificates.
+- **Branch-and-bound rule:** dropping unassigned pair constraints is a relaxation; only certified infeasibility or a certified strict primary-slack upper bound permits pruning. Equal primary bounds cannot be pruned while secondary lexicographic objectives remain unresolved.
+- **A–Z mapping:** research activity only; no item state transition.
+- **Disposition:** pair-local Q(sqrt(D)) primitive IMPLEMENTED / CI PENDING; general compositum and branch-and-bound PROPOSED / NOT IMPLEMENTED. Stage 3 OPEN; ADR-006 OPEN; Implementation Gate NOT AUTHORIZED.

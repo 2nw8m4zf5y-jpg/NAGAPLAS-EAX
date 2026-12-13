@@ -233,3 +233,7 @@ The pairwise generator has a small finite upper bound, but the complete assignme
 **Implementation Gate:** `NOT AUTHORIZED`.  
 **Owner acceptance:** `NOT PERFORMED`.  
 **Independent GigaChat review:** `PENDING`.
+
+## 11. Pair-local algebraic direction extension boundary
+
+A separate research primitive now represents exact normalized direction coefficients from finite binary64 endpoints in the pair-local field Q(sqrt(D)); see ADR006_STAGE3_ALGEBRAIC_BACKEND_AND_SAFE_BRANCH_BOUND_20261213.md and .github/scripts/adr006_quadratic_surd.py. It is not integrated into enumerate_active_pieces. The active-piece generator in this report remains exact-rational only. The multi-pair coupled LP requires a compositum/general real-algebraic backend and must return NOT CERTIFIED until that backend is available and verified.

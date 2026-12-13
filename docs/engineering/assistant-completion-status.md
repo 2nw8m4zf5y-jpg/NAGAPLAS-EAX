@@ -442,6 +442,8 @@ The following A–Z items were materially exercised by the ADR-006 Stage 3 resea
 
 **Additional Stage 3 evidence (EC-ADR006-20261213-18):** primary maximum-slack primal/dual and Farkas certificate bundle, independently reconstructed and verified on bounded exact-rational multi-pair LP fixtures; exact commit d1794fc33e3d30a34ea45002b0ff4cad972a12be; workflow run 49117496753; 286 tests PASS, including six dedicated certificate methods. Activity mapping only, no A–Z state transition. Relevant existing mappings: L01, L17, O01, O03, O07, O09, O11, P03, P07, P08, P09, Q02, Q03, Q08, Q09, S01, S02, S03, S05, S06, S07, S08, S09, V01, V06, V07, V08, V09, V10, W04, W05, W06, W09, W10, Y03, Y04, Y05, Y06, Y10.
 
+**Additional Stage 3 evidence (EC-ADR006-20261213-19):** exact dyadic endpoint decoding and pair-local Q(sqrt(D)) direction arithmetic/sign primitive; general real-algebraic compositum and safe branch-and-bound design proposal; CI pending at event creation. Activity mapping only, no A–Z state transition. Relevant existing mappings: L01, L17, O01, O07, O09, P03, P07, P08, Q02, Q03, Q08, Q09, S01, S05, S06, W04, W05, W06, W09, V06, V08, V09, Y05, Y06, Y10.
+
 ## 5. Append-only transition history
 
 | Date | Event | State changes | Evidence |

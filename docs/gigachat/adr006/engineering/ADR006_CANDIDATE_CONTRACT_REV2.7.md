@@ -354,6 +354,19 @@ For a feasible bounded LP in \(n\) variables, a dual certificate can be chosen w
 
 **Proof boundary:** this bundle certifies the primary maximum common slack \(\delta\) over the finite rational assignment union. The existing exhaustive vertex enumeration still selects the secondary minimum-total-trim and stable-ID lexicographic tie-break; this certificate version does not emit separate dual witnesses for those secondary objectives. It is not a production certificate format, algebraic/binary64 backend, R-10/R-27 generation rule, or product conformance claim. Owner policy, independent audit and Implementation Gate remain separate. The generator and independent verifier are CI-VERIFIED on exact commit d1794fc33e3d30a34ea45002b0ff4cad972a12be (workflow run 49117496753): 286 tests passed, including all six certificate-specific methods; analyze was SKIPPED by pull_request policy.
 
+
+### 3.5.12 Exact algebraic directions and safe search (research proposal)
+
+For finite binary64 endpoint coordinates, the proposed semantic input is the exact dyadic rational represented by each endpoint. Endpoint differences and squared lengths are formed exactly before normalization. For one directed pair, the normalized dot/cross coefficients lie in a pair-local quadratic field \(\mathbb Q(\sqrt D)\), where \(D=Q_iQ_j\).
+
+The pair-local reference primitive in ADR006_STAGE3_ALGEBRAIC_BACKEND_AND_SAFE_BRANCH_BOUND_20261213.md and adr006_quadratic_surd.py implements exact arithmetic and sign decisions in one such field. It is not yet integrated into active-piece generation. The coupled multi-pair LP may combine several independent radicands and therefore requires a verified compositum/general real-algebraic representation; a single quadratic-surd type MUST NOT be used across unrelated pair fields.
+
+The proposed general backend uses exact polynomial/root representations, rational isolating intervals, exact equality detection, and Sturm-style root isolation. Interval refinement may accelerate comparisons but MUST NOT replace exact zero detection. Degree, coefficient-height, and resource caps fail closed with NOT CERTIFIED.
+
+For safe branch-and-bound, a partial active-piece assignment may omit all unassigned pair constraints to form a relaxation. A verified dual bound is an upper bound for every completion; a verified Farkas witness proves all completions infeasible. Pruning on a strict primary-slack upper bound is safe. Equality with the incumbent is insufficient when the secondary trim/lexicographic tie-break remains unresolved. Search-tree coverage and every prune must be independently certifiable; cap exhaustion returns NOT CERTIFIED.
+
+This section is a research proposal, NOT OWNER-APPROVED. It does not amend R-10/R-27 semantics or authorize production implementation. See ADR006_STAGE3_ALGEBRAIC_BACKEND_AND_SAFE_BRANCH_BOUND_20261213.md.
+
 ## 4. Numerical and clearance candidate contract
 
 ### 4.1 Exact semantic model versus implementation
