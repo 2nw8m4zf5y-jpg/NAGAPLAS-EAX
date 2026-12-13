@@ -539,7 +539,7 @@ def solve_coupled_algebraic_vertex_reference(
                     "assignment_index": assignment_index,
                     "piece_indices": list(piece_indices),
                     "status": "INFEASIBLE",
-                    "certificate": farkas,
+                    "farkas_certificate": farkas,
                 })
                 continue
 
@@ -581,9 +581,12 @@ def solve_coupled_algebraic_vertex_reference(
                 "assignment_index": assignment_index,
                 "piece_indices": list(piece_indices),
                 "status": "OPTIMAL",
-                "primal_point": encoded_point,
-                "objective_value": _encode_element(assignment_value),
-                "certificate": dual,
+                "primal_certificate": {
+                    "kind": "ALGEBRAIC_PRIMAL_FEASIBILITY",
+                    "point": encoded_point,
+                    "objective_value": _encode_element(assignment_value),
+                },
+                "dual_certificate": dual,
             })
 
             station_values = {

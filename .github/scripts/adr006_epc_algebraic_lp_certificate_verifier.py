@@ -453,16 +453,14 @@ def verify_coupled_algebraic_certificate(pair_results, edges,
                 return False
             rows = _build_rows(station_ids, ordered_pairs, pair_map,
                                normalized_edges, fixed, expected_pieces, generators)
-            proof = record.get("certificate")
-            if not isinstance(proof, dict):
-                return False
             if record.get("status") == "INFEASIBLE":
-                if proof.get("kind") != "ALGEBRAIC_FARKAS_INFEASIBILITY":
+                proof = record.get("farkas_certificate")
+                if not isinstance(proof, dict) or proof.get("kind") != "ALGEBRAIC_FARKAS_INFEASIBILITY":
                     return False
                 if proof.get("normalization") != _encode_element(
                         _rational(-1, generators)):
                     return False
-                if "primal_point" in record or "objective_value" in record:
+                if "primal_certificate" in record or "dual_certificate" in record:
                     return False
                 if not _verify_multipliers(
                         rows, proof.get("multipliers"), generators,
@@ -470,23 +468,28 @@ def verify_coupled_algebraic_certificate(pair_results, edges,
                     return False
                 assignment_values.append(None)
             elif record.get("status") == "OPTIMAL":
-                point_raw = record.get("primal_point")
+                primal = record.get("primal_certificate")
+                dual = record.get("dual_certificate")
+                if (not isinstance(primal, dict) or
+                        primal.get("kind") != "ALGEBRAIC_PRIMAL_FEASIBILITY" or
+                        not isinstance(dual, dict) or
+                        dual.get("kind") != "ALGEBRAIC_DUAL_OPTIMALITY"):
+                    return False
+                point_raw = primal.get("point")
                 if not isinstance(point_raw, list) or len(point_raw) != n:
                     return False
                 point = tuple(_decode_element(x, generators) for x in point_raw)
                 if any(_cmp(_dot(row, point, generators), bound, generators) > 0
                        for row, bound in rows):
                     return False
-                value = _decode_element(record.get("objective_value"), generators)
+                value = _decode_element(primal.get("objective_value"), generators)
                 if _dot(objective, point, generators) != value:
                     return False
-                if proof.get("kind") != "ALGEBRAIC_DUAL_OPTIMALITY":
-                    return False
-                proof_value = _decode_element(proof.get("objective_value"), generators)
+                proof_value = _decode_element(dual.get("objective_value"), generators)
                 if proof_value != value:
                     return False
                 if not _verify_multipliers(
-                        rows, proof.get("multipliers"), generators,
+                        rows, dual.get("multipliers"), generators,
                         "ALGEBRAIC_DUAL_OPTIMALITY", objective, value):
                     return False
                 assignment_values.append(value)
@@ -515,7 +518,7 @@ def verify_coupled_algebraic_certificate(pair_results, edges,
         point = tuple(_decode_element(x, generators) for x in point_raw)
         if _dot(objective, point, generators) != maximum:
             return False
-        if records[best_index].get("primal_point") != point_raw:
+        if records[best_index].get("primal_certificate", {}).get("point") != point_raw:
             return False
         if _decode_element(global_optimum.get("objective_value"), generators) != maximum:
             return False

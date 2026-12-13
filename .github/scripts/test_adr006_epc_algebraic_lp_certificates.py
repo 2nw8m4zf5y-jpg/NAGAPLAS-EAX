@@ -64,7 +64,7 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         record = bundle["assignments"][0]
         self.assertEqual(record["status"], "OPTIMAL")
         self.assertEqual(
-            record["certificate"]["kind"], "ALGEBRAIC_DUAL_OPTIMALITY"
+            record["dual_certificate"]["kind"], "ALGEBRAIC_DUAL_OPTIMALITY"
         )
         self.assertEqual(
             result["candidate"]["delta"]["coefficients"],
@@ -136,7 +136,7 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         self.assertIsNone(result["candidate"])
         self.assertTrue(all(
             record["status"] == "INFEASIBLE"
-            and record["certificate"]["kind"] == "ALGEBRAIC_FARKAS_INFEASIBILITY"
+            and record["farkas_certificate"]["kind"] == "ALGEBRAIC_FARKAS_INFEASIBILITY"
             for record in result["certificate_bundle"]["assignments"]
         ))
         self.assertTrue(verify_coupled_algebraic_certificate(
@@ -166,7 +166,7 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
                 if record["status"] == "OPTIMAL"
                 else "ALGEBRAIC_FARKAS_INFEASIBILITY"
             )
-            self.assertEqual(record["certificate"]["kind"], expected)
+            self.assertEqual(record["dual_certificate"]["kind"], expected)
         self.assertTrue(verify_coupled_algebraic_certificate(
             pairs, edges, external, result
         ))
@@ -182,7 +182,7 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         external = {"u": F(0), "v": F(0)}
         result = solve_coupled_algebraic_vertex_reference(pairs, edges, external)
         damaged = copy.deepcopy(result)
-        entry = damaged["certificate_bundle"]["assignments"][0]["certificate"]["multipliers"][0]
+        entry = damaged["certificate_bundle"]["assignments"][0]["dual_certificate"]["multipliers"][0]
         entry["value"]["coefficients"][0] = ["999", "1"]
         self.assertFalse(verify_coupled_algebraic_certificate(
             pairs, edges, external, damaged
@@ -198,7 +198,7 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         damaged_farkas = copy.deepcopy(result)
         record = next(r for r in damaged_farkas["certificate_bundle"]["assignments"]
                       if r["status"] == "INFEASIBLE")
-        record["certificate"]["multipliers"][0]["value"]["coefficients"][0] = ["0", "1"]
+        record["farkas_certificate"]["multipliers"][0]["value"]["coefficients"][0] = ["0", "1"]
         self.assertFalse(verify_coupled_algebraic_certificate(
             pairs, edges, external, damaged_farkas
         ))
