@@ -42,7 +42,7 @@ For each graph edge `e=(A,B)` of length `ℓ_e>0`, the source's ownership partit
 τ_A,e ≥ 0,  τ_B,e ≥ 0,  τ_A,e + τ_B,e ≤ ℓ_e.
 ```
 
-Thus each endpoint station is bounded above by its edge length. Let `I` be the finite set of station variables and `P` the finite set of directed eligible pairs. The exact stable identifiers used for canonical ordering must be unique and source-defined.
+Thus each endpoint station is bounded above by its edge length. Let I_E be all endpoint station variables needed by edge-ownership constraints. Let I_P be the subset of station variables that participate in at least one directed eligible pair in P. Both orientations are included for every eligible unordered pair. If P is empty, the EPC optimizer is bypassed; no common slack is maximized and no trim station is inferred from EPC. If P is nonempty, every variable in I_P has an outgoing pair constraint. The exact stable identifiers used for canonical ordering must be unique and source-defined. Variables in I_E minus I_P remain governed by edge ownership and R-10/R-27, not by EPC positivity.
 
 **Source references:** `PART-009.md:44-61` (edge ownership partition); `PART-010.md:64-95` (EPC and short-wall regimes); `PART-011.md:1-73` (candidate tests and sufficient fast path). The mathematical pairwise derivation and coupled-constraint properties are recorded in the companion EPC oracle notes.
 
@@ -64,28 +64,23 @@ Under rational input coefficients `c,σ,h_i^L,h_i^R,h_j^L,h_j^R,L_j`, the breakp
 
 **Status:** PROVEN under the stated parametric-LP assumptions. This is a structural theorem, not evidence that the current Runner or a production solver computes the breakpoints correctly.
 
-## 4. Lemma 2 — strict inequalities are equivalent to a positive common slack
+## 4. Lemma 2 — strict pair inequalities are equivalent to positive common slack
 
-For a station vector `τ`, define the finite family of slacks:
+For a nonempty directed pair set P, define only the EPC pair slacks:
 
-```
-s_i(τ)  = τ_i
-s_ij(τ) = τ_i - f_ij(τ_j),  for each (i,j)∈P.
-```
+s_ij(τ) = τ_i - f_ij(τ_j), for each (i,j) in P.
 
-The strict sufficient system is feasible exactly when there exists a vector satisfying all edge constraints and all these slacks are strictly positive.
+The strict sufficient EPC system requires every s_ij to be positive, together with the edge-ownership constraints. Because P is finite and nonempty, any vector satisfying all strict pair inequalities has:
 
-Because `I` and `P` are finite, if such a vector exists then:
+δ = min_(i,j) in P s_ij(τ) > 0.
 
-```
-δ = min({s_i} ∪ {s_ij}) > 0.
-```
+Conversely, any δ>0 satisfying s_ij≥δ for every directed pair proves every required strict pair inequality. Moreover, f_ij(τ_j)≥0 because (v,r)=(0,0) is feasible. Since both orientations are included, every variable in I_P has an outgoing pair constraint and is positive whenever δ>0. A separate positivity slack for every variable in I_E is unnecessary and can incorrectly constrain an isolated/unpaired endpoint.
 
-Conversely, any `δ>0` satisfying `s_i≥δ` and `s_ij≥δ` proves every required strict inequality. Hence:
+**Theorem:** for nonempty P, the strict sufficient pairwise station system is feasible iff the maximum achievable common pair slack δ* is strictly positive.
 
-**Theorem:** the strict sufficient station system is feasible iff the maximum achievable common slack `δ*` is strictly positive.
+If P is empty, this theorem is not invoked: the EPC condition is vacuous and the optimizer is bypassed. Station/cap behavior remains with R-10/R-27.
 
-This transformation removes strict inequalities from the numerical feasibility subproblem. It does not introduce an arbitrary epsilon: `δ` is an optimization variable whose positivity is the exact decision criterion. Its units are length in the station parameter. It is **not** a Euclidean clearance guarantee and must not be named `delta_clear`.
+This transformation removes strict pair inequalities from the numerical feasibility subproblem. It does not introduce an arbitrary epsilon: δ is an optimization variable whose positivity is the exact decision criterion. Its units are length in the station parameter. It is not a Euclidean clearance guarantee and must not be named delta_clear.
 
 ## 5. Finite disjunctive-LP construction
 
@@ -100,19 +95,19 @@ with the intervals covering the complete bounded domain. Adjacent pieces must ag
 
 For one complete assignment `K=(k_p)_{p∈P}`, solve the following LP:
 
-**Variables:** all station variables `τ_i,e` and common slack `δ`.
+**Variables:** all endpoint station variables in I_E and common slack δ. Pairwise constraints use only variables in I_P.
 
 **Constraints:**
 
 ```
 α_p,k_p ≤ τ_j ≤ β_p,k_p                       for every p=(i,j)
 τ_i - a_p,k_p τ_j - b_p,k_p ≥ δ               for every p=(i,j)
-τ_i ≥ δ                                        for every station i
-τ_A,e + τ_B,e ≤ ℓ_e                            for every graph edge e
+τ_A,e ≥ 0, τ_B,e ≥ 0                      for every graph edge e
+τ_A,e + τ_B,e ≤ ℓ_e                         for every graph edge e
 δ ≥ 0
 ```
 
-The station constraints also imply finite upper bounds because the opposite endpoint station is nonnegative. Every assignment therefore defines a bounded closed polytope (or an empty one), so its LP optimum is attained.
+The explicit nonnegative edge-endpoint variables and finite edge lengths imply finite upper bounds. For nonempty P, the common slack is also bounded because every participating station has an outgoing pair inequality and is bounded by its edge length. Every assignment therefore defines a bounded closed polytope (or an empty one), so its LP optimum is attained.
 
 There are finitely many assignments, at most:
 
@@ -130,7 +125,7 @@ For exact rational data, each subproblem can be solved with exact rational LP ar
 
 ## 6. Completeness proof and scope boundary
 
-Take any station vector satisfying the strict sufficient system. For every directed pair, the value `τ_j` belongs to at least one affine-piece interval. Select one such interval for each pair. The vector satisfies the corresponding segment LP constraints with `δ` equal to the minimum of its finitely many positive station and pairwise slacks. Thus at least one enumerated LP has an optimum greater than zero.
+Assume P is nonempty. Take any endpoint station vector satisfying every strict pair inequality and the edge-ownership constraints. For every directed pair, the value τ_j belongs to at least one affine-piece interval. Select one such interval for each pair. The vector satisfies the corresponding segment LP constraints with δ equal to the minimum of its finitely many positive pairwise slacks. Thus at least one enumerated LP has an optimum greater than zero. No slack term is taken over unpaired endpoint stations. If P is empty, bypass the optimizer as stated in §2 and §4.
 
 Conversely, if an enumerated LP has `δ>0`, its selected affine formulas equal the respective `f_ij` values throughout their selected intervals. Its constraints therefore imply `τ_i>f_ij(τ_j)` for every directed pair, and all edge ownership inequalities hold.
 
@@ -197,3 +192,14 @@ All tests are proposed. None was run against NAGAPLAS production code. No execut
 - Operation-level numerical/SAT error proof and target compiler/runtime conformance.
 
 **Non-claims:** this note does not close C-02/R-08, does not complete any of the five GigaChat source batches, does not amend the ADR source or PART files, does not establish production behavior, and does not authorize implementation. ADR-006 remains `INCOMPLETE / NOT ACCEPTED`; C-02/R-08 remains `OPEN / BLOCKED`; Implementation Gate remains `NOT AUTHORIZED`.
+
+
+## 8. 2026-12-13 correction — pair-participant versus edge-endpoint station sets
+
+The earlier draft used a universal row tau_i>=delta for every station in its index set without specifying whether that set excluded isolated/unpaired endpoint stations. This is ambiguous and can overconstrain EPC when the variable set includes an endpoint with no outgoing pair.
+
+The corrected formulation defines I_P (pair participants) separately from I_E (all endpoint stations needed for edge ownership), removes the universal station-slack row, and relies on f_ij>=0 plus both pair orientations to imply positive stations for I_P. Variables in I_E minus I_P receive only their edge-ownership constraints and R-10/R-27 station/cap rules. An empty P bypasses the optimizer.
+
+This correction aligns the standalone note with Candidate Rev 2.2/2.3. It does not close the active-piece generator or multi-pair solver; see Candidate Rev 2.3 and ADR006_STAGE3_ACTIVE_PIECE_ENUMERATION_20261213.md for the constructive pairwise breakpoint algorithm and its separate evidence.
+
+**Status:** variable-scope ambiguity corrected in this research note; owner acceptance and complete solver verification remain open.
