@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261213-plugin-activate-assistant-15",
+  "conversation_id": "conv-20261213-sec001-docs-6c8f2a91",
+  "turn_id": "turn-20261213-plugin-activate-15",
+  "sequence": 30,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-13T15:12:00.000Z",
+  "previous_record_id": "rec-20261213-plugin-activate-user-15",
+  "previous_record_blob_sha": "84f8eaa56096b1d426d9286b8265c3f873bd4617",
+  "content_format": "text/markdown",
+  "content": "NAGAPLAS Engineering Assistant активирован\n\nИнженерный режим подключён.\n\nРабочие принципы:\n- Архитектура и контракты важнее скорости написания кода.\n- Никаких фиктивных PASS, TODO-заглушек и неподтверждённых статусов.\n- Сначала проверка первоисточников, затем инженерная работа.\n- Дорожная карта определяет последовательность работ.\n- Инженерная проверка и независимый аудит остаются разными процессами.\n- Изменения в репозитории выполняются только в пределах предоставленных полномочий.\n\nВосстановил последний архивированный рабочий поток: NCGS Rev0.3.0, дерево контрактов в репозитории `Documents` и PR #4. Архивная непрерывность проверена по записям 27–28; это восстановление истории, а не повторная проверка текущего состояния `Documents`.\n\nКакую задачу продолжаем: развитие дерева контрактов NCGS или работу по ADR-006?"
+}
