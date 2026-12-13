@@ -44,14 +44,21 @@ Counterexample: hash the Rev0.3.0 Markdown while PROPOSED. Owner then approves t
 Correction: remove mutable current lifecycle/approval fields from normative Markdown. Keep them only in metadata sidecars and append-only decision/transition records. Preserve old Rev0.3.0 bytes in Git history and record predecessor blob SHA.
 
 ### NCGS-F-002 — Transition schema accepts impossible lifecycle transitions
-Severity: HIGH. Category: state-machine integrity/schema false positive. Status: VERIFIED by executable counterexample in the audit branch.
+Severity: HIGH. Category: state-machine integrity/schema false positive. Status: VERIFIED by exact-content local execution.
 
-Rev0.3 §24.3 defines an explicit transition table. The event schema constrains the approve actor and escalation state pair but not the complete allowed from/event/to relation. It therefore accepts from_state=DRAFT, event_type=approve, to_state=ACTIVE, although only IN_REVIEW→approve→APPROVED is allowed.
+Rev0.3 §24.3 defines an explicit transition table. The source event schema constrains the approve actor and escalation state pair but not the complete from/event/to relation. It accepts from_state=DRAFT, event_type=approve, to_state=ACTIVE, although only IN_REVIEW→approve→APPROVED is allowed.
+
+Evidence:
+- source schema blob SHA 7c27e786d3094bb8f4a69471e55990bc30102734;
+- candidate schema blob SHA e512cb71acb13de45d93275512c12441358e8c4d;
+- independent oracle blob SHA 1ab332110de2d97fcdbf7d37ec4ed1b17ec75894;
+- test file blob SHA d17028f1bf40140a82883442d542717b0de24ce9;
+- local run NCGS-LIFECYCLE-LOCAL-001: 15 tests PASS; 972 state/event/target combinations checked; all 19 normative rows accepted by candidate schema; invalid approval rejected.
 
 Correction: encode the full transition matrix in schema and independently in a semantic validator. Cross-record authorization, conflict, hash, graph and migration checks remain semantic checks; JSON Schema alone cannot prove them.
 
 ### NCGS-F-003 — INITIALIZE and TRANSITION_REJECTED are schema-visible but normatively undefined
-Severity: MEDIUM. Category: lifecycle completeness. Status: VERIFIED as a specification gap.
+Severity: MEDIUM. Category: lifecycle completeness. Status: VERIFIED as a specification gap; candidate remedy tested.
 
 The schema enum includes INITIALIZE and TRANSITION_REJECTED. §26.8 requires an initial lifecycle event, but §24.3 does not define INITIALIZE. The document says failed transitions MUST NOT mutate current state, but it does not define TRANSITION_REJECTED event/projection semantics.
 
@@ -59,7 +66,7 @@ Candidate semantics (PROPOSED, not owner-approved):
 - INITIALIZE: first event; from_state=null; to_state=DRAFT; sequence=1; previous_event_hash=null; authorized creator.
 - TRANSITION_REJECTED: append-only audit event; from_state and to_state equal unchanged current state; non-empty reason; no state projection mutation.
 
-Correction: define both event types and enforce them in schema and semantic validator.
+Correction: define both event types and enforce them in the schema and semantic validator.
 
 ### NCGS-F-004 — Bootstrap/acceptance criteria need an executable pre-approval path
 Severity: MEDIUM. Category: adoption/acceptance. Status: UNDERSPECIFIED.
@@ -73,8 +80,16 @@ Severity: MEDIUM. Category: schema strictness. Status: INVESTIGATING.
 
 Several nested object schemas omit additionalProperties, whose JSON Schema default is true. Top-level records reject unknown fields, but nested metadata, relations, baseline contract items, evidence source/execution/artifact references, delegation, revocation and human-attestation objects may accept unrecognized nested properties. Whether this is a defect depends on the intended extension/version policy; the normative source does not yet settle that policy.
 
+## Local test execution evidence
+The exact source schema, candidate schema, oracle and test-file bytes were reconstructed in a temporary local test tree and checked against their Git blob SHA-1 values before execution. Command:
+python -m unittest discover -s .github/scripts -p test_ncgs_lifecycle_oracle.py -v
+
+Environment: Linux x86_64; Python 3.13.5; jsonschema 4.26.0. Result: exit code 0; 15 tests in 0.089 seconds; OK. Stdout was empty; stderr contained the unittest report plus a non-fatal spreadsheet-runtime warmup traceback from the host Python environment. The traceback did not affect test execution. This is local execution, not GitHub Actions CI.
+
+GitHub Actions for EAX PR #96: no workflow run was returned for the audit branch at the time of this record. Do not claim CI verification.
+
 ## Candidate correction boundary
-The candidate schema and lifecycle oracle are research artifacts. They do not verify signatures, event hashes, graph closure, authority identity, evidence revocation, delegation validity, deterministic JCS hashes or baseline generation. They are not a full NCGS conformance validator.
+The candidate schema and lifecycle oracle do not verify signatures, event hashes, graph closure, authority identity, evidence revocation, delegation validity, deterministic JCS hashes or baseline generation. They are not a full NCGS conformance validator.
 
 ## Next bounded action
-Run exact-commit EAX CI for the lifecycle oracle; correct failures without weakening assertions. Then prepare the smallest evidence-backed patch in the existing NCGS source file on Documents PR #4, update the corresponding schema/tests, run Documents CI on the exact new PR head, read back the changed files, and update the change ledger and sync register.
+Prepare the smallest evidence-backed patch in the existing NCGS source file on Documents PR #4, update the corresponding schema/tests, run the Documents workflow on the exact new PR head, read back the changed files, and update the change ledger and sync register.
