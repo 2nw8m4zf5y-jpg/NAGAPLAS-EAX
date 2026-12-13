@@ -365,12 +365,13 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
             ("a", "b"): piece,
             ("b", "a"): piece,
         }
-        edges = (("a", "b", F(1)),)
-        first = solve_coupled_algebraic_vertex_reference(pairs, edges, {})
+        edges = (("a", "u", F(1)), ("b", "v", F(1)))
+        external = {"u": F(0), "v": F(0)}
+        first = solve_coupled_algebraic_vertex_reference(pairs, edges, external)
         permuted_pairs = dict(reversed(list(pairs.items())))
         permuted_edges = tuple(reversed(edges))
         second = solve_coupled_algebraic_vertex_reference(
-            permuted_pairs, permuted_edges, {}
+            permuted_pairs, permuted_edges, external
         )
         self.assertEqual(first["station_ids"], second["station_ids"])
         self.assertEqual(first["candidate"], second["candidate"])
@@ -385,7 +386,7 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
              second["secondary_certificate_bundle"]["assignments"]],
         )
         self.assertTrue(verify_coupled_algebraic_certificate(
-            permuted_pairs, permuted_edges, {}, second
+            permuted_pairs, permuted_edges, external, second
         ))
 
     def test_station_id_with_unpaired_surrogate_is_rejected(self):
