@@ -27,3 +27,6 @@
 
 
 | NCGS-E-017 | Final EAX exact-head CI | EAX NCGS audit PR run 49147475652 and push run 49147469416; repository validation PR run 49147475661 | EAX exact commit 51db275af297016bebd7f703bc10abd51fcdb3ed; jobs 151186405208 / 151186385262 / 151186405352 | SUCCESS; 232 tests in 0.127s; validate job SUCCESS; analyze SKIPPED | No external GigaChat review; workflow Analyze was skipped by policy |
+
+
+| NCGS-E-018 | Final exact EAX research head | NCGS audit PR run 49147575638 and push run 49147571554; repository validation PR run 49147575630 | EAX exact commit 27e315f9d7e945ecc07f0e3bc3f40450be1a557b; jobs 151186727148 / 151186714490 / 151186727005 | SUCCESS; 232 tests in 0.159s PR and 0.129s push; validate job SUCCESS; analyze SKIPPED | No GigaChat review; workflow Analyze skipped by policy |

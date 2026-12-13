@@ -180,3 +180,8 @@ No full graph validator, approval-decision schema, trusted actor/key registry, m
 ## Final read-back checkpoint — HRA-001
 
 The complete EAX research branch at commit `51db275af297016bebd7f703bc10abd51fcdb3ed` passed the NCGS audit workflow on the exact commit: PR run 49147475652 and push run 49147469416, 232 tests in 0.127 seconds, job 151186405208. The repository validation workflow also passed its `validate` job in PR run 49147475661 (job 151186405352); its separate `analyze` job was SKIPPED by workflow policy. This is not a GigaChat review. Documents CI remains verified on exact Documents commit `d4dbb3c34d12bbf28941425eca99df43a149a954` (PR 49146757782 / push 49146752118, 13 tests). Both PRs remain open Drafts; both main branches are unchanged.
+
+
+## Final branch verification — 2026-12-13
+
+After the research artifacts and handoff were committed at EAX head `27e315f9d7e945ecc07f0e3bc3f40450be1a557b`, the NCGS audit workflow passed on that exact commit: PR run 49147575638 (job 151186727148) and push run 49147571554 (job 151186714490). The PR run executed 232 tests in 0.159 seconds; the push run executed 232 tests in 0.129 seconds. Both outputs ended `OK`. The repository validation PR run 49147575630 passed its `validate` job; `analyze` was SKIPPED by workflow policy. This is not a GigaChat review.
