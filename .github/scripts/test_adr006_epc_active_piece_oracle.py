@@ -83,15 +83,15 @@ def pythagorean_unit_pair(rng):
 class ActivePieceOracleTests(unittest.TestCase):
     def test_exact_source_fixtures(self):
         cases = (
-            # PART-011.md: exact near-parallel clipped fixture.
+            # ADR006_C02_EPC_PAIRWISE_ORACLE_20261212.md §7.7: exact near-parallel clipped fixture.
             (F(9999, 10001), F(200, 10001),
              F(1, 20), F(1, 25), F(1, 5), F(2, 9),
              F(7, 5), F(70057, 49995)),
-            # PART-011.md: exact near-antiparallel clipped fixture.
+            # ADR006_C02_EPC_PAIRWISE_ORACLE_20261212.md §7.7: exact near-antiparallel clipped fixture.
             (F(-9999, 10001), F(200, 10001),
              F(1, 20), F(1, 25), F(1, 5), F(2, 9),
              F(7, 5), F(8, 9999)),
-            # PART-011.md: six-vertex extremal clipped fixture.
+            # ADR006_C02_EPC_PAIRWISE_ORACLE_20261212.md §7.8: six-vertex extremal clipped fixture.
             (F(-35, 37), F(12, 37),
              F(1, 13), F(2, 5), F(9, 23), F(2, 5),
              F(5, 4), F(108, 851)),
