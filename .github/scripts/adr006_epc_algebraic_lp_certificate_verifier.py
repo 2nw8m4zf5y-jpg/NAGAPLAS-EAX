@@ -212,6 +212,16 @@ def _input_element(value, generators):
     return _rational(_q(value), generators)
 
 
+
+def _station_id_key(value):
+    """Canonical stable-ID ordering: strict UTF-8 bytes, without normalization."""
+    if not isinstance(value, str) or not value:
+        raise ValueError("INVALID_STATION_ID")
+    try:
+        return value.encode("utf-8", errors="strict")
+    except UnicodeEncodeError as error:
+        raise ValueError("INVALID_STATION_ID_UTF8") from error
+
 def _normalize_inputs(pair_results, edges, external_stations, generators):
     pair_results = dict(pair_results or {})
     edges = tuple(edges or ())
@@ -222,9 +232,10 @@ def _normalize_inputs(pair_results, edges, external_stations, generators):
     seen_edges = set()
     normalized_edges = []
     for a, b, raw_length in edges:
-        if (not isinstance(a, str) or not a or not isinstance(b, str)
-                or not b or a == b):
+        if a == b:
             raise ValueError("invalid edge station identifiers")
+        _station_id_key(a)
+        _station_id_key(b)
         length = _q(raw_length)
         key = frozenset((a, b))
         if length <= 0 or key in seen_edges:
@@ -239,9 +250,10 @@ def _normalize_inputs(pair_results, edges, external_stations, generators):
     pairs = {}
     participants = set()
     for raw_key, result in pair_results.items():
-        if (not isinstance(raw_key, tuple) or len(raw_key) != 2
-                or any(not isinstance(x, str) or not x for x in raw_key)):
+        if not isinstance(raw_key, tuple) or len(raw_key) != 2:
             raise ValueError("invalid directed pair key")
+        for station_id in raw_key:
+            _station_id_key(station_id)
         i, j = raw_key
         if i == j or (i, j) in pairs:
             raise ValueError("invalid or duplicate directed pair")
@@ -305,7 +317,7 @@ def _normalize_inputs(pair_results, edges, external_stations, generators):
     fixed = {station: _q(value) for station, value in external_stations.items()}
     if any(value < 0 for value in fixed.values()):
         raise ValueError("negative external station")
-    return (tuple(sorted(participants)), tuple(sorted(pairs)), pairs,
+    return (tuple(sorted(participants, key=_station_id_key)), tuple(sorted(pairs, key=lambda pair: (_station_id_key(pair[0]), _station_id_key(pair[1])))), pairs,
             tuple(normalized_edges), fixed, nonparticipants)
 
 
@@ -403,13 +415,230 @@ def _verify_multipliers(rows, entries, generators, kind, objective=None,
     return False
 
 
+
+def _append_equality(rows, coefficients, value):
+    coefficients = tuple(coefficients)
+    rows.append((coefficients, value))
+    rows.append((tuple(_neg(item) for item in coefficients), _neg(value)))
+
+
+def _verify_secondary_stage(rows, stage, objective, expected_objective,
+                            generators):
+    if not isinstance(stage, dict):
+        return None
+    point_raw = stage.get("primal_point")
+    if not isinstance(point_raw, list) or len(point_raw) != len(objective):
+        return None
+    point = tuple(_decode_element(item, generators) for item in point_raw)
+    if any(_cmp(_dot(row, point, generators), bound, generators) > 0
+           for row, bound in rows):
+        return None
+    value = _decode_element(stage.get("value"), generators)
+    if _dot(objective, point, generators) != value:
+        return None
+    dual = stage.get("dual_certificate")
+    if not isinstance(dual, dict) or dual.get("kind") != "ALGEBRAIC_DUAL_OPTIMALITY":
+        return None
+    dual_value = _decode_element(dual.get("objective_value"), generators)
+    if dual_value != _neg(value):
+        return None
+    if not _verify_multipliers(
+            rows, dual.get("multipliers"), generators,
+            "ALGEBRAIC_DUAL_OPTIMALITY", expected_objective, dual_value):
+        return None
+    return point, value
+
+
+def _verify_secondary_lexicographic_bundle(
+        secondary, primary_bundle, result, station_ids, ordered_pairs,
+        pair_map, normalized_edges, fixed, assignment_values, primary_records,
+        maximum, generators):
+    if not isinstance(secondary, dict):
+        return False
+    if secondary.get("schema") != "nagaplas.epc-coupled-algebraic-lexicographic-certificate.v1":
+        return False
+    if secondary.get("field_generators") != primary_bundle.get("field_generators"):
+        return False
+    if secondary.get("station_ids") != list(station_ids):
+        return False
+    if _decode_element(secondary.get("primary_delta"), generators) != maximum:
+        return False
+    if secondary.get("assignment_tie_break") != (
+            "LOWEST_ASSIGNMENT_INDEX_AFTER_IDENTICAL_COMPLETE_STATION_VECTOR"):
+        return False
+
+    primary_ties = [
+        index for index, value in enumerate(assignment_values)
+        if value is not None and value == maximum
+    ]
+    if (type(secondary.get("assignment_count")) is not int
+            or secondary["assignment_count"] != len(primary_ties)):
+        return False
+    secondary_records = secondary.get("assignments")
+    if not isinstance(secondary_records, list) or len(secondary_records) != len(primary_ties):
+        return False
+    by_index = {}
+    record_indices = []
+    for record in secondary_records:
+        if not isinstance(record, dict):
+            return False
+        index = record.get("assignment_index")
+        if type(index) is not int or index in by_index or index not in primary_ties:
+            return False
+        by_index[index] = record
+        record_indices.append(index)
+    if set(by_index) != set(primary_ties) or record_indices != sorted(primary_ties):
+        return False
+
+    n = len(station_ids) + 1
+    zero = _zero(generators)
+    one = _rational(1, generators)
+    delta_index = len(station_ids)
+    delta_coefficients = tuple(
+        one if coordinate == delta_index else zero for coordinate in range(n)
+    )
+    total_trim_coefficients = tuple(
+        one if coordinate < len(station_ids) else zero for coordinate in range(n)
+    )
+    station_coefficients = [
+        tuple(one if coordinate == index else zero for coordinate in range(n))
+        for index in range(len(station_ids))
+    ]
+
+    local_total_trim = {}
+    expected_stage_counts = {index: 1 for index in primary_ties}
+    final_points = {}
+    for index in primary_ties:
+        primary_record = primary_records[index]
+        rows = _build_rows(
+            station_ids, ordered_pairs, pair_map, normalized_edges, fixed,
+            primary_record["piece_indices"], generators
+        )
+        _append_equality(rows, delta_coefficients, maximum)
+        stages = by_index[index].get("stages")
+        if not isinstance(stages, list) or not stages:
+            return False
+        first = stages[0]
+        if first.get("objective") != "MIN_TOTAL_TRIM" or "station_id" in first:
+            return False
+        negative_total = tuple(_neg(value) for value in total_trim_coefficients)
+        verified = _verify_secondary_stage(
+            rows, first, total_trim_coefficients, negative_total, generators
+        )
+        if verified is None:
+            return False
+        point, value = verified
+        local_total_trim[index] = value
+        final_points[index] = point
+
+    global_total_trim = min(local_total_trim.values(), key=cmp_to_key(
+        lambda left, right: _cmp(left, right, generators)
+    ))
+    global_optimum = secondary.get("global_optimum")
+    if not isinstance(global_optimum, dict):
+        return False
+    if _decode_element(global_optimum.get("delta"), generators) != maximum:
+        return False
+    if _decode_element(global_optimum.get("total_trim"), generators) != global_total_trim:
+        return False
+
+    active = [
+        index for index in primary_ties
+        if local_total_trim[index] == global_total_trim
+    ]
+    global_station_values = {}
+    for coordinate, station_id in enumerate(station_ids):
+        local_values = {}
+        for index in active:
+            primary_record = primary_records[index]
+            rows = _build_rows(
+                station_ids, ordered_pairs, pair_map, normalized_edges, fixed,
+                primary_record["piece_indices"], generators
+            )
+            _append_equality(rows, delta_coefficients, maximum)
+            _append_equality(rows, total_trim_coefficients, global_total_trim)
+            for previous, previous_id in enumerate(station_ids[:coordinate]):
+                _append_equality(
+                    rows, station_coefficients[previous],
+                    global_station_values[previous_id]
+                )
+            stages = by_index[index]["stages"]
+            stage_position = coordinate + 1
+            if len(stages) <= stage_position:
+                return False
+            stage = stages[stage_position]
+            if (stage.get("objective") != "MIN_STATION"
+                    or stage.get("station_id") != station_id):
+                return False
+            negative_station = tuple(
+                _neg(value) for value in station_coefficients[coordinate]
+            )
+            verified = _verify_secondary_stage(
+                rows, stage, station_coefficients[coordinate],
+                negative_station, generators
+            )
+            if verified is None:
+                return False
+            point, value = verified
+            local_values[index] = value
+            final_points[index] = point
+            expected_stage_counts[index] += 1
+
+        global_value = min(local_values.values(), key=cmp_to_key(
+            lambda left, right: _cmp(left, right, generators)
+        ))
+        global_station_values[station_id] = global_value
+        active = [index for index in active if local_values[index] == global_value]
+
+    for index in primary_ties:
+        if len(by_index[index]["stages"]) != expected_stage_counts[index]:
+            return False
+    if not active:
+        return False
+    selected_index = min(active)
+    if type(global_optimum.get("assignment_index")) is not int:
+        return False
+    if global_optimum["assignment_index"] != selected_index:
+        return False
+    encoded_global_stations = {
+        station: _encode_element(value)
+        for station, value in global_station_values.items()
+    }
+    if global_optimum.get("station_values") != encoded_global_stations:
+        return False
+
+    candidate = result.get("candidate")
+    if not isinstance(candidate, dict) or candidate.get("assignment_index") != selected_index:
+        return False
+    expected_point = final_points[selected_index]
+    expected_point_raw = [_encode_element(value) for value in expected_point]
+    if candidate.get("primal_point") != expected_point_raw:
+        return False
+    if _decode_element(candidate.get("delta"), generators) != maximum:
+        return False
+    expected_pair_values = {
+        station: _encode_element(expected_point[index])
+        for index, station in enumerate(station_ids)
+    }
+    if candidate.get("pair_station_values") != expected_pair_values:
+        return False
+    expected_station_values = {
+        station: _encode_q(value) for station, value in fixed.items()
+    }
+    expected_station_values.update(expected_pair_values)
+    if candidate.get("station_values") != expected_station_values:
+        return False
+    return result.get("selection_semantics") == (
+        "PRIMARY_DELTA_AND_SECONDARY_LEXICOGRAPHIC_CERTIFIED"
+    )
+
 def verify_coupled_algebraic_certificate(pair_results, edges,
                                          external_stations, result):
-    """Independently verify all assignment proofs and the global primary optimum.
+    """Independently verify all assignment proofs and the complete lexicographic optimum.
 
-    The proof certifies the primary common-slack objective delta. The solver's
-    secondary station/assignment tie-break is diagnostic and is not certified
-    by this certificate schema.
+    The primary bundle certifies maximum common slack. The separate secondary
+    bundle certifies minimum total trim, each stable-ID station coordinate and
+    the final canonical assignment-index tie-break.
     """
     try:
         bundle = result["certificate_bundle"]
@@ -501,11 +730,20 @@ def verify_coupled_algebraic_certificate(pair_results, edges,
                     if value is not None]
         global_optimum = bundle.get("global_optimum")
         if not feasible:
-            return (global_optimum is None and
-                    result.get("status") == "STRICT_SUFFICIENT_SYSTEM_INFEASIBLE" and
-                    result.get("candidate") is None)
-        maximum = max((value for value, _ in feasible),
-                      key=lambda x: _sign(x, generators))
+            return (global_optimum is None
+                    and result.get("status") == "STRICT_SUFFICIENT_SYSTEM_INFEASIBLE"
+                    and result.get("candidate") is None
+                    and result.get("secondary_certificate_bundle") is None
+                    and result.get("selection_semantics") == (
+                        "PRIMARY_DELTA_CERTIFIED; NO_SECONDARY_SELECTION"
+                    )
+                    and bundle.get("selection_semantics") == (
+                        "PRIMARY_DELTA_CERTIFIED; NO_SECONDARY_SELECTION"
+                    ))
+        maximum = max(
+            (value for value, _ in feasible),
+            key=cmp_to_key(lambda left, right: _cmp(left, right, generators)),
+        )
         if not isinstance(global_optimum, dict):
             return False
         best_index = global_optimum.get("assignment_index")
@@ -570,9 +808,14 @@ def verify_coupled_algebraic_certificate(pair_results, edges,
                 "POSITIVE_SLACK_CANDIDATE" if _sign(maximum, generators) > 0
                 else "NONPOSITIVE_SLACK_CANDIDATE"):
             return False
-        if bundle.get("selection_semantics") != "PRIMARY_DELTA_CERTIFIED; SECONDARY_TIE_BREAK_NOT_CERTIFIED":
+        if bundle.get("selection_semantics") != (
+                "PRIMARY_DELTA_CERTIFIED; SECONDARY_LEXICOGRAPHIC_CERTIFIED_IN_SEPARATE_BUNDLE"):
             return False
-        return True
+        return _verify_secondary_lexicographic_bundle(
+            result.get("secondary_certificate_bundle"), bundle, result,
+            station_ids, ordered_pairs, pair_map, normalized_edges, fixed,
+            assignment_values, records, maximum, generators
+        )
     except (KeyError, TypeError, ValueError, ZeroDivisionError, ArithmeticError,
             AttributeError, IndexError):
         return False
