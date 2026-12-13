@@ -478,6 +478,7 @@ def _verify_secondary_lexicographic_bundle(
     if not isinstance(secondary_records, list) or len(secondary_records) != len(primary_ties):
         return False
     by_index = {}
+    record_indices = []
     for record in secondary_records:
         if not isinstance(record, dict):
             return False
@@ -485,7 +486,8 @@ def _verify_secondary_lexicographic_bundle(
         if type(index) is not int or index in by_index or index not in primary_ties:
             return False
         by_index[index] = record
-    if set(by_index) != set(primary_ties):
+        record_indices.append(index)
+    if set(by_index) != set(primary_ties) or record_indices != sorted(primary_ties):
         return False
 
     n = len(station_ids) + 1
