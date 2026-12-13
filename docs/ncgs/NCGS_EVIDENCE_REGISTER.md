@@ -30,3 +30,6 @@
 
 
 | NCGS-E-018 | Final exact EAX research head | NCGS audit PR run 49147575638 and push run 49147571554; repository validation PR run 49147575630 | EAX exact commit 27e315f9d7e945ecc07f0e3bc3f40450be1a557b; jobs 151186727148 / 151186714490 / 151186727005 | SUCCESS; 232 tests in 0.159s PR and 0.129s push; validate job SUCCESS; analyze SKIPPED | No GigaChat review; workflow Analyze skipped by policy |
+
+
+| NCGS-E-019 | Current mandate transcript fidelity correction | EAX Conversation Archive stream conv-20261213-sec001-docs-6c8f2a91 | Archive commit e3c33e0692bc8c6ba220e56ef374823d3e7487af; original seq41 blob 5ddb4c357d9d6a2e7e26f7f35fca6101c3468964; corrected body blob 203d7889d20867b97e162aadd23c0728eba4fe85; correction manifest blob 7927c243b6c0f113fdcba3d31c6ec5e3997b2c87; correction assistant record blob ac88f4c459a37494a061544cbde9d5461e521bb9 | ARCHIVED / VERIFIED by exact read-back; original preserved | Initial serialization added literal backslashes before Markdown backticks; correction artifact is authoritative for exact user-message body; earlier seq13/14 gap remains UNKNOWN |

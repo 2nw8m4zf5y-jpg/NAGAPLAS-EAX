@@ -6,7 +6,7 @@
 - Target: NAGAPLAS-CGF-001 / NCGS Rev0.3.2 proposal
 - Handoff revision: 0.3.0
 - Updated: 2026-12-13
-- Conversation stream: conv-20261213-sec001-docs-6c8f2a91. Archive sequences 39/40 were read-back verified at archive commit 08146ac424b660f515cd030f715b36a2436afcc8. Earlier sequence gap 13/14 remains UNKNOWN; no reconstruction attempted.
+- Conversation stream: conv-20261213-sec001-docs-6c8f2a91. Sequences 41/42 were appended and read-back verified; sequence 41's initial backslash-escaped serialization is preserved as-is and corrected by append-only artifact `conversation-archive/corrections/conv-20261213-sec001-docs-6c8f2a91/turn-20261213-ncgs-holistic-mandate-21-user-body.md` (body blob 203d7889d20867b97e162aadd23c0728eba4fe85). Correction note is sequence 43. Archive commit: e3c33e0692bc8c6ba220e56ef374823d3e7487af. Earlier sequence gap 13/14 remains UNKNOWN; no reconstruction attempted.
 
 ## Repository baselines
 - EAX main: 5a913d3b42721c7be047d9f1177a9f023a0c4c2c (unchanged).
@@ -65,6 +65,7 @@
 - Documents/main and EAX/main unchanged.
 - No merge, release, activation, owner approval or implementation authorization occurred.
 - No GigaChat review was performed; no direct GigaChat tool was available.
+- EAX Conversation Archive correction is append-only; original sequence 41 remains preserved and corrected raw text is in the correction artifact.
 - ADR-006 remains a separate Engineering Assistant workstream.
 
 ## Next bounded work
