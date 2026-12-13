@@ -155,3 +155,7 @@ Classification: adoption/implementation evidence gap, not a contradiction in the
 
 First CI attempt failed because the pilot artifact classifier matched substring `pilot` inside `AI-COPILOT-CPP20`. This was a false positive in the research classifier, not an inventory error. Corrected to token-boundary matching for path components. The original complete tree inventory remains unchanged; no test removed. Corrective CI pending.
 
+### NCGS-F-012 verification event
+
+The classifier correction is CI-verified on EAX head `f03419e69a4a258ede9b59d451382da63663a5a7`: push run 49174217607/job 151271852891 SUCCESS (286 tests); PR run 49174221974/job 151271866715 SUCCESS (296 tests). All seven inventory tests passed in both. The earlier substring false positive E-042 remains preserved. F-012 status: VERIFIED ABSENCE IN COMPLETE SOURCE SNAPSHOT / ADOPTION GAP / NOT A NORMATIVE CONTRADICTION.
+

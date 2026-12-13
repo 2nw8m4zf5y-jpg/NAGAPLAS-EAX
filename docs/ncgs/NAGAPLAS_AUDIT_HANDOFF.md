@@ -211,3 +211,14 @@
 - False positive: substring `pilot` matched `AI-COPILOT-CPP20` directory.
 - Classifier corrected to match `pilot` as a delimited path token; inventory remains unchanged. Rerun pending.
 
+## HRA-007 continuation checkpoint
+
+- Current task: NCGS-F-005/F-007 nested JSON Schema extension policy.
+- Source: Documents branch `contracts/120-functions-and-ai-copilot-20261213`, commit `3250d017b83ae67d3f2e97bdfa0fb4641f070054`.
+- Exact scan: 11 nested data-object schemas omit additionalProperties; 2 already closed; 13 total. Conditional/union fragments excluded.
+- Candidate A strict closure and Candidate B namespaced extensions have been generated for all seven schemas.
+- Candidate B uses an optional `extensions` object restricted to `x-*` keys. Namespace ownership, extension value schemas, compatibility/versioning and migration remain undefined.
+- 11 schema-policy tests added; CI pending.
+- F-012 adoption inventory classifier correction passed: EAX head f03419e69a4a258ede9b59d451382da63663a5a7, push 49174217607 (286 tests), PR 49174221974 (296 tests); all seven inventory tests passed.
+- Next: commit candidate schema sets and registers, run CI, inspect all 11 policy tests, then continue remaining NCGS findings. No Documents changes or owner policy selection.
+

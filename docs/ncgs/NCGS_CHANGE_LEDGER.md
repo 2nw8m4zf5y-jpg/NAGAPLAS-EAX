@@ -69,3 +69,7 @@ Status: VERIFIED. Workflow checkout uses `fetch-depth: 2`; direct parents are pr
 
 First CI on EAX head `8e0527f1f5389f6b12c84aa298b0c13bc090070b` failed one test in both push and PR because substring "pilot" matched "copilot". Classifier now matches pilot as a path token rather than substring. Failed attempt preserved in E-042; rerun required.
 
+## NCGS-CHG-019 verification event
+
+Status: VERIFIED. EAX head `f03419e69a4a258ede9b59d451382da63663a5a7` push run 49174217607 and PR run 49174221974 both SUCCESS; all seven adoption inventory tests passed. Token-boundary matching correctly distinguishes pilot paths from `AI-COPILOT-CPP20`. E-042 failed attempt remains preserved.
+

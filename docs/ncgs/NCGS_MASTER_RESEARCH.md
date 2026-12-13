@@ -299,3 +299,13 @@ F-012 is therefore VERIFIED as an adoption/implementation evidence gap. It is no
 
 Initial EAX CI on commit `8e0527f1f5389f6b12c84aa298b0c13bc090070b` failed one test in push and PR. The path classifier treated `AI-COPILOT-CPP20` as a pilot artifact because it used substring matching. This was a false positive in the classifier, not in the captured inventory. The classifier now uses token-boundary matching; no test or evidence was removed.
 
+## HRA-007 — Nested schema extension policy analysis
+
+Seven current NCGS Draft 2020-12 schemas contain 13 nested data-object schemas in scope: 11 omit `additionalProperties` (unknown fields accepted by default), two are already closed. Conditional/union schema fragments are excluded. The duplicated AI provenance shape has inconsistent unknown-property policy between contract-record and evidence-bundle.
+
+Two full candidate sets are prepared:
+- strict closure: close all 13 nested data objects; no extension map;
+- namespaced extension: close all 13 direct objects and add optional `extensions` map restricted to `x-*` keys.
+
+All seven schemas are included in each candidate set. Tests cover current counterexamples, candidate rejection, extension-key policy, meta-schema validity and conditional-fragment preservation. No Documents source changed; owner policy decision required.
+

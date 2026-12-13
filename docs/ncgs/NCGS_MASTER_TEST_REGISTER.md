@@ -154,3 +154,7 @@ Verified on EAX head `2390537f8efd556a067781d4f98206b7b9b138ef`: push run 491734
 
 EAX head `8e0527f1f5389f6b12c84aa298b0c13bc090070b`: push run 49173995255/job 151271138425 FAILED (286 tests, one failure); PR run 49174002827/job 151271162357 FAILED (296 tests, same failure). Root cause: substring matching for "pilot" misclassified the directory `AI-COPILOT-CPP20`. Classifier corrected to token-boundary matching; the test remains unchanged and is rerun pending.
 
+### NCGS-T-074..T-080 execution event — PASS
+
+Verified on EAX head `f03419e69a4a258ede9b59d451382da63663a5a7`: push run 49174217607/job 151271852891 SUCCESS (286 tests, 0.278s); PR run 49174221974/job 151271866715 SUCCESS (296 tests, 0.195s). All seven inventory tests passed in both. The earlier classifier false-positive failure E-042 remains preserved and corrected.
+

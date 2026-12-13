@@ -100,3 +100,13 @@ The complete Documents branch tree at commit `3250d017b83ae67d3f2e97bdfa0fb4641f
 
 Status: VERIFIED TREE INVENTORY / ADOPTION GATE NOT SATISFIED / NO DOCUMENTS PATCH.
 
+## D-018 — Do not select nested schema extension policy without owner decision
+
+HRA-007 identifies 11 nested data-object schemas that accept undeclared properties and two comparable nested objects already closed. Two complete candidate policy sets are prepared:
+- strict closure: all 13 nested data objects reject unknown properties; no extension mechanism;
+- namespaced extensions: all 13 reject unknown direct properties and expose an optional `extensions` map restricted to `x-*` keys.
+
+Conditional/union schema fragments are excluded from closure. The `x-` namespace grammar and extension registry are candidate choices, not current normative requirements. Owner must select the policy and define namespace ownership, extension value schemas, compatibility, versioning and migration before Documents schemas change.
+
+Status: RESEARCH CANDIDATES / NOT NORMATIVE / NO DOCUMENTS PATCH.
+

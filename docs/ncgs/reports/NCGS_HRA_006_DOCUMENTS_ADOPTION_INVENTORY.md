@@ -58,3 +58,10 @@ On EAX commit `8e0527f1f5389f6b12c84aa298b0c13bc090070b`:
 - The classifier used substring matching for `pilot`, which incorrectly matched `AI-COPILOT-CPP20`. This was a false positive in the test helper.
 - Corrective change uses token-boundary matching. The captured inventory and tests remain intact; rerun pending.
 
+## 4. Corrected classifier verification
+
+EAX head `f03419e69a4a258ede9b59d451382da63663a5a7`:
+- Push run `49174217607`, job `151271852891`: SUCCESS; 286 tests in 0.278s.
+- PR run `49174221974`, job `151271866715`: SUCCESS; 296 tests in 0.195s.
+- All seven adoption inventory tests passed in both. The corrected token-boundary classifier no longer treats `AI-COPILOT-CPP20` as a pilot artifact. Failed attempt E-042 remains in the evidence register.
+

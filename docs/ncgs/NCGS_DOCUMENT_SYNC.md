@@ -80,3 +80,11 @@ EAX candidate schemas and semantic oracle are CI-verified on EAX head `2390537f8
 
 EAX snapshot `docs/ncgs/evidence/DOCUMENTS_TREE_INVENTORY_2026-12-14.json` records complete Documents tree commit `3250d017b83ae67d3f2e97bdfa0fb4641f070054` / tree `356d7835cbc0df355b7704f298cb66ee988f12b3`, `truncated=false`, 35 paths. No metadata sidecars, lifecycle event records/catalogue, generated baseline manifest or pilot validation artifact were found. Seven schemas exist. This is a research inventory only; no sidecar or event was fabricated and no Documents file changed.
 
+## F-005 / F-007 nested-schema policy synchronization
+
+Current Documents schemas remain unchanged. EAX contains two candidate schema sets:
+- `docs/ncgs/candidate/schema-policy/strict/`
+- `docs/ncgs/candidate/schema-policy/namespaced-extensions/`
+
+Source inventory `docs/ncgs/candidate/schema-policy/SCHEMA_EXTENSION_POLICY_INVENTORY.json` identifies 11 open and two already-closed nested data objects. Candidate policies do not alter source files, root schemas or conditional/union fragments. Normative synchronization is blocked pending owner policy selection.
+

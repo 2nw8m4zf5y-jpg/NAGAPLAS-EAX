@@ -1,0 +1,367 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NCGS Contract Metadata Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "contract_id",
+    "title",
+    "revision",
+    "spec_hash",
+    "meta_hash",
+    "subject_family",
+    "refinement_level",
+    "lifecycle_state",
+    "canonical_location",
+    "owner",
+    "author_type",
+    "actor_id",
+    "current_transition_event_id",
+    "lifecycle_event_refs",
+    "implementation_state",
+    "verification_state",
+    "integration_state",
+    "delivery_state",
+    "acceptance_state"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "contract_id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9-]{2,63}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "spec_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "meta_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "subject_family": {
+      "enum": [
+        "GOVERNANCE",
+        "PRODUCT",
+        "ROADMAP_STAGE",
+        "ARCHITECTURE",
+        "SUBSYSTEM",
+        "FUNCTION",
+        "GEOMETRY_NUMERICAL",
+        "INTERFACE_PROTOCOL",
+        "DATA_PERSISTENCE",
+        "SECURITY_PRIVACY_IP",
+        "VERIFICATION_QUALITY",
+        "PERFORMANCE_RELIABILITY",
+        "BUILD_RELEASE_DELIVERY",
+        "CROSS_CUTTING"
+      ]
+    },
+    "refinement_level": {
+      "enum": [
+        "L0_GOVERNANCE",
+        "L1_PRODUCT",
+        "L2_ARCHITECTURE_OR_STAGE",
+        "L3_SUBSYSTEM_OR_INTERFACE",
+        "L4_FUNCTION_OR_COMPONENT",
+        "L5_VERIFICATION"
+      ]
+    },
+    "lifecycle_state": {
+      "enum": [
+        "DRAFT",
+        "PROPOSED",
+        "IN_REVIEW",
+        "APPROVED",
+        "ACTIVE",
+        "DEPRECATED",
+        "SUPERSEDED",
+        "WITHDRAWN",
+        "REJECTED"
+      ]
+    },
+    "canonical_location": {
+      "type": "string",
+      "minLength": 1
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "author_type": {
+      "enum": [
+        "HUMAN",
+        "AI",
+        "AUTOMATION",
+        "MIXED"
+      ]
+    },
+    "actor_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ai_provenance": {
+      "type": "object",
+      "required": [
+        "provider",
+        "model_version",
+        "prompt_hash",
+        "tool_calls"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "model_version": {
+          "type": "string"
+        },
+        "prompt_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "tool_calls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "call_id",
+              "tool_name",
+              "timestamp",
+              "arguments_hash",
+              "result_hash",
+              "outcome"
+            ],
+            "properties": {
+              "call_id": {
+                "type": "string"
+              },
+              "tool_name": {
+                "type": "string"
+              },
+              "timestamp": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "arguments_hash": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "result_hash": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "outcome": {
+                "enum": [
+                  "SUCCESS",
+                  "ERROR",
+                  "DENIED",
+                  "TIMEOUT"
+                ]
+              },
+              "extensions": {
+                "type": "object",
+                "patternProperties": {
+                  "^x-[a-z0-9][a-z0-9.-]*$": {}
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "extensions": {
+          "type": "object",
+          "patternProperties": {
+            "^x-[a-z0-9][a-z0-9.-]*$": {}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "human_review_attestation_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "current_transition_event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lifecycle_event_refs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "relation_id",
+          "relation_type",
+          "target_id",
+          "target_revision",
+          "rationale",
+          "owner"
+        ],
+        "properties": {
+          "relation_id": {
+            "type": "string"
+          },
+          "relation_type": {
+            "enum": [
+              "GOVERNS",
+              "DERIVES_FROM",
+              "REFINES",
+              "CONSTRAINS",
+              "IMPLEMENTS",
+              "VERIFIES",
+              "INTERFACES_WITH",
+              "SUPERSEDES",
+              "CONFLICTS_WITH",
+              "INFORMS"
+            ]
+          },
+          "dependency_type": {
+            "enum": [
+              "HARD_PREREQUISITE",
+              "API_OR_DATA_CONTRACT",
+              "RUNTIME_DEPENDENCY",
+              "INTEGRATION_DEPENDENCY",
+              "VERIFICATION_DEPENDENCY",
+              "OPTIONAL_RELATIONSHIP"
+            ]
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "target_revision": {
+            "type": "string"
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "extensions": {
+            "type": "object",
+            "patternProperties": {
+              "^x-[a-z0-9][a-z0-9.-]*$": {}
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "implementation_state": {
+      "enum": [
+        "NOT_AUTHORIZED",
+        "NOT_STARTED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "BLOCKED"
+      ]
+    },
+    "verification_state": {
+      "enum": [
+        "NOT_PLANNED",
+        "PLANNED",
+        "NOT_EXECUTED",
+        "IN_PROGRESS",
+        "PASS",
+        "FAIL",
+        "INCONCLUSIVE",
+        "BLOCKED",
+        "NOT_APPLICABLE",
+        "UNVERIFIED"
+      ]
+    },
+    "integration_state": {
+      "enum": [
+        "NOT_ASSESSED",
+        "NOT_INTEGRATED",
+        "IN_PROGRESS",
+        "INTEGRATED",
+        "BLOCKED"
+      ]
+    },
+    "delivery_state": {
+      "enum": [
+        "NOT_DELIVERED",
+        "DELIVERED",
+        "REJECTED"
+      ]
+    },
+    "acceptance_state": {
+      "enum": [
+        "PENDING",
+        "ACCEPTED",
+        "REJECTED"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "author_type": {
+            "enum": [
+              "AI",
+              "MIXED"
+            ]
+          }
+        },
+        "required": [
+          "author_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "ai_provenance"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "author_type": {
+            "enum": [
+              "AI",
+              "MIXED"
+            ]
+          },
+          "lifecycle_state": {
+            "enum": [
+              "APPROVED",
+              "ACTIVE"
+            ]
+          }
+        },
+        "required": [
+          "author_type",
+          "lifecycle_state"
+        ]
+      },
+      "then": {
+        "required": [
+          "human_review_attestation_ref"
+        ]
+      }
+    }
+  ]
+}
