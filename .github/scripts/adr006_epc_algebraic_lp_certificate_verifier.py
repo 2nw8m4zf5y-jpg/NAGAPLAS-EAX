@@ -6,6 +6,7 @@ every assignment LP from raw pair/edge inputs, and checks exact primal/dual
 and Farkas identities using a separate Fraction-based arithmetic kernel.
 """
 from fractions import Fraction
+from functools import cmp_to_key
 from itertools import combinations, product
 from math import isqrt, prod
 
@@ -257,10 +258,13 @@ def _normalize_inputs(pair_results, edges, external_stations, generators):
                                 for name in ("lower", "upper", "intercept", "slope")))
         if not pieces:
             raise ValueError("empty pairwise piece list")
-        pieces.sort(key=lambda p: (
-            _encode_sort_key(p[0]), _encode_sort_key(p[1]),
-            _encode_sort_key(p[3]), _encode_sort_key(p[2])
-        ))
+        def compare_piece(left, right):
+            for position in (0, 1, 3, 2):
+                order = _cmp(left[position], right[position], generators)
+                if order:
+                    return order
+            return 0
+        pieces.sort(key=cmp_to_key(compare_piece))
         length = station_edge.get(j)
         zero = _zero(generators)
         if length is None or _cmp(pieces[0][0], zero, generators) != 0:
@@ -303,10 +307,6 @@ def _normalize_inputs(pair_results, edges, external_stations, generators):
         raise ValueError("negative external station")
     return (tuple(sorted(participants)), tuple(sorted(pairs)), pairs,
             tuple(normalized_edges), fixed, nonparticipants)
-
-
-def _encode_sort_key(value):
-    return tuple((x.numerator, x.denominator) for x in value)
 
 
 def _build_rows(station_ids, ordered_pairs, pair_map, edges,
@@ -519,6 +519,26 @@ def verify_coupled_algebraic_certificate(pair_results, edges,
         if candidate.get("primal_point") != point_raw:
             return False
         if _decode_element(candidate.get("delta"), generators) != maximum:
+            return False
+        expected_pair_values = {
+            station: _encode_element(point[index])
+            for index, station in enumerate(station_ids)
+        }
+        if candidate.get("pair_station_values") != expected_pair_values:
+            return False
+        expected_selected = [
+            {"pair": list(pair), "piece_index": piece_index}
+            for pair, piece_index in zip(
+                ordered_pairs, records[best_index]["piece_indices"]
+            )
+        ]
+        if candidate.get("selected_piece_indices") != expected_selected:
+            return False
+        expected_station_values = {
+            station: _encode_q(value) for station, value in fixed.items()
+        }
+        expected_station_values.update(expected_pair_values)
+        if candidate.get("station_values") != expected_station_values:
             return False
         expected_status = ("FEASIBLE" if _sign(maximum, generators) > 0
                            else "STRICT_SUFFICIENT_SYSTEM_INFEASIBLE")
