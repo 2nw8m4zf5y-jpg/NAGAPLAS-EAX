@@ -260,14 +260,24 @@ class MultiQuadraticElement:
 
     def __eq__(self, other):
         if isinstance(other, MultiQuadraticElement):
-            return (self.field.generators == other.field.generators and
-                    self.coefficients == other.coefficients)
+            if self.field.generators == other.field.generators:
+                return self.coefficients == other.coefficients
+            self_is_rational = all(value == 0 for value in self.coefficients[1:])
+            other_is_rational = all(value == 0 for value in other.coefficients[1:])
+            if self_is_rational and other_is_rational:
+                return self.coefficients[0] == other.coefficients[0]
+            raise ValueError("equality across distinct non-rational field bases is unsupported")
         try:
             rational = _q(other)
         except (TypeError, ValueError):
             return False
         return (all(value == 0 for value in self.coefficients[1:]) and
                 self.coefficients[0] == rational)
+
+    def __hash__(self):
+        if all(value == 0 for value in self.coefficients[1:]):
+            return hash(self.coefficients[0])
+        return hash((self.field.generators, self.coefficients))
 
     def _compare(self, other):
         return (self - other).sign()

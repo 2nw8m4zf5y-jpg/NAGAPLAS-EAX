@@ -8,6 +8,8 @@ from dataclasses import dataclass
 from fractions import Fraction
 from itertools import combinations
 
+from adr006_multiquadratic_field import MultiQuadraticElement
+
 
 @dataclass(frozen=True)
 class AffinePiece:
@@ -67,15 +69,18 @@ def _restrict_interval(g0, g1, lower, upper):
 
 
 def _enumerate_candidates(c, sigma, hi_right, hi_left,
-                          hj_right, hj_left, station_max):
+                          hj_right, hj_left, station_max,
+                          zero=None, one=None):
+    zero = Fraction(0) if zero is None else zero
+    one = Fraction(1) if one is None else one
     # A*v + B*r <= C0 + C1*x. The six boundary lines are fixed in this order.
     constraints = (
-        (-Fraction(1), Fraction(0), Fraction(0), Fraction(0)),  # v >= 0
-        (Fraction(1), Fraction(0), Fraction(0), Fraction(1)),   # v <= x
-        (Fraction(0), -Fraction(1), hj_right, Fraction(0)),      # r >= -h_j^R
-        (Fraction(0), Fraction(1), hj_left, Fraction(0)),        # r <= h_j^L
-        (-sigma, -c, hi_right, Fraction(0)),                     # strip lower
-        (sigma, c, hi_left, Fraction(0)),                        # strip upper
+        (-one, zero, zero, zero),  # v >= 0
+        (one, zero, zero, one),    # v <= x
+        (zero, -one, hj_right, zero),  # r >= -h_j^R
+        (zero, one, hj_left, zero),    # r <= h_j^L
+        (-sigma, -c, hi_right, zero),  # strip lower
+        (sigma, c, hi_left, zero),     # strip upper
     )
 
     # A bounded 2-D polytope has an optimum at a vertex. Every vertex is the
@@ -89,7 +94,7 @@ def _enumerate_candidates(c, sigma, hi_right, hi_left,
             continue
 
         v0, v1, r0, r1 = affine_point
-        feasible_interval = (Fraction(0), station_max)
+        feasible_interval = (zero, station_max)
         for a, b, c0, c1 in constraints:
             feasible_interval = (
                 _restrict_interval(
@@ -144,40 +149,17 @@ def _exact_value(candidates, station):
     return max(values)
 
 
-def enumerate_active_pieces(c, sigma, hi_right, hi_left,
-                            hj_right, hj_left, station_max):
-    """Enumerate exact f_ij(x) on the bounded domain [0, station_max].
-
-    In ray-j coordinates, the feasible polygon is the intersection of six
-    half-planes and the objective is c*v - sigma*r. The function enumerates
-    all non-parallel pairs of boundary lines. Each resulting candidate vertex
-    is affine in x and is feasible on a closed interval. All candidate
-    objective crossings and feasibility-interval endpoints form a finite
-    breakpoint set. On each open cell, the feasible candidate set and the
-    ordering of their affine objectives are constant, so one active formula
-    represents the exact maximum.
-
-    Inputs are exact rational values. The exact unit-pair identity
-    c*c + sigma*sigma == 1 is required. The function raises rather than
-    silently returning an incomplete or uncertified partition.
-    """
-    values = tuple(_as_fraction(value) for value in (
-        c, sigma, hi_right, hi_left, hj_right, hj_left, station_max
-    ))
-    c, sigma, hi_right, hi_left, hj_right, hj_left, station_max = values
-
-    if c * c + sigma * sigma != 1:
-        raise ValueError("Direction coefficients must be an exact unit pair.")
-    if min(hi_right, hi_left, hj_right, hj_left, station_max) <= 0:
-        raise ValueError("Half-thicknesses and station_max must be positive.")
-
+def _enumerate_active_pieces_impl(c, sigma, hi_right, hi_left,
+                                  hj_right, hj_left, station_max,
+                                  zero, one):
     candidates = _enumerate_candidates(
-        c, sigma, hi_right, hi_left, hj_right, hj_left, station_max
+        c, sigma, hi_right, hi_left, hj_right, hj_left, station_max,
+        zero=zero, one=one,
     )
     if not candidates:
         raise ArithmeticError("The pairwise feasible set has no enumerated vertex.")
 
-    breakpoints = {Fraction(0), station_max}
+    breakpoints = {zero, station_max}
     for candidate in candidates:
         breakpoints.add(candidate.lower)
         breakpoints.add(candidate.upper)
@@ -190,7 +172,7 @@ def enumerate_active_pieces(c, sigma, hi_right, hi_left,
         if overlap_lower > overlap_upper:
             continue
         slope_difference = first.objective_slope - second.objective_slope
-        if slope_difference == 0:
+        if slope_difference == zero:
             continue
         crossing = (
             second.objective_intercept - first.objective_intercept
@@ -239,7 +221,6 @@ def enumerate_active_pieces(c, sigma, hi_right, hi_left,
         else:
             pieces.append(piece)
 
-
     # The LP value function is continuous on this compact nested domain.
     # Check every closed breakpoint exactly; if an isolated endpoint value
     # is not represented by an adjacent affine piece, refuse certification.
@@ -255,7 +236,7 @@ def enumerate_active_pieces(c, sigma, hi_right, hi_left,
                 "Breakpoint value is not represented by an adjacent active piece."
             )
 
-    if pieces[0].lower != 0 or pieces[-1].upper != station_max:
+    if pieces[0].lower != zero or pieces[-1].upper != station_max:
         raise ArithmeticError("Active pieces do not cover the full station domain.")
     for left, right in zip(pieces, pieces[1:]):
         if left.upper != right.lower:
@@ -265,3 +246,72 @@ def enumerate_active_pieces(c, sigma, hi_right, hi_left,
             raise ArithmeticError("Adjacent active pieces disagree at a breakpoint.")
 
     return tuple(pieces)
+
+
+def enumerate_active_pieces(c, sigma, hi_right, hi_left,
+                            hj_right, hj_left, station_max):
+    """Enumerate exact f_ij(x) on the bounded domain [0, station_max].
+
+    In ray-j coordinates, the feasible polygon is the intersection of six
+    half-planes and the objective is c*v - sigma*r. The function enumerates
+    all non-parallel pairs of boundary lines. Each resulting candidate vertex
+    is affine in x and is feasible on a closed interval. All candidate
+    objective crossings and feasibility-interval endpoints form a finite
+    breakpoint set. On each open cell, the feasible candidate set and the
+    ordering of their affine objectives are constant, so one active formula
+    represents the exact maximum.
+
+    Inputs are exact rational values. The exact unit-pair identity
+    c*c + sigma*sigma == 1 is required. The function raises rather than
+    silently returning an incomplete or uncertified partition.
+    """
+    values = tuple(_as_fraction(value) for value in (
+        c, sigma, hi_right, hi_left, hj_right, hj_left, station_max
+    ))
+    c, sigma, hi_right, hi_left, hj_right, hj_left, station_max = values
+
+    if c * c + sigma * sigma != 1:
+        raise ValueError("Direction coefficients must be an exact unit pair.")
+    if min(hi_right, hi_left, hj_right, hj_left, station_max) <= 0:
+        raise ValueError("Half-thicknesses and station_max must be positive.")
+
+    return _enumerate_active_pieces_impl(
+        c, sigma, hi_right, hi_left, hj_right, hj_left, station_max,
+        Fraction(0), Fraction(1),
+    )
+
+
+def enumerate_active_pieces_multiquadratic(c, sigma, hi_right, hi_left,
+                                           hj_right, hj_left, station_max):
+    """Enumerate f_ij in one exact multiquadratic field.
+
+    c and sigma must belong to the same MultiQuadraticField. Widths and
+    station_max remain exact rational inputs; floats are rejected.
+    """
+    if not isinstance(c, MultiQuadraticElement) or not isinstance(sigma, MultiQuadraticElement):
+        raise TypeError("c and sigma must be multiquadratic field elements")
+    if c.field.generators != sigma.field.generators:
+        raise ValueError("c and sigma must use the same canonical field basis")
+    field = c.field
+
+    def lift(value):
+        if isinstance(value, MultiQuadraticElement):
+            if value.field.generators != field.generators:
+                raise ValueError("all algebraic inputs must use one field basis")
+            return value
+        return field.rational(_as_fraction(value))
+
+    c, sigma, hi_right, hi_left, hj_right, hj_left, station_max = tuple(
+        lift(value) for value in (
+            c, sigma, hi_right, hi_left, hj_right, hj_left, station_max
+        )
+    )
+    zero, one = field.rational(0), field.rational(1)
+    if c * c + sigma * sigma != one:
+        raise ValueError("Direction coefficients must be an exact unit pair.")
+    if min(hi_right, hi_left, hj_right, hj_left, station_max) <= zero:
+        raise ValueError("Half-thicknesses and station_max must be positive.")
+    return _enumerate_active_pieces_impl(
+        c, sigma, hi_right, hi_left, hj_right, hj_left, station_max,
+        zero, one,
+    )

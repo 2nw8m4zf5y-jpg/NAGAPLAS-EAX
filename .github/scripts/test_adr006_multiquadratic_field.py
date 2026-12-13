@@ -70,6 +70,12 @@ class MultiQuadraticFieldTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             _ = first.sqrt(2) + second.sqrt(3)
 
+    def test_cross_field_nonrational_equality_is_not_silently_false(self):
+        first, second = MultiQuadraticField((2,)), MultiQuadraticField((3,))
+        self.assertEqual(first.rational(2), second.rational(2))
+        with self.assertRaises(ValueError):
+            _ = first.sqrt(2) == second.sqrt(3)
+
     def test_degree_cap_fails_closed(self):
         with self.assertRaises(AlgebraicResourceLimitError):
             MultiQuadraticField((2, 3), max_generators=1)
