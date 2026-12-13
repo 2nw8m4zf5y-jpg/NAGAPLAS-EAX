@@ -1,0 +1,398 @@
+# ADR-006 — Candidate Engineering Contract Rev 2.6
+
+**Artifact kind:** consolidated engineering candidate  
+**Date:** 2026-12-13  
+**Revision note:** Rev 2.6 is an append-only engineering correction to Rev 2.5. Rev 2.5, Rev 2.4, Rev 2.3, Rev 2.2 and Rev 2.1 remain preserved as prior candidate baselines; source PART files are unchanged.  
+**Source baseline:** EAX `main` source mirror, manifest SHA-256 `4e441480c853f6fd9930b50bcc6d484d1a259b2b05432d7c473533ec597a9f78`
+**Source status:** RECOVERY WORKING COPY / NON-NORMATIVE / NOT APPROVED  
+**Candidate status:** ENGINEERING SYNTHESIS / NOT OWNER-APPROVED / NOT IMPLEMENTATION-AUTHORIZING
+
+> This candidate is a consolidated technical draft derived from all 19 transmitted PART files and the existing independent mathematical notes. It does not claim historical authenticity or owner approval. It does not modify or supersede the source baseline.
+
+## 0. Normative status and interpretation
+
+0.1. The source baseline is the sole selected working source for this workstream. Its provenance label remains unchanged. This candidate may resolve mathematical claims and specify a coherent proposed contract, but it does not convert the working copy into an approved normative standard.
+
+0.2. The terms MUST, MUST NOT, SHOULD and MAY in this candidate describe proposed candidate semantics only. They become normative only after owner review and explicit adoption.
+
+0.3. Status vocabulary:
+- PROVEN: mathematical result under stated premises.
+- VERIFIED: source or artifact fact directly inspected.
+- CONTRADICTED: refuted by a valid counterexample or internal inconsistency.
+- UNDERSPECIFIED: a necessary rule or premise is absent.
+- UNKNOWN: required evidence is unavailable.
+- NOT EXECUTED: no corresponding implementation test was run.
+
+0.4. No source text, tolerance, threshold, enum, product behavior, performance target or historical requirement is invented to fill a gap. All non-derivable decisions are isolated in the Owner Decision Register.
+
+## 1. Domain model and geometric semantics
+
+### 1.1 Coordinate and input model
+
+For the mathematical reference model, every finite binary64 input coordinate and thickness is interpreted as the exact dyadic rational represented by that binary64 value. This defines the value supplied to the algorithm; it does not claim that the value is an exact measurement of the physical world.
+
+All lengths, coordinates, stations and thicknesses in a single geometric operation MUST use one declared world-length unit. The selected product unit and conversion policy remain owner decisions.
+
+Non-finite coordinates, lengths, directions and thicknesses are outside the candidate valid domain. NaN and infinities MUST NOT be accepted as ordinary geometric coordinates. Signed zero MUST be canonicalized to +0 at canonical serialization boundaries if the owner adopts the candidate numeric profile. Numeric equality MUST NOT be defined solely by a total-order comparison that distinguishes -0 from +0.
+
+### 1.2 Directed half-edge and footprint
+
+A wall incident to a topology node N is represented for local geometry by one or more directed half-edges. A directed half-edge i has:
+- canonical node N;
+- finite opposite endpoint E_i;
+- positive centerline length L_i;
+- exact mathematical unit direction u_i from N toward E_i;
+- left unit normal n_i = rotate90CCW(u_i);
+- left and right physical half-thicknesses h_i^L and h_i^R.
+
+The non-degenerate theorem domain requires L_i > 0 and h_i^L > 0 and h_i^R > 0. The domain does not include zero or one-sided thickness unless a separate degeneracy contract is adopted.
+
+The candidate physical half-strip is:
+
+P_i = { N + s u_i + q n_i | 0 ≤ s ≤ L_i, -h_i^R ≤ q ≤ h_i^L }.
+
+A wall passing through N is represented by two oppositely directed half-edges sharing one logical Wall identity. This does not create two independent Wall objects.
+
+The direction and normal are derived from the endpoints in the exact reference model. Independently supplied inconsistent direction, normal and length values are invalid.
+
+### 1.3 Physical geometry and logical topology are separate
+
+The physical union for an eligible set of incident half-edges is U = union(P_i). Physical boundary geometry is not the source of truth for logical Node, Wall, half-edge, host, branch, detach, pin, join priority or trim ownership.
+
+A physical polygon union MUST NOT be used to infer or rewrite logical identities. Coincident physical edges may be represented once geometrically while preserving multiple logical identities and provenance metadata.
+
+### 1.4 Eligibility filtering
+
+R-12 eligibility filtering MUST occur before local footprint construction. Geometry from different levels or planes MUST NOT be combined as if it were one junction. Candidate v1 rejects cross-level, vertical-overlap and layer joins. Any broader semantics require a separate approved contract.
+
+## 2. Requirement register R-07…R-29
+
+The IDs below are working traceability anchors, not verified historical normative IDs. The dispositions are candidate engineering conclusions.
+
+| ID | Candidate disposition | Candidate rule / unresolved boundary |
+|---|---|---|
+| R-07 JoinPriority | UNDERSPECIFIED | Define a total deterministic priority tuple, canonical fields, stable IDs, non-finite policy and tie-break. Do not use input order. |
+| R-08 X/multi-ray topology | PARTIALLY FORMALIZED | Use local clipped physical footprints, exposed-boundary fragments and explicit interface ports. Mathematical results are conditional; EPC, numeric and owner gates remain open. |
+| R-09 Collinear continuation | CONTRADICTED AS SIMPLE PARALLEL-OVERLAP TEST | Direction parallelism and projected overlap alone do not prove collinearity. Include transverse-distance semantics; threshold remains owner/source decision. |
+| R-10 Bevel | CONTRADICTED AS RADIAL ENDPOINT SCALING | A bevel endpoint must remain on its required offset supporting line. Exact bevel cut-line and trim ownership remain open. |
+| R-11 OSNAP radius/hysteresis | PARTIALLY FORMALIZED | Candidate v1 uses a screen-space radius transformed through the current view; separate entry/exit hysteresis values and stable candidate-ID tie-break are required. Numeric thresholds remain open. |
+| R-12 Level/JoinPolicy | CANDIDATE V1 RESTRICTION | Only same-level, same-plane geometry is eligible. Cross-level, vertical-overlap and layer joins are rejected until separately specified. |
+| R-13 Detach/Attach | UNDERSPECIFIED | Define detach lifetime, AutoJoin exclusion, explicit Attach, persistence and Undo/Redo. Detach must not be silently erased by recomputation. |
+| R-14 Move operations | UNDERSPECIFIED | Define affected graph objects, interior attachments, constraint resolution, overconstraint failure and rollback for each operation. |
+| R-15 Pinned nodes | UNDERSPECIFIED | Define pin scope, allowed edits, release, persistence and overconstraint semantics. |
+| R-16 Model validation | PARTIALLY FORMALIZED | A minimum undirected angle test must account for reflex complement: min(theta, 2*pi-theta) >= theta_min. theta_min, straight-band partition and failure policy are owner decisions. |
+| R-17 Semantic no-op | PROPERTY ACCEPTED CONDITIONALLY | A canonical semantic no-op must not create a revision or Undo entry. Canonical state equivalence and derived-state treatment remain to be defined. |
+| R-18 Node degree/degradation | COUNTEREXAMPLE PROVEN | Degree is based on incident directed half-edges/rays, not merely unique Wall count, where an internal host attachment can contribute two incidences. |
+| R-19 Atomic editing | PROPERTY ACCEPTED CONDITIONALLY | An edit is all-or-nothing across geometry, topology, trim, indexes, revision and Undo state. Exact revision/transaction boundaries remain open. |
+| R-20 Undo/Redo/gesture | UNDERSPECIFIED | Define gesture boundaries, preview coalescing, Cancel restoration, commit grouping and external invalidation. |
+| R-21 Spatial index lifecycle | UNDERSPECIFIED | Bind each index snapshot to a model revision. Define invalidation, rebuild, abort/rebase and concurrency policy. |
+| R-22 Visual snap indicators | UNDERSPECIFIED | Define candidate/active/locked/detached/rejected states and guarantee preview/commit consistency or explicit preview invalidation. |
+| R-23 Canonical persistence | UNDERSPECIFIED | Define explicit versus derived topology, Strict versus Recovery import, migration and save/reopen invariants. |
+| R-24 Float64 parity | PARTIALLY FORMALIZED | Reject non-finite values; canonicalize signed zero if adopted; do not use Double.compare as numeric equality for all coordinate semantics. |
+| R-25 Anchor group snapping | UNDERSPECIFIED | Preserve the selected anchor relation; define stable candidate identity and deterministic equal-candidate tie-break. |
+| R-26 OSNAP/ORTHO/GRID | CANDIDATE V1 DEFAULT | OSNAP > ORTHO > GRID; stable candidate-ID tie-break; explicit user lock is the only override. Historical source conformance remains unverified. |
+| R-27 T-junction logical intervals | UNDERSPECIFIED | Define mapping from logical half-edge intervals to physical trim intervals and endpoint ownership; reconcile with R-10 and R-08 ports. |
+| R-28 Opening clearance | COUNTEREXAMPLE PROVEN | Validate the full physical trim interval/zone against opening clearance when that physical zone is the protected object; exact expansion and clearance remain owner decisions. |
+| R-29 Performance/memory | UNKNOWN | Appendix E is missing. Do not invent numeric performance or memory acceptance limits. |
+
+Primary source locations: PART-001.md:1-99; PART-002.md:13-91; PART-004.md:1-38. The full stable working R-ID mapping is in ADR006_STAGE1_STABLE_WORKING_RID_REGISTER_20261212.md.
+
+## 3. R-08 candidate local junction contract
+
+### 3.1 Rejected constructions
+
+3.1.1. The universal claim that arbitrary positive asymmetric half-thicknesses in a convex sector always produce positive miter parameters is CONTRADICTED by the exact rational counterexample in PART-003.md:7-28.
+
+3.1.2. The proposed V_out formula does not equal the described intersection of perpendicular lines under the stated construction. This is CONTRADICTED by direct exact-rational substitution in PART-003.md:30-47.
+
+3.1.3. CONVEX, STRAIGHT and REFLEX predicates are not a disjoint partition when a positive straight epsilon is applied without precedence. This is CONTRADICTED in PART-003.md:49-63. The candidate MUST define a disjoint classification or a deterministic precedence rule before any branch uses these classes.
+
+3.1.4. Radial scaling of a bevel endpoint by s != 1 does not preserve its offset supporting line when the half-thickness is positive. Do not use this as a bevel construction. See PART-002.md:27-41.
+
+### 3.2 Physical boundary extraction
+
+3.2.1. Under the candidate half-strip model, construct each eligible footprint P_i and the physical union U.
+
+3.2.2. Build a planar arrangement of footprint edges and their exact intersections. Split edges into atomic segments at crossings, overlap endpoints, coincident intervals and vertex-on-edge events.
+
+3.2.3. For each atomic segment, classify the two adjacent open sides against U using an independent robust/exact membership predicate:
+- exactly one side inside U: exposed physical boundary segment;
+- both sides inside U: internal segment, remove;
+- both sides outside U: not a boundary segment.
+
+3.2.4. Deduplicate coincident physical boundary segments geometrically while retaining logical provenance and identity metadata. Canonical orientation is material interior on the left.
+
+3.2.5. Canonicalize cycles and paths only under an explicitly accepted vertex-incidence policy. Do not force a general boundary graph into a simple polygon when the input domain permits a degeneracy.
+
+3.2.6. For finite half-strips with common N, L_i > 0 and both half-thicknesses strictly positive, the source provides S1–S4 proofs: radial/star-shaped property, connected angular support, connected interior and one simple polygonal boundary for the exact union. These results are PROVEN only under those exact assumptions. They do not prove a production arrangement implementation or local junction ownership. See PART-007.md:1-67 and PART-008.md:1-30.
+
+3.2.7. One-sided zero thickness can produce two lobes touching only at N and a non-Jordan boundary. This exact degeneracy is PROVEN in PART-007.md:74-84. Until a different output topology is explicitly adopted, the candidate valid domain for the simple-boundary theorem excludes one-sided and zero thickness.
+
+### 3.3 Local ownership and clipping
+
+3.3.1. A global whole-wall union boundary is not the output contract of a local junction solver. It can include remote caps and wall-body geometry owned elsewhere. See PART-009.md:34-55.
+
+3.3.2. For each graph edge e=(A,B), define endpoint trim stations tau_A,e and tau_B,e measured from their respective endpoints. The required partition is:
+- A-junction interval [0,tau_A,e];
+- regular wall-body interval [tau_A,e, L_e-tau_B,e];
+- B-junction interval [L_e-tau_B,e, L_e].
+
+The exact station-generation rule is not fixed by this candidate. It depends on R-07, R-10 and R-27.
+
+3.3.3. Accepted stations MUST satisfy tau_A,e >= 0, tau_B,e >= 0 and tau_A,e + tau_B,e <= L_e. Endpoint intervals and body interval must cover the edge without a gap or positive-length double ownership.
+
+3.3.4. For node N and eligible incident edge e, define the clipped local footprint Q_N,e using 0 <= s <= tau_N,e and the same accepted half-thicknesses. Define the interface port as the full cross-section at s=tau_N,e.
+
+3.3.5. The local solver emits:
+- exposed physical boundary fragments owned by the node-local domain;
+- canonical interface-port geometry and IDs;
+- ownership labels distinguishing external boundary fragments from artificial port seams.
+
+Port seams are excluded from external contour output. The regular wall body MUST begin at the same exact port cross-section. A port mismatch is a contract failure, not a gap to patch by snapping.
+
+3.3.6. No positive-length centerline interval may be owned by both endpoint junctions. The regular body plus both endpoint intervals must cover the complete edge exactly once.
+
+### 3.4 Exact Port Clearance (EPC)
+
+For every eligible pair i != j, let Port_i(tau_i) be the complete closed port segment and Q_j(tau_j) the other clipped closed footprint.
+
+Candidate EPC v1 clause 1 (conservative default selected by Engineering):
+The complete closed port Port_i(tau_i) is disjoint from every other eligible closed clipped footprint Q_j(tau_j). Endpoint-only contact is rejected in v1. This is stricter than relative-interior EPC, avoids a separate endpoint-ownership ambiguity, and can be relaxed only by a later explicit contract revision.
+
+Candidate EPC clause 2:
+No foreign arrangement vertex, crossing or coincident boundary interval lies in the relative interior of the port. This follows from clause 1 only if the arrangement inventory is restricted to the boundaries/ports of the same clipped footprints. The complete primitive inventory must be stated.
+
+Candidate EPC clause 3:
+The complete port exists exactly once as one canonical segment; no partial exposure, hidden interval, subdivision or T-junction is allowed in its relative interior.
+
+Candidate EPC clause 4:
+The port is tagged as a seam, excluded from node-owned external boundary output, and matched by the regular wall body at identical exact endpoints.
+
+Candidate EPC clause 5:
+Reversing endpoint orientation preserves the same physical port when left/right half-thicknesses are swapped and the same exact station/interface object is used. Independently rounded coordinates or independently generated IDs do not automatically become identical.
+
+The strict pairwise station condition tau_i > f_ij(tau_j), where f_ij is the last station at which the full cross-section can meet Q_j, is a sufficient condition for closed-port disjointness. It is not necessary for relative-interior EPC when endpoint-only contact is allowed and correctly owned. Keep it as a fast sufficient path, not as the complete EPC definition. See the exact pairwise oracle and EPC-01 rational counterexample.
+
+### 3.5 Coupled station feasibility and short walls
+
+3.5.1. The pairwise threshold f_ij is nondecreasing and piecewise linear under the exact orthonormal unit-ray model. The pairwise strict sufficient system is coupled because each tau_i depends on other stations.
+
+3.5.2. Let P be the set of all ordered pairs (i,j) generated from eligible unordered incident-ray pairs, with both orientations included. A complete solver MUST NOT treat the whole system as one ordinary LP without handling branch-dependent max/min terms.
+
+If P is empty, the pairwise EPC requirement is vacuous. The EPC station optimizer MUST be bypassed: it MUST NOT create or maximize an unconstrained delta, MUST NOT report infeasibility, and MUST NOT invent a trim station. The trim station and endpoint-cap behavior remain governed by the separate R-10/R-27 ownership contract. This bypass does not imply tau=0.
+
+If P is nonempty, Candidate v1 selects finite active-piece/disjunctive-linear enumeration over the closed feasibility relaxation, with a common slack delta >= 0 and constraints tau_i >= f_ij(tau_j)+delta for every (i,j) in P, together with the finite edge-ownership bounds. The pairwise oracle gives f_ij(tau_j) >= 0 because the common node N belongs to both the port-supporting cross-section and every clipped footprint. Since both orientations are included, every participating ray has an outgoing pair constraint; a positive delta therefore implies strictly positive stations.
+
+Because P is finite, any vector satisfying every strict pairwise inequality has a strictly positive minimum slack min_(i,j in P)(tau_i-f_ij(tau_j)); conversely, any feasible delta>0 satisfies every strict inequality. Thus the closed relaxation has a positive optimum exactly when the sufficient strict system is feasible. The solver maximizes delta first. If the exact certified optimum delta* is positive, it then minimizes the sum of trim stations on the delta=delta* face, then selects the lexicographically smallest station vector ordered by stable half-edge ID. If the exact optimum is zero, or the closed relaxation is proved infeasible, no strictly feasible vector exists for this sufficient isolated-port system and the result is INFEASIBLE. If complete active-piece coverage, exact comparisons, or the optimum cannot be certified, return NOT CERTIFIED, never a local optimum or an inferred infeasibility.
+
+3.5.3. Failure of the fast sufficient test does not prove infeasibility. It MUST route to the complete coupled feasibility solver or return an explicitly uncertified status.
+
+3.5.4. Same-direction duplicate rays make the two strict independent-port inequalities mutually inconsistent under positive thickness. Candidate v1 rejects duplicate/coincident same-direction rays before station solving. It does not merge logical identities or silently cluster them. A future merge/cluster behavior requires a separate identity-preserving contract.
+
+3.5.5. If tau_A + tau_B = L_e, candidate v1 represents the regular body as an empty interval and creates exactly one shared seam identity derived from the stable Wall ID and exact shared station. Both endpoint records reference that same seam object; neither endpoint emits it as an external contour edge.
+
+3.5.6. If tau_A + tau_B > L_e, separate endpoint-owned intervals are infeasible. Candidate v1 selects strict atomic rejection. Super-junction clustering is outside v1 and requires a separately specified identity-preserving transformation. Silent clamping is prohibited.
+
+### 3.5.7 Constructive exact active-piece enumeration for each pairwise threshold
+
+For each directed eligible pair (i,j), use the exact ray-j frame and define c=u_i·u_j, sigma=u_i×u_j, with c²+sigma²=1. For x=tau_j in [0,L_j], define
+
+K_ij(x) = {(v,r): 0<=v<=x; -h_j^R<=r<=h_j^L; -h_i^R<=sigma*v+c*r<=h_i^L}
+
+and f_ij(x)=max(cv-sigma*r) over K_ij(x).
+
+The six inequalities are written as A*v+B*r<=C0+C1*x:
+- B0: (-1,0,0,0), representing v>=0.
+- B1: (1,0,0,1), representing v<=x.
+- B2: (0,-1,h_j^R,0), representing r>=-h_j^R.
+- B3: (0,1,h_j^L,0), representing r<=h_j^L.
+- B4: (-sigma,-c,h_i^R,0), representing sigma*v+c*r>=-h_i^R.
+- B5: (sigma,c,h_i^L,0), representing sigma*v+c*r<=h_i^L.
+
+The active-piece generator MUST:
+1. Enumerate every non-parallel pair among the six boundary lines (at most C(6,2)=15 pairs). Parallel pairs are skipped only by an exact zero-determinant test.
+2. Solve each candidate intersection as v(x)=v0+v1*x and r(x)=r0+r1*x.
+3. Intersect all six exact feasibility inequalities for that candidate with [0,L_j], yielding one closed interval, a singleton, or the empty set.
+4. Define the candidate objective g_k(x)=b_k+a_k*x on its feasible interval.
+5. Include every candidate-interval endpoint and every exact crossing of two candidate objective lines that lies in their overlapping feasible intervals.
+6. Sort the finite breakpoint set; on each open cell, select the maximum valid affine candidate using an exact rational/algebraic midpoint comparison.
+7. At every breakpoint, independently evaluate the maximum over all feasible candidate vertices and verify agreement with an adjacent closed piece. Adjacent pieces MUST agree exactly at shared endpoints. Any missing coverage or unresolved comparison returns NOT CERTIFIED.
+
+For each x in [0,L_j], K_ij(x) is nonempty because (v,r)=(0,0) is feasible, and compact because it is contained in [0,x]×[-h_j^R,h_j^L]. A linear objective therefore attains its maximum at an extreme point. Every extreme point of a bounded polyhedron in R², including a segment or singleton, is represented by at least two non-parallel active boundary lines. Each candidate vertex is affine in x; its feasibility domain is an interval because each remaining constraint is affine in x. The upper envelope can change only at a feasibility-interval endpoint or a crossing of two candidate objective lines. These facts prove the construction complete under the exact pairwise LP premises.
+
+There are at most 15 candidate vertex functions, at most 30 candidate-interval endpoints, and at most 105 pairwise objective crossings. Including 0 and L_j gives at most 137 breakpoints and 136 open cells before coalescing identical adjacent pieces. This is a finite combinatorial bound, not a performance guarantee.
+
+The reference implementation uses exact Python Fraction coefficients and rejects floating-point inputs. It does not claim support for normalized binary64-derived algebraic directions. Such inputs require an exact algebraic comparator or a certified interval/root-isolation backend; unresolved signs return NOT CERTIFIED. See ADR006_STAGE3_ACTIVE_PIECE_ENUMERATION_20261213.md.
+
+### 3.5.8 Coupled LP variable scope and finite piece assignments
+
+Let P be the finite set of directed eligible pairs, with both orientations present for each eligible unordered pair. Define I_P as the station variables participating in at least one directed pair. Define I_E as all endpoint station variables needed by edge-ownership constraints, including an opposite-end station that is not itself in any pair.
+
+If P is empty, the EPC optimizer is bypassed as specified in 3.5.2. For nonempty P, choose one closed active-piece interval for each pair p=(i,j):
+
+f_ij(x)=a_(p,k)*x+b_(p,k), for x in [alpha_(p,k), beta_(p,k)].
+
+For one complete piece assignment, solve the LP with decision variables tau_i for i in I_P and common slack delta. Values for I_N=I_E\\I_P are fixed accepted external inputs substituted into edge-ownership constraints:
+- alpha_(p,k)<=tau_j<=beta_(p,k), for every selected pair piece;
+- tau_i-a_(p,k)*tau_j-b_(p,k)>=delta, for every selected pair piece;
+- all decision station variables tau_i for i in I_P are nonnegative; all fixed I_N inputs are nonnegative; and tau_A,e+tau_B,e<=L_e for every affected graph edge;
+- delta>=0; maximize delta.
+
+The point (v,r)=(0,0) proves f_ij>=0. Because both orientations are included, every variable in I_P has an outgoing pair constraint; delta>0 therefore implies positive station values for all pair participants. No separate tau_i>=delta constraint is needed for I_P. Such a row MUST NOT be applied indiscriminately to every variable in I_E: an isolated or otherwise unpaired endpoint has no EPC positivity obligation. Non-participating endpoint stations remain nonnegative and are governed by edge ownership and R-10/R-27. The empty-pair bypass remains mandatory.
+
+The complete search is the Cartesian product of the pairwise active-piece lists. Each piece interval is closed; adjacent formulas agree at breakpoints, so boundary assignments may be duplicated without changing the feasible value. Every strict feasible station vector belongs to at least one assignment, and every assignment solution with delta>0 satisfies its selected strict pair constraints. Exhaustive exact/certified enumeration is therefore complete for the strict sufficient isolated-port system, not for endpoint-owned EPC cases that can pass at equality.
+
+The existing Candidate Rev 2.2 objective is retained: maximize common slack, then minimize total trim on the maximum-slack face, then lexicographically select by stable half-edge ID. This is a candidate policy, not a mathematical necessity, and remains subject to owner ratification. The number of complete assignments is the product of piece counts over P and can be exponential. Finiteness is not a runtime guarantee; pruning is allowed only with a proof that no omitted assignment can improve the certified optimum.
+
+### 3.5.8.1 External input boundary for nonparticipant stations
+
+Define \(I_N=I_E\setminus I_P\). A station \(u\in I_N\) is not an EPC-selected free variable. Its value MUST be supplied as an accepted fixed input, or as an explicitly approved admissible set, by the independent R-10/R-27 endpoint/ownership process before the coupled EPC LP is solved.
+
+- If R-10/R-27 supplies an exact value \(\tau_u\), substitute that value into every applicable edge-ownership constraint.
+- If R-10/R-27 supplies an interval or set, the contract MUST define whether the EPC solver may choose existentially within it or must certify all allowed values. Unspecified set semantics yield NOT CERTIFIED.
+- If any required \(I_N\) value/set is absent, return NOT CERTIFIED with reason code EPC_NONPARTICIPANT_STATION_INPUT_MISSING. Do not assume zero, optimize the station freely, or report INFEASIBLE.
+- If \(I_N=\varnothing\), this input gate is vacuous.
+
+This is necessary because edge ownership couples a pair-participant station to the opposite-end station on the same physical edge. PART-001.md:90-90 records R-27 as UNDERSPECIFIED with respect to the relation between logical half-edge and physical trim. PART-002.md:27-41 records the R-10 bevel endpoint alternative as a proposal that is not approved. Neither source currently supplies a general exact value or admissible interval for every \(u\in I_N\). Those missing R-10/R-27 semantics remain owner/source decisions and MUST NOT be invented by the EPC solver.
+
+### 3.5.8.2 Secondary objective with fixed nonparticipant inputs
+
+The existing candidate objective is retained: maximize common slack, then minimize total trim on the maximum-slack face, then lexicographically select by stable half-edge ID. This objective is evaluated only after all \(I_N\) values are fixed or their admissible-set semantics are approved. With fixed \(I_N\) values, their contribution to total trim is constant, so minimizing total trim over \(I_E\) is equivalent to minimizing over \(I_P\). If any \(I_N\) value remains solver-selectable, the secondary-objective domain is not defined and the result is NOT CERTIFIED pending explicit owner policy.
+
+### 3.5.8.3 Exact sensitivity counterexample
+
+For an antiparallel pair \(c=-1,\sigma=0\), the exact pairwise thresholds are \(f_{12}(x)=f_{21}(x)=0\) on \([0,1]\). Let pair-participant stations be \(a,b\), and let opposite-end stations \(u,v\) be unpaired. Fix \(v=0\) in both cases. With unit edge lengths, the constraints include \(a\ge\delta\), \(b\ge\delta\), \(a+u\le1\), \(b+v\le1\), and nonnegativity. If \(u\) is left free, the exact optimum is \(\delta^*=1\) at \((a,b,u,v)=(1,1,0,0)\). If the external R-10/R-27 input fixes \(u=3/4\), the exact optimum is \(\delta^*=1/4\) at \(a=b=1/4\). The value \(3/4\) is a constructed counterexample input, not a normative R-10/R-27 value. See ADR006_STAGE3_NONPARTICIPANT_STATION_SCOPE_20261213.md and its exact rational test fixture.
+
+### 3.5.8.4 Exact rational coupled reference solver (research only)
+
+The research implementation at .github/scripts/adr006_epc_coupled_reference_solver.py exhaustively enumerates every Cartesian-product assignment of one validated closed affine piece to each directed pair. For each assignment it constructs a bounded rational LP whose decision variables are I_P station values plus delta; fixed I_N values are substituted into edge-ownership inequalities.
+
+The reference solver:
+- requires both directed orientations for every eligible unordered pair;
+- validates that each pair's exact affine pieces cover the complete station domain with adjacent closed intervals, no gaps/overlaps, continuity, nonnegative values and nonnegative slopes;
+- enumerates all n-element subsets of the LP inequalities in n variables, solves each nonsingular system using exact Fraction Gaussian elimination, and retains every point satisfying all inequalities;
+- compares all feasible vertices across all assignments using the candidate objective: maximum delta, minimum total I_P trim (fixed I_N contributes only a constant), then lexicographic stable station-ID order;
+- returns FEASIBLE only for exact delta>0; STRICT_SUFFICIENT_SYSTEM_INFEASIBLE for exhaustive zero/no-positive-slack results; INFEASIBLE for fixed external values that violate edge ownership; NOT CERTIFIED for missing/invalid inputs, incomplete piece coverage, non-rational values or search caps; and BYPASS_EMPTY_PAIR_SET for P empty;
+- returns NOT CERTIFIED when the configured assignment or vertex-combination limits are exceeded. A search cap MUST NOT be converted to infeasibility.
+
+Boundedness follows because each I_P station is attached to one finite edge and is bounded by the edge length after substituting its fixed opposite-end input (or by the sum constraint when both endpoints are in I_P). Since every f_ij is nonnegative, every pair slack inequality implies delta<=tau_i. The exact vertex enumeration is therefore complete for each validated bounded rational assignment polytope. The finite Cartesian-product search covers the full rational strict-sufficient system represented by the supplied piece lists.
+
+This is a small-instance research reference solver, not a production solver or portable primal/dual certificate generator. It consumes pairwise pieces and does not independently prove their active-envelope construction. It supports exact rational inputs only; normalized binary64/algebraic directions, interval-valued I_N semantics, safe branch-and-bound, performance guarantees, geometry/port output and Native/Kotlin conformance remain open.
+
+### 3.5.8.5 Opaque station identifier handling
+
+Every station identifier is an opaque stable identifier supplied by the graph/model domain. Implementations MUST NOT reserve a string value (including "__delta__") as an internal variable sentinel or otherwise allow an external station ID to alias the slack variable. The slack coordinate MUST be represented by a separate typed/indexed slot. The Rev 2.6 rational reference implementation uses an explicit delta coordinate, and EPC-020 tests the valid station ID "__delta__" without collision.
+
+### 3.5.9 Stage 3 proof boundary
+
+Pairwise active-piece generation is PROVEN under the exact LP premises. The rational pairwise oracle and small-instance exact rational coupled reference solver are VERIFIED as research artifacts. The production coupled solver, portable exact primal/dual certificate generator, algebraic direction backend, safe branch-and-bound, arrangement/port output and production conformance are NOT IMPLEMENTED or NOT VERIFIED by this candidate. Strict sufficient-system infeasibility MUST NOT be promoted to full EPC_INFEASIBLE where endpoint-only contact remains permitted. The result taxonomy in Section 6 remains mandatory.
+
+## 4. Numerical and clearance candidate contract
+
+### 4.1 Exact semantic model versus implementation
+
+4.1.1. The exact geometric model is a semantic oracle. It does not claim that the production implementation uses exact algebraic geometry.
+
+4.1.2. For clearance certification, the preferred bounded target is the exact geometry of the final exported binary64 vertices. Once those vertices are fixed, each is an exact represented dyadic datum. The verifier then certifies the exported set, not an unrounded ideal construction.
+
+4.1.3. If the owner instead requires clearance relative to intended pre-round geometry, the error budget MUST include every relevant construction and export operation: direction normalization, station computation, station-times-direction, thickness-times-normal, local vertex construction, node origin, projection, and final coordinate rounding. The current E_sat_total formula is not proven for this broader claim.
+
+### 4.2 Exported primitive validation and SAT
+
+4.2.1. Validate the exact serialized/exported port segment and rectangle vertices before clearance certification. All vertices must be finite, ordered, non-self-intersecting and strictly convex under robust/exact predicates. A collapsed or degenerate primitive is rejected or returned NOT CERTIFIED; do not silently repair it.
+
+4.2.2. For a convex quadrilateral and a segment, the candidate separating-axis set is the normals of all four quadrilateral edges plus the segment normal, up to five axes. Do not reduce this to two axes merely because the ideal pre-rounded object was a parallelogram.
+
+4.2.3. Project every vertex onto each candidate axis using sound outward intervals. Compute conservative projection minima and maxima. Compute both oriented gaps with downward rounding.
+
+4.2.4. For an axis a, let g_lo be the proven lower bound on the positive projection gap and norm_hi the proven upper bound on the exact norm of a. Candidate v1 defines d_phys as the minimum clearance of the exact exported geometry. Certification requires at least one valid axis with g_lo >= upward_round(d_phys * norm_hi). Equality is accepted because the requirement is a non-strict minimum clearance. If no axis proves the bound, return NOT CERTIFIED. NOT CERTIFIED does not mean infeasible or overlapping.
+
+4.2.5. Candidate v1 uses physical minimum clearance of the exact exported set, not a computational separation target. The numeric range and value of d_phys remain owner parameters; do not invent them.
+
+### 4.3 Interval arithmetic primitives
+
+The candidate numerical layer uses finite closed intervals. Every primitive returns a finite outward enclosure or NOT CERTIFIED.
+
+For A=[a_lo,a_hi] and B=[b_lo,b_hi]:
+- AddI uses outward lower/upper sums.
+- MulI uses the hull of all four endpoint products with directed/outward rounding.
+- SquareI is a dedicated correlated operation: if 0 is in A, lower bound is exact +0 and upper is max(a_lo^2,a_hi^2); otherwise use the endpoint squares in monotone order.
+- DivI is allowed only if 0 is not in B; otherwise NOT CERTIFIED.
+- SqrtI is allowed only if a_lo >= 0; otherwise reject rather than clip.
+- DotI and SAT projection use the same sound product/sum primitives and preserve interval dependency where needed.
+
+A plain round-to-nearest result is not an interval enclosure unless a separate proof establishes the required bound. If a finite enclosure cannot be established, the operation returns NOT CERTIFIED; it must not saturate to DBL_MAX or silently clip.
+
+### 4.4 TwoSum and IntervalAdd
+
+Candidate v1 accepts the published Knuth TwoSum theorem as an external mathematical lemma, citing the supplied paper Fast High Precision Summation, Algorithm 2.4 and equation (2.11). The candidate operation graph must match every intermediate and rounding point exactly. This acceptance is a specification choice, not proof that the target compiler/runtime preserves the graph.
+
+For the stated input domain |a|,|b| <= 2^1020, finite binary64 operands, round-to-nearest, gradual underflow and no reassociation, the source derives finite intermediate bounds through db. Final residual safety relies on the exact-transform theorem, not on the loose sum of residual operand magnitudes.
+
+Given exact x+y=s+e:
+- AddDown(x,y) returns nextDown(s) if e<0, otherwise s.
+- AddUp(x,y) returns nextUp(s) if e>0, otherwise s.
+An infinite neighbor or unsupported floating-point environment yields NOT CERTIFIED.
+
+This rule is sound only when the exact TwoSum identity and runtime arithmetic premises hold. It is not by itself proof of compiler or hardware conformance.
+
+### 4.5 Composition and range guards
+
+For interval I=[lo,hi], define beta(I)=max(abs(lo),abs(hi)). If beta(A), beta(B) <= M, the exact endpoint sum has magnitude at most 2M. This proves a local one-call bound, not closure of the same M-bounded domain under arbitrary composition.
+
+Before a result is consumed by another TwoSum call whose precondition is |endpoint|<=M, check the actual finite binary64 endpoints. A static bound above M means NOT PROVEN IN DOMAIN for that consumer; it does not prove the actual runtime endpoint exceeds M. A runtime guard may accept the actual value if it satisfies the next consumer's precondition.
+
+All intermediate values and certificates remain staged until every DAG node and consumer guard passes. A partial certificate is not externally observable. Terminal-output range is defined by the terminal certificate's own contract; do not automatically apply a downstream TwoSum input limit to a terminal value that is never consumed by TwoSum.
+
+The transfer rules for MulI, SquareI, DivI, SqrtI, DotI and SAT are selected as the candidate semantic API. Their concrete outward binary64 primitives, exact bound arithmetic and target conformance remain implementation blockers. Any primitive that cannot prove a finite enclosure returns NOT CERTIFIED.
+
+## 5. Transactions, model integrity and determinism
+
+5.1. Atomic failure: any invalid input, failed geometry predicate, infeasible ownership partition, failed clearance certificate or postcondition failure leaves geometry, topology, trims, spatial indexes, revision and Undo state unchanged.
+
+5.2. Semantic no-op: an operation that leaves the canonical model state unchanged does not create a revision or Undo entry. The canonical state definition must include all persisted logical state and exclude only explicitly declared derived state.
+
+5.3. Undo/Redo: Undo restores the prior canonical committed state; Redo restores the corresponding committed state. Candidate v1 treats one completed user gesture as one atomic history entry; Cancel restores the state at gesture start and creates no history entry. A compound operation must be one explicit transaction.
+
+5.4. Preview/commit: preview and commit use the same model revision, candidate stations, ports, topology and numeric profile. If any relevant input changes, preview is invalidated before commit.
+
+5.5. Spatial indexes: every index snapshot is revision-bound. Candidate v1 aborts a stale preview/commit, rebuilds the index from the current revision, and requires a fresh preview. Automatic rebase is not permitted.
+
+5.6. Persistence: save/load preserves stable IDs, logical topology, constraints, detach/pin state, accepted parameters and the declared canonical representation. Detached relations are excluded from AutoJoin until an explicit Attach command commits them. Strict import rejects invalid or inconsistent topology. Recovery import may preserve salvageable data only with explicit diagnostics and a non-valid/recovery state; it must not silently convert recovered data into a valid committed model. Format schema and migration rules remain open.
+
+5.7. Determinism: for identical canonical input state and numeric profile, candidate output must be invariant under input permutation. Candidate v1 rejects unresolved coincident geometry and uses stable unique IDs for remaining equal-event tie-breaks. Canonical physical boundaries are oriented CCW with material interior on the left; exact vertices are ordered deterministically. R-07 host/branch priority remains unresolved; if ownership cannot be uniquely determined from explicit model state, the edit fails with OWNERSHIP_CONFLICT.
+
+5.8. Pinning: a pinned node is excluded from automatic movement, AutoJoin relocation and automatic trim-driven displacement. A command that would move a pinned node fails atomically unless the user explicitly unpins it in a separate committed operation.
+
+## 6. Failure result taxonomy
+
+The candidate distinguishes at least these semantic classes; exact public error IDs and payload schemas remain owner decisions:
+- INVALID_INPUT: outside the declared geometric/numeric domain.
+- INFEASIBLE: a proved constraint system has no solution under the selected policy.
+- NOT_CERTIFIED: available predicates or interval bounds cannot prove the required property.
+- STALE_REVISION: preview/index/input revision no longer matches commit revision.
+- OWNERSHIP_CONFLICT: endpoint trim or port ownership cannot be represented under the selected policy.
+- NUMERICAL_PRECISION_EXCEEDED: required interval/error budget cannot be met.
+- INTERNAL_INVARIANT_FAILURE: arrangement or postcondition contradicts a proven precondition.
+
+NOT_CERTIFIED MUST NOT be reported as INFEASIBLE. A failed fast sufficient condition MUST NOT be reported as proof of infeasibility.
+
+## 7. Candidate closure gates
+
+| Gate | Candidate status |
+|---|---|
+| Source coverage PART-001…PART-019 | VERIFIED against current EAX mirror and manifest identity; concatenation check not re-executed in this turn |
+| Working R-ID register R-07…R-29 | VERIFIED as non-normative traceability anchors |
+| B01/B02/B03 mathematical contradictions | PROVEN / CONTRADICTED as written |
+| S1–S4 positive half-strip theorems | PROVEN under exact finite positive-thickness common-node premises |
+| Local ownership and port semantics | PARTIALLY FORMALIZED; owner and numeric gates remain |
+| EPC pairwise oracle | PROVEN under exact orthonormal footprint assumptions; clauses 2–5 partly conditional/open |
+| Coupled station solver | Pairwise active-piece construction PROVEN; rational pairwise oracle and small-instance exact rational coupled reference solver VERIFIED; production solver, portable certificates and algebraic backend NOT IMPLEMENTED; owner ratification OPEN |
+| SAT/interval numerical verifier | SEMANTICALLY SPECIFIED IN PART; exact outward primitives and target conformance open |
+| TwoSum external theorem | Source mapping verified; adoption/self-contained proof decision open |
+| Production implementation conformance | UNKNOWN / NOT TESTED |
+| Product tests and supported ABI conformance | NOT EXECUTED |
+| Owner decisions | OPEN |
+| Implementation Gate | NOT AUTHORIZED |
+
+This candidate is suitable for owner review and independent red-team review. Conservative v1 defaults have been selected where a safe deterministic policy is derivable; remaining product parameters and semantics are listed in the Owner Decision Register. It is not an approved implementation contract.
