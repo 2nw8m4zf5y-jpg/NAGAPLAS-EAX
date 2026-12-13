@@ -853,6 +853,8 @@ def solve_coupled_algebraic_vertex_reference(
             },
             "selection_semantics": (
                 "PRIMARY_DELTA_CERTIFIED; SECONDARY_LEXICOGRAPHIC_CERTIFIED_IN_SEPARATE_BUNDLE"
+                if best is not None
+                else "PRIMARY_DELTA_CERTIFIED; NO_SECONDARY_SELECTION"
             ),
         }
         if best is None:
