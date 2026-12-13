@@ -242,7 +242,7 @@ The point (v,r)=(0,0) proves f_ij>=0. Because both orientations are included, ev
 
 The complete search is the Cartesian product of the pairwise active-piece lists. Each piece interval is closed; adjacent formulas agree at breakpoints, so boundary assignments may be duplicated without changing the feasible value. Every strict feasible station vector belongs to at least one assignment, and every assignment solution with delta>0 satisfies its selected strict pair constraints. Exhaustive exact/certified enumeration is therefore complete for the strict sufficient isolated-port system, not for endpoint-owned EPC cases that can pass at equality.
 
-The existing Candidate Rev 2.2 objective is retained: maximize common slack, then minimize total trim on the maximum-slack face, then lexicographically select by stable half-edge ID. This is a candidate policy, not a mathematical necessity, and remains subject to owner ratification. The number of complete assignments is the product of piece counts over P and can be exponential. Finiteness is not a runtime guarantee; pruning is allowed only with a proof that no omitted assignment can improve the certified optimum.
+The existing Candidate Rev 2.2 objective is retained: maximize common slack, then minimize total trim on the maximum-slack face, then lexicographically select by stable half-edge ID using the exact UTF-8 byte ordering defined in §3.5.8.5. This is a candidate policy, not a mathematical necessity, and remains subject to owner ratification. The number of complete assignments is the product of piece counts over P and can be exponential. Finiteness is not a runtime guarantee; pruning is allowed only with a proof that no omitted assignment can improve the certified optimum.
 
 ### 3.5.8.1 External input boundary for nonparticipant stations
 
@@ -283,9 +283,11 @@ This is a small-instance research reference solver, not a production solver or p
 
 Every station identifier is an opaque stable identifier supplied by the graph/model domain. Implementations MUST NOT reserve a string value (including "__delta__") as an internal variable sentinel or otherwise allow an external station ID to alias the slack variable. The slack coordinate MUST be represented by a separate typed/indexed slot. The Rev 2.6 rational reference implementation uses an explicit delta coordinate, and EPC-020 tests the valid station ID "__delta__" without collision.
 
+For deterministic lexicographic station selection, this candidate defines the comparison order as unsigned lexicographic order of the exact UTF-8 byte sequences of valid Unicode scalar-value strings. No Unicode normalization, case folding, locale collation or platform-native string comparison is applied. Implementations MUST reject identifiers that cannot be encoded as strict UTF-8 (including unpaired surrogate code points). This makes the ordering reproducible across UTF-8 and UTF-16 runtimes; owner ratification of this exact stable-ID ordering remains pending.
+
 ### 3.5.9 Stage 3 proof boundary
 
-Pairwise active-piece generation is PROVEN under the exact LP premises. The rational pairwise oracle and small-instance exact rational coupled reference solver are VERIFIED as research artifacts. The production coupled solver, portable exact primal/dual certificate generator, algebraic direction backend, safe branch-and-bound, arrangement/port output and production conformance are NOT IMPLEMENTED or NOT VERIFIED by this candidate. Strict sufficient-system infeasibility MUST NOT be promoted to full EPC_INFEASIBLE where endpoint-only contact remains permitted. The result taxonomy in Section 6 remains mandatory.
+Pairwise active-piece generation is PROVEN under the exact LP premises. The rational pairwise oracle and small-instance exact rational coupled reference solver are VERIFIED as research artifacts. The multiquadratic coupled-LP research path, including primary per-assignment primal/dual/Farkas certificates and sequential secondary-objective certificates with an independent verifier, is IMPLEMENTED / CI-VERIFIED for the scalar-station/perpendicular-cut subdomain in §§3.5.12–3.5.13. The production coupled solver, portable persisted-certificate format, safe branch-and-bound, arrangement/port output, Native/Kotlin parity and production conformance remain NOT IMPLEMENTED or NOT VERIFIED. Strict sufficient-system infeasibility MUST NOT be promoted to full EPC_INFEASIBLE where endpoint-only contact remains permitted. The result taxonomy in Section 6 remains mandatory.
 
 
 ### 3.5.10 Exact segment/footprint predicate for oblique physical ports (research reference)
@@ -375,7 +377,7 @@ Let \(\Omega\) be the complete finite set of active-piece assignments, and let \
 
 1. Minimize \(S=\sum_{i\in I_P}\tau_i\) over each assignment in \(\Omega_0\), with \(\delta=\Delta\) fixed by two exact inequality rows.
 2. Take the global minimum \(S^*\) across those assignments and retain only assignments attaining it.
-3. In ascending canonical stable-station-ID order, minimize each \(\tau_i\) over the surviving assignment set, fixing \(\delta=\Delta\), \(S=S^*\), and every previously certified station coordinate by exact equality pairs.
+3. In ascending canonical UTF-8 stable-station-ID byte order as defined in §3.5.8.5, minimize each \(\tau_i\) over the surviving assignment set, fixing \(\delta=\Delta\), \(S=S^*\), and every previously certified station coordinate by exact equality pairs.
 4. After the complete station vector is fixed, select the lowest canonical finite assignment index only as a representation tie-break. It MUST NOT change any geometric or objective value.
 
 For every assignment/objective stage, the proof bundle MUST contain an exact primal point and a nonnegative dual multiplier vector for the maximization objective \(-g^Tx\), where \(g\) is the minimization objective. The exact dual identities are
