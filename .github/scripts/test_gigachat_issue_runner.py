@@ -2896,6 +2896,53 @@ class ContractContinuationTests(unittest.TestCase):
         )
 
 
+class FindingSectionBoundaryTests(unittest.TestCase):
+    def test_last_finding_block_excludes_following_sections_and_their_citations(self):
+        report = "\n".join([
+            "## FINDINGS",
+            "### OBSERVATION FINDINGS",
+            "1. **ID: O02**",
+            "Описание: Interior attachment semantics are not defined.",
+            "Ссылка: PART-001.md:59-59",
+            "## MATHEMATICAL / NUMERICAL REVIEW",
+            "1. **ID: N01**",
+            "Ссылка: PART-001.md:57-57",
+            "## TEST ORACLE PROPOSALS",
+            "3. **ID: T03**",
+            "Ссылка: PART-003.md:111-120"
+        ])
+        blocks = runner.contract_finding_blocks(report)
+        self.assertIn("PART-001.md:59-59", blocks["O02"])
+        self.assertNotIn("PART-001.md:57-57", blocks["O02"])
+        self.assertNotIn("PART-003.md:111-120", blocks["O02"])
+        self.assertEqual(
+            [("PART-001.md", 59, 59)],
+            runner.contract_finding_source_ranges(report)["O02"]
+        )
+
+    def test_last_finding_section_boundary_is_used_by_output_validator(self):
+        report = "\n".join([
+            "## FINDINGS",
+            "### OBSERVATION FINDINGS",
+            "1. **ID: O02**",
+            "Описание: Interior attachment semantics are not defined.",
+            "Ссылка: PART-001.md:59-59",
+            "## TEST ORACLE PROPOSALS",
+            "3. **ID: T03**",
+            "Ссылка: PART-003.md:111-120"
+        ])
+        files = [
+            ("PART-001.md", "\n".join(
+                f"{number:04d} | Part one line {number}." for number in range(1, 101)
+            )),
+            ("PART-003.md", "\n".join(
+                f"{number:04d} | Part three line {number}." for number in range(1, 116)
+            ))
+        ]
+        issues = runner.contract_output_issues(report, files)
+        self.assertFalse(any("Finding O02" in issue and "PART-003.md:111-120" in issue for issue in issues))
+
+
 class ContractSystemPromptTests(unittest.TestCase):
     def test_contract_prompt_requires_unique_numbered_findings_and_four_severity_groups(self):
         for heading in (
