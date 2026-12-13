@@ -91,5 +91,16 @@ GitHub Actions for EAX PR #96: no workflow run was returned for the audit branch
 ## Candidate correction boundary
 The candidate schema and lifecycle oracle do not verify signatures, event hashes, graph closure, authority identity, evidence revocation, delegation validity, deterministic JCS hashes or baseline generation. They are not a full NCGS conformance validator.
 
+## Documents proposal patch and exact-commit verification
+
+The verified corrections were applied to the existing NCGS source file in Documents PR #4, not to an alternate main document. The file now identifies itself as Rev0.3.1; the predecessor Rev0.3.0 blob is preserved in Git history. The same PR branch contains the candidate transition-event schema, four additional tests and updated navigation references.
+
+Documents branch commit: aa230554a5ca307fe2f27337c8ec973f37d53bbc. Exact read-back confirmed the contract blob SHA 3d11af10bd26cc26ca5cd3a1fe55aee54f1a9c7c, schema SHA e512cb71acb13de45d93275512c12441358e8c4d and test SHA b589e8473ec5f8ab8d36e18f4ff1934b7d3920c8.
+
+CI on the exact commit: PR run 49139424769 SUCCESS, 12 tests in 0.213 seconds; push run 49139419114 SUCCESS, 12 tests in 0.157 seconds. Both runs validate schema syntax, the full 19-row transition matrix, invalid-pair rejection, initialization/rejected-event semantics and immutable-status separation. The EAX semantic-oracle guard tests remain local-only; the full AC-016 event-chain criterion remains NOT EXECUTED.
+
+Documents PR #4 remains DRAFT / OPEN / UNMERGED; Documents/main remains 58b4bc2b2f5ee63867f4d8f878b17379c7d3b102. The changes are synchronized between EAX research evidence and the Documents PR branch, not merged or owner-approved.
+
 ## Next bounded action
-Prepare the smallest evidence-backed patch in the existing NCGS source file on Documents PR #4, update the corresponding schema/tests, run the Documents workflow on the exact new PR head, read back the changed files, and update the change ledger and sync register.
+
+Continue with nested-schema extension policy, JCS hash identity vectors, append-only event-chain semantics, and the AC-018/AC-022 bootstrap path. Keep NCGS-AC-001..022 acceptance states unchanged until each criterion has complete evidence.

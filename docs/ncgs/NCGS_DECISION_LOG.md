@@ -18,4 +18,4 @@ Status: OWNER-DIRECTED.
 ## D-004 — Candidate semantics for INITIALIZE and TRANSITION_REJECTED
 Candidate: INITIALIZE is sequence 1, null→DRAFT, with null previous hash. TRANSITION_REJECTED records an attempted transition without changing the current state and requires a reason.
 Basis: schema event enum plus §26.8 requirement for an initial lifecycle event and §24.3 prohibition on state mutation after failed transitions.
-Status: PROPOSED / NOT OWNER-APPROVED. Requires inclusion in the source patch and explicit owner approval of the resulting NCGS revision.
+Status: PROPOSED / NOT OWNER-APPROVED. Incorporated into the Rev0.3.1 proposal in Documents PR #4 and verified by schema CI; remains subject to explicit owner approval.
