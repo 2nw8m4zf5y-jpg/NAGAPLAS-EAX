@@ -107,3 +107,7 @@ On EAX head `f7f45bacafd7fbe7733afa06343fb7c938eceea2`:
 - PR merge checkout `df1d352f9e621ee8d19e920c4f262943bae1c057`, parents `46ffe107036aee3b8078387722dc10f7a75d6b98` + `f7f45bacafd7fbe7733afa06343fb7c938eceea2`; Git Data API confirms.
 - Reciprocity matrix, non-hard dependency resolution, migration compatibility proof, append-only conflict persistence and requirement-risk projection remain open.
 
+## HRA-010 — Integrate F-010 relation fields with F-007 schema policy
+
+The original relation completeness candidate was open and carried older AI provenance constraints. Two integrated full contract-record candidates now combine F-010 required source/target requirement IDs and exit_condition with F-007 strict closure or namespaced extensions. Both harmonize AI provenance minimum lengths. dependency_type remains optional pending owner interpretation of §24.2. Nine integration tests added; CI pending. No Documents source changed.
+

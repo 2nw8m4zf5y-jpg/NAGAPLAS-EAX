@@ -122,3 +122,9 @@ The current NCGS says reciprocal parent/child links are required "where reciproc
 
 Status: POLICY UNDERSPECIFIED / RESEARCH ORACLE PARAMETERIZED / NOT NORMATIVE.
 
+## D-021 — Preserve dependency_type optionality as an explicit unresolved policy point
+
+§24.2 defines dependency ordering as a separate attribute and gives six values, but wording "where dependencies affect implementation order" leaves unclear whether every relation edge must carry dependency_type or whether non-ordering relations may omit it. Integrated F-010/F-007 candidate schemas preserve dependency_type optional and test that behavior; no mandatory classification rule is invented. Owner must resolve before normative schema adoption.
+
+Status: UNDERSPECIFIED / CANDIDATE PRESERVES CURRENT AMBIGUITY.
+

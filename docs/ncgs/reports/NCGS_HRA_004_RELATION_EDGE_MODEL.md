@@ -110,3 +110,12 @@ On EAX head `d10f6c503fb86af73df92e63bbc2f71bb361aa60`:
 - All 15 relation tests passed in both.
 - EAX-CI-F-002 and EAX-CI-T-002 are VERIFIED.
 
+## 12. Integrated relation/schema policy candidates
+
+The F-010 relation completeness candidate is now integrated with F-007:
+- strict integrated contract-record candidate;
+- namespaced-extension integrated contract-record candidate.
+
+Both require source_requirement_id, target_requirement_id and exit_condition, close unknown direct relation fields and preserve AI provenance minLength harmonization. The namespaced candidate allows only `x-*` keys under `extensions`. dependency_type remains optional pending owner resolution.
+
+

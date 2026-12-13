@@ -193,3 +193,13 @@ EAX head `a143eeb9448550b0e71b6cfa2250e3d03465b0cf`: push run 49176452134 SUCCES
 
 Status: RESEARCH ORACLE EXTENSION PASS / PRODUCTION NOT VERIFIED / POLICY UNDERSPECIFIED. All 20 graph-governance tests passed on EAX head `f7f45bacafd7fbe7733afa06343fb7c938eceea2` in push and PR CI (E-052). The candidate covers supersession cycles, configured reciprocity, hard-prerequisite readiness/bootstrap and lifecycle impact. Reciprocity matrix, non-hard dependency resolution, migration compatibility proof, conflict persistence and requirement-risk projection remain open.
 
+### NCGS-F-010 / F-007 integrated candidate update
+
+The original F-010 relation candidate was not integrated with F-007 nested-schema closure and AI provenance harmonization. Two integrated full contract-record candidates now exist:
+- strict: relation edge object closed with `additionalProperties:false`;
+- namespaced: relation edge object closed, with optional `extensions` map restricted to `x-*` keys.
+
+Both retain source_requirement_id, target_requirement_id and exit_condition as required fields and carry F-007 AI provenance minLength harmonization. dependency_type remains optional because §24.2 does not state with complete precision whether every edge requires it. This is an explicit unresolved policy item, not an accidental omission.
+
+Status: INTEGRATED CANDIDATES CREATED / CI PENDING / NOT NORMATIVE.
+

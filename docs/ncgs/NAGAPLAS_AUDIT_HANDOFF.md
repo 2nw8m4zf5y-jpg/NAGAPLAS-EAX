@@ -354,3 +354,13 @@ Reciprocity mapping and non-hard dependency resolution remain underspecified. Mi
 - F-015 candidate covers all currently specified graph/lifecycle checks except unresolved reciprocity matrix, non-hard dependency semantics, migration compatibility proof and persistent conflict-event handling.
 - Next: integrate F-010 relation fields with F-007 strict/namespaced schema policies to avoid candidate drift, then continue production evidence/AC-016 gaps.
 
+## HRA-010 continuation checkpoint
+
+- Current task: integrate F-010 relation completeness with F-007 nested-schema extension policies.
+- Added full strict and namespaced contract-record relation candidates; both require source_requirement_id, target_requirement_id and exit_condition.
+- Strict relation object rejects unknown direct fields; namespaced candidate supports optional `extensions` with `x-*` keys.
+- Both preserve AI provenance minLength harmonization.
+- dependency_type remains optional pending exact owner policy interpretation.
+- Nine integration tests added; CI pending.
+- No Documents patch. Next: commit integrated candidates and test, verify exact-head CI, then continue remaining production proof/AC-016 and approval-authority gaps.
+

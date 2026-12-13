@@ -108,3 +108,12 @@ EAX candidate-only files:
 
 The oracle adds supersession-cycle checks, explicit caller-configured reciprocity, hard-prerequisite readiness/bootstrap and lifecycle-impact conflict generation. It returns conflict data but does not persist append-only conflict events. No Documents source changed.
 
+## F-010 / F-007 integrated relation-schema candidates
+
+EAX candidate-only files:
+- `docs/ncgs/candidate/contract-record-relations-strict.schema.json`
+- `docs/ncgs/candidate/contract-record-relations-namespaced-extensions.schema.json`
+- `docs/ncgs/candidate/contract-record-relations-policy-integration.json`
+
+These combine source/target requirement IDs and exit_condition with F-007 strict closure or namespaced extension behavior and AI provenance harmonization. `dependency_type` remains optional pending owner policy. No Documents source changed.
+
