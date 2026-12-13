@@ -73,3 +73,7 @@ First CI on EAX head `8e0527f1f5389f6b12c84aa298b0c13bc090070b` failed one test 
 
 Status: VERIFIED. EAX head `f03419e69a4a258ede9b59d451382da63663a5a7` push run 49174217607 and PR run 49174221974 both SUCCESS; all seven adoption inventory tests passed. Token-boundary matching correctly distinguishes pilot paths from `AI-COPILOT-CPP20`. E-042 failed attempt remains preserved.
 
+## NCGS-CHG-020 AI provenance harmonization correction
+
+Initial CI revealed a source-shape difference between contract-record and evidence-bundle AI provenance: four non-empty constraints were missing in contract-record. Both candidate policies now add minLength:1 to provider, model_version, tool_calls.call_id and tool_calls.tool_name, aligning the duplicated structures. The source-drift test now asserts the actual difference; a separate candidate-parity test is added. Failed run E-045 preserved.
+

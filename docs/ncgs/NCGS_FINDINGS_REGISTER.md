@@ -159,3 +159,7 @@ First CI attempt failed because the pilot artifact classifier matched substring 
 
 The classifier correction is CI-verified on EAX head `f03419e69a4a258ede9b59d451382da63663a5a7`: push run 49174217607/job 151271852891 SUCCESS (286 tests); PR run 49174221974/job 151271866715 SUCCESS (296 tests). All seven inventory tests passed in both. The earlier substring false positive E-042 remains preserved. F-012 status: VERIFIED ABSENCE IN COMPLETE SOURCE SNAPSHOT / ADOPTION GAP / NOT A NORMATIVE CONTRADICTION.
 
+### NCGS-F-007 source schema drift detail
+
+The AI provenance duplication is more inconsistent than initially classified. contract-record lacks `minLength:1` for `provider`, `model_version`, `tool_calls.call_id` and `tool_calls.tool_name`; evidence-bundle enforces all four and closes the AI provenance/tool-call objects. Candidate strict and namespaced sets now align these field constraints in addition to the selected closure/extension policy. First candidate parity test failure E-045 is preserved; corrected CI pending.
+

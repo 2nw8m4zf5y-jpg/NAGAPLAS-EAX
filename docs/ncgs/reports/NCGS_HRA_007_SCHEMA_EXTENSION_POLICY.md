@@ -70,7 +70,7 @@ The `x-` prefix and namespace grammar are candidate choices, not existing normat
 
 ## 4. Tests
 
-Added `.github/scripts/test_ncgs_schema_extension_policy.py`:
+Added `.github/scripts/test_ncgs_schema_extension_policy.py` (12 test methods):
 - proves the exact 11-open / 2-closed inventory;
 - demonstrates unknown direct properties are accepted by all 11 current open nested objects;
 - strict candidate rejects unknown direct fields on all 13 objects;
@@ -78,7 +78,7 @@ Added `.github/scripts/test_ncgs_schema_extension_policy.py`:
 - strict candidate has no extension escape hatch;
 - all 14 candidate schema files validate as Draft 2020-12;
 - conditional/union schema fragments remain unchanged;
-- duplicated AI provenance and signature definitions are compared for drift.
+- source AI provenance drift is characterized, both candidate sets harmonize the duplicate shape, and signature definitions are compared for drift.
 
 The inventory manifest records source schema blob identities.
 
@@ -90,3 +90,7 @@ NOT SELECTED: strict closure vs namespaced extension policy.
 OWNER DECISION REQUIRED: extension namespace grammar, namespace registry, extension value schemas, compatibility/versioning and migration policy.
 
 No Documents files changed. No normative schema policy was silently selected.
+
+## 6. AI provenance duplicate-shape correction
+
+The first CI run showed that contract-record and evidence-bundle AI provenance definitions are not identical beyond extension policy. Evidence-bundle requires non-empty provider/model_version/call_id/tool_name; contract-record does not. Both candidate sets now harmonize these four minLength constraints and closure/extension policy. Tests explicitly characterize source drift and verify candidate parity. The failed initial parity assertion is preserved as an audit finding, not hidden.

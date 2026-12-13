@@ -309,3 +309,7 @@ Two full candidate sets are prepared:
 
 All seven schemas are included in each candidate set. Tests cover current counterexamples, candidate rejection, extension-key policy, meta-schema validity and conditional-fragment preservation. No Documents source changed; owner policy decision required.
 
+## HRA-007 source drift correction
+
+First CI exposed that duplicated AI provenance definitions differ beyond unknown-property policy: contract-record omits four minLength:1 constraints present in evidence-bundle. Candidate strict and namespaced schemas now harmonize those fields. The original source-parity assertion was corrected to characterize the divergence, and a separate candidate-parity regression was added. Failed run E-045 is preserved.
+

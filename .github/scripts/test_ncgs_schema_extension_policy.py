@@ -202,13 +202,39 @@ class NestedSchemaExtensionPolicyTests(unittest.TestCase):
             candidate_record = load_schema(policy, "contract-record.schema.json")
             self.assertEqual(source_record.get("allOf"), candidate_record.get("allOf"))
 
-    def test_duplicate_ai_provenance_definitions_differ_only_in_extension_policy(self):
+    def test_source_ai_provenance_schema_drift_is_characterized(self):
         record = load_schema("source", "contract-record.schema.json")
         evidence = load_schema("source", "evidence-bundle.schema.json")
         a = at_pointer(record, "properties/ai_provenance")
         b = at_pointer(evidence, "properties/ai_provenance")
         self.assertEqual(a["required"], b["required"])
-        self.assertEqual(a["properties"], b["properties"])
+        self.assertIsNot(a.get("additionalProperties"), False)
+        self.assertIs(b.get("additionalProperties"), False)
+        for field in ("provider", "model_version"):
+            self.assertNotIn("minLength", a["properties"][field])
+            self.assertEqual(b["properties"][field].get("minLength"), 1)
+        a_call = at_pointer(record, "properties/ai_provenance/properties/tool_calls/items")
+        b_call = at_pointer(evidence, "properties/ai_provenance/properties/tool_calls/items")
+        for field in ("call_id", "tool_name"):
+            self.assertNotIn("minLength", a_call["properties"][field])
+            self.assertEqual(b_call["properties"][field].get("minLength"), 1)
+        self.assertIsNot(a_call.get("additionalProperties"), False)
+        self.assertIs(b_call.get("additionalProperties"), False)
+
+    def test_both_candidate_policies_harmonize_duplicate_ai_provenance_shapes(self):
+        for policy in ("strict", "namespaced-extensions"):
+            record = load_schema(policy, "contract-record.schema.json")
+            evidence = load_schema(policy, "evidence-bundle.schema.json")
+            a = at_pointer(record, "properties/ai_provenance")
+            b = at_pointer(evidence, "properties/ai_provenance")
+            self.assertEqual(a["required"], b["required"])
+            self.assertEqual(a["properties"], b["properties"])
+            self.assertEqual(a.get("additionalProperties"), b.get("additionalProperties"))
+            a_call = at_pointer(record, "properties/ai_provenance/properties/tool_calls/items")
+            b_call = at_pointer(evidence, "properties/ai_provenance/properties/tool_calls/items")
+            self.assertEqual(a_call["required"], b_call["required"])
+            self.assertEqual(a_call["properties"], b_call["properties"])
+            self.assertEqual(a_call.get("additionalProperties"), b_call.get("additionalProperties"))
 
     def test_signature_object_shapes_are_identical_across_delegation_and_attestation(self):
         delegation = load_schema("source", "delegation-record.schema.json")

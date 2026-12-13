@@ -222,3 +222,11 @@
 - F-012 adoption inventory classifier correction passed: EAX head f03419e69a4a258ede9b59d451382da63663a5a7, push 49174217607 (286 tests), PR 49174221974 (296 tests); all seven inventory tests passed.
 - Next: commit candidate schema sets and registers, run CI, inspect all 11 policy tests, then continue remaining NCGS findings. No Documents changes or owner policy selection.
 
+## HRA-007 first CI failure preserved
+
+- EAX head `e32928e7124d407271c53be97a5a7e6c2c313a76`.
+- Push run `49174978614` / job `151274275187`: FAILED; 297 tests, one failure.
+- PR run `49174984206` / job `151274292380`: FAILED; 307 tests, same failure.
+- The source AI provenance objects are not identical: contract-record lacks minLength:1 on provider, model_version, tool_calls.call_id and tool_calls.tool_name; evidence-bundle enforces these and closes the objects.
+- Candidate schemas now harmonize those four constraints. The test was corrected to characterize source drift; a separate candidate parity test was added.
+

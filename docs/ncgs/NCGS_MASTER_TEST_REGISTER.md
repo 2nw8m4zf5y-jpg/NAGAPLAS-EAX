@@ -158,3 +158,4 @@ EAX head `8e0527f1f5389f6b12c84aa298b0c13bc090070b`: push run 49173995255/job 15
 
 Verified on EAX head `f03419e69a4a258ede9b59d451382da63663a5a7`: push run 49174217607/job 151271852891 SUCCESS (286 tests, 0.278s); PR run 49174221974/job 151271866715 SUCCESS (296 tests, 0.195s). All seven inventory tests passed in both. The earlier classifier false-positive failure E-042 remains preserved and corrected.
 
+| NCGS-T-092 | MANDATORY | F-007 | Strict and namespaced candidates harmonize duplicate AI provenance definitions | Required/properties/additionalProperties match between contract-record and evidence-bundle in both candidate policies | Candidate schema parity test | NOT EXECUTED; CI PENDING |
