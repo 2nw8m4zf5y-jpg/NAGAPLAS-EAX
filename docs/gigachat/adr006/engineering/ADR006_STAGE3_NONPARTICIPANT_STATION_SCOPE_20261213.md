@@ -58,12 +58,13 @@ This correction does not define the R-10 or R-27 station-generation rules. Those
 
 ## 4. Executable evidence
 
-Added exact rational vertex enumeration for the small coupled LP counterexample and three tests:
+Added exact rational vertex enumeration for the small coupled LP counterexample and four tests:
 - antiparallel pair threshold is identically zero;
 - free versus fixed nonparticipant station changes \(\delta^*\) from \(1\) to \(1/4\);
-- missing external input cannot be replaced silently by zero.
+- missing external input returns NOT CERTIFIED with reason EPC_NONPARTICIPANT_STATION_INPUT_MISSING;
+- a supplied fixed external input produces the exact scoped FEASIBLE result.
 
-Local result: 3 tests PASS; Python syntax compilation PASS. Exact stdout, stderr, exit codes and SHA-256 values are in ADR006_EPC_NONPARTICIPANT_STATION_COUNTEREXAMPLE_TEST_LOG_20261213.txt.
+Local result: 4 tests PASS; Python syntax compilation PASS. Exact stdout, stderr, exit codes and SHA-256 values are in ADR006_EPC_NONPARTICIPANT_STATION_COUNTEREXAMPLE_TEST_LOG_20261213.txt.
 
 This fixture verifies the stated counterexample only. It is not a complete multi-pair solver, a production geometry test, or evidence that R-10/R-27 defines the example value.
 
