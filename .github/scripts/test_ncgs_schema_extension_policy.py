@@ -75,6 +75,8 @@ def _string_value(schema):
 
 
 def minimal_instance(schema):
+    if not schema:
+        return "value"
     if "const" in schema:
         return copy.deepcopy(schema["const"])
     if "enum" in schema:
