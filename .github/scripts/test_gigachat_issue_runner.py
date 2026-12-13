@@ -2943,6 +2943,11 @@ class FindingSectionBoundaryTests(unittest.TestCase):
         self.assertFalse(any("Finding O02" in issue and "PART-003.md:111-120" in issue for issue in issues))
 
 
+    def test_contract_prompt_distinguishes_global_source_map_from_local_part_lines(self):
+        self.assertIn("не является локальной нумерацией для цитат", runner.CONTRACT_SYSTEM)
+        self.assertIn("PART-001.md:0106-0109 недопустима", runner.CONTRACT_SYSTEM)
+
+
     def test_contract_prompt_limits_line_range_citations_to_findings(self):
         self.assertIn("не добавляй к ним PART-NNN.md:line-line ссылки", runner.CONTRACT_SYSTEM)
         self.assertIn("Точные локальные диапазоны PART-NNN.md:line-line используй только внутри FINDINGS", runner.CONTRACT_SYSTEM)
