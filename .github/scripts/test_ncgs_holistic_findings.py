@@ -1,4 +1,4 @@
-import hashlib
+import subprocess
 import json
 import unittest
 from pathlib import Path
@@ -84,9 +84,11 @@ class NCGSHolisticFindingTests(unittest.TestCase):
         manifest = json.loads((REVISION_DIR / "source-manifest.json").read_text(encoding="utf-8"))
         entry = next(item for item in manifest["files"]
                      if item["path"].endswith("NCGS_Contract_Governance_Standard_Rev0.3.2.md"))
-        source = (REVISION_DIR / "NCGS_Contract_Governance_Standard_Rev0.3.2.md").read_bytes()
-        git_blob = b"blob " + str(len(source)).encode("ascii") + b"\0" + source
-        self.assertEqual(hashlib.sha1(git_blob).hexdigest(), entry["sha"])
+        source_path = REVISION_DIR / "NCGS_Contract_Governance_Standard_Rev0.3.2.md"
+        git_blob_sha = subprocess.check_output(
+            ["git", "hash-object", "--no-filters", str(source_path)], text=True
+        ).strip()
+        self.assertEqual(git_blob_sha, entry["sha"])
         self.assertEqual(entry["sha"], manifest["source_contract_blob_sha"])
 
     def test_rev032_contains_document_control_reconciliation(self):
