@@ -45,7 +45,9 @@ CONTRACT_SYSTEM = (
     "оставляя запас до технического лимита генерации. Все 10 разделов формата ответа обязательны, "
     "но формулировки должны быть компактными и без повторов. "
     "CLAUSE REGISTER должен включать каждый исходный ID без пропусков. "
-    "Каждый PART-файл имеет собственную локальную нумерацию строк с четырёхзначным префиксом; "
+    "Каждый PART-файл имеет собственную локальную нумерацию строк с четырёхзначным префиксом; " 
+    "Перед ссылкой сопоставь PART с его отдельным блоком FILE и используй только четырёхзначные префиксы этого блока. " 
+    "Проверь, что конец диапазона не больше локальной верхней границы этого файла из LOCAL LINE MANIFEST. "
     "никогда не используй сквозную нумерацию между PART-файлами. В SCOPE / SOURCE COVERAGE перечисляй только имена частей, "
     "без диапазонов строк; фактическое покрытие и точные диапазоны добавляются runner отдельно. "
     "TEST ORACLE PROPOSALS: не более 12 уникальных тестов; объединяй повторяющиеся и родственные сценарии, "
@@ -1291,13 +1293,18 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
         original_parts = list(dict.fromkeys(
             match.group(1) + ".md" for match in original_part_pattern.finditer(original_block)
         ))
+        declared_original_ranges = allowed_source_ranges.get(finding_id, [])
         valid_original_ranges = []
-        for allowed_part, allowed_first, allowed_last in allowed_source_ranges.get(finding_id, []):
+        for allowed_part, allowed_first, allowed_last in declared_original_ranges:
             numbered_allowed = source_by_name.get(allowed_part, {}).get("numbered", {})
             if allowed_first <= allowed_last and all(
                 number in numbered_allowed for number in range(allowed_first, allowed_last + 1)
             ):
                 valid_original_ranges.append((allowed_part, allowed_first, allowed_last))
+        # A wrong/out-of-file original citation may be corrected to another
+        # transmitted PART, but only when none of the original ranges resolves
+        # in local numbering. Valid original ranges remain strict boundaries.
+        original_range_invalid = bool(declared_original_ranges) and not valid_original_ranges
 
         unsupported_marker = re.search(
             r"(?im)^[ \t]*(?:\*\*)?UNSUPPORTED(?:\*\*)?[ \t]*:?[ \t]*(.*)$", entry
@@ -1338,7 +1345,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
             part = next(iter(declared_parts))
             if part not in source_by_name:
                 raise ValueError("Finding " + finding_id + " quote ссылается на непереданный источник " + part)
-            if original_parts and part not in original_parts:
+            if original_parts and part not in original_parts and not original_range_invalid:
                 raise ValueError("Finding " + finding_id + " quote must remain in its originally cited PART file.")
             quote = re.sub(r"\s+", " ", quote_matches[0].group(1).replace(chr(96), "")).strip().rstrip(".")
             if len(quote) < 20 or len(quote) > 500:
@@ -1370,7 +1377,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
                     raise ValueError("Finding " + finding_id + " quote is not verbatim and has no single valid source range.")
                 first_line = int(citations[0].group(2))
                 last_line = int(citations[0].group(3) or citations[0].group(2))
-                original_ranges = allowed_source_ranges.get(finding_id, [])
+                original_ranges = valid_original_ranges
                 if original_ranges and not any(
                     allowed_part == part and first_line >= allowed_first and last_line <= allowed_last
                     for allowed_part, allowed_first, allowed_last in original_ranges
@@ -1429,7 +1436,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
             last_line = int(citations[0].group(3) or citations[0].group(2))
             if part not in source_by_name:
                 raise ValueError("Finding " + finding_id + " ссылается на непереданный источник " + part)
-            if original_parts and part not in original_parts:
+            if original_parts and part not in original_parts and not original_range_invalid:
                 raise ValueError("Finding " + finding_id + " UNSUPPORTED range leaves its originally cited PART file.")
             if valid_original_ranges and not any(
                 allowed_part == part and first_line >= allowed_first and last_line <= allowed_last
@@ -1473,7 +1480,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
             part = part_matches[0].group(1)
             if part not in source_by_name:
                 raise ValueError("Finding " + finding_id + " quote ссылается на непереданный источник " + part)
-            if original_parts and part not in original_parts:
+            if original_parts and part not in original_parts and not original_range_invalid:
                 raise ValueError("Finding " + finding_id + " quote must remain in its originally cited PART file.")
             quote = re.sub(r"\s+", " ", quote_matches[0].group(1).replace(chr(96), "")).strip().rstrip(".")
             if len(quote) < 20 or len(quote) > 500:
@@ -1504,9 +1511,9 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
                 raise ValueError("Finding " + finding_id + " ссылается на непереданный источник " + part)
             if part_matches and (len(part_matches) != 1 or part_matches[0].group(1) != part):
                 raise ValueError("Finding " + finding_id + " PART field does not match its citation.")
-            if original_parts and part not in original_parts:
+            if original_parts and part not in original_parts and not original_range_invalid:
                 raise ValueError("Finding " + finding_id + " citation leaves its originally cited PART file.")
-            original_ranges = allowed_source_ranges.get(finding_id, [])
+            original_ranges = valid_original_ranges
             if original_ranges and not any(
                 allowed_part == part and first_line >= allowed_first and last_line <= allowed_last
                 for allowed_part, allowed_first, allowed_last in original_ranges
@@ -1602,6 +1609,58 @@ def contract_retry_source_context(previous_answer, files):
     return "\n\n".join(blocks)
 
 
+def contract_prompt_original_source_policy(original_prompt, finding_id, files):
+    """Determine whether the original Finding citation resolves in local PART numbering."""
+    marker = "===== ORIGINAL FINDING: " + finding_id + " ====="
+    if marker not in (original_prompt or ""):
+        return False, [], sorted({
+            os.path.basename(path) for path, _ in files
+            if re.fullmatch(r"PART-\d{3}\.md", os.path.basename(path))
+        })
+    block = original_prompt.split(marker, 1)[1]
+    end_positions = [
+        position for position in (
+            block.find("===== ORIGINAL FINDING:"),
+            block.find("EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:")
+        )
+        if position >= 0
+    ]
+    if end_positions:
+        block = block[:min(end_positions)]
+    citation_pattern = re.compile(
+        r"\b(PART-\d{3}\.md)\s*:\s*(\d+)\s*[-–]\s*(\d+)\b"
+    )
+    citations = list(citation_pattern.finditer(block))
+    available = {}
+    for path, source_text in files:
+        part = os.path.basename(path)
+        if re.fullmatch(r"PART-\d{3}\.md", part):
+            numbered = {
+                int(match.group(1))
+                for line in source_text.splitlines()
+                if (match := re.match(r"^(\d{4})\s*\|", line))
+            }
+            available[part] = numbered
+    available_parts = sorted(available)
+    original_parts = list(dict.fromkeys(match.group(1) for match in citations))
+    if not citations:
+        return False, original_parts, available_parts
+    has_valid = False
+    for citation in citations:
+        part = citation.group(1)
+        first, last = int(citation.group(2)), int(citation.group(3))
+        numbered = available.get(part, set())
+        if (
+            first <= last
+            and first in numbered
+            and last in numbered
+            and all(number in numbered for number in range(first, last + 1))
+        ):
+            has_valid = True
+            break
+    return (not has_valid), original_parts, available_parts
+
+
 def contract_finding_evidence_retry_prompt(original_prompt, previous_answer, finding_ids, validation_issues, files=None):
     """Build one focused retry that asks for a source locator, never model-authored quote text."""
     if not original_prompt or not finding_ids or not validation_issues:
@@ -1612,29 +1671,63 @@ def contract_finding_evidence_retry_prompt(original_prompt, previous_answer, fin
         original_prompt.split(source_context_marker, 1)[1]
         if source_context_marker in original_prompt else original_prompt
     )
-    exact_source_context = contract_retry_source_context(original_source_context, files or [])
+    invalid_original_range, original_parts, available_parts = contract_prompt_original_source_policy(
+        original_prompt, finding_ids[0], files or []
+    )
+    if invalid_original_range:
+        exact_source_context = ""
+        range_policy = (
+            "Исходная ссылка этого Finding недействительна в локальной нумерации. Не повторяй её. "
+            "Исправь привязку: выбери одну локальную ссылку из любого переданного PART-файла, который непосредственно подтверждает Finding. "
+            "Доступные PART-файлы: " + ", ".join(available_parts) + ". "
+            "Полные исходники этих PART-файлов уже включены в исходный запрос выше. "
+        )
+        unsupported_range_policy = (
+            "Если Finding действительно не подтверждается, reviewed source range можно выбрать из любого переданного PART-файла. "
+        )
+    elif original_parts:
+        exact_source_context = contract_retry_source_context(original_source_context, files or [])
+        range_policy = (
+            "Исходная ссылка валидна: оставайся в том же PART-файле и внутри исходного диапазона этого Finding. "
+        )
+        unsupported_range_policy = (
+            "Reviewed source range должен оставаться внутри исходной ссылки этого Finding. "
+        )
+    else:
+        exact_source_context = contract_retry_source_context(original_source_context, files or [])
+        range_policy = (
+            "Исходная ссылка не задана: выбери подтверждающий диапазон из переданных PART-файлов. "
+        )
+        unsupported_range_policy = (
+            "Reviewed source range можно выбрать из любого переданного PART-файла. "
+        )
+    local_line_manifest = format_local_file_manifest(files or [])
     return (
         original_prompt
-        + "\n\nЭТО ОДНА ПОВТОРНАЯ ПОПЫТКА ДЛЯ ТОГО ЖЕ ПАКЕТА. "
+        + "\n\nLOCAL LINE MANIFEST — нумерация каждого файла начинается с 0001 отдельно:\n" + local_line_manifest
+        + "\nНикогда не используй глобальные смещения между файлами. Диапазон должен быть внутри локальной границы указанного PART.\n\nЭТО ОДНА ПОВТОРНАЯ ПОПЫТКА ДЛЯ ТОГО ЖЕ ПАКЕТА. "
         + "Исправь только перечисленные ошибки, не расширяй состав Findings. "
         + "Первая непустая строка ответа должна быть ровно ## FINDING EVIDENCE ADDENDUM; не выводи заголовки Finding до этого раздела. "
         + "Верни ровно один раздел ## FINDING EVIDENCE ADDENDUM и ровно эти блоки в этом порядке: "
         + manifest + ". Первый заголовок должен быть ровно ### " + finding_ids[0]
         + "; остальные заголовки должны использовать соответствующий ID из списка. Не пиши ID: перед ID. "
         + "Для подтверждённого Finding верни только одну локальную ссылку вида PART-NNN.md:ПЕРВАЯ-ПОСЛЕДНЯЯ на одну–десять последовательных строк. "
-        + "Диапазон обязан находиться в том же PART-файле и внутри исходного диапазона соответствующего Finding. "
+        + range_policy
         + "Выбирай только существующие нумерованные строки, которые непосредственно подтверждают утверждение; не включай заголовки, метаданные или пустые строки. "
         + "Не возвращай поле PART:, ЦИТАТА, пересказ или текст доказательства: runner проверит диапазон, извлечёт точный исходный текст и сформирует дословную цитату сам. "
         + "Не объединяй несколько несмежных диапазонов и не выбирай больше десяти последовательных строк. "
-        + "Если источник не подтверждает Finding, верни UNSUPPORTED: с краткой причиной и отдельную строку REVIEWED SOURCE RANGE: PART-NNN.md:ПЕРВАЯ-ПОСЛЕДНЯЯ (до тридцати строк). "
+        + "Если источник не подтверждает Finding, верни ровно две строки: UNSUPPORTED: <содержательная причина не короче 15 символов> "
+        + "и REVIEWED SOURCE RANGE: PART-NNN.md:ПЕРВАЯ-ПОСЛЕДНЯЯ. Не возвращай одиночное UNSUPPORTED без причины. "
+        + unsupported_range_policy
+        + "Reviewed source range не должен превышать тридцати последовательных локальных строк. "
         + "Не включай цитату или дополнительные PART-ссылки в текст причины. "
         + "Не создавай новые Findings, severity, выводы или решения владельца. Не возвращай SOURCE COVERAGE ADDENDUM или другие разделы. "
         + "\n\nОБЯЗАТЕЛЬНЫЕ FINDING ID В ПОРЯДКЕ ВЫВОДА: " + manifest + ".\n\n"
         + "ТОЧНЫЕ ОШИБКИ СТРОГОГО ВАЛИДАТОРА:\n- " + "\n- ".join(validation_issues)
         + (( "\n\nТОЧНЫЕ НУМЕРОВАННЫЕ СТРОКИ ДЛЯ ВЫБОРА ДИАПАЗОНА:\n"
              + exact_source_context
-             + "\nВыбери один короткий диапазон из этих строк; он должен оставаться внутри исходного диапазона Finding, если тот существует. "
-             + "Если исходная ссылка отсутствует или неверна, используй только действительные строки FULL NUMBERED SOURCE FILE. "
+             + "\nВыбери один короткий диапазон из этих строк; он должен соответствовать указанной выше политике источника. "
+             + "Если исходная ссылка отсутствует или неверна, используй только действительные строки переданных PART-файлов. "
              + "Не возвращай ЦИТАТА: runner сформирует её по выбранному диапазону.")
            if exact_source_context else "")
         + "\n\nОтклонённый ответ модели не передаётся повторно, чтобы не закреплять ошибочную цитату. Не восстанавливай его по памяти."
@@ -1680,7 +1773,42 @@ def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_
             r"\b(PART-\d{3}\.md)\s*:\s*\d+\s*[-–]\s*\d+\b",
             finding_context
         ))
-        if referenced_parts and referenced_parts.issubset(available_sources):
+        invalid_original_range_ids = []
+        original_citation_pattern = re.compile(
+            r"\b(PART-\d{3}\.md)\s*:\s*(\d+)\s*[-–]\s*(\d+)\b"
+        )
+        for finding_id, block in selected_blocks:
+            original_citations = list(original_citation_pattern.finditer(block))
+            if not original_citations:
+                continue
+            has_valid_local_range = False
+            for citation in original_citations:
+                part = citation.group(1)
+                first, last = int(citation.group(2)), int(citation.group(3))
+                source_text = available_sources.get(part)
+                if source_text is None or first > last:
+                    continue
+                numbered = {
+                    int(match.group(1))
+                    for line in source_text.splitlines()
+                    if (match := re.match(r"^(\d{4})\s*\|", line))
+                }
+                if (
+                    first in numbered
+                    and last in numbered
+                    and all(number in numbered for number in range(first, last + 1))
+                ):
+                    has_valid_local_range = True
+                    break
+            if not has_valid_local_range:
+                invalid_original_range_ids.append(finding_id)
+
+        if invalid_original_range_ids:
+            # If every original citation for a Finding is invalid in local
+            # PART numbering, provide all source PARTs so the model can repair
+            # a wrong part mapping rather than being trapped in the bad file.
+            source_names.update(available_sources)
+        elif referenced_parts and referenced_parts.issubset(available_sources):
             source_names.update(referenced_parts)
         else:
             source_names.update(available_sources)
@@ -1695,9 +1823,16 @@ def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_
             + ", ".join(sorted(source_names - set(source_by_name))) + "."
         )
     ordered_names = sorted(source_names)
-    source_context = "\n\n".join(
-        "===== SOURCE FILE: " + name + " =====\n" + source_by_name[name]
-        for name in ordered_names
+    selected_source_files = [(name, source_by_name[name]) for name in ordered_names]
+    source_line_manifest = format_local_file_manifest(selected_source_files)
+    source_context = (
+        "LOCAL LINE MANIFEST — every file restarts numbering at 0001:\n"
+        + source_line_manifest
+        + "\n\n"
+        + "\n\n".join(
+            "===== SOURCE FILE: " + name + " =====\n" + source_by_name[name]
+            for name in ordered_names
+        )
     )
     targeted_source_context = contract_retry_source_context(finding_context, files) if finding_context else ""
     if finding_ids:
@@ -1712,15 +1847,28 @@ def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_
             "Не сокращай имя файла до PART-NNN и не опускай расширение .md. "
             "Пример заголовка для текущего пакета: `### " + finding_ids[0] + "`. Не добавляй и не повторяй ID. "
             "Для каждого подтверждённого Finding укажи ровно одну локальную ссылку вида PART-NNN.md:ПЕРВАЯ-ПОСЛЕДНЯЯ на одну–десять последовательных строк. "
-            "Диапазон должен находиться в том же PART-файле и внутри исходного диапазона этого Finding. Выбирай только существующие нумерованные строки, "
-            "которые непосредственно подтверждают исходное утверждение; не включай заголовки, метаданные или пустые строки. "
+            + (
+                "Для Finding ID " + ", ".join(invalid_original_range_ids)
+                + " исходная ссылка не существует в локальной нумерации. Исправь привязку: выбери подтверждающий диапазон из любого переданного PART-файла; "
+                + "не повторяй ошибочную ссылку. Доступные PART-файлы: " + ", ".join(ordered_names) + ". "
+                if invalid_original_range_ids else
+                "Диапазон должен находиться в том же PART-файле и внутри исходного диапазона этого Finding. "
+            )
+            + "Выбирай только существующие нумерованные строки, которые непосредственно подтверждают исходное утверждение; не включай заголовки, метаданные или пустые строки. "
             "Не возвращай поле PART:, ЦИТАТА или пересказ: runner проверит диапазон, извлечёт точный текст из исходника и сформирует дословную цитату сам. "
             "Не объединяй несмежные диапазоны и не выбирай больше десяти последовательных строк. "
             "Если точный подтверждающий фрагмент найти нельзя, используй UNSUPPORTED и один reviewed source range. "
             "Не добавляй пояснение или дополнительные разделы. "
-            "Если источник не подтверждает Finding, напиши UNSUPPORTED и краткую причину; не подбирай "
-             "несвязанную цитату. Для UNSUPPORTED укажи reviewed source range внутри исходной ссылки этого Finding (до тридцати строк); "
-             "это фиксирует отсутствие доказательства, а не подтверждает исходное утверждение. "
+            "Если источник не подтверждает Finding, верни ровно две строки: UNSUPPORTED: <содержательная причина не короче 15 символов> "
+            "и REVIEWED SOURCE RANGE: PART-NNN.md:ПЕРВАЯ-ПОСЛЕДНЯЯ. Не возвращай одиночное UNSUPPORTED без причины. "
+            + (
+                "Для Finding ID " + ", ".join(invalid_original_range_ids)
+                + " reviewed source range может находиться в любом переданном PART-файле, поскольку исходная ссылка недействительна. "
+                if invalid_original_range_ids else
+                "Reviewed source range должен оставаться внутри исходной ссылки этого Finding. "
+            )
+            + "Диапазон проверки не должен превышать тридцати последовательных локальных строк. "
+            + "Это фиксирует отсутствие доказательства, а не подтверждает исходное утверждение. "
             "Не создавай новые Findings, severity, выводы или решения владельца. "
             "Не возвращай SOURCE COVERAGE ADDENDUM и никакие другие разделы.\n\n"
             "ОБЯЗАТЕЛЬНЫЕ FINDING ID В ПОРЯДКЕ ВЫВОДА: " + finding_manifest + ".\n\n"
@@ -2205,6 +2353,24 @@ def read_files(repository, ref, wanted):
     return sha, result, missing, excluded
 
 
+def format_local_file_manifest(files):
+    """Describe exact per-file local line bounds of the transmitted numbered text."""
+    entries = []
+    for path, numbered_text in files:
+        numbers = [
+            int(match.group(1))
+            for line in numbered_text.splitlines()
+            if (match := re.match(r"^(\d{4})\s*\|", line))
+        ]
+        if numbers:
+            entries.append(
+                f"- {path}: local numbered lines {min(numbers):04d}-{max(numbers):04d}; numbering restarts at 0001 in this file"
+            )
+        else:
+            entries.append(f"- {path}: no numbered lines; do not cite this file")
+    return "\n".join(entries)
+
+
 def count_tokens(token, model, text, tls):
     result = request_json(f"{GIGA}/v1/tokens/count", "POST", {"model": model, "input": [text]},
                           {"Authorization": f"Bearer {token}"}, tls)
@@ -2308,7 +2474,7 @@ def main():
     if not model:
         raise ValueError("Каталог GigaChat не содержит моделей.")
     context = "\n\n".join("===== FILE: " + p + " =====\n" + t for p, t in files)
-    file_manifest = "\n".join("- " + p for p, _ in files)
+    file_manifest = format_local_file_manifest(files)
     task_instruction = (
         "Проведи аудит нормативного контракта как частичной партии. Оцени внутреннюю полноту, непротиворечивость, математику, "
         "предпосылки и доказательства самого текста. Не требуй код для аудита контракта. Не делай вывод о реализации, если код не передан."
@@ -2323,7 +2489,9 @@ def main():
         f"SOURCE_REPOSITORY: {source_repo}\n"
         "ЗАДАНИЕ ВЛАДЕЛЬЦА:\n"
         f"{issue_body}\n\nВЕТКА: {ref}\nCOMMIT: {sha}\n\n"
-        f"ФАЙЛЫ, ФАКТИЧЕСКИ ПЕРЕДАННЫЕ МОДЕЛИ:\n{file_manifest}\n\n"
+        f"ФАЙЛЫ, ФАКТИЧЕСКИ ПЕРЕДАННЫЕ МОДЕЛИ И ИХ ЛОКАЛЬНЫЕ ГРАНИЦЫ:\n{file_manifest}\n\n"
+        "КРИТИЧНО: нумерация сбрасывается на 0001 в каждом файле. Никогда не суммируй строки соседних файлов. "
+        "Цитируй только номера, напечатанные внутри соответствующего блока FILE, и только в пределах его LOCAL LINE MANIFEST.\n\n"
         f"СОДЕРЖИМОЕ ФАЙЛОВ С НУМЕРАЦИЕЙ СТРОК:\n{context}\n\n"
         f"{task_instruction} "
         "Перечисли подтверждённые факты, гипотезы, неизвестное, зависимости и недостающие источники. "
