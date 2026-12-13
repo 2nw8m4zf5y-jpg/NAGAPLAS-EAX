@@ -414,6 +414,18 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         second = solve_coupled_algebraic_vertex_reference(
             permuted_pairs, permuted_edges, external
         )
+        if first["status"] != "FEASIBLE":
+            diagnostic = dict(first)
+            diagnostic["status"] = "FEASIBLE"
+            original_secondary_verifier = verifier_module._verify_secondary_lexicographic_bundle
+            verifier_module._verify_secondary_lexicographic_bundle = lambda *args: True
+            try:
+                primary_only = verifier_module.verify_coupled_algebraic_certificate(
+                    pairs, edges, external, diagnostic
+                )
+            finally:
+                verifier_module._verify_secondary_lexicographic_bundle = original_secondary_verifier
+            self.assertTrue(primary_only, "primary certificate verification failed: " + repr(first))
         self.assertEqual(first["status"], "FEASIBLE", first)
         self.assertEqual(second["status"], "FEASIBLE", second)
         self.assertEqual(first["station_ids"], second["station_ids"])
