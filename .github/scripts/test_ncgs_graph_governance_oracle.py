@@ -35,21 +35,21 @@ class GraphGovernanceTests(unittest.TestCase):
     def test_supersession_cycle_is_detected(self):
         self.records=[
             record("CONTRACT-A",[edge("ab","SUPERSEDES","CONTRACT-B")]),
-            record("CONTRACT-B",[edge("ba","SUPERSEDES","CONTRACT-A")])
+            record("CONTRACT-B",[edge("ba","SUPERSEDES","CONTRACT-A",source_req="REQ-B",target_req="REQ-A")])
         ]
         errors=validate_graph_governance(self.records,self.req)
         self.assertTrue(any(x.startswith("SUPERSESSION_CYCLE:") for x in errors))
 
     def test_supersession_self_loop_is_detected(self):
-        self.records=[record("CONTRACT-A",[edge("aa","SUPERSEDES","CONTRACT-A")])]
+        self.records=[record("CONTRACT-A",[edge("aa","SUPERSEDES","CONTRACT-A",source_req="REQ-A",target_req="REQ-A")])]
         errors=validate_graph_governance(self.records,self.req)
         self.assertIn("SUPERSESSION_CYCLE:CONTRACT-A@1.0.0",errors)
 
     def test_supersession_cycle_report_excludes_downstream_tail_nodes(self):
         self.records=[
             record("CONTRACT-A",[edge("ab","SUPERSEDES","CONTRACT-B")]),
-            record("CONTRACT-B",[edge("ba","SUPERSEDES","CONTRACT-A"),
-                                 edge("bc","SUPERSEDES","CONTRACT-C")]),
+            record("CONTRACT-B",[edge("ba","SUPERSEDES","CONTRACT-A",source_req="REQ-B",target_req="REQ-A"),
+                                 edge("bc","SUPERSEDES","CONTRACT-C",source_req="REQ-B",target_req="REQ-C")]),
             record("CONTRACT-C")
         ]
         errors=validate_graph_governance(self.records,self.req)
@@ -59,7 +59,7 @@ class GraphGovernanceTests(unittest.TestCase):
     def test_non_supersession_cycle_is_not_flagged_as_supersession_cycle(self):
         self.records=[
             record("CONTRACT-A",[edge("ab","IMPLEMENTS","CONTRACT-B")]),
-            record("CONTRACT-B",[edge("ba","IMPLEMENTS","CONTRACT-A")])
+            record("CONTRACT-B",[edge("ba","IMPLEMENTS","CONTRACT-A",source_req="REQ-B",target_req="REQ-A")])
         ]
         errors=validate_graph_governance(self.records,self.req)
         self.assertFalse(any(x.startswith("SUPERSESSION_CYCLE:") for x in errors))

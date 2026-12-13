@@ -60,3 +60,12 @@ CANDIDATE IMPLEMENTED: supersession cycle, configurable reciprocity, hard-prereq
 NOT PROVEN: production graph registry integration, trusted migration/authority evidence, persistent append-only conflict events and a complete policy for reciprocal relation types / non-hard dependency resolution.
 
 No Documents files changed.
+
+## 6. Exact-head CI result
+
+On EAX head `f7f45bacafd7fbe7733afa06343fb7c938eceea2`:
+- Push run `49177256815`, job `151281525860`: SUCCESS; 332 tests in 0.726s.
+- PR run `49177263838`, job `151281549326`: SUCCESS; 342 tests in 0.889s.
+- All 20 graph-governance tests passed in both.
+- PR merge checkout `df1d352f9e621ee8d19e920c4f262943bae1c057`, parents `46ffe107036aee3b8078387722dc10f7a75d6b98` + `f7f45bacafd7fbe7733afa06343fb7c938eceea2`; Git Data API confirms.
+

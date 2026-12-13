@@ -189,3 +189,7 @@ Status: SOURCE GAP CONFIRMED / CANDIDATE TESTS PASS / NOT NORMATIVE. The current
 
 EAX head `a143eeb9448550b0e71b6cfa2250e3d03465b0cf`: push run 49176452134 SUCCESS (312 tests); PR run 49176460287 SUCCESS (322 tests). All 14 owner-decision tests passed. Candidate binds reject/reopen/withdraw/reinstate to exact owner decision references and digests. Source gap remains; no Documents patch or owner approval.
 
+### NCGS-F-015 candidate verification event
+
+Status: RESEARCH ORACLE EXTENSION PASS / PRODUCTION NOT VERIFIED / POLICY UNDERSPECIFIED. All 20 graph-governance tests passed on EAX head `f7f45bacafd7fbe7733afa06343fb7c938eceea2` in push and PR CI (E-052). The candidate covers supersession cycles, configured reciprocity, hard-prerequisite readiness/bootstrap and lifecycle impact. Reciprocity matrix, non-hard dependency resolution, migration compatibility proof, conflict persistence and requirement-risk projection remain open.
+

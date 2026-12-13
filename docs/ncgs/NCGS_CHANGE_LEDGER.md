@@ -91,3 +91,7 @@ Status: VERIFIED IN EAX RESEARCH BRANCH. EAX head `fe8be2d629bbe3fd6d112ddfb18db
 
 Verified on EAX head `a143eeb9448550b0e71b6cfa2250e3d03465b0cf`: push run 49176452134 SUCCESS, PR run 49176460287 SUCCESS; all 14 owner-decision tests passed. Candidate research is complete for this tranche; cryptographic signature and authority registry remain NOT EXECUTED.
 
+## NCGS-CHG-022 exact-head CI verification
+
+Status: VERIFIED IN EAX RESEARCH BRANCH. EAX head `f7f45bacafd7fbe7733afa06343fb7c938eceea2`: push run 49177256815 SUCCESS (332 tests); PR run 49177263838 SUCCESS (342 tests). All 20 graph-governance tests passed. Candidate remains non-production; no Documents source changed.
+

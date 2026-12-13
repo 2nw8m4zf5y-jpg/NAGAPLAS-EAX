@@ -344,3 +344,13 @@ The existing relation oracle covers reference integrity, duplicate IDs and HARD_
 
 Reciprocity mapping and non-hard dependency resolution remain underspecified. Migration compatibility, trusted approval evidence, append-only conflict persistence and production integration are not proven. 19 tests added; CI pending.
 
+## HRA-009 verified checkpoint
+
+- Current EAX research HEAD: `f7f45bacafd7fbe7733afa06343fb7c938eceea2`.
+- Push run `49177256815` / job `151281525860`: SUCCESS, 332 tests in 0.726s.
+- PR run `49177263838` / job `151281549326`: SUCCESS, 342 tests in 0.889s.
+- All 20 graph-governance tests passed in both.
+- PR merge parent list verified against Git Data API.
+- F-015 candidate covers all currently specified graph/lifecycle checks except unresolved reciprocity matrix, non-hard dependency semantics, migration compatibility proof and persistent conflict-event handling.
+- Next: integrate F-010 relation fields with F-007 strict/namespaced schema policies to avoid candidate drift, then continue production evidence/AC-016 gaps.
+

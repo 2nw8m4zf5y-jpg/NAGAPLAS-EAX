@@ -187,3 +187,7 @@ Verified on EAX head `fe8be2d629bbe3fd6d112ddfb18db179dd5e5a8e`: push run 491762
 
 Verified on EAX head `a143eeb9448550b0e71b6cfa2250e3d03465b0cf`: push run 49176452134/job 151278976331 SUCCESS (312 tests, 0.878s); PR run 49176460287/job 151278998978 SUCCESS (322 tests, 0.810s). All 14 owner-decision tests passed in both. The exact head includes the candidate schemas, oracle, tests and updated registers.
 
+### NCGS-T-107..T-126 execution event — PASS
+
+Verified on EAX head `f7f45bacafd7fbe7733afa06343fb7c938eceea2`: push run 49177256815/job 151281525860 SUCCESS (332 tests, 0.726s); PR run 49177263838/job 151281549326 SUCCESS (342 tests, 0.889s). All 20 graph-governance tests passed in both. Coverage includes supersession cycles/self-loops and exact cycle membership, configurable reciprocity, hard-prerequisite readiness/bootstrap, lifecycle impact for WITHDRAWN/SUPERSEDED/DEPRECATED, migration and sunset rules, no state mutation, and activation/release blocking. PR merge checkout `df1d352f9e621ee8d19e920c4f262943bae1c057` parents 46ffe... + f7f45..., Git Data API confirmed.
+
