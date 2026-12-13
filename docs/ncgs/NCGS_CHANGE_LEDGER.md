@@ -12,3 +12,12 @@ Rule: append-only. A later correction never deletes an earlier finding or failed
 | NCGS-CHG-005 | Define nested-schema extension/strictness policy | INVESTIGATING | F-005; schema structural scan | NO PATCH YET | NOT READY | OWNER REVIEW IF COMPATIBILITY POLICY REQUIRED |
 
 Allowed states: DISCOVERED, INVESTIGATING, PROPOSED, TESTING, VERIFIED, READY_FOR_DOCUMENTS, APPLIED_TO_DOCUMENTS, SYNC_VERIFIED, OWNER_REVIEW, APPROVED, REJECTED, SUPERSEDED, BLOCKED.
+
+
+| NCGS-CHG-006 | Reconcile §9 document control with §§24.4/28.2 immutable identity | SYNC_VERIFIED | NCGS-F-006; Rev0.3.2 §29.1; exact source snapshot | Existing NCGS source updated in Documents PR #4 to Rev0.3.2; blob ada08305479286482475d92a43a09bcbe681f9d6 | SYNC_VERIFIED — PR branch read-back and 13/13 CI | OWNER REVIEW REQUIRED; NOT APPROVED |
+| NCGS-CHG-007 | Assert all declared date/date-time formats in schema CI | SYNC_VERIFIED | NCGS-F-008; FormatChecker; 12 field-level negative cases | Documents test/workflow blobs 84a803b8a01d55e533a81dae4b6779c02708ac90 / 46bec25708807fe559987f53ec519b1860c615c4 | SYNC_VERIFIED — exact head d4dbb3c…; PR/push CI PASS | OWNER REVIEW REQUIRED; NOT APPROVED |
+| NCGS-CHG-008 | Detect duplicate acceptance-criterion IDs without counting prose references | SYNC_VERIFIED | NCGS-F-009; failed and corrected CI runs retained | Documents test blob 84a803b8a01d55e533a81dae4b6779c02708ac90 | SYNC_VERIFIED — exact head d4dbb3c…; PR/push CI PASS | OWNER REVIEW REQUIRED; NOT APPROVED |
+| NCGS-CHG-009 | Define nested schema extension/strictness policy | INVESTIGATING | NCGS-F-007; 11 reproduced permissive nested-object counterexamples | NO PATCH — compatibility policy unresolved | NOT READY | Owner policy may be required |
+| NCGS-CHG-010 | Align relation schema with §24.2 requirement-level edge metadata | DISCOVERED | NCGS-F-010; relation schema missing three required fields | NO PATCH YET | NOT READY | Research proposal required |
+| NCGS-CHG-011 | Define machine-readable approval-decision record | DISCOVERED | NCGS-F-011; no dedicated approval schema | NO PATCH YET | NOT READY | Owner/authority model review may be required |
+| NCGS-CHG-012 | Establish metadata sidecar and lifecycle-event storage | DISCOVERED | NCGS-F-012; live Documents PR tree lacks §27 paths | NO PATCH YET | NOT READY | Trusted actor/owner records and bootstrap evidence required |

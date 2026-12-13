@@ -104,3 +104,74 @@ Documents PR #4 remains DRAFT / OPEN / UNMERGED; Documents/main remains 58b4bc2b
 ## Next bounded action
 
 Continue with nested-schema extension policy, JCS hash identity vectors, append-only event-chain semantics, and the AC-018/AC-022 bootstrap path. Keep NCGS-AC-001..022 acceptance states unchanged until each criterion has complete evidence.
+
+
+## Holistic research update — 2026-12-13 — HRA-001
+
+### Live source identity and scope
+
+The existing normative source remains `Documents/contracts/NCGS/NCGS_Contract_Governance_Standard_Rev0.3.md`. Its current proposal content identifies revision 0.3.2. Documents branch `contracts/120-functions-and-ai-copilot-20261213` is at `d4dbb3c34d12bbf28941425eca99df43a149a954`; source blob SHA is `ada08305479286482475d92a43a09bcbe681f9d6`. Documents PR #4 remains DRAFT / OPEN / UNMERGED; Documents/main remains `58b4bc2b2f5ee63867f4d8f878b17379c7d3b102`. EAX PR #96 remains DRAFT / OPEN / UNMERGED; EAX/main remains `5a913d3b42721c7be047d9f1177a9f023a0c4c2c`.
+
+The complete Rev0.3.2 source and its test/workflow/README snapshots are preserved under `docs/ncgs/source/revisions/Rev0.3.2/`. Manifest blob: `d09b80a90e0b773c8ecdb4cd4e7077593e723233`. The six unchanged schemas reuse their exact source snapshot blobs; the transition-event schema uses the candidate schema blob already stored in EAX. This is a research snapshot, not an alternative normative contract.
+
+### Whole-document architecture map
+
+The full normative source was read from its opening control clauses through §§29. The current cross-section map is:
+
+- §§0–5: document identity, scope, normative language, taxonomy and hierarchy.
+- §§6–7 and §24.2: typed relations, dependency semantics, precedence and conflict resolution.
+- §§8 and 24.3–24.4, 28.1–28.2: lifecycle state machine, immutable event history and hash identity.
+- §§9–10: contract structure and requirement quality/identity.
+- §§11–12 and 24.5: traceability, evidence provenance and independent review.
+- §§13–14 and 24.6: change control, compatibility, revision and baseline identity.
+- §§15–18 and 24.7–24.8: repository package, security/IP, deviations, roles, AI provenance, attestation and delegation.
+- §§19–20 and 24.9–24.11: acceptance criteria, adoption, bootstrap and operational prerequisites.
+- §§21–25: unresolved issues and historical proposal/approval records.
+- §§26–29: observed contract inventory, metadata/event authority, lifecycle corrections and Rev0.3.2 document-control reconciliation.
+
+### Cross-section results
+
+1. **§9 ↔ §§24.4/28.2:** direct ambiguity over mutable status/reviewer/date fields in normative Markdown. Corrected in proposed Rev0.3.2 §29.1.
+2. **§6/§24.2 ↔ contract-record schema:** typed edge metadata cannot currently express required source/target requirement IDs and exit condition. NCGS-F-010.
+3. **§24.4/§27 ↔ live repository:** metadata and event paths are declared but absent. NCGS-F-012; approval/activation remains unestablished.
+4. **§28.3 ↔ seven-schema package:** approval decision is required but has no dedicated schema or fully specified record model. NCGS-F-011.
+5. **§24.4/§24.5/§24.8 ↔ schema CI:** format keywords previously were not asserted; corrected with FormatChecker and 12 field-level negative cases.
+6. **§19/§24.9 ↔ test parser:** duplicate AC IDs could evade the prior set-based check; corrected with table-row parsing and raw-count uniqueness.
+7. **§24.2 ↔ nested schema policy:** 11 nested objects accept undeclared properties. Strictness versus namespaced extensibility remains a policy decision; no compatibility-breaking closure was applied.
+
+### Initial status across the 20 mandated research directions
+
+| Direction | Current evidence state |
+|---|---|
+| Contract Identity Model | Partially specified; metadata sidecar absent |
+| Contract Type System | Taxonomy present; full registry records not verified |
+| Contract Hierarchy | Conceptual model present; exact edges incomplete |
+| Normative Precedence | Scoped rules present; conflict oracle not implemented |
+| Contract Dependency Graph | Schema/model gap NCGS-F-010; validator not implemented |
+| Contract Lifecycle State Machine | 19 normal rows plus INITIALIZE/TRANSITION_REJECTED candidate semantics tested; full event chain not verified |
+| Versioning and Compatibility | Rules present; consumer migration and compatibility oracle not executed |
+| Approval and Authorization Model | Roles and guards specified; approval-decision schema/key registry absent |
+| Change Control | Normative process present; end-to-end change workflow not executed |
+| Conflict Resolution | Normative process present; persistent conflict records and graph propagation not implemented |
+| Evidence and Provenance | Schema package exists; artifact hash verification/revocation service not executed |
+| Validation Architecture | Schema tests exist; semantic/graph/authorization validators incomplete |
+| Registry and Discovery | Inventory snapshot exists; canonical generated registry absent |
+| CI/CD Enforcement | Limited schema/structure CI exists; broad NCGS conformance gates absent |
+| Audit and Recovery | EAX archive exists; NCGS event-chain recovery verifier not implemented |
+| Deprecation and Supersession | Transition rules exist; cross-contract impact engine not executed |
+| Contract Integrity | Hash rules specified; full JCS cross-implementation vectors not executed |
+| Cross-Repository Consistency | Exact source/test/schema sync recorded for PR branch; not merged |
+| Machine-Readable Metadata | Seven schemas exist; metadata sidecar and approval record absent |
+| Automated Compliance Verification | Partial schema/lifecycle tests only; full AC-001…022 not executed |
+
+This is a coverage map, not a completion claim. The Master Test Register remains DRAFT / NOT FROZEN. No acceptance criterion is promoted to PASS by the inventory or by schema CI.
+
+### Current test evidence
+
+- Documents PR run 49146757782 and push run 49146752118 on exact head `d4dbb3c34d12bbf28941425eca99df43a149a954`: SUCCESS; 13 tests; 0.141 seconds; Python 3.12.16 / jsonschema 4.23.0 with format extras. The combined Actions log shows all 13 test methods passing; stdout/stderr are not separately surfaced.
+- EAX PR run 49147071528 and push run 49147066357 on exact head `6fc2ce86ec824e8b725ae0d28fa912870644a1af`: SUCCESS; 232 tests; 0.092 seconds in the recorded unittest run. Five holistic NCGS tests passed, including 11 nested-schema counterexamples, relation-schema gap, missing approval schema and source snapshot Git-blob identity.
+- Failed Documents runs 49146477316 / 49146540009 and EAX runs 49147016557 / 49147020742 are retained as failure evidence. Corrections were applied and rerun; no failed result was deleted.
+
+### Non-claims
+
+No full graph validator, approval-decision schema, trusted actor/key registry, metadata sidecar, event-chain verifier, JCS cross-platform vector suite, revocation engine, delegation verifier or baseline generator has been completed. NCGS-AC-001…022 remain NOT EXECUTED unless a criterion-specific record says otherwise. NCGS remains PROPOSED / NOT OWNER-APPROVED; no implementation authorization, merge, activation or release is established.

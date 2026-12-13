@@ -9,3 +9,41 @@
 | NCGS-F-005 | MEDIUM | Nested schema strictness | Nested objects in multiple schemas omit additionalProperties | Extension policy is not explicit | No schema changes until extension/version policy is specified and compatibility impact is tested. | INVESTIGATING |
 
 The first three findings are corrected in the proposed Rev0.3.1 branch state only. The PR is still Draft and unmerged; these are not owner-approved norms and do not close NCGS as a whole.
+
+
+## Holistic cross-section findings — source Rev0.3.2
+
+### NCGS-F-006 — Document-control fields conflict with immutable normative identity
+Severity: HIGH. Category: cross-section normative consistency. Status: CORRECTED IN PROPOSAL / SYNC_VERIFIED / OWNER APPROVAL PENDING.
+
+Evidence: Rev0.3.1 §9 item 1 required "status", reviewers and dates in every contract's document control. §§24.4 and 28.2 prohibit mutable current lifecycle/approval state, reviewer assignments, current review outcome and generated timestamps in normative Markdown. Read together, these provisions created a direct ambiguity for every child contract. Rev0.3.2 §29.1 replaces §9 item 1 with immutable document identity fields and directs mutable workflow data to metadata and append-only records. Documents source blob: ada08305479286482475d92a43a09bcbe681f9d6; Documents commit: d4dbb3c34d12bbf28941425eca99df43a149a954. This correction is proposed, not owner-approved.
+
+### NCGS-F-007 — Nested schema objects accept undeclared properties
+Severity: MEDIUM. Category: schema strictness / extension policy. Status: INVESTIGATING.
+
+A structural scan of the seven Draft 2020-12 schemas found 11 nested object schemas without an explicit additionalProperties or unevaluatedProperties policy. Under Draft 2020-12, omission leaves additional properties permitted. EAX test `test_f005_nested_unknown_property_counterexamples_are_accepted` reproduced acceptance in all 11 locations. This establishes current permissiveness, not yet a normative violation: NCGS has not specified whether nested extensions are forbidden or allowed through a versioned extension namespace. No schema patch is applied pending a documented compatibility policy.
+
+### NCGS-F-008 — CI declared date/time formats without asserting them
+Severity: MEDIUM. Category: validation false positive. Status: CORRECTED IN PROPOSAL / SYNC_VERIFIED / OWNER APPROVAL PENDING.
+
+The schema package declares date/date-time formats, but the previous CI used Draft202012Validator without FormatChecker; python-jsonschema does not assert format by default. Rev0.3.2 CI now installs `jsonschema[format]==4.23.0`, uses FormatChecker, and tests all 12 declared date/date-time fields. Documents PR and push CI on exact commit d4dbb3c34d12bbf28941425eca99df43a149a954 passed 13 tests.
+
+### NCGS-F-009 — Acceptance-criterion uniqueness test had a false-negative path
+Severity: MEDIUM. Category: test-oracle defect. Status: CORRECTED IN PROPOSAL / SYNC_VERIFIED / OWNER APPROVAL PENDING.
+
+The old assertion compared sorted(set(ids)) with the expected range, so duplicate IDs could be erased before comparison. The first attempted fix used a whole-document regex and failed CI because references to AC IDs outside criterion rows were counted (25 and 29 matches versus 22 unique IDs). The corrected parser matches only Markdown acceptance-table rows and asserts raw count equals unique count. The failed runs are retained in E-013; the corrected 13-test CI passes on the exact Documents head.
+
+### NCGS-F-010 — Relation schema cannot represent every normative dependency-edge field
+Severity: HIGH. Category: graph model / schema traceability. Status: DISCOVERED.
+
+§24.2 requires relation edges to identify source/target requirement IDs and an exit condition. The `contract-record.schema.json` relation item currently defines relation_id, relation_type, optional dependency_type, target_id, target_revision, rationale and owner, but has no source_requirement_id, target_requirement_id or exit_condition. EAX structural test reproduces this gap. A proposed schema/data-model correction and compatibility analysis are required; no Documents patch yet.
+
+### NCGS-F-011 — Approval decision artifact has no dedicated schema
+Severity: HIGH. Category: approval provenance / machine validation. Status: DISCOVERED.
+
+§28.3 requires a separate immutable approval-decision artifact bound to contract_id, exact revision and spec_hash, and referenced by the approval transition. The seven-schema package contains no approval-decision schema; the transition schema's owner_decision_ref is only a string. The required artifact shape, canonical location, identity, signature/authority binding and validation rules are not fully specified.
+
+### NCGS-F-012 — Referenced lifecycle metadata and event artifacts are absent from Documents PR tree
+Severity: MEDIUM. Category: operational bootstrap / persistence. Status: OBSERVED / NOT IMPLEMENTED.
+
+The live PR #4 tree contains the normative source and seven schemas but no `contracts/NCGS/NAGAPLAS-CGF-001.meta.json` and no `contracts/NCGS/events/` directory. Direct file/directory reads returned 404 and the complete recursive tree contains neither path. This is consistent with the proposal's explicit statement that the registry/lifecycle system is not yet implemented; it means no current approval or activation can be established and AC-001/002/016/017/018 remain unproven.

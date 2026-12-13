@@ -16,3 +16,18 @@ This register maps source requirements relevant to the current finite audit tran
 | NCGS-AC-020 | Delegations scope/time checked, cryptographically verified and revocable | NOT EXECUTED in source | NOT EXECUTED | Future tranche |
 | NCGS-AC-021 | AI artifacts require valid provenance and exact human review attestation before approval | NOT EXECUTED in source | Partial candidate guard only; signature verification NOT EXECUTED | Future tranche |
 | NCGS-AC-022 | Two representative pilot contracts pass metadata, graph, lifecycle, evidence and baseline validation | NOT EXECUTED in source | Pre-approval baseline semantics UNDERSPECIFIED | F-004 |
+
+
+## Holistic traceability extension — HRA-001
+
+| Source clause | Requirement / control | Current observed state | Evidence / finding |
+|---|---|---|---|
+| §9 item 1; §§24.4, 28.2 | Document-control identity must not require mutable lifecycle/approval fields in normative Markdown | Corrective clarification added in proposed Rev0.3.2 §29.1 | NCGS-F-006; Documents source blob ada083… |
+| §24.2 | Every typed relation must identify exact source/target requirement and exit condition | Current relation item schema lacks source_requirement_id, target_requirement_id and exit_condition | NCGS-F-010; EAX holistic schema test |
+| §24.4, §27 | Contract revision state is represented by metadata projection and append-only event records | Required metadata sidecar and events path absent from current Documents PR tree | NCGS-F-012; live tree/read checks |
+| §28.3 | Owner approval is a separate immutable decision artifact bound to exact revision/spec_hash | No approval-decision schema in the seven-schema package; record model incomplete | NCGS-F-011 |
+| All schema date/date-time fields | Declared formats must be asserted by CI | FormatChecker enabled; all 12 declared fields have negative format tests | NCGS-F-008; Documents CI |
+| §§19, 24.9 | Acceptance criterion IDs must be unique and contiguous | Table-row parser now checks raw count and unique count separately | NCGS-F-009; Documents CI |
+| §24.4, §24.8 | Nested metadata/evidence/attestation objects need an explicit extension policy | 11 nested object schemas currently permit undeclared properties | NCGS-F-007; EAX counterexample tests |
+
+The full requirement-to-acceptance-to-component-to-test-to-oracle-to-evidence chain remains incomplete for most NCGS clauses. This register is expanded research traceability, not a declaration that all requirements are mapped.

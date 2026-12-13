@@ -19,3 +19,37 @@ Status: OWNER-DIRECTED.
 Candidate: INITIALIZE is sequence 1, null→DRAFT, with null previous hash. TRANSITION_REJECTED records an attempted transition without changing the current state and requires a reason.
 Basis: schema event enum plus §26.8 requirement for an initial lifecycle event and §24.3 prohibition on state mutation after failed transitions.
 Status: PROPOSED / NOT OWNER-APPROVED. Incorporated into the Rev0.3.1 proposal in Documents PR #4 and verified by schema CI; remains subject to explicit owner approval.
+
+
+## D-005 — Reconcile §9 document control with immutable normative identity
+Decision: clarify §9 item 1 so normative Markdown contains immutable document identity, while mutable lifecycle/approval/reviewer workflow state remains in validated metadata and append-only records.
+Basis: direct conflict between §9 item 1 and §§24.4/28.2.
+Implementation: proposed Rev0.3.2 §29.1 in Documents PR #4; exact source blob ada08305479286482475d92a43a09bcbe681f9d6.
+Status: APPLIED TO PROPOSAL / CI VERIFIED / OWNER APPROVAL PENDING.
+
+## D-006 — Assert JSON Schema formats in CI
+Decision: use FormatChecker and install the format extras; test every date/date-time field declared by the seven schemas.
+Basis: python-jsonschema does not assert format by default.
+Implementation: Documents workflow/test changes; exact CI run 49146757782.
+Status: APPLIED TO PROPOSAL / CI VERIFIED / OWNER APPROVAL PENDING.
+
+## D-007 — Parse acceptance IDs from criterion rows only
+Decision: uniqueness/contiguity tests must inspect acceptance-criterion table rows, not every textual reference to an AC ID.
+Basis: naive whole-document regex caused false failures; the previous set-based assertion could conceal duplicates.
+Implementation: anchored table-row regex plus raw-count uniqueness assertion.
+Status: APPLIED TO PROPOSAL / CI VERIFIED / OWNER APPROVAL PENDING.
+
+## D-008 — Do not close nested schemas until extension policy is explicit
+Decision: preserve the 11 observed permissive nested-object behaviors while investigating a closed-by-default policy with a versioned/namespaced extension mechanism. Do not silently break forward compatibility.
+Basis: NCGS does not currently specify the nested extension policy.
+Status: INVESTIGATING / NOT OWNER-APPROVED.
+
+## D-009 — Require complete graph-edge metadata
+Decision: propose a relation schema update for exact requirement-level source/target traceability and exit conditions.
+Basis: §24.2 currently exceeds what the relation item schema can encode.
+Status: PROPOSED FOR RESEARCH / NOT APPLIED TO DOCUMENTS.
+
+## D-010 — Specify approval-decision record
+Decision: design a separate immutable approval-decision schema and canonical record path before claiming machine-verifiable approval.
+Basis: §28.3 requires a distinct artifact but the seven-schema package does not define it.
+Status: PROPOSED FOR RESEARCH / NOT APPLIED TO DOCUMENTS.
