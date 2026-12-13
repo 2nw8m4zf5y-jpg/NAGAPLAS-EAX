@@ -491,3 +491,19 @@ Only when all mandatory gates are satisfied may the contract be presented for fi
 **Current roadmap state:** CREATED IN PR BRANCH / NOT MERGED / NOT OWNER-APPROVED.  
 **Current contract state:** CANDIDATE / OPEN.  
 **Implementation Gate:** NOT AUTHORIZED.
+
+
+## 15. Append-only engineering change log
+
+### EC-ADR006-20261213-01 — EPC solver vacuity and result classification
+
+- **Observed on:** 2026-12-13
+- **Baseline:** Candidate Engineering Contract Rev 2.1, §3.5.2; pairwise EPC oracle and coupled-station analysis on the pinned EAX source baseline.
+- **Finding:** Rev 2.1 required maximizing a common positive slack delta without defining the empty ordered-pair case. When no eligible pair exists (zero eligible rays or a singleton eligible component), the slack objective has no constraints and is unbounded. The pairwise oracle already states that EPC is vacuous in this case and no maximum is evaluated.
+- **Correction:** Candidate Rev 2.2 explicitly bypasses EPC optimization when the ordered-pair set is empty, does not infer a trim station, and delegates trim/cap semantics to R-10/R-27. For a nonempty pair set, the solver uses a closed slack relaxation; a certified optimum delta*=0 or a proved empty relaxation is INFEASIBLE for the sufficient isolated-port system, while incomplete certification is NOT CERTIFIED.
+- **Affected artifacts:** `ADR006_CANDIDATE_CONTRACT_REV2.2.md`; `ADR006_FINITE_ACCEPTANCE_TEST_REGISTER_20261212.md`; this roadmap.
+- **Evidence:** pairwise EPC oracle states the no-neighbor condition is vacuous; exact common-node membership gives f_ij>=0; both orientations are required for every eligible unordered pair. This is a contract-level solver boundary correction, not a production implementation result.
+- **Tests added:** EPC-011 and EPC-012; both remain NOT EXECUTED against NAGAPLAS production code.
+- **Status:** correction persisted in the PR branch; CI and exact read-back verification pending at the time of this entry. No source PART, normative working-copy source, product code, or main branch changed.
+- **Authority:** engineering candidate correction only; owner ratification and Implementation Gate remain separate and open.
+
