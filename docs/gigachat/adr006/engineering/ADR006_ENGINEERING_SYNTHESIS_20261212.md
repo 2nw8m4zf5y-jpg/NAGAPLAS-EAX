@@ -127,7 +127,7 @@ The exact pairwise oracle report proves the last-collision-station construction 
 
 ### 5.4 Coupled feasibility
 
-ADR006_C02_EPC_COUPLED_STATION_CONSTRAINTS_20261212.md proves monotonicity and piecewise-linear structure of the pairwise threshold under its assumptions. The complete system is coupled and disjunctive; the fast sufficient condition is not a complete feasibility oracle. A finite active-piece/disjunctive-linear method is a candidate, but exact station selection and objective/tie-break remain open.
+ADR006_C02_EPC_COUPLED_STATION_CONSTRAINTS_20261212.md establishes monotonicity and piecewise-linear structure. ADR006_STAGE3_ACTIVE_PIECE_ENUMERATION_20261213.md now gives a constructive finite generator: at most 15 candidate affine vertices, exact feasibility intervals, every in-overlap objective crossing, and complete breakpoint checks. The Fraction reference oracle passes four local test methods across 500 rational fixtures and 4,436 exact comparisons against independent polygon clipping. This verifies the rational pairwise generator only; the complete multi-pair LP, exact certificates and algebraic coefficient backend remain open. The solver index set must distinguish pair participants I_P from edge-coupled endpoints I_E; isolated endpoints must not receive an EPC slack row.
 
 ### 5.5 Duplicate and short-wall cases
 
@@ -274,13 +274,20 @@ The unresolved decisions are enumerated in ADR006_OWNER_DECISIONS_20261212.md. T
 Current readiness:
 - five source batches: REVIEWED BY ENGINEERING;
 - clause register R-07…R-29: present and reconciled as working IDs;
-- mathematical proof dossier: partially closed under explicit premises;
+- mathematical proof dossier: pairwise active-piece construction added and proven under exact premises; multi-pair LP and algebraic backend remain open;
 - numerical assurance: incomplete;
 - candidate contract: produced, not approved;
 - owner decisions: open;
 - production code conformance: unknown;
 - product tests: not executed;
-- independent auditor acceptance: not conducted in this work item;
+- independent auditor acceptance: GigaChat Stage 3 review pending; prior source-batch review states remain separate;
 - Implementation Gate: NOT AUTHORIZED.
 
 No source PART, source working copy, product code or CI workflow was modified.
+
+
+## 5.6 Stage 3 active-piece update — 2026-12-13
+
+The previous synthesis treated complete active-piece generation as an open algorithmic premise. The new derivation enumerates all non-parallel intersections of six parameterized half-planes, restricts each affine candidate vertex to its exact feasible station interval, and adds every in-overlap objective crossing to the breakpoint set. The finite upper bound is 15 candidates, 137 breakpoints and 136 open cells per ordered pair.
+
+The exact rational reference oracle is stored in .github/scripts/adr006_epc_active_piece_oracle.py and tested by .github/scripts/test_adr006_epc_active_piece_oracle.py. Local tests pass for 500 deterministic rational fixtures and 4,436 exact station evaluations. This does not close the complete coupled solver or production conformance. See the dedicated Stage 3 report and Candidate Rev 2.3.

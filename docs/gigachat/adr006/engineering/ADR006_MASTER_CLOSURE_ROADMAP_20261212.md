@@ -1,4 +1,4 @@
-# ADR-006 Rev 2.1 — Master Closure Roadmap
+# ADR-006 — Master Closure Roadmap
 
 **Document kind:** Engineering control roadmap  
 **Date:** 2026-12-12  
@@ -7,7 +7,7 @@
 **Source mirror:** docs/gigachat/adr006/source/PART-001.md … PART-019.md  
 **Source manifest SHA-256:** 4e441480c853f6fd9930b50bcc6d484d1a259b2b05432d7c473533ec597a9f78  
 **Source extent:** 19 parts; 1,649 source lines; 148,267 Unicode characters  
-**Related candidate baseline:** ADR006_CANDIDATE_CONTRACT_REV2.1.md  
+**Related candidate baseline:** ADR006_CANDIDATE_CONTRACT_REV2.3.md (Rev 2.2 and Rev 2.1 preserved)  
 **Related synthesis:** ADR006_ENGINEERING_SYNTHESIS_20261212.md
 
 > This roadmap organizes the work required to reach a defensible ADR-006 closure decision. It does not restore the historical original, amend source PART files, approve candidate semantics, prove production conformance, or authorize implementation. The source remains labelled RECOVERY WORKING COPY / NON-NORMATIVE / NOT APPROVED.
@@ -209,7 +209,7 @@ The EAX workflow run 49017241884 for the candidate PR completed with conclusion 
 - Independent oracle fixtures cover the boundary cases and are not derived from production output alone.
 - Owner decisions affecting logical ownership and product semantics are accepted.
 
-**Current disposition:** Engineering review completed. Candidate local ownership and EPC work exists; solver completeness, owner decisions and executable production verification remain separate gates.
+**Current disposition (updated 2026-12-13):** Pairwise active-piece construction is now PROVEN under exact premises and a rational reference oracle is VERIFIED. The complete multi-pair LP solver, algebraic coefficient backend, exact certificates, owner decisions and production verification remain open.
 
 ### Stage 4 of 5 — Exported geometry, clearance certification and floating-point obligations
 
@@ -482,9 +482,12 @@ Only when all mandatory gates are satisfied may the contract be presented for fi
 3. Run the existing EAX validation workflow on the updated PR head and inspect the exact workflow result.
 4. Keep PR #81 in draft until its document review and required acceptance decisions are complete.
 5. Resolve the outstanding owner decisions and freeze the finite acceptance register.
-6. Begin the next bounded review task only after the corresponding source packet, Runner quality gate and acceptance criteria are pinned.
-7. Conduct the independent audit against the final candidate SHA.
-8. Present the exact final revision and evidence package for owner acceptance.
+6. Run GigaChat contract review against the exact Rev 2.3 and active-piece artifact commit; reconcile every Finding with source-local citations.
+7. Implement and verify the complete rational multi-pair LP enumerator and primal/dual certificates on bounded graph fixtures.
+8. Specify the exact algebraic/certified comparison backend and safe branch-and-bound; benchmark only after correctness certificates exist.
+9. Begin the next bounded review task only after the corresponding source packet, Runner quality gate and acceptance criteria are pinned.
+10. Conduct the independent audit against the final candidate SHA.
+11. Present the exact final revision and evidence package for owner acceptance.
 
 ---
 
@@ -507,3 +510,17 @@ Only when all mandatory gates are satisfied may the contract be presented for fi
 - **Status:** correction persisted in the PR branch; CI and exact read-back verification pending at the time of this entry. No source PART, normative working-copy source, product code, or main branch changed.
 - **Authority:** engineering candidate correction only; owner ratification and Implementation Gate remain separate and open.
 
+
+
+### EC-ADR006-20261213-02 — constructive pairwise active-piece enumeration
+
+- **Observed on:** 2026-12-13
+- **Baseline:** Candidate Rev 2.2 and the prior finite coupled-station solver note.
+- **Finding:** the finite piecewise-linear theorem did not itself provide a reproducible generator for every affine piece and breakpoint. The earlier standalone solver draft also did not distinguish pair-participating stations from all edge-coupled endpoint stations.
+- **Correction:** Candidate Rev 2.3 specifies the six-half-plane, at-most-15-candidate vertex construction; exact feasibility intervals; all in-overlap objective crossings; complete breakpoint coverage; and exact endpoint agreement. It defines I_P and I_E and removes any indiscriminate tau_i>=delta row for unpaired endpoints.
+- **Evidence:** ADR006_STAGE3_ACTIVE_PIECE_ENUMERATION_20261213.md; exact Fraction reference oracle and independent clipping tests.
+- **Executed local tests:** 4 methods PASS; 500 deterministic rational fixtures; 4,436 exact station evaluations; 142 multi-piece fixtures. GitHub Actions validation and GigaChat review are separate pending gates.
+- **Affected artifacts:** Candidate Rev 2.3; mathematical proof dossier; finite acceptance test register; engineering synthesis; this roadmap; two exact rational Python files.
+- **Remaining:** complete multi-pair LP solver and certificates; exact algebraic direction backend; performance and safe pruning; owner ratification; production tests.
+- **Status:** pairwise construction gap closed mathematically; rational prototype verified; Stage 3 remains OPEN.
+- **Authority:** engineering candidate research only. Source PART files, product source and main remain unchanged; Implementation Gate NOT AUTHORIZED.

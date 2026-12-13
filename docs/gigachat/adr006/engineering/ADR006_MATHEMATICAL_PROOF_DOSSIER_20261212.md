@@ -150,10 +150,24 @@ For M=2^1020, [M,M]+[M,M]=[2M,2M] is finite and valid as a single exact sum, but
 **Status:** PROVEN exact counterexample.  
 **Source:** PART-016.md:66-92; PART-017.md:1-50.
 
+### P-018 — constructive finite active-piece enumeration for the pairwise EPC LP
+
+For fixed exact coefficients c and sigma with c²+sigma²=1, the pairwise feasible region is a bounded nonempty intersection of six half-planes. Each non-parallel pair of boundary lines yields an affine candidate vertex in station x. There are at most 15 such candidates. Testing each against all six inequalities gives one closed feasibility interval. The objective at each candidate is affine. The complete upper-envelope breakpoint set consists of the domain endpoints, all candidate interval endpoints and all pairwise objective crossings over overlapping intervals. There are at most 137 breakpoints and 136 open cells. On each cell, candidate feasibility and objective ordering are constant; exact midpoint selection and exact endpoint checks produce the complete piece list.
+
+**Status:** PROVEN under exact pairwise LP premises.  
+**Reference evidence:** ADR006_STAGE3_ACTIVE_PIECE_ENUMERATION_20261213.md; exact Fraction oracle; four local test methods; 500 fixtures and 4,436 exact comparisons against independent clipping. General algebraic direction comparison remains unimplemented.
+
+### P-019 — pair-participant positivity and solver variable scope
+
+For every pair, (v,r)=(0,0) is feasible, so f_ij>=0. If both orientations are present, every station variable participating in at least one directed pair has an outgoing pair inequality; a positive common slack therefore implies its station is positive. No separate positivity row is required for those participants. Applying tau_i>=delta to every edge-coupled endpoint variable can overconstrain an isolated/unpaired endpoint that has no EPC pair obligation. The solver must distinguish pair participants I_P from all edge-coupled endpoint variables I_E; nonparticipants remain governed by edge ownership and R-10/R-27. The empty-pair set bypasses the optimizer.
+
+**Status:** PROVEN conditional implication; explicit index-set contract correction required.  
+**Reference:** ADR006_STAGE3_ACTIVE_PIECE_ENUMERATION_20261213.md, §5.
+
 ## 6. Claims that remain unproved or unverified
 
 - The exact E_sat_total/E_proj operation-level error formula is not proven for the full construction graph.
-- A complete coupled EPC station solver and deterministic objective are not yet closed.
+- The complete multi-pair coupled EPC LP solver, exact primal/dual certificate generation and algebraic coefficient backend remain open. Pairwise active-piece generation is now proven and the rational reference prototype is verified; the candidate station objective still requires owner ratification.
 - The arrangement implementation's exactness, degeneracy handling and output canonicalization are not verified.
 - The TwoSum theorem's applicability to every accepted input and the target compiler/runtime execution profile remain open.
 - None of the mathematical results proves production code conformance or Native/Kotlin parity.

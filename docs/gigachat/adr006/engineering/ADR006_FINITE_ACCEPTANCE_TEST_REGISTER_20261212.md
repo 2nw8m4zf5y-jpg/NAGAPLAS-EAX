@@ -58,6 +58,12 @@
 | EPC-011 | R-08,R-27 | Empty eligible-pair set: k=0 and singleton eligible component k=1 | Bypass EPC slack optimization; no unbounded delta, no false infeasibility, and no trim station invented by EPC; defer station/cap behavior to R-10/R-27 | Solver boundary / NOT EXECUTED |
 | EPC-012 | R-08,R-27 | Exact coupled system with (a) certified optimum delta*=0, (b) proved empty closed relaxation, and (c) unresolved active-piece/comparison coverage | (a) and (b) return INFEASIBLE for the sufficient isolated-port system; (c) returns NOT CERTIFIED; never conflate proof of infeasibility with inability to certify | Solver result taxonomy / NOT EXECUTED |
 
+| EPC-013 | R-08,R-27 | Exact active-piece generation for one rational pair over [0,L_j] | Enumerate at most 15 candidate vertices; candidate intervals plus objective crossings cover the domain; exact breakpoint agreement; otherwise NOT CERTIFIED | Pairwise solver oracle / REFERENCE PASS; algebraic backend OPEN |
+| EPC-014 | R-08,R-27 | Deterministic rational differential sweep against independent polygon clipping | 500 fixtures and at least 3,000 exact station comparisons agree; monotonicity preserved | Exact reference oracle / 500 fixtures, 4,436 comparisons PASS; production NOT EXECUTED |
+| EPC-015 | R-08,R-27 | Same-direction, opposite-direction, perpendicular, near-parallel and near-antiparallel exact direction cases | Exact zero-determinant handling; no small-sine division; exact expected thresholds | Pairwise solver oracle / REFERENCE PASS |
+| EPC-016 | R-08,R-27 | Separate pair participants I_P from edge-coupled endpoint stations I_E, including isolated/unpaired endpoints | No EPC slack row imposed on nonparticipants; P empty bypass; paired stations positive via f_ij>=0 | Coupled solver domain / CONTRACT CLARIFICATION; NOT EXECUTED |
+| EPC-017 | R-08,R-27,R-29 | Exhaustive multi-pair piece assignments with exact/certified LP primal/dual evidence and unresolved algebraic comparisons | Certified delta*>0 => FEASIBLE; exhaustive certified delta*=0/empty => STRICT_SUFFICIENT_SYSTEM_INFEASIBLE; unresolved or interrupted => NOT CERTIFIED | Coupled solver / NOT IMPLEMENTED; NOT EXECUTED |
+
 ## Execution summary
 
 - Mathematical proofs/counterexamples: limited to the exact claims explicitly marked PROVEN in the candidate and source notes.
