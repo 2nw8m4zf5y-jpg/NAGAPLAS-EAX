@@ -32,7 +32,7 @@ be its closed bounded assignment polytope. The variable vector is
 \[
 x=(\tau_1,\ldots,\tau_m,\delta),
 \]
-where participant station IDs are ordered by the canonical stable-ID byte order defined in §7. The finite assignment family is \(\Omega\), and the primary certificate proves each \(P_\omega\) empty or provides its exact primary optimum
+where participant station IDs are the unique canonical stable half-edge IDs supplied by the upstream ray/half-edge records (canonicalRayId in PART-003 §9.6), or an explicitly supplied one-to-one mapping, and are ordered by exact UTF-8 bytes as defined in §7. The finite assignment family is \(\Omega\), and the primary certificate proves each \(P_\omega\) empty or provides its exact primary optimum
 \[
 \delta_\omega^*=\max_{x\in P_\omega}\delta.
 \]
@@ -201,7 +201,7 @@ The implemented bundle currently contains:
 - `global_optimum` containing the final assignment index, delta, total trim and complete participant station vector;
 - `assignment_tie_break`, which selects the lowest finite assignment index only after the complete station vector is identical.
 
-The exact station ordering is unsigned lexicographic order over strict UTF-8 byte sequences. Identifiers are not normalized, case-folded or locale-collated; unpaired surrogate code points are rejected. This candidate ordering is intended to give the same result across UTF-8 and UTF-16 runtimes, subject to owner ratification.
+The exact station ordering is unsigned lexicographic order over strict UTF-8 byte sequences. Identifiers are not normalized, case-folded or locale-collated; unpaired surrogate code points are rejected. This candidate ordering is intended to give the same result across UTF-8 and UTF-16 runtimes, subject to owner ratification. The upstream ID mapping must be unique and stable under input-array permutation; the coupled solver treats IDs as opaque and cannot prove that mapping itself. Directed pair keys are ordered by their two UTF-8 IDs; each pair's pieces are ordered by exact (lower, upper, slope, intercept) tuples in the ordered field; the assignment index is the zero-based lexicographic rank of the Cartesian-product piece-index tuple. This is separate from the geometric ray order by (angle, canonicalRayId) required upstream.
 
 The verifier reconstructs every assignment LP from the raw pair/edge/external-station inputs, appends the exact equality pairs implied by the already verified global objective prefix, checks each stage's primal feasibility and dual identity over its independently implemented rational coefficient kernel, recomputes every global minimum and tie-set reduction, and checks the final candidate. It imports neither the algebraic solver nor the multiquadratic field implementation.
 
