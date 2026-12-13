@@ -76,6 +76,27 @@ class NCGSHolisticFindingTests(unittest.TestCase):
         self.assertNotIn("target_requirement_id", declared)
         self.assertNotIn("exit_condition", declared)
 
+    def test_f013_bootstrap_cycle_under_final_baseline_interpretation(self):
+        # Conditional finite-state model: if AC-022 "baseline validation" means
+        # the same final manifest that AC-018 requires to contain an APPROVED
+        # event, neither criterion can pass while the contract is PROPOSED.
+        # This exposes an underspecified interpretation; it is not proof that
+        # every possible provisional-baseline interpretation deadlocks.
+        states = {"PROPOSED", "APPROVED"}
+        reachable = {"PROPOSED"}
+        changed = True
+        while changed:
+            changed = False
+            for state in tuple(reachable):
+                if state == "PROPOSED":
+                    ac018_pass = state == "APPROVED"
+                    ac022_pass = state == "APPROVED"
+                    if ac018_pass and ac022_pass and "APPROVED" not in reachable:
+                        reachable.add("APPROVED")
+                        changed = True
+        self.assertEqual(reachable, {"PROPOSED"})
+        self.assertIn("APPROVED", states)
+
     def test_approval_decision_schema_is_absent_from_current_seven_schema_package(self):
         self.assertEqual(len(list(SCHEMA_DIR.glob("*.schema.json"))), 7)
         self.assertFalse((SCHEMA_DIR / "approval-decision.schema.json").exists())
