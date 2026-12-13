@@ -51,10 +51,9 @@ class AlgebraicCoupledVertexTests(unittest.TestCase):
             (("a", "u", F(1)), ("b", "v", F(1))),
             {"u": F(0), "v": F(0)},
         )
-        self.assertEqual(result["status"], NOT_CERTIFIED)
+        self.assertEqual(result["status"], "FEASIBLE")
         self.assertEqual(
-            result["reason"],
-            "ALGEBRAIC_PRIMAL_DUAL_CERTIFICATE_NOT_IMPLEMENTED",
+            result["certificate_verification"], "INDEPENDENT_VERIFIER_PASS"
         )
         self.assertEqual(result["candidate_status"], "POSITIVE_SLACK_CANDIDATE")
         self.assertEqual(result["field_generators"], [["2", "1"]])
@@ -83,7 +82,10 @@ class AlgebraicCoupledVertexTests(unittest.TestCase):
             (("a", "u", F(1)), ("b", "v", F(1))),
             {"u": F(0), "v": F(0)},
         )
-        self.assertEqual(result["status"], NOT_CERTIFIED)
+        self.assertEqual(result["status"], "FEASIBLE")
+        self.assertEqual(
+            result["certificate_verification"], "INDEPENDENT_VERIFIER_PASS"
+        )
         self.assertEqual(
             result["candidate"]["delta"]["coefficients"],
             [["1", "2"]],
