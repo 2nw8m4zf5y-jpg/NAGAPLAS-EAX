@@ -207,3 +207,7 @@ Status: INTEGRATED CANDIDATES CREATED / CI PENDING / NOT NORMATIVE.
 
 All 20 graph-governance tests passed on EAX head `08ee40cc12e8eb64de1e7af4c814e339c3bb6b23` in push and PR CI (E-054). Supersession fixtures now have valid requirement endpoints, eliminating unrelated dangling-reference noise. F-015 remains partially open for reciprocity matrix, non-hard dependency semantics, migration compatibility proof and append-only conflict persistence.
 
+### NCGS-F-010 / F-007 integrated candidate verification
+
+Status: INTEGRATED CANDIDATE TESTS PASS / OWNER POLICY OPEN / NOT NORMATIVE. Both strict and namespaced relation schemas pass Draft 2020-12 validation, retain the three required relation fields, enforce closed relation objects, preserve AI provenance harmonization and validate their respective extension behavior. All nine integration tests and 15 relation-oracle tests passed on EAX head `351b65676d360899ce35f766c178e15aa5c996b8` (E-055). dependency_type remains optional pending owner decision. No Documents source changed.
+

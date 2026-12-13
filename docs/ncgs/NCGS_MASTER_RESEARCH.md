@@ -119,3 +119,12 @@ On EAX head `08ee40cc12e8eb64de1e7af4c814e339c3bb6b23`:
 - All 20 graph-governance tests passed after correcting source/target requirement endpoints in supersession fixtures.
 - PR merge checkout `cdd1097eae92d7d7da32150e0a07f90dcdba766c`, parents 46ffe... + 08ee40..., Git Data API confirms.
 
+## HRA-010 exact-head CI result
+
+On EAX head `351b65676d360899ce35f766c178e15aa5c996b8`:
+- Push run `49177737891`, job `151283061167`: SUCCESS; 341 tests in 0.640s.
+- PR run `49177743557`, job `151283078163`: SUCCESS; 351 tests in 0.405s.
+- All nine integrated relation-policy tests and 15 existing relation-oracle tests passed in both.
+- PR merge checkout `24b13dd32b7570a5173d8cd07d7048f23ccc1781`, parents 46ffe... + 351b656..., Git Data API confirms.
+- dependency_type remains optional pending owner policy.
+

@@ -205,3 +205,7 @@ Verified on EAX head `f7f45bacafd7fbe7733afa06343fb7c938eceea2`: push run 491772
 
 Verified on EAX head `08ee40cc12e8eb64de1e7af4c814e339c3bb6b23`: push run 49177495876/job 151282293072 SUCCESS (332 tests, 0.568s); PR run 49177499960/job 151282306410 SUCCESS (342 tests, 0.890s). All 20 graph-governance tests passed after correcting supersession test fixtures to use valid source/target requirement IDs. PR merge checkout `cdd1097eae92d7d7da32150e0a07f90dcdba766c` parents 46ffe... + 08ee40..., Git Data API confirmed.
 
+### NCGS-T-127..T-135 execution event — PASS
+
+Verified on EAX head `351b65676d360899ce35f766c178e15aa5c996b8`: push run 49177737891/job 151283061167 SUCCESS (341 tests, 0.640s); PR run 49177743557/job 151283078163 SUCCESS (351 tests, 0.405s). All nine integration tests and all 15 relation-oracle tests passed in both. PR merge checkout `24b13dd32b7570a5173d8cd07d7048f23ccc1781` parents 46ffe... + 351b656..., Git Data API confirmed.
+

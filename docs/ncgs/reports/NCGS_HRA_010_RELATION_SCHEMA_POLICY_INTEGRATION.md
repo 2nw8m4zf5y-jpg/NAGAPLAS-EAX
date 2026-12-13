@@ -38,3 +38,12 @@ Added `.github/scripts/test_ncgs_relation_policy_integration.py` (9 methods):
 ## 4. Limits
 
 This is candidate integration only. The owner must select strict vs namespaced extension policy. Whether dependency_type is mandatory on every edge remains underspecified. Reciprocity matrix and non-hard dependency resolution remain open under HRA-009. No Documents file changed.
+
+## 5. Exact-head CI result
+
+On EAX head `351b65676d360899ce35f766c178e15aa5c996b8`:
+- Push run `49177737891`, job `151283061167`: SUCCESS; 341 tests in 0.640s.
+- PR run `49177743557`, job `151283078163`: SUCCESS; 351 tests in 0.405s.
+- All nine integrated relation-policy tests and 15 relation-oracle tests passed in both.
+- PR merge checkout `24b13dd32b7570a5173d8cd07d7048f23ccc1781`, parents `46ffe107036aee3b8078387722dc10f7a75d6b98` + `351b65676d360899ce35f766c178e15aa5c996b8`; Git Data API confirms.
+

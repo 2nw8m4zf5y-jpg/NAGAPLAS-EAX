@@ -118,4 +118,11 @@ The F-010 relation completeness candidate is now integrated with F-007:
 
 Both require source_requirement_id, target_requirement_id and exit_condition, close unknown direct relation fields and preserve AI provenance minLength harmonization. The namespaced candidate allows only `x-*` keys under `extensions`. dependency_type remains optional pending owner resolution.
 
+## 13. F-010 / F-007 integrated candidate CI result
+
+On EAX head `351b65676d360899ce35f766c178e15aa5c996b8`:
+- Push run `49177737891`, job `151283061167`: SUCCESS; 341 tests in 0.640s.
+- PR run `49177743557`, job `151283078163`: SUCCESS; 351 tests in 0.405s.
+- All nine integrated relation policy tests and 15 relation oracle tests passed in both.
+- PR merge checkout `24b13dd32b7570a5173d8cd07d7048f23ccc1781`, parents 46ffe... + 351b656..., Git Data API confirms.
 

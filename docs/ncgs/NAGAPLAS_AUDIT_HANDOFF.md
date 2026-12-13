@@ -371,3 +371,13 @@ Reciprocity mapping and non-hard dependency resolution remain underspecified. Mi
 - All 20 graph-governance tests passed after relation fixtures were corrected to valid source/target requirement IDs.
 - Next: verify integrated F-010/F-007 relation schemas and tests at exact-head CI.
 
+## HRA-010 verified checkpoint
+
+- Current EAX HEAD at verification: `351b65676d360899ce35f766c178e15aa5c996b8`.
+- Push run `49177737891` / job `151283061167`: SUCCESS, 341 tests in 0.640s.
+- PR run `49177743557` / job `151283078163`: SUCCESS, 351 tests in 0.405s.
+- All nine integration tests and 15 relation-oracle tests passed in both.
+- PR merge parent list verified against Git Data API.
+- Strict/namespaced relation schemas integrate F-010 with F-007. dependency_type mandatory/optional semantics remain owner decision.
+- Next: continue AC-016 event-chain provenance and production verification; no Documents patch.
+

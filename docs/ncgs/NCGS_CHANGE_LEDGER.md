@@ -101,3 +101,7 @@ Status: VERIFIED IN EAX RESEARCH BRANCH. EAX head `f7f45bacafd7fbe7733afa06343fb
 
 EAX head `08ee40cc12e8eb64de1e7af4c814e339c3bb6b23`: push run 49177495876 SUCCESS (332 tests); PR run 49177499960 SUCCESS (342 tests). All 20 graph-governance tests passed after correcting graph fixture endpoints. Candidate remains non-production.
 
+## NCGS-CHG-023 exact-head CI verification
+
+Status: VERIFIED IN EAX RESEARCH BRANCH. EAX head `351b65676d360899ce35f766c178e15aa5c996b8`: push run 49177737891 SUCCESS (341 tests); PR run 49177743557 SUCCESS (351 tests). All nine integrated relation-policy tests and 15 existing relation-oracle tests passed. No Documents source changed.
+
