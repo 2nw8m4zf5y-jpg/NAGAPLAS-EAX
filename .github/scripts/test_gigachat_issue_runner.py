@@ -2948,6 +2948,7 @@ class FindingSectionBoundaryTests(unittest.TestCase):
                 f"{number:04d} | Part three line {number}." for number in range(1, 116)
             ))
         ]
+        issues = runner.contract_output_issues(report, files)
         self.assertFalse(any("Finding O02" in issue and "PART-003.md:111-120" in issue for issue in issues))
 
 
