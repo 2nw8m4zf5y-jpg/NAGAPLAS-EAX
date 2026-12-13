@@ -85,7 +85,7 @@ class QuadraticSurd:
             if other.radical == 0:
                 return other
             if self.radical == 0:
-                return QuadraticSurd(self.rational, Fraction(0), Fraction(1))
+                return other
             if self.radicand != other.radicand:
                 raise ValueError("operation across distinct quadratic fields is unsupported")
             return other
@@ -149,6 +149,9 @@ class QuadraticSurd:
         radical = (self.radical * other.rational
                    - self.rational * other.radical) / norm
         return QuadraticSurd(rational, radical, d)
+
+    def __rtruediv__(self, other):
+        return QuadraticSurd.from_rational(other) / self
 
     def sign(self):
         """Return -1, 0, or +1 using rational comparisons only."""

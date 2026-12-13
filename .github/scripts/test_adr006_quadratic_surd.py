@@ -27,8 +27,14 @@ class QuadraticSurdArithmeticTests(unittest.TestCase):
         x = QuadraticSurd(F(1), F(1), F(2))
         inverse = QuadraticSurd(F(1), F(0), F(1)) / x
         product = x * inverse
+        self.assertEqual(inverse.rational, F(-1))
+        self.assertEqual(inverse.radical, F(1))
         self.assertEqual(product.radical, F(0))
         self.assertEqual(product.rational, F(1))
+        self.assertEqual((F(1) / x).rational, F(-1))
+        self.assertEqual((F(1) / x).radical, F(1))
+        self.assertEqual((F(1) + x).rational, F(2))
+        self.assertEqual((F(1) + x).radical, F(1))
 
     def test_rational_square_radicand_collapses(self):
         x = QuadraticSurd(F(1), F(2), F(9))
