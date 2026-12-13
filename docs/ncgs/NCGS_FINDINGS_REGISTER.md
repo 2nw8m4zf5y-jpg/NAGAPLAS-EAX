@@ -181,3 +181,7 @@ Candidate event-writer policy: a HUMAN event actor must match decision_maker_id;
 
 Status: CANDIDATE CREATED / CI PENDING / NOT NORMATIVE.
 
+### NCGS-F-014 candidate verification event
+
+Status: SOURCE GAP CONFIRMED / CANDIDATE TESTS PASS / NOT NORMATIVE. The current schema permits owner-decision transitions reject, reopen_for_revision, withdraw and reinstate without owner_decision_ref. The candidate event schema requires reference plus digest for all four. All 14 candidate tests passed in push and PR CI on EAX head `fe8be2d629bbe3fd6d112ddfb18db179dd5e5a8e` (E-049). No Documents schema changed. Signature verification and trusted authority resolution remain NOT EXECUTED.
+

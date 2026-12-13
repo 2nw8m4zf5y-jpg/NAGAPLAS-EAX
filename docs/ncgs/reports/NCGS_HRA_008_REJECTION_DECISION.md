@@ -34,3 +34,12 @@ The candidate suite checks generic owner-decision schema and REJECT profile; ref
 ## 4. Limits
 
 No cryptographic signature verification, trusted authority-registry resolution, append-only artifact storage or complete event-chain verification is performed. No Documents file is modified. Candidate semantics require owner review.
+
+## 5. Exact-head CI result
+
+On EAX head `fe8be2d629bbe3fd6d112ddfb18db179dd5e5a8e`:
+- Push run `49176267898`, job `151278397373`: SUCCESS; 312 tests in 0.519s.
+- PR run `49176273031`, job `151278412879`: SUCCESS; 322 tests in 0.394s.
+- All 14 owner-decision tests passed.
+- PR merge checkout `ac6f7cd36a40dcc6e6fa97fcbc63553d53b0a4cf`, parents `46ffe107036aee3b8078387722dc10f7a75d6b98` + `fe8be2d629bbe3fd6d112ddfb18db179dd5e5a8e`; Git Data API confirms.
+

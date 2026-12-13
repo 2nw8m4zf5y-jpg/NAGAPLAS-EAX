@@ -327,3 +327,14 @@ On EAX head `c368056bd4211dea5d75c6dcf3c903f6ff17269e`:
 
 §24.3 requires owner decisions for reject, reopen_for_revision, withdraw and reinstate, but the current event schema requires owner_decision_ref only for approve. EAX candidate adds a common owner-decision schema for REJECT/REOPEN/WITHDRAW/REINSTATE, a REJECT-specific profile, event ref+digest requirements for all four, and an independent semantic oracle. The event writer may be AI/AUTOMATION only when the owner decision artifact is separately authenticated; a HUMAN event actor must match decision_maker_id. This is candidate policy only. CI pending.
 
+## HRA-008 exact-head CI result
+
+On EAX head `fe8be2d629bbe3fd6d112ddfb18db179dd5e5a8e`:
+- Push run `49176267898`, job `151278397373`: SUCCESS; 312 tests in 0.519s.
+- PR run `49176273031`, job `151278412879`: SUCCESS; 322 tests in 0.394s.
+- All 14 owner-decision tests passed in both.
+- Push checkout fe8be2... with parent 49e2b2....
+- PR merge checkout `ac6f7cd36a40dcc6e6fa97fcbc63553d53b0a4cf`, parents `46ffe107036aee3b8078387722dc10f7a75d6b98` + `fe8be2d629bbe3fd6d112ddfb18db179dd5e5a8e`; Git Data API confirms.
+- Candidate covers reject, reopen_for_revision, withdraw and reinstate; all seven WITHDRAW source states tested.
+- No Documents patch. Cryptographic signatures and authority registry remain NOT EXECUTED.
+

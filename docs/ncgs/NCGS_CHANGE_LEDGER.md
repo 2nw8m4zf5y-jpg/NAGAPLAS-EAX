@@ -82,3 +82,8 @@ Initial CI revealed a source-shape difference between contract-record and eviden
 Status: VERIFIED IN EAX RESEARCH BRANCH. EAX head `c368056bd4211dea5d75c6dcf3c903f6ff17269e`: push run 49175280110 SUCCESS (298 tests); PR run 49175284981 SUCCESS (308 tests). All 12 schema-policy tests passed. Both candidate policies are validated as research artifacts only; no owner policy selected and no Documents schema changed. Initial source-drift assertion failure E-045 is retained.
 
 | NCGS-CHG-021 | Add generic owner-decision artifact and event reference/digest candidate for reject/reopen/withdraw/reinstate | CANDIDATE ADDED / CI PENDING | NCGS-F-014; §24.3 transition table; HRA-008 | EAX candidate schemas/oracle/tests only | CI PENDING | Event-writer vs decision-maker semantics require owner review |
+
+## NCGS-CHG-021 exact-head candidate CI verification
+
+Status: VERIFIED IN EAX RESEARCH BRANCH. EAX head `fe8be2d629bbe3fd6d112ddfb18db179dd5e5a8e`: push run 49176267898 SUCCESS (312 tests); PR run 49176273031 SUCCESS (322 tests). All 14 owner-decision tests passed. Candidate event schema requires owner-decision ref+digest for reject/reopen/withdraw/reinstate; no Documents source changed.
+

@@ -252,3 +252,14 @@
 - CI pending. No Documents change, no approval or merge.
 - Next: commit candidate artifacts/registers, run exact-head CI, then continue remaining graph/lifecycle/authority findings.
 
+## HRA-008 verified checkpoint
+
+- Current EAX research HEAD: `fe8be2d629bbe3fd6d112ddfb18db179dd5e5a8e`.
+- Push run `49176267898` / job `151278397373`: SUCCESS, 312 tests in 0.519s.
+- PR run `49176273031` / job `151278412879`: SUCCESS, 322 tests in 0.394s.
+- All 14 owner-decision tests passed in both.
+- Current source schema gap spans reject, reopen_for_revision, withdraw and reinstate; candidate event schema binds each to decision ref+digest.
+- Seven allowed WITHDRAW source states tested.
+- PR merge parent list verified against Git Data API.
+- Next: continue F-010 relation schema and independent graph validator; no Documents patch or owner approval.
+

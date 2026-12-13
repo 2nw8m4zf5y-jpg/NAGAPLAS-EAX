@@ -178,3 +178,8 @@ Verified on EAX head `c368056bd4211dea5d75c6dcf3c903f6ff17269e`: push run 491752
 | NCGS-T-104 | MANDATORY | F-014 | HUMAN event writer differs from decision maker | HUMAN_EVENT_ACTOR_MISMATCH | Owner-decision candidate schema / independent oracle | NOT EXECUTED; CI PENDING |
 | NCGS-T-105 | MANDATORY | F-014 | Event type and decision type mismatch | DECISION_TYPE_EVENT_MISMATCH | Owner-decision candidate schema / independent oracle | NOT EXECUTED; CI PENDING |
 | NCGS-T-106 | MANDATORY | F-014 | Current source schema allows all four owner-decision transitions without reference | Counterexample accepted for reject/reopen/withdraw/reinstate | Owner-decision candidate schema / independent oracle | NOT EXECUTED; CI PENDING |
+
+### NCGS-T-093..T-106 execution event — PASS
+
+Verified on EAX head `fe8be2d629bbe3fd6d112ddfb18db179dd5e5a8e`: push run 49176267898/job 151278397373 SUCCESS (312 tests, 0.519s); PR run 49176273031/job 151278412879 SUCCESS (322 tests, 0.394s). All 14 owner-decision tests passed in both. They cover REJECT/REOPEN/WITHDRAW/REINSTATE schema, reference+digest requirements, exact decision/event binding, all seven allowed WITHDRAW source states, authorization snapshot, timestamp order, HUMAN actor binding and current-schema counterexamples. Push checked out exact head; PR merge checkout `ac6f7cd36a40dcc6e6fa97fcbc63553d53b0a4cf` parents 46ffe... + fe8be2..., confirmed by Git Data API.
+
