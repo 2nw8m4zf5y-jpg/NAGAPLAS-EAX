@@ -11,7 +11,7 @@
 ## Repository baselines
 - EAX main: 5a913d3b42721c7be047d9f1177a9f023a0c4c2c (unchanged).
 - EAX research branch: research/ncgs-governance-audit-20261213.
-- EAX branch head: a846ec73a597825e8a969a161618624a3bc1b6d0.
+- EAX branch head: 00367bb77af6497c035dddb9ee10fee5c67a0bb2.
 - EAX PR #96: DRAFT / OPEN / UNMERGED.
 - Documents source path: contracts/NCGS/NCGS_Contract_Governance_Standard_Rev0.3.md.
 - Documents current proposed revision: 0.3.1.
