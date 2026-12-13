@@ -414,6 +414,8 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         second = solve_coupled_algebraic_vertex_reference(
             permuted_pairs, permuted_edges, external
         )
+        self.assertEqual(first["status"], "FEASIBLE", first)
+        self.assertEqual(second["status"], "FEASIBLE", second)
         self.assertEqual(first["station_ids"], second["station_ids"])
         self.assertEqual(first["candidate"], second["candidate"])
         self.assertEqual(
