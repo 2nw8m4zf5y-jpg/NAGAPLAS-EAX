@@ -14,3 +14,6 @@
 | NCGS-E-008 | F-001..F-003, T-001..T-005 | Documents PR CI run 49139424769 | Documents commit aa230554a5ca307fe2f27337c8ec973f37d53bbc | SUCCESS; 12 tests in 0.213s | Schema and contract structure only; not full AC-016 |
 | NCGS-E-009 | F-001..F-003, T-001..T-005 | Documents push CI run 49139419114 | Same exact Documents commit | SUCCESS; 12 tests in 0.157s | Same limits as E-008 |
 | NCGS-E-010 | F-001..F-003 | Read-back of existing NCGS source and schema in Documents PR branch | Contract blob 3d11af10bd26cc26ca5cd3a1fe55aee54f1a9c7c; schema blob e512cb71acb13de45d93275512c12441358e8c4d; test blob b589e8473ec5f8ab8d36e18f4ff1934b7d3920c8 | SYNC_VERIFIED | Documents PR #4 remains Draft/Open/Unmerged; main unchanged |
+
+
+| NCGS-E-011 | Zero-loss continuity | EAX conversation archive records 37 and 38 | Archive branch commit 5cebf37214f0a064829be3b0723c735173413ce3; user blob fa8aca6766f9a8717614df359d4a2c61aafa529f; assistant blob b25effa376d0471cf38820a91bb8aa4caa9c6c18 | ARCHIVED / VERIFIED; sequence/predecessor chain read back | Historical gap at sequences 13/14 remains UNKNOWN and was not reconstructed |

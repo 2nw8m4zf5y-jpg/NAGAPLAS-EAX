@@ -6,12 +6,12 @@
 - Target: NAGAPLAS-CGF-001 / NCGS Rev0.3.1 proposal
 - Handoff revision: 0.2.0
 - Updated: 2026-12-13
-- Conversation stream: conv-20261213-sec001-docs-6c8f2a91; previous verified archive sequence 36. Current owner/auditor turn is appended as sequences 37/38 (record IDs rec-20261213-ncgs-audit-owner-19 and rec-20261213-ncgs-audit-assistant-19) in archive commit after this handoff refresh.
+- Conversation stream: conv-20261213-sec001-docs-6c8f2a91; current turn sequences 37/38 were appended and read-back verified. Archive commit: 5cebf37214f0a064829be3b0723c735173413ce3. Existing sequence gap 13/14 is absent from the current archive tree and remains UNKNOWN; no reconstruction attempted.
 
 ## Repository baselines
 - EAX main: 5a913d3b42721c7be047d9f1177a9f023a0c4c2c (unchanged).
 - EAX research branch: research/ncgs-governance-audit-20261213.
-- EAX branch checkpoint before this handoff refresh: 349d51204acc9674c06290a6166a7e1f756b0a71.
+- EAX branch checkpoint before this handoff refresh: 659901adefaaa93a48f92360746102874ba5be06.
 - EAX PR #96: DRAFT / OPEN / UNMERGED.
 - Documents source path: contracts/NCGS/NCGS_Contract_Governance_Standard_Rev0.3.md.
 - Documents current proposed revision: 0.3.1.
