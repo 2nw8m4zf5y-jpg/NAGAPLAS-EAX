@@ -391,8 +391,8 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         self.assertIn("0026 | Exact source line twenty-six", prompt)
         self.assertIn("Выбери один короткий диапазон из этих строк", prompt)
         self.assertIn("Не возвращай ЦИТАТА", prompt)
-        self.assertIn("runner проверит диапазон", prompt)
-        self.assertIn("одну–десять последовательных строк", prompt)
+        self.assertIn("runner проверит единственную ссылку", prompt)
+        self.assertIn("одну–десять последовательных локальных строк", prompt)
         self.assertNotIn("invented paraphrase", prompt)
         self.assertNotIn("посимвольно", prompt)
     def test_finding_retry_prompt_contains_exact_errors_and_one_attempt_constraint(self):
@@ -426,9 +426,9 @@ class FindingEvidenceRepairTests(unittest.TestCase):
             ["quote is not a continuous source excerpt"],
             [("PART-003.md", source)]
         )
-        self.assertIn("одну–десять последовательных строк", prompt)
+        self.assertIn("одну–десять последовательных локальных строк", prompt)
         self.assertIn("внутри исходного диапазона этого Finding", prompt)
-        self.assertIn("runner проверит диапазон", prompt)
+        self.assertIn("runner проверит единственную ссылку", prompt)
         self.assertIn("Отклонённый ответ модели не передаётся повторно", prompt)
         self.assertNotIn("previous rejected quote", prompt)
 
@@ -1120,14 +1120,23 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "ровно одну ссылку"):
             runner.contract_normalize_finding_addendum_entries(raw, files)
 
+    def test_retry_prompt_forbids_duplicate_source_citation_labels(self):
+        prompt = runner.contract_finding_evidence_retry_prompt(
+            "original bounded prompt", "previous answer", ["C02-B01"],
+            ["range must be no more than ten lines"], []
+        )
+        self.assertIn("ровно одна occurrence PART-NNN.md:range total", prompt)
+        self.assertIn("не пиши поле Ссылка:", prompt)
+        self.assertIn("runner проверит единственную ссылку", prompt)
+
     def test_retry_prompt_requests_short_source_range_not_model_quote(self):
         prompt = runner.contract_finding_evidence_retry_prompt(
             "original bounded prompt", "previous answer", ["C02-B01"],
             ["range must be no more than ten lines"], []
         )
-        self.assertIn("одну–десять последовательных строк", prompt)
+        self.assertIn("одну–десять последовательных локальных строк", prompt)
         self.assertIn("Не возвращай поле PART:, ЦИТАТА", prompt)
-        self.assertIn("runner проверит диапазон", prompt)
+        self.assertIn("runner проверит единственную ссылку", prompt)
         self.assertNotIn("20–500 символов", prompt)
         self.assertNotIn("runner разрешит цитату в локальный диапазон", prompt)
     def test_retry_prompt_includes_exact_source_lines_and_requests_only_a_range(self):
@@ -1149,7 +1158,7 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         self.assertIn("0026 | Exact source line one.", prompt)
         self.assertIn("Выбери один короткий диапазон из этих строк", prompt)
         self.assertIn("Не возвращай поле PART:, ЦИТАТА", prompt)
-        self.assertIn("runner проверит диапазон", prompt)
+        self.assertIn("runner проверит единственную ссылку", prompt)
         self.assertNotIn("Верни PART: PART-NNN.md", prompt)
         self.assertNotIn("runner сам вычислит локальный диапазон", prompt)
 
@@ -2941,6 +2950,13 @@ class FindingSectionBoundaryTests(unittest.TestCase):
         ]
         issues = runner.contract_output_issues(report, files)
         self.assertFalse(any("Finding O02" in issue and "PART-003.md:111-120" in issue for issue in issues))
+
+
+    def test_contract_prompt_requires_one_verbatim_quote_and_one_citation_per_finding(self):
+        self.assertIn("ровно одну ссылку PART-NNN.md:СТРОКА-СТРОКА", runner.CONTRACT_SYSTEM)
+        self.assertIn("ЦИТАТА: «дословный непрерывный фрагмент", runner.CONTRACT_SYSTEM)
+        self.assertIn("не добавляй дополнительные supporting-range citations", runner.CONTRACT_SYSTEM)
+        self.assertIn("Не повторяй ссылку в других полях", runner.CONTRACT_SYSTEM)
 
 
     def test_contract_prompt_distinguishes_global_source_map_from_local_part_lines(self):
