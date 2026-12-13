@@ -55,6 +55,9 @@
 | OPEN-001 | R-28 | Attachment point outside opening but full trim zone intersects opening | Full protected physical interval test rejects conflict | Geometry / mathematical counterexample; implementation NOT EXECUTED |
 | PERF-001 | R-29 | Benchmark fixed approved dataset/environment | Compare to owner-approved latency/memory budgets | Performance / BLOCKED: Appendix E missing and targets unapproved |
 
+| EPC-011 | R-08,R-27 | Empty eligible-pair set: k=0 and singleton eligible component k=1 | Bypass EPC slack optimization; no unbounded delta, no false infeasibility, and no trim station invented by EPC; defer station/cap behavior to R-10/R-27 | Solver boundary / NOT EXECUTED |
+| EPC-012 | R-08,R-27 | Exact coupled system with (a) certified optimum delta*=0, (b) proved empty closed relaxation, and (c) unresolved active-piece/comparison coverage | (a) and (b) return INFEASIBLE for the sufficient isolated-port system; (c) returns NOT CERTIFIED; never conflate proof of infeasibility with inability to certify | Solver result taxonomy / NOT EXECUTED |
+
 ## Execution summary
 
 - Mathematical proofs/counterexamples: limited to the exact claims explicitly marked PROVEN in the candidate and source notes.
