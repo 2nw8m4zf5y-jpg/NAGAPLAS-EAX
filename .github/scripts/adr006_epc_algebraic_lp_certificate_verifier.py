@@ -634,11 +634,11 @@ def _verify_secondary_lexicographic_bundle(
 
 def verify_coupled_algebraic_certificate(pair_results, edges,
                                          external_stations, result):
-    """Independently verify all assignment proofs and the global primary optimum.
+    """Independently verify all assignment proofs and the complete lexicographic optimum.
 
-    The proof certifies the primary common-slack objective delta. The solver's
-    secondary station/assignment tie-break is diagnostic and is not certified
-    by this certificate schema.
+    The primary bundle certifies maximum common slack. The separate secondary
+    bundle certifies minimum total trim, each stable-ID station coordinate and
+    the final canonical assignment-index tie-break.
     """
     try:
         bundle = result["certificate_bundle"]
