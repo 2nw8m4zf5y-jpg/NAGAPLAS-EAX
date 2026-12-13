@@ -119,13 +119,17 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
 
     def test_all_infeasible_piece_assignments_have_farkas_proofs(self):
         field = MultiQuadraticField((F(2),))
-        half, one, zero = (
-            field.rational(F(1, 2)), field.rational(1), field.rational(0)
+        zero, half, one = (
+            field.rational(0), field.rational(F(1, 2)), field.rational(1)
         )
-        high_piece = SimpleNamespace(
-            lower=half, upper=one, intercept=zero, slope=zero
+        impossible_intercept = field.rational(1)
+        pieces = (
+            SimpleNamespace(lower=zero, upper=half,
+                            intercept=impossible_intercept, slope=zero),
+            SimpleNamespace(lower=half, upper=one,
+                            intercept=impossible_intercept, slope=zero),
         )
-        pair = _pair_result(field, zero, (high_piece,))
+        pair = _pair_result(field, zero, pieces)
         pairs = {("a", "b"): pair, ("b", "a"): pair}
         edges = (("a", "u", F(1)), ("b", "v", F(1)))
         external = {"u": F(3, 4), "v": F(3, 4)}
