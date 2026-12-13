@@ -166,7 +166,9 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
                 if record["status"] == "OPTIMAL"
                 else "ALGEBRAIC_FARKAS_INFEASIBILITY"
             )
-            self.assertEqual(record["dual_certificate"]["kind"], expected)
+            proof = (record["dual_certificate"] if record["status"] == "OPTIMAL"
+                     else record["farkas_certificate"])
+            self.assertEqual(proof["kind"], expected)
         self.assertTrue(verify_coupled_algebraic_certificate(
             pairs, edges, external, result
         ))

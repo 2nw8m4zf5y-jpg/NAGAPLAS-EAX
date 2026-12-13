@@ -470,7 +470,8 @@ def verify_coupled_algebraic_certificate(pair_results, edges,
             elif record.get("status") == "OPTIMAL":
                 primal = record.get("primal_certificate")
                 dual = record.get("dual_certificate")
-                if (not isinstance(primal, dict) or
+                if ("farkas_certificate" in record or
+                        not isinstance(primal, dict) or
                         primal.get("kind") != "ALGEBRAIC_PRIMAL_FEASIBILITY" or
                         not isinstance(dual, dict) or
                         dual.get("kind") != "ALGEBRAIC_DUAL_OPTIMALITY"):
