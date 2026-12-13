@@ -94,3 +94,9 @@ The current transition-event schema permits a reject event without owner_decisio
 
 Status: FINDING OPEN / NO NORMATIVE PATCH.
 
+## D-017 — Classify F-012 as an adoption gap, not a normative contradiction
+
+The complete Documents branch tree at commit `3250d017b83ae67d3f2e97bdfa0fb4641f070054` contains 35 paths and is not truncated. It contains zero `.meta.json` sidecars, zero lifecycle event record/catalogue paths, one transition-event schema, seven NCGS schemas, no generated baseline manifest and no pilot validation artifacts. This means implementation/adoption evidence is absent; it does not contradict the proposal while NCGS remains PROPOSED / NOT OWNER-APPROVED. AC-016, AC-018 and AC-022 remain NOT EXECUTED.
+
+Status: VERIFIED TREE INVENTORY / ADOPTION GATE NOT SATISFIED / NO DOCUMENTS PATCH.
+

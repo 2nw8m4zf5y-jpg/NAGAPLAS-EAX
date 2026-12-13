@@ -191,3 +191,15 @@
 - F-014 confirmed: current source event schema accepts reject without owner_decision_ref.
 - Next: verify F-012 against complete Documents tree (metadata sidecars and lifecycle-event catalogue), then continue other open findings. No Documents patch/merge.
 
+## HRA-006 continuation checkpoint
+
+- Current task: NCGS-F-012 complete-tree adoption inventory.
+- Documents branch: `contracts/120-functions-and-ai-copilot-20261213`.
+- Exact source commit: `3250d017b83ae67d3f2e97bdfa0fb4641f070054`; tree `356d7835cbc0df355b7704f298cb66ee988f12b3`.
+- Recursive tree response: 35 paths, `truncated=false`.
+- Zero .meta.json sidecars; zero lifecycle event record/catalogue paths; one event schema definition; seven NCGS schemas; no generated baseline manifest or pilot validation artifact.
+- Two non-schema JSON artifacts inspected; neither contains event_id/event_hash/owner_decision_ref/meta_hash.
+- EAX evidence snapshot and classifier/test added; CI pending.
+- F-012 is an adoption gap, not a normative contradiction. AC-016/018/022 remain NOT EXECUTED.
+- Next: commit inventory/test/register updates, run CI, then continue F-007 nested-schema extension policy analysis. No Documents changes.
+

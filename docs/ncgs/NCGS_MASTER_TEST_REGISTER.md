@@ -142,3 +142,11 @@ On EAX head `59a458eeffe9f3be4c5bc563ae743effb4fa798a`: push run 49173257519/job
 
 Verified on EAX head `2390537f8efd556a067781d4f98206b7b9b138ef`: push run 49173447680/job 151269374369 SUCCESS (279 tests, 0.401s); PR run 49173454756/job 151269397877 SUCCESS (289 tests, 0.273s). All 23 approval-binding tests passed in both, including T-069 transition_head equality and T-072 current-schema reject counterexample. Push checkout SHA equals head. PR merge SHA `3a297c49981067cbbfde748222dba4380dcb7ede` has parents `46ffe107036aee3b8078387722dc10f7a75d6b98` + `2390537f8efd556a067781d4f98206b7b9b138ef`; Git Data API confirms. PR event base `5a913d...` remains separately labelled.
 
+| NCGS-T-074 | MANDATORY | F-012 | Documents tree inventory is recursive and not truncated | Path count equals captured complete tree count | Snapshot inventory test | NOT EXECUTED; CI PENDING |
+| NCGS-T-075 | MANDATORY | F-012 | Metadata sidecar presence | Snapshot classifies all .meta.json files; expected observed count is zero | Inventory classifier | NOT EXECUTED; CI PENDING |
+| NCGS-T-076 | MANDATORY | F-012 | Distinguish event schema from event records/catalogue | One event schema is present; no event instances/catalogue paths | Inventory classifier | NOT EXECUTED; CI PENDING |
+| NCGS-T-077 | MANDATORY | F-012 | Generated baseline manifest and pilot validation artifacts | No manifest instance or pilot report in snapshot | Inventory classifier | NOT EXECUTED; CI PENDING |
+| NCGS-T-078 | MANDATORY | F-012 | NCGS schema inventory | Exactly seven schema definitions in source tree | Inventory classifier | NOT EXECUTED; CI PENDING |
+| NCGS-T-079 | MANDATORY | F-012 | Inspect non-schema JSON artifacts for lifecycle/metadata record fields | Both non-schema JSON files lack event_id, event_hash, owner_decision_ref and meta_hash | Captured content-check evidence | NOT EXECUTED; CI PENDING |
+| NCGS-T-080 | MANDATORY | F-012 | Source snapshot identity binding | Repository/ref/commit/tree SHA match exact inventory source | Snapshot inventory test | NOT EXECUTED; CI PENDING |
+

@@ -289,3 +289,9 @@ On EAX head `2390537f8efd556a067781d4f98206b7b9b138ef`:
 - E-038 initial source-path failures remain preserved; corrected exact source-manifest paths pass.
 - Candidate tests do not establish signature validity, authority-registry trust, append-only storage or full event-chain conformance.
 
+## HRA-006 — NCGS metadata sidecar and lifecycle event adoption inventory
+
+The complete Documents branch tree at commit `3250d017b83ae67d3f2e97bdfa0fb4641f070054` (tree `356d7835cbc0df355b7704f298cb66ee988f12b3`) contains 35 paths and is not truncated. It contains zero `.meta.json` sidecars, zero lifecycle event record/catalogue paths, one event schema definition, seven NCGS schemas, no generated baseline manifest instance and no pilot validation artifacts. Two non-schema JSON artifacts were inspected and contain no event_id/event_hash/owner_decision_ref/meta_hash fields.
+
+F-012 is therefore VERIFIED as an adoption/implementation evidence gap. It is not a contradiction in the proposed NCGS while the standard remains PROPOSED / NOT OWNER-APPROVED. AC-016, AC-018 and AC-022 remain NOT EXECUTED. No Documents file was modified.
+

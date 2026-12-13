@@ -134,3 +134,20 @@ Source path correction verified on EAX head `59a458eeffe9f3be4c5bc563ae743effb4f
 
 Status update: EAX candidate schemas and independent approval-binding oracle passed all 23 tests in both exact-head push and PR merge CI on EAX head `2390537f8efd556a067781d4f98206b7b9b138ef` (E-040). F-011 remains OPEN at normative level because signature verification, trusted authority registry resolution, append-only artifact storage and event-chain verification are not implemented. F-014 is CONFIRMED: the current source event schema accepts a valid reject event without owner_decision_ref. No Documents normative patch.
 
+## NCGS-F-012 — Complete-tree absence verification
+
+Status update: VERIFIED ABSENCE IN CURRENT DOCUMENTS TREE / ADOPTION GAP.
+
+The recursive Git tree for Documents branch `contracts/120-functions-and-ai-copilot-20261213`, commit `3250d017b83ae67d3f2e97bdfa0fb4641f070054`, tree `356d7835cbc0df355b7704f298cb66ee988f12b3`, returned 35 paths with `truncated=false`. Exact inventory is preserved at `docs/ncgs/evidence/DOCUMENTS_TREE_INVENTORY_2026-12-14.json`.
+
+Observed:
+- zero files ending `.meta.json`;
+- zero lifecycle event record/catalogue paths;
+- one transition-event schema, which is a schema definition, not an event instance;
+- seven NCGS schemas;
+- zero generated `baseline-manifest.json` instances;
+- zero pilot validation artifacts;
+- two non-schema JSON artifacts inspected; neither contains event_id, event_hash, owner_decision_ref or meta_hash.
+
+Classification: adoption/implementation evidence gap, not a contradiction in the proposed standard. AC-016, AC-018 and AC-022 remain NOT EXECUTED. No sidecars/events were fabricated; no Documents source was modified.
+

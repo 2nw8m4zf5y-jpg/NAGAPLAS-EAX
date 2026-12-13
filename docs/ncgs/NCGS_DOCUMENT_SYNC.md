@@ -76,3 +76,7 @@ No Documents source file was changed. Candidate schemas are not normative or own
 
 EAX candidate schemas and semantic oracle are CI-verified on EAX head `2390537f8efd556a067781d4f98206b7b9b138ef` (23 tests pass in push and PR). Documents source schemas and normative text remain unchanged. Candidate artifacts are not synchronized into Documents and are not normative. F-014 reject-event gap remains open for owner-controlled normative resolution.
 
+## F-012 adoption inventory synchronization
+
+EAX snapshot `docs/ncgs/evidence/DOCUMENTS_TREE_INVENTORY_2026-12-14.json` records complete Documents tree commit `3250d017b83ae67d3f2e97bdfa0fb4641f070054` / tree `356d7835cbc0df355b7704f298cb66ee988f12b3`, `truncated=false`, 35 paths. No metadata sidecars, lifecycle event records/catalogue, generated baseline manifest or pilot validation artifact were found. Seven schemas exist. This is a research inventory only; no sidecar or event was fabricated and no Documents file changed.
+

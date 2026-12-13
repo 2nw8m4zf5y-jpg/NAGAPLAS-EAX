@@ -63,3 +63,4 @@ Status: VERIFIED. Workflow checkout uses `fetch-depth: 2`; direct parents are pr
 - CHG-018 finding: F-014 counterexample passes as expected against the current source schema; reject event can omit owner_decision_ref. This is a confirmed gap, not a normative fix.
 - Cryptographic signature, trusted authority, persistent immutability and event-chain validation remain separate NOT EXECUTED obligations.
 
+| NCGS-CHG-019 | Capture complete Documents tree inventory and verify F-012 adoption gap | VERIFIED SNAPSHOT / NO DOCUMENTS PATCH | NCGS-F-012; source tree commit 3250d017b83ae67d3f2e97bdfa0fb4641f070054; inventory evidence NCGS-E-041 | EAX inventory JSON + classifier/tests only | CI PENDING | No normative change or implementation authorization implied |
