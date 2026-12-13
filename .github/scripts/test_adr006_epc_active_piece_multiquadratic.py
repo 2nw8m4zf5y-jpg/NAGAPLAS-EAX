@@ -7,6 +7,7 @@ from adr006_epc_active_piece_oracle import (
     _exact_value,
     enumerate_active_pieces,
     enumerate_active_pieces_multiquadratic,
+    enumerate_active_pieces_from_binary64_endpoints,
 )
 from adr006_multiquadratic_field import MultiQuadraticField, MultiQuadraticElement
 
@@ -70,6 +71,18 @@ class ActivePieceMultiquadraticTests(unittest.TestCase):
                 for piece in pieces if piece.lower <= x <= piece.upper
             ]
             self.assertIn(expected, represented)
+
+    def test_end_to_end_binary64_endpoint_to_algebraic_active_pieces(self):
+        field, cosine, sine, pieces = enumerate_active_pieces_from_binary64_endpoints(
+            (0.0, 0.0), (1.0, 1.0),
+            (0.0, 0.0), (1.0, 0.0),
+            F(1, 3), F(2, 5), F(1, 4), F(1, 6), F(1),
+        )
+        self.assertEqual((cosine * cosine + sine * sine), field.rational(1))
+        self.assertEqual(pieces[0].lower, field.rational(0))
+        self.assertEqual(pieces[-1].upper, field.rational(1))
+        self.assertTrue(all(isinstance(piece.slope, MultiQuadraticElement)
+                            for piece in pieces))
 
     def test_exact_unit_identity_is_required(self):
         field = MultiQuadraticField((2,))

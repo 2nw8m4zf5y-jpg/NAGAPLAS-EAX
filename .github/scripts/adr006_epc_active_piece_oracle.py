@@ -8,7 +8,8 @@ from dataclasses import dataclass
 from fractions import Fraction
 from itertools import combinations
 
-from adr006_multiquadratic_field import MultiQuadraticElement
+from adr006_multiquadratic_field import MultiQuadraticElement, MultiQuadraticField
+from adr006_quadratic_surd import exact_unit_pair_from_endpoints
 
 
 @dataclass(frozen=True)
@@ -315,3 +316,29 @@ def enumerate_active_pieces_multiquadratic(c, sigma, hi_right, hi_left,
         c, sigma, hi_right, hi_left, hj_right, hj_left, station_max,
         zero, one,
     )
+
+
+
+def enumerate_active_pieces_from_binary64_endpoints(
+        first_start, first_end, second_start, second_end,
+        hi_right, hi_left, hj_right, hj_left, station_max):
+    """Exact single-pair pipeline from represented endpoint coordinates.
+
+    Endpoint coordinates are interpreted as exact dyadic rationals. The
+    resulting pair-local quadratic field is promoted into a one-pair
+    multiquadratic field before active-piece enumeration. Multi-pair callers
+    must instead build one shared field from all pair radicands in stable ID
+    order and call enumerate_active_pieces_multiquadratic directly.
+    """
+    cosine_local, sine_local = exact_unit_pair_from_endpoints(
+        first_start, first_end, second_start, second_end
+    )
+    field = MultiQuadraticField((
+        cosine_local.radicand, sine_local.radicand,
+    ))
+    cosine = field.from_quadratic_surd(cosine_local)
+    sine = field.from_quadratic_surd(sine_local)
+    pieces = enumerate_active_pieces_multiquadratic(
+        cosine, sine, hi_right, hi_left, hj_right, hj_left, station_max
+    )
+    return field, cosine, sine, pieces
