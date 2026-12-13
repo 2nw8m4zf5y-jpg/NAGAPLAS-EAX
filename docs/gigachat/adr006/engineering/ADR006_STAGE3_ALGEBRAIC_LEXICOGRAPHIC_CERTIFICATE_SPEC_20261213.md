@@ -16,7 +16,7 @@ The current algebraic certificate bundle proves the primary maximum common slack
 3. lexicographically minimize the participant station vector in sorted stable-ID order;
 4. use the lowest deterministic assignment index only when all geometric objective values are identical.
 
-The present verifier deliberately certifies only item 1. Items 2–4 are selected by exhaustive vertex comparison but are not independently certified by proof objects. Therefore the selected station vector is currently a deterministic diagnostic candidate, not a fully certified lexicographic optimum.
+The primary certificate bundle proves item 1. The separate secondary bundle now proves the minimum total trim and each stable-ID station coordinate through sequential primal/dual certificates; the final assignment-index tie-break is checked after the complete station vector is fixed. The remaining limitations are the scalar-station scope, missing portable input-digest binding, incomplete adversarial test matrix, and lack of independent audit.
 
 This document specifies the finite exact certificate extension. The extension is now implemented and CI-verified on an earlier exact head for the declared scalar-station research subdomain; current-head verification and independent audit remain separate gates.
 
@@ -38,7 +38,7 @@ where participant station IDs are ordered by the canonical stable-ID byte order 
 \]
 The global primary optimum is
 \[
-\Delta=\max_{\substack{\omega\in\Omega\\P_\omega\ne\varnothing}}\delta_\omega^*.
+\Delta=\max_{\substack{\omega\in\Omega,\;P_\omega\ne\varnothing}}\delta_\omega^*.
 \]
 Define the primary-optimal assignment set
 \[
@@ -201,13 +201,15 @@ The implemented bundle currently contains:
 - `global_optimum` containing the final assignment index, delta, total trim and complete participant station vector;
 - `assignment_tie_break`, which selects the lowest finite assignment index only after the complete station vector is identical.
 
+The exact station ordering is unsigned lexicographic order over strict UTF-8 byte sequences. Identifiers are not normalized, case-folded or locale-collated; unpaired surrogate code points are rejected. This candidate ordering is intended to give the same result across UTF-8 and UTF-16 runtimes, subject to owner ratification.
+
 The verifier reconstructs every assignment LP from the raw pair/edge/external-station inputs, appends the exact equality pairs implied by the already verified global objective prefix, checks each stage's primal feasibility and dual identity over its independently implemented rational coefficient kernel, recomputes every global minimum and tie-set reduction, and checks the final candidate. It imports neither the algebraic solver nor the multiquadratic field implementation.
 
 The current v1 bundle deliberately does not carry a source-input digest, a serialized equality-prefix digest, or aggregate counters. Those are provenance/portable-persistence extensions, not substitutes for the present verifier's reconstruction from raw inputs. Before persisted cross-process certificates or production interchange are claimed, bind the bundle to a canonical input identity and define the digest encoding.
 
 ## 8. Scope limitation introduced by Rev 2.7
 
-This specification certifies the current scalar-station research model only. Rev 2.7 correctly identifies that an oblique cutoff line generally intersects the two offset supporting lines at different stations, (s_L\ne s_R). The physical port is then a trapezoid's far segment, not a perpendicular cross-section at one scalar station \(\tau\).
+This specification certifies the current scalar-station research model only. Rev 2.7 correctly identifies that an oblique cutoff line generally intersects the two offset supporting lines at different stations, \(s_L\ne s_R\). The physical port is then a trapezoid's far segment, not a perpendicular cross-section at one scalar station \(\tau\).
 
 The exact-rational oblique pairwise oracle currently classifies a fixed supplied port segment against a fixed convex footprint. It does not choose the cutoff line, optimize its side stations, or solve the coupled general-oblique EPC problem. Consequently:
 
@@ -247,7 +249,7 @@ Every test must preserve the exact source input and seed. The verifier must reje
 - Secondary minimum-total-trim certificate: IMPLEMENTED / CI-VERIFIED in the separate lexicographic bundle.
 - Stable-ID lexicographic station certificates: IMPLEMENTED / CI-VERIFIED, including global tie-set reduction and deterministic final assignment-index selection.
 - Earlier implementation commit: `3f0fa2444e5a949195b40947110c7cde66856fdb`; PR `#97` (stacked on PR `#81`). The current branch adds strict UTF-8 station-ID validation/order and empty-result semantics; its current-head CI is pending.
-- Earlier exact-head CI: workflow run `49148287555`; validate job SUCCESS; Python syntax validation SUCCESS; full regression suite **339 tests in 67.917 seconds, OK**. A later run `49149035267` failed two new Unicode tests because their fixtures contained literal backslash escape strings rather than actual Unicode values; the fixtures were corrected with `chr(...)`. Current-head workflow run `49149314703` is queued for the corrected code/test commit. Analyze job is skipped for pull_request events.
+- Workflow run `49149314703` is queued for code/test commit `706fbe538d85832ef025f7ef40a57e68000ae86c`; the current documentation correction will require a subsequent exact-head validation run.
 - Verified test additions on the earlier green head: all primary-optimal piece assignments tied at a closed breakpoint receive sequential proof stages; deterministic assignment-index selection; rejection of a missing secondary bundle; rejection of a tampered secondary dual multiplier. New strict UTF-8 ordering and unpaired-surrogate rejection tests await current-head CI.
 - Safe branch-and-bound/search-tree proof: NOT IMPLEMENTED.
 - General oblique EPC coupled solver: NOT IMPLEMENTED; fixed rational oblique pairwise oracle is CI-VERIFIED only for its declared fixed-input scope.
