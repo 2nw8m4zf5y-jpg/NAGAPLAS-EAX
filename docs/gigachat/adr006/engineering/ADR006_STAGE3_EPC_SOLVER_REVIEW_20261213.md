@@ -89,3 +89,14 @@ Candidate Rev 2.3 distinguished I_P from I_E but left the values of I_E\\I_P fre
 ### EPC-SOLVER-07 — exact rational coupled reference solver
 
 A small-instance exact rational reference solver now enumerates every Cartesian-product assignment of closed pairwise affine pieces and every vertex of each bounded assignment LP. Decision variables are I_P stations plus delta; fixed I_N values are substituted into edge ownership. The solver requires both directed pair orientations, validates piece-domain coverage/continuity/nonnegative monotone values, and returns NOT CERTIFIED on missing inputs or search caps. It distinguishes base edge-ownership INFEASIBLE from STRICT_SUFFICIENT_SYSTEM_INFEASIBLE. Thirteen exact tests pass, including a shared three-ray/six-directed-pair fixture (delta*=1/2) and a multi-piece six-assignment fixture (4 feasible assignments, 12 vertices, delta*=592267/745200). See ADR006_STAGE3_COUPLED_REFERENCE_SOLVER_20261213.md. This remains a rational research oracle, not production and not a portable primal/dual certificate generator.
+
+
+### EPC-SOLVER-08 — reserved station-ID sentinel aliases the internal slack variable
+
+The Rev 2.6 candidate §3.5.8.5 requires opaque station IDs and a separately represented slack coordinate. Inspection of the committed solver at the pre-fix baseline found a contract violation: `.github/scripts/adr006_epc_coupled_reference_solver.py` used the literal string `"__delta__"` as a sentinel inside the generic `add(coefficients, bound)` helper. A valid pair-participant station with that exact ID was therefore routed to the slack coordinate instead of its own station index.
+
+The regression fixture uses station IDs `"__delta__"` and `"b"`, unit physical edges, fixed external stations `u=3/4`, `v=0`, and the exact antiparallel pairwise pieces. The expected optimum is `delta*=1/4` with pair station `tau["__delta__"]=1/4`. Against the pre-fix sentinel implementation the test fails: result `STRICT_SUFFICIENT_SYSTEM_INFEASIBLE` instead of `FEASIBLE`. Against the corrected implementation it passes.
+
+Correction: the helper now accepts a dedicated `delta_coefficient` argument and always maps station keys through `station_index`; the slack coordinate is written only through `delta_index`. No station string is reserved. The solver test count is now 14; the complete Stage 3 reference suite is 23 tests. Local test evidence is tied to the mounted source snapshot SHA-256 `8c05ffed84109b862900a3d5425fbee41c41d07455035b89aa5368b5b30ccc4c` and test SHA-256 `4a8294675e24755010965904d8f9ecbccb73cde0d6f64b91868e515a0ff3bf77`; the branch source/test hashes are recorded separately in the Rev 2.6.1 snapshot. GitHub Actions for the correction remain pending.
+
+This closes the identified research-reference implementation defect only. It does not prove production solver conformance, exact algebraic direction support, portable primal/dual certificates, or R-10/R-27 station-generation semantics.

@@ -7,8 +7,6 @@ STDERR:
 Command: python -m unittest -v test_adr006_epc_coupled_reference_solver.py
 Exit code: 0
 STDOUT:
-
-STDERR:
 test_antiparallel_pair_with_fixed_external_station_has_exact_delta (test_adr006_epc_coupled_reference_solver.CoupledReferenceSolverTests.test_antiparallel_pair_with_fixed_external_station_has_exact_delta) ... ok
 test_assignment_limit_returns_not_certified (test_adr006_epc_coupled_reference_solver.CoupledReferenceSolverTests.test_assignment_limit_returns_not_certified) ... ok
 test_empty_nonparticipant_set_needs_no_external_input (test_adr006_epc_coupled_reference_solver.CoupledReferenceSolverTests.test_empty_nonparticipant_set_needs_no_external_input) ... ok
@@ -21,13 +19,14 @@ test_missing_nonparticipant_station_input_is_not_certified (test_adr006_epc_coup
 test_multi_piece_cartesian_assignments_are_exhausted (test_adr006_epc_coupled_reference_solver.CoupledReferenceSolverTests.test_multi_piece_cartesian_assignments_are_exhausted) ... ok
 test_nonparticipant_pair_over_edge_length_is_infeasible (test_adr006_epc_coupled_reference_solver.CoupledReferenceSolverTests.test_nonparticipant_pair_over_edge_length_is_infeasible) ... ok
 test_shared_station_multi_pair_constraints_have_exact_common_slack (test_adr006_epc_coupled_reference_solver.CoupledReferenceSolverTests.test_shared_station_multi_pair_constraints_have_exact_common_slack) ... ok
+test_station_id_cannot_collide_with_internal_delta_slot (test_adr006_epc_coupled_reference_solver.CoupledReferenceSolverTests.test_station_id_cannot_collide_with_internal_delta_slot) ... ok
 test_vertex_combination_limit_returns_not_certified (test_adr006_epc_coupled_reference_solver.CoupledReferenceSolverTests.test_vertex_combination_limit_returns_not_certified) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 1.136s
+Ran 14 tests in 3.998s
 
 OK
 
 SHA-256:
-457efc0b30c669524ded3db41ed26c424f79d67a2e44034d945edf60937fee29  adr006_epc_coupled_reference_solver.py
-263b6fbe3bdec33b576517be699040d54f7a1269431508c0fa3847c5e2d80f59  test_adr006_epc_coupled_reference_solver.py
+8c05ffed84109b862900a3d5425fbee41c41d07455035b89aa5368b5b30ccc4c  mounted adr006_epc_coupled_reference_solver.py
+4a8294675e24755010965904d8f9ecbccb73cde0d6f64b91868e515a0ff3bf77  mounted test_adr006_epc_coupled_reference_solver.py

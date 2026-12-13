@@ -555,3 +555,16 @@ Only when all mandatory gates are satisfied may the contract be presented for fi
 - **Independent review:** GigaChat did not provide an accepted mathematical audit; the current runner's contract mode rejected invalid source citations and implementation mode excluded code paths. Independent Auditor acceptance and owner acceptance remain NOT PERFORMED.
 - **A–Z scope:** EPC-017/EPC-019 and the previously recorded EC-03 mapping are the directly affected completion items. Completion ledger persistence remains BLOCKED because the baseline snapshot is unavailable; no guessed states were written.
 - **Status:** Small exact rational coupled reference solver VERIFIED; Stage 3 remains OPEN; production/certified solver NOT IMPLEMENTED; Implementation Gate NOT AUTHORIZED.
+
+
+### EC-ADR006-20261213-05 — opaque station identifier / internal slack collision
+
+- **Observed on:** 2026-12-13.
+- **Baseline:** Candidate Rev 2.6, commit `cf5afdead693b454ef5928e71f081bedbb596bba`; EPC-SOLVER-07 exact rational coupled reference solver.
+- **Defect:** the committed solver used the literal station key `"__delta__"` as an internal LP slack sentinel. This violated Candidate Rev 2.6 §3.5.8.5, which requires opaque station identifiers and a separate typed/indexed slack coordinate. A valid station ID equal to the sentinel was silently misrouted into the slack slot.
+- **Reproduction:** exact antiparallel pair, participant IDs `"__delta__"` and `"b"`, unit edges, fixed external stations `u=3/4`, `v=0`. Old implementation returned `STRICT_SUFFICIENT_SYSTEM_INFEASIBLE`; expected exact result is `FEASIBLE`, `delta*=1/4`, and `tau["__delta__"]=1/4`.
+- **Correction:** `add(coefficients, bound, delta_coefficient=0)` maps every station through its numeric station index and writes the slack coefficient only through the dedicated `delta_index`. No station identifier is reserved.
+- **Regression evidence:** EPC-020 fails against the old sentinel implementation and passes against the corrected mounted research copy. Coupled solver suite: 14 tests PASS; full Stage 3 reference suite: 23 tests PASS. Python syntax compilation PASS. Mounted-copy source SHA-256 `8c05ffed84109b862900a3d5425fbee41c41d07455035b89aa5368b5b30ccc4c`; test SHA-256 `4a8294675e24755010965904d8f9ecbccb73cde0d6f64b91868e515a0ff3bf77`. Exact branch-source/test hashes are in the Rev 2.6.1 source snapshot.
+- **Artifacts:** updated coupled solver and test; Rev 2.6.1 source snapshot; updated solver report, EPC review, finite test register, and exact logs.
+- **Verification boundary:** local tests are VERIFIED in the mounted research environment. GitHub Actions for the branch correction and GigaChat review are PENDING. No production NAGAPLAS code, source PART file, or `main` branch changed.
+- **Status:** EPC-020 research regression VERIFIED locally; Stage 3 OPEN; production solver NOT IMPLEMENTED; Implementation Gate NOT AUTHORIZED; Independent Auditor and owner acceptance NOT PERFORMED.

@@ -191,20 +191,20 @@ def solve_coupled_reference(pairs, edges, external_stations,
         delta_index = len(station_ids)
 
         base = []
-        def add(coefficients, bound):
+        def add(coefficients, bound, delta_coefficient=0):
             row = [Fraction(0)] * variable_count
             for station, coefficient in coefficients.items():
-                if station == "__delta__":
-                    row[delta_index] += _fraction(coefficient)
-                else:
-                    row[station_index[station]] += _fraction(coefficient)
+                row[station_index[station]] += _fraction(coefficient)
+            row[delta_index] += _fraction(delta_coefficient)
             base.append((tuple(row), _fraction(bound)))
 
         for station in station_ids:
             add({station: -1}, 0)
-        add({"__delta__": -1}, 0)
+        add({}, 0, delta_coefficient=-1)
+        # f_ij >= 0 implies delta <= tau_i. These redundant rows make the
+        # boundedness premise explicit in the reference LP.
         for station in station_ids:
-            add({station: -1, "__delta__": 1}, 0)
+            add({station: -1}, 0, delta_coefficient=1)
 
         for a, b, length in normalized_edges:
             a_in, b_in = a in pair_participants, b in pair_participants

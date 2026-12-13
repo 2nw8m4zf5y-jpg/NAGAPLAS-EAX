@@ -55,7 +55,7 @@ A search cap never becomes an infeasibility result.
 
 ## 5. Executed fixtures and results
 
-Thirteen exact-rational coupled-solver tests PASS:
+Fourteen exact-rational coupled-solver tests PASS:
 1. empty pair-set bypass;
 2. missing nonparticipant input => NOT CERTIFIED;
 3. antiparallel pair with fixed external station u=3/4 => delta*=1/4;
@@ -79,6 +79,7 @@ The full Stage 3 reference suite (pairwise oracle + nonparticipant scope + coupl
 ## 6. Limitations and non-claims
 
 - Exact Python Fraction inputs only; no normalized binary64/algebraic direction support.
+- Opaque station IDs are not reserved strings. The internal slack coordinate is represented by a separate indexed coefficient, not a string sentinel.
 - The solver consumes pairwise pieces; it does not independently prove their active-envelope construction. That is the responsibility of the pairwise oracle and proof dossier.
 - Search is combinatorial. Assignment and vertex-combination caps deliberately return NOT CERTIFIED.
 - No production primal/dual certificate generator or portable proof object is emitted.

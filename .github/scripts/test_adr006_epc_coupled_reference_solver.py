@@ -47,6 +47,19 @@ class CoupledReferenceSolverTests(unittest.TestCase):
         })
         self.assertEqual(result["assignment_count"], 1)
 
+    def test_station_id_cannot_collide_with_internal_delta_slot(self):
+        pieces = enumerate_active_pieces(
+            F(-1), F(0), F(1, 4), F(1, 3), F(1, 5), F(2, 7), F(1)
+        )
+        result = solve_coupled_reference(
+            (("__delta__", "b", pieces), ("b", "__delta__", pieces)),
+            (("__delta__", "u", F(1)), ("b", "v", F(1))),
+            {"u": F(3, 4), "v": F(0)},
+        )
+        self.assertEqual(result["status"], FEASIBLE)
+        self.assertEqual(result["delta"], F(1, 4))
+        self.assertEqual(result["pair_station_values"]["__delta__"], F(1, 4))
+
     def test_empty_nonparticipant_set_needs_no_external_input(self):
         pieces = enumerate_active_pieces(
             F(-1), F(0), F(1, 4), F(1, 3), F(1, 5), F(2, 7), F(1)
