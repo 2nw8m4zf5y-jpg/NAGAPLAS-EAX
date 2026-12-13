@@ -283,7 +283,15 @@ This is a small-instance research reference solver, not a production solver or p
 
 Every station identifier is an opaque stable identifier supplied by the graph/model domain. Implementations MUST NOT reserve a string value (including "__delta__") as an internal variable sentinel or otherwise allow an external station ID to alias the slack variable. The slack coordinate MUST be represented by a separate typed/indexed slot. The Rev 2.6 rational reference implementation uses an explicit delta coordinate, and EPC-020 tests the valid station ID "__delta__" without collision.
 
+The pair-participant station identifier MUST be the canonical stable half-edge identifier used by the upstream ray/half-edge record (the canonicalRayId concept in PART-003 §9.6), or an explicitly supplied one-to-one mapping to it. That identifier MUST be unique and invariant under input-array permutation; positional indices and order-derived IDs are forbidden. The coupled solver treats IDs as opaque and cannot independently prove the upstream mapping, so the upstream input contract must validate it. This is distinct from PART-003's geometric ray order by (angle, canonicalRayId): the solver's pair-assignment order does not replace the geometric ray order.
+
 For deterministic lexicographic station selection, this candidate defines the comparison order as unsigned lexicographic order of the exact UTF-8 byte sequences of valid Unicode scalar-value strings. No Unicode normalization, case folding, locale collation or platform-native string comparison is applied. Implementations MUST reject identifiers that cannot be encoded as strict UTF-8 (including unpaired surrogate code points). This makes the ordering reproducible across UTF-8 and UTF-16 runtimes; owner ratification of this exact stable-ID ordering remains pending.
+
+For canonical finite assignment indexing:
+- directed pair keys are ordered lexicographically by (UTF-8(first station ID), UTF-8(second station ID));
+- each pair's validated pieces are ordered by the exact tuple (lower endpoint, upper endpoint, slope, intercept) in the declared ordered field;
+- the assignment index is the zero-based lexicographic rank of the piece-index tuple over the Cartesian product in those canonical pair/piece orders.
+The final lowest-index tie-break is therefore invariant to input dictionary/list order, provided upstream IDs and exact piece semantics are unchanged.
 
 ### 3.5.9 Stage 3 proof boundary
 
