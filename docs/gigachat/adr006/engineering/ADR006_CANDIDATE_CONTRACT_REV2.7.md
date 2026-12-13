@@ -575,3 +575,20 @@ For the Rev 2.7 physical side sums \(U=s_{A,L}+s_{B,R}\) and \(D=s_{A,R}+s_{B,L}
 - \(U>L\) or \(D>L\): OVERLAP. Separate endpoint-owned trims overlap. Strict atomic rejection versus a separately specified super-junction cluster remains an owner decision.
 
 The exact affine-gap proof and counterexamples are recorded in ADR006_STAGE3_R10_R27_SHORT_WALL_REGIMES_20261213.md. Six exact-rational tests were added in .github/scripts/test_adr006_r10_r27_short_wall_regimes.py and CI-VERIFIED on commit 2b97b25800121d9e808e8d9e3f61f4266b482545 by run 49088738031 (258 tests passed; analyze skipped). This amendment does not select owner policy for TAPERED_CONTACT, SHARED_SEAM or OVERLAP and does not authorize implementation.
+
+
+## A.10. A–Z engineering completion control and traceability
+
+The NAGAPLAS Engineering Assistant A–Z Completion Control program contains 306 cross-project capability and delivery items. It governs the engineering-assistant programme; it is not part of ADR-006's geometric semantics and MUST NOT be copied wholesale into this contract or treated as a source of geometric requirements.
+
+ADR-006 work that materially exercises A–Z items MUST be mapped to the exact canonical item IDs in the shared operational ledger. The mapping records activity and evidence; it does not itself change an item's state. An A–Z state may transition only when that item's own acceptance condition has passed and its evidence record is complete.
+
+The operational ledger is maintained outside this contract at:
+
+- `2nw8m4zf5y-jpg/NAGAPLAS-EAX/docs/engineering/assistant-completion-status.md`
+- Canonical registry mirror: `docs/engineering/a-z-program.md`
+- Historical release snapshot: `docs/engineering/source/COMPLETION-STATUS_v0.3.8_snapshot.md`
+
+The initial operational-ledger bootstrap was committed on the ADR-006 engineering branch at commit `a29c15a4381f2b41a53620448be95eefa230a031`. Its source baseline was recovered from the private Engineering Assistant v0.3.22 package; the embedded snapshot itself identifies its historical checkpoint as v0.3.8. The imported baseline counts are DONE 24, IMPLEMENTED_NOT_VERIFIED 2, BLOCKED 1, NOT_STARTED 279. These counts are historical starting states, not fresh v0.3.22 acceptance results.
+
+The ledger's A–Z status is a separate governance axis. It MUST NOT be used as evidence that an ADR-006 stage is closed, that an owner decision has been made, that an independent audit has passed, or that the Implementation Gate is authorized. ADR-006 stage closure continues to be governed only by this contract's own requirements, proof obligations, independent review, and explicit owner acceptance.

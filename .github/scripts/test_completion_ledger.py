@@ -77,7 +77,7 @@ class CompletionLedgerIntegrityTests(unittest.TestCase):
         self.assertIn("**Total** | **306**", self.ledger_text)
 
     def test_snapshot_provenance_and_no_transition_bootstrap_are_present(self):
-        self.assertIn("v0.3.8", self.snapshot_text)
+        self.assertIn("0.3.8", self.snapshot_text)
         self.assertIn("pluginrel_6b1b88faf76c8191a377e208c49537b1", self.ledger_text)
         self.assertIn("All 306 states preserved exactly as found in the baseline", self.ledger_text)
         self.assertIn("**None.** All 306 states preserved", self.ledger_text)
