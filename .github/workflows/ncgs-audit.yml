@@ -8,12 +8,14 @@ on:
       - ".github/scripts/ncgs_lifecycle_oracle.py"
       - ".github/scripts/test_ncgs_lifecycle_oracle.py"
       - ".github/scripts/test_ncgs_holistic_findings.py"
+      - ".github/scripts/test_ncgs_holistic_findings.py"
       - ".github/workflows/ncgs-audit.yml"
   pull_request:
     paths:
       - "docs/ncgs/**"
       - ".github/scripts/ncgs_lifecycle_oracle.py"
       - ".github/scripts/test_ncgs_lifecycle_oracle.py"
+      - ".github/scripts/test_ncgs_holistic_findings.py"
       - ".github/workflows/ncgs-audit.yml"
 permissions:
   contents: read

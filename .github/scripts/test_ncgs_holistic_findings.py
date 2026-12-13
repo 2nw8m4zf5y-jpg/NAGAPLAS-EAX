@@ -85,7 +85,7 @@ class NCGSHolisticFindingTests(unittest.TestCase):
         entry = next(item for item in manifest["files"]
                      if item["path"].endswith("NCGS_Contract_Governance_Standard_Rev0.3.2.md"))
         source = (REVISION_DIR / "NCGS_Contract_Governance_Standard_Rev0.3.2.md").read_bytes()
-        git_blob = b"blob " + str(len(source)).encode("ascii") + b"\\0" + source
+        git_blob = b"blob " + str(len(source)).encode("ascii") + b"\0" + source
         self.assertEqual(hashlib.sha1(git_blob).hexdigest(), entry["sha"])
         self.assertEqual(entry["sha"], manifest["source_contract_blob_sha"])
 
