@@ -56,3 +56,5 @@
 
 
 | NCGS-E-028 | Final HRA-002 report sequence 46 | EAX Conversation Archive stream conv-20261213-sec001-docs-6c8f2a91 | Archive commit 92bde7c86f33c9ce5f10074a3d6a7bd609fb4b5b; assistant record blob bffdf696357bd7c8723976bb3745b19857c6205b | ARCHIVED / VERIFIED by exact read-back | Final response record follows corrected user transcript artifact and sequence 43 correction note |
+
+| NCGS-E-029 | F-013 / T-031..T-035 | HRA-003 bootstrap variant model CI | EAX commit 9364bab11d353c45cdd9c3192c0c3ba8c7fd244a; push run 49169993981 job 151258320860; PR run 49170001674 job 151258344508 | SUCCESS / SUCCESS; push 241 tests in 0.151s; PR 242 tests in 0.133s | All seven `test_ncgs_bootstrap_variants` cases passed in both. Full-suite count differs by one; PR log contains one additional pre-existing GigaChat runner test. Discrepancy is recorded, not silently normalized. |

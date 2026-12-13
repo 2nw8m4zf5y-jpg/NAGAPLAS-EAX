@@ -89,3 +89,12 @@
 - New CI has not yet been observed; all new tests remain CI PENDING until exact-commit Actions evidence is fetched.
 - Next: commit EAX-only model/report/register updates, run exact-commit CI, inspect logs and read back artifacts, then append verified conversation records.
 
+## HRA-003 CI result
+
+- EAX branch head: `9364bab11d353c45cdd9c3192c0c3ba8c7fd244a`.
+- Push audit run `49169993981`, job `151258320860`: SUCCESS; 241 tests in 0.151s; log ends `OK`.
+- PR audit run `49170001674`, job `151258344508`: SUCCESS; 242 tests in 0.133s; log ends `OK`.
+- All seven tests in `test_ncgs_bootstrap_variants.py` passed in both.
+- Full-suite test count differs by one. PR log contains one extra existing test `test_source_coverage_response_accepts_range_in_part_heading_and_normalizes_exact_source` from `test_gigachat_issue_runner.ContractOutputGateTests`; absent from push log. This discrepancy is unresolved and must be investigated before claiming deterministic full-suite collection.
+- NCGS source unchanged; no owner policy selected. EAX PR #96 remains unmerged; main remains unchanged.
+
