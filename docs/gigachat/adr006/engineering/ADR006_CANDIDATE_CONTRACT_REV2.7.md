@@ -316,7 +316,7 @@ Both directed obligations MUST be checked for a pair: P_i against Q_j, and P_j a
 
 The reference implementation is restricted to exact rational coordinates, positive half-thicknesses and side stations, and exact rational right-handed orthonormal frames. Unsupported, degenerate, non-convex, or unresolved algebraic/binary64 inputs MUST NOT be converted into a positive clearance claim.
 
-This is a research primitive, not an approved R-10 cutoff-generation policy, an R-27 persistence contract, or production geometry conformance. See ADR006_STAGE3_OBLIQUE_PORT_PAIRWISE_ORACLE_20261213.md and the exact-rational reference/test modules.
+This is a research primitive, not an approved R-10 cutoff-generation policy, an R-27 persistence contract, or production geometry conformance. See ADR006_STAGE3_OBLIQUE_PORT_PAIRWISE_ORACLE_20261213.md and the exact-rational reference/test modules. The research module and all 15 regression methods are CI-VERIFIED on commit 09b48ae5ac73458a03776e48f7c1bb99e69713e9 (run 49112821169); the analyze job was skipped and no independent audit is claimed.
 
 ## 4. Numerical and clearance candidate contract
 

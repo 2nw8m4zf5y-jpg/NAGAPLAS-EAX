@@ -1,7 +1,7 @@
 # ADR-006 Stage 3 — Exact pairwise oracle for oblique physical ports
 
 **Date:** 2026-12-13  
-**Status:** RESEARCH PRIMITIVE IMPLEMENTED / 14 LOCAL TESTS PASS / CI PENDING  
+**Status:** RESEARCH PRIMITIVE IMPLEMENTED / 15 TEST METHODS CI-VERIFIED  
 **Roadmap:** Stage 3 of 5 — local ownership, interface ports and coupled feasibility  
 **Candidate baseline:** Rev 2.7  
 **Scope:** exact-rational relative-interior intersection of a physical port segment with another endpoint-owned convex half-strip footprint  
@@ -75,9 +75,9 @@ Added:
 - .github/scripts/adr006_oblique_port_pairwise_oracle.py
 - .github/scripts/test_adr006_oblique_port_pairwise_oracle.py
 
-Fourteen exact-rational tests pass locally. Coverage includes disjointness, proper crossing and exact parameter interval, containment, endpoint-only contact, coincident boundary, endpoint reversal, asymmetric oblique trapezoid construction, remote disjoint footprint, both directed pair obligations, separated half-strips, float/bool rejection, degenerate/concave/self-intersecting polygon rejection, and invalid width/station/frame rejection.
+Fifteen exact-rational test methods pass on the exact branch commit. GitHub Actions run 49112821169 completed SUCCESS on commit 09b48ae5ac73458a03776e48f7c1bb99e69713e9. The validate job passed Python syntax validation and the complete EAX regression suite: **280 tests in 23.182 seconds, OK**. All 15 methods in test_adr006_oblique_port_pairwise_oracle.py appear in the job log with result ok. The analyze job was skipped by pull_request policy; no independent audit was performed.
 
-Local execution used Python unittest against the research implementation: **14 tests passed**.
+The local prototype run had 14 scenarios; the committed test module adds one further explicit invalid-frame/domain test. Exact committed-module verification is the CI result above.
 
 ## 6. Boundaries
 
@@ -86,8 +86,10 @@ Local execution used Python unittest against the research implementation: **14 t
 - the result classes distinguish no contact, endpoint-only contact, and relative-interior contact;
 - the symmetric wrapper checks both directed port/other-footprint obligations.
 
-**VERIFIED locally:**
-- all 14 exact-rational regression methods pass against the research implementation.
+**CI-VERIFIED on exact commit 09b48ae5ac73458a03776e48f7c1bb99e69713e9:**
+- all 15 exact-rational test methods pass;
+- full configured EAX regression suite: 280 tests, 23.182 seconds, terminal result OK;
+- validate job SUCCESS; analyze job SKIPPED by pull_request policy.
 
 **NOT ESTABLISHED:**
 - R-10 cutoff-line selection/generation;
