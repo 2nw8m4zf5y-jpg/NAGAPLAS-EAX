@@ -163,3 +163,7 @@ The classifier correction is CI-verified on EAX head `f03419e69a4a258ede9b59d451
 
 The AI provenance duplication is more inconsistent than initially classified. contract-record lacks `minLength:1` for `provider`, `model_version`, `tool_calls.call_id` and `tool_calls.tool_name`; evidence-bundle enforces all four and closes the AI provenance/tool-call objects. Candidate strict and namespaced sets now align these field constraints in addition to the selected closure/extension policy. First candidate parity test failure E-045 is preserved; corrected CI pending.
 
+### NCGS-F-005 / F-007 candidate verification event
+
+Status: CANDIDATE TESTS PASS / OWNER POLICY DECISION REQUIRED / NOT NORMATIVE. All 12 schema-policy tests passed on EAX head `c368056bd4211dea5d75c6dcf3c903f6ff17269e` in push and PR CI (E-046). Both candidate sets close all 13 nested data-object schemas. Namespaced candidate permits only the optional `extensions` map with `x-*` keys. Source AI provenance drift is characterized; candidate copies harmonize four minLength constraints. No Documents schema changed.
+

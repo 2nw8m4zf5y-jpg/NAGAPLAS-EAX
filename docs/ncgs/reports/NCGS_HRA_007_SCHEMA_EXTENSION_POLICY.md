@@ -94,3 +94,21 @@ No Documents files changed. No normative schema policy was silently selected.
 ## 6. AI provenance duplicate-shape correction
 
 The first CI run showed that contract-record and evidence-bundle AI provenance definitions are not identical beyond extension policy. Evidence-bundle requires non-empty provider/model_version/call_id/tool_name; contract-record does not. Both candidate sets now harmonize these four minLength constraints and closure/extension policy. Tests explicitly characterize source drift and verify candidate parity. The failed initial parity assertion is preserved as an audit finding, not hidden.
+
+## 7. AI provenance source drift and candidate harmonization
+
+The source comparison found:
+- contract-record AI provenance omits `minLength:1` for `provider`, `model_version`, `tool_calls.call_id` and `tool_calls.tool_name`;
+- evidence-bundle requires those minimums and sets `additionalProperties:false` on both AI provenance and tool-call items.
+
+Both candidate policies now harmonize those four constraints and the extension behavior. The test suite characterizes source drift and separately verifies candidate parity.
+
+## 8. Exact-head CI result
+
+On EAX head `c368056bd4211dea5d75c6dcf3c903f6ff17269e`:
+- Push run `49175280110`, job `151275240510`: SUCCESS; 298 tests in 0.491s.
+- PR run `49175284981`, job `151275255631`: SUCCESS; 308 tests in 0.434s.
+- All 12 schema-policy tests passed in both.
+- PR merge checkout `ab4a9a472de19fe130a4c5b3a840df8ea3bffd72`, parents `46ffe107036aee3b8078387722dc10f7a75d6b98` + branch head `c368056bd4211dea5d75c6dcf3c903f6ff17269e`; Git Data API confirms.
+- E-045 first-run failure remains preserved; candidate drift test was corrected and candidate schemas harmonized.
+

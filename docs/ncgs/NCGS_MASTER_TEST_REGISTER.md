@@ -159,3 +159,8 @@ EAX head `8e0527f1f5389f6b12c84aa298b0c13bc090070b`: push run 49173995255/job 15
 Verified on EAX head `f03419e69a4a258ede9b59d451382da63663a5a7`: push run 49174217607/job 151271852891 SUCCESS (286 tests, 0.278s); PR run 49174221974/job 151271866715 SUCCESS (296 tests, 0.195s). All seven inventory tests passed in both. The earlier classifier false-positive failure E-042 remains preserved and corrected.
 
 | NCGS-T-092 | MANDATORY | F-007 | Strict and namespaced candidates harmonize duplicate AI provenance definitions | Required/properties/additionalProperties match between contract-record and evidence-bundle in both candidate policies | Candidate schema parity test | NOT EXECUTED; CI PENDING |
+
+### NCGS-T-081..T-092 execution event — PASS
+
+Verified on EAX head `c368056bd4211dea5d75c6dcf3c903f6ff17269e`: push run 49175280110/job 151275240510 SUCCESS (298 tests, 0.491s); PR run 49175284981/job 151275255631 SUCCESS (308 tests, 0.434s). All 12 schema-policy tests passed in both. This includes exact 11-open/2-closed inventory, current unknown-property acceptance, strict and namespaced candidate rejection, extension-key validation, 14 schema meta-validations, conditional-fragment preservation, source AI provenance drift characterization, candidate AI provenance parity and signature shape comparison. Push checked out exact head. PR merge checkout `ab4a9a472de19fe130a4c5b3a840df8ea3bffd72` parents 46ffe... + c368056..., Git Data API confirmed. E-045 first parity assertion failure remains preserved.
+

@@ -230,3 +230,15 @@
 - The source AI provenance objects are not identical: contract-record lacks minLength:1 on provider, model_version, tool_calls.call_id and tool_calls.tool_name; evidence-bundle enforces these and closes the objects.
 - Candidate schemas now harmonize those four constraints. The test was corrected to characterize source drift; a separate candidate parity test was added.
 
+## HRA-007 verified checkpoint
+
+- Current EAX research HEAD: `c368056bd4211dea5d75c6dcf3c903f6ff17269e`.
+- Push run `49175280110` / job `151275240510`: SUCCESS, 298 tests in 0.491s.
+- PR run `49175284981` / job `151275255631`: SUCCESS, 308 tests in 0.434s.
+- All 12 schema-policy tests passed in both.
+- Strict and namespaced candidate schema sets cover all seven source schemas and close all 13 nested data objects. Candidate B supports optional `x-*` namespaced extensions.
+- Source AI provenance inconsistency (four missing minLength constraints in contract-record) is confirmed and harmonized in both candidates.
+- E-045 failed first parity test is preserved.
+- Owner decision still required for extension policy; no Documents patch.
+- Next: investigate F-014 rejection-decision provenance and complete owner-decision artifact scope; then return to remaining NCGS acceptance gaps.
+

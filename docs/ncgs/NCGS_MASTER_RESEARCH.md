@@ -313,3 +313,13 @@ All seven schemas are included in each candidate set. Tests cover current counte
 
 First CI exposed that duplicated AI provenance definitions differ beyond unknown-property policy: contract-record omits four minLength:1 constraints present in evidence-bundle. Candidate strict and namespaced schemas now harmonize those fields. The original source-parity assertion was corrected to characterize the divergence, and a separate candidate-parity regression was added. Failed run E-045 is preserved.
 
+## HRA-007 exact-head CI result
+
+On EAX head `c368056bd4211dea5d75c6dcf3c903f6ff17269e`:
+- Push run `49175280110`, job `151275240510`: SUCCESS; 298 tests in 0.491s.
+- PR run `49175284981`, job `151275255631`: SUCCESS; 308 tests in 0.434s.
+- All 12 schema-policy tests passed in both.
+- PR merge checkout `ab4a9a472de19fe130a4c5b3a840df8ea3bffd72`, parents `46ffe107036aee3b8078387722dc10f7a75d6b98` + `c368056bd4211dea5d75c6dcf3c903f6ff17269e`; Git Data API confirms.
+- E-045 initial AI provenance parity assertion failure remains preserved; source drift is now characterized and candidate sets harmonize four minLength constraints.
+- Strict vs namespaced extension policy remains an owner decision. No Documents source changed.
+
