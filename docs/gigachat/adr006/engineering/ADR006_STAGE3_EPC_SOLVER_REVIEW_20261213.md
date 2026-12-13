@@ -1,0 +1,81 @@
+# ADR-006 Stage 3 Review — EPC Solver Boundary Cases
+
+**Date:** 2026-12-13  
+**Mode:** Engineering contract review / mathematical specification  
+**Status:** VERIFIED CONTRACT DEFECT; correction recorded in Candidate Rev 2.2  
+**Baseline:** PR #81 branch `engineering/adr006-candidate-contract-20261212`; Candidate Rev 2.1 and the pinned ADR-006 source mirror  
+**Scope:** Stage 3, PART-009…PART-012; EPC pairwise/coupled station solver only
+
+## 1. Finding EPC-SOLVER-01 — empty pair set makes the slack objective unbounded
+
+### 1.1 Baseline rule
+
+Candidate Rev 2.1 §3.5.2 selected a common positive slack `delta`, maximized it, then minimized total trim and applied a stable lexicographic tie-break. It did not define the case where the eligible ordered-pair set is empty.
+
+The pairwise EPC oracle explicitly states that when there are no other eligible incident primitives, pairwise isolation is vacuous and no maximum is evaluated. The candidate solver clause did not carry that guard into the optimization definition.
+
+### 1.2 Exact counterexample
+
+Take an eligible component containing exactly one ray `i`. Then `J_i = empty`, so
+
+```text
+P = {(i,j) | j in J_i} = empty.
+```
+
+The proposed slack constraints
+
+```text
+tau_i >= f_ij(tau_j) + delta, for all (i,j) in P
+```
+
+contain zero inequalities. If no independent upper bound is imposed on `delta`, every real `delta > 0` is feasible. Therefore the objective `maximize delta` is unbounded and has no finite optimum. The same applies to a node with zero eligible rays.
+
+This is not geometric infeasibility. The EPC condition has no pair to check. Returning INFEASIBLE would be false; attempting an ordinary finite active-piece solve is undefined.
+
+### 1.3 Required disposition
+
+- If the ordered-pair set is empty, bypass the EPC slack optimizer.
+- Do not invent `tau=0`, a positive trim, or a wall-cap policy from the EPC condition.
+- Delegate station selection and endpoint-cap ownership to the separately governed R-10/R-27 rules.
+- If the ordered-pair set is nonempty, include both orientations for each eligible unordered pair.
+- Use the closed relaxation `tau_i >= f_ij(tau_j)+delta`, `delta >= 0`, with finite edge ownership bounds.
+- A certified optimum `delta*=0`, or a proved empty closed relaxation, means no strictly feasible vector exists for this sufficient isolated-port system: return INFEASIBLE.
+- If active-piece coverage or exact comparisons cannot be certified: return NOT CERTIFIED. Do not call uncertainty or solver incompleteness infeasibility.
+
+### 1.4 Why positive slack implies positive stations
+
+The common node `N` lies on every port-supporting cross-section and belongs to every clipped footprint. In the exact pairwise collision set, `(t,q)=(0,0)` is therefore feasible for every positive `tau_j`, so `f_ij(tau_j) >= 0`.
+
+For a nonempty eligible unordered-pair set, both orientations are generated. Every participating ray consequently has at least one outgoing inequality. If `delta>0`, then `tau_i >= f_ij(tau_j)+delta > 0`. Thus the positive-station domain of the pairwise oracle is respected by every strictly feasible solution. The empty-pair case must be bypassed rather than forced through this argument.
+
+## 2. Finding EPC-SOLVER-02 — infeasible versus not certified must remain distinct
+
+A finite exact solver can establish that no `delta>0` solution exists. That is a proved infeasibility result for the selected sufficient isolated-port decomposition. By contrast, failure to enumerate every active piece, inability to certify a breakpoint comparison, or numerical uncertainty does not prove infeasibility.
+
+The result taxonomy is therefore:
+
+| Solver evidence | Required result |
+|---|---|
+| Certified feasible solution with `delta*>0` | FEASIBLE for the sufficient EPC construction |
+| Certified optimum `delta*=0` | INFEASIBLE for the sufficient EPC construction |
+| Certified empty closed relaxation | INFEASIBLE for the sufficient EPC construction |
+| Incomplete active-piece coverage / unresolved comparison / unproved optimum | NOT CERTIFIED |
+
+This classification does not prove that no alternative endpoint-owned or joint-cluster geometry exists. It applies only to the candidate's sufficient isolated-port construction.
+
+## 3. Verification and limitations
+
+- The counterexample in §1.2 is a direct consequence of an empty universal constraint set and an unconstrained objective variable.
+- The `f_ij >= 0` premise follows from the shared-node point `N` in the exact pairwise footprint model.
+- Both orientations are required because EPC is checked for each port against every other eligible clipped footprint.
+- No production code, geometric arrangement, Native/Kotlin parity, or target ABI behavior was tested.
+- No GigaChat execution was performed.
+- No source PART or working-copy ADR text was modified.
+
+## 4. Persisted correction
+
+Candidate Rev 2.2 adds the empty-pair bypass and the explicit result classification in §3.5.2. The finite acceptance register adds EPC-011 and EPC-012. The master roadmap records this change as EC-ADR006-20261213-01.
+
+**Implementation Gate:** NOT AUTHORIZED.  
+**Owner acceptance:** NOT PERFORMED.  
+**Independent Auditor acceptance:** NOT PERFORMED.
