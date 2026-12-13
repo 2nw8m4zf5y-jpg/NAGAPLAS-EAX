@@ -45,7 +45,9 @@ CONTRACT_SYSTEM = (
     "оставляя запас до технического лимита генерации. Все 10 разделов формата ответа обязательны, "
     "но формулировки должны быть компактными и без повторов. "
     "CLAUSE REGISTER должен включать каждый исходный ID без пропусков. "
-    "Каждый PART-файл имеет собственную локальную нумерацию строк с четырёхзначным префиксом; "
+    "Каждый PART-файл имеет собственную локальную нумерацию строк с четырёхзначным префиксом; " 
+    "Перед ссылкой сопоставь PART с его отдельным блоком FILE и используй только четырёхзначные префиксы этого блока. " 
+    "Проверь, что конец диапазона не больше локальной верхней границы этого файла из LOCAL LINE MANIFEST. "
     "никогда не используй сквозную нумерацию между PART-файлами. В SCOPE / SOURCE COVERAGE перечисляй только имена частей, "
     "без диапазонов строк; фактическое покрытие и точные диапазоны добавляются runner отдельно. "
     "TEST ORACLE PROPOSALS: не более 12 уникальных тестов; объединяй повторяющиеся и родственные сценарии, "
@@ -1699,9 +1701,11 @@ def contract_finding_evidence_retry_prompt(original_prompt, previous_answer, fin
         unsupported_range_policy = (
             "Reviewed source range можно выбрать из любого переданного PART-файла. "
         )
+    local_line_manifest = format_local_file_manifest(files or [])
     return (
         original_prompt
-        + "\n\nЭТО ОДНА ПОВТОРНАЯ ПОПЫТКА ДЛЯ ТОГО ЖЕ ПАКЕТА. "
+        + "\n\nLOCAL LINE MANIFEST — нумерация каждого файла начинается с 0001 отдельно:\n" + local_line_manifest
+        + "\nНикогда не используй глобальные смещения между файлами. Диапазон должен быть внутри локальной границы указанного PART.\n\nЭТО ОДНА ПОВТОРНАЯ ПОПЫТКА ДЛЯ ТОГО ЖЕ ПАКЕТА. "
         + "Исправь только перечисленные ошибки, не расширяй состав Findings. "
         + "Первая непустая строка ответа должна быть ровно ## FINDING EVIDENCE ADDENDUM; не выводи заголовки Finding до этого раздела. "
         + "Верни ровно один раздел ## FINDING EVIDENCE ADDENDUM и ровно эти блоки в этом порядке: "
@@ -1819,9 +1823,16 @@ def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_
             + ", ".join(sorted(source_names - set(source_by_name))) + "."
         )
     ordered_names = sorted(source_names)
-    source_context = "\n\n".join(
-        "===== SOURCE FILE: " + name + " =====\n" + source_by_name[name]
-        for name in ordered_names
+    selected_source_files = [(name, source_by_name[name]) for name in ordered_names]
+    source_line_manifest = format_local_file_manifest(selected_source_files)
+    source_context = (
+        "LOCAL LINE MANIFEST — every file restarts numbering at 0001:\n"
+        + source_line_manifest
+        + "\n\n"
+        + "\n\n".join(
+            "===== SOURCE FILE: " + name + " =====\n" + source_by_name[name]
+            for name in ordered_names
+        )
     )
     targeted_source_context = contract_retry_source_context(finding_context, files) if finding_context else ""
     if finding_ids:
@@ -2342,6 +2353,24 @@ def read_files(repository, ref, wanted):
     return sha, result, missing, excluded
 
 
+def format_local_file_manifest(files):
+    """Describe exact per-file local line bounds of the transmitted numbered text."""
+    entries = []
+    for path, numbered_text in files:
+        numbers = [
+            int(match.group(1))
+            for line in numbered_text.splitlines()
+            if (match := re.match(r"^(\d{4})\s*\|", line))
+        ]
+        if numbers:
+            entries.append(
+                f"- {path}: local numbered lines {min(numbers):04d}-{max(numbers):04d}; numbering restarts at 0001 in this file"
+            )
+        else:
+            entries.append(f"- {path}: no numbered lines; do not cite this file")
+    return "\n".join(entries)
+
+
 def count_tokens(token, model, text, tls):
     result = request_json(f"{GIGA}/v1/tokens/count", "POST", {"model": model, "input": [text]},
                           {"Authorization": f"Bearer {token}"}, tls)
@@ -2445,7 +2474,7 @@ def main():
     if not model:
         raise ValueError("Каталог GigaChat не содержит моделей.")
     context = "\n\n".join("===== FILE: " + p + " =====\n" + t for p, t in files)
-    file_manifest = "\n".join("- " + p for p, _ in files)
+    file_manifest = format_local_file_manifest(files)
     task_instruction = (
         "Проведи аудит нормативного контракта как частичной партии. Оцени внутреннюю полноту, непротиворечивость, математику, "
         "предпосылки и доказательства самого текста. Не требуй код для аудита контракта. Не делай вывод о реализации, если код не передан."
@@ -2460,7 +2489,9 @@ def main():
         f"SOURCE_REPOSITORY: {source_repo}\n"
         "ЗАДАНИЕ ВЛАДЕЛЬЦА:\n"
         f"{issue_body}\n\nВЕТКА: {ref}\nCOMMIT: {sha}\n\n"
-        f"ФАЙЛЫ, ФАКТИЧЕСКИ ПЕРЕДАННЫЕ МОДЕЛИ:\n{file_manifest}\n\n"
+        f"ФАЙЛЫ, ФАКТИЧЕСКИ ПЕРЕДАННЫЕ МОДЕЛИ И ИХ ЛОКАЛЬНЫЕ ГРАНИЦЫ:\n{file_manifest}\n\n"
+        "КРИТИЧНО: нумерация сбрасывается на 0001 в каждом файле. Никогда не суммируй строки соседних файлов. "
+        "Цитируй только номера, напечатанные внутри соответствующего блока FILE, и только в пределах его LOCAL LINE MANIFEST.\n\n"
         f"СОДЕРЖИМОЕ ФАЙЛОВ С НУМЕРАЦИЕЙ СТРОК:\n{context}\n\n"
         f"{task_instruction} "
         "Перечисли подтверждённые факты, гипотезы, неизвестное, зависимости и недостающие источники. "

@@ -12,6 +12,26 @@ runner = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(runner)
 
 
+class LocalCitationManifestTests(unittest.TestCase):
+    def test_manifest_reports_independent_local_bounds_for_each_file(self):
+        files = [
+            ("docs/source/PART-009.md", "0001 | first\n0002 | second\n0003 | third"),
+            ("docs/source/PART-011.md", "0001 | alpha\n0002 | beta"),
+        ]
+        manifest = runner.format_local_file_manifest(files)
+        self.assertIn("PART-009.md: local numbered lines 0001-0003", manifest)
+        self.assertIn("PART-011.md: local numbered lines 0001-0002", manifest)
+        self.assertNotIn("0004", manifest)
+
+    def test_manifest_marks_files_without_numbered_lines_as_not_citable(self):
+        manifest = runner.format_local_file_manifest([("docs/empty.md", "plain text\nno prefixes")])
+        self.assertIn("no numbered lines; do not cite this file", manifest)
+
+    def test_contract_system_forbids_cross_file_line_offsets(self):
+        self.assertIn("никогда не используй сквозную нумерацию", runner.CONTRACT_SYSTEM)
+        self.assertIn("LOCAL LINE MANIFEST", runner.CONTRACT_SYSTEM)
+
+
 class ContractOutputBudgetTests(unittest.TestCase):
     def test_contract_review_has_safe_output_headroom_and_compact_report_budget(self):
         self.assertEqual(8000, runner.MAX_CONTRACT_OUTPUT_TOKENS)
