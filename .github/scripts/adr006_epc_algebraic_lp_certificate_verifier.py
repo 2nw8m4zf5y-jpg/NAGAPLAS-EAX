@@ -734,6 +734,9 @@ def verify_coupled_algebraic_certificate(pair_results, edges,
                     and result.get("secondary_certificate_bundle") is None
                     and result.get("selection_semantics") == (
                         "PRIMARY_DELTA_CERTIFIED; NO_SECONDARY_SELECTION"
+                    )
+                    and bundle.get("selection_semantics") == (
+                        "PRIMARY_DELTA_CERTIFIED; NO_SECONDARY_SELECTION"
                     ))
         maximum = max((value for value, _ in feasible),
                       key=lambda x: _sign(x, generators))
