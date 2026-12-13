@@ -524,3 +524,19 @@ Only when all mandatory gates are satisfied may the contract be presented for fi
 - **Remaining:** complete multi-pair LP solver and certificates; exact algebraic direction backend; performance and safe pruning; owner ratification; production tests.
 - **Status:** pairwise construction gap closed mathematically; rational prototype verified; Stage 3 remains OPEN.
 - **Authority:** engineering candidate research only. Source PART files, product source and main remain unchanged; Implementation Gate NOT AUTHORIZED.
+
+
+### EC-ADR006-20261213-03 — nonparticipant endpoint station input contract
+
+- **Observed on:** 2026-12-13
+- **Baseline:** Candidate Rev 2.3 at `2e2e666f81b57b80e6fc49ced0b2cacb503bebd6`; source PART-001/PART-002 and pairwise exact oracle.
+- **Finding EPC-SOLVER-06:** Candidate Rev 2.3 included all edge endpoint stations in the coupled LP but did not specify whether nonparticipant stations (I_E\\setminus I_P) were fixed by R-10/R-27 or freely selectable. Free selection can change the maximum common slack.
+- **Source check:** PART-001.md:90-90 marks R-27 logical-half-edge to physical-trim relation UNDERSPECIFIED. PART-002.md:27-41 says the R-10 bevel endpoint alternative is a proposal, not an approved rule. No general fixed value/admissible set is established.
+- **Exact counterexample:** For an antiparallel pair, (f_{12}=f_{21}=0). With unit edges and (a,b\ge\delta), (a+u\le1), (b\le1): free (u\ge0) gives (delta^*=1); fixed external (u=3/4) gives (delta^*=1/4). The value (3/4) is a test input, not a source requirement.
+- **Correction:** Candidate Rev 2.4 defines (I_N=I_E\\setminus I_P), requires exact accepted external values or owner-approved admissible-set semantics, and returns NOT CERTIFIED with EPC_NONPARTICIPANT_STATION_INPUT_MISSING when inputs are absent. It does not invent R-10/R-27 station rules.
+- **Executable evidence:** Exact Fraction vertex-enumeration fixture; 3 new tests PASS, including antiparallel threshold zero and the exact (1) versus (1/4) sensitivity result. Combined pairwise + scope suite: 7 tests PASS. Python syntax compilation PASS. Logs and SHA-256 values are preserved in the scope counterexample test log.
+- **GigaChat evidence:** No accepted independent mathematical audit. Contract-review attempts failed exact-citation/quality validation; implementation-review attempts excluded .github/scripts code/test paths and returned that implementation evidence was unavailable. The narrow PART-011 source review did not review the active-piece proof. These are tool/output limitations, not a technical acceptance.
+- **Limitations:** Complete multi-pair solver, exact algebraic backend, primal/dual certificates, branch-and-bound, performance benchmark, production geometry, Native/Kotlin parity, Independent Auditor acceptance and owner acceptance remain open.
+- **A–Z mapping:** L01,L02,L17,L18; O01,O05,O07,O09,O11; P06,P07,P08,P09; Q02,Q03,Q04,Q05,Q08,Q09; R01,R02,R03,R04,R07,R08,R09,R10,R11,R12; S01,S02,S03,S05,S06,S07,S08,S09,S10; T01,T02,T03,T05,T06,T07,T08,T09,T10; V01,V02,V05,V06,V07,V08,V09,V10; W01,W02,W04,W05,W06,W07,W08,W09,W10; X01,X02,X03,X04,X05,X06,X07,X10,X11,X12,X14,X15; Y01,Y02,Y03,Y04,Y05,Y06,Y08,Y09,Y10; Z01,Z03,Z04,Z05,Z07,Z08,Z10,Z11,Z12,Z14,Z15.
+- **A–Z ledger:** docs/engineering/assistant-completion-status.md is absent from the repository branch, and the package-root COMPLETION-STATUS.md baseline snapshot is not exposed by the installed skill file service. Ledger persistence is BLOCKED; no guessed 306-item states were created or changed.
+- **Status:** Candidate Rev 2.4 prepared; Stage 3 remains OPEN; EPC coupled solve with missing nonparticipant inputs is NOT CERTIFIED; Implementation Gate NOT AUTHORIZED.

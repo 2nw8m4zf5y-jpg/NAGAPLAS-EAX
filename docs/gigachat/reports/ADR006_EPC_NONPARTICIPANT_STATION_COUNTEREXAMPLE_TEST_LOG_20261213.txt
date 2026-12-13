@@ -1,0 +1,20 @@
+Command: python -m py_compile adr006_epc_station_scope_counterexample.py test_adr006_epc_station_scope_counterexample.py
+Result: PASS
+
+Command: python -m unittest -v test_adr006_epc_station_scope_counterexample.py
+Exit code: 0
+STDOUT:
+
+STDERR:
+test_antiparallel_pairwise_threshold_is_identically_zero (test_adr006_epc_station_scope_counterexample.NonparticipantStationScopeTests.test_antiparallel_pairwise_threshold_is_identically_zero) ... ok
+test_free_unpaired_station_changes_maximum_slack (test_adr006_epc_station_scope_counterexample.NonparticipantStationScopeTests.test_free_unpaired_station_changes_maximum_slack) ... ok
+test_missing_external_station_input_must_not_be_replaced_by_zero (test_adr006_epc_station_scope_counterexample.NonparticipantStationScopeTests.test_missing_external_station_input_must_not_be_replaced_by_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.031s
+
+OK
+
+SHA-256:
+58cc0ace923cda3ba7a7c01b223d6da4452a4858df870f82d79904bccb2f18a9  adr006_epc_station_scope_counterexample.py
+d540af0cddde672986b41e0c0beea3eb6161133f1ba16afcd48cec99d1f33902  test_adr006_epc_station_scope_counterexample.py
