@@ -132,7 +132,9 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         result = solve_coupled_algebraic_vertex_reference(
             pairs, edges, external
         )
-        self.assertEqual(result["status"], "STRICT_SUFFICIENT_SYSTEM_INFEASIBLE")
+        self.assertEqual(
+            result["status"], "STRICT_SUFFICIENT_SYSTEM_INFEASIBLE", repr(result)
+        )
         self.assertIsNone(result["candidate"])
         self.assertTrue(all(
             record["status"] == "INFEASIBLE"
