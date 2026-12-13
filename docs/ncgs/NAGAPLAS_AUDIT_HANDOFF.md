@@ -10,7 +10,7 @@
 
 ## Repository baselines
 - EAX main: 5a913d3b42721c7be047d9f1177a9f023a0c4c2c (unchanged).
-- EAX research branch: research/ncgs-governance-audit-20261213; verified full research checkpoint before this handoff refresh: 27e315f9d7e945ecc07f0e3bc3f40450be1a557b.
+- EAX research branch: research/ncgs-governance-audit-20261213; verified research checkpoint before this final handoff metadata update: 62a01477c0800c3ef67ad40cd50d1d44780a6203.
 - EAX PR #96: DRAFT / OPEN / UNMERGED.
 - Documents main: 58b4bc2b2f5ee63867f4d8f878b17379c7d3b102 (unchanged).
 - Documents branch: contracts/120-functions-and-ai-copilot-20261213.

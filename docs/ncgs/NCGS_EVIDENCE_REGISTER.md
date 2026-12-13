@@ -33,3 +33,6 @@
 
 
 | NCGS-E-019 | Current mandate transcript fidelity correction | EAX Conversation Archive stream conv-20261213-sec001-docs-6c8f2a91 | Archive commit e3c33e0692bc8c6ba220e56ef374823d3e7487af; original seq41 blob 5ddb4c357d9d6a2e7e26f7f35fca6101c3468964; corrected body blob 203d7889d20867b97e162aadd23c0728eba4fe85; correction manifest blob 7927c243b6c0f113fdcba3d31c6ec5e3997b2c87; correction assistant record blob ac88f4c459a37494a061544cbde9d5461e521bb9 | ARCHIVED / VERIFIED by exact read-back; original preserved | Initial serialization added literal backslashes before Markdown backticks; correction artifact is authoritative for exact user-message body; earlier seq13/14 gap remains UNKNOWN |
+
+
+| NCGS-E-020 | Final post-archive handoff CI | EAX NCGS audit PR run 49148111319 and push run 49148103891; repository validation PR run 49148111317 | EAX exact push commit 62a01477c0800c3ef67ad40cd50d1d44780a6203; jobs 151188450698 / 151188427162 / 151188450926 | SUCCESS; 232 tests in 0.141s push; PR job SUCCESS; validate SUCCESS; analyze SKIPPED | Confirms latest EAX handoff/evidence records and NCGS test suite; PR audit run on same SHA passed |
