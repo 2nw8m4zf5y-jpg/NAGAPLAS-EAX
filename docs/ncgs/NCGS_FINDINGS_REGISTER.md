@@ -87,3 +87,12 @@ Status update: CORRECTED / VERIFIED ON EAX HEAD `1b4c4b5a658940b89a8e088a45283bd
 ### NCGS-F-010 candidate robustness follow-up
 
 Candidate schema fields `relation_id`, `rationale`, `owner`, `source_requirement_id`, `target_requirement_id` and `exit_condition` now reject whitespace-only strings; `minLength: 1` alone would have accepted them. SCC analysis changed from recursive Tarjan to iterative Kosaraju after identifying recursion-depth risk on large graphs. A 1,200-node chain regression test was added. These are candidate/oracle corrections only; CI pending.
+
+## Research infrastructure finding — EAX-CI-F-002
+
+Severity: LOW. Category: CI provenance / event-vs-merge base identity. Status: CORRECTION COMMITTED; CI PENDING.
+
+On PR run 49171742621, the event payload reported base SHA `5a913d3b42721c7be047d9f1177a9f023a0c4c2c`, while the checked-out synthetic merge commit `310eb6561de401fa98cbeff10f3e00778c73c344` had first parent `1301c95df04aa909749b06ac770e5e203fe66951` and second parent branch head `ff3445eda8f47fcf6180abca3ae9c3b8b99b8313`. Main ref was observed at `1301c95...`. This is consistent with the base branch advancing after the PR event payload was created; exact timing is not proven.
+
+The checked-out merge SHA and its Git parents identify the tested tree. The event base SHA is a point-in-time event field, not guaranteed to equal the merge commit's first parent when a run is queued. Workflow correction renames the field to `PR_EVENT_BASE_SHA` and prints `CHECKED_OUT_PARENTS` from Git, removing the ambiguity.
+

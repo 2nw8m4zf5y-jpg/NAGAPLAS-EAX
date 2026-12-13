@@ -89,3 +89,12 @@ HRA-003 evidence-register follow-up: exact EAX head `523db0837d19b385b60d16e2930
 PASS / VERIFIED on EAX commit `1b4c4b5a658940b89a8e088a45283bd907a8efbb`. Push run 49170885239/job 151261169290 completed SUCCESS (241 tests); checked-out SHA was exactly 1b4c4b5a658940b89a8e088a45283bd907a8efbb. PR run 49170891070/job 151261188192 completed SUCCESS (245 tests); checked-out merge SHA b9742843b01cd3e743d0905b1f8cbbae195ade92, PR head 1b4c4b5a658940b89a8e088a45283bd907a8efbb, PR base 5a913d3b42721c7be047d9f1177a9f023a0c4c2c. Workflow source review confirms both path filters include `.github/scripts/**`. The isolated script-only trigger path was not independently event-simulated.
 
 | NCGS-T-050 | MANDATORY | F-010 | 1,200-node hard-prerequisite chain | SCC analysis completes without recursion-depth failure and reports no cycle | Iterative Kosaraju SCC oracle | NOT EXECUTED; CI PENDING |
+
+### NCGS-T-036..T-050 execution event
+
+PASS on EAX branch head `ff3445eda8f47fcf6180abca3ae9c3b8b99b8313`: push run 49171734825/job 151263880276 SUCCESS, 256 tests in 0.190s; PR run 49171742621/job 151263903260 SUCCESS, 264 tests in 0.164s. All 15 `test_ncgs_relation_oracle` methods passed in both, including the 1,200-node chain test. Push checked out exact branch head. PR checked out merge commit `310eb6561de401fa98cbeff10f3e00778c73c344` with actual first parent `1301c95df04aa909749b06ac770e5e203fe66951` and second parent branch head. The event payload base SHA was `5a913d3b42721c7be047d9f1177a9f023a0c4c2c`, which differs from actual merge parent. Eight additional existing GigaChat tests are present in merge tree compared with branch head. This is a source-tree delta, not a flaky collection claim.
+
+### NCGS-T-037/038 correction execution event
+
+The failed whitespace-only probes from commit `4b86f26066077846246f85848604f75643b3b5c5` are retained in E-033. The corrected schema now rejects whitespace-only values. All six relation-string probes pass in both successful `ff3445e` runs.
+

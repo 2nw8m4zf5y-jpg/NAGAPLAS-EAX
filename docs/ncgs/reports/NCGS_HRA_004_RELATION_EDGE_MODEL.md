@@ -81,3 +81,13 @@ On EAX head `1b4c4b5a658940b89a8e088a45283bd907a8efbb`:
 ## 7. Large-graph robustness correction
 
 Review found that a recursive SCC traversal could exceed Python's recursion limit on a long dependency chain, even when the graph is acyclic. The oracle now uses iterative Kosaraju traversal. A 1,200-node hard-prerequisite chain is added as a regression case; it must complete with no cycle or recursion failure. Required relation strings also reject whitespace-only values using a non-whitespace pattern, not merely `minLength`.
+
+## 9. HRA-004 exact-head CI result
+
+On EAX head `ff3445eda8f47fcf6180abca3ae9c3b8b99b8313`:
+- Push run `49171734825`, job `151263880276`: SUCCESS; 256 tests in 0.190s; checked-out SHA equals head.
+- PR run `49171742621`, job `151263903260`: SUCCESS; 264 tests in 0.164s; checked-out merge SHA `310eb6561de401fa98cbeff10f3e00778c73c344`; actual merge parents `1301c95df04aa909749b06ac770e5e203fe66951` and `ff3445eda8f47fcf6180abca3ae9c3b8b99b8313`.
+- All 15 relation-oracle tests passed in both, including 1,200-node chain.
+- The PR merge tree contains eight existing GigaChat test methods absent from branch head.
+- PR event payload base SHA `5a913d3b42721c7be047d9f1177a9f023a0c4c2c` differs from actual merge parent `1301c95df04aa909749b06ac770e5e203fe66951`. The timing/cause is not yet proven. Workflow now logs actual merge parents separately from PR_EVENT_BASE_SHA.
+

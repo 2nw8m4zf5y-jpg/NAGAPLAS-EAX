@@ -262,3 +262,12 @@ Status: candidate/test source persisted in uncommitted blobs; CI pending. No Doc
 
 The first EAX run on `4b86f26066077846246f85848604f75643b3b5c5` exposed a candidate-schema defect: whitespace-only strings passed the new relation fields because `minLength: 1` does not trim. Push, PR and GigaChat regression jobs reproduced the same three failures; details and exact job IDs are in E-033. The correction adds a non-whitespace regex to all relation ID/owner/rationale/requirement/exit fields. Code review also identified recursion-depth risk in recursive SCC traversal, replaced with iterative Kosaraju and a 1,200-node chain regression. The corrected candidate and expanded tests are prepared; CI remains pending.
 
+## HRA-004 exact-head CI result
+
+On EAX head `ff3445eda8f47fcf6180abca3ae9c3b8b99b8313`:
+- Push run `49171734825`, job `151263880276`: SUCCESS; 256 tests in 0.190s; checked-out SHA equals head.
+- PR run `49171742621`, job `151263903260`: SUCCESS; 264 tests in 0.164s; checked-out merge SHA `310eb6561de401fa98cbeff10f3e00778c73c344`; parents are base `1301c95df04aa909749b06ac770e5e203fe66951` and head `ff3445eda8f47fcf6180abca3ae9c3b8b99b8313`.
+- All 15 relation-oracle tests passed in both, including 1,200-node chain and whitespace-only rejection.
+- Merge tree contains eight existing GigaChat test methods absent from branch head. This explains the 8-test difference.
+- The PR event payload's base SHA `5a913d3b42721c7be047d9f1177a9f023a0c4c2c` differs from the merge commit's actual first parent `1301c95df04aa909749b06ac770e5e203fe66951`. This is consistent with the base moving after event creation, but exact timing is not proven. Workflow now logs merge parents separately and labels payload base as PR_EVENT_BASE_SHA.
+

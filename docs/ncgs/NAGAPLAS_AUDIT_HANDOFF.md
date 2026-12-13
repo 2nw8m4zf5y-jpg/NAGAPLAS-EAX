@@ -134,3 +134,11 @@
 - Graph SCC implementation changed to iterative Kosaraju to avoid recursion-depth failure on large dependency chains.
 - Added NCGS-T-050: 1,200-node acyclic hard-prerequisite chain must validate without recursion failure.
 - Updated relation-oracle suite to 15 test methods. CI pending on the next EAX commit.
+
+## EAX-CI-F-002 continuation checkpoint
+
+- Observed PR run 49171742621: event payload base SHA 5a913d3b42721c7be047d9f1177a9f023a0c4c2c; synthetic merge commit 310eb6561de401fa98cbeff10f3e00778c73c344 had first parent 1301c95df04aa909749b06ac770e5e203fe66951 and second parent branch head ff3445eda8f47fcf6180abca3ae9c3b8b99b8313.
+- Current main ref at observation was 1301c95df04aa909749b06ac770e5e203fe66951. Likely base advanced after event creation; exact timing unproven.
+- Workflow correction renames PR_BASE_SHA to PR_EVENT_BASE_SHA and prints CHECKED_OUT_PARENTS via git rev-list.
+- Next: commit correction, inspect new push/PR logs, verify parent list exactly matches merge commit Git object, then update E-036.
+
