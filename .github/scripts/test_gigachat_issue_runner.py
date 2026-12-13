@@ -369,7 +369,7 @@ class FindingEvidenceRepairTests(unittest.TestCase):
             ["C02-B01"], [], files, original
         )
         self.assertIn("ровно одну локальную ссылку вида PART-NNN.md:ПЕРВАЯ-ПОСЛЕДНЯЯ", prompt)
-        self.assertIn("одну–десять последовательных локальных строк", prompt)
+        self.assertIn("одну–десять последовательных строк", prompt)
         self.assertIn("Не возвращай поле PART:, ЦИТАТА или пересказ", prompt)
         self.assertIn("runner проверит единственную ссылку", prompt)
         self.assertNotIn("одну строку ЦИТАТА: «...» длиной 20–500", prompt)
@@ -392,7 +392,7 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         self.assertIn("Выбери один короткий диапазон из этих строк", prompt)
         self.assertIn("Не возвращай ЦИТАТА", prompt)
         self.assertIn("runner проверит диапазон", prompt)
-        self.assertIn("одну–десять последовательных строк", prompt)
+        self.assertIn("одну–десять последовательных локальных строк", prompt)
         self.assertNotIn("invented paraphrase", prompt)
         self.assertNotIn("посимвольно", prompt)
     def test_finding_retry_prompt_contains_exact_errors_and_one_attempt_constraint(self):
@@ -426,7 +426,7 @@ class FindingEvidenceRepairTests(unittest.TestCase):
             ["quote is not a continuous source excerpt"],
             [("PART-003.md", source)]
         )
-        self.assertIn("одну–десять последовательных строк", prompt)
+        self.assertIn("одну–десять последовательных локальных строк", prompt)
         self.assertIn("внутри исходного диапазона этого Finding", prompt)
         self.assertIn("runner проверит диапазон", prompt)
         self.assertIn("Отклонённый ответ модели не передаётся повторно", prompt)
@@ -1134,7 +1134,7 @@ class DeterministicFindingCitationTests(unittest.TestCase):
             "original bounded prompt", "previous answer", ["C02-B01"],
             ["range must be no more than ten lines"], []
         )
-        self.assertIn("одну–десять последовательных строк", prompt)
+        self.assertIn("одну–десять последовательных локальных строк", prompt)
         self.assertIn("Не возвращай поле PART:, ЦИТАТА", prompt)
         self.assertIn("runner проверит диапазон", prompt)
         self.assertNotIn("20–500 символов", prompt)
