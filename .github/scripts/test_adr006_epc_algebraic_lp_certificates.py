@@ -307,6 +307,45 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
             pairs, (("a", "b", F(1)),), {}, result
         ))
 
+    def test_global_total_trim_eliminates_primary_tied_assignment(self):
+        field = MultiQuadraticField(())
+        zero = field.rational(F(0))
+        half = field.rational(F(1, 2))
+        one = field.rational(F(1))
+        short_piece = _pair_result(field, zero, (
+            SimpleNamespace(
+                lower=zero, upper=half, intercept=zero, slope=zero
+            ),
+        ))
+        split_piece = _split_pair_result(field)
+        pairs = {
+            ("a", "b"): short_piece,
+            ("b", "a"): short_piece,
+            ("a", "c"): split_piece,
+            ("c", "a"): short_piece,
+        }
+        edges = (("a", "b", F(1, 2)), ("c", "u", F(1)))
+        external = {"u": F(0)}
+        result = solve_coupled_algebraic_vertex_reference(pairs, edges, external)
+        self.assertEqual(result["status"], "FEASIBLE")
+        self.assertEqual(result["assignment_count"], 2)
+        secondary = result["secondary_certificate_bundle"]
+        self.assertEqual(secondary["assignment_count"], 2)
+        self.assertEqual(
+            secondary["global_optimum"]["total_trim"],
+            {"coefficients": [["3", "4"]]},
+        )
+        self.assertEqual(
+            secondary["global_optimum"]["assignment_index"], 0
+        )
+        records = secondary["assignments"]
+        self.assertEqual([record["assignment_index"] for record in records], [0, 1])
+        self.assertEqual(len(records[0]["stages"]), 4)
+        self.assertEqual(len(records[1]["stages"]), 1)
+        self.assertTrue(verify_coupled_algebraic_certificate(
+            pairs, edges, external, result
+        ))
+
     def test_secondary_dual_tampering_is_rejected(self):
         field = MultiQuadraticField((F(2),))
         slope = field.sqrt(2) / 4
