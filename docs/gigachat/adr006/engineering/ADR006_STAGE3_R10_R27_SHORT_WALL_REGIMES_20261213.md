@@ -91,7 +91,7 @@ Six tests cover:
 - scalar centreline equality despite one-side overlap;
 - the positive-width implication from both sidewise bounds to the scalar bound over an exhaustive finite rational grid.
 
-The test module uses fractions.Fraction only. It is a research classification oracle, not production geometry or an approved owner policy. CI status is pending until a run on the exact commit is inspected.
+The test module uses fractions.Fraction only. It is a research classification oracle, not production geometry or an approved owner policy. GitHub Actions run 49088738031 completed SUCCESS on exact head SHA 2b97b25800121d9e808e8d9e3f61f4266b482545. The validate job passed syntax validation and the complete 258-test regression suite in 27.113 seconds. All six new short-wall test methods appear in the job log with result ok. The analyze job was skipped by pull_request policy; no GigaChat independent audit was performed.
 
 ## 6. Required owner decisions and remaining Stage 3 work
 
@@ -107,3 +107,10 @@ The test module uses fractions.Fraction only. It is a research classification or
 **NOT ESTABLISHED:** R-10 cutoff generation, general oblique EPC solver, local arrangement output and production conformance.
 
 **Stage 3 remains OPEN. ADR-006 remains OPEN. Implementation Gate remains NOT AUTHORIZED.**
+
+
+## 8. CI verification
+
+GitHub Actions run 49088738031 completed SUCCESS on exact head SHA 2b97b25800121d9e808e8d9e3f61f4266b482545. The validate job passed Python syntax validation and the complete 258-test regression suite in 27.113 seconds, terminal result OK. All six tests in test_adr006_r10_r27_short_wall_regimes.py appear in the job log with result ok. The analyze job was SKIPPED by pull_request policy; no GigaChat independent audit was performed.
+
+This verifies the exact-rational research classification tests only. It does not choose the owner policy for contact/overlap regimes, implement production geometry, or close Stage 3.

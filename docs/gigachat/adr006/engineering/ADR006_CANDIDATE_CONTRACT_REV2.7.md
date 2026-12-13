@@ -563,3 +563,15 @@ These are required fixture specifications. Unless a named test run is cited, the
 The six exact-rational tests specified in A.6 for asymmetric physical-port identity were added in commit a8dcf60e6709ba731db788a3ae8ac911a2f39b78. GitHub Actions run 49088427615 completed SUCCESS on that exact head SHA. The validate job passed Python syntax validation and the complete regression suite: 252 tests in 38.877 seconds, terminal result OK. The six new test methods are present in the job log and each ended `ok`.
 
 The analyze job was SKIPPED by the pull_request event policy. This is CI verification, not a GigaChat review or an Independent Auditor verdict. The run verifies the exact rational research tests only; it does not establish production geometry conformance, owner approval, general oblique EPC solver completeness, or Stage 3 closure.
+
+
+## A.9. Oblique short-wall regime classification
+
+For the Rev 2.7 physical side sums \(U=s_{A,L}+s_{B,R}\) and \(D=s_{A,R}+s_{B,L}\), the scalar condition \(\tau_A+\tau_B\le L\) is not a sufficient physical compatibility test. The exact geometric regimes are:
+
+- \(U<L\) and \(D<L\): POSITIVE_BODY, with a strictly positive longitudinal gap through the full wall thickness.
+- Exactly one of \(U,D\) equals \(L\), and the other is smaller: TAPERED_CONTACT. The two physical ports share one endpoint but are not the same complete segment. Acceptance versus controlled rejection remains an owner decision.
+- \(U=D=L\): SHARED_SEAM. Both physical port endpoints coincide after orientation normalization; a single seam identity or explicit rejection must be selected by the owner.
+- \(U>L\) or \(D>L\): OVERLAP. Separate endpoint-owned trims overlap. Strict atomic rejection versus a separately specified super-junction cluster remains an owner decision.
+
+The exact affine-gap proof and counterexamples are recorded in ADR006_STAGE3_R10_R27_SHORT_WALL_REGIMES_20261213.md. Six exact-rational tests were added in .github/scripts/test_adr006_r10_r27_short_wall_regimes.py and CI-VERIFIED on commit 2b97b25800121d9e808e8d9e3f61f4266b482545 by run 49088738031 (258 tests passed; analyze skipped). This amendment does not select owner policy for TAPERED_CONTACT, SHARED_SEAM or OVERLAP and does not authorize implementation.
