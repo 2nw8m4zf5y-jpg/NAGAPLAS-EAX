@@ -343,8 +343,8 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
     def test_station_id_order_uses_strict_utf8_bytes(self):
         field = MultiQuadraticField(())
         piece = _pair_result(field, field.rational(F(0)))
-        first = "\\uE000"
-        second = "\\U00010000"
+        first = chr(0xE000)
+        second = chr(0x10000)
         pairs = {
             (first, second): piece,
             (second, first): piece,
@@ -361,7 +361,7 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
     def test_station_id_with_unpaired_surrogate_is_rejected(self):
         field = MultiQuadraticField(())
         piece = _pair_result(field, field.rational(F(0)))
-        invalid = "\\ud800"
+        invalid = chr(0xD800)
         pairs = {
             (invalid, "b"): piece,
             ("b", invalid): piece,
