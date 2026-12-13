@@ -132,3 +132,8 @@ Local mounted-copy verification: coupled solver 16 test methods PASS; full Stage
 - `validate`: SUCCESS; Python syntax validation PASS; complete EAX regression suite: **236 tests PASS**.
 - `analyze`: skipped for pull_request events by design.
 - The CI run is bound to the exact code commit above. It is not a GigaChat independent audit and does not establish production solver conformance or ADR-006 closure.
+
+
+## 11. Current PR-head CI confirmation
+
+The documentation/roadmap commit `657f8208a004a0548d14a598feac5bf8c1fd878b` was also checked by GitHub Actions run `49077230585`: SUCCESS, 236 EAX regression tests PASS, including EPC-020 and EPC-021. The analysis job was skipped for the pull_request event. The current PR head is therefore CI-VERIFIED; this does not change the independent audit or implementation-gate status.

@@ -602,3 +602,12 @@ Only when all mandatory gates are satisfied may the contract be presented for fi
 - **Local verification hashes:** source `8c4b58261c8512d3193b3bc1cb07394292e53c4756c0b41c0bb491623f06efd0`; test `bd55a91e6287b2efa882b56ab8b0ed03dba020319b68fa103be56a1db1ca6eab`. Exact branch-source/test hashes are recorded in the Rev 2.6.2 snapshot.
 - **GigaChat review quality:** Issue #94 / run `49076676541` is NOT ACCEPTED; it marked the old arithmetic VERIFIED while missing the reproducible int/int float defect. The two contract-review attempts also failed strict source-citation quality gates. No independent audit is accepted.
 - **Status:** exact-rational integer normalization VERIFIED locally and CI-VERIFIED on commit `8ba32e2b6324240a791984710aa834d37492ed1b`; Stage 3 OPEN; production solver NOT IMPLEMENTED; Implementation Gate NOT AUTHORIZED.
+
+
+### EC-ADR006-20261213-09 — current PR-head CI confirmation
+
+- **PR head:** `657f8208a004a0548d14a598feac5bf8c1fd878b`.
+- **Workflow:** GitHub Actions run `49077230585`, pull_request event.
+- **Results:** `validate` SUCCESS; Python syntax validation PASS; complete EAX regression suite **236 tests PASS**. The run log explicitly includes both EPC-020 and EPC-021 regression methods, including the independent 100-fixture Cramer's-rule oracle.
+- **`analyze`:** SKIPPED by workflow design for pull_request events; this is CI verification, not an independent GigaChat review.
+- **Interpretation:** current PR head is CI-VERIFIED. Stage 3 remains OPEN; production solver remains NOT IMPLEMENTED; Implementation Gate NOT AUTHORIZED; independent mathematical acceptance and owner acceptance remain NOT PERFORMED.
