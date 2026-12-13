@@ -2868,12 +2868,30 @@ def main():
                             try:
                                 retry_entries = contract_extract_addendum_entries(
                                     retry_answer, "## SOURCE COVERAGE ADDENDUM", [part], allow_preamble=True
-                                    )
+                                )
                                 retry_entries = contract_normalize_source_coverage_entries(retry_entries, files)
-                                part_entries = retry_entries
+                            except ValueError as structured_exc:
+                                # Match the first-pass behavior: some model responses put the
+                                # selected local range in the PART heading itself, e.g.
+                                # "### PART-001.md:0012-0047". Parse that candidate only
+                                # through the strict local-file normalizer; it validates every
+                                # citation, rejects foreign/global ranges and reconstructs the
+                                # exact quote from the transmitted source.
+                                try:
+                                    retry_entries = contract_normalize_source_coverage_response(
+                                        retry_answer, part, files
+                                    )
+                                except ValueError as fallback_exc:
+                                    validation_issues = [
+                                        str(structured_exc),
+                                        "Source coverage retry candidate normalization failed: " + str(fallback_exc)
+                                    ]
+                                else:
+                                    validation_issues = []
+                            else:
                                 validation_issues = []
-                            except ValueError as exc:
-                                validation_issues = [str(exc)]
+                            if not validation_issues:
+                                part_entries = retry_entries
 
                 if validation_issues:
                     repair_metadata["source_coverage_followup"] = coverage_metadata + [{
