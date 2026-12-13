@@ -12,6 +12,7 @@ from adr006_epc_algebraic_vertex_solver import (
     NOT_CERTIFIED,
     solve_coupled_algebraic_vertex_reference,
 )
+from adr006_epc_coupled_reference_solver import solve_coupled_reference
 from adr006_multiquadratic_field import MultiQuadraticField
 
 
@@ -87,6 +88,20 @@ class AlgebraicCoupledVertexTests(unittest.TestCase):
             result["candidate"]["delta"]["coefficients"],
             [["1", "2"]],
         )
+        rational_piece = SimpleNamespace(
+            lower=F(0), upper=F(1), intercept=F(0), slope=F(1, 2)
+        )
+        rational_result = solve_coupled_reference(
+            (
+                ("a", "b", (rational_piece,)),
+                ("b", "a", (rational_piece,)),
+            ),
+            (("a", "u", F(1)), ("b", "v", F(1))),
+            {"u": F(0), "v": F(0)},
+        )
+        encoded = result["candidate"]["delta"]["coefficients"][0]
+        self.assertEqual(F(int(encoded[0]), int(encoded[1])),
+                         rational_result["delta"])
 
     def test_two_independent_pair_radicals_share_one_lp_field(self):
         inputs = (
