@@ -1,0 +1,33 @@
+Command: python -m py_compile adr006_epc_coupled_reference_solver.py test_adr006_epc_coupled_reference_solver.py
+Exit code: 0
+STDOUT:
+
+STDERR:
+
+Command: python -m unittest -v test_adr006_epc_coupled_reference_solver.py
+Exit code: 0
+STDOUT:
+
+STDERR:
+test_antiparallel_pair_with_fixed_external_station_has_exact_delta (test_adr006_epc_coupled_reference_solver.CoupledReferenceSolverTests.test_antiparallel_pair_with_fixed_external_station_has_exact_delta) ... ok
+test_assignment_limit_returns_not_certified (test_adr006_epc_coupled_reference_solver.CoupledReferenceSolverTests.test_assignment_limit_returns_not_certified) ... ok
+test_empty_nonparticipant_set_needs_no_external_input (test_adr006_epc_coupled_reference_solver.CoupledReferenceSolverTests.test_empty_nonparticipant_set_needs_no_external_input) ... ok
+test_empty_pair_set_bypasses_optimizer (test_adr006_epc_coupled_reference_solver.CoupledReferenceSolverTests.test_empty_pair_set_bypasses_optimizer) ... ok
+test_external_station_exceeding_participant_edge_is_base_infeasible (test_adr006_epc_coupled_reference_solver.CoupledReferenceSolverTests.test_external_station_exceeding_participant_edge_is_base_infeasible) ... ok
+test_fixed_inputs_with_zero_maximum_are_strictly_infeasible (test_adr006_epc_coupled_reference_solver.CoupledReferenceSolverTests.test_fixed_inputs_with_zero_maximum_are_strictly_infeasible) ... ok
+test_float_external_station_input_is_not_certified (test_adr006_epc_coupled_reference_solver.CoupledReferenceSolverTests.test_float_external_station_input_is_not_certified) ... ok
+test_incomplete_piece_cover_returns_not_certified (test_adr006_epc_coupled_reference_solver.CoupledReferenceSolverTests.test_incomplete_piece_cover_returns_not_certified) ... ok
+test_missing_nonparticipant_station_input_is_not_certified (test_adr006_epc_coupled_reference_solver.CoupledReferenceSolverTests.test_missing_nonparticipant_station_input_is_not_certified) ... ok
+test_multi_piece_cartesian_assignments_are_exhausted (test_adr006_epc_coupled_reference_solver.CoupledReferenceSolverTests.test_multi_piece_cartesian_assignments_are_exhausted) ... ok
+test_nonparticipant_pair_over_edge_length_is_infeasible (test_adr006_epc_coupled_reference_solver.CoupledReferenceSolverTests.test_nonparticipant_pair_over_edge_length_is_infeasible) ... ok
+test_shared_station_multi_pair_constraints_have_exact_common_slack (test_adr006_epc_coupled_reference_solver.CoupledReferenceSolverTests.test_shared_station_multi_pair_constraints_have_exact_common_slack) ... ok
+test_vertex_combination_limit_returns_not_certified (test_adr006_epc_coupled_reference_solver.CoupledReferenceSolverTests.test_vertex_combination_limit_returns_not_certified) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.136s
+
+OK
+
+SHA-256:
+de71f2961d10b27df77abb9e1475c218034256984caa1837634c421957cd8adf  adr006_epc_coupled_reference_solver.py
+ff3fb5ed143b5bf05b077fbc87730f00ba9cf58320217cc841c71283e70196d3  test_adr006_epc_coupled_reference_solver.py

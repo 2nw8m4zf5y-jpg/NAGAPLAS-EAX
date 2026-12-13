@@ -1,0 +1,99 @@
+# ADR-006 Stage 3 — Exact rational coupled EPC reference solver
+
+**Date:** 2026-12-13  
+**Status:** VERIFIED AS A SMALL-INSTANCE RESEARCH ORACLE  
+**Candidate baseline:** Rev 2.5  
+**Scope:** Finite multi-pair active-piece assignments with fixed exact-rational nonparticipant station inputs. No production implementation.
+
+## 1. Purpose and input contract
+
+The reference solver consumes:
+- a finite set of directed eligible pairs, with both orientations present;
+- a closed active-piece list for every directed pair;
+- physical edge endpoint station IDs and exact positive edge lengths;
+- exact fixed values for every nonparticipant station in I_N = I_E minus I_P.
+
+Decision variables are only the pair-participant stations I_P and the common slack delta. Fixed I_N values are substituted into edge-ownership inequalities. Missing values, unexpected external values, float coefficients, invalid piece covers, missing reverse pairs, or exhausted search caps return NOT CERTIFIED. An empty pair set bypasses the optimizer.
+
+## 2. Exact finite LP construction
+
+For each complete Cartesian-product assignment of one closed affine piece to every directed pair p=(i,j), the solver builds a rational LP:
+- nonnegative decision stations tau_i for i in I_P;
+- delta >= 0;
+- selected piece domain alpha_p <= tau_j <= beta_p;
+- pair slack tau_i - a_p*tau_j - b_p >= delta;
+- edge ownership constraints, with I_N values substituted as constants.
+
+Each pairwise piece list is validated to cover the full station domain [0,L_j] with adjacent closed intervals, no gaps/overlaps, continuity at shared endpoints, nonnegative values and nonnegative slopes. Both directed orientations are required.
+
+## 3. Why exact vertex enumeration is complete for this bounded reference domain
+
+Every I_P station belongs to exactly one physical edge. Edge ownership and nonnegative endpoint stations bound each decision station above by the edge length (or by the edge length minus its fixed nonparticipant endpoint value). Every pairwise threshold is nonnegative, so each pair inequality implies delta <= tau_i. The solver includes these redundant upper-bound rows explicitly. Thus each assignment LP is a bounded rational polytope.
+
+Every nonempty bounded polyhedron in n-dimensional space has at least one vertex, and every vertex has n linearly independent active constraints. The solver enumerates every n-element subset of the LP inequalities, solves each nonsingular system by exact Fraction Gaussian elimination, and retains every point satisfying all inequalities. Singular subsets are skipped; they cannot be a full-rank vertex basis.
+
+The pairwise piece lists cover their entire domains and every Cartesian-product assignment is enumerated. Therefore the union of assignment polytopes covers the finite rational strict-sufficient system. The global maximum of delta is attained at a vertex of at least one assignment polytope. Exact comparison of all enumerated vertices yields the exact optimum for inputs within the configured search limits.
+
+This is an algorithmic reference proof for the bounded rational model. The implementation does not emit a portable primal/dual certificate or a complete enumeration transcript; that remains a separate production/certification requirement.
+
+## 4. Deterministic objective and result states
+
+The solver applies the candidate lexicographic objective:
+1. maximize delta;
+2. minimize total pair-participant trim (fixed I_N values are constants);
+3. lexicographically minimize the station vector in stable sorted station-ID order;
+4. use sorted pair/piece assignment order as a final deterministic internal tie-break.
+
+Result states:
+- FEASIBLE: exact maximum delta is positive;
+- STRICT_SUFFICIENT_SYSTEM_INFEASIBLE: exhaustive assignments have no feasible vertex or maximum delta is zero;
+- INFEASIBLE: fixed nonparticipant inputs alone violate edge ownership;
+- NOT CERTIFIED: missing/invalid inputs, invalid piece cover, non-rational values, or search limit exceeded;
+- BYPASS_EMPTY_PAIR_SET: no eligible directed pairs exist.
+
+A search cap never becomes an infeasibility result.
+
+## 5. Executed fixtures and results
+
+Thirteen exact-rational coupled-solver tests PASS:
+1. empty pair-set bypass;
+2. missing nonparticipant input => NOT CERTIFIED;
+3. antiparallel pair with fixed external station u=3/4 => delta*=1/4;
+4. zero maximum slack => STRICT_SUFFICIENT_SYSTEM_INFEASIBLE;
+5. empty I_N requires no external map;
+6. fixed nonparticipant stations exceeding edge length => INFEASIBLE;
+7. external station exceeding a participant edge => INFEASIBLE;
+8. float external input => NOT CERTIFIED;
+9. incomplete pairwise piece cover => NOT CERTIFIED;
+10. multi-piece Cartesian assignment enumeration;
+11. shared three-ray node with six directed pair constraints => exact common delta*=1/2 and all pair-participant stations 3/4;
+12. assignment cap => NOT CERTIFIED;
+13. vertex-combination cap => NOT CERTIFIED.
+
+The multi-piece fixture enumerates 6 assignments, finds 4 feasible assignment polytopes and 12 feasible vertices; its exact maximum is delta*=592267/745200. The shared three-ray fixture exercises coupled constraints across multiple pairs rather than isolated pair checks.
+
+The full Stage 3 reference suite (pairwise oracle + nonparticipant scope + coupled solver) contains 22 tests and passes locally. Python syntax compilation passes. Exact stdout/stderr, exit codes and SHA-256 values are preserved in:
+- ADR006_STAGE3_COUPLED_REFERENCE_SOLVER_TEST_LOG_20261213.txt
+- ADR006_STAGE3_EPC_FULL_REFERENCE_SUITE_TEST_LOG_20261213.txt
+
+## 6. Limitations and non-claims
+
+- Exact Python Fraction inputs only; no normalized binary64/algebraic direction support.
+- The solver consumes pairwise pieces; it does not independently prove their active-envelope construction. That is the responsibility of the pairwise oracle and proof dossier.
+- Search is combinatorial. Assignment and vertex-combination caps deliberately return NOT CERTIFIED.
+- No production primal/dual certificate generator or portable proof object is emitted.
+- No safe branch-and-bound, performance budget, arrangement/port output, geometry mutation, persistence, Android/Native integration or Kotlin parity.
+- R-10/R-27 still do not provide the general exact values/admissible-set semantics for I_N. The solver only accepts fixed rational inputs and refuses missing/float values.
+- This research solver does not close Stage 3 or ADR-006.
+
+## 7. Disposition
+
+- Pairwise active-piece construction: PROVEN under stated exact premises.
+- Rational pairwise oracle: VERIFIED in tested rational domain.
+- Coupled rational reference solver: VERIFIED for finite small rational fixtures.
+- Production coupled solver / exact algebraic backend / portable primal-dual evidence: NOT IMPLEMENTED / NOT VERIFIED.
+- R-10/R-27 nonparticipant station generation: UNDERSPECIFIED / OWNER INPUT REQUIRED.
+- GigaChat independent mathematical acceptance: NOT ACCEPTED.
+- Independent Auditor acceptance: NOT CONDUCTED.
+- Owner acceptance: NOT PERFORMED.
+- Implementation Gate: NOT AUTHORIZED.
