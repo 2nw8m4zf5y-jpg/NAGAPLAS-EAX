@@ -50,7 +50,7 @@ For a nonempty eligible unordered-pair set, both orientations are generated. Eve
 
 ## 2. Finding EPC-SOLVER-02 — infeasible versus not certified must remain distinct
 
-A finite exact solver can establish that no `delta>0` solution exists. That is a proved infeasibility result for the selected sufficient isolated-port decomposition. By contrast, failure to enumerate every active piece, inability to certify a breakpoint comparison, or numerical uncertainty does not prove infeasibility.
+Because the ordered-pair set is finite, if every strict inequality holds then the minimum of the finitely many positive slacks `tau_i-f_ij(tau_j)` is itself positive. Conversely, any common `delta>0` satisfying the closed relaxation satisfies every strict inequality. Therefore maximizing the common slack is an exact feasibility reduction for a nonempty finite pair set, provided the piecewise-linear feasible domain and optimum are completely certified. A finite exact solver can establish that no `delta>0` solution exists. That is a proved infeasibility result for the selected sufficient isolated-port decomposition. By contrast, failure to enumerate every active piece, inability to certify a breakpoint comparison, or numerical uncertainty does not prove infeasibility.
 
 The result taxonomy is therefore:
 
