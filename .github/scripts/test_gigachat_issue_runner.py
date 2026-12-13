@@ -2918,7 +2918,7 @@ class ContractSystemPromptTests(unittest.TestCase):
         self.assertIn("только нумерованным элементом списка", runner.CONTRACT_SYSTEM)
         self.assertIn("ровно один раз во всём отчёте", runner.CONTRACT_SYSTEM)
         self.assertIn("Не копируй один Finding в несколько severity-разделов", runner.CONTRACT_SYSTEM)
-        self.assertNotIn("проблему, контрпример или сценарий", runner.CONTRACT_SYSTEM)
+        self.assertIn("Для каждого Finding опиши проблему, контрпример или сценарий", runner.CONTRACT_SYSTEM)
 
 
 if __name__ == "__main__":
