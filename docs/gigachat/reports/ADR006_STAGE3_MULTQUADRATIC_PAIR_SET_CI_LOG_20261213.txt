@@ -1,0 +1,38 @@
+ADR-006 STAGE 3 — MULTIQUADRATIC PAIR-SET CI LOG
+Date: 2026-12-13
+Repository: 2nw8m4zf5y-jpg/NAGAPLAS-EAX
+Branch: engineering/adr006-candidate-contract-20261212
+
+INITIAL FIXTURE FAILURE
+Workflow run: 49121010049
+Commit: f333a1038a5bb80996c894435f9c56fbba94a1f6
+Conclusion: FAILURE
+Complete regression suite: 324 tests; two errors.
+Cause: test helper swapped the reverse pair endpoint vectors twice, so the supplied directed frames were not true reverses.
+
+FIXTURE CORRECTION
+Commit: 0e5d3232890c8cfff495cb626b0fa6f7d12adfec
+Workflow run: 49121093047 — SUCCESS
+Complete regression suite: 324 tests in 44.594 seconds — OK
+All seven then-existing pair-set tests passed.
+
+FINAL CONSISTENCY GUARD
+Commit: ecbb60b1d5e468e4c41f42fe58a5703da5531c92
+Changes: exact per-edge right/left half-thickness ownership consistency between reverse directed-pair records; added adversarial mismatch test.
+
+FINAL EXACT-COMMIT RUN
+Workflow run: 49121392910
+Validation job: 151103279338 — SUCCESS
+Python syntax validation: SUCCESS
+Complete regression suite: 325 tests in 26.314 seconds — OK
+Eight pair-set methods:
+- test_degree_cap_exhaustion_is_fail_closed ... ok
+- test_duplicate_directed_pair_is_rejected ... ok
+- test_empty_pair_set_is_rejected ... ok
+- test_float_widths_are_rejected ... ok
+- test_missing_reverse_direction_is_rejected ... ok
+- test_reverse_pair_half_thickness_mismatch_is_rejected ... ok
+- test_reverse_pair_has_equal_cosine_and_opposite_sine ... ok
+- test_two_independent_pair_radicals_share_one_field ... ok
+Analyze job: SKIPPED by pull_request policy.
+This verifies shared pairwise field preparation only, not coupled LP integration or production conformance.

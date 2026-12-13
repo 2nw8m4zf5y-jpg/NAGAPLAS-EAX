@@ -66,3 +66,10 @@ Stage 3 remains OPEN. ADR-006 remains OPEN. Implementation Gate remains NOT AUTH
 ## 6. Final PR-head verification
 
 The final documentation-integrated branch head 85ecf7ae6f8a67d475f80f6af493c8e0f7b754f5 was CI-VERIFIED by workflow run 49120388397. The validate job completed SUCCESS; the full suite ran **317 tests in 35.145 seconds, OK**. The eight pairwise algebraic active-piece tests, twelve multiquadratic tests, six LP certificate tests and seven A–Z ledger integrity tests all passed. Analyze was skipped by pull_request policy. The code integration itself remains tied to exact source commit a80739d3bcee9520a571f51437a062f873a44bc7 and its run 49120049880.
+
+
+## 7. Shared multiquadratic pair-set builder
+
+Added enumerate_active_pieces_for_pair_set with PairDirectionInput and PairwiseAlgebraicResult. It constructs one shared multiquadratic field for all supplied directed pairs in stable pair-ID order, requires both directions of each unordered pair, and checks reverse cosine/cross-sign and right/left half-thickness ownership. All pair outputs use the same basis.
+
+Exact code commit ecbb60b1d5e468e4c41f42fe58a5703da5531c92; workflow run 49121392910; full suite 325 tests in 26.314 seconds; all eight pair-set tests PASS. The coupled LP remains rational-only.

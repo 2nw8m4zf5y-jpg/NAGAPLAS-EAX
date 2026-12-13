@@ -112,8 +112,15 @@ The 11 dedicated tests cover:
 - The prototype has a configurable generator cap; default eight independent generators means degree at most 256. Cap exhaustion must return NOT CERTIFIED at the caller boundary.
 - The current exact active-piece generator still accepts Fraction only.
 - The coupled LP, primal/dual/Farkas certificate generator, and independent verifier still accept rational coefficients only.
-- The field is now integrated into pairwise active-piece candidate generation, determinant tests, breakpoint sorting and affine-envelope construction. The end-to-end single-pair endpoint-to-piece wrapper is CI-VERIFIED on commit a80739d3bcee9520a571f51437a062f873a44bc7, run 49120049880 (317 tests PASS). It is not integrated into multi-pair coupled LP vertex enumeration or algebraic certificate verification.
+- The field is now integrated into pairwise active-piece candidate generation, determinant tests, breakpoint sorting and affine-envelope construction. The end-to-end single-pair endpoint-to-piece wrapper is CI-VERIFIED on commit a80739d3bcee9520a571f51437a062f873a44bc7, run 49120049880 (317 tests PASS). It is integrated into the pair-set active-piece builder: all directed pair outputs share one deterministic multiquadratic basis, with reverse-direction and width-consistency checks. Exact CI: commit ecbb60b1d5e468e4c41f42fe58a5703da5531c92, run 49121392910, 325 tests PASS. It is not integrated into multi-pair coupled LP vertex enumeration or algebraic certificate verification.
 - Safe branch-and-bound and a complete search-tree certificate remain design-only.
 - No performance budget or production geometry conformance is claimed.
 
 The next integration gate is exact multiquadratic integration into the multi-pair coupled LP and its primal/dual/Farkas certificate verifier, followed by safe branch-and-bound. Each stage must preserve NOT CERTIFIED on degree/resource cap or unresolved input. Stage 3 remains OPEN; ADR-006 remains OPEN; Implementation Gate remains NOT AUTHORIZED.
+
+
+## 8. Shared field across directed pair sets
+
+The pair-set builder derives every pair radicand before constructing one field in stable directed-pair ID order. It requires both directions and checks exact reverse cosine/cross-sign plus matching half-thickness ownership. All returned pairwise affine pieces share the same basis. Eight dedicated tests cover independent/dependent radicands, reverse consistency, missing/duplicate pairs, width mismatch, float rejection and generator-cap exhaustion.
+
+Exact commit ecbb60b1d5e468e4c41f42fe58a5703da5531c92; workflow run 49121392910; 325 tests in 26.314 seconds; validate SUCCESS; analyze SKIPPED. Coupled LP and algebraic proof-object integration remain open.

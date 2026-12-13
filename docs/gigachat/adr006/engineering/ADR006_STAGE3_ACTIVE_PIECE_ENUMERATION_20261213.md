@@ -242,3 +242,10 @@ Exact normalized direction coefficients from finite binary64 endpoints are repre
 ## 6. Final PR-head CI
 
 The final documentation-integrated PR head is 85ecf7ae6f8a67d475f80f6af493c8e0f7b754f5. Workflow run 49120388397 completed SUCCESS: 317 tests in 35.145 seconds, including all eight algebraic active-piece integration tests, all twelve multiquadratic-field tests, all six LP certificate tests, and all seven A–Z ledger integrity tests. Analyze was skipped by pull_request policy. The exact code integration itself was also run on commit a80739d3bcee9520a571f51437a062f873a44bc7 in run 49120049880 (317 tests, 50.080 seconds).
+
+
+## 7. Shared-field pair-set generation
+
+The pairwise active-piece oracle now exposes enumerate_active_pieces_for_pair_set. It collects exact pair-local radicands in stable directed-pair ID order, constructs one shared multiquadratic basis, and returns all pairwise active pieces in that basis. Both directions of each unordered pair are mandatory; reverse direction coefficients and per-edge half-thickness ownership are checked exactly.
+
+Exact commit ecbb60b1d5e468e4c41f42fe58a5703da5531c92; workflow run 49121392910; 325 tests in 26.314 seconds; all eight pair-set methods PASS. This does not yet feed the coupled multi-pair LP.

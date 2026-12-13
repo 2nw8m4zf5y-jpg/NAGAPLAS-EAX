@@ -158,3 +158,10 @@ A node/time/memory cap leaves an explicit frontier and returns NOT CERTIFIED. A 
 This document is a research specification only. It does not choose R-10 cutoff semantics, R-27 persistence/ownership policy, endpoint contact, TAPERED_CONTACT, SHARED_SEAM or OVERLAP behavior. It is not owner-approved and does not authorize product implementation.
 
 Stage 3 remains OPEN. ADR-006 remains OPEN. Implementation Gate remains NOT AUTHORIZED.
+
+
+## 8. Shared-field pair-set construction
+
+The pair-set builder processes PairDirectionInput records in stable (i_id,j_id) order, derives exact pair-local radicands, and constructs one MultiQuadraticField for the entire supplied set. Each directed pair's c,sigma and active pieces are promoted into that common basis. Both directions of each unordered pair are required. Reverse records must have equal cosine, opposite signed cross coefficient, and matching per-edge right/left half-thickness ownership.
+
+The builder is CI-VERIFIED on commit ecbb60b1d5e468e4c41f42fe58a5703da5531c92, run 49121392910: 325 tests PASS, including all eight pair-set methods. This is pairwise input preparation only; the coupled LP remains rational-only.

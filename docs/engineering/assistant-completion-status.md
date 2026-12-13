@@ -478,4 +478,4 @@ Future entries must record previous state, new state, reason, exact acceptance p
 7. Do not write to protected `main`, merge PRs, or change releases without separate explicit authorization.
 
 **Current ledger integrity:** 306/306 IDs reconciled; 0 wording mismatches; recalculated states DONE 24, IMPLEMENTED_NOT_VERIFIED 2, BLOCKED 1, NOT_STARTED 279, NOT_APPLICABLE 0; seven integrity tests CI-VERIFIED on final PR-head commit `85ecf7ae6f8a67d475f80f6af493c8e0f7b754f5`, workflow run `49120388397` (validate SUCCESS; full suite 317 tests passed). The analyze job was SKIPPED by pull_request policy; this is not an independent audit.  
-**Current persistence status:** committed on branch `engineering/adr006-candidate-contract-20261212`; final head `85ecf7ae6f8a67d475f80f6af493c8e0f7b754f5`. It is not present on `main` until a separately authorized merge.
+**Current persistence status:** committed on branch `engineering/adr006-candidate-contract-20261212`; PR #81 is the current pointer to the branch revision. It is not present on `main` until a separately authorized merge.
