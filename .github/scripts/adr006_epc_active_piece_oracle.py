@@ -168,7 +168,7 @@ def enumerate_active_pieces(c, sigma, hi_right, hi_left,
 
     if c * c + sigma * sigma != 1:
         raise ValueError("Direction coefficients must be an exact unit pair.")
-    if min(hi_right, hi_left, hj_right, hj_right, station_max) <= 0:
+    if min(hi_right, hi_left, hj_right, hj_left, station_max) <= 0:
         raise ValueError("Half-thicknesses and station_max must be positive.")
 
     candidates = _enumerate_candidates(
@@ -177,7 +177,7 @@ def enumerate_active_pieces(c, sigma, hi_right, hi_left,
     if not candidates:
         raise ArithmeticError("The pairwise feasible set has no enumerated vertex.")
 
-	breakpoints = {Fraction(0), station_max}
+    breakpoints = {Fraction(0), station_max}
     for candidate in candidates:
         breakpoints.add(candidate.lower)
         breakpoints.add(candidate.upper)
