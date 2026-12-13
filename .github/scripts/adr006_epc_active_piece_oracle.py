@@ -342,3 +342,89 @@ def enumerate_active_pieces_from_binary64_endpoints(
         cosine, sine, hi_right, hi_left, hj_right, hj_left, station_max
     )
     return field, cosine, sine, pieces
+
+
+
+@dataclass(frozen=True)
+class PairDirectionInput:
+    """One directed pair's exact endpoint and rational width inputs."""
+
+    i_id: str
+    j_id: str
+    first_start: tuple
+    first_end: tuple
+    second_start: tuple
+    second_end: tuple
+    hi_right: object
+    hi_left: object
+    hj_right: object
+    hj_left: object
+    station_max: object
+
+
+@dataclass(frozen=True)
+class PairwiseAlgebraicResult:
+    cosine: MultiQuadraticElement
+    sine: MultiQuadraticElement
+    pieces: tuple
+
+
+def enumerate_active_pieces_for_pair_set(pair_inputs, max_generators=8):
+    """Build one deterministic shared multiquadratic field for directed pairs.
+
+    Both directions of each unordered pair are mandatory. Reverse directions
+    must use swapped endpoint vectors, yielding equal cosine and opposite
+    signed cross coefficient. All pair outputs share one field basis.
+    """
+    pair_inputs = tuple(pair_inputs or ())
+    if not pair_inputs:
+        raise ValueError("pair input set must be nonempty")
+    ordered = []
+    seen = set()
+    for item in pair_inputs:
+        if not isinstance(item, PairDirectionInput):
+            raise TypeError("pair inputs must be PairDirectionInput records")
+        if (not isinstance(item.i_id, str) or not item.i_id
+                or not isinstance(item.j_id, str) or not item.j_id
+                or item.i_id == item.j_id):
+            raise ValueError("invalid directed pair IDs")
+        key = (item.i_id, item.j_id)
+        if key in seen:
+            raise ValueError("duplicate directed pair")
+        seen.add(key)
+        ordered.append(item)
+    ordered.sort(key=lambda item: (item.i_id, item.j_id))
+    if any((item.j_id, item.i_id) not in seen for item in ordered):
+        raise ValueError("both directions of every unordered pair are required")
+
+    local_records = []
+    for item in ordered:
+        cosine_local, sine_local = exact_unit_pair_from_endpoints(
+            item.first_start, item.first_end,
+            item.second_start, item.second_end,
+        )
+        local_records.append((item, cosine_local, sine_local))
+
+    field = MultiQuadraticField(
+        tuple(record[1].radicand for record in local_records),
+        max_generators=max_generators,
+    )
+    results = {}
+    for item, cosine_local, sine_local in local_records:
+        cosine = field.from_quadratic_surd(cosine_local)
+        sine = field.from_quadratic_surd(sine_local)
+        pieces = enumerate_active_pieces_multiquadratic(
+            cosine, sine,
+            item.hi_right, item.hi_left,
+            item.hj_right, item.hj_left,
+            item.station_max,
+        )
+        results[(item.i_id, item.j_id)] = PairwiseAlgebraicResult(
+            cosine, sine, pieces
+        )
+
+    for (i_id, j_id), result in results.items():
+        reverse = results[(j_id, i_id)]
+        if result.cosine != reverse.cosine or result.sine != -reverse.sine:
+            raise ValueError("reverse directed-pair endpoint frames are inconsistent")
+    return field, results
