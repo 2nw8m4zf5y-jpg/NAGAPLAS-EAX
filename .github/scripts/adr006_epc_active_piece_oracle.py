@@ -426,5 +426,11 @@ def enumerate_active_pieces_for_pair_set(pair_inputs, max_generators=8):
     for (i_id, j_id), result in results.items():
         reverse = results[(j_id, i_id)]
         if result.cosine != reverse.cosine or result.sine != -reverse.sine:
-            raise ValueError("reverse directed-pair endpoint frames are inconsistent")
+            raise ValueError(
+                "reverse directed-pair endpoint frames are inconsistent: "
+                f"{(i_id, j_id)} c={result.cosine.coefficients} "
+                f"reverse_c={reverse.cosine.coefficients} "
+                f"s={result.sine.coefficients} "
+                f"reverse_s={reverse.sine.coefficients}"
+            )
     return field, results
