@@ -1667,13 +1667,13 @@ def contract_strip_invalid_finding_citations_from_retry_prompt(original_prompt, 
     available = {}
     for path, source_text in files or []:
         part = os.path.basename(path)
-        if re.fullmatch(r"PART-\\d{3}\\.md", part):
+        if re.fullmatch(r"PART-\d{3}\.md", part):
             available[part] = {
                 int(match.group(1))
                 for line in source_text.splitlines()
-                if (match := re.match(r"^(\\d{4})\\s*\\|", line))
+                if (match := re.match(r"^(\d{4})\s*\|", line))
             }
-    citation_pattern = re.compile(r"\\b(PART-\\d{3}\\.md)\\s*:\\s*(\\d+)\\s*[-–]\\s*(\\d+)\\b")
+    citation_pattern = re.compile(r"\b(PART-\d{3}\.md)\s*:\s*(\d+)\s*[-–]\s*(\d+)\b")
     for finding_id in finding_ids:
         marker = "===== ORIGINAL FINDING: " + finding_id + " ====="
         start = prompt.find(marker)
