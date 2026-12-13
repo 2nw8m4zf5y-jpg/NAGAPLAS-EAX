@@ -85,7 +85,7 @@ The six tests cover:
 - affine-gap nonnegativity through the full wall thickness from its two endpoint values;
 - rejection of a parallel cutoff.
 
-The oracle uses only fractions.Fraction; no floating-point conversion or production geometry code is involved. CI execution is pending at the time this note is authored.
+The oracle uses only fractions.Fraction; no floating-point conversion or production geometry code is involved. GitHub Actions run 49088427615 completed SUCCESS on exact head SHA a8dcf60e6709ba731db788a3ae8ac911a2f39b78. The validate job passed syntax validation and the full 252-test regression suite in 38.877 seconds. All six new test methods appear in the job log with result ok. The analyze job was skipped by pull_request policy; no GigaChat independent audit was performed.
 
 ## 7. Boundaries and remaining Stage 3 work
 

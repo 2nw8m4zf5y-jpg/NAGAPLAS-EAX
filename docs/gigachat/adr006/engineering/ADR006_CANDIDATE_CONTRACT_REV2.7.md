@@ -556,3 +556,10 @@ These are required fixture specifications. Unless a named test run is cited, the
 - General oblique EPC oracle/coupled solver: NOT IMPLEMENTED / NOT VERIFIED.
 - Stage 3 and ADR-006: OPEN.
 - Implementation Gate: NOT AUTHORIZED.
+
+
+## A.8. Exact asymmetric-width regression evidence
+
+The six exact-rational tests specified in A.6 for asymmetric physical-port identity were added in commit a8dcf60e6709ba731db788a3ae8ac911a2f39b78. GitHub Actions run 49088427615 completed SUCCESS on that exact head SHA. The validate job passed Python syntax validation and the complete regression suite: 252 tests in 38.877 seconds, terminal result OK. The six new test methods are present in the job log and each ended `ok`.
+
+The analyze job was SKIPPED by the pull_request event policy. This is CI verification, not a GigaChat review or an Independent Auditor verdict. The run verifies the exact rational research tests only; it does not establish production geometry conformance, owner approval, general oblique EPC solver completeness, or Stage 3 closure.
