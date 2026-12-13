@@ -370,7 +370,7 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
             pairs, ((invalid, "u", F(1)), ("b", "v", F(1))),
             {"u": F(0), "v": F(0)}
         )
-        self.assertEqual(result["status"], "NOT_CERTIFIED")
+        self.assertEqual(result["status"], "NOT CERTIFIED")
         self.assertEqual(result["reason"], "INVALID_STATION_ID_UTF8")
 
     def test_invalid_certificate_budget_fails_closed(self):
