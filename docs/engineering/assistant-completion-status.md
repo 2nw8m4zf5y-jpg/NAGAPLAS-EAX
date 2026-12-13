@@ -436,6 +436,8 @@ The following A–Z items were materially exercised by the ADR-006 Stage 3 resea
 
 **Research evidence anchors:** EAX branch `engineering/adr006-candidate-contract-20261212`, head `519c064972015c3267f6f298eea129f2600a94d5`; PR #81; CI run `49088868157` (258 tests, validate SUCCESS, analyze SKIPPED); Candidate Rev 2.7; Stage 3 asymmetric-port and short-wall proof dossiers. Production geometry conformance, independent auditor acceptance, owner policy decisions, and implementation authorization remain open.
 
+**Additional Stage 3 evidence (EC-ADR006-20261213-16):** exact segment/convex-footprint clipping for fixed rational oblique ports; prototype suite 14/14 PASS, committed-module CI pending. Activity mapping only, no state transitions. Relevant existing mappings: L01, L17, O01, O07, O09, P03, P07, P08, Q02, Q03, Q08, Q09, S01, S05, S06, W04, W05, W06, W09, V06, V08, V09, Y05, Y06, Y10.
+
 ## 5. Append-only transition history
 
 | Date | Event | State changes | Evidence |
@@ -443,6 +445,7 @@ The following A–Z items were materially exercised by the ADR-006 Stage 3 resea
 | 2026-12-13 | `AZ-LEDGER-BOOTSTRAP-001`: imported the historical v0.3.8 baseline into this operational ledger after exact 306-ID and wording reconciliation. | **None.** All 306 states preserved exactly as found in the baseline. | `docs/engineering/source/COMPLETION-STATUS_v0.3.8_snapshot.md`; `docs/engineering/a-z-program.md`; bootstrap commit containing this ledger. |
 | 2026-12-13 | `ADR006-STAGE3-ACTIVITY-001`: mapped research activity to the item IDs listed in §4. | **None.** Activity mapping is not acceptance. | ADR-006 Candidate Rev 2.7, proof dossiers, exact-rational tests, CI run `49088868157`. |
 | 2026-12-13 | `AZ-LEDGER-CI-VERIFY-001`: exact ledger reconciliation tests passed on commit `9cd4d00e12bfff52d238ea2cba37136549b18344`. | **None.** CI verifies ledger integrity only; no A–Z item state changed. | Workflow run `49098131496`; validate SUCCESS; 265 tests passed; all 7 `test_completion_ledger` methods `ok`; analyze SKIPPED. |
+| 2026-12-13 | `ADR006-STAGE3-OBLIQUE-PORT-ORACLE-001`: added an exact-rational fixed-port/convex-footprint pairwise reference predicate and adversarial tests. | **None.** Activity mapping is not item acceptance. | `ADR006_STAGE3_OBLIQUE_PORT_PAIRWISE_ORACLE_20261213.md`; `.github/scripts/adr006_oblique_port_pairwise_oracle.py`; `.github/scripts/test_adr006_oblique_port_pairwise_oracle.py`; exact-commit CI pending. |
 
 Future entries must record previous state, new state, reason, exact acceptance procedure, artifact identity, test/CI evidence, and limitations. Never erase prior transitions.
 

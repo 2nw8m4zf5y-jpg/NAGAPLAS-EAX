@@ -679,3 +679,16 @@ Only when all mandatory gates are satisfied may the contract be presented for fi
 - **PR / branch:** EAX PR #81 remains OPEN / DRAFT; branch `engineering/adr006-candidate-contract-20261212`. Main remains unchanged.
 - **ADR-006 linkage:** Candidate Rev 2.7 §A.10 and Documents main-contract working copy §A.10 now reference the shared A–Z ledger as an external governance control, not as geometric semantics.
 - **Roadmap status:** Stage 3 remains OPEN; all technical obligations and owner decisions remain open as previously recorded. Implementation Gate NOT AUTHORIZED.
+
+
+### EC-ADR006-20261213-16 — exact oblique port/footprint pairwise predicate
+
+- **Observed on:** 2026-12-13.
+- **Baseline:** Candidate Rev 2.7; EAX branch head 237a90566f3ccf0bfd31543ff0f224c1a81474c5.
+- **Gap:** the scalar active-piece EPC oracle does not directly test a complete oblique physical port segment against another endpoint-owned footprint. The R-10/R-27 asymmetric-port and short-wall results do not by themselves provide that predicate.
+- **Research artifact:** added ADR006_STAGE3_OBLIQUE_PORT_PAIRWISE_ORACLE_20261213.md, .github/scripts/adr006_oblique_port_pairwise_oracle.py, and .github/scripts/test_adr006_oblique_port_pairwise_oracle.py.
+- **Method:** exact segment clipping against all closed half-planes of a strictly convex rational footprint. The result distinguishes DISJOINT, endpoint-only contact requiring policy, and relative-interior contact. Both directed port/other-footprint obligations are checked.
+- **Prototype evidence:** 14 exact-rational unit scenarios passed in the local prototype run. The committed module and test file await exact-commit CI execution.
+- **Limitations:** fixed rational footprints only; no R-10 cutoff selection, no R-27 persistence semantics, no endpoint-contact policy, no multi-ray arrangement clipping, no coupled optimization over this predicate, no algebraic/binary64 backend, and no production conformance.
+- **A–Z mapping:** research activity only; no A–Z state transition.
+- **Disposition:** pairwise exact predicate PROPOSED / RESEARCH-VERIFIED AT PROTOTYPE LEVEL; exact committed CI NOT YET VERIFIED. Stage 3 OPEN; ADR-006 OPEN; Implementation Gate NOT AUTHORIZED.

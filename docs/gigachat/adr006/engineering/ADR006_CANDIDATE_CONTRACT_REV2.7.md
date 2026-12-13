@@ -287,6 +287,37 @@ Every station identifier is an opaque stable identifier supplied by the graph/mo
 
 Pairwise active-piece generation is PROVEN under the exact LP premises. The rational pairwise oracle and small-instance exact rational coupled reference solver are VERIFIED as research artifacts. The production coupled solver, portable exact primal/dual certificate generator, algebraic direction backend, safe branch-and-bound, arrangement/port output and production conformance are NOT IMPLEMENTED or NOT VERIFIED by this candidate. Strict sufficient-system infeasibility MUST NOT be promoted to full EPC_INFEASIBLE where endpoint-only contact remains permitted. The result taxonomy in Section 6 remains mandatory.
 
+
+### 3.5.10 Exact segment/footprint predicate for oblique physical ports (research reference)
+
+For a fixed rational local half-edge record, the endpoint-owned footprint MAY be represented in the research oracle as the closed convex trapezoid
+
+\[
+Q=[N-h_Rn,\;N+s_Ru-h_Rn,\;N+s_Lu+h_Ln,\;N+h_Ln],
+\]
+
+with physical port
+
+\[
+P=[N+s_Lu+h_Ln,\;N+s_Ru-h_Rn].
+\]
+
+This retains both side stations; it MUST NOT replace the oblique port with a perpendicular cross-section at the derived centreline station.
+
+For a counter-clockwise strictly convex footprint with vertices v_k, parameterize the port as p(t)=p_0+t(p_1-p_0), 0≤t≤1. Its exact closed intersection is obtained by clipping [0,1] against every edge half-plane:
+
+\[
+\operatorname{cross}(v_{k+1}-v_k,\;p(t)-v_k)\ge0.
+\]
+
+With rational coordinates, each constraint is an exact affine inequality in t, and the final intersection is one closed interval or empty. The research result classes are DISJOINT, ENDPOINT_ONLY, and RELATIVE_INTERIOR_CONTACT. Endpoint-only contact requires an explicit endpoint/seam ownership policy and MUST NOT be promoted to clearance.
+
+Both directed obligations MUST be checked for a pair: P_i against Q_j, and P_j against Q_i. A result of DISJOINT for both is only a local pairwise contact result for the supplied fixed footprints. It is NOT a global EPC feasibility result and does not solve for stations.
+
+The reference implementation is restricted to exact rational coordinates, positive half-thicknesses and side stations, and exact rational right-handed orthonormal frames. Unsupported, degenerate, non-convex, or unresolved algebraic/binary64 inputs MUST NOT be converted into a positive clearance claim.
+
+This is a research primitive, not an approved R-10 cutoff-generation policy, an R-27 persistence contract, or production geometry conformance. See ADR006_STAGE3_OBLIQUE_PORT_PAIRWISE_ORACLE_20261213.md and the exact-rational reference/test modules.
+
 ## 4. Numerical and clearance candidate contract
 
 ### 4.1 Exact semantic model versus implementation
