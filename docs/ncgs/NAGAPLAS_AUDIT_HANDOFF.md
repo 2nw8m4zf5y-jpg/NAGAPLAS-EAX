@@ -6,12 +6,12 @@
 - Target: NAGAPLAS-CGF-001 / NCGS Rev0.3.1 proposal
 - Handoff revision: 0.2.0
 - Updated: 2026-12-13
-- Conversation stream: conv-20261213-sec001-docs-6c8f2a91; last verified archive sequence 36 before current turn.
+- Conversation stream: conv-20261213-sec001-docs-6c8f2a91; previous verified archive sequence 36. Current owner/auditor turn is appended as sequences 37/38 (record IDs rec-20261213-ncgs-audit-owner-19 and rec-20261213-ncgs-audit-assistant-19) in archive commit after this handoff refresh.
 
 ## Repository baselines
 - EAX main: 5a913d3b42721c7be047d9f1177a9f023a0c4c2c (unchanged).
 - EAX research branch: research/ncgs-governance-audit-20261213.
-- EAX branch head: 00367bb77af6497c035dddb9ee10fee5c67a0bb2.
+- EAX branch checkpoint before this handoff refresh: 349d51204acc9674c06290a6166a7e1f756b0a71.
 - EAX PR #96: DRAFT / OPEN / UNMERGED.
 - Documents source path: contracts/NCGS/NCGS_Contract_Governance_Standard_Rev0.3.md.
 - Documents current proposed revision: 0.3.1.
