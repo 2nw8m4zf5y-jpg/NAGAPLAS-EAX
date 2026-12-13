@@ -59,6 +59,26 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         self.assertTrue(verify_coupled_algebraic_certificate(
             pairs, edges, external, result
         ))
+        secondary = result["secondary_certificate_bundle"]
+        self.assertEqual(
+            secondary["schema"],
+            "nagaplas.epc-coupled-algebraic-lexicographic-certificate.v1",
+        )
+        self.assertEqual(secondary["global_optimum"]["total_trim"], {
+            "coefficients": [["2", "1"], ["0", "1"]]
+        })
+        self.assertEqual(
+            [stage["objective"] for stage in secondary["assignments"][0]["stages"]],
+            ["MIN_TOTAL_TRIM", "MIN_STATION", "MIN_STATION"],
+        )
+        self.assertEqual(
+            [stage.get("station_id") for stage in secondary["assignments"][0]["stages"][1:]],
+            ["a", "b"],
+        )
+        self.assertEqual(
+            result["selection_semantics"],
+            "PRIMARY_DELTA_AND_SECONDARY_LEXICOGRAPHIC_CERTIFIED",
+        )
         bundle = result["certificate_bundle"]
         self.assertEqual(bundle["assignment_count"], 1)
         record = bundle["assignments"][0]
@@ -145,6 +165,11 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
             and record["farkas_certificate"]["kind"] == "ALGEBRAIC_FARKAS_INFEASIBILITY"
             for record in result["certificate_bundle"]["assignments"]
         ))
+        self.assertIsNone(result["secondary_certificate_bundle"])
+        self.assertEqual(
+            result["selection_semantics"],
+            "PRIMARY_DELTA_CERTIFIED; NO_SECONDARY_SELECTION",
+        )
         self.assertTrue(verify_coupled_algebraic_certificate(
             pairs, edges, external, result
         ))
@@ -244,6 +269,73 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         result = solve_coupled_algebraic_vertex_reference(pairs, edges, external)
         damaged = copy.deepcopy(result)
         damaged["candidate"]["station_values"]["a"] = ["0", "1"]
+        self.assertFalse(verify_coupled_algebraic_certificate(
+            pairs, edges, external, damaged
+        ))
+
+    def test_all_primary_tied_piece_assignments_receive_lexicographic_proofs(self):
+        field = MultiQuadraticField(())
+        piece = _split_pair_result(field)
+        pairs = {("a", "b"): piece, ("b", "a"): piece}
+        result = solve_coupled_algebraic_vertex_reference(
+            pairs, (("a", "b", F(1)),), {}
+        )
+        self.assertEqual(result["status"], "FEASIBLE")
+        self.assertEqual(result["assignment_count"], 4)
+        self.assertEqual(result["feasible_assignments"], 4)
+        secondary = result["secondary_certificate_bundle"]
+        self.assertEqual(secondary["assignment_count"], 4)
+        self.assertEqual(
+            secondary["global_optimum"]["assignment_index"], 0
+        )
+        self.assertEqual(
+            secondary["global_optimum"]["total_trim"],
+            {"coefficients": [["1", "1"]]},
+        )
+        self.assertEqual(
+            secondary["global_optimum"]["station_values"],
+            {
+                "a": {"coefficients": [["1", "2"]]},
+                "b": {"coefficients": [["1", "2"]]},
+            },
+        )
+        self.assertTrue(all(
+            len(record["stages"]) == 3
+            for record in secondary["assignments"]
+        ))
+        self.assertTrue(verify_coupled_algebraic_certificate(
+            pairs, (("a", "b", F(1)),), {}, result
+        ))
+
+    def test_secondary_dual_tampering_is_rejected(self):
+        field = MultiQuadraticField((F(2),))
+        slope = field.sqrt(2) / 4
+        pairs = {
+            ("a", "b"): _pair_result(field, slope),
+            ("b", "a"): _pair_result(field, slope),
+        }
+        edges = (("a", "u", F(1)), ("b", "v", F(1)))
+        external = {"u": F(0), "v": F(0)}
+        result = solve_coupled_algebraic_vertex_reference(pairs, edges, external)
+        damaged = copy.deepcopy(result)
+        stage = damaged["secondary_certificate_bundle"]["assignments"][0]["stages"][0]
+        stage["dual_certificate"]["multipliers"][0]["value"]["coefficients"][0] = ["999", "1"]
+        self.assertFalse(verify_coupled_algebraic_certificate(
+            pairs, edges, external, damaged
+        ))
+
+    def test_missing_secondary_bundle_is_rejected_for_feasible_result(self):
+        field = MultiQuadraticField(())
+        slope = field.rational(F(1, 2))
+        pairs = {
+            ("a", "b"): _pair_result(field, slope),
+            ("b", "a"): _pair_result(field, slope),
+        }
+        edges = (("a", "u", F(1)), ("b", "v", F(1)))
+        external = {"u": F(0), "v": F(0)}
+        result = solve_coupled_algebraic_vertex_reference(pairs, edges, external)
+        damaged = copy.deepcopy(result)
+        damaged.pop("secondary_certificate_bundle")
         self.assertFalse(verify_coupled_algebraic_certificate(
             pairs, edges, external, damaged
         ))
