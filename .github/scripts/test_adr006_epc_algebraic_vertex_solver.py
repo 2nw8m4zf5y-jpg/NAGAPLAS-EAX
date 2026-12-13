@@ -128,6 +128,21 @@ class AlgebraicCoupledVertexTests(unittest.TestCase):
         )
         self.assertGreater(result["total_candidate_bases"], 1)
 
+    def test_invalid_total_vertex_limit_fails_closed(self):
+        field = MultiQuadraticField(())
+        slope = field.rational(F(1, 2))
+        result = solve_coupled_algebraic_vertex_reference(
+            {
+                ("a", "b"): _pair_result(field, slope),
+                ("b", "a"): _pair_result(field, slope),
+            },
+            (("a", "u", F(1)), ("b", "v", F(1))),
+            {"u": F(0), "v": F(0)},
+            max_total_combinations=True,
+        )
+        self.assertEqual(result["status"], NOT_CERTIFIED)
+        self.assertEqual(result["reason"], "INVALID_TOTAL_VERTEX_LIMIT")
+
     def test_vertex_enumeration_cap_fails_closed(self):
         field = MultiQuadraticField((F(2),))
         slope = field.sqrt(2) / 4

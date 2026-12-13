@@ -151,7 +151,9 @@ def solve_coupled_algebraic_vertex_reference(
     orientations are mandatory and every piece must use one shared field.
     edges contain (a_id, b_id, exact_length). external_stations contains exact
     rational fixed values for every endpoint in I_E minus I_P. No default or
-    inferred station value is permitted.
+    inferred station value is permitted. max_assignments bounds the Cartesian
+    piece assignments, max_combinations bounds bases per assignment, and
+    max_total_combinations bounds the aggregate assignment-times-basis work.
 
     The common-slack LP is assembled and enumerated over the ordered field K.
     The returned candidate is diagnostic only. This function always returns
