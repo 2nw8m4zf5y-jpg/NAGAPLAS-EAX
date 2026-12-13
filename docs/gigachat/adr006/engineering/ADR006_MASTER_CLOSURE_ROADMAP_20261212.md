@@ -653,3 +653,16 @@ Only when all mandatory gates are satisfied may the contract be presented for fi
 - **Regression suite:** 238 tests ran in 25.006 seconds; terminal output OK. The log contains the new method test_four_station_chain_matches_independent_five_variable_oracle_and_permutation with result ok.
 - **Analysis job:** SKIPPED by pull_request policy; this run is not a GigaChat audit.
 - **Disposition:** the independent five-variable four-station oracle is CI-VERIFIED on the exact commit. The mathematical completeness proof remains conditional on its explicit rational piece-cover and edge-ownership premises. Stage 3 remains OPEN; R-10/R-27 generation semantics, algebraic/binary64 backend, portable certificates, production solver, independent audit and owner acceptance remain outstanding. Implementation Gate NOT AUTHORIZED.
+
+
+### EC-ADR006-20261213-14 — recovery and initialization of the A–Z operational ledger
+
+- **Observed on:** 2026-12-13.
+- **Correction to prior event records:** earlier Stage 3 notes stated that the package-root `COMPLETION-STATUS.md` baseline was unavailable. That conclusion was premature. The file was recovered through the current private NAGAPLAS Engineering Assistant package v0.3.22 (release `pluginrel_6b1b88faf76c8191a377e208c49537b1`); the file itself explicitly identifies its historical checkpoint as v0.3.8.
+- **Reconciliation:** the recovered snapshot contains 306 unique item rows. The canonical A–Z registry in the same package contains 306 unique IDs. All 306 IDs and wordings reconcile; 0 missing IDs, 0 extra IDs, 0 wording mismatches.
+- **Imported historical counts:** DONE 24; IMPLEMENTED_NOT_VERIFIED 2; BLOCKED 1; NOT_STARTED 279. The 24 DONE closures remain limited to the package/source acceptance scope stated in the snapshot; they do not prove fresh-session OAuth, MCP, repository or Actions acceptance.
+- **Correction boundary:** this event does not rewrite the earlier reports. It supersedes only their claim that the historical baseline could not be recovered. The snapshot is historical evidence, not a fresh 0.3.22 acceptance run.
+- **Operational repair:** created `docs/engineering/a-z-program.md` as a source mirror, preserved the exact recovered snapshot at `docs/engineering/source/COMPLETION-STATUS_v0.3.8_snapshot.md`, and initialized `docs/engineering/assistant-completion-status.md` with all 306 historical states unchanged. Added an integrity test that reconciles IDs, wording, states and counts.
+- **ADR-006 linkage:** Stage 3 research activity is mapped to the applicable A–Z IDs in the operational ledger. No A–Z item state was transitioned by the mapping.
+- **Implementation and CI:** ledger integrity tests are to be executed against the exact commit before the ledger is treated as CI-verified.
+- **Roadmap status:** Stage 3 remains OPEN; all unresolved Stage 3 owner decisions and solver obligations remain as previously recorded. Implementation Gate NOT AUTHORIZED.
