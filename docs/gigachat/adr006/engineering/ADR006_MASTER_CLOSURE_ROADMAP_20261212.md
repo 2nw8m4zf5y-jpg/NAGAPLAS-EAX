@@ -623,3 +623,12 @@ Only when all mandatory gates are satisfied may the contract be presented for fi
 - **Local mounted-copy hashes:** source `8c4b58261c8512d3193b3bc1cb07394292e53c4756c0b41c0bb491623f06efd0`; tests `f56bc5db0b7aa707974f006fb4d014c5f366b40df7751007c4a118845e0c8a7c`. Exact branch hashes are in the Rev 2.6.3 snapshot.
 - **GigaChat:** Issue #95 / run `49077562451` partially confirmed the exact normalization but did not inspect the supplied test snapshot; full independent audit NOT ACCEPTED.
 - **Status:** EPC-022 VERIFIED locally; GitHub Actions for this test-snapshot update PENDING; Stage 3 OPEN; production solver NOT IMPLEMENTED; Implementation Gate NOT AUTHORIZED.
+
+
+### EC-ADR006-20261213-11 — exact current-head CI verification of three-station oracle
+
+- **PR head:** `30d5013f53ca2238e1697aedc744d9460a23cdfa`.
+- **Workflow:** GitHub Actions run `49077884157`, validation job `150965989183`.
+- **Results:** SUCCESS; Python syntax validation PASS; full EAX regression suite **237 tests PASS**. The exact log includes the 100-fixture two-station oracle and the five-fixture three-station oracle.
+- **Analysis job:** SKIPPED by workflow design for pull_request events.
+- **Interpretation:** EPC-022 is CI-VERIFIED on the exact current branch head. The GigaChat review remains partial/not accepted as a full independent audit. Stage 3 remains OPEN; production solver NOT IMPLEMENTED; Implementation Gate NOT AUTHORIZED.

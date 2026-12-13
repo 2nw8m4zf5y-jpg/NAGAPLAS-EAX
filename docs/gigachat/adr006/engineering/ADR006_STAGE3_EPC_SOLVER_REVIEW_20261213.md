@@ -129,3 +129,8 @@ The same report marked the exact fixture VERIFIED by referring to documentation,
 ### EPC-SOLVER-13 — independent four-variable Cramer's-rule oracle
 
 Added a deterministic five-fixture three-station test for the six-directed-pair coupled LP. The independent oracle enumerates 4D vertices using a 4x4 determinant/Cramer's rule, checks all 13 inequalities, and applies the same lexicographic objective. It does not call the solver's `_solve_square` or `_enumerate_vertices`. All five fixtures match the exact coupled solver result. This extends independent differential coverage beyond the two-station case; it remains a finite research test, not a proof of all possible instances.
+
+
+### EPC-SOLVER-14 — exact current-head CI verification
+
+GitHub Actions run `49077884157` on commit `30d5013f53ca2238e1697aedc744d9460a23cdfa` completed SUCCESS. The validation job reports 237 tests PASS, including the two-station 100-fixture oracle and the three-station five-fixture oracle. This is configured CI evidence only; it does not replace independent mathematical audit or owner acceptance.

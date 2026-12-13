@@ -1,0 +1,19 @@
+ADR-006 Stage 3 exact current-head CI summary
+Date: 2026-12-13
+Repository: 2nw8m4zf5y-jpg/NAGAPLAS-EAX
+Branch: engineering/adr006-candidate-contract-20261212
+Commit: 30d5013f53ca2238e1697aedc744d9460a23cdfa
+Workflow run: 49077884157
+Validation job: 150965989183
+
+validate: SUCCESS
+Python syntax validation: PASS
+Complete EAX regression suite: 237 tests PASS
+Confirmed test names:
+- test_random_two_station_lp_matches_independent_cramers_oracle
+- test_random_three_station_lp_matches_independent_cramers_oracle
+
+analyze: SKIPPED (pull_request event policy)
+
+Boundary:
+This is CI verification of the configured repository checks. It is not a GigaChat independent audit, production geometry validation, Native/Kotlin parity result, or ADR-006 closure.

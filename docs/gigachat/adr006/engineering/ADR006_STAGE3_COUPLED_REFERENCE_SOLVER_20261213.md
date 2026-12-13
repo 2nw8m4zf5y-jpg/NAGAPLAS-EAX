@@ -144,3 +144,13 @@ The documentation/roadmap commit `657f8208a004a0548d14a598feac5bf8c1fd878b` was 
 A second independent Cramer's-rule oracle was added for a four-variable LP with three pair-participant stations and all six directed pair constraints. Five deterministic rational fixtures are checked against the coupled reference solver. The oracle independently enumerates 4-constraint bases, solves them by a 4x4 determinant/Cramer's rule, checks every inequality, and compares the lexicographic objective. It does not call the production solver's Gaussian elimination or vertex enumeration.
 
 Local result: 5 three-station fixtures PASS; coupled solver 17 test methods PASS; full Stage 3 reference suite 26 tests PASS. GitHub Actions for the test-snapshot update is pending.
+
+
+## 13. Current PR-head CI verification of EPC-022
+
+- Current PR head commit: `30d5013f53ca2238e1697aedc744d9460a23cdfa`.
+- GitHub Actions run: `49077884157`; validation job `150965989183`.
+- Result: SUCCESS; Python syntax validation PASS; complete EAX regression suite **237 tests PASS**.
+- The CI log explicitly includes both `test_random_two_station_lp_matches_independent_cramers_oracle` and `test_random_three_station_lp_matches_independent_cramers_oracle`.
+- `analyze` was skipped by design for pull_request events.
+- This verifies the current code/test/docs PR head under configured CI; it does not constitute an independent GigaChat mathematical audit, production readiness, or ADR-006 closure.
