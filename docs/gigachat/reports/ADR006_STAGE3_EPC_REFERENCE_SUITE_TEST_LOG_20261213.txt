@@ -1,0 +1,31 @@
+Command: python -m py_compile adr006_epc_active_piece_oracle.py test_adr006_epc_active_piece_oracle.py adr006_epc_station_scope_counterexample.py test_adr006_epc_station_scope_counterexample.py
+Exit code: 0
+STDOUT:
+
+STDERR:
+
+Command: python -m unittest -v test_adr006_epc_active_piece_oracle.py test_adr006_epc_station_scope_counterexample.py
+Exit code: 0
+STDOUT:
+
+STDERR:
+test_exact_random_differential_sweep (test_adr006_epc_active_piece_oracle.ActivePieceOracleTests.test_exact_random_differential_sweep) ... ok
+test_exact_source_fixtures (test_adr006_epc_active_piece_oracle.ActivePieceOracleTests.test_exact_source_fixtures) ... ok
+test_parallel_perpendicular_and_opposite_ray_limits (test_adr006_epc_active_piece_oracle.ActivePieceOracleTests.test_parallel_perpendicular_and_opposite_ray_limits) ... ok
+test_rejects_non_unit_and_inexact_inputs (test_adr006_epc_active_piece_oracle.ActivePieceOracleTests.test_rejects_non_unit_and_inexact_inputs) ... ok
+test_singleton_vertex_at_upper_endpoint_matches_adjacent_piece (test_adr006_epc_active_piece_oracle.ActivePieceOracleTests.test_singleton_vertex_at_upper_endpoint_matches_adjacent_piece) ... ok
+test_antiparallel_pairwise_threshold_is_identically_zero (test_adr006_epc_station_scope_counterexample.NonparticipantStationScopeTests.test_antiparallel_pairwise_threshold_is_identically_zero) ... ok
+test_fixed_external_station_input_runs_exact_fixture (test_adr006_epc_station_scope_counterexample.NonparticipantStationScopeTests.test_fixed_external_station_input_runs_exact_fixture) ... ok
+test_free_vs_fixed_nonparticipant_changes_maximum_slack (test_adr006_epc_station_scope_counterexample.NonparticipantStationScopeTests.test_free_vs_fixed_nonparticipant_changes_maximum_slack) ... ok
+test_missing_external_station_input_returns_not_certified (test_adr006_epc_station_scope_counterexample.NonparticipantStationScopeTests.test_missing_external_station_input_returns_not_certified) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.677s
+
+OK
+
+SHA-256:
+a3bae12cf2cf841927a54689550d63e6ce80d31cee8bed0e45fd2912fe81105f  adr006_epc_active_piece_oracle.py
+4c64e02357c9b9fda22b9ea447d1ac20e7ecfc15be34d6f2e54d170e0db9ea2d  test_adr006_epc_active_piece_oracle.py
+1d67fd46d331806053fe4a42f9cda7fd91534f13727b4b395192c1f888076afc  adr006_epc_station_scope_counterexample.py
+43f95f8f2c63ab25612f42ac60f4def64d60a791ae71fc323ed6a516799f2133  test_adr006_epc_station_scope_counterexample.py

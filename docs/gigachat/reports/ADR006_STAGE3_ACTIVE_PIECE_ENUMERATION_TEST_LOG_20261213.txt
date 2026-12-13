@@ -1,5 +1,8 @@
 Command: python -m py_compile adr006_epc_active_piece_oracle.py test_adr006_epc_active_piece_oracle.py
-Result: PASS
+Exit code: 0
+STDOUT:
+
+STDERR:
 
 Command: python -m unittest -v test_adr006_epc_active_piece_oracle.py
 Exit code: 0
@@ -10,12 +13,13 @@ test_exact_random_differential_sweep (test_adr006_epc_active_piece_oracle.Active
 test_exact_source_fixtures (test_adr006_epc_active_piece_oracle.ActivePieceOracleTests.test_exact_source_fixtures) ... ok
 test_parallel_perpendicular_and_opposite_ray_limits (test_adr006_epc_active_piece_oracle.ActivePieceOracleTests.test_parallel_perpendicular_and_opposite_ray_limits) ... ok
 test_rejects_non_unit_and_inexact_inputs (test_adr006_epc_active_piece_oracle.ActivePieceOracleTests.test_rejects_non_unit_and_inexact_inputs) ... ok
+test_singleton_vertex_at_upper_endpoint_matches_adjacent_piece (test_adr006_epc_active_piece_oracle.ActivePieceOracleTests.test_singleton_vertex_at_upper_endpoint_matches_adjacent_piece) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 1.191s
+Ran 5 tests in 1.024s
 
 OK
 
 SHA-256:
 a3bae12cf2cf841927a54689550d63e6ce80d31cee8bed0e45fd2912fe81105f  adr006_epc_active_piece_oracle.py
-5cf72f32f2ba8aa281a370a95e9bf4928170d2ceed226ccbc421886b8c231367  test_adr006_epc_active_piece_oracle.py
+4c64e02357c9b9fda22b9ea447d1ac20e7ecfc15be34d6f2e54d170e0db9ea2d  test_adr006_epc_active_piece_oracle.py
