@@ -32,3 +32,5 @@ Allowed states: DISCOVERED, INVESTIGATING, PROPOSED, TESTING, VERIFIED, READY_FO
 | Event ID | Change ID | From status | To status | Evidence | Recorded |
 |---|---|---|---|---|---|
 | NCGS-CHG-EVT-014-002 | NCGS-CHG-014 | APPLIED_TO_DOCUMENTS | SYNC_VERIFIED | Documents exact source/test read-back; push run 49148371499 and PR run 49148376907 PASS | 2026-12-13 |
+
+| EAX-CI-CHG-001 | Make NCGS audit workflow path filters complete and source identity explicit | CORRECTED IN EAX RESEARCH BRANCH; CI PENDING | EAX-CI-F-001; exact run logs 49170158848 / 49170165747; merge commit 9cb5a94d7e69f247d8079d7f03c4ea8771154a0e | Workflow `.github/workflows/ncgs-audit.yml` only; no Documents normative change | PUSH/PR CI PENDING | No owner policy decision required; no merge/release authorized |

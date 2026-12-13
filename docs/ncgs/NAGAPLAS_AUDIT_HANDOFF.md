@@ -107,3 +107,12 @@
 - Three existing GigaChat runner tests appear in PR log but not push log. Root cause is UNKNOWN; deterministic full-suite collection remains UNVERIFIED. This discrepancy is retained as a separate audit issue.
 - PR #96 remains OPEN / DRAFT / UNMERGED. EAX/main and Documents/main unchanged. Documents source not modified. No owner decision selected.
 
+## EAX-CI-F-001 continuation checkpoint
+
+- Root cause of the HRA-003 241-vs-244 test count is VERIFIED: push checked out head commit 523db0837d19b385b60d16e2930e69a46670e35c; PR checked out merge commit 9cb5a94d7e69f247d8079d7f03c4ea8771154a0e, with base parent 74c0383a8c35c318cd0784334f2d9ac70e010260.
+- The PR merge tree contains three additional existing GigaChat Runner test methods from base; this is expected integration-tree difference, not flaky test discovery.
+- Corrected `.github/workflows/ncgs-audit.yml`: path filters now include all `.github/scripts/**`; duplicate path removed; checkout semantics labelled correctly; source identity step added; test step renamed accurately.
+- EAX-CI-T-001 verifies trigger coverage and checkout identity using workflow source plus exact Actions logs.
+- New correction CI is pending; do not mark workflow correction verified until exact new SHA runs and logs are read.
+- NCGS Documents source remains untouched; no merge/release/owner approval.
+

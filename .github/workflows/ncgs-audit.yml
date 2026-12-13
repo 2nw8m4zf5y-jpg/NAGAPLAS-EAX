@@ -5,17 +5,12 @@ on:
       - research/ncgs-governance-audit-20261213
     paths:
       - "docs/ncgs/**"
-      - ".github/scripts/ncgs_lifecycle_oracle.py"
-      - ".github/scripts/test_ncgs_lifecycle_oracle.py"
-      - ".github/scripts/test_ncgs_holistic_findings.py"
-      - ".github/scripts/test_ncgs_holistic_findings.py"
+      - ".github/scripts/**"
       - ".github/workflows/ncgs-audit.yml"
   pull_request:
     paths:
       - "docs/ncgs/**"
-      - ".github/scripts/ncgs_lifecycle_oracle.py"
-      - ".github/scripts/test_ncgs_lifecycle_oracle.py"
-      - ".github/scripts/test_ncgs_holistic_findings.py"
+      - ".github/scripts/**"
       - ".github/workflows/ncgs-audit.yml"
 permissions:
   contents: read
@@ -23,13 +18,26 @@ jobs:
   ncgs-lifecycle-audit:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout exact revision
+      - name: Checkout event revision (PR merge ref by default)
         uses: actions/checkout@v4
+      - name: Record checked-out source identity
+        shell: bash
+        env:
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          echo "CHECKED_OUT_SHA=$(git rev-parse HEAD)"
+          echo "GITHUB_SHA=${GITHUB_SHA}"
+          if [[ "${GITHUB_EVENT_NAME}" == "pull_request" ]]; then
+            echo "PR_HEAD_SHA=${PR_HEAD_SHA}"
+            echo "PR_BASE_SHA=${PR_BASE_SHA}"
+          fi
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install pinned schema validator
         run: python -m pip install --disable-pip-version-check 'jsonschema[format]==4.23.0'
-      - name: Run independent NCGS lifecycle oracle
+      - name: Run EAX Python regression suite including NCGS oracles
         run: python -m unittest discover -s .github/scripts -p "test_*.py" -v

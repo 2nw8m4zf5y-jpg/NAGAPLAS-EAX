@@ -57,3 +57,15 @@ Severity: HIGH. Category: lifecycle bootstrap / acceptance dependency / versioni
 This is not yet a proof that every interpretation deadlocks: AC-022 might use a provisional candidate baseline distinct from the final AC-018 manifest. However, the normative text does not define such an artifact, its authority, hash identity, validation boundary or conversion to the final manifest. It also does not specify whether Rev0.2.0 must be approved first and then superseded by Rev0.3.2, or whether the one-time exception should bind to the first exact revision submitted for ratification. The choice changes approval semantics and requires owner review. Do not silently widen or reinterpret the Rev0.2.0 exception.
 
 Required next evidence: finite lifecycle model for each candidate path; exact artifact definitions for provisional/final baseline; version-transition and migration proof; negative tests for approval before baseline completion.
+
+## Research infrastructure finding — EAX-CI-F-001
+
+Severity: MEDIUM. Category: CI trigger coverage / source identity. Status: CORRECTED IN EAX RESEARCH BRANCH; CI VERIFICATION PENDING.
+
+The NCGS audit workflow path filters listed individual lifecycle/holistic scripts but omitted the newly added `.github/scripts/ncgs_bootstrap_model.py` and `.github/scripts/test_ncgs_bootstrap_variants.py`. A script-only change to either could therefore fail to trigger the push/PR workflow. The push list also duplicated `test_ncgs_holistic_findings.py`. In addition, the checkout step was labelled "Checkout exact revision" although `actions/checkout@v4` uses the PR merge ref by default.
+
+Correction: both event path filters now cover `.github/scripts/**`; duplicate entries are removed; the checkout step explicitly documents PR merge-ref behavior; a source-identity step prints checked-out SHA, event SHA, and PR head/base SHAs; the test step name now describes the complete discovered Python regression suite.
+
+Related CI count difference is not a flaky collection defect: push run 49170158848 checked out head commit `523db0837d19b385b60d16e2930e69a46670e35c` (241 tests). PR run 49170165747 checked out synthetic merge commit `9cb5a94d7e69f247d8079d7f03c4ea8771154a0e`, merging that head into base `74c0383a8c35c318cd0784334f2d9ac70e010260` (244 tests). The merge/base test file blob `e709829a6f1242e582476de3159eeb5ead4d90a3` contains exactly three additional existing GigaChat Runner tests absent from branch-head blob `f95a3d330f17c43272899e650b9fd9a8d587435b`. Thus both runs passed different source trees; the count delta is an expected integration-tree difference, not a random test-discovery discrepancy.
+
+This is an EAX research infrastructure finding, not a normative NCGS requirement.

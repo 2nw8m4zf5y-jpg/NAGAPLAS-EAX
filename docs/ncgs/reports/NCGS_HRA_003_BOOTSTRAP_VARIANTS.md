@@ -107,3 +107,13 @@ On EAX commit `523db0837d19b385b60d16e2930e69a46670e35c`:
 - All seven new bootstrap tests passed in both.
 - Three existing GigaChat runner tests are present in PR log but absent from push log. Cause UNKNOWN; full-suite count reproducibility is not established.
 
+## 9. CI source-identity correction
+
+The earlier interpretation of the 241-vs-244 test count difference as unexplained is superseded by direct source comparison.
+
+- Push run 49170158848 tested branch head `523db0837d19b385b60d16e2930e69a46670e35c`: 241 tests.
+- PR run 49170165747 tested synthetic merge commit `9cb5a94d7e69f247d8079d7f03c4ea8771154a0e`: 244 tests. Merge parents were the branch head and base `74c0383a8c35c318cd0784334f2d9ac70e010260`.
+- The PR merge tree's GigaChat test file contains exactly three additional methods inherited from base. This explains the complete delta; no flaky collection defect was demonstrated.
+- The previous "exact-head CI" wording for the PR run was inaccurate. It was an integration merge-tree run, not a head-only run.
+- Workflow source-identity and path-filter correction has been committed separately; its CI is pending.
+

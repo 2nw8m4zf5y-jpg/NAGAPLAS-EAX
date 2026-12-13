@@ -239,3 +239,15 @@ B+C trace: candidate generation → two-pilot AC-022 PASS → owner approval of 
 
 This is conditional on the explicit model guards and the literal final-manifest approval-event requirement. It does not prove B+C is the owner's intended or only policy. Owner decision remains required. No Documents source was changed.
 
+## HRA-003 CI source-identity correction / EAX-CI-F-001
+
+The prior E-029/E-030 entries described the push/PR test-count delta as unexplained. That diagnosis is superseded by direct source-tree evidence.
+
+- Push run 49170158848 checked out commit `523db0837d19b385b60d16e2930e69a46670e35c`; 241 tests.
+- PR run 49170165747 checked out synthetic merge commit `9cb5a94d7e69f247d8079d7f03c4ea8771154a0e`, with head parent `523db0837d19b385b60d16e2930e69a46670e35c` and base parent `74c0383a8c35c318cd0784334f2d9ac70e010260`; 244 tests.
+- The merged test file blob `e709829a6f1242e582476de3159eeb5ead4d90a3` adds exactly three pre-existing GigaChat Runner tests compared with branch-head blob `f95a3d330f17c43272899e650b9fd9a8d587435b`.
+- Conclusion: both runs succeeded on different trees. The three-test delta is an expected PR integration-tree difference, not nondeterministic discovery. Earlier records remain immutable but their UNKNOWN-cause interpretation is superseded.
+- The previous workflow step name "Checkout exact revision" was inaccurate for pull_request events because checkout@v4 defaults to refs/pull/<n>/merge. The workflow correction now records checked-out SHA, event SHA, and PR head/base SHA, and broadens path filters to `.github/scripts/**`.
+- Exact-commit CI for the workflow correction remains pending until runs on the new EAX commit complete.
+
+
