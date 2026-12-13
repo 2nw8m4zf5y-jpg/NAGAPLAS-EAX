@@ -1,7 +1,7 @@
 # ADR-006 Stage 3 — Certified lexicographic selection over finite active-piece assignments
 
 **Date:** 2026-12-13  
-**Status:** FORMAL RESEARCH SPECIFICATION / PROOF UNDER DECLARED PREMISES / NOT IMPLEMENTED  
+**Status:** FORMAL RESEARCH SPECIFICATION / IMPLEMENTED AND CI-VERIFIED ON EXACT HEAD / INDEPENDENT AUDIT NOT CONDUCTED  
 **Roadmap:** Stage 3 of 5 — local ownership, interface ports and coupled feasibility  
 **Depends on:** EC-ADR006-20261213-27; `ADR006_STAGE3_ALGEBRAIC_LP_CERTIFICATES_20261213.md`  
 **Scope:** complete machine-checkable certification of the existing scalar-station finite-assignment research model  
@@ -212,26 +212,27 @@ It must reject:
 
 The verifier must not import the generator, the algebraic vertex solver, or the multiquadratic field implementation. Shared source values are permitted only as raw inputs; proof checking arithmetic and LP reconstruction must remain a separately implemented path.
 
-## 7. Certificate bundle extension
+## 7. Implemented certificate bundle
 
-The existing v1 primary certificate must remain readable and immutable. The proposed extension should use a new versioned schema, not silently reinterpret v1:
+The primary v1 bundle remains unchanged as the proof of maximum common slack. The secondary proof is carried separately in the result field `secondary_certificate_bundle`, using:
 
 - `nagaplas.epc-coupled-algebraic-lexicographic-certificate.v1`.
 
-The bundle binds:
-- source-model identity and exact input digest/reference;
-- ordered field generators;
-- canonical station IDs and complete assignment count;
-- primary proof references for every assignment;
-- the primary-optimal assignment set;
-- one sequential secondary record per required assignment/objective stage;
-- each stage's exact objective vector/value, equality-prefix digest, primal point and sparse dual multipliers;
-- each global objective minimum and the surviving tie set;
-- final station vector and canonical assignment-index tie-break;
-- aggregate search/certificate counters and explicit resource caps;
-- result `CERTIFIED_LEXICOGRAPHIC_OPTIMUM` or `NOT CERTIFIED`.
+The implemented bundle currently contains:
 
-The verifier recomputes every digest and mathematical identity. A digest is an integrity binding, not a substitute for reconstructing the constraints or checking the proof.
+- `schema`, `field_generators`, and canonical sorted `station_ids`;
+- `primary_delta` and the count of assignments whose primary optimum equals that global value;
+- `assignments[]`, keyed by the exact primary assignment index;
+- for each retained assignment, an ordered `stages[]` list:
+  - `MIN_TOTAL_TRIM` first;
+  - one `MIN_STATION` record for each stable-ID-ordered station reached by the global tie-set reduction;
+  - each stage contains its exact `value`, `primal_point`, and sparse `dual_certificate`;
+- `global_optimum` containing the final assignment index, delta, total trim and complete participant station vector;
+- `assignment_tie_break`, which selects the lowest finite assignment index only after the complete station vector is identical.
+
+The verifier reconstructs every assignment LP from the raw pair/edge/external-station inputs, appends the exact equality pairs implied by the already verified global objective prefix, checks each stage's primal feasibility and dual identity over its independently implemented rational coefficient kernel, recomputes every global minimum and tie-set reduction, and checks the final candidate. It imports neither the algebraic solver nor the multiquadratic field implementation.
+
+The current v1 bundle deliberately does not carry a source-input digest, a serialized equality-prefix digest, or aggregate counters. Those are provenance/portable-persistence extensions, not substitutes for the present verifier's reconstruction from raw inputs. Before persisted cross-process certificates or production interchange are claimed, bind the bundle to a canonical input identity and define the digest encoding.
 
 ## 8. Scope limitation introduced by Rev 2.7
 
@@ -271,17 +272,21 @@ Every test must preserve the exact source input and seed. The verifier must reje
 
 ## 10. Current disposition and next step
 
-- Primary multiquadratic primal/dual/Farkas proof objects: IMPLEMENTED / EXACT-HEAD CI-VERIFIED on commit `a40e3d2cdb15ea5e1c8ce956c2b7b4401febaea6`, run `49144652133`.
-- Primary proof verifier: IMPLEMENTED / CI-VERIFIED; independent code path, not an external proof assistant.
-- Secondary minimum-total-trim certificate: NOT IMPLEMENTED.
-- Stable-ID lexicographic station certificates: NOT IMPLEMENTED.
+- Primary multiquadratic primal/dual/Farkas proof objects: IMPLEMENTED / CI-VERIFIED on commit `a40e3d2cdb15ea5e1c8ce956c2b7b4401febaea6`, run `49144652133`.
+- Primary proof verifier: IMPLEMENTED / CI-VERIFIED; separate exact Fraction-based code path, not an external proof assistant.
+- Secondary minimum-total-trim certificate: IMPLEMENTED / CI-VERIFIED in the separate lexicographic bundle.
+- Stable-ID lexicographic station certificates: IMPLEMENTED / CI-VERIFIED, including global tie-set reduction and deterministic final assignment-index selection.
+- Exact-head implementation commit: `3f0fa2444e5a949195b40947110c7cde66856fdb`; PR `#97` (stacked on PR `#81`).
+- Exact-head CI: workflow run `49148287555`; validate job SUCCESS; Python syntax validation SUCCESS; full regression suite **339 tests in 67.917 seconds, OK**. Analyze job SKIPPED because the run was a pull_request event.
+- Verified test additions: all primary-optimal piece assignments tied at a closed breakpoint receive sequential proof stages; deterministic assignment-index selection; rejection of a missing secondary bundle; rejection of a tampered secondary dual multiplier. Existing multiquadratic, primary primal/dual/Farkas and tamper tests remain green.
 - Safe branch-and-bound/search-tree proof: NOT IMPLEMENTED.
-- General oblique EPC coupled solver: NOT IMPLEMENTED; fixed rational oblique pairwise oracle is CI-VERIFIED.
+- General oblique EPC coupled solver: NOT IMPLEMENTED; fixed rational oblique pairwise oracle is CI-VERIFIED only for its declared fixed-input scope.
 - R-10 cutoff generation and R-27 physical ownership policy: UNDERSPECIFIED / OWNER DECISION REQUIRED.
+- Source-input digest and canonical persisted-certificate identity: NOT IMPLEMENTED; raw-input reconstruction is used by the current verifier.
 - Production geometry, Native/Kotlin parity, target ABI conformance: NOT EXECUTED.
-- Independent audit: NOT CONDUCTED.
+- Independent audit: NOT CONDUCTED. GigaChat historical contract-review attempts remain NOT ACCEPTED where their quality gates failed; this CI run did not execute GigaChat.
 - Owner approval: NOT RECORDED.
 - Stage 3 and ADR-006: OPEN.
 - Implementation Gate: NOT AUTHORIZED.
 
-**Next bounded engineering action:** implement the versioned secondary lexicographic primal/dual proof bundle and its independent verifier for the perpendicular scalar-station subdomain. Keep general-oblique EPC as a separate dependent workstream; do not broaden the scalar solver's claims.
+**Next bounded engineering action:** add adversarial secondary-stage tests for unequal cross-assignment trim minima, station-coordinate tie separation, tie-set/equality-prefix tampering and certificate-budget exhaustion. Then continue the separately scoped branch-and-bound proof and general-oblique EPC work without broadening the scalar solver's claims.
