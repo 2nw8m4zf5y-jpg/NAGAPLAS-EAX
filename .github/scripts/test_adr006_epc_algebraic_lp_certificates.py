@@ -92,6 +92,57 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
             pairs, edges, external, result
         ))
 
+    def test_two_pair_local_radicals_are_certified_in_one_composited_lp(self):
+        field = MultiQuadraticField((F(2), F(10)))
+        slope2, slope10 = field.sqrt(2) / 4, field.sqrt(10) / 8
+        pairs = {
+            ("A", "B"): _pair_result(field, slope2),
+            ("B", "A"): _pair_result(field, slope2),
+            ("C", "D"): _pair_result(field, slope10),
+            ("D", "C"): _pair_result(field, slope10),
+        }
+        edges = (
+            ("A", "u", F(1)), ("B", "v", F(1)),
+            ("C", "w", F(1)), ("D", "x", F(1)),
+        )
+        external = {"u": F(0), "v": F(0), "w": F(0), "x": F(0)}
+        result = solve_coupled_algebraic_vertex_reference(
+            pairs, edges, external,
+            max_total_combinations=100000,
+            max_total_certificate_combinations=100000,
+        )
+        self.assertEqual(result["status"], "FEASIBLE")
+        self.assertEqual(result["field_generators"], [["2", "1"], ["10", "1"]])
+        self.assertTrue(verify_coupled_algebraic_certificate(
+            pairs, edges, external, result
+        ))
+
+    def test_all_infeasible_piece_assignments_have_farkas_proofs(self):
+        field = MultiQuadraticField((F(2),))
+        half, one, zero = (
+            field.rational(F(1, 2)), field.rational(1), field.rational(0)
+        )
+        high_piece = SimpleNamespace(
+            lower=half, upper=one, intercept=zero, slope=zero
+        )
+        pair = _pair_result(field, zero, (high_piece,))
+        pairs = {("a", "b"): pair, ("b", "a"): pair}
+        edges = (("a", "u", F(1)), ("b", "v", F(1)))
+        external = {"u": F(3, 4), "v": F(3, 4)}
+        result = solve_coupled_algebraic_vertex_reference(
+            pairs, edges, external
+        )
+        self.assertEqual(result["status"], "STRICT_SUFFICIENT_SYSTEM_INFEASIBLE")
+        self.assertIsNone(result["candidate"])
+        self.assertTrue(all(
+            record["status"] == "INFEASIBLE"
+            and record["certificate"]["kind"] == "ALGEBRAIC_FARKAS_INFEASIBILITY"
+            for record in result["certificate_bundle"]["assignments"]
+        ))
+        self.assertTrue(verify_coupled_algebraic_certificate(
+            pairs, edges, external, result
+        ))
+
     def test_piece_assignments_include_dual_and_farkas_proofs(self):
         field = MultiQuadraticField((F(2),))
         piece = _split_pair_result(field)
