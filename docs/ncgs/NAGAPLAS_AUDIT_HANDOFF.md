@@ -98,3 +98,12 @@
 - Full-suite test count differs by one. PR log contains one extra existing test `test_source_coverage_response_accepts_range_in_part_heading_and_normalizes_exact_source` from `test_gigachat_issue_runner.ContractOutputGateTests`; absent from push log. This discrepancy is unresolved and must be investigated before claiming deterministic full-suite collection.
 - NCGS source unchanged; no owner policy selected. EAX PR #96 remains unmerged; main remains unchanged.
 
+## HRA-003 final exact-head CI checkpoint
+
+- Current EAX research HEAD: `523db0837d19b385b60d16e2930e69a46670e35c`.
+- Push NCGS audit run `49170158848`, job `151258835785`: SUCCESS; 241 tests in 0.173s.
+- PR NCGS audit run `49170165747`, job `151258857327`: SUCCESS; 244 tests in 0.176s.
+- All seven new F-013 tests passed in both exact-SHA runs.
+- Three existing GigaChat runner tests appear in PR log but not push log. Root cause is UNKNOWN; deterministic full-suite collection remains UNVERIFIED. This discrepancy is retained as a separate audit issue.
+- PR #96 remains OPEN / DRAFT / UNMERGED. EAX/main and Documents/main unchanged. Documents source not modified. No owner decision selected.
+

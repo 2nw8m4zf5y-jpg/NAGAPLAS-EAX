@@ -98,3 +98,12 @@ NOT EXECUTED AT AUTHORING: new GitHub CI tests. CI status must be appended only 
 OWNER DECISION REQUIRED: whether to adopt B+C, choose another policy, or amend the acceptance criteria by explicit owner decision.
 
 No Documents normative source was modified by this research tranche.
+
+## 8. Exact-head CI evidence
+
+On EAX commit `523db0837d19b385b60d16e2930e69a46670e35c`:
+- Push run `49170158848`, job `151258835785`: SUCCESS; 241 tests in 0.173s.
+- PR run `49170165747`, job `151258857327`: SUCCESS; 244 tests in 0.176s.
+- All seven new bootstrap tests passed in both.
+- Three existing GigaChat runner tests are present in PR log but absent from push log. Cause UNKNOWN; full-suite count reproducibility is not established.
+
