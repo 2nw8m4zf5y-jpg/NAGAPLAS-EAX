@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NCGS Delegation Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "delegation_id",
+    "principal_actor_id",
+    "delegate_actor_id",
+    "scope",
+    "capabilities",
+    "constraints",
+    "issued_at",
+    "valid_from",
+    "expires_at",
+    "issued_by",
+    "approval_record_ref",
+    "signature"
+  ],
+  "properties": {
+    "delegation_id": {
+      "type": "string"
+    },
+    "principal_actor_id": {
+      "type": "string"
+    },
+    "delegate_actor_id": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "contract_id",
+          "requirement_ids"
+        ],
+        "properties": {
+          "contract_id": {
+            "type": "string"
+          },
+          "requirement_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "DRAFT",
+          "ANALYZE",
+          "PROPOSE_PATCH",
+          "RUN_DETERMINISTIC_VALIDATORS",
+          "COLLECT_EVIDENCE",
+          "REQUEST_REVIEW"
+        ]
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "valid_from": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "issued_by": {
+      "type": "string"
+    },
+    "approval_record_ref": {
+      "type": "string"
+    },
+    "signature": {
+      "type": "object",
+      "required": [
+        "algorithm",
+        "key_id",
+        "value"
+      ],
+      "properties": {
+        "algorithm": {
+          "const": "Ed25519"
+        },
+        "key_id": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

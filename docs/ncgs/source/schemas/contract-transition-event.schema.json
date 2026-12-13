@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NCGS Lifecycle Transition Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "contract_id",
+    "contract_revision",
+    "spec_hash",
+    "sequence",
+    "from_state",
+    "event_type",
+    "to_state",
+    "actor_id",
+    "actor_type",
+    "occurred_at",
+    "previous_event_hash",
+    "event_hash"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string"
+    },
+    "contract_id": {
+      "type": "string"
+    },
+    "contract_revision": {
+      "type": "string"
+    },
+    "spec_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "from_state": {
+      "enum": [
+        "DRAFT",
+        "PROPOSED",
+        "IN_REVIEW",
+        "APPROVED",
+        "ACTIVE",
+        "DEPRECATED",
+        "SUPERSEDED",
+        "WITHDRAWN",
+        "REJECTED",
+        null
+      ]
+    },
+    "event_type": {
+      "enum": [
+        "INITIALIZE",
+        "submit_for_review",
+        "start_review",
+        "approve",
+        "reject",
+        "return_for_revision",
+        "escalate_timeout",
+        "reopen_for_revision",
+        "activate",
+        "deprecate",
+        "supersede",
+        "reinstate",
+        "withdraw",
+        "TRANSITION_REJECTED"
+      ]
+    },
+    "to_state": {
+      "enum": [
+        "DRAFT",
+        "PROPOSED",
+        "IN_REVIEW",
+        "APPROVED",
+        "ACTIVE",
+        "DEPRECATED",
+        "SUPERSEDED",
+        "WITHDRAWN",
+        "REJECTED"
+      ]
+    },
+    "actor_id": {
+      "type": "string"
+    },
+    "actor_type": {
+      "enum": [
+        "HUMAN",
+        "AI",
+        "AUTOMATION"
+      ]
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "owner_decision_ref": {
+      "type": "string"
+    },
+    "review_attestation_ref": {
+      "type": "string"
+    },
+    "sla_ref": {
+      "type": "string"
+    },
+    "escalation_target": {
+      "type": "string"
+    },
+    "previous_event_hash": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "event_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "approve"
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "owner_decision_ref"
+        ],
+        "properties": {
+          "actor_type": {
+            "const": "HUMAN"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "escalate_timeout"
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "sla_ref",
+          "escalation_target"
+        ],
+        "properties": {
+          "from_state": {
+            "const": "IN_REVIEW"
+          },
+          "to_state": {
+            "const": "IN_REVIEW"
+          }
+        }
+      }
+    }
+  ]
+}
