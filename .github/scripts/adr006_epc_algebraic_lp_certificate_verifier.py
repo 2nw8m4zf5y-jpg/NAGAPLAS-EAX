@@ -740,8 +740,10 @@ def verify_coupled_algebraic_certificate(pair_results, edges,
                     and bundle.get("selection_semantics") == (
                         "PRIMARY_DELTA_CERTIFIED; NO_SECONDARY_SELECTION"
                     ))
-        maximum = max((value for value, _ in feasible),
-                      key=lambda x: _sign(x, generators))
+        maximum = max(
+            (value for value, _ in feasible),
+            key=cmp_to_key(lambda left, right: _cmp(left, right, generators)),
+        )
         if not isinstance(global_optimum, dict):
             return False
         best_index = global_optimum.get("assignment_index")
