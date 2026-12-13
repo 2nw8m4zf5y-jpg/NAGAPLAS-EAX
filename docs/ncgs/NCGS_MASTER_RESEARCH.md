@@ -258,3 +258,7 @@ A separate Tarjan SCC graph oracle and 14 candidate/negative tests have been add
 
 Status: candidate/test source persisted in uncommitted blobs; CI pending. No Documents normative change.
 
+## HRA-004 first CI attempt and correction
+
+The first EAX run on `4b86f26066077846246f85848604f75643b3b5c5` exposed a candidate-schema defect: whitespace-only strings passed the new relation fields because `minLength: 1` does not trim. Push, PR and GigaChat regression jobs reproduced the same three failures; details and exact job IDs are in E-033. The correction adds a non-whitespace regex to all relation ID/owner/rationale/requirement/exit fields. Code review also identified recursion-depth risk in recursive SCC traversal, replaced with iterative Kosaraju and a 1,200-node chain regression. The corrected candidate and expanded tests are prepared; CI remains pending.
+

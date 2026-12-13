@@ -88,3 +88,4 @@ HRA-003 evidence-register follow-up: exact EAX head `523db0837d19b385b60d16e2930
 
 PASS / VERIFIED on EAX commit `1b4c4b5a658940b89a8e088a45283bd907a8efbb`. Push run 49170885239/job 151261169290 completed SUCCESS (241 tests); checked-out SHA was exactly 1b4c4b5a658940b89a8e088a45283bd907a8efbb. PR run 49170891070/job 151261188192 completed SUCCESS (245 tests); checked-out merge SHA b9742843b01cd3e743d0905b1f8cbbae195ade92, PR head 1b4c4b5a658940b89a8e088a45283bd907a8efbb, PR base 5a913d3b42721c7be047d9f1177a9f023a0c4c2c. Workflow source review confirms both path filters include `.github/scripts/**`. The isolated script-only trigger path was not independently event-simulated.
 
+| NCGS-T-050 | MANDATORY | F-010 | 1,200-node hard-prerequisite chain | SCC analysis completes without recursion-depth failure and reports no cycle | Iterative Kosaraju SCC oracle | NOT EXECUTED; CI PENDING |

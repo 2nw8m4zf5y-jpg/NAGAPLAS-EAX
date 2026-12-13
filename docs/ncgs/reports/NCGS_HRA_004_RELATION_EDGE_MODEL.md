@@ -41,11 +41,11 @@ Added `.github/scripts/ncgs_relation_oracle.py`. It accepts a finite set of meta
 5. valid relation/dependency vocabulary;
 6. strongly connected components over HARD_PREREQUISITE edges only, including self-loops.
 
-It deliberately does not flag cycles among other relation types. The Tarjan SCC implementation is separate from the JSON Schema validator. This is a research oracle, not production registry code. It does not prove reciprocity rules, full registry persistence, concurrent graph mutation safety or release activation authorization.
+It deliberately does not flag cycles among other relation types. The iterative Kosaraju SCC implementation is separate from the JSON Schema validator and avoids Python recursion-depth limits. This is a research oracle, not production registry code. It does not prove reciprocity rules, full registry persistence, concurrent graph mutation safety or release activation authorization.
 
 ## 4. Tests
 
-Added `.github/scripts/test_ncgs_relation_oracle.py`:
+Added `.github/scripts/test_ncgs_relation_oracle.py` (15 test methods after robustness extension):
 - schema meta-validation;
 - required endpoint/exit-condition negative cases;
 - non-empty value checks;
@@ -77,3 +77,7 @@ On EAX head `1b4c4b5a658940b89a8e088a45283bd907a8efbb`:
 - PR run `49170891070`, job `151261188192`: SUCCESS; 245 tests in 0.178s; checked-out merge SHA `b9742843b01cd3e743d0905b1f8cbbae195ade92`; PR head `1b4c4b5a658940b89a8e088a45283bd907a8efbb`; PR base `5a913d3b42721c7be047d9f1177a9f023a0c4c2c`.
 - The new source-identity log step worked in both runs. The script path glob is statically verified in both event filters; an isolated script-only trigger event was not generated.
 - These runs precede the HRA-004 relation candidate commit; they do not execute the 14 new relation tests.
+
+## 7. Large-graph robustness correction
+
+Review found that a recursive SCC traversal could exceed Python's recursion limit on a long dependency chain, even when the graph is acyclic. The oracle now uses iterative Kosaraju traversal. A 1,200-node hard-prerequisite chain is added as a regression case; it must complete with no cycle or recursion failure. Required relation strings also reject whitespace-only values using a non-whitespace pattern, not merely `minLength`.

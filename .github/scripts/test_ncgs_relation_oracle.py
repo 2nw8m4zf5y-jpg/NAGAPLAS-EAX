@@ -53,9 +53,10 @@ class RelationCandidateSchemaTests(unittest.TestCase):
                 missing.pop(field)
                 self.assertFalse(validator.is_valid(missing))
 
-    def test_new_required_relation_fields_must_be_nonempty(self):
+    def test_required_relation_strings_reject_whitespace_only_values(self):
         validator = Draft202012Validator(relation_schema())
-        for field in ("source_requirement_id", "target_requirement_id", "exit_condition"):
+        for field in ("relation_id", "rationale", "owner", "source_requirement_id",
+                      "target_requirement_id", "exit_condition"):
             with self.subTest(field=field):
                 invalid = edge()
                 invalid[field] = "   "
@@ -132,6 +133,27 @@ class RelationGraphOracleTests(unittest.TestCase):
         self.records[0]["relations"][0]["target_requirement_id"] = "REQ-A-01"
         errors = validate_relation_graph(self.records, self.requirements)
         self.assertIn("HARD_PREREQUISITE_CYCLE:CONTRACT-A@1.0.0", errors)
+
+    def test_large_hard_prerequisite_chain_is_processed_without_recursion(self):
+        count = 1200
+        records = []
+        requirements = {}
+        for i in range(count):
+            contract_id = f"CONTRACT-{i:04d}"
+            revision = "1.0.0"
+            requirement_id = f"REQ-{i:04d}"
+            requirements[(contract_id, revision)] = {requirement_id}
+            relations = []
+            if i + 1 < count:
+                relations.append(edge(
+                    relation_id=f"rel-{i:04d}",
+                    target_id=f"CONTRACT-{i + 1:04d}",
+                    target_revision=revision,
+                    source_requirement_id=requirement_id,
+                    target_requirement_id=f"REQ-{i + 1:04d}"
+                ))
+            records.append(record(contract_id, revision, relations))
+        self.assertEqual(validate_relation_graph(records, requirements), [])
 
 
 if __name__ == "__main__":

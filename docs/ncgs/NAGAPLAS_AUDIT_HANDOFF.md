@@ -128,3 +128,9 @@
 - Next: commit HRA-004 candidate and registers, run exact-head push and PR merge CI, inspect all 14 new relation tests and source identity, read back every changed artifact, then update E-033.
 - No Documents patch, no owner approval, no PR merge, no main change.
 
+## HRA-004 robustness follow-up
+
+- Candidate schema now rejects whitespace-only relation IDs, owner, rationale, source/target requirement IDs and exit condition. `minLength` alone was insufficient.
+- Graph SCC implementation changed to iterative Kosaraju to avoid recursion-depth failure on large dependency chains.
+- Added NCGS-T-050: 1,200-node acyclic hard-prerequisite chain must validate without recursion failure.
+- Updated relation-oracle suite to 15 test methods. CI pending on the next EAX commit.

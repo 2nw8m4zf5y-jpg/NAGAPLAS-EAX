@@ -84,3 +84,6 @@ Status: CANDIDATE SCHEMA + RESEARCH ORACLE ADDED / CI PENDING / NOT NORMATIVE / 
 
 Status update: CORRECTED / VERIFIED ON EAX HEAD `1b4c4b5a658940b89a8e088a45283bd907a8efbb`. Push run 49170885239/job 151261169290: SUCCESS, 241 tests, checked-out SHA equals branch commit. PR run 49170891070/job 151261188192: SUCCESS, 245 tests; checked-out merge SHA b9742843b01cd3e743d0905b1f8cbbae195ade92; PR head 1b4c4b5a658940b89a8e088a45283bd907a8efbb; base 5a913d3b42721c7be047d9f1177a9f023a0c4c2c. The workflow path filter now covers .github/scripts/** and emits source identities. Script-only trigger behavior is statically verified from the path glob; no isolated script-only event was generated.
 
+### NCGS-F-010 candidate robustness follow-up
+
+Candidate schema fields `relation_id`, `rationale`, `owner`, `source_requirement_id`, `target_requirement_id` and `exit_condition` now reject whitespace-only strings; `minLength: 1` alone would have accepted them. SCC analysis changed from recursive Tarjan to iterative Kosaraju after identifying recursion-depth risk on large graphs. A 1,200-node chain regression test was added. These are candidate/oracle corrections only; CI pending.

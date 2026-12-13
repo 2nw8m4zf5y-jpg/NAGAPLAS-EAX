@@ -38,3 +38,8 @@ Allowed states: DISCOVERED, INVESTIGATING, PROPOSED, TESTING, VERIFIED, READY_FO
 | EAX-CI-CHG-001 | Make NCGS audit workflow path filters complete and source identity explicit | VERIFIED ON EAX HEAD 1b4c4b5a658940b89a8e088a45283bd907a8efbb | EAX-CI-F-001; push 49170885239/job 151261169290; PR 49170891070/job 151261188192 | Workflow `.github/workflows/ncgs-audit.yml` only; no Documents normative change | PUSH/PR SUCCESS; 241 / 245 tests; checked-out SHAs recorded | No owner policy decision required; no merge/release authorized |
 
 | NCGS-CHG-016 | Complete NCGS relation-edge schema and graph integrity research | CANDIDATE ADDED / CI PENDING | NCGS-F-010; HRA-004; candidate schema, independent SCC graph oracle and negative tests | NO DOCUMENTS PATCH — owner semantics unresolved | EAX candidate only; Documents schema unchanged | No owner approval implied |
+
+## NCGS-CHG-016 failure and corrective event
+
+First execution at commit `4b86f26066077846246f85848604f75643b3b5c5` failed three whitespace-only schema probes in push, PR and GigaChat regression jobs (E-033). Root cause: `minLength: 1` does not reject whitespace-only strings. Corrective candidate uses `pattern: \\\\S` for relation_id, rationale, owner, both requirement IDs and exit_condition. The SCC oracle is also converted to iterative Kosaraju to avoid recursion depth limits; a 1,200-node regression case is added. Failed runs remain immutable evidence; no tests are removed.
+

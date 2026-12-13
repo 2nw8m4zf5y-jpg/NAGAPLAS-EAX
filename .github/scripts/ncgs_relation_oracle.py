@@ -22,42 +22,49 @@ def _node_label(node):
 
 
 def _strongly_connected_components(nodes, adjacency):
-    """Tarjan SCC; deterministic output for a finite versioned graph."""
-    index = 0
-    stack = []
-    on_stack = set()
-    indices = {}
-    lowlinks = {}
+    """Iterative Kosaraju SCC; avoids recursion-depth failure on large graphs."""
+    nodes = set(nodes)
+    forward = {node: set(adjacency.get(node, ())) & nodes for node in nodes}
+    reverse = {node: set() for node in nodes}
+    for source, targets in forward.items():
+        for target in targets:
+            reverse[target].add(source)
+
+    visited = set()
+    finish_order = []
+    for root in sorted(nodes, key=_node_label):
+        if root in visited:
+            continue
+        stack = [(root, False)]
+        while stack:
+            node, expanded = stack.pop()
+            if expanded:
+                finish_order.append(node)
+                continue
+            if node in visited:
+                continue
+            visited.add(node)
+            stack.append((node, True))
+            for target in sorted(forward[node], key=_node_label, reverse=True):
+                if target not in visited:
+                    stack.append((target, False))
+
+    assigned = set()
     components = []
-
-    def visit(node):
-        nonlocal index
-        indices[node] = index
-        lowlinks[node] = index
-        index += 1
-        stack.append(node)
-        on_stack.add(node)
-
-        for target in sorted(adjacency.get(node, ()), key=_node_label):
-            if target not in indices:
-                visit(target)
-                lowlinks[node] = min(lowlinks[node], lowlinks[target])
-            elif target in on_stack:
-                lowlinks[node] = min(lowlinks[node], indices[target])
-
-        if lowlinks[node] == indices[node]:
-            component = []
-            while True:
-                member = stack.pop()
-                on_stack.remove(member)
-                component.append(member)
-                if member == node:
-                    break
-            components.append(tuple(sorted(component, key=_node_label)))
-
-    for node in sorted(nodes, key=_node_label):
-        if node not in indices:
-            visit(node)
+    for root in reversed(finish_order):
+        if root in assigned:
+            continue
+        component = []
+        stack = [root]
+        assigned.add(root)
+        while stack:
+            node = stack.pop()
+            component.append(node)
+            for target in sorted(reverse[node], key=_node_label, reverse=True):
+                if target not in assigned:
+                    assigned.add(target)
+                    stack.append(target)
+        components.append(tuple(sorted(component, key=_node_label)))
     return components
 
 
