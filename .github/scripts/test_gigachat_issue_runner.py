@@ -297,6 +297,66 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         self.assertIn("UNSUPPORTED: <содержательная причина не короче 15 символов>", prompt)
         self.assertNotIn("rejected answer", prompt)
 
+    def test_finding_retry_prompt_removes_invalid_original_locator_before_resubmission(self):
+        files = [
+            ("PART-001.md", "\\n".join(
+                f"{number:04d} | Part one local source line {number}."
+                for number in range(1, 101)
+            )),
+            ("PART-002.md", "\\n".join(
+                f"{number:04d} | Part two local source line {number}."
+                for number in range(1, 150)
+            ))
+        ]
+        original_prompt = "\\n".join([
+            "===== ORIGINAL FINDING: UNDERSPECIFIED-01 =====",
+            "The finding concerns Double.compare signed-zero and NaN semantics.",
+            "PART-001.md:103-104",
+            "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:",
+            "===== SOURCE FILE: PART-001.md ====="
+        ])
+        prompt = runner.contract_finding_evidence_retry_prompt(
+            original_prompt,
+            "rejected retry is not reused",
+            ["UNDERSPECIFIED-01"],
+            ["The original range is outside the local PART-001 file."],
+            files
+        )
+        self.assertIn("The finding concerns Double.compare", prompt)
+        self.assertIn("[INVALID ORIGINAL LOCATOR REMOVED]", prompt)
+        self.assertNotIn("PART-001.md:103-104", prompt)
+        self.assertIn("PART-002.md", prompt)
+        self.assertIn("Исходная ссылка этого Finding недействительна", prompt)
+
+    def test_finding_entry_normalizer_collapses_only_identical_duplicate_locators(self):
+        original = "\\n".join([
+            "## FINDINGS",
+            "1. **ID-FINDING-01**",
+            "A claim with a valid local evidence range.",
+            "PART-001.md:5-5"
+        ])
+        files = [("PART-001.md", "\\n".join(
+            f"{number:04d} | Exact local source line {number}."
+            for number in range(1, 10)
+        ))]
+        raw = ["\\n".join([
+            "### ID-FINDING-01",
+            "Ссылка: PART-001.md:5-5",
+            "Подтверждающий диапазон: PART-001.md:5-5"
+        ])]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw, files, original)
+        self.assertEqual(
+            ["### ID-FINDING-01\\nPART-001.md:5-5\\nЦИТАТА: «Exact local source line 5.»"],
+            normalized
+        )
+        competing = ["\\n".join([
+            "### ID-FINDING-01",
+            "Ссылка: PART-001.md:5-5",
+            "Подтверждающий диапазон: PART-001.md:6-6"
+        ])]
+        with self.assertRaisesRegex(ValueError, "ровно одну ссылку"):
+            runner.contract_normalize_finding_addendum_entries(competing, files, original)
+
     def test_initial_finding_evidence_prompt_requests_range_not_model_authored_quote(self):
         files = [("PART-003.md", "0007 | Exact source line supporting the finding.")]
         original = "\n".join([
