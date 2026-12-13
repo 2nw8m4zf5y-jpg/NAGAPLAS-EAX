@@ -2943,6 +2943,14 @@ class FindingSectionBoundaryTests(unittest.TestCase):
         self.assertFalse(any("Finding O02" in issue and "PART-003.md:111-120" in issue for issue in issues))
 
 
+    def test_contract_prompt_requires_one_verbatim_quote_and_one_citation_per_finding(self):
+        self.assertIn("ровно одну ссылку PART-NNN.md:СТРОКА-СТРОКА", runner.CONTRACT_SYSTEM)
+        self.assertIn("ЦИТАТА: «дословный непрерывный фрагмент", runner.CONTRACT_SYSTEM)
+        self.assertIn("не добавляй дополнительные supporting-range citations", runner.CONTRACT_SYSTEM)
+        self.assertIn("ровно одна occurrence PART-NNN.md:range total", runner.CONTRACT_SYSTEM)
+        self.assertIn("не пиши поле Ссылка:", runner.CONTRACT_SYSTEM)
+
+
     def test_contract_prompt_distinguishes_global_source_map_from_local_part_lines(self):
         self.assertIn("НЕ является локальной нумерацией для цитат", runner.CONTRACT_SYSTEM)
         self.assertIn("PART-001.md:0106-0109 недопустима", runner.CONTRACT_SYSTEM)
