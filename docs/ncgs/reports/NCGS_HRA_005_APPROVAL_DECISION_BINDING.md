@@ -58,6 +58,10 @@ This oracle does not verify Ed25519 signatures, resolve a trusted authority regi
 
 ## 6. Tests
 
-Added `.github/scripts/test_ncgs_approval_binding.py` with positive and negative tests for schema meta-validation, exact revision binding, decision type, scope completeness, signature shape, content digest, decision/event reference, actor binding, authorization snapshot, timestamp order, AI attestation binding, baseline manifest binding, premature activation and the current-schema reject-event gap.
+Added `.github/scripts/test_ncgs_approval_binding.py` with 23 positive and negative test methods for schema meta-validation, exact revision binding, decision type, scope completeness, signature shape, content digest, decision/event reference, actor binding, authorization snapshot, timestamp order, AI attestation binding, candidate event hash requirement, bootstrap manifest references, transition-head equality, premature activation and current-schema gaps.
 
 No Documents files changed. Candidate artifacts are not normative.
+
+## 7. Source snapshot provenance
+
+Current event and baseline schemas are read from the exact Rev0.3.2 source snapshot locations recorded by the EAX source manifests: `docs/ncgs/candidate/contract-transition-event.schema.json` (blob e512cb71acb13de45d93275512c12441358e8c4d) and `docs/ncgs/source/schemas/baseline-manifest.schema.json` (blob f19c3ffe5fae4bd863fd6937404e2f10a9a5d675). The tests do not use an inferred or stale schema path.

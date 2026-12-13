@@ -53,3 +53,6 @@ First source-identity run `ad1890b7c08ae2753cc8d3356eabec538ea2bba3` passed regr
 
 Status: VERIFIED. Workflow checkout uses `fetch-depth: 2`; direct parents are present. Push/PR logs record exact checkout SHA, direct parent list, PR head and PR_EVENT_BASE_SHA. PR merge parent list matches the Git Data API commit object exactly. Runs 49172189230 and 49172194243 both SUCCESS. The event base field is explicitly an event snapshot and is not conflated with actual merge parent.
 
+| NCGS-CHG-017 | Research immutable approval-decision artifact and event/initial-baseline binding | CANDIDATE ADDED / CI PENDING | NCGS-F-011; §§24.3, 24.10, 28.3; HRA-005 | EAX candidate schemas/oracle/tests only; no Documents patch | CI PENDING | Signature/hash policy not normative; owner decision required before adoption |
+
+| NCGS-CHG-018 | Record reject transition missing owner_decision_ref as a separate lifecycle provenance finding | DISCOVERED / OPEN | NCGS-F-014; §24.3; current event schema counterexample | No normative patch | CI PENDING | Rejection artifact semantics remain owner decision |

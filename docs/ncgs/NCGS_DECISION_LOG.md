@@ -82,3 +82,15 @@ Basis: exact Rev0.3.2 §24.2 and source schema blob f8fdae16428374bb006444b9537b
 
 Status: RESEARCH CANDIDATE / NOT NORMATIVE / NO DOCUMENTS PATCH.
 
+## D-015 — Research candidate for immutable approval decision binding
+
+Candidate only: separate approval-decision artifact binds contract_id, exact revision and spec_hash; event references decision_id plus raw-byte SHA-256; event hash commits to that digest; initial bootstrap manifest binds the same decision and APPROVED event refs/hashes. Candidate includes approver identity/authority references, evidence refs, scope and Ed25519 signature envelope. Cryptographic signature verification and trusted authority resolution are not implemented. Signature requirement and raw-byte digest policy exceed the literal minimum in §28.3 and require owner decision before normative adoption.
+
+Status: RESEARCH CANDIDATE / NOT NORMATIVE.
+
+## D-016 — Keep rejection-decision reference gap open
+
+The current transition-event schema permits a reject event without owner_decision_ref, while §24.3 requires an authorized owner decision and event decision/evidence references. Record as NCGS-F-014. Do not silently broaden the approval-only artifact schema to rejection until the owner-decision artifact scope and rejection semantics are defined.
+
+Status: FINDING OPEN / NO NORMATIVE PATCH.
+

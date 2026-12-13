@@ -97,8 +97,11 @@ def verify_bootstrap_manifest_binding(manifest, decision, event, decision_bytes)
     ]
     if len(entries) != 1:
         errors.append("BOOTSTRAP_CONTRACT_ENTRY_NOT_UNIQUE")
-    elif entries[0].get("lifecycle_state") != "APPROVED":
-        errors.append("BOOTSTRAP_CONTRACT_NOT_APPROVED_STATE")
+    else:
+        if entries[0].get("lifecycle_state") != "APPROVED":
+            errors.append("BOOTSTRAP_CONTRACT_NOT_APPROVED_STATE")
+        if entries[0].get("transition_head") != event.get("event_id"):
+            errors.append("BOOTSTRAP_TRANSITION_HEAD_MISMATCH")
 
     if decision.get("contract_id") in manifest.get("active_normative_set", []):
         errors.append("BOOTSTRAP_CONTRACT_PREMATURELY_ACTIVE")

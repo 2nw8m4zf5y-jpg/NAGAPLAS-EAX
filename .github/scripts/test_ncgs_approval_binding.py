@@ -9,7 +9,8 @@ from ncgs_approval_binding_oracle import verify_approval_binding, verify_bootstr
 
 ROOT = Path(__file__).resolve().parents[2]
 CANDIDATE = ROOT / "docs" / "ncgs" / "candidate"
-SOURCE = ROOT / "docs" / "ncgs" / "source" / "revisions" / "Rev0.3.2-candidate-02" / "schemas"
+SOURCE = ROOT / "docs" / "ncgs" / "source" / "schemas"
+SOURCE_EVENT = ROOT / "docs" / "ncgs" / "candidate" / "contract-transition-event.schema.json"
 
 
 def load(path):
@@ -81,6 +82,18 @@ class ApprovalDecisionSchemaTests(unittest.TestCase):
         value=decision()
         value["signature"]["algorithm"]="RSA"
         self.assertFalse(Draft202012Validator(schema).is_valid(value))
+
+    def test_candidate_event_schema_requires_reference_and_digest_for_approval(self):
+        schema=load(CANDIDATE/"contract-transition-event-approval-candidate.schema.json")
+        value=event()
+        validator=Draft202012Validator(schema)
+        self.assertTrue(validator.is_valid(value))
+        missing=dict(value)
+        missing.pop("owner_decision_sha256")
+        self.assertFalse(validator.is_valid(missing))
+        missing=dict(value)
+        missing.pop("owner_decision_ref")
+        self.assertFalse(validator.is_valid(missing))
 
 
 class ApprovalBindingOracleTests(unittest.TestCase):
@@ -156,6 +169,14 @@ class BootstrapManifestBindingTests(unittest.TestCase):
             }
         }
 
+    def test_bootstrap_manifest_schema_requires_explicit_approval_binding(self):
+        schema=load(CANDIDATE/"initial-bootstrap-baseline-manifest.schema.json")
+        validator=Draft202012Validator(schema)
+        self.assertTrue(validator.is_valid(self.manifest))
+        missing=dict(self.manifest)
+        missing.pop("bootstrap_approval")
+        self.assertFalse(validator.is_valid(missing))
+
     def test_bootstrap_manifest_binds_exact_decision_and_approved_event(self):
         self.assertEqual(verify_bootstrap_manifest_binding(self.manifest,self.decision,self.event,self.bytes),[])
 
@@ -177,7 +198,7 @@ class BootstrapManifestBindingTests(unittest.TestCase):
 
 class CurrentSchemaGapTests(unittest.TestCase):
     def test_current_event_schema_accepts_reject_without_owner_decision_reference(self):
-        schema=load(SOURCE/"contract-transition-event.schema.json")
+        schema=load(SOURCE_EVENT)
         value={
             "event_id":"event-reject-001","contract_id":"NAGAPLAS-CGF-001",
             "contract_revision":"0.3.2","spec_hash":"a"*64,"sequence":4,

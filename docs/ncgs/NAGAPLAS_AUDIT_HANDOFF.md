@@ -158,3 +158,16 @@
 - All 15 F-010 relation tests passed in both.
 - EAX-CI-F-002 / T-002: VERIFIED. Next normative research finding: F-011, approval-decision artifact and event/manifest binding.
 
+## HRA-005 continuation checkpoint
+
+- Current task: NCGS-F-011 immutable approval-decision artifact and event/manifest binding; adjacent F-014 rejection-decision reference gap.
+- Exact Documents source: commit `3250d017b83ae67d3f2e97bdfa0fb4641f070054`, contract blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`.
+- Source event schema blob `e512cb71acb13de45d93275512c12441358e8c4d`; baseline schema blob `f19c3ffe5fae4bd863fd6937404e2f10a9a5d675`.
+- EAX candidate schemas/oracle/test source created; current test path corrected to exact source-manifest paths.
+- Candidate approval artifact binds decision ID, exact contract/revision/spec_hash, owner, scope, evidence, authority/authenticated identity and signature envelope. Event candidate binds decision ref + raw-byte SHA-256. Initial bootstrap manifest binds decision and APPROVED event references/hashes.
+- Signature verification, authority registry resolution, append-only storage and event-chain verification remain NOT EXECUTED. Signature/digest requirements are candidate policy, not normative adoption.
+- NCGS-F-014: current reject event schema accepts missing owner_decision_ref; candidate does not silently resolve rejection semantics.
+- First CI attempt E-038 failed two FileNotFoundError due incorrect source path; correction points to manifest-declared schema paths.
+- Next: commit corrected tests and registers, run exact-head push/PR CI, inspect all approval-binding tests, then update E-039.
+- No Documents patch, no owner approval, no PR merge.
+

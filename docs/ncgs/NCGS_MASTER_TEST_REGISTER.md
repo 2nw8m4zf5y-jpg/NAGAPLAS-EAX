@@ -106,3 +106,31 @@ On commit `ad1890b7c08ae2753cc8d3356eabec538ea2bba3`, push run 49171999865/job 1
 
 Verified on EAX head `d10f6c503fb86af73df92e63bbc2f71bb361aa60`. Push run 49172189230/job 151265324171 SUCCESS (256 tests, 0.201s): checkout SHA d10f6c... and parent ad1890.... PR run 49172194243/job 151265340156 SUCCESS (266 tests, 0.129s): checkout merge SHA d1202e... and parents 46ffe107036aee3b8078387722dc10f7a75d6b98 + d10f6c.... Git Data API commit object confirms those exact parents. PR_EVENT_BASE_SHA 5a913d... is retained as event snapshot, not misreported as actual merge parent. All 15 relation tests passed in both runs. EAX-CI-F-002: CORRECTED / VERIFIED.
 
+| NCGS-T-051 | MANDATORY | F-011 | Validate approval-decision schema meta-schema | All candidate schemas valid Draft 2020-12 | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-052 | MANDATORY | F-011 | Require decision identity, exact contract/revision/spec_hash and owner | Missing any binding field is rejected | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-053 | MANDATORY | F-011 | Reject decision_type other than APPROVE | REJECT value invalid in approval-only schema | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-054 | MANDATORY | F-011 | Scope REQUIREMENT_SET requires nonempty requirement_ids | Incomplete scope invalid | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-055 | MANDATORY | F-011 | Signature envelope validates Ed25519 shape | Wrong algorithm rejected; cryptographic verification not claimed | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-056 | MANDATORY | F-011 | Approval event requires owner_decision_ref and owner_decision_sha256 | Either missing field invalid | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-057 | MANDATORY | F-011 | Exact approval decision/event binding positive vector | No semantic binding errors | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-058 | MANDATORY | F-011 | Decision artifact byte digest mismatch | DECISION_DIGEST_MISMATCH | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-059 | MANDATORY | F-011 | Decision reference mismatch | DECISION_REFERENCE_MISMATCH | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-060 | MANDATORY | F-011 | Contract revision mismatch | REVISION_MISMATCH | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-061 | MANDATORY | F-011 | Approver actor mismatch | APPROVER_ACTOR_MISMATCH | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-062 | MANDATORY | F-011 | Approver absent from authority snapshot | APPROVER_NOT_AUTHORIZED | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-063 | MANDATORY | F-011 | Approval event timestamp precedes decision | APPROVAL_EVENT_PRECEDES_DECISION | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-064 | MANDATORY | F-011 | AI/MIXED author requires matching human attestation | Missing or mismatched attestation rejected | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-065 | MANDATORY | F-011 | Approval event actor type/state/event guard | AI actor or non-approve event rejected | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-066 | MANDATORY | F-011 | Initial bootstrap manifest schema requires bootstrap_approval | Missing object invalid | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-067 | MANDATORY | F-011 | Bootstrap manifest binds exact decision and APPROVED event | No semantic binding errors | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-068 | MANDATORY | F-011 | Bootstrap decision digest mismatch | BOOTSTRAP_BINDING_MISMATCH | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-069 | MANDATORY | F-011 | Manifest transition_head equals approved event | Mismatch rejected | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-070 | MANDATORY | F-011 | Approved bootstrap contract cannot appear active before AC-018 gate | Premature active membership rejected | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-071 | MANDATORY | F-011 | Manifest has exactly one matching contract/revision/spec_hash entry | Zero or duplicate entries rejected | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-072 | MANDATORY | F-014 | Current reject event without owner_decision_ref | Counterexample: current schema accepts event; finding F-014 | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-073 | MANDATORY | F-011 | Current baseline manifest schema omits bootstrap_approval | Current schema gap confirmed | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
+
+### HRA-005 first execution failure preserved
+
+EAX commit `74694caa2cee7ac17affb02b39296caf1cd3c957`: push run 49172895336/job 151267589693 FAILED (276 tests, 2 FileNotFoundError errors); PR run 49172903005/job 151267614265 FAILED (286 tests, same 2 errors). The tests referenced a non-existent nested `Rev0.3.2-candidate-02/schemas` directory. The exact source manifest stores baseline schema under `docs/ncgs/source/schemas` and transition-event schema at `docs/ncgs/candidate/contract-transition-event.schema.json`. Test paths have been corrected to these manifest-declared locations. No test removed.
+

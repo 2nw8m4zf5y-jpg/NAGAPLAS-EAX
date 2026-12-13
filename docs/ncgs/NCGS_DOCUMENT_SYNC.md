@@ -59,3 +59,16 @@ SYNC_VERIFIED means exact content and CI match between EAX research evidence and
 - EAX candidate: `docs/ncgs/candidate/contract-record-relations-candidate.schema.json`, blob `60a833aa1ea4adaed9272839c542eccde3c0489c`.
 - EAX graph oracle/test artifacts are research-only. This is NOT a Documents synchronization and does not approve or apply a normative change.
 
+## F-011 / F-014 approval decision synchronization
+
+Documents source remains unchanged at contract commit `3250d017b83ae67d3f2e97bdfa0fb4641f070054`, contract blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`. Source event schema blob `e512cb71acb13de45d93275512c12441358e8c4d`; baseline manifest schema blob `f19c3ffe5fae4bd863fd6937404e2f10a9a5d675`.
+
+EAX candidate-only artifacts:
+- `docs/ncgs/candidate/approval-decision.schema.json`
+- `docs/ncgs/candidate/contract-transition-event-approval-candidate.schema.json`
+- `docs/ncgs/candidate/initial-bootstrap-baseline-manifest.schema.json`
+- `.github/scripts/ncgs_approval_binding_oracle.py`
+- `.github/scripts/test_ncgs_approval_binding.py`
+
+No Documents source file was changed. Candidate schemas are not normative or owner-approved.
+

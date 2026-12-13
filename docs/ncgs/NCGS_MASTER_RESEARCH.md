@@ -271,3 +271,11 @@ On EAX head `ff3445eda8f47fcf6180abca3ae9c3b8b99b8313`:
 - Merge tree contains eight existing GigaChat test methods absent from branch head. This explains the 8-test difference.
 - The PR event payload's base SHA `5a913d3b42721c7be047d9f1177a9f023a0c4c2c` differs from the merge commit's actual first parent `1301c95df04aa909749b06ac770e5e203fe66951`. This is consistent with the base moving after event creation, but exact timing is not proven. Workflow now logs merge parents separately and labels payload base as PR_EVENT_BASE_SHA.
 
+## HRA-005 — Approval-decision artifact and binding research
+
+Exact Rev0.3.2 §28.3 requires a separate immutable approval-decision artifact bound to contract_id, exact revision and spec_hash, and referenced by the approval transition. Current schema package lacks this artifact schema; transition event has only an untyped owner_decision_ref; baseline manifest has no declared bootstrap_approval binding. EAX candidate schemas, event digest extension, initial-bootstrap manifest schema and independent semantic oracle have been prepared.
+
+A separate defect NCGS-F-014 was discovered: current transition schema accepts a reject event without owner_decision_ref despite §24.3 requiring an authorized owner decision and decision/evidence references.
+
+The first candidate test run failed due an incorrect source snapshot path assumption (E-038). Correct paths now use the source-manifest-declared files. CI pending.
+

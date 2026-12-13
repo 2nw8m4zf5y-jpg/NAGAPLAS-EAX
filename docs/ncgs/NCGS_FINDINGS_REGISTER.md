@@ -104,3 +104,25 @@ The first source-identity correction printed `CHECKED_OUT_PARENTS`, but Actions 
 
 Status: CORRECTED / VERIFIED on EAX head `d10f6c503fb86af73df92e63bbc2f71bb361aa60`. With `fetch-depth: 2`, push run 49172189230 logs checked-out commit and its direct parent. PR run 49172194243 logs merge SHA `d1202e464ee5c831b92e6d5d04ccda781019c49b` and both parents `46ffe107036aee3b8078387722dc10f7a75d6b98` + `d10f6c503fb86af73df92e63bbc2f71bb361aa60`; Git Data API confirms the exact same parents. Event payload base `5a913d3b42721c7be047d9f1177a9f023a0c4c2c` remains separately labelled `PR_EVENT_BASE_SHA`. No identity ambiguity remains in the workflow logs.
 
+## NCGS-F-011 — Approval decision artifact research update
+
+§28.3 requires a separate immutable decision artifact bound to contract_id, exact revision and spec_hash and referenced by the approval transition. Current seven-schema package has no approval-decision schema. Current event schema's owner_decision_ref is only a string and is not content-digest bound. Current baseline manifest schema has no declared bootstrap_approval object to bind the initial approval decision and APPROVED event.
+
+EAX candidate adds:
+1. `approval-decision.schema.json`: decision_id, exact contract/revision/spec_hash, approving owner, time, scope, rationale, authority/authenticated identity refs, evidence refs and Ed25519 signature envelope;
+2. approval event candidate requires owner_decision_ref plus owner_decision_sha256;
+3. initial bootstrap baseline candidate requires exact decision ref/hash and approved event ref/hash.
+Independent oracle verifies exact event/decision binding, byte digest, actor identity, authority snapshot, time order, AI human-attestation link, manifest references, transition_head and no premature activation.
+
+Security extensions (signature, authority refs and raw-byte digest) are candidate design choices, not direct source mandates. Signature verification, trusted registry resolution, append-only persistence and event-chain verification remain NOT EXECUTED.
+
+Status: CANDIDATE CREATED / CI PENDING / NOT NORMATIVE.
+
+## NCGS-F-014 — Reject transition lacks required owner-decision reference
+
+Severity: HIGH. Category: lifecycle decision provenance. Status: DISCOVERED.
+
+§24.3 requires the reject transition to have an authorized owner decision and states every event binds decision/evidence references. The current `contract-transition-event.schema.json` requires `owner_decision_ref` for `event_type=approve` only. A structurally valid `event_type=reject`, `IN_REVIEW → REJECTED` can omit owner_decision_ref. This leaves the rejection decision provenance unbound at schema level.
+
+Counterexample is retained in `.github/scripts/test_ncgs_approval_binding.py`. F-011's candidate schema currently formalizes APPROVE only; rejection artifact semantics remain an owner-controlled design question. No Documents patch.
+
