@@ -53,3 +53,6 @@
 
 
 | NCGS-E-027 | Final exact EAX head after transcript archive update | EAX NCGS audit PR run 49149126035 and push run 49149121375; repository validation PR run 49149126065 | Exact EAX commit 09813b5d219000068cb30b7e437551072cbf3008; jobs 151191691675 / 151191676290 / 151191691826 | SUCCESS; 234 tests in 0.120s PR and 0.150s push; validate SUCCESS; analyze SKIPPED | Subsequent commit changes only handoff/evidence records |
+
+
+| NCGS-E-028 | Final HRA-002 report sequence 46 | EAX Conversation Archive stream conv-20261213-sec001-docs-6c8f2a91 | Archive commit 92bde7c86f33c9ce5f10074a3d6a7bd609fb4b5b; assistant record blob bffdf696357bd7c8723976bb3745b19857c6205b | ARCHIVED / VERIFIED by exact read-back | Final response record follows corrected user transcript artifact and sequence 43 correction note |

@@ -6,11 +6,11 @@
 - Target: NAGAPLAS-CGF-001 / NCGS Rev0.3.2 proposal
 - Handoff revision: 0.3.0
 - Updated: 2026-12-13
-- Conversation stream: conv-20261213-sec001-docs-6c8f2a91. Sequences 41/42 were appended and read-back verified; sequence 41's initial backslash-escaped serialization is preserved as-is and corrected by append-only artifact `conversation-archive/corrections/conv-20261213-sec001-docs-6c8f2a91/turn-20261213-ncgs-holistic-mandate-21-user-body.md` (body blob 203d7889d20867b97e162aadd23c0728eba4fe85). Correction note is sequence 43; final holistic audit report is sequence 44. Archive commit: e3a12ab848e55b490cfb6728d6ca889532be2a3e. Final report sequence 45 was read-back verified; prior user prompt correction artifact remains authoritative for exact raw text. Earlier sequence gap 13/14 remains UNKNOWN; no reconstruction attempted.
+- Conversation stream: conv-20261213-sec001-docs-6c8f2a91. Sequences 41/42 were appended and read-back verified; sequence 41's initial backslash-escaped serialization is preserved as-is and corrected by append-only artifact `conversation-archive/corrections/conv-20261213-sec001-docs-6c8f2a91/turn-20261213-ncgs-holistic-mandate-21-user-body.md` (body blob 203d7889d20867b97e162aadd23c0728eba4fe85). Correction note is sequence 43; final holistic audit report is sequence 44. Archive commit: 92bde7c86f33c9ce5f10074a3d6a7bd609fb4b5b. Final report sequence 46 was read-back verified; prior user prompt correction artifact remains authoritative for exact raw text. Earlier sequence gap 13/14 remains UNKNOWN; no reconstruction attempted.
 
 ## Repository baselines
 - EAX main: 5a913d3b42721c7be047d9f1177a9f023a0c4c2c (unchanged).
-- EAX research branch: research/ncgs-governance-audit-20261213; verified exact EAX research HEAD before this final handoff/evidence metadata update: 09813b5d219000068cb30b7e437551072cbf3008.
+- EAX research branch: research/ncgs-governance-audit-20261213; verified exact EAX research HEAD before this final handoff/evidence metadata update: 3fb2f4b5841e652f1ad94f0c4baa49bd03ae45e8.
 - EAX PR #96: DRAFT / OPEN / UNMERGED.
 - Documents main: 58b4bc2b2f5ee63867f4d8f878b17379c7d3b102 (unchanged).
 - Documents branch: contracts/120-functions-and-ai-copilot-20261213.
