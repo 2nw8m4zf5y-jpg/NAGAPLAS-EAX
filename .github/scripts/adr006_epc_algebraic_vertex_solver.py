@@ -141,10 +141,141 @@ def _normalize_piece_cover(pieces, station_length, field):
     return None, ordered
 
 
+
+def _solve_rectangular_unique(matrix, rhs, variable_count, zero):
+    """Solve M*x=b only for a unique exact solution over the ordered field."""
+    rows = len(rhs)
+    a = [[value for value in matrix[i]] + [rhs[i]] for i in range(rows)]
+    pivot_row = 0
+    pivot_columns = []
+    for column in range(variable_count):
+        pivot = next((r for r in range(pivot_row, rows)
+                      if a[r][column] != zero), None)
+        if pivot is None:
+            return None
+        a[pivot_row], a[pivot] = a[pivot], a[pivot_row]
+        divisor = a[pivot_row][column]
+        a[pivot_row] = [value / divisor for value in a[pivot_row]]
+        for row in range(rows):
+            if row == pivot_row:
+                continue
+            factor = a[row][column]
+            if factor != zero:
+                a[row] = [a[row][j] - factor * a[pivot_row][j]
+                          for j in range(variable_count + 1)]
+        pivot_columns.append(column)
+        pivot_row += 1
+        if pivot_row == rows:
+            break
+    for row in range(rows):
+        if (all(a[row][column] == zero for column in range(variable_count))
+                and a[row][-1] != zero):
+            return None
+    if len(pivot_columns) != variable_count:
+        return None
+    result = [zero] * variable_count
+    for row, column in enumerate(pivot_columns):
+        result[column] = a[row][-1]
+    return tuple(result)
+
+
+def _encode_multiplier_entries(indices, values):
+    return [
+        {"constraint_index": index, "value": _encode_element(value)}
+        for index, value in zip(indices, values) if value != 0
+    ]
+
+
+def _build_algebraic_dual_certificate(inequalities, objective, primal_point,
+                                      zero, budget):
+    """Find y>=0, A^T*y=c and b^T*y=c^T*x over the exact ordered field."""
+    variable_count = len(objective)
+    active = [
+        index for index, (row, bound) in enumerate(inequalities)
+        if _dot(row, primal_point, zero) == bound
+    ]
+    for support_size in range(1, min(variable_count, len(active)) + 1):
+        for support in combinations(active, support_size):
+            for coordinates in combinations(range(variable_count), support_size):
+                budget[0] += 1
+                if budget[0] > budget[1]:
+                    return None, "ALGEBRAIC_CERTIFICATE_SEARCH_LIMIT"
+                matrix = [
+                    [inequalities[index][0][coordinate] for index in support]
+                    for coordinate in coordinates
+                ]
+                rhs = [objective[coordinate] for coordinate in coordinates]
+                multipliers = _solve_square(matrix, rhs, zero)
+                if multipliers is None or any(value < zero for value in multipliers):
+                    continue
+                total = [zero] * variable_count
+                bound_total = zero
+                for index, multiplier in zip(support, multipliers):
+                    for coordinate in range(variable_count):
+                        total[coordinate] = (
+                            total[coordinate] +
+                            multiplier * inequalities[index][0][coordinate]
+                        )
+                    bound_total = bound_total + multiplier * inequalities[index][1]
+                objective_value = _dot(objective, primal_point, zero)
+                if tuple(total) != tuple(objective) or bound_total != objective_value:
+                    continue
+                return {
+                    "kind": "ALGEBRAIC_DUAL_OPTIMALITY",
+                    "multipliers": _encode_multiplier_entries(support, multipliers),
+                    "objective_value": _encode_element(objective_value),
+                }, None
+    return None, "ALGEBRAIC_DUAL_CERTIFICATE_NOT_FOUND"
+
+
+def _build_algebraic_farkas_certificate(inequalities, variable_count,
+                                        zero, budget):
+    """Find y>=0, A^T*y=0 and b^T*y=-1 over the exact ordered field."""
+    count = len(inequalities)
+    rhs_all = [zero] * variable_count + [-1]
+    for support_size in range(1, min(variable_count + 1, count) + 1):
+        for support in combinations(range(count), support_size):
+            for equation_indices in combinations(range(variable_count + 1), support_size):
+                budget[0] += 1
+                if budget[0] > budget[1]:
+                    return None, "ALGEBRAIC_CERTIFICATE_SEARCH_LIMIT"
+                matrix = []
+                rhs = []
+                for equation in equation_indices:
+                    if equation < variable_count:
+                        matrix.append([
+                            inequalities[index][0][equation] for index in support
+                        ])
+                    else:
+                        matrix.append([inequalities[index][1] for index in support])
+                    rhs.append(rhs_all[equation])
+                multipliers = _solve_square(matrix, rhs, zero)
+                if multipliers is None or any(value < zero for value in multipliers):
+                    continue
+                vector_total = [zero] * variable_count
+                bound_total = zero
+                for index, multiplier in zip(support, multipliers):
+                    for coordinate in range(variable_count):
+                        vector_total[coordinate] = (
+                            vector_total[coordinate] +
+                            multiplier * inequalities[index][0][coordinate]
+                        )
+                    bound_total = bound_total + multiplier * inequalities[index][1]
+                if any(value != zero for value in vector_total) or bound_total != -1:
+                    continue
+                return {
+                    "kind": "ALGEBRAIC_FARKAS_INFEASIBILITY",
+                    "multipliers": _encode_multiplier_entries(support, multipliers),
+                    "normalization": _encode_element(bound_total),
+                }, None
+    return None, "ALGEBRAIC_FARKAS_CERTIFICATE_NOT_FOUND"
+
+
 def solve_coupled_algebraic_vertex_reference(
         pair_results, edges, external_stations,
         max_assignments=10000, max_combinations=250000,
-        max_total_combinations=250000):
+        max_total_combinations=250000,
+        max_total_certificate_combinations=250000):
     """Enumerate exact algebraic LP vertices but fail closed pending certificates.
 
     pair_results maps (i_id, j_id) to a PairwiseAlgebraicResult. Both
@@ -181,6 +312,10 @@ def solve_coupled_algebraic_vertex_reference(
             or isinstance(max_total_combinations, bool)
             or max_total_combinations <= 0):
         return {"status": NOT_CERTIFIED, "reason": "INVALID_TOTAL_VERTEX_LIMIT"}
+    if (not isinstance(max_total_certificate_combinations, int)
+            or isinstance(max_total_certificate_combinations, bool)
+            or max_total_certificate_combinations <= 0):
+        return {"status": NOT_CERTIFIED, "reason": "INVALID_TOTAL_CERTIFICATE_LIMIT"}
 
     try:
         first_result = next(iter(pair_results.values()))
@@ -350,11 +485,16 @@ def solve_coupled_algebraic_vertex_reference(
                 "max_total_combinations": max_total_combinations,
             }
 
+        objective = tuple(
+            one if coordinate == delta_index else zero
+            for coordinate in range(variable_count)
+        )
         best_key = None
         best = None
+        assignment_records = []
         feasible_assignments = 0
         vertices_checked = 0
-        unresolved_assignments = []
+        certificate_budget = [0, max_total_certificate_combinations]
         piece_products = product(
             *(range(len(pair_map[pair])) for pair in ordered_pairs)
         )
@@ -383,12 +523,27 @@ def solve_coupled_algebraic_vertex_reference(
             )
             vertices_checked += len(vertices)
             if not vertices:
-                # Without an algebraic Farkas witness this assignment cannot
-                # be called infeasible and cannot be omitted from a proof.
-                unresolved_assignments.append(assignment_index)
+                farkas, failure = _build_algebraic_farkas_certificate(
+                    constraints, variable_count, zero, certificate_budget
+                )
+                if farkas is None:
+                    return {
+                        "status": NOT_CERTIFIED,
+                        "reason": failure,
+                        "assignment_index": assignment_index,
+                        "certificate_attempts": certificate_budget[0],
+                    }
+                assignment_records.append({
+                    "assignment_index": assignment_index,
+                    "piece_indices": list(piece_indices),
+                    "status": "INFEASIBLE",
+                    "certificate": farkas,
+                })
                 continue
 
             feasible_assignments += 1
+            assignment_best = None
+            assignment_best_key = None
             for point in vertices:
                 station_values = {
                     station: point[station_index[station]]
@@ -403,82 +558,159 @@ def solve_coupled_algebraic_vertex_reference(
                     delta,
                     -total_trim,
                     tuple(-value for value in lex_vector),
-                    -assignment_index,
                 )
-                if best_key is None or key > best_key:
-                    best_key = key
-                    combined = dict(fixed_external)
-                    combined.update(station_values)
-                    best = {
-                        "delta": delta,
-                        "station_values": combined,
-                        "pair_station_values": station_values,
-                        "selected_piece_indices": {
-                            pair: index
-                            for pair, index in zip(ordered_pairs, piece_indices)
-                        },
-                        "assignment_index": assignment_index,
-                        "primal_point": tuple(point),
-                    }
+                if assignment_best_key is None or key > assignment_best_key:
+                    assignment_best_key = key
+                    assignment_best = point
 
-        if best is None:
-            return {
-                "status": NOT_CERTIFIED,
-                "reason": "NO_ALGEBRAIC_VERTEX_CANDIDATE_WITHOUT_FARKAS_CERTIFICATE",
-                "assignment_count": assignment_count,
-                "feasible_assignments": feasible_assignments,
-                "vertices_checked": vertices_checked,
-                "unresolved_assignment_indices": unresolved_assignments,
+            dual, failure = _build_algebraic_dual_certificate(
+                constraints, objective, assignment_best, zero, certificate_budget
+            )
+            if dual is None:
+                return {
+                    "status": NOT_CERTIFIED,
+                    "reason": failure,
+                    "assignment_index": assignment_index,
+                    "certificate_attempts": certificate_budget[0],
+                }
+            assignment_value = _dot(objective, assignment_best, zero)
+            encoded_point = [_encode_element(value) for value in assignment_best]
+            assignment_records.append({
+                "assignment_index": assignment_index,
+                "piece_indices": list(piece_indices),
+                "status": "OPTIMAL",
+                "primal_point": encoded_point,
+                "objective_value": _encode_element(assignment_value),
+                "certificate": dual,
+            })
+
+            station_values = {
+                station: assignment_best[station_index[station]]
+                for station in station_ids
             }
+            total_trim = sum(
+                (station_values[station] for station in station_ids), zero
+            )
+            lex_vector = tuple(station_values[station] for station in station_ids)
+            key = (
+                assignment_value,
+                -total_trim,
+                tuple(-value for value in lex_vector),
+                -assignment_index,
+            )
+            if best_key is None or key > best_key:
+                best_key = key
+                combined = dict(fixed_external)
+                combined.update(station_values)
+                best = {
+                    "delta": assignment_value,
+                    "station_values": combined,
+                    "pair_station_values": station_values,
+                    "selected_piece_indices": {
+                        pair: index
+                        for pair, index in zip(ordered_pairs, piece_indices)
+                    },
+                    "assignment_index": assignment_index,
+                    "primal_point": tuple(assignment_best),
+                }
 
-        candidate_status = (
-            "POSITIVE_SLACK_CANDIDATE" if best["delta"] > zero
-            else "NONPOSITIVE_SLACK_CANDIDATE"
-        )
-        reason = (
-            "ALGEBRAIC_FARKAS_CERTIFICATE_NOT_IMPLEMENTED"
-            if unresolved_assignments
-            else "ALGEBRAIC_PRIMAL_DUAL_CERTIFICATE_NOT_IMPLEMENTED"
-        )
-        encoded_candidate = {
-            "assignment_index": best["assignment_index"],
-            "delta": _encode_element(best["delta"]),
-            "station_values": {
-                station: (
-                    _encode_rational(value)
-                    if isinstance(value, Fraction)
-                    else _encode_element(value)
-                )
-                for station, value in best["station_values"].items()
-            },
-            "pair_station_values": {
-                station: _encode_element(value)
-                for station, value in best["pair_station_values"].items()
-            },
-            "primal_point": [
-                _encode_element(value) for value in best["primal_point"]
-            ],
-            "selected_piece_indices": [
-                {"pair": list(pair), "piece_index": index}
-                for pair, index in sorted(best["selected_piece_indices"].items())
-            ],
-        }
-        return {
-            "status": NOT_CERTIFIED,
-            "reason": reason,
-            "candidate_status": candidate_status,
+        bundle = {
+            "schema": "nagaplas.epc-coupled-algebraic-lp-certificate.v1",
             "field_generators": [
                 _encode_rational(value) for value in field.generators
             ],
+            "variable_count": variable_count,
             "station_ids": list(station_ids),
-            "pair_count": len(ordered_pairs),
-            "nonparticipant_ids": sorted(nonparticipants),
+            "objective_coefficients": [
+                _encode_element(value) for value in objective
+            ],
             "assignment_count": assignment_count,
-            "feasible_assignments": feasible_assignments,
-            "vertices_checked": vertices_checked,
-            "unresolved_assignment_indices": unresolved_assignments,
-            "candidate": encoded_candidate,
+            "assignments": assignment_records,
+            "global_optimum": None if best is None else {
+                "assignment_index": best["assignment_index"],
+                "primal_point": [
+                    _encode_element(value) for value in best["primal_point"]
+                ],
+                "objective_value": _encode_element(best["delta"]),
+            },
+            "selection_semantics": (
+                "PRIMARY_DELTA_CERTIFIED; SECONDARY_TIE_BREAK_NOT_CERTIFIED"
+            ),
         }
+        if best is None:
+            result = {
+                "status": "STRICT_SUFFICIENT_SYSTEM_INFEASIBLE",
+                "reason": "ALL_FINITE_PIECE_ASSIGNMENTS_HAVE_FARKAS_CERTIFICATES",
+                "field_generators": bundle["field_generators"],
+                "station_ids": list(station_ids),
+                "assignment_count": assignment_count,
+                "feasible_assignments": 0,
+                "vertices_checked": vertices_checked,
+                "candidate": None,
+                "certificate_bundle": bundle,
+            }
+        else:
+            candidate_status = (
+                "POSITIVE_SLACK_CANDIDATE" if best["delta"] > zero
+                else "NONPOSITIVE_SLACK_CANDIDATE"
+            )
+            encoded_candidate = {
+                "assignment_index": best["assignment_index"],
+                "delta": _encode_element(best["delta"]),
+                "station_values": {
+                    station: (
+                        _encode_rational(value)
+                        if isinstance(value, Fraction)
+                        else _encode_element(value)
+                    )
+                    for station, value in best["station_values"].items()
+                },
+                "pair_station_values": {
+                    station: _encode_element(value)
+                    for station, value in best["pair_station_values"].items()
+                },
+                "primal_point": [
+                    _encode_element(value) for value in best["primal_point"]
+                ],
+                "selected_piece_indices": [
+                    {"pair": list(pair), "piece_index": index}
+                    for pair, index in sorted(best["selected_piece_indices"].items())
+                ],
+            }
+            result = {
+                "status": (
+                    "FEASIBLE" if best["delta"] > zero
+                    else "STRICT_SUFFICIENT_SYSTEM_INFEASIBLE"
+                ),
+                "reason": "ALGEBRAIC_PRIMAL_DUAL_AND_FARKAS_CERTIFICATES_GENERATED",
+                "candidate_status": candidate_status,
+                "field_generators": bundle["field_generators"],
+                "station_ids": list(station_ids),
+                "pair_count": len(ordered_pairs),
+                "nonparticipant_ids": sorted(nonparticipants),
+                "assignment_count": assignment_count,
+                "feasible_assignments": feasible_assignments,
+                "vertices_checked": vertices_checked,
+                "candidate": encoded_candidate,
+                "certificate_bundle": bundle,
+            }
+
+        from adr006_epc_algebraic_lp_certificate_verifier import (
+            verify_coupled_algebraic_certificate,
+        )
+        if not verify_coupled_algebraic_certificate(
+                pair_results, normalized_edges, fixed_external, result):
+            return {
+                "status": NOT_CERTIFIED,
+                "reason": "INDEPENDENT_ALGEBRAIC_CERTIFICATE_VERIFIER_REJECTED",
+                "candidate": result.get("candidate"),
+                "certificate_bundle": bundle,
+            }
+        result["certificate_verification"] = "INDEPENDENT_VERIFIER_PASS"
+        result["selection_semantics"] = (
+            "PRIMARY_DELTA_CERTIFIED; SECONDARY_TIE_BREAK_NOT_CERTIFIED"
+        )
+        return result
     except (AttributeError, TypeError, ValueError, ZeroDivisionError, OverflowError,
             ArithmeticError) as error:
         return {"status": NOT_CERTIFIED, "reason": str(error)}
