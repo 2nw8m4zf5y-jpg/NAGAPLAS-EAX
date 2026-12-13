@@ -6,7 +6,7 @@ Current proposed revision: 0.3.2
 Predecessor revision: 0.3.1
 Predecessor source blob: 3d11af10bd26cc26ca5cd3a1fe55aee54f1a9c7c
 Documents branch: contracts/120-functions-and-ai-copilot-20261213
-Documents commit: d4dbb3c34d12bbf28941425eca99df43a149a954
+Documents commit: 3250d017b83ae67d3f2e97bdfa0fb4641f070054
 Documents PR: #4, DRAFT / OPEN / UNMERGED
 Documents/main: 58b4bc2b2f5ee63867f4d8f878b17379c7d3b102 (unchanged)
 
@@ -14,9 +14,9 @@ Documents/main: 58b4bc2b2f5ee63867f4d8f878b17379c7d3b102 (unchanged)
 
 | File | Read-back blob SHA | Sync |
 |---|---|---|
-| contracts/NCGS/NCGS_Contract_Governance_Standard_Rev0.3.md | ada08305479286482475d92a43a09bcbe681f9d6 | VERIFIED |
+| contracts/NCGS/NCGS_Contract_Governance_Standard_Rev0.3.md | 2eab2b84e087d60aba96e736aa000d7ae119d95d | VERIFIED |
 | contracts/NCGS/README.md | 988e8af6038c234d2596c8108b615d747b09d7d2 | VERIFIED |
-| contracts/NCGS/tests/test_ncgs_schemas.py | 84a803b8a01d55e533a81dae4b6779c02708ac90 | VERIFIED |
+| contracts/NCGS/tests/test_ncgs_schemas.py | 3dd3941637a438c673be787050634e6823e8b638 | VERIFIED |
 | .github/workflows/ncgs-contract-validation.yml | 46bec25708807fe559987f53ec519b1860c615c4 | VERIFIED |
 | contracts/NCGS/schemas/baseline-manifest.schema.json | f19c3ffe5fae4bd863fd6937404e2f10a9a5d675 | VERIFIED |
 | contracts/NCGS/schemas/contract-record.schema.json | f8fdae16428374bb006444b9537bc4e94320e443 | VERIFIED |
@@ -28,10 +28,10 @@ Documents/main: 58b4bc2b2f5ee63867f4d8f878b17379c7d3b102 (unchanged)
 
 ## Exact CI on current Documents proposal
 
-- PR workflow run 49146757782: SUCCESS; job 151184126292; 13 tests in 0.141 seconds; exact head d4dbb3c34d12bbf28941425eca99df43a149a954.
-- Push workflow run 49146752118: SUCCESS; job 151184106997; 13 tests in 0.141 seconds; same exact head.
+- Push run 49148371499: SUCCESS; job 151189274316; 13 tests in 0.224 seconds; exact head 3250d017b83ae67d3f2e97bdfa0fb4641f070054.
+- PR run 49148376907: IN PROGRESS at this register update; do not infer its outcome.
 - Python 3.12.16; jsonschema 4.23.0 with format extras.
-- Combined Actions log exposes the test runner output; stdout/stderr are not separately surfaced.
+- Combined Actions log exposes test runner output; stdout/stderr are not separately surfaced.
 
 ## Change synchronization
 
@@ -39,13 +39,14 @@ Documents/main: 58b4bc2b2f5ee63867f4d8f878b17379c7d3b102 (unchanged)
 |---|---|---|---|---|
 | NCGS-CHG-001 | Rev0.3.1 immutable status/hash correction | VERIFIED | Prior 12/12 CI | SYNC_VERIFIED — PR branch only |
 | NCGS-CHG-002 | Full transition tuple matrix | VERIFIED | Prior 12/12 CI | SYNC_VERIFIED — PR branch only |
-| NCGS-CHG-003 | INITIALIZE and TRANSITION_REJECTED semantics | VERIFIED | Prior 12/12 CI | SYNC_VERIFIED — PR branch only |
-| NCGS-CHG-004 | AC-018/AC-022 bootstrap path | NOT APPLIED | NOT EXECUTED | NOT READY |
-| NCGS-CHG-005 | Nested schema strictness policy | NOT APPLIED | NOT EXECUTED | NOT READY |
+| NCGS-CHG-003 | AC-018/AC-022 bootstrap path | NOT APPLIED | NOT EXECUTED | NOT READY |
+| NCGS-CHG-004 | Nested schema strictness policy | NOT APPLIED | NOT EXECUTED | NOT READY |
 | NCGS-CHG-006 | §9 document-control reconciliation | VERIFIED | PASS | SYNC_VERIFIED — PR branch only |
 | NCGS-CHG-007 | FormatChecker and all 12 format-field tests | VERIFIED | PASS | SYNC_VERIFIED — PR branch only |
 | NCGS-CHG-008 | AC-ID uniqueness table-row parser | VERIFIED | PASS | SYNC_VERIFIED — PR branch only |
+| NCGS-CHG-014 | §27 heading aligned with Rev0.3.2 identity | VERIFIED | Push PASS; PR pending | APPLIED_TO_DOCUMENTS; SYNC_VERIFIED pending PR run |
 
-EAX research snapshot: `docs/ncgs/source/revisions/Rev0.3.2/`; manifest blob d09b80a90e0b773c8ecdb4cd4e7077593e723233.
+EAX exact snapshot for initial Rev0.3.2 candidate: `docs/ncgs/source/revisions/Rev0.3.2/`; manifest blob d09b80a90e0b773c8ecdb4cd4e7077593e723233.
+EAX exact snapshot for corrected candidate-02: `docs/ncgs/source/revisions/Rev0.3.2-candidate-02/`; manifest blob 1605ae18c2dbfd79918c693e7261a652fd1c0c6f.
 
 SYNC_VERIFIED means exact content and CI match between EAX research evidence and the Documents PR branch. It does not mean PR merge, owner approval, NCGS approval or activation.

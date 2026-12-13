@@ -51,3 +51,8 @@ This register is not frozen. NCGS-AC-016 remains NOT EXECUTED because event-chai
 | NCGS-T-027 | MANDATORY | AC-018/022 | Generate bootstrap and approved baseline with two pilot contracts | Deterministic manifest; no inferred ACTIVE state | Independent baseline generator/verifier | NOT EXECUTED |
 
 Register status remains DRAFT / NOT FROZEN. The new tests are an expansion of the current finite research tranche; final test inventory and closure criteria have not been frozen. A reproduced schema counterexample is not a passing conformance result.
+
+
+| NCGS-T-028 | MANDATORY | F-006 / D-012 | Check §27 heading and revision identity table agree on 0.3.2 | Heading and table identify the same revision | Source text assertion in Documents CI | PASS — push run 49148371499; PR CI pending at register update |
+| NCGS-T-029 | MANDATORY | F-013 | Finite-state model of AC-018/AC-022 where AC-022 baseline validation means final AC-018 manifest | No pre-approval path; record result as conditional counterexample only | Explicit assumption-labelled finite-state reachability model | EXECUTED — conditional deadlock reproduced; not a universal proof; EAX CI pending |
+| NCGS-T-030 | OWNER DECISION | F-013 | Compare bootstrap options A/B/C, exact revision binding and provisional/final baseline semantics | Explicit owner decision and revised normative contract | Human owner decision | NOT EXECUTED / OWNER REVIEW REQUIRED |

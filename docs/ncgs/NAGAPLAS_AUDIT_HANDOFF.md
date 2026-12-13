@@ -14,11 +14,11 @@
 - EAX PR #96: DRAFT / OPEN / UNMERGED.
 - Documents main: 58b4bc2b2f5ee63867f4d8f878b17379c7d3b102 (unchanged).
 - Documents branch: contracts/120-functions-and-ai-copilot-20261213.
-- Documents branch HEAD: d4dbb3c34d12bbf28941425eca99df43a149a954.
+- Documents branch HEAD: 3250d017b83ae67d3f2e97bdfa0fb4641f070054.
 - Documents PR #4: DRAFT / OPEN / UNMERGED.
 - Normative source path: contracts/NCGS/NCGS_Contract_Governance_Standard_Rev0.3.md.
-- Current proposed revision: 0.3.2.
-- Current source blob SHA: ada08305479286482475d92a43a09bcbe681f9d6.
+- Current proposed revision: 0.3.2. Corrected candidate-02 snapshot is preserved under `docs/ncgs/source/revisions/Rev0.3.2-candidate-02/`.
+- Current source blob SHA: 2eab2b84e087d60aba96e736aa000d7ae119d95d.
 
 ## Completed this session
 1. Recovered and verified the existing NCGS archive workstream; no blank-slate restart.
@@ -43,9 +43,10 @@
 - F-010: relation schema lacks source/target requirement IDs and exit_condition.
 - F-011: approval-decision schema and complete record model absent.
 - F-012: metadata sidecar and events directory absent in live Documents PR tree; no approval/activation can be established.
+- F-013: AC-018/AC-022 bootstrap has a conditional circularity under final-manifest interpretation and a Rev0.2.0-only exception; owner decision required.
 
 ## Test and evidence status
-- Documents PR run 49146757782 and push run 49146752118: SUCCESS; 13 tests in 0.141 seconds; exact Documents head d4dbb3c34d12bbf28941425eca99df43a149a954.
+- Documents push run 49148371499: SUCCESS; 13 tests in 0.224 seconds; exact Documents head 3250d017b83ae67d3f2e97bdfa0fb4641f070054. PR run 49148376907 was IN PROGRESS at handoff drafting.
 - EAX PR run 49147071528 and push run 49147066357: SUCCESS; 232 tests in 0.092 seconds; exact EAX head 27e315f9d7e945ecc07f0e3bc3f40450be1a557b.
 - Failed Documents runs 49146477316 / 49146540009 and EAX runs 49147016557 / 49147020742 remain recorded. Their failures were corrected; no failed evidence was deleted.
 - MTR revision 0.2.0 remains DRAFT / NOT FROZEN.

@@ -36,3 +36,7 @@
 
 
 | NCGS-E-020 | Final post-archive handoff CI | EAX NCGS audit PR run 49148111319 and push run 49148103891; repository validation PR run 49148111317 | EAX exact push commit 62a01477c0800c3ef67ad40cd50d1d44780a6203; jobs 151188450698 / 151188427162 / 151188450926 | SUCCESS; 232 tests in 0.141s push; PR job SUCCESS; validate SUCCESS; analyze SKIPPED | Confirms latest EAX handoff/evidence records and NCGS test suite; PR audit run on same SHA passed |
+
+
+| NCGS-E-021 | §27 revision identity heading correction | Documents push CI run 49148371499 | Exact Documents commit 3250d017b83ae67d3f2e97bdfa0fb4641f070054; source blob 2eab2b84e087d60aba96e736aa000d7ae119d95d; test blob 3dd3941637a438c673be787050634e6823e8b638; job 151189274316 | SUCCESS; 13 tests in 0.224s | PR run 49148376907 was IN_PROGRESS at evidence capture; push success does not replace PR result |
+| NCGS-E-022 | AC-018/AC-022 conditional bootstrap model | EAX test `test_f013_bootstrap_cycle_under_final_baseline_interpretation` | EAX source/test commit 3846e10d19a38baa92825c5bfd7b2dd041df00c6 | CI PENDING at evidence capture | Model only establishes deadlock under interpretation I-1; provisional-baseline interpretation remains UNDERSPECIFIED |
