@@ -79,3 +79,8 @@ This fixture verifies the stated counterexample only. It is not a complete multi
 - Independent Auditor acceptance: NOT CONDUCTED.
 - Owner acceptance: NOT PERFORMED.
 - Implementation Gate: NOT AUTHORIZED.
+
+
+## 8. Follow-on coupled reference solver
+
+Candidate Rev 2.5 and ADR006_STAGE3_COUPLED_REFERENCE_SOLVER_20261213.md add a small exact rational coupled reference solver that consumes fixed I_N inputs and exhaustively checks finite piece assignments and bounded LP vertices. The missing-input gate is enforced by code and tests. This does not resolve R-10/R-27 source semantics or replace the owner decisions.
