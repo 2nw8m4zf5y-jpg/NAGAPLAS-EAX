@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261213-ncgs-holistic-mandate-assistant-21",
+  "conversation_id": "conv-20261213-sec001-docs-6c8f2a91",
+  "turn_id": "turn-20261213-ncgs-holistic-mandate-21",
+  "sequence": 42,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-13T18:36:00.000Z",
+  "previous_record_id": "rec-20261213-ncgs-holistic-mandate-user-21",
+  "previous_record_blob_sha": "5ddb4c357d9d6a2e7e26f7f35fca6101c3468964",
+  "content_format": "text/markdown",
+  "content": "## NCGS STATUS — HRA-001\n\n**Итог:** выполнен первый целостный исследовательский проход по существующему NCGS. Миссия не завершена.\n\n### Documents\n\n- Сохранён исходный нормативный файл: `contracts/NCGS/NCGS_Contract_Governance_Standard_Rev0.3.md`.\n- Подготовлена редакция **Rev0.3.2**. §29.1 устраняет противоречие между §9 и правилами неизменяемости из §§24.4/28.2.\n- Исправлена проверка форматов: FormatChecker проверяет все 12 полей date/date-time.\n- Исправлена проверка уникальности AC-ID: анализируются только строки таблиц критериев.\n- CI PR #4 и push: SUCCESS, 13 тестов, точный HEAD `d4dbb3c34d12bbf28941425eca99df43a149a954`.\n- Исходный файл SHA: `ada08305479286482475d92a43a09bcbe681f9d6`.\n\n### EAX\n\nОбновлены Master Research, Findings, Requirements, Decision Log, Change Ledger, Master Test Register, Evidence Register, Document Sync и Handoff. Сохранён точный снимок Rev0.3.2.\n\n- EAX HEAD: `1a56297313d9019c01026fba06a5c93baf9daad0`.\n- CI PR #96 и push: SUCCESS, 232 теста на точном HEAD.\n- Master Test Register Rev0.2.0 остаётся DRAFT / NOT FROZEN.\n\n### Критические открытые вопросы\n\n1. **F-005/F-007:** 11 вложенных объектов JSON Schema принимают неизвестные свойства. Политика расширений ещё не определена.\n2. **F-010:** схема связей не содержит source/target requirement IDs и exit condition.\n3. **F-011:** отсутствует отдельная схема неизменяемого approval decision.\n4. **F-012:** metadata sidecar и каталог lifecycle events отсутствуют в текущем дереве Documents.\n5. **F-004:** не разрешена bootstrap-связь AC-018/AC-022.\n6. JCS cross-platform vectors и независимый event-chain verifier ещё не выполнены.\n\nНеудачные CI-попытки сохранены в Evidence Register. Исправленные проверки повторно прошли.\n\n### Границы полномочий\n\n- Documents PR #4: OPEN / DRAFT / UNMERGED.\n- EAX PR #96: OPEN / DRAFT / UNMERGED.\n- Обе основные ветки не изменены.\n- NCGS остаётся PROPOSED / NOT OWNER-APPROVED.\n- AC-001…AC-022 не объявляются выполненными.\n- GigaChat не вызывался; Analyze job был пропущен политикой workflow.\n- Слияние, утверждение и активация не выполнялись.\n\n**Следующий шаг:** продолжить F-005, разработать полную модель relation edges и approval-decision record, затем перейти к независимым JCS и event-chain проверкам.\n\nАрхив: ARCHIVED / VERIFIED, записи 41–42."
+}
