@@ -150,3 +150,7 @@ Verified on EAX head `2390537f8efd556a067781d4f98206b7b9b138ef`: push run 491734
 | NCGS-T-079 | MANDATORY | F-012 | Inspect non-schema JSON artifacts for lifecycle/metadata record fields | Both non-schema JSON files lack event_id, event_hash, owner_decision_ref and meta_hash | Captured content-check evidence | NOT EXECUTED; CI PENDING |
 | NCGS-T-080 | MANDATORY | F-012 | Source snapshot identity binding | Repository/ref/commit/tree SHA match exact inventory source | Snapshot inventory test | NOT EXECUTED; CI PENDING |
 
+### NCGS-T-077 failed execution event — preserved
+
+EAX head `8e0527f1f5389f6b12c84aa298b0c13bc090070b`: push run 49173995255/job 151271138425 FAILED (286 tests, one failure); PR run 49174002827/job 151271162357 FAILED (296 tests, same failure). Root cause: substring matching for "pilot" misclassified the directory `AI-COPILOT-CPP20`. Classifier corrected to token-boundary matching; the test remains unchanged and is rerun pending.
+

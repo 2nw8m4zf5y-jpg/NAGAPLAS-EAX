@@ -64,3 +64,8 @@ Status: VERIFIED. Workflow checkout uses `fetch-depth: 2`; direct parents are pr
 - Cryptographic signature, trusted authority, persistent immutability and event-chain validation remain separate NOT EXECUTED obligations.
 
 | NCGS-CHG-019 | Capture complete Documents tree inventory and verify F-012 adoption gap | VERIFIED SNAPSHOT / NO DOCUMENTS PATCH | NCGS-F-012; source tree commit 3250d017b83ae67d3f2e97bdfa0fb4641f070054; inventory evidence NCGS-E-041 | EAX inventory JSON + classifier/tests only | CI PENDING | No normative change or implementation authorization implied |
+
+## NCGS-CHG-019 classifier correction
+
+First CI on EAX head `8e0527f1f5389f6b12c84aa298b0c13bc090070b` failed one test in both push and PR because substring "pilot" matched "copilot". Classifier now matches pilot as a path token rather than substring. Failed attempt preserved in E-042; rerun required.
+

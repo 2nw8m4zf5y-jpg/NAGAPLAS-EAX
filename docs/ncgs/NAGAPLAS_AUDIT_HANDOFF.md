@@ -203,3 +203,11 @@
 - F-012 is an adoption gap, not a normative contradiction. AC-016/018/022 remain NOT EXECUTED.
 - Next: commit inventory/test/register updates, run CI, then continue F-007 nested-schema extension policy analysis. No Documents changes.
 
+## HRA-006 CI failure preserved
+
+- EAX head `8e0527f1f5389f6b12c84aa298b0c13bc090070b`.
+- Push run `49173995255` / job `151271138425`: FAILED; 286 tests, one failure.
+- PR run `49174002827` / job `151271162357`: FAILED; 296 tests, same failure.
+- False positive: substring `pilot` matched `AI-COPILOT-CPP20` directory.
+- Classifier corrected to match `pilot` as a delimited path token; inventory remains unchanged. Rerun pending.
+

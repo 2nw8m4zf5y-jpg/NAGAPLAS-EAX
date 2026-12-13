@@ -49,3 +49,12 @@ PROVEN FOR THIS SOURCE SNAPSHOT: the Documents branch has no metadata sidecar in
 CLASSIFICATION: adoption/implementation evidence gap, not an internal normative contradiction. The standard remains PROPOSED / NOT OWNER-APPROVED; the absence of implementation artifacts does not invalidate the proposal, but it means AC-016, AC-018 and AC-022 remain NOT EXECUTED and adoption gates are not satisfied.
 
 No metadata sidecars or events were fabricated. No Documents file was modified.
+
+## 2. First CI attempt and correction
+
+On EAX commit `8e0527f1f5389f6b12c84aa298b0c13bc090070b`:
+- Push run `49173995255`, job `151271138425`: FAILED; 286 tests, one failure.
+- PR run `49174002827`, job `151271162357`: FAILED; 296 tests, same failure.
+- The classifier used substring matching for `pilot`, which incorrectly matched `AI-COPILOT-CPP20`. This was a false positive in the test helper.
+- Corrective change uses token-boundary matching. The captured inventory and tests remain intact; rerun pending.
+

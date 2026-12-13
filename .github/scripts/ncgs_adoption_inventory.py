@@ -3,6 +3,7 @@
 This is a snapshot characterization helper. It does not query GitHub or
 claim that a later repository state is unchanged.
 """
+import re
 
 
 def classify_paths(paths):
@@ -20,5 +21,8 @@ def classify_paths(paths):
             p for p in paths
             if p.endswith("/baseline-manifest.json") or p.endswith("/baseline-manifest.yaml")
         ],
-        "pilot_validation_artifacts": [p for p in paths if "pilot" in p.lower()],
+        "pilot_validation_artifacts": [
+            p for p in paths
+            if re.search(r"(^|[/_.-])pilots?([/_.-]|$)", p, re.IGNORECASE)
+        ],
     }

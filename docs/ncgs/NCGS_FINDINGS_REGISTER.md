@@ -151,3 +151,7 @@ Observed:
 
 Classification: adoption/implementation evidence gap, not a contradiction in the proposed standard. AC-016, AC-018 and AC-022 remain NOT EXECUTED. No sidecars/events were fabricated; no Documents source was modified.
 
+### NCGS-F-012 inventory classifier correction
+
+First CI attempt failed because the pilot artifact classifier matched substring `pilot` inside `AI-COPILOT-CPP20`. This was a false positive in the research classifier, not an inventory error. Corrected to token-boundary matching for path components. The original complete tree inventory remains unchanged; no test removed. Corrective CI pending.
+

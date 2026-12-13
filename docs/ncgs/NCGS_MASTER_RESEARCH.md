@@ -295,3 +295,7 @@ The complete Documents branch tree at commit `3250d017b83ae67d3f2e97bdfa0fb4641f
 
 F-012 is therefore VERIFIED as an adoption/implementation evidence gap. It is not a contradiction in the proposed NCGS while the standard remains PROPOSED / NOT OWNER-APPROVED. AC-016, AC-018 and AC-022 remain NOT EXECUTED. No Documents file was modified.
 
+## HRA-006 first CI attempt and correction
+
+Initial EAX CI on commit `8e0527f1f5389f6b12c84aa298b0c13bc090070b` failed one test in push and PR. The path classifier treated `AI-COPILOT-CPP20` as a pilot artifact because it used substring matching. This was a false positive in the classifier, not in the captured inventory. The classifier now uses token-boundary matching; no test or evidence was removed.
+
