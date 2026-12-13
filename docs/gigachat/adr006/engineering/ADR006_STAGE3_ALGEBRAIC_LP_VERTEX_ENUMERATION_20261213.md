@@ -93,3 +93,14 @@ The next bounded work item is algebraic primal/dual/Farkas proof-object generati
 The first integration slice exposed a resource-accounting gap: a cap on bases per assignment did not bound the product of the number of active-piece assignments and the number of bases per assignment. The solver now computes that product before enumeration and applies a separate max_total_combinations budget (default 250,000). Exceeding it returns NOT CERTIFIED without partial results.
 
 Exact code/test commit 5960f0ce22aa8b8277cb2bc26d6958e69a6186b5; workflow run 49140922668; validate SUCCESS; 333 tests in 30.510 seconds, terminal result OK; all eight dedicated algebraic coupled-vertex methods passed. The two-independent-radical fixture reaches shared-field LP assembly and the aggregate cap; it does not claim a full multi-radical vertex search. The default budget is a finite guard, not a measured performance optimum.
+
+
+## 8. Algebraic primal/dual/Farkas proof objects and independent verification
+
+The follow-on implementation is documented in ADR006_STAGE3_ALGEBRAIC_LP_CERTIFICATES_20261213.md.
+
+- The algebraic reference solver now emits an explicit primal-feasibility object and dual-optimality object for every feasible active-piece assignment, or a normalized Farkas object for every infeasible assignment.
+- The verifier reconstructs the assignment constraints from the raw inputs and uses its own Fraction-based multiquadratic arithmetic implementation. It imports neither the solver nor the research field module.
+- All assignments are represented exactly once; a positive primary optimum is reported as FEASIBLE only after the independent verifier accepts every proof. Zero maximum or all-Farkas assignments yield STRICT_SUFFICIENT_SYSTEM_INFEASIBLE. Any cap or verification failure remains NOT CERTIFIED.
+- Exact CI on commit a40e3d2cdb15ea5e1c8ce956c2b7b4401febaea6, run 49144652133: validate SUCCESS; 343 tests in 76.472 seconds, OK; all 10 certificate methods and all 8 algebraic vertex methods PASS.
+- Certificate scope is the primary common-slack delta. Secondary total-trim and stable-ID lexicographic objectives remain uncertified; branch-and-bound and production conformance remain open.
