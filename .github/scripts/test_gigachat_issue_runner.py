@@ -1870,6 +1870,34 @@ class ContractOutputGateTests(unittest.TestCase):
         self.assertIn("R-07 | JoinPriority tuple", entries[0])
         self.assertNotIn("PART-001.md:1-10", entries[0])
 
+    def test_source_coverage_response_accepts_range_in_part_heading_and_normalizes_exact_source(self):
+        lines = [
+            "# ADR-006 title",
+            "",
+            "**Status:** provenance metadata",
+            "A substantive source statement describing the contract's scope and provenance.",
+            "Another substantive statement with enough content for a local evidence excerpt.",
+            "A third substantive statement explaining the source's normative limitations.",
+            "A fourth substantive statement preserving the distinction between proposal and approval.",
+            "A fifth substantive statement about the declared audit baseline.",
+            "A sixth substantive statement that is still part of the selected source range.",
+            "A seventh substantive statement with useful source context for the reviewer.",
+            "An eighth substantive statement completing the bounded evidence window."
+        ]
+        source = "\n".join(f"{number:04d} | {line}" for number, line in enumerate(lines, start=1))
+        answer = (
+            "## SOURCE COVERAGE ADDENDUM\n"
+            "### PART-001.md:0004-0011\n"
+            "The range is included in the heading, as emitted by the model."
+        )
+        entries = runner.contract_normalize_source_coverage_response(
+            answer, "PART-001.md", [("PART-001.md", source)]
+        )
+        self.assertEqual("### PART-001.md", entries[0].splitlines()[0])
+        self.assertIn("PART-001.md:4-11", entries[0])
+        self.assertIn("A substantive source statement describing", entries[0])
+        self.assertIn("ЦИТАТА:", entries[0])
+
     def test_source_coverage_response_rejects_global_or_out_of_file_ranges(self):
         source = "\n".join(
             f"{number:04d} | Substantive local source statement {number}."
