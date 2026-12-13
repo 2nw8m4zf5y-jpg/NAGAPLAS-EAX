@@ -150,7 +150,7 @@ The secondary problems are minimization LPs. Their dual sign convention is inten
 \[
 y\ge0,\quad A^Ty=-g,\quad b^Ty=-v.
 \]
-For any feasible \(x\), these identities imply \(g^Tx\ge v\). A primal witness with \(g^Tx=v\) proves attainability. The verifier need not trust a solver's objective comparison, vertex ordering, or search trace.
+For any feasible \(x\), these identities imply \(g^Tx\ge v\). A primal witness with \(g^Tx=v\) proves attainability. The verifier need not trust a solver's objective comparison, vertex ordering, or search trace. It MUST compare algebraic objective values with the exact ordered-field comparator; `_sign` is valid for sign classification only and MUST NOT be used as a substitute for ordering unequal positive values.
 
 The equality constraints are ordinary pairs of linear inequalities over \(K\), so no new arithmetic domain is introduced. Existing exact field addition, multiplication, inversion, equality and sign operations are sufficient.
 
@@ -250,7 +250,7 @@ Every test must preserve the exact source input and seed. The verifier must reje
 - Stable-ID lexicographic station certificates: IMPLEMENTED / CI-VERIFIED, including global tie-set reduction and deterministic final assignment-index selection.
 - Earlier implementation commit: `3f0fa2444e5a949195b40947110c7cde66856fdb`; PR `#97` (stacked on PR `#81`). The current branch adds strict UTF-8 station-ID validation/order and empty-result semantics; its current-head CI is pending.
 - Workflow run `49149314703` is queued for code/test commit `706fbe538d85832ef025f7ef40a57e68000ae86c`; the current documentation correction will require a subsequent exact-head validation run.
-- Verified test additions on the earlier green head: all primary-optimal piece assignments tied at a closed breakpoint receive sequential proof stages; deterministic assignment-index selection; rejection of a missing secondary bundle; rejection of a tampered secondary dual multiplier. New strict UTF-8 ordering and unpaired-surrogate rejection tests await current-head CI.
+- Verified test additions on the earlier green head: all primary-optimal piece assignments tied at a closed breakpoint receive sequential proof stages; deterministic assignment-index selection; rejection of a missing secondary bundle; rejection of a tampered secondary dual multiplier. New strict UTF-8 ordering, unpaired-surrogate rejection, input-permutation invariance, and unequal-positive-primary-optimum regression tests await current-head CI.
 - Safe branch-and-bound/search-tree proof: NOT IMPLEMENTED.
 - General oblique EPC coupled solver: NOT IMPLEMENTED; fixed rational oblique pairwise oracle is CI-VERIFIED only for its declared fixed-input scope.
 - R-10 cutoff generation and R-27 physical ownership policy: UNDERSPECIFIED / OWNER DECISION REQUIRED.
