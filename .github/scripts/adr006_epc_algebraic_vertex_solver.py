@@ -924,10 +924,9 @@ def solve_coupled_algebraic_vertex_reference(
         if not verify_coupled_algebraic_certificate(
                 pair_results, normalized_edges, fixed_external, result):
             return {
+                **result,
                 "status": NOT_CERTIFIED,
                 "reason": "INDEPENDENT_ALGEBRAIC_CERTIFICATE_VERIFIER_REJECTED",
-                "candidate": result.get("candidate"),
-                "certificate_bundle": bundle,
             }
         result["certificate_verification"] = "INDEPENDENT_VERIFIER_PASS"
         result["selection_semantics"] = (
