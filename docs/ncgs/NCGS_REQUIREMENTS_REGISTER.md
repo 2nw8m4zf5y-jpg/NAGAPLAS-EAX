@@ -31,3 +31,10 @@ This register maps source requirements relevant to the current finite audit tran
 | §24.4, §24.8 | Nested metadata/evidence/attestation objects need an explicit extension policy | 11 nested object schemas currently permit undeclared properties | NCGS-F-007; EAX counterexample tests |
 
 The full requirement-to-acceptance-to-component-to-test-to-oracle-to-evidence chain remains incomplete for most NCGS clauses. This register is expanded research traceability, not a declaration that all requirements are mapped.
+
+
+| Clause / AC | Required behavior | Current issue | Status |
+|---|---|---|---|
+| §24.9 AC-018; §24.10 | Deterministic initial baseline manifest with exact revision/approval/event binding | One-time exception is hardcoded to Rev0.2.0; current proposal is Rev0.3.2 | NCGS-F-013 / UNDERSPECIFIED |
+| §24.9 AC-022; §24.10 | Two pilot contracts pass metadata, graph, lifecycle, evidence and baseline validation before approval | If baseline validation means final AC-018 manifest, the approval guard is circular; provisional baseline semantics absent | NCGS-F-013 / UNDERSPECIFIED |
+| §27 | Static external lifecycle pointer identifies the same revision as the section heading and identity table | Stale Rev0.3.1 heading corrected to Rev0.3.2 and CI marker added | VERIFIED IN PROPOSAL |

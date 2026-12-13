@@ -185,3 +185,31 @@ The complete EAX research branch at commit `51db275af297016bebd7f703bc10abd51fcd
 ## Final branch verification — 2026-12-13
 
 After the research artifacts and handoff were committed at EAX head `27e315f9d7e945ecc07f0e3bc3f40450be1a557b`, the NCGS audit workflow passed on that exact commit: PR run 49147575638 (job 151186727148) and push run 49147571554 (job 151186714490). The PR run executed 232 tests in 0.159 seconds; the push run executed 232 tests in 0.129 seconds. Both outputs ended `OK`. The repository validation PR run 49147575630 passed its `validate` job; `analyze` was SKIPPED by workflow policy. This is not a GigaChat review.
+
+
+## Holistic bootstrap analysis — HRA-002
+
+### NCGS-F-013 / AC-018 / AC-022 dependency chain
+
+The current clauses create a revision-sensitive bootstrap problem:
+
+1. §24.9 defines AC-018 as generation and validation of a deterministic baseline manifest for the initial approved contract set.
+2. §24.10 says the manifest includes the exact NCGS Rev0.2.0 spec_hash, approval record and APPROVED event, and therefore is generated after owner approval.
+3. §24.10 permits a one-time exception only for initial ratification of Rev0.2.0; it is not reusable for later NCGS revisions.
+4. §24.9 defines AC-022 as requiring two pilot contracts to pass metadata, graph, lifecycle, evidence and baseline validation.
+5. §24.10 requires AC-022 PASS before the owner can approve the exact revision.
+
+Under interpretation I-1, where AC-022 baseline validation requires the final AC-018 manifest, the pre-approval state cannot satisfy AC-022 because the final manifest requires an approval event, while approval itself requires AC-022. A small finite-state characterization test reproduces this conditional deadlock. This is an INFERRED conditional result, not a PROVEN universal impossibility.
+
+Under interpretation I-2, AC-022 may use a provisional candidate baseline, and AC-018 later creates the final manifest. That could break the cycle, but no normative definition currently distinguishes the two artifacts, their hash identities, their acceptance evidence or the owner-authority boundary. The standard also does not state whether Rev0.2.0 must first be approved and then followed by a controlled revision to 0.3.2, or whether the bootstrap exception should be retargeted to the first exact revision actually submitted for initial ratification.
+
+Candidate options for owner review (not adopted):
+- A. Preserve the explicit Rev0.2.0 exception; define how an initial Rev0.2.0 approval can be performed and how Rev0.3.2 is subsequently reviewed, migrated and baselined.
+- B. Retarget the one-time exception to the first exact NCGS revision submitted for initial ratification, with immutable owner decision and no reuse thereafter.
+- C. Define a provisional candidate baseline for pre-approval AC-022, then a distinct final authoritative baseline after approval for AC-018. Specify separate IDs, hashes, validation scope and conversion rules.
+
+No option is selected. This is a normative authority decision, not a mere schema implementation detail.
+
+### Rev0.3.2 section identity correction
+
+The first Rev0.3.2 proposal snapshot had a stale §27 heading naming Rev0.3.1 while its identity table named Rev0.3.2. The heading was corrected in the existing Documents source and a CI marker test added. The original candidate snapshot remains preserved; candidate-02 snapshot records the correction. Documents commit `3250d017b83ae67d3f2e97bdfa0fb4641f070054`, source blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`.

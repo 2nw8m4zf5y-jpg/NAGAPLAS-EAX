@@ -21,3 +21,7 @@ Allowed states: DISCOVERED, INVESTIGATING, PROPOSED, TESTING, VERIFIED, READY_FO
 | NCGS-CHG-010 | Align relation schema with §24.2 requirement-level edge metadata | DISCOVERED | NCGS-F-010; relation schema missing three required fields | NO PATCH YET | NOT READY | Research proposal required |
 | NCGS-CHG-011 | Define machine-readable approval-decision record | DISCOVERED | NCGS-F-011; no dedicated approval schema | NO PATCH YET | NOT READY | Owner/authority model review may be required |
 | NCGS-CHG-012 | Establish metadata sidecar and lifecycle-event storage | DISCOVERED | NCGS-F-012; live Documents PR tree lacks §27 paths | NO PATCH YET | NOT READY | Trusted actor/owner records and bootstrap evidence required |
+
+
+| NCGS-CHG-013 | Resolve AC-018/AC-022 bootstrap and revision-binding semantics | INVESTIGATING | NCGS-F-013; HRA-002; conditional finite-state counterexample | NO DOCUMENTS PATCH — owner approval semantics unresolved | NOT READY | Owner decision required for A/B/C |
+| NCGS-CHG-014 | Align §27 heading with Rev0.3.2 identity table | APPLIED_TO_DOCUMENTS | NCGS-F-006 correction follow-up; D-012 | Documents source blob 2eab2b84e087d60aba96e736aa000d7ae119d95d; test blob 3dd3941637a438c673be787050634e6823e8b638 | Push CI PASS; PR CI pending at register update | OWNER REVIEW REQUIRED; NOT APPROVED |

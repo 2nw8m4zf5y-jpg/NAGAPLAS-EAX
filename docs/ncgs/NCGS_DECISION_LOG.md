@@ -53,3 +53,17 @@ Status: PROPOSED FOR RESEARCH / NOT APPLIED TO DOCUMENTS.
 Decision: design a separate immutable approval-decision schema and canonical record path before claiming machine-verifiable approval.
 Basis: §28.3 requires a distinct artifact but the seven-schema package does not define it.
 Status: PROPOSED FOR RESEARCH / NOT APPLIED TO DOCUMENTS.
+
+
+## D-011 — Do not reinterpret the AC-018/AC-022 bootstrap exception
+
+Decision: preserve the exact Rev0.2.0 scope of §24.10 as written while investigating the possible cycle between pre-approval AC-022 baseline validation and post-approval AC-018 final manifest. Do not silently widen the exception to Rev0.3.2 or assume that a provisional baseline exists.
+
+Options A/B/C are documented in HRA-002. The selected path changes owner approval semantics and must remain OWNER_REVIEW until decided.
+Status: UNDERSPECIFIED / OWNER DECISION REQUIRED.
+
+## D-012 — Align §27 heading with the revision identity table
+
+Decision: correct the §27 heading to Rev0.3.2 and add a CI assertion that the heading and identity table agree.
+Implementation: Documents commit 3250d017b83ae67d3f2e97bdfa0fb4641f070054; source blob 2eab2b84e087d60aba96e736aa000d7ae119d95d; test blob 3dd3941637a438c673be787050634e6823e8b638.
+Status: APPLIED TO PROPOSAL / PUSH CI VERIFIED; PR CI PENDING AT REGISTER UPDATE.

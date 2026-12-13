@@ -47,3 +47,13 @@ Severity: HIGH. Category: approval provenance / machine validation. Status: DISC
 Severity: MEDIUM. Category: operational bootstrap / persistence. Status: OBSERVED / NOT IMPLEMENTED.
 
 The live PR #4 tree contains the normative source and seven schemas but no `contracts/NCGS/NAGAPLAS-CGF-001.meta.json` and no `contracts/NCGS/events/` directory. Direct file/directory reads returned 404 and the complete recursive tree contains neither path. This is consistent with the proposal's explicit statement that the registry/lifecycle system is not yet implemented; it means no current approval or activation can be established and AC-001/002/016/017/018 remain unproven.
+
+
+### NCGS-F-013 — AC-018/AC-022 bootstrap and revision-binding ambiguity
+Severity: HIGH. Category: lifecycle bootstrap / acceptance dependency / versioning. Status: UNDERSPECIFIED / INVESTIGATING.
+
+§24.10 grants a one-time approval exception only for NCGS Rev0.2.0 and explicitly prohibits reuse for later NCGS revisions. The current proposed source is Rev0.3.2. §24.9 requires AC-022 to demonstrate two pilot contracts through metadata, graph, lifecycle, evidence and baseline validation. §24.10 requires AC-022 PASS before owner approval, while the AC-018 final baseline manifest is described as containing the exact NCGS revision's approval record and APPROVED event, which can only exist after approval. If AC-022's "baseline validation" means validation of that same final AC-018 manifest, the approval guard has no reachable pre-approval state. EAX test `test_f013_bootstrap_cycle_under_final_baseline_interpretation` reproduces this conditional deadlock under that explicit interpretation.
+
+This is not yet a proof that every interpretation deadlocks: AC-022 might use a provisional candidate baseline distinct from the final AC-018 manifest. However, the normative text does not define such an artifact, its authority, hash identity, validation boundary or conversion to the final manifest. It also does not specify whether Rev0.2.0 must be approved first and then superseded by Rev0.3.2, or whether the one-time exception should bind to the first exact revision submitted for ratification. The choice changes approval semantics and requires owner review. Do not silently widen or reinterpret the Rev0.2.0 exception.
+
+Required next evidence: finite lifecycle model for each candidate path; exact artifact definitions for provisional/final baseline; version-transition and migration proof; negative tests for approval before baseline completion.
