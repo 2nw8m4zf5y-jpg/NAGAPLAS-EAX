@@ -7,7 +7,7 @@ from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMA_DIR = ROOT / "docs" / "ncgs" / "source" / "schemas"
-REVISION_DIR = ROOT / "docs" / "ncgs" / "source" / "revisions" / "Rev0.3.2"
+REVISION_DIR = ROOT / "docs" / "ncgs" / "source" / "revisions" / "Rev0.3.2-candidate-02"
 
 
 def load_schema(name):
@@ -90,6 +90,11 @@ class NCGSHolisticFindingTests(unittest.TestCase):
         ).strip()
         self.assertEqual(git_blob_sha, entry["sha"])
         self.assertEqual(entry["sha"], manifest["source_contract_blob_sha"])
+
+    def test_rev032_section_27_heading_matches_revision_identity(self):
+        text = (REVISION_DIR / "NCGS_Contract_Governance_Standard_Rev0.3.2.md").read_text(encoding="utf-8")
+        self.assertIn("## 27. Rev0.3.2 revision identity and external lifecycle record", text)
+        self.assertIn("| Revision | 0.3.2 |", text)
 
     def test_rev032_contains_document_control_reconciliation(self):
         text = (REVISION_DIR / "NCGS_Contract_Governance_Standard_Rev0.3.2.md").read_text(encoding="utf-8")
