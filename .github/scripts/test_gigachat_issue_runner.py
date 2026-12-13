@@ -299,16 +299,16 @@ class FindingEvidenceRepairTests(unittest.TestCase):
 
     def test_finding_retry_prompt_removes_invalid_original_locator_before_resubmission(self):
         files = [
-            ("PART-001.md", "\\n".join(
+            ("PART-001.md", "\n".join(
                 f"{number:04d} | Part one local source line {number}."
                 for number in range(1, 101)
             )),
-            ("PART-002.md", "\\n".join(
+            ("PART-002.md", "\n".join(
                 f"{number:04d} | Part two local source line {number}."
                 for number in range(1, 150)
             ))
         ]
-        original_prompt = "\\n".join([
+        original_prompt = "\n".join([
             "===== ORIGINAL FINDING: UNDERSPECIFIED-01 =====",
             "The finding concerns Double.compare signed-zero and NaN semantics.",
             "PART-001.md:103-104",
@@ -329,27 +329,27 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         self.assertIn("Исходная ссылка этого Finding недействительна", prompt)
 
     def test_finding_entry_normalizer_collapses_only_identical_duplicate_locators(self):
-        original = "\\n".join([
+        original = "\n".join([
             "## FINDINGS",
             "1. **ID-FINDING-01**",
             "A claim with a valid local evidence range.",
             "PART-001.md:5-5"
         ])
-        files = [("PART-001.md", "\\n".join(
+        files = [("PART-001.md", "\n".join(
             f"{number:04d} | Exact local source line {number}."
             for number in range(1, 10)
         ))]
-        raw = ["\\n".join([
+        raw = ["\n".join([
             "### ID-FINDING-01",
             "Ссылка: PART-001.md:5-5",
             "Подтверждающий диапазон: PART-001.md:5-5"
         ])]
         normalized = runner.contract_normalize_finding_addendum_entries(raw, files, original)
         self.assertEqual(
-            ["### ID-FINDING-01\\nPART-001.md:5-5\\nЦИТАТА: «Exact local source line 5.»"],
+            ["### ID-FINDING-01\nPART-001.md:5-5\nЦИТАТА: «Exact local source line 5.»"],
             normalized
         )
-        competing = ["\\n".join([
+        competing = ["\n".join([
             "### ID-FINDING-01",
             "Ссылка: PART-001.md:5-5",
             "Подтверждающий диапазон: PART-001.md:6-6"
