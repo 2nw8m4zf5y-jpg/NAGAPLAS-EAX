@@ -568,3 +568,14 @@ Only when all mandatory gates are satisfied may the contract be presented for fi
 - **Artifacts:** updated coupled solver and test; Rev 2.6.1 source snapshot; updated solver report, EPC review, finite test register, and exact logs.
 - **Verification boundary:** local tests are VERIFIED in the mounted research environment. GitHub Actions for the branch correction and GigaChat review are PENDING. No production NAGAPLAS code, source PART file, or `main` branch changed.
 - **Status:** EPC-020 research regression VERIFIED locally; Stage 3 OPEN; production solver NOT IMPLEMENTED; Implementation Gate NOT AUTHORIZED; Independent Auditor and owner acceptance NOT PERFORMED.
+
+
+### EC-ADR006-20261213-06 — exact-commit CI verification of EPC-020 correction
+
+- **Observed on:** 2026-12-13.
+- **Commit:** `b513622d62e314e2fbdfc105b93637c8a5652ca5` on `engineering/adr006-candidate-contract-20261212`.
+- **Workflow:** GitHub Actions run `49076229169`, triggered by PR #81 synchronization.
+- **Results:** `validate` SUCCESS; Python syntax validation SUCCESS; full EAX regression suite 234 tests PASS. The exact log includes `test_station_id_cannot_collide_with_internal_delta_slot`. `analyze` was SKIPPED by workflow design for pull_request events.
+- **Interpretation:** CI verification is bound to the exact corrected branch commit. It is not a GigaChat independent audit and does not prove production solver conformance.
+- **Independent review:** owner-triggered GigaChat contract review was started through Issue #91 / run `49076249067`; result PENDING at this event.
+- **Status:** EPC-020 correction CI-VERIFIED; Stage 3 OPEN; production solver NOT IMPLEMENTED; Implementation Gate NOT AUTHORIZED; independent mathematical acceptance and owner acceptance NOT PERFORMED.

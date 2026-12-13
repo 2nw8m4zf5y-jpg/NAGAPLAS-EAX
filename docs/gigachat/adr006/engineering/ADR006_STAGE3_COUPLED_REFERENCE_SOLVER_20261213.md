@@ -98,3 +98,17 @@ The full Stage 3 reference suite (pairwise oracle + nonparticipant scope + coupl
 - Independent Auditor acceptance: NOT CONDUCTED.
 - Owner acceptance: NOT PERFORMED.
 - Implementation Gate: NOT AUTHORIZED.
+
+
+## 8. GitHub Actions verification
+
+The corrected source and EPC-020 regression were checked on the exact branch commit `b513622d62e314e2fbdfc105b93637c8a5652ca5`.
+
+- Workflow: NAGAPLAS EAX GigaChat Issue Runner, run `49076229169`.
+- `validate`: SUCCESS.
+- Python syntax validation: SUCCESS.
+- Complete EAX regression suite: 234 tests, all PASS; the log explicitly contains `test_station_id_cannot_collide_with_internal_delta_slot`.
+- `analyze`: SKIPPED because this was a pull_request event; this run is CI verification, not a GigaChat audit.
+- The separate owner-triggered GigaChat contract audit is tracked by Issue #91 and run `49076249067`; its result is not yet available at this record.
+
+CI success establishes only the configured checks on the exact commit above. It does not establish production solver correctness, independent mathematical acceptance, owner acceptance, or ADR-006 closure.
