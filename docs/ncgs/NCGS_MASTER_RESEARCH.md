@@ -323,3 +323,7 @@ On EAX head `c368056bd4211dea5d75c6dcf3c903f6ff17269e`:
 - E-045 initial AI provenance parity assertion failure remains preserved; source drift is now characterized and candidate sets harmonize four minLength constraints.
 - Strict vs namespaced extension policy remains an owner decision. No Documents source changed.
 
+## HRA-008 — Owner-decision provenance across lifecycle transitions
+
+§24.3 requires owner decisions for reject, reopen_for_revision, withdraw and reinstate, but the current event schema requires owner_decision_ref only for approve. EAX candidate adds a common owner-decision schema for REJECT/REOPEN/WITHDRAW/REINSTATE, a REJECT-specific profile, event ref+digest requirements for all four, and an independent semantic oracle. The event writer may be AI/AUTOMATION only when the owner decision artifact is separately authenticated; a HUMAN event actor must match decision_maker_id. This is candidate policy only. CI pending.
+

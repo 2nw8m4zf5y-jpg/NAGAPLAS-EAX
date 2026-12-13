@@ -110,3 +110,9 @@ Conditional/union schema fragments are excluded from closure. The `x-` namespace
 
 Status: RESEARCH CANDIDATES / NOT NORMATIVE / NO DOCUMENTS PATCH.
 
+## D-019 — Candidate immutable owner-decision artifact for lifecycle transitions
+
+Candidate only: separate owner-decision artifact supports REJECT, REOPEN, WITHDRAW and REINSTATE; approval remains represented by the §28.3 approval-decision artifact. Each event binds owner_decision_ref plus raw-byte SHA-256. A HUMAN event writer must match decision_maker_id; AI/AUTOMATION may only persist a separately authenticated owner decision. This separates decision authority from event persistence. This actor rule and signature envelope are candidate choices; no normative change is adopted.
+
+Status: RESEARCH CANDIDATE / OWNER REVIEW REQUIRED / NOT NORMATIVE.
+

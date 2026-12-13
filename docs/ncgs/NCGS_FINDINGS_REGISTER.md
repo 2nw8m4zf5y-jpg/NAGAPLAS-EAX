@@ -167,3 +167,17 @@ The AI provenance duplication is more inconsistent than initially classified. co
 
 Status: CANDIDATE TESTS PASS / OWNER POLICY DECISION REQUIRED / NOT NORMATIVE. All 12 schema-policy tests passed on EAX head `c368056bd4211dea5d75c6dcf3c903f6ff17269e` in push and PR CI (E-046). Both candidate sets close all 13 nested data-object schemas. Namespaced candidate permits only the optional `extensions` map with `x-*` keys. Source AI provenance drift is characterized; candidate copies harmonize four minLength constraints. No Documents schema changed.
 
+### NCGS-F-014 — Owner-decision provenance gap across lifecycle transitions
+
+Confirmed source gap: §24.3 requires an authorized owner decision for `reject`, `reopen_for_revision`, `withdraw` and `reinstate`, and every event binds decision/evidence references. The current transition-event schema requires `owner_decision_ref` only for `approve`; all four other owner-controlled transition types can validate without it.
+
+EAX candidate correction:
+- `owner-decision.schema.json` supports REJECT, REOPEN, WITHDRAW and REINSTATE with exact contract_id, revision and spec_hash binding, decision maker, timestamp, scope, rationale, authority/authenticated identity refs, evidence refs and signature envelope;
+- `rejection-decision.schema.json` is a REJECT-specific profile;
+- event candidate requires owner_decision_ref plus owner_decision_sha256 for approve, reject, reopen_for_revision, withdraw and reinstate;
+- independent oracle checks event/decision type mapping, allowed state pair, exact revision/hash, reference, exact stored-byte digest, authorized decision maker and timestamp ordering.
+
+Candidate event-writer policy: a HUMAN event actor must match decision_maker_id; AI/AUTOMATION may only persist a separately authenticated owner decision. This separates decision authority from event persistence and is a candidate choice, not a normative interpretation.
+
+Status: CANDIDATE CREATED / CI PENDING / NOT NORMATIVE.
+

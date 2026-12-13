@@ -242,3 +242,13 @@
 - Owner decision still required for extension policy; no Documents patch.
 - Next: investigate F-014 rejection-decision provenance and complete owner-decision artifact scope; then return to remaining NCGS acceptance gaps.
 
+## HRA-008 continuation checkpoint
+
+- Current task: NCGS-F-014 owner-decision provenance across reject, reopen_for_revision, withdraw and reinstate.
+- Exact source: Documents branch `contracts/120-functions-and-ai-copilot-20261213`, commit `3250d017b83ae67d3f2e97bdfa0fb4641f070054`.
+- Current source event schema requires owner_decision_ref only for approve. The other four owner-controlled transitions can validate without it.
+- Added generic owner-decision schema for REJECT/REOPEN/WITHDRAW/REINSTATE, REJECT-specific profile, candidate event schema requiring ref+digest for all four, independent oracle and 14 test methods.
+- Candidate event-writer policy separates decision maker from event writer: HUMAN actor must match; AI/AUTOMATION may only persist separately authenticated owner decision. This is not a normative selection.
+- CI pending. No Documents change, no approval or merge.
+- Next: commit candidate artifacts/registers, run exact-head CI, then continue remaining graph/lifecycle/authority findings.
+

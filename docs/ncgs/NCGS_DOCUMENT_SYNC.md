@@ -88,3 +88,14 @@ Current Documents schemas remain unchanged. EAX contains two candidate schema se
 
 Source inventory `docs/ncgs/candidate/schema-policy/SCHEMA_EXTENSION_POLICY_INVENTORY.json` identifies 11 open and two already-closed nested data objects. Candidate policies do not alter source files, root schemas or conditional/union fragments. Normative synchronization is blocked pending owner policy selection.
 
+## F-014 owner-decision provenance candidate sync
+
+EAX candidate-only files:
+- `docs/ncgs/candidate/owner-decision.schema.json`
+- `docs/ncgs/candidate/rejection-decision.schema.json` (REJECT-specific profile)
+- `docs/ncgs/candidate/contract-transition-event-owner-decision-candidate.schema.json`
+- `.github/scripts/ncgs_owner_decision_oracle.py`
+- `.github/scripts/test_ncgs_rejection_binding.py`
+
+No Documents schema or normative text changed. Candidate event binding covers approve, reject, reopen_for_revision, withdraw and reinstate. Owner review remains required.
+
