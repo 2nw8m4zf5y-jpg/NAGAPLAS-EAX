@@ -185,6 +185,11 @@ class BootstrapManifestBindingTests(unittest.TestCase):
         self.assertTrue(any(x.endswith(":approval_decision_sha256") for x in
                             verify_bootstrap_manifest_binding(self.manifest,self.decision,self.event,self.bytes)))
 
+    def test_bootstrap_manifest_transition_head_must_match_approved_event(self):
+        self.manifest["contracts"][0]["transition_head"]="different-event"
+        self.assertIn("BOOTSTRAP_TRANSITION_HEAD_MISMATCH",
+                      verify_bootstrap_manifest_binding(self.manifest,self.decision,self.event,self.bytes))
+
     def test_bootstrap_manifest_cannot_activate_before_ac018_gate(self):
         self.manifest["active_normative_set"]=[self.decision["contract_id"]]
         self.assertIn("BOOTSTRAP_CONTRACT_PREMATURELY_ACTIVE",

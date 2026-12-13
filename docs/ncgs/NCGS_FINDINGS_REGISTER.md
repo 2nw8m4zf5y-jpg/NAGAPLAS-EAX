@@ -126,3 +126,7 @@ Severity: HIGH. Category: lifecycle decision provenance. Status: DISCOVERED.
 
 Counterexample is retained in `.github/scripts/test_ncgs_approval_binding.py`. F-011's candidate schema currently formalizes APPROVE only; rejection artifact semantics remain an owner-controlled design question. No Documents patch.
 
+### NCGS-F-011 / F-014 candidate execution update
+
+Source path correction verified on EAX head `59a458eeffe9f3be4c5bc563ae743effb4fa798a`; push and PR CI both SUCCESS, 22 approval-binding tests passed. One planned test T-069 (bootstrap manifest transition_head equality) was missing from that commit; added immediately after the run and awaits CI. No candidate test was removed; initial FileNotFoundError evidence E-038 remains.
+

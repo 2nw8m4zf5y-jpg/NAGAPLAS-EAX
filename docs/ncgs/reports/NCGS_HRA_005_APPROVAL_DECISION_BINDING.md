@@ -65,3 +65,13 @@ No Documents files changed. Candidate artifacts are not normative.
 ## 7. Source snapshot provenance
 
 Current event and baseline schemas are read from the exact Rev0.3.2 source snapshot locations recorded by the EAX source manifests: `docs/ncgs/candidate/contract-transition-event.schema.json` (blob e512cb71acb13de45d93275512c12441358e8c4d) and `docs/ncgs/source/schemas/baseline-manifest.schema.json` (blob f19c3ffe5fae4bd863fd6937404e2f10a9a5d675). The tests do not use an inferred or stale schema path.
+
+## 9. Initial successful CI after source-path correction
+
+On EAX head `59a458eeffe9f3be4c5bc563ae743effb4fa798a`:
+- Push run `49173257519`, job `151268760280`: SUCCESS; 278 tests in 0.266s.
+- PR run `49173262953`, job `151268778758`: SUCCESS; 288 tests in 0.280s.
+- All 22 approval-binding test methods present at that head passed.
+- A register-to-source reconciliation found the planned transition_head negative case T-069 was absent; it has since been added and requires a new exact-SHA run.
+- Source-path errors E-038 are preserved; no tests removed.
+

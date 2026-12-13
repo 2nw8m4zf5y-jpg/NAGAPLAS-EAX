@@ -134,3 +134,7 @@ Verified on EAX head `d10f6c503fb86af73df92e63bbc2f71bb361aa60`. Push run 491721
 
 EAX commit `74694caa2cee7ac17affb02b39296caf1cd3c957`: push run 49172895336/job 151267589693 FAILED (276 tests, 2 FileNotFoundError errors); PR run 49172903005/job 151267614265 FAILED (286 tests, same 2 errors). The tests referenced a non-existent nested `Rev0.3.2-candidate-02/schemas` directory. The exact source manifest stores baseline schema under `docs/ncgs/source/schemas` and transition-event schema at `docs/ncgs/candidate/contract-transition-event.schema.json`. Test paths have been corrected to these manifest-declared locations. No test removed.
 
+### HRA-005 initial CI event — 22 of 23 planned test methods
+
+On EAX head `59a458eeffe9f3be4c5bc563ae743effb4fa798a`: push run 49173257519/job 151268760280 SUCCESS (278 tests, 0.266s); PR run 49173262953/job 151268778758 SUCCESS (288 tests, 0.280s). All 22 approval-binding methods present at that head passed in both. Source paths now resolve from the exact source-manifest-declared locations. Register reconciliation found T-069's transition_head negative method was not yet present; it has now been added in the next test-source blob and remains pending exact-commit execution. The initial source-path failures E-038 remain preserved.
+

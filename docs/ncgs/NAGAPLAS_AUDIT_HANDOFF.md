@@ -171,3 +171,13 @@
 - Next: commit corrected tests and registers, run exact-head push/PR CI, inspect all approval-binding tests, then update E-039.
 - No Documents patch, no owner approval, no PR merge.
 
+## HRA-005 CI checkpoint
+
+- EAX head `59a458eeffe9f3be4c5bc563ae743effb4fa798a`.
+- Push run `49173257519` / job `151268760280`: SUCCESS; 278 tests in 0.266s.
+- PR run `49173262953` / job `151268778758`: SUCCESS; 288 tests in 0.280s.
+- 22 approval-binding test methods present at that SHA passed in both.
+- Source paths now use exact source-manifest-declared files.
+- Test-register reconciliation found T-069 transition_head negative case missing from the test file at that SHA. It has been added in the next source blob and must be run before declaring the 23-test set complete.
+- E-038 failed path-resolution runs preserved.
+
