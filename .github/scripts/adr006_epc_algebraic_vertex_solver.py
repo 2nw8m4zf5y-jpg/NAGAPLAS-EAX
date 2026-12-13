@@ -103,6 +103,16 @@ class _Piece:
     slope: MultiQuadraticElement
 
 
+
+def _station_id_key(value):
+    """Canonical stable-ID ordering: strict UTF-8 bytes, without normalization."""
+    if not isinstance(value, str) or not value:
+        raise ValueError("INVALID_STATION_ID")
+    try:
+        return value.encode("utf-8", errors="strict")
+    except UnicodeEncodeError as error:
+        raise ValueError("INVALID_STATION_ID_UTF8") from error
+
 def _normalize_piece_cover(pieces, station_length, field):
     if not pieces:
         return "EMPTY_PAIRWISE_PIECE_LIST", ()
@@ -375,8 +385,13 @@ def solve_coupled_algebraic_vertex_reference(
         station_edge = {}
         edge_ids = set()
         for a, b, raw_length in edges:
-            if (not isinstance(a, str) or not a or not isinstance(b, str)
-                    or not b or a == b):
+            if a == b:
+                return {"status": NOT_CERTIFIED, "reason": "INVALID_STATION_ID"}
+            try:
+                _station_id_key(a)
+                _station_id_key(b)
+            except ValueError:
+                return {"status": NOT_CERTIFIED, "reason": "INVALID_STATION_ID_UTF8"}
                 return {"status": NOT_CERTIFIED, "reason": "INVALID_STATION_ID"}
             length = _q(raw_length)
             if length <= 0 or frozenset((a, b)) in edge_ids:
@@ -391,9 +406,13 @@ def solve_coupled_algebraic_vertex_reference(
         pair_map = {}
         participants = set()
         for raw_pair, result in pair_results.items():
-            if (not isinstance(raw_pair, tuple) or len(raw_pair) != 2
-                    or any(not isinstance(value, str) or not value
-                           for value in raw_pair)):
+            if not isinstance(raw_pair, tuple) or len(raw_pair) != 2:
+                return {"status": NOT_CERTIFIED, "reason": "INVALID_DIRECTED_PAIR_ID"}
+            try:
+                for value in raw_pair:
+                    _station_id_key(value)
+            except ValueError:
+                return {"status": NOT_CERTIFIED, "reason": "INVALID_DIRECTED_PAIR_ID_UTF8"}
                 return {"status": NOT_CERTIFIED, "reason": "INVALID_DIRECTED_PAIR_ID"}
             i_id, j_id = raw_pair
             if i_id == j_id:
@@ -421,8 +440,8 @@ def solve_coupled_algebraic_vertex_reference(
         if not participants.issubset(edge_stations):
             return {"status": NOT_CERTIFIED, "reason": "PAIR_STATION_MISSING_FROM_EDGE_DOMAIN"}
         nonparticipants = edge_stations - participants
-        missing = sorted(nonparticipants - set(external_stations))
-        extra = sorted(set(external_stations) - nonparticipants)
+        missing = sorted(nonparticipants - set(external_stations), key=_station_id_key)
+        extra = sorted(set(external_stations) - nonparticipants, key=_station_id_key)
         if missing:
             return {
                 "status": NOT_CERTIFIED,
@@ -453,7 +472,7 @@ def solve_coupled_algebraic_vertex_reference(
                 }
             pair_map[(i_id, j_id)] = normalized
 
-        station_ids = tuple(sorted(participants))
+        station_ids = tuple(sorted(participants, key=_station_id_key))
         station_index = {
             station: index for index, station in enumerate(station_ids)
         }
@@ -503,7 +522,7 @@ def solve_coupled_algebraic_vertex_reference(
                     "reason": "FIXED_NONPARTICIPANT_STATIONS_EXCEED_EDGE_LENGTH",
                 }
 
-        ordered_pairs = tuple(sorted(pair_map))
+        ordered_pairs = tuple(sorted(pair_map, key=lambda pair: (_station_id_key(pair[0]), _station_id_key(pair[1]))))
         assignment_count = prod(len(pair_map[pair]) for pair in ordered_pairs)
         if assignment_count > max_assignments:
             return {
@@ -876,7 +895,7 @@ def solve_coupled_algebraic_vertex_reference(
                 ],
                 "selected_piece_indices": [
                     {"pair": list(pair), "piece_index": index}
-                    for pair, index in sorted(best["selected_piece_indices"].items())
+                    for pair, index in sorted(best["selected_piece_indices"].items(), key=lambda item: (_station_id_key(item[0][0]), _station_id_key(item[0][1])))
                 ],
             }
             result = {
@@ -889,7 +908,7 @@ def solve_coupled_algebraic_vertex_reference(
                 "field_generators": bundle["field_generators"],
                 "station_ids": list(station_ids),
                 "pair_count": len(ordered_pairs),
-                "nonparticipant_ids": sorted(nonparticipants),
+                "nonparticipant_ids": sorted(nonparticipants, key=_station_id_key),
                 "assignment_count": assignment_count,
                 "feasible_assignments": feasible_assignments,
                 "vertices_checked": vertices_checked,
