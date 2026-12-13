@@ -1,6 +1,9 @@
 """Exact tests for the finite rational coupled EPC reference solver."""
 import unittest
 from fractions import Fraction as F
+from itertools import combinations
+from random import Random
+from types import SimpleNamespace
 
 from adr006_epc_active_piece_oracle import enumerate_active_pieces
 from adr006_epc_coupled_reference_solver import (
@@ -11,6 +14,43 @@ from adr006_epc_coupled_reference_solver import (
     STRICT_INFEASIBLE,
     solve_coupled_reference,
 )
+
+
+def _det3(matrix):
+    return (
+        matrix[0][0] * (matrix[1][1] * matrix[2][2] - matrix[1][2] * matrix[2][1])
+        - matrix[0][1] * (matrix[1][0] * matrix[2][2] - matrix[1][2] * matrix[2][0])
+        + matrix[0][2] * (matrix[1][0] * matrix[2][1] - matrix[1][1] * matrix[2][0])
+    )
+
+
+def _cramers_vertex(matrix, rhs):
+    determinant = _det3(matrix)
+    if determinant == 0:
+        return None
+    result = []
+    for column in range(3):
+        replaced = [list(row) for row in matrix]
+        for row in range(3):
+            replaced[row][column] = rhs[row]
+        result.append(_det3(replaced) / determinant)
+    return tuple(result)
+
+
+def _independent_three_variable_vertices(inequalities):
+    vertices = set()
+    for active in combinations(range(len(inequalities)), 3):
+        matrix = [inequalities[index][0] for index in active]
+        rhs = [inequalities[index][1] for index in active]
+        point = _cramers_vertex(matrix, rhs)
+        if point is None:
+            continue
+        if all(
+            sum(coefficient * value for coefficient, value in zip(row, point)) <= bound
+            for row, bound in inequalities
+        ):
+            vertices.add(point)
+    return vertices
 
 
 class CoupledReferenceSolverTests(unittest.TestCase):
@@ -59,6 +99,81 @@ class CoupledReferenceSolverTests(unittest.TestCase):
         self.assertEqual(result["status"], FEASIBLE)
         self.assertEqual(result["delta"], F(1, 4))
         self.assertEqual(result["pair_station_values"]["__delta__"], F(1, 4))
+
+    def test_integer_constraint_rows_preserve_exact_fraction_optimum(self):
+        pieces_ab = (SimpleNamespace(
+            lower=F(0), upper=F(1), intercept=F(0), slope=F(1, 2)
+        ),)
+        pieces_ba = (SimpleNamespace(
+            lower=F(0), upper=F(1), intercept=F(0), slope=F(3, 4)
+        ),)
+        result = solve_coupled_reference(
+            (("a", "b", pieces_ab), ("b", "a", pieces_ba)),
+            (("a", "u", F(1)), ("b", "v", F(1))),
+            {"u": F(0), "v": F(3, 4)},
+        )
+        self.assertEqual(result["status"], FEASIBLE)
+        self.assertEqual(result["delta"], F(5, 56))
+        self.assertEqual(result["pair_station_values"], {
+            "a": F(3, 14), "b": F(1, 4)
+        })
+        self.assertIsInstance(result["delta"], F)
+        self.assertTrue(all(isinstance(value, F) for value in result["pair_station_values"].values()))
+
+    def test_random_two_station_lp_matches_independent_cramers_oracle(self):
+        rng = Random(20261213)
+        for case_index in range(100):
+            u = F(rng.randrange(0, 5), 4)
+            v = F(rng.randrange(0, 5), 4)
+            c_ab = F(rng.randrange(0, 5), 4)
+            s_ab = F(rng.randrange(0, 5), 4)
+            c_ba = F(rng.randrange(0, 5), 4)
+            s_ba = F(rng.randrange(0, 5), 4)
+            pieces_ab = (SimpleNamespace(
+                lower=F(0), upper=F(1), intercept=c_ab, slope=s_ab
+            ),)
+            pieces_ba = (SimpleNamespace(
+                lower=F(0), upper=F(1), intercept=c_ba, slope=s_ba
+            ),)
+            result = solve_coupled_reference(
+                (("a", "b", pieces_ab), ("b", "a", pieces_ba)),
+                (("a", "u", F(1)), ("b", "v", F(1))),
+                {"u": u, "v": v},
+            )
+            inequalities = [
+                ((F(-1), F(0), F(0)), F(0)),
+                ((F(0), F(-1), F(0)), F(0)),
+                ((F(0), F(0), F(-1)), F(0)),
+                ((F(-1), F(0), F(1)), F(0)),
+                ((F(0), F(-1), F(1)), F(0)),
+                ((F(1), F(0), F(0)), F(1) - u),
+                ((F(0), F(1), F(0)), F(1) - v),
+                ((F(0), F(-1), F(0)), F(0)),
+                ((F(0), F(1), F(0)), F(1)),
+                ((F(-1), F(0), F(0)), F(0)),
+                ((F(1), F(0), F(0)), F(1)),
+                ((F(-1), s_ab, F(1)), -c_ab),
+                ((s_ba, F(-1), F(1)), -c_ba),
+            ]
+            vertices = _independent_three_variable_vertices(inequalities)
+            if not vertices:
+                self.assertEqual(result["status"], STRICT_INFEASIBLE, case_index)
+                self.assertEqual(result["feasible_assignments"], 0, case_index)
+                continue
+            oracle = max(
+                vertices,
+                key=lambda point: (point[2], -(point[0] + point[1]), -point[0], -point[1]),
+            )
+            expected_status = FEASIBLE if oracle[2] > 0 else STRICT_INFEASIBLE
+            self.assertEqual(result["status"], expected_status, case_index)
+            self.assertEqual(result["delta"], oracle[2], case_index)
+            self.assertEqual(result["pair_station_values"], {
+                "a": oracle[0], "b": oracle[1]
+            }, case_index)
+            self.assertIsInstance(result["delta"], F, case_index)
+            self.assertTrue(all(
+                isinstance(value, F) for value in result["pair_station_values"].values()
+            ), case_index)
 
     def test_empty_nonparticipant_set_needs_no_external_input(self):
         pieces = enumerate_active_pieces(

@@ -25,7 +25,12 @@ def _fraction(value):
 
 def _solve_square(matrix, rhs):
     n = len(rhs)
-    augmented = [list(row) + [rhs[i]] for i, row in enumerate(matrix)]
+    # Normalize integer coefficients before division: Python int/int uses
+    # binary float division, which would silently break exact-rational LP math.
+    augmented = [
+        [_fraction(value) for value in row] + [_fraction(rhs[i])]
+        for i, row in enumerate(matrix)
+    ]
     for col in range(n):
         pivot = next((r for r in range(col, n) if augmented[r][col] != 0), None)
         if pivot is None:
