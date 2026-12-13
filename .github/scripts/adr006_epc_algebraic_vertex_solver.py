@@ -271,6 +271,51 @@ def _build_algebraic_farkas_certificate(inequalities, variable_count,
     return None, "ALGEBRAIC_FARKAS_CERTIFICATE_NOT_FOUND"
 
 
+
+def _append_equality(rows, coefficients, value):
+    """Append the exact pair of inequalities representing coefficients*x=value."""
+    coefficients = tuple(coefficients)
+    rows.append((coefficients, value))
+    rows.append((tuple(-item for item in coefficients), -value))
+
+
+def _minimize_on_certified_face(vertices, base_constraints, equality_specs,
+                                objective, zero, certificate_budget):
+    """Minimize a linear objective on a face using vertices of the original polytope.
+
+    A face of a polytope is itself a polytope whose vertices are vertices of the
+    original polytope. Sequential objective equalities intersect exposed faces,
+    so filtering the already complete original vertex set is sufficient and
+    does not require a second vertex enumeration.
+    """
+    rows = list(base_constraints)
+    equality_rows = []
+    for coefficients, value in equality_specs:
+        pair = []
+        _append_equality(pair, coefficients, value)
+        equality_rows.extend(pair)
+        rows.extend(pair)
+    candidates = [
+        point for point in vertices
+        if all(_dot(row, point, zero) == bound
+               for row, bound in equality_rows)
+    ]
+    if not candidates:
+        return None, "SECONDARY_OPTIMAL_FACE_HAS_NO_ENUMERATED_VERTEX"
+    point = min(candidates, key=lambda candidate: _dot(objective, candidate, zero))
+    value = _dot(objective, point, zero)
+    maximizing_objective = tuple(-coefficient for coefficient in objective)
+    dual, failure = _build_algebraic_dual_certificate(
+        rows, maximizing_objective, point, zero, certificate_budget
+    )
+    if dual is None:
+        return None, failure
+    return {
+        "point": point,
+        "value": value,
+        "dual_certificate": dual,
+    }, None
+
 def solve_coupled_algebraic_vertex_reference(
         pair_results, edges, external_stations,
         max_assignments=10000, max_combinations=250000,
@@ -494,6 +539,7 @@ def solve_coupled_algebraic_vertex_reference(
         best_key = None
         best = None
         assignment_records = []
+        assignment_contexts = []
         feasible_assignments = 0
         vertices_checked = 0
         certificate_budget = [0, max_total_certificate_combinations]
@@ -588,6 +634,13 @@ def solve_coupled_algebraic_vertex_reference(
                 },
                 "dual_certificate": dual,
             })
+            assignment_contexts.append({
+                "assignment_index": assignment_index,
+                "piece_indices": tuple(piece_indices),
+                "constraints": tuple(constraints),
+                "vertices": tuple(vertices),
+                "primary_value": assignment_value,
+            })
 
             station_values = {
                 station: assignment_best[station_index[station]]
@@ -619,6 +672,148 @@ def solve_coupled_algebraic_vertex_reference(
                     "primal_point": tuple(assignment_best),
                 }
 
+        secondary_bundle = None
+        if best is not None:
+            primary_delta = best["delta"]
+            delta_coefficients = tuple(
+                one if coordinate == delta_index else zero
+                for coordinate in range(variable_count)
+            )
+            total_trim_coefficients = tuple(
+                one if coordinate < len(station_ids) else zero
+                for coordinate in range(variable_count)
+            )
+            station_coefficients = []
+            for coordinate in range(len(station_ids)):
+                station_coefficients.append(tuple(
+                    one if index == coordinate else zero
+                    for index in range(variable_count)
+                ))
+
+            primary_ties = [
+                context for context in assignment_contexts
+                if context["primary_value"] == primary_delta
+            ]
+            secondary_records = {}
+            local_total_trim = {}
+            certificate_stages = {}
+            for context in primary_ties:
+                assignment_index = context["assignment_index"]
+                minimized, failure = _minimize_on_certified_face(
+                    context["vertices"], context["constraints"],
+                    ((delta_coefficients, primary_delta),),
+                    total_trim_coefficients, zero, certificate_budget,
+                )
+                if minimized is None:
+                    return {
+                        "status": NOT_CERTIFIED,
+                        "reason": failure,
+                        "assignment_index": assignment_index,
+                        "certificate_attempts": certificate_budget[0],
+                    }
+                local_total_trim[assignment_index] = minimized["value"]
+                secondary_records[assignment_index] = {
+                    "assignment_index": assignment_index,
+                    "stages": [{
+                        "objective": "MIN_TOTAL_TRIM",
+                        "value": _encode_element(minimized["value"]),
+                        "primal_point": [
+                            _encode_element(value) for value in minimized["point"]
+                        ],
+                        "dual_certificate": minimized["dual_certificate"],
+                    }],
+                }
+                certificate_stages[assignment_index] = [minimized["point"]]
+
+            global_total_trim = min(local_total_trim.values())
+            active_contexts = [
+                context for context in primary_ties
+                if local_total_trim[context["assignment_index"]] == global_total_trim
+            ]
+            global_station_values = {}
+            for coordinate, station_id in enumerate(station_ids):
+                local_station_values = {}
+                for context in active_contexts:
+                    assignment_index = context["assignment_index"]
+                    equality_specs = [
+                        (delta_coefficients, primary_delta),
+                        (total_trim_coefficients, global_total_trim),
+                    ]
+                    for previous in range(coordinate):
+                        equality_specs.append((
+                            station_coefficients[previous],
+                            global_station_values[station_ids[previous]],
+                        ))
+                    minimized, failure = _minimize_on_certified_face(
+                        context["vertices"], context["constraints"],
+                        equality_specs, station_coefficients[coordinate],
+                        zero, certificate_budget,
+                    )
+                    if minimized is None:
+                        return {
+                            "status": NOT_CERTIFIED,
+                            "reason": failure,
+                            "assignment_index": assignment_index,
+                            "station_id": station_id,
+                            "certificate_attempts": certificate_budget[0],
+                        }
+                    local_station_values[assignment_index] = minimized["value"]
+                    secondary_records[assignment_index]["stages"].append({
+                        "objective": "MIN_STATION",
+                        "station_id": station_id,
+                        "value": _encode_element(minimized["value"]),
+                        "primal_point": [
+                            _encode_element(value) for value in minimized["point"]
+                        ],
+                        "dual_certificate": minimized["dual_certificate"],
+                    })
+                    certificate_stages[assignment_index].append(minimized["point"])
+
+                global_value = min(local_station_values.values())
+                global_station_values[station_id] = global_value
+                active_contexts = [
+                    context for context in active_contexts
+                    if local_station_values[context["assignment_index"]] == global_value
+                ]
+
+            selected_assignment_index = min(
+                context["assignment_index"] for context in active_contexts
+            )
+            selected_point = certificate_stages[selected_assignment_index][-1]
+            if (selected_assignment_index != best["assignment_index"]
+                    or selected_point != best["primal_point"]):
+                return {
+                    "status": NOT_CERTIFIED,
+                    "reason": "SECONDARY_CERTIFICATE_SELECTION_MISMATCH",
+                    "primary_selected_assignment": best["assignment_index"],
+                    "certified_selected_assignment": selected_assignment_index,
+                }
+            secondary_bundle = {
+                "schema": "nagaplas.epc-coupled-algebraic-lexicographic-certificate.v1",
+                "field_generators": [
+                    _encode_rational(value) for value in field.generators
+                ],
+                "station_ids": list(station_ids),
+                "primary_delta": _encode_element(primary_delta),
+                "assignment_count": len(primary_ties),
+                "assignments": [
+                    secondary_records[index]
+                    for index in sorted(secondary_records)
+                ],
+                "global_optimum": {
+                    "assignment_index": selected_assignment_index,
+                    "delta": _encode_element(primary_delta),
+                    "total_trim": _encode_element(global_total_trim),
+                    "station_values": {
+                        station: _encode_element(value)
+                        for station, value in global_station_values.items()
+                    },
+                },
+                "assignment_tie_break": (
+                    "LOWEST_ASSIGNMENT_INDEX_AFTER_IDENTICAL_COMPLETE_STATION_VECTOR"
+                ),
+            }
+
         bundle = {
             "schema": "nagaplas.epc-coupled-algebraic-lp-certificate.v1",
             "field_generators": [
@@ -639,7 +834,7 @@ def solve_coupled_algebraic_vertex_reference(
                 "objective_value": _encode_element(best["delta"]),
             },
             "selection_semantics": (
-                "PRIMARY_DELTA_CERTIFIED; SECONDARY_TIE_BREAK_NOT_CERTIFIED"
+                "PRIMARY_DELTA_CERTIFIED; SECONDARY_LEXICOGRAPHIC_CERTIFIED_IN_SEPARATE_BUNDLE"
             ),
         }
         if best is None:
@@ -653,6 +848,8 @@ def solve_coupled_algebraic_vertex_reference(
                 "vertices_checked": vertices_checked,
                 "candidate": None,
                 "certificate_bundle": bundle,
+                "secondary_certificate_bundle": None,
+                "selection_semantics": "PRIMARY_DELTA_CERTIFIED; NO_SECONDARY_SELECTION",
             }
         else:
             candidate_status = (
@@ -698,6 +895,8 @@ def solve_coupled_algebraic_vertex_reference(
                 "vertices_checked": vertices_checked,
                 "candidate": encoded_candidate,
                 "certificate_bundle": bundle,
+                "secondary_certificate_bundle": secondary_bundle,
+                "selection_semantics": "PRIMARY_DELTA_AND_SECONDARY_LEXICOGRAPHIC_CERTIFIED",
             }
 
         from adr006_epc_algebraic_lp_certificate_verifier import (
@@ -713,7 +912,8 @@ def solve_coupled_algebraic_vertex_reference(
             }
         result["certificate_verification"] = "INDEPENDENT_VERIFIER_PASS"
         result["selection_semantics"] = (
-            "PRIMARY_DELTA_CERTIFIED; SECONDARY_TIE_BREAK_NOT_CERTIFIED"
+            "PRIMARY_DELTA_AND_SECONDARY_LEXICOGRAPHIC_CERTIFIED"
+            if best is not None else "PRIMARY_DELTA_CERTIFIED; NO_SECONDARY_SELECTION"
         )
         return result
     except (AttributeError, TypeError, ValueError, ZeroDivisionError, OverflowError,
