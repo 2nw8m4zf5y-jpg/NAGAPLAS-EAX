@@ -7,7 +7,7 @@
 **Source mirror:** docs/gigachat/adr006/source/PART-001.md … PART-019.md  
 **Source manifest SHA-256:** 4e441480c853f6fd9930b50bcc6d484d1a259b2b05432d7c473533ec597a9f78  
 **Source extent:** 19 parts; 1,649 source lines; 148,267 Unicode characters  
-**Related candidate baseline:** ADR006_CANDIDATE_CONTRACT_REV2.3.md (Rev 2.2 and Rev 2.1 preserved)  
+**Related candidate baseline:** ADR006_CANDIDATE_CONTRACT_REV2.5.md (Rev 2.4, Rev 2.3 and earlier candidates preserved)  
 **Related synthesis:** ADR006_ENGINEERING_SYNTHESIS_20261212.md
 
 > This roadmap organizes the work required to reach a defensible ADR-006 closure decision. It does not restore the historical original, amend source PART files, approve candidate semantics, prove production conformance, or authorize implementation. The source remains labelled RECOVERY WORKING COPY / NON-NORMATIVE / NOT APPROVED.
@@ -540,3 +540,18 @@ Only when all mandatory gates are satisfied may the contract be presented for fi
 - **A–Z mapping:** L01,L02,L17,L18; O01,O05,O07,O09,O11; P06,P07,P08,P09; Q02,Q03,Q04,Q05,Q08,Q09; R01,R02,R03,R04,R07,R08,R09,R10,R11,R12; S01,S02,S03,S05,S06,S07,S08,S09,S10; T01,T02,T03,T05,T06,T07,T08,T09,T10; V01,V02,V05,V06,V07,V08,V09,V10; W01,W02,W04,W05,W06,W07,W08,W09,W10; X01,X02,X03,X04,X05,X06,X07,X10,X11,X12,X14,X15; Y01,Y02,Y03,Y04,Y05,Y06,Y08,Y09,Y10; Z01,Z03,Z04,Z05,Z07,Z08,Z10,Z11,Z12,Z14,Z15.
 - **A–Z ledger:** docs/engineering/assistant-completion-status.md is absent from the repository branch, and the package-root COMPLETION-STATUS.md baseline snapshot is not exposed by the installed skill file service. Ledger persistence is BLOCKED; no guessed 306-item states were created or changed.
 - **Status:** Candidate Rev 2.4 prepared; Stage 3 remains OPEN; EPC coupled solve with missing nonparticipant inputs is NOT CERTIFIED; Implementation Gate NOT AUTHORIZED.
+
+
+### EC-ADR006-20261213-04 — exact rational coupled reference solver
+
+- **Observed on:** 2026-12-13
+- **Baseline:** Candidate Rev 2.4; exact pairwise active-piece oracle; EPC-SOLVER-06 nonparticipant-input correction.
+- **Deliverable:** Implemented a small-instance exact rational coupled reference solver at .github/scripts/adr006_epc_coupled_reference_solver.py. Decision variables are I_P stations plus delta; every I_N station must be a fixed exact-rational external input. The solver validates both pair orientations, closed piece coverage/continuity/nonnegativity/monotonicity, edge ownership, and finite assignment/vertex-combination limits.
+- **Completeness argument:** Every assignment LP is bounded because each I_P station is bounded by its physical edge after fixed I_N substitution, and f_ij>=0 implies delta<=tau_i. The solver enumerates every n-constraint subset in n variables, solves nonsingular systems with exact Fraction arithmetic, and checks all inequalities. Every nonempty bounded polytope has a vertex with n independent active constraints. All Cartesian-product piece assignments are enumerated. Search-cap exhaustion returns NOT CERTIFIED.
+- **Executed tests:** 13 coupled-solver test methods PASS. Includes P-empty bypass; missing input; exact antiparallel delta*=1/4; zero-slack strict infeasibility; empty I_N; base edge-ownership INFEASIBLE; float rejection; incomplete piece cover; multi-piece Cartesian assignment (6 assignments, 4 feasible, 12 vertices, delta*=592267/745200); shared three-ray node with six directed constraints (delta*=1/2, all pair stations 3/4); assignment and vertex-combination caps.
+- **Combined evidence:** 22 Stage 3 reference tests PASS locally (5 pairwise + 4 station-scope + 13 coupled solver). Python syntax compilation PASS. Exact logs and SHA-256 values are preserved in ADR006_STAGE3_COUPLED_REFERENCE_SOLVER_TEST_LOG_20261213.txt and ADR006_STAGE3_EPC_FULL_REFERENCE_SUITE_TEST_LOG_20261213.txt.
+- **New artifacts:** Candidate Rev 2.5; ADR006_STAGE3_COUPLED_REFERENCE_SOLVER_20261213.md; exact rational coupled solver and tests; updated EPC-017 and new EPC-019 test register row.
+- **Limitations:** This is a research reference oracle for small rational fixtures, not a production solver. It emits no portable primal/dual certificate, supports no algebraic/binary64 directions or interval-valued I_N sets, has combinatorial caps, and does not provide production geometry/port output or Native/Kotlin parity. R-10/R-27 actual station semantics remain owner/source decisions.
+- **Independent review:** GigaChat did not provide an accepted mathematical audit; the current runner's contract mode rejected invalid source citations and implementation mode excluded code paths. Independent Auditor acceptance and owner acceptance remain NOT PERFORMED.
+- **A–Z scope:** EPC-017/EPC-019 and the previously recorded EC-03 mapping are the directly affected completion items. Completion ledger persistence remains BLOCKED because the baseline snapshot is unavailable; no guessed states were written.
+- **Status:** Small exact rational coupled reference solver VERIFIED; Stage 3 remains OPEN; production/certified solver NOT IMPLEMENTED; Implementation Gate NOT AUTHORIZED.
