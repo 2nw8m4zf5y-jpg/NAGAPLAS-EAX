@@ -1,8 +1,8 @@
 # NCGS Master Test Register
 
 Register ID: NCGS-MTR-001
-Revision: 0.1.2
-Scope: finite tranche 1 — normative hash identity and lifecycle transition semantics
+Revision: 0.2.0
+Scope: holistic research tranche HRA-001 — document-control coherence, schema strictness, date/time formats, acceptance-ID integrity, relation model, approval artifacts and lifecycle bootstrap
 Status: DRAFT / NOT FROZEN
 
 | Test ID | Class | Finding | Fixture / action | Expected result | Oracle | Result / execution scope |
@@ -31,3 +31,23 @@ Status: DRAFT / NOT FROZEN
 - Documents CI tests schema and contract structure only. It does not execute the EAX semantic guard oracle or append-only event-chain/hash verifier.
 
 This register is not frozen. NCGS-AC-016 remains NOT EXECUTED because event-chain integrity and full semantic/authority checks are incomplete.
+
+
+## Holistic test expansion — HRA-001
+
+| Test ID | Class | Finding | Fixture / action | Expected result | Oracle | Result / execution scope |
+|---|---|---|---|---|---|---|
+| NCGS-T-016 | MANDATORY | F-006 | Inspect §9 against §§24.4/28.2 and proposed §29.1 | One unambiguous immutable document-control rule | Whole-clause cross-reference review | VERIFIED IN PROPOSAL; CI checks amendment marker only |
+| NCGS-T-017 | MANDATORY | F-008 | Supply invalid values to every declared date/date-time field (12 fields) | Every invalid value rejected | Draft 2020-12 FormatChecker with pinned format extras | PASS — Documents PR/push CI; 13 tests |
+| NCGS-T-018 | MANDATORY | F-009 | Parse only AC table rows; compare raw ID count to unique count and expected range | Duplicates, gaps and out-of-range IDs rejected | Anchored Markdown table-row parser | PASS — Documents PR/push CI; failed earlier parser attempt retained |
+| NCGS-T-019 | MANDATORY | F-007 | Add an undeclared property to each of 11 nested object schemas | Current schemas' actual permissiveness is reproduced and recorded | Draft202012Validator against exact source schema snapshot | EXECUTED — 11/11 counterexamples accepted; confirms gap, not conformance |
+| NCGS-T-020 | MANDATORY | F-010 | Compare relation item schema fields with §24.2 required edge data | Missing source/target requirement IDs and exit_condition detected | Structural schema inspection | EXECUTED — GAP OBSERVED |
+| NCGS-T-021 | MANDATORY | F-011 | Inspect all seven schema files for approval-decision record schema | Absence is explicit and recorded | Complete schema-directory inventory | EXECUTED — ABSENT |
+| NCGS-T-022 | MANDATORY | F-012 | Inspect live Documents PR tree for metadata sidecar and events directory | Presence/absence is observed; no approval inferred | Recursive Git tree plus exact path reads | EXECUTED — ABSENT; current approval/activation not established |
+| NCGS-T-023 | MANDATORY | Contract graph | Resolve every registered contract/requirement edge and detect dangling refs/cycles | Complete graph report with exact evidence | Independent graph oracle | NOT EXECUTED |
+| NCGS-T-024 | MANDATORY | AC-016 | Verify event sequence, event hashes, authorization, crash/retry and projection invariants | Tamper/reorder/truncate/replay rejected | Independent append-only chain verifier | NOT EXECUTED |
+| NCGS-T-025 | MANDATORY | AC-017 | Execute RFC 8785 vectors across independent implementations | Identical canonical bytes and hashes | Cross-implementation JCS oracle | NOT EXECUTED |
+| NCGS-T-026 | MANDATORY | AC-019/020/021 | Exercise evidence revocation, delegation expiry/revocation and human attestation | Invalid/revoked/stale records fail closed | Independent semantic/security oracle | NOT EXECUTED |
+| NCGS-T-027 | MANDATORY | AC-018/022 | Generate bootstrap and approved baseline with two pilot contracts | Deterministic manifest; no inferred ACTIVE state | Independent baseline generator/verifier | NOT EXECUTED |
+
+Register status remains DRAFT / NOT FROZEN. The new tests are an expansion of the current finite research tranche; final test inventory and closure criteria have not been frozen. A reproduced schema counterexample is not a passing conformance result.
