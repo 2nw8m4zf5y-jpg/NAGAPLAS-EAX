@@ -164,7 +164,7 @@ A new independent test uses four participant stations, six directed pair inequal
 
 Proof artifact: ADR006_STAGE3_COUPLED_SOLVER_COMPLETENESS_PROOF_20261213.md. Test artifact: .github/scripts/test_adr006_epc_four_station_oracle.py.
 
-The mathematical proof is PROVEN under its stated premises. The new test is PENDING CI until executed on the exact new commit. R-10/R-27 station-generation semantics, algebraic/binary64 coefficients, portable certificates, production solver and production acceptance remain OPEN. Stage 3 remains OPEN; Implementation Gate NOT AUTHORIZED.
+The mathematical proof is PROVEN under its stated premises. The four-station oracle is CI-VERIFIED by run 49079645446. The separate primary-slack primal/dual/Farkas certificate bundle is CI-VERIFIED by run 49117496753 on commit d1794fc33e3d30a34ea45002b0ff4cad972a12be (286 tests PASS; six certificate tests PASS). Production-scale certificates, secondary-objective dual witnesses, R-10/R-27 station-generation semantics, algebraic/binary64 coefficients, production solver and production acceptance remain OPEN. Stage 3 remains OPEN; Implementation Gate NOT AUTHORIZED.
 
 
 ### EPC-SOLVER-16 — four-station oracle CI verification
@@ -174,3 +174,12 @@ GitHub Actions run 49079645446 on exact commit 21b1831712347445a44b13c1166e1907a
 test_four_station_chain_matches_independent_five_variable_oracle_and_permutation ... ok
 
 The analysis job was skipped by pull_request policy. This is CI verification, not a GigaChat independent audit. The four-station exact oracle is CI-VERIFIED; Stage 3 remains OPEN and Implementation Gate remains NOT AUTHORIZED.
+
+
+### EPC-SOLVER-17 — exact primal/dual and Farkas certificate verification
+
+The coupled reference solver now emits one proof record for every Cartesian-product active-piece assignment. Feasible assignment records contain a primal point and dual multipliers; infeasible assignment records contain normalized Farkas multipliers. The independent verifier reconstructs each LP from raw pairwise pieces, edge ownership and fixed nonparticipant inputs and verifies the full assignment set.
+
+The first CI run (49117293556, commit 43e72db8834f6a6b5b88eadbead4571d4d6ad911) exposed a verifier decoding defect; four new verification tests failed. The verifier was corrected without weakening assertions. Run 49117496753 on exact commit d1794fc33e3d30a34ea45002b0ff4cad972a12be completed SUCCESS: all 286 tests passed in 34.554 seconds, including all six certificate-specific methods. The analyze job was skipped by pull_request policy.
+
+This certificate version proves the primary maximum common slack over the finite rational assignment union. It does not emit separate dual certificates for secondary minimum-total-trim or stable-ID lexicographic selection. Stage 3 remains OPEN; Implementation Gate NOT AUTHORIZED.

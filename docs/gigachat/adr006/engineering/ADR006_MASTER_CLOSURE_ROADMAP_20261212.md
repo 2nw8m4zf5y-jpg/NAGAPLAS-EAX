@@ -483,7 +483,7 @@ Only when all mandatory gates are satisfied may the contract be presented for fi
 4. Keep PR #81 in draft until its document review and required acceptance decisions are complete.
 5. Resolve the outstanding owner decisions and freeze the finite acceptance register.
 6. Run GigaChat contract review against the exact Rev 2.3 and active-piece artifact commit; reconcile every Finding with source-local citations.
-7. Implement and verify the complete rational multi-pair LP enumerator and primal/dual certificates on bounded graph fixtures.
+7. Implement and verify the complete rational multi-pair LP enumerator and primal/dual certificates on bounded graph fixtures. **Research milestone completed for the primary maximum-slack objective:** see EC-ADR006-20261213-17 and correction/CI verification EC-ADR006-20261213-18. Production-scale certificates and secondary-objective dual witnesses remain open.
 8. Specify the exact algebraic/certified comparison backend and safe branch-and-bound; benchmark only after correctness certificates exist.
 9. Begin the next bounded review task only after the corresponding source packet, Runner quality gate and acceptance criteria are pinned.
 10. Conduct the independent audit against the final candidate SHA.
@@ -705,3 +705,16 @@ Only when all mandatory gates are satisfied may the contract be presented for fi
 - **Proof boundary:** certificate bundle proves the primary maximum slack only. Secondary total-trim and stable-ID lexicographic tie-breaks remain established by exhaustive vertex enumeration, not by separate secondary dual certificates. The certificate search is finite and capped; cap exhaustion returns NOT CERTIFIED.
 - **A–Z mapping:** research activity only; no item state transition.
 - **Disposition:** exact rational research certificate generator and independent verifier PROPOSED / IMPLEMENTED; CI and exact-commit read-back pending. EPC-017/019 certificate evidence remains NOT VERIFIED until CI. Stage 3 OPEN; ADR-006 OPEN; Implementation Gate NOT AUTHORIZED.
+
+
+### EC-ADR006-20261213-18 — certificate-verifier correction and exact-commit CI verification
+
+- **Observed on:** 2026-12-13.
+- **Related event:** EC-ADR006-20261213-17.
+- **Initial failure:** workflow run 49117293556 on commit 43e72db8834f6a6b5b88eadbead4571d4d6ad911 completed with four failures in the new independent-verifier tests; 286 tests ran. The generator produced certificates, but the verifier incorrectly decoded the solver's in-memory Fraction delta as a serialized rational pair.
+- **Correction:** verifier now parses the in-memory result delta as an exact rational and independently checks the actual dual multiplier bound b^T y equals the primal objective, in addition to A^T y=c. No assertions were weakened.
+- **Exact CI evidence:** workflow run 49117496753 on commit d1794fc33e3d30a34ea45002b0ff4cad972a12be; validate SUCCESS; Python syntax validation SUCCESS; full suite **286 tests in 34.554 seconds, OK**; all six methods in test_adr006_epc_lp_certificates.py returned ok. Analyze SKIPPED by pull_request policy; no independent audit was performed.
+- **Test-count correction:** EC-17's initial narrative said five dedicated methods; the committed test file contains and CI executed six methods. This event records the correction without deleting the earlier entry.
+- **Certificate boundary:** primary maximum common slack is certified for each finite rational active-piece assignment. Secondary minimum-total-trim and stable-ID lexicographic objectives are still selected by exhaustive vertex enumeration and are not separately dual-certified. Algebraic/binary64, production-scale and product conformance remain open.
+- **A–Z mapping:** activity/evidence only; no item state transition.
+- **Disposition:** bounded rational primary-objective certificate bundle and independent verifier CI-VERIFIED on the exact commit above. Stage 3 OPEN; ADR-006 OPEN; Implementation Gate NOT AUTHORIZED.

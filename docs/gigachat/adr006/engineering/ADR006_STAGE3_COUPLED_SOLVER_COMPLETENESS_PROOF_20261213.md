@@ -134,3 +134,14 @@ This proof establishes completeness of the finite exact-rational reference enume
 - Analyze job: SKIPPED by pull_request workflow policy; no GigaChat audit was run by this CI event.
 
 The four-station regression is CI-VERIFIED on the exact commit above. This does not close Stage 3, resolve R-10/R-27 station semantics, or establish production conformance.
+
+
+## 10. Primary-objective primal/dual and Farkas proof objects
+
+The research solver now emits a JSON-safe certificate record for every finite active-piece assignment. Feasible assignment records are verified against primal feasibility, nonnegative dual multipliers, A^T y=c, and equality of primal and dual objective values. Infeasible assignment records are verified against nonnegative Farkas multipliers, A^T z=0, and b^T z=-1.
+
+The separate verifier reconstructs each assignment LP from the raw exact-rational input model. It does not import the coupled solver, certificate generator, or their linear algebra. The proof-object schema and exact identities are documented in ADR006_STAGE3_COUPLED_LP_CERTIFICATES_20261213.md.
+
+Exact CI: run 49117496753, head d1794fc33e3d30a34ea45002b0ff4cad972a12be, validate SUCCESS, 286 tests in 34.554 seconds, all six certificate tests PASS. The analyze job was skipped by pull_request policy.
+
+This extends the primary maximum-slack evidence only. Secondary lexicographic objective dual certificates, algebraic/binary64 coefficients and production-scale proof objects remain open.

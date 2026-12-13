@@ -1,7 +1,7 @@
 # ADR-006 Stage 3 — Exact primal/dual certificates for coupled EPC assignments
 
 **Date:** 2026-12-13  
-**Status:** IMPLEMENTED / EXACT-COMMIT CI PENDING  
+**Status:** IMPLEMENTED / EXACT-COMMIT CI-VERIFIED (primary maximum-slack objective)  
 **Roadmap:** Stage 3 of 5 — local ownership, interface ports and coupled feasibility  
 **Candidate baseline:** Rev 2.7  
 **Scope:** finite exact-rational multi-pair active-piece LPs with fixed nonparticipant station inputs  
@@ -86,12 +86,13 @@ Certificate search has a finite explicit cap. Exhaustion or failure to find a wi
 
 ## 5. Test scope
 
-Five dedicated test methods cover:
+Six dedicated test methods cover:
 1. feasible two-station primal/dual verification;
 2. a multi-piece assignment family containing both feasible LPs and infeasible LPs with Farkas witnesses;
 3. rejection of tampered dual multipliers;
 4. rejection of tampered Farkas multipliers and missing assignment records;
-5. zero-slack classification and a four-station multi-pair certificate.
+5. zero-slack classification;
+6. a four-station multi-pair certificate.
 
 The tests deliberately distinguish a feasible closed LP with delta*=0 from a positive-slack feasible result. The former is STRICT_SUFFICIENT_SYSTEM_INFEASIBLE, not FEASIBLE.
 
@@ -111,3 +112,17 @@ The tests deliberately distinguish a feasible closed LP with delta*=0 from a pos
 - product geometry, Native/Kotlin parity, target ABI conformance, or independent audit.
 
 Stage 3 remains OPEN. ADR-006 remains OPEN. Implementation Gate remains NOT AUTHORIZED.
+
+
+## 7. Exact-commit CI and correction history
+
+The initial run 49117293556 on commit 43e72db8834f6a6b5b88eadbead4571d4d6ad911 completed FAILURE: 286 tests ran, with four failures in independent-verifier acceptance. The cause was a type-boundary defect: the verifier attempted to parse the in-memory Fraction result delta as a serialized rational pair. The verifier was corrected to parse that value as an exact rational and to check b^T y equals the primal objective exactly. No test assertion or acceptance condition was weakened.
+
+The corrected exact commit is d1794fc33e3d30a34ea45002b0ff4cad972a12be. GitHub Actions workflow run 49117496753 completed SUCCESS:
+- validate job 151091026835: SUCCESS;
+- Python syntax-validation step: SUCCESS;
+- complete regression suite: **286 tests in 34.554 seconds, terminal result OK**;
+- all six methods in test_adr006_epc_lp_certificates.py: ok;
+- analyze job: SKIPPED by pull_request policy.
+
+The GitHub connector exposed a combined job log; separate stderr was not available. This is exact-commit CI verification, not an Independent Auditor verdict.
