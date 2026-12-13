@@ -1,0 +1,23 @@
+ADR-006 STAGE 3 — MULTIQUADRATIC ACTIVE-PIECE INTEGRATION CI LOG
+Date: 2026-12-13
+Repository: 2nw8m4zf5y-jpg/NAGAPLAS-EAX
+Branch: engineering/adr006-candidate-contract-20261212
+
+EXACT-COMMIT RUN
+Workflow run: 49120049880
+Commit: a80739d3bcee9520a571f51437a062f873a44bc7
+Validation job: 151099055156 — SUCCESS
+Python syntax validation: SUCCESS
+Complete regression suite: 317 tests in 50.080 seconds — OK
+Eight methods in test_adr006_epc_active_piece_multiquadratic.py:
+- test_algebraic_piece_values_match_all_candidate_maxima_at_samples ... ok
+- test_end_to_end_binary64_endpoint_to_algebraic_active_pieces ... ok
+- test_exact_unit_identity_is_required ... ok
+- test_floating_width_is_rejected ... ok
+- test_irrational_direction_generates_exact_closed_piece_cover ... ok
+- test_mixed_field_directions_are_rejected ... ok
+- test_nonpositive_width_is_rejected ... ok
+- test_rational_field_matches_existing_fraction_oracle ... ok
+Analyze job: SKIPPED by pull_request policy.
+The connector exposed a combined job log; a separate stderr stream was not available.
+This verifies the pairwise multiquadratic active-piece research path only. It does not verify multi-pair coupled-LP integration, algebraic LP certificates, branch-and-bound, production geometry, owner approval, or Stage 3 closure.

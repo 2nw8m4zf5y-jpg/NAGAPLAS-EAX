@@ -484,7 +484,7 @@ Only when all mandatory gates are satisfied may the contract be presented for fi
 5. Resolve the outstanding owner decisions and freeze the finite acceptance register.
 6. Run GigaChat contract review against the exact Rev 2.3 and active-piece artifact commit; reconcile every Finding with source-local citations.
 7. Implement and verify the complete rational multi-pair LP enumerator and primal/dual certificates on bounded graph fixtures. **Research milestone completed for the primary maximum-slack objective:** see EC-ADR006-20261213-17 and correction/CI verification EC-ADR006-20261213-18. Production-scale certificates and secondary-objective dual witnesses remain open.
-8. Specify the exact algebraic/certified comparison backend and safe branch-and-bound; benchmark only after correctness certificates exist. **Pair-local Q(sqrt(D)) and multiquadratic compositum arithmetic are implemented and CI-VERIFIED as isolated research primitives:** see EC-ADR006-20261213-19 through EC-ADR006-20261213-21. Active-piece/LP integration and branch-and-bound implementation remain open.
+8. Specify the exact algebraic/certified comparison backend and safe branch-and-bound; benchmark only after correctness certificates exist. **Pair-local Q(sqrt(D)), multiquadratic compositum arithmetic, and single-pair multiquadratic active-piece integration are implemented and CI-VERIFIED:** see EC-ADR006-20261213-19 through EC-ADR006-20261213-22. Multi-pair coupled-LP integration and branch-and-bound implementation remain open.
 9. Begin the next bounded review task only after the corresponding source packet, Runner quality gate and acceptance criteria are pinned.
 10. Conduct the independent audit against the final candidate SHA.
 11. Present the exact final revision and evidence package for owner acceptance.
@@ -756,3 +756,15 @@ Only when all mandatory gates are satisfied may the contract be presented for fi
 - **Limitations:** no integration into pairwise active-piece generation or coupled LP; no algebraic primal/dual certificate bundle; no branch-and-bound implementation; no performance claim or production conformance.
 - **A–Z mapping:** research activity only; no item state transition.
 - **Disposition:** multiquadratic arithmetic/compositum and exact sign prototype CI-VERIFIED in isolation. Safe branch-and-bound remains PROPOSED / NOT IMPLEMENTED. Stage 3 OPEN; ADR-006 OPEN; Implementation Gate NOT AUTHORIZED.
+
+
+### EC-ADR006-20261213-22 — multiquadratic active-piece integration from exact binary64 endpoints
+
+- **Observed on:** 2026-12-13.
+- **Baseline:** pair-local Q(sqrt(D)) and multiquadratic compositum prototypes; exact-rational active-piece oracle.
+- **Implementation:** generalized the active-piece candidate/envelope construction to accept one shared MultiQuadraticField basis while retaining the existing Fraction path. Added enumerate_active_pieces_multiquadratic and a single-pair end-to-end wrapper enumerate_active_pieces_from_binary64_endpoints. The wrapper interprets each finite binary64 endpoint as its exact dyadic value, forms endpoint differences before normalization, builds the pair-local field, and emits exact active affine pieces.
+- **Regression evidence:** rational-field parity against the existing Fraction oracle; irrational sqrt(2)/2 direction fixture; exact coverage and adjacent-piece continuity; sample-point candidate-maximum checks; rejection of mixed fields, non-unit coefficients, float widths and nonpositive widths.
+- **Exact CI evidence:** workflow run 49120049880 on commit a80739d3bcee9520a571f51437a062f873a44bc7; validate SUCCESS; full suite **317 tests in 50.080 seconds, OK**; all eight methods in test_adr006_epc_active_piece_multiquadratic.py returned ok. Analyze SKIPPED by pull_request policy.
+- **Scope boundary:** this integrates only the pairwise active-piece oracle. It does not integrate the multi-pair coupled LP, algebraic primal/dual/Farkas certificates, or safe branch-and-bound. No R-10/R-27 policy or production conformance is claimed.
+- **A–Z mapping:** research activity only; no item state transition.
+- **Disposition:** pairwise multiquadratic active-piece oracle and single-pair endpoint-to-piece pipeline CI-VERIFIED. Multi-pair coupled-LP integration and branch-and-bound remain OPEN. Stage 3 OPEN; ADR-006 OPEN; Implementation Gate NOT AUTHORIZED.

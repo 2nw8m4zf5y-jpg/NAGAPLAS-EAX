@@ -149,11 +149,11 @@ A node/time/memory cap leaves an explicit frontier and returns NOT CERTIFIED. A 
 
 ## 7. Current status and non-claims
 
-**IMPLEMENTED / CI-VERIFIED:** pair-local quadratic-surd arithmetic and exact binary64 endpoint decoding on commit 03bb2dd892c11861212c05f84826ab6f032f925b, workflow run 49118643366 (297 tests PASS; 11 dedicated methods PASS). Multiquadratic compositum arithmetic and recursive exact sign are CI-VERIFIED on commit 9edf235be34d601537f68605d826c9625de7dd56, workflow run 49119236543 (308 tests PASS; 11 dedicated methods PASS).
+**IMPLEMENTED / CI-VERIFIED:** pair-local quadratic-surd arithmetic, multiquadratic compositum arithmetic, and pairwise active-piece integration from exact binary64 endpoints. Exact integration commit a80739d3bcee9520a571f51437a062f873a44bc7, workflow run 49120049880 (317 tests PASS; eight dedicated active-piece methods PASS).
 
-**PROPOSED:** safe branch-and-bound, search-tree certificate format, and integration of multiquadratic coefficients into the active-piece generator, coupled LP, and primal/dual certificate verifier.
+**PROPOSED:** safe branch-and-bound and search-tree certificate format; integration of multiquadratic coefficients into the multi-pair coupled LP and primal/dual/Farkas certificate verifier.
 
-**NOT IMPLEMENTED / NOT VERIFIED:** active-piece and coupled-LP integration of the multiquadratic field, branch-and-bound, algebraic primal/dual certificates, performance budget, production geometry, Native/Kotlin parity, target ABI behavior.
+**NOT IMPLEMENTED / NOT VERIFIED:** multi-pair coupled-LP integration of the multiquadratic field, branch-and-bound, algebraic primal/dual certificates, performance budget, production geometry, Native/Kotlin parity, target ABI behavior.
 
 This document is a research specification only. It does not choose R-10 cutoff semantics, R-27 persistence/ownership policy, endpoint contact, TAPERED_CONTACT, SHARED_SEAM or OVERLAP behavior. It is not owner-approved and does not authorize product implementation.
 
