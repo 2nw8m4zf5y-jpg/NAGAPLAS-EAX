@@ -2947,7 +2947,7 @@ class FindingSectionBoundaryTests(unittest.TestCase):
             ("PART-003.md", "\n".join(
                 f"{number:04d} | Part three line {number}." for number in range(1, 116)
             ))
-        self.assertIn("не добавляй дополнительные supporting-range citations", runner.CONTRACT_SYSTEM)
+        ]
         self.assertFalse(any("Finding O02" in issue and "PART-003.md:111-120" in issue for issue in issues))
 
 
