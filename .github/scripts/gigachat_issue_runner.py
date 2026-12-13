@@ -1313,11 +1313,11 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
         part_matches = list(part_pattern.finditer(entry))
         quote_matches = list(re.finditer(quote_pattern, entry))
 
-        # An UNSUPPORTED response may repeat the same reviewed source locator
-        # in its explanation and on the dedicated range line. Collapse only
-        # byte-identical locators; competing ranges remain subject to the
-        # strict single-range/nesting checks below.
-        if unsupported_marker and len(citations) > 1:
+        # Some model retries repeat one identical locator under separate
+        # labels (for example "Ссылка" and "Подтверждающий диапазон"). Collapse
+        # only byte-identical locators. Different or competing ranges remain
+        # subject to the strict single-range/nesting checks below.
+        if len(citations) > 1:
             unique_citations = {
                 (match.group(1), int(match.group(2)), int(match.group(3) or match.group(2)))
                 for match in citations
@@ -1661,18 +1661,74 @@ def contract_prompt_original_source_policy(original_prompt, finding_id, files):
     return (not has_valid), original_parts, available_parts
 
 
+def contract_strip_invalid_finding_citations_from_retry_prompt(original_prompt, finding_ids, files):
+    """Remove invalid original locators from model context so retries cannot copy them."""
+    prompt = original_prompt or ""
+    available = {}
+    for path, source_text in files or []:
+        part = os.path.basename(path)
+        if re.fullmatch(r"PART-\\d{3}\\.md", part):
+            available[part] = {
+                int(match.group(1))
+                for line in source_text.splitlines()
+                if (match := re.match(r"^(\\d{4})\\s*\\|", line))
+            }
+    citation_pattern = re.compile(r"\\b(PART-\\d{3}\\.md)\\s*:\\s*(\\d+)\\s*[-–]\\s*(\\d+)\\b")
+    for finding_id in finding_ids:
+        marker = "===== ORIGINAL FINDING: " + finding_id + " ====="
+        start = prompt.find(marker)
+        if start < 0:
+            continue
+        content_start = start + len(marker)
+        end_positions = [
+            position for position in (
+                prompt.find("===== ORIGINAL FINDING:", content_start),
+                prompt.find("EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:", content_start),
+            )
+            if position >= 0
+        ]
+        end = min(end_positions) if end_positions else len(prompt)
+        block = prompt[content_start:end]
+        citations = list(citation_pattern.finditer(block))
+        if not citations:
+            continue
+        has_valid_local_locator = False
+        for citation in citations:
+            part = citation.group(1)
+            first, last = int(citation.group(2)), int(citation.group(3))
+            numbered = available.get(part, set())
+            if (
+                first <= last
+                and first in numbered
+                and last in numbered
+                and all(number in numbered for number in range(first, last + 1))
+            ):
+                has_valid_local_locator = True
+                break
+        if not has_valid_local_locator:
+            block = citation_pattern.sub("[INVALID ORIGINAL LOCATOR REMOVED]", block)
+            prompt = prompt[:content_start] + block + prompt[end:]
+    return prompt
+
+
 def contract_finding_evidence_retry_prompt(original_prompt, previous_answer, finding_ids, validation_issues, files=None):
     """Build one focused retry that asks for a source locator, never model-authored quote text."""
     if not original_prompt or not finding_ids or not validation_issues:
         raise ValueError("Для повторного Finding evidence repair нужны исходный запрос, ID и ошибки.")
     manifest = ", ".join(finding_ids)
-    source_context_marker = "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:"
-    original_source_context = (
-        original_prompt.split(source_context_marker, 1)[1]
-        if source_context_marker in original_prompt else original_prompt
-    )
     invalid_original_range, original_parts, available_parts = contract_prompt_original_source_policy(
         original_prompt, finding_ids[0], files or []
+    )
+    retry_source_prompt = (
+        contract_strip_invalid_finding_citations_from_retry_prompt(
+            original_prompt, finding_ids, files or []
+        )
+        if invalid_original_range else original_prompt
+    )
+    source_context_marker = "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:"
+    original_source_context = (
+        retry_source_prompt.split(source_context_marker, 1)[1]
+        if source_context_marker in retry_source_prompt else retry_source_prompt
     )
     if invalid_original_range:
         exact_source_context = ""
@@ -1703,7 +1759,7 @@ def contract_finding_evidence_retry_prompt(original_prompt, previous_answer, fin
         )
     local_line_manifest = format_local_file_manifest(files or [])
     return (
-        original_prompt
+        retry_source_prompt
         + "\n\nLOCAL LINE MANIFEST — нумерация каждого файла начинается с 0001 отдельно:\n" + local_line_manifest
         + "\nНикогда не используй глобальные смещения между файлами. Диапазон должен быть внутри локальной границы указанного PART.\n\nЭТО ОДНА ПОВТОРНАЯ ПОПЫТКА ДЛЯ ТОГО ЖЕ ПАКЕТА. "
         + "Исправь только перечисленные ошибки, не расширяй состав Findings. "
