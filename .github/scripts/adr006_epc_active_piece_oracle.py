@@ -410,6 +410,7 @@ def enumerate_active_pieces_for_pair_set(pair_inputs, max_generators=8):
         max_generators=max_generators,
     )
     results = {}
+    input_by_pair = {(item.i_id, item.j_id): item for item in ordered}
     for item, cosine_local, sine_local in local_records:
         cosine = field.from_quadratic_surd(cosine_local)
         sine = field.from_quadratic_surd(sine_local)
@@ -425,6 +426,17 @@ def enumerate_active_pieces_for_pair_set(pair_inputs, max_generators=8):
 
     for (i_id, j_id), result in results.items():
         reverse = results[(j_id, i_id)]
+        forward_input = input_by_pair[(i_id, j_id)]
+        reverse_input = input_by_pair[(j_id, i_id)]
+        width_pairs = (
+            (forward_input.hi_right, reverse_input.hj_right),
+            (forward_input.hi_left, reverse_input.hj_left),
+            (forward_input.hj_right, reverse_input.hi_right),
+            (forward_input.hj_left, reverse_input.hi_left),
+        )
+        if any(_as_fraction(left) != _as_fraction(right)
+               for left, right in width_pairs):
+            raise ValueError("reverse directed-pair half-thickness records are inconsistent")
         if result.cosine != reverse.cosine or result.sine != -reverse.sine:
             raise ValueError(
                 "reverse directed-pair endpoint frames are inconsistent: "

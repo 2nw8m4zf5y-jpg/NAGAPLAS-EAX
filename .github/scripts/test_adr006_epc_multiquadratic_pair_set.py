@@ -61,6 +61,15 @@ class MultiquadraticPairSetTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             enumerate_active_pieces_for_pair_set((item, item, reverse))
 
+    def test_reverse_pair_half_thickness_mismatch_is_rejected(self):
+        forward = pair("A", "B", (1, 1), (1, 0))
+        reverse = PairDirectionInput(
+            "B", "A", (0, 0), (1, 0), (0, 0), (1, 1),
+            F(1, 3), F(1, 6), F(1, 3), F(2, 5), F(1)
+        )
+        with self.assertRaises(ValueError):
+            enumerate_active_pieces_for_pair_set((forward, reverse))
+
     def test_degree_cap_exhaustion_is_fail_closed(self):
         inputs = (
             pair("A", "B", (1, 1), (1, 0)),
