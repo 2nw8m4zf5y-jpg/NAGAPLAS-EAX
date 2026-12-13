@@ -212,6 +212,16 @@ def _input_element(value, generators):
     return _rational(_q(value), generators)
 
 
+
+def _station_id_key(value):
+    """Canonical stable-ID ordering: strict UTF-8 bytes, without normalization."""
+    if not isinstance(value, str) or not value:
+        raise ValueError("INVALID_STATION_ID")
+    try:
+        return value.encode("utf-8", errors="strict")
+    except UnicodeEncodeError as error:
+        raise ValueError("INVALID_STATION_ID_UTF8") from error
+
 def _normalize_inputs(pair_results, edges, external_stations, generators):
     pair_results = dict(pair_results or {})
     edges = tuple(edges or ())
@@ -222,9 +232,10 @@ def _normalize_inputs(pair_results, edges, external_stations, generators):
     seen_edges = set()
     normalized_edges = []
     for a, b, raw_length in edges:
-        if (not isinstance(a, str) or not a or not isinstance(b, str)
-                or not b or a == b):
+        if a == b:
             raise ValueError("invalid edge station identifiers")
+        _station_id_key(a)
+        _station_id_key(b)
         length = _q(raw_length)
         key = frozenset((a, b))
         if length <= 0 or key in seen_edges:
@@ -239,9 +250,10 @@ def _normalize_inputs(pair_results, edges, external_stations, generators):
     pairs = {}
     participants = set()
     for raw_key, result in pair_results.items():
-        if (not isinstance(raw_key, tuple) or len(raw_key) != 2
-                or any(not isinstance(x, str) or not x for x in raw_key)):
+        if not isinstance(raw_key, tuple) or len(raw_key) != 2:
             raise ValueError("invalid directed pair key")
+        for station_id in raw_key:
+            _station_id_key(station_id)
         i, j = raw_key
         if i == j or (i, j) in pairs:
             raise ValueError("invalid or duplicate directed pair")
@@ -305,7 +317,7 @@ def _normalize_inputs(pair_results, edges, external_stations, generators):
     fixed = {station: _q(value) for station, value in external_stations.items()}
     if any(value < 0 for value in fixed.values()):
         raise ValueError("negative external station")
-    return (tuple(sorted(participants)), tuple(sorted(pairs)), pairs,
+    return (tuple(sorted(participants, key=_station_id_key)), tuple(sorted(pairs, key=lambda pair: (_station_id_key(pair[0]), _station_id_key(pair[1])))), pairs,
             tuple(normalized_edges), fixed, nonparticipants)
 
 
