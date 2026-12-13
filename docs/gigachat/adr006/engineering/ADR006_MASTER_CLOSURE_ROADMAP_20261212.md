@@ -579,3 +579,13 @@ Only when all mandatory gates are satisfied may the contract be presented for fi
 - **Interpretation:** CI verification is bound to the exact corrected branch commit. It is not a GigaChat independent audit and does not prove production solver conformance.
 - **Independent review:** owner-triggered GigaChat contract review was started through Issue #91 / run `49076249067`; result PENDING at this event.
 - **Status:** EPC-020 correction CI-VERIFIED; Stage 3 OPEN; production solver NOT IMPLEMENTED; Implementation Gate NOT AUTHORIZED; independent mathematical acceptance and owner acceptance NOT PERFORMED.
+
+
+### EC-ADR006-20261213-07 — GigaChat audit attempt 1 rejected by source-coverage gate
+
+- **Issue / run:** Issue #91, workflow run `49076249067`.
+- **Observed:** trigger authorization, official Russian Root CA verification, and GigaChat secret-presence check all succeeded; the read-only GigaChat request executed.
+- **Outcome:** `CONTRACT_REVIEW_QUALITY_GATE = FAIL / NOT ACCEPTED`. The source-coverage repair for `PART-002.md` returned no recognized `### PART-002.md` block, so the runner correctly failed closed. A subsequent bridge `ValueError` marked the run FAILURE. Diagnostics artifact ID `16660257410` was uploaded.
+- **Interpretation:** no independent mathematical findings were accepted or established. This is not a GigaChat API availability failure and not a contract verdict.
+- **Correction to review procedure:** retry the bounded Stage 3 review with PART-001 as the sole transmitted original PART source, retaining the candidate contract and exact solver snapshot. PART-002-specific source claims will remain explicitly UNKNOWN/UNDERSPECIFIED in that attempt unless supported by other transmitted evidence.
+- **Status:** GigaChat independent acceptance NOT ACCEPTED; retry pending; Stage 3 OPEN; Implementation Gate NOT AUTHORIZED.

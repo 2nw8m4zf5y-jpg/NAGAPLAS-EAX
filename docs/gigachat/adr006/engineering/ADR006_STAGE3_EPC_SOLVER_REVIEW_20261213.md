@@ -100,3 +100,8 @@ The regression fixture uses station IDs `"__delta__"` and `"b"`, unit physical e
 Correction: the helper now accepts a dedicated `delta_coefficient` argument and always maps station keys through `station_index`; the slack coordinate is written only through `delta_index`. No station string is reserved. The solver test count is now 14; the complete Stage 3 reference suite is 23 tests. Local test evidence is tied to the mounted source snapshot SHA-256 `8c05ffed84109b862900a3d5425fbee41c41d07455035b89aa5368b5b30ccc4c` and test SHA-256 `4a8294675e24755010965904d8f9ecbccb73cde0d6f64b91868e515a0ff3bf77`; the branch source/test hashes are recorded separately in the Rev 2.6.1 snapshot. GitHub Actions for the correction remain pending.
 
 This closes the identified research-reference implementation defect only. It does not prove production solver conformance, exact algebraic direction support, portable primal/dual certificates, or R-10/R-27 station-generation semantics.
+
+
+### EPC-SOLVER-09 — GigaChat audit attempt 1 / evidence gate
+
+Issue #91 / run `49076249067` successfully reached GigaChat, but the strict contract-review quality gate rejected the report because source-coverage repair for PART-002.md returned no recognized file block. The runner failed closed and uploaded diagnostics artifact `16660257410`. No findings from this run are accepted as independent evidence. A narrower retry will transmit PART-001.md as the only original PART file; any PART-002-only claim remains UNKNOWN unless separately evidenced.
