@@ -151,9 +151,11 @@ A node/time/memory cap leaves an explicit frontier and returns NOT CERTIFIED. A 
 
 **IMPLEMENTED / CI-VERIFIED:** pair-local quadratic-surd arithmetic, multiquadratic compositum arithmetic, and pairwise active-piece integration from exact binary64 endpoints. Exact integration commit a80739d3bcee9520a571f51437a062f873a44bc7, workflow run 49120049880 (317 tests PASS; eight dedicated active-piece methods PASS).
 
-**PROPOSED:** safe branch-and-bound and search-tree certificate format; integration of multiquadratic coefficients into the multi-pair coupled LP and primal/dual/Farkas certificate verifier.
+**IMPLEMENTED / CI-VERIFIED (bounded research slice):** a separate multiquadratic coupled-LP constraint assembler and exact vertex enumerator. Exact-head commit 7bae4a8660cf59f7fd16127f7a22264663acf867, run 49139865261 (332 tests PASS; seven dedicated methods PASS). The exact vertex fixture is over Q(sqrt(2)); two independent radicands are exercised through shared-field LP assembly with an explicit vertex cap.
 
-**NOT IMPLEMENTED / NOT VERIFIED:** multi-pair coupled-LP integration of the multiquadratic field, branch-and-bound, algebraic primal/dual certificates, performance budget, production geometry, Native/Kotlin parity, target ABI behavior.
+**PROPOSED / NOT IMPLEMENTED:** algebraic primal/dual/Farkas proof-object generation and independent certificate verifier; safe branch-and-bound and search-tree certificate format.
+
+**NOT IMPLEMENTED / NOT VERIFIED:** complete multi-radical vertex-search regression and independent oracle, algebraic proof certificates, branch-and-bound, performance budget, production geometry, Native/Kotlin parity, target ABI behavior.
 
 This document is a research specification only. It does not choose R-10 cutoff semantics, R-27 persistence/ownership policy, endpoint contact, TAPERED_CONTACT, SHARED_SEAM or OVERLAP behavior. It is not owner-approved and does not authorize product implementation.
 
@@ -164,4 +166,15 @@ Stage 3 remains OPEN. ADR-006 remains OPEN. Implementation Gate remains NOT AUTH
 
 The pair-set builder processes PairDirectionInput records in stable (i_id,j_id) order, derives exact pair-local radicands, and constructs one MultiQuadraticField for the entire supplied set. Each directed pair's c,sigma and active pieces are promoted into that common basis. Both directions of each unordered pair are required. Reverse records must have equal cosine, opposite signed cross coefficient, and matching per-edge right/left half-thickness ownership.
 
-The builder is CI-VERIFIED on commit ecbb60b1d5e468e4c41f42fe58a5703da5531c92, run 49121392910: 325 tests PASS, including all eight pair-set methods. This is pairwise input preparation only; the coupled LP remains rational-only.
+The builder is CI-VERIFIED on commit ecbb60b1d5e468e4c41f42fe58a5703da5531c92, run 49121392910: 325 tests PASS, including all eight pair-set methods. Its output is now consumed by the separate algebraic coupled-LP path described in §9; the rational certificate generator and verifier remain rational-only.
+
+
+## 9. First multiquadratic coupled-LP integration slice
+
+The separate research module adr006_epc_algebraic_vertex_solver.py now consumes the shared-field PairwiseAlgebraicResult mapping and assembles the coupled station/slack inequalities over the common field. It checks one canonical basis, exact unit directions, reverse direction consistency, closed active-piece coverage, exact rational external station inputs, and physical edge ownership. Candidate active bases are solved by exact field Gaussian elimination; row feasibility and objective ordering use the field's exact sign operation.
+
+The public status is deliberately always NOT CERTIFIED. A candidate vertex is diagnostic evidence only. A no-vertex assignment is unresolved until an algebraic Farkas witness exists, and a candidate optimum is unresolved until an algebraic dual witness exists. No algebraic proof bundle is emitted, and no independent verifier is claimed.
+
+Exact-head evidence: commit 7bae4a8660cf59f7fd16127f7a22264663acf867, workflow run 49139865261, validate SUCCESS, 332 tests in 34.484 seconds, OK; all seven dedicated methods passed. The Q(sqrt(2)) synthetic LP returned the exact candidate delta 1-sqrt(2)/4 at station vector (1,1). The rational-field case matched the existing rational coupled solver. Two independent radicands passed shared-field LP assembly and then hit an explicit vertex cap, returning NOT CERTIFIED.
+
+This does not close EPC-025/027/028/029. Full multi-radical vertex enumeration with an independent oracle, algebraic primal/dual/Farkas certificates, and a separate verifier remain open. Safe branch-and-bound remains prohibited until the certificate verifier is complete. Stage 3 OPEN; ADR-006 OPEN; Implementation Gate NOT AUTHORIZED.

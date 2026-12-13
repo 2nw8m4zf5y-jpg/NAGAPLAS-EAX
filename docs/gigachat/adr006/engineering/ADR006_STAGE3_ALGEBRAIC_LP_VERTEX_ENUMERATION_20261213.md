@@ -1,7 +1,7 @@
 # ADR-006 Stage 3 — Multiquadratic coupled-LP constraint assembly and vertex enumeration
 
 **Date:** 2026-12-13  
-**Status:** IMPLEMENTED / PENDING EXACT-HEAD CI  
+**Status:** IMPLEMENTED / EXACT-HEAD CI-VERIFIED  
 **Roadmap:** Stage 3, immediate action 9 (first bounded integration slice)  
 **Scope:** shared-field active-piece inputs, coupled LP assembly, exact algebraic Gaussian elimination, and finite vertex enumeration.  
 **Explicit non-claim:** no algebraic primal/dual/Farkas certificates, no independent algebraic verifier, no branch-and-bound, no production conformance, and no Stage 3 closure.
@@ -52,7 +52,7 @@ This is a proof of the intended finite enumeration model, not an independent pro
 The new tests cover:
 1. a hand-constructed \( \mathbb Q(\sqrt2) \) LP with exact optimum \(\delta=1-\sqrt2/4\) and station vector \((1,1)\);
 2. rational-field parity for the same finite LP shape;
-3. two independent pair radicands sharing one field across the coupled LP;
+3. two independent pair radicands sharing one field through coupled-LP constraint assembly, with an explicit vertex cap returning NOT CERTIFIED before a full multi-radical vertex search;
 4. vertex-enumeration cap exhaustion;
 5. missing nonparticipant station rejection;
 6. binary64 external station rejection; and
@@ -73,3 +73,16 @@ These tests exercise the algebraic LP layer. They do not prove physical port cor
 - Implementation Gate: NOT AUTHORIZED.
 
 The next bounded work item is algebraic primal/dual/Farkas proof-object generation plus a separately implemented verifier. Do not promote the candidate to FEASIBLE/INFEASIBLE before those proof gates pass.
+
+
+## 6. Exact-head CI evidence
+
+- Exact code/test commit: 7bae4a8660cf59f7fd16127f7a22264663acf867.
+- Workflow run: 49139865261.
+- Validation job: SUCCESS.
+- Python syntax validation: SUCCESS.
+- Complete regression suite: **332 tests in 34.484 seconds, terminal result OK**.
+- All seven methods in test_adr006_epc_algebraic_vertex_solver.py: ok.
+- Analyze job: SKIPPED by pull_request policy.
+- The earlier uncapped stress-fixture run 49139303948 was cancelled after the bounded-cap test replacement and is not counted as a pass or failure.
+
