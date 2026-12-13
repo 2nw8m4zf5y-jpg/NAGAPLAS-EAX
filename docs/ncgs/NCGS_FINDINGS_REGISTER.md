@@ -130,3 +130,7 @@ Counterexample is retained in `.github/scripts/test_ncgs_approval_binding.py`. F
 
 Source path correction verified on EAX head `59a458eeffe9f3be4c5bc563ae743effb4fa798a`; push and PR CI both SUCCESS, 22 approval-binding tests passed. One planned test T-069 (bootstrap manifest transition_head equality) was missing from that commit; added immediately after the run and awaits CI. No candidate test was removed; initial FileNotFoundError evidence E-038 remains.
 
+### NCGS-F-011 / F-014 candidate test verification
+
+Status update: EAX candidate schemas and independent approval-binding oracle passed all 23 tests in both exact-head push and PR merge CI on EAX head `2390537f8efd556a067781d4f98206b7b9b138ef` (E-040). F-011 remains OPEN at normative level because signature verification, trusted authority registry resolution, append-only artifact storage and event-chain verification are not implemented. F-014 is CONFIRMED: the current source event schema accepts a valid reject event without owner_decision_ref. No Documents normative patch.
+

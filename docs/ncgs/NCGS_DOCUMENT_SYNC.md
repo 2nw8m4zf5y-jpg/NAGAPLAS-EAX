@@ -72,3 +72,7 @@ EAX candidate-only artifacts:
 
 No Documents source file was changed. Candidate schemas are not normative or owner-approved.
 
+## F-011 / F-014 candidate sync result
+
+EAX candidate schemas and semantic oracle are CI-verified on EAX head `2390537f8efd556a067781d4f98206b7b9b138ef` (23 tests pass in push and PR). Documents source schemas and normative text remain unchanged. Candidate artifacts are not synchronized into Documents and are not normative. F-014 reject-event gap remains open for owner-controlled normative resolution.
+

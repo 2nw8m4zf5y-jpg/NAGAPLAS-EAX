@@ -279,3 +279,13 @@ A separate defect NCGS-F-014 was discovered: current transition schema accepts a
 
 The first candidate test run failed due an incorrect source snapshot path assumption (E-038). Correct paths now use the source-manifest-declared files. CI pending.
 
+## HRA-005 exact-head CI result
+
+On EAX head `2390537f8efd556a067781d4f98206b7b9b138ef`:
+- Push run `49173447680`, job `151269374369`: SUCCESS; 279 tests in 0.401s; checked-out SHA equals head.
+- PR run `49173454756`, job `151269397877`: SUCCESS; 289 tests in 0.273s; checked-out merge SHA `3a297c49981067cbbfde748222dba4380dcb7ede`; parents `46ffe107036aee3b8078387722dc10f7a75d6b98` + `2390537f8efd556a067781d4f98206b7b9b138ef`.
+- Git Data API confirms exact PR merge parents. PR_EVENT_BASE_SHA remains an event-time snapshot.
+- All 23 approval-binding tests passed in both, including T-069 and the F-014 reject-event counterexample.
+- E-038 initial source-path failures remain preserved; corrected exact source-manifest paths pass.
+- Candidate tests do not establish signature validity, authority-registry trust, append-only storage or full event-chain conformance.
+

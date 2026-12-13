@@ -75,3 +75,12 @@ On EAX head `59a458eeffe9f3be4c5bc563ae743effb4fa798a`:
 - A register-to-source reconciliation found the planned transition_head negative case T-069 was absent; it has since been added and requires a new exact-SHA run.
 - Source-path errors E-038 are preserved; no tests removed.
 
+## 10. Exact-head CI result
+
+On EAX head `2390537f8efd556a067781d4f98206b7b9b138ef`:
+- Push run `49173447680`, job `151269374369`: SUCCESS; 279 tests in 0.401s.
+- PR run `49173454756`, job `151269397877`: SUCCESS; 289 tests in 0.273s.
+- PR merge SHA `3a297c49981067cbbfde748222dba4380dcb7ede`; parents `46ffe107036aee3b8078387722dc10f7a75d6b98` + branch head `2390537f8efd556a067781d4f98206b7b9b138ef`; Git Data API confirms.
+- All 23 approval-binding tests passed in both.
+- E-038 path-resolution failure remains preserved; source paths corrected to manifest-declared files.
+

@@ -138,3 +138,7 @@ EAX commit `74694caa2cee7ac17affb02b39296caf1cd3c957`: push run 49172895336/job 
 
 On EAX head `59a458eeffe9f3be4c5bc563ae743effb4fa798a`: push run 49173257519/job 151268760280 SUCCESS (278 tests, 0.266s); PR run 49173262953/job 151268778758 SUCCESS (288 tests, 0.280s). All 22 approval-binding methods present at that head passed in both. Source paths now resolve from the exact source-manifest-declared locations. Register reconciliation found T-069's transition_head negative method was not yet present; it has now been added in the next test-source blob and remains pending exact-commit execution. The initial source-path failures E-038 remain preserved.
 
+### NCGS-T-051..T-073 execution event — PASS
+
+Verified on EAX head `2390537f8efd556a067781d4f98206b7b9b138ef`: push run 49173447680/job 151269374369 SUCCESS (279 tests, 0.401s); PR run 49173454756/job 151269397877 SUCCESS (289 tests, 0.273s). All 23 approval-binding tests passed in both, including T-069 transition_head equality and T-072 current-schema reject counterexample. Push checkout SHA equals head. PR merge SHA `3a297c49981067cbbfde748222dba4380dcb7ede` has parents `46ffe107036aee3b8078387722dc10f7a75d6b98` + `2390537f8efd556a067781d4f98206b7b9b138ef`; Git Data API confirms. PR event base `5a913d...` remains separately labelled.
+

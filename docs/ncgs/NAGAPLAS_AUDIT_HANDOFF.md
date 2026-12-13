@@ -181,3 +181,13 @@
 - Test-register reconciliation found T-069 transition_head negative case missing from the test file at that SHA. It has been added in the next source blob and must be run before declaring the 23-test set complete.
 - E-038 failed path-resolution runs preserved.
 
+## HRA-005 verified checkpoint
+
+- Current EAX research HEAD: `2390537f8efd556a067781d4f98206b7b9b138ef`.
+- Push run `49173447680` / job `151269374369`: SUCCESS, 279 tests in 0.401s.
+- PR run `49173454756` / job `151269397877`: SUCCESS, 289 tests in 0.273s; merge SHA `3a297c49981067cbbfde748222dba4380dcb7ede`, parents 46ffe... + 2390537....
+- All 23 approval-binding tests passed in both, including exact decision digest, actor/authority binding, AI attestation binding, bootstrap manifest references, transition_head and F-014 counterexample.
+- F-011 candidate test work complete for this tranche; normative approval artifact still not production-verified.
+- F-014 confirmed: current source event schema accepts reject without owner_decision_ref.
+- Next: verify F-012 against complete Documents tree (metadata sidecars and lifecycle-event catalogue), then continue other open findings. No Documents patch/merge.
+

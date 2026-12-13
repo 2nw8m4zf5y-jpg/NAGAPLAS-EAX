@@ -56,3 +56,10 @@ Status: VERIFIED. Workflow checkout uses `fetch-depth: 2`; direct parents are pr
 | NCGS-CHG-017 | Research immutable approval-decision artifact and event/initial-baseline binding | CANDIDATE ADDED / CI PENDING | NCGS-F-011; §§24.3, 24.10, 28.3; HRA-005 | EAX candidate schemas/oracle/tests only; no Documents patch | CI PENDING | Signature/hash policy not normative; owner decision required before adoption |
 
 | NCGS-CHG-018 | Record reject transition missing owner_decision_ref as a separate lifecycle provenance finding | DISCOVERED / OPEN | NCGS-F-014; §24.3; current event schema counterexample | No normative patch | CI PENDING | Rejection artifact semantics remain owner decision |
+
+## NCGS-CHG-017 / CHG-018 verification event
+
+- CHG-017 candidate: 23 approval-decision/event/bootstrap binding tests PASS on EAX head `2390537f8efd556a067781d4f98206b7b9b138ef`; push run 49173447680, PR run 49173454756.
+- CHG-018 finding: F-014 counterexample passes as expected against the current source schema; reject event can omit owner_decision_ref. This is a confirmed gap, not a normative fix.
+- Cryptographic signature, trusted authority, persistent immutability and event-chain validation remain separate NOT EXECUTED obligations.
+
