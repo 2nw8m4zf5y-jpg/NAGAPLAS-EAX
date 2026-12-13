@@ -13,7 +13,7 @@ def pair(i_id, j_id, first_end, second_end, reverse=False):
     widths = (F(1, 3), F(2, 5), F(1, 4), F(1, 6), F(1))
     if reverse:
         return PairDirectionInput(
-            i_id, j_id, (0, 0), second_end, (0, 0), first_end,
+            i_id, j_id, (0, 0), first_end, (0, 0), second_end,
             widths[2], widths[3], widths[0], widths[1], widths[4]
         )
     return PairDirectionInput(
