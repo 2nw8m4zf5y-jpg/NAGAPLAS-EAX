@@ -2899,10 +2899,20 @@ class ContractContinuationTests(unittest.TestCase):
 class ContractSystemPromptTests(unittest.TestCase):
     def test_contract_prompt_requires_unique_numbered_findings_and_four_severity_groups(self):
         for heading in (
-            "## BLOCKER FINDINGS",
-            "## MAJOR FINDINGS",
-            "## MINOR FINDINGS",
-            "## OBSERVATION FINDINGS",
+            "## EXECUTIVE RESULT",
+            "## SCOPE / SOURCE COVERAGE",
+            "## CLAUSE REGISTER",
+            "## FINDINGS",
+            "## MATHEMATICAL / NUMERICAL REVIEW",
+            "## DEPENDENCY MAP",
+            "## OWNER DECISIONS",
+            "## TEST ORACLE PROPOSALS",
+            "## STATUS",
+            "## NEXT SYNTHESIS INPUT",
+            "### BLOCKER FINDINGS",
+            "### MAJOR FINDINGS",
+            "### MINOR FINDINGS",
+            "### OBSERVATION FINDINGS",
         ):
             self.assertIn(heading, runner.CONTRACT_SYSTEM)
         self.assertIn("только нумерованным элементом списка", runner.CONTRACT_SYSTEM)
