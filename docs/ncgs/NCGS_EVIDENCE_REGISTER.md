@@ -47,3 +47,6 @@
 
 
 | NCGS-E-025 | Final holistic audit report archive record | EAX Conversation Archive stream conv-20261213-sec001-docs-6c8f2a91 | Archive commit 2157088105473b9108789c6a966fa393d2d87560; assistant record blob f1e489430a8917b4d656cd8be219a4ac8b6af96b; sequence 44 | ARCHIVED / VERIFIED by exact read-back | Follows corrected user-message body artifact and sequence 43 correction note |
+
+
+| NCGS-E-026 | Final HRA-002 report and corrected transcript chain | EAX Conversation Archive stream conv-20261213-sec001-docs-6c8f2a91 | Archive commit e3a12ab848e55b490cfb6728d6ca889532be2a3e; assistant seq45 blob 9f23287b47db3dce5d786beab55da7d17d376334 | ARCHIVED / VERIFIED by exact read-back | Final report includes current Documents/EAX heads, CI evidence and F-013 bootstrap finding; corrected user transcript artifact remains linked by seq43 |
