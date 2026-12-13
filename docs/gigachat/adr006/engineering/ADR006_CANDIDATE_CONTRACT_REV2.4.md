@@ -261,7 +261,7 @@ The existing candidate objective is retained: maximize common slack, then minimi
 
 ### 3.5.8.3 Exact sensitivity counterexample
 
-For an antiparallel pair \(c=-1,\sigma=0\), the exact pairwise thresholds are \(f_{12}(x)=f_{21}(x)=0\) on \([0,1]\). Let pair-participant stations be \(a,b\), and let opposite-end station \(u\) be unpaired. With unit edge lengths, the constraints include \(a\ge\delta\), \(b\ge\delta\), \(a+u\le1\), \(b\le1\), and nonnegativity. If \(u\) is left free, the exact optimum is \(\delta^*=1\) at \((a,b,u)=(1,1,0)\). If the external R-10/R-27 input fixes \(u=3/4\), the exact optimum is \(\delta^*=1/4\) at \(a=b=1/4\). The value \(3/4\) is a constructed counterexample input, not a normative R-10/R-27 value. See ADR006_STAGE3_NONPARTICIPANT_STATION_SCOPE_20261213.md and its exact rational test fixture.
+For an antiparallel pair \(c=-1,\sigma=0\), the exact pairwise thresholds are \(f_{12}(x)=f_{21}(x)=0\) on \([0,1]\). Let pair-participant stations be \(a,b\), and let opposite-end stations \(u,v\) be unpaired. Fix \(v=0\) in both cases. With unit edge lengths, the constraints include \(a\ge\delta\), \(b\ge\delta\), \(a+u\le1\), \(b+v\le1\), and nonnegativity. If \(u\) is left free, the exact optimum is \(\delta^*=1\) at \((a,b,u,v)=(1,1,0,0)\). If the external R-10/R-27 input fixes \(u=3/4\), the exact optimum is \(\delta^*=1/4\) at \(a=b=1/4\). The value \(3/4\) is a constructed counterexample input, not a normative R-10/R-27 value. See ADR006_STAGE3_NONPARTICIPANT_STATION_SCOPE_20261213.md and its exact rational test fixture.
 
 ### 3.5.9 Stage 3 proof boundary
 
