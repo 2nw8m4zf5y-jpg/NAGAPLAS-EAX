@@ -67,3 +67,10 @@ Status: UNDERSPECIFIED / OWNER DECISION REQUIRED.
 Decision: correct the §27 heading to Rev0.3.2 and add a CI assertion that the heading and identity table agree.
 Implementation: Documents commit 3250d017b83ae67d3f2e97bdfa0fb4641f070054; source blob 2eab2b84e087d60aba96e736aa000d7ae119d95d; test blob 3dd3941637a438c673be787050634e6823e8b638.
 Status: APPLIED TO PROPOSAL / PUSH CI VERIFIED; PR CI PENDING AT REGISTER UPDATE.
+
+## D-013 — Keep A/B/C as owner-controlled policy choices; test combined B+C
+
+HRA-003 demonstrates that A, B and C are not equivalent complete paths. B+C is a feasible combined model, not an adopted policy. No option is selected. Any change to exception scope or AC-022 baseline semantics requires explicit owner decision and normative amendment.
+
+Status: RESEARCH MODEL ADDED / OWNER DECISION REQUIRED / NOT NORMATIVE.
+

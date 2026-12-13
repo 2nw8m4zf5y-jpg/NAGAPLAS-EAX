@@ -221,3 +221,21 @@ The first Rev0.3.2 proposal snapshot had a stale §27 heading naming Rev0.3.1 wh
 - EAX current research checkpoint: `b86b13bc4cb68df9db9247b09ce1fd02b410960b`; NCGS audit PR/push CI PASS, 234 tests (0.182s PR / 0.121s push). Repository validate PR job PASS; Analyze SKIPPED by workflow policy.
 - HRA-002 adds NCGS-F-013: conditional AC-018/AC-022 bootstrap cycle and Rev0.2.0-only exception ambiguity. This is UNDERSPECIFIED, not a proven universal deadlock and not resolved by the current patch.
 - Documents PR #4 and EAX PR #96 remain DRAFT / OPEN / UNMERGED; main branches unchanged.
+
+## HRA-003 — Finite-state comparison of NCGS bootstrap options A/B/C
+
+Source: Documents proposed Rev0.3.2, blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`, §§24.9–24.10. Full report: `docs/ncgs/reports/NCGS_HRA_003_BOOTSTRAP_VARIANTS.md`.
+
+The literal §24.10 one-time exception is limited to Rev0.2.0; it does not apply to the currently proposed Rev0.3.2. The finite-state model distinguishes C (provisional candidate baseline), P (AC-022 PASS), A (exact owner approval), F (final AC-018 manifest) and X (activation), with safety invariant X ⇒ A ∧ F.
+
+| Option | Exception scope | AC-022 baseline | Rev0.3.2 activation |
+|---|---|---|---|
+| A | Rev0.2.0 only | Final manifest | Unreachable |
+| B | Retargeted to first ratification | Unspecified / final interpretation | Unreachable |
+| C | Rev0.2.0 only | Provisional candidate | Unreachable |
+| B+C | Retargeted once | Distinct provisional candidate | Reachable in model |
+
+B+C trace: candidate generation → two-pilot AC-022 PASS → owner approval of exact pinned revision → distinct final AC-018 manifest → activation. A/B/C are not equivalent complete alternatives; B+C is a combined candidate policy, not selected or normative. Option B alone leaves the AC-022 artifact undefined; C alone leaves the exception scope unchanged. Candidate and final artifacts must have distinct IDs/hashes; candidate is non-authoritative and never implies approval/activation.
+
+This is conditional on the explicit model guards and the literal final-manifest approval-event requirement. It does not prove B+C is the owner's intended or only policy. Owner decision remains required. No Documents source was changed.
+

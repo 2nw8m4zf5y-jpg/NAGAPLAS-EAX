@@ -56,3 +56,10 @@ Register status remains DRAFT / NOT FROZEN. The new tests are an expansion of th
 | NCGS-T-028 | MANDATORY | F-006 / D-012 | Check §27 heading and revision identity table agree on 0.3.2 | Heading and table identify the same revision | Source text assertion in Documents CI | PASS — push run 49148371499 and PR run 49148376907; 13 tests |
 | NCGS-T-029 | MANDATORY | F-013 | Finite-state model of AC-018/AC-022 where AC-022 baseline validation means final AC-018 manifest | No pre-approval path; record result as conditional counterexample only | Explicit assumption-labelled finite-state reachability model | EXECUTED — conditional deadlock reproduced; EAX PR/push CI PASS, 234 tests |
 | NCGS-T-030 | OWNER DECISION | F-013 | Compare bootstrap options A/B/C, exact revision binding and provisional/final baseline semantics | Explicit owner decision and revised normative contract | Human owner decision | NOT EXECUTED / OWNER REVIEW REQUIRED |
+
+| NCGS-T-031 | MANDATORY | F-013 | Preserve Rev0.2.0-only exception for Rev0.3.2 | No approval/activation path under final-manifest interpretation | Finite-state reachability model | MODEL EXECUTED; CI PENDING |
+| NCGS-T-032 | MANDATORY | F-013 | Retarget exception without defining candidate baseline | No path under final-manifest interpretation | Finite-state reachability model | MODEL EXECUTED; CI PENDING |
+| NCGS-T-033 | MANDATORY | F-013 | Define provisional candidate baseline without retargeting exception | No Rev0.3.2 approval/activation path | Finite-state reachability model | MODEL EXECUTED; CI PENDING |
+| NCGS-T-034 | MANDATORY | F-013 | Combine one-time retargeting with distinct provisional/final baselines | Reachable path only in exact order candidate → pilots → owner approval → final manifest → activation | Finite-state reachability model | MODEL EXECUTED; CI PENDING |
+| NCGS-T-035 | MANDATORY | F-013 | Later revision cannot inherit one-time exception | No path for 0.3.3 using 0.3.2-only exception | Finite-state reachability model | MODEL EXECUTED; CI PENDING |
+

@@ -76,3 +76,16 @@
 4. Resolve AC-018/AC-022 bootstrap without weakening either criterion.
 5. Implement independent JCS vectors and append-only event-chain verifier.
 6. Continue the 20-direction holistic traceability and state-machine audit; freeze MTR only after the mandatory test inventory is complete.
+
+## HRA-003 continuation checkpoint
+
+- Current task: formal comparison of NCGS-F-013 options A/B/C for AC-018 / AC-022.
+- Normative source observed: Documents branch `contracts/120-functions-and-ai-copilot-20261213`, source blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`, proposed Rev0.3.2.
+- Exact §24.10 exception remains limited to Rev0.2.0. No permission to reinterpret it.
+- EAX research branch baseline before this tranche: `3e5f2da060ccd2b44147047116b66768eebcff2e`.
+- Added finite-state model, tests and report for A, B, C, combined B+C, activation ordering, and non-inheritance by later revisions.
+- Preliminary model result: A/B/C individually do not reach activation for Rev0.3.2 under the encoded guards; B+C does. This is model-conditional, not a policy selection.
+- Documents source was not modified. No owner approval, merge, activation, or implementation authorization.
+- New CI has not yet been observed; all new tests remain CI PENDING until exact-commit Actions evidence is fetched.
+- Next: commit EAX-only model/report/register updates, run exact-commit CI, inspect logs and read back artifacts, then append verified conversation records.
+
