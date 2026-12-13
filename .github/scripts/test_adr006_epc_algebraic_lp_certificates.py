@@ -323,6 +323,8 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
             ("b", "a"): short_piece,
             ("a", "c"): split_piece,
             ("c", "a"): short_piece,
+            ("b", "c"): _pair_result(field, zero),
+            ("c", "b"): short_piece,
         }
         edges = (("a", "b", F(1, 2)), ("c", "u", F(1)))
         external = {"u": F(0)}
