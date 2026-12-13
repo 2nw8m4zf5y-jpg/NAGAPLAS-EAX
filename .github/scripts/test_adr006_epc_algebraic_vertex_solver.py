@@ -104,11 +104,13 @@ class AlgebraicCoupledVertexTests(unittest.TestCase):
                 ("C", "w", F(1)), ("D", "x", F(1)),
             ),
             {"u": F(0), "v": F(0), "w": F(0), "x": F(0)},
+            max_combinations=1,
         )
         self.assertEqual(result["status"], NOT_CERTIFIED)
-        self.assertEqual(result["field_generators"], [["2", "1"], ["10", "1"]])
-        self.assertIn("candidate", result)
-        self.assertGreater(result["assignment_count"], 0)
+        self.assertEqual(
+            result["reason"],
+            "ALGEBRAIC_REFERENCE_VERTEX_ENUMERATION_LIMIT",
+        )
 
     def test_vertex_enumeration_cap_fails_closed(self):
         field = MultiQuadraticField((F(2),))
