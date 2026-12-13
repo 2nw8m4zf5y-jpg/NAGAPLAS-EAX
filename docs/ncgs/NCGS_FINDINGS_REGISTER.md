@@ -96,3 +96,7 @@ On PR run 49171742621, the event payload reported base SHA `5a913d3b42721c7be047
 
 The checked-out merge SHA and its Git parents identify the tested tree. The event base SHA is a point-in-time event field, not guaranteed to equal the merge commit's first parent when a run is queued. Workflow correction renames the field to `PR_EVENT_BASE_SHA` and prints `CHECKED_OUT_PARENTS` from Git, removing the ambiguity.
 
+### EAX-CI-F-002 — shallow-checkout limitation discovered
+
+The first source-identity correction printed `CHECKED_OUT_PARENTS`, but Actions checkout defaulted to `fetch-depth: 1`. On PR run 49172004520, `git rev-list --parents -n 1 HEAD` returned only the merge SHA, hiding both parent SHAs at the shallow boundary. Thus the first correction did not yet prove the actual merge parent. Workflow now sets `fetch-depth: 2` so the checked-out commit and its direct parents are available. Exact verification remains pending.
+

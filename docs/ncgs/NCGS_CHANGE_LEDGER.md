@@ -44,3 +44,8 @@ Allowed states: DISCOVERED, INVESTIGATING, PROPOSED, TESTING, VERIFIED, READY_FO
 First execution at commit `4b86f26066077846246f85848604f75643b3b5c5` failed three whitespace-only schema probes in push, PR and GigaChat regression jobs (E-033). Root cause: `minLength: 1` does not reject whitespace-only strings. Corrective candidate uses `pattern: \\\\S` for relation_id, rationale, owner, both requirement IDs and exit_condition. The SCC oracle is also converted to iterative Kosaraju to avoid recursion depth limits; a 1,200-node regression case is added. Failed runs remain immutable evidence; no tests are removed.
 
 | EAX-CI-CHG-002 | Distinguish PR event base from actual synthetic merge parents in audit logs | CORRECTION COMMITTED; CI PENDING | EAX-CI-F-002; PR run 49171742621; merge commit 310eb6561de401fa98cbeff10f3e00778c73c344; parents 1301c95df04aa909749b06ac770e5e203fe66951 + ff3445eda8f47fcf6180abca3ae9c3b8b99b8313 | Workflow `.github/workflows/ncgs-audit.yml`; no Documents source changes | CI PENDING | No owner policy decision required; no merge/release authorized |
+
+## EAX-CI-CHG-002 shallow-checkout correction
+
+First source-identity run `ad1890b7c08ae2753cc8d3356eabec538ea2bba3` passed regression tests but failed to expose parents because checkout depth 1 hides parent objects. Corrected `.github/workflows/ncgs-audit.yml` to `fetch-depth: 2`. Exact parent list verification pending.
+

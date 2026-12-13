@@ -91,3 +91,7 @@ On EAX head `ff3445eda8f47fcf6180abca3ae9c3b8b99b8313`:
 - The PR merge tree contains eight existing GigaChat test methods absent from branch head.
 - PR event payload base SHA `5a913d3b42721c7be047d9f1177a9f023a0c4c2c` differs from actual merge parent `1301c95df04aa909749b06ac770e5e203fe66951`. The timing/cause is not yet proven. Workflow now logs actual merge parents separately from PR_EVENT_BASE_SHA.
 
+## 10. CI parent-identity logging refinement
+
+The first source-identity logging correction on EAX commit `ad1890b7c08ae2753cc8d3356eabec538ea2bba3` emitted the checkout SHA and event base SHA, but `CHECKED_OUT_PARENTS` showed only the checkout SHA because `actions/checkout@v4` defaulted to shallow `fetch-depth: 1`. Regression tests passed (push 256, PR 264), but parent identity was not established. The workflow now uses `fetch-depth: 2`; the next CI run must verify the direct parent list.
+

@@ -98,3 +98,7 @@ PASS on EAX branch head `ff3445eda8f47fcf6180abca3ae9c3b8b99b8313`: push run 491
 
 The failed whitespace-only probes from commit `4b86f26066077846246f85848604f75643b3b5c5` are retained in E-033. The corrected schema now rejects whitespace-only values. All six relation-string probes pass in both successful `ff3445e` runs.
 
+### EAX-CI-T-002 first execution event — INCOMPLETE
+
+On commit `ad1890b7c08ae2753cc8d3356eabec538ea2bba3`, push run 49171999865/job 151264711241 SUCCESS (256 tests), PR run 49172004520/job 151264726405 SUCCESS (264 tests). However, checkout depth was 1; `CHECKED_OUT_PARENTS` contained only the current SHA in both runs. The PR merge parents were therefore not exposed by the workflow log. The workflow now sets fetch-depth 2; rerun required. Test T-002 remains pending.
+

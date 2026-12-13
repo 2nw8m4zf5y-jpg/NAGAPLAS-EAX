@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Checkout event revision (PR merge ref by default)
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - name: Record checked-out source identity
         shell: bash
         env:

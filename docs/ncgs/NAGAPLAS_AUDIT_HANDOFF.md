@@ -142,3 +142,10 @@
 - Workflow correction renames PR_BASE_SHA to PR_EVENT_BASE_SHA and prints CHECKED_OUT_PARENTS via git rev-list.
 - Next: commit correction, inspect new push/PR logs, verify parent list exactly matches merge commit Git object, then update E-036.
 
+## EAX-CI-F-002 shallow-checkout follow-up
+
+- First workflow revision on `ad1890b7c08ae2753cc8d3356eabec538ea2bba3` emitted checked-out SHA and PR_EVENT_BASE_SHA, but `git rev-list --parents` returned only the checked-out SHA because actions/checkout default fetch-depth was 1.
+- Push run 49171999865/job 151264711241 SUCCESS (256 tests); PR run 49172004520/job 151264726405 SUCCESS (264 tests); source-parent assertion remains INCOMPLETE.
+- Added `fetch-depth: 2` so direct parent commits are present for `git rev-list --parents`.
+- Next: rerun CI, verify push parent and both PR merge parents exactly, then close EAX-CI-F-002 if logs match Git commit objects.
+
