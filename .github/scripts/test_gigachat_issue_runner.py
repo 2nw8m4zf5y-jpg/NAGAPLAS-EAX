@@ -297,6 +297,66 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         self.assertIn("UNSUPPORTED: <содержательная причина не короче 15 символов>", prompt)
         self.assertNotIn("rejected answer", prompt)
 
+    def test_finding_retry_prompt_removes_invalid_original_locator_before_resubmission(self):
+        files = [
+            ("PART-001.md", "\n".join(
+                f"{number:04d} | Part one local source line {number}."
+                for number in range(1, 101)
+            )),
+            ("PART-002.md", "\n".join(
+                f"{number:04d} | Part two local source line {number}."
+                for number in range(1, 150)
+            ))
+        ]
+        original_prompt = "\n".join([
+            "===== ORIGINAL FINDING: UNDERSPECIFIED-01 =====",
+            "The finding concerns Double.compare signed-zero and NaN semantics.",
+            "PART-001.md:103-104",
+            "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:",
+            "===== SOURCE FILE: PART-001.md ====="
+        ])
+        prompt = runner.contract_finding_evidence_retry_prompt(
+            original_prompt,
+            "rejected retry is not reused",
+            ["UNDERSPECIFIED-01"],
+            ["The original range is outside the local PART-001 file."],
+            files
+        )
+        self.assertIn("The finding concerns Double.compare", prompt)
+        self.assertIn("[INVALID ORIGINAL LOCATOR REMOVED]", prompt)
+        self.assertNotIn("PART-001.md:103-104", prompt)
+        self.assertIn("PART-002.md", prompt)
+        self.assertIn("Исходная ссылка этого Finding недействительна", prompt)
+
+    def test_finding_entry_normalizer_collapses_only_identical_duplicate_locators(self):
+        original = "\n".join([
+            "## FINDINGS",
+            "1. **ID-FINDING-01**",
+            "A claim with a valid local evidence range.",
+            "PART-001.md:5-5"
+        ])
+        files = [("PART-001.md", "\n".join(
+            f"{number:04d} | Exact local source line {number}."
+            for number in range(1, 10)
+        ))]
+        raw = ["\n".join([
+            "### ID-FINDING-01",
+            "Ссылка: PART-001.md:5-5",
+            "Подтверждающий диапазон: PART-001.md:5-5"
+        ])]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw, files, original)
+        self.assertEqual(
+            ["### ID-FINDING-01\nPART-001.md:5-5\nЦИТАТА: «Exact local source line 5.»"],
+            normalized
+        )
+        competing = ["\n".join([
+            "### ID-FINDING-01",
+            "Ссылка: PART-001.md:5-5",
+            "Подтверждающий диапазон: PART-001.md:6-6"
+        ])]
+        with self.assertRaisesRegex(ValueError, "ровно одну ссылку"):
+            runner.contract_normalize_finding_addendum_entries(competing, files, original)
+
     def test_initial_finding_evidence_prompt_requests_range_not_model_authored_quote(self):
         files = [("PART-003.md", "0007 | Exact source line supporting the finding.")]
         original = "\n".join([
@@ -1870,6 +1930,34 @@ class ContractOutputGateTests(unittest.TestCase):
         self.assertIn("R-07 | JoinPriority tuple", entries[0])
         self.assertNotIn("PART-001.md:1-10", entries[0])
 
+    def test_source_coverage_response_accepts_range_in_part_heading_and_normalizes_exact_source(self):
+        lines = [
+            "# ADR-006 title",
+            "",
+            "**Status:** provenance metadata",
+            "A substantive source statement describing the contract's scope and provenance.",
+            "Another substantive statement with enough content for a local evidence excerpt.",
+            "A third substantive statement explaining the source's normative limitations.",
+            "A fourth substantive statement preserving the distinction between proposal and approval.",
+            "A fifth substantive statement about the declared audit baseline.",
+            "A sixth substantive statement that is still part of the selected source range.",
+            "A seventh substantive statement with useful source context for the reviewer.",
+            "An eighth substantive statement completing the bounded evidence window."
+        ]
+        source = "\n".join(f"{number:04d} | {line}" for number, line in enumerate(lines, start=1))
+        answer = (
+            "## SOURCE COVERAGE ADDENDUM\n"
+            "### PART-001.md:0004-0011\n"
+            "The range is included in the heading, as emitted by the model."
+        )
+        entries = runner.contract_normalize_source_coverage_response(
+            answer, "PART-001.md", [("PART-001.md", source)]
+        )
+        self.assertEqual("### PART-001.md", entries[0].splitlines()[0])
+        self.assertIn("PART-001.md:4-11", entries[0])
+        self.assertIn("A substantive source statement describing", entries[0])
+        self.assertIn("ЦИТАТА:", entries[0])
+
     def test_source_coverage_response_rejects_global_or_out_of_file_ranges(self):
         source = "\n".join(
             f"{number:04d} | Substantive local source statement {number}."
@@ -2806,6 +2894,88 @@ class ContractContinuationTests(unittest.TestCase):
                 event, "2nw8m4zf5y-jpg/NAGAPLAS-EAX", "token", "github-actions[bot]"
             )
         )
+
+
+class FindingSectionBoundaryTests(unittest.TestCase):
+    def test_last_finding_block_excludes_following_sections_and_their_citations(self):
+        report = "\n".join([
+            "## FINDINGS",
+            "### OBSERVATION FINDINGS",
+            "1. **ID: O02**",
+            "Описание: Interior attachment semantics are not defined.",
+            "Ссылка: PART-001.md:59-59",
+            "## MATHEMATICAL / NUMERICAL REVIEW",
+            "1. **ID: N01**",
+            "Ссылка: PART-001.md:57-57",
+            "## TEST ORACLE PROPOSALS",
+            "3. **ID: T03**",
+            "Ссылка: PART-003.md:111-120"
+        ])
+        blocks = runner.contract_finding_blocks(report)
+        self.assertIn("PART-001.md:59-59", blocks["O02"])
+        self.assertNotIn("PART-001.md:57-57", blocks["O02"])
+        self.assertNotIn("PART-003.md:111-120", blocks["O02"])
+        self.assertEqual(
+            [("PART-001.md", 59, 59)],
+            runner.contract_finding_source_ranges(report)["O02"]
+        )
+
+    def test_last_finding_section_boundary_is_used_by_output_validator(self):
+        report = "\n".join([
+            "## FINDINGS",
+            "### OBSERVATION FINDINGS",
+            "1. **ID: O02**",
+            "Описание: Interior attachment semantics are not defined.",
+            "Ссылка: PART-001.md:59-59",
+            "## TEST ORACLE PROPOSALS",
+            "3. **ID: T03**",
+            "Ссылка: PART-003.md:111-120"
+        ])
+        files = [
+            ("PART-001.md", "\n".join(
+                f"{number:04d} | Part one line {number}." for number in range(1, 101)
+            )),
+            ("PART-003.md", "\n".join(
+                f"{number:04d} | Part three line {number}." for number in range(1, 116)
+            ))
+        ]
+        issues = runner.contract_output_issues(report, files)
+        self.assertFalse(any("Finding O02" in issue and "PART-003.md:111-120" in issue for issue in issues))
+
+
+    def test_contract_prompt_distinguishes_global_source_map_from_local_part_lines(self):
+        self.assertIn("НЕ является локальной нумерацией для цитат", runner.CONTRACT_SYSTEM)
+        self.assertIn("PART-001.md:0106-0109 недопустима", runner.CONTRACT_SYSTEM)
+
+
+    def test_contract_prompt_limits_line_range_citations_to_findings(self):
+        self.assertIn("не добавляй к ним PART-NNN.md:line-line ссылки", runner.CONTRACT_SYSTEM)
+        self.assertIn("Точные локальные диапазоны PART-NNN.md:line-line используй только внутри FINDINGS", runner.CONTRACT_SYSTEM)
+
+
+class ContractSystemPromptTests(unittest.TestCase):
+    def test_contract_prompt_requires_unique_numbered_findings_and_four_severity_groups(self):
+        for heading in (
+            "## EXECUTIVE RESULT",
+            "## SCOPE / SOURCE COVERAGE",
+            "## CLAUSE REGISTER",
+            "## FINDINGS",
+            "## MATHEMATICAL / NUMERICAL REVIEW",
+            "## DEPENDENCY MAP",
+            "## OWNER DECISIONS",
+            "## TEST ORACLE PROPOSALS",
+            "## STATUS",
+            "## NEXT SYNTHESIS INPUT",
+            "### BLOCKER FINDINGS",
+            "### MAJOR FINDINGS",
+            "### MINOR FINDINGS",
+            "### OBSERVATION FINDINGS",
+        ):
+            self.assertIn(heading, runner.CONTRACT_SYSTEM)
+        self.assertIn("только нумерованным элементом списка", runner.CONTRACT_SYSTEM)
+        self.assertIn("ровно один раз во всём отчёте", runner.CONTRACT_SYSTEM)
+        self.assertIn("Не копируй один Finding в несколько severity-разделов", runner.CONTRACT_SYSTEM)
+        self.assertIn("Для каждого Finding опиши проблему, контрпример или сценарий", runner.CONTRACT_SYSTEM)
 
 
 if __name__ == "__main__":

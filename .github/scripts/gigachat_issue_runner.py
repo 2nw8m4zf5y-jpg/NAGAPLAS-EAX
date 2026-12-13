@@ -33,9 +33,12 @@ CONTRACT_SYSTEM = (
     "Не требуй исходный код как условие аудита самого контракта и не отвечай, что аудит невозможен без реализации. "
     "Разделяй VERIFIED (факт наличия в переданном тексте), PROVEN (математически доказано только при явно перечисленных предпосылках), "
     "REPORTED, INFERRED, HYPOTHESIS, UNDERSPECIFIED, UNKNOWN и CONTRADICTED. "
-    "Для каждого существенного finding укажи уникальный ID, severity BLOCKER/MAJOR/MINOR/OBSERVATION и одну точную ссылку PART-NNN.md:СТРОКА-СТРОКА на диапазон не более десяти соседних строк, непосредственно подтверждающих Finding. Если исходник не подтверждает Finding, явно пометь его UNSUPPORTED, дай краткое обоснование и укажи проверенный диапазон внутри исходной ссылки этого Finding (не более тридцати строк). Не создавай текст цитаты: runner извлечёт точный исходный текст для подтверждённых Findings. Никогда не повторяй Finding ID для разных блоков. "
+    "Для каждого существенного Finding укажи уникальный ID, ровно одну severity BLOCKER/MAJOR/MINOR/OBSERVATION и одну точную ссылку PART-NNN.md:СТРОКА-СТРОКА на диапазон не более десяти соседних строк, непосредственно подтверждающих Finding. Если исходник не подтверждает Finding, явно пометь его UNSUPPORTED, дай краткое обоснование и укажи проверенный диапазон внутри исходной ссылки этого Finding (не более тридцати строк). Не создавай текст цитаты: runner извлечёт точный исходный текст для подтверждённых Findings. "
+    "Формат отчёта: используй ровно десять заголовков уровня H2, каждый ровно один раз и строго в порядке: ## EXECUTIVE RESULT; ## SCOPE / SOURCE COVERAGE; ## CLAUSE REGISTER; ## FINDINGS; ## MATHEMATICAL / NUMERICAL REVIEW; ## DEPENDENCY MAP; ## OWNER DECISIONS; ## TEST ORACLE PROPOSALS; ## STATUS; ## NEXT SYNTHESIS INPUT. Не используй H1 и не дублируй разделы. "
+    "Внутри ## FINDINGS используй только четыре заголовка уровня H3: ### BLOCKER FINDINGS, ### MAJOR FINDINGS, ### MINOR FINDINGS, ### OBSERVATION FINDINGS. Внутри каждого severity-раздела каждый Finding оформляй только нумерованным элементом списка: 1. **ID: C02-B01** — краткий заголовок; далее отдельные поля Статус, Описание, Ссылка, Последствие и Кандидатное исправление. Не используй заголовки Markdown для отдельных Findings. "
+    "Каждый Finding ID должен встречаться ровно один раз во всём отчёте и находиться ровно в одном severity-разделе. Не копируй один Finding в несколько severity-разделов; если один дефект имеет несколько последствий, опиши их внутри одного Finding. Не создавай искусственные новые ID для повторов. "
     "Если в PART-001 передан явный реестр требований R-xx, перенеси в CLAUSE REGISTER каждый ID этого реестра без пропусков. "
-    "проблему, контрпример или сценарий, последствие, недостающую предпосылку и минимальную кандидатную правку контракта. "
+    "Для каждого Finding опиши проблему, контрпример или сценарий, последствие, недостающую предпосылку и минимальную кандидатную правку контракта. "
     "Не принимай решения за владельца: tolerance, rounding bounds, degenerate policy, product semantics и нормативный приоритет "
     "остаются OWNER DECISION, если источник их не определяет. Не выдумывай строки, формулы, тестовые результаты или источники. "
     "Тестовые предложения не называй выполненными. Не смешивай математическое доказательство с доказательством корректности реализации. "
@@ -46,12 +49,16 @@ CONTRACT_SYSTEM = (
     "но формулировки должны быть компактными и без повторов. "
     "CLAUSE REGISTER должен включать каждый исходный ID без пропусков. "
     "Каждый PART-файл имеет собственную локальную нумерацию строк с четырёхзначным префиксом; " 
+    "Карта PART-NNN с диапазонами исходного полного документа в задании описывает только происхождение фрагментов и НЕ является локальной нумерацией для цитат. " 
+    "Например, если LOCAL LINE MANIFEST показывает PART-001.md:0001-0100, ссылка PART-001.md:0106-0109 недопустима, даже если исходный полный документ имел строки 106-109. " 
     "Перед ссылкой сопоставь PART с его отдельным блоком FILE и используй только четырёхзначные префиксы этого блока. " 
     "Проверь, что конец диапазона не больше локальной верхней границы этого файла из LOCAL LINE MANIFEST. "
     "никогда не используй сквозную нумерацию между PART-файлами. В SCOPE / SOURCE COVERAGE перечисляй только имена частей, "
     "без диапазонов строк; фактическое покрытие и точные диапазоны добавляются runner отдельно. "
     "TEST ORACLE PROPOSALS: не более 12 уникальных тестов; объединяй повторяющиеся и родственные сценарии, "
     "сохраняя существенное покрытие и ссылки на исходные тестовые предложения вместо их дословного перечисления. "
+    "Тестовые предложения являются планом проверки, а не доказательством: не добавляй к ним PART-NNN.md:line-line ссылки. "
+    "Точные локальные диапазоны PART-NNN.md:line-line используй только внутри FINDINGS; в DEPENDENCY MAP и других разделах указывай имена PART и номера разделов без диапазонов строк. "
     "FINDINGS разделяй только по самостоятельным дефектам, не дублируй один дефект под разными формулировками. "
     "NEXT SYNTHESIS INPUT: 10–20 коротких тезисов. Не обрезай обязательные разделы ради длинных пояснений. "
     "Отвечай по-русски, предметно и без общих советов."
@@ -448,7 +455,7 @@ def contract_output_issues(answer_text, files):
             if next_heading:
                 section_end = min(section_end, header.end() + next_heading.start())
             if header.group(2) and not re.fullmatch(r"[A-Z]+X+", header.group(2), re.IGNORECASE):
-                findings.append((header.start(), header.group(2), header.group(1)))
+                findings.append((header.start(), header.group(2), header.group(1), section_end))
                 continue
             section = report_text[header.end():section_end]
             # Prefer explicit numbered/list Finding markers. A subordinate "ID: R-08"
@@ -464,7 +471,7 @@ def contract_output_issues(answer_text, files):
                                 "Finding " + finding_id + " имеет Severity, не совпадающий с разделом "
                                 + header.group(1)
                             )
-                        findings.append((header.end() + id_start, finding_id, header.group(1)))
+                        findings.append((header.end() + id_start, finding_id, header.group(1), section_end))
                     continue
             if not section_ids:
                 section_ids = list(finding_list_pattern.finditer(section))
@@ -479,7 +486,7 @@ def contract_output_issues(answer_text, files):
                         "Finding " + match.group(1) + " имеет Severity, не совпадающий с разделом "
                         + header.group(1)
                     )
-                findings.append((header.end() + match.start(), match.group(1), header.group(1)))
+                findings.append((header.end() + match.start(), match.group(1), header.group(1), section_end))
     else:
         # Accept both the canonical standalone ID line and GigaChat's
         # numbered Markdown form: "1. **ID: C02-B01 (BLOCKER)**".
@@ -487,7 +494,7 @@ def contract_output_issues(answer_text, files):
             r"(?im)^\s*(?:\d+\.\s*)?(?:\*\*)?(ID-FINDING-\d+)(?:\*\*)?\s*$"
         )
         findings = [
-            (match.start(), match.group(1), "FINDING")
+            (match.start(), match.group(1), "FINDING", len(report_text))
             for match in model_finding_pattern.finditer(report_text)
         ]
         if not findings:
@@ -496,16 +503,17 @@ def contract_output_issues(answer_text, files):
                 r"([A-Za-z0-9][A-Za-z0-9_-]*)"
                 r"(?:\s*\([^)]*\))?\s*(?:\*\*)?\s*$"
             )
-            findings = [(match.start(), match.group(1), "FINDING") for match in legacy_pattern.finditer(report_text)]
+            findings = [(match.start(), match.group(1), "FINDING", len(report_text)) for match in legacy_pattern.finditer(report_text)]
 
     findings.sort(key=lambda item: item[0])
     finding_blocks = []
     seen_ids = set()
-    for index, (block_start, finding_id, severity) in enumerate(findings):
+    for index, (block_start, finding_id, severity, finding_section_end) in enumerate(findings):
         if finding_id in seen_ids:
             issues.append("Finding ID дублируется: " + finding_id)
         seen_ids.add(finding_id)
-        block_end = findings[index + 1][0] if index + 1 < len(findings) else len(report_text)
+        next_finding_start = findings[index + 1][0] if index + 1 < len(findings) else len(report_text)
+        block_end = min(next_finding_start, finding_section_end)
         finding_blocks.append((finding_id, block_start, block_end, report_text[block_start:block_end]))
 
     # Parse a bounded addendum keyed to existing Finding IDs. It never replaces the report.
@@ -1031,17 +1039,32 @@ def contract_finding_blocks(original_answer):
             section_end = group_header.end() + next_heading.start() if next_heading else next_group
             section = report_text[group_header.end():section_end]
             markers.extend(
-                (group_header.end() + id_start, finding_id)
+                (group_header.end() + id_start, finding_id, section_end)
                 for id_start, finding_id, _, _ in contract_group_finding_markers(section)
             )
     else:
         severity_markers = contract_severity_list_finding_markers(report_text)
         if severity_markers:
             # Requirement-reference ID lines inside severity-list Findings are not Finding markers.
-            markers.extend(
-                (id_start, finding_id)
-                for _, id_start, _, finding_id, _ in severity_markers
-            )
+            for _, id_start, _, finding_id, severity in severity_markers:
+                severity_headers = list(re.finditer(
+                    r"(?im)^#{1,6}\s*" + re.escape(severity) + r"(?:\s+FINDINGS?)?(?:\s*\([^)]*\))?\s*$",
+                    report_text
+                ))
+                matching_header = next(
+                    (header for header in reversed(severity_headers) if header.start() <= id_start),
+                    None
+                )
+                next_heading = (
+                    re.search(r"(?im)^#{1,6}\s+", report_text[matching_header.end():])
+                    if matching_header else None
+                )
+                section_end = (
+                    matching_header.end() + next_heading.start()
+                    if matching_header and next_heading else
+                    len(report_text)
+                )
+                markers.append((id_start, finding_id, section_end))
         else:
             patterns = (
                 re.compile(r"(?im)^\s*(?:\d+\.\s*)?(?:\*\*)?(ID-FINDING-\d+)(?:\*\*)?\s*$"),
@@ -1060,22 +1083,23 @@ def contract_finding_blocks(original_answer):
                 )
             )
             for pattern in patterns:
-                markers.extend((match.start(1), match.group(1)) for match in pattern.finditer(report_text))
+                markers.extend((match.start(1), match.group(1), len(report_text)) for match in pattern.finditer(report_text))
     markers.sort(key=lambda item: item[0])
     unique = []
     seen_positions = set()
-    for id_position, finding_id in markers:
+    for id_position, finding_id, section_end in markers:
         if id_position not in seen_positions:
-            unique.append((id_position, finding_id))
+            unique.append((id_position, finding_id, section_end))
             seen_positions.add(id_position)
     blocks = {}
-    for index, (id_position, finding_id) in enumerate(unique):
+    for index, (id_position, finding_id, finding_section_end) in enumerate(unique):
         start = report_text.rfind("\n", 0, id_position) + 1
         if index + 1 < len(unique):
             next_id_position = unique[index + 1][0]
-            end = report_text.rfind("\n", 0, next_id_position) + 1
+            next_start = report_text.rfind("\n", 0, next_id_position) + 1
         else:
-            end = len(report_text)
+            next_start = len(report_text)
+        end = min(next_start, finding_section_end)
         if finding_id in blocks:
             raise ValueError("Исходный отчёт содержит дублирующийся Finding ID: " + finding_id)
         block = report_text[start:end].strip()
@@ -1313,11 +1337,11 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
         part_matches = list(part_pattern.finditer(entry))
         quote_matches = list(re.finditer(quote_pattern, entry))
 
-        # An UNSUPPORTED response may repeat the same reviewed source locator
-        # in its explanation and on the dedicated range line. Collapse only
-        # byte-identical locators; competing ranges remain subject to the
-        # strict single-range/nesting checks below.
-        if unsupported_marker and len(citations) > 1:
+        # Some model retries repeat one identical locator under separate
+        # labels (for example "Ссылка" and "Подтверждающий диапазон"). Collapse
+        # only byte-identical locators. Different or competing ranges remain
+        # subject to the strict single-range/nesting checks below.
+        if len(citations) > 1:
             unique_citations = {
                 (match.group(1), int(match.group(2)), int(match.group(3) or match.group(2)))
                 for match in citations
@@ -1661,18 +1685,74 @@ def contract_prompt_original_source_policy(original_prompt, finding_id, files):
     return (not has_valid), original_parts, available_parts
 
 
+def contract_strip_invalid_finding_citations_from_retry_prompt(original_prompt, finding_ids, files):
+    """Remove invalid original locators from model context so retries cannot copy them."""
+    prompt = original_prompt or ""
+    available = {}
+    for path, source_text in files or []:
+        part = os.path.basename(path)
+        if re.fullmatch(r"PART-\d{3}\.md", part):
+            available[part] = {
+                int(match.group(1))
+                for line in source_text.splitlines()
+                if (match := re.match(r"^(\d{4})\s*\|", line))
+            }
+    citation_pattern = re.compile(r"\b(PART-\d{3}\.md)\s*:\s*(\d+)\s*[-–]\s*(\d+)\b")
+    for finding_id in finding_ids:
+        marker = "===== ORIGINAL FINDING: " + finding_id + " ====="
+        start = prompt.find(marker)
+        if start < 0:
+            continue
+        content_start = start + len(marker)
+        end_positions = [
+            position for position in (
+                prompt.find("===== ORIGINAL FINDING:", content_start),
+                prompt.find("EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:", content_start),
+            )
+            if position >= 0
+        ]
+        end = min(end_positions) if end_positions else len(prompt)
+        block = prompt[content_start:end]
+        citations = list(citation_pattern.finditer(block))
+        if not citations:
+            continue
+        has_valid_local_locator = False
+        for citation in citations:
+            part = citation.group(1)
+            first, last = int(citation.group(2)), int(citation.group(3))
+            numbered = available.get(part, set())
+            if (
+                first <= last
+                and first in numbered
+                and last in numbered
+                and all(number in numbered for number in range(first, last + 1))
+            ):
+                has_valid_local_locator = True
+                break
+        if not has_valid_local_locator:
+            block = citation_pattern.sub("[INVALID ORIGINAL LOCATOR REMOVED]", block)
+            prompt = prompt[:content_start] + block + prompt[end:]
+    return prompt
+
+
 def contract_finding_evidence_retry_prompt(original_prompt, previous_answer, finding_ids, validation_issues, files=None):
     """Build one focused retry that asks for a source locator, never model-authored quote text."""
     if not original_prompt or not finding_ids or not validation_issues:
         raise ValueError("Для повторного Finding evidence repair нужны исходный запрос, ID и ошибки.")
     manifest = ", ".join(finding_ids)
-    source_context_marker = "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:"
-    original_source_context = (
-        original_prompt.split(source_context_marker, 1)[1]
-        if source_context_marker in original_prompt else original_prompt
-    )
     invalid_original_range, original_parts, available_parts = contract_prompt_original_source_policy(
         original_prompt, finding_ids[0], files or []
+    )
+    retry_source_prompt = (
+        contract_strip_invalid_finding_citations_from_retry_prompt(
+            original_prompt, finding_ids, files or []
+        )
+        if invalid_original_range else original_prompt
+    )
+    source_context_marker = "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:"
+    original_source_context = (
+        retry_source_prompt.split(source_context_marker, 1)[1]
+        if source_context_marker in retry_source_prompt else retry_source_prompt
     )
     if invalid_original_range:
         exact_source_context = ""
@@ -1703,9 +1783,11 @@ def contract_finding_evidence_retry_prompt(original_prompt, previous_answer, fin
         )
     local_line_manifest = format_local_file_manifest(files or [])
     return (
-        original_prompt
+        retry_source_prompt
         + "\n\nLOCAL LINE MANIFEST — нумерация каждого файла начинается с 0001 отдельно:\n" + local_line_manifest
-        + "\nНикогда не используй глобальные смещения между файлами. Диапазон должен быть внутри локальной границы указанного PART.\n\nЭТО ОДНА ПОВТОРНАЯ ПОПЫТКА ДЛЯ ТОГО ЖЕ ПАКЕТА. "
+        + "\nКарта исходных строк в Issue — это глобальные позиции полного документа, а не локальные номера PART; никогда не используй её для ссылок. "
+        + "Например, PART-001.md:0106-0109 недопустима, если manifest ограничивает PART-001.md диапазоном 0001-0100. "
+        + "Никогда не используй глобальные смещения между файлами. Диапазон должен быть внутри локальной границы указанного PART.\n\nЭТО ОДНА ПОВТОРНАЯ ПОПЫТКА ДЛЯ ТОГО ЖЕ ПАКЕТА. "
         + "Исправь только перечисленные ошибки, не расширяй состав Findings. "
         + "Первая непустая строка ответа должна быть ровно ## FINDING EVIDENCE ADDENDUM; не выводи заголовки Finding до этого раздела. "
         + "Верни ровно один раздел ## FINDING EVIDENCE ADDENDUM и ровно эти блоки в этом порядке: "
@@ -2868,12 +2950,30 @@ def main():
                             try:
                                 retry_entries = contract_extract_addendum_entries(
                                     retry_answer, "## SOURCE COVERAGE ADDENDUM", [part], allow_preamble=True
-                                    )
+                                )
                                 retry_entries = contract_normalize_source_coverage_entries(retry_entries, files)
-                                part_entries = retry_entries
+                            except ValueError as structured_exc:
+                                # Match the first-pass behavior: some model responses put the
+                                # selected local range in the PART heading itself, e.g.
+                                # "### PART-001.md:0012-0047". Parse that candidate only
+                                # through the strict local-file normalizer; it validates every
+                                # citation, rejects foreign/global ranges and reconstructs the
+                                # exact quote from the transmitted source.
+                                try:
+                                    retry_entries = contract_normalize_source_coverage_response(
+                                        retry_answer, part, files
+                                    )
+                                except ValueError as fallback_exc:
+                                    validation_issues = [
+                                        str(structured_exc),
+                                        "Source coverage retry candidate normalization failed: " + str(fallback_exc)
+                                    ]
+                                else:
+                                    validation_issues = []
+                            else:
                                 validation_issues = []
-                            except ValueError as exc:
-                                validation_issues = [str(exc)]
+                            if not validation_issues:
+                                part_entries = retry_entries
 
                 if validation_issues:
                     repair_metadata["source_coverage_followup"] = coverage_metadata + [{
