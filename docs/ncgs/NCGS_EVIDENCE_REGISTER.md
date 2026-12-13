@@ -44,3 +44,6 @@
 
 | NCGS-E-023 | Corrected Rev0.3.2 §27 identity | Documents PR run 49148376907 | Exact Documents commit 3250d017b83ae67d3f2e97bdfa0fb4641f070054; job 151189290485 | SUCCESS; 13 tests in 0.082s | Confirms heading/table identity assertion on PR head |
 | NCGS-E-024 | HRA-002 holistic EAX regression | EAX NCGS audit PR run 49148684104 and push run 49148678009; repository validation PR run 49148684038 | Exact EAX commit b86b13bc4cb68df9db9247b09ce1fd02b410960b; jobs 151190280606 / 151190261523 / 151190279941 | SUCCESS; 234 tests in 0.182s PR and 0.121s push; validate SUCCESS; analyze SKIPPED | Includes F-013 conditional bootstrap model, Rev0.3.2 section identity and all prior holistic/lifecycle tests |
+
+
+| NCGS-E-025 | Final holistic audit report archive record | EAX Conversation Archive stream conv-20261213-sec001-docs-6c8f2a91 | Archive commit 2157088105473b9108789c6a966fa393d2d87560; assistant record blob f1e489430a8917b4d656cd8be219a4ac8b6af96b; sequence 44 | ARCHIVED / VERIFIED by exact read-back | Follows corrected user-message body artifact and sequence 43 correction note |

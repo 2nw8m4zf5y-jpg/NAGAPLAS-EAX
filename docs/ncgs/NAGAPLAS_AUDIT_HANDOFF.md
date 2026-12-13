@@ -6,7 +6,7 @@
 - Target: NAGAPLAS-CGF-001 / NCGS Rev0.3.2 proposal
 - Handoff revision: 0.3.0
 - Updated: 2026-12-13
-- Conversation stream: conv-20261213-sec001-docs-6c8f2a91. Sequences 41/42 were appended and read-back verified; sequence 41's initial backslash-escaped serialization is preserved as-is and corrected by append-only artifact `conversation-archive/corrections/conv-20261213-sec001-docs-6c8f2a91/turn-20261213-ncgs-holistic-mandate-21-user-body.md` (body blob 203d7889d20867b97e162aadd23c0728eba4fe85). Correction note is sequence 43. Archive commit: e3c33e0692bc8c6ba220e56ef374823d3e7487af. Earlier sequence gap 13/14 remains UNKNOWN; no reconstruction attempted.
+- Conversation stream: conv-20261213-sec001-docs-6c8f2a91. Sequences 41/42 were appended and read-back verified; sequence 41's initial backslash-escaped serialization is preserved as-is and corrected by append-only artifact `conversation-archive/corrections/conv-20261213-sec001-docs-6c8f2a91/turn-20261213-ncgs-holistic-mandate-21-user-body.md` (body blob 203d7889d20867b97e162aadd23c0728eba4fe85). Correction note is sequence 43; final holistic audit report is sequence 44. Archive commit: 2157088105473b9108789c6a966fa393d2d87560. The final report record was read-back verified. Earlier sequence gap 13/14 remains UNKNOWN; no reconstruction attempted.
 
 ## Repository baselines
 - EAX main: 5a913d3b42721c7be047d9f1177a9f023a0c4c2c (unchanged).
