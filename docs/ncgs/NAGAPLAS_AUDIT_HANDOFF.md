@@ -1,265 +1,346 @@
-# NAGAPLAS_AUDIT_HANDOFF
+# NCGS Master Research — Independent Audit
 
-## Identity
-- Project: NAGAPLAS
-- Mission: NAGAPLAS-NCGS-AUDIT-001
-- Target: NAGAPLAS-CGF-001 / NCGS Rev0.3.2 proposal
-- Handoff revision: 0.3.0
-- Updated: 2026-12-13
-- Conversation stream: conv-20261213-sec001-docs-6c8f2a91. Sequences 41/42 were appended and read-back verified; sequence 41's initial backslash-escaped serialization is preserved as-is and corrected by append-only artifact `conversation-archive/corrections/conv-20261213-sec001-docs-6c8f2a91/turn-20261213-ncgs-holistic-mandate-21-user-body.md` (body blob 203d7889d20867b97e162aadd23c0728eba4fe85). Correction note is sequence 43; final holistic audit report is sequence 44. Archive commit: 92bde7c86f33c9ce5f10074a3d6a7bd609fb4b5b. Final report sequence 46 was read-back verified; prior user prompt correction artifact remains authoritative for exact raw text. Earlier sequence gap 13/14 remains UNKNOWN; no reconstruction attempted.
+Mission: NAGAPLAS-NCGS-AUDIT-001
+Target: NAGAPLAS-CGF-001 / NCGS Rev0.3.0
+Normative source: 2nw8m4zf5y-jpg/Documents
+Research source: 2nw8m4zf5y-jpg/NAGAPLAS-EAX
+Baseline Documents commit: 49b827ce6efa25bffeba2b066623ebee7079376d
+Baseline source blob: f57473e73ec14195c8fb7b674033590f75fcf404
+Baseline status: PROPOSED / NOT OWNER-APPROVED; PR #4 DRAFT / OPEN / UNMERGED
 
-## Repository baselines
-- EAX main: 5a913d3b42721c7be047d9f1177a9f023a0c4c2c (unchanged).
-- EAX research branch: research/ncgs-governance-audit-20261213; verified exact EAX research HEAD before this final handoff/evidence metadata update: 3fb2f4b5841e652f1ad94f0c4baa49bd03ae45e8.
-- EAX PR #96: DRAFT / OPEN / UNMERGED.
-- Documents main: 58b4bc2b2f5ee63867f4d8f878b17379c7d3b102 (unchanged).
-- Documents branch: contracts/120-functions-and-ai-copilot-20261213.
-- Documents branch HEAD: 3250d017b83ae67d3f2e97bdfa0fb4641f070054.
-- Documents PR #4: DRAFT / OPEN / UNMERGED.
-- Normative source path: contracts/NCGS/NCGS_Contract_Governance_Standard_Rev0.3.md.
-- Current proposed revision: 0.3.2. Corrected candidate-02 snapshot is preserved under `docs/ncgs/source/revisions/Rev0.3.2-candidate-02/`.
-- Current source blob SHA: 2eab2b84e087d60aba96e736aa000d7ae119d95d.
+## Scope and authority
+This audit is authorized by the owner-provided NCGS Continuous Research, Development & Zero-Loss Governance Mandate in the current turn. It covers the normative source, seven JSON Schemas, schema tests, CI workflow, revision history and observed contract inventory. No owner approval, merge, release or change to Documents/main is authorized or implied.
 
-## Completed this session
-1. Recovered and verified the existing NCGS archive workstream; no blank-slate restart.
-2. Read the full current NCGS source §§0–29, all seven schemas, test suite, workflow, README and existing EAX research registers.
-3. Rechecked live branch/PR/main states in both repositories.
-4. Created exact Rev0.3.2 source/test/workflow/README snapshot and source manifest in EAX.
-5. Corrected the §9 document-control conflict with §§24.4/28.2 in existing Documents source as proposed Rev0.3.2 §29.1.
-6. Enabled JSON Schema format assertion using FormatChecker and format extras; tested all 12 declared date/date-time fields.
-7. Corrected AC-ID uniqueness parsing to inspect only criterion table rows and detect duplicates.
-8. Preserved failed test runs and corrected them; latest Documents PR/push CI both pass 13 tests.
-9. Added EAX holistic counterexample tests: 11 nested unknown-property acceptance cases, relation-schema field gap, approval-schema absence, Rev0.3.2 source blob identity.
-10. Latest EAX audit CI passed 232 tests on exact commit 6fc2ce86ec824e8b725ae0d28fa912870644a1af.
-11. Updated findings, research, requirements, decisions and change-ledger records.
+Finite first tranche:
+- immutable normative identity versus mutable lifecycle/approval metadata;
+- lifecycle transition table and schema semantics;
+- INITIALIZE and TRANSITION_REJECTED event definitions;
+- current schema/CI coverage and false-pass paths;
+- AC-018 / AC-022 bootstrap consistency.
 
-## Current findings
-- F-001..F-003: corrected in proposed Rev0.3.1; owner approval pending.
-- F-004: AC-018/AC-022 bootstrap path remains UNDERSPECIFIED.
-- F-005/F-007: 11 nested object schemas permit undeclared properties; extension policy unresolved; no patch.
-- F-006: §9 vs §§24.4/28.2 conflict corrected in proposed Rev0.3.2 §29.1; owner approval pending.
-- F-008: date/time format assertion corrected in Documents CI; sync verified on PR branch.
-- F-009: duplicate AC-ID test false-negative corrected; sync verified on PR branch.
-- F-010: relation schema lacks source/target requirement IDs and exit_condition.
-- F-011: approval-decision schema and complete record model absent.
-- F-012: metadata sidecar and events directory absent in live Documents PR tree; no approval/activation can be established.
-- F-013: AC-018/AC-022 bootstrap has a conditional circularity under final-manifest interpretation and a Rev0.2.0-only exception; owner decision required. The conditional model is executed and its assumption boundary is recorded.
+## Source provenance
+An immutable source snapshot is stored under docs/ncgs/source/. It was retrieved from Documents branch contracts/120-functions-and-ai-copilot-20261213 at commit 49b827ce6efa25bffeba2b066623ebee7079376d. The source contract blob SHA is f57473e73ec14195c8fb7b674033590f75fcf404. Seven schema blobs, source tests and workflow are enumerated in source-manifest.json. These are evidence snapshots, not alternative normative contracts.
 
-## Test and evidence status
-- Documents push run 49148371499: SUCCESS; 13 tests in 0.224 seconds; PR run 49148376907: SUCCESS; 13 tests in 0.082 seconds; exact Documents head 3250d017b83ae67d3f2e97bdfa0fb4641f070054.
-- EAX PR run 49147071528 and push run 49147066357: SUCCESS; 232 tests in 0.092 seconds; exact EAX head 27e315f9d7e945ecc07f0e3bc3f40450be1a557b.
-- Failed Documents runs 49146477316 / 49146540009 and EAX runs 49147016557 / 49147020742 remain recorded. Their failures were corrected; no failed evidence was deleted.
-- MTR revision 0.2.0 remains DRAFT / NOT FROZEN.
-- NCGS-AC-001…022 remain NOT EXECUTED unless a criterion-specific record says otherwise.
+## Observed baseline
+- Rev0.3.0 is a proposal, not owner-approved.
+- Documents PR #4 is Draft/Open/Unmerged.
+- Documents/main at baseline is 58b4bc2b2f5ee63867f4d8f878b17379c7d3b102.
+- Exact PR-head CI run 49124758209 completed SUCCESS.
+- It executed eight tests in 0.045 seconds; all eight passed.
+- Those tests check schema meta-validity and selected structural/negative examples. They do not execute the full NCGS acceptance criteria, graph validator, lifecycle transition engine, hash verifier, signature verifier, revocation engine, delegation engine or deterministic baseline generator.
+- NCGS-AC-001 through NCGS-AC-022 remain NOT EXECUTED in the normative source. The eight schema tests do not change those statuses.
 
-## Change and synchronization status
-- NCGS-CHG-001…003: SYNC_VERIFIED on Documents PR branch only.
-- NCGS-CHG-006…008: SYNC_VERIFIED on Documents PR branch only.
-- NCGS-CHG-004/005: unresolved.
-- NCGS-CHG-009: nested extension policy INVESTIGATING.
-- NCGS-CHG-010/011/012: relation schema, approval decision schema and lifecycle artifact storage DISCOVERED; no Documents patch yet.
-- Exact file hashes and CI references are in NCGS_DOCUMENT_SYNC.md and NCGS_EVIDENCE_REGISTER.md.
+## Confirmed findings
 
-## Authority boundaries
-- NCGS remains PROPOSED / NOT OWNER-APPROVED.
-- PR #4 and PR #96 remain DRAFT / OPEN / UNMERGED.
-- Documents/main and EAX/main unchanged.
-- No merge, release, activation, owner approval or implementation authorization occurred.
-- No GigaChat review was performed; no direct GigaChat tool was available.
-- EAX Conversation Archive correction is append-only; original sequence 41 remains preserved and corrected raw text is in the correction artifact.
-- ADR-006 remains a separate Engineering Assistant workstream.
+### NCGS-F-001 — Mutable approval status conflicts with immutable spec_hash
+Severity: HIGH. Category: normative identity/hash model. Status: VERIFIED.
 
-## Next bounded work
-1. Formalize the nested-schema extension policy and compatibility model, then add strictness tests.
-2. Design a complete relation-edge schema matching §24.2 and test graph invariants.
-3. Specify the immutable approval-decision record/schema and trusted actor/key references.
-4. Resolve AC-018/AC-022 bootstrap without weakening either criterion.
-5. Implement independent JCS vectors and append-only event-chain verifier.
-6. Continue the 20-direction holistic traceability and state-machine audit; freeze MTR only after the mandatory test inventory is complete.
+Rev0.2 §24.4 says normative Markdown MUST NOT contain mutable lifecycle state, approval state or generated timestamps; these belong in metadata and append-only records. It also says lifecycle transitions MUST NOT alter spec_hash.
 
-## HRA-003 continuation checkpoint
+Rev0.3.0 retains Status: PROPOSED / NOT OWNER-APPROVED in the Markdown header and a current approval record in §27 with proposed status, owner approval PENDING and effective date NONE. These values necessarily change when the same revision is approved or rejected.
 
-- Current task: formal comparison of NCGS-F-013 options A/B/C for AC-018 / AC-022.
-- Normative source observed: Documents branch `contracts/120-functions-and-ai-copilot-20261213`, source blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`, proposed Rev0.3.2.
-- Exact §24.10 exception remains limited to Rev0.2.0. No permission to reinterpret it.
-- EAX research branch baseline before this tranche: `3e5f2da060ccd2b44147047116b66768eebcff2e`.
-- Added finite-state model, tests and report for A, B, C, combined B+C, activation ordering, and non-inheritance by later revisions.
-- Preliminary model result: A/B/C individually do not reach activation for Rev0.3.2 under the encoded guards; B+C does. This is model-conditional, not a policy selection.
-- Documents source was not modified. No owner approval, merge, activation, or implementation authorization.
-- New CI has not yet been observed; all new tests remain CI PENDING until exact-commit Actions evidence is fetched.
-- Next: commit EAX-only model/report/register updates, run exact-commit CI, inspect logs and read back artifacts, then append verified conversation records.
+Counterexample: hash the Rev0.3.0 Markdown while PROPOSED. Owner then approves that exact revision. If the header/§27 are changed to APPROVED, Markdown bytes and spec_hash change. If they are not changed, the source displays stale PENDING status. Either path violates the intended separation or produces misleading status.
 
-## HRA-003 CI result
+Correction: remove mutable current lifecycle/approval fields from normative Markdown. Keep them only in metadata sidecars and append-only decision/transition records. Preserve old Rev0.3.0 bytes in Git history and record predecessor blob SHA.
 
-- EAX branch head: `9364bab11d353c45cdd9c3192c0c3ba8c7fd244a`.
-- Push audit run `49169993981`, job `151258320860`: SUCCESS; 241 tests in 0.151s; log ends `OK`.
-- PR audit run `49170001674`, job `151258344508`: SUCCESS; 242 tests in 0.133s; log ends `OK`.
-- All seven tests in `test_ncgs_bootstrap_variants.py` passed in both.
-- Full-suite test count differs by one. PR log contains one extra existing test `test_source_coverage_response_accepts_range_in_part_heading_and_normalizes_exact_source` from `test_gigachat_issue_runner.ContractOutputGateTests`; absent from push log. This discrepancy is unresolved and must be investigated before claiming deterministic full-suite collection.
-- NCGS source unchanged; no owner policy selected. EAX PR #96 remains unmerged; main remains unchanged.
+### NCGS-F-002 — Transition schema accepts impossible lifecycle transitions
+Severity: HIGH. Category: state-machine integrity/schema false positive. Status: VERIFIED by exact-content local execution.
 
-## HRA-003 final exact-head CI checkpoint
+Rev0.3 §24.3 defines an explicit transition table. The source event schema constrains the approve actor and escalation state pair but not the complete from/event/to relation. It accepts from_state=DRAFT, event_type=approve, to_state=ACTIVE, although only IN_REVIEW→approve→APPROVED is allowed.
 
-- Current EAX research HEAD: `523db0837d19b385b60d16e2930e69a46670e35c`.
-- Push NCGS audit run `49170158848`, job `151258835785`: SUCCESS; 241 tests in 0.173s.
-- PR NCGS audit run `49170165747`, job `151258857327`: SUCCESS; 244 tests in 0.176s.
-- All seven new F-013 tests passed in both exact-SHA runs.
-- Three existing GigaChat runner tests appear in PR log but not push log. Root cause is UNKNOWN; deterministic full-suite collection remains UNVERIFIED. This discrepancy is retained as a separate audit issue.
-- PR #96 remains OPEN / DRAFT / UNMERGED. EAX/main and Documents/main unchanged. Documents source not modified. No owner decision selected.
+Evidence:
+- source schema blob SHA 7c27e786d3094bb8f4a69471e55990bc30102734;
+- candidate schema blob SHA e512cb71acb13de45d93275512c12441358e8c4d;
+- independent oracle blob SHA 1ab332110de2d97fcdbf7d37ec4ed1b17ec75894;
+- test file blob SHA d17028f1bf40140a82883442d542717b0de24ce9;
+- local run NCGS-LIFECYCLE-LOCAL-001: 15 tests PASS; 972 state/event/target combinations checked; all 19 normative rows accepted by candidate schema; invalid approval rejected.
 
-## EAX-CI-F-001 continuation checkpoint
+Correction: encode the full transition matrix in schema and independently in a semantic validator. Cross-record authorization, conflict, hash, graph and migration checks remain semantic checks; JSON Schema alone cannot prove them.
 
-- Root cause of the HRA-003 241-vs-244 test count is VERIFIED: push checked out head commit 523db0837d19b385b60d16e2930e69a46670e35c; PR checked out merge commit 9cb5a94d7e69f247d8079d7f03c4ea8771154a0e, with base parent 74c0383a8c35c318cd0784334f2d9ac70e010260.
-- The PR merge tree contains three additional existing GigaChat Runner test methods from base; this is expected integration-tree difference, not flaky test discovery.
-- Corrected `.github/workflows/ncgs-audit.yml`: path filters now include all `.github/scripts/**`; duplicate path removed; checkout semantics labelled correctly; source identity step added; test step renamed accurately.
-- EAX-CI-T-001 verifies trigger coverage and checkout identity using workflow source plus exact Actions logs.
-- New correction CI is pending; do not mark workflow correction verified until exact new SHA runs and logs are read.
-- NCGS Documents source remains untouched; no merge/release/owner approval.
+### NCGS-F-003 — INITIALIZE and TRANSITION_REJECTED are schema-visible but normatively undefined
+Severity: MEDIUM. Category: lifecycle completeness. Status: VERIFIED as a specification gap; candidate remedy tested.
 
-## HRA-004 / F-010 continuation checkpoint
+The schema enum includes INITIALIZE and TRANSITION_REJECTED. §26.8 requires an initial lifecycle event, but §24.3 does not define INITIALIZE. The document says failed transitions MUST NOT mutate current state, but it does not define TRANSITION_REJECTED event/projection semantics.
 
-- Current task: NCGS-F-010 relation-edge schema completeness.
-- Normative source unchanged: Documents branch `contracts/120-functions-and-ai-copilot-20261213`, commit `3250d017b83ae67d3f2e97bdfa0fb4641f070054`, contract blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`.
-- Source schema blob: `f8fdae16428374bb006444b9537bc4e94320e443`.
-- EAX candidate schema, graph oracle, tests and HRA-004 report prepared; candidate/test CI pending.
-- Candidate adds source_requirement_id, target_requirement_id and exit_condition as required non-empty fields. Source contract/revision context comes from enclosing metadata record. target_id/target_revision identify the pinned target.
-- dependency_type remains optional pending literal interpretation; reciprocity mapping and machine-evaluable exit_condition remain underspecified. Nested additionalProperties remains open pending F-007.
-- EAX-CI-F-001 root cause verified and workflow correction passed push/PR CI on EAX head 1b4c4b5a658940b89a8e088a45283bd907a8efbb (241/245 tests). PR checkout merge SHA was b9742843b01cd3e743d0905b1f8cbbae195ade92.
-- Next: commit HRA-004 candidate and registers, run exact-head push and PR merge CI, inspect all 14 new relation tests and source identity, read back every changed artifact, then update E-033.
-- No Documents patch, no owner approval, no PR merge, no main change.
+Candidate semantics (PROPOSED, not owner-approved):
+- INITIALIZE: first event; from_state=null; to_state=DRAFT; sequence=1; previous_event_hash=null; authorized creator.
+- TRANSITION_REJECTED: append-only audit event; from_state and to_state equal unchanged current state; non-empty reason; no state projection mutation.
 
-## HRA-004 robustness follow-up
+Correction: define both event types and enforce them in the schema and semantic validator.
 
-- Candidate schema now rejects whitespace-only relation IDs, owner, rationale, source/target requirement IDs and exit condition. `minLength` alone was insufficient.
-- Graph SCC implementation changed to iterative Kosaraju to avoid recursion-depth failure on large dependency chains.
-- Added NCGS-T-050: 1,200-node acyclic hard-prerequisite chain must validate without recursion failure.
-- Updated relation-oracle suite to 15 test methods. CI pending on the next EAX commit.
+### NCGS-F-004 — Bootstrap/acceptance criteria need an executable pre-approval path
+Severity: MEDIUM. Category: adoption/acceptance. Status: UNDERSPECIFIED.
 
-## EAX-CI-F-002 continuation checkpoint
+AC-018 concerns a baseline manifest for the initial approved contract set and is deferred by the one-time exception in §24.10. AC-022 requires two pilot contracts to pass metadata, graph, lifecycle, evidence and baseline validation before ratification. The source does not define whether AC-022 uses a provisional test manifest or the approved baseline governed by AC-018. The exception names initial ratification of Rev0.2.0, while the current proposal is Rev0.3.0.
 
-- Observed PR run 49171742621: event payload base SHA 5a913d3b42721c7be047d9f1177a9f023a0c4c2c; synthetic merge commit 310eb6561de401fa98cbeff10f3e00778c73c344 had first parent 1301c95df04aa909749b06ac770e5e203fe66951 and second parent branch head ff3445eda8f47fcf6180abca3ae9c3b8b99b8313.
-- Current main ref at observation was 1301c95df04aa909749b06ac770e5e203fe66951. Likely base advanced after event creation; exact timing unproven.
-- Workflow correction renames PR_BASE_SHA to PR_EVENT_BASE_SHA and prints CHECKED_OUT_PARENTS via git rev-list.
-- Next: commit correction, inspect new push/PR logs, verify parent list exactly matches merge commit Git object, then update E-036.
+Correction: define a provisional, non-normative pilot-validation manifest distinct from the first approved baseline; state exactly which revision may use the one-time exception and how Rev0.3.0 is adopted after Rev0.2.0. Do not waive AC-018 or infer approval.
 
-## EAX-CI-F-002 shallow-checkout follow-up
+### NCGS-F-005 — Nested schema extension policy is inconsistent
+Severity: MEDIUM. Category: schema strictness. Status: INVESTIGATING.
 
-- First workflow revision on `ad1890b7c08ae2753cc8d3356eabec538ea2bba3` emitted checked-out SHA and PR_EVENT_BASE_SHA, but `git rev-list --parents` returned only the checked-out SHA because actions/checkout default fetch-depth was 1.
-- Push run 49171999865/job 151264711241 SUCCESS (256 tests); PR run 49172004520/job 151264726405 SUCCESS (264 tests); source-parent assertion remains INCOMPLETE.
-- Added `fetch-depth: 2` so direct parent commits are present for `git rev-list --parents`.
-- Next: rerun CI, verify push parent and both PR merge parents exactly, then close EAX-CI-F-002 if logs match Git commit objects.
+Several nested object schemas omit additionalProperties, whose JSON Schema default is true. Top-level records reject unknown fields, but nested metadata, relations, baseline contract items, evidence source/execution/artifact references, delegation, revocation and human-attestation objects may accept unrecognized nested properties. Whether this is a defect depends on the intended extension/version policy; the normative source does not yet settle that policy.
 
-## EAX-CI-F-002 closure checkpoint
+## Local test execution evidence
+The exact source schema, candidate schema, oracle and test-file bytes were reconstructed in a temporary local test tree and checked against their Git blob SHA-1 values before execution. Command:
+python -m unittest discover -s .github/scripts -p test_ncgs_lifecycle_oracle.py -v
 
-- Current EAX research HEAD: `d10f6c503fb86af73df92e63bbc2f71bb361aa60`.
-- Push run `49172189230` / job `151265324171`: SUCCESS; 256 tests in 0.201s; checked-out SHA d10f6c...; direct parent ad1890....
-- PR run `49172194243` / job `151265340156`: SUCCESS; 266 tests in 0.129s; checked-out merge SHA d1202e...; parents 46ffe... + d10f6c....
-- Git Data API confirms exact PR merge parents. `PR_EVENT_BASE_SHA=5a913d...` remains an event-time snapshot, distinct from actual merge parent.
-- All 15 F-010 relation tests passed in both.
-- EAX-CI-F-002 / T-002: VERIFIED. Next normative research finding: F-011, approval-decision artifact and event/manifest binding.
+Environment: Linux x86_64; Python 3.13.5; jsonschema 4.26.0. Result: exit code 0; 15 tests in 0.089 seconds; OK. Stdout was empty; stderr contained the unittest report plus a non-fatal spreadsheet-runtime warmup traceback from the host Python environment. The traceback did not affect test execution. This is local execution, not GitHub Actions CI.
 
-## HRA-005 continuation checkpoint
+GitHub Actions for EAX PR #96: no workflow run was returned for the audit branch at the time of this record. Do not claim CI verification.
 
-- Current task: NCGS-F-011 immutable approval-decision artifact and event/manifest binding; adjacent F-014 rejection-decision reference gap.
-- Exact Documents source: commit `3250d017b83ae67d3f2e97bdfa0fb4641f070054`, contract blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`.
-- Source event schema blob `e512cb71acb13de45d93275512c12441358e8c4d`; baseline schema blob `f19c3ffe5fae4bd863fd6937404e2f10a9a5d675`.
-- EAX candidate schemas/oracle/test source created; current test path corrected to exact source-manifest paths.
-- Candidate approval artifact binds decision ID, exact contract/revision/spec_hash, owner, scope, evidence, authority/authenticated identity and signature envelope. Event candidate binds decision ref + raw-byte SHA-256. Initial bootstrap manifest binds decision and APPROVED event references/hashes.
-- Signature verification, authority registry resolution, append-only storage and event-chain verification remain NOT EXECUTED. Signature/digest requirements are candidate policy, not normative adoption.
-- NCGS-F-014: current reject event schema accepts missing owner_decision_ref; candidate does not silently resolve rejection semantics.
-- First CI attempt E-038 failed two FileNotFoundError due incorrect source path; correction points to manifest-declared schema paths.
-- Next: commit corrected tests and registers, run exact-head push/PR CI, inspect all approval-binding tests, then update E-039.
-- No Documents patch, no owner approval, no PR merge.
+## Candidate correction boundary
+The candidate schema and lifecycle oracle do not verify signatures, event hashes, graph closure, authority identity, evidence revocation, delegation validity, deterministic JCS hashes or baseline generation. They are not a full NCGS conformance validator.
 
-## HRA-005 CI checkpoint
+## Documents proposal patch and exact-commit verification
 
-- EAX head `59a458eeffe9f3be4c5bc563ae743effb4fa798a`.
-- Push run `49173257519` / job `151268760280`: SUCCESS; 278 tests in 0.266s.
-- PR run `49173262953` / job `151268778758`: SUCCESS; 288 tests in 0.280s.
-- 22 approval-binding test methods present at that SHA passed in both.
-- Source paths now use exact source-manifest-declared files.
-- Test-register reconciliation found T-069 transition_head negative case missing from the test file at that SHA. It has been added in the next source blob and must be run before declaring the 23-test set complete.
-- E-038 failed path-resolution runs preserved.
+The verified corrections were applied to the existing NCGS source file in Documents PR #4, not to an alternate main document. The file now identifies itself as Rev0.3.1; the predecessor Rev0.3.0 blob is preserved in Git history. The same PR branch contains the candidate transition-event schema, four additional tests and updated navigation references.
 
-## HRA-005 verified checkpoint
+Documents branch commit: aa230554a5ca307fe2f27337c8ec973f37d53bbc. Exact read-back confirmed the contract blob SHA 3d11af10bd26cc26ca5cd3a1fe55aee54f1a9c7c, schema SHA e512cb71acb13de45d93275512c12441358e8c4d and test SHA b589e8473ec5f8ab8d36e18f4ff1934b7d3920c8.
 
-- Current EAX research HEAD: `2390537f8efd556a067781d4f98206b7b9b138ef`.
-- Push run `49173447680` / job `151269374369`: SUCCESS, 279 tests in 0.401s.
-- PR run `49173454756` / job `151269397877`: SUCCESS, 289 tests in 0.273s; merge SHA `3a297c49981067cbbfde748222dba4380dcb7ede`, parents 46ffe... + 2390537....
-- All 23 approval-binding tests passed in both, including exact decision digest, actor/authority binding, AI attestation binding, bootstrap manifest references, transition_head and F-014 counterexample.
-- F-011 candidate test work complete for this tranche; normative approval artifact still not production-verified.
-- F-014 confirmed: current source event schema accepts reject without owner_decision_ref.
-- Next: verify F-012 against complete Documents tree (metadata sidecars and lifecycle-event catalogue), then continue other open findings. No Documents patch/merge.
+CI on the exact commit: PR run 49139424769 SUCCESS, 12 tests in 0.213 seconds; push run 49139419114 SUCCESS, 12 tests in 0.157 seconds. Both runs validate schema syntax, the full 19-row transition matrix, invalid-pair rejection, initialization/rejected-event semantics and immutable-status separation. The EAX semantic-oracle guard tests remain local-only; the full AC-016 event-chain criterion remains NOT EXECUTED.
 
-## HRA-006 continuation checkpoint
+Documents PR #4 remains DRAFT / OPEN / UNMERGED; Documents/main remains 58b4bc2b2f5ee63867f4d8f878b17379c7d3b102. The changes are synchronized between EAX research evidence and the Documents PR branch, not merged or owner-approved.
 
-- Current task: NCGS-F-012 complete-tree adoption inventory.
-- Documents branch: `contracts/120-functions-and-ai-copilot-20261213`.
-- Exact source commit: `3250d017b83ae67d3f2e97bdfa0fb4641f070054`; tree `356d7835cbc0df355b7704f298cb66ee988f12b3`.
-- Recursive tree response: 35 paths, `truncated=false`.
-- Zero .meta.json sidecars; zero lifecycle event record/catalogue paths; one event schema definition; seven NCGS schemas; no generated baseline manifest or pilot validation artifact.
-- Two non-schema JSON artifacts inspected; neither contains event_id/event_hash/owner_decision_ref/meta_hash.
-- EAX evidence snapshot and classifier/test added; CI pending.
-- F-012 is an adoption gap, not a normative contradiction. AC-016/018/022 remain NOT EXECUTED.
-- Next: commit inventory/test/register updates, run CI, then continue F-007 nested-schema extension policy analysis. No Documents changes.
+## Next bounded action
 
-## HRA-006 CI failure preserved
+Continue with nested-schema extension policy, JCS hash identity vectors, append-only event-chain semantics, and the AC-018/AC-022 bootstrap path. Keep NCGS-AC-001..022 acceptance states unchanged until each criterion has complete evidence.
 
-- EAX head `8e0527f1f5389f6b12c84aa298b0c13bc090070b`.
-- Push run `49173995255` / job `151271138425`: FAILED; 286 tests, one failure.
-- PR run `49174002827` / job `151271162357`: FAILED; 296 tests, same failure.
-- False positive: substring `pilot` matched `AI-COPILOT-CPP20` directory.
-- Classifier corrected to match `pilot` as a delimited path token; inventory remains unchanged. Rerun pending.
 
-## HRA-007 continuation checkpoint
+## Holistic research update — 2026-12-13 — HRA-001
 
-- Current task: NCGS-F-005/F-007 nested JSON Schema extension policy.
-- Source: Documents branch `contracts/120-functions-and-ai-copilot-20261213`, commit `3250d017b83ae67d3f2e97bdfa0fb4641f070054`.
-- Exact scan: 11 nested data-object schemas omit additionalProperties; 2 already closed; 13 total. Conditional/union fragments excluded.
-- Candidate A strict closure and Candidate B namespaced extensions have been generated for all seven schemas.
-- Candidate B uses an optional `extensions` object restricted to `x-*` keys. Namespace ownership, extension value schemas, compatibility/versioning and migration remain undefined.
-- 11 schema-policy tests added; CI pending.
-- F-012 adoption inventory classifier correction passed: EAX head f03419e69a4a258ede9b59d451382da63663a5a7, push 49174217607 (286 tests), PR 49174221974 (296 tests); all seven inventory tests passed.
-- Next: commit candidate schema sets and registers, run CI, inspect all 11 policy tests, then continue remaining NCGS findings. No Documents changes or owner policy selection.
+### Live source identity and scope
 
-## HRA-007 first CI failure preserved
+The existing normative source remains `Documents/contracts/NCGS/NCGS_Contract_Governance_Standard_Rev0.3.md`. Its current proposal content identifies revision 0.3.2. Documents branch `contracts/120-functions-and-ai-copilot-20261213` is at `d4dbb3c34d12bbf28941425eca99df43a149a954`; source blob SHA is `ada08305479286482475d92a43a09bcbe681f9d6`. Documents PR #4 remains DRAFT / OPEN / UNMERGED; Documents/main remains `58b4bc2b2f5ee63867f4d8f878b17379c7d3b102`. EAX PR #96 remains DRAFT / OPEN / UNMERGED; EAX/main remains `5a913d3b42721c7be047d9f1177a9f023a0c4c2c`.
 
-- EAX head `e32928e7124d407271c53be97a5a7e6c2c313a76`.
-- Push run `49174978614` / job `151274275187`: FAILED; 297 tests, one failure.
-- PR run `49174984206` / job `151274292380`: FAILED; 307 tests, same failure.
-- The source AI provenance objects are not identical: contract-record lacks minLength:1 on provider, model_version, tool_calls.call_id and tool_calls.tool_name; evidence-bundle enforces these and closes the objects.
-- Candidate schemas now harmonize those four constraints. The test was corrected to characterize source drift; a separate candidate parity test was added.
+The complete Rev0.3.2 source and its test/workflow/README snapshots are preserved under `docs/ncgs/source/revisions/Rev0.3.2/`. Manifest blob: `d09b80a90e0b773c8ecdb4cd4e7077593e723233`. The six unchanged schemas reuse their exact source snapshot blobs; the transition-event schema uses the candidate schema blob already stored in EAX. This is a research snapshot, not an alternative normative contract.
 
-## HRA-007 verified checkpoint
+### Whole-document architecture map
 
-- Current EAX research HEAD: `c368056bd4211dea5d75c6dcf3c903f6ff17269e`.
-- Push run `49175280110` / job `151275240510`: SUCCESS, 298 tests in 0.491s.
-- PR run `49175284981` / job `151275255631`: SUCCESS, 308 tests in 0.434s.
+The full normative source was read from its opening control clauses through §§29. The current cross-section map is:
+
+- §§0–5: document identity, scope, normative language, taxonomy and hierarchy.
+- §§6–7 and §24.2: typed relations, dependency semantics, precedence and conflict resolution.
+- §§8 and 24.3–24.4, 28.1–28.2: lifecycle state machine, immutable event history and hash identity.
+- §§9–10: contract structure and requirement quality/identity.
+- §§11–12 and 24.5: traceability, evidence provenance and independent review.
+- §§13–14 and 24.6: change control, compatibility, revision and baseline identity.
+- §§15–18 and 24.7–24.8: repository package, security/IP, deviations, roles, AI provenance, attestation and delegation.
+- §§19–20 and 24.9–24.11: acceptance criteria, adoption, bootstrap and operational prerequisites.
+- §§21–25: unresolved issues and historical proposal/approval records.
+- §§26–29: observed contract inventory, metadata/event authority, lifecycle corrections and Rev0.3.2 document-control reconciliation.
+
+### Cross-section results
+
+1. **§9 ↔ §§24.4/28.2:** direct ambiguity over mutable status/reviewer/date fields in normative Markdown. Corrected in proposed Rev0.3.2 §29.1.
+2. **§6/§24.2 ↔ contract-record schema:** typed edge metadata cannot currently express required source/target requirement IDs and exit condition. NCGS-F-010.
+3. **§24.4/§27 ↔ live repository:** metadata and event paths are declared but absent. NCGS-F-012; approval/activation remains unestablished.
+4. **§28.3 ↔ seven-schema package:** approval decision is required but has no dedicated schema or fully specified record model. NCGS-F-011.
+5. **§24.4/§24.5/§24.8 ↔ schema CI:** format keywords previously were not asserted; corrected with FormatChecker and 12 field-level negative cases.
+6. **§19/§24.9 ↔ test parser:** duplicate AC IDs could evade the prior set-based check; corrected with table-row parsing and raw-count uniqueness.
+7. **§24.2 ↔ nested schema policy:** 11 nested objects accept undeclared properties. Strictness versus namespaced extensibility remains a policy decision; no compatibility-breaking closure was applied.
+
+### Initial status across the 20 mandated research directions
+
+| Direction | Current evidence state |
+|---|---|
+| Contract Identity Model | Partially specified; metadata sidecar absent |
+| Contract Type System | Taxonomy present; full registry records not verified |
+| Contract Hierarchy | Conceptual model present; exact edges incomplete |
+| Normative Precedence | Scoped rules present; conflict oracle not implemented |
+| Contract Dependency Graph | Schema/model gap NCGS-F-010; validator not implemented |
+| Contract Lifecycle State Machine | 19 normal rows plus INITIALIZE/TRANSITION_REJECTED candidate semantics tested; full event chain not verified |
+| Versioning and Compatibility | Rules present; consumer migration and compatibility oracle not executed |
+| Approval and Authorization Model | Roles and guards specified; approval-decision schema/key registry absent |
+| Change Control | Normative process present; end-to-end change workflow not executed |
+| Conflict Resolution | Normative process present; persistent conflict records and graph propagation not implemented |
+| Evidence and Provenance | Schema package exists; artifact hash verification/revocation service not executed |
+| Validation Architecture | Schema tests exist; semantic/graph/authorization validators incomplete |
+| Registry and Discovery | Inventory snapshot exists; canonical generated registry absent |
+| CI/CD Enforcement | Limited schema/structure CI exists; broad NCGS conformance gates absent |
+| Audit and Recovery | EAX archive exists; NCGS event-chain recovery verifier not implemented |
+| Deprecation and Supersession | Transition rules exist; cross-contract impact engine not executed |
+| Contract Integrity | Hash rules specified; full JCS cross-implementation vectors not executed |
+| Cross-Repository Consistency | Exact source/test/schema sync recorded for PR branch; not merged |
+| Machine-Readable Metadata | Seven schemas exist; metadata sidecar and approval record absent |
+| Automated Compliance Verification | Partial schema/lifecycle tests only; full AC-001…022 not executed |
+
+This is a coverage map, not a completion claim. The Master Test Register remains DRAFT / NOT FROZEN. No acceptance criterion is promoted to PASS by the inventory or by schema CI.
+
+### Current test evidence
+
+- Documents PR run 49146757782 and push run 49146752118 on exact head `d4dbb3c34d12bbf28941425eca99df43a149a954`: SUCCESS; 13 tests; 0.141 seconds; Python 3.12.16 / jsonschema 4.23.0 with format extras. The combined Actions log shows all 13 test methods passing; stdout/stderr are not separately surfaced.
+- EAX PR run 49147071528 and push run 49147066357 on exact head `6fc2ce86ec824e8b725ae0d28fa912870644a1af`: SUCCESS; 232 tests; 0.092 seconds in the recorded unittest run. Five holistic NCGS tests passed, including 11 nested-schema counterexamples, relation-schema gap, missing approval schema and source snapshot Git-blob identity.
+- Failed Documents runs 49146477316 / 49146540009 and EAX runs 49147016557 / 49147020742 are retained as failure evidence. Corrections were applied and rerun; no failed result was deleted.
+
+### Non-claims
+
+No full graph validator, approval-decision schema, trusted actor/key registry, metadata sidecar, event-chain verifier, JCS cross-platform vector suite, revocation engine, delegation verifier or baseline generator has been completed. NCGS-AC-001…022 remain NOT EXECUTED unless a criterion-specific record says otherwise. NCGS remains PROPOSED / NOT OWNER-APPROVED; no implementation authorization, merge, activation or release is established.
+
+
+## Final read-back checkpoint — HRA-001
+
+The complete EAX research branch at commit `51db275af297016bebd7f703bc10abd51fcdb3ed` passed the NCGS audit workflow on the exact commit: PR run 49147475652 and push run 49147469416, 232 tests in 0.127 seconds, job 151186405208. The repository validation workflow also passed its `validate` job in PR run 49147475661 (job 151186405352); its separate `analyze` job was SKIPPED by workflow policy. This is not a GigaChat review. Documents CI remains verified on exact Documents commit `d4dbb3c34d12bbf28941425eca99df43a149a954` (PR 49146757782 / push 49146752118, 13 tests). Both PRs remain open Drafts; both main branches are unchanged.
+
+
+## Final branch verification — 2026-12-13
+
+After the research artifacts and handoff were committed at EAX head `27e315f9d7e945ecc07f0e3bc3f40450be1a557b`, the NCGS audit workflow passed on that exact commit: PR run 49147575638 (job 151186727148) and push run 49147571554 (job 151186714490). The PR run executed 232 tests in 0.159 seconds; the push run executed 232 tests in 0.129 seconds. Both outputs ended `OK`. The repository validation PR run 49147575630 passed its `validate` job; `analyze` was SKIPPED by workflow policy. This is not a GigaChat review.
+
+
+## Holistic bootstrap analysis — HRA-002
+
+### NCGS-F-013 / AC-018 / AC-022 dependency chain
+
+The current clauses create a revision-sensitive bootstrap problem:
+
+1. §24.9 defines AC-018 as generation and validation of a deterministic baseline manifest for the initial approved contract set.
+2. §24.10 says the manifest includes the exact NCGS Rev0.2.0 spec_hash, approval record and APPROVED event, and therefore is generated after owner approval.
+3. §24.10 permits a one-time exception only for initial ratification of Rev0.2.0; it is not reusable for later NCGS revisions.
+4. §24.9 defines AC-022 as requiring two pilot contracts to pass metadata, graph, lifecycle, evidence and baseline validation.
+5. §24.10 requires AC-022 PASS before the owner can approve the exact revision.
+
+Under interpretation I-1, where AC-022 baseline validation requires the final AC-018 manifest, the pre-approval state cannot satisfy AC-022 because the final manifest requires an approval event, while approval itself requires AC-022. A small finite-state characterization test reproduces this conditional deadlock. This is an INFERRED conditional result, not a PROVEN universal impossibility.
+
+Under interpretation I-2, AC-022 may use a provisional candidate baseline, and AC-018 later creates the final manifest. That could break the cycle, but no normative definition currently distinguishes the two artifacts, their hash identities, their acceptance evidence or the owner-authority boundary. The standard also does not state whether Rev0.2.0 must first be approved and then followed by a controlled revision to 0.3.2, or whether the bootstrap exception should be retargeted to the first exact revision actually submitted for initial ratification.
+
+Candidate options for owner review (not adopted):
+- A. Preserve the explicit Rev0.2.0 exception; define how an initial Rev0.2.0 approval can be performed and how Rev0.3.2 is subsequently reviewed, migrated and baselined.
+- B. Retarget the one-time exception to the first exact NCGS revision submitted for initial ratification, with immutable owner decision and no reuse thereafter.
+- C. Define a provisional candidate baseline for pre-approval AC-022, then a distinct final authoritative baseline after approval for AC-018. Specify separate IDs, hashes, validation scope and conversion rules.
+
+No option is selected. This is a normative authority decision, not a mere schema implementation detail.
+
+### Rev0.3.2 section identity correction
+
+The first Rev0.3.2 proposal snapshot had a stale §27 heading naming Rev0.3.1 while its identity table named Rev0.3.2. The heading was corrected in the existing Documents source and a CI marker test added. The original candidate snapshot remains preserved; candidate-02 snapshot records the correction. Documents commit `3250d017b83ae67d3f2e97bdfa0fb4641f070054`, source blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`.
+
+
+## HRA-002 verification checkpoint
+
+- Documents source Rev0.3.2 corrected candidate-02: commit `3250d017b83ae67d3f2e97bdfa0fb4641f070054`, source blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`; PR and push CI both PASS, 13 tests (0.082s PR / 0.224s push).
+- EAX current research checkpoint: `b86b13bc4cb68df9db9247b09ce1fd02b410960b`; NCGS audit PR/push CI PASS, 234 tests (0.182s PR / 0.121s push). Repository validate PR job PASS; Analyze SKIPPED by workflow policy.
+- HRA-002 adds NCGS-F-013: conditional AC-018/AC-022 bootstrap cycle and Rev0.2.0-only exception ambiguity. This is UNDERSPECIFIED, not a proven universal deadlock and not resolved by the current patch.
+- Documents PR #4 and EAX PR #96 remain DRAFT / OPEN / UNMERGED; main branches unchanged.
+
+## HRA-003 — Finite-state comparison of NCGS bootstrap options A/B/C
+
+Source: Documents proposed Rev0.3.2, blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`, §§24.9–24.10. Full report: `docs/ncgs/reports/NCGS_HRA_003_BOOTSTRAP_VARIANTS.md`.
+
+The literal §24.10 one-time exception is limited to Rev0.2.0; it does not apply to the currently proposed Rev0.3.2. The finite-state model distinguishes C (provisional candidate baseline), P (AC-022 PASS), A (exact owner approval), F (final AC-018 manifest) and X (activation), with safety invariant X ⇒ A ∧ F.
+
+| Option | Exception scope | AC-022 baseline | Rev0.3.2 activation |
+|---|---|---|---|
+| A | Rev0.2.0 only | Final manifest | Unreachable |
+| B | Retargeted to first ratification | Unspecified / final interpretation | Unreachable |
+| C | Rev0.2.0 only | Provisional candidate | Unreachable |
+| B+C | Retargeted once | Distinct provisional candidate | Reachable in model |
+
+B+C trace: candidate generation → two-pilot AC-022 PASS → owner approval of exact pinned revision → distinct final AC-018 manifest → activation. A/B/C are not equivalent complete alternatives; B+C is a combined candidate policy, not selected or normative. Option B alone leaves the AC-022 artifact undefined; C alone leaves the exception scope unchanged. Candidate and final artifacts must have distinct IDs/hashes; candidate is non-authoritative and never implies approval/activation.
+
+This is conditional on the explicit model guards and the literal final-manifest approval-event requirement. It does not prove B+C is the owner's intended or only policy. Owner decision remains required. No Documents source was changed.
+
+## HRA-003 CI source-identity correction / EAX-CI-F-001
+
+The prior E-029/E-030 entries described the push/PR test-count delta as unexplained. That diagnosis is superseded by direct source-tree evidence.
+
+- Push run 49170158848 checked out commit `523db0837d19b385b60d16e2930e69a46670e35c`; 241 tests.
+- PR run 49170165747 checked out synthetic merge commit `9cb5a94d7e69f247d8079d7f03c4ea8771154a0e`, with head parent `523db0837d19b385b60d16e2930e69a46670e35c` and base parent `74c0383a8c35c318cd0784334f2d9ac70e010260`; 244 tests.
+- The merged test file blob `e709829a6f1242e582476de3159eeb5ead4d90a3` adds exactly three pre-existing GigaChat Runner tests compared with branch-head blob `f95a3d330f17c43272899e650b9fd9a8d587435b`.
+- Conclusion: both runs succeeded on different trees. The three-test delta is an expected PR integration-tree difference, not nondeterministic discovery. Earlier records remain immutable but their UNKNOWN-cause interpretation is superseded.
+- The previous workflow step name "Checkout exact revision" was inaccurate for pull_request events because checkout@v4 defaults to refs/pull/<n>/merge. The workflow correction now records checked-out SHA, event SHA, and PR head/base SHA, and broadens path filters to `.github/scripts/**`.
+- Exact-commit CI for the workflow correction remains pending until runs on the new EAX commit complete.
+
+## HRA-004 — NCGS relation-edge schema and graph-oracle research
+
+Exact Rev0.3.2 §24.2 and source schema blob `f8fdae16428374bb006444b9537bc4e94320e443` show the relation item lacks source_requirement_id, target_requirement_id and exit_condition. EAX candidate schema `docs/ncgs/candidate/contract-record-relations-candidate.schema.json` adds these as required non-empty values and pins target ID/revision formats. The candidate retains optional dependency_type and open nested-object behavior pending explicit policy decisions.
+
+A separate Tarjan SCC graph oracle and 14 candidate/negative tests have been added. It checks global relation ID uniqueness, source/target requirement references, exact target revision references and HARD_PREREQUISITE cycles while allowing other relation cycles. It does not claim reciprocal-link semantics or activation/bootstrap readiness.
+
+Status: candidate/test source persisted in uncommitted blobs; CI pending. No Documents normative change.
+
+## HRA-004 first CI attempt and correction
+
+The first EAX run on `4b86f26066077846246f85848604f75643b3b5c5` exposed a candidate-schema defect: whitespace-only strings passed the new relation fields because `minLength: 1` does not trim. Push, PR and GigaChat regression jobs reproduced the same three failures; details and exact job IDs are in E-033. The correction adds a non-whitespace regex to all relation ID/owner/rationale/requirement/exit fields. Code review also identified recursion-depth risk in recursive SCC traversal, replaced with iterative Kosaraju and a 1,200-node chain regression. The corrected candidate and expanded tests are prepared; CI remains pending.
+
+## HRA-004 exact-head CI result
+
+On EAX head `ff3445eda8f47fcf6180abca3ae9c3b8b99b8313`:
+- Push run `49171734825`, job `151263880276`: SUCCESS; 256 tests in 0.190s; checked-out SHA equals head.
+- PR run `49171742621`, job `151263903260`: SUCCESS; 264 tests in 0.164s; checked-out merge SHA `310eb6561de401fa98cbeff10f3e00778c73c344`; parents are base `1301c95df04aa909749b06ac770e5e203fe66951` and head `ff3445eda8f47fcf6180abca3ae9c3b8b99b8313`.
+- All 15 relation-oracle tests passed in both, including 1,200-node chain and whitespace-only rejection.
+- Merge tree contains eight existing GigaChat test methods absent from branch head. This explains the 8-test difference.
+- The PR event payload's base SHA `5a913d3b42721c7be047d9f1177a9f023a0c4c2c` differs from the merge commit's actual first parent `1301c95df04aa909749b06ac770e5e203fe66951`. This is consistent with the base moving after event creation, but exact timing is not proven. Workflow now logs merge parents separately and labels payload base as PR_EVENT_BASE_SHA.
+
+## HRA-005 — Approval-decision artifact and binding research
+
+Exact Rev0.3.2 §28.3 requires a separate immutable approval-decision artifact bound to contract_id, exact revision and spec_hash, and referenced by the approval transition. Current schema package lacks this artifact schema; transition event has only an untyped owner_decision_ref; baseline manifest has no declared bootstrap_approval binding. EAX candidate schemas, event digest extension, initial-bootstrap manifest schema and independent semantic oracle have been prepared.
+
+A separate defect NCGS-F-014 was discovered: current transition schema accepts a reject event without owner_decision_ref despite §24.3 requiring an authorized owner decision and decision/evidence references.
+
+The first candidate test run failed due an incorrect source snapshot path assumption (E-038). Correct paths now use the source-manifest-declared files. CI pending.
+
+## HRA-005 exact-head CI result
+
+On EAX head `2390537f8efd556a067781d4f98206b7b9b138ef`:
+- Push run `49173447680`, job `151269374369`: SUCCESS; 279 tests in 0.401s; checked-out SHA equals head.
+- PR run `49173454756`, job `151269397877`: SUCCESS; 289 tests in 0.273s; checked-out merge SHA `3a297c49981067cbbfde748222dba4380dcb7ede`; parents `46ffe107036aee3b8078387722dc10f7a75d6b98` + `2390537f8efd556a067781d4f98206b7b9b138ef`.
+- Git Data API confirms exact PR merge parents. PR_EVENT_BASE_SHA remains an event-time snapshot.
+- All 23 approval-binding tests passed in both, including T-069 and the F-014 reject-event counterexample.
+- E-038 initial source-path failures remain preserved; corrected exact source-manifest paths pass.
+- Candidate tests do not establish signature validity, authority-registry trust, append-only storage or full event-chain conformance.
+
+## HRA-006 — NCGS metadata sidecar and lifecycle event adoption inventory
+
+The complete Documents branch tree at commit `3250d017b83ae67d3f2e97bdfa0fb4641f070054` (tree `356d7835cbc0df355b7704f298cb66ee988f12b3`) contains 35 paths and is not truncated. It contains zero `.meta.json` sidecars, zero lifecycle event record/catalogue paths, one event schema definition, seven NCGS schemas, no generated baseline manifest instance and no pilot validation artifacts. Two non-schema JSON artifacts were inspected and contain no event_id/event_hash/owner_decision_ref/meta_hash fields.
+
+F-012 is therefore VERIFIED as an adoption/implementation evidence gap. It is not a contradiction in the proposed NCGS while the standard remains PROPOSED / NOT OWNER-APPROVED. AC-016, AC-018 and AC-022 remain NOT EXECUTED. No Documents file was modified.
+
+## HRA-006 first CI attempt and correction
+
+Initial EAX CI on commit `8e0527f1f5389f6b12c84aa298b0c13bc090070b` failed one test in push and PR. The path classifier treated `AI-COPILOT-CPP20` as a pilot artifact because it used substring matching. This was a false positive in the classifier, not in the captured inventory. The classifier now uses token-boundary matching; no test or evidence was removed.
+
+## HRA-007 — Nested schema extension policy analysis
+
+Seven current NCGS Draft 2020-12 schemas contain 13 nested data-object schemas in scope: 11 omit `additionalProperties` (unknown fields accepted by default), two are already closed. Conditional/union schema fragments are excluded. The duplicated AI provenance shape has inconsistent unknown-property policy between contract-record and evidence-bundle.
+
+Two full candidate sets are prepared:
+- strict closure: close all 13 nested data objects; no extension map;
+- namespaced extension: close all 13 direct objects and add optional `extensions` map restricted to `x-*` keys.
+
+All seven schemas are included in each candidate set. Tests cover current counterexamples, candidate rejection, extension-key policy, meta-schema validity and conditional-fragment preservation. No Documents source changed; owner policy decision required.
+
+## HRA-007 source drift correction
+
+First CI exposed that duplicated AI provenance definitions differ beyond unknown-property policy: contract-record omits four minLength:1 constraints present in evidence-bundle. Candidate strict and namespaced schemas now harmonize those fields. The original source-parity assertion was corrected to characterize the divergence, and a separate candidate-parity regression was added. Failed run E-045 is preserved.
+
+## HRA-007 exact-head CI result
+
+On EAX head `c368056bd4211dea5d75c6dcf3c903f6ff17269e`:
+- Push run `49175280110`, job `151275240510`: SUCCESS; 298 tests in 0.491s.
+- PR run `49175284981`, job `151275255631`: SUCCESS; 308 tests in 0.434s.
 - All 12 schema-policy tests passed in both.
-- Strict and namespaced candidate schema sets cover all seven source schemas and close all 13 nested data objects. Candidate B supports optional `x-*` namespaced extensions.
-- Source AI provenance inconsistency (four missing minLength constraints in contract-record) is confirmed and harmonized in both candidates.
-- E-045 failed first parity test is preserved.
-- Owner decision still required for extension policy; no Documents patch.
-- Next: investigate F-014 rejection-decision provenance and complete owner-decision artifact scope; then return to remaining NCGS acceptance gaps.
+- PR merge checkout `ab4a9a472de19fe130a4c5b3a840df8ea3bffd72`, parents `46ffe107036aee3b8078387722dc10f7a75d6b98` + `c368056bd4211dea5d75c6dcf3c903f6ff17269e`; Git Data API confirms.
+- E-045 initial AI provenance parity assertion failure remains preserved; source drift is now characterized and candidate sets harmonize four minLength constraints.
+- Strict vs namespaced extension policy remains an owner decision. No Documents source changed.
 
-## HRA-008 continuation checkpoint
+## HRA-008 — Owner-decision provenance across lifecycle transitions
 
-- Current task: NCGS-F-014 owner-decision provenance across reject, reopen_for_revision, withdraw and reinstate.
-- Exact source: Documents branch `contracts/120-functions-and-ai-copilot-20261213`, commit `3250d017b83ae67d3f2e97bdfa0fb4641f070054`.
-- Current source event schema requires owner_decision_ref only for approve. The other four owner-controlled transitions can validate without it.
-- Added generic owner-decision schema for REJECT/REOPEN/WITHDRAW/REINSTATE, REJECT-specific profile, candidate event schema requiring ref+digest for all four, independent oracle and 14 test methods.
-- Candidate event-writer policy separates decision maker from event writer: HUMAN actor must match; AI/AUTOMATION may only persist separately authenticated owner decision. This is not a normative selection.
-- CI pending. No Documents change, no approval or merge.
-- Next: commit candidate artifacts/registers, run exact-head CI, then continue remaining graph/lifecycle/authority findings.
+§24.3 requires owner decisions for reject, reopen_for_revision, withdraw and reinstate, but the current event schema requires owner_decision_ref only for approve. EAX candidate adds a common owner-decision schema for REJECT/REOPEN/WITHDRAW/REINSTATE, a REJECT-specific profile, event ref+digest requirements for all four, and an independent semantic oracle. The event writer may be AI/AUTOMATION only when the owner decision artifact is separately authenticated; a HUMAN event actor must match decision_maker_id. This is candidate policy only. CI pending.
 
-## HRA-008 verified checkpoint
+## HRA-008 exact-head CI result
 
-- Current EAX research HEAD: `fe8be2d629bbe3fd6d112ddfb18db179dd5e5a8e`.
-- Push run `49176267898` / job `151278397373`: SUCCESS, 312 tests in 0.519s.
-- PR run `49176273031` / job `151278412879`: SUCCESS, 322 tests in 0.394s.
+On EAX head `fe8be2d629bbe3fd6d112ddfb18db179dd5e5a8e`:
+- Push run `49176267898`, job `151278397373`: SUCCESS; 312 tests in 0.519s.
+- PR run `49176273031`, job `151278412879`: SUCCESS; 322 tests in 0.394s.
 - All 14 owner-decision tests passed in both.
-- Current source schema gap spans reject, reopen_for_revision, withdraw and reinstate; candidate event schema binds each to decision ref+digest.
-- Seven allowed WITHDRAW source states tested.
-- PR merge parent list verified against Git Data API.
-- Next: continue F-010 relation schema and independent graph validator; no Documents patch or owner approval.
+- Push checkout fe8be2... with parent 49e2b2....
+- PR merge checkout `ac6f7cd36a40dcc6e6fa97fcbc63553d53b0a4cf`, parents `46ffe107036aee3b8078387722dc10f7a75d6b98` + `fe8be2d629bbe3fd6d112ddfb18db179dd5e5a8e`; Git Data API confirms.
+- Candidate covers reject, reopen_for_revision, withdraw and reinstate; all seven WITHDRAW source states tested.
+- No Documents patch. Cryptographic signatures and authority registry remain NOT EXECUTED.
+
+## HRA-009 — Graph governance and lifecycle impact oracle
+
+The existing relation oracle covers reference integrity, duplicate IDs and HARD_PREREQUISITE cycles but not the remaining §24.2 obligations. A separate candidate oracle now checks supersession cycles, externally configured reciprocal relation types, hard-prerequisite readiness/bootstrap, and lifecycle impact for WITHDRAWN/SUPERSEDED/DEPRECATED targets. It emits deterministic conflict records, identifies affected requirements, does not mutate lifecycle state and blocks activation/release while an OPEN BLOCKING conflict remains.
+
+Reciprocity mapping and non-hard dependency resolution remain underspecified. Migration compatibility, trusted approval evidence, append-only conflict persistence and production integration are not proven. 19 tests added; CI pending.
 

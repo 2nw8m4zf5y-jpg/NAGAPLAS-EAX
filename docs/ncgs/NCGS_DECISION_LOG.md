@@ -116,3 +116,9 @@ Candidate only: separate owner-decision artifact supports REJECT, REOPEN, WITHDR
 
 Status: RESEARCH CANDIDATE / OWNER REVIEW REQUIRED / NOT NORMATIVE.
 
+## D-020 — Keep reciprocity policy externally configured until relation semantics are explicit
+
+The current NCGS says reciprocal parent/child links are required "where reciprocity is required" but does not enumerate relation types. The candidate graph oracle accepts an explicit `reciprocal_relation_types` set and defaults to no assumed reciprocity. It must not silently designate INTERFACES_WITH or CONFLICTS_WITH as reciprocal. The owner must define the relation-type reciprocity matrix and non-HARD dependency resolution policy before production adoption.
+
+Status: POLICY UNDERSPECIFIED / RESEARCH ORACLE PARAMETERIZED / NOT NORMATIVE.
+

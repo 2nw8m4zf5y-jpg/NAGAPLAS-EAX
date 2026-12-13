@@ -43,3 +43,10 @@ On EAX head `fe8be2d629bbe3fd6d112ddfb18db179dd5e5a8e`:
 - All 14 owner-decision tests passed.
 - PR merge checkout `ac6f7cd36a40dcc6e6fa97fcbc63553d53b0a4cf`, parents `46ffe107036aee3b8078387722dc10f7a75d6b98` + `fe8be2d629bbe3fd6d112ddfb18db179dd5e5a8e`; Git Data API confirms.
 
+## 6. Documentation exact-head CI confirmation
+
+On EAX head `a143eeb9448550b0e71b6cfa2250e3d03465b0cf`:
+- Push run `49176452134`, job `151278976331`: SUCCESS; 312 tests in 0.878s.
+- PR run `49176460287`, job `151278998978`: SUCCESS; 322 tests in 0.810s.
+- All 14 owner-decision tests passed in both.
+

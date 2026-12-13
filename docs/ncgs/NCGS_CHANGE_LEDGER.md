@@ -87,3 +87,7 @@ Status: VERIFIED IN EAX RESEARCH BRANCH. EAX head `c368056bd4211dea5d75c6dcf3c90
 
 Status: VERIFIED IN EAX RESEARCH BRANCH. EAX head `fe8be2d629bbe3fd6d112ddfb18db179dd5e5a8e`: push run 49176267898 SUCCESS (312 tests); PR run 49176273031 SUCCESS (322 tests). All 14 owner-decision tests passed. Candidate event schema requires owner-decision ref+digest for reject/reopen/withdraw/reinstate; no Documents source changed.
 
+## NCGS-CHG-021 verification event
+
+Verified on EAX head `a143eeb9448550b0e71b6cfa2250e3d03465b0cf`: push run 49176452134 SUCCESS, PR run 49176460287 SUCCESS; all 14 owner-decision tests passed. Candidate research is complete for this tranche; cryptographic signature and authority registry remain NOT EXECUTED.
+

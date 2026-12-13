@@ -99,3 +99,12 @@ EAX candidate-only files:
 
 No Documents schema or normative text changed. Candidate event binding covers approve, reject, reopen_for_revision, withdraw and reinstate. Owner review remains required.
 
+## F-015 graph-governance oracle synchronization
+
+EAX candidate-only files:
+- `.github/scripts/ncgs_graph_governance_oracle.py`
+- `.github/scripts/test_ncgs_graph_governance_oracle.py`
+- `docs/ncgs/reports/NCGS_HRA_009_GRAPH_GOVERNANCE_ORACLE.md`
+
+The oracle adds supersession-cycle checks, explicit caller-configured reciprocity, hard-prerequisite readiness/bootstrap and lifecycle-impact conflict generation. It returns conflict data but does not persist append-only conflict events. No Documents source changed.
+

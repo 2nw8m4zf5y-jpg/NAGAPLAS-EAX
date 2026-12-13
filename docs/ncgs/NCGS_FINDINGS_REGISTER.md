@@ -185,3 +185,7 @@ Status: CANDIDATE CREATED / CI PENDING / NOT NORMATIVE.
 
 Status: SOURCE GAP CONFIRMED / CANDIDATE TESTS PASS / NOT NORMATIVE. The current schema permits owner-decision transitions reject, reopen_for_revision, withdraw and reinstate without owner_decision_ref. The candidate event schema requires reference plus digest for all four. All 14 candidate tests passed in push and PR CI on EAX head `fe8be2d629bbe3fd6d112ddfb18db179dd5e5a8e` (E-049). No Documents schema changed. Signature verification and trusted authority resolution remain NOT EXECUTED.
 
+### NCGS-F-014 final candidate CI confirmation
+
+EAX head `a143eeb9448550b0e71b6cfa2250e3d03465b0cf`: push run 49176452134 SUCCESS (312 tests); PR run 49176460287 SUCCESS (322 tests). All 14 owner-decision tests passed. Candidate binds reject/reopen/withdraw/reinstate to exact owner decision references and digests. Source gap remains; no Documents patch or owner approval.
+
