@@ -105,7 +105,7 @@ The independent oracle enumerates five-constraint bases and solves them by a 5x5
 
 For this fixture, the research solver considers at most C(31,5)=169,911 candidate bases for its assignment LP. The independent oracle checks C(19,5)=11,628 candidate bases. The piece-domain bounds omitted from the independent system are redundant because the station nonnegativity and fixed-external edge bounds already imply 0 <= tau_i <= 1.
 
-The test is added to the repository's unittest discovery suite. Its result remains PENDING until the pull-request CI run executes it on the exact new commit.
+The test is included in unittest discovery and passed in GitHub Actions run 49079645446 on exact commit 21b1831712347445a44b13c1166e1907a3f94c4f. The validate job completed SUCCESS; the new test method is present in the log with result ok; the complete suite ran 238 tests and ended OK.
 
 ## 8. Proof boundary and remaining obligations
 
@@ -120,3 +120,17 @@ This proof establishes completeness of the finite exact-rational reference enume
 - local arrangement, emitted ports, exported geometry, Native/Kotlin parity, target ABI behavior or production acceptance.
 
 **Disposition:** the finite rational coupled-reference algorithm is PROVEN complete under the explicit premises above. Its new four-station independent test is pending CI. Stage 3 remains OPEN; ADR-006 remains OPEN; Implementation Gate remains NOT AUTHORIZED.
+
+
+## 9. CI execution record
+
+- Workflow run: 49079645446.
+- Exact head SHA: 21b1831712347445a44b13c1166e1907a3f94c4f.
+- Validation job: 150971509195, conclusion SUCCESS.
+- Python syntax-validation step: SUCCESS.
+- Complete unittest step: SUCCESS; 238 tests ran in 25.006 seconds; terminal summary OK.
+- New method: test_four_station_chain_matches_independent_five_variable_oracle_and_permutation ... ok.
+- The successful test step establishes process exit code 0. The connector exposes a combined job log, not a separately captured stderr stream.
+- Analyze job: SKIPPED by pull_request workflow policy; no GigaChat audit was run by this CI event.
+
+The four-station regression is CI-VERIFIED on the exact commit above. This does not close Stage 3, resolve R-10/R-27 station semantics, or establish production conformance.

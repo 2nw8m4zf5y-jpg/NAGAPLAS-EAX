@@ -165,3 +165,12 @@ A new independent test uses four participant stations, six directed pair inequal
 Proof artifact: ADR006_STAGE3_COUPLED_SOLVER_COMPLETENESS_PROOF_20261213.md. Test artifact: .github/scripts/test_adr006_epc_four_station_oracle.py.
 
 The mathematical proof is PROVEN under its stated premises. The new test is PENDING CI until executed on the exact new commit. R-10/R-27 station-generation semantics, algebraic/binary64 coefficients, portable certificates, production solver and production acceptance remain OPEN. Stage 3 remains OPEN; Implementation Gate NOT AUTHORIZED.
+
+
+### EPC-SOLVER-16 — four-station oracle CI verification
+
+GitHub Actions run 49079645446 on exact commit 21b1831712347445a44b13c1166e1907a3f94c4f completed SUCCESS. Validation job 150971509195 passed. The Python syntax-validation step passed. The complete regression suite ran 238 tests in 25.006 seconds and ended OK. The log explicitly records:
+
+test_four_station_chain_matches_independent_five_variable_oracle_and_permutation ... ok
+
+The analysis job was skipped by pull_request policy. This is CI verification, not a GigaChat independent audit. The four-station exact oracle is CI-VERIFIED; Stage 3 remains OPEN and Implementation Gate remains NOT AUTHORIZED.

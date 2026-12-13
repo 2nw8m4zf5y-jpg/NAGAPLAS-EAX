@@ -640,5 +640,16 @@ Only when all mandatory gates are satisfied may the contract be presented for fi
 - **Proof result:** PROVEN under explicit premises. Every participant station is bounded by its edge-ownership constraint; delta is bounded by delta <= tau_i. The finite Cartesian product of closed pairwise piece covers gives an exact union of assignment polytopes. Each assignment polytope is compact; linear delta optimization and the sequential lexicographic objectives attain their optima at vertices. Enumerating all nonsingular full-rank active bases therefore captures the global lexicographic optimum.
 - **New independent regression:** four participant stations, six directed pair inequalities, five LP variables, independent 5x5 Cramer's-rule oracle, plus pair/edge/external-input permutation check. Test file: .github/scripts/test_adr006_epc_four_station_oracle.py.
 - **New proof artifact:** ADR006_STAGE3_COUPLED_SOLVER_COMPLETENESS_PROOF_20261213.md.
-- **Verification boundary:** test execution is PENDING until CI runs on the exact new commit. This proof is limited to the exact-rational finite reference model and does not resolve R-10/R-27 station-generation semantics, algebraic/binary64 backend, production solver or certificates.
+- **Verification boundary:** the four-station test is now CI-VERIFIED on commit 21b1831712347445a44b13c1166e1907a3f94c4f; see run 49079645446. The run did not execute GigaChat analysis. This proof is limited to the exact-rational finite reference model and does not resolve R-10/R-27 station-generation semantics, algebraic/binary64 backend, production solver or certificates.
 - **Stage disposition:** mathematical completeness proof added; Stage 3 remains OPEN pending test CI, owner/source station semantics, independent audit, and remaining production obligations. Implementation Gate NOT AUTHORIZED.
+
+
+### EC-ADR006-20261213-13 — four-station exact oracle CI verification
+
+- **Exact branch head:** 21b1831712347445a44b13c1166e1907a3f94c4f.
+- **Workflow:** NAGAPLAS EAX GigaChat Issue Runner, run 49079645446.
+- **Validation job:** 150971509195, SUCCESS.
+- **Python syntax validation:** SUCCESS.
+- **Regression suite:** 238 tests ran in 25.006 seconds; terminal output OK. The log contains the new method test_four_station_chain_matches_independent_five_variable_oracle_and_permutation with result ok.
+- **Analysis job:** SKIPPED by pull_request policy; this run is not a GigaChat audit.
+- **Disposition:** the independent five-variable four-station oracle is CI-VERIFIED on the exact commit. The mathematical completeness proof remains conditional on its explicit rational piece-cover and edge-ownership premises. Stage 3 remains OPEN; R-10/R-27 generation semantics, algebraic/binary64 backend, portable certificates, production solver, independent audit and owner acceptance remain outstanding. Implementation Gate NOT AUTHORIZED.
