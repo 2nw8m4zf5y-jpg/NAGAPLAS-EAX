@@ -10,7 +10,7 @@
 
 ## Repository baselines
 - EAX main: 5a913d3b42721c7be047d9f1177a9f023a0c4c2c (unchanged).
-- EAX research branch: research/ncgs-governance-audit-20261213; baseline before this handoff refresh: 4698855ca09616a60e30a9fbea479bc5ba5842a4.
+- EAX research branch: research/ncgs-governance-audit-20261213; verified full research checkpoint: 51db275af297016bebd7f703bc10abd51fcdb3ed.
 - EAX PR #96: DRAFT / OPEN / UNMERGED.
 - Documents main: 58b4bc2b2f5ee63867f4d8f878b17379c7d3b102 (unchanged).
 - Documents branch: contracts/120-functions-and-ai-copilot-20261213.
@@ -46,7 +46,7 @@
 
 ## Test and evidence status
 - Documents PR run 49146757782 and push run 49146752118: SUCCESS; 13 tests in 0.141 seconds; exact Documents head d4dbb3c34d12bbf28941425eca99df43a149a954.
-- EAX PR run 49147071528 and push run 49147066357: SUCCESS; 232 tests in 0.092 seconds; exact EAX head 6fc2ce86ec824e8b725ae0d28fa912870644a1af.
+- EAX PR run 49147071528 and push run 49147066357: SUCCESS; 232 tests in 0.092 seconds; exact EAX head 51db275af297016bebd7f703bc10abd51fcdb3ed.
 - Failed Documents runs 49146477316 / 49146540009 and EAX runs 49147016557 / 49147020742 remain recorded. Their failures were corrected; no failed evidence was deleted.
 - MTR revision 0.2.0 remains DRAFT / NOT FROZEN.
 - NCGS-AC-001…022 remain NOT EXECUTED unless a criterion-specific record says otherwise.
