@@ -69,3 +69,12 @@ On EAX head `f7f45bacafd7fbe7733afa06343fb7c938eceea2`:
 - All 20 graph-governance tests passed in both.
 - PR merge checkout `df1d352f9e621ee8d19e920c4f262943bae1c057`, parents `46ffe107036aee3b8078387722dc10f7a75d6b98` + `f7f45bacafd7fbe7733afa06343fb7c938eceea2`; Git Data API confirms.
 
+## 7. Corrected-fixture exact-head CI
+
+On EAX head `08ee40cc12e8eb64de1e7af4c814e339c3bb6b23`:
+- Push run `49177495876`, job `151282293072`: SUCCESS; 332 tests in 0.568s.
+- PR run `49177499960`, job `151282306410`: SUCCESS; 342 tests in 0.890s.
+- All 20 graph-governance tests passed.
+- Supersession fixtures use valid requirement endpoints; no unrelated dangling-reference errors.
+- PR merge checkout `cdd1097eae92d7d7da32150e0a07f90dcdba766c`, parents `46ffe107036aee3b8078387722dc10f7a75d6b98` + `08ee40cc12e8eb64de1e7af4c814e339c3bb6b23`; Git Data API confirms.
+

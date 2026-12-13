@@ -203,3 +203,7 @@ Both retain source_requirement_id, target_requirement_id and exit_condition as r
 
 Status: INTEGRATED CANDIDATES CREATED / CI PENDING / NOT NORMATIVE.
 
+### NCGS-F-015 corrected-fixture verification
+
+All 20 graph-governance tests passed on EAX head `08ee40cc12e8eb64de1e7af4c814e339c3bb6b23` in push and PR CI (E-054). Supersession fixtures now have valid requirement endpoints, eliminating unrelated dangling-reference noise. F-015 remains partially open for reciprocity matrix, non-hard dependency semantics, migration compatibility proof and append-only conflict persistence.
+

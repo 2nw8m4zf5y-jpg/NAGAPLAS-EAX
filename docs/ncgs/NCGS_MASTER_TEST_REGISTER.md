@@ -200,3 +200,8 @@ Verified on EAX head `f7f45bacafd7fbe7733afa06343fb7c938eceea2`: push run 491772
 | NCGS-T-133 | MANDATORY | F-010/F-007 | Integrated schemas preserve AI provenance minLength harmonization | Four fields remain minLength:1 | Integrated relation/schema policy tests | NOT EXECUTED; CI PENDING |
 | NCGS-T-134 | MANDATORY | F-010 | dependency_type optionality remains explicit in both candidates | Absent dependency_type accepted pending owner resolution | Integrated relation/schema policy tests | NOT EXECUTED; CI PENDING |
 | NCGS-T-135 | MANDATORY | F-010/F-007 | Integrated relation object boundary is closed in both candidates | additionalProperties:false | Integrated relation/schema policy tests | NOT EXECUTED; CI PENDING |
+
+### NCGS-T-107..T-126 corrected-fixture execution event — PASS
+
+Verified on EAX head `08ee40cc12e8eb64de1e7af4c814e339c3bb6b23`: push run 49177495876/job 151282293072 SUCCESS (332 tests, 0.568s); PR run 49177499960/job 151282306410 SUCCESS (342 tests, 0.890s). All 20 graph-governance tests passed after correcting supersession test fixtures to use valid source/target requirement IDs. PR merge checkout `cdd1097eae92d7d7da32150e0a07f90dcdba766c` parents 46ffe... + 08ee40..., Git Data API confirmed.
+

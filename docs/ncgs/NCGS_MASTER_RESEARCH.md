@@ -111,3 +111,11 @@ On EAX head `f7f45bacafd7fbe7733afa06343fb7c938eceea2`:
 
 The original relation completeness candidate was open and carried older AI provenance constraints. Two integrated full contract-record candidates now combine F-010 required source/target requirement IDs and exit_condition with F-007 strict closure or namespaced extensions. Both harmonize AI provenance minimum lengths. dependency_type remains optional pending owner interpretation of §24.2. Nine integration tests added; CI pending. No Documents source changed.
 
+## HRA-009 corrected-fixture CI verification
+
+On EAX head `08ee40cc12e8eb64de1e7af4c814e339c3bb6b23`:
+- Push run `49177495876`, job `151282293072`: SUCCESS; 332 tests in 0.568s.
+- PR run `49177499960`, job `151282306410`: SUCCESS; 342 tests in 0.890s.
+- All 20 graph-governance tests passed after correcting source/target requirement endpoints in supersession fixtures.
+- PR merge checkout `cdd1097eae92d7d7da32150e0a07f90dcdba766c`, parents 46ffe... + 08ee40..., Git Data API confirms.
+

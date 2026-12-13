@@ -96,3 +96,8 @@ Verified on EAX head `a143eeb9448550b0e71b6cfa2250e3d03465b0cf`: push run 491764
 Status: VERIFIED IN EAX RESEARCH BRANCH. EAX head `f7f45bacafd7fbe7733afa06343fb7c938eceea2`: push run 49177256815 SUCCESS (332 tests); PR run 49177263838 SUCCESS (342 tests). All 20 graph-governance tests passed. Candidate remains non-production; no Documents source changed.
 
 | NCGS-CHG-023 | Integrate relation-edge completeness candidate with strict/namespaced schema extension policies | CANDIDATE ADDED / CI PENDING | NCGS-F-010/F-007; HRA-010 | EAX integrated schemas/tests only | CI PENDING | dependency_type mandatory/optional semantics remain owner decision |
+
+## NCGS-CHG-022 corrected-fixture verification
+
+EAX head `08ee40cc12e8eb64de1e7af4c814e339c3bb6b23`: push run 49177495876 SUCCESS (332 tests); PR run 49177499960 SUCCESS (342 tests). All 20 graph-governance tests passed after correcting graph fixture endpoints. Candidate remains non-production.
+

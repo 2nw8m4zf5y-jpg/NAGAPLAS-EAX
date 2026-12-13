@@ -364,3 +364,10 @@ Reciprocity mapping and non-hard dependency resolution remain underspecified. Mi
 - Nine integration tests added; CI pending.
 - No Documents patch. Next: commit integrated candidates and test, verify exact-head CI, then continue remaining production proof/AC-016 and approval-authority gaps.
 
+## HRA-009 corrected-fixture checkpoint
+
+- EAX head `08ee40cc12e8eb64de1e7af4c814e339c3bb6b23`.
+- Push run `49177495876`: SUCCESS, 332 tests; PR run `49177499960`: SUCCESS, 342 tests.
+- All 20 graph-governance tests passed after relation fixtures were corrected to valid source/target requirement IDs.
+- Next: verify integrated F-010/F-007 relation schemas and tests at exact-head CI.
+
