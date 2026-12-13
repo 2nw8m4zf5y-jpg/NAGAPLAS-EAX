@@ -40,3 +40,7 @@
 
 | NCGS-E-021 | §27 revision identity heading correction | Documents push CI run 49148371499 | Exact Documents commit 3250d017b83ae67d3f2e97bdfa0fb4641f070054; source blob 2eab2b84e087d60aba96e736aa000d7ae119d95d; test blob 3dd3941637a438c673be787050634e6823e8b638; job 151189274316 | SUCCESS; 13 tests in 0.224s | PR run 49148376907 was IN_PROGRESS at evidence capture; push success does not replace PR result |
 | NCGS-E-022 | AC-018/AC-022 conditional bootstrap model | EAX test `test_f013_bootstrap_cycle_under_final_baseline_interpretation` | EAX source/test commit 3846e10d19a38baa92825c5bfd7b2dd041df00c6 | CI PENDING at evidence capture | Model only establishes deadlock under interpretation I-1; provisional-baseline interpretation remains UNDERSPECIFIED |
+
+
+| NCGS-E-023 | Corrected Rev0.3.2 §27 identity | Documents PR run 49148376907 | Exact Documents commit 3250d017b83ae67d3f2e97bdfa0fb4641f070054; job 151189290485 | SUCCESS; 13 tests in 0.082s | Confirms heading/table identity assertion on PR head |
+| NCGS-E-024 | HRA-002 holistic EAX regression | EAX NCGS audit PR run 49148684104 and push run 49148678009; repository validation PR run 49148684038 | Exact EAX commit b86b13bc4cb68df9db9247b09ce1fd02b410960b; jobs 151190280606 / 151190261523 / 151190279941 | SUCCESS; 234 tests in 0.182s PR and 0.121s push; validate SUCCESS; analyze SKIPPED | Includes F-013 conditional bootstrap model, Rev0.3.2 section identity and all prior holistic/lifecycle tests |

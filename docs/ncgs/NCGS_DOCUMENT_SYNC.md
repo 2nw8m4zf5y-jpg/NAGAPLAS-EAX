@@ -44,7 +44,7 @@ Documents/main: 58b4bc2b2f5ee63867f4d8f878b17379c7d3b102 (unchanged)
 | NCGS-CHG-006 | §9 document-control reconciliation | VERIFIED | PASS | SYNC_VERIFIED — PR branch only |
 | NCGS-CHG-007 | FormatChecker and all 12 format-field tests | VERIFIED | PASS | SYNC_VERIFIED — PR branch only |
 | NCGS-CHG-008 | AC-ID uniqueness table-row parser | VERIFIED | PASS | SYNC_VERIFIED — PR branch only |
-| NCGS-CHG-014 | §27 heading aligned with Rev0.3.2 identity | VERIFIED | Push PASS; PR pending | APPLIED_TO_DOCUMENTS; SYNC_VERIFIED pending PR run |
+| NCGS-CHG-014 | §27 heading aligned with Rev0.3.2 identity | VERIFIED | Push run 49148371499 PASS; PR run 49148376907 PASS | SYNC_VERIFIED — PR branch only |
 
 EAX exact snapshot for initial Rev0.3.2 candidate: `docs/ncgs/source/revisions/Rev0.3.2/`; manifest blob d09b80a90e0b773c8ecdb4cd4e7077593e723233.
 EAX exact snapshot for corrected candidate-02: `docs/ncgs/source/revisions/Rev0.3.2-candidate-02/`; manifest blob 1605ae18c2dbfd79918c693e7261a652fd1c0c6f.

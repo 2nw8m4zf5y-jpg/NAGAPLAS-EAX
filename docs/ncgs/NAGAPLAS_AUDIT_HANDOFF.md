@@ -10,7 +10,7 @@
 
 ## Repository baselines
 - EAX main: 5a913d3b42721c7be047d9f1177a9f023a0c4c2c (unchanged).
-- EAX research branch: research/ncgs-governance-audit-20261213; verified research checkpoint before this final handoff metadata update: 62a01477c0800c3ef67ad40cd50d1d44780a6203.
+- EAX research branch: research/ncgs-governance-audit-20261213; verified research checkpoint before this final handoff metadata update: b86b13bc4cb68df9db9247b09ce1fd02b410960b.
 - EAX PR #96: DRAFT / OPEN / UNMERGED.
 - Documents main: 58b4bc2b2f5ee63867f4d8f878b17379c7d3b102 (unchanged).
 - Documents branch: contracts/120-functions-and-ai-copilot-20261213.
@@ -43,10 +43,10 @@
 - F-010: relation schema lacks source/target requirement IDs and exit_condition.
 - F-011: approval-decision schema and complete record model absent.
 - F-012: metadata sidecar and events directory absent in live Documents PR tree; no approval/activation can be established.
-- F-013: AC-018/AC-022 bootstrap has a conditional circularity under final-manifest interpretation and a Rev0.2.0-only exception; owner decision required.
+- F-013: AC-018/AC-022 bootstrap has a conditional circularity under final-manifest interpretation and a Rev0.2.0-only exception; owner decision required. The conditional model is executed and its assumption boundary is recorded.
 
 ## Test and evidence status
-- Documents push run 49148371499: SUCCESS; 13 tests in 0.224 seconds; exact Documents head 3250d017b83ae67d3f2e97bdfa0fb4641f070054. PR run 49148376907 was IN PROGRESS at handoff drafting.
+- Documents push run 49148371499: SUCCESS; 13 tests in 0.224 seconds; PR run 49148376907: SUCCESS; 13 tests in 0.082 seconds; exact Documents head 3250d017b83ae67d3f2e97bdfa0fb4641f070054.
 - EAX PR run 49147071528 and push run 49147066357: SUCCESS; 232 tests in 0.092 seconds; exact EAX head 27e315f9d7e945ecc07f0e3bc3f40450be1a557b.
 - Failed Documents runs 49146477316 / 49146540009 and EAX runs 49147016557 / 49147020742 remain recorded. Their failures were corrected; no failed evidence was deleted.
 - MTR revision 0.2.0 remains DRAFT / NOT FROZEN.

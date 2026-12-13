@@ -213,3 +213,11 @@ No option is selected. This is a normative authority decision, not a mere schema
 ### Rev0.3.2 section identity correction
 
 The first Rev0.3.2 proposal snapshot had a stale §27 heading naming Rev0.3.1 while its identity table named Rev0.3.2. The heading was corrected in the existing Documents source and a CI marker test added. The original candidate snapshot remains preserved; candidate-02 snapshot records the correction. Documents commit `3250d017b83ae67d3f2e97bdfa0fb4641f070054`, source blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`.
+
+
+## HRA-002 verification checkpoint
+
+- Documents source Rev0.3.2 corrected candidate-02: commit `3250d017b83ae67d3f2e97bdfa0fb4641f070054`, source blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`; PR and push CI both PASS, 13 tests (0.082s PR / 0.224s push).
+- EAX current research checkpoint: `b86b13bc4cb68df9db9247b09ce1fd02b410960b`; NCGS audit PR/push CI PASS, 234 tests (0.182s PR / 0.121s push). Repository validate PR job PASS; Analyze SKIPPED by workflow policy.
+- HRA-002 adds NCGS-F-013: conditional AC-018/AC-022 bootstrap cycle and Rev0.2.0-only exception ambiguity. This is UNDERSPECIFIED, not a proven universal deadlock and not resolved by the current patch.
+- Documents PR #4 and EAX PR #96 remain DRAFT / OPEN / UNMERGED; main branches unchanged.
