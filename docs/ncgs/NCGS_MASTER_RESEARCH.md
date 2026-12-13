@@ -250,4 +250,11 @@ The prior E-029/E-030 entries described the push/PR test-count delta as unexplai
 - The previous workflow step name "Checkout exact revision" was inaccurate for pull_request events because checkout@v4 defaults to refs/pull/<n>/merge. The workflow correction now records checked-out SHA, event SHA, and PR head/base SHA, and broadens path filters to `.github/scripts/**`.
 - Exact-commit CI for the workflow correction remains pending until runs on the new EAX commit complete.
 
+## HRA-004 — NCGS relation-edge schema and graph-oracle research
+
+Exact Rev0.3.2 §24.2 and source schema blob `f8fdae16428374bb006444b9537bc4e94320e443` show the relation item lacks source_requirement_id, target_requirement_id and exit_condition. EAX candidate schema `docs/ncgs/candidate/contract-record-relations-candidate.schema.json` adds these as required non-empty values and pins target ID/revision formats. The candidate retains optional dependency_type and open nested-object behavior pending explicit policy decisions.
+
+A separate Tarjan SCC graph oracle and 14 candidate/negative tests have been added. It checks global relation ID uniqueness, source/target requirement references, exact target revision references and HARD_PREREQUISITE cycles while allowing other relation cycles. It does not claim reciprocal-link semantics or activation/bootstrap readiness.
+
+Status: candidate/test source persisted in uncommitted blobs; CI pending. No Documents normative change.
 

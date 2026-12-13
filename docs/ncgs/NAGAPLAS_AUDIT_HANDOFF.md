@@ -116,3 +116,15 @@
 - New correction CI is pending; do not mark workflow correction verified until exact new SHA runs and logs are read.
 - NCGS Documents source remains untouched; no merge/release/owner approval.
 
+## HRA-004 / F-010 continuation checkpoint
+
+- Current task: NCGS-F-010 relation-edge schema completeness.
+- Normative source unchanged: Documents branch `contracts/120-functions-and-ai-copilot-20261213`, commit `3250d017b83ae67d3f2e97bdfa0fb4641f070054`, contract blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`.
+- Source schema blob: `f8fdae16428374bb006444b9537bc4e94320e443`.
+- EAX candidate schema, graph oracle, tests and HRA-004 report prepared; candidate/test CI pending.
+- Candidate adds source_requirement_id, target_requirement_id and exit_condition as required non-empty fields. Source contract/revision context comes from enclosing metadata record. target_id/target_revision identify the pinned target.
+- dependency_type remains optional pending literal interpretation; reciprocity mapping and machine-evaluable exit_condition remain underspecified. Nested additionalProperties remains open pending F-007.
+- EAX-CI-F-001 root cause verified and workflow correction passed push/PR CI on EAX head 1b4c4b5a658940b89a8e088a45283bd907a8efbb (241/245 tests). PR checkout merge SHA was b9742843b01cd3e743d0905b1f8cbbae195ade92.
+- Next: commit HRA-004 candidate and registers, run exact-head push and PR merge CI, inspect all 14 new relation tests and source identity, read back every changed artifact, then update E-033.
+- No Documents patch, no owner approval, no PR merge, no main change.
+

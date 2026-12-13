@@ -74,3 +74,11 @@ HRA-003 demonstrates that A, B and C are not equivalent complete paths. B+C is a
 
 Status: RESEARCH MODEL ADDED / OWNER DECISION REQUIRED / NOT NORMATIVE.
 
+## D-014 — Preserve unresolved relation-edge semantics while closing explicit field gaps in a candidate
+
+Research disposition: add `source_requirement_id`, `target_requirement_id`, and `exit_condition` as required non-empty fields in an EAX-only candidate schema. Source contract/revision context is inherited from the containing metadata record; target identity is pinned by target_id/target_revision. Do not silently decide whether dependency_type is mandatory on every edge, which relation types require reciprocal links, or whether exit_condition must be structured/machine-evaluable. Preserve the existing open nested-object extension policy pending F-007 resolution.
+
+Basis: exact Rev0.3.2 §24.2 and source schema blob f8fdae16428374bb006444b9537bc4e94320e443.
+
+Status: RESEARCH CANDIDATE / NOT NORMATIVE / NO DOCUMENTS PATCH.
+

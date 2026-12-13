@@ -68,3 +68,23 @@ HRA-003 execution evidence: EAX push run 49169993981 / job 151258320860 SUCCESS;
 HRA-003 evidence-register follow-up: exact EAX head `523db0837d19b385b60d16e2930e69a46670e35c`; push run 49170158848 SUCCESS, 241 tests in 0.173s; PR run 49170165747 SUCCESS, 244 tests in 0.176s. All seven `test_ncgs_bootstrap_variants` tests passed in both. The PR log contains three additional existing GigaChat runner tests absent from the push log. The cause is not yet established; do not claim deterministic full-suite collection.
 
 | EAX-CI-T-001 | MANDATORY | EAX-CI-F-001 | Verify workflow path filters cover all script/test sources; inspect emitted checkout SHA on push and PR; verify test discovery runs on checked-out tree | Script-only changes trigger audit; push SHA equals pushed commit; PR SHA is explicitly identified as merge ref with head/base SHAs | Workflow source review + Actions logs + Git ref comparison | CORRECTION COMMITTED; EXACT-HEAD CI PENDING |
+
+| NCGS-T-036 | MANDATORY | F-010 | Candidate relation schema meta-validation | Draft 2020-12 schema validates | Draft202012Validator.check_schema | NOT EXECUTED; CI PENDING |
+| NCGS-T-037 | MANDATORY | F-010 | Remove each of source_requirement_id, target_requirement_id, exit_condition | Each missing field is rejected | Candidate JSON Schema | NOT EXECUTED; CI PENDING |
+| NCGS-T-038 | MANDATORY | F-010 | Empty each newly required relation field | Empty values are rejected | Candidate JSON Schema | NOT EXECUTED; CI PENDING |
+| NCGS-T-039 | MANDATORY | F-010 | target_revision semver positive/negative vectors | Valid semver accepted; latest and partial versions rejected | Candidate JSON Schema | NOT EXECUTED; CI PENDING |
+| NCGS-T-040 | CONDITIONAL | F-010 | Omit dependency_type | Candidate preserves optionality pending normative interpretation | Candidate JSON Schema | NOT EXECUTED; CI PENDING |
+| NCGS-T-041 | CONDITIONAL | F-010/F-007 | Probe undeclared nested relation property | Candidate does not silently close nested extension policy | Candidate schema structural assertion | NOT EXECUTED; CI PENDING |
+| NCGS-T-042 | MANDATORY | F-010 | Valid version-pinned relation graph | No graph errors | Independent relation graph oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-043 | MANDATORY | F-010 | Unknown source requirement ID | SOURCE_REQUIREMENT_NOT_FOUND | Independent relation graph oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-044 | MANDATORY | F-010 | Unknown target requirement ID | TARGET_REQUIREMENT_NOT_FOUND | Independent relation graph oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-045 | MANDATORY | F-010 | Target contract exists only at another revision | Exact target revision is reported missing | Independent relation graph oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-046 | MANDATORY | F-010 | Duplicate relation_id across two source records | Global duplicate is reported | Independent relation graph oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-047 | MANDATORY | F-010 | HARD_PREREQUISITE two-node cycle | SCC is reported | Independent Tarjan SCC oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-048 | MANDATORY | F-010 | Non-hard relation cycle | Must not be misclassified as hard-prerequisite cycle | Independent Tarjan SCC oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-049 | MANDATORY | F-010 | HARD_PREREQUISITE self-loop | Singleton SCC self-loop is reported | Independent Tarjan SCC oracle | NOT EXECUTED; CI PENDING |
+
+### EAX-CI-T-001 execution event
+
+PASS / VERIFIED on EAX commit `1b4c4b5a658940b89a8e088a45283bd907a8efbb`. Push run 49170885239/job 151261169290 completed SUCCESS (241 tests); checked-out SHA was exactly 1b4c4b5a658940b89a8e088a45283bd907a8efbb. PR run 49170891070/job 151261188192 completed SUCCESS (245 tests); checked-out merge SHA b9742843b01cd3e743d0905b1f8cbbae195ade92, PR head 1b4c4b5a658940b89a8e088a45283bd907a8efbb, PR base 5a913d3b42721c7be047d9f1177a9f023a0c4c2c. Workflow source review confirms both path filters include `.github/scripts/**`. The isolated script-only trigger path was not independently event-simulated.
+

@@ -34,3 +34,7 @@ Allowed states: DISCOVERED, INVESTIGATING, PROPOSED, TESTING, VERIFIED, READY_FO
 | NCGS-CHG-EVT-014-002 | NCGS-CHG-014 | APPLIED_TO_DOCUMENTS | SYNC_VERIFIED | Documents exact source/test read-back; push run 49148371499 and PR run 49148376907 PASS | 2026-12-13 |
 
 | EAX-CI-CHG-001 | Make NCGS audit workflow path filters complete and source identity explicit | CORRECTED IN EAX RESEARCH BRANCH; CI PENDING | EAX-CI-F-001; exact run logs 49170158848 / 49170165747; merge commit 9cb5a94d7e69f247d8079d7f03c4ea8771154a0e | Workflow `.github/workflows/ncgs-audit.yml` only; no Documents normative change | PUSH/PR CI PENDING | No owner policy decision required; no merge/release authorized |
+
+| EAX-CI-CHG-001 | Make NCGS audit workflow path filters complete and source identity explicit | VERIFIED ON EAX HEAD 1b4c4b5a658940b89a8e088a45283bd907a8efbb | EAX-CI-F-001; push 49170885239/job 151261169290; PR 49170891070/job 151261188192 | Workflow `.github/workflows/ncgs-audit.yml` only; no Documents normative change | PUSH/PR SUCCESS; 241 / 245 tests; checked-out SHAs recorded | No owner policy decision required; no merge/release authorized |
+
+| NCGS-CHG-016 | Complete NCGS relation-edge schema and graph integrity research | CANDIDATE ADDED / CI PENDING | NCGS-F-010; HRA-004; candidate schema, independent SCC graph oracle and negative tests | NO DOCUMENTS PATCH — owner semantics unresolved | EAX candidate only; Documents schema unchanged | No owner approval implied |

@@ -1,0 +1,79 @@
+# HRA-004 — NCGS relation-edge schema and graph-oracle analysis
+
+Date: 2026-12-14
+Mission: NAGAPLAS-NCGS-AUDIT-001
+Finding: NCGS-F-010
+Normative source: Documents/contracts/NCGS/NCGS_Contract_Governance_Standard_Rev0.3.md
+Source commit: 3250d017b83ae67d3f2e97bdfa0fb4641f070054
+Source schema blob: f8fdae16428374bb006444b9537bc4e94320e443
+Status: CANDIDATE RESEARCH / NOT NORMATIVE / OWNER APPROVAL NOT REQUIRED FOR THIS RESEARCH ARTIFACT
+
+## 1. Normative requirement
+
+§24.2 requires every relation edge to identify a stable relation ID, source/target contract and requirement, target revision, owner, rationale and exit condition. It separately defines ten relation types and six dependency-ordering types. Only HARD_PREREQUISITE edges must form a DAG within a release baseline; other relation cycles are not automatically defects.
+
+The current `contract-record.schema.json` embeds relations under a parent metadata record. It requires relation_id, relation_type, target_id, target_revision, rationale and owner, but omits source_requirement_id, target_requirement_id and exit_condition. The containing metadata record supplies source contract_id and revision, so the candidate treats that parent identity as the edge's source contract/revision. This containment interpretation is explicit in the oracle and must be revisited if edges are ever serialized independently.
+
+## 2. Candidate schema delta
+
+Research candidate: `docs/ncgs/candidate/contract-record-relations-candidate.schema.json`.
+
+Added required non-empty fields:
+- `source_requirement_id`
+- `target_requirement_id`
+- `exit_condition`
+
+Strengthened relation_id to non-empty string, target_id to the existing contract-ID lexical pattern, and target_revision to the existing semantic-version pattern.
+
+Deliberately NOT changed:
+- `dependency_type` remains optional. §24.2 says dependency ordering is a separate attribute and defines its vocabulary, but does not state with complete precision whether every edge must carry it or whether non-ordering relations may omit it. Candidate test preserves this ambiguity instead of deciding it.
+- `additionalProperties` is not set to false on the nested edge object. F-007 extension policy remains unresolved; this candidate does not silently close the schema.
+- No reciprocal relation pairing is imposed. §24.2 says non-reciprocal parent/child links are defects only where reciprocity is required, but the current source does not enumerate which relation types require reciprocity.
+- No hard-prerequisite lifecycle readiness/approved-bootstrap rule is implemented in this oracle. That depends on the still unresolved F-013 bootstrap policy and a machine-readable approval artifact.
+
+## 3. Independent graph oracle
+
+Added `.github/scripts/ncgs_relation_oracle.py`. It accepts a finite set of metadata records representing one release-baseline snapshot and an external requirement-ID inventory keyed by exact (contract_id, revision). It checks:
+1. global relation_id uniqueness across the supplied records;
+2. source requirement existence within the containing source contract/revision;
+3. exact target contract/revision existence;
+4. target requirement existence within that exact target revision;
+5. valid relation/dependency vocabulary;
+6. strongly connected components over HARD_PREREQUISITE edges only, including self-loops.
+
+It deliberately does not flag cycles among other relation types. The Tarjan SCC implementation is separate from the JSON Schema validator. This is a research oracle, not production registry code. It does not prove reciprocity rules, full registry persistence, concurrent graph mutation safety or release activation authorization.
+
+## 4. Tests
+
+Added `.github/scripts/test_ncgs_relation_oracle.py`:
+- schema meta-validation;
+- required endpoint/exit-condition negative cases;
+- non-empty value checks;
+- exact semantic-version pinning;
+- explicit preservation of unresolved optional dependency_type and open extension policy;
+- valid graph;
+- dangling source and target requirement references;
+- exact target revision absence;
+- global duplicate relation IDs;
+- hard-prerequisite SCC and self-loop detection;
+- non-hard cycle non-defect control.
+
+The tests are characterization and candidate checks. They do not assert that the proposed candidate is owner-approved normative policy.
+
+## 5. Verdict
+
+PROVEN FROM SOURCE: current schema cannot represent the three explicit §24.2 edge fields.
+VERIFIED IN CANDIDATE: the proposed schema can require and validate those fields without altering the normative Documents source.
+PROPOSED: parent metadata contract_id/revision provide source contract/revision context for nested edges.
+UNDERSPECIFIED: whether dependency_type is mandatory on every edge; which relation types require reciprocal links; machine-evaluable structure for exit_condition; registry requirement-ID inventory source; bootstrap exception semantics for non-ACTIVE hard prerequisites.
+NOT CLAIMED: production readiness, full graph-validator completeness, normative approval or deployment.
+
+No Documents files changed.
+
+## 6. EAX audit workflow correction evidence
+
+On EAX head `1b4c4b5a658940b89a8e088a45283bd907a8efbb`:
+- Push run `49170885239`, job `151261169290`: SUCCESS; 241 tests in 0.132s; checked-out SHA equals head.
+- PR run `49170891070`, job `151261188192`: SUCCESS; 245 tests in 0.178s; checked-out merge SHA `b9742843b01cd3e743d0905b1f8cbbae195ade92`; PR head `1b4c4b5a658940b89a8e088a45283bd907a8efbb`; PR base `5a913d3b42721c7be047d9f1177a9f023a0c4c2c`.
+- The new source-identity log step worked in both runs. The script path glob is statically verified in both event filters; an isolated script-only trigger event was not generated.
+- These runs precede the HRA-004 relation candidate commit; they do not execute the 14 new relation tests.

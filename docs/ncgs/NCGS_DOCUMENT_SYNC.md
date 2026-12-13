@@ -50,3 +50,12 @@ EAX exact snapshot for initial Rev0.3.2 candidate: `docs/ncgs/source/revisions/R
 EAX exact snapshot for corrected candidate-02: `docs/ncgs/source/revisions/Rev0.3.2-candidate-02/`; manifest blob 1605ae18c2dbfd79918c693e7261a652fd1c0c6f.
 
 SYNC_VERIFIED means exact content and CI match between EAX research evidence and the Documents PR branch. It does not mean PR merge, owner approval, NCGS approval or activation.
+
+## F-010 relation schema research synchronization
+
+- Normative Documents source remains unchanged at commit `3250d017b83ae67d3f2e97bdfa0fb4641f070054`.
+- Source contract blob: `2eab2b84e087d60aba96e736aa000d7ae119d95d`.
+- Source schema blob: `f8fdae16428374bb006444b9537bc4e94320e443`.
+- EAX candidate: `docs/ncgs/candidate/contract-record-relations-candidate.schema.json`, blob `60a833aa1ea4adaed9272839c542eccde3c0489c`.
+- EAX graph oracle/test artifacts are research-only. This is NOT a Documents synchronization and does not approve or apply a normative change.
+

@@ -69,3 +69,18 @@ Correction: both event path filters now cover `.github/scripts/**`; duplicate en
 Related CI count difference is not a flaky collection defect: push run 49170158848 checked out head commit `523db0837d19b385b60d16e2930e69a46670e35c` (241 tests). PR run 49170165747 checked out synthetic merge commit `9cb5a94d7e69f247d8079d7f03c4ea8771154a0e`, merging that head into base `74c0383a8c35c318cd0784334f2d9ac70e010260` (244 tests). The merge/base test file blob `e709829a6f1242e582476de3159eeb5ead4d90a3` contains exactly three additional existing GigaChat Runner tests absent from branch-head blob `f95a3d330f17c43272899e650b9fd9a8d587435b`. Thus both runs passed different source trees; the count delta is an expected integration-tree difference, not a random test-discovery discrepancy.
 
 This is an EAX research infrastructure finding, not a normative NCGS requirement.
+
+## NCGS-F-010 — Relation-edge schema completeness research update
+
+Exact source: Rev0.3.2 §24.2; contract-record schema blob `f8fdae16428374bb006444b9537bc4e94320e443`. The current relation item requires relation_id, relation_type, target_id, target_revision, rationale and owner, but lacks source_requirement_id, target_requirement_id and exit_condition.
+
+EAX-only candidate adds those three required non-empty fields. The parent metadata contract_id/revision is treated as source identity; target_id/target_revision pin the target. A separate graph oracle checks global relation ID uniqueness, source/target requirement existence, exact target revision existence and HARD_PREREQUISITE strongly connected components. Non-hard cycles remain permitted.
+
+Still UNDERSPECIFIED: whether dependency_type is required for every edge; which relation types require reciprocal links; whether exit_condition must be machine-evaluable/structured; source of authoritative requirement-ID inventories; hard-prerequisite activation/bootstrap readiness. Candidate does not close nested objects because F-007 extension policy remains unresolved.
+
+Status: CANDIDATE SCHEMA + RESEARCH ORACLE ADDED / CI PENDING / NOT NORMATIVE / NO DOCUMENTS PATCH.
+
+## EAX-CI-F-001 — CI source identity and trigger coverage correction
+
+Status update: CORRECTED / VERIFIED ON EAX HEAD `1b4c4b5a658940b89a8e088a45283bd907a8efbb`. Push run 49170885239/job 151261169290: SUCCESS, 241 tests, checked-out SHA equals branch commit. PR run 49170891070/job 151261188192: SUCCESS, 245 tests; checked-out merge SHA b9742843b01cd3e743d0905b1f8cbbae195ade92; PR head 1b4c4b5a658940b89a8e088a45283bd907a8efbb; base 5a913d3b42721c7be047d9f1177a9f023a0c4c2c. The workflow path filter now covers .github/scripts/** and emits source identities. Script-only trigger behavior is statically verified from the path glob; no isolated script-only event was generated.
+
