@@ -392,7 +392,6 @@ def solve_coupled_algebraic_vertex_reference(
                 _station_id_key(b)
             except ValueError:
                 return {"status": NOT_CERTIFIED, "reason": "INVALID_STATION_ID_UTF8"}
-                return {"status": NOT_CERTIFIED, "reason": "INVALID_STATION_ID"}
             length = _q(raw_length)
             if length <= 0 or frozenset((a, b)) in edge_ids:
                 return {"status": NOT_CERTIFIED, "reason": "INVALID_EDGE_OWNERSHIP_INPUT"}
