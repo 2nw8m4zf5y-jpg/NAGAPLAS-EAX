@@ -102,3 +102,7 @@ The failed whitespace-only probes from commit `4b86f26066077846246f85848604f7564
 
 On commit `ad1890b7c08ae2753cc8d3356eabec538ea2bba3`, push run 49171999865/job 151264711241 SUCCESS (256 tests), PR run 49172004520/job 151264726405 SUCCESS (264 tests). However, checkout depth was 1; `CHECKED_OUT_PARENTS` contained only the current SHA in both runs. The PR merge parents were therefore not exposed by the workflow log. The workflow now sets fetch-depth 2; rerun required. Test T-002 remains pending.
 
+### EAX-CI-T-002 final execution event — PASS
+
+Verified on EAX head `d10f6c503fb86af73df92e63bbc2f71bb361aa60`. Push run 49172189230/job 151265324171 SUCCESS (256 tests, 0.201s): checkout SHA d10f6c... and parent ad1890.... PR run 49172194243/job 151265340156 SUCCESS (266 tests, 0.129s): checkout merge SHA d1202e... and parents 46ffe107036aee3b8078387722dc10f7a75d6b98 + d10f6c.... Git Data API commit object confirms those exact parents. PR_EVENT_BASE_SHA 5a913d... is retained as event snapshot, not misreported as actual merge parent. All 15 relation tests passed in both runs. EAX-CI-F-002: CORRECTED / VERIFIED.
+

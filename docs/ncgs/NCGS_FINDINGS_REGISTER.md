@@ -100,3 +100,7 @@ The checked-out merge SHA and its Git parents identify the tested tree. The even
 
 The first source-identity correction printed `CHECKED_OUT_PARENTS`, but Actions checkout defaulted to `fetch-depth: 1`. On PR run 49172004520, `git rev-list --parents -n 1 HEAD` returned only the merge SHA, hiding both parent SHAs at the shallow boundary. Thus the first correction did not yet prove the actual merge parent. Workflow now sets `fetch-depth: 2` so the checked-out commit and its direct parents are available. Exact verification remains pending.
 
+### EAX-CI-F-002 verification event
+
+Status: CORRECTED / VERIFIED on EAX head `d10f6c503fb86af73df92e63bbc2f71bb361aa60`. With `fetch-depth: 2`, push run 49172189230 logs checked-out commit and its direct parent. PR run 49172194243 logs merge SHA `d1202e464ee5c831b92e6d5d04ccda781019c49b` and both parents `46ffe107036aee3b8078387722dc10f7a75d6b98` + `d10f6c503fb86af73df92e63bbc2f71bb361aa60`; Git Data API confirms the exact same parents. Event payload base `5a913d3b42721c7be047d9f1177a9f023a0c4c2c` remains separately labelled `PR_EVENT_BASE_SHA`. No identity ambiguity remains in the workflow logs.
+

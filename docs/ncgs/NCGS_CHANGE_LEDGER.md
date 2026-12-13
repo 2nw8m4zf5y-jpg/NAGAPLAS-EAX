@@ -49,3 +49,7 @@ First execution at commit `4b86f26066077846246f85848604f75643b3b5c5` failed thre
 
 First source-identity run `ad1890b7c08ae2753cc8d3356eabec538ea2bba3` passed regression tests but failed to expose parents because checkout depth 1 hides parent objects. Corrected `.github/workflows/ncgs-audit.yml` to `fetch-depth: 2`. Exact parent list verification pending.
 
+## EAX-CI-CHG-002 verification event
+
+Status: VERIFIED. Workflow checkout uses `fetch-depth: 2`; direct parents are present. Push/PR logs record exact checkout SHA, direct parent list, PR head and PR_EVENT_BASE_SHA. PR merge parent list matches the Git Data API commit object exactly. Runs 49172189230 and 49172194243 both SUCCESS. The event base field is explicitly an event snapshot and is not conflated with actual merge parent.
+

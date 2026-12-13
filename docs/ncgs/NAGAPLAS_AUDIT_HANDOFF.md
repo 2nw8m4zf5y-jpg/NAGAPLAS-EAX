@@ -149,3 +149,12 @@
 - Added `fetch-depth: 2` so direct parent commits are present for `git rev-list --parents`.
 - Next: rerun CI, verify push parent and both PR merge parents exactly, then close EAX-CI-F-002 if logs match Git commit objects.
 
+## EAX-CI-F-002 closure checkpoint
+
+- Current EAX research HEAD: `d10f6c503fb86af73df92e63bbc2f71bb361aa60`.
+- Push run `49172189230` / job `151265324171`: SUCCESS; 256 tests in 0.201s; checked-out SHA d10f6c...; direct parent ad1890....
+- PR run `49172194243` / job `151265340156`: SUCCESS; 266 tests in 0.129s; checked-out merge SHA d1202e...; parents 46ffe... + d10f6c....
+- Git Data API confirms exact PR merge parents. `PR_EVENT_BASE_SHA=5a913d...` remains an event-time snapshot, distinct from actual merge parent.
+- All 15 F-010 relation tests passed in both.
+- EAX-CI-F-002 / T-002: VERIFIED. Next normative research finding: F-011, approval-decision artifact and event/manifest binding.
+

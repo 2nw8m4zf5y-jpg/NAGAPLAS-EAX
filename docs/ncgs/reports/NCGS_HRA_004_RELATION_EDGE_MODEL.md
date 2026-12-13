@@ -95,3 +95,18 @@ On EAX head `ff3445eda8f47fcf6180abca3ae9c3b8b99b8313`:
 
 The first source-identity logging correction on EAX commit `ad1890b7c08ae2753cc8d3356eabec538ea2bba3` emitted the checkout SHA and event base SHA, but `CHECKED_OUT_PARENTS` showed only the checkout SHA because `actions/checkout@v4` defaulted to shallow `fetch-depth: 1`. Regression tests passed (push 256, PR 264), but parent identity was not established. The workflow now uses `fetch-depth: 2`; the next CI run must verify the direct parent list.
 
+## 11. CI source-parent identity verified
+
+The workflow now checks out two commits of history and records:
+- `CHECKED_OUT_SHA`
+- `CHECKED_OUT_PARENTS` via `git rev-list --parents -n 1 HEAD`
+- `PR_HEAD_SHA`
+- `PR_EVENT_BASE_SHA` (the event payload snapshot, not assumed to be the merge commit's first parent).
+
+On EAX head `d10f6c503fb86af73df92e63bbc2f71bb361aa60`:
+- Push run `49172189230`, job `151265324171`: SUCCESS; 256 tests in 0.201s; checkout d10f6c... with parent ad1890....
+- PR run `49172194243`, job `151265340156`: SUCCESS; 266 tests in 0.129s; checkout merge d1202e... with parents 46ffe... + d10f6c....
+- Git Data API commit object exactly confirms the two PR merge parents.
+- All 15 relation tests passed in both.
+- EAX-CI-F-002 and EAX-CI-T-002 are VERIFIED.
+
