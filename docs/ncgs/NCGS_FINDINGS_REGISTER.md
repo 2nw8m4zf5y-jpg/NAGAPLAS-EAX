@@ -370,7 +370,7 @@ Status: CORRECTED / VERIFIED BY E-076. This is an auditor process finding, not a
 
 **Gap:** §24.5 requires revocation to preserve historical evidence, derive REVOKED status, recompute requirement verification from remaining valid evidence, set UNVERIFIED when no sufficient evidence remains, and block dependent approval/activation/release/acceptance gates. Before HRA-023, no independent executable reference model or tests covered the complete transition.
 
-**Correction:** EAX-only reference oracle computes derived validity from effective_from, preserves original result and artifact references, accepts an injected sufficiency predicate, recomputes VERIFIED/UNVERIFIED, and blocks dependent gates when any required requirement is unverified. Fourteen tests pass in E-088.
+**Correction:** EAX-only reference oracle computes derived validity from effective_from, preserves original result and artifact references, accepts an injected sufficiency predicate, recomputes VERIFIED/UNVERIFIED, and blocks dependent gates when any required requirement is unverified. Fourteen tests pass in E-088 and E-089.
 
 **Limits:** Oracle assumes issuer/authenticity verification has already succeeded. It does not implement a production service, persist append-only records, discover the complete impact graph, verify signatures or define the sufficiency policy.
 

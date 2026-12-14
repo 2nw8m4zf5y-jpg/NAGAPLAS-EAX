@@ -237,3 +237,8 @@ EAX HEAD 13500f1de72eb6103fe0e48d46b28ad6ed28f0fc passed push run 49267518250/jo
 - The model preserves historical evidence, derives REVOKED at effective_from, recomputes requirement status using injected sufficiency predicate, sets UNVERIFIED if no sufficient valid evidence remains, and blocks dependent gates. It returns EVIDENCE_SUFFICIENT, not APPROVED.
 - E-088: push run 49269067337 (541 tests), NCGS PR run 49269076815 (569 tests), GigaChat validation 49269076795 (569 tests); all SUCCESS. Exact candidate HEAD 4953002e23011659426d926b48220c7d571e7080; PR merge 4627d683354df3e61da62193c7918c426005a9a9.
 - Fourteen new tests passed. NCGS-F-023 MEDIUM / REQUIRED. Oracle assumes authenticated revocation records and is not a production service; AC-019 remains NOT SATISFIED.
+
+
+## HRA-023 register synchronization — E-089
+
+EAX HEAD 9097469c4a5eba8e17a7fe2b9003e5e56c41010f passed push run 49269508557/job 151583822365 (541 tests in 6.040s), NCGS PR run 49269517022/job 151583853349 (569 tests in 7.738s), and GigaChat Runner PR validation 49269516964/job 151583851250 (569 tests in 4.090s; analyze skipped). Push checked out exact HEAD; PR merge checkout 6e832559f87172048dd5ba54e20ddd7e5e556afd has parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch HEAD 9097469c..., confirmed by logs. All 14 revocation-recomputation tests passed. HRA-023/MTR synchronization VERIFIED. Oracle is not a production service; AC-019 NOT SATISFIED.

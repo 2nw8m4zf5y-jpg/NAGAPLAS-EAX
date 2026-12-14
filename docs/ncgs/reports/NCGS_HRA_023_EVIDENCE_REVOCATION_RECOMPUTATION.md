@@ -5,7 +5,7 @@ Mission: NAGAPLAS-NCGS-AUDIT-001
 Finding: NCGS-F-023
 Change request: NCGS-CHG-042
 Normative source: Documents PR #4, Rev0.3.2, blob 2eab2b84e087d60aba96e736aa000d7ae119d95d
-Status: INDEPENDENT REFERENCE MODEL TESTED / NOT A PRODUCTION REVOCATION SERVICE
+Status: INDEPENDENT REFERENCE MODEL AND REGISTER VERIFIED BY E-089 / NOT A PRODUCTION REVOCATION SERVICE
 
 ## 1. Normative behavior
 
@@ -92,3 +92,8 @@ The model assumes revocation records are already authorized and authenticated. I
 - MTR: T-285..T-289 added under NCGS-CHG-042; MTR remains DRAFT / NOT FROZEN.
 
 The oracle provides an independent testable model for the stated §24.5 transitions, while authentication, persistence and production integration remain separate obligations.
+
+
+## 8. Register synchronization exact-head CI — E-089
+
+EAX HEAD `9097469c4a5eba8e17a7fe2b9003e5e56c41010f` passed push run 49269508557/job 151583822365 (541 tests in 6.040s), NCGS PR run 49269517022/job 151583853349 (569 tests in 7.738s) on merge checkout `6e832559f87172048dd5ba54e20ddd7e5e556afd`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD, and GigaChat Runner validation 49269516964/job 151583851250 (569 tests in 4.090s; analyze skipped). All 14 new tests passed. HRA-023/MTR synchronization VERIFIED; AC-019 remains open.

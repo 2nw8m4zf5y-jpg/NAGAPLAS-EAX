@@ -431,18 +431,18 @@ Four tests (T-277..T-280) were added after CE-021-A reproduced an inverted inter
 
 | NCGS-T-281 | MANDATORY | F-022 / §24.5 | Current schema cannot encode a correction link | Source schema accepts new evidence record without predecessor link | Exact source-schema validator probe | PASS (SCHEMA GAP REPRODUCED) — E-086 / E-087 |
 | NCGS-T-282 | MANDATORY | F-022 / §24.5 | Candidate distinguishes ORIGINAL and CORRECTION records | CORRECTION requires replaces_evidence_id; ORIGINAL forbids it | Draft 2020-12 candidate schema validation | PASS — E-086 (EAX CANDIDATE ONLY) |
-| NCGS-T-283 | MANDATORY | F-022 / §24.5 | Independent oracle validates correction target | Missing target, self-reference and duplicate IDs rejected | Independent procedural graph oracle | PASS — E-086 / E-087 |
-| NCGS-T-284 | MANDATORY | F-022 / §24.5 | Correction graph must be acyclic | Cyclic correction references rejected; acyclic chain accepted | Independent procedural graph oracle | PASS — E-086 / E-087 |
+| NCGS-T-283 | MANDATORY | F-022 / §24.5 | Independent oracle validates correction target | Missing target, self-reference and duplicate IDs rejected | Independent procedural graph oracle | PASS — E-086 / E-087 / E-089 |
+| NCGS-T-284 | MANDATORY | F-022 / §24.5 | Correction graph must be acyclic | Cyclic correction references rejected; acyclic chain accepted | Independent procedural graph oracle | PASS — E-086 / E-087 / E-089 |
 
 Four tests (T-281..T-284) were added after §24.5's correction-link rule was found unrepresentable in the closed source evidence-bundle schema. The candidate extends the HRA-019 schema; no existing test or source record was removed.
 
 
 ## NCGS-CHG-042 — evidence revocation recomputation reference model
 
-| NCGS-T-285 | MANDATORY | F-023 / §24.5 | Active/future evidence revocation derived state | Effective revocation marks evidence REVOKED; future revocation does not apply early; history remains unchanged | Independent reference state model | PASS — E-088 |
-| NCGS-T-286 | MANDATORY | F-023 / §24.5 | Recompute requirement verification from remaining valid evidence | Injected sufficiency predicate determines VERIFIED / UNVERIFIED | Independent reference state model | PASS — E-088 |
-| NCGS-T-287 | MANDATORY | F-023 / §24.5 | No sufficient valid evidence remains | Requirement becomes UNVERIFIED | Independent reference state model | PASS — E-088 |
-| NCGS-T-288 | MANDATORY | F-023 / §24.5 | Dependent gate behavior | UNVERIFIED dependency blocks gate; all VERIFIED yields EVIDENCE_SUFFICIENT only | Independent gate-state model | PASS — E-088 |
-| NCGS-T-289 | MANDATORY | F-023 / §24.5 | Replacement evidence restores verification without erasing history | New evidence ID can restore VERIFIED; revoked historical record remains present | Independent reference state model | PASS — E-088 |
+| NCGS-T-285 | MANDATORY | F-023 / §24.5 | Active/future evidence revocation derived state | Effective revocation marks evidence REVOKED; future revocation does not apply early; history remains unchanged | Independent reference state model | PASS — E-088 / E-089 |
+| NCGS-T-286 | MANDATORY | F-023 / §24.5 | Recompute requirement verification from remaining valid evidence | Injected sufficiency predicate determines VERIFIED / UNVERIFIED | Independent reference state model | PASS — E-088 / E-089 |
+| NCGS-T-287 | MANDATORY | F-023 / §24.5 | No sufficient valid evidence remains | Requirement becomes UNVERIFIED | Independent reference state model | PASS — E-088 / E-089 |
+| NCGS-T-288 | MANDATORY | F-023 / §24.5 | Dependent gate behavior | UNVERIFIED dependency blocks gate; all VERIFIED yields EVIDENCE_SUFFICIENT only | Independent gate-state model | PASS — E-088 / E-089 |
+| NCGS-T-289 | MANDATORY | F-023 / §24.5 | Replacement evidence restores verification without erasing history | New evidence ID can restore VERIFIED; revoked historical record remains present | Independent reference state model | PASS — E-088 / E-089 |
 
 Five tests (T-285..T-289) were added because AC-019 requires derived evidence validity, requirement re-evaluation and gate blocking after revocation. The oracle accepts an injected evidence-sufficiency predicate and does not invent the sufficiency policy. It assumes issuer/authenticity verification has already occurred.

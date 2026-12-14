@@ -617,3 +617,6 @@ HRA-021 post-report synchronization verified by E-084 on exact EAX HEAD 13500f1d
 ## HRA-023 — Evidence revocation recomputation and gate blocking
 
 Added an independent EAX reference model for §24.5. It preserves historical evidence and artifact references, derives REVOKED status at effective_from, recomputes requirement verification with an injected sufficiency predicate, sets UNVERIFIED when no remaining valid evidence is sufficient, and blocks dependent gates. It returns EVIDENCE_SUFFICIENT rather than approval. Fourteen tests passed in E-088. NCGS-F-023 MEDIUM / REQUIRED. The oracle assumes issuer/authenticity checks have already passed and is not a production service. AC-019 remains NOT SATISFIED pending trusted authority, durable append-only persistence, impact discovery and production gate integration.
+
+
+HRA-023 register synchronization verified by E-089 on exact EAX HEAD 9097469c4a5eba8e17a7fe2b9003e5e56c41010f: push 541 tests, NCGS PR 569 tests, GigaChat validation 569 tests, all SUCCESS. All 14 revocation-recomputation tests passed. MTR T-285..T-289, F-023 and HRA-023 are synchronized. AC-019 remains open pending trusted authority, durable persistence and production integration.
