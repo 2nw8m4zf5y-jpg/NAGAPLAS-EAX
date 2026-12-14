@@ -910,11 +910,14 @@ def verify_coupled_algebraic_certificate(pair_results, edges,
                                          max_total_relaxation_combinations=250000,
                                          max_relaxation_depth=2,
                                          max_total_relaxation_certificate_combinations=250000):
-    """Independently verify all assignment proofs and the complete lexicographic optimum.
+    """Verify assignment proofs, depth-limited relaxation bounds, and safe tree pruning.
 
     The primary bundle certifies maximum common slack. The separate secondary
     bundle certifies minimum total trim, each stable-ID station coordinate and
-    the final canonical assignment-index tie-break.
+    the final canonical assignment-index tie-break. The search-tree verifier
+    reconstructs evaluated prefix LPs and accepts pruning only with a normalized
+    Farkas witness or an exact dual upper bound strictly below the verified
+    primary maximum. Equal primary bounds must remain expanded.
     """
     try:
         bundle = result["certificate_bundle"]
