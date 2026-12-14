@@ -425,3 +425,8 @@ Exact source-text/schema comparisons and six EAX tests reproduced these gaps/amb
 6. The event schema permits `actor_type=AI|AUTOMATION`, while §24.8 prohibits AI from creating/modifying/signing transition records. This is recorded as actor-vs-writer/signer UNDERSPECIFICATION; actor_type may denote the initiating actor and the test does not assume otherwise.
 
 EAX HEAD `f6a0a664cb9ef6148125b8b47e21f8f62270377d`: push 576 tests SUCCESS; PR 604 SUCCESS; GigaChat 604 SUCCESS (analyze skipped). E-096 contains exact run/job/merge provenance. These are source-schema/contract cross-reference findings, not production-service claims. No official new F-ID or AC PASS is assigned.
+
+
+## CHG-046 synchronized-head confirmation — E-097
+
+The complete EAX regression suite was rerun after register synchronization on exact HEAD `a4099176edd15bd2811b1bd9eb9e725a5777261d`: push run 49326629400/job 151784143494, 576 tests SUCCESS; PR run 49326637934/job 151784169787, 604 tests SUCCESS; GigaChat run 49326637907/job 151784169632, 604 tests SUCCESS (analyze skipped). PR merge checkout `aa69dcde9a0b0b2e36cf44d9cdd00302b37b22ea`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD. This confirms the synchronized registers and cross-section tests coexist on the same verified head. It does not change the characterization-only nature of T-304..T-309 or close any NCGS AC.

@@ -663,3 +663,8 @@ MTR T-303 passed on EAX exact HEAD `33e63d3c3313e9bac900fc7c7c8b6e3e90e2805e`. T
 Six tests T-304..T-309 reproduced additional whole-contract gaps: owner-controlled transitions accept missing owner-decision references; lifecycle event schema lacks typed evidence refs for several transition guards; general review-record schema is absent; revision predecessor/change classification are not represented in metadata schemas; verification-state vocabularies differ; and actor_type vs record writer/signer authority is underspecified. The actor/writer item is intentionally classified as ambiguity, not a proven direct contradiction.
 
 Exact EAX HEAD `f6a0a664cb9ef6148125b8b47e21f8f62270377d`: push run 49326245677 (576 tests), PR run 49326266284 (604 tests), GigaChat run 49326266240 (604 tests), all SUCCESS; GigaChat analyze skipped. E-096 and MTR T-304..T-309 contain evidence. No Documents normative source/schema changed; no NCGS AC closed.
+
+
+## 2026-12-14 — synchronized-head verification E-097
+
+After CHG-046 registers and handoff were synchronized, exact EAX HEAD `a4099176edd15bd2811b1bd9eb9e725a5777261d` passed push 576 tests, PR 604 tests and GigaChat 604 tests (all SUCCESS; analyze skipped). E-097 records run/job identities and merge ancestry. The cross-section findings remain schema/contract characterization only; actor/writer/signer remains UNDERSPECIFIED. No Documents normative source or schema changed.

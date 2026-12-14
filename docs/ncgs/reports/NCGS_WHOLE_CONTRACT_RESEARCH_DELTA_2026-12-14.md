@@ -151,3 +151,14 @@ Exact-head CI:
 - GigaChat run 49326266240/job 151782816523: 604 tests SUCCESS; analyze skipped.
 
 All six tests are characterization checks. Their PASS status means the gaps/ambiguities were reproduced, not that the source contract conforms. No normative Documents artifact changed and no NCGS acceptance criterion is closed.
+
+
+## 10. Synchronized-head verification — E-097
+
+After CHG-046 findings, MTR, change ledger, document sync and handoff updates, the full EAX suite passed again on synchronized HEAD `a4099176edd15bd2811b1bd9eb9e725a5777261d`:
+
+- Push run 49326629400/job 151784143494: 576 tests SUCCESS.
+- NCGS PR run 49326637934/job 151784169787: 604 tests SUCCESS; merge checkout `aa69dcde9a0b0b2e36cf44d9cdd00302b37b22ea`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD.
+- GigaChat run 49326637907/job 151784169632: 604 tests SUCCESS; analyze skipped.
+
+This confirms the synchronized research artifacts and all current tests coexist on one exact verified head. It does not convert counterexample reproduction into conformance, resolve the actor/writer ambiguity, alter normative Documents, or close NCGS acceptance criteria.

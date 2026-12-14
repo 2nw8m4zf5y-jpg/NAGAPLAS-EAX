@@ -205,3 +205,12 @@ The prototype provides SQLite WAL/synchronous=FULL, immutable event-row triggers
 - Tests T-304..T-309 characterize missing owner decision refs, absent typed lifecycle guard refs, missing general review schema, missing revision provenance properties, verification vocabulary drift and actor/writer ambiguity.
 - PR merge checkout `637b5da2c5ecdba5e9dfddacb46eeba93ff0ec95`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD. E-096 is the exact evidence record.
 - No Documents files/schemas changed. MTR remains DRAFT / NOT FROZEN.
+
+
+## 2026-12-14 — synchronized-head confirmation E-097
+
+- Exact EAX branch HEAD after CHG-046 register synchronization: `a4099176edd15bd2811b1bd9eb9e725a5777261d`.
+- Push run 49326629400/job 151784143494: 576 tests SUCCESS.
+- PR run 49326637934/job 151784169787: 604 tests SUCCESS; merge checkout `aa69dcde9a0b0b2e36cf44d9cdd00302b37b22ea`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD.
+- GigaChat run 49326637907/job 151784169632: 604 tests SUCCESS; analyze skipped.
+- E-097 confirms the synchronized research report, findings, MTR, change ledger and handoff are present on a head with the full regression suite passing. No Documents source/schema mutation; no AC closure.
