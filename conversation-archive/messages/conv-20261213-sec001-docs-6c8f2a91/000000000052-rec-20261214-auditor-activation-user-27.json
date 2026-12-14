@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261214-auditor-activation-user-27",
+  "conversation_id": "conv-20261213-sec001-docs-6c8f2a91",
+  "turn_id": "turn-20261214-auditor-activation-27",
+  "sequence": 52,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-14T08:59:11.383Z",
+  "previous_record_id": "rec-20261214-ncgs-continuous-assistant-26",
+  "previous_record_blob_sha": "6c680566b9ef3be8af3925a6349164c6a697aa91",
+  "content_format": "text/markdown",
+  "content": "[$nagaplas-independent-auditor](app://plugins_6b12acf55d4081919b35f1c6fd6084bf)"
+}

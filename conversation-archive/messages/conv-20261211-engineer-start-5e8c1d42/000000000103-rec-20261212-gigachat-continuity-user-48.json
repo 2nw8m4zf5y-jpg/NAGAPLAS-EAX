@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261212-gigachat-continuity-user-48",
+  "conversation_id": "conv-20261211-engineer-start-5e8c1d42",
+  "turn_id": "turn-20261212-gigachat-continuity-48",
+  "sequence": 103,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-12T08:25:00Z",
+  "previous_record_id": "rec-20261212-adr-progress-assistant-47",
+  "previous_record_blob_sha": "be35e0e9d76a1fee7b4bffa7b1fe51bfa76b10a3",
+  "content_format": "text/markdown",
+  "content": "Почему не получаЕтся настроить gigachat беспрерывно исследовал этот контракт  и завершил его"
+}

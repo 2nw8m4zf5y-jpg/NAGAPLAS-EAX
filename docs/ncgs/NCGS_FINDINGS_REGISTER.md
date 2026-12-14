@@ -245,3 +245,10 @@ HRA-013 adds a research-only SQLite implementation with WAL, synchronous=FULL, i
 
 The SQLite database is not its own trusted witness. The caller supplies the trusted head/sequence at open and receives the next checkpoint after commit; independent durable checkpoint custody is not implemented. F-017 is therefore candidate-prototyped, not closed. F-018 remains OPEN.
 
+
+
+### NCGS-F-018 — HRA-014 protocol model refinement
+
+The HRA-013 checkpoint is not sufficient for local-store reconstruction because it stores only a trusted head/sequence, not the event payloads. A viable candidate protocol needs a durable external witness log that retains exact event bytes (or an independently durable payload reference), provides atomic append/CAS, and is the commit linearization point. The local store becomes a rebuildable projection. HRA-014 models crash recovery, idempotent lost-response retry, conflicting event quarantine and witness rollback detection against a separate anchor.
+
+Status: PROTOCOL MODEL ADDED / CI PENDING / PHYSICAL WITNESS CUSTODY NOT ESTABLISHED. The model assumes witness durability, linearizability and anti-rollback custody; it does not prove them. F-017 and F-018 remain OPEN.

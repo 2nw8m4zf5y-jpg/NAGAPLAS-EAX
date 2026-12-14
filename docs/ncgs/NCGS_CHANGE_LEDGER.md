@@ -154,3 +154,6 @@ EAX head `35029c83c3fdb2c039833683817d01e27e96ac34`:
 - PR merge checkout `05433b91dfa40e06a59a4ea8abc39e14d874493d`, parents main `46ffe107036aee3b8078387722dc10f7a75d6b98` + branch head `35029c83c3fdb2c039833683817d01e27e96ac34`.
 - No Documents or main changes.
 
+
+
+| NCGS-CHG-027 | Formalize external witness commit point and crash-recovery state model | CANDIDATE ADDED / CI PENDING | NCGS-F-017/F-018; AC-016; §§24.3–24.4; HRA-014; T-199..T-218 | EAX model, tests and report only | CI PENDING | Physical durable witness, independent custody, anti-rollback root and cross-process implementation remain unverified; no Documents patch |

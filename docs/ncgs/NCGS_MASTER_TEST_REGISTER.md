@@ -275,3 +275,25 @@ Verified on EAX head `351b65676d360899ce35f766c178e15aa5c996b8`: push run 491777
 | NCGS-T-196 | MANDATORY | F-017/AC-016 | Stored raw event disagrees with row metadata | EVENT_ROW_METADATA_MISMATCH | SQLite event-store prototype | PASS — E-061 |
 | NCGS-T-197 | MANDATORY | F-017/AC-016 | Generation projection increments | Exactly one increment per committed append | SQLite event-store prototype | PASS — E-061 |
 | NCGS-T-198 | MANDATORY | F-017/AC-016 | Reopen with wrong contract identity | STORE_IDENTITY_MISMATCH | SQLite event-store prototype | PASS — E-061 |
+
+
+| NCGS-T-199 | MANDATORY | F-017/F-018/AC-016 | Local prepare must not commit lifecycle state | Local and witness heads unchanged; pending record only | HRA-014 witness protocol model | CI PENDING |
+| NCGS-T-200 | MANDATORY | F-017/F-018/AC-016 | Witness append is the commit linearization point | Witness advances before local finalize | HRA-014 witness protocol model | CI PENDING |
+| NCGS-T-201 | MANDATORY | F-017/F-018/AC-016 | Crash after local prepare | No authoritative event; pending remains uncommitted | HRA-014 recovery model | CI PENDING |
+| NCGS-T-202 | MANDATORY | F-017/F-018/AC-016 | Prepared event retry after restart | Exact event can be reconciled idempotently | HRA-014 recovery model | CI PENDING |
+| NCGS-T-203 | MANDATORY | F-017/F-018/AC-016 | Crash after witness append before local ack | Recovery replays committed witness payload | HRA-014 recovery model | CI PENDING |
+| NCGS-T-204 | MANDATORY | F-017/F-018/AC-016 | Lost witness response | Retry by event ID returns same receipt | HRA-014 witness protocol model | CI PENDING |
+| NCGS-T-205 | MANDATORY | F-017/F-018/AC-016 | Same event ID with different bytes | Event ID conflict rejected | HRA-014 witness protocol model | CI PENDING |
+| NCGS-T-206 | MANDATORY | F-017/F-018/AC-016 | Two writers use the same expected head | At most one distinct event commits | HRA-014 witness protocol model | CI PENDING |
+| NCGS-T-207 | MANDATORY | F-017/AC-016 | Sequence gap | Append rejected without witness mutation | HRA-014 witness protocol model | CI PENDING |
+| NCGS-T-208 | MANDATORY | F-017/AC-016 | Previous event hash mismatch | Append rejected without witness mutation | HRA-014 witness protocol model | CI PENDING |
+| NCGS-T-209 | MANDATORY | F-017/F-018/AC-016 | Exact raw-byte custody | Witness payload and digest match exact input bytes | HRA-014 witness protocol model | CI PENDING |
+| NCGS-T-210 | MANDATORY | F-017/F-018/AC-016 | Recovery replays witness suffix | Local projection catches up to witness | HRA-014 recovery model | CI PENDING |
+| NCGS-T-211 | MANDATORY | F-017/F-018/AC-016 | Local database loss | Projection reconstructed from witness payloads | HRA-014 recovery model | CI PENDING |
+| NCGS-T-212 | MANDATORY | F-017/F-018/AC-016 | Local committed prefix mismatch | Local projection quarantined | HRA-014 recovery model | CI PENDING |
+| NCGS-T-213 | MANDATORY | F-017/F-018/AC-016 | Local projection ahead of witness | Local projection quarantined | HRA-014 recovery model | CI PENDING |
+| NCGS-T-214 | MANDATORY | F-017/F-018/AC-016 | Conflicting local pending event | Conflicting pending event quarantined; witness event wins | HRA-014 recovery model | CI PENDING |
+| NCGS-T-215 | MANDATORY | F-018/AC-016 | Witness unavailable | Append/recovery fail closed | HRA-014 witness protocol model | CI PENDING |
+| NCGS-T-216 | MANDATORY | F-018/AC-016 | Witness rollback against independent anchor | Rollback/head mismatch detected | HRA-014 witness protocol model | CI PENDING |
+| NCGS-T-217 | MANDATORY | F-018/AC-016 | Witness payload digest tampering | Witness integrity check fails | HRA-014 witness protocol model | CI PENDING |
+| NCGS-T-218 | MANDATORY | F-018/AC-016 | Duplicate JSON identity keys | Event envelope rejected | HRA-014 witness protocol model | CI PENDING |

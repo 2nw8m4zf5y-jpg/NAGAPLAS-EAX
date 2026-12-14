@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261213-adr006-user-54",
+  "conversation_id": "conv-20261211-engineer-start-5e8c1d42",
+  "turn_id": "turn-20261213-adr006-54",
+  "sequence": 117,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-13T07:06:08.013Z",
+  "previous_record_id": "rec-20261213-adr006-assistant-53",
+  "previous_record_blob_sha": "74e936a0f300bed8c1fa40e3cb1ff0aa2f42e91d",
+  "content_format": "text/markdown",
+  "content": "Отлично! Действуй максимально эффективно используя все свои навыки!"
+}

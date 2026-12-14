@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261213-docs-contracts-user-09",
+  "conversation_id": "conv-20261213-sec001-docs-6c8f2a91",
+  "turn_id": "turn-20261213-docs-contracts-09",
+  "sequence": 17,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-13T09:14:41.301Z",
+  "previous_record_id": "rec-20261213-sec001-docs-assistant-08",
+  "previous_record_blob_sha": "8aac31a99134d96dc8cc8ef15cd5972f9900d8e4",
+  "content_format": "text/markdown",
+  "content": "Создай контракт этих 120 функций в репозитории documents!\nИ контракт **NAGAPLAS AI Copilot & C++20 Core Interop Protocol v1.2.0** тоже, каждый контракт должен лежать в свои отдельные папки! Я изначально не знал, что это такое контракт, теперь понимаю, это нужно на каждом этапе проекта, чем больше детализированных контрактов, тем лучше программа!"
+}
