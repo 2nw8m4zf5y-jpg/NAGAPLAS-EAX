@@ -8,7 +8,7 @@ and Farkas identities using a separate Fraction-based arithmetic kernel.
 from fractions import Fraction
 from functools import cmp_to_key
 from itertools import combinations, product
-from math import isqrt, prod
+from math import comb, isqrt, prod
 
 
 def _q(value):
@@ -633,14 +633,22 @@ def _verify_secondary_lexicographic_bundle(
     )
 
 
-def _verify_exhaustive_search_tree_certificate(tree, ordered_pairs,
-                                               pair_map, assignment_records):
-    """Verify an explicit unpruned Cartesian tree without trusting its builder."""
+
+def _verify_exhaustive_search_tree_certificate(
+        tree, ordered_pairs, pair_map, assignment_records, station_ids,
+        normalized_edges, fixed, generators, maximum,
+        max_search_tree_nodes, max_total_relaxation_combinations):
+    """Verify complete coverage and every partial-node LP prune witness."""
     if not isinstance(tree, dict):
         return False
+    if (type(max_search_tree_nodes) is not int or max_search_tree_nodes <= 0
+            or type(max_total_relaxation_combinations) is not int
+            or max_total_relaxation_combinations <= 0):
+        return False
+
     piece_counts = [len(pair_map[pair]["pieces"]) for pair in ordered_pairs]
     assignment_count = prod(piece_counts)
-    if tree.get("schema") != "nagaplas.epc-coupled-algebraic-search-tree.v1":
+    if tree.get("schema") != "nagaplas.epc-coupled-algebraic-search-tree.v2":
         return False
     if tree.get("pair_order") != [list(pair) for pair in ordered_pairs]:
         return False
@@ -648,24 +656,49 @@ def _verify_exhaustive_search_tree_certificate(tree, ordered_pairs,
         return False
     if type(tree.get("assignment_count")) is not int or tree["assignment_count"] != assignment_count:
         return False
-    if type(tree.get("leaf_count")) is not int or tree["leaf_count"] != assignment_count:
+    if tree.get("pruning_policy") != "STRICT_PRIMARY_BOUND_OR_FARKAS":
         return False
-    if tree.get("pruning_policy") != "NO_PRUNING_FULL_CARTESIAN_TREE":
+    if tree.get("search_mode") != "POSTHOC_CERTIFICATE_FROM_EXHAUSTIVE_REFERENCE_ASSIGNMENT_ENUMERATION":
         return False
     if type(tree.get("root_node")) is not int or tree["root_node"] != 0:
         return False
+    if tree.get("max_search_tree_nodes") != max_search_tree_nodes:
+        return False
+    if tree.get("max_total_relaxation_combinations") != max_total_relaxation_combinations:
+        return False
 
-    expected_node_count = 1
+    full_node_count = 1
     prefix_count = 1
     for count in piece_counts:
         prefix_count *= count
-        expected_node_count += prefix_count
-    nodes = tree.get("nodes")
-    if not isinstance(nodes, list) or len(nodes) != expected_node_count:
-        return False
-    if type(tree.get("node_count")) is not int or tree["node_count"] != expected_node_count:
+        full_node_count += prefix_count
+    if full_node_count > max_search_tree_nodes:
         return False
 
+    variable_count = len(station_ids) + 1
+    base_rows = _build_rows(
+        station_ids, ordered_pairs, pair_map, normalized_edges, fixed,
+        [], generators
+    )
+    relaxation_candidate_bases = 0
+    prefix_count = 1
+    for depth in range(len(ordered_pairs)):
+        candidate_bases = comb(
+            len(base_rows) + 3 * depth, variable_count
+        )
+        relaxation_candidate_bases += prefix_count * candidate_bases
+        prefix_count *= piece_counts[depth]
+    if relaxation_candidate_bases > max_total_relaxation_combinations:
+        return False
+    if (type(tree.get("relaxation_candidate_bases")) is not int
+            or tree["relaxation_candidate_bases"] != relaxation_candidate_bases):
+        return False
+
+    nodes = tree.get("nodes")
+    if not isinstance(nodes, list) or not nodes or len(nodes) > full_node_count:
+        return False
+    if type(tree.get("node_count")) is not int or tree["node_count"] != len(nodes):
+        return False
     node_map = {}
     for node in nodes:
         if not isinstance(node, dict):
@@ -674,11 +707,20 @@ def _verify_exhaustive_search_tree_certificate(tree, ordered_pairs,
         if type(node_id) is not int or node_id < 0 or node_id in node_map:
             return False
         node_map[node_id] = node
-    if set(node_map) != set(range(expected_node_count)):
+    if set(node_map) != set(range(len(nodes))):
         return False
 
+    n = variable_count
+    zero = _zero(generators)
+    one = _rational(1, generators)
+    objective = tuple(
+        one if coordinate == n - 1 else zero for coordinate in range(n)
+    )
     visited = set()
     leaf_indices = set()
+    leaf_count = 0
+    pruned_node_count = 0
+    covered_assignment_count = 0
     stack = [(0, 0, [])]
     while stack:
         node_id, expected_depth, expected_prefix = stack.pop()
@@ -696,9 +738,9 @@ def _verify_exhaustive_search_tree_certificate(tree, ordered_pairs,
             return False
 
         if expected_depth == len(ordered_pairs):
-            if node.get("kind") != "LEAF" or "children" in node:
-                return False
-            if "pair_index" in node or "pair" in node:
+            if (node.get("kind") != "LEAF" or "children" in node
+                    or "relaxation_proof" in node
+                    or "pair_index" in node or "pair" in node):
                 return False
             assignment_index = node.get("assignment_index")
             if type(assignment_index) is not int:
@@ -707,9 +749,7 @@ def _verify_exhaustive_search_tree_certificate(tree, ordered_pairs,
             for index, piece_index in enumerate(expected_prefix):
                 if piece_index >= piece_counts[index]:
                     return False
-                expected_index = (
-                    expected_index * piece_counts[index] + piece_index
-                )
+                expected_index = expected_index * piece_counts[index] + piece_index
             if assignment_index != expected_index or assignment_index in leaf_indices:
                 return False
             if assignment_index < 0 or assignment_index >= len(assignment_records):
@@ -720,13 +760,81 @@ def _verify_exhaustive_search_tree_certificate(tree, ordered_pairs,
                     or record.get("piece_indices") != expected_prefix):
                 return False
             leaf_indices.add(assignment_index)
+            leaf_count += 1
+            covered_assignment_count += 1
             continue
 
-        if node.get("kind") != "BRANCH":
+        if (type(node.get("pair_index")) is not int
+                or node["pair_index"] != expected_depth
+                or node.get("pair") != list(ordered_pairs[expected_depth])):
             return False
-        if type(node.get("pair_index")) is not int or node["pair_index"] != expected_depth:
+        rows = _build_rows(
+            station_ids, ordered_pairs, pair_map, normalized_edges, fixed,
+            expected_prefix, generators
+        )
+        relaxation = node.get("relaxation_proof")
+        if not isinstance(relaxation, dict):
             return False
-        if node.get("pair") != list(ordered_pairs[expected_depth]):
+        relaxation_status = relaxation.get("status")
+
+        if relaxation_status == "INFEASIBLE":
+            if node.get("kind") != "PRUNED_INFEASIBLE" or "children" in node:
+                return False
+            farkas = relaxation.get("farkas_certificate")
+            if (not isinstance(farkas, dict)
+                    or farkas.get("kind") != "ALGEBRAIC_FARKAS_INFEASIBILITY"
+                    or farkas.get("normalization") != _encode_element(
+                        _rational(-1, generators))
+                    or "primal_certificate" in relaxation
+                    or "dual_certificate" in relaxation):
+                return False
+            if not _verify_multipliers(
+                    rows, farkas.get("multipliers"), generators,
+                    "ALGEBRAIC_FARKAS_INFEASIBILITY"):
+                return False
+            pruned_node_count += 1
+            covered_assignment_count += prod(piece_counts[expected_depth:])
+            continue
+
+        if relaxation_status != "FEASIBLE_BOUND":
+            return False
+        primal = relaxation.get("primal_certificate")
+        dual = relaxation.get("dual_certificate")
+        if (not isinstance(primal, dict)
+                or primal.get("kind") != "ALGEBRAIC_PRIMAL_FEASIBILITY"
+                or not isinstance(dual, dict)
+                or dual.get("kind") != "ALGEBRAIC_DUAL_OPTIMALITY"):
+            return False
+        point_raw = primal.get("point")
+        if not isinstance(point_raw, list) or len(point_raw) != n:
+            return False
+        point = tuple(_decode_element(value, generators) for value in point_raw)
+        if any(_cmp(_dot(row, point, generators), bound, generators) > 0
+               for row, bound in rows):
+            return False
+        upper_bound = _decode_element(relaxation.get("upper_bound"), generators)
+        primal_value = _decode_element(primal.get("objective_value"), generators)
+        dual_value = _decode_element(dual.get("objective_value"), generators)
+        if (_dot(objective, point, generators) != upper_bound
+                or primal_value != upper_bound or dual_value != upper_bound):
+            return False
+        if not _verify_multipliers(
+                rows, dual.get("multipliers"), generators,
+                "ALGEBRAIC_DUAL_OPTIMALITY", objective, upper_bound):
+            return False
+
+        node_kind = node.get("kind")
+        if node_kind == "PRUNED_BOUND":
+            if maximum is None or _cmp(upper_bound, maximum, generators) >= 0:
+                return False
+            if "children" in node:
+                return False
+            pruned_node_count += 1
+            covered_assignment_count += prod(piece_counts[expected_depth:])
+            continue
+        if node_kind != "BRANCH":
+            return False
+        if maximum is not None and _cmp(upper_bound, maximum, generators) < 0:
             return False
         children = node.get("children")
         if not isinstance(children, list) or len(children) != piece_counts[expected_depth]:
@@ -735,7 +843,8 @@ def _verify_exhaustive_search_tree_certificate(tree, ordered_pairs,
         for expected_piece, child in enumerate(children):
             if not isinstance(child, dict):
                 return False
-            if type(child.get("piece_index")) is not int or child["piece_index"] != expected_piece:
+            if (type(child.get("piece_index")) is not int
+                    or child["piece_index"] != expected_piece):
                 return False
             child_id = child.get("node_id")
             if type(child_id) is not int or child_id in child_ids:
@@ -748,12 +857,20 @@ def _verify_exhaustive_search_tree_certificate(tree, ordered_pairs,
 
     return (
         visited == set(node_map)
-        and leaf_indices == set(range(assignment_count))
+        and covered_assignment_count == assignment_count
+        and type(tree.get("leaf_count")) is int
+        and tree["leaf_count"] == leaf_count
+        and type(tree.get("pruned_node_count")) is int
+        and tree["pruned_node_count"] == pruned_node_count
+        and type(tree.get("covered_assignment_count")) is int
+        and tree["covered_assignment_count"] == assignment_count
     )
 
 
 def verify_coupled_algebraic_certificate(pair_results, edges,
-                                         external_stations, result):
+                                         external_stations, result,
+                                         max_search_tree_nodes=250000,
+                                         max_total_relaxation_combinations=250000):
     """Independently verify all assignment proofs and the complete lexicographic optimum.
 
     The primary bundle certifies maximum common slack. The separate secondary
@@ -846,15 +963,16 @@ def verify_coupled_algebraic_certificate(pair_results, edges,
             else:
                 return False
 
-        if not _verify_exhaustive_search_tree_certificate(
-                result.get("search_tree_certificate"), ordered_pairs,
-                pair_map, records):
-            return False
-
         feasible = [(value, index) for index, value in enumerate(assignment_values)
                     if value is not None]
         global_optimum = bundle.get("global_optimum")
         if not feasible:
+            if not _verify_exhaustive_search_tree_certificate(
+                    result.get("search_tree_certificate"), ordered_pairs,
+                    pair_map, records, station_ids, normalized_edges, fixed,
+                    generators, None, max_search_tree_nodes,
+                    max_total_relaxation_combinations):
+                return False
             return (global_optimum is None
                     and result.get("status") == "STRICT_SUFFICIENT_SYSTEM_INFEASIBLE"
                     and result.get("candidate") is None
@@ -869,6 +987,12 @@ def verify_coupled_algebraic_certificate(pair_results, edges,
             (value for value, _ in feasible),
             key=cmp_to_key(lambda left, right: _cmp(left, right, generators)),
         )
+        if not _verify_exhaustive_search_tree_certificate(
+                result.get("search_tree_certificate"), ordered_pairs,
+                pair_map, records, station_ids, normalized_edges, fixed,
+                generators, maximum, max_search_tree_nodes,
+                max_total_relaxation_combinations):
+            return False
         if not isinstance(global_optimum, dict):
             return False
         best_index = global_optimum.get("assignment_index")
