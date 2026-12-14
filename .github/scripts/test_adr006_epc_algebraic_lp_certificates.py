@@ -1,4 +1,3 @@
-import copy
 """Proof-object and independent-verifier tests for algebraic coupled EPC LPs."""
 import copy
 import unittest
