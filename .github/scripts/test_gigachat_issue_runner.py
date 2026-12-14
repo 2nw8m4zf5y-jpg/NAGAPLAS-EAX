@@ -3065,7 +3065,7 @@ class InvalidOriginalRangeConsistencyTests(unittest.TestCase):
         )
 
     def test_mixed_valid_and_overwide_original_citations_invalidate_the_whole_boundary(self):
-        report = "\\n".join([
+        report = "\n".join([
             "### BLOCKER FINDINGS",
             "1. **ID: C02-B01**",
             "PART-007.md:0001-0010",
