@@ -1,0 +1,20 @@
+Command: run EPC-020 against the pre-fix sentinel implementation
+Exit code: 1
+STDOUT:
+
+STDERR:
+FAIL: test_station_id_cannot_collide_with_internal_delta_slot
+AssertionError: 'STRICT_SUFFICIENT_SYSTEM_INFEASIBLE' != 'FEASIBLE'
+
+Command: restore the corrected indexed-delta implementation and run EPC-020
+Exit code: 0
+STDOUT:
+test_station_id_cannot_collide_with_internal_delta_slot ... ok
+
+STDERR:
+
+Local corrected-copy SHA-256:
+8c05ffed84109b862900a3d5425fbee41c41d07455035b89aa5368b5b30ccc4c  mounted adr006_epc_coupled_reference_solver.py
+4a8294675e24755010965904d8f9ecbccb73cde0d6f64b91868e515a0ff3bf77  mounted test_adr006_epc_coupled_reference_solver.py
+
+Result: regression reproduced against the old implementation and passed against the corrected mounted research copy.

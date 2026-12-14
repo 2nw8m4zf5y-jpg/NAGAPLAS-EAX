@@ -1,0 +1,39 @@
+ADR-006 STAGE 3 — PAIR-LOCAL QUADRATIC-SURD CI LOG
+Date: 2026-12-13
+Repository: 2nw8m4zf5y-jpg/NAGAPLAS-EAX
+Branch: engineering/adr006-candidate-contract-20261212
+
+FAILED ATTEMPT
+Workflow run: 49118438430
+Commit: 30e297130692d69fc026894c6334cabba90d783f
+Conclusion: FAILURE
+Complete regression suite: 297 tests; 1 failure.
+Failing method:
+- test_multiply_and_divide_same_quadratic_field
+Cause: rational-left-operand coercion incorrectly replaced the non-rational denominator in a quadratic-field division operation.
+
+CORRECTION
+Commit: 03bb2dd892c11861212c05f84826ab6f032f925b
+Changes: same-field coercion preserves the non-rational operand; reverse division is supported; exact inverse and rational-left operation assertions added.
+
+PASSING EXACT-COMMIT RUN
+Workflow run: 49118643366
+Commit: 03bb2dd892c11861212c05f84826ab6f032f925b
+Validation job: 151094645610 — SUCCESS
+Python syntax validation: SUCCESS
+Complete regression suite: 297 tests in 47.850 seconds — OK
+Quadratic-surd methods:
+- test_add_subtract_and_rational_coercion ... ok
+- test_distinct_quadratic_fields_are_not_silently_combined ... ok
+- test_exact_binary64_endpoints_preserve_unit_identity ... ok
+- test_exact_rational_direction_pair_collapses_to_rationals ... ok
+- test_exact_sign_for_close_irrational_comparisons ... ok
+- test_multiply_and_divide_same_quadratic_field ... ok
+- test_nonfinite_and_boolean_coordinates_are_rejected ... ok
+- test_rational_square_radicand_collapses ... ok
+- test_subtraction_occurs_exactly_before_normalization ... ok
+- test_zero_denominator_is_rejected ... ok
+- test_zero_length_direction_is_rejected ... ok
+Analyze job: SKIPPED by pull_request policy.
+The connector exposed a combined job log; a separate stderr stream was not available.
+This verifies an isolated pair-local research primitive only. It does not verify active-piece integration, a multi-pair algebraic compositum, branch-and-bound, production geometry, owner approval, or Stage 3 closure.

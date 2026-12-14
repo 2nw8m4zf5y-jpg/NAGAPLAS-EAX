@@ -1,0 +1,23 @@
+ADR-006 Stage 3 four-station independent oracle CI log
+Repository: 2nw8m4zf5y-jpg/NAGAPLAS-EAX
+Branch: engineering/adr006-candidate-contract-20261212
+Commit: 21b1831712347445a44b13c1166e1907a3f94c4f
+Workflow: NAGAPLAS EAX GigaChat Issue Runner
+Run ID: 49079645446
+Run URL: https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49079645446
+Validation job ID: 150971509195
+Validation conclusion: SUCCESS
+Python syntax validation step: SUCCESS
+Complete regression suite: 238 tests
+Test duration: 25.006 seconds
+New test:
+test_four_station_chain_matches_independent_five_variable_oracle_and_permutation ... ok
+Terminal unittest output:
+Ran 238 tests in 25.006s
+
+OK
+Process exit code: 0 (established by successful unittest step/job conclusion).
+stderr: not separately exposed; GitHub connector returned combined job log.
+Analyze job: SKIPPED by pull_request workflow policy.
+Evidence boundary:
+This run verifies configured EAX tests on the exact commit above. It is not a GigaChat independent audit, not production geometry validation, not Native/Kotlin parity, and not ADR-006 closure.

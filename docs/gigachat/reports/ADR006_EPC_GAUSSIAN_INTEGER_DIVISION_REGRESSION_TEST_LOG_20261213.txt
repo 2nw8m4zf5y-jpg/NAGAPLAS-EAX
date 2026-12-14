@@ -1,0 +1,25 @@
+Command: run EPC-021 exact fixture against pre-fix Gaussian elimination
+Exit code: 1
+STDOUT:
+
+STDERR:
+FAIL: test_integer_constraint_rows_preserve_exact_fraction_optimum
+AssertionError: 'STRICT_SUFFICIENT_SYSTEM_INFEASIBLE' != 'FEASIBLE'
+
+Command: run the 100-case independent Cramer's-rule oracle against pre-fix Gaussian elimination
+Exit code: 1
+STDOUT:
+
+STDERR:
+FAIL: test_random_two_station_lp_matches_independent_cramers_oracle
+AssertionError: 'STRICT_SUFFICIENT_SYSTEM_INFEASIBLE' != 'FEASIBLE' : case_index=9
+
+Command: run EPC-021 exact fixture and 100-case Cramer's-rule oracle after Fraction normalization
+Exit code: 0
+STDOUT:
+test_integer_constraint_rows_preserve_exact_fraction_optimum ... ok
+test_random_two_station_lp_matches_independent_cramers_oracle ... ok
+
+STDERR:
+
+Result: old implementation fails both regressions; corrected mounted copy passes both. The independent oracle uses Cramer's rule and does not call the solver's _solve_square or _enumerate_vertices.
