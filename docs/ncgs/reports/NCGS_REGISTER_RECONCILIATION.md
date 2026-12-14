@@ -79,7 +79,7 @@ Final identifier checks after adding E-116 and CHG-057:
 - Master Test Register: 297 rows / 297 unique NCGS-T IDs.
 - Evidence Register: 111 rows / 111 unique NCGS-E IDs. The second distinct HRA-021 CI run was reissued from duplicate E-084 to E-115; E-116 records the Documents memo.
 - Findings Register: 21 headings / 21 unique NCGS-F IDs.
-- Change Ledger: 43 top-level rows / 43 unique NCGS-CHG IDs.
+- Change Ledger: 42 top-level table rows / 42 unique NCGS-CHG IDs. New CHG-048..CHG-057 are unique section IDs; repeated legacy CHG subheadings are lifecycle/verification events under one change ID.
 - New HRA-025 IDs T-312..T-328, E-106..E-116, F-026..F-034 and CHG-048..CHG-057 are unique.
 - Historical T-ID gaps 081–091 and 107–126 remain UNKNOWN / OPEN.
 
