@@ -51,8 +51,8 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         result = solve_coupled_algebraic_vertex_reference(
             pairs, edges, external
         )
-        self.assertNotEqual(result["status"], NOT_CERTIFIED)
-        self.assertEqual(result["status"], "FEASIBLE")
+        self.assertNotEqual(result["status"], NOT_CERTIFIED, result)
+        self.assertEqual(result["status"], "FEASIBLE", result)
         self.assertEqual(
             result["certificate_verification"], "INDEPENDENT_VERIFIER_PASS"
         )
@@ -554,6 +554,7 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         pairs = {("a", "b"): piece, ("b", "a"): piece}
         edges = (("a", "b", F(1)),)
         result = solve_coupled_algebraic_vertex_reference(pairs, edges, {})
+        self.assertEqual(result["status"], "FEASIBLE", result)
         tree = result["search_tree_certificate"]
         self.assertEqual(tree["schema"],
                          "nagaplas.epc-coupled-algebraic-search-tree.v2")
@@ -631,7 +632,7 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         result = solve_coupled_algebraic_vertex_reference(
             pairs, (("a", "b", F(1)),), {}
         )
-        self.assertEqual(result["status"], "FEASIBLE")
+        self.assertEqual(result["status"], "FEASIBLE", result)
         self.assertEqual(
             result["candidate"]["delta"]["coefficients"], [["1", "3"]]
         )
@@ -677,7 +678,7 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         result = solve_coupled_algebraic_vertex_reference(
             pairs, edges, external
         )
-        self.assertNotEqual(result["status"], NOT_CERTIFIED)
+        self.assertNotEqual(result["status"], NOT_CERTIFIED, result)
         tree = result["search_tree_certificate"]
         pruned = [
             node for node in tree["nodes"]
