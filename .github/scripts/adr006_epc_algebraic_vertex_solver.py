@@ -351,58 +351,47 @@ def _build_prefix_constraints(base, ordered_pairs, pair_map, prefix,
     return constraints
 
 
-def _build_pruned_search_tree_certificate(
-        ordered_pairs, pair_map, base, station_index, variable_count,
-        objective, zero, one, incumbent_delta, max_combinations,
-        max_search_tree_nodes, max_total_relaxation_combinations,
+def _run_online_branch_and_bound(
+        ordered_pairs, pair_map, base, station_ids, station_index,
+        variable_count, objective, zero, one, assignment_count,
+        max_combinations, max_total_combinations, max_search_tree_nodes,
+        max_total_relaxation_combinations,
         max_total_relaxation_certificate_combinations,
-        max_relaxation_depth):
-    """Build a post-hoc proof tree with exact partial-LP bounds and safe pruning.
+        max_relaxation_depth, assignment_certificate_budget):
+    """Run deterministic depth-first B&B and emit its proof tree as it runs.
 
-    The reference solver has already exhaustively established the incumbent.
-    This routine constructs a compact proof tree: infeasible partial relaxations
-    are Farkas-pruned; feasible nodes are dual-bounded and are pruned only when
-    their exact upper bound is strictly below the certified incumbent.
+    Incumbents are updated only from exact full-assignment primal/dual proofs.
+    Partial nodes are pruned only by exact Farkas infeasibility or a dual bound
+    strictly below the incumbent that exists at that moment. Equality is kept.
     """
     piece_counts = tuple(len(pair_map[pair]) for pair in ordered_pairs)
-    assignment_count = prod(piece_counts)
-
-    full_node_count = 1
-    prefix_count = 1
-    relaxation_candidate_bases = 0
-    for depth, piece_count in enumerate(piece_counts):
-        prefix_count *= piece_count
-        full_node_count += prefix_count
-    if full_node_count > max_search_tree_nodes:
-        return None, "ALGEBRAIC_SEARCH_TREE_NODE_LIMIT"
-
-    prefix_count = 1
-    for depth in range(min(len(ordered_pairs), max_relaxation_depth)):
-        candidate_bases = comb(
-            len(base) + 3 * depth, variable_count
-        )
-        if candidate_bases > max_combinations:
-            return None, "ALGEBRAIC_SEARCH_TREE_RELAXATION_VERTEX_LIMIT"
-        relaxation_candidate_bases += prefix_count * candidate_bases
-        prefix_count *= piece_counts[depth]
-    if relaxation_candidate_bases > max_total_relaxation_combinations:
-        return None, "ALGEBRAIC_SEARCH_TREE_TOTAL_RELAXATION_LIMIT"
-
-    relaxation_certificate_budget = [
-        0, max_total_relaxation_certificate_combinations
-    ]
-
     nodes = [{
         "node_id": 0,
         "depth": 0,
         "prefix_piece_indices": [],
     }]
+    stack = [0]
+    assignment_records = []
+    assignment_contexts = []
+    best_key = None
+    best = None
+    feasible_assignments = 0
+    vertices_checked = 0
+    total_assignment_candidate_bases = 0
+    relaxation_candidate_bases = 0
+    relaxation_certificate_budget = [
+        0, max_total_relaxation_certificate_combinations
+    ]
     leaf_count = 0
     pruned_node_count = 0
     covered_assignment_count = 0
-    for node in nodes:
+
+    while stack:
+        node_id = stack.pop()
+        node = nodes[node_id]
         depth = node["depth"]
-        prefix = node["prefix_piece_indices"]
+        prefix = tuple(node["prefix_piece_indices"])
+
         if depth == len(ordered_pairs):
             assignment_index = 0
             for index, piece_index in enumerate(prefix):
@@ -413,115 +402,227 @@ def _build_pruned_search_tree_certificate(
             node["assignment_index"] = assignment_index
             leaf_count += 1
             covered_assignment_count += 1
+
+            constraints = _build_prefix_constraints(
+                base, ordered_pairs, pair_map, prefix,
+                station_index, variable_count, zero, one,
+            )
+            candidate_bases = comb(len(constraints), variable_count)
+            if candidate_bases > max_combinations:
+                return None, "ALGEBRAIC_REFERENCE_VERTEX_ENUMERATION_LIMIT"
+            total_assignment_candidate_bases += candidate_bases
+            if total_assignment_candidate_bases > max_total_combinations:
+                return None, "ALGEBRAIC_REFERENCE_TOTAL_VERTEX_ENUMERATION_LIMIT"
+
+            vertices = _enumerate_vertices(
+                variable_count, constraints, max_combinations, zero
+            )
+            vertices_checked += len(vertices)
+            if not vertices:
+                farkas, failure = _build_algebraic_farkas_certificate(
+                    constraints, variable_count, zero, assignment_certificate_budget
+                )
+                if farkas is None:
+                    return None, failure
+                assignment_records.append({
+                    "assignment_index": assignment_index,
+                    "piece_indices": list(prefix),
+                    "status": "INFEASIBLE",
+                    "farkas_certificate": farkas,
+                })
+                continue
+
+            feasible_assignments += 1
+            assignment_best = None
+            assignment_best_key = None
+            for point in vertices:
+                station_values = {
+                    station: point[station_index[station]]
+                    for station in station_ids
+                }
+                delta = point[-1]
+                total_trim = sum(
+                    (station_values[station] for station in station_ids), zero
+                )
+                lex_vector = tuple(station_values[station] for station in station_ids)
+                key = (
+                    delta,
+                    -total_trim,
+                    tuple(-value for value in lex_vector),
+                )
+                if assignment_best_key is None or key > assignment_best_key:
+                    assignment_best_key = key
+                    assignment_best = point
+
+            dual, failure = _build_algebraic_dual_certificate(
+                constraints, objective, assignment_best, zero,
+                assignment_certificate_budget
+            )
+            if dual is None:
+                return None, failure
+            assignment_value = _dot(objective, assignment_best, zero)
+            assignment_records.append({
+                "assignment_index": assignment_index,
+                "piece_indices": list(prefix),
+                "status": "OPTIMAL",
+                "primal_certificate": {
+                    "kind": "ALGEBRAIC_PRIMAL_FEASIBILITY",
+                    "point": [_encode_element(value) for value in assignment_best],
+                    "objective_value": _encode_element(assignment_value),
+                },
+                "dual_certificate": dual,
+            })
+            assignment_contexts.append({
+                "assignment_index": assignment_index,
+                "piece_indices": prefix,
+                "constraints": tuple(constraints),
+                "vertices": tuple(vertices),
+                "primary_value": assignment_value,
+            })
+
+            station_values = {
+                station: assignment_best[station_index[station]]
+                for station in station_ids
+            }
+            total_trim = sum(
+                (station_values[station] for station in station_ids), zero
+            )
+            lex_vector = tuple(station_values[station] for station in station_ids)
+            key = (
+                assignment_value,
+                -total_trim,
+                tuple(-value for value in lex_vector),
+                -assignment_index,
+            )
+            if best_key is None or key > best_key:
+                best_key = key
+                combined = dict()
+                best = {
+                    "delta": assignment_value,
+                    "station_values": combined,
+                    "pair_station_values": station_values,
+                    "selected_piece_indices": {
+                        pair: index
+                        for pair, index in zip(ordered_pairs, prefix)
+                    },
+                    "assignment_index": assignment_index,
+                    "primal_point": tuple(assignment_best),
+                }
             continue
 
         node["pair_index"] = depth
         node["pair"] = list(ordered_pairs[depth])
-        if depth >= max_relaxation_depth:
-            node["kind"] = "BRANCH"
-            children = []
-            for piece_index in range(piece_counts[depth]):
-                child_id = len(nodes)
-                nodes.append({
-                    "node_id": child_id,
-                    "depth": depth + 1,
-                    "prefix_piece_indices": prefix + [piece_index],
-                })
-                children.append({
-                    "piece_index": piece_index,
-                    "node_id": child_id,
-                })
-            node["children"] = children
-            continue
-        constraints = _build_prefix_constraints(
-            base, ordered_pairs, pair_map, prefix,
-            station_index, variable_count, zero, one,
-        )
-        vertices = _enumerate_vertices(
-            variable_count, constraints, max_combinations, zero
-        )
-        if not vertices:
-            farkas, failure = _build_algebraic_farkas_certificate(
-                constraints, variable_count, zero, relaxation_certificate_budget
+        if depth < max_relaxation_depth:
+            constraints = _build_prefix_constraints(
+                base, ordered_pairs, pair_map, prefix,
+                station_index, variable_count, zero, one,
             )
-            if farkas is None:
+            candidate_bases = comb(len(constraints), variable_count)
+            if candidate_bases > max_combinations:
+                return None, "ALGEBRAIC_SEARCH_TREE_RELAXATION_VERTEX_LIMIT"
+            relaxation_candidate_bases += candidate_bases
+            if relaxation_candidate_bases > max_total_relaxation_combinations:
+                return None, "ALGEBRAIC_SEARCH_TREE_TOTAL_RELAXATION_LIMIT"
+
+            vertices = _enumerate_vertices(
+                variable_count, constraints, max_combinations, zero
+            )
+            if not vertices:
+                farkas, failure = _build_algebraic_farkas_certificate(
+                    constraints, variable_count, zero, relaxation_certificate_budget
+                )
+                if farkas is None:
+                    return None, failure
+                node["kind"] = "PRUNED_INFEASIBLE"
+                node["relaxation_proof"] = {
+                    "status": "INFEASIBLE",
+                    "farkas_certificate": farkas,
+                }
+                pruned_node_count += 1
+                covered_assignment_count += prod(piece_counts[depth:])
+                continue
+
+            relaxation_best = None
+            for point in vertices:
+                if (relaxation_best is None
+                        or point[-1] > relaxation_best[-1]
+                        or (point[-1] == relaxation_best[-1]
+                            and tuple(point[:-1]) < tuple(relaxation_best[:-1]))):
+                    relaxation_best = point
+            upper_bound = relaxation_best[-1]
+            dual, failure = _build_algebraic_dual_certificate(
+                constraints, objective, relaxation_best, zero,
+                relaxation_certificate_budget
+            )
+            if dual is None:
                 return None, failure
-            node["kind"] = "PRUNED_INFEASIBLE"
             node["relaxation_proof"] = {
-                "status": "INFEASIBLE",
-                "farkas_certificate": farkas,
+                "status": "FEASIBLE_BOUND",
+                "upper_bound": _encode_element(upper_bound),
+                "primal_certificate": {
+                    "kind": "ALGEBRAIC_PRIMAL_FEASIBILITY",
+                    "point": [_encode_element(value) for value in relaxation_best],
+                    "objective_value": _encode_element(upper_bound),
+                },
+                "dual_certificate": dual,
             }
-            pruned_node_count += 1
-            covered_assignment_count += prod(piece_counts[depth:])
-            continue
-
-        relaxation_best = None
-        for point in vertices:
-            if (relaxation_best is None
-                    or point[-1] > relaxation_best[-1]
-                    or (point[-1] == relaxation_best[-1]
-                        and tuple(point[:-1]) < tuple(relaxation_best[:-1]))):
-                relaxation_best = point
-        upper_bound = relaxation_best[-1]
-        dual, failure = _build_algebraic_dual_certificate(
-            constraints, objective, relaxation_best, zero,
-            relaxation_certificate_budget
-        )
-        if dual is None:
-            return None, failure
-        node["relaxation_proof"] = {
-            "status": "FEASIBLE_BOUND",
-            "upper_bound": _encode_element(upper_bound),
-            "primal_certificate": {
-                "kind": "ALGEBRAIC_PRIMAL_FEASIBILITY",
-                "point": [_encode_element(value) for value in relaxation_best],
-                "objective_value": _encode_element(upper_bound),
-            },
-            "dual_certificate": dual,
-        }
-
-        if incumbent_delta is not None and upper_bound < incumbent_delta:
-            node["kind"] = "PRUNED_BOUND"
-            pruned_node_count += 1
-            covered_assignment_count += prod(piece_counts[depth:])
-            continue
+            if best is not None and upper_bound < best["delta"]:
+                node["kind"] = "PRUNED_BOUND"
+                pruned_node_count += 1
+                covered_assignment_count += prod(piece_counts[depth:])
+                continue
 
         node["kind"] = "BRANCH"
         children = []
+        if len(nodes) + piece_counts[depth] > max_search_tree_nodes:
+            return None, "ALGEBRAIC_SEARCH_TREE_NODE_LIMIT"
         for piece_index in range(piece_counts[depth]):
             child_id = len(nodes)
             nodes.append({
                 "node_id": child_id,
                 "depth": depth + 1,
-                "prefix_piece_indices": prefix + [piece_index],
+                "prefix_piece_indices": list(prefix + (piece_index,)),
             })
             children.append({
                 "piece_index": piece_index,
                 "node_id": child_id,
             })
         node["children"] = children
+        for child in reversed(children):
+            stack.append(child["node_id"])
 
     if covered_assignment_count != assignment_count:
         return None, "ALGEBRAIC_SEARCH_TREE_COVERAGE_INTERNAL_MISMATCH"
+
+    assignment_records.sort(key=lambda record: record["assignment_index"])
     return {
-        "schema": "nagaplas.epc-coupled-algebraic-search-tree.v2",
-        "pair_order": [list(pair) for pair in ordered_pairs],
-        "piece_counts": list(piece_counts),
-        "assignment_count": assignment_count,
-        "node_count": len(nodes),
-        "leaf_count": leaf_count,
-        "pruned_node_count": pruned_node_count,
-        "covered_assignment_count": covered_assignment_count,
-        "root_node": 0,
-        "pruning_policy": "STRICT_PRIMARY_BOUND_OR_FARKAS",
-        "search_mode": "POSTHOC_CERTIFICATE_FROM_EXHAUSTIVE_REFERENCE_ASSIGNMENT_ENUMERATION",
-        "relaxation_candidate_bases": relaxation_candidate_bases,
-        "relaxation_depth_limit": max_relaxation_depth,
-        "relaxation_certificate_attempts": relaxation_certificate_budget[0],
-        "max_total_relaxation_certificate_combinations": max_total_relaxation_certificate_combinations,
-        "max_search_tree_nodes": max_search_tree_nodes,
-        "max_total_relaxation_combinations": max_total_relaxation_combinations,
-        "nodes": nodes,
+        "best": best,
+        "assignment_records": assignment_records,
+        "assignment_contexts": assignment_contexts,
+        "feasible_assignments": feasible_assignments,
+        "vertices_checked": vertices_checked,
+        "assignment_candidate_bases": total_assignment_candidate_bases,
+        "certificate_budget": assignment_certificate_budget,
+        "search_tree_certificate": {
+            "schema": "nagaplas.epc-coupled-algebraic-search-tree.v3",
+            "pair_order": [list(pair) for pair in ordered_pairs],
+            "piece_counts": list(piece_counts),
+            "assignment_count": assignment_count,
+            "node_count": len(nodes),
+            "leaf_count": leaf_count,
+            "pruned_node_count": pruned_node_count,
+            "covered_assignment_count": covered_assignment_count,
+            "root_node": 0,
+            "pruning_policy": "STRICT_PRIMARY_BOUND_OR_FARKAS",
+            "search_mode": "ONLINE_DEPTH_FIRST_BRANCH_AND_BOUND",
+            "relaxation_candidate_bases": relaxation_candidate_bases,
+            "relaxation_depth_limit": max_relaxation_depth,
+            "relaxation_certificate_attempts": relaxation_certificate_budget[0],
+            "max_total_relaxation_certificate_combinations": max_total_relaxation_certificate_combinations,
+            "max_search_tree_nodes": max_search_tree_nodes,
+            "max_total_relaxation_combinations": max_total_relaxation_combinations,
+            "nodes": nodes,
+        },
     }, None
 
 
@@ -542,20 +643,21 @@ def solve_coupled_algebraic_vertex_reference(
     rational fixed values for every endpoint in I_E minus I_P. No default or
     inferred station value is permitted.
 
-    The reference solver exhaustively enumerates complete active-piece
-    assignments to establish the exact primary incumbent and secondary
-    lexicographic optimum. It then emits a post-hoc search tree. At configured
-    prefix depths, each partial LP relaxation is reconstructed from base
-    constraints plus only the assigned pair-piece constraints. Feasible
-    relaxations carry exact primal/dual upper-bound proofs; infeasible
-    relaxations carry normalized Farkas proofs. Bound pruning is permitted
-    only for an exact upper bound strictly below the verified primary
-    incumbent; equal bounds remain expanded for secondary-optimum completeness.
+    The reference solver performs deterministic depth-first online
+    branch-and-bound. It updates the exact primary incumbent as complete
+    assignments are solved and emits the proof tree during traversal. At
+    configured prefix depths, each partial LP relaxation contains the base
+    constraints and only assigned pair-piece constraints. Feasible relaxations
+    carry exact primal/dual upper-bound proofs; infeasible relaxations carry
+    normalized Farkas proofs. Bound pruning is permitted only when the exact
+    upper bound is strictly below the incumbent available at that node; equal
+    bounds remain searchable for secondary-optimum completeness.
 
-    This is proof-carrying post-hoc pruning, not runtime branch-and-bound
-    acceleration. Deeper prefixes are expanded without LP pruning. Full-tree
-    nodes, aggregate relaxation vertex bases, and relaxation-certificate
-    search attempts have separate fail-closed limits.
+    The independent verifier checks the sparse explored-leaf assignment proofs
+    and complete Cartesian coverage by branch children plus certified pruned
+    subtrees. Deeper prefixes are expanded without LP pruning. Search nodes,
+    explored assignment vertex bases, aggregate relaxation vertex bases, and
+    relaxation-certificate attempts have separate fail-closed limits.
     """
     if (not isinstance(max_search_tree_nodes, int)
             or isinstance(max_search_tree_nodes, bool)
@@ -767,156 +869,33 @@ def solve_coupled_algebraic_vertex_reference(
                 "assignment_count": assignment_count,
                 "candidate_bases_per_assignment": candidate_bases_per_assignment,
             }
-        total_candidate_bases = assignment_count * candidate_bases_per_assignment
-        if total_candidate_bases > max_total_combinations:
-            return {
-                "status": NOT_CERTIFIED,
-                "reason": "ALGEBRAIC_REFERENCE_TOTAL_VERTEX_ENUMERATION_LIMIT",
-                "assignment_count": assignment_count,
-                "candidate_bases_per_assignment": candidate_bases_per_assignment,
-                "total_candidate_bases": total_candidate_bases,
-                "max_total_combinations": max_total_combinations,
-            }
-
         objective = tuple(
             one if coordinate == delta_index else zero
             for coordinate in range(variable_count)
         )
-        best_key = None
-        best = None
-        assignment_records = []
-        assignment_contexts = []
-        feasible_assignments = 0
-        vertices_checked = 0
-        certificate_budget = [0, max_total_certificate_combinations]
-        piece_products = product(
-            *(range(len(pair_map[pair])) for pair in ordered_pairs)
+        search_state, search_failure = _run_online_branch_and_bound(
+            ordered_pairs, pair_map, base, station_ids, station_index,
+            variable_count, objective, zero, one, assignment_count,
+            max_combinations, max_total_combinations, max_search_tree_nodes,
+            max_total_relaxation_combinations,
+            max_total_relaxation_certificate_combinations,
+            max_relaxation_depth,
+            [0, max_total_certificate_combinations],
         )
-
-        for assignment_index, piece_indices in enumerate(piece_products):
-            constraints = list(base)
-            for pair, piece_index in zip(ordered_pairs, piece_indices):
-                i_id, j_id = pair
-                piece = pair_map[pair][piece_index]
-                lower_row = [zero] * variable_count
-                lower_row[station_index[j_id]] = -one
-                constraints.append((tuple(lower_row), -piece.lower))
-                upper_row = [zero] * variable_count
-                upper_row[station_index[j_id]] = one
-                constraints.append((tuple(upper_row), piece.upper))
-                slack_row = [zero] * variable_count
-                slack_row[station_index[i_id]] = -one
-                slack_row[station_index[j_id]] = (
-                    slack_row[station_index[j_id]] + piece.slope
-                )
-                slack_row[delta_index] = one
-                constraints.append((tuple(slack_row), -piece.intercept))
-
-            vertices = _enumerate_vertices(
-                variable_count, constraints, max_combinations, zero
-            )
-            vertices_checked += len(vertices)
-            if not vertices:
-                farkas, failure = _build_algebraic_farkas_certificate(
-                    constraints, variable_count, zero, certificate_budget
-                )
-                if farkas is None:
-                    return {
-                        "status": NOT_CERTIFIED,
-                        "reason": failure,
-                        "assignment_index": assignment_index,
-                        "certificate_attempts": certificate_budget[0],
-                    }
-                assignment_records.append({
-                    "assignment_index": assignment_index,
-                    "piece_indices": list(piece_indices),
-                    "status": "INFEASIBLE",
-                    "farkas_certificate": farkas,
-                })
-                continue
-
-            feasible_assignments += 1
-            assignment_best = None
-            assignment_best_key = None
-            for point in vertices:
-                station_values = {
-                    station: point[station_index[station]]
-                    for station in station_ids
-                }
-                delta = point[delta_index]
-                total_trim = sum(
-                    (station_values[station] for station in station_ids), zero
-                )
-                lex_vector = tuple(station_values[station] for station in station_ids)
-                key = (
-                    delta,
-                    -total_trim,
-                    tuple(-value for value in lex_vector),
-                )
-                if assignment_best_key is None or key > assignment_best_key:
-                    assignment_best_key = key
-                    assignment_best = point
-
-            dual, failure = _build_algebraic_dual_certificate(
-                constraints, objective, assignment_best, zero, certificate_budget
-            )
-            if dual is None:
-                return {
-                    "status": NOT_CERTIFIED,
-                    "reason": failure,
-                    "assignment_index": assignment_index,
-                    "certificate_attempts": certificate_budget[0],
-                }
-            assignment_value = _dot(objective, assignment_best, zero)
-            encoded_point = [_encode_element(value) for value in assignment_best]
-            assignment_records.append({
-                "assignment_index": assignment_index,
-                "piece_indices": list(piece_indices),
-                "status": "OPTIMAL",
-                "primal_certificate": {
-                    "kind": "ALGEBRAIC_PRIMAL_FEASIBILITY",
-                    "point": encoded_point,
-                    "objective_value": _encode_element(assignment_value),
-                },
-                "dual_certificate": dual,
-            })
-            assignment_contexts.append({
-                "assignment_index": assignment_index,
-                "piece_indices": tuple(piece_indices),
-                "constraints": tuple(constraints),
-                "vertices": tuple(vertices),
-                "primary_value": assignment_value,
-            })
-
-            station_values = {
-                station: assignment_best[station_index[station]]
-                for station in station_ids
+        if search_state is None:
+            return {
+                "status": NOT_CERTIFIED,
+                "reason": search_failure,
+                "max_search_tree_nodes": max_search_tree_nodes,
+                "max_total_relaxation_combinations": max_total_relaxation_combinations,
             }
-            total_trim = sum(
-                (station_values[station] for station in station_ids), zero
-            )
-            lex_vector = tuple(station_values[station] for station in station_ids)
-            key = (
-                assignment_value,
-                -total_trim,
-                tuple(-value for value in lex_vector),
-                -assignment_index,
-            )
-            if best_key is None or key > best_key:
-                best_key = key
-                combined = dict(fixed_external)
-                combined.update(station_values)
-                best = {
-                    "delta": assignment_value,
-                    "station_values": combined,
-                    "pair_station_values": station_values,
-                    "selected_piece_indices": {
-                        pair: index
-                        for pair, index in zip(ordered_pairs, piece_indices)
-                    },
-                    "assignment_index": assignment_index,
-                    "primal_point": tuple(assignment_best),
-                }
+        best = search_state["best"]
+        assignment_records = search_state["assignment_records"]
+        assignment_contexts = search_state["assignment_contexts"]
+        feasible_assignments = search_state["feasible_assignments"]
+        vertices_checked = search_state["vertices_checked"]
+        certificate_budget = search_state["certificate_budget"]
+        search_tree_certificate = search_state["search_tree_certificate"]
 
         secondary_bundle = None
         if best is not None:
@@ -1060,26 +1039,6 @@ def solve_coupled_algebraic_vertex_reference(
                 ),
             }
 
-        search_tree_certificate, tree_failure = (
-            _build_pruned_search_tree_certificate(
-                ordered_pairs, pair_map, base, station_index,
-                variable_count, objective, zero, one,
-                None if best is None else best["delta"],
-                max_combinations, max_search_tree_nodes,
-                max_total_relaxation_combinations,
-                max_total_relaxation_certificate_combinations,
-                max_relaxation_depth,
-            )
-        )
-        if search_tree_certificate is None:
-            return {
-                "status": NOT_CERTIFIED,
-                "reason": tree_failure,
-                "certificate_attempts": certificate_budget[0],
-                "max_search_tree_nodes": max_search_tree_nodes,
-                "max_total_relaxation_combinations": max_total_relaxation_combinations,
-            }
-
         bundle = {
             "schema": "nagaplas.epc-coupled-algebraic-lp-certificate.v1",
             "field_generators": [
@@ -1177,7 +1136,8 @@ def solve_coupled_algebraic_vertex_reference(
                 max_search_tree_nodes=max_search_tree_nodes,
                 max_total_relaxation_combinations=max_total_relaxation_combinations,
                 max_relaxation_depth=max_relaxation_depth,
-                max_total_relaxation_certificate_combinations=max_total_relaxation_certificate_combinations):
+                max_total_relaxation_certificate_combinations=max_total_relaxation_certificate_combinations,
+                max_combinations=max_combinations):
             return {
                 **result,
                 "status": NOT_CERTIFIED,

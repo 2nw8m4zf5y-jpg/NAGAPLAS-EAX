@@ -557,7 +557,8 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         self.assertEqual(result["status"], "FEASIBLE", result)
         tree = result["search_tree_certificate"]
         self.assertEqual(tree["schema"],
-                         "nagaplas.epc-coupled-algebraic-search-tree.v2")
+                         "nagaplas.epc-coupled-algebraic-search-tree.v3")
+        self.assertEqual(tree["search_mode"], "ONLINE_DEPTH_FIRST_BRANCH_AND_BOUND")
         self.assertEqual(tree["piece_counts"], [2, 2])
         self.assertEqual(tree["assignment_count"], 4)
         self.assertEqual(tree["leaf_count"], 4)
@@ -637,6 +638,13 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
             result["candidate"]["delta"]["coefficients"], [["1", "3"]]
         )
         tree = result["search_tree_certificate"]
+        self.assertEqual(tree["search_mode"], "ONLINE_DEPTH_FIRST_BRANCH_AND_BOUND")
+        self.assertEqual(tree["assignment_count"], 2)
+        self.assertEqual(tree["leaf_count"], 1)
+        self.assertEqual(len(result["certificate_bundle"]["assignments"]), 1)
+        self.assertEqual(
+            result["certificate_bundle"]["assignments"][0]["assignment_index"], 0
+        )
         pruned = [
             node for node in tree["nodes"] if node["kind"] == "PRUNED_BOUND"
         ]
@@ -735,6 +743,20 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         )
 
 
+
+
+    def test_online_search_tree_missing_explored_leaf_record_is_rejected(self):
+        field = MultiQuadraticField(())
+        piece = _split_pair_result(field)
+        pairs = {("a", "b"): piece, ("b", "a"): piece}
+        edges = (("a", "b", F(1)),)
+        result = solve_coupled_algebraic_vertex_reference(pairs, edges, {})
+        self.assertEqual(result["status"], "FEASIBLE", result)
+        damaged = copy.deepcopy(result)
+        damaged["certificate_bundle"]["assignments"].pop()
+        self.assertFalse(verify_coupled_algebraic_certificate(
+            pairs, edges, {}, damaged
+        ))
 
     def test_search_tree_bound_prune_witness_tampering_is_rejected(self):
         field = MultiQuadraticField(())
