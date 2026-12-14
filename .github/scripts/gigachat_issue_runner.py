@@ -171,6 +171,20 @@ def contract_batch_next_issue(issue_number):
     return CONTRACT_BATCH_NEXT.get(int(issue_number))
 
 
+def contract_is_descendant_issue(root_issue_number, issue_number):
+    """Accept only a later stage reachable from the owner-started root in the fixed batch chain."""
+    current = int(root_issue_number)
+    target = int(issue_number)
+    for _ in range(len(CONTRACT_BATCH_NEXT) + 1):
+        next_issue = CONTRACT_BATCH_NEXT.get(current)
+        if next_issue is None:
+            return False
+        if next_issue == target:
+            return True
+        current = next_issue
+    return False
+
+
 def contract_dispatch_context(event, actor):
     """Parse only bot-authored, sequential continuation dispatches."""
     if actor != "github-actions[bot]":
@@ -178,17 +192,23 @@ def contract_dispatch_context(event, actor):
     inputs = event.get("inputs") or {}
     try:
         issue_number = int(inputs.get("issue_number", ""))
+        root_issue_number = int(inputs.get("root_issue_number", ""))
         root_run_id = int(inputs.get("root_run_id", ""))
         parent_run_id = int(inputs.get("parent_run_id", ""))
         parent_issue_number = int(inputs.get("parent_issue_number", ""))
     except (TypeError, ValueError):
         return None
-    if min(issue_number, root_run_id, parent_run_id, parent_issue_number) <= 0:
+    if min(issue_number, root_issue_number, root_run_id, parent_run_id, parent_issue_number) <= 0:
         return None
     if CONTRACT_BATCH_PREVIOUS.get(issue_number) != parent_issue_number:
         return None
+    if root_issue_number not in CONTRACT_BATCH_NEXT:
+        return None
+    if not contract_is_descendant_issue(root_issue_number, issue_number):
+        return None
     return {
         "issue_number": issue_number,
+        "root_issue_number": root_issue_number,
         "root_run_id": root_run_id,
         "parent_run_id": parent_run_id,
         "parent_issue_number": parent_issue_number,
@@ -246,7 +266,8 @@ def is_authorized_workflow_continuation(event, repository, token, actor=None):
         )
 
     root_marker = (
-        "<!-- nagaplas-contract-stage-success:3:"
+        "<!-- nagaplas-contract-stage-success:"
+        + str(context["root_issue_number"]) + ":"
         + str(context["root_run_id"]) + ":" + str(context["root_run_id"]) + " -->"
     )
     parent_marker = (
@@ -256,17 +277,18 @@ def is_authorized_workflow_continuation(event, repository, token, actor=None):
         + str(context["parent_run_id"]) + " -->"
     )
     return (
-        has_success_marker(3, root_marker)
+        has_success_marker(context["root_issue_number"], root_marker)
         and has_success_marker(context["parent_issue_number"], parent_marker)
     )
 
 
-def dispatch_contract_workflow(repository, token, issue_number, root_run_id, parent_run_id, parent_issue_number):
+def dispatch_contract_workflow(repository, token, issue_number, root_issue_number, root_run_id, parent_run_id, parent_issue_number):
     """Dispatch one next batch; GitHub returns HTTP 204 with an empty body."""
     payload = {
         "ref": "main",
         "inputs": {
             "issue_number": str(issue_number),
+            "root_issue_number": str(root_issue_number),
             "root_run_id": str(root_run_id),
             "parent_run_id": str(parent_run_id),
             "parent_issue_number": str(parent_issue_number),
@@ -2547,6 +2569,7 @@ def main():
             print("TRIGGER=IGNORED")
             return
         number = dispatch_context["issue_number"]
+        root_issue_number = dispatch_context["root_issue_number"]
         root_run_id = str(dispatch_context["root_run_id"])
         auto_continue = True
         trigger = "dispatch-" + str(dispatch_context["parent_run_id"]) + "-" + str(number)
@@ -2559,8 +2582,9 @@ def main():
         number = issue.get("number")
         if not number:
             raise ValueError("Не найден номер Issue.")
-        root_run_id = os.environ.get("GITHUB_RUN_ID", "") if int(number) == 3 else ""
-        auto_continue = int(number) == 3
+        root_issue_number = int(number) if int(number) in CONTRACT_BATCH_NEXT else 0
+        root_run_id = os.environ.get("GITHUB_RUN_ID", "") if root_issue_number else ""
+        auto_continue = bool(root_issue_number)
         trigger = str((event.get("comment") or {}).get("id")
                       or str(issue.get("id") or number) + "-" + str(issue.get("updated_at", "")))
     if not token:
@@ -3126,7 +3150,7 @@ def main():
         next_issue = contract_batch_next_issue(number)
         if next_issue is not None:
             dispatch_contract_workflow(
-                repo, token, next_issue, root_run_id, run_id, number
+                repo, token, next_issue, root_issue_number, root_run_id, run_id, number
             )
             print(
                 "CONTRACT_CONTINUATION=DISPATCHED; "
