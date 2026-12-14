@@ -3096,6 +3096,33 @@ class InvalidOriginalRangeConsistencyTests(unittest.TestCase):
         self.assertIn("UNSUPPORTED:", normalized[0])
         self.assertIn("REVIEWED SOURCE RANGE: PART-005.md:1-30", normalized[0])
 
+class UnsupportedAddendumSupersedesInvalidCitationTests(unittest.TestCase):
+    def test_unsupported_addendum_supersedes_missing_local_original_locator(self):
+        report = "\n".join([
+            "## FINDINGS",
+            "### OBSERVATION FINDINGS",
+            "1. **ID: C02-O01**",
+            "Описание: Numeric rounding guarantees are not established.",
+            "Ссылка: PART-006.md:0-4",
+            "ЦИТАТА: «unverified original quote»"
+        ])
+        addendum = "\n".join([
+            "## FINDING EVIDENCE ADDENDUM",
+            "### C02-O01",
+            "UNSUPPORTED: The original locator is invalid and no normative support is established.",
+            "REVIEWED SOURCE RANGE: PART-005.md:1-30"
+        ])
+        files = [
+            ("PART-005.md", "\n".join(
+                f"{number:04d} | Part five line {number}." for number in range(1, 31)
+            )),
+            ("PART-006.md", "\n".join(
+                f"{number:04d} | Part six line {number}." for number in range(1, 6)
+            ))
+        ]
+        issues = runner.contract_output_issues(report + "\n\n" + addendum, files)
+        self.assertFalse(any("C02-O01" in issue for issue in issues))
+
 class InvalidLocalOriginalRangeTests(unittest.TestCase):
     def test_original_range_with_zero_line_is_invalid_against_local_part_manifest(self):
         report = "\n".join([
