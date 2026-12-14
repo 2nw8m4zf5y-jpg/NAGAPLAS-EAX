@@ -158,23 +158,109 @@ class DeterministicBaselineManifestTests(unittest.TestCase):
         )
         self.assertNotEqual(manifest["manifest_sha256"], changed_id["manifest_sha256"])
 
-    def test_bootstrap_candidate_schema_requires_exact_approval_binding(self):
+    def test_bootstrap_candidate_schema_requires_exact_rev020_approval_binding(self):
         approval = {
             "contract_id": "NAGAPLAS-CGF-001",
-            "contract_revision": "0.3.2",
+            "contract_revision": "0.2.0",
+            "spec_hash": SPEC_B,
+            "approval_decision_ref": "decision-001",
+            "approval_decision_sha256": META_A,
+            "approved_event_ref": "event-001",
+            "approved_event_sha256": META_B,
+        }
+        bootstrap_contract = contract(
+            "NAGAPLAS-CGF-001", "0.2.0", "APPROVED", "event-a-2"
+        )
+        manifest = build(
+            self.contracts + [bootstrap_contract],
+            bootstrap_approval=approval,
+            schema=self.bootstrap_schema,
+        )
+        validator = Draft202012Validator(self.bootstrap_schema, format_checker=FormatChecker())
+        self.assertEqual(list(validator.iter_errors(manifest)), [])
+
+    def test_bootstrap_candidate_rejects_spec_hash_not_bound_to_registry_row(self):
+        approval = {
+            "contract_id": "NAGAPLAS-CGF-001",
+            "contract_revision": "0.2.0",
             "spec_hash": SPEC_A,
             "approval_decision_ref": "decision-001",
             "approval_decision_sha256": META_A,
             "approved_event_ref": "event-001",
             "approved_event_sha256": META_B,
         }
-        manifest = build(
-            self.contracts,
-            bootstrap_approval=approval,
-            schema=self.bootstrap_schema,
+        bootstrap_contract = contract(
+            "NAGAPLAS-CGF-001", "0.2.0", "APPROVED", "event-a-2"
         )
-        validator = Draft202012Validator(self.bootstrap_schema, format_checker=FormatChecker())
-        self.assertEqual(list(validator.iter_errors(manifest)), [])
+        with self.assertRaisesRegex(BaselineManifestError, "BOOTSTRAP_SPEC_HASH_MISMATCH"):
+            build(self.contracts + [bootstrap_contract], bootstrap_approval=approval,
+                  schema=self.bootstrap_schema)
+
+    def test_bootstrap_candidate_rejects_registry_row_not_approved(self):
+        approval = {
+            "contract_id": "NAGAPLAS-CGF-001",
+            "contract_revision": "0.2.0",
+            "spec_hash": SPEC_B,
+            "approval_decision_ref": "decision-001",
+            "approval_decision_sha256": META_A,
+            "approved_event_ref": "event-001",
+            "approved_event_sha256": META_B,
+        }
+        bootstrap_contract = contract(
+            "NAGAPLAS-CGF-001", "0.2.0", "PROPOSED", "event-a-2"
+        )
+        with self.assertRaisesRegex(BaselineManifestError, "BOOTSTRAP_CONTRACT_NOT_APPROVED"):
+            build(self.contracts + [bootstrap_contract], bootstrap_approval=approval,
+                  schema=self.bootstrap_schema)
+
+    def test_bootstrap_candidate_rejects_missing_approval_revision_registry_row(self):
+        approval = {
+            "contract_id": "NAGAPLAS-CGF-001",
+            "contract_revision": "0.2.0",
+            "spec_hash": SPEC_B,
+            "approval_decision_ref": "decision-001",
+            "approval_decision_sha256": META_A,
+            "approved_event_ref": "event-001",
+            "approved_event_sha256": META_B,
+        }
+        with self.assertRaisesRegex(BaselineManifestError, "BOOTSTRAP_CONTRACT_REVISION_NOT_UNIQUE_IN_REGISTRY"):
+            build(self.contracts, bootstrap_approval=approval, schema=self.bootstrap_schema)
+
+    def test_bootstrap_candidate_rejects_missing_approved_event_chain_head(self):
+        approval = {
+            "contract_id": "NAGAPLAS-CGF-001",
+            "contract_revision": "0.2.0",
+            "spec_hash": SPEC_B,
+            "approval_decision_ref": "decision-001",
+            "approval_decision_sha256": META_A,
+            "approved_event_ref": "event-001",
+            "approved_event_sha256": META_B,
+        }
+        bootstrap_contract = contract("NAGAPLAS-CGF-001", "0.2.0", "APPROVED", None)
+        with self.assertRaisesRegex(BaselineManifestError, "BOOTSTRAP_APPROVED_EVENT_CHAIN_HEAD_REQUIRED"):
+            build(self.contracts + [bootstrap_contract], bootstrap_approval=approval,
+                  schema=self.bootstrap_schema)
+
+    def test_bootstrap_candidate_verifier_detects_cross_record_spec_hash_tampering(self):
+        approval = {
+            "contract_id": "NAGAPLAS-CGF-001",
+            "contract_revision": "0.2.0",
+            "spec_hash": SPEC_B,
+            "approval_decision_ref": "decision-001",
+            "approval_decision_sha256": META_A,
+            "approved_event_ref": "event-001",
+            "approved_event_sha256": META_B,
+        }
+        bootstrap_contract = contract("NAGAPLAS-CGF-001", "0.2.0", "APPROVED", "event-a-2")
+        manifest = build(self.contracts + [bootstrap_contract], bootstrap_approval=approval,
+                         schema=self.bootstrap_schema)
+        manifest["bootstrap_approval"]["spec_hash"] = SPEC_A
+        manifest["manifest_sha256"] = __import__("hashlib").sha256(
+            rfc8785.dumps({key: value for key, value in manifest.items()
+                           if key not in {"generated_at", "manifest_sha256"}})
+        ).hexdigest()
+        self.assertIn("BOOTSTRAP_SPEC_HASH_MISMATCH",
+                      verify_baseline_manifest(manifest, self.bootstrap_schema))
 
  
     def test_immutable_baseline_candidate_binds_repository_commit_sources_exceptions_conflicts_and_test_evidence(self):
@@ -243,7 +329,10 @@ class DeterministicBaselineManifestTests(unittest.TestCase):
             "approved_event_ref": "event-001",
             "approved_event_sha256": META_B,
         }
-        manifest = build(self.contracts, bootstrap_approval=approval,
+        bootstrap_contract = contract("NAGAPLAS-CGF-001", "0.2.0", "APPROVED", "event-a-2")
+        approval["contract_revision"] = "0.2.0"
+        approval["spec_hash"] = SPEC_B
+        manifest = build(self.contracts + [bootstrap_contract], bootstrap_approval=approval,
                          provenance=PROVENANCE, schema=self.bootstrap_immutable_schema)
         self.assertEqual(list(Draft202012Validator(self.bootstrap_immutable_schema,
                                                     format_checker=FormatChecker()).iter_errors(manifest)), [])

@@ -340,6 +340,38 @@ def _manifest_hash_input(manifest: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _verify_bootstrap_approval(manifest: dict[str, Any]) -> tuple[str, ...]:
+    """Bind the one-time Rev0.2.0 approval to its exact registry projection row."""
+    approval = manifest.get("bootstrap_approval")
+    if not isinstance(approval, dict):
+        return ("BOOTSTRAP_APPROVAL_OBJECT_REQUIRED",)
+    errors = []
+    if approval.get("contract_id") != "NAGAPLAS-CGF-001":
+        errors.append("BOOTSTRAP_CONTRACT_ID_NOT_ALLOWED")
+    if approval.get("contract_revision") != "0.2.0":
+        errors.append("BOOTSTRAP_REVISION_NOT_ALLOWED")
+    contracts = manifest.get("contracts")
+    if not isinstance(contracts, list):
+        return tuple(sorted(set(errors + ["BOOTSTRAP_REGISTRY_CONTRACTS_REQUIRED"])))
+    matches = [
+        item for item in contracts
+        if isinstance(item, dict)
+        and item.get("contract_id") == "NAGAPLAS-CGF-001"
+        and item.get("revision") == "0.2.0"
+    ]
+    if len(matches) != 1:
+        errors.append("BOOTSTRAP_CONTRACT_REVISION_NOT_UNIQUE_IN_REGISTRY")
+    else:
+        record = matches[0]
+        if record.get("lifecycle_state") != "APPROVED":
+            errors.append("BOOTSTRAP_CONTRACT_NOT_APPROVED")
+        if record.get("spec_hash") != approval.get("spec_hash"):
+            errors.append("BOOTSTRAP_SPEC_HASH_MISMATCH")
+        if not isinstance(record.get("transition_head"), str) or not _HASH_RE.fullmatch(record["transition_head"]):
+            errors.append("BOOTSTRAP_APPROVED_EVENT_CHAIN_HEAD_REQUIRED")
+    return tuple(sorted(set(errors)))
+
+
 def verify_baseline_manifest(manifest: dict[str, Any], schema: dict[str, Any]) -> tuple[str, ...]:
     """Independently verify schema, ordering, uniqueness and §24.6 hashes."""
     if not isinstance(manifest, dict):
@@ -374,6 +406,9 @@ def verify_baseline_manifest(manifest: dict[str, Any], schema: dict[str, Any]) -
                     errors.append("ACTIVE_NORMATIVE_SET_MISMATCH")
             except BaselineManifestError as exc:
                 errors.append(str(exc))
+
+    if "bootstrap_approval" in manifest:
+        errors.extend(_verify_bootstrap_approval(manifest))
 
     if "provenance" in manifest:
         errors.extend(_verify_provenance(manifest.get("provenance"), manifest.get("unresolved_conflicts")))
