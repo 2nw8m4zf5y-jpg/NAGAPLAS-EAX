@@ -166,4 +166,10 @@ EAX head `35029c83c3fdb2c039833683817d01e27e96ac34`:
 
 Corrected research snapshot 5e5a4415a541202b239b38f96e26e0bcf3c20902: push run 49252451017/job 151525662889 SUCCESS, 424 tests in 4.336s; NCGS PR run 49252465363/job 151525711078 SUCCESS, 452 tests in 7.169s; GigaChat Runner PR run 49252465280/job 151525711658 SUCCESS, 452 tests in 4.268s. All 20 original HRA-014 methods passed. PR merge checkout 3e5bb254dd02fb4a2ba15da911037ae4a6aaef27; parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch head 5e5a4415a541202b239b38f96e26e0bcf3c20902. This does not verify physical persistence or witness independence.
 
-| NCGS-CHG-029 | Correct HRA-014 crash-pending assertion and add stored witness duplicate-ID integrity check | CORRECTED / CI PENDING | HRA-014; T-201, T-219; E-064 | EAX model/tests/report/register only | CI PENDING | E-064 retained as the result for the original 20-method suite; corrected 21-method suite awaits new exact-head run. No Documents change. |
+| NCGS-CHG-029 | Correct HRA-014 crash-pending assertion and add stored witness duplicate-ID integrity check | CANDIDATE VERIFIED IN CI / NOT PRODUCTION-VERIFIED | HRA-014; T-201, T-219; E-064/E-066 | EAX model/tests/report/register only | CI PASS — E-066 | Original E-064 result retained; corrected 21-method suite independently re-executed. No Documents change. |
+
+
+## NCGS-CHG-029 corrected exact-head verification — E-066
+
+EAX HEAD dd2e35537a0907682e6113c63c7140283470295b: push run 49253033642/job 151527648879 SUCCESS, 425 tests in 6.966s; NCGS PR run 49253048055/job 151527695657 SUCCESS, 453 tests in 7.011s; GigaChat Runner PR run 49253048042/job 151527695748 SUCCESS, 453 tests in 5.987s. Push checked out exact HEAD dd2e355...; PR merge checkout 06f9dc9be98896949572d98e69624bd1aa46ad0c has parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch head dd2e355...; logs confirm.
+All 21 HRA-014 tests passed. T-201 now rehydrates the prepared event after restart and confirms it remains uncommitted while the witness head is unchanged. T-219 verifies that corrupted stored history containing a duplicate event ID fails closed. This closes the test-coverage correction only; F-017/F-018 remain OPEN for a physical witness implementation and independently protected custody.

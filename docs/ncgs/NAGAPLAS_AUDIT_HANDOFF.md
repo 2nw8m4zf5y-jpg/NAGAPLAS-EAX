@@ -41,12 +41,12 @@ Current task: holistic NCGS Rev0.3.2 research and evidence-driven candidate veri
 
 ## HRA-014 — current work in this turn
 
-- Candidate protocol model and 20 initial tests added; all passed on E-064. Post-CI self-audit corrected T-201's pending restart fixture and added T-219 duplicate stored event-ID verification; corrected 21-method suite CI pending.
+- Candidate protocol model and 20 initial tests added; all passed on E-064. Post-CI self-audit corrected T-201's pending restart fixture and added T-219 duplicate stored event-ID verification; corrected 21-method suite passed E-066.
 - Witness append is defined as the commit linearization point; local storage is a rebuildable projection.
 - Exact raw event bytes are retained by the abstract witness; retry by event ID is idempotent only for identical bytes.
 - Recovery replays witness suffix, quarantines conflicting/ahead local state and fails closed if witness is unavailable.
 - An independent anti-rollback anchor is modeled as a separate trust assumption.
-- Original 20-method suite: CI SUCCESS on exact HEAD 5e5a4415a541202b239b38f96e26e0bcf3c20902 (E-064). Corrected 21-method suite: CI PENDING.
+- Original 20-method suite: CI SUCCESS on exact HEAD 5e5a4415a541202b239b38f96e26e0bcf3c20902 (E-064). Corrected 21-method suite: CI SUCCESS, E-066.
 - Physical witness durability, signatures, independent custody, cross-process behavior and production integration are NOT VERIFIED.
 - No Documents normative source change.
 
@@ -80,3 +80,9 @@ The first HRA-014 commit ea2b740e57a54142ad806a00bbd5b5503704b042 was accidental
 - GigaChat Runner PR 49252465280 / job 151525711658: SUCCESS, 452 tests in 4.268s.
 - PR merge checkout 3e5bb254dd02fb4a2ba15da911037ae4a6aaef27, parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch head 5e5a4415a541202b239b38f96e26e0bcf3c20902.
 - The 20-method original HRA-014 suite passed. A post-CI audit corrected one insufficient crash-pending test and added one duplicate-ID stored-history test; corrected suite is pending.
+
+
+## HRA-014 corrected suite — E-066
+
+EAX HEAD dd2e35537a0907682e6113c63c7140283470295b: push run 49253033642/job 151527648879 SUCCESS, 425 tests in 6.966s; NCGS PR run 49253048055/job 151527695657 SUCCESS, 453 tests in 7.011s; GigaChat Runner PR run 49253048042/job 151527695748 SUCCESS, 453 tests in 5.987s. Push checked out exact HEAD dd2e355...; PR merge checkout 06f9dc9be98896949572d98e69624bd1aa46ad0c has parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch head dd2e355...; logs confirm.
+All 21 protocol-model tests passed. F-017/F-018 remain open because physical witness durability, independently protected custody, anti-rollback root, power-loss and multi-host behavior have not been implemented or verified.

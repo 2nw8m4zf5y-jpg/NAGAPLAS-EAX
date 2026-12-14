@@ -511,3 +511,9 @@ Corrected research snapshot before the test-quality follow-up: EAX HEAD 5e5a4415
 ## HRA-014 self-audit follow-up
 
 Post-CI inspection found T-201 did not rehydrate the pending payload on the simulated restart and the stored-history verifier lacked a duplicate event-ID check. Both are corrected in the next candidate revision; T-219 added. The original E-064 result remains preserved; corrected suite CI is pending. No normative source change.
+
+
+## HRA-014 corrected 21-method exact-head verification — E-066
+
+EAX HEAD dd2e35537a0907682e6113c63c7140283470295b: push run 49253033642/job 151527648879 SUCCESS, 425 tests in 6.966s; NCGS PR run 49253048055/job 151527695657 SUCCESS, 453 tests in 7.011s; GigaChat Runner PR run 49253048042/job 151527695748 SUCCESS, 453 tests in 5.987s. Push checked out exact HEAD dd2e355...; PR merge checkout 06f9dc9be98896949572d98e69624bd1aa46ad0c has parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch head dd2e355...; logs confirm.
+All 21 HRA-014 model tests passed, including corrected T-201 pending rehydration and new T-219 duplicate stored event-ID detection. The result establishes the abstract protocol model and test suite only. It does not establish a physical durable witness, independent custody, external anti-rollback root, power-loss guarantees or cross-process witness service implementation.
