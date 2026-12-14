@@ -1227,11 +1227,19 @@ def contract_extract_addendum_entries(response_text, section_heading, expected_h
     return entries
 
 
+def contract_normalize_quote_presentation(text):
+    """Remove only inline-code and paired bold markup, then normalize whitespace."""
+    value = (text or "").replace(chr(96), "")
+    value = re.sub(r"\*\*(.*?)\*\*", r"\1", value)
+    value = re.sub(r"__(.*?)__", r"\1", value)
+    return re.sub(r"\s+", " ", value).strip()
+
+
 def contract_resolve_quote_to_source(quote, files, case_sensitive=True):
     """Locate a verbatim quote in numbered PART sources and derive its local line span."""
     # Normalize only Markdown presentation and a missing terminal period.
     # Words, operators, symbols, and their order must still match exactly.
-    normalized_quote = re.sub(r"\s+", " ", (quote or "").replace(chr(96), "")).strip().rstrip(".")
+    normalized_quote = contract_normalize_quote_presentation(quote).rstrip(".")
     if not normalized_quote:
         raise ValueError("Finding quote пустая.")
     for path, source_text in sorted(files, key=lambda item: os.path.basename(item[0])):
@@ -1253,7 +1261,7 @@ def contract_resolve_quote_to_source(quote, files, case_sensitive=True):
                 pending_space = True
                 if pending_line is None:
                     pending_line = line_number
-            for character in content.replace(chr(96), ""):
+            for character in contract_normalize_quote_presentation(content):
                 if character.isspace():
                     if not pending_space:
                         pending_space = True
