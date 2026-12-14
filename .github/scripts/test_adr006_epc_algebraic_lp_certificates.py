@@ -652,9 +652,9 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
             self, field, pairs, edges, {}, result
         )
         self.assertLess(
-            len(result["certificate_bundle"]["assignments"],
-                result["certificate_bundle"]["assignment_count"],
-            )
+            len(result["certificate_bundle"]["assignments"]),
+            result["certificate_bundle"]["assignment_count"],
+        )
         self.assertGreater(result["search_tree_certificate"]["pruned_node_count"], 0)
 
     def test_exhaustive_search_tree_certificate_is_complete(self):
