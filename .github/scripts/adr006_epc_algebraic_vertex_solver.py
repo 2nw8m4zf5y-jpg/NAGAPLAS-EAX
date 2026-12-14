@@ -450,9 +450,12 @@ def _build_pruned_search_tree_certificate(
             covered_assignment_count += prod(piece_counts[depth:])
             continue
 
-        relaxation_best = vertices[0]
-        for point in vertices[1:]:
-            if point[-1] > relaxation_best[-1]:
+        relaxation_best = None
+        for point in vertices:
+            if (relaxation_best is None
+                    or point[-1] > relaxation_best[-1]
+                    or (point[-1] == relaxation_best[-1]
+                        and tuple(point[:-1]) < tuple(relaxation_best[:-1]))):
                 relaxation_best = point
         upper_bound = relaxation_best[-1]
         dual, failure = _build_algebraic_dual_certificate(
