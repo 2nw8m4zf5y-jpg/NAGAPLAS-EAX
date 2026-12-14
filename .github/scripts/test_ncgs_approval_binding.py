@@ -146,6 +146,12 @@ class ApprovalBindingOracleTests(unittest.TestCase):
         self.event["event_type"]="reject"
         self.assertIn("EVENT_TYPE_NOT_APPROVE",self.verify())
 
+    def test_duplicate_decision_json_keys_are_rejected_even_when_last_value_matches(self):
+        ambiguous=b'{"decision_id":"shadow",'+self.bytes[1:]
+        self.event["owner_decision_sha256"]=hashlib.sha256(ambiguous).hexdigest()
+        errors=verify_approval_binding(self.decision,self.event,ambiguous,("owner-1",))
+        self.assertIn("DECISION_BYTES_INVALID_JSON",errors)
+
 
 class BootstrapManifestBindingTests(unittest.TestCase):
     def setUp(self):

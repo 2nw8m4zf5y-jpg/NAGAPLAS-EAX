@@ -10,6 +10,19 @@ import json
 from datetime import datetime
 
 
+class DuplicateDecisionPropertyError(ValueError):
+    """Raised when an immutable decision JSON artifact repeats an object key."""
+
+
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise DuplicateDecisionPropertyError(f"duplicate JSON property: {key}")
+        result[key] = value
+    return result
+
+
 def _parse_time(value):
     if not isinstance(value, str):
         return None
@@ -24,10 +37,10 @@ def verify_approval_binding(decision, event, decision_bytes, authorized_owner_id
                             contract_author_type="HUMAN"):
     errors = []
     try:
-        decoded = json.loads(decision_bytes.decode("utf-8"))
+        decoded = json.loads(decision_bytes.decode("utf-8"), object_pairs_hook=_unique_object)
         if decoded != decision:
             errors.append("DECISION_BYTES_OBJECT_MISMATCH")
-    except (UnicodeDecodeError, json.JSONDecodeError):
+    except (UnicodeDecodeError, json.JSONDecodeError, DuplicateDecisionPropertyError):
         errors.append("DECISION_BYTES_INVALID_JSON")
 
     digest = hashlib.sha256(decision_bytes).hexdigest()

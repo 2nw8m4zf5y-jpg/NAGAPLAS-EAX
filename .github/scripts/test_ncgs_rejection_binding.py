@@ -100,6 +100,15 @@ class OwnerDecisionBindingOracleTests(unittest.TestCase):
         _,v,e,b=self.verify_case("REJECT","reject","IN_REVIEW","REJECTED"); v["decision_type"]="WITHDRAW"
         self.assertIn("DECISION_TYPE_EVENT_MISMATCH",verify_owner_decision_binding(v,e,b,("owner-1",)))
 
+    def test_duplicate_decision_json_keys_are_rejected_even_when_last_value_matches(self):
+        value=decision("REJECT")
+        raw=decision_bytes(value)
+        ambiguous=b'{"decision_id":"shadow",'+raw[1:]
+        ev=event(value)
+        ev["owner_decision_sha256"]=hashlib.sha256(ambiguous).hexdigest()
+        errors=verify_owner_decision_binding(value,ev,ambiguous,("owner-1",))
+        self.assertIn("DECISION_BYTES_INVALID_JSON",errors)
+
 class CurrentSchemaOwnerDecisionGapTests(unittest.TestCase):
     def test_current_source_schema_accepts_all_owner_decision_transitions_without_reference(self):
         schema=json.loads(SOURCE_EVENT.read_text())
