@@ -435,3 +435,8 @@ The complete EAX regression suite was rerun after register synchronization on ex
 ## Final synchronized-head confirmation — E-098
 
 Exact EAX HEAD `1f6c3924ec946476539389e69fcecc7b04f79a80` passed push 576 tests, PR 604 tests and GigaChat 604 tests. Runs/jobs: 49327121837/151785896539, 49327138476/151785954366, 49327138410/151785954850. PR merge checkout `8bed39ce6b173d1edfbce9486b01a1d2c189d62f`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD. GigaChat analyze skipped. E-098 confirms the synchronized registers and whole-contract report on the same tested head. No source schema changed; T-304..T-309 remain characterization findings; no AC closure.
+
+
+## Final synchronized-head confirmation — E-099
+
+Exact EAX HEAD `bd10c4536b81ea18a2363da043e740f04c74d951` passed push 576 tests, PR 604 tests and GigaChat 604 tests. Runs/jobs: 49327501269/151787254582, 49327518051/151787318613, 49327518042/151787318527. PR merge checkout `6b65f00ff5bad662d0dba25c32e09bc640e75d62`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD. GigaChat analyze skipped. E-099 confirms the complete current suite, including T-303 and T-304..T-309, on the final synchronized head. No normative Documents mutation or NCGS AC closure.

@@ -173,3 +173,14 @@ After the final research report/evidence synchronization at `1f6c3924ec946476539
 - GigaChat run 49327138410/job 151785954850: 604 tests SUCCESS; analyze skipped.
 
 This confirms the final synchronized register/report state and all current tests on one exact branch head. The evidence remains research-only: counterexample tests do not establish conformance; the actor/writer issue remains UNDERSPECIFIED; no normative Documents artifact changed; no NCGS acceptance criterion closed.
+
+
+## 12. Final synchronized-head verification — E-099
+
+After the final register/report synchronization at `bd10c4536b81ea18a2363da043e740f04c74d951`, the full EAX suite passed again:
+
+- Push run 49327501269/job 151787254582: 576 tests SUCCESS; checkout exact HEAD bd10c453...
+- NCGS PR run 49327518051/job 151787318613: 604 tests SUCCESS; merge checkout `6b65f00ff5bad662d0dba25c32e09bc640e75d62`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD.
+- GigaChat run 49327518042/job 151787318527: 604 tests SUCCESS; analyze skipped.
+
+This confirms the complete current suite on the exact research head after all previous report/evidence commits. Results remain research-only: counterexamples do not establish conformance; actor/writer remains UNDERSPECIFIED; no normative Documents artifact changed; no NCGS acceptance criterion closed.

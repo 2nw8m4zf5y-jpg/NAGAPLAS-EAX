@@ -673,3 +673,8 @@ After CHG-046 registers and handoff were synchronized, exact EAX HEAD `a4099176e
 ## 2026-12-14 — E-098 final synchronized-head verification
 
 After all CHG-046 evidence and report updates, EAX exact HEAD `1f6c3924ec946476539389e69fcecc7b04f79a80` passed push (576), PR (604) and GigaChat (604) tests, all SUCCESS. E-098 records exact job IDs and PR merge ancestry. No NCGS source schema or normative contract changed. The 52-field scan and T-294..T-309 remain characterization evidence; the lifecycle oracle correction is EAX research-only; no acceptance criterion is closed.
+
+
+## 2026-12-14 — E-099 final synchronized-head verification
+
+The full suite passed on final research head `bd10c4536b81ea18a2363da043e740f04c74d951`: push 576 tests, PR 604 tests, GigaChat 604 tests, all SUCCESS. E-099 records exact run/job/merge provenance. T-294..T-309 remain counterexample/ambiguity characterization or EAX-oracle regression; none is a normative conformance claim. No Documents contract/schema changed and no AC closed.
