@@ -311,3 +311,12 @@ The HRA-025 synchronization memo is persisted in the Documents PR #4 branch:
 - Read-back verified exact memo blob and contents.
 - Rev0.3.2 source blob 2eab2b84e087d60aba96e736aa000d7ae119d95d and historical Rev0.2.0 blob d5daba603be0a4a0ee81073b936bedb9f8170b91 remain unchanged.
 - Documents PR #4 remains OPEN / DRAFT / UNMERGED. Memo is NON-NORMATIVE; no source contract/schema change and no AC closure.
+
+
+## 2026-12-14 — HRA-026 / E-117 research synchronization
+
+- EAX exact candidate HEAD: `a338240a3ba1dda9f90267edbf8c758c8d24a191`.
+- T-320 candidate resolver and seven new tests are included; push 49385276122/job 151994532887: 703 tests SUCCESS; NCGS PR 49385291216/job 151994587912: 731 tests SUCCESS; GigaChat validate 49385291200/job 151994585665: 731 tests SUCCESS; analyze skipped.
+- Source-artifact and test-evidence entries now each carry exact repository, commit and path. Git blob SHA-1 and raw-byte SHA-256 are checked by a fail-closed callback resolver.
+- Normative Documents branch HEAD remains `1e97bdd17fc838277fa1d0786ca3ef7811460de3`; Rev0.3.2 source blob remains `2eab2b84e087d60aba96e736aa000d7ae119d95d`; historical Rev0.2.0 blob remains `d5daba603be0a4a0ee81073b936bedb9f8170b91`.
+- Documents PR #4 remains OPEN / DRAFT / UNMERGED. HRA-026 is research-only; live GitHub adapter and complete real evidence-set resolution remain NOT EXECUTED. No normative source/schema change and no NCGS AC closure.

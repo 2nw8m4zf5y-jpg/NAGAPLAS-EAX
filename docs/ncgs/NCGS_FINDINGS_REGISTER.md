@@ -481,7 +481,7 @@ Exact EAX HEAD `ab910d438c12f0cf5138401bb52b0098cbd7d7d1` passed push 576 tests,
 
 ## NCGS-F-026 — §24.6 baseline provenance is not representable in the source baseline schema (HIGH / SOURCE SCHEMA GAP)
 
-The normative text requires repository and branch/tag/commit identity, source-artifact identities, approved exceptions/conflicts and a test-evidence baseline. The current source baseline-manifest schema has no corresponding provenance object. The EAX immutable-baseline candidate adds a typed provenance structure, but validates shape and digest formats only; it does not resolve every path/ref against the exact repository commit and recompute retrieved bytes. T-312/T-320 / E-106. Candidate mitigation exists; source schema and actual artifact resolution remain OPEN.
+The normative text requires immutable baseline identity (repository, branch/tag/commit), source artifact identities, approved exceptions/conflicts and associated test/evidence baseline (§14.3). The current source baseline-manifest schema has no corresponding provenance object. The EAX immutable-baseline candidate now pins each source/evidence entry independently by repository URL, full commit SHA and path; source bytes are checked using Git blob SHA-1 and evidence bytes using SHA-256. Seven resolver unit tests pass (T-320/E-117). However, the resolver is callback-driven: a production GitHub API adapter and resolution of the complete real artifact set have not been executed. The source schema gap remains unchanged. PARTIALLY MITIGATED IN EAX CANDIDATE; F-026 remains OPEN.
 
 ## NCGS-F-027 — initial bootstrap candidate did not bind the exact Rev0.2.0 approval to the registry row (HIGH / EAX CANDIDATE DEFECT)
 

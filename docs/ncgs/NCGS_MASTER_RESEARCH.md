@@ -751,3 +751,12 @@ Next bounded work:
 ## HRA-025 — Documents sidecar persistence
 
 The HRA-025 NON-NORMATIVE audit memo has been persisted in Documents PR #4 under contracts/NCGS/research/NCGS_AUDIT_SYNC_2026-12-14_HRA-025.md. Documents commit 1e97bdd17fc838277fa1d0786ca3ef7811460de3, blob 3b2095e7801859534e553dcbdb446cad3f62194b. Both Documents push and PR validation passed 13 tests. Source blobs for Rev0.3.2 and Rev0.2.0 remain unchanged. This is a research sidecar, not an amendment or approval. EAX Document Sync records the back-reference; remaining gates T-320..T-328 remain open.
+
+
+## HRA-026 — baseline provenance exact-pin resolver (2026-12-14)
+
+The T-320 candidate has advanced from shape-only validation to an executable exact-pin resolver contract. Source-artifact and test-evidence entries now independently identify repository URL, full commit SHA and path, allowing the normative Documents source and EAX evidence to reside in separate repositories. The resolver callback is invoked with that exact tuple; it never resolves from a branch/tag label. Source artifacts are checked using Git blob SHA-1 over the Git object header and exact bytes; test-evidence files are checked using SHA-256 over exact bytes. Missing objects, resolver exceptions, non-byte results, malformed paths and digest mismatches fail closed.
+
+Seven new resolver tests pass. Exact EAX HEAD `a338240a3ba1dda9f90267edbf8c758c8d24a191`: push run 49385276122/job 151994532887 (703 tests), NCGS PR run 49385291216/job 151994587912 (731 tests), GigaChat validate run 49385291200/job 151994585665 (731 tests), all SUCCESS; analyze job 151994588877 SKIPPED. Push checked out exact HEAD. PR merge checkout `083027f3d1da897b6d5386853d8f858b0b77c636`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD.
+
+Limit: the resolver is callback-driven; no live GitHub API adapter and no complete real baseline evidence set have been resolved by this candidate. The normative source baseline schema still lacks the provenance object; no Documents source/schema was changed. F-026 remains OPEN / PARTIALLY MITIGATED; T-320 PARTIAL; no NCGS AC closed; MTR remains DRAFT / NOT FROZEN.

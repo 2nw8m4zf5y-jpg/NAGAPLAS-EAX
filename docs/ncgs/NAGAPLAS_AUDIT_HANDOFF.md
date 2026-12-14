@@ -353,3 +353,20 @@ Register reconciliation update: the second HRA-021 CI evidence row previously la
 ## Documents synchronization completed — E-116
 
 The HRA-025 NON-NORMATIVE memo is persisted and read back in Documents PR #4 at commit 1e97bdd17fc838277fa1d0786ca3ef7811460de3, blob 3b2095e7801859534e553dcbdb446cad3f62194b. Documents push and PR validation each passed 13 tests. Normative Rev0.3.2 and Rev0.2.0 source blobs remain unchanged. PR #4 remains OPEN / DRAFT / UNMERGED. Next work remains T-320..T-328; no NCGS AC closed.
+
+
+## Latest continuation point — HRA-026 / E-117 / CHG-058
+
+Latest synchronized EAX research HEAD: `a338240a3ba1dda9f90267edbf8c758c8d24a191`. T-320 advanced to PARTIAL: seven new resolver unit tests pass. Each source-artifact/test-evidence entry now pins its own GitHub repository URL, full commit SHA and path. Source bytes are checked with Git blob SHA-1; test-evidence bytes with SHA-256. The resolver is callback-driven and fails closed on missing objects, exceptions, non-byte values, invalid paths and digest mismatches.
+
+Exact CI on this code/test HEAD:
+- Push 49385276122/job 151994532887: 703 tests SUCCESS; checkout exact HEAD.
+- NCGS PR 49385291216/job 151994587912: 731 tests SUCCESS; merge checkout `083027f3d1da897b6d5386853d8f858b0b77c636`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD.
+- GigaChat validate 49385291200/job 151994585665: 731 tests SUCCESS; analyze 151994588877 SKIPPED.
+- Seven new `test_provenance_*` cases are visible as passing in push logs.
+
+The initial failing runs on commits `b10e6e8`, `e05e257`, `6cd1a21`, `a98c8e4` and `305e67f` remain in Actions history; fixes were applied and the exact final head is green. No failed run was erased or promoted to PASS.
+
+Documents branch HEAD is `1e97bdd17fc838277fa1d0786ca3ef7811460de3`; Rev0.3.2 source blob `2eab2b84e087d60aba96e736aa000d7ae119d95d` and historical Rev0.2.0 blob `d5daba603be0a4a0ee81073b936bedb9f8170b91` remain unchanged. Documents PR #4 and EAX PR #96 remain OPEN / DRAFT / UNMERGED. No normative source/schema changed; no NCGS AC closed; MTR remains DRAFT / NOT FROZEN.
+
+Next bounded action: T-321, authenticate guard_context from exact contract metadata and event identity. Preserve caller-supplied context as untrusted until cross-record provenance is verified. Continue afterward with cryptographic reviewer signatures/trust, general review-record lifecycle, event-store durability, role separation, semantic revision classification, and owner decision T-328. Actual Rev0.2.0 bootstrap remains blocked on real approval/event/registry/pilot artifacts.

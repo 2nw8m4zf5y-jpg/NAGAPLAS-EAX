@@ -359,3 +359,8 @@ A read-back/uniqueness scan found that two distinct HRA-021 CI evidence groups s
 ## NCGS-CHG-057 — non-normative Documents research synchronization
 
 Persisted HRA-025 audit synchronization memo at contracts/NCGS/research/NCGS_AUDIT_SYNC_2026-12-14_HRA-025.md on Documents PR #4 branch. Read-back confirmed memo blob 3b2095e7801859534e553dcbdb446cad3f62194b. Documents push and PR validation each passed 13 tests. Normative Rev0.3.2 and historical Rev0.2.0 source blobs remain unchanged. E-116. PR #4 remains OPEN / DRAFT / UNMERGED.
+
+
+## NCGS-CHG-058 — exact-pin baseline provenance resolution candidate
+
+Extended both immutable baseline candidate schemas so each source artifact and test-evidence item carries its own repository URL, full commit SHA and repository-relative path. This avoids assuming that normative source artifacts and EAX test evidence live in one repository/commit. Added a fail-closed callback-driven resolver: source artifact bytes are checked against Git object SHA-1 (blob header + exact bytes); test-evidence bytes are checked against SHA-256. Resolver exceptions, missing files, non-byte values, malformed paths and digest mismatches reject. Seven resolver unit tests pass. Exact EAX HEAD `a338240a3ba1dda9f90267edbf8c758c8d24a191`; E-117 records push/PR/GigaChat 703/731/731 tests, all SUCCESS. This remains an EAX candidate: no live GitHub API adapter or real complete baseline evidence resolution was executed; no normative Documents source/schema changed; no NCGS AC closed.
