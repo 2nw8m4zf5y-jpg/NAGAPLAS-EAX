@@ -247,3 +247,12 @@ EAX HEAD 9097469c4a5eba8e17a7fe2b9003e5e56c41010f passed push run 49269508557/jo
 ## HRA-023 final register synchronization — E-090
 
 EAX HEAD 1fa6ca8f785427a9d5814230f4332554357ef4fd passed push run 49269912980/job 151585203647 (541 tests in 3.771s), NCGS PR run 49269920706/job 151585229841 (569 tests in 8.203s), and GigaChat Runner PR validation 49269920677/job 151585235647 (569 tests in 4.677s; analyze skipped). Push checked out exact HEAD; PR merge checkout 7a3404157ab4a10803e5cc5d2cbd4e0cb1eb7afd has parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch HEAD 1fa6ca8f..., confirmed by logs. All 14 revocation-recomputation tests passed. HRA-023/MTR synchronization VERIFIED. Oracle is not a production service; AC-019 NOT SATISFIED.
+
+
+## HRA-024 — NCGS-F-024 human attestation cross-record binding
+
+- Normative basis: Documents Rev0.3.2 §24.8; evidence schema blob f80c16400481b1e2ce878da0a720cb0d506785e9; human-review-attestation schema blob 66db236bb9e7e3e6640ebb0813d4b20d58048bac.
+- HRA-019 candidate checked only a non-empty attestation reference; it did not resolve or bind the referenced record to exact contract/revision/spec/artifact/diff identity.
+- Added EAX research verifier `.github/scripts/ncgs_attestation_binding_oracle.py` and 16 tests `.github/scripts/test_ncgs_attestation_binding.py`.
+- E-091: exact candidate HEAD 22056063d82b91f92f12034dda3bccafb071c19d; push 49270595543 (557 tests), NCGS PR 49270605230 (585 tests), GigaChat validation 49270605333 (585 tests); all SUCCESS. PR merge 0f49da62f92b2a5740a72925cdbb57a7f6784270, parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch HEAD.
+- NCGS-F-024 MEDIUM / REQUIRED. EAX research verifier only; no Documents source/schema changes. Ed25519 cryptography, trusted key registry, reviewer authority, authenticated identity, trusted diff digest derivation, durable storage and production integration remain NOT VERIFIED. AC-021 remains NOT SATISFIED.

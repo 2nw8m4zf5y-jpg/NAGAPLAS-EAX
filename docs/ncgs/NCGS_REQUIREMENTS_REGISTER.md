@@ -86,3 +86,8 @@ The source evidence-bundle schema cannot represent the required link from a corr
 ## NCGS-F-023 — §24.5 evidence revocation recomputation
 
 An independent reference model now covers derived evidence validity, preservation of historical evidence, requirement recomputation using an injected sufficiency predicate, UNVERIFIED fallback and dependent gate blocking. Fourteen tests pass in E-088. The model is not a production revocation service and assumes issuer/authenticity checks are already complete. AC-019 remains NOT EXECUTED end-to-end pending trusted authority, durable persistence, complete impact discovery and production gate integration.
+
+
+## NCGS-F-024 — §24.8 / AC-021 human attestation cross-record binding
+
+The HRA-019 candidate validator checked only a non-empty attestation reference. A separate cross-record verifier is required to resolve the referenced human attestation and compare exact contract ID, revision, spec_hash, evidence artifact hashes and reviewed diff hash. EAX research verifier and 16 tests pass in E-091. Cryptographic signature verification, trusted-key/reviewer authority, authenticated identity, trusted diff digest derivation, durable storage and production integration remain NOT VERIFIED. AC-021 remains NOT SATISFIED end-to-end.

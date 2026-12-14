@@ -446,3 +446,13 @@ Four tests (T-281..T-284) were added after §24.5's correction-link rule was fou
 | NCGS-T-289 | MANDATORY | F-023 / §24.5 | Replacement evidence restores verification without erasing history | New evidence ID can restore VERIFIED; revoked historical record remains present | Independent reference state model | PASS — E-088 / E-089 / E-090 |
 
 Five tests (T-285..T-289) were added because AC-019 requires derived evidence validity, requirement re-evaluation and gate blocking after revocation. The oracle accepts an injected evidence-sufficiency predicate and does not invent the sufficiency policy. It assumes issuer/authenticity verification has already occurred.
+
+
+## NCGS-CHG-043 — human attestation cross-record binding
+
+| NCGS-T-290 | MANDATORY | F-024 / AC-021 | Attestation reference and contract identity binding | Missing object, wrong attestation ID, contract ID/revision/spec_hash mismatch rejected | Independent cross-record semantic verifier | PASS — E-091 (EAX CANDIDATE ONLY) |
+| NCGS-T-291 | MANDATORY | F-024 / AC-021 | Exact evidence artifact binding | Missing, extra, duplicate or mismatched reviewed artifact hashes rejected; order-independent exact set accepted | Independent SHA-256 set-binding verifier | PASS — E-091 (EAX CANDIDATE ONLY) |
+| NCGS-T-292 | MANDATORY | F-024 / AC-021 | Reviewed diff binding | Missing expected diff hash fails closed; attestation digest must equal externally supplied expected digest | Independent exact-digest comparison | PASS — E-091 (EAX CANDIDATE ONLY) |
+| NCGS-T-293 | MANDATORY | F-024 / AC-021 | Human reviewer and attestation decision constraints | Non-human reviewer, rejected decision, missing identity/scope/checklist, failed checklist or malformed signature metadata rejected | Independent attestation semantic verifier | PASS — E-091 (CRYPTOGRAPHIC AUTHENTICITY NOT TESTED) |
+
+Four bounded test groups (T-290..T-293) were added after inspection showed the HRA-019 candidate validator checked only a non-empty attestation reference and did not resolve or bind the separate attestation record. MTR remains DRAFT / NOT FROZEN.

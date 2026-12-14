@@ -375,3 +375,20 @@ Status: CORRECTED / VERIFIED BY E-076. This is an auditor process finding, not a
 **Limits:** Oracle assumes issuer/authenticity verification has already succeeded. It does not implement a production service, persist append-only records, discover the complete impact graph, verify signatures or define the sufficiency policy.
 
 **Status:** REFERENCE MODEL VERIFIED / PRODUCTION REVOCATION SERVICE NOT VERIFIED / AC-019 NOT SATISFIED.
+
+
+## NCGS-F-024 — Human-attestation reference is not resolved and bound to exact evidence content (MEDIUM / REQUIRED)
+
+**Normative location:** Rev0.3.2 §24.8; AC-021.
+
+**Source:** Documents evidence-bundle schema blob `f80c16400481b1e2ce878da0a720cb0d506785e9`; human-review-attestation schema blob `66db236bb9e7e3e6640ebb0813d4b20d58048bac`.
+
+**Defect boundary:** The source evidence schema represents `human_review_attestation_ref` as a string. The HRA-019 EAX candidate oracle checked only that the string was non-empty; it did not resolve the referenced attestation object or compare the exact contract/revision/spec identity, artifact hashes and reviewed diff required by §24.8. The schemas by themselves cannot perform this cross-record comparison.
+
+**False-pass risk:** A non-empty but missing, stale, wrong-revision, wrong-artifact or wrong-diff attestation reference could pass the HRA-019 candidate semantic check. This demonstrates a candidate-verifier limitation. It does not establish that a deployed production gate accepted such a record; production validator integration was not available for inspection/execution.
+
+**Correction:** Added a separate procedural cross-record verifier and 16 tests. It checks reference ID, contract identity, exact artifact hash set, externally supplied expected diff hash, human reviewer type, ATTESTED decision, identity/scope/checklist and signature metadata. E-091 exact-head CI passed.
+
+**Limitations:** Ed25519 signature cryptography, trusted-key registry, reviewer authority, authenticated identity resolution, trusted derivation of the expected diff hash, durable storage and production integration remain NOT VERIFIED.
+
+**Status:** EAX RESEARCH VERIFIER IMPLEMENTED / EXACT-HEAD CI VERIFIED / NOT PRODUCTION / AC-021 NOT SATISFIED.
