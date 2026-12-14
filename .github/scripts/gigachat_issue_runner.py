@@ -704,6 +704,8 @@ def contract_output_issues(answer_text, files):
             part = citation.group(1)
             first, last = int(citation.group(2)), int(citation.group(3))
             if last - first + 1 > 10:
+                if finding_id in valid_finding_addenda:
+                    continue
                 issues.append("Finding " + finding_id + " citation превышает десять локальных строк")
                 continue
             cited_text = range_text(part, first, last)
