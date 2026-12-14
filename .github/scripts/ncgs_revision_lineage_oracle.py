@@ -46,6 +46,7 @@ def validate_revision_lineage(
     except TypeError:
         return tuple(sorted(set(errors + ["EXISTING_LINEAGE_MUST_BE_COLLECTION"])))
     by_revision = {}
+    records_by_revision = {}
     for index, record in enumerate(records):
         if not isinstance(record, dict):
             errors.append(f"EXISTING_LINEAGE_RECORD_INVALID:{index}")
@@ -61,6 +62,34 @@ def validate_revision_lineage(
             errors.append(f"DUPLICATE_REGISTERED_REVISION:{existing_revision}")
             continue
         by_revision[existing_revision] = record.get("predecessor_revision")
+        records_by_revision[existing_revision] = record
+
+    roots = [revision for revision, predecessor in by_revision.items() if predecessor is None]
+    if by_revision and len(roots) != 1:
+        errors.append("EXISTING_LINEAGE_ROOT_COUNT_INVALID")
+    for revision, record in records_by_revision.items():
+        predecessor = by_revision[revision]
+        classification = record.get("change_classification")
+        if predecessor is None:
+            if classification is not None:
+                errors.append(f"EXISTING_ROOT_CLASSIFICATION_INVALID:{revision}")
+            continue
+        if classification not in _CLASSIFICATIONS:
+            errors.append(f"EXISTING_CHANGE_CLASSIFICATION_INVALID:{revision}")
+            continue
+        previous_version = _parse_revision(predecessor)
+        current_version = _parse_revision(revision)
+        if previous_version is not None and current_version is not None:
+            major, minor, patch = previous_version
+            new_major, new_minor, new_patch = current_version
+            if classification == "MAJOR":
+                valid = new_major > major and new_minor == 0 and new_patch == 0
+            elif classification == "MINOR":
+                valid = new_major == major and new_minor > minor and new_patch == 0
+            else:
+                valid = new_major == major and new_minor == minor and new_patch > patch
+            if not valid:
+                errors.append(f"EXISTING_CHANGE_CLASSIFICATION_VERSION_MISMATCH:{revision}")
 
     for start in by_revision:
         visited = set()

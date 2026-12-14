@@ -14,8 +14,12 @@ class RevisionLineageCandidateTests(unittest.TestCase):
         self.assertEqual(validate_revision_lineage(candidate, ()), ())
 
     def test_patch_revision_requires_registered_predecessor(self):
-        existing = [{"contract_id":"NAGAPLAS-CGF-001","revision":"0.3.2",
-                     "predecessor_revision":"0.3.1","change_classification":"PATCH"}]
+        existing = [
+            {"contract_id":"NAGAPLAS-CGF-001","revision":"0.3.1",
+             "predecessor_revision":None,"change_classification":None},
+            {"contract_id":"NAGAPLAS-CGF-001","revision":"0.3.2",
+             "predecessor_revision":"0.3.1","change_classification":"PATCH"},
+        ]
         candidate = {"contract_id":"NAGAPLAS-CGF-001","revision":"0.3.3",
                      "predecessor_revision":"0.3.2","change_classification":"PATCH"}
         self.assertEqual(validate_revision_lineage(candidate, existing), ())
@@ -74,6 +78,14 @@ class RevisionLineageCandidateTests(unittest.TestCase):
         self.assertIn("EXISTING_REVISION_LINEAGE_CYCLE",
                       validate_revision_lineage(candidate, existing))
 
+    def test_existing_lineage_with_unregistered_predecessor_is_rejected(self):
+        existing = [{"contract_id":"NAGAPLAS-CGF-001","revision":"0.3.2",
+                     "predecessor_revision":"0.3.1","change_classification":"PATCH"}]
+        candidate = {"contract_id":"NAGAPLAS-CGF-001","revision":"0.3.3",
+                     "predecessor_revision":"0.3.2","change_classification":"PATCH"}
+        self.assertIn("EXISTING_PREDECESSOR_NOT_REGISTERED:0.3.1",
+                      validate_revision_lineage(candidate, existing))
+
     def test_existing_lineage_must_not_cross_contract_identity(self):
         existing = [{"contract_id":"OTHER","revision":"0.3.2",
                      "predecessor_revision":None,"change_classification":None}]
@@ -81,6 +93,18 @@ class RevisionLineageCandidateTests(unittest.TestCase):
                      "predecessor_revision":"0.3.2","change_classification":"PATCH"}
         self.assertTrue(any("EXISTING_LINEAGE_CONTRACT_MISMATCH" in e
                             for e in validate_revision_lineage(candidate, existing)))
+
+    def test_existing_change_classification_is_checked_not_trusted(self):
+        existing = [
+            {"contract_id":"NAGAPLAS-CGF-001","revision":"0.3.1",
+             "predecessor_revision":None,"change_classification":None},
+            {"contract_id":"NAGAPLAS-CGF-001","revision":"0.3.2",
+             "predecessor_revision":"0.3.1","change_classification":"MINOR"},
+        ]
+        candidate = {"contract_id":"NAGAPLAS-CGF-001","revision":"0.3.3",
+                     "predecessor_revision":"0.3.2","change_classification":"PATCH"}
+        self.assertIn("EXISTING_CHANGE_CLASSIFICATION_VERSION_MISMATCH:0.3.2",
+                      validate_revision_lineage(candidate, existing))
 
     def test_candidate_schema_is_valid_and_requires_lineage_fields(self):
         path = Path(__file__).resolve().parents[2] / "docs" / "ncgs" / "candidate" / "revision-lineage-candidate.schema.json"
