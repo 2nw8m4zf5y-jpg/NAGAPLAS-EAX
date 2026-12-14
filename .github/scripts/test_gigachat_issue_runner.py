@@ -12,6 +12,110 @@ runner = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(runner)
 
 
+class UnsupportedRangeIntersectionNormalizationTests(unittest.TestCase):
+    def test_overwide_review_range_is_narrowed_to_original_citation_intersection(self):
+        source = "\n".join(
+            f"{number:04d} | Part sixteen line {number}." for number in range(1, 99)
+        )
+        files = [("PART-016.md", source)]
+        original = "\n".join([
+            "## FINDINGS",
+            "### MAJOR FINDINGS",
+            "1. **ID: C02-M03**",
+            "Описание: IntervalAdd composition may exceed the single-call input bound.",
+            "Ссылка: PART-016.md:0072-0097"
+        ])
+        raw = ["\n".join([
+            "### C02-M03",
+            "UNSUPPORTED: The reviewed source does not establish a general composition guarantee.",
+            "REVIEWED SOURCE RANGE: PART-016.md:0066-0097"
+        ])]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw, files, original)
+        self.assertIn("REVIEWED SOURCE RANGE: PART-016.md:72-97", normalized[0])
+        self.assertIn("narrowed to its intersection with the original Finding citation", normalized[0])
+        issues = runner.contract_finding_addendum_validation_issues(
+            original, normalized, ["C02-M03"], files
+        )
+        self.assertEqual([], issues)
+
+
+class OriginalQuoteRecoveryTests(unittest.TestCase):
+    def test_exact_original_quote_overrides_contradictory_unsupported_multi_range_retry(self):
+        files = [
+            ("PART-014.md", "0039 | - FENV/compiler compatibility: UNKNOWN / NOT VERIFIED."),
+            ("PART-015.md", "0013 | - Source conformance: UNKNOWN; production tests: NOT EXECUTED; independent source verification: NOT EXECUTED.")
+        ]
+        original = "\n".join([
+            "## FINDINGS",
+            "### OBSERVATION FINDINGS",
+            "1. **ID: C02-O02**",
+            "Описание: Production tests are not executed, leaving implementation verification incomplete.",
+            "Ссылка: PART-014.md:0039-0039, PART-015.md:0013-0013",
+            "ЦИТАТА: «Production tests: NOT EXECUTED.»"
+        ])
+        raw = ["\n".join([
+            "### C02-O02",
+            "UNSUPPORTED: Production tests are not executed, leaving implementation verification incomplete.",
+            "REVIEWED SOURCE RANGE: PART-014.md:0039-0039; PART-015.md:0013-0013"
+        ])]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw, files, original)
+        self.assertEqual(
+            ["### C02-O02\nPART-015.md:13-13\nЦИТАТА: «- Source conformance: UNKNOWN; production tests: NOT EXECUTED; independent source verification: NOT EXECUTED.»"],
+            normalized
+        )
+        issues = runner.contract_finding_addendum_validation_issues(
+            original, normalized, ["C02-O02"], files
+        )
+        self.assertEqual([], issues)
+
+
+class MarkdownQuotePresentationNormalizationTests(unittest.TestCase):
+    def test_bold_and_inline_code_markup_do_not_change_exact_source_matching(self):
+        files = [("PART-012.md", "0016 | - " + chr(96) + "E_proj" + chr(96) + " operation-level binary64 proof: " + chr(96) + "UNDERSPECIFIED / NOT PROVEN" + chr(96) + ".")]
+        quote = "**E_proj** operation-level binary64 proof: **UNDERSPECIFIED / NOT PROVEN**."
+        self.assertEqual(
+            ("PART-012.md", 16, 16),
+            runner.contract_resolve_quote_to_source(quote, files)
+        )
+
+    def test_bold_quote_repair_supersedes_overwide_original_locator(self):
+        source = "\n".join(
+            f"{number:04d} | source line {number}" for number in range(1, 66)
+        )
+        source_lines = source.splitlines()
+        source_lines[15] = "0016 | - " + chr(96) + "E_proj" + chr(96) + " operation-level binary64 proof: " + chr(96) + "UNDERSPECIFIED / NOT PROVEN" + chr(96) + "."
+        files = [("PART-012.md", "\n".join(source_lines))]
+        original = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B01**",
+            "Описание: E_proj operation-level binary64 proof remains unresolved.",
+            "Ссылка: PART-012.md:0001-0065",
+            "ЦИТАТА: «**E_proj** operation-level binary64 proof: **UNDERSPECIFIED / NOT PROVEN**.»"
+        ])
+        raw_entries = ["\n".join([
+            "### C02-B01",
+            "PART-012.md:16-16",
+            "ЦИТАТА: «**E_proj** operation-level binary64 proof: **UNDERSPECIFIED / NOT PROVEN**.»"
+        ])]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw_entries, files, original)
+        self.assertIn("PART-012.md:16-16", normalized[0])
+        self.assertIn("ЦИТАТА: «- " + chr(96) + "E_proj" + chr(96), normalized[0])
+        issues = runner.contract_finding_addendum_validation_issues(
+            original, normalized, ["C02-B01"], files
+        )
+        self.assertEqual([], issues)
+
+    def test_markdown_quote_normalization_does_not_remove_words_or_operators(self):
+        files = [("PART-001.md", "0001 | alpha + beta = gamma")]
+        self.assertEqual(
+            ("PART-001.md", 1, 1),
+            runner.contract_resolve_quote_to_source("**alpha** + beta = gamma", files)
+        )
+        with self.assertRaises(ValueError):
+            runner.contract_resolve_quote_to_source("alpha - beta = gamma", files)
+
+
 class LocalCitationManifestTests(unittest.TestCase):
     def test_manifest_reports_independent_local_bounds_for_each_file(self):
         files = [
@@ -30,6 +134,41 @@ class LocalCitationManifestTests(unittest.TestCase):
     def test_contract_system_forbids_cross_file_line_offsets(self):
         self.assertIn("никогда не используй сквозную нумерацию", runner.CONTRACT_SYSTEM)
         self.assertIn("LOCAL LINE MANIFEST", runner.CONTRACT_SYSTEM)
+
+
+class UnsupportedReviewRangePartAffinityTests(unittest.TestCase):
+    def test_invalid_original_locator_keeps_unsupported_review_range_in_same_part(self):
+        files = [
+            ("PART-009.md", "\\n".join(
+                f"{number:04d} | Part nine line {number}." for number in range(1, 96)
+            )),
+            ("PART-012.md", "\\n".join(
+                f"{number:04d} | Part twelve line {number}." for number in range(1, 66)
+            ))
+        ]
+        original_prompt = "\\n".join([
+            "===== ORIGINAL FINDING: C02-M03 =====",
+            "The finding concerns unresolved physical clearance semantics.",
+            "Ссылка: PART-012.md:66-71",
+            "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:",
+            "===== SOURCE FILE: PART-012.md ====="
+        ])
+        prompt = runner.contract_finding_evidence_retry_prompt(
+            original_prompt,
+            "rejected answer",
+            ["C02-M03"],
+            ["Finding C02-M03 contains an invalid local reviewed source range."],
+            files
+        )
+        self.assertIn("REVIEWED SOURCE RANGE обязан оставаться в исходном PART-файле PART-012.md", prompt)
+        self.assertIn("фактическую границу из LOCAL LINE MANIFEST", prompt)
+        self.assertIn("не длиннее тридцати строк", prompt)
+
+    def test_explicit_owner_clarification_is_evidence_of_an_open_rule(self):
+        self.assertIn(
+            "OWNER CONTRACT CLARIFICATION REQUIRED, это подтверждает Finding о незакрытом правиле",
+            runner.CONTRACT_SYSTEM
+        )
 
 
 class ContractOutputBudgetTests(unittest.TestCase):
@@ -269,7 +408,7 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         prompt = runner.contract_evidence_repair_prompt(["C02-B06"], [], files, original)
         self.assertIn("0091 | Part three line 91.", prompt)
         self.assertIn("0001 | Part four line 1.", prompt)
-        self.assertIn("исходная ссылка не существует в локальной нумерации", prompt)
+        self.assertIn("исходная ссылка отсутствует в локальной нумерации или превышает десять строк", prompt)
         self.assertIn("любого переданного PART-файла", prompt)
 
     def test_finding_retry_prompt_allows_source_remap_only_when_original_range_is_invalid(self):
@@ -291,7 +430,7 @@ class FindingEvidenceRepairTests(unittest.TestCase):
             ["Finding C02-B06 contains an invalid local source range."],
             files
         )
-        self.assertIn("Исходная ссылка этого Finding недействительна", prompt)
+        self.assertIn("Исходная ссылка этого Finding недопустима", prompt)
         self.assertIn("Доступные PART-файлы: PART-003.md, PART-004.md", prompt)
         self.assertIn("любого переданного PART-файла", prompt)
         self.assertIn("UNSUPPORTED: <содержательная причина не короче 15 символов>", prompt)
@@ -326,7 +465,7 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         self.assertIn("[INVALID ORIGINAL LOCATOR REMOVED]", prompt)
         self.assertNotIn("PART-001.md:103-104", prompt)
         self.assertIn("PART-002.md", prompt)
-        self.assertIn("Исходная ссылка этого Finding недействительна", prompt)
+        self.assertIn("Исходная ссылка этого Finding недопустима", prompt)
 
     def test_finding_entry_normalizer_collapses_only_identical_duplicate_locators(self):
         original = "\n".join([
@@ -391,8 +530,8 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         self.assertIn("0026 | Exact source line twenty-six", prompt)
         self.assertIn("Выбери один короткий диапазон из этих строк", prompt)
         self.assertIn("Не возвращай ЦИТАТА", prompt)
-        self.assertIn("runner проверит диапазон", prompt)
-        self.assertIn("одну–десять последовательных строк", prompt)
+        self.assertIn("runner проверит единственную ссылку", prompt)
+        self.assertIn("одну–десять последовательных локальных строк", prompt)
         self.assertNotIn("invented paraphrase", prompt)
         self.assertNotIn("посимвольно", prompt)
     def test_finding_retry_prompt_contains_exact_errors_and_one_attempt_constraint(self):
@@ -415,9 +554,9 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         )
         original_prompt = "\n".join([
             "===== ORIGINAL FINDING: C02-B05 =====",
-            "PART-003.md:7-28",
+            "PART-003.md:7-16",
             "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:",
-            "===== EXACT SOURCE RANGE: PART-003.md:7-28 ====="
+            "===== EXACT SOURCE RANGE: PART-003.md:7-16 ====="
         ])
         prompt = runner.contract_finding_evidence_retry_prompt(
             original_prompt,
@@ -426,9 +565,9 @@ class FindingEvidenceRepairTests(unittest.TestCase):
             ["quote is not a continuous source excerpt"],
             [("PART-003.md", source)]
         )
-        self.assertIn("одну–десять последовательных строк", prompt)
+        self.assertIn("одну–десять последовательных локальных строк", prompt)
         self.assertIn("внутри исходного диапазона этого Finding", prompt)
-        self.assertIn("runner проверит диапазон", prompt)
+        self.assertIn("runner проверит единственную ссылку", prompt)
         self.assertIn("Отклонённый ответ модели не передаётся повторно", prompt)
         self.assertNotIn("previous rejected quote", prompt)
 
@@ -946,32 +1085,32 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         original = "\n".join([
             "### BLOCKER FINDINGS",
             "1. **BLOCKER C02-B01: R-08 — first**",
-            "PART-003.md:7-28"
+            "PART-003.md:7-16"
         ])
         files = [("PART-003.md", "\n".join(
-            [f"{number:04d} | source line {number}" for number in range(7, 29)]
+            [f"{number:04d} | source line {number}" for number in range(7, 17)]
         ))]
         raw = ["\n".join([
             "### C02-B01",
             "**UNSUPPORTED**",
-            "Ссылка: PART-003.md:13-28",
+            "Ссылка: PART-003.md:13-16",
             "The cited counterexample does not establish the universal claim."
         ])]
         normalized = runner.contract_normalize_finding_addendum_entries(raw, files, original)
         self.assertIn("UNSUPPORTED: The cited counterexample does not establish the universal claim.", normalized[0])
-        self.assertIn("REVIEWED SOURCE RANGE: PART-003.md:13-28", normalized[0])
+        self.assertIn("REVIEWED SOURCE RANGE: PART-003.md:13-16", normalized[0])
         self.assertNotIn("ЦИТАТА:", normalized[0])
 
     def test_finding_entry_normalizer_accepts_inline_unsupported_reason(self):
         original = "\n".join([
             "### BLOCKER FINDINGS",
             "1. **BLOCKER C02-B01: R-08 — first**",
-            "PART-003.md:7-28"
+            "PART-003.md:7-16"
         ])
         files = [("PART-003.md", "\n".join(
-            [f"{number:04d} | source line {number}" for number in range(7, 29)]
+            [f"{number:04d} | source line {number}" for number in range(7, 17)]
         ))]
-        raw = ["### C02-B01\nUNSUPPORTED: This source does not establish the asserted universal condition.\nPART-003.md:13-28"]
+        raw = ["### C02-B01\nUNSUPPORTED: This source does not establish the asserted universal condition.\nPART-003.md:13-16"]
         normalized = runner.contract_normalize_finding_addendum_entries(raw, files, original)
         self.assertIn("UNSUPPORTED: This source does not establish the asserted universal condition.", normalized[0])
 
@@ -979,12 +1118,12 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         original = "\n".join([
             "### BLOCKER FINDINGS",
             "1. **BLOCKER C02-B01: R-08 — first**",
-            "PART-003.md:7-28"
+            "PART-003.md:7-16"
         ])
         files = [("PART-003.md", "\n".join(
-            [f"{number:04d} | source line {number}" for number in range(7, 29)]
+            [f"{number:04d} | source line {number}" for number in range(7, 17)]
         ))]
-        raw = ["### C02-B01\nUNSUPPORTED\nPART-003.md:13-28"]
+        raw = ["### C02-B01\nUNSUPPORTED\nPART-003.md:13-16"]
         with self.assertRaisesRegex(ValueError, "substantive reason"):
             runner.contract_normalize_finding_addendum_entries(raw, files, original)
 
@@ -992,7 +1131,7 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         original = "\n".join([
             "### BLOCKER FINDINGS",
             "1. **BLOCKER C02-B01: R-08 — first**",
-            "PART-003.md:7-28"
+            "PART-003.md:7-16"
         ])
         files = [("PART-003.md", "\n".join(
             [f"{number:04d} | source line {number}" for number in range(7, 41)]
@@ -1005,16 +1144,16 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         original = "\n".join([
             "### BLOCKER FINDINGS",
             "1. **BLOCKER C02-B01: R-08 — first**",
-            "PART-003.md:7-28"
+            "PART-003.md:7-16"
         ])
         files = [("PART-003.md", "\n".join(
-            [f"{number:04d} | source line {number}" for number in range(7, 29)]
+            [f"{number:04d} | source line {number}" for number in range(7, 17)]
         ))]
         addendum = "\n".join([
             "## FINDING EVIDENCE ADDENDUM",
             "### C02-B01",
             "UNSUPPORTED: The cited counterexample does not establish the universal claim.",
-            "REVIEWED SOURCE RANGE: PART-003.md:13-28"
+            "REVIEWED SOURCE RANGE: PART-003.md:13-16"
         ])
         issues = runner.contract_output_issues(original + "\n\n" + addendum, files)
         self.assertEqual([], [issue for issue in issues if "C02-B01" in issue or "FINDING EVIDENCE ADDENDUM" in issue])
@@ -1032,13 +1171,13 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         original = "\n".join([
             "### BLOCKER FINDINGS",
             "1. **BLOCKER C02-B01: R-08 — first**",
-            "PART-003.md:7-28",
+            "PART-003.md:7-16",
             "2. **BLOCKER C02-B03: R-09 — second**",
-            "PART-003.md:30-47"
+            "PART-003.md:30-39"
         ])
         self.assertEqual(
-            {"C02-B01": [("PART-003.md", 7, 28)],
-             "C02-B03": [("PART-003.md", 30, 47)]},
+            {"C02-B01": [("PART-003.md", 7, 16)],
+             "C02-B03": [("PART-003.md", 30, 39)]},
             runner.contract_finding_source_ranges(original)
         )
 
@@ -1046,10 +1185,10 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         original = "\n".join([
             "### BLOCKER FINDINGS",
             "1. **BLOCKER C02-B01: R-08 — first**",
-            "PART-003.md:7-28"
+            "PART-003.md:7-16"
         ])
         files = [("PART-003.md", "\n".join(
-            [f"{number:04d} | Original valid source line {number}." for number in range(7, 29)]
+            [f"{number:04d} | Original valid source line {number}." for number in range(7, 17)]
             + [
                 "0030 | Valid source line but outside the original Finding range.",
                 "0031 | Another line."
@@ -1064,25 +1203,27 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         original = "\n".join([
             "### BLOCKER FINDINGS",
             "1. **BLOCKER C02-B01: R-08 — first**",
-            "PART-003.md:7-28"
+            "PART-003.md:7-16"
         ])
-        files = [("PART-003.md", "0026 | Exact source line.")]
+        files = [("PART-003.md", "\n".join(
+            f"{number:04d} | Exact source line {number}." for number in range(7, 17)
+        ))]
         normalized = runner.contract_normalize_finding_addendum_entries(
-            ["### C02-B01\nPART-003.md:26-26"], files, original
+            ["### C02-B01\nPART-003.md:10-10"], files, original
         )
-        self.assertIn("PART-003.md:26-26", normalized[0])
-        self.assertIn("Exact source line.", normalized[0])
+        self.assertIn("PART-003.md:10-10", normalized[0])
+        self.assertIn("Exact source line 10.", normalized[0])
 
     def test_retry_prompt_uses_original_finding_ranges_not_invalid_model_range(self):
         original_prompt = (
             "===== ORIGINAL FINDING: C02-B01 =====\n"
-            "PART-003.md:7-28\n"
+            "PART-003.md:7-16\n"
             "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:\n"
-            "===== EXACT SOURCE RANGE: PART-003.md:7-28 =====\n"
+            "===== EXACT SOURCE RANGE: PART-003.md:7-16 =====\n"
         )
         previous_answer = "PART-003.md:30-39"
         files = [("PART-003.md", "\n".join(
-            [f"{number:04d} | source line {number}" for number in range(7, 29)]
+            [f"{number:04d} | source line {number}" for number in range(7, 17)]
             + ["0030 | Invalid model-selected range"]
         ))]
         prompt = runner.contract_finding_evidence_retry_prompt(
@@ -1120,14 +1261,23 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "ровно одну ссылку"):
             runner.contract_normalize_finding_addendum_entries(raw, files)
 
+    def test_retry_prompt_forbids_duplicate_source_citation_labels(self):
+        prompt = runner.contract_finding_evidence_retry_prompt(
+            "original bounded prompt", "previous answer", ["C02-B01"],
+            ["range must be no more than ten lines"], []
+        )
+        self.assertIn("ровно одна occurrence PART-NNN.md:range total", prompt)
+        self.assertIn("не пиши поле Ссылка:", prompt)
+        self.assertIn("runner проверит единственную ссылку", prompt)
+
     def test_retry_prompt_requests_short_source_range_not_model_quote(self):
         prompt = runner.contract_finding_evidence_retry_prompt(
             "original bounded prompt", "previous answer", ["C02-B01"],
             ["range must be no more than ten lines"], []
         )
-        self.assertIn("одну–десять последовательных строк", prompt)
+        self.assertIn("одну–десять последовательных локальных строк", prompt)
         self.assertIn("Не возвращай поле PART:, ЦИТАТА", prompt)
-        self.assertIn("runner проверит диапазон", prompt)
+        self.assertIn("runner проверит единственную ссылку", prompt)
         self.assertNotIn("20–500 символов", prompt)
         self.assertNotIn("runner разрешит цитату в локальный диапазон", prompt)
     def test_retry_prompt_includes_exact_source_lines_and_requests_only_a_range(self):
@@ -1149,7 +1299,7 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         self.assertIn("0026 | Exact source line one.", prompt)
         self.assertIn("Выбери один короткий диапазон из этих строк", prompt)
         self.assertIn("Не возвращай поле PART:, ЦИТАТА", prompt)
-        self.assertIn("runner проверит диапазон", prompt)
+        self.assertIn("runner проверит единственную ссылку", prompt)
         self.assertNotIn("Верни PART: PART-NNN.md", prompt)
         self.assertNotIn("runner сам вычислит локальный диапазон", prompt)
 
@@ -1564,6 +1714,76 @@ class SourceCoverageCaseNormalizationTests(unittest.TestCase):
             runner.contract_resolve_quote_to_source(
                 "NAGAPLAS / Bimob — INDEPENDENT ENGINEERING AUDIT REPORT (V2)", files
             )
+
+class OverwideFindingRangeTests(unittest.TestCase):
+    def test_contract_output_rejects_finding_citation_over_ten_lines(self):
+        report = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B01**",
+            "Описание: A claim that requires source support.",
+            "Ссылка: PART-005.md:0001-0011",
+            "ЦИТАТА: «Source line one.»"
+        ])
+        source = "\n".join(
+            f"{number:04d} | " + ("Source line one." if number == 1 else f"Source line {number}.")
+            for number in range(1, 20)
+        )
+        issues = runner.contract_output_issues(report, [("PART-005.md", source)])
+        self.assertTrue(any("C02-B01" in issue and "десять локальных строк" in issue for issue in issues))
+
+    def test_overwide_original_finding_range_is_invalid_for_repair_routing(self):
+        files = [
+            ("PART-005.md", "\n".join(
+                f"{number:04d} | Part five line {number}." for number in range(1, 150)
+            )),
+            ("PART-006.md", "\n".join(
+                f"{number:04d} | Part six line {number}." for number in range(1, 120)
+            ))
+        ]
+        original = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B01**",
+            "Описание: Missing physical boundary definition.",
+            "Ссылка: PART-005.md:0001-0110",
+            "ЦИТАТА: «unverified quote»"
+        ])
+        prompt = runner.contract_evidence_repair_prompt(["C02-B01"], [], files, original)
+        self.assertIn("исходная ссылка отсутствует в локальной нумерации или превышает десять строк", prompt)
+        self.assertIn("===== SOURCE FILE: PART-005.md =====", prompt)
+        self.assertIn("===== SOURCE FILE: PART-006.md =====", prompt)
+        self.assertIn("[INVALID ORIGINAL LOCATOR REMOVED]", prompt)
+        self.assertNotIn("Ссылка: PART-005.md:0001-0110", prompt)
+
+    def test_retry_removes_overwide_original_range_and_explains_unsupported_limit(self):
+        files = [
+            ("PART-005.md", "\n".join(
+                f"{number:04d} | Part five line {number}." for number in range(1, 150)
+            )),
+            ("PART-006.md", "\n".join(
+                f"{number:04d} | Part six line {number}." for number in range(1, 120)
+            ))
+        ]
+        original_prompt = "\n".join([
+            "===== ORIGINAL FINDING: C02-B01 =====",
+            "C02-B01",
+            "Ссылка: PART-005.md:0001-0110",
+            "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:",
+            "===== SOURCE FILE: PART-005.md ====="
+        ])
+        prompt = runner.contract_finding_evidence_retry_prompt(
+            original_prompt,
+            "rejected answer",
+            ["C02-B01"],
+            ["Finding C02-B01 contains an invalid local source range."],
+            files
+        )
+        self.assertIn("Исходная ссылка этого Finding недопустима", prompt)
+        self.assertIn("PART-005.md:0001-0110 недопустим", prompt)
+        self.assertNotIn("Ссылка: PART-005.md:0001-0110", prompt)
+        self.assertNotIn("EXACT SOURCE RANGE: PART-005.md:0001-0110", prompt)
+        self.assertIn("[INVALID ORIGINAL SOURCE CONTEXT REMOVED]", prompt)
+
 
 class InvalidCitationRepairTargetTests(unittest.TestCase):
     def test_missing_local_source_range_is_attributed_to_owning_finding(self):
@@ -2161,7 +2381,7 @@ class ContractOutputGateTests(unittest.TestCase):
         answer = "\n".join([
             "## FINDINGS",
             "### BLOCKER (ID: C02-B01): convex sector counterexample",
-            "Evidence PART-003.md:7-28.",
+            "Evidence PART-003.md:7-16.",
             "ЦИТАТА: «Это неверно для разрешённых предложением произвольных положительных»",
             "SCOPE: PART-001.md:1-1; PART-002.md:1-1; PART-004.md:1-1"
         ])
@@ -2767,7 +2987,39 @@ class PathSafetyTests(unittest.TestCase):
 
 
 class ContractContinuationTests(unittest.TestCase):
+    @patch.object(runner, "gh")
+    def test_gh_all_pages_finds_marker_beyond_first_hundred_comments(self, mock_gh):
+        first_page = [{"body": "old-" + str(i)} for i in range(100)]
+        second_page = [{"body": "older-" + str(i)} for i in range(100)]
+        marker = {"user": {"login": "github-actions[bot]"}, "body": "<!-- stage-success -->"}
+        mock_gh.side_effect = [first_page, second_page, [marker]]
+        comments = runner.gh_all_pages(
+            "2nw8m4zf5y-jpg/NAGAPLAS-EAX", "issues/3/comments", "token"
+        )
+        self.assertEqual(201, len(comments))
+        self.assertIn(marker, comments)
+        self.assertEqual(
+            [
+                "issues/3/comments?per_page=100&page=1",
+                "issues/3/comments?per_page=100&page=2",
+                "issues/3/comments?per_page=100&page=3"
+            ],
+            [call.args[1] for call in mock_gh.call_args_list]
+        )
+
+    @patch.object(runner, "gh")
+    def test_gh_all_pages_rejects_non_list_response(self, mock_gh):
+        mock_gh.return_value = {"message": "unexpected"}
+        with self.assertRaisesRegex(ValueError, "did not return a list"):
+            runner.gh_all_pages("owner/repo", "issues/3/comments", "token")
+
     def test_batch_chain_is_strictly_sequential_and_finite(self):
+        self.assertTrue(runner.contract_is_descendant_issue(3, 5))
+        self.assertTrue(runner.contract_is_descendant_issue(5, 6))
+        self.assertTrue(runner.contract_is_descendant_issue(5, 9))
+        self.assertTrue(runner.contract_is_descendant_issue(8, 9))
+        self.assertFalse(runner.contract_is_descendant_issue(5, 3))
+        self.assertFalse(runner.contract_is_descendant_issue(4, 5))
         self.assertEqual(5, runner.contract_batch_next_issue(3))
         self.assertEqual(6, runner.contract_batch_next_issue(5))
         self.assertEqual(7, runner.contract_batch_next_issue(6))
@@ -2778,6 +3030,7 @@ class ContractContinuationTests(unittest.TestCase):
     def test_dispatch_context_requires_bot_and_exact_predecessor(self):
         event = {"inputs": {
             "issue_number": "6",
+            "root_issue_number": "3",
             "root_run_id": "100",
             "parent_run_id": "101",
             "parent_issue_number": "5"
@@ -2786,6 +3039,7 @@ class ContractContinuationTests(unittest.TestCase):
         self.assertEqual(
             {
                 "issue_number": 6,
+                "root_issue_number": 3,
                 "root_run_id": 100,
                 "parent_run_id": 101,
                 "parent_issue_number": 5
@@ -2799,9 +3053,10 @@ class ContractContinuationTests(unittest.TestCase):
 
     def test_dispatch_context_rejects_nonpositive_and_unknown_issue_numbers(self):
         for inputs in (
-            {"issue_number": "10", "root_run_id": "1", "parent_run_id": "2", "parent_issue_number": "9"},
-            {"issue_number": "6", "root_run_id": "0", "parent_run_id": "2", "parent_issue_number": "5"},
-            {"issue_number": "six", "root_run_id": "1", "parent_run_id": "2", "parent_issue_number": "5"}
+            {"issue_number": "10", "root_issue_number": "3", "root_run_id": "1", "parent_run_id": "2", "parent_issue_number": "9"},
+            {"issue_number": "6", "root_issue_number": "3", "root_run_id": "0", "parent_run_id": "2", "parent_issue_number": "5"},
+            {"issue_number": "six", "root_issue_number": "3", "root_run_id": "1", "parent_run_id": "2", "parent_issue_number": "5"},
+            {"issue_number": "6", "root_issue_number": "4", "root_run_id": "1", "parent_run_id": "2", "parent_issue_number": "5"}
         ):
             self.assertIsNone(
                 runner.contract_dispatch_context({"inputs": inputs}, "github-actions[bot]")
@@ -2827,6 +3082,7 @@ class ContractContinuationTests(unittest.TestCase):
     def test_continuation_requires_owner_root_and_both_success_markers(self, mock_gh):
         event = {"inputs": {
             "issue_number": "6",
+            "root_issue_number": "3",
             "root_run_id": "100",
             "parent_run_id": "101",
             "parent_issue_number": "5"
@@ -2862,9 +3118,42 @@ class ContractContinuationTests(unittest.TestCase):
         )
 
     @patch.object(runner, "gh")
+    def test_continuation_accepts_root_marker_on_later_comment_page(self, mock_gh):
+        event = {"inputs": {
+            "issue_number": "6",
+            "root_issue_number": "5",
+            "root_run_id": "100",
+            "parent_run_id": "100",
+            "parent_issue_number": "5"
+        }}
+        root = {
+            "path": runner.CONTRACT_WORKFLOW_PATH,
+            "head_branch": "main",
+            "status": "completed",
+            "conclusion": "success",
+            "event": "issue_comment",
+            "actor": {"login": "2nw8m4zf5y-jpg"}
+        }
+        root_marker = "<!-- nagaplas-contract-stage-success:5:100:100 -->"
+        page1 = [{"user": {"login": "github-actions[bot]"}, "body": "old-" + str(i)} for i in range(100)]
+        page2 = [{"user": {"login": "github-actions[bot]"}, "body": "old2-" + str(i)} for i in range(100)]
+        page3 = [{"user": {"login": "github-actions[bot]"}, "body": root_marker}]
+        mock_gh.side_effect = [
+            root, root,
+            page1, page2, page3,
+            page1, page2, page3
+        ]
+        self.assertTrue(
+            runner.is_authorized_workflow_continuation(
+                event, "2nw8m4zf5y-jpg/NAGAPLAS-EAX", "token", "github-actions[bot]"
+            )
+        )
+
+    @patch.object(runner, "gh")
     def test_continuation_rejects_missing_parent_success_marker(self, mock_gh):
         event = {"inputs": {
             "issue_number": "6",
+            "root_issue_number": "3",
             "root_run_id": "100",
             "parent_run_id": "101",
             "parent_issue_number": "5"
@@ -2893,6 +3182,99 @@ class ContractContinuationTests(unittest.TestCase):
             runner.is_authorized_workflow_continuation(
                 event, "2nw8m4zf5y-jpg/NAGAPLAS-EAX", "token", "github-actions[bot]"
             )
+        )
+
+
+class InvalidOriginalRangeConsistencyTests(unittest.TestCase):
+    def test_overwide_original_range_is_not_an_allowed_source_boundary(self):
+        report = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B01**",
+            "PART-007.md:62-74",
+            "### MAJOR FINDINGS",
+            "1. **ID: C02-M01**",
+            "PART-007.md:80-89"
+        ])
+        self.assertEqual(
+            {
+                "C02-B01": [],
+                "C02-M01": [("PART-007.md", 80, 89)]
+            },
+            runner.contract_finding_source_ranges(report)
+        )
+
+    def test_mixed_valid_and_overwide_original_citations_invalidate_the_whole_boundary(self):
+        report = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B01**",
+            "PART-007.md:0001-0010",
+            "Additional locator PART-007.md:0020-0031"
+        ])
+        self.assertEqual({"C02-B01": []}, runner.contract_finding_source_ranges(report))
+
+    def test_overwide_original_range_allows_reviewed_range_remap_to_another_part(self):
+        original = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B01**",
+            "Описание: physical union model lacks normative support.",
+            "Ссылка: PART-007.md:0062-0074"
+        ])
+        files = [
+            ("PART-007.md", "\n".join(
+                f"{number:04d} | Part seven line {number}." for number in range(1, 120)
+            )),
+            ("PART-005.md", "\n".join(
+                f"{number:04d} | Part five line {number}." for number in range(1, 150)
+            ))
+        ]
+        normalized = runner.contract_normalize_finding_addendum_entries(
+            ["### C02-B01\nUNSUPPORTED: The original locator exceeds the ten-line evidence bound.\nREVIEWED SOURCE RANGE: PART-005.md:1-30"],
+            files,
+            original
+        )
+        self.assertIn("UNSUPPORTED:", normalized[0])
+        self.assertIn("REVIEWED SOURCE RANGE: PART-005.md:1-30", normalized[0])
+
+class UnsupportedAddendumSupersedesInvalidCitationTests(unittest.TestCase):
+    def test_unsupported_addendum_supersedes_missing_local_original_locator(self):
+        report = "\n".join([
+            "## FINDINGS",
+            "### OBSERVATION FINDINGS",
+            "1. **ID: C02-O01**",
+            "Описание: Numeric rounding guarantees are not established.",
+            "Ссылка: PART-006.md:0-4",
+            "ЦИТАТА: «unverified original quote»"
+        ])
+        addendum = "\n".join([
+            "## FINDING EVIDENCE ADDENDUM",
+            "### C02-O01",
+            "UNSUPPORTED: The original locator is invalid and no normative support is established.",
+            "REVIEWED SOURCE RANGE: PART-005.md:1-30"
+        ])
+        files = [
+            ("PART-005.md", "\n".join(
+                f"{number:04d} | Part five line {number}." for number in range(1, 31)
+            )),
+            ("PART-006.md", "\n".join(
+                f"{number:04d} | Part six line {number}." for number in range(1, 6)
+            ))
+        ]
+        issues = runner.contract_output_issues(report + "\n\n" + addendum, files)
+        self.assertFalse(any("C02-O01" in issue for issue in issues))
+
+class InvalidLocalOriginalRangeTests(unittest.TestCase):
+    def test_original_range_with_zero_line_is_invalid_against_local_part_manifest(self):
+        report = "\n".join([
+            "### OBSERVATION FINDINGS",
+            "1. **ID: C02-O01**",
+            "PART-006.md:0-4"
+        ])
+        source = "\n".join(
+            f"{number:04d} | Part six line {number}." for number in range(1, 6)
+        )
+        self.assertEqual(
+            {"C02-O01": []},
+            runner.contract_finding_source_ranges(report, [("PART-006.md", source)])
         )
 
 
@@ -2943,8 +3325,15 @@ class FindingSectionBoundaryTests(unittest.TestCase):
         self.assertFalse(any("Finding O02" in issue and "PART-003.md:111-120" in issue for issue in issues))
 
 
+    def test_contract_prompt_requires_one_verbatim_quote_and_one_citation_per_finding(self):
+        self.assertIn("ровно одну ссылку PART-NNN.md:СТРОКА-СТРОКА", runner.CONTRACT_SYSTEM)
+        self.assertIn("ЦИТАТА: «дословный непрерывный фрагмент", runner.CONTRACT_SYSTEM)
+        self.assertIn("не добавляй дополнительные supporting-range citations", runner.CONTRACT_SYSTEM)
+        self.assertIn("Не повторяй ссылку в других полях", runner.CONTRACT_SYSTEM)
+
+
     def test_contract_prompt_distinguishes_global_source_map_from_local_part_lines(self):
-        self.assertIn("НЕ является локальной нумерацией для цитат", runner.CONTRACT_SYSTEM)
+        self.assertRegex(runner.CONTRACT_SYSTEM, r"(?i)не является локальной нумерацией для цитат")
         self.assertIn("PART-001.md:0106-0109 недопустима", runner.CONTRACT_SYSTEM)
 
 

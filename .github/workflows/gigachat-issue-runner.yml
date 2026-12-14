@@ -15,6 +15,10 @@ on:
         description: "Next ADR-006 batch issue number (internal continuation only)"
         required: true
         type: number
+      root_issue_number:
+        description: "Owner-started root batch issue number"
+        required: true
+        type: number
       root_run_id:
         description: "Owner-authorized root run ID"
         required: true
