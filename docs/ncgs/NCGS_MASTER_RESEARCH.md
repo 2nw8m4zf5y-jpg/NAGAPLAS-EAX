@@ -393,3 +393,21 @@ The HRA-011 evidence, test, finding, requirements and document-sync registers we
 - GigaChat Runner PR run 49219406695: SUCCESS, 382 tests in 1.872s.
 The PR merge checkout is `46b291d3e303cd6e714581544642b30320d946bc`, parents main `46ffe107036aee3b8078387722dc10f7a75d6b98` and branch head 73cf8e.... The ten additional tests are inherited from merged PR #105 on main, as documented in E-058.
 
+## HRA-012 — Append-only event-store protocol model
+
+HRA-011 established that a valid hash chain can be truncated to a valid prefix without producing a hash error if no trusted external head/sequence is supplied. HRA-012 adds a finite abstract model:
+- frozen snapshot identity and tuple of immutable raw event bytes;
+- validation against separately supplied trusted head hash and expected sequence;
+- compare-and-swap expected-head precondition;
+- candidate identity, next sequence, previous hash, event schema and full-chain validation;
+- accepted append returns a new snapshot whose prior raw bytes are an exact prefix;
+- stale writers, sequence gaps, replay, identity drift, tampering and malformed snapshots fail closed.
+
+18 tests passed on EAX head `ee9ee28d9fbd34b86cb05e3651943a5e254be697`: push 390 tests (run 49220428620), PR 400 tests (run 49220436943), GigaChat Runner PR 400 tests (run 49220436997). The exact CI evidence is E-060.
+
+This is an abstract model, not a persistent backend. The trusted head checkpoint is an externally supplied assumption. The model does not prove that the checkpoint is protected, that event bytes and checkpoint update atomically, or that a real database/filesystem prevents update/delete/truncation across crashes and concurrent processes. AC-016 remains NOT EXECUTED end-to-end.
+
+## NCGS-F-017 — Append-only event-store implementation evidence gap
+
+The normative requirement is clear, but no persistent event-store implementation or protected head checkpoint is present in the current Documents source tree. HRA-012 supplies a candidate protocol model and a counterexample demonstrating why hash-chain validity alone cannot prove tail completeness. Persistent implementation and independent operational verification remain open.
+

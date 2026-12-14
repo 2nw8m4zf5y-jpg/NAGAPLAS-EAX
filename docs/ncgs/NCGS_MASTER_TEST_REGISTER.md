@@ -241,3 +241,22 @@ Verified on EAX head `351b65676d360899ce35f766c178e15aa5c996b8`: push run 491777
 | NCGS-T-164 | MANDATORY | F-014/F-016/AC-016 | Missing owner_decision_sha256 on any of five owner-controlled transitions | Schema validation rejects each event | Event-chain/JCS candidate oracle + owner-decision schema | PASS — E-058 |
 | NCGS-T-165 | MANDATORY | F-016/AC-016 | Invalid occurred_at date-time format | EVENT_SCHEMA_INVALID:occurred_at:format | Event-chain/JCS candidate oracle + FormatChecker | PASS — E-058 |
 | NCGS-T-166 | MANDATORY | F-016/AC-016 | Event from_state differs from preceding event to_state | STATE_CHAIN_DISCONTINUITY | Event-chain/JCS candidate oracle | PASS — E-058 |
+
+| NCGS-T-167 | MANDATORY | F-017/AC-016 | Empty store accepts valid INITIALIZE genesis | One event appended; next sequence 1 | Append-only event-store model | PASS — E-060 |
+| NCGS-T-168 | MANDATORY | F-017/AC-016 | Valid next event appended | Sequence increments; hash head advances | Append-only event-store model | PASS — E-060 |
+| NCGS-T-169 | MANDATORY | F-017/AC-016 | Append preserves prior raw event bytes as exact prefix | Old event tuple is unchanged prefix of new snapshot | Append-only event-store model | PASS — E-060 |
+| NCGS-T-170 | MANDATORY | F-017/AC-016 | Snapshot and append input are immutable | Input snapshot unchanged after accepted append | Append-only event-store model | PASS — E-060 |
+| NCGS-T-171 | MANDATORY | F-017/AC-016 | Stale compare-and-swap writer | STALE_EXPECTED_HEAD | Append-only event-store model | PASS — E-060 |
+| NCGS-T-172 | MANDATORY | F-016/F-017/AC-016 | Truncated valid prefix without external anchor | Self-contained chain verifier returns no errors (counterexample) | Event-chain verifier / append-only model | PASS — E-060 |
+| NCGS-T-173 | MANDATORY | F-017/AC-016 | Truncated snapshot against trusted head and sequence | TRUSTED_HEAD_MISMATCH and TRUSTED_SEQUENCE_MISMATCH | Append-only event-store model | PASS — E-060 |
+| NCGS-T-174 | MANDATORY | F-017/AC-016 | Wrong trusted head | TRUSTED_HEAD_MISMATCH | Append-only event-store model | PASS — E-060 |
+| NCGS-T-175 | MANDATORY | F-017/AC-016 | Wrong trusted sequence | TRUSTED_SEQUENCE_MISMATCH | Append-only event-store model | PASS — E-060 |
+| NCGS-T-176 | MANDATORY | F-017/AC-016 | Candidate sequence gap | CANDIDATE_SEQUENCE_NOT_NEXT | Append-only event-store model | PASS — E-060 |
+| NCGS-T-177 | MANDATORY | F-017/AC-016 | Candidate previous hash mismatch | CANDIDATE_PREVIOUS_HASH_MISMATCH | Append-only event-store model | PASS — E-060 |
+| NCGS-T-178 | MANDATORY | F-017/AC-016 | Contract/revision/spec_hash drift | CANDIDATE_IDENTITY_MISMATCH | Append-only event-store model | PASS — E-060 |
+| NCGS-T-179 | MANDATORY | F-017/AC-016 | Duplicate event ID replay | DUPLICATE_EVENT_ID | Append-only event-store model | PASS — E-060 |
+| NCGS-T-180 | MANDATORY | F-016/F-017/AC-016 | Tampered event hash | EVENT_HASH_MISMATCH | Append-only event-store model | PASS — E-060 |
+| NCGS-T-181 | MANDATORY | F-016/F-017/AC-016 | Schema-invalid candidate event | EVENT_SCHEMA_INVALID | Append-only event-store model | PASS — E-060 |
+| NCGS-T-182 | MANDATORY | F-017/AC-016 | Candidate must be raw bytes | CANDIDATE_EVENT_NOT_RAW_BYTES | Append-only event-store model | PASS — E-060 |
+| NCGS-T-183 | MANDATORY | F-017/AC-016 | Invalid existing snapshot fails closed | EXISTING_STORE_INVALID | Append-only event-store model | PASS — E-060 |
+| NCGS-T-184 | MANDATORY | F-017/AC-016 | Event collection must be immutable tuple of bytes | Mutable/list event collection rejected | Append-only event-store model | PASS — E-060 |

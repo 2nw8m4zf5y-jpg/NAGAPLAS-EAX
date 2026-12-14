@@ -134,3 +134,12 @@ EAX exact-head `30a6045e9e34669aecaa829d0ff5662fde622bb5` passed NCGS push and P
 
 After restoring the Master Research and Handoff artifact paths and synchronizing the evidence/test/findings registers, EAX head `73cf8eaac72e92bf2405c39413f1d39a14a2ac76` passed push NCGS CI (372 tests), PR NCGS CI (382 tests) and GigaChat Runner PR regression (382 tests). See E-059. No Documents source file changed.
 
+## F-017 / HRA-012 append-only event-store model synchronization
+
+EAX candidate-only files:
+- `.github/scripts/ncgs_append_only_event_store_model.py`
+- `.github/scripts/test_ncgs_append_only_event_store_model.py`
+- `docs/ncgs/reports/NCGS_HRA_012_APPEND_ONLY_EVENT_STORE.md`
+
+The model uses immutable raw-byte tuples, a trusted head hash and sequence, a compare-and-swap expected-head precondition, and full chain/schema validation before returning a new snapshot. It proves only the abstract transition model. It does not implement persistent storage, transactionality, crash recovery, cross-process locking or a protected external checkpoint. No Documents source changed.
+

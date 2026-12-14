@@ -52,3 +52,13 @@ Continue from F-016, not from a blank audit:
 ## Artifact integrity
 
 The Master Research document was restored from a verified historical Git blob after detecting that the live Master Research and Handoff paths had both been overwritten with Evidence Register content. The dedicated Evidence Register remains separate. The correction and provenance are recorded in `NCGS_MASTER_RESEARCH.md` under EAX-ART-001. Prior mistaken blobs remain in Git history.
+
+## HRA-012 / F-017 verified checkpoint
+
+- Current verified research code head: `ee9ee28d9fbd34b86cb05e3651943a5e254be697`.
+- Push run 49220428620: SUCCESS, 390 tests; PR run 49220436943: SUCCESS, 400 tests; GigaChat Runner PR run 49220436997: SUCCESS, 400 tests.
+- 18 append-only event-store model tests passed.
+- Important counterexample: truncated valid prefix passes self-contained hash-chain verification; trusted external head+sequence detects the truncation.
+- This is an abstract model only. Persistent backend, protected checkpoint, atomic commit, crash recovery and real concurrency are not implemented.
+- Next: prototype a persistent transactional backend in EAX only, with append-only triggers and compare-and-swap, then attack crash/fork/truncation behavior. Do not change Documents normative text or claim AC-016 complete.
+

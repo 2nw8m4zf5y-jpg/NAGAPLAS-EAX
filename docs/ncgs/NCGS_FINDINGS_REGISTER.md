@@ -231,3 +231,9 @@ Exact-head CI PASS on EAX `30a6045e9e34669aecaa829d0ff5662fde622bb5`: push run 4
 
 Status remains CANDIDATE VERIFIED IN RESEARCH CI / NOT PRODUCTION-VERIFIED. AC-016 is not satisfied until immutable append-only persistence, transaction/fork/truncation controls, transition guard integration and trusted actor/decision authority are verified. AC-017 is not satisfied until canonicalization vectors pass on separate supported OS/runtime environments. No Documents file changed.
 
+| NCGS-F-017 | HIGH | Append-only event-store integrity / implementation evidence | Rev0.3.2 §24.3 requires immutable append-only lifecycle transition events; HRA-011 shows a valid hash-chain prefix cannot reveal tail truncation without an external trusted head/sequence | Hash-chain verification proves internal consistency of supplied bytes, not persistent append-only behavior, tail completeness, atomicity or concurrency safety | EAX HRA-012 adds an abstract immutable snapshot/CAS/trusted-checkpoint model and 18 tests. No persistent backend or protected external checkpoint is implemented. | OPEN / CANDIDATE MODEL VERIFIED / NOT PRODUCTION-VERIFIED |
+
+### NCGS-F-017 — Append-only event-store verification gap
+
+A self-contained hash chain cannot detect truncation of a valid suffix: the remaining prefix still verifies. HRA-012 adds a candidate protocol model that binds a snapshot to a separately trusted head hash and expected sequence, rejects stale compare-and-swap writers, preserves prior event bytes as an exact prefix and rejects invalid candidates. This does not establish a real persistent store. A protected checkpoint, atomic event+head commit, crash recovery and actual concurrency behavior remain unimplemented and unverified. AC-016 remains NOT EXECUTED end-to-end.
+

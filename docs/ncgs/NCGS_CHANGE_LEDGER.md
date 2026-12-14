@@ -129,3 +129,16 @@ After HRA-011 registers, Master Research and Handoff were restored/updated, exac
 - PR merge checkout `46b291d3e303cd6e714581544642b30320d946bc`, parents main `46ffe107036aee3b8078387722dc10f7a75d6b98` + branch head `73cf8e...`.
 - Research artifact recovery did not alter source code or normative Documents files. PR #96 remains OPEN / DRAFT / UNMERGED.
 
+| NCGS-CHG-025 | Model append-only event-store invariants and tail-truncation detection | CANDIDATE VERIFIED / NOT PRODUCTION-VERIFIED | NCGS-F-017; HRA-012; T-167..T-184 | EAX model/tests only | CI PASS — E-060 | Trusted checkpoint protection, persistent atomic CAS and crash/concurrency guarantees remain unimplemented; no Documents patch |
+
+## NCGS-CHG-025 exact-head CI verification
+
+EAX head `ee9ee28d9fbd34b86cb05e3651943a5e254be697`:
+- Push run `49220428620`, job `151420559616`: SUCCESS; 390 tests in 2.700s.
+- PR run `49220436943`, job `151420585199`: SUCCESS; 400 tests in 3.311s.
+- GigaChat Runner PR run `49220436997`, job `151420585356`: SUCCESS; 400 tests in 3.759s.
+- All 18 append-only event-store model tests passed.
+- PR merge checkout `ad90b0eef15e850871f1e1525ef16e82bacf5c8b`, parents main `46ffe107036aee3b8078387722dc10f7a75d6b98` + EAX head `ee9ee28...`.
+- The failed first attempt `49220331794` is preserved: assertion compared [] with (); corrected type assertion, no test removed.
+- No Documents source or main branch change.
+
