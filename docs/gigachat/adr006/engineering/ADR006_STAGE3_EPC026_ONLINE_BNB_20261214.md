@@ -87,3 +87,17 @@ Corrective failures were preserved:
 - Owner acceptance: NOT RECORDED.
 - Stage 3 / ADR-006: OPEN.
 - Implementation Gate: NOT AUTHORIZED.
+
+
+## 9. Documentation/evidence integration validation
+
+The Rev 3.1 contract, EC34 roadmap entry, EPC-026/EPC-031 register updates, operational ledger activity record and this proof dossier were committed together on the EAX documentation/evidence branch.
+
+- EAX PR #125 exact head: 205c66107f5cc037f43bf6b8debc582f84c2b833.
+- Workflow run: 49268926052.
+- Validate: SUCCESS.
+- Complete regression suite: 376 tests in 74.644 seconds, terminal OK.
+- Seven completion-ledger integrity tests: PASS.
+- Analyze: SKIPPED by pull_request event policy.
+
+The exact Rev 3.1 contract Git blob remains 9c8b842ff9e9335c4973ceee867eb83ca0f3bfb5 in both EAX and Documents PR #6. Documents Rev 3.0 remains preserved at blob 01f940339c417bbd5a224dd99a79a22cbac65bcc.
