@@ -244,7 +244,7 @@ All 21 witness backend tests passed. T-233's restore fixture now clears stale WA
 - No Documents file changed. T-303 is source-provenance verification only; no NCGS acceptance criterion closed.
 
 
-| NCGS-CHG-046 | Add cross-section regression characterization for lifecycle authority, typed guard evidence, review records, revision provenance, verification vocabulary and actor/writer distinction | EXACT-HEAD CI VERIFIED / REGISTER SYNCED | NCGS-T-304..T-309; E-096/E-097; exact Rev0.3.2-candidate-02 source snapshot | EAX tests and research registers only | PASS — E-096/E-097: 576 push / 604 PR / 604 GigaChat tests | No owner policy decision; no normative Documents mutation |
+| NCGS-CHG-046 | Add cross-section regression characterization for lifecycle authority, typed guard evidence, review records, revision provenance, verification vocabulary and actor/writer distinction | EXACT-HEAD CI VERIFIED / REGISTER SYNCED | NCGS-T-304..T-309; E-096/E-097/E-098; exact Rev0.3.2-candidate-02 source snapshot | EAX tests and research registers only | PASS — E-096/E-097/E-098: 576 push / 604 PR / 604 GigaChat tests | No owner policy decision; no normative Documents mutation |
 
 
 ## NCGS-CHG-046 exact-head verification — E-096
@@ -259,3 +259,8 @@ All 21 witness backend tests passed. T-233's restore fixture now clears stale WA
 ## NCGS-CHG-046 synchronized-head confirmation — E-097
 
 After the research findings, MTR and handoff were synchronized in commit `a4099176edd15bd2811b1bd9eb9e725a5777261d`, the full EAX suite was rerun on that exact head: push 49326629400/job 151784143494, 576 tests SUCCESS; PR 49326637934/job 151784169787, 604 tests SUCCESS; GigaChat 49326637907/job 151784169632, 604 tests SUCCESS (analyze skipped). PR merge checkout `aa69dcde9a0b0b2e36cf44d9cdd00302b37b22ea`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD. T-304..T-309 remain characterization findings; no normative Documents mutation or AC closure.
+
+
+## NCGS-CHG-046 final synchronized-head confirmation — E-098
+
+After the final research report/evidence synchronization at `1f6c3924ec946476539389e69fcecc7b04f79a80`, the complete suite passed again: push 49327121837/job 151785896539 (576 tests); PR 49327138476/job 151785954366 (604 tests); GigaChat 49327138410/job 151785954850 (604 tests). PR merge checkout `8bed39ce6b173d1edfbce9486b01a1d2c189d62f`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD. GigaChat analyze skipped. T-304..T-309 remain characterization only; no NCGS acceptance criterion closed.

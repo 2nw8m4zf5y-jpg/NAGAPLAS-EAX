@@ -297,3 +297,8 @@ Next research/testing: (1) baseline manifest deterministic derivation and unique
 ## 2026-12-14 handoff — synchronized verification E-097
 
 The latest verified research branch head is `a4099176edd15bd2811b1bd9eb9e725a5777261d`. E-097 confirms push/PR/GigaChat suites (576/604/604 tests, all SUCCESS) after CHG-046 registry synchronization. Read E-093..E-097 and MTR T-294..T-309. Current tranche is saved; no normative Documents source/schema changes and no NCGS acceptance criterion closed. Continue with new test vectors for baseline determinism, typed guard evidence resolution, general review authority, revision lineage/event storage and owner-controlled actor/writer/signer enforcement. Preserve every failed attempt, and do not infer owner policy or promote EAX candidates.
+
+
+## Latest continuation point — E-098
+
+Latest synchronized and exact-head-tested EAX commit: `1f6c3924ec946476539389e69fcecc7b04f79a80`. Push/PR/GigaChat suites: 576/604/604 tests, all SUCCESS; exact jobs and PR merge ancestry in E-098. Read E-093..E-098 and MTR T-294..T-309. Current tranche is saved; next research seams are baseline deterministic generation, typed lifecycle guard evidence, general review-record model, revision lineage/event storage, owner decision references and actor/writer/signer authority. Continue with GitHub tests and synchronization only; preserve every failed run and distinguish counterexample reproduction from conformance. MTR remains DRAFT / NOT FROZEN; no NCGS AC closed.

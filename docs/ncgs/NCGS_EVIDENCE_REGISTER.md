@@ -207,3 +207,6 @@
 
 
 | NCGS-E-097 | CHG-046 synchronized-head regression confirmation | EAX exact synchronized HEAD `a4099176edd15bd2811b1bd9eb9e725a5777261d`; push run 49326629400/job 151784143494; PR run 49326637934/job 151784169787; GigaChat run 49326637907/job 151784169632 | SUCCESS: 576 push tests, 604 PR tests, 604 GigaChat tests | Same T-304..T-309 suite rerun after register/report synchronization. PR merge checkout aa69dcde9a0b0b2e36cf44d9cdd00302b37b22ea, parents 65627f204275f984e2b133f7a7e912062b7a4a4c + branch HEAD. GigaChat analyze skipped. No source/schema changes. |
+
+
+| NCGS-E-098 | CHG-046 synchronized evidence head | EAX exact HEAD `1f6c3924ec946476539389e69fcecc7b04f79a80`; push run 49327121837/job 151785896539; PR run 49327138476/job 151785954366; GigaChat run 49327138410/job 151785954850 | SUCCESS: 576 push tests, 604 PR tests, 604 GigaChat tests | All T-304..T-309 tests passed again after final report/evidence synchronization. PR merge checkout 8bed39ce6b173d1edfbce9486b01a1d2c189d62f, parents 65627f204275f984e2b133f7a7e912062b7a4a4c + branch HEAD. GigaChat analyze skipped. No source/schema changes. |

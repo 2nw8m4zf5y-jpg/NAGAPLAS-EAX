@@ -430,3 +430,8 @@ EAX HEAD `f6a0a664cb9ef6148125b8b47e21f8f62270377d`: push 576 tests SUCCESS; PR 
 ## CHG-046 synchronized-head confirmation — E-097
 
 The complete EAX regression suite was rerun after register synchronization on exact HEAD `a4099176edd15bd2811b1bd9eb9e725a5777261d`: push run 49326629400/job 151784143494, 576 tests SUCCESS; PR run 49326637934/job 151784169787, 604 tests SUCCESS; GigaChat run 49326637907/job 151784169632, 604 tests SUCCESS (analyze skipped). PR merge checkout `aa69dcde9a0b0b2e36cf44d9cdd00302b37b22ea`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD. This confirms the synchronized registers and cross-section tests coexist on the same verified head. It does not change the characterization-only nature of T-304..T-309 or close any NCGS AC.
+
+
+## Final synchronized-head confirmation — E-098
+
+Exact EAX HEAD `1f6c3924ec946476539389e69fcecc7b04f79a80` passed push 576 tests, PR 604 tests and GigaChat 604 tests. Runs/jobs: 49327121837/151785896539, 49327138476/151785954366, 49327138410/151785954850. PR merge checkout `8bed39ce6b173d1edfbce9486b01a1d2c189d62f`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD. GigaChat analyze skipped. E-098 confirms the synchronized registers and whole-contract report on the same tested head. No source schema changed; T-304..T-309 remain characterization findings; no AC closure.
