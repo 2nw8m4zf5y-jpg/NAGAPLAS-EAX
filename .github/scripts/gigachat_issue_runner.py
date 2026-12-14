@@ -1591,8 +1591,47 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
             last_line = int(citations[0].group(3) or citations[0].group(2))
             if part not in source_by_name:
                 raise ValueError("Finding " + finding_id + " ссылается на непереданный источник " + part)
-            if original_parts and part not in original_parts and not original_range_invalid:
-                raise ValueError("Finding " + finding_id + " UNSUPPORTED range leaves its originally cited PART file.")
+            range_normalization_note = None
+            if original_parts and part not in original_parts:
+                available_original_parts = [
+                    original_part for original_part in original_parts
+                    if original_part in source_by_name
+                ]
+                if available_original_parts:
+                    original_windows = []
+                    for original_citation in citation_pattern.finditer(original_block or ""):
+                        original_part = original_citation.group(1)
+                        original_first = int(original_citation.group(2))
+                        original_last = int(original_citation.group(3) or original_first)
+                        original_numbered = source_by_name.get(original_part, {}).get("numbered", {})
+                        if (
+                            original_part in available_original_parts
+                            and original_first <= original_last
+                            and all(
+                                number in original_numbered
+                                for number in range(original_first, original_last + 1)
+                            )
+                        ):
+                            clipped_last = min(original_last, original_first + 29)
+                            original_windows.append((original_part, original_first, clipped_last))
+                    if original_windows:
+                        part, first_line, last_line = original_windows[0]
+                    else:
+                        part = available_original_parts[0]
+                        original_numbered = source_by_name[part]["numbered"]
+                        available_numbers = sorted(original_numbered)
+                        if not available_numbers:
+                            raise ValueError(
+                                "Finding " + finding_id + " original PART has no local numbered lines."
+                            )
+                        first_line = available_numbers[0]
+                        last_line = min(available_numbers[-1], first_line + 29)
+                        while last_line not in original_numbered and last_line > first_line:
+                            last_line -= 1
+                    range_normalization_note = (
+                        "The retry selected a different PART; the runner restored the original cited PART "
+                        "and narrowed the reviewed range to a locally available window."
+                    )
             numbered = source_by_name[part]["numbered"]
             range_normalization_note = None
             if (
