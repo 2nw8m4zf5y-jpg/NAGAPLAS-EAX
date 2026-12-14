@@ -534,22 +534,28 @@ def solve_coupled_algebraic_vertex_reference(
         max_total_relaxation_combinations=250000,
         max_relaxation_depth=2,
         max_total_relaxation_certificate_combinations=250000):
-    """Enumerate exact algebraic LP vertices but fail closed pending certificates.
+    """Solve the bounded exact reference LP and emit proof-carrying search evidence.
 
     pair_results maps (i_id, j_id) to a PairwiseAlgebraicResult. Both
     orientations are mandatory and every piece must use one shared field.
     edges contain (a_id, b_id, exact_length). external_stations contains exact
     rational fixed values for every endpoint in I_E minus I_P. No default or
-    inferred station value is permitted. max_assignments bounds the Cartesian
-    piece assignments, max_combinations bounds bases per assignment, and
-    max_total_combinations bounds the aggregate assignment-times-basis work.
+    inferred station value is permitted.
 
-    The common-slack LP is assembled and enumerated over the ordered field K.
-    Each assignment receives an exact primal/dual or normalized Farkas proof.
-    A separate verifier reconstructs the LP and checks every identity before
-    FEASIBLE or STRICT_SUFFICIENT_SYSTEM_INFEASIBLE is returned. The proof
-    certifies the primary delta objective only; secondary tie-breaks remain
-    deterministic diagnostics and are explicitly not certificate claims.
+    The reference solver exhaustively enumerates complete active-piece
+    assignments to establish the exact primary incumbent and secondary
+    lexicographic optimum. It then emits a post-hoc search tree. At configured
+    prefix depths, each partial LP relaxation is reconstructed from base
+    constraints plus only the assigned pair-piece constraints. Feasible
+    relaxations carry exact primal/dual upper-bound proofs; infeasible
+    relaxations carry normalized Farkas proofs. Bound pruning is permitted
+    only for an exact upper bound strictly below the verified primary
+    incumbent; equal bounds remain expanded for secondary-optimum completeness.
+
+    This is proof-carrying post-hoc pruning, not runtime branch-and-bound
+    acceleration. Deeper prefixes are expanded without LP pruning. Full-tree
+    nodes, aggregate relaxation vertex bases, and relaxation-certificate
+    search attempts have separate fail-closed limits.
     """
     if (not isinstance(max_search_tree_nodes, int)
             or isinstance(max_search_tree_nodes, bool)
