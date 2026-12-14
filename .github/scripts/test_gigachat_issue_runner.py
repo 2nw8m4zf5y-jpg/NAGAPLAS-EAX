@@ -2873,6 +2873,12 @@ class ContractContinuationTests(unittest.TestCase):
             runner.gh_all_pages("owner/repo", "issues/3/comments", "token")
 
     def test_batch_chain_is_strictly_sequential_and_finite(self):
+        self.assertTrue(runner.contract_is_descendant_issue(3, 5))
+        self.assertTrue(runner.contract_is_descendant_issue(5, 6))
+        self.assertTrue(runner.contract_is_descendant_issue(5, 9))
+        self.assertTrue(runner.contract_is_descendant_issue(8, 9))
+        self.assertFalse(runner.contract_is_descendant_issue(5, 3))
+        self.assertFalse(runner.contract_is_descendant_issue(4, 5))
         self.assertEqual(5, runner.contract_batch_next_issue(3))
         self.assertEqual(6, runner.contract_batch_next_issue(5))
         self.assertEqual(7, runner.contract_batch_next_issue(6))
@@ -2883,6 +2889,7 @@ class ContractContinuationTests(unittest.TestCase):
     def test_dispatch_context_requires_bot_and_exact_predecessor(self):
         event = {"inputs": {
             "issue_number": "6",
+            "root_issue_number": "3",
             "root_run_id": "100",
             "parent_run_id": "101",
             "parent_issue_number": "5"
@@ -2891,6 +2898,7 @@ class ContractContinuationTests(unittest.TestCase):
         self.assertEqual(
             {
                 "issue_number": 6,
+                "root_issue_number": 3,
                 "root_run_id": 100,
                 "parent_run_id": 101,
                 "parent_issue_number": 5
@@ -2904,9 +2912,10 @@ class ContractContinuationTests(unittest.TestCase):
 
     def test_dispatch_context_rejects_nonpositive_and_unknown_issue_numbers(self):
         for inputs in (
-            {"issue_number": "10", "root_run_id": "1", "parent_run_id": "2", "parent_issue_number": "9"},
-            {"issue_number": "6", "root_run_id": "0", "parent_run_id": "2", "parent_issue_number": "5"},
-            {"issue_number": "six", "root_run_id": "1", "parent_run_id": "2", "parent_issue_number": "5"}
+            {"issue_number": "10", "root_issue_number": "3", "root_run_id": "1", "parent_run_id": "2", "parent_issue_number": "9"},
+            {"issue_number": "6", "root_issue_number": "3", "root_run_id": "0", "parent_run_id": "2", "parent_issue_number": "5"},
+            {"issue_number": "six", "root_issue_number": "3", "root_run_id": "1", "parent_run_id": "2", "parent_issue_number": "5"},
+            {"issue_number": "6", "root_issue_number": "4", "root_run_id": "1", "parent_run_id": "2", "parent_issue_number": "5"}
         ):
             self.assertIsNone(
                 runner.contract_dispatch_context({"inputs": inputs}, "github-actions[bot]")
@@ -2932,6 +2941,7 @@ class ContractContinuationTests(unittest.TestCase):
     def test_continuation_requires_owner_root_and_both_success_markers(self, mock_gh):
         event = {"inputs": {
             "issue_number": "6",
+            "root_issue_number": "3",
             "root_run_id": "100",
             "parent_run_id": "101",
             "parent_issue_number": "5"
@@ -2969,10 +2979,11 @@ class ContractContinuationTests(unittest.TestCase):
     @patch.object(runner, "gh")
     def test_continuation_accepts_root_marker_on_later_comment_page(self, mock_gh):
         event = {"inputs": {
-            "issue_number": "5",
+            "issue_number": "6",
+            "root_issue_number": "5",
             "root_run_id": "100",
             "parent_run_id": "100",
-            "parent_issue_number": "3"
+            "parent_issue_number": "5"
         }}
         root = {
             "path": runner.CONTRACT_WORKFLOW_PATH,
@@ -2982,7 +2993,7 @@ class ContractContinuationTests(unittest.TestCase):
             "event": "issue_comment",
             "actor": {"login": "2nw8m4zf5y-jpg"}
         }
-        root_marker = "<!-- nagaplas-contract-stage-success:3:100:100 -->"
+        root_marker = "<!-- nagaplas-contract-stage-success:5:100:100 -->"
         page1 = [{"user": {"login": "github-actions[bot]"}, "body": "old-" + str(i)} for i in range(100)]
         page2 = [{"user": {"login": "github-actions[bot]"}, "body": "old2-" + str(i)} for i in range(100)]
         page3 = [{"user": {"login": "github-actions[bot]"}, "body": root_marker}]
@@ -3001,6 +3012,7 @@ class ContractContinuationTests(unittest.TestCase):
     def test_continuation_rejects_missing_parent_success_marker(self, mock_gh):
         event = {"inputs": {
             "issue_number": "6",
+            "root_issue_number": "3",
             "root_run_id": "100",
             "parent_run_id": "101",
             "parent_issue_number": "5"
