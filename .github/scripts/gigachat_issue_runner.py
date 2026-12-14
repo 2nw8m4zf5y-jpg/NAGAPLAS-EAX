@@ -1779,7 +1779,7 @@ def contract_finding_evidence_retry_prompt(original_prompt, previous_answer, fin
             retry_source_prompt = (
                 retry_source_prompt.split(source_context_marker, 1)[0]
                 + source_context_marker
-                + "\\n[INVALID ORIGINAL SOURCE CONTEXT REMOVED]"
+                + "\n[INVALID ORIGINAL SOURCE CONTEXT REMOVED]"
             )
     source_context_marker = "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:"
     original_source_context = (
