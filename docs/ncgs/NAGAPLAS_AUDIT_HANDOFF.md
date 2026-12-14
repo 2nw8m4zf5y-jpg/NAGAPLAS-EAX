@@ -370,3 +370,15 @@ The initial failing runs on commits `b10e6e8`, `e05e257`, `6cd1a21`, `a98c8e4` a
 Documents branch HEAD is `1e97bdd17fc838277fa1d0786ca3ef7811460de3`; Rev0.3.2 source blob `2eab2b84e087d60aba96e736aa000d7ae119d95d` and historical Rev0.2.0 blob `d5daba603be0a4a0ee81073b936bedb9f8170b91` remain unchanged. Documents PR #4 and EAX PR #96 remain OPEN / DRAFT / UNMERGED. No normative source/schema changed; no NCGS AC closed; MTR remains DRAFT / NOT FROZEN.
 
 Next bounded action: T-321, authenticate guard_context from exact contract metadata and event identity. Preserve caller-supplied context as untrusted until cross-record provenance is verified. Continue afterward with cryptographic reviewer signatures/trust, general review-record lifecycle, event-store durability, role separation, semantic revision classification, and owner decision T-328. Actual Rev0.2.0 bootstrap remains blocked on real approval/event/registry/pilot artifacts.
+
+## HRA-026 Documents sync verified — E-118
+
+HRA-026's NON-NORMATIVE memo is persisted and read back in Documents PR #4:
+- Path: `contracts/NCGS/research/NCGS_AUDIT_SYNC_2026-12-14_HRA-026.md`.
+- Documents commit `67fedf396a6befb6e3ae4175267362ec724202de`; blob `d324af33ac43f909be4c79960f898092a129a179`.
+- Documents push 49386147185/job 151997619065: 13 tests SUCCESS.
+- Documents PR 49386162312/job 151997668903: 13 tests SUCCESS.
+- Exact memo read-back verified. Documents Rev0.3.2 source blob `2eab2b84e087d60aba96e736aa000d7ae119d95d` and historical Rev0.2.0 blob `d5daba603be0a4a0ee81073b936bedb9f8170b91` remain unchanged.
+- Documents PR #4 remains OPEN / DRAFT / UNMERGED.
+
+EAX E-118 records final synchronized HRA-026 CI at HEAD `ea10f685464b7f84ed7640df7e0aa02d3af59f3c`: push 703, NCGS PR 731, GigaChat validate 731, all SUCCESS; analyze SKIPPED. The next code/research seam is T-321: authenticate guard_context from exact contract metadata and event identity. T-320 remains PARTIAL because the resolver has no live GitHub API adapter and the complete real artifact set was not resolved. MTR remains DRAFT / NOT FROZEN; no NCGS AC closed.

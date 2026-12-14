@@ -760,3 +760,7 @@ The T-320 candidate has advanced from shape-only validation to an executable exa
 Seven new resolver tests pass. Exact EAX HEAD `a338240a3ba1dda9f90267edbf8c758c8d24a191`: push run 49385276122/job 151994532887 (703 tests), NCGS PR run 49385291216/job 151994587912 (731 tests), GigaChat validate run 49385291200/job 151994585665 (731 tests), all SUCCESS; analyze job 151994588877 SKIPPED. Push checked out exact HEAD. PR merge checkout `083027f3d1da897b6d5386853d8f858b0b77c636`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD.
 
 Limit: the resolver is callback-driven; no live GitHub API adapter and no complete real baseline evidence set have been resolved by this candidate. The normative source baseline schema still lacks the provenance object; no Documents source/schema was changed. F-026 remains OPEN / PARTIALLY MITIGATED; T-320 PARTIAL; no NCGS AC closed; MTR remains DRAFT / NOT FROZEN.
+
+### HRA-026 Documents synchronization — E-118
+
+The NON-NORMATIVE HRA-026 memo is persisted and read back in Documents PR #4 at `contracts/NCGS/research/NCGS_AUDIT_SYNC_2026-12-14_HRA-026.md`; commit `67fedf396a6befb6e3ae4175267362ec724202de`, blob `d324af33ac43f909be4c79960f898092a129a179`. Documents push and PR validation each passed 13 tests (runs 49386147185/job 151997619065 and 49386162312/job 151997668903). Rev0.3.2 and historical Rev0.2.0 source blobs remain unchanged. Documents PR #4 remains OPEN / DRAFT / UNMERGED. T-320 remains PARTIAL; no NCGS AC closed.
