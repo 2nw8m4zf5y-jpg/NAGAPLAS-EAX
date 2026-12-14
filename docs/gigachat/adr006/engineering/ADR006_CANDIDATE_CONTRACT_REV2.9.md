@@ -840,6 +840,6 @@ The solver accepts `max_search_tree_nodes` (default 250,000). If the exact prefl
 
 This is a complete **unpruned** search tree. It performs no partial-node LP relaxation and no branch pruning. It therefore does not implement EPC-026 safe branch-and-bound. No branch is discarded, so no partial-node dual upper-bound or Farkas prune witness is claimed.
 
-EPC-027 is PARTIALLY IMPLEMENTED / CI-VERIFIED for explicit unpruned tree coverage together with the existing algebraic primary/secondary assignment certificates. The complete EPC-027 acceptance and EPC-026 pruning obligations remain OPEN until proof-carrying partial-node relaxations, safe pruning rules, and their independent verification are implemented.
+EPC-027 is IMPLEMENTED / EXACT-HEAD CI-VERIFIED for the declared finite bounded multi-pair algebraic model: primary primal/dual/Farkas objects, sequential secondary certificates, and complete unpruned search-tree coverage are all checked by the independent verifier. Integration review, independent audit and owner acceptance remain open. EPC-026 safe partial-node relaxation and pruning obligations remain NOT IMPLEMENTED.
 
 General-oblique coupled EPC, R-10 cutoff generation, R-27 physical ownership policy, production geometry, Native/Kotlin parity, target ABI conformance, Independent Auditor acceptance and owner acceptance remain open. Stage 3 and ADR-006 remain OPEN; Implementation Gate remains NOT AUTHORIZED.
