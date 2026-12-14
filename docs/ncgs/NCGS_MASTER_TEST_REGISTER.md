@@ -456,3 +456,19 @@ Five tests (T-285..T-289) were added because AC-019 requires derived evidence va
 | NCGS-T-293 | MANDATORY | F-024 / AC-021 | Human reviewer and attestation decision constraints | Non-human reviewer, rejected decision, missing identity/scope/checklist, failed checklist or malformed signature metadata rejected | Independent attestation semantic verifier | PASS — E-091 / E-092 (CRYPTOGRAPHIC AUTHENTICITY NOT TESTED) |
 
 Four bounded test groups (T-290..T-293) were added after inspection showed the HRA-019 candidate validator checked only a non-empty attestation reference and did not resolve or bind the separate attestation record. MTR remains DRAFT / NOT FROZEN.
+
+
+
+## NCGS-CHG-044 — whole-contract source-schema false-acceptance and lifecycle identity characterization
+
+| NCGS-T-294 | MANDATORY | Cross-schema / 52-field scan | Traverse all seven source schemas and validate every required unconstrained string against empty input | Exactly 52 required string properties are unconstrained and accept empty values | Draft 2020-12 property-schema traversal | NOT EXECUTED — pending exact-head GitHub CI |
+| NCGS-T-295 | MANDATORY | F-028 candidate / AC-021 | Complete automated-test evidence record with empty repository, command, stdout/stderr, environment, artifact ID/URI/media type | Source evidence schema accepts the false-complete record | Draft 2020-12 source-schema validation | NOT EXECUTED — pending exact-head GitHub CI |
+| NCGS-T-296 | MANDATORY | F-013 / baseline manifest | Duplicate unresolved conflict; duplicate contract/revision pair; non-SemVer revision; malformed transition head | Source baseline schema accepts all four conditions | Draft 2020-12 source-schema validation | NOT EXECUTED — pending exact-head GitHub CI |
+| NCGS-T-297 | MANDATORY | F-010 / F-015 relation model | Whitespace-only required relation strings and non-SemVer target_revision | Source relation item schema accepts the counterexample | Draft 2020-12 nested-schema validation | NOT EXECUTED — pending exact-head GitHub CI |
+| NCGS-T-298 | MANDATORY | F-021 / cross-schema lexical constraints | Empty delegation/principal/delegate/scope/issuer/approval/signature identity fields | Source delegation schema accepts the counterexample | Draft 2020-12 source-schema validation | NOT EXECUTED — pending exact-head GitHub CI |
+| NCGS-T-299 | MANDATORY | F-024 / cross-schema lexical constraints | Empty human-attestation IDs, scope, checklist references, identity reference and signature values | Source attestation schema accepts the counterexample | Draft 2020-12 source-schema validation | NOT EXECUTED — pending exact-head GitHub CI |
+| NCGS-T-300 | MANDATORY | F-020 / cross-schema lexical constraints | Empty revocation IDs, target, reason, issuer and evidence reference | Source revocation schema accepts the counterexample | Draft 2020-12 source-schema validation | NOT EXECUTED — pending exact-head GitHub CI |
+| NCGS-T-301 | MANDATORY | Lifecycle oracle expected identity | Valid transition event with missing external current_spec_hash; wrong external hash as control | Missing external identity self-compares and accepts; explicit wrong identity is rejected | EAX lifecycle semantic oracle | NOT EXECUTED — pending exact-head GitHub CI |
+| NCGS-T-302 | MANDATORY | Lifecycle oracle expected identity | INITIALIZE and TRANSITION_REJECTED with wrong external spec_hash | Both event types bypass external expected-hash comparison | EAX lifecycle semantic oracle | NOT EXECUTED — pending exact-head GitHub CI |
+
+The nine tests above are characterization/counterexample tests: PASS means the stated false-acceptance behavior was reproduced in the current EAX research source, not that the source schema or oracle is conformant. No normative schema or lifecycle implementation is changed by this tranche. MTR remains DRAFT / NOT FROZEN.

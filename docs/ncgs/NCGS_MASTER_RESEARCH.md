@@ -636,3 +636,8 @@ HRA-024 register synchronization verified by E-092 on exact EAX HEAD a22605083ba
 ## 2026-12-14 — Whole-contract cross-schema and lifecycle consistency pass
 
 The complete delta is recorded in `reports/NCGS_WHOLE_CONTRACT_RESEARCH_DELTA_2026-12-14.md`. It extends the source-schema review from isolated candidate validators to cross-section consistency: 52 required string properties lack explicit lexical non-empty constraints; lifecycle expected identity can fall back to the event's own hash; guard booleans are not bound to typed immutable evidence; general review-record persistence is absent; revision/change-classification and per-revision chain provenance are underspecified; baseline, relation, actor/writer and verification-state models need reconciliation. The same report corrects earlier audit statements about F-025, F-026, F-001…F-005 and the exact nested-object count. These are research findings, not normative amendments. No acceptance criterion is closed by this pass.
+
+
+## 2026-12-14 — baseline-manifest claim correction and counterexample tranche
+
+The initial whole-contract delta overstated two baseline schema gaps. Current source blob enforces a 64-lowercase-hex pattern for manifest_sha256 and constrains graph_status to VALID/BLOCKED/INCOMPLETE. Those claims are withdrawn. Remaining gaps are duplicate unresolved_conflicts, duplicate (contract_id, revision), unvalidated contracts[].revision and unvalidated contracts[].transition_head. T-294..T-302 characterize the seven-schema empty-string surface, concrete schema false accepts and lifecycle oracle expected-identity bypass. Exact-head GitHub CI pending.

@@ -97,4 +97,19 @@ class Tests(unittest.TestCase):
   rejected=ev("ACTIVE","TRANSITION_REJECTED","DRAFT")
   self.assertTrue(self.old.is_valid(init));self.assertTrue(self.old.is_valid(rejected))
   self.assertFalse(self.new.is_valid(init));self.assertFalse(self.new.is_valid(rejected))
+    def test_spec_hash_self_comparison_when_external_identity_is_missing(self):
+        event = ev("DRAFT", "submit_for_review", "PROPOSED")
+        # Characterization: missing expected identity currently falls back
+        # to the event's own hash, so this invalid context is falsely accepted.
+        self.assertNotIn("SPEC_HASH_MISMATCH", validate_event(event, FULL))
+        wrong = dict(FULL, current_spec_hash="b" * 64)
+        self.assertIn("SPEC_HASH_MISMATCH", validate_event(event, wrong))
+
+    def test_initialize_and_rejected_events_skip_external_spec_hash_check(self):
+        initialize = ev(None, "INITIALIZE", "DRAFT", sequence=1, previous_event_hash=None)
+        rejected = ev("ACTIVE", "TRANSITION_REJECTED", "ACTIVE")
+        wrong = dict(FULL, current_spec_hash="b" * 64)
+        self.assertNotIn("SPEC_HASH_MISMATCH", validate_event(initialize, wrong))
+        self.assertNotIn("SPEC_HASH_MISMATCH", validate_event(rejected, wrong))
+
 if __name__=="__main__":unittest.main(verbosity=2)

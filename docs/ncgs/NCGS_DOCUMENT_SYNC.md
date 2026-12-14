@@ -162,3 +162,11 @@ The prototype provides SQLite WAL/synchronous=FULL, immutable event-row triggers
 - Recorded: 52 unconstrained required string properties across seven schemas; lifecycle hash self-comparison risk; missing typed guard-evidence references; absent general review-record schema; revision classification and legacy-label migration gaps; per-revision event-chain path ambiguity; baseline/relation/actor-writer/verification-state inconsistencies; corrections to prior audit wording.
 - No Documents files or schemas changed. No normative candidate promotion, owner decision, new official F-ID or AC PASS is claimed.
 - Documents PR #4 and EAX PR #96 were OPEN / UNMERGED at inspection. EAX CI at the recorded HEAD: push 557 tests SUCCESS; PR 585 tests SUCCESS; GigaChat validation 585 tests SUCCESS (analyze skipped). This is suite evidence only, not end-to-end NCGS conformance.
+
+
+## 2026-12-14 — test tranche NCGS-CHG-044 prepared
+
+- Added characterization tests T-294..T-302 for 52 required unconstrained strings, evidence/delegation/attestation/revocation false accepts, baseline duplicate/format gaps, relation lexical constraints and lifecycle external spec-hash bypass.
+- Corrected the whole-contract report: baseline manifest_sha256 pattern and graph_status enum were already present; those two earlier alleged gaps are withdrawn.
+- No normative Documents files, source schemas, lifecycle oracle implementation, or Engineering Assistant files changed.
+- Test execution status at this commit: PENDING exact-head GitHub Actions.

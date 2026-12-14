@@ -64,9 +64,16 @@ The contract requires MAJOR.MINOR.PATCH, and the contract-record schema enforces
 
 The contract refers to a sibling `<CONTRACT-ID>.meta.json`, per-revision sidecars, baseline transition heads and an events directory, while the metadata record represents one revision and the EAX chain oracle expects one contract/revision/spec identity per chain. The path/key for each revision, genesis/event placement and predecessor-to-successor chain relation are not defined. Classification: UNDERSPECIFIED, not permission to invent a layout.
 
-### 3.7 Baseline manifest schema underconstrains required data
+### 3.7 Baseline manifest schema underconstrains required data — corrected against current source blob
 
-Observed gaps include: unconstrained empty schema for `graph_status`; no uniqueness for `unresolved_conflicts`; no SHA-256 pattern for `manifest_sha256`; no hash pattern for `transition_head`; no SemVer constraint for `contracts[].revision`; no uniqueness for the `contract_id + revision` pair; no schema enforcement of required ordering; no defined root location/shape for repository/branch/commit and test/evidence baseline; and no specified derivation algorithm for `manifest_id`. Nested contract items allow additional fields, but do not type or require them.
+A fresh exact read of `docs/ncgs/source/schemas/baseline-manifest.schema.json` (blob `f19c3ffe5fae4bd863fd6937404e2f10a9a5d675`) corrects two inaccurate statements in the first draft of this report:
+
+- `manifest_sha256` **does** enforce a 64-character lowercase hexadecimal pattern.
+- `graph_status` is constrained by an enum (`VALID|BLOCKED|INCOMPLETE`), so it does **not** accept arbitrary JSON values; its schema omits an explicit `type`, but the enum still restricts valid values.
+
+The following gaps are directly reproduced by the new source-schema counterexample test: `unresolved_conflicts` has no `uniqueItems`; `contracts[].transition_head` has no hash pattern; `contracts[].revision` has no SemVer pattern; and no uniqueness constraint applies to the `(contract_id, revision)` pair. The `contracts[].items` object remains open because `additionalProperties` is omitted. Root repository/branch/commit and test/evidence-baseline identity are not declared as typed root properties; nested extension fields are technically possible but are not typed or required. Ordering and `manifest_id` derivation remain unspecified.
+
+The test is a characterization probe, not a normative amendment.
 
 ### 3.8 Relation schema retains false-acceptance and semantic ambiguity
 
@@ -102,4 +109,4 @@ The contract's verification-state list omits UNVERIFIED and BLOCKED, while the c
 
 This delta records cross-contract findings and corrections in EAX research only. No Documents contract, source schema, normative registry or protected branch was changed. No new official finding ID, acceptance PASS, owner decision, implementation authorization or production-conformance claim is assigned by this report.
 
-Next research focus: (1) expected external event identity and typed evidence binding; (2) per-revision persistence and event-chain scope; (3) deterministic baseline generation and revision provenance; (4) unified validation coverage for the 52 unconstrained required strings.
+Next research focus: continue whole-contract test coverage across requirement-to-schema-to-oracle traceability, typed lifecycle evidence binding, review records, revision provenance, per-revision persistence and event-chain scope. The 52-field scan is represented by T-294; false-acceptance cases are represented by T-295..T-302 and await exact-head CI.
