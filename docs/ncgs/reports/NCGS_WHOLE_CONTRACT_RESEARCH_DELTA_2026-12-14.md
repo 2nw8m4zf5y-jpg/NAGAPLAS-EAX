@@ -89,27 +89,30 @@ The contract's verification-state list omits UNVERIFIED and BLOCKED, while the c
 
 ## 4. Corrections to prior audit statements
 
-1. **F-026 wording corrected:** the baseline root object is closed, but `contracts[].items` is open because `additionalProperties` is not set there. Repository/commit/test-baseline fields can technically be nested, but their type and requiredness are not specified. This is a model/validation gap, not an absolute impossibility.
-2. **F-025 rationale corrected:** the English-only clause alone does not classify every schema as normative. The connection to normative enforcement follows from the schema-enforcement and normative-artifact hashing clauses; explicit classification of each schema is still missing. F-025 remains UNDERSPECIFIED.
+1. **Candidate F-026 wording corrected (not an official finding ID):** the baseline root object is closed, but `contracts[].items` is open because `additionalProperties` is not set there. Repository/commit/test-baseline fields can technically be nested, but their type and requiredness are not specified. This is a model/validation gap, not an absolute impossibility.
+2. **Candidate F-025 rationale corrected (not an official finding ID):** the English-only clause alone does not classify every schema as normative. The connection to normative enforcement follows from the schema-enforcement and normative-artifact hashing clauses; explicit classification of each schema is still missing. F-025 remains UNDERSPECIFIED.
 3. **F-001…F-005 are present** in the opening Findings Register table; the later heading sequence starting at F-006 was not evidence that they were missing.
 4. **Contract-record revision SemVer is already constrained.** The gaps are in relation `target_revision` and baseline `contracts[].revision`, not the primary contract-record revision field.
 5. The exact count of nested data-object schemas is **11 open and 2 closed**. Earlier larger counts included conditional/union fragments rather than data-object schemas.
 
 ## 5. Existing state and non-claims
 
-- MTR: 262 unique rows, IDs spanning T-001…T-293; T-081…T-091 and T-107…T-126 remain UNKNOWN. MTR is DRAFT / NOT FROZEN.
+- MTR: 277 unique rows, IDs spanning T-001…T-309; T-081…T-091 and T-107…T-126 remain UNKNOWN. MTR is DRAFT / NOT FROZEN. CHG-044 T-294..T-302, CHG-045 T-303 and CHG-046 T-304..T-309 have exact-head EAX CI evidence.
 - Documents inventory: 35 paths; no metadata sidecars, lifecycle event records/catalogue, generated baseline instance or pilot validation artifacts were found.
 - NCGS-AC-001…AC-022 remain NOT EXECUTED end-to-end.
 - F-019…F-024 have EAX candidate/oracle evidence only; AC-019/020/021 remain NOT SATISFIED end-to-end.
 - F-013 remains OPEN / UNDERSPECIFIED because provisional pilot baseline and bootstrap sequencing are unresolved.
-- EAX research CI recorded at HEAD `476ae70f751918f69868f269fd087a02615d05eb`: push run 49271218395 SUCCESS (557 tests); NCGS PR run 49271227290 SUCCESS (585 tests); GigaChat Runner validation 49271227294 SUCCESS (585 tests; analyze job SKIPPED). These results cover configured suites only and do not close NCGS acceptance.
+- Historical EAX baseline CI at HEAD `476ae70f751918f69868f269fd087a02615d05eb`: push run 49271218395 SUCCESS (557 tests); NCGS PR run 49271227290 SUCCESS (585 tests); GigaChat validation 49271227294 SUCCESS (585 tests; analyze skipped).
+- CHG-044 / lifecycle oracle correction exact test HEAD `6bb6a3e30485caf2cfc797bef0ba102fe70b291c`: push 49324597877 SUCCESS (567 tests); PR 49324616610 SUCCESS (595 tests); GigaChat 49324616561 SUCCESS (595 tests; analyze skipped).
+- CHG-045 source snapshot integrity exact test HEAD `33e63d3c3313e9bac900fc7c7c8b6e3e90e2805e`: push 49325545041 SUCCESS (570 tests); PR 49325573846 SUCCESS (598 tests); GigaChat 49325573947 SUCCESS (598 tests; analyze skipped).
+- CHG-046 cross-section tests exact HEAD `f6a0a664cb9ef6148125b8b47e21f8f62270377d`: push 49326245677/job 151782739827 SUCCESS (576 tests); PR 49326266284/job 151782816805 SUCCESS (604 tests); GigaChat 49326266240/job 151782816523 SUCCESS (604 tests; analyze skipped). PR merge checkout `637b5da2c5ecdba5e9dfddacb46eeba93ff0ec95`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD. These results validate configured EAX suites only and do not close NCGS acceptance.
 - Documents PR #4 and EAX PR #96 were both OPEN / UNMERGED when checked.
 
 ## 6. Disposition
 
 This delta records cross-contract findings and corrections in EAX research only. No Documents contract, source schema, normative registry or protected branch was changed. No new official finding ID, acceptance PASS, owner decision, implementation authorization or production-conformance claim is assigned by this report.
 
-Next research focus: continue whole-contract test coverage across requirement-to-schema-to-oracle traceability, typed lifecycle evidence binding, review records, revision provenance, per-revision persistence and event-chain scope. The 52-field scan is represented by T-294; false-acceptance cases are represented by T-295..T-302 and await exact-head CI.
+Next research focus: continue whole-contract test coverage across deterministic baseline derivation, revision-specific metadata/event-chain addressing, graph closure, delegation/revocation temporal semantics, evidence resolvability and end-to-end AC traceability. T-294..T-309 are now represented by exact-head EAX CI evidence; characterization PASS is not normative conformance.
 
 
 ## 8. Exact-head test execution and corrections — 2026-12-14
