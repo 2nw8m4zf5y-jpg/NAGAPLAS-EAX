@@ -42,6 +42,13 @@ class NCGSCrossSectionGapTests(unittest.TestCase):
         cls.event_schema = load_schema("contract-transition-event.schema.json")
         cls.record_schema = load_schema("contract-record.schema.json")
         cls.baseline_schema = load_schema("baseline-manifest.schema.json")
+        cls.review_schema = load_schema("human-review-attestation.schema.json")
+        cls.owner_decision_schema = json.loads((ROOT / "candidate" / "owner-decision.schema.json").read_text(encoding="utf-8"))
+        cls.candidate_event_schemas = [
+            json.loads((ROOT / "candidate" / name).read_text(encoding="utf-8"))
+            for name in ("contract-transition-event-owner-decision-candidate.schema.json",
+                         "contract-transition-event-approval-candidate.schema.json")
+        ]
         cls.event_validator = Draft202012Validator(
             cls.event_schema, format_checker=FormatChecker()
         )
@@ -102,6 +109,38 @@ class NCGSCrossSectionGapTests(unittest.TestCase):
         schema_values = set(self.record_schema["properties"]["verification_state"]["enum"])
         self.assertIn("UNVERIFIED", schema_values - contract_values)
         self.assertIn("BLOCKED", schema_values - contract_values)
+
+    def test_candidate_event_schemas_still_lack_typed_lifecycle_guard_evidence(self):
+        missing = {
+            "baseline_manifest_ref", "withdrawal_impact_ref", "successor_contract_ref",
+            "migration_record_refs", "deprecation_notice_ref", "review_assignment_ref",
+            "review_scope_ref", "review_finding_ref",
+        }
+        for schema in self.candidate_event_schemas:
+            self.assertTrue(missing.isdisjoint(schema["properties"]))
+
+    def test_review_attestation_schema_does_not_resolve_trusted_reviewer_authority(self):
+        properties = self.review_schema["properties"]
+        self.assertEqual(properties["reviewer_type"].get("const"), "HUMAN")
+        self.assertIn("reviewer_id", properties)
+        self.assertIn("authenticated_identity_ref", properties)
+        self.assertIn("signature", properties)
+        self.assertNotIn("trusted_reviewer_authority_ref", properties)
+        self.assertNotIn("key_registry_ref", properties)
+        # Schema shape is not authentication or cryptographic verification.
+
+    def test_transition_decision_and_attestation_records_do_not_separate_initiator_writer_signer(self):
+        event_properties = self.event_schema["properties"]
+        decision_properties = self.owner_decision_schema["properties"]
+        review_properties = self.review_schema["properties"]
+        self.assertIn("actor_id", event_properties)
+        self.assertIn("decision_maker_id", decision_properties)
+        self.assertIn("reviewer_id", review_properties)
+        for field in ("initiator_id", "record_author_id", "record_writer_id", "signer_id"):
+            self.assertNotIn(field, event_properties)
+            self.assertNotIn(field, decision_properties)
+            self.assertNotIn(field, review_properties)
+        # The schema does not define whether actor_id is initiator, writer or signer.
 
     def test_actor_type_enum_and_ai_transition_record_prohibition_need_role_disambiguation(self):
         actor_types = set(self.event_schema["properties"]["actor_type"]["enum"])

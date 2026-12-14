@@ -93,6 +93,9 @@ class OwnerDecisionBindingOracleTests(unittest.TestCase):
     def test_event_cannot_precede_decision(self):
         _,v,e,b=self.verify_case("REJECT","reject","IN_REVIEW","REJECTED"); e["occurred_at"]="2026-12-13T10:59:59Z"
         self.assertIn("OWNER_DECISION_EVENT_PRECEDES_DECISION",verify_owner_decision_binding(v,e,b,("owner-1",)))
+    def test_ai_cannot_be_actor_for_owner_controlled_transition_record(self):
+        errors,_,_,_=self.verify_case("REJECT","reject","IN_REVIEW","REJECTED",actor_type="AI")
+        self.assertIn("OWNER_DECISION_EVENT_ACTOR_AI_FORBIDDEN",errors)
     def test_human_event_writer_must_match_decision_maker(self):
         _,v,e,b=self.verify_case("REJECT","reject","IN_REVIEW","REJECTED",actor_type="HUMAN"); e["actor_id"]="other-owner"
         self.assertIn("HUMAN_EVENT_ACTOR_MISMATCH",verify_owner_decision_binding(v,e,b,("owner-1",)))
