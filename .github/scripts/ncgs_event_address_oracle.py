@@ -35,6 +35,7 @@ class EventAddress:
     @property
     def key(self) -> tuple[str, str, str, int, str, str, str]:
         return (
+            self.stream_id,
             self.contract_id,
             self.contract_revision,
             self.spec_hash,

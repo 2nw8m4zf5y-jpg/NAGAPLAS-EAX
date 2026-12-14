@@ -60,7 +60,7 @@ class EventAddressCandidateTests(unittest.TestCase):
     def test_changed_raw_bytes_invalidate_existing_address(self):
         raw = raw_event()
         address = build_event_address(IDENTITY, raw)
-        self.assertIn("EVENT_BYTES_INVALID", verify_event_address(address, IDENTITY, raw + b" ").__str__())
+        self.assertEqual(verify_event_address(address, IDENTITY, raw + b" "), ("EVENT_ADDRESS_BINDING_MISMATCH",))
 
     def test_event_hash_tampering_is_rejected(self):
         raw = raw_event()
@@ -76,6 +76,12 @@ class EventAddressCandidateTests(unittest.TestCase):
         other_identity = dict(IDENTITY, contract_revision="0.3.3", stream_id="NAGAPLAS-CGF-001@0.3.3")
         other_event = raw_event(identity={"contract_revision":"0.3.3"})
         second = build_event_address(other_identity, other_event)
+        self.assertNotEqual(first.key, second.key)
+
+    def test_stream_id_is_part_of_the_address_key(self):
+        raw = raw_event()
+        first = build_event_address(IDENTITY, raw)
+        second = build_event_address(dict(IDENTITY, stream_id="alternate-stream"), raw)
         self.assertNotEqual(first.key, second.key)
 
     def test_candidate_address_schema_is_valid(self):
