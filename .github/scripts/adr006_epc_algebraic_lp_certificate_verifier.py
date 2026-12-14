@@ -770,7 +770,7 @@ def _verify_online_search_tree_certificate(
             if assignment_bases > max_combinations:
                 return False
             assignment_candidate_bases += assignment_bases
-                        leaf_indices.add(assignment_index)
+            leaf_indices.add(assignment_index)
             leaf_count += 1
             covered_assignment_count += 1
             continue
