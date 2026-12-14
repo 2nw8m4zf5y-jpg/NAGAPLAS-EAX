@@ -1611,6 +1611,8 @@ class OverwideFindingRangeTests(unittest.TestCase):
         self.assertIn("исходная ссылка отсутствует в локальной нумерации или превышает десять строк", prompt)
         self.assertIn("FULL NUMBERED SOURCE FILE: PART-005.md:1-149", prompt)
         self.assertIn("FULL NUMBERED SOURCE FILE: PART-006.md:1-119", prompt)
+        self.assertIn("[INVALID ORIGINAL LOCATOR REMOVED]", prompt)
+        self.assertNotIn("Ссылка: PART-005.md:0001-0110", prompt)
 
     def test_retry_removes_overwide_original_range_and_explains_unsupported_limit(self):
         files = [
