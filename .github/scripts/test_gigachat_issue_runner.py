@@ -3212,7 +3212,7 @@ class InvalidOriginalRangeConsistencyTests(unittest.TestCase):
         ])
         self.assertEqual({"C02-B01": []}, runner.contract_finding_source_ranges(report))
 
-    def test_overwide_original_range_allows_reviewed_range_remap_to_another_part(self):
+    def test_overwide_original_range_restores_reviewed_range_to_same_part(self):
         original = "\n".join([
             "### BLOCKER FINDINGS",
             "1. **ID: C02-B01**",
@@ -3233,9 +3233,40 @@ class InvalidOriginalRangeConsistencyTests(unittest.TestCase):
             original
         )
         self.assertIn("UNSUPPORTED:", normalized[0])
-        self.assertIn("REVIEWED SOURCE RANGE: PART-005.md:1-30", normalized[0])
+        self.assertIn("REVIEWED SOURCE RANGE: PART-007.md:62-74", normalized[0])
+        self.assertNotIn("PART-005.md", normalized[0])
 
 class UnsupportedAddendumSupersedesInvalidCitationTests(unittest.TestCase):
+    def test_wrong_part_in_unsupported_retry_is_restored_to_original_part(self):
+        files = [
+            ("PART-013.md", "\n".join(
+                f"{number:04d} | Part thirteen line {number}." for number in range(1, 76)
+            )),
+            ("PART-016.md", "\n".join(
+                f"{number:04d} | Part sixteen line {number}." for number in range(1, 20)
+            ))
+        ]
+        original = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B01**",
+            "Описание: The original Finding cites a local PART-016 range.",
+            "Ссылка: PART-016.md:0001-0012"
+        ])
+        raw = ["\n".join([
+            "### C02-B01",
+            "UNSUPPORTED: The original citation does not support the broad claim.",
+            "REVIEWED SOURCE RANGE: PART-013.md:0001-0075"
+        ])]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw, files, original)
+        self.assertIn("PART-016.md:1-12", normalized[0])
+        self.assertNotIn("PART-013.md", normalized[0])
+        self.assertIn("runner restored the original cited PART", normalized[0])
+        issues = runner.contract_finding_addendum_validation_issues(
+            original, normalized, ["C02-B01"], files
+        )
+        self.assertEqual([], issues)
+
     def test_unsupported_addendum_supersedes_missing_local_original_locator(self):
         report = "\n".join([
             "## FINDINGS",
