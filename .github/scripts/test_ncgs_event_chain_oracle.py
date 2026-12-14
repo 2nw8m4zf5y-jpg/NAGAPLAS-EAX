@@ -6,6 +6,8 @@ import subprocess
 import unittest
 from pathlib import Path
 
+from jsonschema import Draft202012Validator
+
 import rfc8785
 
 from ncgs_event_chain_oracle import (
@@ -120,10 +122,86 @@ class JCSVectorTests(unittest.TestCase):
         self.assertEqual(node_canonical(value),rfc8785.dumps(value))
 
 
+
+EVENT_SCHEMA_PATH=ROOT/"docs"/"ncgs"/"candidate"/"contract-transition-event-owner-decision-candidate.schema.json"
+EVENT_SCHEMA=json.loads(EVENT_SCHEMA_PATH.read_text(encoding="utf-8"))
+
+
+def make_decision_chain(event_type, from_state, to_state, include_ref=True, include_digest=True):
+    first=make_event("evt-init",1,None,"INITIALIZE",None,"DRAFT")
+    second=make_event("evt-transition",2,first["event_hash"],event_type,from_state,to_state)
+    if include_ref:
+        second["owner_decision_ref"]="owner-decision-001"
+    if include_digest:
+        second["owner_decision_sha256"]="b"*64
+    second["event_hash"]=compute_event_hash(second)
+    return [raw_event(first),raw_event(second)]
+
+
+class EventSchemaIntegrationTests(unittest.TestCase):
+    def test_owner_decision_event_schema_is_valid_draft_2020_12(self):
+        Draft202012Validator.check_schema(EVENT_SCHEMA)
+
+    def test_all_owner_controlled_transition_events_validate_with_reference_and_digest(self):
+        transitions=(
+            ("approve","IN_REVIEW","APPROVED"),
+            ("reject","IN_REVIEW","REJECTED"),
+            ("reopen_for_revision","REJECTED","DRAFT"),
+            ("withdraw","ACTIVE","WITHDRAWN"),
+            ("reinstate","DEPRECATED","ACTIVE"),
+        )
+        for event_type,from_state,to_state in transitions:
+            with self.subTest(event_type=event_type):
+                result=verify_event_chain(
+                    make_decision_chain(event_type,from_state,to_state),
+                    event_schema=EVENT_SCHEMA,
+                )
+                self.assertEqual(result["errors"],[])
+
+    def test_all_owner_controlled_transitions_reject_missing_decision_reference(self):
+        transitions=(
+            ("approve","IN_REVIEW","APPROVED"),
+            ("reject","IN_REVIEW","REJECTED"),
+            ("reopen_for_revision","REJECTED","DRAFT"),
+            ("withdraw","ACTIVE","WITHDRAWN"),
+            ("reinstate","DEPRECATED","ACTIVE"),
+        )
+        for event_type,from_state,to_state in transitions:
+            with self.subTest(event_type=event_type):
+                errors=verify_event_chain(
+                    make_decision_chain(event_type,from_state,to_state,include_ref=False),
+                    event_schema=EVENT_SCHEMA,
+                )["errors"]
+                self.assertTrue(any("EVENT_SCHEMA_INVALID" in item and "owner_decision_ref" in item for item in errors))
+
+    def test_all_owner_controlled_transitions_reject_missing_decision_digest(self):
+        transitions=(
+            ("approve","IN_REVIEW","APPROVED"),
+            ("reject","IN_REVIEW","REJECTED"),
+            ("reopen_for_revision","REJECTED","DRAFT"),
+            ("withdraw","ACTIVE","WITHDRAWN"),
+            ("reinstate","DEPRECATED","ACTIVE"),
+        )
+        for event_type,from_state,to_state in transitions:
+            with self.subTest(event_type=event_type):
+                errors=verify_event_chain(
+                    make_decision_chain(event_type,from_state,to_state,include_digest=False),
+                    event_schema=EVENT_SCHEMA,
+                )["errors"]
+                self.assertTrue(any("EVENT_SCHEMA_INVALID" in item and "owner_decision_sha256" in item for item in errors))
+
+    def test_invalid_date_time_is_rejected_by_event_schema(self):
+        raw,first,second=EventChainTests().valid_chain()
+        second["occurred_at"]="not-a-date-time"
+        second["event_hash"]=compute_event_hash(second)
+        raw[1]=raw_event(second)
+        errors=verify_event_chain(raw,event_schema=EVENT_SCHEMA)["errors"]
+        self.assertTrue(any("EVENT_SCHEMA_INVALID:occurred_at:format" in item for item in errors))
+
 class EventChainTests(unittest.TestCase):
     def valid_chain(self):
         first=make_event("evt-1",1,None,"INITIALIZE",None,"DRAFT")
-        second=make_event("evt-2",2,first["event_hash"],"submit","DRAFT","PROPOSED")
+        second=make_event("evt-2",2,first["event_hash"],"submit_for_review","DRAFT","PROPOSED")
         return [raw_event(first),raw_event(second)],first,second
 
     def test_two_event_chain_verifies(self):

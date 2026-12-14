@@ -55,7 +55,21 @@ def compute_event_hash(event: dict[str, Any]) -> str:
     return hashlib.sha256(canonical_event_bytes(event)).hexdigest()
 
 
-def verify_event_chain(raw_events: Iterable[bytes]) -> dict[str, Any]:
+def verify_event_chain(
+    raw_events: Iterable[bytes],
+    event_schema: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Verify raw-byte JCS hash linkage and, when supplied, the event schema.
+
+    The schema is a separate policy input. Supplying the current owner-decision
+    candidate schema additionally requires immutable decision references and
+    digests on approve/reject/reopen/withdraw/reinstate events.
+    """
+    validator = None
+    if event_schema is not None:
+        from jsonschema import Draft202012Validator, FormatChecker
+        Draft202012Validator.check_schema(event_schema)
+        validator = Draft202012Validator(event_schema, format_checker=FormatChecker())
     raw_events = list(raw_events)
     errors = []
     if not raw_events:
@@ -75,6 +89,12 @@ def verify_event_chain(raw_events: Iterable[bytes]) -> dict[str, Any]:
             continue
 
         parsed_events.append(event)
+        if validator is not None:
+            for issue in validator.iter_errors(event):
+                location = "/".join(str(part) for part in issue.absolute_path)
+                errors.append(
+                    f"{prefix}:EVENT_SCHEMA_INVALID:{location}:{issue.validator}"
+                )
         event_id = event.get("event_id")
         if not isinstance(event_id, str) or not event_id:
             errors.append(f"{prefix}:EVENT_ID_MISSING")
