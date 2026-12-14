@@ -632,6 +632,126 @@ def _verify_secondary_lexicographic_bundle(
         "PRIMARY_DELTA_AND_SECONDARY_LEXICOGRAPHIC_CERTIFIED"
     )
 
+
+def _verify_exhaustive_search_tree_certificate(tree, ordered_pairs,
+                                               pair_map, assignment_records):
+    """Verify an explicit unpruned Cartesian tree without trusting its builder."""
+    if not isinstance(tree, dict):
+        return False
+    piece_counts = [len(pair_map[pair]["pieces"]) for pair in ordered_pairs]
+    assignment_count = prod(piece_counts)
+    if tree.get("schema") != "nagaplas.epc-coupled-algebraic-search-tree.v1":
+        return False
+    if tree.get("pair_order") != [list(pair) for pair in ordered_pairs]:
+        return False
+    if tree.get("piece_counts") != piece_counts:
+        return False
+    if type(tree.get("assignment_count")) is not int or tree["assignment_count"] != assignment_count:
+        return False
+    if type(tree.get("leaf_count")) is not int or tree["leaf_count"] != assignment_count:
+        return False
+    if tree.get("pruning_policy") != "NO_PRUNING_FULL_CARTESIAN_TREE":
+        return False
+    if type(tree.get("root_node")) is not int or tree["root_node"] != 0:
+        return False
+
+    expected_node_count = 1
+    prefix_count = 1
+    for count in piece_counts:
+        prefix_count *= count
+        expected_node_count += prefix_count
+    nodes = tree.get("nodes")
+    if not isinstance(nodes, list) or len(nodes) != expected_node_count:
+        return False
+    if type(tree.get("node_count")) is not int or tree["node_count"] != expected_node_count:
+        return False
+
+    node_map = {}
+    for node in nodes:
+        if not isinstance(node, dict):
+            return False
+        node_id = node.get("node_id")
+        if type(node_id) is not int or node_id < 0 or node_id in node_map:
+            return False
+        node_map[node_id] = node
+    if set(node_map) != set(range(expected_node_count)):
+        return False
+
+    visited = set()
+    leaf_indices = set()
+    stack = [(0, 0, [])]
+    while stack:
+        node_id, expected_depth, expected_prefix = stack.pop()
+        if node_id in visited:
+            return False
+        node = node_map.get(node_id)
+        if node is None:
+            return False
+        visited.add(node_id)
+        if type(node.get("depth")) is not int or node["depth"] != expected_depth:
+            return False
+        prefix = node.get("prefix_piece_indices")
+        if (not isinstance(prefix, list) or prefix != expected_prefix
+                or any(type(value) is not int or value < 0 for value in prefix)):
+            return False
+
+        if expected_depth == len(ordered_pairs):
+            if node.get("kind") != "LEAF" or "children" in node:
+                return False
+            if "pair_index" in node or "pair" in node:
+                return False
+            assignment_index = node.get("assignment_index")
+            if type(assignment_index) is not int:
+                return False
+            expected_index = 0
+            for index, piece_index in enumerate(expected_prefix):
+                if piece_index >= piece_counts[index]:
+                    return False
+                expected_index = (
+                    expected_index * piece_counts[index] + piece_index
+                )
+            if assignment_index != expected_index or assignment_index in leaf_indices:
+                return False
+            if assignment_index < 0 or assignment_index >= len(assignment_records):
+                return False
+            record = assignment_records[assignment_index]
+            if (not isinstance(record, dict)
+                    or record.get("assignment_index") != assignment_index
+                    or record.get("piece_indices") != expected_prefix):
+                return False
+            leaf_indices.add(assignment_index)
+            continue
+
+        if node.get("kind") != "BRANCH":
+            return False
+        if type(node.get("pair_index")) is not int or node["pair_index"] != expected_depth:
+            return False
+        if node.get("pair") != list(ordered_pairs[expected_depth]):
+            return False
+        children = node.get("children")
+        if not isinstance(children, list) or len(children) != piece_counts[expected_depth]:
+            return False
+        child_ids = set()
+        for expected_piece, child in enumerate(children):
+            if not isinstance(child, dict):
+                return False
+            if type(child.get("piece_index")) is not int or child["piece_index"] != expected_piece:
+                return False
+            child_id = child.get("node_id")
+            if type(child_id) is not int or child_id in child_ids:
+                return False
+            child_ids.add(child_id)
+            stack.append((
+                child_id, expected_depth + 1,
+                expected_prefix + [expected_piece],
+            ))
+
+    return (
+        visited == set(node_map)
+        and leaf_indices == set(range(assignment_count))
+    )
+
+
 def verify_coupled_algebraic_certificate(pair_results, edges,
                                          external_stations, result):
     """Independently verify all assignment proofs and the complete lexicographic optimum.
@@ -725,6 +845,11 @@ def verify_coupled_algebraic_certificate(pair_results, edges,
                 assignment_values.append(value)
             else:
                 return False
+
+        if not _verify_exhaustive_search_tree_certificate(
+                result.get("search_tree_certificate"), ordered_pairs,
+                pair_map, records):
+            return False
 
         feasible = [(value, index) for index, value in enumerate(assignment_values)
                     if value is not None]

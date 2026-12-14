@@ -547,5 +547,71 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         self.assertNotIn("certificate_bundle", result)
         self.assertNotIn("secondary_certificate_bundle", result)
 
+
+    def test_exhaustive_search_tree_certificate_is_complete(self):
+        field = MultiQuadraticField(())
+        piece = _split_pair_result(field)
+        pairs = {("a", "b"): piece, ("b", "a"): piece}
+        edges = (("a", "b", F(1)),)
+        result = solve_coupled_algebraic_vertex_reference(pairs, edges, {})
+        tree = result["search_tree_certificate"]
+        self.assertEqual(tree["schema"],
+                         "nagaplas.epc-coupled-algebraic-search-tree.v1")
+        self.assertEqual(tree["piece_counts"], [2, 2])
+        self.assertEqual(tree["assignment_count"], 4)
+        self.assertEqual(tree["leaf_count"], 4)
+        self.assertEqual(tree["node_count"], 7)
+        self.assertEqual(tree["pruning_policy"],
+                         "NO_PRUNING_FULL_CARTESIAN_TREE")
+        self.assertEqual(
+            sum(node["kind"] == "LEAF" for node in tree["nodes"]), 4
+        )
+        self.assertTrue(verify_coupled_algebraic_certificate(
+            pairs, edges, {}, result
+        ))
+
+    def test_exhaustive_search_tree_missing_piece_branch_is_rejected(self):
+        field = MultiQuadraticField(())
+        piece = _split_pair_result(field)
+        pairs = {("a", "b"): piece, ("b", "a"): piece}
+        edges = (("a", "b", F(1)),)
+        result = solve_coupled_algebraic_vertex_reference(pairs, edges, {})
+        damaged = copy.deepcopy(result)
+        damaged["search_tree_certificate"]["nodes"][0]["children"].pop()
+        self.assertFalse(verify_coupled_algebraic_certificate(
+            pairs, edges, {}, damaged
+        ))
+
+    def test_exhaustive_search_tree_duplicate_leaf_is_rejected(self):
+        field = MultiQuadraticField(())
+        piece = _split_pair_result(field)
+        pairs = {("a", "b"): piece, ("b", "a"): piece}
+        edges = (("a", "b", F(1)),)
+        result = solve_coupled_algebraic_vertex_reference(pairs, edges, {})
+        damaged = copy.deepcopy(result)
+        leaves = [
+            node for node in damaged["search_tree_certificate"]["nodes"]
+            if node["kind"] == "LEAF"
+        ]
+        self.assertEqual(len(leaves), 4)
+        leaves[1]["assignment_index"] = leaves[0]["assignment_index"]
+        self.assertFalse(verify_coupled_algebraic_certificate(
+            pairs, edges, {}, damaged
+        ))
+
+    def test_exhaustive_search_tree_node_budget_fails_closed(self):
+        field = MultiQuadraticField(())
+        piece = _split_pair_result(field)
+        pairs = {("a", "b"): piece, ("b", "a"): piece}
+        result = solve_coupled_algebraic_vertex_reference(
+            pairs, (("a", "b", F(1)),), {},
+            max_search_tree_nodes=6,
+        )
+        self.assertEqual(result["status"], NOT_CERTIFIED)
+        self.assertEqual(result["reason"], "ALGEBRAIC_SEARCH_TREE_NODE_LIMIT")
+        self.assertNotIn("certificate_bundle", result)
+        self.assertNotIn("search_tree_certificate", result)
+
+
 if __name__ == "__main__":
     unittest.main()

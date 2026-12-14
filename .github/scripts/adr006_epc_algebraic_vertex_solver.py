@@ -326,11 +326,82 @@ def _minimize_on_certified_face(vertices, base_constraints, equality_specs,
         "dual_certificate": dual,
     }, None
 
+
+def _build_exhaustive_search_tree_certificate(ordered_pairs, pair_map,
+                                             max_search_tree_nodes):
+    """Build an explicit, unpruned Cartesian branch tree for every assignment."""
+    piece_counts = tuple(len(pair_map[pair]) for pair in ordered_pairs)
+    expected_nodes = 1
+    prefix_count = 1
+    for count in piece_counts:
+        prefix_count *= count
+        expected_nodes += prefix_count
+    if expected_nodes > max_search_tree_nodes:
+        return None, "ALGEBRAIC_SEARCH_TREE_NODE_LIMIT"
+
+    nodes = [{
+        "node_id": 0,
+        "kind": "BRANCH",
+        "depth": 0,
+        "prefix_piece_indices": [],
+        "pair_index": 0,
+        "pair": list(ordered_pairs[0]),
+        "children": [],
+    }]
+    for node in nodes:
+        depth = node["depth"]
+        prefix = node["prefix_piece_indices"]
+        if depth == len(ordered_pairs):
+            assignment_index = 0
+            for index, piece_index in enumerate(prefix):
+                assignment_index = (
+                    assignment_index * piece_counts[index] + piece_index
+                )
+            node["kind"] = "LEAF"
+            node["assignment_index"] = assignment_index
+            node.pop("pair_index", None)
+            node.pop("pair", None)
+            node.pop("children", None)
+            continue
+
+        node["kind"] = "BRANCH"
+        node["pair_index"] = depth
+        node["pair"] = list(ordered_pairs[depth])
+        children = []
+        for piece_index in range(piece_counts[depth]):
+            child_id = len(nodes)
+            child_prefix = prefix + [piece_index]
+            nodes.append({
+                "node_id": child_id,
+                "kind": "BRANCH" if depth + 1 < len(ordered_pairs) else "LEAF",
+                "depth": depth + 1,
+                "prefix_piece_indices": child_prefix,
+            })
+            children.append({
+                "piece_index": piece_index,
+                "node_id": child_id,
+            })
+        node["children"] = children
+
+    return {
+        "schema": "nagaplas.epc-coupled-algebraic-search-tree.v1",
+        "pair_order": [list(pair) for pair in ordered_pairs],
+        "piece_counts": list(piece_counts),
+        "assignment_count": prod(piece_counts),
+        "node_count": expected_nodes,
+        "leaf_count": prod(piece_counts),
+        "root_node": 0,
+        "pruning_policy": "NO_PRUNING_FULL_CARTESIAN_TREE",
+        "nodes": nodes,
+    }, None
+
+
 def solve_coupled_algebraic_vertex_reference(
         pair_results, edges, external_stations,
         max_assignments=10000, max_combinations=250000,
         max_total_combinations=250000,
-        max_total_certificate_combinations=250000):
+        max_total_certificate_combinations=250000,
+        max_search_tree_nodes=250000):
     """Enumerate exact algebraic LP vertices but fail closed pending certificates.
 
     pair_results maps (i_id, j_id) to a PairwiseAlgebraicResult. Both
@@ -348,6 +419,11 @@ def solve_coupled_algebraic_vertex_reference(
     certifies the primary delta objective only; secondary tie-breaks remain
     deterministic diagnostics and are explicitly not certificate claims.
     """
+    if (not isinstance(max_search_tree_nodes, int)
+            or isinstance(max_search_tree_nodes, bool)
+            or max_search_tree_nodes <= 0):
+        return {"status": NOT_CERTIFIED, "reason": "INVALID_SEARCH_TREE_NODE_LIMIT"}
+
     try:
         pair_results = dict(pair_results or {})
         edges = tuple(edges or ())
@@ -527,6 +603,18 @@ def solve_coupled_algebraic_vertex_reference(
                 "status": NOT_CERTIFIED,
                 "reason": "ALGEBRAIC_REFERENCE_ASSIGNMENT_LIMIT",
                 "assignment_count": assignment_count,
+            }
+        search_tree_certificate, tree_failure = (
+            _build_exhaustive_search_tree_certificate(
+                ordered_pairs, pair_map, max_search_tree_nodes
+            )
+        )
+        if search_tree_certificate is None:
+            return {
+                "status": NOT_CERTIFIED,
+                "reason": tree_failure,
+                "assignment_count": assignment_count,
+                "max_search_tree_nodes": max_search_tree_nodes,
             }
         candidate_bases_per_assignment = comb(
             len(base) + 3 * len(ordered_pairs), variable_count
@@ -867,6 +955,7 @@ def solve_coupled_algebraic_vertex_reference(
                 "vertices_checked": vertices_checked,
                 "candidate": None,
                 "certificate_bundle": bundle,
+                "search_tree_certificate": search_tree_certificate,
                 "secondary_certificate_bundle": None,
                 "selection_semantics": "PRIMARY_DELTA_CERTIFIED; NO_SECONDARY_SELECTION",
             }
@@ -914,6 +1003,7 @@ def solve_coupled_algebraic_vertex_reference(
                 "vertices_checked": vertices_checked,
                 "candidate": encoded_candidate,
                 "certificate_bundle": bundle,
+                "search_tree_certificate": search_tree_certificate,
                 "secondary_certificate_bundle": secondary_bundle,
                 "selection_semantics": "PRIMARY_DELTA_AND_SECONDARY_LEXICOGRAPHIC_CERTIFIED",
             }
