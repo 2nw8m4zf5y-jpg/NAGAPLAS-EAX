@@ -269,7 +269,7 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         prompt = runner.contract_evidence_repair_prompt(["C02-B06"], [], files, original)
         self.assertIn("0091 | Part three line 91.", prompt)
         self.assertIn("0001 | Part four line 1.", prompt)
-        self.assertIn("исходная ссылка не существует в локальной нумерации", prompt)
+        self.assertIn("исходная ссылка отсутствует в локальной нумерации или превышает десять строк", prompt)
         self.assertIn("любого переданного PART-файла", prompt)
 
     def test_finding_retry_prompt_allows_source_remap_only_when_original_range_is_invalid(self):
@@ -291,7 +291,7 @@ class FindingEvidenceRepairTests(unittest.TestCase):
             ["Finding C02-B06 contains an invalid local source range."],
             files
         )
-        self.assertIn("Исходная ссылка этого Finding недействительна", prompt)
+        self.assertIn("Исходная ссылка этого Finding недопустима", prompt)
         self.assertIn("Доступные PART-файлы: PART-003.md, PART-004.md", prompt)
         self.assertIn("любого переданного PART-файла", prompt)
         self.assertIn("UNSUPPORTED: <содержательная причина не короче 15 символов>", prompt)
@@ -326,7 +326,7 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         self.assertIn("[INVALID ORIGINAL LOCATOR REMOVED]", prompt)
         self.assertNotIn("PART-001.md:103-104", prompt)
         self.assertIn("PART-002.md", prompt)
-        self.assertIn("Исходная ссылка этого Finding недействительна", prompt)
+        self.assertIn("Исходная ссылка этого Finding недопустима", prompt)
 
     def test_finding_entry_normalizer_collapses_only_identical_duplicate_locators(self):
         original = "\n".join([
@@ -415,9 +415,9 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         )
         original_prompt = "\n".join([
             "===== ORIGINAL FINDING: C02-B05 =====",
-            "PART-003.md:7-28",
+            "PART-003.md:7-16",
             "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:",
-            "===== EXACT SOURCE RANGE: PART-003.md:7-28 ====="
+            "===== EXACT SOURCE RANGE: PART-003.md:7-16 ====="
         ])
         prompt = runner.contract_finding_evidence_retry_prompt(
             original_prompt,
@@ -1076,13 +1076,13 @@ class DeterministicFindingCitationTests(unittest.TestCase):
     def test_retry_prompt_uses_original_finding_ranges_not_invalid_model_range(self):
         original_prompt = (
             "===== ORIGINAL FINDING: C02-B01 =====\n"
-            "PART-003.md:7-28\n"
+            "PART-003.md:7-16\n"
             "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:\n"
-            "===== EXACT SOURCE RANGE: PART-003.md:7-28 =====\n"
+            "===== EXACT SOURCE RANGE: PART-003.md:7-16 =====\n"
         )
         previous_answer = "PART-003.md:30-39"
         files = [("PART-003.md", "\n".join(
-            [f"{number:04d} | source line {number}" for number in range(7, 29)]
+            [f"{number:04d} | source line {number}" for number in range(7, 17)]
             + ["0030 | Invalid model-selected range"]
         ))]
         prompt = runner.contract_finding_evidence_retry_prompt(
@@ -1573,6 +1573,76 @@ class SourceCoverageCaseNormalizationTests(unittest.TestCase):
             runner.contract_resolve_quote_to_source(
                 "NAGAPLAS / Bimob — INDEPENDENT ENGINEERING AUDIT REPORT (V2)", files
             )
+
+class OverwideFindingRangeTests(unittest.TestCase):
+    def test_contract_output_rejects_finding_citation_over_ten_lines(self):
+        report = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B01**",
+            "Описание: A claim that requires source support.",
+            "Ссылка: PART-005.md:0001-0011",
+            "ЦИТАТА: «Source line one.»"
+        ])
+        source = "\n".join(
+            f"{number:04d} | " + ("Source line one." if number == 1 else f"Source line {number}.")
+            for number in range(1, 20)
+        )
+        issues = runner.contract_output_issues(report, [("PART-005.md", source)])
+        self.assertTrue(any("C02-B01" in issue and "десять локальных строк" in issue for issue in issues))
+
+    def test_overwide_original_finding_range_is_invalid_for_repair_routing(self):
+        files = [
+            ("PART-005.md", "\n".join(
+                f"{number:04d} | Part five line {number}." for number in range(1, 150)
+            )),
+            ("PART-006.md", "\n".join(
+                f"{number:04d} | Part six line {number}." for number in range(1, 120)
+            ))
+        ]
+        original = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B01**",
+            "Описание: Missing physical boundary definition.",
+            "Ссылка: PART-005.md:0001-0110",
+            "ЦИТАТА: «unverified quote»"
+        ])
+        prompt = runner.contract_evidence_repair_prompt(["C02-B01"], [], files, original)
+        self.assertIn("исходная ссылка отсутствует в локальной нумерации или превышает десять строк", prompt)
+        self.assertIn("===== SOURCE FILE: PART-005.md =====", prompt)
+        self.assertIn("===== SOURCE FILE: PART-006.md =====", prompt)
+        self.assertIn("[INVALID ORIGINAL LOCATOR REMOVED]", prompt)
+        self.assertNotIn("Ссылка: PART-005.md:0001-0110", prompt)
+
+    def test_retry_removes_overwide_original_range_and_explains_unsupported_limit(self):
+        files = [
+            ("PART-005.md", "\n".join(
+                f"{number:04d} | Part five line {number}." for number in range(1, 150)
+            )),
+            ("PART-006.md", "\n".join(
+                f"{number:04d} | Part six line {number}." for number in range(1, 120)
+            ))
+        ]
+        original_prompt = "\n".join([
+            "===== ORIGINAL FINDING: C02-B01 =====",
+            "C02-B01",
+            "Ссылка: PART-005.md:0001-0110",
+            "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:",
+            "===== SOURCE FILE: PART-005.md ====="
+        ])
+        prompt = runner.contract_finding_evidence_retry_prompt(
+            original_prompt,
+            "rejected answer",
+            ["C02-B01"],
+            ["Finding C02-B01 contains an invalid local source range."],
+            files
+        )
+        self.assertIn("Исходная ссылка этого Finding недопустима", prompt)
+        self.assertIn("PART-005.md:0001-0110 недопустим", prompt)
+        self.assertNotIn("Ссылка: PART-005.md:0001-0110", prompt)
+        self.assertNotIn("EXACT SOURCE RANGE: PART-005.md:0001-0110", prompt)
+        self.assertIn("[INVALID ORIGINAL SOURCE CONTEXT REMOVED]", prompt)
+
 
 class InvalidCitationRepairTargetTests(unittest.TestCase):
     def test_missing_local_source_range_is_attributed_to_owning_finding(self):
@@ -2170,7 +2240,7 @@ class ContractOutputGateTests(unittest.TestCase):
         answer = "\n".join([
             "## FINDINGS",
             "### BLOCKER (ID: C02-B01): convex sector counterexample",
-            "Evidence PART-003.md:7-28.",
+            "Evidence PART-003.md:7-16.",
             "ЦИТАТА: «Это неверно для разрешённых предложением произвольных положительных»",
             "SCOPE: PART-001.md:1-1; PART-002.md:1-1; PART-004.md:1-1"
         ])
