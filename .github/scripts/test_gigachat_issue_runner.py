@@ -12,6 +12,36 @@ runner = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(runner)
 
 
+class OriginalQuoteRecoveryTests(unittest.TestCase):
+    def test_exact_original_quote_overrides_contradictory_unsupported_multi_range_retry(self):
+        files = [
+            ("PART-014.md", "0039 | - FENV/compiler compatibility: UNKNOWN / NOT VERIFIED."),
+            ("PART-015.md", "0013 | - Source conformance: UNKNOWN; production tests: NOT EXECUTED; independent source verification: NOT EXECUTED.")
+        ]
+        original = "\n".join([
+            "## FINDINGS",
+            "### OBSERVATION FINDINGS",
+            "1. **ID: C02-O02**",
+            "Описание: Production tests are not executed, leaving implementation verification incomplete.",
+            "Ссылка: PART-014.md:0039-0039, PART-015.md:0013-0013",
+            "ЦИТАТА: «Production tests: NOT EXECUTED.»"
+        ])
+        raw = ["\n".join([
+            "### C02-O02",
+            "UNSUPPORTED: Production tests are not executed, leaving implementation verification incomplete.",
+            "REVIEWED SOURCE RANGE: PART-014.md:0039-0039; PART-015.md:0013-0013"
+        ])]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw, files, original)
+        self.assertEqual(
+            ["### C02-O02\nPART-015.md:13-13\nЦИТАТА: «- Source conformance: UNKNOWN; production tests: NOT EXECUTED; independent source verification: NOT EXECUTED.»"],
+            normalized
+        )
+        issues = runner.contract_finding_addendum_validation_issues(
+            original, normalized, ["C02-O02"], files
+        )
+        self.assertEqual([], issues)
+
+
 class MarkdownQuotePresentationNormalizationTests(unittest.TestCase):
     def test_bold_and_inline_code_markup_do_not_change_exact_source_matching(self):
         files = [("PART-012.md", "0016 | - " + chr(96) + "E_proj" + chr(96) + " operation-level binary64 proof: " + chr(96) + "UNDERSPECIFIED / NOT PROVEN" + chr(96) + ".")]
