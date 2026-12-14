@@ -43,9 +43,9 @@ class NCGSCrossSectionGapTests(unittest.TestCase):
         cls.record_schema = load_schema("contract-record.schema.json")
         cls.baseline_schema = load_schema("baseline-manifest.schema.json")
         cls.review_schema = load_schema("human-review-attestation.schema.json")
-        cls.owner_decision_schema = json.loads((ROOT / "candidate" / "owner-decision.schema.json").read_text(encoding="utf-8"))
+        cls.owner_decision_schema = json.loads((ROOT / "docs" / "ncgs" / "candidate" / "owner-decision.schema.json").read_text(encoding="utf-8"))
         cls.candidate_event_schemas = [
-            json.loads((ROOT / "candidate" / name).read_text(encoding="utf-8"))
+            json.loads((ROOT / "docs" / "ncgs" / "candidate" / name).read_text(encoding="utf-8"))
             for name in ("contract-transition-event-owner-decision-candidate.schema.json",
                          "contract-transition-event-approval-candidate.schema.json")
         ]

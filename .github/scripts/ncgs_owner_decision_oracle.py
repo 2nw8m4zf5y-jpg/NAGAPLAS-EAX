@@ -59,6 +59,8 @@ def verify_owner_decision_binding(decision,event,decision_bytes,authorized_owner
     event_time=_parse_time(event.get("occurred_at"))
     if decision_time is None or event_time is None: errors.append("DECISION_OR_EVENT_TIME_INVALID")
     elif decision_time>event_time: errors.append("OWNER_DECISION_EVENT_PRECEDES_DECISION")
+    if event.get("actor_type") == "AI":
+        errors.append("OWNER_DECISION_EVENT_ACTOR_AI_FORBIDDEN")
     if event.get("actor_type")=="HUMAN" and event.get("actor_id")!=decision.get("decision_maker_id"):
         errors.append("HUMAN_EVENT_ACTOR_MISMATCH")
     return sorted(set(errors))

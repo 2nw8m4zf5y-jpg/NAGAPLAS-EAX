@@ -53,9 +53,9 @@ def reachable(policy: Policy):
 def policy_options():
     return {
         "A":Policy("0.3.2","0.2.0",False,"final"),
-        "B":Policy("0.3.2","0.3.2",False,"final"),
+        "B":Policy("0.3.2","0.2.0",False,"final"),
         "C":Policy("0.3.2","0.2.0",True,"provisional"),
-        "B+C":Policy("0.3.2","0.3.2",True,"provisional"),
+        "B+C":Policy("0.3.2","0.2.0",True,"provisional"),
     }
 
 if __name__=="__main__":
