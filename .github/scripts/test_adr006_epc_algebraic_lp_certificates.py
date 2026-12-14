@@ -623,7 +623,8 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
             SimpleNamespace(lower=zero, upper=half,
                             intercept=zero, slope=one),
             SimpleNamespace(lower=half, upper=one,
-                            intercept=F(-1, 2), slope=F(2)),
+                            intercept=field.rational(F(-1, 2)),
+                            slope=field.rational(2)),
         ))
         reverse = _pair_result(field, zero)
         pairs = {("a", "b"): forward, ("b", "a"): reverse}
