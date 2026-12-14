@@ -1633,7 +1633,6 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
                         "and narrowed the reviewed range to a locally available window."
                     )
             numbered = source_by_name[part]["numbered"]
-            range_normalization_note = None
             if (
                 first_line <= last_line
                 and all(number in numbered for number in range(first_line, last_line + 1))
