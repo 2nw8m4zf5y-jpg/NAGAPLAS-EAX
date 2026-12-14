@@ -1,4 +1,4 @@
-"""Independent semantic oracle for the NCGS Rev0.3.0 lifecycle table."""
+"""Legacy transition-state oracle for the NCGS lifecycle table. Boolean context values are caller assertions, not immutable evidence resolution or conformance proof; use ncgs_typed_guard_evidence_oracle for candidate typed-reference checks."""
 from typing import Any
 
 TRANSITIONS = {

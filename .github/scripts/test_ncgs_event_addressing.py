@@ -84,6 +84,13 @@ class EventAddressCandidateTests(unittest.TestCase):
         second = build_event_address(dict(IDENTITY, stream_id="alternate-stream"), raw)
         self.assertNotEqual(first.key, second.key)
 
+    def test_invalid_store_contract_identity_is_rejected(self):
+        raw = raw_event()
+        with self.assertRaisesRegex(EventAddressError, "STORE_CONTRACT_ID_INVALID"):
+            build_event_address(dict(IDENTITY, contract_id="not-an-id"), raw)
+        with self.assertRaisesRegex(EventAddressError, "STORE_CONTRACT_REVISION_INVALID"):
+            build_event_address(dict(IDENTITY, contract_revision="0.3"), raw)
+
     def test_candidate_address_schema_is_valid(self):
         path = Path(__file__).resolve().parents[2] / "docs" / "ncgs" / "candidate" / "event-address-candidate.schema.json"
         schema = json.loads(path.read_text(encoding="utf-8"))

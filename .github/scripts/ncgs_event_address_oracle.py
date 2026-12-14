@@ -14,6 +14,8 @@ from typing import Any, Mapping
 from ncgs_event_chain_oracle import compute_event_hash, parse_event_bytes
 
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
+_CONTRACT_ID = re.compile(r"^[A-Z][A-Z0-9-]{2,63}$")
+_SEMVER = re.compile(r"^(0|[1-9][0-9]*)[.](0|[1-9][0-9]*)[.](0|[1-9][0-9]*)$")
 _IDENTITY_FIELDS = ("contract_id", "contract_revision", "spec_hash")
 
 
@@ -67,6 +69,10 @@ def build_event_address(store_identity: Mapping[str, str], raw_event: bytes) -> 
         value = store_identity.get(field)
         if not isinstance(value, str) or not value.strip():
             raise EventAddressError(f"STORE_{field.upper()}_REQUIRED")
+    if not _CONTRACT_ID.fullmatch(store_identity["contract_id"]):
+        raise EventAddressError("STORE_CONTRACT_ID_INVALID")
+    if not _SEMVER.fullmatch(store_identity["contract_revision"]):
+        raise EventAddressError("STORE_CONTRACT_REVISION_INVALID")
     if not _SHA256.fullmatch(store_identity["spec_hash"]):
         raise EventAddressError("STORE_SPEC_HASH_INVALID")
     try:
