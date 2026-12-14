@@ -94,3 +94,7 @@ T-320..T-328 remain NOT EXECUTED or BLOCKED. No NCGS acceptance criterion is clo
 7. Separate initiator, decision-maker, record author, writer and signer.
 8. Implement semantic revision classification and migration compatibility checks.
 9. Execute actual Rev0.2.0 bootstrap and pilot baseline only when real approval/event/registry artifacts are available.
+
+## 11. Documents synchronization
+
+A separate NON-NORMATIVE HRA-025 memo is persisted in the Documents PR #4 branch at contracts/NCGS/research/NCGS_AUDIT_SYNC_2026-12-14_HRA-025.md. Documents commit 1e97bdd17fc838277fa1d0786ca3ef7811460de3; blob 3b2095e7801859534e553dcbdb446cad3f62194b. Read-back verified exact contents. Documents push run 49378877754/job 151971737189 and PR run 49378894880/job 151971803162 each passed 13 tests. Rev0.3.2 and Rev0.2.0 source blobs are unchanged. PR #4 remains OPEN / DRAFT / UNMERGED. No normative contract/schema change and no NCGS AC closure.

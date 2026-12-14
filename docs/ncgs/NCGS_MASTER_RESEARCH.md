@@ -747,3 +747,7 @@ Next bounded work:
 6. Define initiator/decision-maker/record-author/writer/signer roles and cross-record binding.
 7. Add semantic revision diff classification and migration compatibility oracle.
 8. Execute actual Rev0.2.0 bootstrap and pilot baseline with real Documents records, once required artifacts exist.
+
+## HRA-025 — Documents sidecar persistence
+
+The HRA-025 NON-NORMATIVE audit memo has been persisted in Documents PR #4 under contracts/NCGS/research/NCGS_AUDIT_SYNC_2026-12-14_HRA-025.md. Documents commit 1e97bdd17fc838277fa1d0786ca3ef7811460de3, blob 3b2095e7801859534e553dcbdb446cad3f62194b. Both Documents push and PR validation passed 13 tests. Source blobs for Rev0.3.2 and Rev0.2.0 remain unchanged. This is a research sidecar, not an amendment or approval. EAX Document Sync records the back-reference; remaining gates T-320..T-328 remain open.

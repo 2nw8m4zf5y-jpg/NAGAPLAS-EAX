@@ -70,3 +70,17 @@ Post-correction read-back:
 - Change Ledger: 42 top-level table rows, 42 unique NCGS-CHG IDs. Repeated CHG subheadings are lifecycle/verification events under one change, not duplicate table-row IDs.
 - New HRA-025 IDs T-312..T-328, E-106..E-114, F-026..F-034 and CHG-048..CHG-056 are unique.
 - Historical T-ID gaps 081–091 and 107–126 remain UNKNOWN / OPEN; no reconstruction performed.
+
+## 2026-12-14 — final post-memo register reconciliation
+
+The HRA-025 Documents sidecar is persisted and read back (Documents commit 1e97bdd17fc838277fa1d0786ca3ef7811460de3; memo blob 3b2095e7801859534e553dcbdb446cad3f62194b). Documents push and PR validation each passed 13 tests.
+
+Final identifier checks after adding E-116 and CHG-057:
+- Master Test Register: 297 rows / 297 unique NCGS-T IDs.
+- Evidence Register: 111 rows / 111 unique NCGS-E IDs. The second distinct HRA-021 CI run was reissued from duplicate E-084 to E-115; E-116 records the Documents memo.
+- Findings Register: 21 headings / 21 unique NCGS-F IDs.
+- Change Ledger: 43 top-level rows / 43 unique NCGS-CHG IDs.
+- New HRA-025 IDs T-312..T-328, E-106..E-116, F-026..F-034 and CHG-048..CHG-057 are unique.
+- Historical T-ID gaps 081–091 and 107–126 remain UNKNOWN / OPEN.
+
+Documents Rev0.3.2 and Rev0.2.0 source blobs were read back unchanged. Documents PR #4 remains OPEN / DRAFT / UNMERGED. No NCGS AC closed; MTR remains DRAFT / NOT FROZEN.
