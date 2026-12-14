@@ -2,19 +2,16 @@
 import copy
 import unittest
 from fractions import Fraction as F
-from itertools import product
+from itertools import combinations, product
 from types import SimpleNamespace
 
 from adr006_epc_active_piece_oracle import PairwiseAlgebraicResult
 from adr006_epc_algebraic_vertex_solver import (
     NOT_CERTIFIED,
-    _enumerate_vertices,
     _encode_element,
     solve_coupled_algebraic_vertex_reference,
 )
 from adr006_epc_algebraic_lp_certificate_verifier import (
-    _build_rows,
-    _normalize_inputs,
     verify_coupled_algebraic_certificate,
 )
 from adr006_multiquadratic_field import MultiQuadraticField
@@ -46,143 +43,295 @@ def _split_pair_result(field):
 
 
 
-def _exhaustive_cartesian_primary_oracle(field, pairs, edges, external):
-    """Enumerate every complete assignment without consulting B&B evidence.
+def _oracle_fraction(value):
+    """Extract rational fixture values without production field arithmetic."""
+    coefficients = getattr(value, "coefficients", None)
+    if coefficients is not None:
+        if any(coefficient != 0 for coefficient in coefficients[1:]):
+            raise AssertionError("independent Fraction oracle requires Q-valued fixtures")
+        return F(coefficients[0])
+    return F(value)
 
-    LP rows are reconstructed by the separate Fraction-based verifier. The
-    oracle shares the exact vertex primitive, but independently traverses the
-    full Cartesian domain and applies the complete primary/secondary ordering.
-    """
-    generators = tuple(field.generators)
-    station_ids, ordered_pairs, pair_map, normalized_edges, fixed, _ = (
-        _normalize_inputs(pairs, edges, external, generators)
-    )
-    variable_count = len(station_ids) + 1
-    zero = field.rational(0)
-    piece_counts = tuple(len(pair_map[pair]["pieces"]) for pair in ordered_pairs)
-    values = []
-    best_key = None
-    best_assignment = None
-    best_point = None
 
-    for assignment_index, assignment in enumerate(
-            product(*(range(count) for count in piece_counts))):
-        raw_rows = _build_rows(
-            station_ids, ordered_pairs, pair_map, normalized_edges, fixed,
-            assignment, generators
+def _oracle_solve_square(matrix, rhs):
+    """Independent exact Gaussian elimination over Python Fraction."""
+    size = len(rhs)
+    augmented = [
+        [F(value) for value in matrix[row]] + [F(rhs[row])]
+        for row in range(size)
+    ]
+    for column in range(size):
+        pivot = next(
+            (row for row in range(column, size)
+             if augmented[row][column] != 0),
+            None,
         )
-        rows = [
-            (tuple(field.element(coefficient) for coefficient in row),
-             field.element(bound))
-            for row, bound in raw_rows
-        ]
-        vertices = _enumerate_vertices(
-            variable_count, rows, 250000, zero
+        if pivot is None:
+            return None
+        augmented[column], augmented[pivot] = augmented[pivot], augmented[column]
+        divisor = augmented[column][column]
+        augmented[column] = [value / divisor for value in augmented[column]]
+        for row in range(size):
+            if row == column:
+                continue
+            factor = augmented[row][column]
+            if factor:
+                augmented[row] = [
+                    augmented[row][index] - factor * augmented[column][index]
+                    for index in range(size + 1)
+                ]
+    return tuple(augmented[row][-1] for row in range(size))
+
+
+def _oracle_assignment_rows(station_ids, ordered_pairs, pair_pieces,
+                            edges, external, assignment):
+    """Rebuild the complete rational LP from raw fixture data."""
+    index = {station: i for i, station in enumerate(station_ids)}
+    n = len(station_ids) + 1
+    delta = n - 1
+    rows = []
+
+    def add(coefficients, bound):
+        vector = [F(0)] * n
+        for coordinate, coefficient in coefficients.items():
+            vector[coordinate] += F(coefficient)
+        rows.append((tuple(vector), F(bound)))
+
+    for station in station_ids:
+        add({index[station]: -1}, 0)
+    add({delta: -1}, 0)
+    for station in station_ids:
+        add({index[station]: -1, delta: 1}, 0)
+
+    participants = set(station_ids)
+    for left, right, raw_length in edges:
+        length = _oracle_fraction(raw_length)
+        left_in, right_in = left in participants, right in participants
+        if left_in and right_in:
+            add({index[left]: 1, index[right]: 1}, length)
+        elif left_in:
+            add({index[left]: 1}, length - _oracle_fraction(external[right]))
+        elif right_in:
+            add({index[right]: 1}, length - _oracle_fraction(external[left]))
+        elif (_oracle_fraction(external[left])
+              + _oracle_fraction(external[right]) > length):
+            raise AssertionError("invalid rational oracle fixture")
+
+    for pair_index, pair in enumerate(ordered_pairs):
+        lower, upper, intercept, slope = pair_pieces[pair][assignment[pair_index]]
+        left, right = pair
+        add({index[right]: -1}, -lower)
+        add({index[right]: 1}, upper)
+        add({index[left]: -1, index[right]: slope, delta: 1}, -intercept)
+    return rows
+
+
+def _oracle_vertices(variable_count, rows):
+    """Enumerate all rational basic feasible solutions independently."""
+    vertices = set()
+    for selected in combinations(rows, variable_count):
+        point = _oracle_solve_square(
+            [row for row, _ in selected],
+            [bound for _, bound in selected],
         )
-        if not vertices:
-            values.append(None)
+        if point is None:
             continue
+        if all(
+            sum((coefficient * value
+                 for coefficient, value in zip(row, point)), F(0)) <= bound
+            for row, bound in rows
+        ):
+            vertices.add(point)
+    return tuple(vertices)
 
-        assignment_point = max(
-            vertices,
-            key=lambda point: (
-                point[-1],
-                -sum(point[:-1], zero),
-                tuple(-value for value in point[:-1]),
+
+def _exhaustive_cartesian_primary_oracle(field, pairs, edges, external):
+    """Independent no-pruning Q oracle; shares no candidate/verifier routines."""
+    station_ids = tuple(sorted(
+        {station for pair in pairs for station in pair},
+        key=lambda value: value.encode("utf-8", errors="strict"),
+    ))
+    ordered_pairs = tuple(sorted(
+        pairs,
+        key=lambda pair: (
+            pair[0].encode("utf-8", errors="strict"),
+            pair[1].encode("utf-8", errors="strict"),
+        ),
+    ))
+    pair_pieces = {}
+    for pair in ordered_pairs:
+        pieces = sorted(
+            pairs[pair].pieces,
+            key=lambda piece: (
+                _oracle_fraction(piece.lower),
+                _oracle_fraction(piece.upper),
+                _oracle_fraction(piece.slope),
+                _oracle_fraction(piece.intercept),
             ),
         )
-        values.append(assignment_point[-1])
-        key = (
-            assignment_point[-1],
-            -sum(assignment_point[:-1], zero),
-            tuple(-value for value in assignment_point[:-1]),
-            -assignment_index,
+        pair_pieces[pair] = tuple(
+            tuple(_oracle_fraction(getattr(piece, name)) for name in (
+                "lower", "upper", "intercept", "slope"
+            ))
+            for piece in pieces
         )
-        if best_key is None or key > best_key:
-            best_key = key
-            best_assignment = (assignment_index, tuple(assignment))
-            best_point = tuple(assignment_point)
 
-    return values, station_ids, best_assignment, best_point
+    piece_counts = tuple(len(pair_pieces[pair]) for pair in ordered_pairs)
+    variable_count = len(station_ids) + 1
+    assignments = []
+    for assignment in product(*(range(count) for count in piece_counts)):
+        rows = _oracle_assignment_rows(
+            station_ids, ordered_pairs, pair_pieces, edges, external, assignment
+        )
+        vertices = _oracle_vertices(variable_count, rows)
+        if not vertices:
+            assignments.append({
+                "assignment_index": len(assignments),
+                "piece_indices": tuple(assignment),
+                "status": "INFEASIBLE",
+                "primary": None,
+                "point": None,
+            })
+            continue
+        point = max(
+            vertices,
+            key=lambda value: (
+                value[-1],
+                -sum(value[:-1], F(0)),
+                tuple(-coordinate for coordinate in value[:-1]),
+            ),
+        )
+        assignments.append({
+            "assignment_index": len(assignments),
+            "piece_indices": tuple(assignment),
+            "status": "OPTIMAL",
+            "primary": point[-1],
+            "point": point,
+        })
+
+    feasible = [item for item in assignments if item["status"] == "OPTIMAL"]
+    best = max(
+        feasible,
+        key=lambda item: (
+            item["primary"],
+            -sum(item["point"][:-1], F(0)),
+            tuple(-coordinate for coordinate in item["point"][:-1]),
+            -item["assignment_index"],
+        ),
+    ) if feasible else None
+    return {
+        "assignments": tuple(assignments),
+        "global_best": best,
+        "station_ids": station_ids,
+        "pair_order": ordered_pairs,
+    }
+
+
+def _oracle_decode_element(encoded):
+    coefficients = encoded["coefficients"]
+    if any(F(int(n), int(d)) != 0 for n, d in coefficients[1:]):
+        raise AssertionError("expected rational encoded algebraic element")
+    numerator, denominator = coefficients[0]
+    return F(int(numerator), int(denominator))
 
 
 def _assert_online_matches_exhaustive_oracle(
         test_case, field, pairs, edges, external, result):
-    (oracle_values, station_ids, best_assignment, best_point) = (
-        _exhaustive_cartesian_primary_oracle(field, pairs, edges, external)
-    )
-    feasible_values = [value for value in oracle_values if value is not None]
-    oracle_maximum = max(feasible_values) if feasible_values else None
+    oracle = _exhaustive_cartesian_primary_oracle(field, pairs, edges, external)
+    expected = oracle["global_best"]
+    tree = result["search_tree_certificate"]
     records = result["certificate_bundle"]["assignments"]
     record_map = {record["assignment_index"]: record for record in records}
-    tree = result["search_tree_certificate"]
 
-    test_case.assertEqual(tree["assignment_count"], len(oracle_values))
+    test_case.assertEqual(tree["assignment_count"], len(oracle["assignments"]))
+    test_case.assertEqual(tree["pair_order"], [list(pair) for pair in oracle["pair_order"]])
     test_case.assertEqual(tree["leaf_count"], len(records))
-    test_case.assertEqual(tree["covered_assignment_count"], len(oracle_values))
+    test_case.assertEqual(tree["covered_assignment_count"], len(oracle["assignments"]))
 
-    if best_assignment is None:
+    for assignment in oracle["assignments"]:
+        record = record_map.get(assignment["assignment_index"])
+        if record is None:
+            test_case.assertTrue(
+                assignment["status"] == "INFEASIBLE"
+                or (
+                    expected is not None
+                    and assignment["primary"] < expected["primary"]
+                ),
+                msg=f"unexplored assignment {assignment['assignment_index']} is not safely dominated",
+            )
+            continue
+        if assignment["status"] == "INFEASIBLE":
+            test_case.assertEqual(record["status"], "INFEASIBLE")
+        else:
+            test_case.assertEqual(record["status"], "OPTIMAL")
+            test_case.assertEqual(
+                _oracle_decode_element(record["primal_certificate"]["objective_value"]),
+                assignment["primary"],
+            )
+            test_case.assertEqual(
+                tuple(_oracle_decode_element(value)
+                      for value in record["primal_certificate"]["point"]),
+                assignment["point"],
+            )
+
+    if expected is None:
         test_case.assertIsNone(result["candidate"])
         test_case.assertIsNone(result["certificate_bundle"]["global_optimum"])
         test_case.assertIsNone(result["secondary_certificate_bundle"])
-        test_case.assertTrue(all(value is None for value in oracle_values))
-    else:
-        assignment_index, piece_indices = best_assignment
-        test_case.assertEqual(
-            result["candidate"]["delta"], _encode_element(oracle_maximum)
-        )
-        test_case.assertEqual(result["candidate"]["assignment_index"], assignment_index)
-        expected_point = [_encode_element(value) for value in best_point]
-        test_case.assertEqual(result["candidate"]["primal_point"], expected_point)
-        test_case.assertEqual(
-            result["certificate_bundle"]["global_optimum"]["primal_point"],
-            expected_point,
-        )
+        test_case.assertEqual(result["status"], "STRICT_SUFFICIENT_SYSTEM_INFEASIBLE")
+        return
 
-        expected_pair_values = {
-            station: _encode_element(best_point[index])
-            for index, station in enumerate(station_ids)
-        }
-        test_case.assertEqual(
-            result["candidate"]["pair_station_values"], expected_pair_values
-        )
-        test_case.assertEqual(
-            result["secondary_certificate_bundle"]["global_optimum"]["assignment_index"],
-            assignment_index,
-        )
-        test_case.assertEqual(
-            result["secondary_certificate_bundle"]["global_optimum"]["delta"],
-            _encode_element(oracle_maximum),
-        )
-        test_case.assertEqual(
-            result["secondary_certificate_bundle"]["global_optimum"]["total_trim"],
-            _encode_element(sum(best_point[:-1], field.rational(0))),
-        )
-        test_case.assertEqual(
-            result["secondary_certificate_bundle"]["global_optimum"]["station_values"],
-            expected_pair_values,
-        )
-        test_case.assertEqual(
-            result["candidate"]["selected_piece_indices"],
-            [
-                {"pair": list(pair), "piece_index": piece_index}
-                for pair, piece_index in zip(sorted(pairs), piece_indices)
-            ],
-        )
+    candidate = result["candidate"]
+    test_case.assertEqual(
+        _oracle_decode_element(candidate["delta"]), expected["primary"]
+    )
+    test_case.assertEqual(candidate["assignment_index"], expected["assignment_index"])
+    test_case.assertEqual(
+        tuple(_oracle_decode_element(value) for value in candidate["primal_point"]),
+        expected["point"],
+    )
+    test_case.assertEqual(
+        result["certificate_bundle"]["global_optimum"]["primal_point"],
+        candidate["primal_point"],
+    )
+    test_case.assertEqual(
+        tuple(_oracle_decode_element(candidate["pair_station_values"][station])
+              for station in oracle["station_ids"]),
+        expected["point"][:-1],
+    )
 
-    for index, record in record_map.items():
-        oracle_value = oracle_values[index]
-        if record["status"] == "INFEASIBLE":
-            test_case.assertIsNone(oracle_value)
-        else:
-            test_case.assertEqual(
-                record["primal_certificate"]["objective_value"],
-                _encode_element(oracle_value),
-            )
-    for index, oracle_value in enumerate(oracle_values):
-        if index not in record_map and oracle_value is not None:
-            test_case.assertIsNotNone(oracle_maximum)
-            test_case.assertLess(oracle_value, oracle_maximum)
+    primary_ties = [
+        item for item in oracle["assignments"]
+        if item["status"] == "OPTIMAL" and item["primary"] == expected["primary"]
+    ]
+    secondary = result["secondary_certificate_bundle"]
+    test_case.assertIsNotNone(secondary)
+    test_case.assertEqual(
+        [item["assignment_index"] for item in secondary["assignments"]],
+        [item["assignment_index"] for item in primary_ties],
+    )
+    test_case.assertEqual(secondary["assignment_count"], len(primary_ties))
+    for secondary_record, oracle_record in zip(secondary["assignments"], primary_ties):
+        expected_stages = [
+            sum(oracle_record["point"][:-1], F(0)),
+            *oracle_record["point"][:-1],
+        ]
+        test_case.assertEqual(
+            [_oracle_decode_element(stage["value"])
+             for stage in secondary_record["stages"]],
+            expected_stages,
+        )
+    global_optimum = secondary["global_optimum"]
+    test_case.assertEqual(global_optimum["assignment_index"], expected["assignment_index"])
+    test_case.assertEqual(
+        _oracle_decode_element(global_optimum["total_trim"]),
+        sum(expected["point"][:-1], F(0)),
+    )
+    test_case.assertEqual(
+        tuple(_oracle_decode_element(global_optimum["station_values"][station])
+              for station in oracle["station_ids"]),
+        expected["point"][:-1],
+    )
 
 
 class AlgebraicCoupledCertificateTests(unittest.TestCase):
@@ -732,6 +881,83 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         )
         self.assertGreater(result["search_tree_certificate"]["pruned_node_count"], 0)
 
+    def test_online_incumbent_improves_and_later_bound_prunes(self):
+        field = MultiQuadraticField(())
+        zero, third, two_thirds, one = (
+            field.rational(0), field.rational(F(1, 3)),
+            field.rational(F(2, 3)), field.rational(1),
+        )
+        forward = _pair_result(field, zero, (
+            SimpleNamespace(lower=zero, upper=third,
+                            intercept=zero, slope=one),
+            SimpleNamespace(lower=third, upper=two_thirds,
+                            intercept=field.rational(F(-1, 3)),
+                            slope=field.rational(2)),
+            SimpleNamespace(lower=two_thirds, upper=one,
+                            intercept=one, slope=zero),
+        ))
+        reverse = _pair_result(field, zero)
+        pairs = {("a", "b"): forward, ("b", "a"): reverse}
+        edges = (("a", "b", F(1)),)
+        result = solve_coupled_algebraic_vertex_reference(pairs, edges, {})
+        self.assertEqual(result["status"], "FEASIBLE", result)
+        _assert_online_matches_exhaustive_oracle(
+            self, field, pairs, edges, {}, result
+        )
+        self.assertEqual(
+            _oracle_decode_element(result["candidate"]["delta"]), F(1, 3)
+        )
+        tree = result["search_tree_certificate"]
+        leaves = [node for node in tree["nodes"] if node["kind"] == "LEAF"]
+        pruned = [node for node in tree["nodes"] if node["kind"] == "PRUNED_BOUND"]
+        self.assertEqual([node["assignment_index"] for node in leaves], [0, 1])
+        self.assertEqual(len(pruned), 1)
+        self.assertEqual(pruned[0]["prefix_piece_indices"], [2])
+        self.assertEqual(pruned[0]["incumbent_assignment_index"], 1)
+        self.assertLess(
+            max(node["visit_order"] for node in leaves),
+            pruned[0]["visit_order"],
+        )
+        self.assertTrue(verify_coupled_algebraic_certificate(
+            pairs, edges, {}, result
+        ))
+
+    def test_online_result_is_invariant_to_input_mapping_order(self):
+        field = MultiQuadraticField(())
+        zero, third, two_thirds, one = (
+            field.rational(0), field.rational(F(1, 3)),
+            field.rational(F(2, 3)), field.rational(1),
+        )
+        forward = _pair_result(field, zero, (
+            SimpleNamespace(lower=zero, upper=third,
+                            intercept=zero, slope=one),
+            SimpleNamespace(lower=third, upper=two_thirds,
+                            intercept=field.rational(F(-1, 3)),
+                            slope=field.rational(2)),
+            SimpleNamespace(lower=two_thirds, upper=one,
+                            intercept=one, slope=zero),
+        ))
+        reverse = _pair_result(field, zero)
+        pairs_forward = {("a", "b"): forward, ("b", "a"): reverse}
+        pairs_reverse = {("b", "a"): reverse, ("a", "b"): forward}
+        edges_forward = (("a", "b", F(1)),)
+        edges_reverse = (("b", "a", F(1)),)
+        first = solve_coupled_algebraic_vertex_reference(pairs_forward, edges_forward, {})
+        second = solve_coupled_algebraic_vertex_reference(pairs_reverse, edges_reverse, {})
+        self.assertEqual(first["status"], "FEASIBLE", first)
+        self.assertEqual(second["status"], "FEASIBLE", second)
+        _assert_online_matches_exhaustive_oracle(
+            self, field, pairs_forward, edges_forward, {}, first
+        )
+        _assert_online_matches_exhaustive_oracle(
+            self, field, pairs_reverse, edges_reverse, {}, second
+        )
+        self.assertEqual(first["candidate"], second["candidate"])
+        self.assertEqual(
+            first["search_tree_certificate"]["nodes"],
+            second["search_tree_certificate"]["nodes"],
+        )
+
     def test_exhaustive_search_tree_certificate_is_complete(self):
         field = MultiQuadraticField(())
         piece = _split_pair_result(field)
@@ -752,6 +978,14 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         self.assertEqual(tree["node_count"], 7)
         self.assertEqual(tree["pruning_policy"],
                          "STRICT_PRIMARY_BOUND_OR_FARKAS")
+        _assert_online_matches_exhaustive_oracle(
+            self, field, pairs, edges, {}, result
+        )
+        self.assertEqual(tree["pruned_node_count"], 0)
+        self.assertEqual(
+            result["secondary_certificate_bundle"]["assignment_count"], 4
+        )
+        self.assertEqual(result["candidate"]["assignment_index"], 0)
         self.assertEqual(
             sum(node["kind"] == "LEAF" for node in tree["nodes"]), 4
         )
