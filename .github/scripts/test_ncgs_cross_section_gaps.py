@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
+from ncgs_lifecycle_oracle import validate_event
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMA_DIR = ROOT / "docs" / "ncgs" / "source" / "schemas"
@@ -141,6 +142,60 @@ class NCGSCrossSectionGapTests(unittest.TestCase):
             self.assertNotIn(field, decision_properties)
             self.assertNotIn(field, review_properties)
         # The schema does not define whether actor_id is initiator, writer or signer.
+
+    def test_start_review_boolean_context_can_pass_without_resolvable_artifact_references(self):
+        event = event_for("start_review", "PROPOSED", "IN_REVIEW")
+        context = {
+            "current_contract_id": "NAGAPLAS-CGF-001",
+            "current_contract_revision": "0.3.2",
+            "current_spec_hash": "a" * 64,
+            "reviewers_assigned": True,
+            "scope_recorded": True,
+            "sla_recorded": True,
+        }
+        self.assertEqual([], validate_event(event, context))
+        for field in ("review_assignment_ref", "review_scope_ref", "sla_ref"):
+            self.assertNotIn(field, event)
+        # This exposes that booleans are accepted as caller assertions, not resolved immutable evidence.
+
+    def test_source_approval_schema_accepts_empty_decision_reference_but_candidate_rejects_it(self):
+        event = event_for("approve", "IN_REVIEW", "APPROVED")
+        event["owner_decision_ref"] = ""
+        event["owner_decision_sha256"] = "d" * 64
+        self.assertTrue(self.event_validator.is_valid(event))
+        approval_candidate = Draft202012Validator(
+            self.candidate_event_schemas[1], format_checker=FormatChecker()
+        )
+        self.assertFalse(approval_candidate.is_valid(event))
+
+    def test_baseline_schema_cannot_encode_required_repository_commit_identity(self):
+        properties = self.baseline_schema["properties"]
+        self.assertTrue(self.baseline_schema.get("additionalProperties") is False)
+        for field in ("repository", "branch", "commit_sha", "source_artifacts", "test_evidence_baseline"):
+            self.assertNotIn(field, properties)
+        self.assertIn("repository and branch/tag/commit SHA", self.contract)
+
+    def test_review_attestation_schema_accepts_unresolved_identity_and_signature_envelope(self):
+        attestation = {
+            "attestation_id": "att-1",
+            "reviewer_id": "reviewer-not-in-registry",
+            "reviewer_type": "HUMAN",
+            "contract_id": "NAGAPLAS-CGF-001",
+            "contract_revision": "0.3.2",
+            "spec_hash": "a" * 64,
+            "reviewed_artifact_refs": ["artifact:unresolved"],
+            "reviewed_diff_sha256": "b" * 64,
+            "review_scope": "full contract",
+            "checklist_results": [{"check_id": "C1", "result": "PASS", "notes": ""}],
+            "findings": [],
+            "decision": "ATTESTED",
+            "reviewed_at": "2026-12-14T12:00:00Z",
+            "authenticated_identity_ref": "identity:unverified",
+            "signature": {"algorithm": "Ed25519", "key_id": "unknown-key", "value": "not-a-signature"},
+        }
+        validator = Draft202012Validator(self.review_schema, format_checker=FormatChecker())
+        self.assertTrue(validator.is_valid(attestation))
+        # Structural acceptance does not authenticate the reviewer or verify the signature.
 
     def test_actor_type_enum_and_ai_transition_record_prohibition_need_role_disambiguation(self):
         actor_types = set(self.event_schema["properties"]["actor_type"]["enum"])
