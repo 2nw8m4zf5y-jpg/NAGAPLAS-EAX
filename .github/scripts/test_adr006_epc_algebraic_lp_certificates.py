@@ -725,5 +725,15 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         self.assertNotIn("certificate_bundle", result)
         self.assertNotIn("search_tree_certificate", result)
 
+        invalid = solve_coupled_algebraic_vertex_reference(
+            pairs, (("a", "b", F(1)),), {},
+            max_total_relaxation_certificate_combinations=True,
+        )
+        self.assertEqual(invalid["status"], NOT_CERTIFIED)
+        self.assertEqual(
+            invalid["reason"], "INVALID_RELAXATION_CERTIFICATE_LIMIT"
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
