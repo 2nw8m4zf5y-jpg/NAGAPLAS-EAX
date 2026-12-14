@@ -620,3 +620,6 @@ Added an independent EAX reference model for §24.5. It preserves historical evi
 
 
 HRA-023 register synchronization verified by E-089 on exact EAX HEAD 9097469c4a5eba8e17a7fe2b9003e5e56c41010f: push 541 tests, NCGS PR 569 tests, GigaChat validation 569 tests, all SUCCESS. All 14 revocation-recomputation tests passed. MTR T-285..T-289, F-023 and HRA-023 are synchronized. AC-019 remains open pending trusted authority, durable persistence and production integration.
+
+
+HRA-023 final register synchronization verified by E-090 on exact EAX HEAD 1fa6ca8f785427a9d5814230f4332554357ef4fd: push 541 tests, NCGS PR 569 tests, GigaChat validation 569 tests, all SUCCESS. MTR T-285..T-289 cite E-088/E-089/E-090. AC-019 remains open pending trusted authority, durable persistence and production integration.

@@ -242,3 +242,8 @@ EAX HEAD 13500f1de72eb6103fe0e48d46b28ad6ed28f0fc passed push run 49267518250/jo
 ## HRA-023 register synchronization — E-089
 
 EAX HEAD 9097469c4a5eba8e17a7fe2b9003e5e56c41010f passed push run 49269508557/job 151583822365 (541 tests in 6.040s), NCGS PR run 49269517022/job 151583853349 (569 tests in 7.738s), and GigaChat Runner PR validation 49269516964/job 151583851250 (569 tests in 4.090s; analyze skipped). Push checked out exact HEAD; PR merge checkout 6e832559f87172048dd5ba54e20ddd7e5e556afd has parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch HEAD 9097469c..., confirmed by logs. All 14 revocation-recomputation tests passed. HRA-023/MTR synchronization VERIFIED. Oracle is not a production service; AC-019 NOT SATISFIED.
+
+
+## HRA-023 final register synchronization — E-090
+
+EAX HEAD 1fa6ca8f785427a9d5814230f4332554357ef4fd passed push run 49269912980/job 151585203647 (541 tests in 3.771s), NCGS PR run 49269920706/job 151585229841 (569 tests in 8.203s), and GigaChat Runner PR validation 49269920677/job 151585235647 (569 tests in 4.677s; analyze skipped). Push checked out exact HEAD; PR merge checkout 7a3404157ab4a10803e5cc5d2cbd4e0cb1eb7afd has parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch HEAD 1fa6ca8f..., confirmed by logs. All 14 revocation-recomputation tests passed. HRA-023/MTR synchronization VERIFIED. Oracle is not a production service; AC-019 NOT SATISFIED.

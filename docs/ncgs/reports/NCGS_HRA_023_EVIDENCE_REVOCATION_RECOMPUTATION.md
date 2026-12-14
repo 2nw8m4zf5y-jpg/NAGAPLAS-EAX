@@ -5,7 +5,7 @@ Mission: NAGAPLAS-NCGS-AUDIT-001
 Finding: NCGS-F-023
 Change request: NCGS-CHG-042
 Normative source: Documents PR #4, Rev0.3.2, blob 2eab2b84e087d60aba96e736aa000d7ae119d95d
-Status: INDEPENDENT REFERENCE MODEL AND REGISTER VERIFIED BY E-089 / NOT A PRODUCTION REVOCATION SERVICE
+Status: INDEPENDENT REFERENCE MODEL AND REGISTER VERIFIED BY E-090 / NOT A PRODUCTION REVOCATION SERVICE
 
 ## 1. Normative behavior
 
@@ -97,3 +97,8 @@ The oracle provides an independent testable model for the stated §24.5 transiti
 ## 8. Register synchronization exact-head CI — E-089
 
 EAX HEAD `9097469c4a5eba8e17a7fe2b9003e5e56c41010f` passed push run 49269508557/job 151583822365 (541 tests in 6.040s), NCGS PR run 49269517022/job 151583853349 (569 tests in 7.738s) on merge checkout `6e832559f87172048dd5ba54e20ddd7e5e556afd`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD, and GigaChat Runner validation 49269516964/job 151583851250 (569 tests in 4.090s; analyze skipped). All 14 new tests passed. HRA-023/MTR synchronization VERIFIED; AC-019 remains open.
+
+
+## 9. Final register synchronization — E-090
+
+EAX HEAD `1fa6ca8f785427a9d5814230f4332554357ef4fd` passed push run 49269912980/job 151585203647 (541 tests in 3.771s), NCGS PR run 49269920706/job 151585229841 (569 tests in 8.203s) on merge checkout `7a3404157ab4a10803e5cc5d2cbd4e0cb1eb7afd`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD, and GigaChat Runner validation 49269920677/job 151585235647 (569 tests in 4.677s; analyze skipped). All 14 new revocation-recomputation tests passed. HRA-023/MTR/evidence synchronization VERIFIED; AC-019 remains open.
