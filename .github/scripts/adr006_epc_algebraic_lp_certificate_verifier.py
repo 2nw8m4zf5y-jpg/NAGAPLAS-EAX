@@ -639,7 +639,7 @@ def _verify_online_search_tree_certificate(
         normalized_edges, fixed, generators, maximum,
         max_search_tree_nodes, max_total_relaxation_combinations,
         max_relaxation_depth, max_total_relaxation_certificate_combinations,
-        max_combinations):
+        max_combinations, max_total_combinations):
     """Independently verify online traversal, sparse leaves and prune coverage."""
     if not isinstance(tree, dict):
         return False
@@ -648,7 +648,8 @@ def _verify_online_search_tree_certificate(
             or max_total_relaxation_combinations <= 0
             or type(max_total_relaxation_certificate_combinations) is not int
             or max_total_relaxation_certificate_combinations <= 0
-            or type(max_combinations) is not int or max_combinations <= 0):
+            or type(max_combinations) is not int or max_combinations <= 0
+            or type(max_total_combinations) is not int or max_total_combinations <= 0):
         return False
 
     piece_counts = [len(pair_map[pair]["pieces"]) for pair in ordered_pairs]
@@ -723,6 +724,7 @@ def _verify_online_search_tree_certificate(
     pruned_node_count = 0
     covered_assignment_count = 0
     relaxation_candidate_bases = 0
+    assignment_candidate_bases = 0
     stack = [(0, 0, [])]
 
     while stack:
@@ -760,6 +762,16 @@ def _verify_online_search_tree_certificate(
                     or record.get("assignment_index") != assignment_index
                     or record.get("piece_indices") != expected_prefix
                     or record.get("status") not in ("OPTIMAL", "INFEASIBLE")):
+                return False
+            leaf_rows = _build_rows(
+                station_ids, ordered_pairs, pair_map, normalized_edges, fixed,
+                expected_prefix, generators
+            )
+            assignment_bases = comb(len(leaf_rows), n)
+            if assignment_bases > max_combinations:
+                return False
+            assignment_candidate_bases += assignment_bases
+            if assignment_candidate_bases > max_total_combinations:
                 return False
             leaf_indices.add(assignment_index)
             leaf_count += 1
@@ -880,6 +892,9 @@ def _verify_online_search_tree_certificate(
         and tree["covered_assignment_count"] == assignment_count
         and type(tree.get("relaxation_candidate_bases")) is int
         and tree["relaxation_candidate_bases"] == relaxation_candidate_bases
+        and type(tree.get("assignment_candidate_bases")) is int
+        and tree["assignment_candidate_bases"] == assignment_candidate_bases
+        and tree.get("max_total_combinations") == max_total_combinations
     )
 
 
@@ -889,7 +904,8 @@ def verify_coupled_algebraic_certificate(pair_results, edges,
                                          max_total_relaxation_combinations=250000,
                                          max_relaxation_depth=2,
                                          max_total_relaxation_certificate_combinations=250000,
-                                         max_combinations=250000):
+                                         max_combinations=250000,
+                                         max_total_combinations=250000):
     """Verify assignment proofs, depth-limited relaxation bounds, and safe tree pruning.
 
     The primary bundle certifies maximum common slack. The separate secondary
@@ -1006,7 +1022,8 @@ def verify_coupled_algebraic_certificate(pair_results, edges,
                     pair_map, records, station_ids, normalized_edges, fixed,
                     generators, None, max_search_tree_nodes,
                     max_total_relaxation_combinations, max_relaxation_depth,
-                    max_total_relaxation_certificate_combinations, max_combinations):
+                    max_total_relaxation_certificate_combinations, max_combinations,
+                    max_total_combinations):
                 return False
             return (global_optimum is None
                     and result.get("status") == "STRICT_SUFFICIENT_SYSTEM_INFEASIBLE"
@@ -1027,7 +1044,8 @@ def verify_coupled_algebraic_certificate(pair_results, edges,
                 pair_map, records, station_ids, normalized_edges, fixed,
                 generators, maximum, max_search_tree_nodes,
                 max_total_relaxation_combinations, max_relaxation_depth,
-                max_total_relaxation_certificate_combinations, max_combinations):
+                max_total_relaxation_certificate_combinations, max_combinations,
+                max_total_combinations):
             return False
         if not isinstance(global_optimum, dict):
             return False

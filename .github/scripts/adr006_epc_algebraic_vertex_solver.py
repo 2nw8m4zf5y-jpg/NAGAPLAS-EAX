@@ -616,6 +616,8 @@ def _run_online_branch_and_bound(
             "pruning_policy": "STRICT_PRIMARY_BOUND_OR_FARKAS",
             "search_mode": "ONLINE_DEPTH_FIRST_BRANCH_AND_BOUND",
             "relaxation_candidate_bases": relaxation_candidate_bases,
+            "assignment_candidate_bases": total_assignment_candidate_bases,
+            "max_total_combinations": max_total_combinations,
             "relaxation_depth_limit": max_relaxation_depth,
             "relaxation_certificate_attempts": relaxation_certificate_budget[0],
             "max_total_relaxation_certificate_combinations": max_total_relaxation_certificate_combinations,
@@ -886,10 +888,19 @@ def solve_coupled_algebraic_vertex_reference(
             return {
                 "status": NOT_CERTIFIED,
                 "reason": search_failure,
+                **({
+                    "assignment_count": assignment_count,
+                    "candidate_bases_per_assignment": candidate_bases_per_assignment,
+                    "total_candidate_bases": candidate_bases_per_assignment,
+                    "max_total_combinations": max_total_combinations,
+                } if search_failure == "ALGEBRAIC_REFERENCE_TOTAL_VERTEX_ENUMERATION_LIMIT" else {}),
                 "max_search_tree_nodes": max_search_tree_nodes,
                 "max_total_relaxation_combinations": max_total_relaxation_combinations,
             }
         best = search_state["best"]
+        if best is not None:
+            best["station_values"] = dict(fixed_external)
+            best["station_values"].update(best["pair_station_values"])
         assignment_records = search_state["assignment_records"]
         assignment_contexts = search_state["assignment_contexts"]
         feasible_assignments = search_state["feasible_assignments"]
@@ -1137,7 +1148,8 @@ def solve_coupled_algebraic_vertex_reference(
                 max_total_relaxation_combinations=max_total_relaxation_combinations,
                 max_relaxation_depth=max_relaxation_depth,
                 max_total_relaxation_certificate_combinations=max_total_relaxation_certificate_combinations,
-                max_combinations=max_combinations):
+                max_combinations=max_combinations,
+                max_total_combinations=max_total_combinations):
             return {
                 **result,
                 "status": NOT_CERTIFIED,
