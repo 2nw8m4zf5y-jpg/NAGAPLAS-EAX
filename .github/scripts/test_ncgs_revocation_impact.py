@@ -76,6 +76,18 @@ class RevocationImpactScopeCandidateTests(unittest.TestCase):
         record["affected_decision_ids"] = ["   "]
         self.assertTrue(schema_errors(self.candidate_schema, record))
 
+    def test_candidate_rejects_whitespace_only_impact_ids(self):
+        for field in (
+            "affected_contract_ids",
+            "affected_requirement_ids",
+            "affected_decision_ids",
+            "affected_baseline_ids",
+        ):
+            record = self.complete()
+            record[field] = ["   "]
+            with self.subTest(field=field):
+                self.assertTrue(schema_errors(self.candidate_schema, record))
+
     def test_candidate_accepts_complete_scope_with_empty_unaffected_categories(self):
         self.assertEqual(schema_errors(self.candidate_schema, self.complete()), [])
 
