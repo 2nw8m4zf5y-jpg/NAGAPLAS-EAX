@@ -156,6 +156,8 @@ class ApprovalBindingOracleTests(unittest.TestCase):
 class BootstrapManifestBindingTests(unittest.TestCase):
     def setUp(self):
         self.decision=decision()
+        # The one-time bootstrap exception in Rev0.3.2 §24.10 is bound only to Rev0.2.0.
+        self.decision["contract_revision"]="0.2.0"
         self.bytes=decision_bytes(self.decision)
         self.event=event(self.decision)
         digest=hashlib.sha256(self.bytes).hexdigest()
@@ -182,6 +184,9 @@ class BootstrapManifestBindingTests(unittest.TestCase):
         missing=dict(self.manifest)
         missing.pop("bootstrap_approval")
         self.assertFalse(validator.is_valid(missing))
+        wrong_revision=json.loads(json.dumps(self.manifest))
+        wrong_revision["bootstrap_approval"]["contract_revision"]="0.3.2"
+        self.assertFalse(validator.is_valid(wrong_revision))
 
     def test_bootstrap_manifest_binds_exact_decision_and_approved_event(self):
         self.assertEqual(verify_bootstrap_manifest_binding(self.manifest,self.decision,self.event,self.bytes),[])
