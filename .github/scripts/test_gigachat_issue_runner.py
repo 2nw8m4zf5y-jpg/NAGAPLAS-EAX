@@ -269,7 +269,7 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         prompt = runner.contract_evidence_repair_prompt(["C02-B06"], [], files, original)
         self.assertIn("0091 | Part three line 91.", prompt)
         self.assertIn("0001 | Part four line 1.", prompt)
-        self.assertIn("исходная ссылка не существует в локальной нумерации", prompt)
+        self.assertIn("исходная ссылка отсутствует в локальной нумерации или превышает десять строк", prompt)
         self.assertIn("любого переданного PART-файла", prompt)
 
     def test_finding_retry_prompt_allows_source_remap_only_when_original_range_is_invalid(self):
@@ -291,7 +291,7 @@ class FindingEvidenceRepairTests(unittest.TestCase):
             ["Finding C02-B06 contains an invalid local source range."],
             files
         )
-        self.assertIn("Исходная ссылка этого Finding недействительна", prompt)
+        self.assertIn("Исходная ссылка этого Finding недопустима", prompt)
         self.assertIn("Доступные PART-файлы: PART-003.md, PART-004.md", prompt)
         self.assertIn("любого переданного PART-файла", prompt)
         self.assertIn("UNSUPPORTED: <содержательная причина не короче 15 символов>", prompt)
@@ -326,7 +326,7 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         self.assertIn("[INVALID ORIGINAL LOCATOR REMOVED]", prompt)
         self.assertNotIn("PART-001.md:103-104", prompt)
         self.assertIn("PART-002.md", prompt)
-        self.assertIn("Исходная ссылка этого Finding недействительна", prompt)
+        self.assertIn("Исходная ссылка этого Finding недопустима", prompt)
 
     def test_finding_entry_normalizer_collapses_only_identical_duplicate_locators(self):
         original = "\n".join([
