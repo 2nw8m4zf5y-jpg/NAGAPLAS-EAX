@@ -638,7 +638,7 @@ def _verify_exhaustive_search_tree_certificate(
         tree, ordered_pairs, pair_map, assignment_records, station_ids,
         normalized_edges, fixed, generators, maximum,
         max_search_tree_nodes, max_total_relaxation_combinations,
-        max_relaxation_depth):
+        max_relaxation_depth, max_total_relaxation_certificate_combinations):
     """Verify complete coverage and every partial-node LP prune witness."""
     if not isinstance(tree, dict):
         return False
@@ -666,6 +666,13 @@ def _verify_exhaustive_search_tree_certificate(
     if tree.get("max_search_tree_nodes") != max_search_tree_nodes:
         return False
     if tree.get("max_total_relaxation_combinations") != max_total_relaxation_combinations:
+        return False
+
+    if tree.get("max_total_relaxation_certificate_combinations") != max_total_relaxation_certificate_combinations:
+        return False
+    attempts = tree.get("relaxation_certificate_attempts")
+    if (type(attempts) is not int or attempts < 0
+            or attempts > max_total_relaxation_certificate_combinations):
         return False
 
     if (type(max_relaxation_depth) is not int or max_relaxation_depth <= 0
@@ -899,7 +906,8 @@ def verify_coupled_algebraic_certificate(pair_results, edges,
                                          external_stations, result,
                                          max_search_tree_nodes=250000,
                                          max_total_relaxation_combinations=250000,
-                                         max_relaxation_depth=2):
+                                         max_relaxation_depth=2,
+                                         max_total_relaxation_certificate_combinations=250000):
     """Independently verify all assignment proofs and the complete lexicographic optimum.
 
     The primary bundle certifies maximum common slack. The separate secondary
@@ -1000,7 +1008,8 @@ def verify_coupled_algebraic_certificate(pair_results, edges,
                     result.get("search_tree_certificate"), ordered_pairs,
                     pair_map, records, station_ids, normalized_edges, fixed,
                     generators, None, max_search_tree_nodes,
-                    max_total_relaxation_combinations, max_relaxation_depth):
+                    max_total_relaxation_combinations, max_relaxation_depth,
+                    max_total_relaxation_certificate_combinations):
                 return False
             return (global_optimum is None
                     and result.get("status") == "STRICT_SUFFICIENT_SYSTEM_INFEASIBLE"
@@ -1020,7 +1029,8 @@ def verify_coupled_algebraic_certificate(pair_results, edges,
                 result.get("search_tree_certificate"), ordered_pairs,
                 pair_map, records, station_ids, normalized_edges, fixed,
                 generators, maximum, max_search_tree_nodes,
-                max_total_relaxation_combinations, max_relaxation_depth):
+                max_total_relaxation_combinations, max_relaxation_depth,
+                max_total_relaxation_certificate_combinations):
             return False
         if not isinstance(global_optimum, dict):
             return False
