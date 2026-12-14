@@ -152,3 +152,13 @@ EAX research-only files:
 
 The prototype provides SQLite WAL/synchronous=FULL, immutable event-row triggers, immutable store identity, BEGIN IMMEDIATE and transactional event+metadata update with expected-head/sequence checks. The external trusted checkpoint remains caller-managed; cross-process concurrency and crash/power-loss recovery are not proven. No Documents source changed.
 
+
+
+## 2026-12-14 whole-contract delta recorded (EAX research only)
+
+- Report: `docs/ncgs/reports/NCGS_WHOLE_CONTRACT_RESEARCH_DELTA_2026-12-14.md`.
+- Documents source inspected: branch `contracts/120-functions-and-ai-copilot-20261213`, HEAD `3250d017b83ae67d3f2e97bdfa0fb4641f070054`; NCGS Rev0.3 source blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`.
+- EAX research base: `476ae70f751918f69868f269fd087a02615d05eb`.
+- Recorded: 52 unconstrained required string properties across seven schemas; lifecycle hash self-comparison risk; missing typed guard-evidence references; absent general review-record schema; revision classification and legacy-label migration gaps; per-revision event-chain path ambiguity; baseline/relation/actor-writer/verification-state inconsistencies; corrections to prior audit wording.
+- No Documents files or schemas changed. No normative candidate promotion, owner decision, new official F-ID or AC PASS is claimed.
+- Documents PR #4 and EAX PR #96 were OPEN / UNMERGED at inspection. EAX CI at the recorded HEAD: push 557 tests SUCCESS; PR 585 tests SUCCESS; GigaChat validation 585 tests SUCCESS (analyze skipped). This is suite evidence only, not end-to-end NCGS conformance.

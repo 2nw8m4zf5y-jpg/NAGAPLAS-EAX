@@ -631,3 +631,8 @@ The HRA-019 candidate semantic oracle accepted any non-empty human_review_attest
 
 
 HRA-024 register synchronization verified by E-092 on exact EAX HEAD a22605083bae3f5b029e88a62ae8a387f4ec5d31: push 557 tests, NCGS PR 585 tests, GigaChat validation 585 tests, all SUCCESS. All 16 attestation-binding tests passed. MTR T-290..T-293, F-024 and HRA-024 are synchronized. Production cryptographic trust and integration remain NOT VERIFIED; AC-021 remains open.
+
+
+## 2026-12-14 — Whole-contract cross-schema and lifecycle consistency pass
+
+The complete delta is recorded in `reports/NCGS_WHOLE_CONTRACT_RESEARCH_DELTA_2026-12-14.md`. It extends the source-schema review from isolated candidate validators to cross-section consistency: 52 required string properties lack explicit lexical non-empty constraints; lifecycle expected identity can fall back to the event's own hash; guard booleans are not bound to typed immutable evidence; general review-record persistence is absent; revision/change-classification and per-revision chain provenance are underspecified; baseline, relation, actor/writer and verification-state models need reconciliation. The same report corrects earlier audit statements about F-025, F-026, F-001…F-005 and the exact nested-object count. These are research findings, not normative amendments. No acceptance criterion is closed by this pass.

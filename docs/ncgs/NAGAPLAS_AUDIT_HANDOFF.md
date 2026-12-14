@@ -265,3 +265,8 @@ EAX HEAD 1fa6ca8f785427a9d5814230f4332554357ef4fd passed push run 49269912980/jo
 - NCGS PR run 49271002533/job 151588928327: 585 tests, SUCCESS; merge checkout e4eb5d078fd4e9399eef5bb340951ef49963b81e, parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch HEAD.
 - GigaChat Runner PR validation 49271002409/job 151588928491: 585 tests, SUCCESS; analyze skipped.
 - HRA-024 / F-024 / CHG-043 / T-290..T-293 synchronization VERIFIED. No Documents change. AC-021 remains NOT SATISFIED end-to-end.
+
+
+## 2026-12-14 whole-contract research delta handoff
+
+Read `docs/ncgs/reports/NCGS_WHOLE_CONTRACT_RESEARCH_DELTA_2026-12-14.md` before continuing. It records the 52-field empty-string scan across seven source schemas, ten cross-section/oracle findings, corrections to earlier audit statements, current PR/CI/inventory boundaries and the next four research seams. The normative Documents branch remains unchanged at HEAD `3250d017b83ae67d3f2e97bdfa0fb4641f070054`; EAX PR #96 and Documents PR #4 remain OPEN / UNMERGED at the last inspection. Do not promote candidates or close AC-001…AC-022 from this research delta. Continue from the exact source SHA and preserve UNKNOWN gaps.

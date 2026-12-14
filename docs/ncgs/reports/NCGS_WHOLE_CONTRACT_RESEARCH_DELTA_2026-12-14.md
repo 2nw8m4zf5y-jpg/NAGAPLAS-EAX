@@ -1,0 +1,105 @@
+# NCGS Whole-Contract Research Delta — 2026-12-14
+
+Status: RESEARCH FINDINGS RECORDED / NORMATIVE DOCUMENTS NOT MODIFIED / OWNER DECISIONS OPEN
+
+## 1. Provenance and scope
+
+- Normative source repository: `2nw8m4zf5y-jpg/Documents`.
+- Source branch: `contracts/120-functions-and-ai-copilot-20261213`.
+- Source branch HEAD inspected: `3250d017b83ae67d3f2e97bdfa0fb4641f070054`.
+- NCGS contract file: `contracts/NCGS/NCGS_Contract_Governance_Standard_Rev0.3.md`, blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`.
+- EAX research branch before this delta: `research/ncgs-governance-audit-20261213` at `476ae70f751918f69868f269fd087a02615d05eb`.
+- Documents PR #4 and EAX PR #96 are OPEN and UNMERGED at inspection time.
+- The EAX research branch is evidence and candidate work only. This delta does not amend the normative contract, approve a candidate schema, or satisfy an acceptance criterion.
+
+## 2. Cross-schema empty-string scan
+
+A machine-assisted traversal of all seven Documents source schemas identified **52 required string properties** for which the schema does not declare `minLength`, `pattern`, or `format`. Presence in a JSON object therefore does not guarantee a non-empty or syntactically meaningful value.
+
+Affected groups include:
+
+- **baseline-manifest:** `manifest_id`, `generator_version`, `contracts[].contract_id`, `contracts[].revision`.
+- **contract-record:** AI `provider` / `model_version`, tool-call IDs and names, relation IDs/endpoints, `target_revision`, `rationale`, `owner`.
+- **transition-event:** `event_id`, `contract_id`, `contract_revision`, `actor_id`.
+- **delegation:** delegation ID, principal/delegate IDs, scope contract ID, issuer, approval reference, signature key ID/value.
+- **evidence-bundle:** evidence/contract/requirement/actor IDs, repository, command, stdout/stderr references, environment, artifact ID/URI/media type.
+- **human-review-attestation:** attestation/reviewer/contract IDs, review scope, checklist IDs/notes, authenticated identity reference, signature key ID/value.
+- **revocation-record:** revocation ID, target ID, reason, issuer.
+
+This is a schema-level false-acceptance surface, not proof that every field is exploitable in production. Existing EAX candidate oracles cover some narrow semantics, but coverage is uneven. For example, the delegation oracle checks interval semantics; the evidence-authorship oracle does not establish that source and artifact references resolve. No unified production validator enforcing all cross-record and semantic constraints was established.
+
+**Required next proof:** map each field to an explicit non-empty lexical rule, reject whitespace-only identifiers/references where appropriate, define URI and identifier formats, and connect schema validation to semantic and cross-record validation with negative vectors.
+
+## 3. Additional cross-section and oracle findings
+
+### 3.1 Lifecycle oracle can self-validate spec_hash when expected identity is omitted
+
+In `.github/scripts/ncgs_lifecycle_oracle.py`, the comparison uses `context.get("current_spec_hash", event.get("spec_hash"))`. When the caller omits `current_spec_hash`, the event supplies its own comparison value. The comparison can therefore become a self-comparison.
+
+The FULL test fixture in `test_ncgs_lifecycle_oracle.py` omits `current_spec_hash`; the matrix test uses a synthetic hash and does not bind it to the actual contract source. `verify_event_chain()` checks internal consistency across a chain but does not receive the expected external contract identity. INITIALIZE and TRANSITION_REJECTED are excluded from the hash comparison.
+
+**Correction criterion:** require externally supplied expected `contract_id`, revision and `spec_hash`; missing expected identity must fail closed; validate every event type; add negative tests for absent and incorrect expected identity. This is an EAX research-oracle defect, not evidence that a production service accepted an invalid event.
+
+### 3.2 Lifecycle event schema does not bind guard execution to typed evidence
+
+The contract requires decision/evidence references, but the closed transition-event schema exposes only a limited set of references (owner decision, review attestation, SLA and escalation target). It lacks typed references for such guard evidence as activation baseline, withdrawal impact, supersession successor/migration, deprecation notice/migration/sunset, and review assignment/scope/finding.
+
+The EAX oracle represents some of these requirements as context booleans (for example `baseline_manifest_valid`, `impact_recorded`, `migrations_recorded`, `notice_recorded`, `graph_checks_passed`). A boolean does not itself bind an immutable proof object.
+
+**Correction criterion:** each evidence-bearing guard must resolve a typed evidence reference with verifiable content identity, or a formally specified external evidence registry.
+
+### 3.3 General review-record model is absent
+
+The contract describes reviewer identities, assignments, outcomes, findings, decisions, scope and SLA, but the seven source schemas contain no general review-record schema. The human-review-attestation schema is a separate AI-evidence attestation mechanism and does not substitute for the general review protocol. The contract-record and transition-event schemas do not provide the required assignment/scope/finding linkage.
+
+### 3.4 Revision provenance omits change classification
+
+The contract requires each revision to identify its predecessor and change classification. The current contract text identifies predecessor revision/blob, but the change classification is not recorded. The closed contract-record schema has no predecessor/change-classification fields; the baseline schema does not define them either. A normative machine location for this mandatory datum is missing.
+
+### 3.5 Legacy revision labels lack a migration mapping
+
+The contract requires MAJOR.MINOR.PATCH, and the contract-record schema enforces that form. Existing registered contracts retain labels such as ADR-006 Rev2.1/Rev2.6/Rev2.7 and SEC-001 Rev0.4/Rev0.5. The contract does not define how original labels map to normalized SemVer metadata. Silent renaming is not acceptable; an explicit provenance-preserving migration policy is required.
+
+### 3.6 Per-revision metadata and event-chain paths are underspecified
+
+The contract refers to a sibling `<CONTRACT-ID>.meta.json`, per-revision sidecars, baseline transition heads and an events directory, while the metadata record represents one revision and the EAX chain oracle expects one contract/revision/spec identity per chain. The path/key for each revision, genesis/event placement and predecessor-to-successor chain relation are not defined. Classification: UNDERSPECIFIED, not permission to invent a layout.
+
+### 3.7 Baseline manifest schema underconstrains required data
+
+Observed gaps include: unconstrained empty schema for `graph_status`; no uniqueness for `unresolved_conflicts`; no SHA-256 pattern for `manifest_sha256`; no hash pattern for `transition_head`; no SemVer constraint for `contracts[].revision`; no uniqueness for the `contract_id + revision` pair; no schema enforcement of required ordering; no defined root location/shape for repository/branch/commit and test/evidence baseline; and no specified derivation algorithm for `manifest_id`. Nested contract items allow additional fields, but do not type or require them.
+
+### 3.8 Relation schema retains false-acceptance and semantic ambiguity
+
+The source relation item lacks source/target requirement IDs and exit condition. Relation IDs, target IDs/revisions, rationale and owner do not have non-whitespace constraints; target revision lacks SemVer validation. EAX strict/namespaced candidates cover some gaps but remain non-normative. Dependency-type optionality, reciprocity, relation direction and machine semantics of statuses remain unresolved.
+
+### 3.9 Actor versus writer authority is ambiguous
+
+The contract prohibits AI/automation from creating, modifying or signing transition records, while the event schema permits AI/AUTOMATION actor types and the oracle only explicitly requires HUMAN for approval. A candidate model allows AI/automation to persist a separately authenticated owner decision. The model must distinguish action initiator, owner-decision author, technical writer and event signer. The candidate must not be promoted without resolving the apparent conflict with the normative prohibition.
+
+### 3.10 Verification-state vocabulary is inconsistent
+
+The contract's verification-state list omits UNVERIFIED and BLOCKED, while the contract-record schema permits both and the revocation clause requires UNVERIFIED when no sufficient evidence remains. The vocabulary must distinguish verification state from evidence state and define BLOCKED explicitly.
+
+## 4. Corrections to prior audit statements
+
+1. **F-026 wording corrected:** the baseline root object is closed, but `contracts[].items` is open because `additionalProperties` is not set there. Repository/commit/test-baseline fields can technically be nested, but their type and requiredness are not specified. This is a model/validation gap, not an absolute impossibility.
+2. **F-025 rationale corrected:** the English-only clause alone does not classify every schema as normative. The connection to normative enforcement follows from the schema-enforcement and normative-artifact hashing clauses; explicit classification of each schema is still missing. F-025 remains UNDERSPECIFIED.
+3. **F-001…F-005 are present** in the opening Findings Register table; the later heading sequence starting at F-006 was not evidence that they were missing.
+4. **Contract-record revision SemVer is already constrained.** The gaps are in relation `target_revision` and baseline `contracts[].revision`, not the primary contract-record revision field.
+5. The exact count of nested data-object schemas is **11 open and 2 closed**. Earlier larger counts included conditional/union fragments rather than data-object schemas.
+
+## 5. Existing state and non-claims
+
+- MTR: 262 unique rows, IDs spanning T-001…T-293; T-081…T-091 and T-107…T-126 remain UNKNOWN. MTR is DRAFT / NOT FROZEN.
+- Documents inventory: 35 paths; no metadata sidecars, lifecycle event records/catalogue, generated baseline instance or pilot validation artifacts were found.
+- NCGS-AC-001…AC-022 remain NOT EXECUTED end-to-end.
+- F-019…F-024 have EAX candidate/oracle evidence only; AC-019/020/021 remain NOT SATISFIED end-to-end.
+- F-013 remains OPEN / UNDERSPECIFIED because provisional pilot baseline and bootstrap sequencing are unresolved.
+- EAX research CI recorded at HEAD `476ae70f751918f69868f269fd087a02615d05eb`: push run 49271218395 SUCCESS (557 tests); NCGS PR run 49271227290 SUCCESS (585 tests); GigaChat Runner validation 49271227294 SUCCESS (585 tests; analyze job SKIPPED). These results cover configured suites only and do not close NCGS acceptance.
+- Documents PR #4 and EAX PR #96 were both OPEN / UNMERGED when checked.
+
+## 6. Disposition
+
+This delta records cross-contract findings and corrections in EAX research only. No Documents contract, source schema, normative registry or protected branch was changed. No new official finding ID, acceptance PASS, owner decision, implementation authorization or production-conformance claim is assigned by this report.
+
+Next research focus: (1) expected external event identity and typed evidence binding; (2) per-revision persistence and event-chain scope; (3) deterministic baseline generation and revision provenance; (4) unified validation coverage for the 52 unconstrained required strings.

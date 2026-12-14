@@ -392,3 +392,8 @@ Status: CORRECTED / VERIFIED BY E-076. This is an auditor process finding, not a
 **Limitations:** Ed25519 signature cryptography, trusted-key registry, reviewer authority, authenticated identity resolution, trusted derivation of the expected diff hash, durable storage and production integration remain NOT VERIFIED.
 
 **Status:** EAX RESEARCH VERIFIER IMPLEMENTED / EXACT-HEAD CI VERIFIED / NOT PRODUCTION / AC-021 NOT SATISFIED.
+
+
+## Whole-contract cross-schema delta — 2026-12-14
+
+A separate research report records the full 2026-12-14 cross-contract scan and corrections: `docs/ncgs/reports/NCGS_WHOLE_CONTRACT_RESEARCH_DELTA_2026-12-14.md`. The scan identified 52 required string properties across the seven source schemas without `minLength`, `pattern` or `format`; additional findings cover lifecycle-oracle expected-identity self-comparison, missing typed evidence bindings for lifecycle guards, missing general review-record model, revision/change-classification provenance, legacy revision migration, per-revision event-chain paths, baseline manifest constraints, relation semantics, actor/writer authority and verification-state vocabulary. This report does not assign new official F-IDs or claim production impact. Corrections to prior F-025/F-026 statements and the 11-open/2-closed nested-object count are explicitly recorded. Normative source remains unchanged; owner decisions remain open.
