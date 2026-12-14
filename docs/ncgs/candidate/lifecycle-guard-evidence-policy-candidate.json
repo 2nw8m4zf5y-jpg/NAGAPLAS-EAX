@@ -115,6 +115,6 @@
   "limits": [
     "Evidence-kind names and this event-to-kind mapping are research candidates, not normative schema vocabulary.",
     "The oracle proves reference resolution, exact-byte digest and contract identity binding only; it does not prove substantive evidence sufficiency, owner authority, reviewer authority or cryptographic signatures.",
-    "Conditional guards require a separate policy evaluator; they are documented here and are not silently treated as unconditional."
+    "Conditional guards are evaluated by the EAX candidate resolver only when the caller supplies this conditional_guards mapping and authoritative guard_context; author_type is not inferred from event actor_type, and missing context fails closed."
   ]
 }

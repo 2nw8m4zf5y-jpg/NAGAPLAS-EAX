@@ -4,7 +4,17 @@ import unittest
 
 from jsonschema import Draft202012Validator
 
-from ncgs_typed_guard_evidence_oracle import verify_typed_guard_evidence
+from ncgs_typed_guard_evidence_oracle import verify_typed_guard_evidence as _verify_typed_guard_evidence
+
+
+def verify_typed_guard_evidence(event, expected_identity, required_kinds_by_event,
+                                evidence_resolver, event_reference_fields=None,
+                                conditional_guards=None, guard_context=None):
+    return _verify_typed_guard_evidence(
+        event, expected_identity, required_kinds_by_event, evidence_resolver,
+        event_reference_fields, {} if conditional_guards is None else conditional_guards,
+        guard_context,
+    )
 
 IDENTITY = {
     "contract_id": "NAGAPLAS-CGF-001",
@@ -186,6 +196,11 @@ class TypedGuardEvidenceOracleTests(unittest.TestCase):
             ),
             (),
         )
+
+    def test_missing_conditional_guard_policy_fails_closed(self):
+        event, resolver = event_with(self.records)
+        errors = _verify_typed_guard_evidence(event, IDENTITY, POLICY, resolver)
+        self.assertIn("CONDITIONAL_GUARD_POLICY_REQUIRED", errors)
 
     def test_conditional_guards_require_human_attestation_for_ai_authored_contract(self):
         from pathlib import Path
