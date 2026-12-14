@@ -203,7 +203,7 @@ class TypedGuardEvidenceOracleTests(unittest.TestCase):
 
     def test_missing_conditional_guard_policy_fails_closed(self):
         event, resolver = event_with(self.records)
-        errors = verify_typed_guard_evidence(event, IDENTITY, POLICY, resolver)
+        errors = _verify_typed_guard_evidence_with_context(event, IDENTITY, POLICY, resolver, None, None, None)
         self.assertIn("CONDITIONAL_GUARD_POLICY_REQUIRED", errors)
 
     def test_conditional_guards_require_human_attestation_for_ai_authored_contract(self):
