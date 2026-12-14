@@ -400,7 +400,18 @@ This reconciliation does not change any NCGS acceptance criterion status or appr
 
 | NCGS-T-268 | MANDATORY | F-019 / AC-021 | Current schema: AI-authored FAIL evidence without human attestation | Counterexample accepted by source schema | Exact source-schema validator probe | PASS (FALSE ACCEPTANCE REPRODUCED) — E-077 / E-078 |
 | NCGS-T-269 | MANDATORY | F-019 / AC-021 | Current schema: materially AI-assisted evidence encoded as HUMAN | Counterexample accepted without author_type, provenance or attestation | Exact source-schema validator probe | PASS (FALSE ACCEPTANCE REPRODUCED) — E-077 / E-078 |
-| NCGS-T-270 | MANDATORY | F-019 / AC-021 | Candidate schema enforces author_type, provenance and attestation for AI/MIXED regardless of result | AI/MIXED missing any required field rejected; valid human-only accepted | Draft 2020-12 candidate schema validation | PASS — E-077 (EAX CANDIDATE ONLY) |
-| NCGS-T-271 | MANDATORY | F-019 / AC-021 | Independent authorship-policy oracle | AI/MIXED implication checks agree with candidate policy across positive/negative vectors | Independent procedural semantic oracle | PASS — E-077 (BASIC POLICY ONLY) |
+| NCGS-T-270 | MANDATORY | F-019 / AC-021 | Candidate schema enforces author_type, provenance and attestation for AI/MIXED regardless of result | AI/MIXED missing any required field rejected; valid human-only accepted | Draft 2020-12 candidate schema validation | PASS — E-077 / E-078 (EAX CANDIDATE ONLY) |
+| NCGS-T-271 | MANDATORY | F-019 / AC-021 | Independent authorship-policy oracle | AI/MIXED implication checks agree with candidate policy across positive/negative vectors | Independent procedural semantic oracle | PASS — E-077 / E-078 (BASIC POLICY ONLY) |
 
 Four new tests (T-268..T-271) were added only after the source-schema false-acceptance gap was demonstrated under HRA-019. MTR remains DRAFT / NOT FROZEN; the new rows are candidate research tests and do not close AC-021.
+
+
+## NCGS-CHG-039 — revocation impact-scope completeness
+
+| NCGS-T-272 | MANDATORY | F-020 / AC-019 | Current revocation schema omits requirement/decision/baseline impact arrays | Incomplete record accepted by source schema | Exact source-schema validator probe | PASS (FALSE ACCEPTANCE REPRODUCED) — E-080 |
+| NCGS-T-273 | MANDATORY | F-020 / AC-019 | Candidate requires four typed impact-scope arrays | Missing any impact category is rejected | Draft 2020-12 candidate schema validation | PASS — E-080 (EAX CANDIDATE ONLY) |
+| NCGS-T-274 | MANDATORY | F-020 / AC-019 | Candidate rejects duplicate, empty and whitespace-only impact IDs | All four arrays reject invalid identifiers | Candidate JSON Schema negative vectors | PASS — E-080 |
+| NCGS-T-275 | MANDATORY | F-020 / AC-019 | Independent impact-scope semantic oracle | Required typed arrays, identifier validity and uniqueness enforced | Independent procedural oracle | PASS — E-080 (IMPACT SCOPE ONLY) |
+| NCGS-T-276 | MANDATORY | F-020 / AC-019 | Retroactive revocation still requires rationale | Missing rationale rejected; populated rationale accepted | Candidate schema regression vector | PASS — E-080 |
+
+Five tests (T-272..T-276) were added after CE-020-A demonstrated that the source schema accepts an incomplete impact scope. Initial whitespace-vector failure is preserved in E-079; corrected candidate passes in E-080. MTR remains DRAFT / NOT FROZEN.

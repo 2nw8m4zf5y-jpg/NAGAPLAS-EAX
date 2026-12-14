@@ -66,3 +66,8 @@ The Master Test Register has been reconciled against exact historical CI evidenc
 ## NCGS-F-019 — §24.8 / AC-021 evidence authorship and attestation
 
 The current source evidence-bundle schema does not fully enforce the normative rule: AI FAIL evidence may omit human attestation, and materially AI-assisted evidence may be represented as HUMAN without author_type or AI provenance. Exact counterexamples are recorded in HRA-019. EAX candidate introduces author_type HUMAN/AI/MIXED and requires provenance plus attestation for AI/MIXED regardless of result; candidate tests pass in E-077. This is a research candidate only. AC-021 remains NOT EXECUTED end-to-end pending authenticated reviewer, signature verification, exact artifact/diff binding and integration.
+
+
+## NCGS-F-020 — §24.7 / AC-019 revocation impact scope
+
+The current closed revocation schema can represent affected contracts but has no typed fields for affected requirements, decisions or baselines, although §24.7 requires those impacts to be recorded. CE-020-A is recorded in HRA-020. EAX candidate adds all four impact arrays and rejects blank/duplicate identifiers; E-079 preserves the first failed whitespace probe and E-080 verifies the correction. Candidate remains non-normative. AC-019 remains NOT EXECUTED end-to-end because issuer authentication, revocation application, downstream evidence recomputation and persistence are not implemented/verified.

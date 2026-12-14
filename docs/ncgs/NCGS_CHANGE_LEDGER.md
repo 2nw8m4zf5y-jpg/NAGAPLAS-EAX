@@ -206,3 +206,6 @@ All 21 witness backend tests passed. T-233's restore fixture now clears stale WA
 
 
 | NCGS-CHG-038 | Add bounded evidence-authorship counterexamples and an EAX-only candidate enforcing AI/MIXED provenance and human attestation | CANDIDATE IMPLEMENTED / REGISTER SYNC VERIFIED BY E-078 / NOT NORMATIVE | NCGS-F-019; HRA-019; T-268..T-271; E-077; §24.8 / AC-021 | EAX candidate evidence schema, semantic oracle, tests, MTR, findings, requirements, research and handoff | PASS — E-077 / E-078; owner review required before Documents adoption | Source schema false-acceptance counterexamples reproduced. No normative source or Documents schema changed. AC-021 remains NOT EXECUTED end-to-end. |
+
+
+| NCGS-CHG-039 | Add revocation impact-scope counterexample and EAX-only candidate requiring all §24.7 impact categories | CANDIDATE IMPLEMENTED / EXACT-HEAD CI VERIFIED / NOT NORMATIVE | NCGS-F-020; HRA-020; T-272..T-276; E-079/E-080; §24.7 / AC-019 | EAX candidate revocation schema, semantic oracle, tests, MTR, findings, requirements, research and handoff | PASS — E-080; initial failure E-079 preserved; owner review required before Documents adoption | Source schema accepts incomplete impact scope. Candidate requires four typed arrays and rejects blank identifiers. No normative source or Documents schema changed. AC-019 remains NOT EXECUTED end-to-end. |

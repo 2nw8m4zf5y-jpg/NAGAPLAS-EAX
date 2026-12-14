@@ -585,3 +585,8 @@ The exact Documents evidence-bundle schema accepts (1) AI-authored FAIL evidence
 
 
 HRA-019 registry synchronization verified by E-078 on exact EAX HEAD 88c97327cab526ed3950684feca4ab816622e287: push 489 tests, NCGS PR 517 tests, GigaChat validation 517 tests, all SUCCESS. All 16 evidence-authorship tests passed. MTR rows T-268..T-271, F-019 and HRA-019 are synchronized. Candidate remains non-normative; AC-021 remains open.
+
+
+## HRA-020 — Revocation record impact-scope completeness
+
+§24.7 requires affected contracts, requirements, decisions and baselines, but the closed source revocation schema defines only affected_contract_ids. CE-020-A reproduces acceptance of an incomplete record. EAX-only candidate adds three typed impact arrays and validates all four categories. Initial whitespace-only vector failure was preserved in E-079; corrected candidate passed 15 tests in E-080. NCGS-F-020 is HIGH / REQUIRED. Issuer authenticity, impact discovery, downstream recomputation and durable revocation remain open. Candidate NOT NORMATIVE; Documents unchanged; AC-019 NOT SATISFIED.

@@ -317,3 +317,18 @@ Status: CORRECTED / VERIFIED BY E-076. This is an auditor process finding, not a
 **Limits:** Candidate is not normative. Signature authenticity, trusted reviewer authority, attestation-to-artifact byte binding and durable storage are not verified. Documents source and PR #4 were not changed.
 
 **Status:** SOURCE FALSE ACCEPTANCE VERIFIED / EAX CANDIDATE TESTED / OWNER REVIEW REQUIRED / AC-021 NOT SATISFIED.
+
+
+## NCGS-F-020 — Revocation schema cannot express full affected impact scope (HIGH / REQUIRED)
+
+**Normative location:** Rev0.3.2 §24.7; AC-019.
+
+**Source location:** `contracts/NCGS/schemas/revocation-record.schema.json`, Documents source blob `c84e14f12e9d9283a14d398918b5b585ab909fd5`.
+
+**Defect:** §24.7 requires a revocation record to identify affected contracts, requirements, decisions and baselines. The current closed source schema defines only `affected_contract_ids`; it cannot represent the other three impact categories. A source-schema-valid revocation record with only affected_contract_ids and no requirement/decision/baseline scope was accepted (CE-020-A).
+
+**Correction:** EAX-only candidate adds required typed arrays `affected_requirement_ids`, `affected_decision_ids`, `affected_baseline_ids`, and strengthens all four impact arrays to reject whitespace-only identifiers. Empty arrays remain allowed where a category has no affected records. A separate semantic oracle and 15 tests pass in E-080. Initial whitespace-vector failure is preserved in E-079 and corrected without weakening the test.
+
+**Limits:** Candidate is not normative. Issuer authority/authenticity, cryptographic signatures, impact discovery, downstream verification recomputation and durable storage are not verified. Documents source was not modified.
+
+**Status:** SOURCE FALSE ACCEPTANCE VERIFIED / EAX CANDIDATE TESTED / OWNER REVIEW REQUIRED / AC-019 NOT SATISFIED.

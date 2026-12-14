@@ -181,3 +181,13 @@ EAX HEAD e6d9085fb4875959ab539daef89c6be03945f952 passed exact-head push CI 4926
 ## HRA-019 register synchronization — E-078
 
 EAX HEAD 88c97327cab526ed3950684feca4ab816622e287 passed push run 49264617428/job 151567007666 (489 tests in 6.280s), NCGS PR run 49264632168/job 151567056898 (517 tests in 7.440s), and GigaChat Runner PR validation 49264632089/job 151567056775 (517 tests in 5.485s; analyze skipped). Push checked out exact HEAD; PR merge checkout 35ed3dda4e5ec68a9284779eace7e9f4b34efc1b has parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch HEAD 88c97327..., confirmed by logs. All 16 new tests passed. HRA-019/MTR synchronization VERIFIED. NCGS-F-019 candidate remains NOT NORMATIVE; AC-021 remains NOT SATISFIED.
+
+
+## HRA-020 — NCGS-F-020 revocation impact scope
+
+- Exact normative source: Documents Rev0.3.2, revocation schema blob c84e14f12e9d9283a14d398918b5b585ab909fd5; §24.7 / AC-019.
+- CE-020-A: current closed schema accepts a revocation record with affected_contract_ids only and no requirement/decision/baseline impact arrays.
+- EAX-only candidate adds required typed arrays for all four impact classes and rejects duplicate/blank identifiers; empty unaffected categories remain valid.
+- E-079 preserves initial CI failure: minLength:1 accepted whitespace-only decision ID. Corrected with non-whitespace patterns; no tests removed.
+- E-080: push run 49265432840 (504 tests), NCGS PR 49265443923 (532 tests), GigaChat validation 49265443921 (532 tests); all SUCCESS. Exact candidate HEAD 3b29cadf14b31c19183ddc6eb1634d9e86929dea; PR merge b9e52a4c2fd9dc7e4c000084f679fa8f46cbea9e.
+- NCGS-F-020 HIGH / REQUIRED. Candidate NOT NORMATIVE; Documents unchanged; issuer authenticity, impact discovery, recomputation and durable revocation remain open; AC-019 NOT SATISFIED.
