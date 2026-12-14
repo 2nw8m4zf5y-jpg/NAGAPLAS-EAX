@@ -57,3 +57,16 @@ Corrective commit 037fae2b8150013213b195bbe0aa613c343b9c30 was read back from th
 - Cross-section tests T-317/T-318 are separated from the prior T-304..T-309 set; T-319 isolates conditional guard evaluation.
 - The historical T-ID gaps 081–091 and 107–126 remain UNKNOWN / OPEN; no definitions were reconstructed.
 - Read-back and uniqueness verification must be rerun after this synchronization commit. MTR remains DRAFT / NOT FROZEN.
+
+
+## 2026-12-14 — evidence identifier correction and post-sync uniqueness check
+
+A duplicate identifier was found in the Evidence Register: two distinct HRA-021 CI run groups used NCGS-E-084. The earlier group (push run 49266957256) retains E-084; the second group (push run 49267518250, PR run 49267530324, GigaChat validate run 49267530113) is now NCGS-E-115. This is an identifier-only correction; both underlying CI evidence groups remain intact.
+
+Post-correction read-back:
+- Master Test Register: 297 table rows, 297 unique NCGS-T IDs.
+- Evidence Register: 110 table rows, 110 unique NCGS-E IDs after E-084/E-115 correction.
+- Findings Register: 21 finding headings, 21 unique NCGS-F IDs.
+- Change Ledger: 42 top-level table rows, 42 unique NCGS-CHG IDs. Repeated CHG subheadings are lifecycle/verification events under one change, not duplicate table-row IDs.
+- New HRA-025 IDs T-312..T-328, E-106..E-114, F-026..F-034 and CHG-048..CHG-056 are unique.
+- Historical T-ID gaps 081–091 and 107–126 remain UNKNOWN / OPEN; no reconstruction performed.

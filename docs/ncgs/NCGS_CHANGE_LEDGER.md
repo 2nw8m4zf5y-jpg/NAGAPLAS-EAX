@@ -349,3 +349,8 @@ Differential test proves baseline generator expects SHA-256 transition_head whil
 
 ## NCGS-CHG-055 — iterative CI failure preservation and final exact-head verification
 Failed workflow attempts in E-112 remain preserved. Exact EAX HEAD 20151806bdd0f4f6c3c2eb93ed26cf33f6b35d82 passed push 696, PR 724 and GigaChat validate 724; analyze skipped. E-113. No NCGS acceptance criterion closed.
+
+
+## NCGS-CHG-056 — evidence-register identity reconciliation
+
+A read-back/uniqueness scan found that two distinct HRA-021 CI evidence groups shared NCGS-E-084. The first group (push run 49266957256) retains E-084. The second group (push run 49267518250, PR run 49267530324, GigaChat validate run 49267530113) is re-identified as NCGS-E-115. No evidence content was deleted or altered; only the duplicate identifier was corrected. Register read-back and uniqueness verification recorded in the reconciliation report.

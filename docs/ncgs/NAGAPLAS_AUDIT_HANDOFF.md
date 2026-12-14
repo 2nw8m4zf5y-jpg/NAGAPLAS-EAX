@@ -345,3 +345,6 @@ Latest exact code/test head: 20151806bdd0f4f6c3c2eb93ed26cf33f6b35d82. Exact CI:
 Candidate work now covers deterministic baseline generation, exact Rev0.2.0 bootstrap row binding, typed guard evidence, conditional guards, reviewer authority, revision lineage and structured event address. Candidate corrections are not production verification. F-026/F-030/F-031/F-033/F-034 remain OPEN or UNDERSPECIFIED; T-320..T-328 remain NOT EXECUTED/BLOCKED. No NCGS AC closed. MTR remains DRAFT / NOT FROZEN.
 
 Next: exact GitHub artifact resolver for baseline provenance; authenticate caller-supplied guard_context; cryptographic reviewer signature/trust store; full review-record lifecycle; canonical event-store address and durable append/recovery; owner-approved transition_head representation; initiator/decision-maker/record-author/writer/signer separation; semantic revision classification; actual Rev0.2.0 bootstrap/pilot baseline. Keep all work on the EAX research branch. Do not edit normative Documents source or schemas without explicit approval; add only a separate non-normative research memo in Documents PR #4 branch.
+
+
+Register reconciliation update: the second HRA-021 CI evidence row previously labelled E-084 is now uniquely labelled E-115; run 49267518250 remains preserved and is not conflated with the earlier E-084 run 49266957256.
