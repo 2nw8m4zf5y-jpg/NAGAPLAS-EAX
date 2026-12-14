@@ -205,6 +205,19 @@ def contract_run_succeeded(run):
     )
 
 
+def gh_all_pages(repo, path, token, per_page=100, max_pages=100):
+    """Fetch a complete GitHub REST collection; never silently treat page one as the whole set."""
+    items = []
+    for page in range(1, max_pages + 1):
+        result = gh(repo, f"{path}?per_page={per_page}&page={page}", token)
+        if not isinstance(result, list):
+            raise ValueError("GitHub paginated endpoint did not return a list: " + path)
+        items.extend(result)
+        if len(result) < per_page:
+            return items
+    raise ValueError("GitHub pagination safety limit exceeded for " + path)
+
+
 def is_authorized_workflow_continuation(event, repository, token, actor=None):
     """Verify bot continuation against successful owner-rooted runs and immutable stage markers."""
     context = contract_dispatch_context(
@@ -225,7 +238,7 @@ def is_authorized_workflow_continuation(event, repository, token, actor=None):
         return False
 
     def has_success_marker(issue_number, marker):
-        comments = gh(repository, f"issues/{issue_number}/comments?per_page=100", token)
+        comments = gh_all_pages(repository, f"issues/{issue_number}/comments", token)
         return any(
             marker in (item.get("body") or "")
             and ((item.get("user") or {}).get("login") == "github-actions[bot]")

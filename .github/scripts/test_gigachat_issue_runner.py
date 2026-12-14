@@ -2776,6 +2776,32 @@ class PathSafetyTests(unittest.TestCase):
 
 
 class ContractContinuationTests(unittest.TestCase):
+    @patch.object(runner, "gh")
+    def test_gh_all_pages_finds_marker_beyond_first_hundred_comments(self, mock_gh):
+        first_page = [{"body": "old-" + str(i)} for i in range(100)]
+        second_page = [{"body": "older-" + str(i)} for i in range(100)]
+        marker = {"user": {"login": "github-actions[bot]"}, "body": "<!-- stage-success -->"}
+        mock_gh.side_effect = [first_page, second_page, [marker]]
+        comments = runner.gh_all_pages(
+            "2nw8m4zf5y-jpg/NAGAPLAS-EAX", "issues/3/comments", "token"
+        )
+        self.assertEqual(201, len(comments))
+        self.assertIn(marker, comments)
+        self.assertEqual(
+            [
+                "issues/3/comments?per_page=100&page=1",
+                "issues/3/comments?per_page=100&page=2",
+                "issues/3/comments?per_page=100&page=3"
+            ],
+            [call.args[1] for call in mock_gh.call_args_list]
+        )
+
+    @patch.object(runner, "gh")
+    def test_gh_all_pages_rejects_non_list_response(self, mock_gh):
+        mock_gh.return_value = {"message": "unexpected"}
+        with self.assertRaisesRegex(ValueError, "did not return a list"):
+            runner.gh_all_pages("owner/repo", "issues/3/comments", "token")
+
     def test_batch_chain_is_strictly_sequential_and_finite(self):
         self.assertEqual(5, runner.contract_batch_next_issue(3))
         self.assertEqual(6, runner.contract_batch_next_issue(5))
@@ -2863,6 +2889,37 @@ class ContractContinuationTests(unittest.TestCase):
             parent,
             [{"user": {"login": "github-actions[bot]"}, "body": root_marker}],
             [{"user": {"login": "github-actions[bot]"}, "body": parent_marker}]
+        ]
+        self.assertTrue(
+            runner.is_authorized_workflow_continuation(
+                event, "2nw8m4zf5y-jpg/NAGAPLAS-EAX", "token", "github-actions[bot]"
+            )
+        )
+
+    @patch.object(runner, "gh")
+    def test_continuation_accepts_root_marker_on_later_comment_page(self, mock_gh):
+        event = {"inputs": {
+            "issue_number": "5",
+            "root_run_id": "100",
+            "parent_run_id": "100",
+            "parent_issue_number": "3"
+        }}
+        root = {
+            "path": runner.CONTRACT_WORKFLOW_PATH,
+            "head_branch": "main",
+            "status": "completed",
+            "conclusion": "success",
+            "event": "issue_comment",
+            "actor": {"login": "2nw8m4zf5y-jpg"}
+        }
+        root_marker = "<!-- nagaplas-contract-stage-success:3:100:100 -->"
+        page1 = [{"user": {"login": "github-actions[bot]"}, "body": "old-" + str(i)} for i in range(100)]
+        page2 = [{"user": {"login": "github-actions[bot]"}, "body": "old2-" + str(i)} for i in range(100)]
+        page3 = [{"user": {"login": "github-actions[bot]"}, "body": root_marker}]
+        mock_gh.side_effect = [
+            root, root,
+            page1, page2, page3,
+            page1, page2, page3
         ]
         self.assertTrue(
             runner.is_authorized_workflow_continuation(
