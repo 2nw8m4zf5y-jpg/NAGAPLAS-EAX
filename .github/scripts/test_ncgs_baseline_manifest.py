@@ -5,7 +5,7 @@ from pathlib import Path
 import rfc8785
 from jsonschema import Draft202012Validator, FormatChecker
 
-from ncgs_baseline_manifest import BaselineManifestError, build_baseline_manifest
+from ncgs_baseline_manifest import (BaselineManifestError, build_baseline_manifest, verify_baseline_manifest, canonical_baseline_manifest_bytes)
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE_SCHEMA = ROOT / "docs" / "ncgs" / "source" / "schemas" / "baseline-manifest.schema.json"
@@ -15,6 +15,8 @@ SPEC_A = "a" * 64
 META_A = "b" * 64
 SPEC_B = "c" * 64
 META_B = "d" * 64
+HEAD_A = "e" * 64
+HEAD_B = "f" * 64
 
 
 def contract(contract_id, revision, state, transition_head):
@@ -24,7 +26,7 @@ def contract(contract_id, revision, state, transition_head):
         "lifecycle_state": state,
         "spec_hash": SPEC_A if contract_id == "CONTRACT-A" else SPEC_B,
         "meta_hash": META_A if contract_id == "CONTRACT-A" else META_B,
-        "transition_head": transition_head,
+        "transition_head": HEAD_A if transition_head == "event-a-2" else (HEAD_B if transition_head == "event-a-3" else transition_head),
     }
 
 
@@ -142,6 +144,36 @@ class DeterministicBaselineManifestTests(unittest.TestCase):
         )
         validator = Draft202012Validator(self.bootstrap_schema, format_checker=FormatChecker())
         self.assertEqual(list(validator.iter_errors(manifest)), [])
+
+    def test_invalid_revision_and_contract_identifier_are_rejected(self):
+        for field, value in (("revision", "0.3"), ("contract_id", "not-an-id")):
+            with self.subTest(field=field):
+                row = dict(self.contracts[0])
+                row[field] = value
+                with self.assertRaises(BaselineManifestError):
+                    build([row], active=[])
+
+    def test_transition_head_must_be_null_or_sha256(self):
+        row = dict(self.contracts[0])
+        row["transition_head"] = "event-a-2"
+        with self.assertRaisesRegex(BaselineManifestError, "CONTRACT_TRANSITION_HEAD_INVALID"):
+            build([row], active=[])
+
+    def test_manifest_verifier_detects_hash_and_order_tampering(self):
+        manifest = build(self.contracts)
+        changed = dict(manifest)
+        changed["manifest_sha256"] = "0" * 64
+        self.assertIn("MANIFEST_HASH_MISMATCH", verify_baseline_manifest(changed, self.source_schema))
+        reversed_manifest = dict(manifest)
+        reversed_manifest["contracts"] = list(reversed(manifest["contracts"]))
+        self.assertIn("CONTRACTS_NOT_SORTED", verify_baseline_manifest(reversed_manifest, self.source_schema))
+
+    def test_manifest_jcs_serialization_is_stable(self):
+        manifest = build(self.contracts)
+        first = canonical_baseline_manifest_bytes(manifest, self.source_schema)
+        second = canonical_baseline_manifest_bytes(manifest, self.source_schema)
+        self.assertEqual(first, second)
+        self.assertEqual(json.loads(first), manifest)
 
     def test_bootstrap_schema_rejects_missing_approval_binding(self):
         with self.assertRaises(BaselineManifestError):
