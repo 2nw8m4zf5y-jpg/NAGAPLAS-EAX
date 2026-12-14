@@ -500,6 +500,8 @@ The following A–Z items were materially exercised by the ADR-006 Stage 3 resea
 
 | 2026-12-14 | `EC-ADR006-20261214-33`: depth-limited partial-relaxation and safe post-hoc pruning certificate. | **None.** Evidence activity only; no A–Z item state changed. | PR #123 exact test head `52bbda2a356deefaa136bdd86f3451dcff80a848`; run `49254692940`; validate SUCCESS; 372 tests PASS; bound/Farkas tamper tests and seven ledger-integrity methods PASS; analyze SKIPPED. |
 
+| 2026-12-14 | EC-ADR006-20261214-34: online proof-carrying DFS Branch-and-Bound, causal incumbent certificate, sparse explored-leaf coverage, exhaustive Cartesian differential oracle and Rev 3.1 synchronization. | **None.** Evidence activity only; no A–Z item state changed. | EAX code/test commit bb194913f552ba700d2ae29f8cb105e915a69021; run 49267364326; validate SUCCESS; 376 tests PASS in 75.042 seconds; seven completion-ledger integrity methods PASS; analyze SKIPPED. EAX PR #124 OPEN/DRAFT; Documents PR #6 OPEN/DRAFT; Rev 3.1 blob 9c8b842ff9e9335c4973ceee867eb83ca0f3bfb5.
+
 Future entries must record previous state, new state, reason, exact acceptance procedure, artifact identity, test/CI evidence, and limitations. Never erase prior transitions.
 
 ## 6. Governance and reconciliation rules
@@ -512,5 +514,5 @@ Future entries must record previous state, new state, reason, exact acceptance p
 6. The Independent Auditor remains a separate role. Engineering self-review and CI are not independent audit acceptance.
 7. Do not write to protected `main`, merge PRs, or change releases without separate explicit authorization.
 
-**Last verified ledger integrity:** 306/306 canonical IDs reconciled; 0 wording mismatches; state totals remain DONE 24, IMPLEMENTED_NOT_VERIFIED 2, BLOCKED 1, NOT_STARTED 279, NOT_APPLICABLE 0. Latest exact-head integrity run before EC33 append: commit `52bbda2a356deefaa136bdd86f3451dcff80a848`, workflow run `49254692940`; validate SUCCESS; 372 tests in 99.529 seconds; all seven ledger integrity methods PASS; analyze SKIPPED. EC33 is activity-only and changes no A–Z state.
+**Last verified ledger integrity:** 306/306 canonical IDs reconciled; 0 wording mismatches; state totals remain DONE 24, IMPLEMENTED_NOT_VERIFIED 2, BLOCKED 1, NOT_STARTED 279, NOT_APPLICABLE 0. Latest exact-head integrity run: code/test commit `bb194913f552ba700d2ae29f8cb105e915a69021`, workflow run `49267364326`; validate SUCCESS; 376 tests in 75.042 seconds; all seven ledger integrity methods PASS; analyze SKIPPED. EC34 is activity-only and changes no A–Z state.
 **Current persistence status:** committed on branch `engineering/adr006-candidate-contract-20261212`; PR #81 is the current pointer to the branch revision. It is not present on `main` until a separately authorized merge.
