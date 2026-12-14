@@ -82,29 +82,10 @@ class DeterministicBaselineManifestTests(unittest.TestCase):
                     build_baseline_manifest(**kwargs)
 
     def test_unresolved_conflicts_use_unicode_code_point_order(self):
-        manifest = build(self.contracts, conflicts=["\\U00010000", "\\uE000"])
-        self.assertEqual(manifest["unresolved_conflicts"], ["\\uE000", "\\U00010000"])
-
-    def test_whitespace_only_manifest_identity_and_generator_version_are_rejected(self):
-        for field in ("manifest_id", "generator_version"):
-            with self.subTest(field=field):
-                kwargs = {
-                    "manifest_id": "baseline-001",
-                    "generated_at": "2026-12-14T12:00:00Z",
-                    "generator_version": "0.1.0",
-                    "contracts": self.contracts,
-                    "active_normative_set": ["CONTRACT-A"],
-                    "graph_status": "VALID",
-                    "unresolved_conflicts": ["CONFLICT-1"],
-                    "schema": self.source_schema,
-                }
-                kwargs[field] = " "
-                with self.assertRaises(BaselineManifestError):
-                    build_baseline_manifest(**kwargs)
-
-    def test_unresolved_conflicts_use_unicode_code_point_order(self):
-        manifest = build(self.contracts, conflicts=["\\U00010000", "\\uE000"])
-        self.assertEqual(manifest["unresolved_conflicts"], ["\\uE000", "\\U00010000"])
+        higher = chr(0x10000)
+        lower = chr(0xE000)
+        manifest = build(self.contracts, conflicts=[higher, lower])
+        self.assertEqual(manifest["unresolved_conflicts"], [lower, higher])
 
     def test_contract_input_order_does_not_change_registry_or_manifest_hash(self):
         first = build(self.contracts, generated_at="2026-12-14T12:00:00Z")
