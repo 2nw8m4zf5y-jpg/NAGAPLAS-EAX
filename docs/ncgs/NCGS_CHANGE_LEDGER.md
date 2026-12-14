@@ -173,3 +173,8 @@ Corrected research snapshot 5e5a4415a541202b239b38f96e26e0bcf3c20902: push run 4
 
 EAX HEAD dd2e35537a0907682e6113c63c7140283470295b: push run 49253033642/job 151527648879 SUCCESS, 425 tests in 6.966s; NCGS PR run 49253048055/job 151527695657 SUCCESS, 453 tests in 7.011s; GigaChat Runner PR run 49253048042/job 151527695748 SUCCESS, 453 tests in 5.987s. Push checked out exact HEAD dd2e355...; PR merge checkout 06f9dc9be98896949572d98e69624bd1aa46ad0c has parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch head dd2e355...; logs confirm.
 All 21 HRA-014 tests passed. T-201 now rehydrates the prepared event after restart and confirms it remains uncommitted while the witness head is unchanged. T-219 verifies that corrupted stored history containing a duplicate event ID fails closed. This closes the test-coverage correction only; F-017/F-018 remain OPEN for a physical witness implementation and independently protected custody.
+
+
+| NCGS-CHG-030 | Implement file-backed SQLite external witness prototype and process-fault tests | CANDIDATE ADDED / FIRST CI FAILED AT T-233 | NCGS-F-017/F-018; AC-016; HRA-015; T-220..T-240 | EAX witness backend and tests only | CI FAILED — E-067 | 20/21 new tests passed individually; T-233 restore fixture failed. WAL/SHM cleanup correction committed; retest pending. No Documents patch. |
+
+| NCGS-CHG-031 | Correct SQLite witness backup-restore fixture to remove stale WAL/SHM sidecars | CORRECTION COMMITTED / CI PENDING | HRA-015; T-233; E-067 | EAX test fixture only | CI PENDING | Preserve initial T-233 failure; corrected restore test must pass without weakening rollback assertion. |

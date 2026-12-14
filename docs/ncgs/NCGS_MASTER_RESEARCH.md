@@ -517,3 +517,12 @@ Post-CI inspection found T-201 did not rehydrate the pending payload on the simu
 
 EAX HEAD dd2e35537a0907682e6113c63c7140283470295b: push run 49253033642/job 151527648879 SUCCESS, 425 tests in 6.966s; NCGS PR run 49253048055/job 151527695657 SUCCESS, 453 tests in 7.011s; GigaChat Runner PR run 49253048042/job 151527695748 SUCCESS, 453 tests in 5.987s. Push checked out exact HEAD dd2e355...; PR merge checkout 06f9dc9be98896949572d98e69624bd1aa46ad0c has parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch head dd2e355...; logs confirm.
 All 21 HRA-014 model tests passed, including corrected T-201 pending rehydration and new T-219 duplicate stored event-ID detection. The result establishes the abstract protocol model and test suite only. It does not establish a physical durable witness, independent custody, external anti-rollback root, power-loss guarantees or cross-process witness service implementation.
+
+
+## HRA-015 — SQLite external witness backend first CI checkpoint
+
+Added a separate file-backed SQLite witness store with WAL/synchronous=FULL, immutable event-row triggers, unique event IDs/hashes, exact raw payload custody, BEGIN IMMEDIATE and atomic event+metadata CAS. Added process-fault tests for crashes after event insertion, after metadata update before COMMIT, after COMMIT before receipt, and two independent processes racing the same expected head.
+
+Initial EAX HEAD aecc070fa7e9e136aea79623f3dbdd9f970079af: push run 49253895979/job 151530572108 FAILED (446 tests); NCGS PR run 49253907402/job 151530611199 FAILED (474 tests); GigaChat Runner PR run 49253907380/job 151530611233 FAILED (474 tests). All three failed only at T-233, test_external_anchor_detects_consistent_database_rollback; 20 of 21 new witness-store tests passed individually. The fixture did not clear the old WAL/SHM sidecars before replacing the main DB file. Root cause is HYPOTHESIS until corrected CI passes. The restore fixture correction is committed at d11ed70505f21f3530fb177ccf92de8d4036180a; retest pending. Preserve E-067 as failed historical evidence.
+
+Physical witness custody remains NOT ESTABLISHED: this prototype shares the same host/filesystem/admin domain as the primary process. F-017/F-018 remain OPEN; AC-016 NOT EXECUTED end-to-end.

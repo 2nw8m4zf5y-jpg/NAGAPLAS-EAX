@@ -252,3 +252,8 @@ The SQLite database is not its own trusted witness. The caller supplies the trus
 The HRA-013 checkpoint is not sufficient for local-store reconstruction because it stores only a trusted head/sequence, not the event payloads. A viable candidate protocol needs a durable external witness log that retains exact event bytes (or an independently durable payload reference), provides atomic append/CAS, and is the commit linearization point. The local store becomes a rebuildable projection. HRA-014 models crash recovery, idempotent lost-response retry, conflicting event quarantine and witness rollback detection against a separate anchor.
 
 Status: PROTOCOL MODEL ADDED / CI PENDING / PHYSICAL WITNESS CUSTODY NOT ESTABLISHED. The model assumes witness durability, linearizability and anti-rollback custody; it does not prove them. F-017 and F-018 remain OPEN.
+
+
+### HRA-015 — SQLite witness prototype evidence update
+
+A separate file-backed SQLite witness prototype now exercises exact-byte event custody, transactional head advancement, process termination at three commit windows, and two-process compare-and-swap. Initial exact-head CI failed only at T-233's backup-restore fixture; 20/21 witness tests passed individually. The fixture was corrected to remove stale WAL/SHM sidecars before restoring the older database image; corrected CI is pending. This is not yet evidence of independent trust custody because both primary and witness files share the same host and administrative boundary. F-017/F-018 remain OPEN.

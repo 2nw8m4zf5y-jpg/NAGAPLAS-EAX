@@ -86,3 +86,13 @@ The first HRA-014 commit ea2b740e57a54142ad806a00bbd5b5503704b042 was accidental
 
 EAX HEAD dd2e35537a0907682e6113c63c7140283470295b: push run 49253033642/job 151527648879 SUCCESS, 425 tests in 6.966s; NCGS PR run 49253048055/job 151527695657 SUCCESS, 453 tests in 7.011s; GigaChat Runner PR run 49253048042/job 151527695748 SUCCESS, 453 tests in 5.987s. Push checked out exact HEAD dd2e355...; PR merge checkout 06f9dc9be98896949572d98e69624bd1aa46ad0c has parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch head dd2e355...; logs confirm.
 All 21 protocol-model tests passed. F-017/F-018 remain open because physical witness durability, independently protected custody, anti-rollback root, power-loss and multi-host behavior have not been implemented or verified.
+
+
+## HRA-015 — current checkpoint
+
+- Separate SQLite witness file prototype added at EAX commit aecc070fa7e9e136aea79623f3dbdd9f970079af.
+- The 21-method suite first failed on T-233 only; 20 tests passed individually. Runs: push 49253895979 (446 tests), NCGS PR 49253907402 (474 tests), GigaChat PR 49253907380 (474 tests).
+- T-233 failure: expected external-anchor mismatch was not raised after database restore. Suspected stale WAL/SHM sidecars; root cause remains HYPOTHESIS.
+- Correction commit d11ed70505f21f3530fb177ccf92de8d4036180a removes stale sidecars before restore. Corrected exact-head CI pending.
+- Cross-process writer race and process-crash tests passed in the first CI run. Physical independence from the primary store is NOT established because both databases share host/filesystem/admin custody.
+- F-017/F-018 remain OPEN; AC-016 NOT EXECUTED end-to-end.

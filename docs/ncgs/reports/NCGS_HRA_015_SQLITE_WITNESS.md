@@ -7,7 +7,7 @@ Related: AC-016, §§24.3–24.4, HRA-013, HRA-014
 Normative source: Documents/contracts/NCGS/NCGS_Contract_Governance_Standard_Rev0.3.md
 Normative source blob: 2eab2b84e087d60aba96e736aa000d7ae119d95d
 Research baseline: EAX HEAD e96726dc18b679204b91e677987f1d7e07bc0201
-Status: IMPLEMENTATION PROTOTYPE / CI PENDING / NOT INDEPENDENTLY CUSTODIED
+Status: IMPLEMENTATION PROTOTYPE / FIRST CI FAILED ON T-233 FIXTURE / CORRECTION COMMITTED / RETEST PENDING / NOT INDEPENDENTLY CUSTODIED
 
 ## 1. Purpose
 
@@ -27,7 +27,7 @@ The witness event-hash field is treated as an upstream-validated value. The raw_
 
 ## 3. Fault and concurrency tests
 
-The 20-method suite includes:
+The 21-method suite includes:
 - empty witness initialization;
 - append and byte-exact close/reopen;
 - head/sequence progression;
@@ -53,3 +53,17 @@ If exact-head CI passes, the tests establish behavior of this SQLite prototype o
 ORACLE INDEPENDENCE: NOT ESTABLISHED for physical trust custody or production behavior. The witness is a separate database file but shares the same host, process environment, filesystem and administrative control.
 
 F-017 and F-018 remain OPEN. AC-016 remains NOT EXECUTED end-to-end. No Documents normative text is changed.
+
+
+## 5. First exact-head CI and preserved failure
+
+Initial EAX HEAD aecc070fa7e9e136aea79623f3dbdd9f970079af:
+- Push run 49253895979 / job 151530572108: FAILED, 446 tests; one failure in T-233.
+- NCGS PR run 49253907402 / job 151530611199: FAILED, 474 tests; same one failure.
+- GigaChat Runner PR run 49253907380 / job 151530611233: FAILED, 474 tests; same one failure.
+- 20 of the 21 new witness-store methods passed in each run.
+- Failure: test_external_anchor_detects_consistent_database_rollback raised no WitnessIntegrityError after restoring the backup image.
+
+**Root-cause status: HYPOTHESIS.** The fixture replaced the main SQLite database file but did not remove the newer database's WAL/SHM sidecars. SQLite may therefore have replayed newer WAL pages on top of the restored image. The test now explicitly closes connections and removes those sidecars before replacing the main database. This is a correction to the restore procedure, not a relaxation of the rollback assertion. Retest is pending; do not mark T-233 PASS until the new exact-head run passes.
+
+The first failed runs and stdout/stderr evidence remain preserved. No tests were removed. The other 20 methods passed individually, but the suite as a whole is FAILED at this checkpoint.
