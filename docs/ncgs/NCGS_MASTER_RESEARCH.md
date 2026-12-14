@@ -712,3 +712,38 @@ E-104 records exact CI on code HEAD `456a0727a1a89e118f95bdfd862d26d7c534d85e`: 
 ## 2026-12-14 — E-105 final synchronized-head verification
 
 After the F-025 correction and all register/report updates, exact EAX HEAD `7a3d4f9ebac8fa6de1c98a5bb268c6d4d79bbf4e` passed push 578 tests, PR 606 tests and GigaChat 606 tests, all SUCCESS. Runs/jobs: 49358514915/151898837237, 49358527082/151898885224, 49358527093/151898885715. PR merge checkout `eade6624d14121a3edd21ed7f29166337bf51cfa`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD. The two duplicate-key regression tests passed in all three logs; GigaChat analyze skipped. This exact head contains the synchronized MTR, Evidence, Change Ledger, Findings, Master Research, Document Sync, Handoff and whole-contract report. Documents source remains `3250d017b83ae67d3f2e97bdfa0fb4641f070054`; no normative file changed and no AC closed.
+
+## HRA-025 — 2026-12-14 continuous research continuation
+
+Exact source: Documents PR #4 branch contracts/120-functions-and-ai-copilot-20261213, HEAD 3250d017b83ae67d3f2e97bdfa0fb4641f070054; Rev0.3.2 source blob 2eab2b84e087d60aba96e736aa000d7ae119d95d; historical Rev0.2.0 source blob d5daba603be0a4a0ee81073b936bedb9f8170b91. Source spec_hash 75bee5d0a8d94878eea32b777e0dfadab545b67a2372878bf3bd92f8f756926a. Documents PR #4 remains OPEN / DRAFT / UNMERGED.
+
+EAX code head: 20151806bdd0f4f6c3c2eb93ed26cf33f6b35d82, branch research/ncgs-governance-audit-20261213, PR #96 OPEN / DRAFT / UNMERGED.
+
+Candidate work completed and verified:
+- Deterministic baseline manifest generator/verifier and exact Rev0.2.0 bootstrap cross-record binding: 34 tests.
+- Typed lifecycle evidence reference resolver: 17 core tests.
+- Conditional lifecycle guard evaluator: 9 tests. AI/MIXED approvals require HUMAN_ATTESTATION; withdrawals from APPROVED/ACTIVE/DEPRECATED require WITHDRAWAL_IMPACT. Caller-supplied guard context is not authenticated by this oracle.
+- Reviewer authority candidate: 19 tests; blank identity/key/scope rejected; cryptographic signature verification not implemented.
+- Revision lineage candidate: 18 tests; malformed inputs fail closed; semantic diff classification not implemented.
+- Event address tuple candidate: 10 tests; no canonical URI, physical storage or durability.
+- Cross-section gap characterization: 8 tests; transition_head differential conflict: 1 test.
+
+Exact-head CI:
+- Push 49376184508/job 151962069357: exact HEAD 20151806bdd0f4f6c3c2eb93ed26cf33f6b35d82, 696 tests, SUCCESS.
+- NCGS PR 49376198058/job 151962119265: merge checkout 4ed93a48e8c80c3efe47a89509b76c168e214cf6, parents main 65627f204275f984e2b133f7a7e912062b7a4a4c plus exact branch head, 724 tests, SUCCESS.
+- GigaChat validate 49376198042/job 151962121145: 724 tests, SUCCESS; analyze 151962123941 SKIPPED.
+- The 28-test difference is due to the PR merge checkout including tests from base main. Test results are not transferred between SHAs.
+- Failed iterative runs are preserved in E-112; none were deleted or promoted to PASS.
+
+New findings and limits:
+F-026..F-034 are recorded in the Findings Register. Candidate defects F-027/F-028/F-029/F-032 have corrections in EAX only. F-026/F-030/F-031/F-033/F-034 remain source gaps or underspecified interfaces. T-320..T-328 remain NOT EXECUTED or BLOCKED. No NCGS AC is closed. No normative Documents file/schema was modified.
+
+Next bounded work:
+1. Resolve baseline source-artifact/test-evidence refs against exact GitHub commit bytes.
+2. Authenticate guard_context provenance from exact contract metadata and event identity.
+3. Add cryptographic reviewer signature verification and a full review-record lifecycle model.
+4. Resolve transition_head representation by owner decision; do not infer event_id vs event_hash.
+5. Define canonical event-store addressing and test durable append/recovery/concurrency.
+6. Define initiator/decision-maker/record-author/writer/signer roles and cross-record binding.
+7. Add semantic revision diff classification and migration compatibility oracle.
+8. Execute actual Rev0.2.0 bootstrap and pilot baseline with real Documents records, once required artifacts exist.

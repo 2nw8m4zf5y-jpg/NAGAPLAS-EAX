@@ -478,3 +478,41 @@ Exact EAX HEAD `ab910d438c12f0cf5138401bb52b0098cbd7d7d1` passed push 576 tests,
 
 
 **Final synchronized-head confirmation — E-105:** After all research registers and the whole-contract report were synchronized, exact EAX HEAD `7a3d4f9ebac8fa6de1c98a5bb268c6d4d79bbf4e` passed push 578, PR 606 and GigaChat 606 tests, all SUCCESS. Runs/jobs: 49358514915/151898837237, 49358527082/151898885224, 49358527093/151898885715. PR merge checkout `eade6624d14121a3edd21ed7f29166337bf51cfa`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD. Both T-310/T-311 passed in all logs; GigaChat analyze skipped. This is final synchronized-head evidence, not production verification or AC closure.
+
+## NCGS-F-026 — §24.6 baseline provenance is not representable in the source baseline schema (HIGH / SOURCE SCHEMA GAP)
+
+The normative text requires repository and branch/tag/commit identity, source-artifact identities, approved exceptions/conflicts and a test-evidence baseline. The current source baseline-manifest schema has no corresponding provenance object. The EAX immutable-baseline candidate adds a typed provenance structure, but validates shape and digest formats only; it does not resolve every path/ref against the exact repository commit and recompute retrieved bytes. T-312/T-320 / E-106. Candidate mitigation exists; source schema and actual artifact resolution remain OPEN.
+
+## NCGS-F-027 — initial bootstrap candidate did not bind the exact Rev0.2.0 approval to the registry row (HIGH / EAX CANDIDATE DEFECT)
+
+The initial bootstrap candidate accepted a Rev0.3.2 fixture and did not require a matching NAGAPLAS-CGF-001 Rev0.2.0 APPROVED row with the same spec_hash. Source §24.10 limits the one-time exception to Rev0.2.0. The EAX candidate now fixes contract ID/revision, requires exactly one matching APPROVED row, compares spec_hash and requires a non-null SHA-256 transition head. T-312 / E-106. CORRECTED IN EAX CANDIDATE / EXACT-HEAD CI VERIFIED. Actual approval/event artifact resolution and transition_head semantics remain open.
+
+## NCGS-F-028 — reviewer authority accepted whitespace-only identity/key/scope values (MEDIUM / EAX CANDIDATE DEFECT)
+
+The first reviewer-authority candidate allowed whitespace-only identity_ref, key_id and scope values because minLength alone does not reject whitespace. The EAX oracle and schema now reject these values and test membership, scope, validity, revocation and independence. T-314 / E-108. CORRECTED IN EAX CANDIDATE. Cryptographic signature verification, authenticated identity and trusted key custody remain NOT VERIFIED.
+
+## NCGS-F-029 — revision lineage oracle could raise on malformed input (MEDIUM / EAX CANDIDATE DEFECT)
+
+List/dict predecessor or change-classification values could reach hash/set membership and raise uncaught TypeError; extremely large SemVer numeric components could raise ValueError. The EAX oracle now validates types before membership, skips malformed predecessor nodes with explicit errors and catches numeric conversion limits. T-315 / E-109. CORRECTED IN EAX CANDIDATE. Semantic diff classification and migration compatibility remain NOT VERIFIED.
+
+## NCGS-F-030 — event-store address has no normative canonical resolution/persistence contract (HIGH / UNDERSPECIFIED)
+
+The source event reference fields are plain strings and do not define a canonical address format, repository/store identity, stream partition, sequence addressing or exact byte resolution. EAX candidate supplies a structured tuple and exact raw-byte digest, but no canonical URI/path, physical store, durable append, recovery or concurrency behavior. T-316/T-317/T-320/T-324 / E-110/E-111. OPEN / UNDERSPECIFIED.
+
+## NCGS-F-031 — transition_head representation differs between EAX candidate oracles (HIGH / CANDIDATE INCONSISTENCY)
+
+The baseline generator requires transition_head to be a SHA-256 string; the approval-binding oracle compares transition_head to event_id. Source §24.6 says event-chain heads but does not specify whether the field is event ID, event hash or another reference; source schema permits string/null without a format. T-318 / E-111 reproduces both candidate behaviors. OPEN / OWNER DECISION REQUIRED. No unilateral representation selected.
+
+## NCGS-F-032 — conditional lifecycle guards were not evaluated by the initial typed-reference resolver (HIGH / EAX CANDIDATE DEFECT, PARTIALLY CORRECTED)
+
+The policy defined conditional HUMAN_ATTESTATION for AI/MIXED approvals and WITHDRAWAL_IMPACT for selected withdrawal source states, but the initial resolver considered only unconditional required_kinds_by_event. EAX now evaluates explicit conditional_guards, requires explicit context, rejects missing/invalid context and never infers author_type from actor_type. T-319 / E-107. CORRECTED IN EAX CANDIDATE. Caller-supplied guard_context provenance/authenticity remains NOT VERIFIED (T-321).
+
+## NCGS-F-033 — general review-record lifecycle has no source schema (MEDIUM / SOURCE MODEL GAP)
+
+The contract describes review assignment, scope, findings, recommendations, owner decisions, correction and closure, but the source schema set has no general review-record schema. Reviewer-authority registry entries do not replace the review record. T-317/T-323 / E-111. OPEN; a full review-record model and cross-record lifecycle tests remain NOT EXECUTED.
+
+## NCGS-F-034 — initiator, decision-maker, record author, writer and signer are not fully separated (HIGH / UNDERSPECIFIED)
+
+Existing actor/decision/reviewer fields do not establish an unambiguous mapping among operation initiator, authorized decision-maker, record author, persistence writer and cryptographic signer. No inference from actor_type or author_type is permitted. T-317/T-325 / E-111. OPEN / UNDERSPECIFIED; owner-approved identity/authority model and cross-record tests are required.
+
+Historical ID clarification: earlier §4 statements that no F-025/F-026 IDs were assigned describe only the initial scan snapshot. F-025 was formally assigned later in §17. The provisional F-026 wording in the initial draft was non-official; the official F-026 above is the §24.6 baseline-provenance source-schema gap. No prior evidence or historical report is deleted.

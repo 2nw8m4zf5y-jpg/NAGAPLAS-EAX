@@ -91,3 +91,17 @@ An independent reference model now covers derived evidence validity, preservatio
 ## NCGS-F-024 — §24.8 / AC-021 human attestation cross-record binding
 
 The HRA-019 candidate validator checked only a non-empty attestation reference. A separate cross-record verifier is required to resolve the referenced human attestation and compare exact contract ID, revision, spec_hash, evidence artifact hashes and reviewed diff hash. EAX research verifier and 16 tests pass in E-091. Cryptographic signature verification, trusted-key/reviewer authority, authenticated identity, trusted diff digest derivation, durable storage and production integration remain NOT VERIFIED. AC-021 remains NOT SATISFIED end-to-end.
+
+## 2026-12-14 — HRA-025 research coverage mapping (non-normative)
+
+| Source section | Confirmed source requirement / unresolved gap | Finding | Test / evidence | Current status |
+|---|---|---|---|---|
+| §24.6 | Baseline provenance fields absent from source baseline schema; candidate shape exists but exact source-artifact resolution is not implemented | F-026 | T-312, T-320 / E-106 | Candidate partial; source schema unchanged; artifact resolution NOT EXECUTED |
+| §24.10 | Initial bootstrap exception is NAGAPLAS-CGF-001 Rev0.2.0 with exact approval and APPROVED event binding | F-027 | T-312 / E-106 | EAX candidate corrected; actual Documents approval/event artifacts not resolved |
+| §24.3 / §24.5 / §24.8 | Typed lifecycle evidence and conditional guard requirements | F-032 | T-313, T-319, T-321 / E-107 | Candidate resolver PASS; guard_context authenticity NOT VERIFIED |
+| §12.3 / §24.8 | Reviewer authority, authenticated identity, scope, validity, revocation and a complete review record | F-028 / F-033 | T-314, T-322, T-323 / E-108 / E-111 | Authority candidate partial; crypto and full review record NOT EXECUTED |
+| §14.1 / §24.4 | Revision lineage and change classification | F-029 | T-315, T-326 / E-109 | Malformed-input candidate fix PASS; semantic diff/migration proof NOT EXECUTED |
+| §24.4 / §24.6 | Event address, append-only storage, event-chain head and persistence | F-030 / F-031 | T-316, T-318, T-324 / E-110 / E-111 | Address tuple candidate PASS; canonical representation and persistence unresolved |
+| §24.3 / §24.8 | Separation of initiator, decision-maker, record author, writer and signer | F-034 | T-325 / E-111 | UNDERSPECIFIED; NOT EXECUTED |
+
+No NCGS acceptance criterion is closed by this research mapping. The Master Test Register remains DRAFT / NOT FROZEN.
