@@ -415,9 +415,9 @@ class FindingEvidenceRepairTests(unittest.TestCase):
         )
         original_prompt = "\n".join([
             "===== ORIGINAL FINDING: C02-B05 =====",
-            "PART-003.md:7-28",
+            "PART-003.md:7-16",
             "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:",
-            "===== EXACT SOURCE RANGE: PART-003.md:7-28 ====="
+            "===== EXACT SOURCE RANGE: PART-003.md:7-16 ====="
         ])
         prompt = runner.contract_finding_evidence_retry_prompt(
             original_prompt,
@@ -1076,13 +1076,13 @@ class DeterministicFindingCitationTests(unittest.TestCase):
     def test_retry_prompt_uses_original_finding_ranges_not_invalid_model_range(self):
         original_prompt = (
             "===== ORIGINAL FINDING: C02-B01 =====\n"
-            "PART-003.md:7-28\n"
+            "PART-003.md:7-16\n"
             "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:\n"
-            "===== EXACT SOURCE RANGE: PART-003.md:7-28 =====\n"
+            "===== EXACT SOURCE RANGE: PART-003.md:7-16 =====\n"
         )
         previous_answer = "PART-003.md:30-39"
         files = [("PART-003.md", "\n".join(
-            [f"{number:04d} | source line {number}" for number in range(7, 29)]
+            [f"{number:04d} | source line {number}" for number in range(7, 17)]
             + ["0030 | Invalid model-selected range"]
         ))]
         prompt = runner.contract_finding_evidence_retry_prompt(
@@ -1609,8 +1609,8 @@ class OverwideFindingRangeTests(unittest.TestCase):
         ])
         prompt = runner.contract_evidence_repair_prompt(["C02-B01"], [], files, original)
         self.assertIn("исходная ссылка отсутствует в локальной нумерации или превышает десять строк", prompt)
-        self.assertIn("FULL NUMBERED SOURCE FILE: PART-005.md:1-149", prompt)
-        self.assertIn("FULL NUMBERED SOURCE FILE: PART-006.md:1-119", prompt)
+        self.assertIn("===== SOURCE FILE: PART-005.md =====", prompt)
+        self.assertIn("===== SOURCE FILE: PART-006.md =====", prompt)
         self.assertIn("[INVALID ORIGINAL LOCATOR REMOVED]", prompt)
         self.assertNotIn("Ссылка: PART-005.md:0001-0110", prompt)
 
@@ -2238,7 +2238,7 @@ class ContractOutputGateTests(unittest.TestCase):
         answer = "\n".join([
             "## FINDINGS",
             "### BLOCKER (ID: C02-B01): convex sector counterexample",
-            "Evidence PART-003.md:7-28.",
+            "Evidence PART-003.md:7-16.",
             "ЦИТАТА: «Это неверно для разрешённых предложением произвольных положительных»",
             "SCOPE: PART-001.md:1-1; PART-002.md:1-1; PART-004.md:1-1"
         ])
