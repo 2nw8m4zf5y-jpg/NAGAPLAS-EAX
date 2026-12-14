@@ -419,9 +419,9 @@ Five tests (T-272..T-276) were added after CE-020-A demonstrated that the source
 
 ## NCGS-CHG-040 — delegation validity interval semantics
 
-| NCGS-T-277 | MANDATORY | F-021 / AC-020 | Current delegation schema accepts inverted valid_from/expires_at | Inverted interval accepted by source schema | Exact source-schema validator probe | PASS (FALSE ACCEPTANCE REPRODUCED) — E-083 |
-| NCGS-T-278 | MANDATORY | F-021 / AC-020 | Semantic oracle rejects missing, equal or reversed interval endpoints | Invalid intervals fail closed | Independent procedural temporal oracle | PASS — E-083 |
+| NCGS-T-277 | MANDATORY | F-021 / AC-020 | Current delegation schema accepts inverted valid_from/expires_at | Inverted interval accepted by source schema | Exact source-schema validator probe | PASS (FALSE ACCEPTANCE REPRODUCED) — E-083 / E-084 |
+| NCGS-T-278 | MANDATORY | F-021 / AC-020 | Semantic oracle rejects missing, equal or reversed interval endpoints | Invalid intervals fail closed | Independent procedural temporal oracle | PASS — E-083 / E-084 |
 | NCGS-T-279 | MANDATORY | F-021 / AC-020 | Candidate time-window boundary behavior | Start-inclusive / expiry-exclusive boundary vectors | Injected-time semantic oracle | PASS (CANDIDATE HYPOTHESIS; OWNER POLICY OPEN) — E-083 |
-| NCGS-T-280 | MANDATORY | F-021 / AC-020 | Invalid time inputs fail closed | Missing, malformed and timezone-naive timestamps rejected | Independent procedural temporal oracle | PASS — E-083 |
+| NCGS-T-280 | MANDATORY | F-021 / AC-020 | Invalid time inputs fail closed | Missing, malformed and timezone-naive timestamps rejected | Independent procedural temporal oracle | PASS — E-083 / E-084 |
 
 Four tests (T-277..T-280) were added after CE-021-A reproduced an inverted interval accepted by the source schema. The start-inclusive / expiry-exclusive convention is a candidate hypothesis only; no normative owner decision is implied.

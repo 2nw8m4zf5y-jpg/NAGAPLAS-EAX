@@ -342,7 +342,7 @@ Status: CORRECTED / VERIFIED BY E-076. This is an auditor process finding, not a
 
 **Defect:** The schema validates `valid_from` and `expires_at` individually as date-time values but does not require `valid_from < expires_at`. A full source-schema-valid delegation with a reversed interval, and one with equal endpoints, were accepted (CE-021-A). No separate semantic interval validator was found in the EAX research artifacts.
 
-**Correction:** EAX-only semantic oracle requires timezone-aware timestamps and rejects missing, malformed, equal or reversed intervals; it evaluates a supplied instant against the interval. Eleven tests pass in E-083. The proposed `[valid_from, expires_at)` boundary convention remains a hypothesis because endpoint inclusivity is not explicit in §24.8.
+**Correction:** EAX-only semantic oracle requires timezone-aware timestamps and rejects missing, malformed, equal or reversed intervals; it evaluates a supplied instant against the interval. Eleven tests pass in E-083 and E-084. The proposed `[valid_from, expires_at)` boundary convention remains a hypothesis because endpoint inclusivity is not explicit in §24.8.
 
 **Limits:** Signature/key verification, authority, approval, scope, capabilities, revocation and production authorization integration remain unverified. Documents source was not modified.
 

@@ -6,7 +6,7 @@ Finding: NCGS-F-021
 Change request: NCGS-CHG-040
 Normative source: Documents PR #4, Rev0.3.2, blob 2eab2b84e087d60aba96e736aa000d7ae119d95d
 Source schema: `contracts/NCGS/schemas/delegation-record.schema.json`, blob `c7faa19c0cf25c47be5b292b599580c0519e8793`
-Status: SOURCE FALSE ACCEPTANCE REPRODUCED / EAX SEMANTIC ORACLE TESTED / TIME-BOUNDARY POLICY UNDERSPECIFIED
+Status: SOURCE FALSE ACCEPTANCE REPRODUCED / EAX SEMANTIC ORACLE AND REGISTER VERIFIED / TIME-BOUNDARY POLICY UNDERSPECIFIED
 
 ## 1. Normative requirement
 
@@ -99,3 +99,8 @@ The oracle does not authorize actions; it validates only the temporal interval c
 - Time endpoint convention: UNDERSPECIFIED / OWNER CONFIRMATION REQUIRED.
 
 No implementation authorization or owner approval is inferred.
+
+
+## 9. Register synchronization exact-head CI — E-084
+
+The HRA-021 report, finding, change ledger, requirements register and MTR rows T-277..T-280 were committed at EAX HEAD `e0f8d7762577dbb46c863edb4bad70e161d049e8`. Exact-head push run 49266957256/job 151575069978 passed 515 tests in 7.629s. NCGS PR run 49266977209/job 151575139857 passed 543 tests in 5.299s on merge checkout `8dc599385fe49da03b4706dc12c6f9305a05a49b`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD. GigaChat Runner PR validation 49266976930/job 151575140419 passed 543 tests in 3.454s; analyze skipped. All 11 delegation interval tests passed. MTR and HRA-021 synchronization is VERIFIED; AC-020 remains open.

@@ -601,3 +601,6 @@ The source delegation schema validates valid_from and expires_at as date-time fi
 
 
 HRA-020 evidence-register synchronization verified by E-082 on exact EAX HEAD cf1185a62dbf0a6629fb055ca2ca6fc2a5cf0049: push 504 tests, NCGS PR 532 tests, GigaChat validation 532 tests, all SUCCESS. MTR T-272..T-276 now cite E-080/E-081/E-082. AC-019 remains open.
+
+
+HRA-021 register synchronization verified by E-084 on exact EAX HEAD e0f8d7762577dbb46c863edb4bad70e161d049e8: push 515 tests, NCGS PR 543 tests, GigaChat validation 543 tests, all SUCCESS. All 11 delegation interval tests passed. MTR rows T-277..T-280, F-021 and HRA-021 are synchronized. Time boundary remains HYPOTHESIS; AC-020 remains open.

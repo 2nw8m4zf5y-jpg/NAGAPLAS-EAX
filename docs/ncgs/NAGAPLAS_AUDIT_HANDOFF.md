@@ -210,3 +210,8 @@ EAX HEAD 822597e6a8bfb1ece2d5ec6216b94f124f8601bf passed push run 49266016499/jo
 ## HRA-020 evidence-register synchronization — E-082
 
 EAX HEAD cf1185a62dbf0a6629fb055ca2ca6fc2a5cf0049 passed push run 49266304989/job 151572837964 (504 tests in 5.679s), NCGS PR run 49266320191/job 151572891192 (532 tests in 4.291s), and GigaChat Runner PR validation 49266320250/job 151572891304 (532 tests in 5.803s; analyze skipped). Push checked out exact HEAD; PR merge checkout 16efd3618ef0ed8edaf4bdb49ded104d06d21927 has parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch HEAD cf1185a6..., confirmed by logs. HRA-020 report/evidence synchronization VERIFIED. AC-019 remains NOT SATISFIED.
+
+
+## HRA-021 register synchronization — E-084
+
+EAX HEAD e0f8d7762577dbb46c863edb4bad70e161d049e8 passed push run 49266957256/job 151575069978 (515 tests in 7.629s), NCGS PR run 49266977209/job 151575139857 (543 tests in 5.299s), and GigaChat Runner PR validation 49266976930/job 151575140419 (543 tests in 3.454s; analyze skipped). Push checked out exact HEAD; PR merge checkout 8dc599385fe49da03b4706dc12c6f9305a05a49b has parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch HEAD e0f8d776..., confirmed by logs. All 11 delegation interval tests passed. HRA-021/MTR synchronization VERIFIED. Time boundary remains HYPOTHESIS; AC-020 NOT SATISFIED.
