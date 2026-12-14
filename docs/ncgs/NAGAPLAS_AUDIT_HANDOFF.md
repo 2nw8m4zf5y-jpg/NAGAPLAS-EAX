@@ -79,7 +79,7 @@ The first HRA-014 commit ea2b740e57a54142ad806a00bbd5b5503704b042 was accidental
 - NCGS PR 49252465363 / job 151525711078: SUCCESS, 452 tests in 7.169s.
 - GigaChat Runner PR 49252465280 / job 151525711658: SUCCESS, 452 tests in 4.268s.
 - PR merge checkout 3e5bb254dd02fb4a2ba15da911037ae4a6aaef27, parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch head 5e5a4415a541202b239b38f96e26e0bcf3c20902.
-- The 20-method original HRA-014 suite passed. A post-CI audit corrected one insufficient crash-pending test and added one duplicate-ID stored-history test; corrected suite is pending.
+- The 20-method original HRA-014 suite passed. A post-CI audit corrected one insufficient crash-pending test and added one duplicate-ID stored-history test; corrected 21-method suite passed E-066.
 
 
 ## HRA-014 corrected suite — E-066

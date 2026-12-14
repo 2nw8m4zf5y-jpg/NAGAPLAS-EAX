@@ -101,7 +101,7 @@ The model deliberately treats event semantic/JCS verification as an upstream pre
 
 ## 6. Required proof boundary
 
-**Established by the model if its tests pass:** protocol-state invariants and recovery behavior for the modeled transitions.
+**Established by the model tests (E-066):** protocol-state invariants and recovery behavior for the modeled transitions.
 
 **Not established:**
 - a real durable/linearizable witness backend;
@@ -133,6 +133,6 @@ This is continuation of F-017/F-018, not a claim that those findings are closed.
 
 ## 8. Post-CI self-audit correction
 
-The first exact-head CI run (E-064) passed the original 20-method model suite. A subsequent test-quality review found that T-201 reconstructed a fresh local projection without rehydrating the durable PREPARED payload, so it only proved that no local commit was inferred; it did not prove that a persisted pending event remains uncommitted after restart. T-201 is corrected to rehydrate the exact pending bytes and assert PENDING_UNCOMMITTED. The same review found that witness verification checked append-time duplicate IDs but did not independently detect a duplicated event ID injected into stored witness history. The verifier now checks uniqueness during full-history verification, with new T-219. These corrections preserve the earlier E-064 result as historical evidence; the corrected 21-method suite requires a new exact-head CI run.
+The first exact-head CI run (E-064) passed the original 20-method model suite. A subsequent test-quality review found that T-201 reconstructed a fresh local projection without rehydrating the durable PREPARED payload, so it only proved that no local commit was inferred; it did not prove that a persisted pending event remains uncommitted after restart. T-201 is corrected to rehydrate the exact pending bytes and assert PENDING_UNCOMMITTED. The same review found that witness verification checked append-time duplicate IDs but did not independently detect a duplicated event ID injected into stored witness history. The verifier now checks uniqueness during full-history verification, with new T-219. These corrections preserve the earlier E-064 result as historical evidence; The corrected 21-method suite passed exact-head CI on EAX HEAD dd2e35537a0907682e6113c63c7140283470295b (E-066).
 
-| NCGS-T-219 | MANDATORY | F-018/AC-016 | Duplicate event ID in stored witness history | WITNESS_DUPLICATE_EVENT_ID | HRA-014 witness protocol model | CI PENDING |
+| NCGS-T-219 | MANDATORY | F-018/AC-016 | Duplicate event ID in stored witness history | WITNESS_DUPLICATE_EVENT_ID | HRA-014 witness protocol model | PASS — E-066 |
