@@ -411,3 +411,11 @@ This is an abstract model, not a persistent backend. The trusted head checkpoint
 
 The normative requirement is clear, but no persistent event-store implementation or protected head checkpoint is present in the current Documents source tree. HRA-012 supplies a candidate protocol model and a counterexample demonstrating why hash-chain validity alone cannot prove tail completeness. Persistent implementation and independent operational verification remain open.
 
+## HRA-013 — SQLite persistent event-store prototype
+
+A research-only SQLite backend was added after the abstract HRA-012 model. It uses WAL with synchronous=FULL, event rows protected by UPDATE/DELETE triggers, immutable store identity metadata, `BEGIN IMMEDIATE`, compare-and-swap expected head/sequence, complete event-chain/schema validation, and an atomic transaction containing both event insertion and metadata-head update. Failed metadata update rolls back the inserted event.
+
+14 tests passed on EAX head `35029c83c3fdb2c039833683817d01e27e96ac34`: push run 49221226599 (404 tests), PR run 49221234355 (414 tests), GigaChat Runner PR run 49221234412 (414 tests). Exact evidence E-061.
+
+The prototype does not persist or authenticate the external trusted checkpoint. It returns the new head/sequence to the caller after database commit. Cross-process concurrency, crash/power-loss recovery, external checkpoint atomicity, signature/authority validation and production integration remain NOT VERIFIED. NCGS-F-017 remains candidate-prototyped; NCGS-F-018 remains OPEN.
+

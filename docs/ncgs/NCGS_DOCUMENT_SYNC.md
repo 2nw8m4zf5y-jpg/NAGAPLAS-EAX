@@ -143,3 +143,12 @@ EAX candidate-only files:
 
 The model uses immutable raw-byte tuples, a trusted head hash and sequence, a compare-and-swap expected-head precondition, and full chain/schema validation before returning a new snapshot. It proves only the abstract transition model. It does not implement persistent storage, transactionality, crash recovery, cross-process locking or a protected external checkpoint. No Documents source changed.
 
+## F-017 / F-018 — HRA-013 SQLite event-store prototype
+
+EAX research-only files:
+- `.github/scripts/ncgs_sqlite_event_store.py`
+- `.github/scripts/test_ncgs_sqlite_event_store.py`
+- `docs/ncgs/reports/NCGS_HRA_013_SQLITE_EVENT_STORE.md`
+
+The prototype provides SQLite WAL/synchronous=FULL, immutable event-row triggers, immutable store identity, BEGIN IMMEDIATE and transactional event+metadata update with expected-head/sequence checks. The external trusted checkpoint remains caller-managed; cross-process concurrency and crash/power-loss recovery are not proven. No Documents source changed.
+

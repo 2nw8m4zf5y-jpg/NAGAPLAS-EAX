@@ -62,3 +62,13 @@ The Master Research document was restored from a verified historical Git blob af
 - This is an abstract model only. Persistent backend, protected checkpoint, atomic commit, crash recovery and real concurrency are not implemented.
 - Next: prototype a persistent transactional backend in EAX only, with append-only triggers and compare-and-swap, then attack crash/fork/truncation behavior. Do not change Documents normative text or claim AC-016 complete.
 
+## HRA-013 / F-017 / F-018 verified checkpoint
+
+- Verified EAX code head: `35029c83c3fdb2c039833683817d01e27e96ac34`.
+- Push run 49221226599: SUCCESS, 404 tests; PR run 49221234355: SUCCESS, 414 tests; GigaChat Runner PR run 49221234412: SUCCESS, 414 tests.
+- 14 SQLite persistent-store prototype tests passed.
+- Prototype uses WAL/synchronous=FULL, immutable event-row triggers, BEGIN IMMEDIATE, expected-head/sequence CAS and transactional event+metadata update.
+- External trusted checkpoint is caller-managed and not durably authenticated by the prototype. Cross-process concurrency and crash/power-loss recovery remain open.
+- F-017 is candidate-prototyped but not production-verified. F-018 remains OPEN.
+- Next: define and test independent durable checkpoint/witness protocol, crash windows between DB commit and checkpoint update, and concurrent writer behavior across processes. Continue cross-platform JCS verification. No Documents changes.
+

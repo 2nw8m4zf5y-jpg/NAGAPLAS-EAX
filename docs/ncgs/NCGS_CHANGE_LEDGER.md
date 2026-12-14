@@ -142,3 +142,15 @@ EAX head `ee9ee28d9fbd34b86cb05e3651943a5e254be697`:
 - The failed first attempt `49220331794` is preserved: assertion compared [] with (); corrected type assertion, no test removed.
 - No Documents source or main branch change.
 
+| NCGS-CHG-026 | Prototype persistent SQLite append-only lifecycle event store | CANDIDATE VERIFIED / NOT PRODUCTION-VERIFIED | NCGS-F-017/F-018; HRA-013; T-185..T-198 | EAX SQLite prototype/tests only | CI PASS — E-061 | External checkpoint custody, crash recovery, cross-process concurrency and product integration remain open; no Documents patch |
+
+## NCGS-CHG-026 exact-head CI verification
+
+EAX head `35029c83c3fdb2c039833683817d01e27e96ac34`:
+- Push run `49221226599`, job `151423079333`: SUCCESS; 404 tests in 6.942s.
+- PR run `49221234355`, job `151423103991`: SUCCESS; 414 tests in 4.494s.
+- GigaChat Runner PR run `49221234412`, job `151423104492`: SUCCESS; 414 tests in 5.604s.
+- All 14 SQLite event-store tests passed.
+- PR merge checkout `05433b91dfa40e06a59a4ea8abc39e14d874493d`, parents main `46ffe107036aee3b8078387722dc10f7a75d6b98` + branch head `35029c83c3fdb2c039833683817d01e27e96ac34`.
+- No Documents or main changes.
+

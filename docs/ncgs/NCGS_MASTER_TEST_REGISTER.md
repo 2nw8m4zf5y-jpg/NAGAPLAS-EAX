@@ -260,3 +260,18 @@ Verified on EAX head `351b65676d360899ce35f766c178e15aa5c996b8`: push run 491777
 | NCGS-T-182 | MANDATORY | F-017/AC-016 | Candidate must be raw bytes | CANDIDATE_EVENT_NOT_RAW_BYTES | Append-only event-store model | PASS — E-060 |
 | NCGS-T-183 | MANDATORY | F-017/AC-016 | Invalid existing snapshot fails closed | EXISTING_STORE_INVALID | Append-only event-store model | PASS — E-060 |
 | NCGS-T-184 | MANDATORY | F-017/AC-016 | Event collection must be immutable tuple of bytes | Mutable/list event collection rejected | Append-only event-store model | PASS — E-060 |
+
+| NCGS-T-185 | MANDATORY | F-017/AC-016 | SQLite store accepts genesis and next event | Sequence and head advance; chain validates | SQLite event-store prototype | PASS — E-061 |
+| NCGS-T-186 | MANDATORY | F-017/AC-016 | Raw event bytes survive close/reopen | Exact byte-for-byte records retained | SQLite event-store prototype | PASS — E-061 |
+| NCGS-T-187 | MANDATORY | F-017/AC-016 | Event-row UPDATE and DELETE | LIFECYCLE_EVENT_IMMUTABLE trigger aborts | SQLite event-store prototype | PASS — E-061 |
+| NCGS-T-188 | MANDATORY | F-017/AC-016 | Store identity UPDATE and DELETE | STORE_IDENTITY_IMMUTABLE / STORE_META_IMMUTABLE | SQLite event-store prototype | PASS — E-061 |
+| NCGS-T-189 | MANDATORY | F-017/AC-016 | Stale second connection append | STALE_WRITE rejected after winner commits | SQLite event-store prototype | PASS — E-061 |
+| NCGS-T-190 | MANDATORY | F-017/AC-016 | Metadata update fails after event insert | Transaction rollback leaves event and metadata unchanged | SQLite event-store prototype | PASS — E-061 |
+| NCGS-T-191 | MANDATORY | F-017/F-018/AC-016 | Truncation after trigger bypass | External head+sequence detects truncated database | SQLite event-store prototype | PASS — E-061 |
+| NCGS-T-192 | MANDATORY | F-018/AC-016 | Reopen with stale checkpoint | STORE_HEAD_DIFFERS_FROM_TRUSTED_CHECKPOINT | SQLite event-store prototype | PASS — E-061 |
+| NCGS-T-193 | MANDATORY | F-017/AC-016 | Invalid candidate event | Append rejected; persisted snapshot unchanged | SQLite event-store prototype | PASS — E-061 |
+| NCGS-T-194 | MANDATORY | F-016/F-017/AC-016 | Schema-invalid candidate | Append rejected and transaction remains unchanged | SQLite event-store prototype | PASS — E-061 |
+| NCGS-T-195 | MANDATORY | F-017/AC-016 | Duplicate event ID | Append rejected; database unchanged | SQLite event-store prototype | PASS — E-061 |
+| NCGS-T-196 | MANDATORY | F-017/AC-016 | Stored raw event disagrees with row metadata | EVENT_ROW_METADATA_MISMATCH | SQLite event-store prototype | PASS — E-061 |
+| NCGS-T-197 | MANDATORY | F-017/AC-016 | Generation projection increments | Exactly one increment per committed append | SQLite event-store prototype | PASS — E-061 |
+| NCGS-T-198 | MANDATORY | F-017/AC-016 | Reopen with wrong contract identity | STORE_IDENTITY_MISMATCH | SQLite event-store prototype | PASS — E-061 |
