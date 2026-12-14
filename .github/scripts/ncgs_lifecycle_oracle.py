@@ -44,8 +44,17 @@ def validate_event(event:dict[str,Any], context:dict[str,Any]|None=None)->list[s
     else:
         expected=TRANSITIONS.get((source,kind))
         if expected is None or expected!=target: errors.append("INVALID_STATE_EVENT_TRANSITION")
-    if kind not in ("INITIALIZE","TRANSITION_REJECTED") and event.get("spec_hash")!=c.get("current_spec_hash",event.get("spec_hash")):
-        errors.append("SPEC_HASH_MISMATCH")
+    expected_identity = (
+        ("contract_id", "current_contract_id", "EXPECTED_CONTRACT_ID_MISSING", "CONTRACT_ID_MISMATCH"),
+        ("contract_revision", "current_contract_revision", "EXPECTED_CONTRACT_REVISION_MISSING", "CONTRACT_REVISION_MISMATCH"),
+        ("spec_hash", "current_spec_hash", "EXPECTED_SPEC_HASH_MISSING", "SPEC_HASH_MISMATCH"),
+    )
+    for event_field, context_field, missing_code, mismatch_code in expected_identity:
+        expected = c.get(context_field)
+        if not isinstance(expected, str) or not expected.strip():
+            errors.append(missing_code)
+        elif event.get(event_field) != expected:
+            errors.append(mismatch_code)
     if kind=="submit_for_review":
         need("required_sections_complete","REQUIRED_SECTIONS_INCOMPLETE")
         need("unresolved_fields_marked","UNRESOLVED_FIELDS_NOT_MARKED")

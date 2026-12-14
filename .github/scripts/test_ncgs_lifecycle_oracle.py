@@ -14,7 +14,8 @@ FULL={"required_sections_complete":True,"unresolved_fields_marked":True,"spec_ha
 "hard_prerequisites_satisfied":True,"impact_recorded":True,"notice_recorded":True,
 "successor_or_migration_path":True,"owner_identified":True,"sunset_date":True,"successor_active":True,
 "migrations_recorded":True,"before_sunset":True,"compatibility_passed":True,"graph_checks_passed":True,
-"actor_authorized_to_create":True}
+"actor_authorized_to_create":True,
+"current_contract_id":"NAGAPLAS-CGF-001","current_contract_revision":"0.3.0","current_spec_hash":"a"*64}
 def ev(s,k,t,**extra):
  d={"event_id":"evt-1","contract_id":"NAGAPLAS-CGF-001","contract_revision":"0.3.0","spec_hash":"a"*64,
  "sequence":2,"from_state":s,"event_type":k,"to_state":t,"actor_id":"owner","actor_type":"HUMAN",
@@ -97,19 +98,37 @@ class Tests(unittest.TestCase):
   rejected=ev("ACTIVE","TRANSITION_REJECTED","DRAFT")
   self.assertTrue(self.old.is_valid(init));self.assertTrue(self.old.is_valid(rejected))
   self.assertFalse(self.new.is_valid(init));self.assertFalse(self.new.is_valid(rejected))
- def test_spec_hash_self_comparison_when_external_identity_is_missing(self):
-  event = ev("DRAFT", "submit_for_review", "PROPOSED")
-  # Characterization: missing expected identity currently falls back
-  # to the event's own hash, so this invalid context is falsely accepted.
-  self.assertNotIn("SPEC_HASH_MISMATCH", validate_event(event, FULL))
-  wrong = dict(FULL, current_spec_hash="b" * 64)
-  self.assertIn("SPEC_HASH_MISMATCH", validate_event(event, wrong))
+ def test_missing_external_identity_fails_closed_for_every_event_kind(self):
+  cases=[
+   (None,"INITIALIZE","DRAFT",{"sequence":1,"previous_event_hash":None}),
+   ("ACTIVE","TRANSITION_REJECTED","ACTIVE",{}),
+   ("DRAFT","submit_for_review","PROPOSED",{}),
+  ]
+  for source,kind,target,extra in cases:
+   with self.subTest(kind=kind):
+    missing=dict(FULL)
+    for key in ("current_contract_id","current_contract_revision","current_spec_hash"):
+     missing.pop(key)
+    errors=validate_event(ev(source,kind,target,**extra),missing)
+    self.assertIn("EXPECTED_CONTRACT_ID_MISSING",errors)
+    self.assertIn("EXPECTED_CONTRACT_REVISION_MISSING",errors)
+    self.assertIn("EXPECTED_SPEC_HASH_MISSING",errors)
 
- def test_initialize_and_rejected_events_skip_external_spec_hash_check(self):
-  initialize = ev(None, "INITIALIZE", "DRAFT", sequence=1, previous_event_hash=None)
-  rejected = ev("ACTIVE", "TRANSITION_REJECTED", "ACTIVE")
-  wrong = dict(FULL, current_spec_hash="b" * 64)
-  self.assertNotIn("SPEC_HASH_MISMATCH", validate_event(initialize, wrong))
-  self.assertNotIn("SPEC_HASH_MISMATCH", validate_event(rejected, wrong))
+ def test_event_identity_must_match_external_contract_identity(self):
+  cases=[
+   ("contract_id","OTHER","CONTRACT_ID_MISMATCH"),
+   ("contract_revision","9.9.9","CONTRACT_REVISION_MISMATCH"),
+   ("spec_hash","b"*64,"SPEC_HASH_MISMATCH"),
+  ]
+  for field,wrong,code in cases:
+   with self.subTest(field=field):
+    event=ev("DRAFT","submit_for_review","PROPOSED",**{field:wrong})
+    self.assertIn(code,validate_event(event,FULL))
+
+ def test_initialize_and_rejected_events_also_check_external_identity(self):
+  initialize=ev(None,"INITIALIZE","DRAFT",sequence=1,previous_event_hash=None,spec_hash="b"*64)
+  rejected=ev("ACTIVE","TRANSITION_REJECTED","ACTIVE",contract_revision="9.9.9")
+  self.assertIn("SPEC_HASH_MISMATCH",validate_event(initialize,FULL))
+  self.assertIn("CONTRACT_REVISION_MISMATCH",validate_event(rejected,FULL))
 
 if __name__=="__main__":unittest.main(verbosity=2)
