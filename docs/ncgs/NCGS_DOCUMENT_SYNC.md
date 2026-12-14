@@ -298,3 +298,16 @@ The prototype provides SQLite WAL/synchronous=FULL, immutable event-row triggers
 - Documents source remains PR #4 branch HEAD 3250d017b83ae67d3f2e97bdfa0fb4641f070054, Rev0.3.2 blob 2eab2b84e087d60aba96e736aa000d7ae119d95d; Rev0.2.0 blob d5daba603be0a4a0ee81073b936bedb9f8170b91.
 - EAX HRA-025 report, MTR T-312..T-328, evidence E-106..E-114, findings F-026..F-034 and change ledger CHG-048..CHG-055 are synchronized in this commit.
 - Documents PR #4 is OPEN / DRAFT / UNMERGED. A separate NON-NORMATIVE audit memo will be added under contracts/NCGS/research/; the normative source file and source schemas remain byte-identical. No NCGS AC closed.
+
+
+## 2026-12-14 — Documents sidecar synchronization completed (E-116)
+
+The HRA-025 synchronization memo is persisted in the Documents PR #4 branch:
+- Path: contracts/NCGS/research/NCGS_AUDIT_SYNC_2026-12-14_HRA-025.md.
+- Documents commit: 1e97bdd17fc838277fa1d0786ca3ef7811460de3.
+- Memo blob: 3b2095e7801859534e553dcbdb446cad3f62194b.
+- Push validation run 49378877754/job 151971737189: 13 tests SUCCESS.
+- PR validation run 49378894880/job 151971803162: 13 tests SUCCESS.
+- Read-back verified exact memo blob and contents.
+- Rev0.3.2 source blob 2eab2b84e087d60aba96e736aa000d7ae119d95d and historical Rev0.2.0 blob d5daba603be0a4a0ee81073b936bedb9f8170b91 remain unchanged.
+- Documents PR #4 remains OPEN / DRAFT / UNMERGED. Memo is NON-NORMATIVE; no source contract/schema change and no AC closure.

@@ -70,3 +70,8 @@ The Documents working source was read back again before research synchronization
 - Documents PR #4 remains OPEN / DRAFT / UNMERGED.
 
 No normative source file or source schema was modified by HRA-025. The EAX research branch adds a separate audit report and candidate-only corrections. A separate non-normative synchronization memo is planned under contracts/NCGS/research/; it must not be mistaken for an approved contract revision.
+
+
+## 2026-12-14 — Documents research sidecar read-back
+
+The separate HRA-025 note is now persisted at contracts/NCGS/research/NCGS_AUDIT_SYNC_2026-12-14_HRA-025.md, Documents commit 1e97bdd17fc838277fa1d0786ca3ef7811460de3, blob 3b2095e7801859534e553dcbdb446cad3f62194b. Push and PR validation runs 49378877754 and 49378894880 each passed 13 tests. The Rev0.3.2 and Rev0.2.0 source blobs remain identical to the pre-memo read-back. The memo is NON-NORMATIVE and does not amend the contract.

@@ -354,3 +354,8 @@ Failed workflow attempts in E-112 remain preserved. Exact EAX HEAD 20151806bdd0f
 ## NCGS-CHG-056 — evidence-register identity reconciliation
 
 A read-back/uniqueness scan found that two distinct HRA-021 CI evidence groups shared NCGS-E-084. The first group (push run 49266957256) retains E-084. The second group (push run 49267518250, PR run 49267530324, GigaChat validate run 49267530113) is re-identified as NCGS-E-115. No evidence content was deleted or altered; only the duplicate identifier was corrected. Register read-back and uniqueness verification recorded in the reconciliation report.
+
+
+## NCGS-CHG-057 — non-normative Documents research synchronization
+
+Persisted HRA-025 audit synchronization memo at contracts/NCGS/research/NCGS_AUDIT_SYNC_2026-12-14_HRA-025.md on Documents PR #4 branch. Read-back confirmed memo blob 3b2095e7801859534e553dcbdb446cad3f62194b. Documents push and PR validation each passed 13 tests. Normative Rev0.3.2 and historical Rev0.2.0 source blobs remain unchanged. E-116. PR #4 remains OPEN / DRAFT / UNMERGED.

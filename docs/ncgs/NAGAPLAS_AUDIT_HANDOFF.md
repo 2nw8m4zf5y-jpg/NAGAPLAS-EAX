@@ -348,3 +348,8 @@ Next: exact GitHub artifact resolver for baseline provenance; authenticate calle
 
 
 Register reconciliation update: the second HRA-021 CI evidence row previously labelled E-084 is now uniquely labelled E-115; run 49267518250 remains preserved and is not conflated with the earlier E-084 run 49266957256.
+
+
+## Documents synchronization completed — E-116
+
+The HRA-025 NON-NORMATIVE memo is persisted and read back in Documents PR #4 at commit 1e97bdd17fc838277fa1d0786ca3ef7811460de3, blob 3b2095e7801859534e553dcbdb446cad3f62194b. Documents push and PR validation each passed 13 tests. Normative Rev0.3.2 and Rev0.2.0 source blobs remain unchanged. PR #4 remains OPEN / DRAFT / UNMERGED. Next work remains T-320..T-328; no NCGS AC closed.
