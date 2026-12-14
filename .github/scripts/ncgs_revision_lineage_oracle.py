@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 from typing import Any, Iterable
 
+_CONTRACT_ID = re.compile(r"^[A-Z][A-Z0-9-]{2,63}$")
 _SEMVER = re.compile(r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$")
 _CLASSIFICATIONS = {"MAJOR", "MINOR", "PATCH"}
 
@@ -35,8 +36,8 @@ def validate_revision_lineage(
     revision = candidate.get("revision")
     predecessor = candidate.get("predecessor_revision")
     classification = candidate.get("change_classification")
-    if not isinstance(contract_id, str) or not contract_id.strip():
-        errors.append("CONTRACT_ID_REQUIRED")
+    if not isinstance(contract_id, str) or not _CONTRACT_ID.fullmatch(contract_id):
+        errors.append("CONTRACT_ID_INVALID")
     current_version = _parse_revision(revision)
     if current_version is None:
         errors.append("REVISION_SEMVER_INVALID")
