@@ -1066,7 +1066,9 @@ class DeterministicFindingCitationTests(unittest.TestCase):
             "1. **BLOCKER C02-B01: R-08 — first**",
             "PART-003.md:7-16"
         ])
-        files = [("PART-003.md", "0010 | Exact source line.")]
+        files = [("PART-003.md", "\n".join(
+            f"{number:04d} | Exact source line {number}." for number in range(7, 17)
+        ))]
         normalized = runner.contract_normalize_finding_addendum_entries(
             ["### C02-B01\nPART-003.md:10-10"], files, original
         )
