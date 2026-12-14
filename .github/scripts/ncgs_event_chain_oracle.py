@@ -78,6 +78,7 @@ def verify_event_chain(
     seen_event_ids = set()
     chain_identity = None
     previous_hash = None
+    previous_state = None
     parsed_events = []
 
     for index, raw in enumerate(raw_events):
@@ -126,6 +127,8 @@ def verify_event_chain(
             errors.append(f"{prefix}:JCS_CANONICALIZATION_FAILED:{type(exc).__name__}")
 
         linked_hash = event.get("previous_event_hash")
+        if index > 0 and event.get("from_state") != previous_state:
+            errors.append(f"{prefix}:STATE_CHAIN_DISCONTINUITY")
         if "previous_event_hash" not in event:
             errors.append(f"{prefix}:PREVIOUS_EVENT_HASH_FIELD_MISSING")
         if index == 0:
@@ -144,6 +147,7 @@ def verify_event_chain(
                 errors.append(f"{prefix}:PREVIOUS_EVENT_HASH_MISMATCH")
 
         previous_hash = declared_hash if isinstance(declared_hash, str) else None
+        previous_state = event.get("to_state")
 
     if len(parsed_events) != len(raw_events):
         errors.append("EVENT_CHAIN_CONTAINS_UNPARSEABLE_RECORDS")

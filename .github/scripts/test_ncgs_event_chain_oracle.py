@@ -127,15 +127,55 @@ EVENT_SCHEMA_PATH=ROOT/"docs"/"ncgs"/"candidate"/"contract-transition-event-owne
 EVENT_SCHEMA=json.loads(EVENT_SCHEMA_PATH.read_text(encoding="utf-8"))
 
 
-def make_decision_chain(event_type, from_state, to_state, include_ref=True, include_digest=True):
-    first=make_event("evt-init",1,None,"INITIALIZE",None,"DRAFT")
-    second=make_event("evt-transition",2,first["event_hash"],event_type,from_state,to_state)
-    if include_ref:
-        second["owner_decision_ref"]="owner-decision-001"
-    if include_digest:
-        second["owner_decision_sha256"]="b"*64
-    second["event_hash"]=compute_event_hash(second)
-    return [raw_event(first),raw_event(second)]
+def make_decision_chain(event_type, include_ref=True, include_digest=True):
+    paths={
+        "approve":[
+            ("submit_for_review","DRAFT","PROPOSED"),
+            ("start_review","PROPOSED","IN_REVIEW"),
+            ("approve","IN_REVIEW","APPROVED"),
+        ],
+        "reject":[
+            ("submit_for_review","DRAFT","PROPOSED"),
+            ("start_review","PROPOSED","IN_REVIEW"),
+            ("reject","IN_REVIEW","REJECTED"),
+        ],
+        "reopen_for_revision":[
+            ("submit_for_review","DRAFT","PROPOSED"),
+            ("start_review","PROPOSED","IN_REVIEW"),
+            ("reject","IN_REVIEW","REJECTED"),
+            ("reopen_for_revision","REJECTED","DRAFT"),
+        ],
+        "withdraw":[
+            ("submit_for_review","DRAFT","PROPOSED"),
+            ("start_review","PROPOSED","IN_REVIEW"),
+            ("approve","IN_REVIEW","APPROVED"),
+            ("activate","APPROVED","ACTIVE"),
+            ("withdraw","ACTIVE","WITHDRAWN"),
+        ],
+        "reinstate":[
+            ("submit_for_review","DRAFT","PROPOSED"),
+            ("start_review","PROPOSED","IN_REVIEW"),
+            ("approve","IN_REVIEW","APPROVED"),
+            ("activate","APPROVED","ACTIVE"),
+            ("deprecate","ACTIVE","DEPRECATED"),
+            ("reinstate","DEPRECATED","ACTIVE"),
+        ],
+    }
+    transitions=paths[event_type]
+    events=[]
+    previous_hash=None
+    owner_events={"approve","reject","reopen_for_revision","withdraw","reinstate"}
+    for index,(kind,from_state,to_state) in enumerate(transitions, start=1):
+        event=make_event(f"evt-{index}",index,previous_hash,kind,from_state,to_state)
+        is_target=(kind==event_type and index==len(transitions))
+        if kind in owner_events and (not is_target or include_ref):
+            event["owner_decision_ref"]="owner-decision-001"
+        if kind in owner_events and (not is_target or include_digest):
+            event["owner_decision_sha256"]="b"*64
+        event["event_hash"]=compute_event_hash(event)
+        events.append(raw_event(event))
+        previous_hash=event["event_hash"]
+    return events
 
 
 class EventSchemaIntegrationTests(unittest.TestCase):
@@ -153,7 +193,7 @@ class EventSchemaIntegrationTests(unittest.TestCase):
         for event_type,from_state,to_state in transitions:
             with self.subTest(event_type=event_type):
                 result=verify_event_chain(
-                    make_decision_chain(event_type,from_state,to_state),
+                    make_decision_chain(event_type),
                     event_schema=EVENT_SCHEMA,
                 )
                 self.assertEqual(result["errors"],[])
@@ -169,7 +209,7 @@ class EventSchemaIntegrationTests(unittest.TestCase):
         for event_type,from_state,to_state in transitions:
             with self.subTest(event_type=event_type):
                 errors=verify_event_chain(
-                    make_decision_chain(event_type,from_state,to_state,include_ref=False),
+                    make_decision_chain(event_type,include_ref=False),
                     event_schema=EVENT_SCHEMA,
                 )["errors"]
                 self.assertTrue(any("EVENT_SCHEMA_INVALID" in item and "owner_decision_ref" in item for item in errors))
@@ -185,7 +225,7 @@ class EventSchemaIntegrationTests(unittest.TestCase):
         for event_type,from_state,to_state in transitions:
             with self.subTest(event_type=event_type):
                 errors=verify_event_chain(
-                    make_decision_chain(event_type,from_state,to_state,include_digest=False),
+                    make_decision_chain(event_type,include_digest=False),
                     event_schema=EVENT_SCHEMA,
                 )["errors"]
                 self.assertTrue(any("EVENT_SCHEMA_INVALID" in item and "owner_decision_sha256" in item for item in errors))
@@ -220,6 +260,14 @@ class EventChainTests(unittest.TestCase):
         _,first,_=self.valid_chain()
         altered=dict(first,previous_event_hash="f"*64)
         self.assertNotEqual(compute_event_hash(first),compute_event_hash(altered))
+
+
+    def test_state_chain_discontinuity_is_detected(self):
+        raw,first,second=self.valid_chain()
+        second["from_state"]="IN_REVIEW"
+        second["event_hash"]=compute_event_hash(second)
+        raw[1]=raw_event(second)
+        self.assertIn("EVENT[1]:STATE_CHAIN_DISCONTINUITY",verify_event_chain(raw)["errors"])
 
     def test_previous_hash_break_is_detected(self):
         raw,first,second=self.valid_chain()
