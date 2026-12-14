@@ -1,0 +1,47 @@
+# NCGS Source Provenance Audit
+
+Date: 2026-12-14
+Scope: current NCGS normative source and EAX source snapshots
+Status: EXACT SOURCE COPY IDENTIFIED / HISTORICAL DRIFT RECORDED
+
+## Documents normative working source
+
+- Repository: 2nw8m4zf5y-jpg/Documents
+- Branch: contracts/120-functions-and-ai-copilot-20261213
+- PR: #4 OPEN / DRAFT / UNMERGED
+- Path: contracts/NCGS/NCGS_Contract_Governance_Standard_Rev0.3.md
+- Git blob SHA: 2eab2b84e087d60aba96e736aa000d7ae119d95d
+- Text size: 76,460 characters; 1,068 lines
+- Declared revision in heading/table: Rev0.3.2
+- Status in README: PROPOSED / NOT OWNER-APPROVED
+
+Documents/main does not contain NCGS. The PR branch is the current normative working source; it is not a merged or owner-approved release.
+
+## EAX source copies
+
+1. docs/ncgs/source/revisions/Rev0.3.2-candidate-02/NCGS_Contract_Governance_Standard_Rev0.3.2.md
+   - Blob SHA: 2eab2b84e087d60aba96e736aa000d7ae119d95d
+   - Exact text equality with Documents source: YES.
+
+2. docs/ncgs/source/revisions/Rev0.3.2/NCGS_Contract_Governance_Standard_Rev0.3.2.md
+   - Blob SHA: ada08305479286482475d92a43a09bcbe681f9d6
+   - Exact text equality: NO.
+   - Exactly one differing line observed:
+     - line 1004, Documents: "## 27. Rev0.3.2 revision identity and external lifecycle record"
+     - line 1004, EAX snapshot: "## 27. Rev0.3.1 revision identity and external lifecycle record"
+
+The stale snapshot is retained unchanged to preserve its history. It is not treated as the normative source. The candidate-02 EAX copy is the exact source copy.
+
+## Repository inventory
+
+Documents PR #4 recursive tree: 35 entries. No NCGS metadata sidecar and no lifecycle events directory/records are present. Documents/main lacks the NCGS source entirely.
+
+EAX research tree includes both source snapshots and the audit artifacts. The separate stale snapshot is not silently rewritten.
+
+## Roadmap inventory
+
+No canonical roadmap or A-Z operational ledger path was found in the recursive trees of NAGAPLAS-EAX research or Documents PR #4. No A-Z item is marked complete or changed on this evidence. Product-roadmap linkage remains UNKNOWN until the canonical roadmap source is identified.
+
+## Conclusion
+
+The normative working source is unambiguous: Documents PR #4 source file, blob 2eab2b84e087d60aba96e736aa000d7ae119d95d. EAX candidate-02 is its exact mirror. The other Rev0.3.2 path is a stale one-line snapshot and must not be used for normative claims. No normative source or Documents branch was modified.

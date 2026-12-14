@@ -93,3 +93,10 @@ The model does not verify cryptographic signatures or implement network consensu
 - owner selection of the trust model and deployment topology.
 
 ORACLE INDEPENDENCE: NOT ESTABLISHED for deployed witness custody. HRA-016 proves quorum arithmetic under assumptions only. F-018 remains OPEN.
+
+
+## 7. Exact-head CI — E-070
+
+EAX code HEAD 3afe92d13e48e1c465e9dd079eae1b82fa21a004: push run 49255067325/job 151534499599 SUCCESS, 466 tests in 7.519s; NCGS PR run 49255081496/job 151534550750 SUCCESS, 494 tests in 4.951s; GigaChat Runner PR run 49255081570/job 151534550903 SUCCESS, 494 tests in 3.506s. Push checked out exact HEAD 3afe92d...; PR merge checkout b4ec8d7fd7b49bcbaa76a6fc87b72958a2c427cb has parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch head 3afe92d...; logs confirm.
+
+All 20 HRA-016 quorum arithmetic and vote-model tests passed. This verifies the finite arithmetic model and stated vote-ledger behavior only. Signature verification, view-change, network consensus and independently administered replica behavior remain unverified.

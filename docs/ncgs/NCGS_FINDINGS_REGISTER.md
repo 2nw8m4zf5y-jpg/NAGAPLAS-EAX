@@ -262,3 +262,12 @@ A separate file-backed SQLite witness prototype now exercises exact-byte event c
 ### HRA-015 corrected witness backend result
 
 The separate SQLite witness prototype passed its corrected 21-method suite on exact-head CI E-068, including process-crash rollback windows, ambiguous-response idempotency, cross-process CAS and backup rollback detection against an external expected head. The first run's T-233 failure is preserved in E-067; the fixture correction clears stale WAL/SHM sidecars and passed on rerun. This prototype remains on the same host/filesystem/admin boundary and is not an independent trust domain. F-017/F-018 remain OPEN.
+
+
+### HRA-016 — witness quorum safety constraint
+
+Under a Byzantine fault bound f, a quorum threshold q must satisfy 2q−n≥f+1 to ensure any two quorums intersect in at least one correct replica, assuming each correct replica durably votes at most once per stream sequence. Availability with f unavailable replicas requires q≤n−f. Both are feasible exactly when n≥3f+1. Therefore 2-of-3 is NOT safe against one Byzantine replica; 3-of-4 is the smallest safe-and-available profile for f=1 under the stated assumptions. HRA-016 tests pass E-070. This is a candidate trust-model constraint, not owner selection or normative policy. F-018 remains OPEN.
+
+### EAX-SRC-001 — NCGS source-copy provenance drift (INFORMATIONAL / RELATED)
+
+The Documents PR #4 source blob 2eab2b84e087d60aba96e736aa000d7ae119d95d exactly matches EAX source copy docs/ncgs/source/revisions/Rev0.3.2-candidate-02/NCGS_Contract_Governance_Standard_Rev0.3.2.md (same blob SHA). The separate EAX copy under docs/ncgs/source/revisions/Rev0.3.2/ has blob ada08305479286482475d92a43a09bcbe681f9d6 and differs by exactly one line, line 1004: it says Rev0.3.1 where the Documents source says Rev0.3.2. Treat the latter path as a stale/historical snapshot, not as the normative source. It is retained unchanged; no silent overwrite. The Documents/main branch still lacks the NCGS source; the current normative working source is on Documents PR #4.

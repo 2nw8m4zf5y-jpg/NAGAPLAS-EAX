@@ -184,3 +184,8 @@ All 21 HRA-014 tests passed. T-201 now rehydrates the prepared event after resta
 
 Corrected EAX HEAD d11ed70505f21f3530fb177ccf92de8d4036180a: push run 49254136224/job 151531371051 SUCCESS, 446 tests in 4.256s; NCGS PR run 49254148416/job 151531412659 SUCCESS, 474 tests in 4.465s; GigaChat Runner PR run 49254148341/job 151531412476 SUCCESS, 474 tests in 5.556s. Push checked out exact HEAD d11ed705...; PR merge checkout 382a6eb738d96639bbf830e0962b63baefd04db6 has parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch head d11ed705...; logs confirm.
 All 21 witness backend tests passed. T-233's restore fixture now clears stale WAL/SHM sidecars after closing connections, then restores the earlier database image; the unchanged external-anchor mismatch assertion passes. E-067 remains as the original failed attempt. No Documents normative patch.
+
+
+| NCGS-CHG-032 | Prove Byzantine witness quorum intersection constraints | CANDIDATE FORMAL RESULT / CI VERIFIED | NCGS-F-018; HRA-016; T-241..T-260 | EAX quorum model, tests and report | CI PASS — E-070 | Quorum arithmetic proven under explicit fault assumptions; no quorum topology selected; no Documents patch. |
+
+| NCGS-CHG-033 | Record NCGS source-copy provenance drift without overwriting historical snapshot | OBSERVED / REGISTERED | EAX-SRC-001; Documents source blob 2eab2b84e087d60aba96e736aa000d7ae119d95d; EAX candidate-02 exact copy; stale Rev0.3.2 copy differs one line | EAX provenance report and registers | VERIFIED BY EXACT CONTENT COMPARISON | Retain historical copy; candidate-02 is the exact current source copy. No normative text changed. |

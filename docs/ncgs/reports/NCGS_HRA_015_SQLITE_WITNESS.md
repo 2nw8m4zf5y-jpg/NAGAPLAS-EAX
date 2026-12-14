@@ -64,7 +64,7 @@ Initial EAX HEAD aecc070fa7e9e136aea79623f3dbdd9f970079af:
 - 20 of the 21 new witness-store methods passed in each run.
 - Failure: test_external_anchor_detects_consistent_database_rollback raised no WitnessIntegrityError after restoring the backup image.
 
-**Root-cause status: HYPOTHESIS.** The fixture replaced the main SQLite database file but did not remove the newer database's WAL/SHM sidecars. SQLite may therefore have replayed newer WAL pages on top of the restored image. The test now explicitly closes connections and removes those sidecars before replacing the main database. This is a correction to the restore procedure, not a relaxation of the rollback assertion. Retest is pending; do not mark T-233 PASS until the new exact-head run passes.
+**Root-cause status: INFERRED / SUPPORTED BY E-068.** The fixture replaced the main SQLite database file but did not remove the newer database's WAL/SHM sidecars. Clearing those sidecars after closing all connections caused the unchanged rollback assertion to pass on all three corrected exact-head runs. This supports the diagnosis that stale sidecars were replayed over the restored image; it does not prove a separate production restore process has the same behavior.
 
 The first failed runs and stdout/stderr evidence remain preserved. No tests were removed. The other 20 methods passed individually, but the suite as a whole is FAILED at this checkpoint.
 

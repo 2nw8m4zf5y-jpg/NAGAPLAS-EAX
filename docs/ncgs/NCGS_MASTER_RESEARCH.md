@@ -532,3 +532,16 @@ Physical witness custody remains NOT ESTABLISHED: this prototype shares the same
 
 Corrected EAX HEAD d11ed70505f21f3530fb177ccf92de8d4036180a: push run 49254136224/job 151531371051 SUCCESS, 446 tests in 4.256s; NCGS PR run 49254148416/job 151531412659 SUCCESS, 474 tests in 4.465s; GigaChat Runner PR run 49254148341/job 151531412476 SUCCESS, 474 tests in 5.556s. Push checked out exact HEAD d11ed705...; PR merge checkout 382a6eb738d96639bbf830e0962b63baefd04db6 has parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch head d11ed705...; logs confirm.
 All 21 SQLite witness backend tests passed. This includes process termination after event insertion, after metadata update before COMMIT, after COMMIT before receipt, and two separate processes competing for the same head. T-233 now passes after a proper database restore clears stale WAL/SHM sidecars. E-067 remains as the original failed fixture attempt. The backend shares the host/filesystem/admin boundary with the primary store; independent custody and physical power-loss behavior remain unverified. F-017/F-018 OPEN; AC-016 NOT EXECUTED end-to-end.
+
+
+## HRA-016 — Byzantine witness quorum arithmetic — E-070
+
+EAX code HEAD 3afe92d13e48e1c465e9dd079eae1b82fa21a004: push run 49255067325/job 151534499599 SUCCESS, 466 tests in 7.519s; NCGS PR run 49255081496/job 151534550750 SUCCESS, 494 tests in 4.951s; GigaChat Runner PR run 49255081570/job 151534550903 SUCCESS, 494 tests in 3.506s. All 20 HRA-016 tests passed, including exhaustive quorum-intersection enumeration for n≤7.
+
+Formal result: safe and available quorum threshold requires 2q−n≥f+1 and q≤n−f; feasible iff n≥3f+1; q_min=ceil((n+f+1)/2). This is arithmetic under stated assumptions, not a selected topology or consensus implementation. View-change, signatures and independent administration remain open.
+
+## NCGS source-copy provenance
+
+The Documents PR #4 source blob 2eab2b84e087d60aba96e736aa000d7ae119d95d exactly matches EAX source copy docs/ncgs/source/revisions/Rev0.3.2-candidate-02/NCGS_Contract_Governance_Standard_Rev0.3.2.md. The separate EAX copy under docs/ncgs/source/revisions/Rev0.3.2/ has blob ada08305479286482475d92a43a09bcbe681f9d6 and differs by exactly one line, line 1004: it says Rev0.3.1 where the Documents source says Rev0.3.2. Treat the latter path as a stale/historical snapshot, not as the normative source. It is retained unchanged; no silent overwrite. The Documents/main branch still lacks the NCGS source; the current normative working source is on Documents PR #4.
+
+Documents PR #4 recursive tree has 35 entries and no NCGS metadata sidecar or lifecycle events directory/records. The README identifies metadata sidecars and lifecycle event records as incomplete. No canonical roadmap or A-Z operational ledger path was found in the recursive trees of EAX research or Documents PR #4; no A-Z item is claimed updated. Broader product roadmap linkage remains UNKNOWN pending the canonical roadmap source.

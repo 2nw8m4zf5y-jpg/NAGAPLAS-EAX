@@ -102,3 +102,18 @@ All 21 protocol-model tests passed. F-017/F-018 remain open because physical wit
 
 Corrected EAX HEAD d11ed70505f21f3530fb177ccf92de8d4036180a: push run 49254136224/job 151531371051 SUCCESS, 446 tests in 4.256s; NCGS PR run 49254148416/job 151531412659 SUCCESS, 474 tests in 4.465s; GigaChat Runner PR run 49254148341/job 151531412476 SUCCESS, 474 tests in 5.556s. Push checked out exact HEAD d11ed705...; PR merge checkout 382a6eb738d96639bbf830e0962b63baefd04db6 has parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch head d11ed705...; logs confirm.
 All 21 HRA-015 tests passed. This provides evidence for this SQLite prototype's process-level crash windows and cross-process CAS on the CI runner. It does not prove host power-loss safety, multi-host consistency, independent custody, cryptographic receipt authentication or production integration. E-067's first T-233 fixture failure is preserved; E-068 verifies the corrected restore procedure. F-017/F-018 remain OPEN.
+
+
+## HRA-016 — quorum intersection proof
+
+- EAX report: docs/ncgs/reports/NCGS_HRA_016_WITNESS_QUORUM.md.
+- 20 tests passed exact-head CI E-070 on code HEAD 3afe92d13e48e1c465e9dd079eae1b82fa21a004: push 466 tests; NCGS PR 494; GigaChat PR 494.
+- Formal constraints: 2q−n≥f+1 for Byzantine safety; q≤n−f for availability; feasible iff n≥3f+1; q_min=ceil((n+f+1)/2).
+- 2-of-3 is not Byzantine-safe for f=1. 3-of-4/q=3 is safe and available under the model. This is not a selected owner policy or full consensus algorithm.
+
+## NCGS source-copy provenance
+
+- Documents PR #4 source blob 2eab2b84e087d60aba96e736aa000d7ae119d95d is text-identical to EAX Rev0.3.2-candidate-02 copy (same Git blob SHA).
+- EAX Rev0.3.2 folder copy blob ada08305479286482475d92a43a09bcbe681f9d6 differs by one line only: line 1004 says Rev0.3.1 instead of Rev0.3.2. Retained as stale/historical; do not use as normative. No overwrite.
+- Documents PR branch tree contains 35 entries; no metadata sidecar or lifecycle event records are present. Documents/main lacks NCGS. The canonical working source remains on PR #4.
+- No canonical roadmap or A-Z operational ledger path was found in the recursive trees of EAX research or Documents PR #4. No A-Z item is claimed updated; broader product roadmap linkage remains UNKNOWN pending the canonical roadmap source.
