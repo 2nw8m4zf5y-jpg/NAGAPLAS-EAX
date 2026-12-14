@@ -355,7 +355,7 @@ def _build_pruned_search_tree_certificate(
         ordered_pairs, pair_map, base, station_index, variable_count,
         objective, zero, one, incumbent_delta, max_combinations,
         max_search_tree_nodes, max_total_relaxation_combinations,
-        certificate_budget):
+        max_relaxation_depth, certificate_budget):
     """Build a post-hoc proof tree with exact partial-LP bounds and safe pruning.
 
     The reference solver has already exhaustively established the incumbent.
@@ -376,7 +376,7 @@ def _build_pruned_search_tree_certificate(
         return None, "ALGEBRAIC_SEARCH_TREE_NODE_LIMIT"
 
     prefix_count = 1
-    for depth in range(len(ordered_pairs)):
+    for depth in range(min(len(ordered_pairs), max_relaxation_depth)):
         candidate_bases = comb(
             len(base) + 3 * depth, variable_count
         )
@@ -412,6 +412,22 @@ def _build_pruned_search_tree_certificate(
 
         node["pair_index"] = depth
         node["pair"] = list(ordered_pairs[depth])
+        if depth >= max_relaxation_depth:
+            node["kind"] = "BRANCH"
+            children = []
+            for piece_index in range(piece_counts[depth]):
+                child_id = len(nodes)
+                nodes.append({
+                    "node_id": child_id,
+                    "depth": depth + 1,
+                    "prefix_piece_indices": prefix + [piece_index],
+                })
+                children.append({
+                    "piece_index": piece_index,
+                    "node_id": child_id,
+                })
+            node["children"] = children
+            continue
         constraints = _build_prefix_constraints(
             base, ordered_pairs, pair_map, prefix,
             station_index, variable_count, zero, one,
@@ -491,6 +507,7 @@ def _build_pruned_search_tree_certificate(
         "pruning_policy": "STRICT_PRIMARY_BOUND_OR_FARKAS",
         "search_mode": "POSTHOC_CERTIFICATE_FROM_EXHAUSTIVE_REFERENCE_ASSIGNMENT_ENUMERATION",
         "relaxation_candidate_bases": relaxation_candidate_bases,
+        "relaxation_depth_limit": max_relaxation_depth,
         "max_search_tree_nodes": max_search_tree_nodes,
         "max_total_relaxation_combinations": max_total_relaxation_combinations,
         "nodes": nodes,
@@ -503,7 +520,8 @@ def solve_coupled_algebraic_vertex_reference(
         max_total_combinations=250000,
         max_total_certificate_combinations=250000,
         max_search_tree_nodes=250000,
-        max_total_relaxation_combinations=250000):
+        max_total_relaxation_combinations=250000,
+        max_relaxation_depth=2):
     """Enumerate exact algebraic LP vertices but fail closed pending certificates.
 
     pair_results maps (i_id, j_id) to a PairwiseAlgebraicResult. Both
@@ -530,6 +548,11 @@ def solve_coupled_algebraic_vertex_reference(
             or isinstance(max_total_relaxation_combinations, bool)
             or max_total_relaxation_combinations <= 0):
         return {"status": NOT_CERTIFIED, "reason": "INVALID_TOTAL_RELAXATION_LIMIT"}
+
+    if (not isinstance(max_relaxation_depth, int)
+            or isinstance(max_relaxation_depth, bool)
+            or max_relaxation_depth <= 0):
+        return {"status": NOT_CERTIFIED, "reason": "INVALID_RELAXATION_DEPTH_LIMIT"}
 
     try:
         pair_results = dict(pair_results or {})
@@ -1020,7 +1043,8 @@ def solve_coupled_algebraic_vertex_reference(
                 variable_count, objective, zero, one,
                 None if best is None else best["delta"],
                 max_combinations, max_search_tree_nodes,
-                max_total_relaxation_combinations, certificate_budget,
+                max_total_relaxation_combinations, max_relaxation_depth,
+                certificate_budget,
             )
         )
         if search_tree_certificate is None:
@@ -1127,7 +1151,8 @@ def solve_coupled_algebraic_vertex_reference(
         if not verify_coupled_algebraic_certificate(
                 pair_results, normalized_edges, fixed_external, result,
                 max_search_tree_nodes=max_search_tree_nodes,
-                max_total_relaxation_combinations=max_total_relaxation_combinations):
+                max_total_relaxation_combinations=max_total_relaxation_combinations,
+                max_relaxation_depth=max_relaxation_depth):
             return {
                 **result,
                 "status": NOT_CERTIFIED,
