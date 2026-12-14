@@ -411,3 +411,17 @@ The 52-field scan and concrete schema counterexamples are now reproduced in EAX 
 Exact final SHA `6bb6a3e30485caf2cfc797bef0ba102fe70b291c`: push run 49324597877 (567 tests), NCGS PR run 49324616610 (595 tests), GigaChat PR run 49324616561 (595 tests); all SUCCESS, with GigaChat analyze skipped. Initial failed run 49323932048/49323952373/49323952341 is retained as E-094; root cause was a Python indentation error in the added test file, fixed at `f5ba2c6...` before the final semantic oracle correction.
 
 The baseline-manifest review also withdraws two inaccurate claims from the first whole-contract delta: `manifest_sha256` already has a 64-lowercase-hex pattern, and `graph_status` already has an enum restricting it to VALID/BLOCKED/INCOMPLETE. Remaining baseline gaps are separately characterized in T-296. No normative Documents artifact changed and no NCGS acceptance criterion is closed.
+
+
+## CHG-046 cross-section characterization — E-096
+
+Exact source-text/schema comparisons and six EAX tests reproduced these gaps/ambiguities:
+
+1. The source transition-event schema accepts reject, withdraw, reopen_for_revision and reinstate events without `owner_decision_ref`, although the contract assigns owner-decision guards to these transitions.
+2. The event schema lacks typed references for baseline manifest, withdrawal impact, successor/migration, deprecation notice and review assignment/scope/finding evidence.
+3. The contract requires a general review record distinguishing findings, recommendations, owner decisions and verified corrections, but the seven source schemas contain no dedicated general review-record schema. The human-review-attestation schema is a different mechanism.
+4. The contract says a new revision identifies predecessor and change classification, but neither contract-record nor baseline contract-item schema encodes those fields.
+5. §8.2's verification list omits `UNVERIFIED` and `BLOCKED`, while the metadata schema's `verification_state` enum permits both.
+6. The event schema permits `actor_type=AI|AUTOMATION`, while §24.8 prohibits AI from creating/modifying/signing transition records. This is recorded as actor-vs-writer/signer UNDERSPECIFICATION; actor_type may denote the initiating actor and the test does not assume otherwise.
+
+EAX HEAD `f6a0a664cb9ef6148125b8b47e21f8f62270377d`: push 576 tests SUCCESS; PR 604 SUCCESS; GigaChat 604 SUCCESS (analyze skipped). E-096 contains exact run/job/merge provenance. These are source-schema/contract cross-reference findings, not production-service claims. No official new F-ID or AC PASS is assigned.

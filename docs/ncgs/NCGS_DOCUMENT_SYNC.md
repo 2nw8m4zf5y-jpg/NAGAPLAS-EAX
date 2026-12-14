@@ -196,3 +196,12 @@ The prototype provides SQLite WAL/synchronous=FULL, immutable event-row triggers
 - EAX push run 49325545041/job 151780261884: 570 tests SUCCESS; PR run 49325573846/job 151780356186: 598 tests SUCCESS; GigaChat run 49325573947/job 151780357370: 598 tests SUCCESS; GigaChat analyze skipped.
 - T-303's three checks passed: exact manifest identity, unique/existing paths with every Git blob SHA verified, and current contract/test included.
 - E-095 / CHG-045 synchronized. No Documents source or schema was changed.
+
+
+## 2026-12-14 — CHG-046 exact-head sync
+
+- Source: EAX exact HEAD `f6a0a664cb9ef6148125b8b47e21f8f62270377d`; Documents source remains `3250d017b83ae67d3f2e97bdfa0fb4641f070054`.
+- EAX push 49326245677/job 151782739827: 576 tests SUCCESS; PR 49326266284/job 151782816805: 604 tests SUCCESS; GigaChat 49326266240/job 151782816523: 604 tests SUCCESS; analyze skipped.
+- Tests T-304..T-309 characterize missing owner decision refs, absent typed lifecycle guard refs, missing general review schema, missing revision provenance properties, verification vocabulary drift and actor/writer ambiguity.
+- PR merge checkout `637b5da2c5ecdba5e9dfddacb46eeba93ff0ec95`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD. E-096 is the exact evidence record.
+- No Documents files/schemas changed. MTR remains DRAFT / NOT FROZEN.

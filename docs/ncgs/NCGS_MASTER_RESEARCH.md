@@ -656,3 +656,10 @@ Added MTR T-303 and `.github/scripts/test_ncgs_source_snapshot_integrity.py`. Th
 ## 2026-12-14 — CHG-045 source snapshot integrity verified
 
 MTR T-303 passed on EAX exact HEAD `33e63d3c3313e9bac900fc7c7c8b6e3e90e2805e`. The test pins Documents HEAD `3250d017b83ae67d3f2e97bdfa0fb4641f070054`, contract blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`, verifies unique manifest paths and recomputes every manifested Git blob SHA. Push run 49325545041: 570 tests SUCCESS; PR run 49325573846: 598 tests SUCCESS; GigaChat run 49325573947: 598 tests SUCCESS (analyze skipped). E-095 records exact jobs and PR merge ancestry. This is source-provenance verification only; no NCGS AC is closed.
+
+
+## 2026-12-14 — CHG-046 cross-section tests verified
+
+Six tests T-304..T-309 reproduced additional whole-contract gaps: owner-controlled transitions accept missing owner-decision references; lifecycle event schema lacks typed evidence refs for several transition guards; general review-record schema is absent; revision predecessor/change classification are not represented in metadata schemas; verification-state vocabularies differ; and actor_type vs record writer/signer authority is underspecified. The actor/writer item is intentionally classified as ambiguity, not a proven direct contradiction.
+
+Exact EAX HEAD `f6a0a664cb9ef6148125b8b47e21f8f62270377d`: push run 49326245677 (576 tests), PR run 49326266284 (604 tests), GigaChat run 49326266240 (604 tests), all SUCCESS; GigaChat analyze skipped. E-096 and MTR T-304..T-309 contain evidence. No Documents normative source/schema changed; no NCGS AC closed.

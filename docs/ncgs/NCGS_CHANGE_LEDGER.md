@@ -244,4 +244,13 @@ All 21 witness backend tests passed. T-233's restore fixture now clears stale WA
 - No Documents file changed. T-303 is source-provenance verification only; no NCGS acceptance criterion closed.
 
 
-| NCGS-CHG-046 | Add cross-section regression characterization for lifecycle authority, typed guard evidence, review records, revision provenance, verification vocabulary and actor/writer distinction | TESTS ADDED / CI PENDING | NCGS-T-304..T-309; exact Rev0.3.2-candidate-02 source snapshot | EAX tests and research registers only | PENDING exact-head EAX CI | No owner policy decision; no normative Documents mutation |
+| NCGS-CHG-046 | Add cross-section regression characterization for lifecycle authority, typed guard evidence, review records, revision provenance, verification vocabulary and actor/writer distinction | EXACT-HEAD CI VERIFIED / REGISTER SYNCED | NCGS-T-304..T-309; E-096; exact Rev0.3.2-candidate-02 source snapshot | EAX tests and research registers only | PASS — E-096: 576 push / 604 PR / 604 GigaChat tests | No owner policy decision; no normative Documents mutation |
+
+
+## NCGS-CHG-046 exact-head verification — E-096
+
+- EAX HEAD `f6a0a664cb9ef6148125b8b47e21f8f62270377d`.
+- Push run 49326245677/job 151782739827: 576 tests, SUCCESS.
+- PR run 49326266284/job 151782816805: 604 tests, SUCCESS; merge checkout `637b5da2c5ecdba5e9dfddacb46eeba93ff0ec95`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD.
+- GigaChat run 49326266240/job 151782816523: 604 tests, SUCCESS; analyze skipped.
+- All six cross-section characterization tests passed. No source schema or normative contract was changed. No acceptance criterion is closed.

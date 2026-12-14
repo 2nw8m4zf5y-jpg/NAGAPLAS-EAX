@@ -129,3 +129,22 @@ T-294..T-300 demonstrate source-schema false accepts: empty required strings, in
 **Finding-ID correction:** references to official F-025/F-026 in the first delta were erroneous. The official Findings Register at that point ended at F-024. No F-025 or F-026 is assigned by this tranche.
 
 Documents push/PR CI on exact source HEAD `3250d017...` passed 13 tests (runs 49148371499 and 49148376907). EAX research tests do not alter Documents source/schema. MTR remains DRAFT / NOT FROZEN; no NCGS AC is closed.
+
+
+## 9. Cross-section test tranche — exact-head evidence E-096
+
+Six additional EAX tests now characterize the following source-text/schema gaps on exact HEAD `f6a0a664cb9ef6148125b8b47e21f8f62270377d`:
+
+- **Owner decision linkage:** source event schema accepts `reject`, `withdraw`, `reopen_for_revision` and `reinstate` without `owner_decision_ref`.
+- **Typed guard evidence:** no event properties bind several contract-mandated guard artifacts (baseline manifest, withdrawal impact, successor/migration, deprecation notice, review assignment/scope/finding).
+- **General review record:** the contract requires a review record distinguishing findings, recommendations, owner decisions and verified corrections, but no general review-record schema exists among the seven source schemas. Human-review-attestation is not a substitute for the general review model.
+- **Revision provenance:** the contract requires predecessor and change classification for a new revision, but neither contract-record nor baseline contract-item schema contains corresponding properties.
+- **Verification vocabulary:** §8.2 omits `UNVERIFIED` and `BLOCKED` from its verification list, while `contract-record.verification_state` allows both.
+- **Actor/writer/signer:** event schema allows actor_type AI/AUTOMATION, while §24.8 prohibits AI from creating/modifying/signing transition records. This remains UNDERSPECIFIED because actor_type may identify the initiator rather than the technical record writer/signer; the test does not infer equivalence.
+
+Exact-head CI:
+- Push run 49326245677/job 151782739827: 576 tests SUCCESS.
+- NCGS PR run 49326266284/job 151782816805: 604 tests SUCCESS; merge checkout `637b5da2c5ecdba5e9dfddacb46eeba93ff0ec95`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD.
+- GigaChat run 49326266240/job 151782816523: 604 tests SUCCESS; analyze skipped.
+
+All six tests are characterization checks. Their PASS status means the gaps/ambiguities were reproduced, not that the source contract conforms. No normative Documents artifact changed and no NCGS acceptance criterion is closed.
