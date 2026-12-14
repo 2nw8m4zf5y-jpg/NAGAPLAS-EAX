@@ -320,3 +320,12 @@ The HRA-025 synchronization memo is persisted in the Documents PR #4 branch:
 - Source-artifact and test-evidence entries now each carry exact repository, commit and path. Git blob SHA-1 and raw-byte SHA-256 are checked by a fail-closed callback resolver.
 - Normative Documents branch HEAD remains `1e97bdd17fc838277fa1d0786ca3ef7811460de3`; Rev0.3.2 source blob remains `2eab2b84e087d60aba96e736aa000d7ae119d95d`; historical Rev0.2.0 blob remains `d5daba603be0a4a0ee81073b936bedb9f8170b91`.
 - Documents PR #4 remains OPEN / DRAFT / UNMERGED. HRA-026 is research-only; live GitHub adapter and complete real evidence-set resolution remain NOT EXECUTED. No normative source/schema change and no NCGS AC closure.
+
+## 2026-12-14 — HRA-026 Documents sidecar persisted and validated (E-118)
+
+- NON-NORMATIVE memo: `contracts/NCGS/research/NCGS_AUDIT_SYNC_2026-12-14_HRA-026.md`.
+- Documents branch: `contracts/120-functions-and-ai-copilot-20261213`.
+- Documents commit: `67fedf396a6befb6e3ae4175267362ec724202de`; memo blob: `d324af33ac43f909be4c79960f898092a129a179`.
+- Read-back matched the exact memo blob. Documents push 49386147185/job 151997619065 and PR 49386162312/job 151997668903 each passed 13 tests.
+- Rev0.3.2 source blob `2eab2b84e087d60aba96e736aa000d7ae119d95d` and historical Rev0.2.0 source blob `d5daba603be0a4a0ee81073b936bedb9f8170b91` are unchanged.
+- Documents PR #4 remains OPEN / DRAFT / UNMERGED. Memo is research-only; no normative source/schema change, no approval and no NCGS AC closure.
