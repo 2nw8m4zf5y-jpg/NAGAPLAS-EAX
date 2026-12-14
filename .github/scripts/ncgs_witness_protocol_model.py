@@ -192,8 +192,12 @@ class WitnessLog:
 
     def verify(self) -> None:
         previous = None
+        seen_event_ids = set()
         for expected_sequence, entry in enumerate(self._entries, start=1):
             event = decode_event(entry.raw_event)
+            if entry.event_id in seen_event_ids:
+                raise WitnessIntegrityError("WITNESS_DUPLICATE_EVENT_ID")
+            seen_event_ids.add(entry.event_id)
             if entry.stream_id != self.stream_id:
                 raise WitnessIntegrityError("WITNESS_ENTRY_STREAM_MISMATCH")
             if entry.sequence != expected_sequence or event["sequence"] != expected_sequence:

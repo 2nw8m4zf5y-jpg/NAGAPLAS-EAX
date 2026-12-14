@@ -8,6 +8,7 @@ from ncgs_witness_protocol_model import (
     LocalProjection,
     LocalProjectionConflict,
     StaleWitnessHead,
+    WitnessEntry,
     WitnessIntegrityError,
     WitnessLog,
     WitnessProtocolError,
@@ -65,9 +66,11 @@ class WitnessProtocolModelTests(unittest.TestCase):
         raw, _ = make_event("evt-1", 1, None)
         self.local.prepare(raw)
         recovered = LocalProjection(STREAM)
+        recovered.prepare(raw)
         result = recovered.recover(self.witness)
-        self.assertEqual(result.status, "RECOVERED")
+        self.assertEqual(result.status, "PENDING_UNCOMMITTED")
         self.assertEqual(recovered.sequence, 0)
+        self.assertEqual(recovered.pending_ids, ("evt-1",))
 
     def test_prepared_event_can_be_retried_after_restart(self):
         raw, _ = make_event("evt-1", 1, None)
@@ -210,6 +213,18 @@ class WitnessProtocolModelTests(unittest.TestCase):
         raw = b'{"event_id":"evt-1","event_id":"evt-x","sequence":1,"previous_event_hash":null,"event_hash":"x"}'
         with self.assertRaises(WitnessProtocolError):
             self.witness.append(raw, 0, None)
+
+    def test_witness_verify_rejects_duplicate_event_ids_in_stored_log(self):
+        first_raw, first = make_event("evt-1", 1, None)
+        self.witness.append(first_raw, 0, None)
+        second_raw, second = make_event("evt-1", 2, first["event_hash"])
+        duplicate = WitnessEntry(
+            STREAM, 2, "evt-1", second["event_hash"], first["event_hash"],
+            second_raw, hashlib.sha256(second_raw).hexdigest(), 2
+        )
+        self.witness.restore_snapshot_for_test(self.witness.entries + (duplicate,))
+        with self.assertRaises(WitnessIntegrityError):
+            self.witness.verify()
 
 
 if __name__ == "__main__":
