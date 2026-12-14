@@ -1316,12 +1316,16 @@ def contract_finding_source_ranges(original_answer):
     )
     allowed = {}
     for finding_id, block in contract_finding_blocks(original_answer or "").items():
-        allowed[finding_id] = [
+        citations = list(citation_pattern.finditer(block))
+        ranges = [
             (match.group(1) + ".md", int(match.group(2)), int(match.group(3)))
-            for match in citation_pattern.finditer(block)
-            if int(match.group(2)) <= int(match.group(3))
-            and int(match.group(3)) - int(match.group(2)) + 1 <= 10
+            for match in citations
         ]
+        all_ranges_valid = bool(ranges) and all(
+            first <= last and last - first + 1 <= 10
+            for _, first, last in ranges
+        )
+        allowed[finding_id] = ranges if all_ranges_valid else []
     return allowed
 
 def contract_normalize_finding_addendum_entries(entries, files, original_answer=None):
@@ -1376,7 +1380,10 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
         # A wrong/out-of-file original citation may be corrected to another
         # transmitted PART, but only when none of the original ranges resolves
         # in local numbering. Valid original ranges remain strict boundaries.
-        original_range_invalid = bool(declared_original_ranges) and not valid_original_ranges
+        original_range_invalid = bool(original_parts) and (
+            not declared_original_ranges
+            or len(valid_original_ranges) != len(declared_original_ranges)
+        )
 
         unsupported_marker = re.search(
             r"(?im)^[ \t]*(?:\*\*)?UNSUPPORTED(?:\*\*)?[ \t]*:?[ \t]*(.*)$", entry
