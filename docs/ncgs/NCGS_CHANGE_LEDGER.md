@@ -215,3 +215,6 @@ All 21 witness backend tests passed. T-233's restore fixture now clears stale WA
 
 
 | NCGS-CHG-041 | Add typed evidence correction links and independent replacement-graph validation | CANDIDATE IMPLEMENTED / EXACT-HEAD CI VERIFIED / NOT NORMATIVE | NCGS-F-022; HRA-022; T-281..T-284; E-086; §24.5 | EAX candidate evidence schema, semantic graph oracle, tests, MTR, findings, requirements, research and handoff | PASS — E-086; owner review required before Documents adoption | Closed source schema cannot encode the §24.5 correction link. Candidate distinguishes ORIGINAL/CORRECTION and checks graph integrity. No normative source or Documents schema changed. |
+
+
+| NCGS-CHG-042 | Add independent reference model for evidence revocation, requirement recomputation and dependent gate blocking | EAX ORACLE IMPLEMENTED / EXACT-HEAD CI VERIFIED / NOT PRODUCTION | NCGS-F-023; HRA-023; T-285..T-289; E-088; §24.5 / AC-019 | EAX reference oracle, tests, MTR, findings, requirements, research and handoff | PASS — E-088; issuer/authenticity and production persistence remain outside oracle scope | Oracle preserves historical records, derives REVOKED status, recomputes using injected sufficiency predicate, and blocks dependent gates on UNVERIFIED. AC-019 remains NOT EXECUTED end-to-end. |

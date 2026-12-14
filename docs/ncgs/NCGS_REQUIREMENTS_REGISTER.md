@@ -81,3 +81,8 @@ The current delegation schema accepts individually valid date-time fields even w
 ## NCGS-F-022 — §24.5 immutable evidence correction link
 
 The source evidence-bundle schema cannot represent the required link from a correction to the replaced evidence record. HRA-022 records the source schema gap. EAX-only candidate adds record_kind ORIGINAL/CORRECTION and replaces_evidence_id, with an independent acyclic reference-graph oracle; 12 tests pass in E-086. Candidate remains non-normative pending owner review. Durable immutability and atomic persistence remain unverified.
+
+
+## NCGS-F-023 — §24.5 evidence revocation recomputation
+
+An independent reference model now covers derived evidence validity, preservation of historical evidence, requirement recomputation using an injected sufficiency predicate, UNVERIFIED fallback and dependent gate blocking. Fourteen tests pass in E-088. The model is not a production revocation service and assumes issuer/authenticity checks are already complete. AC-019 remains NOT EXECUTED end-to-end pending trusted authority, durable persistence, complete impact discovery and production gate integration.

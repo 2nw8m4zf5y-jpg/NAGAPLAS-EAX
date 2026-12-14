@@ -229,3 +229,11 @@ EAX HEAD 13500f1de72eb6103fe0e48d46b28ad6ed28f0fc passed push run 49267518250/jo
 - EAX candidate extends the HRA-019 schema with record_kind ORIGINAL/CORRECTION and replaces_evidence_id; independent oracle checks target existence, self-reference, duplicates and cycles.
 - E-086: push run 49268092890 (527 tests), NCGS PR run 49268105437 (555 tests), GigaChat validation 49268105433 (555 tests); all SUCCESS. Exact candidate HEAD 6aa92627294056cb970feca07eeb86b878b780ec; PR merge a52337b85f0435454e98efa7c6d212ecbac00677.
 - Twelve new correction-link tests passed. NCGS-F-022 MEDIUM / REQUIRED; candidate NOT NORMATIVE; Documents unchanged.
+
+
+## HRA-023 — NCGS-F-023 evidence revocation recomputation
+
+- §24.5 independent reference model added in `.github/scripts/ncgs_evidence_revocation_oracle.py`; tests in `.github/scripts/test_ncgs_evidence_revocation.py`.
+- The model preserves historical evidence, derives REVOKED at effective_from, recomputes requirement status using injected sufficiency predicate, sets UNVERIFIED if no sufficient valid evidence remains, and blocks dependent gates. It returns EVIDENCE_SUFFICIENT, not APPROVED.
+- E-088: push run 49269067337 (541 tests), NCGS PR run 49269076815 (569 tests), GigaChat validation 49269076795 (569 tests); all SUCCESS. Exact candidate HEAD 4953002e23011659426d926b48220c7d571e7080; PR merge 4627d683354df3e61da62193c7918c426005a9a9.
+- Fourteen new tests passed. NCGS-F-023 MEDIUM / REQUIRED. Oracle assumes authenticated revocation records and is not a production service; AC-019 remains NOT SATISFIED.

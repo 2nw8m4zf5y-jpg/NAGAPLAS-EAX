@@ -78,3 +78,8 @@ The candidate does not change or delete the original record. It records only the
 - No separate acceptance criterion is declared closed by this work.
 
 The candidate's `record_kind` field is a proposed representation of the distinction between original and corrected evidence. It requires owner review before normative adoption.
+
+
+## 7. Register synchronization — E-087
+
+HRA-022 and its MTR/evidence/finding/ledger synchronization at EAX HEAD `efd6674add7b838fddd059626b5b9d5c79b8bb3b` passed push run 49268703696/job 151581058707 (527 tests in 7.594s), NCGS PR run 49268720006/job 151581117451 (555 tests in 5.246s), and GigaChat Runner validation 49268719921/job 151581117566 (555 tests in 3.816s). Exact push and PR identities were confirmed. E-087 verifies the HRA-022 registry synchronization.

@@ -612,3 +612,8 @@ HRA-021 post-report synchronization verified by E-084 on exact EAX HEAD 13500f1d
 ## HRA-022 — Immutable evidence correction-link completeness
 
 §24.5 requires every correction to create a new evidence ID linked to the replaced record, but the closed source evidence-bundle schema has no record-kind or replacement-reference property. EAX candidate extends the HRA-019 schema with ORIGINAL/CORRECTION and replaces_evidence_id; independent graph oracle checks target existence, self-links, duplicates and cycles. Twelve tests passed in E-086. NCGS-F-022 MEDIUM / REQUIRED. Candidate NOT NORMATIVE; Documents unchanged; artifact-byte immutability and durable storage remain open.
+
+
+## HRA-023 — Evidence revocation recomputation and gate blocking
+
+Added an independent EAX reference model for §24.5. It preserves historical evidence and artifact references, derives REVOKED status at effective_from, recomputes requirement verification with an injected sufficiency predicate, sets UNVERIFIED when no remaining valid evidence is sufficient, and blocks dependent gates. It returns EVIDENCE_SUFFICIENT rather than approval. Fourteen tests passed in E-088. NCGS-F-023 MEDIUM / REQUIRED. The oracle assumes issuer/authenticity checks have already passed and is not a production service. AC-019 remains NOT SATISFIED pending trusted authority, durable append-only persistence, impact discovery and production gate integration.

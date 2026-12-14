@@ -362,3 +362,16 @@ Status: CORRECTED / VERIFIED BY E-076. This is an auditor process finding, not a
 **Limits:** Candidate is not normative. Artifact-byte immutability, signature authenticity, distributed uniqueness, atomic writes and durable storage are not verified. Documents source unchanged.
 
 **Status:** SOURCE SCHEMA GAP VERIFIED / EAX CANDIDATE TESTED / OWNER REVIEW REQUIRED.
+
+
+## NCGS-F-023 — No independent executable model for evidence-revocation recomputation and gate blocking (MEDIUM / REQUIRED)
+
+**Normative location:** Rev0.3.2 §24.5; related to AC-019.
+
+**Gap:** §24.5 requires revocation to preserve historical evidence, derive REVOKED status, recompute requirement verification from remaining valid evidence, set UNVERIFIED when no sufficient evidence remains, and block dependent approval/activation/release/acceptance gates. Before HRA-023, no independent executable reference model or tests covered the complete transition.
+
+**Correction:** EAX-only reference oracle computes derived validity from effective_from, preserves original result and artifact references, accepts an injected sufficiency predicate, recomputes VERIFIED/UNVERIFIED, and blocks dependent gates when any required requirement is unverified. Fourteen tests pass in E-088.
+
+**Limits:** Oracle assumes issuer/authenticity verification has already succeeded. It does not implement a production service, persist append-only records, discover the complete impact graph, verify signatures or define the sufficiency policy.
+
+**Status:** REFERENCE MODEL VERIFIED / PRODUCTION REVOCATION SERVICE NOT VERIFIED / AC-019 NOT SATISFIED.

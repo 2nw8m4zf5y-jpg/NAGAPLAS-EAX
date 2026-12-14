@@ -419,19 +419,30 @@ Five tests (T-272..T-276) were added after CE-020-A demonstrated that the source
 
 ## NCGS-CHG-040 — delegation validity interval semantics
 
-| NCGS-T-277 | MANDATORY | F-021 / AC-020 | Current delegation schema accepts inverted valid_from/expires_at | Inverted interval accepted by source schema | Exact source-schema validator probe | PASS (FALSE ACCEPTANCE REPRODUCED) — E-083 / E-084 |
-| NCGS-T-278 | MANDATORY | F-021 / AC-020 | Semantic oracle rejects missing, equal or reversed interval endpoints | Invalid intervals fail closed | Independent procedural temporal oracle | PASS — E-083 / E-084 |
-| NCGS-T-279 | MANDATORY | F-021 / AC-020 | Candidate time-window boundary behavior | Start-inclusive / expiry-exclusive boundary vectors | Injected-time semantic oracle | PASS (CANDIDATE HYPOTHESIS; OWNER POLICY OPEN) — E-083 / E-084 |
-| NCGS-T-280 | MANDATORY | F-021 / AC-020 | Invalid time inputs fail closed | Missing, malformed and timezone-naive timestamps rejected | Independent procedural temporal oracle | PASS — E-083 / E-084 |
+| NCGS-T-277 | MANDATORY | F-021 / AC-020 | Current delegation schema accepts inverted valid_from/expires_at | Inverted interval accepted by source schema | Exact source-schema validator probe | PASS (FALSE ACCEPTANCE REPRODUCED) — E-083 / E-084 / E-085 |
+| NCGS-T-278 | MANDATORY | F-021 / AC-020 | Semantic oracle rejects missing, equal or reversed interval endpoints | Invalid intervals fail closed | Independent procedural temporal oracle | PASS — E-083 / E-084 / E-085 |
+| NCGS-T-279 | MANDATORY | F-021 / AC-020 | Candidate time-window boundary behavior | Start-inclusive / expiry-exclusive boundary vectors | Injected-time semantic oracle | PASS (CANDIDATE HYPOTHESIS; OWNER POLICY OPEN) — E-083 / E-084 / E-085 |
+| NCGS-T-280 | MANDATORY | F-021 / AC-020 | Invalid time inputs fail closed | Missing, malformed and timezone-naive timestamps rejected | Independent procedural temporal oracle | PASS — E-083 / E-084 / E-085 |
 
 Four tests (T-277..T-280) were added after CE-021-A reproduced an inverted interval accepted by the source schema. The start-inclusive / expiry-exclusive convention is a candidate hypothesis only; no normative owner decision is implied.
 
 
 ## NCGS-CHG-041 — immutable evidence correction links
 
-| NCGS-T-281 | MANDATORY | F-022 / §24.5 | Current schema cannot encode a correction link | Source schema accepts new evidence record without predecessor link | Exact source-schema validator probe | PASS (SCHEMA GAP REPRODUCED) — E-086 |
+| NCGS-T-281 | MANDATORY | F-022 / §24.5 | Current schema cannot encode a correction link | Source schema accepts new evidence record without predecessor link | Exact source-schema validator probe | PASS (SCHEMA GAP REPRODUCED) — E-086 / E-087 |
 | NCGS-T-282 | MANDATORY | F-022 / §24.5 | Candidate distinguishes ORIGINAL and CORRECTION records | CORRECTION requires replaces_evidence_id; ORIGINAL forbids it | Draft 2020-12 candidate schema validation | PASS — E-086 (EAX CANDIDATE ONLY) |
-| NCGS-T-283 | MANDATORY | F-022 / §24.5 | Independent oracle validates correction target | Missing target, self-reference and duplicate IDs rejected | Independent procedural graph oracle | PASS — E-086 |
-| NCGS-T-284 | MANDATORY | F-022 / §24.5 | Correction graph must be acyclic | Cyclic correction references rejected; acyclic chain accepted | Independent procedural graph oracle | PASS — E-086 |
+| NCGS-T-283 | MANDATORY | F-022 / §24.5 | Independent oracle validates correction target | Missing target, self-reference and duplicate IDs rejected | Independent procedural graph oracle | PASS — E-086 / E-087 |
+| NCGS-T-284 | MANDATORY | F-022 / §24.5 | Correction graph must be acyclic | Cyclic correction references rejected; acyclic chain accepted | Independent procedural graph oracle | PASS — E-086 / E-087 |
 
 Four tests (T-281..T-284) were added after §24.5's correction-link rule was found unrepresentable in the closed source evidence-bundle schema. The candidate extends the HRA-019 schema; no existing test or source record was removed.
+
+
+## NCGS-CHG-042 — evidence revocation recomputation reference model
+
+| NCGS-T-285 | MANDATORY | F-023 / §24.5 | Active/future evidence revocation derived state | Effective revocation marks evidence REVOKED; future revocation does not apply early; history remains unchanged | Independent reference state model | PASS — E-088 |
+| NCGS-T-286 | MANDATORY | F-023 / §24.5 | Recompute requirement verification from remaining valid evidence | Injected sufficiency predicate determines VERIFIED / UNVERIFIED | Independent reference state model | PASS — E-088 |
+| NCGS-T-287 | MANDATORY | F-023 / §24.5 | No sufficient valid evidence remains | Requirement becomes UNVERIFIED | Independent reference state model | PASS — E-088 |
+| NCGS-T-288 | MANDATORY | F-023 / §24.5 | Dependent gate behavior | UNVERIFIED dependency blocks gate; all VERIFIED yields EVIDENCE_SUFFICIENT only | Independent gate-state model | PASS — E-088 |
+| NCGS-T-289 | MANDATORY | F-023 / §24.5 | Replacement evidence restores verification without erasing history | New evidence ID can restore VERIFIED; revoked historical record remains present | Independent reference state model | PASS — E-088 |
+
+Five tests (T-285..T-289) were added because AC-019 requires derived evidence validity, requirement re-evaluation and gate blocking after revocation. The oracle accepts an injected evidence-sufficiency predicate and does not invent the sufficiency policy. It assumes issuer/authenticity verification has already occurred.
