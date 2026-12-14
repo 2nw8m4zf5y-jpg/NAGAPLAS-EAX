@@ -32,6 +32,41 @@ class LocalCitationManifestTests(unittest.TestCase):
         self.assertIn("LOCAL LINE MANIFEST", runner.CONTRACT_SYSTEM)
 
 
+class UnsupportedReviewRangePartAffinityTests(unittest.TestCase):
+    def test_invalid_original_locator_keeps_unsupported_review_range_in_same_part(self):
+        files = [
+            ("PART-009.md", "\\n".join(
+                f"{number:04d} | Part nine line {number}." for number in range(1, 96)
+            )),
+            ("PART-012.md", "\\n".join(
+                f"{number:04d} | Part twelve line {number}." for number in range(1, 66)
+            ))
+        ]
+        original_prompt = "\\n".join([
+            "===== ORIGINAL FINDING: C02-M03 =====",
+            "The finding concerns unresolved physical clearance semantics.",
+            "Ссылка: PART-012.md:66-71",
+            "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:",
+            "===== SOURCE FILE: PART-012.md ====="
+        ])
+        prompt = runner.contract_finding_evidence_retry_prompt(
+            original_prompt,
+            "rejected answer",
+            ["C02-M03"],
+            ["Finding C02-M03 contains an invalid local reviewed source range."],
+            files
+        )
+        self.assertIn("REVIEWED SOURCE RANGE обязан оставаться в исходном PART-файле PART-012.md", prompt)
+        self.assertIn("фактическую границу из LOCAL LINE MANIFEST", prompt)
+        self.assertIn("не длиннее тридцати строк", prompt)
+
+    def test_explicit_owner_clarification_is_evidence_of_an_open_rule(self):
+        self.assertIn(
+            "OWNER CONTRACT CLARIFICATION REQUIRED, это подтверждает Finding о незакрытом правиле",
+            runner.CONTRACT_SYSTEM
+        )
+
+
 class ContractOutputBudgetTests(unittest.TestCase):
     def test_contract_review_has_safe_output_headroom_and_compact_report_budget(self):
         self.assertEqual(8000, runner.MAX_CONTRACT_OUTPUT_TOKENS)
