@@ -502,3 +502,12 @@ Let W be the witness sequence, L the local committed projection, and prefix(X,Y)
 This is a proof of the abstract state model only. It assumes the witness append itself is atomic, linearizable, durable and not rolled back; it does not prove those physical properties.
 
 HRA-014 model and test specification are committed at the current research revision; exact-head CI is pending. No Documents normative file changed.
+
+
+## HRA-014 exact-head model verification — E-064
+
+Corrected research snapshot before the test-quality follow-up: EAX HEAD 5e5a4415a541202b239b38f96e26e0bcf3c20902. Push run 49252451017/job 151525662889: SUCCESS, 424 tests in 4.336s. NCGS PR run 49252465363/job 151525711078: SUCCESS, 452 tests in 7.169s. GigaChat Runner PR run 49252465280/job 151525711658: SUCCESS, 452 tests in 4.268s. The original 20 HRA-014 model tests passed. PR merge checkout 3e5bb254dd02fb4a2ba15da911037ae4a6aaef27 has parents main 65627f204275f984e2b133f7a7e912062b7a4a4c and head 5e5a4415a541202b239b38f96e26e0bcf3c20902; logs confirm. This is model CI only, not physical witness verification.
+
+## HRA-014 self-audit follow-up
+
+Post-CI inspection found T-201 did not rehydrate the pending payload on the simulated restart and the stored-history verifier lacked a duplicate event-ID check. Both are corrected in the next candidate revision; T-219 added. The original E-064 result remains preserved; corrected suite CI is pending. No normative source change.

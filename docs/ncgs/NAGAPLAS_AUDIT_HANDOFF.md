@@ -41,12 +41,12 @@ Current task: holistic NCGS Rev0.3.2 research and evidence-driven candidate veri
 
 ## HRA-014 — current work in this turn
 
-- Candidate protocol model and 20 tests added in this revision (T-199..T-218).
+- Candidate protocol model and 20 initial tests added; all passed on E-064. Post-CI self-audit corrected T-201's pending restart fixture and added T-219 duplicate stored event-ID verification; corrected 21-method suite CI pending.
 - Witness append is defined as the commit linearization point; local storage is a rebuildable projection.
 - Exact raw event bytes are retained by the abstract witness; retry by event ID is idempotent only for identical bytes.
 - Recovery replays witness suffix, quarantines conflicting/ahead local state and fails closed if witness is unavailable.
 - An independent anti-rollback anchor is modeled as a separate trust assumption.
-- Status: CI PENDING until exact new HEAD and workflow runs are read back.
+- Original 20-method suite: CI SUCCESS on exact HEAD 5e5a4415a541202b239b38f96e26e0bcf3c20902 (E-064). Corrected 21-method suite: CI PENDING.
 - Physical witness durability, signatures, independent custody, cross-process behavior and production integration are NOT VERIFIED.
 - No Documents normative source change.
 
@@ -70,4 +70,13 @@ No protected branch update, PR merge, release, owner approval, lifecycle approva
 
 ## EAX-OPS-001 — HRA-014 tree-base correction
 
-The first HRA-014 commit ea2b740e57a54142ad806a00bbd5b5503704b042 was accidentally created using the conversation-archive tree as its base tree. Direct tree inspection observed 282 entries, absence of the NCGS audit workflow, and only 8 docs/ncgs paths versus 79 in the verified parent research tree (154 entries). This was detected before any claim of CI verification. The intermediate commit is preserved. A corrective descendant is being created from the verified research parent tree 85fa6eafe16bd599031fe3e8187794a2eb6cf7d8 and reapplies the HRA-014 model, tests, report and registers. No force-push or main update.
+The first HRA-014 commit ea2b740e57a54142ad806a00bbd5b5503704b042 was accidentally created using the conversation-archive tree as its base. It had 282 entries, omitted the NCGS audit workflow and retained only 8 docs/ncgs paths versus 79 in the verified parent tree. This was detected and corrected before acceptance. Corrective descendant 5e5a4415a541202b239b38f96e26e0bcf3c20902 restored the research tree from parent tree 85fa6eafe16bd599031fe3e8187794a2eb6cf7d8, read back with 157 entries, the workflow present and 80 docs/ncgs paths. The intermediate commit remains in history. PR #96 is mergeable again; no force-push or main update.
+
+
+## HRA-014 original exact-head CI (E-064)
+
+- Push 49252451017 / job 151525662889: SUCCESS, 424 tests in 4.336s.
+- NCGS PR 49252465363 / job 151525711078: SUCCESS, 452 tests in 7.169s.
+- GigaChat Runner PR 49252465280 / job 151525711658: SUCCESS, 452 tests in 4.268s.
+- PR merge checkout 3e5bb254dd02fb4a2ba15da911037ae4a6aaef27, parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch head 5e5a4415a541202b239b38f96e26e0bcf3c20902.
+- The 20-method original HRA-014 suite passed. A post-CI audit corrected one insufficient crash-pending test and added one duplicate-ID stored-history test; corrected suite is pending.

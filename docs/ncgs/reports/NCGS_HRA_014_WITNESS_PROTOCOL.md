@@ -129,3 +129,10 @@ The next required implementation experiment is a separate durable witness backen
 8. exact commands, environment, stdout/stderr and exit codes.
 
 This is continuation of F-017/F-018, not a claim that those findings are closed. No Documents normative file is changed by HRA-014.
+
+
+## 8. Post-CI self-audit correction
+
+The first exact-head CI run (E-064) passed the original 20-method model suite. A subsequent test-quality review found that T-201 reconstructed a fresh local projection without rehydrating the durable PREPARED payload, so it only proved that no local commit was inferred; it did not prove that a persisted pending event remains uncommitted after restart. T-201 is corrected to rehydrate the exact pending bytes and assert PENDING_UNCOMMITTED. The same review found that witness verification checked append-time duplicate IDs but did not independently detect a duplicated event ID injected into stored witness history. The verifier now checks uniqueness during full-history verification, with new T-219. These corrections preserve the earlier E-064 result as historical evidence; the corrected 21-method suite requires a new exact-head CI run.
+
+| NCGS-T-219 | MANDATORY | F-018/AC-016 | Duplicate event ID in stored witness history | WITNESS_DUPLICATE_EVENT_ID | HRA-014 witness protocol model | CI PENDING |
