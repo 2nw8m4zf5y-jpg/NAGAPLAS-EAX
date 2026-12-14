@@ -58,12 +58,11 @@ def _depth_three_online_fixture():
     pairs = {
         ("a", "b"): _pair_result(field, zero),
         ("b", "a"): _pair_result(field, zero),
-        ("c", "d"): forward,
-        ("d", "c"): _pair_result(field, zero),
+        ("b", "c"): forward,
+        ("c", "b"): _pair_result(field, zero),
     }
-    edges = (("a", "b", F(1)), ("c", "d", F(1)))
+    edges = (("a", "b", F(1)), ("b", "c", F(1)))
     return field, pairs, edges
-
 
 
 
