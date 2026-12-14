@@ -191,3 +191,8 @@ EAX HEAD 88c97327cab526ed3950684feca4ab816622e287 passed push run 49264617428/jo
 - E-079 preserves initial CI failure: minLength:1 accepted whitespace-only decision ID. Corrected with non-whitespace patterns; no tests removed.
 - E-080: push run 49265432840 (504 tests), NCGS PR 49265443923 (532 tests), GigaChat validation 49265443921 (532 tests); all SUCCESS. Exact candidate HEAD 3b29cadf14b31c19183ddc6eb1634d9e86929dea; PR merge b9e52a4c2fd9dc7e4c000084f679fa8f46cbea9e.
 - NCGS-F-020 HIGH / REQUIRED. Candidate NOT NORMATIVE; Documents unchanged; issuer authenticity, impact discovery, recomputation and durable revocation remain open; AC-019 NOT SATISFIED.
+
+
+## HRA-020 register synchronization — E-081
+
+EAX HEAD 822597e6a8bfb1ece2d5ec6216b94f124f8601bf passed push run 49266016499/job 151571820582 (504 tests in 7.993s), NCGS PR run 49266031112/job 151571871459 (532 tests in 5.360s), and GigaChat Runner PR validation 49266030973/job 151571872144 (532 tests in 15.387s; analyze skipped). Push checked out exact HEAD; PR merge checkout 45e4a2249390c9b14b2f9370f0561f027dbcec4c has parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch HEAD 822597e6..., confirmed by logs. All 15 revocation impact-scope tests passed. HRA-020/MTR synchronization VERIFIED. NCGS-F-020 candidate remains NOT NORMATIVE; AC-019 remains NOT SATISFIED.

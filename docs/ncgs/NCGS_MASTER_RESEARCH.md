@@ -590,3 +590,6 @@ HRA-019 registry synchronization verified by E-078 on exact EAX HEAD 88c97327cab
 ## HRA-020 — Revocation record impact-scope completeness
 
 §24.7 requires affected contracts, requirements, decisions and baselines, but the closed source revocation schema defines only affected_contract_ids. CE-020-A reproduces acceptance of an incomplete record. EAX-only candidate adds three typed impact arrays and validates all four categories. Initial whitespace-only vector failure was preserved in E-079; corrected candidate passed 15 tests in E-080. NCGS-F-020 is HIGH / REQUIRED. Issuer authenticity, impact discovery, downstream recomputation and durable revocation remain open. Candidate NOT NORMATIVE; Documents unchanged; AC-019 NOT SATISFIED.
+
+
+HRA-020 register synchronization verified by E-081 on exact EAX HEAD 822597e6a8bfb1ece2d5ec6216b94f124f8601bf: push 504 tests, NCGS PR 532 tests, GigaChat validation 532 tests, all SUCCESS. All 15 revocation impact-scope tests passed. MTR rows T-272..T-276, F-020 and HRA-020 are synchronized. Candidate remains non-normative; AC-019 remains open.
