@@ -10,6 +10,9 @@ from ncgs_baseline_manifest import (BaselineManifestError, build_baseline_manife
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE_SCHEMA = ROOT / "docs" / "ncgs" / "source" / "schemas" / "baseline-manifest.schema.json"
 BOOTSTRAP_SCHEMA = ROOT / "docs" / "ncgs" / "candidate" / "initial-bootstrap-baseline-manifest.schema.json"
+IMMUTABLE_SCHEMA = ROOT / "docs" / "ncgs" / "candidate" / "baseline-manifest-immutable-candidate.schema.json"
+BOOTSTRAP_IMMUTABLE_SCHEMA = ROOT / "docs" / "ncgs" / "candidate" / "initial-bootstrap-immutable-baseline-candidate.schema.json"
+PROVENANCE = {"repository":"https://github.com/2nw8m4zf5y-jpg/Documents","branch":"research/ncgs-governance-audit-20261213","commit_sha":"1111111111111111111111111111111111111111","source_artifact_identities":[{"path":"contracts/NCGS/NCGS_Contract_Governance_Standard_Rev0.3.2.md","blob_sha":"2222222222222222222222222222222222222222"}],"approved_exceptions":[],"conflicts":[{"ref":"CONFLICT-1","sha256":"3333333333333333333333333333333333333333333333333333333333333333"},{"ref":"CONFLICT-2","sha256":"4444444444444444444444444444444444444444444444444444444444444444"}],"test_evidence_baseline":[{"ref":"NCGS-MTR","sha256":"5555555555555555555555555555555555555555555555555555555555555555"}]}
 
 SPEC_A = "a" * 64
 META_A = "b" * 64
@@ -31,7 +34,7 @@ def contract(contract_id, revision, state, transition_head):
 
 
 def build(contracts, generated_at="2026-12-14T12:00:00Z", active=None,
-          conflicts=None, bootstrap_approval=None, schema=None):
+          conflicts=None, bootstrap_approval=None, schema=None, provenance=None):
     return build_baseline_manifest(
         manifest_id="baseline-001",
         generated_at=generated_at,
@@ -42,6 +45,7 @@ def build(contracts, generated_at="2026-12-14T12:00:00Z", active=None,
         unresolved_conflicts=conflicts if conflicts is not None else ["CONFLICT-2", "CONFLICT-1"],
         schema=schema if schema is not None else json.loads(SOURCE_SCHEMA.read_text(encoding="utf-8")),
         bootstrap_approval=bootstrap_approval,
+        provenance=provenance,
     )
 
 
@@ -50,8 +54,12 @@ class DeterministicBaselineManifestTests(unittest.TestCase):
     def setUpClass(cls):
         cls.source_schema = json.loads(SOURCE_SCHEMA.read_text(encoding="utf-8"))
         cls.bootstrap_schema = json.loads(BOOTSTRAP_SCHEMA.read_text(encoding="utf-8"))
+        cls.immutable_schema = json.loads(IMMUTABLE_SCHEMA.read_text(encoding="utf-8"))
+        cls.bootstrap_immutable_schema = json.loads(BOOTSTRAP_IMMUTABLE_SCHEMA.read_text(encoding="utf-8"))
         Draft202012Validator.check_schema(cls.source_schema)
         Draft202012Validator.check_schema(cls.bootstrap_schema)
+        Draft202012Validator.check_schema(cls.immutable_schema)
+        Draft202012Validator.check_schema(cls.bootstrap_immutable_schema)
 
     def setUp(self):
         self.contracts = [
@@ -167,6 +175,79 @@ class DeterministicBaselineManifestTests(unittest.TestCase):
         )
         validator = Draft202012Validator(self.bootstrap_schema, format_checker=FormatChecker())
         self.assertEqual(list(validator.iter_errors(manifest)), [])
+
+ 
+    def test_immutable_baseline_candidate_binds_repository_commit_sources_exceptions_conflicts_and_test_evidence(self):
+        manifest = build(self.contracts, provenance=PROVENANCE, schema=self.immutable_schema)
+        validator = Draft202012Validator(self.immutable_schema, format_checker=FormatChecker())
+        self.assertEqual(list(validator.iter_errors(manifest)), [])
+        self.assertEqual(manifest["provenance"]["conflicts"], PROVENANCE["conflicts"])
+
+    def test_immutable_baseline_candidate_rejects_missing_provenance(self):
+        with self.assertRaises(BaselineManifestError):
+            build(self.contracts, schema=self.immutable_schema)
+
+    def test_immutable_baseline_candidate_rejects_missing_commit_identity(self):
+        provenance = dict(PROVENANCE)
+        provenance.pop("commit_sha")
+        with self.assertRaises(BaselineManifestError):
+            build(self.contracts, provenance=provenance, schema=self.immutable_schema)
+
+    def test_immutable_baseline_candidate_rejects_invalid_commit_sha(self):
+        provenance = dict(PROVENANCE, commit_sha="branch-only")
+        with self.assertRaises(BaselineManifestError):
+            build(self.contracts, provenance=provenance, schema=self.immutable_schema)
+
+    def test_immutable_baseline_candidate_rejects_duplicate_source_paths(self):
+        provenance = dict(PROVENANCE)
+        provenance["source_artifact_identities"] = [
+            {"path":"contracts/NCGS/source.md","blob_sha":"2"*40},
+            {"path":"contracts/NCGS/source.md","blob_sha":"3"*40},
+        ]
+        with self.assertRaises(BaselineManifestError):
+            build(self.contracts, provenance=provenance, schema=self.immutable_schema)
+
+    def test_immutable_baseline_candidate_sorts_source_artifacts_and_test_evidence(self):
+        provenance = dict(PROVENANCE)
+        provenance["source_artifact_identities"] = [
+            {"path":"z.md","blob_sha":"2"*40},
+            {"path":"a.md","blob_sha":"3"*40},
+        ]
+        provenance["test_evidence_baseline"] = [
+            {"ref":"TEST-Z","sha256":"6"*64},
+            {"ref":"TEST-A","sha256":"7"*64},
+        ]
+        manifest = build(self.contracts, provenance=provenance, schema=self.immutable_schema)
+        self.assertEqual([x["path"] for x in manifest["provenance"]["source_artifact_identities"]], ["a.md","z.md"])
+        self.assertEqual([x["ref"] for x in manifest["provenance"]["test_evidence_baseline"]], ["TEST-A","TEST-Z"])
+
+    def test_immutable_baseline_conflicts_must_match_registry_conflicts(self):
+        provenance = dict(PROVENANCE)
+        provenance["conflicts"] = [{"ref":"CONFLICT-OTHER","sha256":"3"*64}]
+        with self.assertRaisesRegex(BaselineManifestError, "PROVENANCE_CONFLICTS_MISMATCH"):
+            build(self.contracts, provenance=provenance, schema=self.immutable_schema)
+
+    def test_manifest_hash_commits_to_immutable_provenance(self):
+        first = build(self.contracts, provenance=PROVENANCE, schema=self.immutable_schema)
+        changed = dict(PROVENANCE, commit_sha="9"*40)
+        second = build(self.contracts, provenance=changed, schema=self.immutable_schema)
+        self.assertNotEqual(first["manifest_sha256"], second["manifest_sha256"])
+
+    def test_initial_bootstrap_immutable_candidate_requires_both_approval_and_provenance(self):
+        approval = {
+            "contract_id": "NAGAPLAS-CGF-001",
+            "contract_revision": "0.3.2",
+            "spec_hash": SPEC_A,
+            "approval_decision_ref": "decision-001",
+            "approval_decision_sha256": META_A,
+            "approved_event_ref": "event-001",
+            "approved_event_sha256": META_B,
+        }
+        manifest = build(self.contracts, bootstrap_approval=approval,
+                         provenance=PROVENANCE, schema=self.bootstrap_immutable_schema)
+        self.assertEqual(list(Draft202012Validator(self.bootstrap_immutable_schema,
+                                                    format_checker=FormatChecker()).iter_errors(manifest)), [])
+
 
     def test_invalid_revision_and_contract_identifier_are_rejected(self):
         for field, value in (("revision", "0.3"), ("contract_id", "not-an-id")):

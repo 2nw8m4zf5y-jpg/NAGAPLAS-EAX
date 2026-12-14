@@ -149,6 +149,102 @@ def _registry_projection(contracts: Iterable[dict[str, Any]]) -> list[dict[str, 
     return projection
 
 
+
+_BLOB_SHA_RE = re.compile(r"^(?:[a-f0-9]{40}|[a-f0-9]{64})$")
+_REF_FIELDS = {"ref", "sha256"}
+
+
+def _normalize_ref_entries(values: Any, field: str, *, minimum: int = 0) -> list[dict[str, str]]:
+    if not isinstance(values, list) or len(values) < minimum:
+        raise BaselineManifestError(f"{field}_COLLECTION_INVALID")
+    normalized = []
+    seen = set()
+    for index, item in enumerate(values):
+        if not isinstance(item, dict) or set(item) != _REF_FIELDS:
+            raise BaselineManifestError(f"{field}_ENTRY_SHAPE_INVALID:{index}")
+        ref, digest = item.get("ref"), item.get("sha256")
+        if not isinstance(ref, str) or not ref.strip():
+            raise BaselineManifestError(f"{field}_REFERENCE_INVALID:{index}")
+        if ref in seen:
+            raise BaselineManifestError(f"{field}_DUPLICATE_REFERENCE:{ref}")
+        if not isinstance(digest, str) or not _HASH_RE.fullmatch(digest):
+            raise BaselineManifestError(f"{field}_SHA256_INVALID:{index}")
+        seen.add(ref)
+        normalized.append({"ref": ref, "sha256": digest})
+    return sorted(normalized, key=lambda item: item["ref"])
+
+
+def _normalize_provenance(value: Any, unresolved_conflicts: list[str]) -> dict[str, Any]:
+    if not isinstance(value, dict):
+        raise BaselineManifestError("IMMUTABLE_PROVENANCE_REQUIRED")
+    allowed = {
+        "repository", "branch", "tag", "commit_sha",
+        "source_artifact_identities", "approved_exceptions",
+        "conflicts", "test_evidence_baseline",
+    }
+    required = {
+        "repository", "commit_sha", "source_artifact_identities",
+        "approved_exceptions", "conflicts", "test_evidence_baseline",
+    }
+    if set(value) - allowed or not required.issubset(value):
+        raise BaselineManifestError("IMMUTABLE_PROVENANCE_FIELDS_INVALID")
+    repository = value.get("repository")
+    if not isinstance(repository, str) or not repository.strip():
+        raise BaselineManifestError("PROVENANCE_REPOSITORY_REQUIRED")
+    commit_sha = value.get("commit_sha")
+    if not isinstance(commit_sha, str) or not _BLOB_SHA_RE.fullmatch(commit_sha):
+        raise BaselineManifestError("PROVENANCE_COMMIT_SHA_INVALID")
+    result = {"repository": repository, "commit_sha": commit_sha}
+    for optional in ("branch", "tag"):
+        if optional in value:
+            item = value[optional]
+            if not isinstance(item, str) or not item.strip():
+                raise BaselineManifestError(f"PROVENANCE_{optional.upper()}_INVALID")
+            result[optional] = item
+
+    artifacts = value.get("source_artifact_identities")
+    if not isinstance(artifacts, list) or not artifacts:
+        raise BaselineManifestError("PROVENANCE_SOURCE_ARTIFACTS_REQUIRED")
+    normalized_artifacts = []
+    seen_paths = set()
+    for index, item in enumerate(artifacts):
+        if not isinstance(item, dict) or set(item) != {"path", "blob_sha"}:
+            raise BaselineManifestError(f"PROVENANCE_SOURCE_ARTIFACT_SHAPE_INVALID:{index}")
+        path, blob_sha = item.get("path"), item.get("blob_sha")
+        if (not isinstance(path, str) or not path.strip() or path.startswith("/")
+                or "\\" in path or any(part in {"", ".", ".."} for part in path.split("/"))):
+            raise BaselineManifestError(f"PROVENANCE_SOURCE_PATH_INVALID:{index}")
+        if path in seen_paths:
+            raise BaselineManifestError(f"PROVENANCE_SOURCE_PATH_DUPLICATE:{path}")
+        if not isinstance(blob_sha, str) or not _BLOB_SHA_RE.fullmatch(blob_sha):
+            raise BaselineManifestError(f"PROVENANCE_SOURCE_BLOB_SHA_INVALID:{index}")
+        seen_paths.add(path)
+        normalized_artifacts.append({"path": path, "blob_sha": blob_sha})
+    result["source_artifact_identities"] = sorted(normalized_artifacts, key=lambda item: item["path"])
+    result["approved_exceptions"] = _normalize_ref_entries(
+        value.get("approved_exceptions"), "APPROVED_EXCEPTIONS"
+    )
+    result["conflicts"] = _normalize_ref_entries(value.get("conflicts"), "PROVENANCE_CONFLICTS")
+    result["test_evidence_baseline"] = _normalize_ref_entries(
+        value.get("test_evidence_baseline"), "TEST_EVIDENCE_BASELINE", minimum=1
+    )
+    if [item["ref"] for item in result["conflicts"]] != unresolved_conflicts:
+        raise BaselineManifestError("PROVENANCE_CONFLICTS_MISMATCH")
+    return result
+
+
+def _verify_provenance(value: Any, unresolved_conflicts: Any) -> tuple[str, ...]:
+    try:
+        if not isinstance(unresolved_conflicts, list):
+            raise BaselineManifestError("UNRESOLVED_CONFLICTS_COLLECTION_INVALID")
+        normalized = _normalize_provenance(value, unresolved_conflicts)
+        if normalized != value:
+            return ("IMMUTABLE_PROVENANCE_NOT_CANONICALLY_SORTED",)
+        return ()
+    except BaselineManifestError as exc:
+        return (str(exc),)
+
+
 def build_baseline_manifest(
     *,
     manifest_id: str,
@@ -160,6 +256,7 @@ def build_baseline_manifest(
     unresolved_conflicts: Iterable[str],
     schema: dict[str, Any],
     bootstrap_approval: dict[str, Any] | None = None,
+    provenance: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Build and schema-validate one baseline manifest.
 
@@ -200,6 +297,8 @@ def build_baseline_manifest(
         if not isinstance(bootstrap_approval, dict):
             raise BaselineManifestError("BOOTSTRAP_APPROVAL_MUST_BE_OBJECT")
         manifest["bootstrap_approval"] = dict(bootstrap_approval)
+    if provenance is not None:
+        manifest["provenance"] = _normalize_provenance(provenance, conflicts)
 
     hash_input = {
         key: value for key, value in manifest.items()
@@ -275,6 +374,9 @@ def verify_baseline_manifest(manifest: dict[str, Any], schema: dict[str, Any]) -
                     errors.append("ACTIVE_NORMATIVE_SET_MISMATCH")
             except BaselineManifestError as exc:
                 errors.append(str(exc))
+
+    if "provenance" in manifest:
+        errors.extend(_verify_provenance(manifest.get("provenance"), manifest.get("unresolved_conflicts")))
 
     for field in ("active_normative_set", "unresolved_conflicts"):
         values = manifest.get(field)
