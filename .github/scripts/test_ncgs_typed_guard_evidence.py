@@ -234,6 +234,24 @@ class TypedGuardEvidenceOracleTests(unittest.TestCase):
             (),
         )
 
+    def test_conditional_approve_requires_human_attestation_for_mixed_authored_contract(self):
+        from pathlib import Path
+        policy_path = Path(__file__).resolve().parents[2] / "docs" / "ncgs" / "candidate" / "lifecycle-guard-evidence-policy-candidate.json"
+        policy = json.loads(policy_path.read_text(encoding="utf-8"))
+        records = [
+            ("OWNER_DECISION", "decision-approve-mixed", record("OWNER_DECISION", "decision-approve-mixed")),
+            ("REVIEW_COMPLETION", "review-complete-mixed", record("REVIEW_COMPLETION", "review-complete-mixed")),
+            ("CONFLICT_SNAPSHOT", "conflicts-clear-mixed", record("CONFLICT_SNAPSHOT", "conflicts-clear-mixed")),
+        ]
+        event, resolver = event_with(records)
+        event.update(event_type="approve", owner_decision_ref="decision-approve-mixed")
+        errors = verify_typed_guard_evidence(
+            event, IDENTITY, policy["required_kinds_by_event"], resolver,
+            policy["event_reference_fields"], policy["conditional_guards"],
+            {"author_type": "MIXED"},
+        )
+        self.assertIn("REQUIRED_GUARD_EVIDENCE_MISSING:HUMAN_ATTESTATION", errors)
+
     def test_conditional_withdraw_requires_impact_for_active_contract(self):
         from pathlib import Path
         policy_path = Path(__file__).resolve().parents[2] / "docs" / "ncgs" / "candidate" / "lifecycle-guard-evidence-policy-candidate.json"
