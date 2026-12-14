@@ -117,3 +117,25 @@ All 21 HRA-015 tests passed. This provides evidence for this SQLite prototype's 
 - EAX Rev0.3.2 folder copy blob ada08305479286482475d92a43a09bcbe681f9d6 differs by one line only: line 1004 says Rev0.3.1 instead of Rev0.3.2. Retained as stale/historical; do not use as normative. No overwrite.
 - Documents PR branch tree contains 35 entries; no metadata sidecar or lifecycle event records are present. Documents/main lacks NCGS. The canonical working source remains on PR #4.
 - No canonical roadmap or A-Z operational ledger path was found in the recursive trees of EAX research or Documents PR #4. No A-Z item is claimed updated; broader product roadmap linkage remains UNKNOWN pending the canonical roadmap source.
+
+
+## HRA-016 — quorum intersection proof
+
+- EAX report: docs/ncgs/reports/NCGS_HRA_016_WITNESS_QUORUM.md.
+- 20 tests passed exact-head CI E-070 on code HEAD 3afe92d13e48e1c465e9dd079eae1b82fa21a004: push 466 tests; NCGS PR 494; GigaChat PR 494.
+- Formal constraints: 2q−n≥f+1 for Byzantine safety; q≤n−f for availability; feasible iff n≥3f+1; q_min=ceil((n+f+1)/2).
+- 2-of-3 is not Byzantine-safe for f=1. 3-of-4/q=3 is safe and available under the model. This is not a selected owner policy or full consensus algorithm.
+
+## NCGS source-copy provenance
+
+- Documents PR #4 source blob 2eab2b84e087d60aba96e736aa000d7ae119d95d is text-identical to EAX Rev0.3.2-candidate-02 copy (same Git blob SHA).
+- EAX Rev0.3.2 folder copy blob ada08305479286482475d92a43a09bcbe681f9d6 differs by one line only: line 1004 says Rev0.3.1 instead of Rev0.3.2. Retained as stale/historical; do not use as normative. No overwrite.
+- Documents PR branch tree contains 35 entries; no metadata sidecar or lifecycle event records are present. Documents/main lacks NCGS. The canonical working source remains on PR #4.
+- No canonical roadmap or A-Z operational ledger path was found in the recursive trees of EAX research or Documents PR #4. No A-Z item is claimed updated; broader product roadmap linkage remains UNKNOWN pending the canonical roadmap source.
+
+## Master Test Register continuity
+
+- Current IDs: 001–080, 092–106, 127–260.
+- Unexplained ranges: 081–091 and 107–126.
+- First gap visible at commit 49e2b2df25da97514e880cde0824997c9458cdac (only T-092 added after 001–080); second at 351b65676d360899ce35f766c178e15aa5c996b8 (new rows start at T-127 after prior T-106).
+- No rationale in current register. No rows fabricated. MTR remains DRAFT / NOT FROZEN.

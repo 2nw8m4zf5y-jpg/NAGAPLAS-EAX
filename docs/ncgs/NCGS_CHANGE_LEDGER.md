@@ -189,3 +189,10 @@ All 21 witness backend tests passed. T-233's restore fixture now clears stale WA
 | NCGS-CHG-032 | Prove Byzantine witness quorum intersection constraints | CANDIDATE FORMAL RESULT / CI VERIFIED | NCGS-F-018; HRA-016; T-241..T-260 | EAX quorum model, tests and report | CI PASS — E-070 | Quorum arithmetic proven under explicit fault assumptions; no quorum topology selected; no Documents patch. |
 
 | NCGS-CHG-033 | Record NCGS source-copy provenance drift without overwriting historical snapshot | OBSERVED / REGISTERED | EAX-SRC-001; Documents source blob 2eab2b84e087d60aba96e736aa000d7ae119d95d; EAX candidate-02 exact copy; stale Rev0.3.2 copy differs one line | EAX provenance report and registers | VERIFIED BY EXACT CONTENT COMPARISON | Retain historical copy; candidate-02 is the exact current source copy. No normative text changed. |
+
+
+| NCGS-CHG-032 | Prove Byzantine witness quorum intersection constraints | CANDIDATE FORMAL RESULT / CI VERIFIED | NCGS-F-018; HRA-016; T-241..T-260 | EAX quorum model, tests and report | CI PASS — E-070 | Quorum arithmetic proven under explicit fault assumptions; no quorum topology selected; no Documents patch. |
+
+| NCGS-CHG-033 | Record NCGS source-copy provenance drift without overwriting historical snapshot | OBSERVED / REGISTERED | EAX-SRC-001; Documents source blob 2eab2b84e087d60aba96e736aa000d7ae119d95d; EAX candidate-02 exact copy; stale Rev0.3.2 copy differs one line | EAX provenance report and registers | VERIFIED BY EXACT CONTENT COMPARISON | Retain historical copy; candidate-02 is the exact current source copy. No normative text changed. |
+
+| NCGS-CHG-034 | Reconcile Master Test Register ID gaps 081–091 and 107–126 | OPEN / PROVENANCE UNKNOWN | EAX-REG-001; commits e32928e7124d407271c53be97a5a7e6c2c313a76, 49e2b2df25da97514e880cde0824997c9458cdac, 08ee40cc12e8eb64de1e7af4c814e339c3bb6b23, 351b65676d360899ce35f766c178e15aa5c996b8 | Current register and commit-history comparison | OBSERVED / NOT RESOLVED | No test rows invented; keep register DRAFT / NOT FROZEN until reason for skipped ranges is recovered. |
