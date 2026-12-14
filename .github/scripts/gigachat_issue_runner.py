@@ -1913,6 +1913,20 @@ def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_
                 invalid_original_range_ids.append(finding_id)
 
         if invalid_original_range_ids:
+            # Remove overwide or otherwise invalid locators from the repair prompt.
+            # Keeping them visible anchors the model to the very range it must replace.
+            for finding_id in invalid_original_range_ids:
+                marker = "===== ORIGINAL FINDING: " + finding_id + " ====="
+                start = finding_context.find(marker)
+                if start < 0:
+                    continue
+                content_start = start + len(marker)
+                next_start = finding_context.find("===== ORIGINAL FINDING:", content_start)
+                end = next_start if next_start >= 0 else len(finding_context)
+                block = finding_context[content_start:end]
+                block = original_citation_pattern.sub("[INVALID ORIGINAL LOCATOR REMOVED]", block)
+                finding_context = finding_context[:content_start] + block + finding_context[end:]
+
             # If every original citation for a Finding is invalid in local
             # PART numbering, provide all source PARTs so the model can repair
             # a wrong part mapping rather than being trapped in the bad file.
@@ -1943,7 +1957,10 @@ def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_
             for name in ordered_names
         )
     )
-    targeted_source_context = contract_retry_source_context(finding_context, files) if finding_context else ""
+    targeted_source_context = (
+        contract_retry_source_context(finding_context, files)
+        if finding_context and not invalid_original_range_ids else ""
+    )
     if finding_ids:
         finding_manifest = ", ".join(finding_ids)
         request = (
@@ -1976,7 +1993,8 @@ def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_
                 if invalid_original_range_ids else
                 "Reviewed source range должен оставаться внутри исходной ссылки этого Finding. "
             )
-            + "Диапазон проверки не должен превышать тридцати последовательных локальных строк. "
+            + "Для UNSUPPORTED REVIEWED SOURCE RANGE допускает не более 30 последовательных локальных строк, а не весь PART-файл. "
+            + "Пример: PART-005.md:0001-0110 недопустим; выбери только один реально проверенный диапазон не длиннее PART-005.md:0001-0030. "
             + "Это фиксирует отсутствие доказательства, а не подтверждает исходное утверждение. "
             "Не создавай новые Findings, severity, выводы или решения владельца. "
             "Не возвращай SOURCE COVERAGE ADDENDUM и никакие другие разделы.\n\n"
