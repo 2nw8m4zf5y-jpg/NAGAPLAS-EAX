@@ -167,11 +167,11 @@ def build_baseline_manifest(
     §24.6. The manifest digest omits only generated_at and manifest_sha256;
     manifest_id remains in the digest input.
     """
-    if not isinstance(manifest_id, str) or not manifest_id:
+    if not isinstance(manifest_id, str) or not manifest_id.strip()
         raise BaselineManifestError("MANIFEST_ID_REQUIRED")
     if not isinstance(generated_at, str) or not generated_at:
         raise BaselineManifestError("GENERATED_AT_REQUIRED")
-    if not isinstance(generator_version, str) or not generator_version:
+    if not isinstance(generator_version, str) or not generator_version.strip()
         raise BaselineManifestError("GENERATOR_VERSION_REQUIRED")
     if not isinstance(schema, dict):
         raise BaselineManifestError("MANIFEST_SCHEMA_REQUIRED")
@@ -246,6 +246,10 @@ def verify_baseline_manifest(manifest: dict[str, Any], schema: dict[str, Any]) -
     if not isinstance(manifest, dict):
         return ("MANIFEST_ROOT_MUST_BE_OBJECT",)
     errors = []
+    if not isinstance(manifest.get("manifest_id"), str) or not manifest["manifest_id"].strip():
+        errors.append("MANIFEST_ID_REQUIRED")
+    if not isinstance(manifest.get("generator_version"), str) or not manifest["generator_version"].strip():
+        errors.append("GENERATOR_VERSION_REQUIRED")
     try:
         Draft202012Validator.check_schema(schema)
         validator = Draft202012Validator(schema, format_checker=FormatChecker())

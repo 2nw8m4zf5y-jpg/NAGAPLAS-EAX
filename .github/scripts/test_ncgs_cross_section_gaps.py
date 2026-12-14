@@ -93,6 +93,41 @@ class NCGSCrossSectionGapTests(unittest.TestCase):
         self.assertNotIn("review-record.schema.json", schema_files)
         self.assertIn("The review record MUST distinguish findings", self.contract)
 
+    def test_event_reference_schema_has_no_canonical_address_or_resolution_contract(self):
+        refs = self.record_schema["properties"]["lifecycle_event_refs"]
+        self.assertEqual(refs["type"], "array")
+        self.assertEqual(refs["items"]["type"], "string")
+        self.assertNotIn("format", refs["items"])
+        self.assertNotIn("pattern", refs["items"])
+        for field in ("event_store_id", "event_store_uri", "event_uri", "stream_id"):
+            self.assertNotIn(field, self.record_schema["properties"])
+            self.assertNotIn(field, self.event_schema["properties"])
+        record = {
+            "schema_version": "1.0.0",
+            "contract_id": "NAGAPLAS-CGF-001",
+            "title": "NCGS research fixture",
+            "revision": "0.3.2",
+            "spec_hash": "a" * 64,
+            "meta_hash": "b" * 64,
+            "subject_family": "GOVERNANCE",
+            "refinement_level": "L0_GOVERNANCE",
+            "lifecycle_state": "PROPOSED",
+            "canonical_location": "contracts/NCGS/",
+            "owner": "owner-1",
+            "author_type": "HUMAN",
+            "actor_id": "owner-1",
+            "current_transition_event_id": "event-001",
+            "lifecycle_event_refs": ["not-a-resolvable-event-address"],
+            "implementation_state": "NOT_AUTHORIZED",
+            "verification_state": "NOT_EXECUTED",
+            "integration_state": "NOT_ASSESSED",
+            "delivery_state": "NOT_DELIVERED",
+            "acceptance_state": "PENDING",
+        }
+        self.assertTrue(Draft202012Validator(self.record_schema).is_valid(record))
+        # The SQLite research stores use local path/stream identifiers, but
+        # the normative schema does not define how lifecycle_event_refs resolve.
+
     def test_revision_predecessor_and_change_classification_are_not_machine_encoded(self):
         contract_properties = self.record_schema["properties"]
         baseline_item_properties = self.baseline_schema["properties"]["contracts"]["items"]["properties"]
