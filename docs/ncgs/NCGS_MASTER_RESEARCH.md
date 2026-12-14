@@ -683,3 +683,8 @@ The full suite passed on final research head `bd10c4536b81ea18a2363da043e740f04c
 ## 2026-12-14 — E-100 final research-head verification
 
 The complete current EAX suite passed on final research HEAD `f67432892897ef61d76a2454080d338bc3cc6275`: push 576 tests, PR 604 tests, GigaChat 604 tests, all SUCCESS. E-100 records exact job IDs and PR merge ancestry. This verifies the synchronized report/evidence commit; T-294..T-309 remain counterexample/ambiguity characterization or EAX-oracle regression. No Documents normative source/schema changed and no AC closed.
+
+
+## 2026-12-14 — E-101 exact final-branch verification
+
+The full EAX suite passed on final research HEAD `3a35a6fd5d8ac8af532bc8b35e5529e951b46f96`: push 576 tests, PR 604 tests, GigaChat 604 tests, all SUCCESS. E-101 records exact run/job/merge provenance. This head contains the synchronized MTR, evidence, change ledger, findings, master research, document sync, handoff and full report. No Documents normative source/schema changed; no acceptance criterion closed.

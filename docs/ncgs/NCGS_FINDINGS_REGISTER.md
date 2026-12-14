@@ -445,3 +445,8 @@ Exact EAX HEAD `bd10c4536b81ea18a2363da043e740f04c74d951` passed push 576 tests,
 ## Final research-head confirmation — E-100
 
 Exact EAX HEAD `f67432892897ef61d76a2454080d338bc3cc6275` passed push 576 tests, PR 604 tests and GigaChat 604 tests. Runs/jobs: 49328028330/151789137607, 49328046450/151789202627, 49328046424/151789201601. PR merge checkout `2227c27e05bc843fc78fb4f50087c16ec1f536ab`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD. GigaChat analyze skipped. E-100 verifies the final research commit and complete current suite; no normative Documents mutation or AC closure.
+
+
+## Exact final-branch confirmation — E-101
+
+Exact EAX HEAD `3a35a6fd5d8ac8af532bc8b35e5529e951b46f96` passed push 576 tests, PR 604 tests and GigaChat 604 tests. Runs/jobs: 49328388420/151790437216, 49328409058/151790511420, 49328408644/151790510133. PR merge checkout `0e52fa2d6415b51cce25897cd7c8b9e2cfec0bbc`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD. GigaChat analyze skipped. E-101 confirms the complete current suite on the exact branch head containing the synchronized research package. No normative Documents mutation or NCGS AC closure.

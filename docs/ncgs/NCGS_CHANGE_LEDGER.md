@@ -244,7 +244,7 @@ All 21 witness backend tests passed. T-233's restore fixture now clears stale WA
 - No Documents file changed. T-303 is source-provenance verification only; no NCGS acceptance criterion closed.
 
 
-| NCGS-CHG-046 | Add cross-section regression characterization for lifecycle authority, typed guard evidence, review records, revision provenance, verification vocabulary and actor/writer distinction | EXACT-HEAD CI VERIFIED / REGISTER SYNCED | NCGS-T-304..T-309; E-096/E-097/E-098/E-099/E-100; exact Rev0.3.2-candidate-02 source snapshot | EAX tests and research registers only | PASS — E-096/E-097/E-098/E-099/E-100: 576 push / 604 PR / 604 GigaChat tests | No owner policy decision; no normative Documents mutation |
+| NCGS-CHG-046 | Add cross-section regression characterization for lifecycle authority, typed guard evidence, review records, revision provenance, verification vocabulary and actor/writer distinction | EXACT-HEAD CI VERIFIED / REGISTER SYNCED | NCGS-T-304..T-309; E-096/E-097/E-098/E-099/E-100/E-101; exact Rev0.3.2-candidate-02 source snapshot | EAX tests and research registers only | PASS — E-096/E-097/E-098/E-099/E-100/E-101: 576 push / 604 PR / 604 GigaChat tests | No owner policy decision; no normative Documents mutation |
 
 
 ## NCGS-CHG-046 exact-head verification — E-096
@@ -282,3 +282,12 @@ After the final research report/evidence synchronization at `1f6c3924ec946476539
 - PR run 49328046450/job 151789202627: 604 tests SUCCESS; merge checkout `2227c27e05bc843fc78fb4f50087c16ec1f536ab`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD.
 - GigaChat run 49328046424/job 151789201601: 604 tests SUCCESS; analyze skipped.
 - This confirms the final report/evidence synchronization on the same exact head as the passing full test suite. No normative Documents artifact changed; no NCGS AC closed.
+
+
+## Exact final-branch confirmation — E-101
+
+- EAX branch HEAD `3a35a6fd5d8ac8af532bc8b35e5529e951b46f96`.
+- Push run 49328388420/job 151790437216: 576 tests SUCCESS; checkout exact HEAD 3a35a6...
+- PR run 49328409058/job 151790511420: 604 tests SUCCESS; merge checkout `0e52fa2d6415b51cce25897cd7c8b9e2cfec0bbc`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD.
+- GigaChat run 49328408644/job 151790510133: 604 tests SUCCESS; analyze skipped.
+- This is the final exact-head run for the synchronized package. T-294..T-309 and T-303 all passed. No normative Documents artifact changed; no NCGS AC closed.
