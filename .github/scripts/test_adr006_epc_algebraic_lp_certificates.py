@@ -1,3 +1,4 @@
+import copy
 """Proof-object and independent-verifier tests for algebraic coupled EPC LPs."""
 import copy
 import unittest
@@ -734,6 +735,64 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
             invalid["reason"], "INVALID_RELAXATION_CERTIFICATE_LIMIT"
         )
 
+
+
+    def test_search_tree_bound_prune_witness_tampering_is_rejected(self):
+        field = MultiQuadraticField(())
+        zero, half, one = (
+            field.rational(0), field.rational(F(1, 2)), field.rational(1)
+        )
+        forward = _pair_result(field, zero, (
+            SimpleNamespace(lower=zero, upper=half,
+                            intercept=zero, slope=one),
+            SimpleNamespace(lower=half, upper=one,
+                            intercept=field.rational(F(-1, 2)),
+                            slope=field.rational(2)),
+        ))
+        reverse = _pair_result(field, zero)
+        pairs = {("a", "b"): forward, ("b", "a"): reverse}
+        edges = (("a", "b", F(1)),)
+        result = solve_coupled_algebraic_vertex_reference(pairs, edges, {})
+        tampered = copy.deepcopy(result)
+        node = next(
+            item for item in tampered["search_tree_certificate"]["nodes"]
+            if item["kind"] == "PRUNED_BOUND"
+        )
+        node["relaxation_proof"]["upper_bound"] = {
+            "coefficients": [["1", "4"]]
+        }
+        self.assertFalse(verify_coupled_algebraic_certificate(
+            pairs, edges, {}, tampered
+        ))
+
+    def test_search_tree_farkas_prune_witness_tampering_is_rejected(self):
+        field = MultiQuadraticField(())
+        zero, half, one = (
+            field.rational(0), field.rational(F(1, 2)), field.rational(1)
+        )
+        piece = _pair_result(field, zero, (
+            SimpleNamespace(lower=zero, upper=half,
+                            intercept=zero, slope=zero),
+            SimpleNamespace(lower=half, upper=one,
+                            intercept=zero, slope=zero),
+        ))
+        pairs = {("a", "b"): piece, ("b", "a"): piece}
+        edges = (("a", "u", F(1)), ("b", "v", F(1)))
+        external = {"u": F(3, 4), "v": F(3, 4)}
+        result = solve_coupled_algebraic_vertex_reference(
+            pairs, edges, external
+        )
+        tampered = copy.deepcopy(result)
+        node = next(
+            item for item in tampered["search_tree_certificate"]["nodes"]
+            if item["kind"] == "PRUNED_INFEASIBLE"
+        )
+        node["relaxation_proof"]["farkas_certificate"]["normalization"] = {
+            "coefficients": [["0", "1"]]
+        }
+        self.assertFalse(verify_coupled_algebraic_certificate(
+            pairs, edges, external, tampered
+        ))
 
 if __name__ == "__main__":
     unittest.main()
