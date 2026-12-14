@@ -637,7 +637,8 @@ def _verify_secondary_lexicographic_bundle(
 def _verify_exhaustive_search_tree_certificate(
         tree, ordered_pairs, pair_map, assignment_records, station_ids,
         normalized_edges, fixed, generators, maximum,
-        max_search_tree_nodes, max_total_relaxation_combinations):
+        max_search_tree_nodes, max_total_relaxation_combinations,
+        max_relaxation_depth):
     """Verify complete coverage and every partial-node LP prune witness."""
     if not isinstance(tree, dict):
         return False
@@ -667,6 +668,10 @@ def _verify_exhaustive_search_tree_certificate(
     if tree.get("max_total_relaxation_combinations") != max_total_relaxation_combinations:
         return False
 
+    if (type(max_relaxation_depth) is not int or max_relaxation_depth <= 0
+            or tree.get("relaxation_depth_limit") != max_relaxation_depth):
+        return False
+
     full_node_count = 1
     prefix_count = 1
     for count in piece_counts:
@@ -682,7 +687,7 @@ def _verify_exhaustive_search_tree_certificate(
     )
     relaxation_candidate_bases = 0
     prefix_count = 1
-    for depth in range(len(ordered_pairs)):
+    for depth in range(min(len(ordered_pairs), max_relaxation_depth)):
         candidate_bases = comb(
             len(base_rows) + 3 * depth, variable_count
         )
@@ -768,6 +773,29 @@ def _verify_exhaustive_search_tree_certificate(
                 or node["pair_index"] != expected_depth
                 or node.get("pair") != list(ordered_pairs[expected_depth])):
             return False
+        if expected_depth >= max_relaxation_depth:
+            if node.get("kind") != "BRANCH" or "relaxation_proof" in node:
+                return False
+            children = node.get("children")
+            if not isinstance(children, list) or len(children) != piece_counts[expected_depth]:
+                return False
+            child_ids = set()
+            for expected_piece, child in enumerate(children):
+                if not isinstance(child, dict):
+                    return False
+                if (type(child.get("piece_index")) is not int
+                        or child["piece_index"] != expected_piece):
+                    return False
+                child_id = child.get("node_id")
+                if type(child_id) is not int or child_id in child_ids:
+                    return False
+                child_ids.add(child_id)
+                stack.append((
+                    child_id, expected_depth + 1,
+                    expected_prefix + [expected_piece],
+                ))
+            continue
+
         rows = _build_rows(
             station_ids, ordered_pairs, pair_map, normalized_edges, fixed,
             expected_prefix, generators
@@ -870,7 +898,8 @@ def _verify_exhaustive_search_tree_certificate(
 def verify_coupled_algebraic_certificate(pair_results, edges,
                                          external_stations, result,
                                          max_search_tree_nodes=250000,
-                                         max_total_relaxation_combinations=250000):
+                                         max_total_relaxation_combinations=250000,
+                                         max_relaxation_depth=2):
     """Independently verify all assignment proofs and the complete lexicographic optimum.
 
     The primary bundle certifies maximum common slack. The separate secondary
@@ -971,7 +1000,7 @@ def verify_coupled_algebraic_certificate(pair_results, edges,
                     result.get("search_tree_certificate"), ordered_pairs,
                     pair_map, records, station_ids, normalized_edges, fixed,
                     generators, None, max_search_tree_nodes,
-                    max_total_relaxation_combinations):
+                    max_total_relaxation_combinations, max_relaxation_depth):
                 return False
             return (global_optimum is None
                     and result.get("status") == "STRICT_SUFFICIENT_SYSTEM_INFEASIBLE"
@@ -991,7 +1020,7 @@ def verify_coupled_algebraic_certificate(pair_results, edges,
                 result.get("search_tree_certificate"), ordered_pairs,
                 pair_map, records, station_ids, normalized_edges, fixed,
                 generators, maximum, max_search_tree_nodes,
-                max_total_relaxation_combinations):
+                max_total_relaxation_combinations, max_relaxation_depth):
             return False
         if not isinstance(global_optimum, dict):
             return False
