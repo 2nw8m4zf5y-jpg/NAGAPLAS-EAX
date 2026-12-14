@@ -106,3 +106,17 @@ EAX head `08ee40cc12e8eb64de1e7af4c814e339c3bb6b23`: push run 49177495876 SUCCES
 Status: VERIFIED IN EAX RESEARCH BRANCH. EAX head `351b65676d360899ce35f766c178e15aa5c996b8`: push run 49177737891 SUCCESS (341 tests); PR run 49177743557 SUCCESS (351 tests). All nine integrated relation-policy tests and 15 existing relation-oracle tests passed. No Documents source changed.
 
 | NCGS-CHG-024 | Add raw-byte lifecycle event-chain verifier and RFC 8785 cross-implementation test suite | CANDIDATE ADDED / CI PENDING | NCGS-F-016; §24.3/§24.4; HRA-011 | EAX oracle/tests/workflow only | CI PENDING | Persistent append-only storage, authority integration and cross-platform CI remain open |
+
+## NCGS-CHG-024 exact-head verification
+
+Status: VERIFIED IN EAX RESEARCH BRANCH / CANDIDATE ONLY. EAX head `30a6045e9e34669aecaa829d0ff5662fde622bb5`:
+- NCGS push run `49218891898`, job `151415660885`: SUCCESS; 372 tests in 1.662s.
+- NCGS PR run `49218897475`, job `151415679770`: SUCCESS; 382 tests in 2.090s.
+- GigaChat Runner PR regression run `49218898155`, job `151415681887`: SUCCESS; 382 tests in 0.955s.
+- Six new event-chain/schema tests passed; the full event-chain file contains 31 test methods.
+- PR merge checkout `0267ef527d66232bd987b4d9086fed79dfa3a2b7` has parents main `46ffe107036aee3b8078387722dc10f7a75d6b98` and branch head `30a6045...`.
+- The ten-test count delta is explained by exactly ten additional GigaChat runner test methods introduced by merged PR #105 in the main parent. Push ran branch head; PR ran current merge ref. Both passed.
+- Initial dependency and fixture failures remain preserved in E-058. Dependency install, genesis fixture and diagnostic corrections are included in branch history.
+- No Documents source or main branch change was made by this work. PR #96 remains OPEN / DRAFT / UNMERGED.
+- AC-016/AC-017 remain NOT EXECUTED in product; candidate verification does not prove append-only persistence or cross-platform conformance.
+

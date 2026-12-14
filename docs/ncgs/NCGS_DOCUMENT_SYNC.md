@@ -126,3 +126,7 @@ EAX candidate-only files:
 
 Research CI pins rfc8785==0.1.4 and Node 22. No Documents schema, normative text or lifecycle event storage was changed. The candidate verifies supplied event-chain snapshots only; append-only persistence and cross-platform runs remain open.
 
+## F-016 event-chain/JCS candidate verification
+
+EAX exact-head `30a6045e9e34669aecaa829d0ff5662fde622bb5` passed NCGS push and PR CI and the GigaChat Runner PR regression workflow (E-058). The candidate now combines RFC 8785 hash verification, state-chain continuity and optional validation against the owner-decision event schema. This remains research-only. No Documents schema, normative contract text, or lifecycle event storage was changed. AC-016/AC-017 remain NOT EXECUTED end-to-end.
+

@@ -219,3 +219,15 @@ Added independent Node 22 ECMAScript canonicalization reference and pinned Pytho
 
 Status: CANDIDATE CREATED / CI PENDING / PRODUCTION NOT VERIFIED. AC-016 remains NOT EXECUTED until append-only storage and authorization/transition integration are verified. AC-017 remains NOT EXECUTED until cross-platform vector runs are retained.
 
+### NCGS-F-016 — Candidate verification extension
+
+Candidate verifier now:
+- calculates event hashes from RFC 8785 JCS UTF-8 bytes after omitting only `event_hash`, retaining `previous_event_hash`;
+- verifies duplicate IDs, contiguous sequence, fixed contract/revision/spec_hash identity, genesis shape, previous-hash linkage and state continuity (`from_state` must equal the preceding event's `to_state`);
+- optionally validates each parsed event against a supplied Draft 2020-12 event schema with `FormatChecker`, including owner-decision reference and digest requirements for approve/reject/reopen_for_revision/withdraw/reinstate;
+- reports missing schema properties in deterministic diagnostics.
+
+Exact-head CI PASS on EAX `30a6045e9e34669aecaa829d0ff5662fde622bb5`: push run 49218891898 (372 tests) and PR run 49218897475 (382 tests); GigaChat Runner PR regression run 49218898155 also SUCCESS (382 tests). All six added HRA-011 tests passed. Earlier failures and corrections are preserved in E-058 / HRA-011.
+
+Status remains CANDIDATE VERIFIED IN RESEARCH CI / NOT PRODUCTION-VERIFIED. AC-016 is not satisfied until immutable append-only persistence, transaction/fork/truncation controls, transition guard integration and trusted actor/decision authority are verified. AC-017 is not satisfied until canonicalization vectors pass on separate supported OS/runtime environments. No Documents file changed.
+

@@ -58,3 +58,35 @@ Added .github/scripts/test_ncgs_event_chain_oracle.py (25 test methods):
 - AC-016 remains NOT EXECUTED until persistent append-only storage and full authorization/transition integration are verified. AC-017 remains NOT EXECUTED until cross-platform vector runs are retained.
 
 No Documents files changed.
+
+## 5. State continuity and event-schema integration
+
+The first candidate was only a hash-chain verifier. The review identified two required integration checks that hash correctness alone cannot prove:
+1. Each event after genesis must have `from_state == previous_event.to_state`. The oracle now emits `STATE_CHAIN_DISCONTINUITY` on mismatch.
+2. Hash-valid bytes must still conform to the declared lifecycle event contract. `verify_event_chain` accepts an explicit Draft 2020-12 schema and uses `FormatChecker`; the HRA-008 owner-decision candidate schema requires both `owner_decision_ref` and `owner_decision_sha256` for approve, reject, reopen_for_revision, withdraw and reinstate.
+
+The test fixtures were upgraded to complete valid state paths (including INITIALIZE genesis) for all five owner-controlled transitions. Negative tests independently omit the decision reference and digest for each transition. The event-chain test file now has 31 test methods, six more than the initial 25.
+
+## 6. Exact-head CI result
+
+On EAX head `30a6045e9e34669aecaa829d0ff5662fde622bb5`:
+- Push run `49218891898`, job `151415660885`: SUCCESS; 372 tests in 1.662s.
+- PR run `49218897475`, job `151415679770`: SUCCESS; 382 tests in 2.090s.
+- GigaChat Runner PR run `49218898155`, job `151415681887`: SUCCESS; 382 tests in 0.955s.
+- All 31 event-chain tests passed in both NCGS CI executions; all six new tests are included in the successful totals.
+
+The 10-test difference between push and PR is not an unexplained runner discrepancy. Push checked out branch head `30a6045...`; PR checked out merge commit `0267ef527d66232bd987b4d9086fed79dfa3a2b7`, whose parents are main `46ffe107036aee3b8078387722dc10f7a75d6b98` and the PR head. Main advanced through merged PR #105. Exactly ten additional methods in `.github/scripts/test_gigachat_issue_runner.py` exist in the merge parent and are absent from the feature branch. The PR event payload base was `5a913d3...`, but checkout used the newer main merge parent `46ffe...`. Both sets passed.
+
+## 7. Failed attempts and corrections retained
+
+- Run `49218576326`: GigaChat Runner validation failed because its complete regression suite did not install the new pinned `rfc8785` dependency. The workflow now installs pinned `jsonschema[format]==4.23.0` and `rfc8785==0.1.4`.
+- Runs `49218657835`, `49218657833`, `49218652389`: initial event decision fixtures lacked INITIALIZE genesis; all decision paths failed genesis validation. Fixtures were corrected to include a hash-linked genesis and complete valid state path.
+- Run `49218804708`: missing-property assertions failed because the oracle diagnostics omitted the missing property name. Diagnostics now include `jsonschema.ValidationError.message`, allowing precise negative assertions.
+- No tests were removed or weakened.
+
+## 8. Verdict and remaining limits
+
+PROVEN IN RESEARCH CI: RFC 8785 vector handling, Python/Node canonicalization parity in the same Ubuntu environment, raw-byte event hashing, chain linkage, event sequence/identity, genesis shape, state continuity and optional event-schema conformance including owner-decision references/digests.
+
+NOT PROVEN: persistent append-only storage, transactionality, fork/truncation resistance, full runtime transition guard integration, trusted actor/owner authority resolution, cryptographic signature verification, cross-OS/runtime conformance. Therefore AC-016 and AC-017 remain NOT EXECUTED end-to-end. No Documents files changed.
+

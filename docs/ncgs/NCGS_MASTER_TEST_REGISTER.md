@@ -234,3 +234,10 @@ Verified on EAX head `351b65676d360899ce35f766c178e15aa5c996b8`: push run 491777
 | NCGS-T-158 | MANDATORY | F-016/AC-016 | Genesis from_state field explicitly present and null | Missing field rejected | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
 | NCGS-T-159 | MANDATORY | F-016/AC-016 | Non-finite number in raw event rejected | INVALID_EVENT_JSON | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
 | NCGS-T-160 | MANDATORY | F-016/AC-016 | Lone surrogate in raw event rejected by JCS | JCS_CANONICALIZATION_FAILED | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
+
+| NCGS-T-161 | MANDATORY | F-016/AC-016/AC-017 | Owner-decision event schema is Draft 2020-12 valid | Schema check succeeds | Event-chain/JCS candidate oracle | PASS — E-058 |
+| NCGS-T-162 | MANDATORY | F-014/F-016/AC-016 | Approve/reject/reopen/withdraw/reinstate events with reference and digest follow valid state path | All five valid event chains verify | Event-chain/JCS candidate oracle + owner-decision schema | PASS — E-058 |
+| NCGS-T-163 | MANDATORY | F-014/F-016/AC-016 | Missing owner_decision_ref on any of five owner-controlled transitions | Schema validation rejects each event | Event-chain/JCS candidate oracle + owner-decision schema | PASS — E-058 |
+| NCGS-T-164 | MANDATORY | F-014/F-016/AC-016 | Missing owner_decision_sha256 on any of five owner-controlled transitions | Schema validation rejects each event | Event-chain/JCS candidate oracle + owner-decision schema | PASS — E-058 |
+| NCGS-T-165 | MANDATORY | F-016/AC-016 | Invalid occurred_at date-time format | EVENT_SCHEMA_INVALID:occurred_at:format | Event-chain/JCS candidate oracle + FormatChecker | PASS — E-058 |
+| NCGS-T-166 | MANDATORY | F-016/AC-016 | Event from_state differs from preceding event to_state | STATE_CHAIN_DISCONTINUITY | Event-chain/JCS candidate oracle | PASS — E-058 |
