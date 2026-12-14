@@ -2897,6 +2897,37 @@ class ContractContinuationTests(unittest.TestCase):
         )
 
     @patch.object(runner, "gh")
+    def test_continuation_accepts_root_marker_on_later_comment_page(self, mock_gh):
+        event = {"inputs": {
+            "issue_number": "5",
+            "root_run_id": "100",
+            "parent_run_id": "100",
+            "parent_issue_number": "3"
+        }}
+        root = {
+            "path": runner.CONTRACT_WORKFLOW_PATH,
+            "head_branch": "main",
+            "status": "completed",
+            "conclusion": "success",
+            "event": "issue_comment",
+            "actor": {"login": "2nw8m4zf5y-jpg"}
+        }
+        root_marker = "<!-- nagaplas-contract-stage-success:3:100:100 -->"
+        page1 = [{"user": {"login": "github-actions[bot]"}, "body": "old-" + str(i)} for i in range(100)]
+        page2 = [{"user": {"login": "github-actions[bot]"}, "body": "old2-" + str(i)} for i in range(100)]
+        page3 = [{"user": {"login": "github-actions[bot]"}, "body": root_marker}]
+        mock_gh.side_effect = [
+            root, root,
+            page1, page2, page3,
+            page1, page2, page3
+        ]
+        self.assertTrue(
+            runner.is_authorized_workflow_continuation(
+                event, "2nw8m4zf5y-jpg/NAGAPLAS-EAX", "token", "github-actions[bot]"
+            )
+        )
+
+    @patch.object(runner, "gh")
     def test_continuation_rejects_missing_parent_success_marker(self, mock_gh):
         event = {"inputs": {
             "issue_number": "6",
