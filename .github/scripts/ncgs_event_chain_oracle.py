@@ -94,7 +94,7 @@ def verify_event_chain(
             for issue in validator.iter_errors(event):
                 location = "/".join(str(part) for part in issue.absolute_path)
                 errors.append(
-                    f"{prefix}:EVENT_SCHEMA_INVALID:{location}:{issue.validator}"
+                    f"{prefix}:EVENT_SCHEMA_INVALID:{location}:{issue.validator}:{issue.message}"
                 )
         event_id = event.get("event_id")
         if not isinstance(event_id, str) or not event_id:
