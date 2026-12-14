@@ -96,3 +96,15 @@ F-026 remains OPEN / PARTIALLY MITIGATED in the EAX candidate. T-320 remains PAR
 ## 8. Next bounded operation
 
 Proceed to T-321: authenticate `guard_context` provenance against exact contract metadata and event identity. Caller-supplied context must remain untrusted until those bindings are verified.
+
+## 9. Documents synchronization
+
+A separate NON-NORMATIVE memo is persisted in Documents PR #4:
+- Path: `contracts/NCGS/research/NCGS_AUDIT_SYNC_2026-12-14_HRA-026.md`.
+- Documents commit `67fedf396a6befb6e3ae4175267362ec724202de`.
+- Memo blob `d324af33ac43f909be4c79960f898092a129a179`; exact read-back verified.
+- Documents push run 49386147185/job 151997619065 and PR run 49386162312/job 151997668903: 13 tests each, SUCCESS.
+- Rev0.3.2 source blob `2eab2b84e087d60aba96e736aa000d7ae119d95d` and historical Rev0.2.0 source blob `d5daba603be0a4a0ee81073b936bedb9f8170b91` remain unchanged.
+- Documents PR #4 remains OPEN / DRAFT / UNMERGED.
+
+This sidecar is not a normative amendment or approval.
