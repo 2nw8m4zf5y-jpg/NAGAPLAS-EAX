@@ -5,7 +5,7 @@ Mission: NAGAPLAS-NCGS-AUDIT-001
 Related: §24.4, §27, NCGS-AC-016, EAX-SRC-001
 Normative source: Documents PR #4 source blob 2eab2b84e087d60aba96e736aa000d7ae119d95d
 Exact EAX mirror: docs/ncgs/source/revisions/Rev0.3.2-candidate-02/NCGS_Contract_Governance_Standard_Rev0.3.2.md
-Status: CANONICALIZATION ORACLE ADDED / CI PENDING
+Status: CANONICALIZATION ORACLE ADDED / VERIFIED BY E-073
 
 ## 1. Normative rule
 

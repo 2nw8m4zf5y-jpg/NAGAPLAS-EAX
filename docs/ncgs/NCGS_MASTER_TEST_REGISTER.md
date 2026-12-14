@@ -44,11 +44,11 @@ This register is not frozen. NCGS-AC-016 remains NOT EXECUTED because event-chai
 | NCGS-T-020 | MANDATORY | F-010 | Compare relation item schema fields with §24.2 required edge data | Missing source/target requirement IDs and exit_condition detected | Structural schema inspection | EXECUTED — GAP OBSERVED |
 | NCGS-T-021 | MANDATORY | F-011 | Inspect all seven schema files for approval-decision record schema | Absence is explicit and recorded | Complete schema-directory inventory | EXECUTED — ABSENT |
 | NCGS-T-022 | MANDATORY | F-012 | Inspect live Documents PR tree for metadata sidecar and events directory | Presence/absence is observed; no approval inferred | Recursive Git tree plus exact path reads | EXECUTED — ABSENT; current approval/activation not established |
-| NCGS-T-023 | MANDATORY | Contract graph | Resolve every registered contract/requirement edge and detect dangling refs/cycles | Complete graph report with exact evidence | Independent graph oracle | NOT EXECUTED |
-| NCGS-T-024 | MANDATORY | AC-016 | Verify event sequence, event hashes, authorization, crash/retry and projection invariants | Tamper/reorder/truncate/replay rejected | Independent append-only chain verifier | NOT EXECUTED |
-| NCGS-T-025 | MANDATORY | AC-017 | Execute RFC 8785 vectors across independent implementations | Identical canonical bytes and hashes | Cross-implementation JCS oracle | NOT EXECUTED |
-| NCGS-T-026 | MANDATORY | AC-019/020/021 | Exercise evidence revocation, delegation expiry/revocation and human attestation | Invalid/revoked/stale records fail closed | Independent semantic/security oracle | NOT EXECUTED |
-| NCGS-T-027 | MANDATORY | AC-018/022 | Generate bootstrap and approved baseline with two pilot contracts | Deterministic manifest; no inferred ACTIVE state | Independent baseline generator/verifier | NOT EXECUTED |
+| NCGS-T-023 | MANDATORY | Contract graph | Resolve every registered contract/requirement edge and detect dangling refs/cycles | Complete graph report with exact evidence | Independent graph oracle | PARTIAL — relation/graph candidate oracle unit tests PASS (E-034/E-054/E-056); complete registered-graph evaluation NOT EXECUTED. |
+| NCGS-T-024 | MANDATORY | AC-016 | Verify event sequence, event hashes, authorization, crash/retry and projection invariants | Tamper/reorder/truncate/replay rejected | Independent append-only chain verifier | PARTIAL — chain/store/witness component tests PASS (E-059/E-060/E-061/E-066/E-068); end-to-end AC-016 NOT EXECUTED. |
+| NCGS-T-025 | MANDATORY | AC-017 | Execute RFC 8785 vectors across independent implementations | Identical canonical bytes and hashes | Cross-implementation JCS oracle | PASS — E-059; Python/Node JCS parity in same Ubuntu CI environment. Cross-OS/runtime conformance NOT EXECUTED. |
+| NCGS-T-026 | MANDATORY | AC-019/020/021 | Exercise evidence revocation, delegation expiry/revocation and human attestation | Invalid/revoked/stale records fail closed | Independent semantic/security oracle | PARTIAL — human-attestation candidate checks PASS (E-040/E-059); evidence revocation and delegation expiry/revocation NOT EXECUTED; AC-019/020/021 remain open. |
+| NCGS-T-027 | MANDATORY | AC-018/022 | Generate bootstrap and approved baseline with two pilot contracts | Deterministic manifest; no inferred ACTIVE state | Independent baseline generator/verifier | PARTIAL — bootstrap model/schema candidate checks PASS (E-030/E-040); no real two-pilot execution or final baseline instance; AC-018/022 NOT EXECUTED. |
 
 Register status remains DRAFT / NOT FROZEN. The new tests are an expansion of the current finite research tranche; final test inventory and closure criteria have not been frozen. A reproduced schema counterexample is not a passing conformance result.
 
@@ -57,11 +57,11 @@ Register status remains DRAFT / NOT FROZEN. The new tests are an expansion of th
 | NCGS-T-029 | MANDATORY | F-013 | Finite-state model of AC-018/AC-022 where AC-022 baseline validation means final AC-018 manifest | No pre-approval path; record result as conditional counterexample only | Explicit assumption-labelled finite-state reachability model | EXECUTED — conditional deadlock reproduced; EAX PR/push CI PASS, 234 tests |
 | NCGS-T-030 | OWNER DECISION | F-013 | Compare bootstrap options A/B/C, exact revision binding and provisional/final baseline semantics | Explicit owner decision and revised normative contract | Human owner decision | NOT EXECUTED / OWNER REVIEW REQUIRED |
 
-| NCGS-T-031 | MANDATORY | F-013 | Preserve Rev0.2.0-only exception for Rev0.3.2 | No approval/activation path under final-manifest interpretation | Finite-state reachability model | MODEL EXECUTED; CI PENDING |
-| NCGS-T-032 | MANDATORY | F-013 | Retarget exception without defining candidate baseline | No path under final-manifest interpretation | Finite-state reachability model | MODEL EXECUTED; CI PENDING |
-| NCGS-T-033 | MANDATORY | F-013 | Define provisional candidate baseline without retargeting exception | No Rev0.3.2 approval/activation path | Finite-state reachability model | MODEL EXECUTED; CI PENDING |
-| NCGS-T-034 | MANDATORY | F-013 | Combine one-time retargeting with distinct provisional/final baselines | Reachable path only in exact order candidate → pilots → owner approval → final manifest → activation | Finite-state reachability model | MODEL EXECUTED; CI PENDING |
-| NCGS-T-035 | MANDATORY | F-013 | Later revision cannot inherit one-time exception | No path for 0.3.3 using 0.3.2-only exception | Finite-state reachability model | MODEL EXECUTED; CI PENDING |
+| NCGS-T-031 | MANDATORY | F-013 | Preserve Rev0.2.0-only exception for Rev0.3.2 | No approval/activation path under final-manifest interpretation | Finite-state reachability model | PASS — E-030; finite-state candidate model only; no owner policy selected. |
+| NCGS-T-032 | MANDATORY | F-013 | Retarget exception without defining candidate baseline | No path under final-manifest interpretation | Finite-state reachability model | PASS — E-030; finite-state candidate model only; no owner policy selected. |
+| NCGS-T-033 | MANDATORY | F-013 | Define provisional candidate baseline without retargeting exception | No Rev0.3.2 approval/activation path | Finite-state reachability model | PASS — E-030; finite-state candidate model only; no owner policy selected. |
+| NCGS-T-034 | MANDATORY | F-013 | Combine one-time retargeting with distinct provisional/final baselines | Reachable path only in exact order candidate → pilots → owner approval → final manifest → activation | Finite-state reachability model | PASS — E-030; finite-state candidate model only; no owner policy selected. |
+| NCGS-T-035 | MANDATORY | F-013 | Later revision cannot inherit one-time exception | No path for 0.3.3 using 0.3.2-only exception | Finite-state reachability model | PASS — E-030; finite-state candidate model only; no owner policy selected. |
 
 HRA-003 execution evidence: EAX push run 49169993981 / job 151258320860 SUCCESS; 241 tests in 0.151s. EAX PR run 49170001674 / job 151258344508 SUCCESS; 242 tests in 0.133s. All seven NCGS bootstrap variant tests passed in both runs. The full-suite count differs by one: PR log includes one additional existing GigaChat runner test absent from push log. This is an unresolved suite-collection discrepancy; it does not affect the seven F-013 test outcomes, but full-suite reproducibility is not yet established.
 
@@ -69,26 +69,26 @@ HRA-003 evidence-register follow-up: exact EAX head `523db0837d19b385b60d16e2930
 
 | EAX-CI-T-001 | MANDATORY | EAX-CI-F-001 | Verify workflow path filters cover all script/test sources; inspect emitted checkout SHA on push and PR; verify test discovery runs on checked-out tree | Script-only changes trigger audit; push SHA equals pushed commit; PR SHA is explicitly identified as merge ref with head/base SHAs | Workflow source review + Actions logs + Git ref comparison | CORRECTION COMMITTED; EXACT-HEAD CI PENDING |
 
-| NCGS-T-036 | MANDATORY | F-010 | Candidate relation schema meta-validation | Draft 2020-12 schema validates | Draft202012Validator.check_schema | NOT EXECUTED; CI PENDING |
-| NCGS-T-037 | MANDATORY | F-010 | Remove each of source_requirement_id, target_requirement_id, exit_condition | Each missing field is rejected | Candidate JSON Schema | NOT EXECUTED; CI PENDING |
-| NCGS-T-038 | MANDATORY | F-010 | Empty each newly required relation field | Empty values are rejected | Candidate JSON Schema | NOT EXECUTED; CI PENDING |
-| NCGS-T-039 | MANDATORY | F-010 | target_revision semver positive/negative vectors | Valid semver accepted; latest and partial versions rejected | Candidate JSON Schema | NOT EXECUTED; CI PENDING |
-| NCGS-T-040 | CONDITIONAL | F-010 | Omit dependency_type | Candidate preserves optionality pending normative interpretation | Candidate JSON Schema | NOT EXECUTED; CI PENDING |
-| NCGS-T-041 | CONDITIONAL | F-010/F-007 | Probe undeclared nested relation property | Candidate does not silently close nested extension policy | Candidate schema structural assertion | NOT EXECUTED; CI PENDING |
-| NCGS-T-042 | MANDATORY | F-010 | Valid version-pinned relation graph | No graph errors | Independent relation graph oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-043 | MANDATORY | F-010 | Unknown source requirement ID | SOURCE_REQUIREMENT_NOT_FOUND | Independent relation graph oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-044 | MANDATORY | F-010 | Unknown target requirement ID | TARGET_REQUIREMENT_NOT_FOUND | Independent relation graph oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-045 | MANDATORY | F-010 | Target contract exists only at another revision | Exact target revision is reported missing | Independent relation graph oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-046 | MANDATORY | F-010 | Duplicate relation_id across two source records | Global duplicate is reported | Independent relation graph oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-047 | MANDATORY | F-010 | HARD_PREREQUISITE two-node cycle | SCC is reported | Independent Tarjan SCC oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-048 | MANDATORY | F-010 | Non-hard relation cycle | Must not be misclassified as hard-prerequisite cycle | Independent Tarjan SCC oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-049 | MANDATORY | F-010 | HARD_PREREQUISITE self-loop | Singleton SCC self-loop is reported | Independent Tarjan SCC oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-036 | MANDATORY | F-010 | Candidate relation schema meta-validation | Draft 2020-12 schema validates | Draft202012Validator.check_schema | PASS — E-034; relation schema/oracle candidate tests only; not normative. |
+| NCGS-T-037 | MANDATORY | F-010 | Remove each of source_requirement_id, target_requirement_id, exit_condition | Each missing field is rejected | Candidate JSON Schema | PASS — E-034; relation schema/oracle candidate tests only; not normative. |
+| NCGS-T-038 | MANDATORY | F-010 | Empty each newly required relation field | Empty values are rejected | Candidate JSON Schema | PASS — E-034; relation schema/oracle candidate tests only; not normative. |
+| NCGS-T-039 | MANDATORY | F-010 | target_revision semver positive/negative vectors | Valid semver accepted; latest and partial versions rejected | Candidate JSON Schema | PASS — E-034; relation schema/oracle candidate tests only; not normative. |
+| NCGS-T-040 | CONDITIONAL | F-010 | Omit dependency_type | Candidate preserves optionality pending normative interpretation | Candidate JSON Schema | PASS — E-034; relation schema/oracle candidate tests only; not normative. |
+| NCGS-T-041 | CONDITIONAL | F-010/F-007 | Probe undeclared nested relation property | Candidate does not silently close nested extension policy | Candidate schema structural assertion | PASS — E-034; relation schema/oracle candidate tests only; not normative. |
+| NCGS-T-042 | MANDATORY | F-010 | Valid version-pinned relation graph | No graph errors | Independent relation graph oracle | PASS — E-034; relation schema/oracle candidate tests only; not normative. |
+| NCGS-T-043 | MANDATORY | F-010 | Unknown source requirement ID | SOURCE_REQUIREMENT_NOT_FOUND | Independent relation graph oracle | PASS — E-034; relation schema/oracle candidate tests only; not normative. |
+| NCGS-T-044 | MANDATORY | F-010 | Unknown target requirement ID | TARGET_REQUIREMENT_NOT_FOUND | Independent relation graph oracle | PASS — E-034; relation schema/oracle candidate tests only; not normative. |
+| NCGS-T-045 | MANDATORY | F-010 | Target contract exists only at another revision | Exact target revision is reported missing | Independent relation graph oracle | PASS — E-034; relation schema/oracle candidate tests only; not normative. |
+| NCGS-T-046 | MANDATORY | F-010 | Duplicate relation_id across two source records | Global duplicate is reported | Independent relation graph oracle | PASS — E-034; relation schema/oracle candidate tests only; not normative. |
+| NCGS-T-047 | MANDATORY | F-010 | HARD_PREREQUISITE two-node cycle | SCC is reported | Independent Tarjan SCC oracle | PASS — E-034; relation schema/oracle candidate tests only; not normative. |
+| NCGS-T-048 | MANDATORY | F-010 | Non-hard relation cycle | Must not be misclassified as hard-prerequisite cycle | Independent Tarjan SCC oracle | PASS — E-034; relation schema/oracle candidate tests only; not normative. |
+| NCGS-T-049 | MANDATORY | F-010 | HARD_PREREQUISITE self-loop | Singleton SCC self-loop is reported | Independent Tarjan SCC oracle | PASS — E-034; relation schema/oracle candidate tests only; not normative. |
 
 ### EAX-CI-T-001 execution event
 
 PASS / VERIFIED on EAX commit `1b4c4b5a658940b89a8e088a45283bd907a8efbb`. Push run 49170885239/job 151261169290 completed SUCCESS (241 tests); checked-out SHA was exactly 1b4c4b5a658940b89a8e088a45283bd907a8efbb. PR run 49170891070/job 151261188192 completed SUCCESS (245 tests); checked-out merge SHA b9742843b01cd3e743d0905b1f8cbbae195ade92, PR head 1b4c4b5a658940b89a8e088a45283bd907a8efbb, PR base 5a913d3b42721c7be047d9f1177a9f023a0c4c2c. Workflow source review confirms both path filters include `.github/scripts/**`. The isolated script-only trigger path was not independently event-simulated.
 
-| NCGS-T-050 | MANDATORY | F-010 | 1,200-node hard-prerequisite chain | SCC analysis completes without recursion-depth failure and reports no cycle | Iterative Kosaraju SCC oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-050 | MANDATORY | F-010 | 1,200-node hard-prerequisite chain | SCC analysis completes without recursion-depth failure and reports no cycle | Iterative Kosaraju SCC oracle | PASS — E-034; relation schema/oracle candidate tests only; not normative. |
 
 ### NCGS-T-036..T-050 execution event
 
@@ -106,29 +106,29 @@ On commit `ad1890b7c08ae2753cc8d3356eabec538ea2bba3`, push run 49171999865/job 1
 
 Verified on EAX head `d10f6c503fb86af73df92e63bbc2f71bb361aa60`. Push run 49172189230/job 151265324171 SUCCESS (256 tests, 0.201s): checkout SHA d10f6c... and parent ad1890.... PR run 49172194243/job 151265340156 SUCCESS (266 tests, 0.129s): checkout merge SHA d1202e... and parents 46ffe107036aee3b8078387722dc10f7a75d6b98 + d10f6c.... Git Data API commit object confirms those exact parents. PR_EVENT_BASE_SHA 5a913d... is retained as event snapshot, not misreported as actual merge parent. All 15 relation tests passed in both runs. EAX-CI-F-002: CORRECTED / VERIFIED.
 
-| NCGS-T-051 | MANDATORY | F-011 | Validate approval-decision schema meta-schema | All candidate schemas valid Draft 2020-12 | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-052 | MANDATORY | F-011 | Require decision identity, exact contract/revision/spec_hash and owner | Missing any binding field is rejected | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-053 | MANDATORY | F-011 | Reject decision_type other than APPROVE | REJECT value invalid in approval-only schema | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-054 | MANDATORY | F-011 | Scope REQUIREMENT_SET requires nonempty requirement_ids | Incomplete scope invalid | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-055 | MANDATORY | F-011 | Signature envelope validates Ed25519 shape | Wrong algorithm rejected; cryptographic verification not claimed | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-056 | MANDATORY | F-011 | Approval event requires owner_decision_ref and owner_decision_sha256 | Either missing field invalid | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-057 | MANDATORY | F-011 | Exact approval decision/event binding positive vector | No semantic binding errors | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-058 | MANDATORY | F-011 | Decision artifact byte digest mismatch | DECISION_DIGEST_MISMATCH | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-059 | MANDATORY | F-011 | Decision reference mismatch | DECISION_REFERENCE_MISMATCH | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-060 | MANDATORY | F-011 | Contract revision mismatch | REVISION_MISMATCH | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-061 | MANDATORY | F-011 | Approver actor mismatch | APPROVER_ACTOR_MISMATCH | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-062 | MANDATORY | F-011 | Approver absent from authority snapshot | APPROVER_NOT_AUTHORIZED | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-063 | MANDATORY | F-011 | Approval event timestamp precedes decision | APPROVAL_EVENT_PRECEDES_DECISION | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-064 | MANDATORY | F-011 | AI/MIXED author requires matching human attestation | Missing or mismatched attestation rejected | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-065 | MANDATORY | F-011 | Approval event actor type/state/event guard | AI actor or non-approve event rejected | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-066 | MANDATORY | F-011 | Initial bootstrap manifest schema requires bootstrap_approval | Missing object invalid | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-067 | MANDATORY | F-011 | Bootstrap manifest binds exact decision and APPROVED event | No semantic binding errors | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-068 | MANDATORY | F-011 | Bootstrap decision digest mismatch | BOOTSTRAP_BINDING_MISMATCH | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-069 | MANDATORY | F-011 | Manifest transition_head equals approved event | Mismatch rejected | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-070 | MANDATORY | F-011 | Approved bootstrap contract cannot appear active before AC-018 gate | Premature active membership rejected | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-071 | MANDATORY | F-011 | Manifest has exactly one matching contract/revision/spec_hash entry | Zero or duplicate entries rejected | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-072 | MANDATORY | F-014 | Current reject event without owner_decision_ref | Counterexample: current schema accepts event; finding F-014 | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-073 | MANDATORY | F-011 | Current baseline manifest schema omits bootstrap_approval | Current schema gap confirmed | Candidate schema / independent approval-binding oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-051 | MANDATORY | F-011 | Validate approval-decision schema meta-schema | All candidate schemas valid Draft 2020-12 | Candidate schema / independent approval-binding oracle | PASS — E-040; approval-decision/event/bootstrap candidate tests only; cryptographic signature and authority registry verification not implemented. |
+| NCGS-T-052 | MANDATORY | F-011 | Require decision identity, exact contract/revision/spec_hash and owner | Missing any binding field is rejected | Candidate schema / independent approval-binding oracle | PASS — E-040; approval-decision/event/bootstrap candidate tests only; cryptographic signature and authority registry verification not implemented. |
+| NCGS-T-053 | MANDATORY | F-011 | Reject decision_type other than APPROVE | REJECT value invalid in approval-only schema | Candidate schema / independent approval-binding oracle | PASS — E-040; approval-decision/event/bootstrap candidate tests only; cryptographic signature and authority registry verification not implemented. |
+| NCGS-T-054 | MANDATORY | F-011 | Scope REQUIREMENT_SET requires nonempty requirement_ids | Incomplete scope invalid | Candidate schema / independent approval-binding oracle | PASS — E-040; approval-decision/event/bootstrap candidate tests only; cryptographic signature and authority registry verification not implemented. |
+| NCGS-T-055 | MANDATORY | F-011 | Signature envelope validates Ed25519 shape | Wrong algorithm rejected; cryptographic verification not claimed | Candidate schema / independent approval-binding oracle | PASS — E-040; approval-decision/event/bootstrap candidate tests only; cryptographic signature and authority registry verification not implemented. |
+| NCGS-T-056 | MANDATORY | F-011 | Approval event requires owner_decision_ref and owner_decision_sha256 | Either missing field invalid | Candidate schema / independent approval-binding oracle | PASS — E-040; approval-decision/event/bootstrap candidate tests only; cryptographic signature and authority registry verification not implemented. |
+| NCGS-T-057 | MANDATORY | F-011 | Exact approval decision/event binding positive vector | No semantic binding errors | Candidate schema / independent approval-binding oracle | PASS — E-040; approval-decision/event/bootstrap candidate tests only; cryptographic signature and authority registry verification not implemented. |
+| NCGS-T-058 | MANDATORY | F-011 | Decision artifact byte digest mismatch | DECISION_DIGEST_MISMATCH | Candidate schema / independent approval-binding oracle | PASS — E-040; approval-decision/event/bootstrap candidate tests only; cryptographic signature and authority registry verification not implemented. |
+| NCGS-T-059 | MANDATORY | F-011 | Decision reference mismatch | DECISION_REFERENCE_MISMATCH | Candidate schema / independent approval-binding oracle | PASS — E-040; approval-decision/event/bootstrap candidate tests only; cryptographic signature and authority registry verification not implemented. |
+| NCGS-T-060 | MANDATORY | F-011 | Contract revision mismatch | REVISION_MISMATCH | Candidate schema / independent approval-binding oracle | PASS — E-040; approval-decision/event/bootstrap candidate tests only; cryptographic signature and authority registry verification not implemented. |
+| NCGS-T-061 | MANDATORY | F-011 | Approver actor mismatch | APPROVER_ACTOR_MISMATCH | Candidate schema / independent approval-binding oracle | PASS — E-040; approval-decision/event/bootstrap candidate tests only; cryptographic signature and authority registry verification not implemented. |
+| NCGS-T-062 | MANDATORY | F-011 | Approver absent from authority snapshot | APPROVER_NOT_AUTHORIZED | Candidate schema / independent approval-binding oracle | PASS — E-040; approval-decision/event/bootstrap candidate tests only; cryptographic signature and authority registry verification not implemented. |
+| NCGS-T-063 | MANDATORY | F-011 | Approval event timestamp precedes decision | APPROVAL_EVENT_PRECEDES_DECISION | Candidate schema / independent approval-binding oracle | PASS — E-040; approval-decision/event/bootstrap candidate tests only; cryptographic signature and authority registry verification not implemented. |
+| NCGS-T-064 | MANDATORY | F-011 | AI/MIXED author requires matching human attestation | Missing or mismatched attestation rejected | Candidate schema / independent approval-binding oracle | PASS — E-040; approval-decision/event/bootstrap candidate tests only; cryptographic signature and authority registry verification not implemented. |
+| NCGS-T-065 | MANDATORY | F-011 | Approval event actor type/state/event guard | AI actor or non-approve event rejected | Candidate schema / independent approval-binding oracle | PASS — E-040; approval-decision/event/bootstrap candidate tests only; cryptographic signature and authority registry verification not implemented. |
+| NCGS-T-066 | MANDATORY | F-011 | Initial bootstrap manifest schema requires bootstrap_approval | Missing object invalid | Candidate schema / independent approval-binding oracle | PASS — E-040; approval-decision/event/bootstrap candidate tests only; cryptographic signature and authority registry verification not implemented. |
+| NCGS-T-067 | MANDATORY | F-011 | Bootstrap manifest binds exact decision and APPROVED event | No semantic binding errors | Candidate schema / independent approval-binding oracle | PASS — E-040; approval-decision/event/bootstrap candidate tests only; cryptographic signature and authority registry verification not implemented. |
+| NCGS-T-068 | MANDATORY | F-011 | Bootstrap decision digest mismatch | BOOTSTRAP_BINDING_MISMATCH | Candidate schema / independent approval-binding oracle | PASS — E-040; approval-decision/event/bootstrap candidate tests only; cryptographic signature and authority registry verification not implemented. |
+| NCGS-T-069 | MANDATORY | F-011 | Manifest transition_head equals approved event | Mismatch rejected | Candidate schema / independent approval-binding oracle | PASS — E-040; approval-decision/event/bootstrap candidate tests only; cryptographic signature and authority registry verification not implemented. |
+| NCGS-T-070 | MANDATORY | F-011 | Approved bootstrap contract cannot appear active before AC-018 gate | Premature active membership rejected | Candidate schema / independent approval-binding oracle | PASS — E-040; approval-decision/event/bootstrap candidate tests only; cryptographic signature and authority registry verification not implemented. |
+| NCGS-T-071 | MANDATORY | F-011 | Manifest has exactly one matching contract/revision/spec_hash entry | Zero or duplicate entries rejected | Candidate schema / independent approval-binding oracle | PASS — E-040; approval-decision/event/bootstrap candidate tests only; cryptographic signature and authority registry verification not implemented. |
+| NCGS-T-072 | MANDATORY | F-014 | Current reject event without owner_decision_ref | Counterexample: current schema accepts event; finding F-014 | Candidate schema / independent approval-binding oracle | PASS — E-040; approval-decision/event/bootstrap candidate tests only; cryptographic signature and authority registry verification not implemented. |
+| NCGS-T-073 | MANDATORY | F-011 | Current baseline manifest schema omits bootstrap_approval | Current schema gap confirmed | Candidate schema / independent approval-binding oracle | PASS — E-040; approval-decision/event/bootstrap candidate tests only; cryptographic signature and authority registry verification not implemented. |
 
 ### HRA-005 first execution failure preserved
 
@@ -142,13 +142,13 @@ On EAX head `59a458eeffe9f3be4c5bc563ae743effb4fa798a`: push run 49173257519/job
 
 Verified on EAX head `2390537f8efd556a067781d4f98206b7b9b138ef`: push run 49173447680/job 151269374369 SUCCESS (279 tests, 0.401s); PR run 49173454756/job 151269397877 SUCCESS (289 tests, 0.273s). All 23 approval-binding tests passed in both, including T-069 transition_head equality and T-072 current-schema reject counterexample. Push checkout SHA equals head. PR merge SHA `3a297c49981067cbbfde748222dba4380dcb7ede` has parents `46ffe107036aee3b8078387722dc10f7a75d6b98` + `2390537f8efd556a067781d4f98206b7b9b138ef`; Git Data API confirms. PR event base `5a913d...` remains separately labelled.
 
-| NCGS-T-074 | MANDATORY | F-012 | Documents tree inventory is recursive and not truncated | Path count equals captured complete tree count | Snapshot inventory test | NOT EXECUTED; CI PENDING |
-| NCGS-T-075 | MANDATORY | F-012 | Metadata sidecar presence | Snapshot classifies all .meta.json files; expected observed count is zero | Inventory classifier | NOT EXECUTED; CI PENDING |
-| NCGS-T-076 | MANDATORY | F-012 | Distinguish event schema from event records/catalogue | One event schema is present; no event instances/catalogue paths | Inventory classifier | NOT EXECUTED; CI PENDING |
-| NCGS-T-077 | MANDATORY | F-012 | Generated baseline manifest and pilot validation artifacts | No manifest instance or pilot report in snapshot | Inventory classifier | NOT EXECUTED; CI PENDING |
-| NCGS-T-078 | MANDATORY | F-012 | NCGS schema inventory | Exactly seven schema definitions in source tree | Inventory classifier | NOT EXECUTED; CI PENDING |
-| NCGS-T-079 | MANDATORY | F-012 | Inspect non-schema JSON artifacts for lifecycle/metadata record fields | Both non-schema JSON files lack event_id, event_hash, owner_decision_ref and meta_hash | Captured content-check evidence | NOT EXECUTED; CI PENDING |
-| NCGS-T-080 | MANDATORY | F-012 | Source snapshot identity binding | Repository/ref/commit/tree SHA match exact inventory source | Snapshot inventory test | NOT EXECUTED; CI PENDING |
+| NCGS-T-074 | MANDATORY | F-012 | Documents tree inventory is recursive and not truncated | Path count equals captured complete tree count | Snapshot inventory test | PASS — E-043; complete captured Documents tree inventory only; adoption gate remains unsatisfied. |
+| NCGS-T-075 | MANDATORY | F-012 | Metadata sidecar presence | Snapshot classifies all .meta.json files; expected observed count is zero | Inventory classifier | PASS — E-043; complete captured Documents tree inventory only; adoption gate remains unsatisfied. |
+| NCGS-T-076 | MANDATORY | F-012 | Distinguish event schema from event records/catalogue | One event schema is present; no event instances/catalogue paths | Inventory classifier | PASS — E-043; complete captured Documents tree inventory only; adoption gate remains unsatisfied. |
+| NCGS-T-077 | MANDATORY | F-012 | Generated baseline manifest and pilot validation artifacts | No manifest instance or pilot report in snapshot | Inventory classifier | PASS — E-043; complete captured Documents tree inventory only; adoption gate remains unsatisfied. |
+| NCGS-T-078 | MANDATORY | F-012 | NCGS schema inventory | Exactly seven schema definitions in source tree | Inventory classifier | PASS — E-043; complete captured Documents tree inventory only; adoption gate remains unsatisfied. |
+| NCGS-T-079 | MANDATORY | F-012 | Inspect non-schema JSON artifacts for lifecycle/metadata record fields | Both non-schema JSON files lack event_id, event_hash, owner_decision_ref and meta_hash | Captured content-check evidence | PASS — E-043; complete captured Documents tree inventory only; adoption gate remains unsatisfied. |
+| NCGS-T-080 | MANDATORY | F-012 | Source snapshot identity binding | Repository/ref/commit/tree SHA match exact inventory source | Snapshot inventory test | PASS — E-043; complete captured Documents tree inventory only; adoption gate remains unsatisfied. |
 
 ### NCGS-T-077 failed execution event — preserved
 
@@ -158,26 +158,26 @@ EAX head `8e0527f1f5389f6b12c84aa298b0c13bc090070b`: push run 49173995255/job 15
 
 Verified on EAX head `f03419e69a4a258ede9b59d451382da63663a5a7`: push run 49174217607/job 151271852891 SUCCESS (286 tests, 0.278s); PR run 49174221974/job 151271866715 SUCCESS (296 tests, 0.195s). All seven inventory tests passed in both. The earlier classifier false-positive failure E-042 remains preserved and corrected.
 
-| NCGS-T-092 | MANDATORY | F-007 | Strict and namespaced candidates harmonize duplicate AI provenance definitions | Required/properties/additionalProperties match between contract-record and evidence-bundle in both candidate policies | Candidate schema parity test | NOT EXECUTED; CI PENDING |
+| NCGS-T-092 | MANDATORY | F-007 | Strict and namespaced candidates harmonize duplicate AI provenance definitions | Required/properties/additionalProperties match between contract-record and evidence-bundle in both candidate policies | Candidate schema parity test | PASS — E-046; schema-extension candidate tests only; owner policy remains unselected. |
 
 ### NCGS-T-081..T-092 execution event — PASS
 
 Verified on EAX head `c368056bd4211dea5d75c6dcf3c903f6ff17269e`: push run 49175280110/job 151275240510 SUCCESS (298 tests, 0.491s); PR run 49175284981/job 151275255631 SUCCESS (308 tests, 0.434s). All 12 schema-policy tests passed in both. This includes exact 11-open/2-closed inventory, current unknown-property acceptance, strict and namespaced candidate rejection, extension-key validation, 14 schema meta-validations, conditional-fragment preservation, source AI provenance drift characterization, candidate AI provenance parity and signature shape comparison. Push checked out exact head. PR merge checkout `ab4a9a472de19fe130a4c5b3a840df8ea3bffd72` parents 46ffe... + c368056..., Git Data API confirmed. E-045 first parity assertion failure remains preserved.
 
-| NCGS-T-093 | MANDATORY | F-014 | Generic owner-decision schema accepts REJECT/REOPEN/WITHDRAW/REINSTATE | All four decision types validate | Owner-decision candidate schema / independent oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-094 | MANDATORY | F-014 | REJECT-specific decision profile | REJECT accepted; other decision types rejected | Owner-decision candidate schema / independent oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-095 | MANDATORY | F-014 | Owner decision requires exact contract/revision/spec_hash and decision maker | Missing required binding fields rejected | Owner-decision candidate schema / independent oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-096 | MANDATORY | F-014 | Candidate event requires owner decision ref and digest for all four transition types | Each transition valid with both; invalid if either absent | Owner-decision candidate schema / independent oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-097 | MANDATORY | F-014 | Positive owner-decision binding for all four transition types | No semantic errors | Owner-decision candidate schema / independent oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-098 | MANDATORY | F-014 | WITHDRAW permits each seven normative source states | All allowed source states accepted | Owner-decision candidate schema / independent oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-099 | MANDATORY | F-014 | Decision reference mismatch | DECISION_REFERENCE_MISMATCH | Owner-decision candidate schema / independent oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-100 | MANDATORY | F-014 | Decision digest mismatch | DECISION_DIGEST_MISMATCH | Owner-decision candidate schema / independent oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-101 | MANDATORY | F-014 | Contract revision mismatch | REVISION_MISMATCH | Owner-decision candidate schema / independent oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-102 | MANDATORY | F-014 | Decision maker absent from authorized-owner snapshot | DECISION_MAKER_NOT_AUTHORIZED | Owner-decision candidate schema / independent oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-103 | MANDATORY | F-014 | Event timestamp precedes owner decision | OWNER_DECISION_EVENT_PRECEDES_DECISION | Owner-decision candidate schema / independent oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-104 | MANDATORY | F-014 | HUMAN event writer differs from decision maker | HUMAN_EVENT_ACTOR_MISMATCH | Owner-decision candidate schema / independent oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-105 | MANDATORY | F-014 | Event type and decision type mismatch | DECISION_TYPE_EVENT_MISMATCH | Owner-decision candidate schema / independent oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-106 | MANDATORY | F-014 | Current source schema allows all four owner-decision transitions without reference | Counterexample accepted for reject/reopen/withdraw/reinstate | Owner-decision candidate schema / independent oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-093 | MANDATORY | F-014 | Generic owner-decision schema accepts REJECT/REOPEN/WITHDRAW/REINSTATE | All four decision types validate | Owner-decision candidate schema / independent oracle | PASS — E-050; owner-decision candidate tests only; trusted authority/signature services not implemented. |
+| NCGS-T-094 | MANDATORY | F-014 | REJECT-specific decision profile | REJECT accepted; other decision types rejected | Owner-decision candidate schema / independent oracle | PASS — E-050; owner-decision candidate tests only; trusted authority/signature services not implemented. |
+| NCGS-T-095 | MANDATORY | F-014 | Owner decision requires exact contract/revision/spec_hash and decision maker | Missing required binding fields rejected | Owner-decision candidate schema / independent oracle | PASS — E-050; owner-decision candidate tests only; trusted authority/signature services not implemented. |
+| NCGS-T-096 | MANDATORY | F-014 | Candidate event requires owner decision ref and digest for all four transition types | Each transition valid with both; invalid if either absent | Owner-decision candidate schema / independent oracle | PASS — E-050; owner-decision candidate tests only; trusted authority/signature services not implemented. |
+| NCGS-T-097 | MANDATORY | F-014 | Positive owner-decision binding for all four transition types | No semantic errors | Owner-decision candidate schema / independent oracle | PASS — E-050; owner-decision candidate tests only; trusted authority/signature services not implemented. |
+| NCGS-T-098 | MANDATORY | F-014 | WITHDRAW permits each seven normative source states | All allowed source states accepted | Owner-decision candidate schema / independent oracle | PASS — E-050; owner-decision candidate tests only; trusted authority/signature services not implemented. |
+| NCGS-T-099 | MANDATORY | F-014 | Decision reference mismatch | DECISION_REFERENCE_MISMATCH | Owner-decision candidate schema / independent oracle | PASS — E-050; owner-decision candidate tests only; trusted authority/signature services not implemented. |
+| NCGS-T-100 | MANDATORY | F-014 | Decision digest mismatch | DECISION_DIGEST_MISMATCH | Owner-decision candidate schema / independent oracle | PASS — E-050; owner-decision candidate tests only; trusted authority/signature services not implemented. |
+| NCGS-T-101 | MANDATORY | F-014 | Contract revision mismatch | REVISION_MISMATCH | Owner-decision candidate schema / independent oracle | PASS — E-050; owner-decision candidate tests only; trusted authority/signature services not implemented. |
+| NCGS-T-102 | MANDATORY | F-014 | Decision maker absent from authorized-owner snapshot | DECISION_MAKER_NOT_AUTHORIZED | Owner-decision candidate schema / independent oracle | PASS — E-050; owner-decision candidate tests only; trusted authority/signature services not implemented. |
+| NCGS-T-103 | MANDATORY | F-014 | Event timestamp precedes owner decision | OWNER_DECISION_EVENT_PRECEDES_DECISION | Owner-decision candidate schema / independent oracle | PASS — E-050; owner-decision candidate tests only; trusted authority/signature services not implemented. |
+| NCGS-T-104 | MANDATORY | F-014 | HUMAN event writer differs from decision maker | HUMAN_EVENT_ACTOR_MISMATCH | Owner-decision candidate schema / independent oracle | PASS — E-050; owner-decision candidate tests only; trusted authority/signature services not implemented. |
+| NCGS-T-105 | MANDATORY | F-014 | Event type and decision type mismatch | DECISION_TYPE_EVENT_MISMATCH | Owner-decision candidate schema / independent oracle | PASS — E-050; owner-decision candidate tests only; trusted authority/signature services not implemented. |
+| NCGS-T-106 | MANDATORY | F-014 | Current source schema allows all four owner-decision transitions without reference | Counterexample accepted for reject/reopen/withdraw/reinstate | Owner-decision candidate schema / independent oracle | PASS — E-050; owner-decision candidate tests only; trusted authority/signature services not implemented. |
 
 ### NCGS-T-093..T-106 execution event — PASS
 
@@ -191,15 +191,15 @@ Verified on EAX head `a143eeb9448550b0e71b6cfa2250e3d03465b0cf`: push run 491764
 
 Verified on EAX head `f7f45bacafd7fbe7733afa06343fb7c938eceea2`: push run 49177256815/job 151281525860 SUCCESS (332 tests, 0.726s); PR run 49177263838/job 151281549326 SUCCESS (342 tests, 0.889s). All 20 graph-governance tests passed in both. Coverage includes supersession cycles/self-loops and exact cycle membership, configurable reciprocity, hard-prerequisite readiness/bootstrap, lifecycle impact for WITHDRAWN/SUPERSEDED/DEPRECATED, migration and sunset rules, no state mutation, and activation/release blocking. PR merge checkout `df1d352f9e621ee8d19e920c4f262943bae1c057` parents 46ffe... + f7f45..., Git Data API confirmed.
 
-| NCGS-T-127 | MANDATORY | F-010/F-007 | Integrated strict and namespaced schemas pass Draft 2020-12 | Both full contract-record candidates meta-valid | Integrated relation/schema policy tests | NOT EXECUTED; CI PENDING |
-| NCGS-T-128 | MANDATORY | F-010 | Integrated schemas retain source/target requirement IDs and exit condition | Missing any field rejected | Integrated relation/schema policy tests | NOT EXECUTED; CI PENDING |
-| NCGS-T-129 | MANDATORY | F-010/F-007 | Strict integrated relation object rejects unknown direct fields | Unexpected field rejected | Integrated relation/schema policy tests | NOT EXECUTED; CI PENDING |
-| NCGS-T-130 | MANDATORY | F-010/F-007 | Namespaced integrated relation object rejects unknown direct fields | Unexpected direct field rejected | Integrated relation/schema policy tests | NOT EXECUTED; CI PENDING |
-| NCGS-T-131 | MANDATORY | F-010/F-007 | Namespaced integrated relation object accepts x-* extension | Declared extension accepted | Integrated relation/schema policy tests | NOT EXECUTED; CI PENDING |
-| NCGS-T-132 | MANDATORY | F-010/F-007 | Namespaced integrated relation object rejects unregistered extension key | Unregistered key rejected | Integrated relation/schema policy tests | NOT EXECUTED; CI PENDING |
-| NCGS-T-133 | MANDATORY | F-010/F-007 | Integrated schemas preserve AI provenance minLength harmonization | Four fields remain minLength:1 | Integrated relation/schema policy tests | NOT EXECUTED; CI PENDING |
-| NCGS-T-134 | MANDATORY | F-010 | dependency_type optionality remains explicit in both candidates | Absent dependency_type accepted pending owner resolution | Integrated relation/schema policy tests | NOT EXECUTED; CI PENDING |
-| NCGS-T-135 | MANDATORY | F-010/F-007 | Integrated relation object boundary is closed in both candidates | additionalProperties:false | Integrated relation/schema policy tests | NOT EXECUTED; CI PENDING |
+| NCGS-T-127 | MANDATORY | F-010/F-007 | Integrated strict and namespaced schemas pass Draft 2020-12 | Both full contract-record candidates meta-valid | Integrated relation/schema policy tests | PASS — E-056; integrated relation/schema candidate tests only; not normative. |
+| NCGS-T-128 | MANDATORY | F-010 | Integrated schemas retain source/target requirement IDs and exit condition | Missing any field rejected | Integrated relation/schema policy tests | PASS — E-056; integrated relation/schema candidate tests only; not normative. |
+| NCGS-T-129 | MANDATORY | F-010/F-007 | Strict integrated relation object rejects unknown direct fields | Unexpected field rejected | Integrated relation/schema policy tests | PASS — E-056; integrated relation/schema candidate tests only; not normative. |
+| NCGS-T-130 | MANDATORY | F-010/F-007 | Namespaced integrated relation object rejects unknown direct fields | Unexpected direct field rejected | Integrated relation/schema policy tests | PASS — E-056; integrated relation/schema candidate tests only; not normative. |
+| NCGS-T-131 | MANDATORY | F-010/F-007 | Namespaced integrated relation object accepts x-* extension | Declared extension accepted | Integrated relation/schema policy tests | PASS — E-056; integrated relation/schema candidate tests only; not normative. |
+| NCGS-T-132 | MANDATORY | F-010/F-007 | Namespaced integrated relation object rejects unregistered extension key | Unregistered key rejected | Integrated relation/schema policy tests | PASS — E-056; integrated relation/schema candidate tests only; not normative. |
+| NCGS-T-133 | MANDATORY | F-010/F-007 | Integrated schemas preserve AI provenance minLength harmonization | Four fields remain minLength:1 | Integrated relation/schema policy tests | PASS — E-056; integrated relation/schema candidate tests only; not normative. |
+| NCGS-T-134 | MANDATORY | F-010 | dependency_type optionality remains explicit in both candidates | Absent dependency_type accepted pending owner resolution | Integrated relation/schema policy tests | PASS — E-056; integrated relation/schema candidate tests only; not normative. |
+| NCGS-T-135 | MANDATORY | F-010/F-007 | Integrated relation object boundary is closed in both candidates | additionalProperties:false | Integrated relation/schema policy tests | PASS — E-056; integrated relation/schema candidate tests only; not normative. |
 
 ### NCGS-T-107..T-126 corrected-fixture execution event — PASS
 
@@ -209,146 +209,146 @@ Verified on EAX head `08ee40cc12e8eb64de1e7af4c814e339c3bb6b23`: push run 491774
 
 Verified on EAX head `351b65676d360899ce35f766c178e15aa5c996b8`: push run 49177737891/job 151283061167 SUCCESS (341 tests, 0.640s); PR run 49177743557/job 151283078163 SUCCESS (351 tests, 0.405s). All nine integration tests and all 15 relation-oracle tests passed in both. PR merge checkout `24b13dd32b7570a5173d8cd07d7048f23ccc1781` parents 46ffe... + 351b656..., Git Data API confirmed.
 
-| NCGS-T-136 | MANDATORY | F-016/AC-017 | RFC 8785 Appendix B binary64 number vectors | All finite vectors canonicalize to exact expected bytes | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-137 | MANDATORY | F-016/AC-017 | RFC §3.2.2 primitive serialization example | Exact JCS bytes match RFC example | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-138 | MANDATORY | F-016/AC-017 | UTF-16 code-unit property ordering | Supplementary key sorts before U+E000 | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-139 | MANDATORY | F-016/AC-017 | Non-finite numbers rejected | NaN and infinities rejected | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-140 | MANDATORY | F-016/AC-017 | Lone surrogate rejected | Invalid Unicode rejected | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-141 | MANDATORY | F-016/AC-017 | Node/Python parity on RFC primitive sample | Identical canonical bytes | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-142 | MANDATORY | F-016/AC-017 | Node/Python parity on Appendix B number edge cases | Identical canonical bytes | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-143 | MANDATORY | F-016/AC-017 | Node/Python parity on UTF-16 property order | Identical canonical bytes | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-144 | MANDATORY | F-016/AC-016 | Valid two-event hash chain | No chain errors; expected head hash | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-145 | MANDATORY | F-016/AC-016 | event_hash omitted from its own hash input | Changing event_hash alone does not change computed digest | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-146 | MANDATORY | F-016/AC-016 | previous_event_hash retained in hash input | Changing previous hash changes computed digest | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-147 | MANDATORY | F-016/AC-016 | Previous hash linkage break | PREVIOUS_EVENT_HASH_MISMATCH | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-148 | MANDATORY | F-016/AC-016 | Event body tampering | EVENT_HASH_MISMATCH | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-149 | MANDATORY | F-016/AC-016 | Sequence gap | SEQUENCE_NOT_CONTIGUOUS | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-150 | MANDATORY | F-016/AC-016 | Genesis must be INITIALIZE | GENESIS_NOT_INITIALIZE | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-151 | MANDATORY | F-016/AC-016 | Duplicate event ID rejected | DUPLICATE_EVENT_ID | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-152 | MANDATORY | F-016/AC-016 | Contract/revision/spec_hash identity fixed within chain | CHAIN_IDENTITY_MISMATCH | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-153 | MANDATORY | F-016/AC-016 | Duplicate JSON keys rejected | DuplicatePropertyError | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-154 | MANDATORY | F-016/AC-016 | Invalid UTF-8 rejected | UnicodeDecodeError | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-155 | MANDATORY | F-016/AC-016 | Empty chain rejected | EMPTY_EVENT_CHAIN | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-156 | MANDATORY | F-016/AC-016 | Input order is not silently sorted | Genesis/linkage errors on reversed input | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-157 | MANDATORY | F-016/AC-016 | Genesis previous_event_hash field explicitly present and null | Missing field rejected | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-158 | MANDATORY | F-016/AC-016 | Genesis from_state field explicitly present and null | Missing field rejected | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-159 | MANDATORY | F-016/AC-016 | Non-finite number in raw event rejected | INVALID_EVENT_JSON | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
-| NCGS-T-160 | MANDATORY | F-016/AC-016 | Lone surrogate in raw event rejected by JCS | JCS_CANONICALIZATION_FAILED | Event-chain/JCS candidate oracle | NOT EXECUTED; CI PENDING |
+| NCGS-T-136 | MANDATORY | F-016/AC-017 | RFC 8785 Appendix B binary64 number vectors | All finite vectors canonicalize to exact expected bytes | Event-chain/JCS candidate oracle | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
+| NCGS-T-137 | MANDATORY | F-016/AC-017 | RFC §3.2.2 primitive serialization example | Exact JCS bytes match RFC example | Event-chain/JCS candidate oracle | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
+| NCGS-T-138 | MANDATORY | F-016/AC-017 | UTF-16 code-unit property ordering | Supplementary key sorts before U+E000 | Event-chain/JCS candidate oracle | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
+| NCGS-T-139 | MANDATORY | F-016/AC-017 | Non-finite numbers rejected | NaN and infinities rejected | Event-chain/JCS candidate oracle | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
+| NCGS-T-140 | MANDATORY | F-016/AC-017 | Lone surrogate rejected | Invalid Unicode rejected | Event-chain/JCS candidate oracle | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
+| NCGS-T-141 | MANDATORY | F-016/AC-017 | Node/Python parity on RFC primitive sample | Identical canonical bytes | Event-chain/JCS candidate oracle | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
+| NCGS-T-142 | MANDATORY | F-016/AC-017 | Node/Python parity on Appendix B number edge cases | Identical canonical bytes | Event-chain/JCS candidate oracle | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
+| NCGS-T-143 | MANDATORY | F-016/AC-017 | Node/Python parity on UTF-16 property order | Identical canonical bytes | Event-chain/JCS candidate oracle | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
+| NCGS-T-144 | MANDATORY | F-016/AC-016 | Valid two-event hash chain | No chain errors; expected head hash | Event-chain/JCS candidate oracle | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
+| NCGS-T-145 | MANDATORY | F-016/AC-016 | event_hash omitted from its own hash input | Changing event_hash alone does not change computed digest | Event-chain/JCS candidate oracle | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
+| NCGS-T-146 | MANDATORY | F-016/AC-016 | previous_event_hash retained in hash input | Changing previous hash changes computed digest | Event-chain/JCS candidate oracle | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
+| NCGS-T-147 | MANDATORY | F-016/AC-016 | Previous hash linkage break | PREVIOUS_EVENT_HASH_MISMATCH | Event-chain/JCS candidate oracle | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
+| NCGS-T-148 | MANDATORY | F-016/AC-016 | Event body tampering | EVENT_HASH_MISMATCH | Event-chain/JCS candidate oracle | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
+| NCGS-T-149 | MANDATORY | F-016/AC-016 | Sequence gap | SEQUENCE_NOT_CONTIGUOUS | Event-chain/JCS candidate oracle | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
+| NCGS-T-150 | MANDATORY | F-016/AC-016 | Genesis must be INITIALIZE | GENESIS_NOT_INITIALIZE | Event-chain/JCS candidate oracle | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
+| NCGS-T-151 | MANDATORY | F-016/AC-016 | Duplicate event ID rejected | DUPLICATE_EVENT_ID | Event-chain/JCS candidate oracle | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
+| NCGS-T-152 | MANDATORY | F-016/AC-016 | Contract/revision/spec_hash identity fixed within chain | CHAIN_IDENTITY_MISMATCH | Event-chain/JCS candidate oracle | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
+| NCGS-T-153 | MANDATORY | F-016/AC-016 | Duplicate JSON keys rejected | DuplicatePropertyError | Event-chain/JCS candidate oracle | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
+| NCGS-T-154 | MANDATORY | F-016/AC-016 | Invalid UTF-8 rejected | UnicodeDecodeError | Event-chain/JCS candidate oracle | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
+| NCGS-T-155 | MANDATORY | F-016/AC-016 | Empty chain rejected | EMPTY_EVENT_CHAIN | Event-chain/JCS candidate oracle | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
+| NCGS-T-156 | MANDATORY | F-016/AC-016 | Input order is not silently sorted | Genesis/linkage errors on reversed input | Event-chain/JCS candidate oracle | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
+| NCGS-T-157 | MANDATORY | F-016/AC-016 | Genesis previous_event_hash field explicitly present and null | Missing field rejected | Event-chain/JCS candidate oracle | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
+| NCGS-T-158 | MANDATORY | F-016/AC-016 | Genesis from_state field explicitly present and null | Missing field rejected | Event-chain/JCS candidate oracle | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
+| NCGS-T-159 | MANDATORY | F-016/AC-016 | Non-finite number in raw event rejected | INVALID_EVENT_JSON | Event-chain/JCS candidate oracle | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
+| NCGS-T-160 | MANDATORY | F-016/AC-016 | Lone surrogate in raw event rejected by JCS | JCS_CANONICALIZATION_FAILED | Event-chain/JCS candidate oracle | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
 
-| NCGS-T-161 | MANDATORY | F-016/AC-016/AC-017 | Owner-decision event schema is Draft 2020-12 valid | Schema check succeeds | Event-chain/JCS candidate oracle | PASS — E-058 |
-| NCGS-T-162 | MANDATORY | F-014/F-016/AC-016 | Approve/reject/reopen/withdraw/reinstate events with reference and digest follow valid state path | All five valid event chains verify | Event-chain/JCS candidate oracle + owner-decision schema | PASS — E-058 |
-| NCGS-T-163 | MANDATORY | F-014/F-016/AC-016 | Missing owner_decision_ref on any of five owner-controlled transitions | Schema validation rejects each event | Event-chain/JCS candidate oracle + owner-decision schema | PASS — E-058 |
-| NCGS-T-164 | MANDATORY | F-014/F-016/AC-016 | Missing owner_decision_sha256 on any of five owner-controlled transitions | Schema validation rejects each event | Event-chain/JCS candidate oracle + owner-decision schema | PASS — E-058 |
-| NCGS-T-165 | MANDATORY | F-016/AC-016 | Invalid occurred_at date-time format | EVENT_SCHEMA_INVALID:occurred_at:format | Event-chain/JCS candidate oracle + FormatChecker | PASS — E-058 |
-| NCGS-T-166 | MANDATORY | F-016/AC-016 | Event from_state differs from preceding event to_state | STATE_CHAIN_DISCONTINUITY | Event-chain/JCS candidate oracle | PASS — E-058 |
+| NCGS-T-161 | MANDATORY | F-016/AC-016/AC-017 | Owner-decision event schema is Draft 2020-12 valid | Schema check succeeds | Event-chain/JCS candidate oracle | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
+| NCGS-T-162 | MANDATORY | F-014/F-016/AC-016 | Approve/reject/reopen/withdraw/reinstate events with reference and digest follow valid state path | All five valid event chains verify | Event-chain/JCS candidate oracle + owner-decision schema | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
+| NCGS-T-163 | MANDATORY | F-014/F-016/AC-016 | Missing owner_decision_ref on any of five owner-controlled transitions | Schema validation rejects each event | Event-chain/JCS candidate oracle + owner-decision schema | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
+| NCGS-T-164 | MANDATORY | F-014/F-016/AC-016 | Missing owner_decision_sha256 on any of five owner-controlled transitions | Schema validation rejects each event | Event-chain/JCS candidate oracle + owner-decision schema | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
+| NCGS-T-165 | MANDATORY | F-016/AC-016 | Invalid occurred_at date-time format | EVENT_SCHEMA_INVALID:occurred_at:format | Event-chain/JCS candidate oracle + FormatChecker | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
+| NCGS-T-166 | MANDATORY | F-016/AC-016 | Event from_state differs from preceding event to_state | STATE_CHAIN_DISCONTINUITY | Event-chain/JCS candidate oracle | PASS — E-059; event-chain/JCS candidate tests only; same-OS cross-implementation parity, not cross-platform or end-to-end AC-016/017. |
 
-| NCGS-T-167 | MANDATORY | F-017/AC-016 | Empty store accepts valid INITIALIZE genesis | One event appended; next sequence 1 | Append-only event-store model | PASS — E-060 |
-| NCGS-T-168 | MANDATORY | F-017/AC-016 | Valid next event appended | Sequence increments; hash head advances | Append-only event-store model | PASS — E-060 |
-| NCGS-T-169 | MANDATORY | F-017/AC-016 | Append preserves prior raw event bytes as exact prefix | Old event tuple is unchanged prefix of new snapshot | Append-only event-store model | PASS — E-060 |
-| NCGS-T-170 | MANDATORY | F-017/AC-016 | Snapshot and append input are immutable | Input snapshot unchanged after accepted append | Append-only event-store model | PASS — E-060 |
-| NCGS-T-171 | MANDATORY | F-017/AC-016 | Stale compare-and-swap writer | STALE_EXPECTED_HEAD | Append-only event-store model | PASS — E-060 |
-| NCGS-T-172 | MANDATORY | F-016/F-017/AC-016 | Truncated valid prefix without external anchor | Self-contained chain verifier returns no errors (counterexample) | Event-chain verifier / append-only model | PASS — E-060 |
-| NCGS-T-173 | MANDATORY | F-017/AC-016 | Truncated snapshot against trusted head and sequence | TRUSTED_HEAD_MISMATCH and TRUSTED_SEQUENCE_MISMATCH | Append-only event-store model | PASS — E-060 |
-| NCGS-T-174 | MANDATORY | F-017/AC-016 | Wrong trusted head | TRUSTED_HEAD_MISMATCH | Append-only event-store model | PASS — E-060 |
-| NCGS-T-175 | MANDATORY | F-017/AC-016 | Wrong trusted sequence | TRUSTED_SEQUENCE_MISMATCH | Append-only event-store model | PASS — E-060 |
-| NCGS-T-176 | MANDATORY | F-017/AC-016 | Candidate sequence gap | CANDIDATE_SEQUENCE_NOT_NEXT | Append-only event-store model | PASS — E-060 |
-| NCGS-T-177 | MANDATORY | F-017/AC-016 | Candidate previous hash mismatch | CANDIDATE_PREVIOUS_HASH_MISMATCH | Append-only event-store model | PASS — E-060 |
-| NCGS-T-178 | MANDATORY | F-017/AC-016 | Contract/revision/spec_hash drift | CANDIDATE_IDENTITY_MISMATCH | Append-only event-store model | PASS — E-060 |
-| NCGS-T-179 | MANDATORY | F-017/AC-016 | Duplicate event ID replay | DUPLICATE_EVENT_ID | Append-only event-store model | PASS — E-060 |
-| NCGS-T-180 | MANDATORY | F-016/F-017/AC-016 | Tampered event hash | EVENT_HASH_MISMATCH | Append-only event-store model | PASS — E-060 |
-| NCGS-T-181 | MANDATORY | F-016/F-017/AC-016 | Schema-invalid candidate event | EVENT_SCHEMA_INVALID | Append-only event-store model | PASS — E-060 |
-| NCGS-T-182 | MANDATORY | F-017/AC-016 | Candidate must be raw bytes | CANDIDATE_EVENT_NOT_RAW_BYTES | Append-only event-store model | PASS — E-060 |
-| NCGS-T-183 | MANDATORY | F-017/AC-016 | Invalid existing snapshot fails closed | EXISTING_STORE_INVALID | Append-only event-store model | PASS — E-060 |
-| NCGS-T-184 | MANDATORY | F-017/AC-016 | Event collection must be immutable tuple of bytes | Mutable/list event collection rejected | Append-only event-store model | PASS — E-060 |
+| NCGS-T-167 | MANDATORY | F-017/AC-016 | Empty store accepts valid INITIALIZE genesis | One event appended; next sequence 1 | Append-only event-store model | PASS — E-060; abstract append-only protocol model only. |
+| NCGS-T-168 | MANDATORY | F-017/AC-016 | Valid next event appended | Sequence increments; hash head advances | Append-only event-store model | PASS — E-060; abstract append-only protocol model only. |
+| NCGS-T-169 | MANDATORY | F-017/AC-016 | Append preserves prior raw event bytes as exact prefix | Old event tuple is unchanged prefix of new snapshot | Append-only event-store model | PASS — E-060; abstract append-only protocol model only. |
+| NCGS-T-170 | MANDATORY | F-017/AC-016 | Snapshot and append input are immutable | Input snapshot unchanged after accepted append | Append-only event-store model | PASS — E-060; abstract append-only protocol model only. |
+| NCGS-T-171 | MANDATORY | F-017/AC-016 | Stale compare-and-swap writer | STALE_EXPECTED_HEAD | Append-only event-store model | PASS — E-060; abstract append-only protocol model only. |
+| NCGS-T-172 | MANDATORY | F-016/F-017/AC-016 | Truncated valid prefix without external anchor | Self-contained chain verifier returns no errors (counterexample) | Event-chain verifier / append-only model | PASS — E-060; abstract append-only protocol model only. |
+| NCGS-T-173 | MANDATORY | F-017/AC-016 | Truncated snapshot against trusted head and sequence | TRUSTED_HEAD_MISMATCH and TRUSTED_SEQUENCE_MISMATCH | Append-only event-store model | PASS — E-060; abstract append-only protocol model only. |
+| NCGS-T-174 | MANDATORY | F-017/AC-016 | Wrong trusted head | TRUSTED_HEAD_MISMATCH | Append-only event-store model | PASS — E-060; abstract append-only protocol model only. |
+| NCGS-T-175 | MANDATORY | F-017/AC-016 | Wrong trusted sequence | TRUSTED_SEQUENCE_MISMATCH | Append-only event-store model | PASS — E-060; abstract append-only protocol model only. |
+| NCGS-T-176 | MANDATORY | F-017/AC-016 | Candidate sequence gap | CANDIDATE_SEQUENCE_NOT_NEXT | Append-only event-store model | PASS — E-060; abstract append-only protocol model only. |
+| NCGS-T-177 | MANDATORY | F-017/AC-016 | Candidate previous hash mismatch | CANDIDATE_PREVIOUS_HASH_MISMATCH | Append-only event-store model | PASS — E-060; abstract append-only protocol model only. |
+| NCGS-T-178 | MANDATORY | F-017/AC-016 | Contract/revision/spec_hash drift | CANDIDATE_IDENTITY_MISMATCH | Append-only event-store model | PASS — E-060; abstract append-only protocol model only. |
+| NCGS-T-179 | MANDATORY | F-017/AC-016 | Duplicate event ID replay | DUPLICATE_EVENT_ID | Append-only event-store model | PASS — E-060; abstract append-only protocol model only. |
+| NCGS-T-180 | MANDATORY | F-016/F-017/AC-016 | Tampered event hash | EVENT_HASH_MISMATCH | Append-only event-store model | PASS — E-060; abstract append-only protocol model only. |
+| NCGS-T-181 | MANDATORY | F-016/F-017/AC-016 | Schema-invalid candidate event | EVENT_SCHEMA_INVALID | Append-only event-store model | PASS — E-060; abstract append-only protocol model only. |
+| NCGS-T-182 | MANDATORY | F-017/AC-016 | Candidate must be raw bytes | CANDIDATE_EVENT_NOT_RAW_BYTES | Append-only event-store model | PASS — E-060; abstract append-only protocol model only. |
+| NCGS-T-183 | MANDATORY | F-017/AC-016 | Invalid existing snapshot fails closed | EXISTING_STORE_INVALID | Append-only event-store model | PASS — E-060; abstract append-only protocol model only. |
+| NCGS-T-184 | MANDATORY | F-017/AC-016 | Event collection must be immutable tuple of bytes | Mutable/list event collection rejected | Append-only event-store model | PASS — E-060; abstract append-only protocol model only. |
 
-| NCGS-T-185 | MANDATORY | F-017/AC-016 | SQLite store accepts genesis and next event | Sequence and head advance; chain validates | SQLite event-store prototype | PASS — E-061 |
-| NCGS-T-186 | MANDATORY | F-017/AC-016 | Raw event bytes survive close/reopen | Exact byte-for-byte records retained | SQLite event-store prototype | PASS — E-061 |
-| NCGS-T-187 | MANDATORY | F-017/AC-016 | Event-row UPDATE and DELETE | LIFECYCLE_EVENT_IMMUTABLE trigger aborts | SQLite event-store prototype | PASS — E-061 |
-| NCGS-T-188 | MANDATORY | F-017/AC-016 | Store identity UPDATE and DELETE | STORE_IDENTITY_IMMUTABLE / STORE_META_IMMUTABLE | SQLite event-store prototype | PASS — E-061 |
-| NCGS-T-189 | MANDATORY | F-017/AC-016 | Stale second connection append | STALE_WRITE rejected after winner commits | SQLite event-store prototype | PASS — E-061 |
-| NCGS-T-190 | MANDATORY | F-017/AC-016 | Metadata update fails after event insert | Transaction rollback leaves event and metadata unchanged | SQLite event-store prototype | PASS — E-061 |
-| NCGS-T-191 | MANDATORY | F-017/F-018/AC-016 | Truncation after trigger bypass | External head+sequence detects truncated database | SQLite event-store prototype | PASS — E-061 |
-| NCGS-T-192 | MANDATORY | F-018/AC-016 | Reopen with stale checkpoint | STORE_HEAD_DIFFERS_FROM_TRUSTED_CHECKPOINT | SQLite event-store prototype | PASS — E-061 |
-| NCGS-T-193 | MANDATORY | F-017/AC-016 | Invalid candidate event | Append rejected; persisted snapshot unchanged | SQLite event-store prototype | PASS — E-061 |
-| NCGS-T-194 | MANDATORY | F-016/F-017/AC-016 | Schema-invalid candidate | Append rejected and transaction remains unchanged | SQLite event-store prototype | PASS — E-061 |
-| NCGS-T-195 | MANDATORY | F-017/AC-016 | Duplicate event ID | Append rejected; database unchanged | SQLite event-store prototype | PASS — E-061 |
-| NCGS-T-196 | MANDATORY | F-017/AC-016 | Stored raw event disagrees with row metadata | EVENT_ROW_METADATA_MISMATCH | SQLite event-store prototype | PASS — E-061 |
-| NCGS-T-197 | MANDATORY | F-017/AC-016 | Generation projection increments | Exactly one increment per committed append | SQLite event-store prototype | PASS — E-061 |
-| NCGS-T-198 | MANDATORY | F-017/AC-016 | Reopen with wrong contract identity | STORE_IDENTITY_MISMATCH | SQLite event-store prototype | PASS — E-061 |
-
-
-| NCGS-T-199 | MANDATORY | F-017/F-018/AC-016 | Local prepare must not commit lifecycle state | Local and witness heads unchanged; pending record only | HRA-014 witness protocol model | PASS — E-066 |
-| NCGS-T-200 | MANDATORY | F-017/F-018/AC-016 | Witness append is the commit linearization point | Witness advances before local finalize | HRA-014 witness protocol model | PASS — E-066 |
-| NCGS-T-201 | MANDATORY | F-017/F-018/AC-016 | Crash after local prepare | No authoritative event; pending remains uncommitted | HRA-014 recovery model | PASS — E-066 |
-| NCGS-T-202 | MANDATORY | F-017/F-018/AC-016 | Prepared event retry after restart | Exact event can be reconciled idempotently | HRA-014 recovery model | PASS — E-066 |
-| NCGS-T-203 | MANDATORY | F-017/F-018/AC-016 | Crash after witness append before local ack | Recovery replays committed witness payload | HRA-014 recovery model | PASS — E-066 |
-| NCGS-T-204 | MANDATORY | F-017/F-018/AC-016 | Lost witness response | Retry by event ID returns same receipt | HRA-014 witness protocol model | PASS — E-066 |
-| NCGS-T-205 | MANDATORY | F-017/F-018/AC-016 | Same event ID with different bytes | Event ID conflict rejected | HRA-014 witness protocol model | PASS — E-066 |
-| NCGS-T-206 | MANDATORY | F-017/F-018/AC-016 | Two writers use the same expected head | At most one distinct event commits | HRA-014 witness protocol model | PASS — E-066 |
-| NCGS-T-207 | MANDATORY | F-017/AC-016 | Sequence gap | Append rejected without witness mutation | HRA-014 witness protocol model | PASS — E-066 |
-| NCGS-T-208 | MANDATORY | F-017/AC-016 | Previous event hash mismatch | Append rejected without witness mutation | HRA-014 witness protocol model | PASS — E-066 |
-| NCGS-T-209 | MANDATORY | F-017/F-018/AC-016 | Exact raw-byte custody | Witness payload and digest match exact input bytes | HRA-014 witness protocol model | PASS — E-066 |
-| NCGS-T-210 | MANDATORY | F-017/F-018/AC-016 | Recovery replays witness suffix | Local projection catches up to witness | HRA-014 recovery model | PASS — E-066 |
-| NCGS-T-211 | MANDATORY | F-017/F-018/AC-016 | Local database loss | Projection reconstructed from witness payloads | HRA-014 recovery model | PASS — E-066 |
-| NCGS-T-212 | MANDATORY | F-017/F-018/AC-016 | Local committed prefix mismatch | Local projection quarantined | HRA-014 recovery model | PASS — E-066 |
-| NCGS-T-213 | MANDATORY | F-017/F-018/AC-016 | Local projection ahead of witness | Local projection quarantined | HRA-014 recovery model | PASS — E-066 |
-| NCGS-T-214 | MANDATORY | F-017/F-018/AC-016 | Conflicting local pending event | Conflicting pending event quarantined; witness event wins | HRA-014 recovery model | PASS — E-066 |
-| NCGS-T-215 | MANDATORY | F-018/AC-016 | Witness unavailable | Append/recovery fail closed | HRA-014 witness protocol model | PASS — E-066 |
-| NCGS-T-216 | MANDATORY | F-018/AC-016 | Witness rollback against independent anchor | Rollback/head mismatch detected | HRA-014 witness protocol model | PASS — E-066 |
-| NCGS-T-217 | MANDATORY | F-018/AC-016 | Witness payload digest tampering | Witness integrity check fails | HRA-014 witness protocol model | PASS — E-066 |
-| NCGS-T-218 | MANDATORY | F-018/AC-016 | Duplicate JSON identity keys | Event envelope rejected | HRA-014 witness protocol model | PASS — E-066 |
+| NCGS-T-185 | MANDATORY | F-017/AC-016 | SQLite store accepts genesis and next event | Sequence and head advance; chain validates | SQLite event-store prototype | PASS — E-061; SQLite store prototype only; no independent witness custody. |
+| NCGS-T-186 | MANDATORY | F-017/AC-016 | Raw event bytes survive close/reopen | Exact byte-for-byte records retained | SQLite event-store prototype | PASS — E-061; SQLite store prototype only; no independent witness custody. |
+| NCGS-T-187 | MANDATORY | F-017/AC-016 | Event-row UPDATE and DELETE | LIFECYCLE_EVENT_IMMUTABLE trigger aborts | SQLite event-store prototype | PASS — E-061; SQLite store prototype only; no independent witness custody. |
+| NCGS-T-188 | MANDATORY | F-017/AC-016 | Store identity UPDATE and DELETE | STORE_IDENTITY_IMMUTABLE / STORE_META_IMMUTABLE | SQLite event-store prototype | PASS — E-061; SQLite store prototype only; no independent witness custody. |
+| NCGS-T-189 | MANDATORY | F-017/AC-016 | Stale second connection append | STALE_WRITE rejected after winner commits | SQLite event-store prototype | PASS — E-061; SQLite store prototype only; no independent witness custody. |
+| NCGS-T-190 | MANDATORY | F-017/AC-016 | Metadata update fails after event insert | Transaction rollback leaves event and metadata unchanged | SQLite event-store prototype | PASS — E-061; SQLite store prototype only; no independent witness custody. |
+| NCGS-T-191 | MANDATORY | F-017/F-018/AC-016 | Truncation after trigger bypass | External head+sequence detects truncated database | SQLite event-store prototype | PASS — E-061; SQLite store prototype only; no independent witness custody. |
+| NCGS-T-192 | MANDATORY | F-018/AC-016 | Reopen with stale checkpoint | STORE_HEAD_DIFFERS_FROM_TRUSTED_CHECKPOINT | SQLite event-store prototype | PASS — E-061; SQLite store prototype only; no independent witness custody. |
+| NCGS-T-193 | MANDATORY | F-017/AC-016 | Invalid candidate event | Append rejected; persisted snapshot unchanged | SQLite event-store prototype | PASS — E-061; SQLite store prototype only; no independent witness custody. |
+| NCGS-T-194 | MANDATORY | F-016/F-017/AC-016 | Schema-invalid candidate | Append rejected and transaction remains unchanged | SQLite event-store prototype | PASS — E-061; SQLite store prototype only; no independent witness custody. |
+| NCGS-T-195 | MANDATORY | F-017/AC-016 | Duplicate event ID | Append rejected; database unchanged | SQLite event-store prototype | PASS — E-061; SQLite store prototype only; no independent witness custody. |
+| NCGS-T-196 | MANDATORY | F-017/AC-016 | Stored raw event disagrees with row metadata | EVENT_ROW_METADATA_MISMATCH | SQLite event-store prototype | PASS — E-061; SQLite store prototype only; no independent witness custody. |
+| NCGS-T-197 | MANDATORY | F-017/AC-016 | Generation projection increments | Exactly one increment per committed append | SQLite event-store prototype | PASS — E-061; SQLite store prototype only; no independent witness custody. |
+| NCGS-T-198 | MANDATORY | F-017/AC-016 | Reopen with wrong contract identity | STORE_IDENTITY_MISMATCH | SQLite event-store prototype | PASS — E-061; SQLite store prototype only; no independent witness custody. |
 
 
-| NCGS-T-219 | MANDATORY | F-018/AC-016 | Duplicate event ID in stored witness history | WITNESS_DUPLICATE_EVENT_ID | HRA-014 witness protocol model | PASS — E-066 |
+| NCGS-T-199 | MANDATORY | F-017/F-018/AC-016 | Local prepare must not commit lifecycle state | Local and witness heads unchanged; pending record only | HRA-014 witness protocol model | PASS — E-066; witness protocol model only; physical witness not verified. |
+| NCGS-T-200 | MANDATORY | F-017/F-018/AC-016 | Witness append is the commit linearization point | Witness advances before local finalize | HRA-014 witness protocol model | PASS — E-066; witness protocol model only; physical witness not verified. |
+| NCGS-T-201 | MANDATORY | F-017/F-018/AC-016 | Crash after local prepare | No authoritative event; pending remains uncommitted | HRA-014 recovery model | PASS — E-066; witness protocol model only; physical witness not verified. |
+| NCGS-T-202 | MANDATORY | F-017/F-018/AC-016 | Prepared event retry after restart | Exact event can be reconciled idempotently | HRA-014 recovery model | PASS — E-066; witness protocol model only; physical witness not verified. |
+| NCGS-T-203 | MANDATORY | F-017/F-018/AC-016 | Crash after witness append before local ack | Recovery replays committed witness payload | HRA-014 recovery model | PASS — E-066; witness protocol model only; physical witness not verified. |
+| NCGS-T-204 | MANDATORY | F-017/F-018/AC-016 | Lost witness response | Retry by event ID returns same receipt | HRA-014 witness protocol model | PASS — E-066; witness protocol model only; physical witness not verified. |
+| NCGS-T-205 | MANDATORY | F-017/F-018/AC-016 | Same event ID with different bytes | Event ID conflict rejected | HRA-014 witness protocol model | PASS — E-066; witness protocol model only; physical witness not verified. |
+| NCGS-T-206 | MANDATORY | F-017/F-018/AC-016 | Two writers use the same expected head | At most one distinct event commits | HRA-014 witness protocol model | PASS — E-066; witness protocol model only; physical witness not verified. |
+| NCGS-T-207 | MANDATORY | F-017/AC-016 | Sequence gap | Append rejected without witness mutation | HRA-014 witness protocol model | PASS — E-066; witness protocol model only; physical witness not verified. |
+| NCGS-T-208 | MANDATORY | F-017/AC-016 | Previous event hash mismatch | Append rejected without witness mutation | HRA-014 witness protocol model | PASS — E-066; witness protocol model only; physical witness not verified. |
+| NCGS-T-209 | MANDATORY | F-017/F-018/AC-016 | Exact raw-byte custody | Witness payload and digest match exact input bytes | HRA-014 witness protocol model | PASS — E-066; witness protocol model only; physical witness not verified. |
+| NCGS-T-210 | MANDATORY | F-017/F-018/AC-016 | Recovery replays witness suffix | Local projection catches up to witness | HRA-014 recovery model | PASS — E-066; witness protocol model only; physical witness not verified. |
+| NCGS-T-211 | MANDATORY | F-017/F-018/AC-016 | Local database loss | Projection reconstructed from witness payloads | HRA-014 recovery model | PASS — E-066; witness protocol model only; physical witness not verified. |
+| NCGS-T-212 | MANDATORY | F-017/F-018/AC-016 | Local committed prefix mismatch | Local projection quarantined | HRA-014 recovery model | PASS — E-066; witness protocol model only; physical witness not verified. |
+| NCGS-T-213 | MANDATORY | F-017/F-018/AC-016 | Local projection ahead of witness | Local projection quarantined | HRA-014 recovery model | PASS — E-066; witness protocol model only; physical witness not verified. |
+| NCGS-T-214 | MANDATORY | F-017/F-018/AC-016 | Conflicting local pending event | Conflicting pending event quarantined; witness event wins | HRA-014 recovery model | PASS — E-066; witness protocol model only; physical witness not verified. |
+| NCGS-T-215 | MANDATORY | F-018/AC-016 | Witness unavailable | Append/recovery fail closed | HRA-014 witness protocol model | PASS — E-066; witness protocol model only; physical witness not verified. |
+| NCGS-T-216 | MANDATORY | F-018/AC-016 | Witness rollback against independent anchor | Rollback/head mismatch detected | HRA-014 witness protocol model | PASS — E-066; witness protocol model only; physical witness not verified. |
+| NCGS-T-217 | MANDATORY | F-018/AC-016 | Witness payload digest tampering | Witness integrity check fails | HRA-014 witness protocol model | PASS — E-066; witness protocol model only; physical witness not verified. |
+| NCGS-T-218 | MANDATORY | F-018/AC-016 | Duplicate JSON identity keys | Event envelope rejected | HRA-014 witness protocol model | PASS — E-066; witness protocol model only; physical witness not verified. |
+
+
+| NCGS-T-219 | MANDATORY | F-018/AC-016 | Duplicate event ID in stored witness history | WITNESS_DUPLICATE_EVENT_ID | HRA-014 witness protocol model | PASS — E-066; witness protocol model only; physical witness not verified. |
 
 T-201 correction note: E-064's original method did not rehydrate the persisted pending event after restart. Its original result is retained as historical evidence but does not satisfy the full pending-recovery criterion. Corrected method passed exact-head CI E-066. T-219 extends stored-history integrity coverage; it is not a new normative requirement. Corrected suite passed E-066.
 
 
-| NCGS-T-220 | MANDATORY | F-017/F-018/AC-016 | Empty durable witness initialization | Sequence 0, null head, no event payloads | HRA-015 SQLite witness backend | PASS — E-068 |
-| NCGS-T-221 | MANDATORY | F-017/F-018/AC-016 | Append and close/reopen | Exact raw bytes and head survive reopen | HRA-015 SQLite witness backend | PASS — E-068 |
-| NCGS-T-222 | MANDATORY | F-017/F-018/AC-016 | Next event advances witness head | Sequence and head advance exactly once | HRA-015 SQLite witness backend | PASS — E-068 |
-| NCGS-T-223 | MANDATORY | F-017/F-018/AC-016 | Exact retry after head advanced | Original receipt returned without duplicate append | HRA-015 SQLite witness backend | PASS — E-068 |
-| NCGS-T-224 | MANDATORY | F-017/F-018/AC-016 | Same event ID with altered bytes | EVENT_ID_REUSED_WITH_DIFFERENT_BYTES | HRA-015 SQLite witness backend | PASS — E-068 |
-| NCGS-T-225 | MANDATORY | F-017/F-018/AC-016 | Stale expected head | STALE_WITNESS_HEAD; no mutation | HRA-015 SQLite witness backend | PASS — E-068 |
-| NCGS-T-226 | MANDATORY | F-017/AC-016 | Sequence gap | Append rejected; head unchanged | HRA-015 SQLite witness backend | PASS — E-068 |
-| NCGS-T-227 | MANDATORY | F-017/AC-016 | Previous event hash mismatch | Append rejected; head unchanged | HRA-015 SQLite witness backend | PASS — E-068 |
-| NCGS-T-228 | MANDATORY | F-017/AC-016 | Duplicate JSON identity keys | Event envelope rejected | HRA-015 SQLite witness backend | PASS — E-068 |
-| NCGS-T-229 | MANDATORY | F-017/AC-016 | Non-bytes event input | EVENT_MUST_BE_RAW_BYTES | HRA-015 SQLite witness backend | PASS — E-068 |
-| NCGS-T-230 | MANDATORY | F-017/AC-016 | Event row UPDATE and DELETE | Immutable triggers abort mutation | HRA-015 SQLite witness backend | PASS — E-068 |
-| NCGS-T-231 | MANDATORY | F-017/F-018/AC-016 | Tampering after trigger bypass | Full verification rejects altered raw bytes | HRA-015 SQLite witness backend | PASS — E-068 |
-| NCGS-T-232 | MANDATORY | F-017/F-018/AC-016 | Metadata head tampering | WITNESS_META_HEAD_MISMATCH | HRA-015 SQLite witness backend | PASS — E-068 |
-| NCGS-T-233 | MANDATORY | F-018/AC-016 | Consistent database rollback against external anchor | EXTERNAL_ANCHOR_MISMATCH | HRA-015 SQLite witness backend | PASS — E-068 |
-| NCGS-T-234 | MANDATORY | F-018/AC-016 | Wrong stream identity on reopen | WITNESS_STREAM_ID_MISMATCH | HRA-015 SQLite witness backend | PASS — E-068 |
-| NCGS-T-235 | MANDATORY | F-017/F-018/AC-016 | Process crash after event insert | Uncommitted event row rolls back | HRA-015 SQLite witness backend | PASS — E-068 |
-| NCGS-T-236 | MANDATORY | F-017/F-018/AC-016 | Process crash after metadata update before COMMIT | Event row and metadata both roll back | HRA-015 SQLite witness backend | PASS — E-068 |
-| NCGS-T-237 | MANDATORY | F-017/F-018/AC-016 | Process crash after COMMIT before receipt | Retry returns committed receipt idempotently | HRA-015 SQLite witness backend | PASS — E-068 |
-| NCGS-T-238 | MANDATORY | F-017/F-018/AC-016 | Two processes append from same head | One accepted, one stale; no fork | HRA-015 SQLite witness backend | PASS — E-068 |
-| NCGS-T-239 | MANDATORY | F-018/AC-016 | Current external anchor | Exact current head accepted | HRA-015 SQLite witness backend | PASS — E-068 |
-| NCGS-T-240 | MANDATORY | F-017/F-018/AC-016 | Event lookup by ID | Exact stored receipt returned; missing ID absent | HRA-015 SQLite witness backend | PASS — E-068 |
+| NCGS-T-220 | MANDATORY | F-017/F-018/AC-016 | Empty durable witness initialization | Sequence 0, null head, no event payloads | HRA-015 SQLite witness backend | PASS — E-068; SQLite witness prototype on shared host/filesystem/admin boundary; no production custody/power-loss claim. |
+| NCGS-T-221 | MANDATORY | F-017/F-018/AC-016 | Append and close/reopen | Exact raw bytes and head survive reopen | HRA-015 SQLite witness backend | PASS — E-068; SQLite witness prototype on shared host/filesystem/admin boundary; no production custody/power-loss claim. |
+| NCGS-T-222 | MANDATORY | F-017/F-018/AC-016 | Next event advances witness head | Sequence and head advance exactly once | HRA-015 SQLite witness backend | PASS — E-068; SQLite witness prototype on shared host/filesystem/admin boundary; no production custody/power-loss claim. |
+| NCGS-T-223 | MANDATORY | F-017/F-018/AC-016 | Exact retry after head advanced | Original receipt returned without duplicate append | HRA-015 SQLite witness backend | PASS — E-068; SQLite witness prototype on shared host/filesystem/admin boundary; no production custody/power-loss claim. |
+| NCGS-T-224 | MANDATORY | F-017/F-018/AC-016 | Same event ID with altered bytes | EVENT_ID_REUSED_WITH_DIFFERENT_BYTES | HRA-015 SQLite witness backend | PASS — E-068; SQLite witness prototype on shared host/filesystem/admin boundary; no production custody/power-loss claim. |
+| NCGS-T-225 | MANDATORY | F-017/F-018/AC-016 | Stale expected head | STALE_WITNESS_HEAD; no mutation | HRA-015 SQLite witness backend | PASS — E-068; SQLite witness prototype on shared host/filesystem/admin boundary; no production custody/power-loss claim. |
+| NCGS-T-226 | MANDATORY | F-017/AC-016 | Sequence gap | Append rejected; head unchanged | HRA-015 SQLite witness backend | PASS — E-068; SQLite witness prototype on shared host/filesystem/admin boundary; no production custody/power-loss claim. |
+| NCGS-T-227 | MANDATORY | F-017/AC-016 | Previous event hash mismatch | Append rejected; head unchanged | HRA-015 SQLite witness backend | PASS — E-068; SQLite witness prototype on shared host/filesystem/admin boundary; no production custody/power-loss claim. |
+| NCGS-T-228 | MANDATORY | F-017/AC-016 | Duplicate JSON identity keys | Event envelope rejected | HRA-015 SQLite witness backend | PASS — E-068; SQLite witness prototype on shared host/filesystem/admin boundary; no production custody/power-loss claim. |
+| NCGS-T-229 | MANDATORY | F-017/AC-016 | Non-bytes event input | EVENT_MUST_BE_RAW_BYTES | HRA-015 SQLite witness backend | PASS — E-068; SQLite witness prototype on shared host/filesystem/admin boundary; no production custody/power-loss claim. |
+| NCGS-T-230 | MANDATORY | F-017/AC-016 | Event row UPDATE and DELETE | Immutable triggers abort mutation | HRA-015 SQLite witness backend | PASS — E-068; SQLite witness prototype on shared host/filesystem/admin boundary; no production custody/power-loss claim. |
+| NCGS-T-231 | MANDATORY | F-017/F-018/AC-016 | Tampering after trigger bypass | Full verification rejects altered raw bytes | HRA-015 SQLite witness backend | PASS — E-068; SQLite witness prototype on shared host/filesystem/admin boundary; no production custody/power-loss claim. |
+| NCGS-T-232 | MANDATORY | F-017/F-018/AC-016 | Metadata head tampering | WITNESS_META_HEAD_MISMATCH | HRA-015 SQLite witness backend | PASS — E-068; SQLite witness prototype on shared host/filesystem/admin boundary; no production custody/power-loss claim. |
+| NCGS-T-233 | MANDATORY | F-018/AC-016 | Consistent database rollback against external anchor | EXTERNAL_ANCHOR_MISMATCH | HRA-015 SQLite witness backend | PASS — E-068; SQLite witness prototype on shared host/filesystem/admin boundary; no production custody/power-loss claim. |
+| NCGS-T-234 | MANDATORY | F-018/AC-016 | Wrong stream identity on reopen | WITNESS_STREAM_ID_MISMATCH | HRA-015 SQLite witness backend | PASS — E-068; SQLite witness prototype on shared host/filesystem/admin boundary; no production custody/power-loss claim. |
+| NCGS-T-235 | MANDATORY | F-017/F-018/AC-016 | Process crash after event insert | Uncommitted event row rolls back | HRA-015 SQLite witness backend | PASS — E-068; SQLite witness prototype on shared host/filesystem/admin boundary; no production custody/power-loss claim. |
+| NCGS-T-236 | MANDATORY | F-017/F-018/AC-016 | Process crash after metadata update before COMMIT | Event row and metadata both roll back | HRA-015 SQLite witness backend | PASS — E-068; SQLite witness prototype on shared host/filesystem/admin boundary; no production custody/power-loss claim. |
+| NCGS-T-237 | MANDATORY | F-017/F-018/AC-016 | Process crash after COMMIT before receipt | Retry returns committed receipt idempotently | HRA-015 SQLite witness backend | PASS — E-068; SQLite witness prototype on shared host/filesystem/admin boundary; no production custody/power-loss claim. |
+| NCGS-T-238 | MANDATORY | F-017/F-018/AC-016 | Two processes append from same head | One accepted, one stale; no fork | HRA-015 SQLite witness backend | PASS — E-068; SQLite witness prototype on shared host/filesystem/admin boundary; no production custody/power-loss claim. |
+| NCGS-T-239 | MANDATORY | F-018/AC-016 | Current external anchor | Exact current head accepted | HRA-015 SQLite witness backend | PASS — E-068; SQLite witness prototype on shared host/filesystem/admin boundary; no production custody/power-loss claim. |
+| NCGS-T-240 | MANDATORY | F-017/F-018/AC-016 | Event lookup by ID | Exact stored receipt returned; missing ID absent | HRA-015 SQLite witness backend | PASS — E-068; SQLite witness prototype on shared host/filesystem/admin boundary; no production custody/power-loss claim. |
 
 T-233 historical note: E-067 failed because the restore fixture did not clear the newer database's WAL/SHM sidecars. The test itself and its rollback assertion were retained. The corrected restore procedure passed E-068 on exact HEAD d11ed70505f21f3530fb177ccf92de8d4036180a.
 
 
-| NCGS-T-241 | MANDATORY | F-018/AC-016 | Exhaustive quorum subset intersection for n≤7 | Minimum intersection equals max(0,2q−n) | Independent combinatorial oracle | PASS — E-070 |
-| NCGS-T-242 | MANDATORY | F-018/AC-016 | n=4, f=1 | Minimum safe/available quorum is q=3 | Quorum arithmetic oracle | PASS — E-070 |
-| NCGS-T-243 | MANDATORY | F-018/AC-016 | n=7, f=2 | Minimum safe/available quorum is q=5 | Quorum arithmetic oracle | PASS — E-070 |
-| NCGS-T-244 | MANDATORY | F-018/AC-016 | n=8, f=2 | Minimum safe/available quorum is q=6 | Quorum arithmetic oracle | PASS — E-070 |
-| NCGS-T-245 | MANDATORY | F-018/AC-016 | n<3f+1 | No quorum satisfies both Byzantine safety and f-failure availability | Quorum arithmetic oracle | PASS — E-070 |
-| NCGS-T-246 | MANDATORY | F-018/AC-016 | 2-of-3 with f=1 Byzantine replica | Unsafe: minimum intersection is only one | Quorum counterexample | PASS — E-070 |
-| NCGS-T-247 | MANDATORY | F-018/AC-016 | 3-of-4 with f=1 | Safe and available under stated assumptions | Quorum arithmetic oracle | PASS — E-070 |
-| NCGS-T-248 | MANDATORY | F-018/AC-016 | 2-of-3 with f=0 | Safe under zero-Byzantine assumption | Quorum arithmetic oracle | PASS — E-070 |
-| NCGS-T-249 | MANDATORY | F-018/AC-016 | Quorum below safety minimum | Profile infeasible | Quorum arithmetic oracle | PASS — E-070 |
-| NCGS-T-250 | MANDATORY | F-018/AC-016 | Quorum above n−f | Availability condition fails | Quorum arithmetic oracle | PASS — E-070 |
-| NCGS-T-251 | MANDATORY | F-018/AC-016 | Minimum quorum across n≤12 and all f<n | Returned quorum satisfies both inequalities or no feasible quorum exists | Quorum arithmetic oracle | PASS — E-070 |
-| NCGS-T-252 | MANDATORY | F-018/AC-016 | Exact vote retry | Same replica returns same vote | Replica vote ledger model | PASS — E-070 |
-| NCGS-T-253 | MANDATORY | F-018/AC-016 | Same replica votes conflicting digest at same sequence | ReplicaEquivocation | Replica vote ledger model | PASS — E-070 |
-| NCGS-T-254 | MANDATORY | F-018/AC-016 | Same replica votes next sequence | Next sequence vote allowed with prior digest as predecessor | Replica vote ledger model | PASS — E-070 |
-| NCGS-T-255 | MANDATORY | F-018/AC-016 | Certificate below q distinct replicas | QUORUM_THRESHOLD_NOT_MET | Certificate verifier model | PASS — E-070 |
-| NCGS-T-256 | MANDATORY | F-018/AC-016 | Duplicate replica IDs in certificate | DUPLICATE_REPLICA_VOTE | Certificate verifier model | PASS — E-070 |
-| NCGS-T-257 | MANDATORY | F-018/AC-016 | Certificate votes disagree on event digest | CONFLICTING_CERTIFICATE_BINDING | Certificate verifier model | PASS — E-070 |
-| NCGS-T-258 | MANDATORY | F-018/AC-016 | Unsafe quorum profile | QUORUM_PROFILE_NOT_SAFE_AND_AVAILABLE | Certificate verifier model | PASS — E-070 |
-| NCGS-T-259 | MANDATORY | F-018/AC-016 | Certificate predecessor/sequence binding | Exact binding accepted; altered predecessor rejected | Certificate verifier model | PASS — E-070 |
-| NCGS-T-260 | MANDATORY | F-018/AC-016 | Boolean values passed as integer quorum parameters | Invalid parameter type rejected | Quorum arithmetic oracle | PASS — E-070 |
+| NCGS-T-241 | MANDATORY | F-018/AC-016 | Exhaustive quorum subset intersection for n≤7 | Minimum intersection equals max(0,2q−n) | Independent combinatorial oracle | PASS — E-070; quorum arithmetic/vote model under stated assumptions; no deployed consensus/signature system. |
+| NCGS-T-242 | MANDATORY | F-018/AC-016 | n=4, f=1 | Minimum safe/available quorum is q=3 | Quorum arithmetic oracle | PASS — E-070; quorum arithmetic/vote model under stated assumptions; no deployed consensus/signature system. |
+| NCGS-T-243 | MANDATORY | F-018/AC-016 | n=7, f=2 | Minimum safe/available quorum is q=5 | Quorum arithmetic oracle | PASS — E-070; quorum arithmetic/vote model under stated assumptions; no deployed consensus/signature system. |
+| NCGS-T-244 | MANDATORY | F-018/AC-016 | n=8, f=2 | Minimum safe/available quorum is q=6 | Quorum arithmetic oracle | PASS — E-070; quorum arithmetic/vote model under stated assumptions; no deployed consensus/signature system. |
+| NCGS-T-245 | MANDATORY | F-018/AC-016 | n<3f+1 | No quorum satisfies both Byzantine safety and f-failure availability | Quorum arithmetic oracle | PASS — E-070; quorum arithmetic/vote model under stated assumptions; no deployed consensus/signature system. |
+| NCGS-T-246 | MANDATORY | F-018/AC-016 | 2-of-3 with f=1 Byzantine replica | Unsafe: minimum intersection is only one | Quorum counterexample | PASS — E-070; quorum arithmetic/vote model under stated assumptions; no deployed consensus/signature system. |
+| NCGS-T-247 | MANDATORY | F-018/AC-016 | 3-of-4 with f=1 | Safe and available under stated assumptions | Quorum arithmetic oracle | PASS — E-070; quorum arithmetic/vote model under stated assumptions; no deployed consensus/signature system. |
+| NCGS-T-248 | MANDATORY | F-018/AC-016 | 2-of-3 with f=0 | Safe under zero-Byzantine assumption | Quorum arithmetic oracle | PASS — E-070; quorum arithmetic/vote model under stated assumptions; no deployed consensus/signature system. |
+| NCGS-T-249 | MANDATORY | F-018/AC-016 | Quorum below safety minimum | Profile infeasible | Quorum arithmetic oracle | PASS — E-070; quorum arithmetic/vote model under stated assumptions; no deployed consensus/signature system. |
+| NCGS-T-250 | MANDATORY | F-018/AC-016 | Quorum above n−f | Availability condition fails | Quorum arithmetic oracle | PASS — E-070; quorum arithmetic/vote model under stated assumptions; no deployed consensus/signature system. |
+| NCGS-T-251 | MANDATORY | F-018/AC-016 | Minimum quorum across n≤12 and all f<n | Returned quorum satisfies both inequalities or no feasible quorum exists | Quorum arithmetic oracle | PASS — E-070; quorum arithmetic/vote model under stated assumptions; no deployed consensus/signature system. |
+| NCGS-T-252 | MANDATORY | F-018/AC-016 | Exact vote retry | Same replica returns same vote | Replica vote ledger model | PASS — E-070; quorum arithmetic/vote model under stated assumptions; no deployed consensus/signature system. |
+| NCGS-T-253 | MANDATORY | F-018/AC-016 | Same replica votes conflicting digest at same sequence | ReplicaEquivocation | Replica vote ledger model | PASS — E-070; quorum arithmetic/vote model under stated assumptions; no deployed consensus/signature system. |
+| NCGS-T-254 | MANDATORY | F-018/AC-016 | Same replica votes next sequence | Next sequence vote allowed with prior digest as predecessor | Replica vote ledger model | PASS — E-070; quorum arithmetic/vote model under stated assumptions; no deployed consensus/signature system. |
+| NCGS-T-255 | MANDATORY | F-018/AC-016 | Certificate below q distinct replicas | QUORUM_THRESHOLD_NOT_MET | Certificate verifier model | PASS — E-070; quorum arithmetic/vote model under stated assumptions; no deployed consensus/signature system. |
+| NCGS-T-256 | MANDATORY | F-018/AC-016 | Duplicate replica IDs in certificate | DUPLICATE_REPLICA_VOTE | Certificate verifier model | PASS — E-070; quorum arithmetic/vote model under stated assumptions; no deployed consensus/signature system. |
+| NCGS-T-257 | MANDATORY | F-018/AC-016 | Certificate votes disagree on event digest | CONFLICTING_CERTIFICATE_BINDING | Certificate verifier model | PASS — E-070; quorum arithmetic/vote model under stated assumptions; no deployed consensus/signature system. |
+| NCGS-T-258 | MANDATORY | F-018/AC-016 | Unsafe quorum profile | QUORUM_PROFILE_NOT_SAFE_AND_AVAILABLE | Certificate verifier model | PASS — E-070; quorum arithmetic/vote model under stated assumptions; no deployed consensus/signature system. |
+| NCGS-T-259 | MANDATORY | F-018/AC-016 | Certificate predecessor/sequence binding | Exact binding accepted; altered predecessor rejected | Certificate verifier model | PASS — E-070; quorum arithmetic/vote model under stated assumptions; no deployed consensus/signature system. |
+| NCGS-T-260 | MANDATORY | F-018/AC-016 | Boolean values passed as integer quorum parameters | Invalid parameter type rejected | Quorum arithmetic oracle | PASS — E-070; quorum arithmetic/vote model under stated assumptions; no deployed consensus/signature system. |
 
 
 
@@ -362,13 +362,13 @@ Current register IDs are present in ranges 001–080, 092–106 and 127–267. T
 
 The current register contains no explanation that either range is reserved, retired, superseded or moved. No missing test rows are reconstructed. Status: UNKNOWN / OPEN. Preserve both gaps and recover their provenance before freezing the Master Test Register.
 
-| NCGS-T-261 | MANDATORY | §24.4 | CRLF and bare CR normalization | Canonical bytes contain LF line endings only | Spec-hash oracle | PASS — E-073 |
-| NCGS-T-262 | MANDATORY | §24.4 | Preserve trailing spaces, tabs and blank lines | No whitespace trimming or blank-line collapse | Spec-hash oracle | PASS — E-073 |
-| NCGS-T-263 | MANDATORY | §24.4 | Preserve Unicode normalization form | NFC and NFD source sequences remain distinct | Spec-hash oracle | PASS — E-073 |
-| NCGS-T-264 | MANDATORY | §24.4 | UTF-8 BOM | BOM rejected | Spec-hash oracle | PASS — E-073 |
-| NCGS-T-265 | MANDATORY | §24.4 | Invalid UTF-8 | INVALID_UTF8 | Spec-hash oracle | PASS — E-073 |
-| NCGS-T-266 | MANDATORY | §24.4 | Non-byte source input | NORMATIVE_SOURCE_MUST_BE_BYTES | Spec-hash oracle | PASS — E-073 |
-| NCGS-T-267 | MANDATORY | §24.4/§27 | Current normative source mirror | Compute SHA-256 over canonical bytes and emit exact spec_hash | EAX candidate-02 exact mirror of Documents source | PASS — E-073 |
+| NCGS-T-261 | MANDATORY | §24.4 | CRLF and bare CR normalization | Canonical bytes contain LF line endings only | Spec-hash oracle | PASS — E-073; exact Rev0.3.2 source-mirror canonicalization; no metadata sidecar or approval inferred. |
+| NCGS-T-262 | MANDATORY | §24.4 | Preserve trailing spaces, tabs and blank lines | No whitespace trimming or blank-line collapse | Spec-hash oracle | PASS — E-073; exact Rev0.3.2 source-mirror canonicalization; no metadata sidecar or approval inferred. |
+| NCGS-T-263 | MANDATORY | §24.4 | Preserve Unicode normalization form | NFC and NFD source sequences remain distinct | Spec-hash oracle | PASS — E-073; exact Rev0.3.2 source-mirror canonicalization; no metadata sidecar or approval inferred. |
+| NCGS-T-264 | MANDATORY | §24.4 | UTF-8 BOM | BOM rejected | Spec-hash oracle | PASS — E-073; exact Rev0.3.2 source-mirror canonicalization; no metadata sidecar or approval inferred. |
+| NCGS-T-265 | MANDATORY | §24.4 | Invalid UTF-8 | INVALID_UTF8 | Spec-hash oracle | PASS — E-073; exact Rev0.3.2 source-mirror canonicalization; no metadata sidecar or approval inferred. |
+| NCGS-T-266 | MANDATORY | §24.4 | Non-byte source input | NORMATIVE_SOURCE_MUST_BE_BYTES | Spec-hash oracle | PASS — E-073; exact Rev0.3.2 source-mirror canonicalization; no metadata sidecar or approval inferred. |
+| NCGS-T-267 | MANDATORY | §24.4/§27 | Current normative source mirror | Compute SHA-256 over canonical bytes and emit exact spec_hash | EAX candidate-02 exact mirror of Documents source | PASS — E-073; exact Rev0.3.2 source-mirror canonicalization; no metadata sidecar or approval inferred. |
 
 ## Source hash evidence — E-073
 
@@ -381,3 +381,16 @@ A repeated synchronization introduced duplicate copies of T-241..T-260 in the cu
 
 
 EAX-REG-002 read-back verification: commit 037fae2b8150013213b195bbe0aa613c343b9c30. The current register has 236 rows for 236 unique IDs, range 001–267 with only the documented gaps 081–091 and 107–126. Duplicate T-241..T-260 rows are absent. MTR remains DRAFT / NOT FROZEN.
+
+
+## EAX-REG-003 — execution-state reconciliation (2026-12-14T10:16:25.498Z)
+
+A live audit found that historical test rows retained `NOT EXECUTED` / `CI PENDING` labels after later exact-head CI evidence had executed the corresponding candidate suites. The current rows are corrected to distinguish candidate test execution from end-to-end NCGS acceptance. 211 existing rows were reconciled; no test IDs or test definitions were added or deleted.
+
+- T-023/T-024/T-026/T-027 remain PARTIAL because their full-scope acceptance procedures are not complete.
+- T-025 records same-environment Python/Node JCS parity as PASS; cross-platform conformance remains NOT EXECUTED.
+- T-031..T-267 rows with existing test IDs now cite their exact evidence records and retain candidate/prototype limitations.
+- T-013..T-015 and T-030 remain NOT EXECUTED / OWNER DECISION REQUIRED.
+- Missing ranges 081–091 and 107–126 remain unexplained; no rows were fabricated.
+
+This reconciliation does not change any NCGS acceptance criterion status or approve any candidate schema/policy. MTR remains DRAFT / NOT FROZEN.

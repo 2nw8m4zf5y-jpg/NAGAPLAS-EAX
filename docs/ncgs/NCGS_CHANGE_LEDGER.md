@@ -200,3 +200,6 @@ All 21 witness backend tests passed. T-233's restore fixture now clears stale WA
 
 
 | NCGS-CHG-036 | Normalize duplicate audit-register rows and repeated synchronization sections | CORRECTED / READ-BACK VERIFIED | EAX-REG-002; E-074; commit 037fae2b8150013213b195bbe0aa613c343b9c30 | EAX MTR, Master Research, Findings, Change Ledger, Evidence and Handoff | VERIFIED | Current registries have unique IDs/rows; Git history preserves pre-correction state. No underlying tests/evidence deleted. Exact duplicate rows/sections removed from current registries; initial E-068 pending attempt renamed E-068-INITIAL; original commit preserved. No underlying tests/evidence deleted. |
+
+
+| NCGS-CHG-037 | Reconcile stale Master Test Register execution labels against exact historical evidence | CORRECTED / POST-CHANGE CI PENDING | EAX-REG-003; HRA-018; E-029..E-075 | EAX MTR, evidence, findings, master research, handoff and HRA-017 status | BASELINE CI PASS — E-075; updated-tree CI pending | Candidate test execution is separated from end-to-end NCGS acceptance. No test definitions/IDs or normative requirements changed. T-023/T-024/T-026/T-027 remain partial; AC-016..AC-022 remain open as applicable. |

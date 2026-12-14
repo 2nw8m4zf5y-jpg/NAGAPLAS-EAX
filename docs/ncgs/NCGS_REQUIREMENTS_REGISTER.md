@@ -56,3 +56,8 @@ The full requirement-to-acceptance-to-component-to-test-to-oracle-to-evidence ch
 | Rev0.3.2 §24.2 | Relation edges carry source/target requirement IDs, exact target revision, owner, rationale and exit condition; graph schemas use governed unknown-field/extension policy | Normative text | Integrated strict and namespaced relation schemas combine F-010 fields with F-007 nested-object closure and AI provenance harmonization | NCGS-F-010/F-007; HRA-010; candidate only |
 
 | Rev0.3.2 §24.3 / §24.4 | Every lifecycle event is part of an immutable append-only hash chain; event_hash is SHA-256 of RFC 8785 JCS UTF-8 bytes omitting only event_hash and retaining previous_event_hash | Normative hash and chain rules | Candidate raw-byte event-chain verifier and cross-implementation JCS vector suite added | NCGS-F-016 / AC-016 / AC-017; CI pending; storage integration not verified |
+
+
+## HRA-018 — execution status clarification
+
+The Master Test Register has been reconciled against exact historical CI evidence. PASS in the MTR means the identified candidate test procedure executed successfully on its recorded research SHA; it does not mean the related NCGS acceptance criterion is satisfied. AC-016 and AC-017 remain NOT EXECUTED end-to-end; AC-018/022 remain NOT EXECUTED pending an owner-selected bootstrap policy and actual pilot/final-manifest execution; AC-019/020/021 remain NOT EXECUTED pending complete evidence-revocation and delegation-lifecycle coverage. See HRA-018 and the per-test limitations in NCGS-MTR-001.

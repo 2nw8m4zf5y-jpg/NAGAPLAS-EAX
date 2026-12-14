@@ -569,3 +569,8 @@ Self-audit of the synchronization commit found duplicate copies of HRA-016/sourc
 ## EAX-REG-002 read-back verification
 
 Corrective commit 037fae2b8150013213b195bbe0aa613c343b9c30 was read back from the research branch. MTR has 236 rows and 236 unique test IDs; duplicate T-241..T-260 rows are absent. Exact duplicate CHG/E rows are absent; one HRA-016 and one source-provenance section remain in Master Research, Findings and Handoff. E-068-INITIAL and final E-068 have unique identifiers. Git history retains the pre-correction state. The only unresolved test ID gaps are 081–091 and 107–126.
+
+
+## HRA-018 — Master Test Register execution-state reconciliation
+
+A live audit found stale NOT EXECUTED / CI PENDING labels for candidate suites already covered by exact-head CI. 211 existing MTR rows were reconciled against E-030, E-034, E-040, E-043, E-046, E-050, E-054, E-056, E-059, E-060, E-061, E-066, E-068, E-070 and E-073. T-023/T-024/T-026/T-027 are explicitly PARTIAL; T-025 is PASS only for same-Ubuntu Python/Node parity. AC-016..AC-022 end-to-end statuses are unchanged. Report: docs/ncgs/reports/NCGS_HRA_018_MTR_STATUS_RECONCILIATION.md. Baseline CI E-075 on HEAD e0777f24... passed 473 push / 501 PR / 501 GigaChat validation tests, but predates this reconciliation commit. No Documents change and no owner policy selected.

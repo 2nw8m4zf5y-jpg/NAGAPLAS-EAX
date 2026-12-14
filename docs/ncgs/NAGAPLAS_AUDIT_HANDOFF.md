@@ -2,7 +2,7 @@
 
 As of: 2026-12-14
 Mission: NAGAPLAS-NCGS-AUDIT-001
-Current task: holistic NCGS Rev0.3.2 research and evidence-driven candidate verification.
+Current task: continue holistic NCGS Rev0.3.2 research; HRA-018 reconciles MTR execution states, while full NCGS acceptance remains open.
 
 ## Normative source and authority
 
@@ -18,7 +18,7 @@ Current task: holistic NCGS Rev0.3.2 research and evidence-driven candidate veri
 
 - Repository: 2nw8m4zf5y-jpg/NAGAPLAS-EAX
 - Branch: research/ncgs-governance-audit-20261213
-- Base EAX HEAD inspected for this turn: 7213cbc73a96b4cfecc17845bb3db2de152076cb
+- EAX HEAD at HRA-018 reconciliation baseline: e0777f24b24fac85a00b57844c7fc436f7e5d167
 - PR #96: OPEN / DRAFT / UNMERGED.
 - main was not changed.
 
@@ -149,3 +149,15 @@ The prior synchronization commit 5d7655c8fc48ff247b28f2031afd4796703e27c3 contai
 ## EAX-REG-002 — correction verified
 
 Commit 037fae2b8150013213b195bbe0aa613c343b9c30 was read back. Current MTR has 236 rows and 236 unique test IDs; duplicate T-241..T-260 rows are absent. Change Ledger and Evidence Register have no exact duplicate rows. Master Research, Findings and Handoff each contain one HRA-016 and one source-provenance section. E-068-INITIAL and final E-068 have unique IDs. Git history retains the duplicate-bearing prior commit. Unexplained test ID gaps 081–091 and 107–126 remain OPEN / UNKNOWN.
+
+
+## HRA-018 — MTR execution-state reconciliation
+
+- Exact baseline EAX HEAD: e0777f24b24fac85a00b57844c7fc436f7e5d167.
+- Push run 49258521293/job 151546249413: SUCCESS, 473 tests; exact branch HEAD checked out.
+- NCGS PR run 49258532918/job 151546289136: SUCCESS, 501 tests; merge checkout e247602708ef1a360a34f0bddb3bcfcce125fa02, parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch HEAD e0777f24...
+- GigaChat Runner PR validate run 49258532940/job 151546288620: SUCCESS, 501 tests; analyze skipped.
+- 211 MTR test rows reconciled to their exact historical evidence references. T-023/T-024/T-026/T-027 remain PARTIAL; T-025 records same-Ubuntu Python/Node parity only. T-013..T-015 and T-030 remain NOT EXECUTED / owner-controlled.
+- AC-016..AC-022 end-to-end acceptance remains open; no Documents source, main branch, owner decision, merge or release changed.
+- HRA-018 report: docs/ncgs/reports/NCGS_HRA_018_MTR_STATUS_RECONCILIATION.md.
+- Post-reconciliation exact-head CI is pending; E-075 is explicitly pre-reconciliation baseline evidence only.
