@@ -128,7 +128,7 @@ class AlgebraicCoupledVertexTests(unittest.TestCase):
             result["reason"],
             "ALGEBRAIC_REFERENCE_TOTAL_VERTEX_ENUMERATION_LIMIT",
         )
-        self.assertGreater(result["total_candidate_bases"], 1)
+        self.assertGreater(result["candidate_bases_per_assignment"], 1)
 
     def test_invalid_total_vertex_limit_fails_closed(self):
         field = MultiQuadraticField(())

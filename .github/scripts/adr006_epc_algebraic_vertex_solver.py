@@ -896,7 +896,6 @@ def solve_coupled_algebraic_vertex_reference(
                 **({
                     "assignment_count": assignment_count,
                     "candidate_bases_per_assignment": candidate_bases_per_assignment,
-                    "total_candidate_bases": candidate_bases_per_assignment,
                     "max_total_combinations": max_total_combinations,
                 } if search_failure == "ALGEBRAIC_REFERENCE_TOTAL_VERTEX_ENUMERATION_LIMIT" else {}),
                 "max_search_tree_nodes": max_search_tree_nodes,

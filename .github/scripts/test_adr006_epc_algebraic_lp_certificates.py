@@ -728,6 +728,39 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
 
 
 
+
+    def test_online_pruning_budget_counts_only_explored_full_assignments(self):
+        field = MultiQuadraticField(())
+        zero, half, one = (
+            field.rational(0), field.rational(F(1, 2)), field.rational(1)
+        )
+        forward = _pair_result(field, zero, (
+            SimpleNamespace(lower=zero, upper=half,
+                            intercept=zero, slope=one),
+            SimpleNamespace(lower=half, upper=one,
+                            intercept=field.rational(F(-1, 2)),
+                            slope=field.rational(2)),
+        ))
+        reverse = _pair_result(field, zero)
+        pairs = {("a", "b"): forward, ("b", "a"): reverse}
+        edges = (("a", "b", F(1)),)
+        unconstrained = solve_coupled_algebraic_vertex_reference(pairs, edges, {})
+        self.assertEqual(unconstrained["status"], "FEASIBLE", unconstrained)
+        explored_budget = unconstrained["search_tree_certificate"]["assignment_candidate_bases"]
+        self.assertLess(
+            explored_budget,
+            unconstrained["search_tree_certificate"]["assignment_count"]
+            * unconstrained["search_tree_certificate"]["assignment_candidate_bases"],
+        )
+        bounded = solve_coupled_algebraic_vertex_reference(
+            pairs, edges, {}, max_total_combinations=explored_budget
+        )
+        self.assertEqual(bounded["status"], "FEASIBLE", bounded)
+        self.assertEqual(
+            bounded["search_tree_certificate"]["assignment_candidate_bases"],
+            explored_budget,
+        )
+
     def test_search_tree_strict_primary_bound_prunes_only_below_incumbent(self):
         field = MultiQuadraticField(())
         zero, half, one = (
