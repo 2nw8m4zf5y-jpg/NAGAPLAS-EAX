@@ -450,9 +450,9 @@ Five tests (T-285..T-289) were added because AC-019 requires derived evidence va
 
 ## NCGS-CHG-043 — human attestation cross-record binding
 
-| NCGS-T-290 | MANDATORY | F-024 / AC-021 | Attestation reference and contract identity binding | Missing object, wrong attestation ID, contract ID/revision/spec_hash mismatch rejected | Independent cross-record semantic verifier | PASS — E-091 (EAX CANDIDATE ONLY) |
-| NCGS-T-291 | MANDATORY | F-024 / AC-021 | Exact evidence artifact binding | Missing, extra, duplicate or mismatched reviewed artifact hashes rejected; order-independent exact set accepted | Independent SHA-256 set-binding verifier | PASS — E-091 (EAX CANDIDATE ONLY) |
-| NCGS-T-292 | MANDATORY | F-024 / AC-021 | Reviewed diff binding | Missing expected diff hash fails closed; attestation digest must equal externally supplied expected digest | Independent exact-digest comparison | PASS — E-091 (EAX CANDIDATE ONLY) |
-| NCGS-T-293 | MANDATORY | F-024 / AC-021 | Human reviewer and attestation decision constraints | Non-human reviewer, rejected decision, missing identity/scope/checklist, failed checklist or malformed signature metadata rejected | Independent attestation semantic verifier | PASS — E-091 (CRYPTOGRAPHIC AUTHENTICITY NOT TESTED) |
+| NCGS-T-290 | MANDATORY | F-024 / AC-021 | Attestation reference and contract identity binding | Missing object, wrong attestation ID, contract ID/revision/spec_hash mismatch rejected | Independent cross-record semantic verifier | PASS — E-091 / E-092 (EAX CANDIDATE ONLY) |
+| NCGS-T-291 | MANDATORY | F-024 / AC-021 | Exact evidence artifact binding | Missing, extra, duplicate or mismatched reviewed artifact hashes rejected; order-independent exact set accepted | Independent SHA-256 set-binding verifier | PASS — E-091 / E-092 (EAX CANDIDATE ONLY) |
+| NCGS-T-292 | MANDATORY | F-024 / AC-021 | Reviewed diff binding | Missing expected diff hash fails closed; attestation digest must equal externally supplied expected digest | Independent exact-digest comparison | PASS — E-091 / E-092 (EAX CANDIDATE ONLY) |
+| NCGS-T-293 | MANDATORY | F-024 / AC-021 | Human reviewer and attestation decision constraints | Non-human reviewer, rejected decision, missing identity/scope/checklist, failed checklist or malformed signature metadata rejected | Independent attestation semantic verifier | PASS — E-091 / E-092 (CRYPTOGRAPHIC AUTHENTICITY NOT TESTED) |
 
 Four bounded test groups (T-290..T-293) were added after inspection showed the HRA-019 candidate validator checked only a non-empty attestation reference and did not resolve or bind the separate attestation record. MTR remains DRAFT / NOT FROZEN.

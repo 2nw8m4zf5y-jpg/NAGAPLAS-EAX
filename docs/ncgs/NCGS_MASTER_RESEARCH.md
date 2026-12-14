@@ -628,3 +628,6 @@ HRA-023 final register synchronization verified by E-090 on exact EAX HEAD 1fa6c
 ## HRA-024 — Human attestation cross-record binding
 
 The HRA-019 candidate semantic oracle accepted any non-empty human_review_attestation_ref without resolving the referenced attestation. NCGS §24.8 requires exact binding to contract ID, revision, spec_hash, artifact hashes and reviewed diff, plus authenticated human reviewer and decision. Added a separate procedural cross-record verifier and 16 tests. E-091 exact-head CI passed (557 push, 585 NCGS PR, 585 GigaChat validation). The verifier checks semantic bindings and signature metadata shape only; it does not verify Ed25519 cryptography, trusted-key authority, identity authentication, trusted diff derivation, durable storage or production integration. NCGS-F-024 MEDIUM / REQUIRED; EAX research only; AC-021 remains NOT SATISFIED.
+
+
+HRA-024 register synchronization verified by E-092 on exact EAX HEAD a22605083bae3f5b029e88a62ae8a387f4ec5d31: push 557 tests, NCGS PR 585 tests, GigaChat validation 585 tests, all SUCCESS. All 16 attestation-binding tests passed. MTR T-290..T-293, F-024 and HRA-024 are synchronized. Production cryptographic trust and integration remain NOT VERIFIED; AC-021 remains open.

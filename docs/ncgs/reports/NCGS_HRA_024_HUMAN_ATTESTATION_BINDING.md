@@ -72,3 +72,14 @@ The checker validates signature metadata shape only. It MUST NOT be described as
 - MTR remains DRAFT / NOT FROZEN.
 
 The correction closes only the EAX research-oracle gap. It does not close the production authentication, cryptographic trust, durable-storage or owner-acceptance obligations in §24.8.
+
+
+## 7. Register synchronization exact-head CI — E-092
+
+After HRA-024, NCGS-F-024, NCGS-CHG-043, MTR T-290..T-293, requirements, research, evidence and handoff were synchronized, EAX HEAD `a22605083bae3f5b029e88a62ae8a387f4ec5d31` passed:
+
+- Push run 49270992470 / job 151588896385: SUCCESS; exact HEAD; 557 tests in 7.690s.
+- NCGS PR run 49271002533 / job 151588928327: SUCCESS; 585 tests in 7.585s; merge checkout `e4eb5d078fd4e9399eef5bb340951ef49963b81e`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD.
+- GigaChat Runner PR validation 49271002409 / job 151588928491: SUCCESS; 585 tests in 3.609s; analyze skipped.
+
+All 16 attestation-binding tests passed. HRA-024 and register synchronization are VERIFIED for this EAX research branch. This does not verify production signature authenticity or satisfy AC-021 end-to-end.

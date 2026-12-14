@@ -256,3 +256,12 @@ EAX HEAD 1fa6ca8f785427a9d5814230f4332554357ef4fd passed push run 49269912980/jo
 - Added EAX research verifier `.github/scripts/ncgs_attestation_binding_oracle.py` and 16 tests `.github/scripts/test_ncgs_attestation_binding.py`.
 - E-091: exact candidate HEAD 22056063d82b91f92f12034dda3bccafb071c19d; push 49270595543 (557 tests), NCGS PR 49270605230 (585 tests), GigaChat validation 49270605333 (585 tests); all SUCCESS. PR merge 0f49da62f92b2a5740a72925cdbb57a7f6784270, parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch HEAD.
 - NCGS-F-024 MEDIUM / REQUIRED. EAX research verifier only; no Documents source/schema changes. Ed25519 cryptography, trusted key registry, reviewer authority, authenticated identity, trusted diff digest derivation, durable storage and production integration remain NOT VERIFIED. AC-021 remains NOT SATISFIED.
+
+
+## HRA-024 register synchronization — E-092
+
+- Exact EAX HEAD a22605083bae3f5b029e88a62ae8a387f4ec5d31.
+- Push run 49270992470/job 151588896385: 557 tests, SUCCESS, exact HEAD.
+- NCGS PR run 49271002533/job 151588928327: 585 tests, SUCCESS; merge checkout e4eb5d078fd4e9399eef5bb340951ef49963b81e, parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch HEAD.
+- GigaChat Runner PR validation 49271002409/job 151588928491: 585 tests, SUCCESS; analyze skipped.
+- HRA-024 / F-024 / CHG-043 / T-290..T-293 synchronization VERIFIED. No Documents change. AC-021 remains NOT SATISFIED end-to-end.
