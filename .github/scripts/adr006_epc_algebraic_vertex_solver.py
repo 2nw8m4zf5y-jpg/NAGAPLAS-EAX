@@ -385,10 +385,13 @@ def _run_online_branch_and_bound(
     leaf_count = 0
     pruned_node_count = 0
     covered_assignment_count = 0
+    visit_order = 0
 
     while stack:
         node_id = stack.pop()
         node = nodes[node_id]
+        node["visit_order"] = visit_order
+        visit_order += 1
         depth = node["depth"]
         prefix = tuple(node["prefix_piece_indices"])
 
@@ -568,6 +571,8 @@ def _run_online_branch_and_bound(
             }
             if best is not None and upper_bound < best["delta"]:
                 node["kind"] = "PRUNED_BOUND"
+                node["incumbent_assignment_index"] = best["assignment_index"]
+                node["incumbent_value"] = _encode_element(best["delta"])
                 pruned_node_count += 1
                 covered_assignment_count += prod(piece_counts[depth:])
                 continue
@@ -609,6 +614,7 @@ def _run_online_branch_and_bound(
             "piece_counts": list(piece_counts),
             "assignment_count": assignment_count,
             "node_count": len(nodes),
+            "visit_count": visit_order,
             "leaf_count": leaf_count,
             "pruned_node_count": pruned_node_count,
             "covered_assignment_count": covered_assignment_count,

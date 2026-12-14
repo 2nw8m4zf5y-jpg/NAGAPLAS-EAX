@@ -657,6 +657,9 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         ]
         self.assertEqual(len(pruned), 1)
         self.assertEqual(pruned[0]["prefix_piece_indices"], [1])
+        leaf = next(node for node in tree["nodes"] if node["kind"] == "LEAF")
+        self.assertLess(leaf["visit_order"], pruned[0]["visit_order"])
+        self.assertEqual(pruned[0]["incumbent_assignment_index"], leaf["assignment_index"])
         self.assertEqual(
             pruned[0]["relaxation_proof"]["upper_bound"]["coefficients"],
             [["0", "1"]],
@@ -791,6 +794,33 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         }
         self.assertFalse(verify_coupled_algebraic_certificate(
             pairs, edges, {}, tampered
+        ))
+
+
+    def test_search_tree_bound_prune_rejects_noncausal_incumbent_witness(self):
+        field = MultiQuadraticField(())
+        zero, half, one = (
+            field.rational(0), field.rational(F(1, 2)), field.rational(1)
+        )
+        forward = _pair_result(field, zero, (
+            SimpleNamespace(lower=zero, upper=half,
+                            intercept=zero, slope=one),
+            SimpleNamespace(lower=half, upper=one,
+                            intercept=field.rational(F(-1, 2)),
+                            slope=field.rational(2)),
+        ))
+        reverse = _pair_result(field, zero)
+        pairs = {("a", "b"): forward, ("b", "a"): reverse}
+        edges = (("a", "b", F(1)),)
+        result = solve_coupled_algebraic_vertex_reference(pairs, edges, {})
+        damaged = copy.deepcopy(result)
+        node = next(
+            item for item in damaged["search_tree_certificate"]["nodes"]
+            if item["kind"] == "PRUNED_BOUND"
+        )
+        node["incumbent_assignment_index"] = 1
+        self.assertFalse(verify_coupled_algebraic_certificate(
+            pairs, edges, {}, damaged
         ))
 
     def test_search_tree_farkas_prune_witness_tampering_is_rejected(self):

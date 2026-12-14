@@ -724,6 +724,9 @@ def _verify_online_search_tree_certificate(
     covered_assignment_count = 0
     relaxation_candidate_bases = 0
     assignment_candidate_bases = 0
+    visit_order = 0
+    leaf_visit_orders = {}
+    incumbent_value = None
     stack = [(0, 0, [])]
 
     while stack:
@@ -734,6 +737,10 @@ def _verify_online_search_tree_certificate(
         if node is None:
             return False
         visited.add(node_id)
+        if type(node.get("visit_order")) is not int or node["visit_order"] != visit_order:
+            return False
+        current_visit_order = visit_order
+        visit_order += 1
         if type(node.get("depth")) is not int or node["depth"] != expected_depth:
             return False
         prefix = node.get("prefix_piece_indices")
@@ -771,6 +778,13 @@ def _verify_online_search_tree_certificate(
                 return False
             assignment_candidate_bases += assignment_bases
             leaf_indices.add(assignment_index)
+            leaf_visit_orders[assignment_index] = current_visit_order
+            if record["status"] == "OPTIMAL":
+                value = _decode_element(
+                    record["primal_certificate"].get("objective_value"), generators
+                )
+                if incumbent_value is None or _cmp(value, incumbent_value, generators) > 0:
+                    incumbent_value = value
             leaf_count += 1
             covered_assignment_count += 1
             continue
@@ -847,7 +861,26 @@ def _verify_online_search_tree_certificate(
                 return False
 
             if node.get("kind") == "PRUNED_BOUND":
-                if maximum is None or _cmp(upper_bound, maximum, generators) >= 0:
+                if (maximum is None or incumbent_value is None
+                        or _cmp(upper_bound, incumbent_value, generators) >= 0
+                        or _cmp(upper_bound, maximum, generators) >= 0):
+                    return False
+                incumbent_index = node.get("incumbent_assignment_index")
+                if (type(incumbent_index) is not int
+                        or incumbent_index not in leaf_visit_orders
+                        or leaf_visit_orders[incumbent_index] >= current_visit_order):
+                    return False
+                incumbent_record = record_map.get(incumbent_index)
+                if (not isinstance(incumbent_record, dict)
+                        or incumbent_record.get("status") != "OPTIMAL"):
+                    return False
+                cited_incumbent = _decode_element(node.get("incumbent_value"), generators)
+                cited_record_value = _decode_element(
+                    incumbent_record["primal_certificate"].get("objective_value"),
+                    generators
+                )
+                if (cited_incumbent != incumbent_value
+                        or cited_record_value != incumbent_value):
                     return False
                 if "children" in node:
                     return False
@@ -855,6 +888,8 @@ def _verify_online_search_tree_certificate(
                 covered_assignment_count += prod(piece_counts[expected_depth:])
                 continue
             if node.get("kind") != "BRANCH":
+                return False
+            if incumbent_value is not None and _cmp(upper_bound, incumbent_value, generators) < 0:
                 return False
 
         children = node.get("children")
@@ -871,13 +906,17 @@ def _verify_online_search_tree_certificate(
             if type(child_id) is not int or child_id in child_ids:
                 return False
             child_ids.add(child_id)
+        for expected_piece in range(len(children) - 1, -1, -1):
             stack.append((
-                child_id, expected_depth + 1,
+                children[expected_piece]["node_id"], expected_depth + 1,
                 expected_prefix + [expected_piece],
             ))
 
     return (
         visited == set(node_map)
+        and visit_order == len(nodes)
+        and tree.get("visit_count") == visit_order
+        and (maximum is None or incumbent_value == maximum)
         and leaf_indices == set(record_map)
         and len(record_map) == leaf_count
         and covered_assignment_count == assignment_count
