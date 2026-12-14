@@ -280,6 +280,26 @@ class TypedGuardEvidenceOracleTests(unittest.TestCase):
             ),
         )
 
+    def test_unknown_author_type_context_fails_closed(self):
+        from pathlib import Path
+        policy_path = Path(__file__).resolve().parents[2] / "docs" / "ncgs" / "candidate" / "lifecycle-guard-evidence-policy-candidate.json"
+        policy = json.loads(policy_path.read_text(encoding="utf-8"))
+        records = [
+            ("OWNER_DECISION", "decision-approve", record("OWNER_DECISION", "decision-approve")),
+            ("REVIEW_COMPLETION", "review-complete", record("REVIEW_COMPLETION", "review-complete")),
+            ("CONFLICT_SNAPSHOT", "conflicts-clear", record("CONFLICT_SNAPSHOT", "conflicts-clear")),
+        ]
+        event, resolver = event_with(records)
+        event.update(event_type="approve", owner_decision_ref="decision-approve")
+        self.assertIn(
+            "CONDITIONAL_GUARD_CONTEXT_VALUE_INVALID:author_type",
+            verify_typed_guard_evidence(
+                event, IDENTITY, policy["required_kinds_by_event"], resolver,
+                policy["event_reference_fields"], policy["conditional_guards"],
+                {"author_type": "ROBOT"},
+            ),
+        )
+
     def test_invalid_conditional_guard_policy_fails_closed(self):
         event, resolver = event_with(self.records)
         event["event_type"] = "approve"

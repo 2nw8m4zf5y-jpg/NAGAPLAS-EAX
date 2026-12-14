@@ -134,6 +134,10 @@ def verify_typed_guard_evidence(
                         errors.append(f"CONDITIONAL_GUARD_CONTEXT_MISSING:{field}")
                         rule_valid = False
                         matched = False
+                    elif field == "author_type" and actual not in {"HUMAN", "AI", "MIXED"}:
+                        errors.append("CONDITIONAL_GUARD_CONTEXT_VALUE_INVALID:author_type")
+                        rule_valid = False
+                        matched = False
                     elif actual not in allowed:
                         matched = False
                 normalized_required = []
