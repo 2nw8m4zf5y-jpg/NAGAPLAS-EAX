@@ -5,6 +5,8 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
 from ncgs_lifecycle_oracle import validate_event
+from ncgs_approval_binding_oracle import verify_bootstrap_manifest_binding
+from ncgs_baseline_manifest import BaselineManifestError, build_baseline_manifest
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMA_DIR = ROOT / "docs" / "ncgs" / "source" / "schemas"
@@ -52,6 +54,87 @@ class NCGSCrossSectionGapTests(unittest.TestCase):
         ]
         cls.event_validator = Draft202012Validator(
             cls.event_schema, format_checker=FormatChecker()
+        )
+
+    def test_candidate_oracles_disagree_on_transition_head_representation(self):
+        # The source §24.6 and source schema do not define whether transition_head
+        # is an event ID or event hash. Two EAX candidates currently disagree.
+        import hashlib
+
+        decision = {
+            "decision_id": "decision-bootstrap-001",
+            "contract_id": "NAGAPLAS-CGF-001",
+            "contract_revision": "0.2.0",
+            "spec_hash": "a" * 64,
+        }
+        decision_bytes = json.dumps(
+            decision, sort_keys=True, separators=(",", ":")
+        ).encode("utf-8")
+        event = {
+            "event_id": "event-bootstrap-001",
+            "event_hash": "f" * 64,
+        }
+        digest = hashlib.sha256(decision_bytes).hexdigest()
+        bootstrap = {
+            "contract_id": decision["contract_id"],
+            "contract_revision": decision["contract_revision"],
+            "spec_hash": decision["spec_hash"],
+            "approval_decision_ref": decision["decision_id"],
+            "approval_decision_sha256": digest,
+            "approved_event_ref": event["event_id"],
+            "approved_event_sha256": event["event_hash"],
+        }
+        registry_row = {
+            "contract_id": decision["contract_id"],
+            "revision": decision["contract_revision"],
+            "lifecycle_state": "APPROVED",
+            "spec_hash": decision["spec_hash"],
+            "meta_hash": "b" * 64,
+            "transition_head": event["event_id"],
+        }
+        approval_manifest = {
+            "contracts": [registry_row],
+            "active_normative_set": [],
+            "bootstrap_approval": bootstrap,
+        }
+        self.assertEqual(
+            verify_bootstrap_manifest_binding(
+                approval_manifest, decision, event, decision_bytes
+            ),
+            [],
+        )
+        with self.assertRaisesRegex(
+            BaselineManifestError, "CONTRACT_TRANSITION_HEAD_INVALID"
+        ):
+            build_baseline_manifest(
+                manifest_id="baseline-head-probe",
+                generated_at="2026-12-14T12:00:00Z",
+                generator_version="0.1.0",
+                contracts=[registry_row],
+                active_normative_set=[],
+                graph_status="VALID",
+                unresolved_conflicts=[],
+                schema=self.baseline_schema,
+            )
+
+        hash_row = dict(registry_row, transition_head=event["event_hash"])
+        hash_manifest = build_baseline_manifest(
+            manifest_id="baseline-head-probe",
+            generated_at="2026-12-14T12:00:00Z",
+            generator_version="0.1.0",
+            contracts=[hash_row],
+            active_normative_set=[],
+            graph_status="VALID",
+            unresolved_conflicts=[],
+            schema=self.baseline_schema,
+        )
+        self.assertTrue(hash_manifest["manifest_sha256"])
+        hash_head_manifest = dict(approval_manifest, contracts=[hash_row])
+        self.assertIn(
+            "BOOTSTRAP_TRANSITION_HEAD_MISMATCH",
+            verify_bootstrap_manifest_binding(
+                hash_head_manifest, decision, event, decision_bytes
+            ),
         )
 
     def test_owner_controlled_events_accept_missing_owner_decision_reference(self):
