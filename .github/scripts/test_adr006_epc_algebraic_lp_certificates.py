@@ -41,6 +41,30 @@ def _split_pair_result(field):
     ))
 
 
+def _depth_three_online_fixture():
+    field = MultiQuadraticField(())
+    zero, third, half, one = (
+        field.rational(0), field.rational(F(1, 3)),
+        field.rational(F(1, 2)), field.rational(1),
+    )
+    forward = _pair_result(field, field.rational(F(1, 2)), (
+        SimpleNamespace(lower=zero, upper=third,
+                        intercept=zero, slope=field.rational(F(1, 2))),
+        SimpleNamespace(lower=third, upper=half,
+                        intercept=zero, slope=field.rational(F(1, 2))),
+        SimpleNamespace(lower=half, upper=one,
+                        intercept=zero, slope=field.rational(F(1, 2))),
+    ))
+    pairs = {
+        ("a", "b"): _pair_result(field, zero),
+        ("b", "a"): _pair_result(field, zero),
+        ("c", "d"): forward,
+        ("d", "c"): _pair_result(field, zero),
+    }
+    edges = (("a", "b", F(1)), ("c", "d", F(1)))
+    return field, pairs, edges
+
+
 
 
 def _oracle_fraction(value):
@@ -924,6 +948,49 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         self.assertTrue(verify_coupled_algebraic_certificate(
             pairs, edges, {}, result
         ))
+
+    def test_online_depth_three_prefix_prunes_after_incumbent_update(self):
+        field, pairs, edges = _depth_three_online_fixture()
+        result = solve_coupled_algebraic_vertex_reference(
+            pairs, edges, {}, max_relaxation_depth=3
+        )
+        self.assertEqual(result["status"], "FEASIBLE", result)
+        _assert_online_matches_exhaustive_oracle(
+            self, field, pairs, edges, {}, result
+        )
+        self.assertEqual(
+            _oracle_decode_element(result["candidate"]["delta"]), F(2, 5)
+        )
+        tree = result["search_tree_certificate"]
+        self.assertEqual(tree["relaxation_depth_limit"], 3)
+        leaves = [node for node in tree["nodes"] if node["kind"] == "LEAF"]
+        pruned = [node for node in tree["nodes"] if node["kind"] == "PRUNED_BOUND"]
+        self.assertEqual([node["assignment_index"] for node in leaves], [0, 1])
+        self.assertEqual(len(pruned), 1)
+        self.assertEqual(pruned[0]["prefix_piece_indices"], [0, 0, 2])
+        self.assertEqual(pruned[0]["incumbent_assignment_index"], 1)
+        self.assertLess(
+            _oracle_decode_element(pruned[0]["relaxation_proof"]["upper_bound"]),
+            _oracle_decode_element(pruned[0]["incumbent_value"]),
+        )
+        self.assertTrue(verify_coupled_algebraic_certificate(
+            pairs, edges, {}, result, max_relaxation_depth=3
+        ))
+
+    def test_online_depth_three_relaxation_budget_fails_closed(self):
+        field, pairs, edges = _depth_three_online_fixture()
+        result = solve_coupled_algebraic_vertex_reference(
+            pairs, edges, {},
+            max_relaxation_depth=3,
+            max_total_relaxation_combinations=1,
+        )
+        self.assertEqual(result["status"], NOT_CERTIFIED)
+        self.assertEqual(
+            result["reason"], "ALGEBRAIC_SEARCH_TREE_TOTAL_RELAXATION_LIMIT"
+        )
+        self.assertNotIn("certificate_bundle", result)
+        self.assertNotIn("secondary_certificate_bundle", result)
+        self.assertNotIn("search_tree_certificate", result)
 
     def test_online_result_is_invariant_to_input_mapping_order(self):
         field = MultiQuadraticField(())

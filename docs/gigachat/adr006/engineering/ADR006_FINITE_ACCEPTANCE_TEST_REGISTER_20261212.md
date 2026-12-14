@@ -100,7 +100,7 @@
 | EPC-032 | ADR006-CANDIDATE-3.5.13 / EPC-017,EPC-027,EPC-031 | Sequential secondary lexicographic proof bundle over the complete primary-optimal assignment tie set | Independently reconstruct and verify MIN_TOTAL_TRIM and every stable-ID MIN_STATION equality prefix; reject altered prefix values, altered later station values, omitted stages and malformed/tampered duals; certificate-budget exhaustion returns NOT CERTIFIED without partial proof acceptance | Secondary certificate generator/verifier implemented for scalar-station research scope; adversarial rejection and fail-closed tests CI-VERIFIED on commit 6ad50a393119f62ddbbe6d1158da34e8ca10aa85, run 49249087772 (362 tests PASS; four new methods PASS). EPC-026/EPC-027 branch-and-bound/tree certificate, general-oblique EPC and production remain NOT IMPLEMENTED / NOT VERIFIED |
 
 
-## Post-freeze evidence-strength change control
+## Evidence-strength change control
 
 ### CR-ADR006-EPC026-20261214-01 — independent differential-oracle correction
 
@@ -111,4 +111,4 @@
 - New adversarial coverage: all-infeasible root Farkas coverage; equal-primary-bound retention across all primary ties; incumbent improvement before strict bound pruning; and deterministic output under reversed mapping/edge input order.
 - Acceptance evidence: exact test commit 71d05c5854282b8240362a94d795095e25c7511c; workflow run 49273036343; validate SUCCESS; 378 tests in 102.431 seconds; all named differential tests and seven ledger-integrity tests PASS.
 - Impact on prior evidence: earlier 376/378-test intermediate runs remain historical evidence only. They do not establish the final oracle correction. The exact final head/run above supersedes them for this bounded rational test slice.
-- Disposition: ACCEPTED AS A TEST-SPECIFICATION CHANGE FOR THIS CANDIDATE; not owner approval of product semantics. Irrational multiquadratic differential independence remains NOT ESTABLISHED.
+- Disposition: APPLIED AS A TEST-SPECIFICATION CHANGE FOR THIS CANDIDATE; NOT OWNER-APPROVED; not owner approval of product semantics. Irrational multiquadratic differential independence remains NOT ESTABLISHED.
