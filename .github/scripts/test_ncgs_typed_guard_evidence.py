@@ -4,13 +4,17 @@ import unittest
 
 from jsonschema import Draft202012Validator
 
-from ncgs_typed_guard_evidence_oracle import verify_typed_guard_evidence as _verify_typed_guard_evidence
+from ncgs_typed_guard_evidence_oracle import (
+    resolve_authenticated_guard_context as _resolve_authenticated_guard_context,
+    verify_typed_guard_evidence as _verify_typed_guard_evidence,
+    _verify_typed_guard_evidence_with_context as _verify_typed_guard_evidence_with_context,
+)
 
 
 def verify_typed_guard_evidence(event, expected_identity, required_kinds_by_event,
                                 evidence_resolver, event_reference_fields=None,
                                 conditional_guards=None, guard_context=None):
-    return _verify_typed_guard_evidence(
+    return _verify_typed_guard_evidence_with_context(
         event, expected_identity, required_kinds_by_event, evidence_resolver,
         event_reference_fields, {} if conditional_guards is None else conditional_guards,
         guard_context,
@@ -380,3 +384,243 @@ class TypedGuardEvidenceOracleTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+class AuthenticatedGuardContextTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[2]
+        cls.metadata_schema = json.loads(
+            (root / "docs" / "ncgs" / "source" / "schemas" / "contract-record.schema.json").read_text(encoding="utf-8")
+        )
+        cls.event_schema = json.loads(
+            (root / "docs" / "ncgs" / "candidate" / "contract-transition-event-guard-evidence-candidate.schema.json").read_text(encoding="utf-8")
+        )
+        cls.policy = json.loads(
+            (root / "docs" / "ncgs" / "candidate" / "lifecycle-guard-evidence-policy-candidate.json").read_text(encoding="utf-8")
+        )
+
+    def make_records(self, author_type="AI", event_type="approve",
+                     from_state="IN_REVIEW", to_state="APPROVED",
+                     event_id="event-approve", metadata_state=None):
+        import rfc8785
+        metadata = {
+            "schema_version": "1.0.0",
+            "contract_id": IDENTITY["contract_id"],
+            "title": "NCGS fixture",
+            "revision": IDENTITY["contract_revision"],
+            "spec_hash": IDENTITY["spec_hash"],
+            "meta_hash": "0" * 64,
+            "subject_family": "GOVERNANCE",
+            "refinement_level": "L0_GOVERNANCE",
+            "lifecycle_state": metadata_state or to_state,
+            "canonical_location": "contracts/NCGS/NCGS.md",
+            "owner": "owner",
+            "author_type": author_type,
+            "actor_id": "metadata-writer",
+            "current_transition_event_id": event_id,
+            "lifecycle_event_refs": ["event-init", event_id],
+            "implementation_state": "NOT_STARTED",
+            "verification_state": "NOT_EXECUTED",
+            "integration_state": "NOT_ASSESSED",
+            "delivery_state": "NOT_DELIVERED",
+            "acceptance_state": "PENDING",
+        }
+        if author_type in {"AI", "MIXED"}:
+            metadata["ai_provenance"] = {
+                "provider": "fixture",
+                "model_version": "1",
+                "prompt_hash": "1" * 64,
+                "tool_calls": [],
+            }
+            if metadata["lifecycle_state"] in {"APPROVED", "ACTIVE"}:
+                metadata["human_review_attestation_ref"] = "attestation-1"
+        metadata["meta_hash"] = hashlib.sha256(
+            rfc8785.dumps({k: v for k, v in metadata.items() if k != "meta_hash"})
+        ).hexdigest()
+        event = {
+            "event_id": event_id,
+            "contract_id": IDENTITY["contract_id"],
+            "contract_revision": IDENTITY["contract_revision"],
+            "spec_hash": IDENTITY["spec_hash"],
+            "sequence": 2,
+            "from_state": from_state,
+            "event_type": event_type,
+            "to_state": to_state,
+            "actor_id": "owner-1",
+            "actor_type": "HUMAN",
+            "occurred_at": "2026-12-14T20:00:00Z",
+            "previous_event_hash": "b" * 64,
+            "event_hash": "0" * 64,
+        }
+        if event_type in {"approve", "reject", "reopen_for_revision", "withdraw", "reinstate"}:
+            event["owner_decision_ref"] = "decision-1"
+        event["event_hash"] = hashlib.sha256(
+            rfc8785.dumps({k: v for k, v in event.items() if k != "event_hash"})
+        ).hexdigest()
+        return (
+            metadata, event,
+            json.dumps(metadata, sort_keys=True, separators=(",", ":")).encode(),
+            json.dumps(event, sort_keys=True, separators=(",", ":")).encode(),
+        )
+
+    def resolve(self, metadata_raw, event_raw, meta_hash, event_hash, identity=None):
+        return _resolve_authenticated_guard_context(
+            metadata_raw, event_raw, IDENTITY if identity is None else identity,
+            meta_hash, event_hash, self.metadata_schema, self.event_schema,
+        )
+
+    def test_exact_pinned_metadata_and_event_derive_context(self):
+        metadata, event, metadata_raw, event_raw = self.make_records()
+        errors, resolved_event, context = self.resolve(
+            metadata_raw, event_raw, metadata["meta_hash"], event["event_hash"]
+        )
+        self.assertEqual(errors, ())
+        self.assertEqual(resolved_event["event_id"], "event-approve")
+        self.assertEqual(context, {"author_type": "AI", "from_state": "IN_REVIEW"})
+
+    def test_missing_trusted_metadata_pin_fails_closed(self):
+        metadata, event, metadata_raw, event_raw = self.make_records()
+        errors, resolved_event, context = self.resolve(
+            metadata_raw, event_raw, None, event["event_hash"]
+        )
+        self.assertIn("TRUSTED_META_HASH_REQUIRED", errors)
+        self.assertIsNone(resolved_event)
+        self.assertIsNone(context)
+
+    def test_missing_trusted_event_pin_fails_closed(self):
+        metadata, event, metadata_raw, event_raw = self.make_records()
+        errors, _, _ = self.resolve(metadata_raw, event_raw, metadata["meta_hash"], None)
+        self.assertIn("TRUSTED_EVENT_HASH_REQUIRED", errors)
+
+    def test_forged_author_type_fails_against_independent_metadata_pin(self):
+        metadata, event, _, event_raw = self.make_records(author_type="AI")
+        forged = dict(metadata, author_type="HUMAN")
+        import rfc8785
+        forged["meta_hash"] = hashlib.sha256(
+            rfc8785.dumps({k: v for k, v in forged.items() if k != "meta_hash"})
+        ).hexdigest()
+        forged_raw = json.dumps(forged, sort_keys=True, separators=(",", ":")).encode()
+        errors, _, _ = self.resolve(
+            forged_raw, event_raw, metadata["meta_hash"], event["event_hash"]
+        )
+        self.assertIn("METADATA_TRUSTED_PIN_MISMATCH", errors)
+
+    def test_forged_event_from_state_fails_against_independent_event_pin(self):
+        metadata, event, metadata_raw, _ = self.make_records()
+        forged = dict(event, from_state="DRAFT")
+        import rfc8785
+        forged["event_hash"] = hashlib.sha256(
+            rfc8785.dumps({k: v for k, v in forged.items() if k != "event_hash"})
+        ).hexdigest()
+        forged_raw = json.dumps(forged, sort_keys=True, separators=(",", ":")).encode()
+        errors, _, _ = self.resolve(
+            metadata_raw, forged_raw, metadata["meta_hash"], event["event_hash"]
+        )
+        self.assertIn("EVENT_TRUSTED_PIN_MISMATCH", errors)
+
+    def test_event_must_be_the_metadata_current_transition(self):
+        metadata, event, _, event_raw = self.make_records()
+        metadata["current_transition_event_id"] = "different-event"
+        import rfc8785
+        metadata["meta_hash"] = hashlib.sha256(
+            rfc8785.dumps({k: v for k, v in metadata.items() if k != "meta_hash"})
+        ).hexdigest()
+        raw = json.dumps(metadata, sort_keys=True, separators=(",", ":")).encode()
+        errors, _, _ = self.resolve(raw, event_raw, metadata["meta_hash"], event["event_hash"])
+        self.assertIn("METADATA_CURRENT_EVENT_ID_MISMATCH", errors)
+
+    def test_event_must_be_referenced_by_metadata_projection(self):
+        metadata, event, _, event_raw = self.make_records()
+        metadata["lifecycle_event_refs"] = ["event-init"]
+        import rfc8785
+        metadata["meta_hash"] = hashlib.sha256(
+            rfc8785.dumps({k: v for k, v in metadata.items() if k != "meta_hash"})
+        ).hexdigest()
+        raw = json.dumps(metadata, sort_keys=True, separators=(",", ":")).encode()
+        errors, _, _ = self.resolve(raw, event_raw, metadata["meta_hash"], event["event_hash"])
+        self.assertIn("METADATA_EVENT_REFERENCE_NOT_UNIQUE", errors)
+
+    def test_metadata_state_must_match_event_projection(self):
+        metadata, event, _, event_raw = self.make_records(metadata_state="IN_REVIEW")
+        raw = json.dumps(metadata, sort_keys=True, separators=(",", ":")).encode()
+        errors, _, _ = self.resolve(raw, event_raw, metadata["meta_hash"], event["event_hash"])
+        self.assertIn("METADATA_EVENT_STATE_PROJECTION_MISMATCH", errors)
+
+    def test_contract_identity_must_match_on_both_records(self):
+        metadata, event, metadata_raw, event_raw = self.make_records()
+        wrong_identity = dict(IDENTITY, contract_revision="0.3.1")
+        errors, _, _ = self.resolve(
+            metadata_raw, event_raw, metadata["meta_hash"], event["event_hash"], wrong_identity
+        )
+        self.assertIn("METADATA_REVISION_MISMATCH", errors)
+        self.assertIn("EVENT_CONTRACT_REVISION_MISMATCH", errors)
+
+    def test_public_verifier_uses_authenticated_context_and_requires_attestation(self):
+        metadata, event, metadata_raw, event_raw = self.make_records()
+        evidence = [
+            ("OWNER_DECISION", "decision-1", record("OWNER_DECISION", "decision-1")),
+            ("REVIEW_COMPLETION", "review-1", record("REVIEW_COMPLETION", "review-1")),
+            ("CONFLICT_SNAPSHOT", "conflicts-1", record("CONFLICT_SNAPSHOT", "conflicts-1")),
+        ]
+        refs = []
+        resolver = {}
+        for kind, ref, raw in evidence:
+            refs.append({"kind": kind, "ref": ref, "sha256": hashlib.sha256(raw).hexdigest()})
+            resolver[ref] = raw
+        event["guard_evidence_refs"] = refs
+        import rfc8785
+        event["event_hash"] = hashlib.sha256(
+            rfc8785.dumps({k: v for k, v in event.items() if k != "event_hash"})
+        ).hexdigest()
+        event_raw = json.dumps(event, sort_keys=True, separators=(",", ":")).encode()
+        errors = _verify_typed_guard_evidence(
+            metadata_raw, event_raw, IDENTITY, metadata["meta_hash"], event["event_hash"],
+            self.metadata_schema, self.event_schema,
+            self.policy["required_kinds_by_event"], resolver,
+            self.policy["event_reference_fields"], self.policy["conditional_guards"],
+        )
+        self.assertIn("REQUIRED_GUARD_EVIDENCE_MISSING:HUMAN_ATTESTATION", errors)
+        attestation = record("HUMAN_ATTESTATION", "attestation-1")
+        resolver["attestation-1"] = attestation
+        event["guard_evidence_refs"].append({
+            "kind": "HUMAN_ATTESTATION", "ref": "attestation-1",
+            "sha256": hashlib.sha256(attestation).hexdigest(),
+        })
+        event["event_hash"] = hashlib.sha256(
+            rfc8785.dumps({k: v for k, v in event.items() if k != "event_hash"})
+        ).hexdigest()
+        event_raw = json.dumps(event, sort_keys=True, separators=(",", ":")).encode()
+        errors = _verify_typed_guard_evidence(
+            metadata_raw, event_raw, IDENTITY, metadata["meta_hash"], event["event_hash"],
+            self.metadata_schema, self.event_schema,
+            self.policy["required_kinds_by_event"], resolver,
+            self.policy["event_reference_fields"], self.policy["conditional_guards"],
+        )
+        self.assertEqual(errors, ())
+
+    def test_automation_author_type_is_valid_context_but_does_not_trigger_ai_attestation(self):
+        event, resolver = event_with(self.records)
+        event.update(event_type="approve", owner_decision_ref="decision-1")
+        errors = _verify_typed_guard_evidence_with_context(
+            event, IDENTITY, {"approve": {}}, resolver, {},
+            {"approve": [{"when": {"author_type": ["AI", "MIXED"]},
+                          "require": ["HUMAN_ATTESTATION"]}]},
+            {"author_type": "AUTOMATION"},
+        )
+        self.assertNotIn("CONDITIONAL_GUARD_CONTEXT_VALUE_INVALID:author_type", errors)
+
+    def test_duplicate_json_property_in_metadata_is_rejected(self):
+        metadata, event, _, event_raw = self.make_records()
+        duplicate = b'{"contract_id":"first","contract_id":"shadow"}'
+        errors, _, _ = self.resolve(duplicate, event_raw, metadata["meta_hash"], event["event_hash"])
+        self.assertTrue(any(error.startswith("METADATA_RECORD_INVALID:") for error in errors))
+
+    def test_duplicate_json_property_in_event_is_rejected(self):
+        metadata, event, metadata_raw, _ = self.make_records()
+        duplicate = b'{"event_id":"first","event_id":"shadow"}'
+        errors, _, _ = self.resolve(metadata_raw, duplicate, metadata["meta_hash"], event["event_hash"])
+        self.assertTrue(any(error.startswith("EVENT_RECORD_INVALID:") for error in errors))
+
+

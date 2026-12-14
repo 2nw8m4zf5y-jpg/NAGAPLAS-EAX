@@ -44,7 +44,7 @@ def _parse_record(raw: bytes) -> dict[str, Any]:
     return value
 
 
-def verify_typed_guard_evidence(
+def _verify_typed_guard_evidence_with_context(
     event: Mapping[str, Any],
     expected_identity: Mapping[str, str],
     required_kinds_by_event: Mapping[str, Mapping[str, int]],
@@ -134,7 +134,7 @@ def verify_typed_guard_evidence(
                         errors.append(f"CONDITIONAL_GUARD_CONTEXT_MISSING:{field}")
                         rule_valid = False
                         matched = False
-                    elif field == "author_type" and actual not in {"HUMAN", "AI", "MIXED"}:
+                    elif field == "author_type" and actual not in {"HUMAN", "AI", "AUTOMATION", "MIXED"}:
                         errors.append("CONDITIONAL_GUARD_CONTEXT_VALUE_INVALID:author_type")
                         rule_valid = False
                         matched = False
@@ -233,3 +233,161 @@ def verify_typed_guard_evidence(
         if counts.get(kind, 0) < minimum:
             errors.append(f"REQUIRED_GUARD_EVIDENCE_MISSING:{kind}")
     return tuple(sorted(set(errors)))
+
+
+def _jcs_sha256_without(record: Mapping[str, Any], omitted_field: str) -> str:
+    import rfc8785
+    payload = {key: value for key, value in record.items() if key != omitted_field}
+    return hashlib.sha256(rfc8785.dumps(payload)).hexdigest()
+
+
+def resolve_authenticated_guard_context(
+    metadata_raw: bytes,
+    event_raw: bytes,
+    expected_identity: Mapping[str, str],
+    trusted_meta_hash: str,
+    trusted_event_hash: str,
+    metadata_schema: Mapping[str, Any],
+    event_schema: Mapping[str, Any],
+) -> tuple[tuple[str, ...], dict[str, Any] | None, dict[str, Any] | None]:
+    """Derive conditional-guard context from pinned metadata and event bytes.
+
+    trusted_meta_hash MUST come from an independently verified baseline or
+    registry pin. trusted_event_hash MUST come from an independently trusted
+    event-chain checkpoint or witness. Self-declared hashes are not trust
+    anchors. Metadata must be the current projection for this exact event.
+    """
+    errors: list[str] = []
+    metadata = None
+    event = None
+    try:
+        metadata = _parse_record(metadata_raw)
+    except (UnicodeDecodeError, ValueError, TypeError, json.JSONDecodeError) as exc:
+        errors.append(f"METADATA_RECORD_INVALID:{type(exc).__name__}")
+    try:
+        event = _parse_record(event_raw)
+    except (UnicodeDecodeError, ValueError, TypeError, json.JSONDecodeError) as exc:
+        errors.append(f"EVENT_RECORD_INVALID:{type(exc).__name__}")
+
+    if not isinstance(expected_identity, Mapping):
+        errors.append("EXPECTED_CONTRACT_IDENTITY_REQUIRED")
+        expected_identity = {}
+    for field in _IDENTITY_FIELDS:
+        value = expected_identity.get(field)
+        if not isinstance(value, str) or not value.strip():
+            errors.append(f"EXPECTED_IDENTITY_{field.upper()}_REQUIRED")
+
+    if not isinstance(trusted_meta_hash, str) or not _SHA256.fullmatch(trusted_meta_hash):
+        errors.append("TRUSTED_META_HASH_REQUIRED")
+    if not isinstance(trusted_event_hash, str) or not _SHA256.fullmatch(trusted_event_hash):
+        errors.append("TRUSTED_EVENT_HASH_REQUIRED")
+    if not isinstance(metadata_schema, Mapping):
+        errors.append("METADATA_SCHEMA_REQUIRED")
+    if not isinstance(event_schema, Mapping):
+        errors.append("EVENT_SCHEMA_REQUIRED")
+
+    if isinstance(metadata, dict):
+        try:
+            from jsonschema import Draft202012Validator, FormatChecker
+            Draft202012Validator.check_schema(dict(metadata_schema))
+            validator = Draft202012Validator(dict(metadata_schema), format_checker=FormatChecker())
+            for issue in validator.iter_errors(metadata):
+                location = "/".join(str(part) for part in issue.absolute_path)
+                errors.append(f"METADATA_SCHEMA_INVALID:{location}:{issue.validator}")
+        except Exception as exc:
+            errors.append(f"METADATA_SCHEMA_VALIDATION_FAILED:{type(exc).__name__}")
+
+        for source_field, identity_field in (
+            ("contract_id", "contract_id"),
+            ("revision", "contract_revision"),
+            ("spec_hash", "spec_hash"),
+        ):
+            if metadata.get(source_field) != expected_identity.get(identity_field):
+                errors.append(f"METADATA_{source_field.upper()}_MISMATCH")
+
+        declared_meta_hash = metadata.get("meta_hash")
+        if not isinstance(declared_meta_hash, str) or not _SHA256.fullmatch(declared_meta_hash):
+            errors.append("METADATA_META_HASH_INVALID")
+        else:
+            try:
+                computed_meta_hash = _jcs_sha256_without(metadata, "meta_hash")
+                if computed_meta_hash != declared_meta_hash:
+                    errors.append("METADATA_META_HASH_MISMATCH")
+                if isinstance(trusted_meta_hash, str) and computed_meta_hash != trusted_meta_hash:
+                    errors.append("METADATA_TRUSTED_PIN_MISMATCH")
+            except Exception as exc:
+                errors.append(f"METADATA_JCS_FAILED:{type(exc).__name__}")
+
+    if isinstance(event, dict):
+        try:
+            from jsonschema import Draft202012Validator, FormatChecker
+            Draft202012Validator.check_schema(dict(event_schema))
+            validator = Draft202012Validator(dict(event_schema), format_checker=FormatChecker())
+            for issue in validator.iter_errors(event):
+                location = "/".join(str(part) for part in issue.absolute_path)
+                errors.append(f"EVENT_SCHEMA_INVALID:{location}:{issue.validator}")
+        except Exception as exc:
+            errors.append(f"EVENT_SCHEMA_VALIDATION_FAILED:{type(exc).__name__}")
+
+        for field in _IDENTITY_FIELDS:
+            if event.get(field) != expected_identity.get(field):
+                errors.append(f"EVENT_{field.upper()}_MISMATCH")
+
+        event_id = event.get("event_id")
+        if not isinstance(event_id, str) or not event_id.strip():
+            errors.append("EVENT_ID_INVALID")
+        elif isinstance(metadata, dict):
+            if metadata.get("current_transition_event_id") != event_id:
+                errors.append("METADATA_CURRENT_EVENT_ID_MISMATCH")
+            refs = metadata.get("lifecycle_event_refs")
+            if not isinstance(refs, list) or refs.count(event_id) != 1:
+                errors.append("METADATA_EVENT_REFERENCE_NOT_UNIQUE")
+
+        if isinstance(metadata, dict) and metadata.get("lifecycle_state") != event.get("to_state"):
+            errors.append("METADATA_EVENT_STATE_PROJECTION_MISMATCH")
+
+        declared_event_hash = event.get("event_hash")
+        if not isinstance(declared_event_hash, str) or not _SHA256.fullmatch(declared_event_hash):
+            errors.append("EVENT_HASH_INVALID")
+        else:
+            try:
+                computed_event_hash = _jcs_sha256_without(event, "event_hash")
+                if computed_event_hash != declared_event_hash:
+                    errors.append("EVENT_HASH_MISMATCH")
+                if isinstance(trusted_event_hash, str) and computed_event_hash != trusted_event_hash:
+                    errors.append("EVENT_TRUSTED_PIN_MISMATCH")
+            except Exception as exc:
+                errors.append(f"EVENT_JCS_FAILED:{type(exc).__name__}")
+
+    if errors:
+        return tuple(sorted(set(errors))), None, None
+    context = {"author_type": metadata["author_type"], "from_state": event["from_state"]}
+    return (), event, context
+
+
+def verify_typed_guard_evidence(
+    metadata_raw: bytes,
+    event_raw: bytes,
+    expected_identity: Mapping[str, str],
+    trusted_meta_hash: str,
+    trusted_event_hash: str,
+    metadata_schema: Mapping[str, Any],
+    event_schema: Mapping[str, Any],
+    required_kinds_by_event: Mapping[str, Mapping[str, int]],
+    evidence_resolver: Mapping[str, bytes],
+    event_reference_fields: Mapping[str, Mapping[str, str]] | None = None,
+    conditional_guards: Mapping[str, Any] | None = None,
+) -> tuple[str, ...]:
+    """Public fail-closed verifier; conditional context is never caller supplied."""
+    provenance_errors, event, guard_context = resolve_authenticated_guard_context(
+        metadata_raw, event_raw, expected_identity, trusted_meta_hash,
+        trusted_event_hash, metadata_schema, event_schema,
+    )
+    if provenance_errors:
+        return provenance_errors
+    if event is None or guard_context is None:
+        return ("AUTHENTICATED_GUARD_CONTEXT_UNAVAILABLE",)
+    return _verify_typed_guard_evidence_with_context(
+        event, expected_identity, required_kinds_by_event, evidence_resolver,
+        event_reference_fields, conditional_guards, guard_context,
+    )
