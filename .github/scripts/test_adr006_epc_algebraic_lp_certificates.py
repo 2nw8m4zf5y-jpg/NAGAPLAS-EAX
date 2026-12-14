@@ -746,12 +746,11 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         edges = (("a", "b", F(1)),)
         unconstrained = solve_coupled_algebraic_vertex_reference(pairs, edges, {})
         self.assertEqual(unconstrained["status"], "FEASIBLE", unconstrained)
-        explored_budget = unconstrained["search_tree_certificate"]["assignment_candidate_bases"]
-        self.assertLess(
-            explored_budget,
-            unconstrained["search_tree_certificate"]["assignment_count"]
-            * unconstrained["search_tree_certificate"]["assignment_candidate_bases"],
-        )
+        tree = unconstrained["search_tree_certificate"]
+        explored_budget = tree["assignment_candidate_bases"]
+        self.assertEqual(tree["assignment_count"], 2)
+        self.assertEqual(tree["leaf_count"], 1)
+        self.assertLess(tree["leaf_count"], tree["assignment_count"])
         bounded = solve_coupled_algebraic_vertex_reference(
             pairs, edges, {}, max_total_combinations=explored_budget
         )
