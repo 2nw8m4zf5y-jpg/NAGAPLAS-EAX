@@ -355,7 +355,8 @@ def _build_pruned_search_tree_certificate(
         ordered_pairs, pair_map, base, station_index, variable_count,
         objective, zero, one, incumbent_delta, max_combinations,
         max_search_tree_nodes, max_total_relaxation_combinations,
-        max_relaxation_depth, certificate_budget):
+        max_total_relaxation_certificate_combinations,
+        max_relaxation_depth):
     """Build a post-hoc proof tree with exact partial-LP bounds and safe pruning.
 
     The reference solver has already exhaustively established the incumbent.
@@ -386,6 +387,10 @@ def _build_pruned_search_tree_certificate(
         prefix_count *= piece_counts[depth]
     if relaxation_candidate_bases > max_total_relaxation_combinations:
         return None, "ALGEBRAIC_SEARCH_TREE_TOTAL_RELAXATION_LIMIT"
+
+    relaxation_certificate_budget = [
+        0, max_total_relaxation_certificate_combinations
+    ]
 
     nodes = [{
         "node_id": 0,
@@ -437,7 +442,7 @@ def _build_pruned_search_tree_certificate(
         )
         if not vertices:
             farkas, failure = _build_algebraic_farkas_certificate(
-                constraints, variable_count, zero, certificate_budget
+                constraints, variable_count, zero, relaxation_certificate_budget
             )
             if farkas is None:
                 return None, failure
@@ -459,7 +464,8 @@ def _build_pruned_search_tree_certificate(
                 relaxation_best = point
         upper_bound = relaxation_best[-1]
         dual, failure = _build_algebraic_dual_certificate(
-            constraints, objective, relaxation_best, zero, certificate_budget
+            constraints, objective, relaxation_best, zero,
+            relaxation_certificate_budget
         )
         if dual is None:
             return None, failure
@@ -511,6 +517,8 @@ def _build_pruned_search_tree_certificate(
         "search_mode": "POSTHOC_CERTIFICATE_FROM_EXHAUSTIVE_REFERENCE_ASSIGNMENT_ENUMERATION",
         "relaxation_candidate_bases": relaxation_candidate_bases,
         "relaxation_depth_limit": max_relaxation_depth,
+        "relaxation_certificate_attempts": relaxation_certificate_budget[0],
+        "max_total_relaxation_certificate_combinations": max_total_relaxation_certificate_combinations,
         "max_search_tree_nodes": max_search_tree_nodes,
         "max_total_relaxation_combinations": max_total_relaxation_combinations,
         "nodes": nodes,
@@ -524,7 +532,8 @@ def solve_coupled_algebraic_vertex_reference(
         max_total_certificate_combinations=250000,
         max_search_tree_nodes=250000,
         max_total_relaxation_combinations=250000,
-        max_relaxation_depth=2):
+        max_relaxation_depth=2,
+        max_total_relaxation_certificate_combinations=250000):
     """Enumerate exact algebraic LP vertices but fail closed pending certificates.
 
     pair_results maps (i_id, j_id) to a PairwiseAlgebraicResult. Both
@@ -556,6 +565,11 @@ def solve_coupled_algebraic_vertex_reference(
             or isinstance(max_relaxation_depth, bool)
             or max_relaxation_depth <= 0):
         return {"status": NOT_CERTIFIED, "reason": "INVALID_RELAXATION_DEPTH_LIMIT"}
+
+    if (not isinstance(max_total_relaxation_certificate_combinations, int)
+            or isinstance(max_total_relaxation_certificate_combinations, bool)
+            or max_total_relaxation_certificate_combinations <= 0):
+        return {"status": NOT_CERTIFIED, "reason": "INVALID_RELAXATION_CERTIFICATE_LIMIT"}
 
     try:
         pair_results = dict(pair_results or {})
@@ -1046,8 +1060,9 @@ def solve_coupled_algebraic_vertex_reference(
                 variable_count, objective, zero, one,
                 None if best is None else best["delta"],
                 max_combinations, max_search_tree_nodes,
-                max_total_relaxation_combinations, max_relaxation_depth,
-                certificate_budget,
+                max_total_relaxation_combinations,
+                max_total_relaxation_certificate_combinations,
+                max_relaxation_depth,
             )
         )
         if search_tree_certificate is None:
@@ -1155,7 +1170,8 @@ def solve_coupled_algebraic_vertex_reference(
                 pair_results, normalized_edges, fixed_external, result,
                 max_search_tree_nodes=max_search_tree_nodes,
                 max_total_relaxation_combinations=max_total_relaxation_combinations,
-                max_relaxation_depth=max_relaxation_depth):
+                max_relaxation_depth=max_relaxation_depth,
+                max_total_relaxation_certificate_combinations=max_total_relaxation_certificate_combinations):
             return {
                 **result,
                 "status": NOT_CERTIFIED,
