@@ -304,24 +304,26 @@ Verified on EAX head `351b65676d360899ce35f766c178e15aa5c996b8`: push run 491777
 T-201 correction note: E-064's original method did not rehydrate the persisted pending event after restart. Its original result is retained as historical evidence but does not satisfy the full pending-recovery criterion. Corrected method passed exact-head CI E-066. T-219 extends stored-history integrity coverage; it is not a new normative requirement. Corrected suite passed E-066.
 
 
-| NCGS-T-220 | MANDATORY | F-017/F-018/AC-016 | Empty durable witness initialization | Sequence 0, null head, no event payloads | HRA-015 SQLite witness backend | PASS — E-067 (individual; suite failed T-233) |
-| NCGS-T-221 | MANDATORY | F-017/F-018/AC-016 | Append and close/reopen | Exact raw bytes and head survive reopen | HRA-015 SQLite witness backend | PASS — E-067 (individual; suite failed T-233) |
-| NCGS-T-222 | MANDATORY | F-017/F-018/AC-016 | Next event advances witness head | Sequence and head advance exactly once | HRA-015 SQLite witness backend | PASS — E-067 (individual; suite failed T-233) |
-| NCGS-T-223 | MANDATORY | F-017/F-018/AC-016 | Exact retry after head advanced | Original receipt returned without duplicate append | HRA-015 SQLite witness backend | PASS — E-067 (individual; suite failed T-233) |
-| NCGS-T-224 | MANDATORY | F-017/F-018/AC-016 | Same event ID with altered bytes | EVENT_ID_REUSED_WITH_DIFFERENT_BYTES | HRA-015 SQLite witness backend | PASS — E-067 (individual; suite failed T-233) |
-| NCGS-T-225 | MANDATORY | F-017/F-018/AC-016 | Stale expected head | STALE_WITNESS_HEAD; no mutation | HRA-015 SQLite witness backend | PASS — E-067 (individual; suite failed T-233) |
-| NCGS-T-226 | MANDATORY | F-017/AC-016 | Sequence gap | Append rejected; head unchanged | HRA-015 SQLite witness backend | PASS — E-067 (individual; suite failed T-233) |
-| NCGS-T-227 | MANDATORY | F-017/AC-016 | Previous event hash mismatch | Append rejected; head unchanged | HRA-015 SQLite witness backend | PASS — E-067 (individual; suite failed T-233) |
-| NCGS-T-228 | MANDATORY | F-017/AC-016 | Duplicate JSON identity keys | Event envelope rejected | HRA-015 SQLite witness backend | PASS — E-067 (individual; suite failed T-233) |
-| NCGS-T-229 | MANDATORY | F-017/AC-016 | Non-bytes event input | EVENT_MUST_BE_RAW_BYTES | HRA-015 SQLite witness backend | PASS — E-067 (individual; suite failed T-233) |
-| NCGS-T-230 | MANDATORY | F-017/AC-016 | Event row UPDATE and DELETE | Immutable triggers abort mutation | HRA-015 SQLite witness backend | PASS — E-067 (individual; suite failed T-233) |
-| NCGS-T-231 | MANDATORY | F-017/F-018/AC-016 | Tampering after trigger bypass | Full verification rejects altered raw bytes | HRA-015 SQLite witness backend | PASS — E-067 (individual; suite failed T-233) |
-| NCGS-T-232 | MANDATORY | F-017/F-018/AC-016 | Metadata head tampering | WITNESS_META_HEAD_MISMATCH | HRA-015 SQLite witness backend | PASS — E-067 (individual; suite failed T-233) |
-| NCGS-T-233 | MANDATORY | F-018/AC-016 | Consistent database rollback against external anchor | EXTERNAL_ANCHOR_MISMATCH | HRA-015 SQLite witness backend | FAIL — E-067; restore fixture correction committed; retest pending |
-| NCGS-T-234 | MANDATORY | F-018/AC-016 | Wrong stream identity on reopen | WITNESS_STREAM_ID_MISMATCH | HRA-015 SQLite witness backend | PASS — E-067 (individual; suite failed T-233) |
-| NCGS-T-235 | MANDATORY | F-017/F-018/AC-016 | Process crash after event insert | Uncommitted event row rolls back | HRA-015 SQLite witness backend | PASS — E-067 (individual; suite failed T-233) |
-| NCGS-T-236 | MANDATORY | F-017/F-018/AC-016 | Process crash after metadata update before COMMIT | Event row and metadata both roll back | HRA-015 SQLite witness backend | PASS — E-067 (individual; suite failed T-233) |
-| NCGS-T-237 | MANDATORY | F-017/F-018/AC-016 | Process crash after COMMIT before receipt | Retry returns committed receipt idempotently | HRA-015 SQLite witness backend | PASS — E-067 (individual; suite failed T-233) |
-| NCGS-T-238 | MANDATORY | F-017/F-018/AC-016 | Two processes append from same head | One accepted, one stale; no fork | HRA-015 SQLite witness backend | PASS — E-067 (individual; suite failed T-233) |
-| NCGS-T-239 | MANDATORY | F-018/AC-016 | Current external anchor | Exact current head accepted | HRA-015 SQLite witness backend | PASS — E-067 (individual; suite failed T-233) |
-| NCGS-T-240 | MANDATORY | F-017/F-018/AC-016 | Event lookup by ID | Exact stored receipt returned; missing ID absent | HRA-015 SQLite witness backend | PASS — E-067 (individual; suite failed T-233) |
+| NCGS-T-220 | MANDATORY | F-017/F-018/AC-016 | Empty durable witness initialization | Sequence 0, null head, no event payloads | HRA-015 SQLite witness backend | PASS — E-068 |
+| NCGS-T-221 | MANDATORY | F-017/F-018/AC-016 | Append and close/reopen | Exact raw bytes and head survive reopen | HRA-015 SQLite witness backend | PASS — E-068 |
+| NCGS-T-222 | MANDATORY | F-017/F-018/AC-016 | Next event advances witness head | Sequence and head advance exactly once | HRA-015 SQLite witness backend | PASS — E-068 |
+| NCGS-T-223 | MANDATORY | F-017/F-018/AC-016 | Exact retry after head advanced | Original receipt returned without duplicate append | HRA-015 SQLite witness backend | PASS — E-068 |
+| NCGS-T-224 | MANDATORY | F-017/F-018/AC-016 | Same event ID with altered bytes | EVENT_ID_REUSED_WITH_DIFFERENT_BYTES | HRA-015 SQLite witness backend | PASS — E-068 |
+| NCGS-T-225 | MANDATORY | F-017/F-018/AC-016 | Stale expected head | STALE_WITNESS_HEAD; no mutation | HRA-015 SQLite witness backend | PASS — E-068 |
+| NCGS-T-226 | MANDATORY | F-017/AC-016 | Sequence gap | Append rejected; head unchanged | HRA-015 SQLite witness backend | PASS — E-068 |
+| NCGS-T-227 | MANDATORY | F-017/AC-016 | Previous event hash mismatch | Append rejected; head unchanged | HRA-015 SQLite witness backend | PASS — E-068 |
+| NCGS-T-228 | MANDATORY | F-017/AC-016 | Duplicate JSON identity keys | Event envelope rejected | HRA-015 SQLite witness backend | PASS — E-068 |
+| NCGS-T-229 | MANDATORY | F-017/AC-016 | Non-bytes event input | EVENT_MUST_BE_RAW_BYTES | HRA-015 SQLite witness backend | PASS — E-068 |
+| NCGS-T-230 | MANDATORY | F-017/AC-016 | Event row UPDATE and DELETE | Immutable triggers abort mutation | HRA-015 SQLite witness backend | PASS — E-068 |
+| NCGS-T-231 | MANDATORY | F-017/F-018/AC-016 | Tampering after trigger bypass | Full verification rejects altered raw bytes | HRA-015 SQLite witness backend | PASS — E-068 |
+| NCGS-T-232 | MANDATORY | F-017/F-018/AC-016 | Metadata head tampering | WITNESS_META_HEAD_MISMATCH | HRA-015 SQLite witness backend | PASS — E-068 |
+| NCGS-T-233 | MANDATORY | F-018/AC-016 | Consistent database rollback against external anchor | EXTERNAL_ANCHOR_MISMATCH | HRA-015 SQLite witness backend | PASS — E-068 |
+| NCGS-T-234 | MANDATORY | F-018/AC-016 | Wrong stream identity on reopen | WITNESS_STREAM_ID_MISMATCH | HRA-015 SQLite witness backend | PASS — E-068 |
+| NCGS-T-235 | MANDATORY | F-017/F-018/AC-016 | Process crash after event insert | Uncommitted event row rolls back | HRA-015 SQLite witness backend | PASS — E-068 |
+| NCGS-T-236 | MANDATORY | F-017/F-018/AC-016 | Process crash after metadata update before COMMIT | Event row and metadata both roll back | HRA-015 SQLite witness backend | PASS — E-068 |
+| NCGS-T-237 | MANDATORY | F-017/F-018/AC-016 | Process crash after COMMIT before receipt | Retry returns committed receipt idempotently | HRA-015 SQLite witness backend | PASS — E-068 |
+| NCGS-T-238 | MANDATORY | F-017/F-018/AC-016 | Two processes append from same head | One accepted, one stale; no fork | HRA-015 SQLite witness backend | PASS — E-068 |
+| NCGS-T-239 | MANDATORY | F-018/AC-016 | Current external anchor | Exact current head accepted | HRA-015 SQLite witness backend | PASS — E-068 |
+| NCGS-T-240 | MANDATORY | F-017/F-018/AC-016 | Event lookup by ID | Exact stored receipt returned; missing ID absent | HRA-015 SQLite witness backend | PASS — E-068 |
+
+T-233 historical note: E-067 failed because the restore fixture did not clear the newer database's WAL/SHM sidecars. The test itself and its rollback assertion were retained. The corrected restore procedure passed E-068 on exact HEAD d11ed70505f21f3530fb177ccf92de8d4036180a.

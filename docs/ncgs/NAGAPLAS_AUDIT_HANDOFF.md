@@ -96,3 +96,9 @@ All 21 protocol-model tests passed. F-017/F-018 remain open because physical wit
 - Correction commit d11ed70505f21f3530fb177ccf92de8d4036180a removes stale sidecars before restore. Corrected exact-head CI pending.
 - Cross-process writer race and process-crash tests passed in the first CI run. Physical independence from the primary store is NOT established because both databases share host/filesystem/admin custody.
 - F-017/F-018 remain OPEN; AC-016 NOT EXECUTED end-to-end.
+
+
+## HRA-015 corrected SQLite witness result — E-068
+
+Corrected EAX HEAD d11ed70505f21f3530fb177ccf92de8d4036180a: push run 49254136224/job 151531371051 SUCCESS, 446 tests in 4.256s; NCGS PR run 49254148416/job 151531412659 SUCCESS, 474 tests in 4.465s; GigaChat Runner PR run 49254148341/job 151531412476 SUCCESS, 474 tests in 5.556s. Push checked out exact HEAD d11ed705...; PR merge checkout 382a6eb738d96639bbf830e0962b63baefd04db6 has parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch head d11ed705...; logs confirm.
+All 21 HRA-015 tests passed. This provides evidence for this SQLite prototype's process-level crash windows and cross-process CAS on the CI runner. It does not prove host power-loss safety, multi-host consistency, independent custody, cryptographic receipt authentication or production integration. E-067's first T-233 fixture failure is preserved; E-068 verifies the corrected restore procedure. F-017/F-018 remain OPEN.

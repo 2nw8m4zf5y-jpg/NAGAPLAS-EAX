@@ -175,6 +175,12 @@ EAX HEAD dd2e35537a0907682e6113c63c7140283470295b: push run 49253033642/job 1515
 All 21 HRA-014 tests passed. T-201 now rehydrates the prepared event after restart and confirms it remains uncommitted while the witness head is unchanged. T-219 verifies that corrupted stored history containing a duplicate event ID fails closed. This closes the test-coverage correction only; F-017/F-018 remain OPEN for a physical witness implementation and independently protected custody.
 
 
-| NCGS-CHG-030 | Implement file-backed SQLite external witness prototype and process-fault tests | CANDIDATE ADDED / FIRST CI FAILED AT T-233 | NCGS-F-017/F-018; AC-016; HRA-015; T-220..T-240 | EAX witness backend and tests only | CI FAILED — E-067 | 20/21 new tests passed individually; T-233 restore fixture failed. WAL/SHM cleanup correction committed; retest pending. No Documents patch. |
+| NCGS-CHG-030 | Implement file-backed SQLite external witness prototype and process-fault tests | CANDIDATE VERIFIED IN RESEARCH CI / NOT PRODUCTION-VERIFIED | NCGS-F-017/F-018; AC-016; HRA-015; T-220..T-240 | EAX witness backend and tests only | CI PASS — E-068 | 21/21 witness tests passed in push, NCGS PR and GigaChat PR. E-067 failure preserved. No Documents patch. |
 
-| NCGS-CHG-031 | Correct SQLite witness backup-restore fixture to remove stale WAL/SHM sidecars | CORRECTION COMMITTED / CI PENDING | HRA-015; T-233; E-067 | EAX test fixture only | CI PENDING | Preserve initial T-233 failure; corrected restore test must pass without weakening rollback assertion. |
+| NCGS-CHG-031 | Correct SQLite witness backup-restore fixture to remove stale WAL/SHM sidecars | CORRECTION VERIFIED IN CI | HRA-015; T-233; E-067/E-068 | EAX test fixture only | CI PASS — E-068 | Preserve initial T-233 failure; corrected restore test passed without weakening rollback assertion. |
+
+
+## NCGS-CHG-030/031 exact-head verification — E-068
+
+Corrected EAX HEAD d11ed70505f21f3530fb177ccf92de8d4036180a: push run 49254136224/job 151531371051 SUCCESS, 446 tests in 4.256s; NCGS PR run 49254148416/job 151531412659 SUCCESS, 474 tests in 4.465s; GigaChat Runner PR run 49254148341/job 151531412476 SUCCESS, 474 tests in 5.556s. Push checked out exact HEAD d11ed705...; PR merge checkout 382a6eb738d96639bbf830e0962b63baefd04db6 has parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch head d11ed705...; logs confirm.
+All 21 witness backend tests passed. T-233's restore fixture now clears stale WAL/SHM sidecars after closing connections, then restores the earlier database image; the unchanged external-anchor mismatch assertion passes. E-067 remains as the original failed attempt. No Documents normative patch.

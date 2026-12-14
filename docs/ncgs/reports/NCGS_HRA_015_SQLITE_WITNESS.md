@@ -7,7 +7,7 @@ Related: AC-016, §§24.3–24.4, HRA-013, HRA-014
 Normative source: Documents/contracts/NCGS/NCGS_Contract_Governance_Standard_Rev0.3.md
 Normative source blob: 2eab2b84e087d60aba96e736aa000d7ae119d95d
 Research baseline: EAX HEAD e96726dc18b679204b91e677987f1d7e07bc0201
-Status: IMPLEMENTATION PROTOTYPE / FIRST CI FAILED ON T-233 FIXTURE / CORRECTION COMMITTED / RETEST PENDING / NOT INDEPENDENTLY CUSTODIED
+Status: IMPLEMENTATION PROTOTYPE / EXACT-HEAD CI PASS / NOT INDEPENDENTLY CUSTODIED
 
 ## 1. Purpose
 
@@ -67,3 +67,13 @@ Initial EAX HEAD aecc070fa7e9e136aea79623f3dbdd9f970079af:
 **Root-cause status: HYPOTHESIS.** The fixture replaced the main SQLite database file but did not remove the newer database's WAL/SHM sidecars. SQLite may therefore have replayed newer WAL pages on top of the restored image. The test now explicitly closes connections and removes those sidecars before replacing the main database. This is a correction to the restore procedure, not a relaxation of the rollback assertion. Retest is pending; do not mark T-233 PASS until the new exact-head run passes.
 
 The first failed runs and stdout/stderr evidence remain preserved. No tests were removed. The other 20 methods passed individually, but the suite as a whole is FAILED at this checkpoint.
+
+
+## 6. Corrected exact-head CI — E-068
+
+Corrected EAX HEAD d11ed70505f21f3530fb177ccf92de8d4036180a: push run 49254136224/job 151531371051 SUCCESS, 446 tests in 4.256s; NCGS PR run 49254148416/job 151531412659 SUCCESS, 474 tests in 4.465s; GigaChat Runner PR run 49254148341/job 151531412476 SUCCESS, 474 tests in 5.556s. Push checked out exact HEAD d11ed705...; PR merge checkout 382a6eb738d96639bbf830e0962b63baefd04db6 has parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch head d11ed705...; logs confirm.
+All 21 HRA-015 methods passed in all three runs. T-233 passed after the fixture closed all connections and removed stale WAL/SHM sidecars before replacing the main database file. The original E-067 failure remains preserved as a failed test-fixture result; it was not deleted or rewritten.
+
+## 7. Result boundary
+
+The prototype now has observed CI evidence for SQLite transaction atomicity under process termination, idempotent retry after a committed-but-unacknowledged append, and two-process CAS serialization. This does not establish hardware power-loss guarantees, multi-host consistency, independent administration, cryptographic receipts, or a separately protected monotonic root. F-017/F-018 remain OPEN.

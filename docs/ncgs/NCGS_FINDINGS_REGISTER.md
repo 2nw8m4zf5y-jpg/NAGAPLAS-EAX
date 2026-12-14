@@ -257,3 +257,8 @@ Status: PROTOCOL MODEL ADDED / CI PENDING / PHYSICAL WITNESS CUSTODY NOT ESTABLI
 ### HRA-015 — SQLite witness prototype evidence update
 
 A separate file-backed SQLite witness prototype now exercises exact-byte event custody, transactional head advancement, process termination at three commit windows, and two-process compare-and-swap. Initial exact-head CI failed only at T-233's backup-restore fixture; 20/21 witness tests passed individually. The fixture was corrected to remove stale WAL/SHM sidecars before restoring the older database image; corrected CI is pending. This is not yet evidence of independent trust custody because both primary and witness files share the same host and administrative boundary. F-017/F-018 remain OPEN.
+
+
+### HRA-015 corrected witness backend result
+
+The separate SQLite witness prototype passed its corrected 21-method suite on exact-head CI E-068, including process-crash rollback windows, ambiguous-response idempotency, cross-process CAS and backup rollback detection against an external expected head. The first run's T-233 failure is preserved in E-067; the fixture correction clears stale WAL/SHM sidecars and passed on rerun. This prototype remains on the same host/filesystem/admin boundary and is not an independent trust domain. F-017/F-018 remain OPEN.
