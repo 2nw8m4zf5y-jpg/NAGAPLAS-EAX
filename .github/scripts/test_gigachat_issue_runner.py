@@ -21,6 +21,34 @@ class MarkdownQuotePresentationNormalizationTests(unittest.TestCase):
             runner.contract_resolve_quote_to_source(quote, files)
         )
 
+    def test_bold_quote_repair_supersedes_overwide_original_locator(self):
+        source = "\n".join(
+            f"{number:04d} | source line {number}" for number in range(1, 66)
+        )
+        source_lines = source.splitlines()
+        source_lines[15] = "0016 | - " + chr(96) + "E_proj" + chr(96) + " operation-level binary64 proof: " + chr(96) + "UNDERSPECIFIED / NOT PROVEN" + chr(96) + "."
+        files = [("PART-012.md", "\n".join(source_lines))]
+        original = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B01**",
+            "Описание: E_proj operation-level binary64 proof remains unresolved.",
+            "Ссылка: PART-012.md:0001-0065",
+            "ЦИТАТА: «**E_proj** operation-level binary64 proof: **UNDERSPECIFIED / NOT PROVEN**.»"
+        ])
+        raw_entries = ["\n".join([
+            "### C02-B01",
+            "PART-012.md:16-16",
+            "ЦИТАТА: «**E_proj** operation-level binary64 proof: **UNDERSPECIFIED / NOT PROVEN**.»"
+        ])]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw_entries, files, original)
+        self.assertIn("PART-012.md:16-16", normalized[0])
+        self.assertIn("ЦИТАТА: «- " + chr(96) + "E_proj" + chr(96), normalized[0])
+        issues = runner.contract_finding_addendum_validation_issues(
+            original, normalized, ["C02-B01"], files
+        )
+        self.assertEqual([], issues)
+
     def test_markdown_quote_normalization_does_not_remove_words_or_operators(self):
         files = [("PART-001.md", "0001 | alpha + beta = gamma")]
         self.assertEqual(
