@@ -327,27 +327,74 @@ def _minimize_on_certified_face(vertices, base_constraints, equality_specs,
     }, None
 
 
-def _build_exhaustive_search_tree_certificate(ordered_pairs, pair_map,
-                                             max_search_tree_nodes):
-    """Build an explicit, unpruned Cartesian branch tree for every assignment."""
+
+def _build_prefix_constraints(base, ordered_pairs, pair_map, prefix,
+                              station_index, variable_count, zero, one):
+    """Build the exact LP relaxation containing only the assigned pair prefix."""
+    constraints = list(base)
+    for pair, piece_index in zip(ordered_pairs, prefix):
+        i_id, j_id = pair
+        piece = pair_map[pair][piece_index]
+        lower_row = [zero] * variable_count
+        lower_row[station_index[j_id]] = -one
+        constraints.append((tuple(lower_row), -piece.lower))
+        upper_row = [zero] * variable_count
+        upper_row[station_index[j_id]] = one
+        constraints.append((tuple(upper_row), piece.upper))
+        slack_row = [zero] * variable_count
+        slack_row[station_index[i_id]] = -one
+        slack_row[station_index[j_id]] = (
+            slack_row[station_index[j_id]] + piece.slope
+        )
+        slack_row[-1] = one
+        constraints.append((tuple(slack_row), -piece.intercept))
+    return constraints
+
+
+def _build_pruned_search_tree_certificate(
+        ordered_pairs, pair_map, base, station_index, variable_count,
+        objective, zero, one, incumbent_delta, max_combinations,
+        max_search_tree_nodes, max_total_relaxation_combinations,
+        certificate_budget):
+    """Build a post-hoc proof tree with exact partial-LP bounds and safe pruning.
+
+    The reference solver has already exhaustively established the incumbent.
+    This routine constructs a compact proof tree: infeasible partial relaxations
+    are Farkas-pruned; feasible nodes are dual-bounded and are pruned only when
+    their exact upper bound is strictly below the certified incumbent.
+    """
     piece_counts = tuple(len(pair_map[pair]) for pair in ordered_pairs)
-    expected_nodes = 1
+    assignment_count = prod(piece_counts)
+
+    full_node_count = 1
     prefix_count = 1
-    for count in piece_counts:
-        prefix_count *= count
-        expected_nodes += prefix_count
-    if expected_nodes > max_search_tree_nodes:
+    relaxation_candidate_bases = 0
+    for depth, piece_count in enumerate(piece_counts):
+        prefix_count *= piece_count
+        full_node_count += prefix_count
+    if full_node_count > max_search_tree_nodes:
         return None, "ALGEBRAIC_SEARCH_TREE_NODE_LIMIT"
+
+    prefix_count = 1
+    for depth in range(len(ordered_pairs)):
+        candidate_bases = comb(
+            len(base) + 3 * depth, variable_count
+        )
+        if candidate_bases > max_combinations:
+            return None, "ALGEBRAIC_SEARCH_TREE_RELAXATION_VERTEX_LIMIT"
+        relaxation_candidate_bases += prefix_count * candidate_bases
+        prefix_count *= piece_counts[depth]
+    if relaxation_candidate_bases > max_total_relaxation_combinations:
+        return None, "ALGEBRAIC_SEARCH_TREE_TOTAL_RELAXATION_LIMIT"
 
     nodes = [{
         "node_id": 0,
-        "kind": "BRANCH",
         "depth": 0,
         "prefix_piece_indices": [],
-        "pair_index": 0,
-        "pair": list(ordered_pairs[0]),
-        "children": [],
     }]
+    leaf_count = 0
+    pruned_node_count = 0
+    covered_assignment_count = 0
     for node in nodes:
         depth = node["depth"]
         prefix = node["prefix_piece_indices"]
@@ -359,23 +406,69 @@ def _build_exhaustive_search_tree_certificate(ordered_pairs, pair_map,
                 )
             node["kind"] = "LEAF"
             node["assignment_index"] = assignment_index
-            node.pop("pair_index", None)
-            node.pop("pair", None)
-            node.pop("children", None)
+            leaf_count += 1
+            covered_assignment_count += 1
+            continue
+
+        node["pair_index"] = depth
+        node["pair"] = list(ordered_pairs[depth])
+        constraints = _build_prefix_constraints(
+            base, ordered_pairs, pair_map, prefix,
+            station_index, variable_count, zero, one,
+        )
+        vertices = _enumerate_vertices(
+            variable_count, constraints, max_combinations, zero
+        )
+        if not vertices:
+            farkas, failure = _build_algebraic_farkas_certificate(
+                constraints, variable_count, zero, certificate_budget
+            )
+            if farkas is None:
+                return None, failure
+            node["kind"] = "PRUNED_INFEASIBLE"
+            node["relaxation_proof"] = {
+                "status": "INFEASIBLE",
+                "farkas_certificate": farkas,
+            }
+            pruned_node_count += 1
+            covered_assignment_count += prod(piece_counts[depth:])
+            continue
+
+        relaxation_best = vertices[0]
+        for point in vertices[1:]:
+            if point[-1] > relaxation_best[-1]:
+                relaxation_best = point
+        upper_bound = relaxation_best[-1]
+        dual, failure = _build_algebraic_dual_certificate(
+            constraints, objective, relaxation_best, zero, certificate_budget
+        )
+        if dual is None:
+            return None, failure
+        node["relaxation_proof"] = {
+            "status": "FEASIBLE_BOUND",
+            "upper_bound": _encode_element(upper_bound),
+            "primal_certificate": {
+                "kind": "ALGEBRAIC_PRIMAL_FEASIBILITY",
+                "point": [_encode_element(value) for value in relaxation_best],
+                "objective_value": _encode_element(upper_bound),
+            },
+            "dual_certificate": dual,
+        }
+
+        if incumbent_delta is not None and upper_bound < incumbent_delta:
+            node["kind"] = "PRUNED_BOUND"
+            pruned_node_count += 1
+            covered_assignment_count += prod(piece_counts[depth:])
             continue
 
         node["kind"] = "BRANCH"
-        node["pair_index"] = depth
-        node["pair"] = list(ordered_pairs[depth])
         children = []
         for piece_index in range(piece_counts[depth]):
             child_id = len(nodes)
-            child_prefix = prefix + [piece_index]
             nodes.append({
                 "node_id": child_id,
-                "kind": "BRANCH" if depth + 1 < len(ordered_pairs) else "LEAF",
                 "depth": depth + 1,
-                "prefix_piece_indices": child_prefix,
+                "prefix_piece_indices": prefix + [piece_index],
             })
             children.append({
                 "piece_index": piece_index,
@@ -383,15 +476,23 @@ def _build_exhaustive_search_tree_certificate(ordered_pairs, pair_map,
             })
         node["children"] = children
 
+    if covered_assignment_count != assignment_count:
+        return None, "ALGEBRAIC_SEARCH_TREE_COVERAGE_INTERNAL_MISMATCH"
     return {
-        "schema": "nagaplas.epc-coupled-algebraic-search-tree.v1",
+        "schema": "nagaplas.epc-coupled-algebraic-search-tree.v2",
         "pair_order": [list(pair) for pair in ordered_pairs],
         "piece_counts": list(piece_counts),
-        "assignment_count": prod(piece_counts),
-        "node_count": expected_nodes,
-        "leaf_count": prod(piece_counts),
+        "assignment_count": assignment_count,
+        "node_count": len(nodes),
+        "leaf_count": leaf_count,
+        "pruned_node_count": pruned_node_count,
+        "covered_assignment_count": covered_assignment_count,
         "root_node": 0,
-        "pruning_policy": "NO_PRUNING_FULL_CARTESIAN_TREE",
+        "pruning_policy": "STRICT_PRIMARY_BOUND_OR_FARKAS",
+        "search_mode": "POSTHOC_CERTIFICATE_FROM_EXHAUSTIVE_REFERENCE_ASSIGNMENT_ENUMERATION",
+        "relaxation_candidate_bases": relaxation_candidate_bases,
+        "max_search_tree_nodes": max_search_tree_nodes,
+        "max_total_relaxation_combinations": max_total_relaxation_combinations,
         "nodes": nodes,
     }, None
 
@@ -401,7 +502,8 @@ def solve_coupled_algebraic_vertex_reference(
         max_assignments=10000, max_combinations=250000,
         max_total_combinations=250000,
         max_total_certificate_combinations=250000,
-        max_search_tree_nodes=250000):
+        max_search_tree_nodes=250000,
+        max_total_relaxation_combinations=250000):
     """Enumerate exact algebraic LP vertices but fail closed pending certificates.
 
     pair_results maps (i_id, j_id) to a PairwiseAlgebraicResult. Both
@@ -423,6 +525,11 @@ def solve_coupled_algebraic_vertex_reference(
             or isinstance(max_search_tree_nodes, bool)
             or max_search_tree_nodes <= 0):
         return {"status": NOT_CERTIFIED, "reason": "INVALID_SEARCH_TREE_NODE_LIMIT"}
+
+    if (not isinstance(max_total_relaxation_combinations, int)
+            or isinstance(max_total_relaxation_combinations, bool)
+            or max_total_relaxation_combinations <= 0):
+        return {"status": NOT_CERTIFIED, "reason": "INVALID_TOTAL_RELAXATION_LIMIT"}
 
     try:
         pair_results = dict(pair_results or {})
@@ -603,18 +710,6 @@ def solve_coupled_algebraic_vertex_reference(
                 "status": NOT_CERTIFIED,
                 "reason": "ALGEBRAIC_REFERENCE_ASSIGNMENT_LIMIT",
                 "assignment_count": assignment_count,
-            }
-        search_tree_certificate, tree_failure = (
-            _build_exhaustive_search_tree_certificate(
-                ordered_pairs, pair_map, max_search_tree_nodes
-            )
-        )
-        if search_tree_certificate is None:
-            return {
-                "status": NOT_CERTIFIED,
-                "reason": tree_failure,
-                "assignment_count": assignment_count,
-                "max_search_tree_nodes": max_search_tree_nodes,
             }
         candidate_bases_per_assignment = comb(
             len(base) + 3 * len(ordered_pairs), variable_count
@@ -919,6 +1014,24 @@ def solve_coupled_algebraic_vertex_reference(
                 ),
             }
 
+        search_tree_certificate, tree_failure = (
+            _build_pruned_search_tree_certificate(
+                ordered_pairs, pair_map, base, station_index,
+                variable_count, objective, zero, one,
+                None if best is None else best["delta"],
+                max_combinations, max_search_tree_nodes,
+                max_total_relaxation_combinations, certificate_budget,
+            )
+        )
+        if search_tree_certificate is None:
+            return {
+                "status": NOT_CERTIFIED,
+                "reason": tree_failure,
+                "certificate_attempts": certificate_budget[0],
+                "max_search_tree_nodes": max_search_tree_nodes,
+                "max_total_relaxation_combinations": max_total_relaxation_combinations,
+            }
+
         bundle = {
             "schema": "nagaplas.epc-coupled-algebraic-lp-certificate.v1",
             "field_generators": [
@@ -1012,7 +1125,9 @@ def solve_coupled_algebraic_vertex_reference(
             verify_coupled_algebraic_certificate,
         )
         if not verify_coupled_algebraic_certificate(
-                pair_results, normalized_edges, fixed_external, result):
+                pair_results, normalized_edges, fixed_external, result,
+                max_search_tree_nodes=max_search_tree_nodes,
+                max_total_relaxation_combinations=max_total_relaxation_combinations):
             return {
                 **result,
                 "status": NOT_CERTIFIED,
