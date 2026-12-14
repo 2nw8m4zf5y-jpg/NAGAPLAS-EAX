@@ -151,6 +151,8 @@ def _registry_projection(contracts: Iterable[dict[str, Any]]) -> list[dict[str, 
 
 
 _BLOB_SHA_RE = re.compile(r"^(?:[a-f0-9]{40}|[a-f0-9]{64})$")
+_GIT_SHA_RE = re.compile(r"^[a-f0-9]{40}$")
+_GITHUB_REPOSITORY_RE = re.compile(r"^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 _REF_FIELDS = {"ref", "sha256"}
 
 
@@ -189,10 +191,10 @@ def _normalize_provenance(value: Any, unresolved_conflicts: list[str]) -> dict[s
     if set(value) - allowed or not required.issubset(value):
         raise BaselineManifestError("IMMUTABLE_PROVENANCE_FIELDS_INVALID")
     repository = value.get("repository")
-    if not isinstance(repository, str) or not repository.strip():
-        raise BaselineManifestError("PROVENANCE_REPOSITORY_REQUIRED")
+    if not isinstance(repository, str) or not _GITHUB_REPOSITORY_RE.fullmatch(repository):
+        raise BaselineManifestError("PROVENANCE_REPOSITORY_INVALID")
     commit_sha = value.get("commit_sha")
-    if not isinstance(commit_sha, str) or not _BLOB_SHA_RE.fullmatch(commit_sha):
+    if not isinstance(commit_sha, str) or not _GIT_SHA_RE.fullmatch(commit_sha):
         raise BaselineManifestError("PROVENANCE_COMMIT_SHA_INVALID")
     result = {"repository": repository, "commit_sha": commit_sha}
     for optional in ("branch", "tag"):
@@ -208,29 +210,130 @@ def _normalize_provenance(value: Any, unresolved_conflicts: list[str]) -> dict[s
     normalized_artifacts = []
     seen_paths = set()
     for index, item in enumerate(artifacts):
-        if not isinstance(item, dict) or set(item) != {"path", "blob_sha"}:
+        if not isinstance(item, dict) or set(item) != {"repository", "commit_sha", "path", "blob_sha"}:
             raise BaselineManifestError(f"PROVENANCE_SOURCE_ARTIFACT_SHAPE_INVALID:{index}")
+        artifact_repository, artifact_commit = item.get("repository"), item.get("commit_sha")
         path, blob_sha = item.get("path"), item.get("blob_sha")
+        if not isinstance(artifact_repository, str) or not _GITHUB_REPOSITORY_RE.fullmatch(artifact_repository):
+            raise BaselineManifestError(f"PROVENANCE_SOURCE_REPOSITORY_INVALID:{index}")
+        if not isinstance(artifact_commit, str) or not _GIT_SHA_RE.fullmatch(artifact_commit):
+            raise BaselineManifestError(f"PROVENANCE_SOURCE_COMMIT_INVALID:{index}")
         if (not isinstance(path, str) or not path.strip() or path.startswith("/")
                 or "\\" in path or any(part in {"", ".", ".."} for part in path.split("/"))):
             raise BaselineManifestError(f"PROVENANCE_SOURCE_PATH_INVALID:{index}")
-        if path in seen_paths:
+        identity = (artifact_repository, artifact_commit, path)
+        if identity in seen_paths:
             raise BaselineManifestError(f"PROVENANCE_SOURCE_PATH_DUPLICATE:{path}")
-        if not isinstance(blob_sha, str) or not _BLOB_SHA_RE.fullmatch(blob_sha):
+        if not isinstance(blob_sha, str) or not _GIT_SHA_RE.fullmatch(blob_sha):
             raise BaselineManifestError(f"PROVENANCE_SOURCE_BLOB_SHA_INVALID:{index}")
-        seen_paths.add(path)
-        normalized_artifacts.append({"path": path, "blob_sha": blob_sha})
-    result["source_artifact_identities"] = sorted(normalized_artifacts, key=lambda item: item["path"])
+        seen_paths.add(identity)
+        normalized_artifacts.append({
+            "repository": artifact_repository, "commit_sha": artifact_commit,
+            "path": path, "blob_sha": blob_sha,
+        })
+    result["source_artifact_identities"] = sorted(
+        normalized_artifacts,
+        key=lambda item: (item["repository"], item["commit_sha"], item["path"]),
+    )
     result["approved_exceptions"] = _normalize_ref_entries(
         value.get("approved_exceptions"), "APPROVED_EXCEPTIONS"
     )
     result["conflicts"] = _normalize_ref_entries(value.get("conflicts"), "PROVENANCE_CONFLICTS")
-    result["test_evidence_baseline"] = _normalize_ref_entries(
-        value.get("test_evidence_baseline"), "TEST_EVIDENCE_BASELINE", minimum=1
-    )
+
+    evidence = value.get("test_evidence_baseline")
+    if not isinstance(evidence, list) or not evidence:
+        raise BaselineManifestError("TEST_EVIDENCE_BASELINE_COLLECTION_INVALID")
+    normalized_evidence = []
+    seen_evidence_refs = set()
+    for index, item in enumerate(evidence):
+        if not isinstance(item, dict) or set(item) != {"ref", "repository", "commit_sha", "path", "sha256"}:
+            raise BaselineManifestError(f"TEST_EVIDENCE_BASELINE_ENTRY_SHAPE_INVALID:{index}")
+        ref, evidence_repository = item.get("ref"), item.get("repository")
+        evidence_commit, evidence_path, digest = (
+            item.get("commit_sha"), item.get("path"), item.get("sha256")
+        )
+        if not isinstance(ref, str) or not ref.strip() or ref in seen_evidence_refs:
+            raise BaselineManifestError(f"TEST_EVIDENCE_BASELINE_REFERENCE_INVALID:{index}")
+        if not isinstance(evidence_repository, str) or not _GITHUB_REPOSITORY_RE.fullmatch(evidence_repository):
+            raise BaselineManifestError(f"TEST_EVIDENCE_BASELINE_REPOSITORY_INVALID:{index}")
+        if not isinstance(evidence_commit, str) or not _GIT_SHA_RE.fullmatch(evidence_commit):
+            raise BaselineManifestError(f"TEST_EVIDENCE_BASELINE_COMMIT_INVALID:{index}")
+        if (not isinstance(evidence_path, str) or not evidence_path.strip()
+                or evidence_path.startswith("/") or "\\" in evidence_path
+                or any(part in {"", ".", ".."} for part in evidence_path.split("/"))):
+            raise BaselineManifestError(f"TEST_EVIDENCE_BASELINE_PATH_INVALID:{index}")
+        if not isinstance(digest, str) or not _HASH_RE.fullmatch(digest):
+            raise BaselineManifestError(f"TEST_EVIDENCE_BASELINE_SHA256_INVALID:{index}")
+        seen_evidence_refs.add(ref)
+        normalized_evidence.append({
+            "ref": ref, "repository": evidence_repository,
+            "commit_sha": evidence_commit, "path": evidence_path, "sha256": digest,
+        })
+    result["test_evidence_baseline"] = sorted(normalized_evidence, key=lambda item: item["ref"])
     if [item["ref"] for item in result["conflicts"]] != unresolved_conflicts:
         raise BaselineManifestError("PROVENANCE_CONFLICTS_MISMATCH")
     return result
+
+
+def verify_baseline_provenance_artifacts(provenance: dict[str, Any], blob_resolver) -> tuple[str, ...]:
+    """Resolve candidate source/evidence files at exact repository commit pins.
+
+    blob_resolver(repository_url, full_commit_sha, path) returns exact file
+    bytes from that commit, or None if the path does not exist. Branch/tag
+    labels are never used to resolve content.
+    """
+    if not callable(blob_resolver):
+        return ("PROVENANCE_BLOB_RESOLVER_REQUIRED",)
+    if not isinstance(provenance, dict):
+        return ("IMMUTABLE_PROVENANCE_REQUIRED",)
+    conflicts = provenance.get("conflicts")
+    if not isinstance(conflicts, list) or any(
+        not isinstance(item, dict) or not isinstance(item.get("ref"), str)
+        for item in conflicts
+    ):
+        return ("PROVENANCE_CONFLICTS_COLLECTION_INVALID",)
+    try:
+        normalized = _normalize_provenance(
+            provenance, sorted(item["ref"] for item in conflicts)
+        )
+    except BaselineManifestError as exc:
+        return (str(exc),)
+    if normalized != provenance:
+        return ("IMMUTABLE_PROVENANCE_NOT_CANONICALLY_SORTED",)
+
+    errors = []
+    def resolve(repository, commit_sha, path, label):
+        try:
+            raw = blob_resolver(repository, commit_sha, path)
+        except Exception:
+            errors.append(f"{label}_RESOLUTION_FAILED:{path}")
+            return None
+        if raw is None:
+            errors.append(f"{label}_NOT_FOUND:{path}")
+            return None
+        if type(raw) is not bytes:
+            errors.append(f"{label}_BYTES_INVALID:{path}")
+            return None
+        return raw
+
+    for item in provenance["source_artifact_identities"]:
+        raw = resolve(item["repository"], item["commit_sha"], item["path"], "SOURCE_ARTIFACT")
+        if raw is None:
+            continue
+        header = b"blob " + str(len(raw)).encode("ascii") + b"\\x00"
+        actual = hashlib.sha1(header + raw).hexdigest()
+        if actual != item["blob_sha"]:
+            errors.append(f"SOURCE_ARTIFACT_BLOB_SHA_MISMATCH:{item['path']}")
+
+    for item in provenance["test_evidence_baseline"]:
+        raw = resolve(item["repository"], item["commit_sha"], item["path"], "TEST_EVIDENCE")
+        if raw is None:
+            continue
+        actual = hashlib.sha256(raw).hexdigest()
+        if actual != item["sha256"]:
+            errors.append(f"TEST_EVIDENCE_SHA256_MISMATCH:{item['ref']}")
+
+    return tuple(sorted(set(errors)))
 
 
 def _verify_provenance(value: Any, unresolved_conflicts: Any) -> tuple[str, ...]:

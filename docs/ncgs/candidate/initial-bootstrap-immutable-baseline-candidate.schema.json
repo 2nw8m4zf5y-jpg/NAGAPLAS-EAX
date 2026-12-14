@@ -182,17 +182,27 @@
             "type": "object",
             "additionalProperties": false,
             "required": [
+              "repository",
+              "commit_sha",
               "path",
               "blob_sha"
             ],
             "properties": {
+              "repository": {
+                "type": "string",
+                "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+              },
+              "commit_sha": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{40}$"
+              },
               "path": {
                 "type": "string",
                 "minLength": 1
               },
               "blob_sha": {
                 "type": "string",
-                "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+                "pattern": "^[a-f0-9]{40}$"
               }
             }
           }
@@ -205,10 +215,25 @@
             "additionalProperties": false,
             "required": [
               "ref",
+              "repository",
+              "commit_sha",
+              "path",
               "sha256"
             ],
             "properties": {
               "ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "repository": {
+                "type": "string",
+                "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+              },
+              "commit_sha": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{40}$"
+              },
+              "path": {
                 "type": "string",
                 "minLength": 1
               },

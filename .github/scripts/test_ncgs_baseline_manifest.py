@@ -5,14 +5,14 @@ from pathlib import Path
 import rfc8785
 from jsonschema import Draft202012Validator, FormatChecker
 
-from ncgs_baseline_manifest import (BaselineManifestError, build_baseline_manifest, verify_baseline_manifest, canonical_baseline_manifest_bytes, verify_baseline_manifest_bytes)
+from ncgs_baseline_manifest import (BaselineManifestError, build_baseline_manifest, verify_baseline_manifest, canonical_baseline_manifest_bytes, verify_baseline_manifest_bytes, verify_baseline_provenance_artifacts)
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE_SCHEMA = ROOT / "docs" / "ncgs" / "source" / "schemas" / "baseline-manifest.schema.json"
 BOOTSTRAP_SCHEMA = ROOT / "docs" / "ncgs" / "candidate" / "initial-bootstrap-baseline-manifest.schema.json"
 IMMUTABLE_SCHEMA = ROOT / "docs" / "ncgs" / "candidate" / "baseline-manifest-immutable-candidate.schema.json"
 BOOTSTRAP_IMMUTABLE_SCHEMA = ROOT / "docs" / "ncgs" / "candidate" / "initial-bootstrap-immutable-baseline-candidate.schema.json"
-PROVENANCE = {"repository":"https://github.com/2nw8m4zf5y-jpg/Documents","branch":"research/ncgs-governance-audit-20261213","commit_sha":"1111111111111111111111111111111111111111","source_artifact_identities":[{"path":"contracts/NCGS/NCGS_Contract_Governance_Standard_Rev0.3.2.md","blob_sha":"2222222222222222222222222222222222222222"}],"approved_exceptions":[],"conflicts":[{"ref":"CONFLICT-1","sha256":"3333333333333333333333333333333333333333333333333333333333333333"},{"ref":"CONFLICT-2","sha256":"4444444444444444444444444444444444444444444444444444444444444444"}],"test_evidence_baseline":[{"ref":"NCGS-MTR","sha256":"5555555555555555555555555555555555555555555555555555555555555555"}]}
+PROVENANCE = {"repository":"https://github.com/2nw8m4zf5y-jpg/Documents","branch":"contracts/120-functions-and-ai-copilot-20261213","commit_sha":"1111111111111111111111111111111111111111","source_artifact_identities":[{"repository":"https://github.com/2nw8m4zf5y-jpg/Documents","commit_sha":"1111111111111111111111111111111111111111","path":"contracts/NCGS/NCGS_Contract_Governance_Standard_Rev0.3.2.md","blob_sha":"2222222222222222222222222222222222222222"}],"approved_exceptions":[],"conflicts":[{"ref":"CONFLICT-1","sha256":"3333333333333333333333333333333333333333333333333333333333333333"},{"ref":"CONFLICT-2","sha256":"4444444444444444444444444444444444444444444444444444444444444444"}],"test_evidence_baseline":[{"ref":"NCGS-MTR","repository":"https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX","commit_sha":"6666666666666666666666666666666666666666","path":"docs/ncgs/NCGS_MASTER_TEST_REGISTER.md","sha256":"5555555555555555555555555555555555555555555555555555555555555555"}]}
 
 SPEC_A = "a" * 64
 META_A = "b" * 64
@@ -263,6 +263,79 @@ class DeterministicBaselineManifestTests(unittest.TestCase):
                       verify_baseline_manifest(manifest, self.bootstrap_schema))
 
  
+    def test_provenance_resolves_source_git_blob_and_test_evidence_sha256_at_exact_pins(self):
+        import copy
+        import hashlib
+        provenance = copy.deepcopy(PROVENANCE)
+        source_bytes = b"exact NCGS source bytes\\n"
+        evidence_bytes = b"exact test evidence bytes\\n"
+        source = provenance["source_artifact_identities"][0]
+        evidence = provenance["test_evidence_baseline"][0]
+        source["blob_sha"] = hashlib.sha1(
+            b"blob " + str(len(source_bytes)).encode() + b"\\x00" + source_bytes
+        ).hexdigest()
+        evidence["sha256"] = hashlib.sha256(evidence_bytes).hexdigest()
+        blobs = {
+            (source["repository"], source["commit_sha"], source["path"]): source_bytes,
+            (evidence["repository"], evidence["commit_sha"], evidence["path"]): evidence_bytes,
+        }
+        calls = []
+        def resolver(repository, commit_sha, path):
+            calls.append((repository, commit_sha, path))
+            return blobs.get((repository, commit_sha, path))
+        self.assertEqual(verify_baseline_provenance_artifacts(provenance, resolver), ())
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(calls[0], (source["repository"], source["commit_sha"], source["path"]))
+
+    def test_provenance_fails_when_source_artifact_is_missing(self):
+        import copy
+        errors = verify_baseline_provenance_artifacts(copy.deepcopy(PROVENANCE), lambda *_: None)
+        self.assertIn("SOURCE_ARTIFACT_NOT_FOUND:contracts/NCGS/NCGS_Contract_Governance_Standard_Rev0.3.2.md", errors)
+
+    def test_provenance_fails_when_source_git_blob_bytes_do_not_match(self):
+        import copy
+        import hashlib
+        provenance = copy.deepcopy(PROVENANCE)
+        raw = b"declared source"
+        provenance["source_artifact_identities"][0]["blob_sha"] = hashlib.sha1(
+            b"blob " + str(len(raw)).encode() + b"\\x00" + raw
+        ).hexdigest()
+        errors = verify_baseline_provenance_artifacts(
+            provenance, lambda _repo, _commit, path: b"tampered" if path.endswith(".md") else b"evidence"
+        )
+        self.assertIn("SOURCE_ARTIFACT_BLOB_SHA_MISMATCH:contracts/NCGS/NCGS_Contract_Governance_Standard_Rev0.3.2.md", errors)
+
+    def test_provenance_fails_when_test_evidence_sha256_does_not_match(self):
+        import copy
+        errors = verify_baseline_provenance_artifacts(
+            copy.deepcopy(PROVENANCE), lambda *_: b"wrong bytes"
+        )
+        self.assertIn("TEST_EVIDENCE_SHA256_MISMATCH:NCGS-MTR", errors)
+
+    def test_provenance_rejects_non_bytes_resolver_output(self):
+        import copy
+        errors = verify_baseline_provenance_artifacts(
+            copy.deepcopy(PROVENANCE), lambda *_: "not bytes"
+        )
+        self.assertIn("SOURCE_ARTIFACT_BYTES_INVALID:contracts/NCGS/NCGS_Contract_Governance_Standard_Rev0.3.2.md", errors)
+
+    def test_provenance_reports_resolver_exception_without_failing_open(self):
+        import copy
+        def broken(*_):
+            raise RuntimeError("offline")
+        errors = verify_baseline_provenance_artifacts(copy.deepcopy(PROVENANCE), broken)
+        self.assertIn("SOURCE_ARTIFACT_RESOLUTION_FAILED:contracts/NCGS/NCGS_Contract_Governance_Standard_Rev0.3.2.md", errors)
+        self.assertIn("TEST_EVIDENCE_RESOLUTION_FAILED:docs/ncgs/NCGS_MASTER_TEST_REGISTER.md", errors)
+
+    def test_provenance_rejects_noncanonical_paths_before_resolving(self):
+        import copy
+        provenance = copy.deepcopy(PROVENANCE)
+        provenance["source_artifact_identities"][0]["path"] = "../NCGS.md"
+        called = []
+        errors = verify_baseline_provenance_artifacts(provenance, lambda *args: called.append(args))
+        self.assertIn("PROVENANCE_SOURCE_PATH_INVALID:0", errors)
+        self.assertEqual(called, [])
+
     def test_immutable_baseline_candidate_binds_repository_commit_sources_exceptions_conflicts_and_test_evidence(self):
         manifest = build(self.contracts, provenance=PROVENANCE, schema=self.immutable_schema)
         validator = Draft202012Validator(self.immutable_schema, format_checker=FormatChecker())
@@ -287,8 +360,8 @@ class DeterministicBaselineManifestTests(unittest.TestCase):
     def test_immutable_baseline_candidate_rejects_duplicate_source_paths(self):
         provenance = dict(PROVENANCE)
         provenance["source_artifact_identities"] = [
-            {"path":"contracts/NCGS/source.md","blob_sha":"2"*40},
-            {"path":"contracts/NCGS/source.md","blob_sha":"3"*40},
+            {"repository":PROVENANCE["repository"],"commit_sha":PROVENANCE["commit_sha"],"path":"contracts/NCGS/source.md","blob_sha":"2"*40},
+            {"repository":PROVENANCE["repository"],"commit_sha":PROVENANCE["commit_sha"],"path":"contracts/NCGS/source.md","blob_sha":"3"*40},
         ]
         with self.assertRaises(BaselineManifestError):
             build(self.contracts, provenance=provenance, schema=self.immutable_schema)
@@ -296,12 +369,12 @@ class DeterministicBaselineManifestTests(unittest.TestCase):
     def test_immutable_baseline_candidate_sorts_source_artifacts_and_test_evidence(self):
         provenance = dict(PROVENANCE)
         provenance["source_artifact_identities"] = [
-            {"path":"z.md","blob_sha":"2"*40},
-            {"path":"a.md","blob_sha":"3"*40},
+            {"repository":PROVENANCE["repository"],"commit_sha":PROVENANCE["commit_sha"],"path":"z.md","blob_sha":"2"*40},
+            {"repository":PROVENANCE["repository"],"commit_sha":PROVENANCE["commit_sha"],"path":"a.md","blob_sha":"3"*40},
         ]
         provenance["test_evidence_baseline"] = [
-            {"ref":"TEST-Z","sha256":"6"*64},
-            {"ref":"TEST-A","sha256":"7"*64},
+            {"ref":"TEST-Z","repository":"https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX","commit_sha":"6666666666666666666666666666666666666666","path":"z-evidence.json","sha256":"6"*64},
+            {"ref":"TEST-A","repository":"https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX","commit_sha":"7777777777777777777777777777777777777777","path":"a-evidence.json","sha256":"7"*64},
         ]
         manifest = build(self.contracts, provenance=provenance, schema=self.immutable_schema)
         self.assertEqual([x["path"] for x in manifest["provenance"]["source_artifact_identities"]], ["a.md","z.md"])
