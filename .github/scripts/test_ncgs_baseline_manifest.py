@@ -5,7 +5,7 @@ from pathlib import Path
 import rfc8785
 from jsonschema import Draft202012Validator, FormatChecker
 
-from ncgs_baseline_manifest import (BaselineManifestError, build_baseline_manifest, verify_baseline_manifest, canonical_baseline_manifest_bytes)
+from ncgs_baseline_manifest import (BaselineManifestError, build_baseline_manifest, verify_baseline_manifest, canonical_baseline_manifest_bytes, verify_baseline_manifest_bytes)
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE_SCHEMA = ROOT / "docs" / "ncgs" / "source" / "schemas" / "baseline-manifest.schema.json"
@@ -174,6 +174,17 @@ class DeterministicBaselineManifestTests(unittest.TestCase):
         second = canonical_baseline_manifest_bytes(manifest, self.source_schema)
         self.assertEqual(first, second)
         self.assertEqual(json.loads(first), manifest)
+
+    def test_duplicate_json_keys_are_rejected_before_manifest_validation(self):
+        raw = b'{"manifest_id":"first","manifest_id":"last"}'
+        self.assertIn("DUPLICATE_JSON_PROPERTY:manifest_id", verify_baseline_manifest_bytes(raw, self.source_schema))
+
+    def test_non_finite_json_numbers_are_rejected(self):
+        raw = b'{"manifest_id":"x","generated_at":"2026-12-14T12:00:00Z","value":NaN}'
+        self.assertIn("NON_FINITE_JSON_NUMBER:NaN", verify_baseline_manifest_bytes(raw, self.source_schema))
+
+    def test_invalid_utf8_manifest_is_rejected(self):
+        self.assertIn("MANIFEST_INVALID_UTF8", verify_baseline_manifest_bytes(b"\\xff", self.source_schema))
 
     def test_bootstrap_schema_rejects_missing_approval_binding(self):
         with self.assertRaises(BaselineManifestError):
