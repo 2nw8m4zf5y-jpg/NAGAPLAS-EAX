@@ -521,3 +521,47 @@ Historical ID clarification: earlier §4 statements that no F-025/F-026 IDs were
 ## NCGS-F-032 / T-321 provenance correction update — E-119
 
 The public typed-guard verifier no longer accepts caller-provided guard_context. It derives author_type from exact metadata bytes and from_state from exact event bytes; recomputes meta_hash/event_hash using RFC 8785 JCS; compares both to separately supplied trusted pins; checks shared contract identity; and binds the event ID and to_state to the metadata projection. The candidate event schema adds typed guard references without changing the Documents source schema. Thirteen regression tests pass on EAX HEAD d389ad1215478980465ed27fe0a757f17d9fb09b (push 716, PR 744, GigaChat validate 744). Trust-pin origin and live artifact resolution remain unverified; T-320/T-321 PARTIAL. See HRA-027 and E-119. Issue #126 remains OPEN; no independent verification or NCGS AC closure.
+
+
+## GitHub audit-issue reconciliation — 2026-12-14
+
+The prior register contained 34 stable NCGS Finding IDs but no corresponding NCGS GitHub Issues. The 34 findings have now been imported without changing their IDs or erasing their original descriptions/evidence. Each canonical Issue is OPEN and has a persistent engineering ACKNOWLEDGED comment. A single duplicate intake record for F-011 (#137) was explicitly marked DUPLICATE and closed as duplicate; canonical F-011 Issue is #138. The duplicate record and comment are retained.
+
+| Finding ID | Severity | Canonical GitHub Issue | Engineering response | Register disposition |
+|---|---|---:|---|---|
+| NCGS-F-001 | HIGH | [#127](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/127) | ACKNOWLEDGED | CORRECTED IN PROPOSAL / OWNER APPROVAL PENDING |
+| NCGS-F-002 | HIGH | [#128](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/128) | ACKNOWLEDGED | CORRECTED IN PROPOSAL / OWNER APPROVAL PENDING |
+| NCGS-F-003 | MEDIUM | [#129](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/129) | ACKNOWLEDGED | CORRECTED IN PROPOSAL / OWNER APPROVAL PENDING |
+| NCGS-F-004 | MEDIUM | [#130](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/130) | ACKNOWLEDGED | UNDERSPECIFIED |
+| NCGS-F-005 | MEDIUM | [#131](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/131) | ACKNOWLEDGED | INVESTIGATING |
+| NCGS-F-006 | HIGH | [#132](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/132) | ACKNOWLEDGED | CORRECTED IN PROPOSAL / OWNER APPROVAL PENDING |
+| NCGS-F-007 | MEDIUM | [#133](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/133) | ACKNOWLEDGED | INVESTIGATING / OWNER POLICY DECISION REQUIRED |
+| NCGS-F-008 | MEDIUM | [#134](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/134) | ACKNOWLEDGED | CORRECTED IN PROPOSAL / OWNER APPROVAL PENDING |
+| NCGS-F-009 | MEDIUM | [#135](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/135) | ACKNOWLEDGED | CORRECTED IN PROPOSAL / OWNER APPROVAL PENDING |
+| NCGS-F-010 | HIGH | [#136](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/136) | ACKNOWLEDGED | INTEGRATED CANDIDATE TESTS PASS / OWNER POLICY OPEN |
+| NCGS-F-011 | HIGH | [#138](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/138) | ACKNOWLEDGED | CANDIDATE CREATED / SIGNATURE-AUTHORITY-STORE OPEN |
+| NCGS-F-012 | MEDIUM | [#139](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/139) | ACKNOWLEDGED | VERIFIED ABSENCE / ADOPTION GAP |
+| NCGS-F-013 | HIGH | [#140](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/140) | ACKNOWLEDGED | UNDERSPECIFIED / OWNER DECISION REQUIRED |
+| NCGS-F-014 | HIGH | [#141](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/141) | ACKNOWLEDGED | SOURCE GAP CONFIRMED / CANDIDATE TESTS PASS |
+| NCGS-F-015 | UNCLASSIFIED | [#142](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/142) | ACKNOWLEDGED | RESEARCH ORACLE PASS / POLICY UNDERSPECIFIED |
+| NCGS-F-016 | UNCLASSIFIED | [#143](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/143) | ACKNOWLEDGED | CANDIDATE VERIFIED / NOT PRODUCTION-VERIFIED |
+| NCGS-F-017 | HIGH | [#144](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/144) | ACKNOWLEDGED | CANDIDATE VERIFIED / NOT PRODUCTION-VERIFIED |
+| NCGS-F-018 | HIGH | [#145](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/145) | ACKNOWLEDGED | OPEN / NOT IMPLEMENTED |
+| NCGS-F-019 | HIGH | [#146](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/146) | ACKNOWLEDGED | SOURCE SCHEMA GAP / REQUIRED |
+| NCGS-F-020 | HIGH | [#147](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/147) | ACKNOWLEDGED | SOURCE SCHEMA GAP / REQUIRED |
+| NCGS-F-021 | MEDIUM | [#148](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/148) | ACKNOWLEDGED | SOURCE SCHEMA GAP / REQUIRED |
+| NCGS-F-022 | MEDIUM | [#149](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/149) | ACKNOWLEDGED | SOURCE SCHEMA GAP / REQUIRED |
+| NCGS-F-023 | MEDIUM | [#150](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/150) | ACKNOWLEDGED | EAX RESEARCH ORACLE / NOT PRODUCTION |
+| NCGS-F-024 | MEDIUM | [#151](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/151) | ACKNOWLEDGED | EAX RESEARCH VERIFIER / NOT PRODUCTION |
+| NCGS-F-025 | MEDIUM | [#152](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/152) | ACKNOWLEDGED | CORRECTED IN EAX RESEARCH / NOT PRODUCTION |
+| NCGS-F-026 | HIGH | [#153](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/153) | ACKNOWLEDGED | PARTIALLY MITIGATED / OPEN |
+| NCGS-F-027 | HIGH | [#154](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/154) | ACKNOWLEDGED | CORRECTED IN EAX CANDIDATE / REAL ARTIFACTS OPEN |
+| NCGS-F-028 | MEDIUM | [#155](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/155) | ACKNOWLEDGED | CORRECTED IN EAX CANDIDATE / CRYPTO TRUST OPEN |
+| NCGS-F-029 | MEDIUM | [#156](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/156) | ACKNOWLEDGED | CORRECTED IN EAX CANDIDATE / SEMANTIC CLASSIFICATION OPEN |
+| NCGS-F-030 | HIGH | [#157](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/157) | ACKNOWLEDGED | OPEN / UNDERSPECIFIED |
+| NCGS-F-031 | HIGH | [#158](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/158) | ACKNOWLEDGED | OPEN / OWNER DECISION REQUIRED |
+| NCGS-F-032 | HIGH | [#126](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/126) | ACKNOWLEDGED | PARTIALLY CORRECTED IN EAX CANDIDATE / OPEN |
+| NCGS-F-033 | MEDIUM | [#159](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/159) | ACKNOWLEDGED | OPEN / SOURCE MODEL GAP |
+| NCGS-F-034 | HIGH | [#160](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/160) | ACKNOWLEDGED | OPEN / UNDERSPECIFIED |
+
+Intake totals: 34 canonical findings / 34 canonical open Issues / 34 engineering acknowledgements / 0 disputes / 0 clarification responses / 0 independently closed findings. Severity: 17 HIGH, 15 MEDIUM, 2 UNCLASSIFIED; 0 BLOCKER and 0 CRITICAL. The repository has no `ncgs`, `audit-finding`, `engineering-action-required`, or `status:*` labels; only generic labels are available. No misleading generic label was applied to the finding Issues. The duplicate issue #137 is closed with the existing `duplicate` label and points to canonical F-011 Issue #138.

@@ -397,3 +397,15 @@ EAX E-118 records final synchronized HRA-026 CI at HEAD `ea10f685464b7f84ed7640d
 - No Documents normative source/schema changed. No independent audit handoff submitted because the real trust-pin acquisition path remains incomplete.
 
 Next: T-322, while preserving T-320/T-321 as open integration work.
+
+
+## HRA-028 — NCGS auditor finding intake reconciliation
+
+- Source: `docs/ncgs/NCGS_FINDINGS_REGISTER.md` (34 stable Finding IDs).
+- Canonical GitHub Issues: 34 / 34, all OPEN, each with a persistent engineering ACKNOWLEDGED comment.
+- Mapping: Finding Register table `GitHub audit-issue reconciliation`; evidence E-120.
+- Severity: 17 HIGH, 15 MEDIUM, 2 UNCLASSIFIED; 0 BLOCKER / 0 CRITICAL.
+- Responses: 34 ACKNOWLEDGED, 0 DISPUTED, 0 NEEDS_CLARIFICATION, 0 independently closed.
+- Duplicate: Issue #137 for F-011 marked DUPLICATE, `duplicate` label applied, closed with canonical Issue #138 referenced; history preserved.
+- Labels: repository has only generic labels; NCGS/audit/status taxonomy absent. No misleading labels applied.
+- Register-to-Issue read-back remains to be verified after the synchronization commit.
