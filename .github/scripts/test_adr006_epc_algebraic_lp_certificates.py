@@ -47,12 +47,11 @@ def _split_pair_result(field):
 
 
 def _exhaustive_cartesian_primary_oracle(field, pairs, edges, external):
-    """Independent no-pruning assignment traversal using verifier-built LP rows.
+    """Enumerate every complete assignment without consulting B&B evidence.
 
-    The oracle deliberately shares only the exact vertex primitive with the
-    candidate solver. It reconstructs normalized inputs and every full LP via
-    the separate Fraction-based verifier, then visits the complete Cartesian
-    assignment domain without consulting the search tree or any pruning bound.
+    LP rows are reconstructed by the separate Fraction-based verifier. The
+    oracle shares the exact vertex primitive, but independently traverses the
+    full Cartesian domain and applies the complete primary/secondary ordering.
     """
     generators = tuple(field.generators)
     station_ids, ordered_pairs, pair_map, normalized_edges, fixed, _ = (
@@ -62,7 +61,12 @@ def _exhaustive_cartesian_primary_oracle(field, pairs, edges, external):
     zero = field.rational(0)
     piece_counts = tuple(len(pair_map[pair]["pieces"]) for pair in ordered_pairs)
     values = []
-    for assignment in product(*(range(count) for count in piece_counts)):
+    best_key = None
+    best_assignment = None
+    best_point = None
+
+    for assignment_index, assignment in enumerate(
+            product(*(range(count) for count in piece_counts))):
         raw_rows = _build_rows(
             station_ids, ordered_pairs, pair_map, normalized_edges, fixed,
             assignment, generators
@@ -75,30 +79,97 @@ def _exhaustive_cartesian_primary_oracle(field, pairs, edges, external):
         vertices = _enumerate_vertices(
             variable_count, rows, 250000, zero
         )
-        values.append(max((point[-1] for point in vertices), default=None))
-    return values
+        if not vertices:
+            values.append(None)
+            continue
+
+        assignment_point = max(
+            vertices,
+            key=lambda point: (
+                point[-1],
+                -sum(point[:-1], zero),
+                tuple(-value for value in point[:-1]),
+            ),
+        )
+        values.append(assignment_point[-1])
+        key = (
+            assignment_point[-1],
+            -sum(assignment_point[:-1], zero),
+            tuple(-value for value in assignment_point[:-1]),
+            -assignment_index,
+        )
+        if best_key is None or key > best_key:
+            best_key = key
+            best_assignment = (assignment_index, tuple(assignment))
+            best_point = tuple(assignment_point)
+
+    return values, station_ids, best_assignment, best_point
 
 
-def _assert_online_matches_exhaustive_oracle(test_case, field, pairs, edges, external, result):
-    oracle_values = _exhaustive_cartesian_primary_oracle(
-        field, pairs, edges, external
+def _assert_online_matches_exhaustive_oracle(
+        test_case, field, pairs, edges, external, result):
+    (oracle_values, station_ids, best_assignment, best_point) = (
+        _exhaustive_cartesian_primary_oracle(field, pairs, edges, external)
     )
     feasible_values = [value for value in oracle_values if value is not None]
     oracle_maximum = max(feasible_values) if feasible_values else None
     records = result["certificate_bundle"]["assignments"]
     record_map = {record["assignment_index"]: record for record in records}
-    test_case.assertEqual(
-        result["search_tree_certificate"]["assignment_count"], len(oracle_values)
-    )
-    test_case.assertEqual(
-        result["search_tree_certificate"]["leaf_count"], len(records)
-    )
-    if oracle_maximum is None:
+    tree = result["search_tree_certificate"]
+
+    test_case.assertEqual(tree["assignment_count"], len(oracle_values))
+    test_case.assertEqual(tree["leaf_count"], len(records))
+    test_case.assertEqual(tree["covered_assignment_count"], len(oracle_values))
+
+    if best_assignment is None:
         test_case.assertIsNone(result["candidate"])
+        test_case.assertIsNone(result["certificate_bundle"]["global_optimum"])
+        test_case.assertIsNone(result["secondary_certificate_bundle"])
+        test_case.assertEqual(len(record_map), len(oracle_values))
     else:
+        assignment_index, piece_indices = best_assignment
         test_case.assertEqual(
             result["candidate"]["delta"], _encode_element(oracle_maximum)
         )
+        test_case.assertEqual(result["candidate"]["assignment_index"], assignment_index)
+        expected_point = [_encode_element(value) for value in best_point]
+        test_case.assertEqual(result["candidate"]["primal_point"], expected_point)
+        test_case.assertEqual(
+            result["certificate_bundle"]["global_optimum"]["primal_point"],
+            expected_point,
+        )
+
+        expected_pair_values = {
+            station: _encode_element(best_point[index])
+            for index, station in enumerate(station_ids)
+        }
+        test_case.assertEqual(
+            result["candidate"]["pair_station_values"], expected_pair_values
+        )
+        test_case.assertEqual(
+            result["secondary_certificate_bundle"]["global_optimum"]["assignment_index"],
+            assignment_index,
+        )
+        test_case.assertEqual(
+            result["secondary_certificate_bundle"]["global_optimum"]["delta"],
+            _encode_element(oracle_maximum),
+        )
+        test_case.assertEqual(
+            result["secondary_certificate_bundle"]["global_optimum"]["total_trim"],
+            _encode_element(sum(best_point[:-1], field.rational(0))),
+        )
+        test_case.assertEqual(
+            result["secondary_certificate_bundle"]["global_optimum"]["station_values"],
+            expected_pair_values,
+        )
+        test_case.assertEqual(
+            result["candidate"]["selected_piece_indices"],
+            [
+                {"pair": list(pair), "piece_index": piece_index}
+                for pair, piece_index in zip(sorted(pairs), piece_indices)
+            ],
+        )
+
     for index, record in record_map.items():
         oracle_value = oracle_values[index]
         if record["status"] == "INFEASIBLE":
@@ -110,6 +181,7 @@ def _assert_online_matches_exhaustive_oracle(test_case, field, pairs, edges, ext
             )
     for index, oracle_value in enumerate(oracle_values):
         if index not in record_map and oracle_value is not None:
+            test_case.assertIsNotNone(oracle_maximum)
             test_case.assertLess(oracle_value, oracle_maximum)
 
 
@@ -667,6 +739,9 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         edges = (("a", "b", F(1)),)
         result = solve_coupled_algebraic_vertex_reference(pairs, edges, {})
         self.assertEqual(result["status"], "FEASIBLE", result)
+        _assert_online_matches_exhaustive_oracle(
+            self, field, pairs, edges, {}, result
+        )
         tree = result["search_tree_certificate"]
         self.assertEqual(tree["schema"],
                          "nagaplas.epc-coupled-algebraic-search-tree.v3")
