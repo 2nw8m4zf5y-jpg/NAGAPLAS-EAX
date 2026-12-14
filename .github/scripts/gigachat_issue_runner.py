@@ -607,7 +607,7 @@ def contract_output_issues(answer_text, files):
                 if range_text(part, first, last) is None:
                     issues.append("FINDING EVIDENCE ADDENDUM для " + finding_id + " содержит недопустимый reviewed source range")
                     continue
-                allowed_ranges = contract_finding_source_ranges(report_text).get(finding_id, [])
+                allowed_ranges = contract_finding_source_ranges(report_text, files).get(finding_id, [])
                 if allowed_ranges and not any(
                     allowed_part == part and first >= allowed_first and last <= allowed_last
                     for allowed_part, allowed_first, allowed_last in allowed_ranges
@@ -1309,11 +1309,20 @@ def contract_resolve_quote_prefix_to_source(quote, files):
     )
 
 
-def contract_finding_source_ranges(original_answer):
-    """Return source ranges explicitly attached to each original Finding block."""
+def contract_finding_source_ranges(original_answer, files=None):
+    """Return only original Finding ranges that are bounded and resolve in local PART numbering."""
     citation_pattern = re.compile(
         r"\b(PART-\d{3})(?:\.md)?\s*:\s*(\d+)\s*[-–]\s*(\d+)\b"
     )
+    available = {}
+    for path, source_text in files or []:
+        part = os.path.basename(path)
+        if re.fullmatch(r"PART-\d{3}\.md", part):
+            available[part] = {
+                int(match.group(1))
+                for line in source_text.splitlines()
+                if (match := re.match(r"^(\d{4})\s*\|", line))
+            }
     allowed = {}
     for finding_id, block in contract_finding_blocks(original_answer or "").items():
         citations = list(citation_pattern.finditer(block))
@@ -1321,12 +1330,24 @@ def contract_finding_source_ranges(original_answer):
             (match.group(1) + ".md", int(match.group(2)), int(match.group(3)))
             for match in citations
         ]
-        all_ranges_valid = bool(ranges) and all(
-            first <= last and last - first + 1 <= 10
-            for _, first, last in ranges
-        )
+        all_ranges_valid = bool(ranges)
+        for part, first, last in ranges:
+            numbered = available.get(part)
+            if (
+                first > last
+                or last - first + 1 > 10
+                or (files is not None and (
+                    numbered is None
+                    or first not in numbered
+                    or last not in numbered
+                    or any(number not in numbered for number in range(first, last + 1))
+                ))
+            ):
+                all_ranges_valid = False
+                break
         allowed[finding_id] = ranges if all_ranges_valid else []
     return allowed
+
 
 def contract_normalize_finding_addendum_entries(entries, files, original_answer=None):
     """Resolve exact model quotes to local source lines; preserve unsupported dispositions."""
@@ -1346,7 +1367,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
     part_pattern = re.compile(r"(?im)^\s*(?:\*\*)?PART\s*:(?:\*\*)?\s*(PART-\d{3}\.md)\s*$")
     quote_pattern = re.compile(r'(?im)^\s*(?:[-*+]\s+)?(?:\*\*)?ЦИТАТА\s*:(?:\*\*)?\s*[«"](.+?)[»"]\s*[.!?]?\s*$')
     original_blocks = contract_finding_blocks(original_answer) if original_answer else {}
-    allowed_source_ranges = contract_finding_source_ranges(original_answer) if original_answer else {}
+    allowed_source_ranges = contract_finding_source_ranges(original_answer, files) if original_answer else {}
     normalized_entries = []
 
     for entry in entries:
