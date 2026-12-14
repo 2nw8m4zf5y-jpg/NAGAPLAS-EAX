@@ -18,11 +18,13 @@ Current task: holistic NCGS Rev0.3.2 research and evidence-driven candidate veri
 
 - Repository: `2nw8m4zf5y-jpg/NAGAPLAS-EAX`
 - Branch: `research/ncgs-governance-audit-20261213`
-- Verified research HEAD at last CI: `30a6045e9e34669aecaa829d0ff5662fde622bb5`
+- Last fully verified EAX research HEAD before this handoff refresh: `73cf8eaac72e92bf2405c39413f1d39a14a2ac76`
 - PR #96: OPEN / DRAFT / UNMERGED.
 - `main` was not changed by this research work.
 
 ## Latest verified result — HRA-011 / F-016
+
+The handoff/register refresh itself is a docs-only commit after the verified code and register snapshot above; its exact new HEAD must be read from Git and checked by CI before claiming that newer commit is verified.
 
 - Push run 49218891898: SUCCESS, 372 tests in 1.662s.
 - PR run 49218897475: SUCCESS, 382 tests in 2.090s.

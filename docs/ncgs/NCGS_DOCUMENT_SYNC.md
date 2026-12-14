@@ -130,3 +130,7 @@ Research CI pins rfc8785==0.1.4 and Node 22. No Documents schema, normative text
 
 EAX exact-head `30a6045e9e34669aecaa829d0ff5662fde622bb5` passed NCGS push and PR CI and the GigaChat Runner PR regression workflow (E-058). The candidate now combines RFC 8785 hash verification, state-chain continuity and optional validation against the owner-decision event schema. This remains research-only. No Documents schema, normative contract text, or lifecycle event storage was changed. AC-016/AC-017 remain NOT EXECUTED end-to-end.
 
+## F-016 final exact-head verification
+
+After restoring the Master Research and Handoff artifact paths and synchronizing the evidence/test/findings registers, EAX head `73cf8eaac72e92bf2405c39413f1d39a14a2ac76` passed push NCGS CI (372 tests), PR NCGS CI (382 tests) and GigaChat Runner PR regression (382 tests). See E-059. No Documents source file changed.
+

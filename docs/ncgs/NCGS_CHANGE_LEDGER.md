@@ -120,3 +120,12 @@ Status: VERIFIED IN EAX RESEARCH BRANCH / CANDIDATE ONLY. EAX head `30a6045e9e34
 - No Documents source or main branch change was made by this work. PR #96 remains OPEN / DRAFT / UNMERGED.
 - AC-016/AC-017 remain NOT EXECUTED in product; candidate verification does not prove append-only persistence or cross-platform conformance.
 
+## NCGS-CHG-024 final research-register synchronization
+
+After HRA-011 registers, Master Research and Handoff were restored/updated, exact branch HEAD `73cf8eaac72e92bf2405c39413f1d39a14a2ac76` passed:
+- Push run `49219401570`, job `151417301806`: SUCCESS; 372 tests in 1.554s.
+- PR run `49219406617`, job `151417316965`: SUCCESS; 382 tests in 1.587s.
+- GigaChat Runner PR run `49219406695`, job `151417317156`: SUCCESS; 382 tests in 1.872s.
+- PR merge checkout `46b291d3e303cd6e714581544642b30320d946bc`, parents main `46ffe107036aee3b8078387722dc10f7a75d6b98` + branch head `73cf8e...`.
+- Research artifact recovery did not alter source code or normative Documents files. PR #96 remains OPEN / DRAFT / UNMERGED.
+

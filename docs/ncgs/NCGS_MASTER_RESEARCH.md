@@ -384,3 +384,12 @@ AC-016 and AC-017 remain NOT EXECUTED end-to-end: candidate verification does no
 ## EAX-ART-001 — Research register path recovery
 
 At the live research branch before this correction, `NCGS_MASTER_RESEARCH.md` and `NAGAPLAS_AUDIT_HANDOFF.md` both began with an Evidence Register body, duplicating the dedicated `NCGS_EVIDENCE_REGISTER.md` and losing their intended roles. The full Master Research content was recovered from the verified historical artifact at EAX commit `351b65676d360899ce35f766c178e15aa5c996b8`, path `docs/ncgs/NAGAPLAS_AUDIT_HANDOFF.md`, blob `403660a727d44d0e48d63d5f0634e3e403403ab1`. That content is restored to `NCGS_MASTER_RESEARCH.md` and extended with HRA-011. The dedicated Evidence Register remains separate. `NAGAPLAS_AUDIT_HANDOFF.md` is reconstructed as a concise current-state handoff. The mistaken prior blobs remain in Git history; no historical record was deleted or rewritten.
+
+## HRA-011 final register synchronization — exact-head verification
+
+The HRA-011 evidence, test, finding, requirements and document-sync registers were updated. The Master Research and Handoff paths were restored to their intended distinct roles. Final EAX HEAD `73cf8eaac72e92bf2405c39413f1d39a14a2ac76` passed:
+- Push NCGS CI run 49219401570: SUCCESS, 372 tests in 1.554s.
+- PR NCGS CI run 49219406617: SUCCESS, 382 tests in 1.587s.
+- GigaChat Runner PR run 49219406695: SUCCESS, 382 tests in 1.872s.
+The PR merge checkout is `46b291d3e303cd6e714581544642b30320d946bc`, parents main `46ffe107036aee3b8078387722dc10f7a75d6b98` and branch head 73cf8e.... The ten additional tests are inherited from merged PR #105 on main, as documented in E-058.
+

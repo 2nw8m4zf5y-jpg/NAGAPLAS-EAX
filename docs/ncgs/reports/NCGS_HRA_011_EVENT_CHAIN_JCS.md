@@ -90,3 +90,12 @@ PROVEN IN RESEARCH CI: RFC 8785 vector handling, Python/Node canonicalization pa
 
 NOT PROVEN: persistent append-only storage, transactionality, fork/truncation resistance, full runtime transition guard integration, trusted actor/owner authority resolution, cryptographic signature verification, cross-OS/runtime conformance. Therefore AC-016 and AC-017 remain NOT EXECUTED end-to-end. No Documents files changed.
 
+## 9. Final register/artifact synchronization CI
+
+On final research HEAD `73cf8eaac72e92bf2405c39413f1d39a14a2ac76`:
+- NCGS push run `49219401570`, job `151417301806`: SUCCESS; 372 tests in 1.554s.
+- NCGS PR run `49219406617`, job `151417316965`: SUCCESS; 382 tests in 1.587s.
+- GigaChat Runner PR run `49219406695`, job `151417317156`: SUCCESS; 382 tests in 1.872s.
+- PR merge checkout `46b291d3e303cd6e714581544642b30320d946bc`, parents `46ffe107036aee3b8078387722dc10f7a75d6b98` + `73cf8eaac72e92bf2405c39413f1d39a14a2ac76`.
+This confirms the research-register restoration and documentation updates do not break either CI path. The current EAX PR remains open/draft/unmerged; Documents remains unchanged.
+
