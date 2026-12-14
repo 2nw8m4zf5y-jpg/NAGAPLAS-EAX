@@ -1691,19 +1691,19 @@ def contract_prompt_original_source_policy(original_prompt, finding_id, files):
     original_parts = list(dict.fromkeys(match.group(1) for match in citations))
     if not citations:
         return False, original_parts, available_parts
-    has_valid = False
+    has_valid = bool(citations)
     for citation in citations:
         part = citation.group(1)
         first, last = int(citation.group(2)), int(citation.group(3))
         numbered = available.get(part, set())
-        if (
+        if not (
             first <= last
             and first in numbered
             and last in numbered
             and all(number in numbered for number in range(first, last + 1))
             and last - first + 1 <= 10
         ):
-            has_valid = True
+            has_valid = False
             break
     return (not has_valid), original_parts, available_parts
 
@@ -1739,19 +1739,19 @@ def contract_strip_invalid_finding_citations_from_retry_prompt(original_prompt, 
         citations = list(citation_pattern.finditer(block))
         if not citations:
             continue
-        has_valid_local_locator = False
+        has_valid_local_locator = bool(citations)
         for citation in citations:
             part = citation.group(1)
             first, last = int(citation.group(2)), int(citation.group(3))
             numbered = available.get(part, set())
-            if (
+            if not (
                 first <= last
                 and first in numbered
                 and last in numbered
                 and all(number in numbered for number in range(first, last + 1))
                 and last - first + 1 <= 10
             ):
-                has_valid_local_locator = True
+                has_valid_local_locator = False
                 break
         if not has_valid_local_locator:
             block = citation_pattern.sub("[INVALID ORIGINAL LOCATOR REMOVED]", block)
@@ -1773,6 +1773,14 @@ def contract_finding_evidence_retry_prompt(original_prompt, previous_answer, fin
         )
         if invalid_original_range else original_prompt
     )
+    if invalid_original_range:
+        source_context_marker = "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:"
+        if source_context_marker in retry_source_prompt:
+            retry_source_prompt = (
+                retry_source_prompt.split(source_context_marker, 1)[0]
+                + source_context_marker
+                + "\\n[INVALID ORIGINAL SOURCE CONTEXT REMOVED]"
+            )
     source_context_marker = "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:"
     original_source_context = (
         retry_source_prompt.split(source_context_marker, 1)[1]
