@@ -58,7 +58,7 @@ def verify_typed_guard_evidence(
     Evidence references are candidate immutable record IDs. Each resolved JSON
     record must carry record_id, record_type, contract_id, contract_revision
     and spec_hash. Required evidence kinds and minimum multiplicities are
-    supplied explicitly. Conditional guards are evaluated only from the separately supplied candidate policy and authoritative guard context; author_type is never inferred from event actor_type.
+    supplied explicitly. Conditional guards are evaluated only from the separately supplied candidate policy and caller-supplied guard context; this oracle does not authenticate that context, and author_type is never inferred from event actor_type.
     """
     errors = []
     if not isinstance(event, Mapping):

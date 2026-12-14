@@ -261,6 +261,43 @@ class TypedGuardEvidenceOracleTests(unittest.TestCase):
             (),
         )
 
+    def test_human_author_does_not_trigger_conditional_attestation(self):
+        from pathlib import Path
+        policy_path = Path(__file__).resolve().parents[2] / "docs" / "ncgs" / "candidate" / "lifecycle-guard-evidence-policy-candidate.json"
+        policy = json.loads(policy_path.read_text(encoding="utf-8"))
+        records = [
+            ("OWNER_DECISION", "decision-approve-human", record("OWNER_DECISION", "decision-approve-human")),
+            ("REVIEW_COMPLETION", "review-complete-human", record("REVIEW_COMPLETION", "review-complete-human")),
+            ("CONFLICT_SNAPSHOT", "conflicts-clear-human", record("CONFLICT_SNAPSHOT", "conflicts-clear-human")),
+        ]
+        event, resolver = event_with(records)
+        event.update(event_type="approve", actor_type="AI",
+                     owner_decision_ref="decision-approve-human")
+        self.assertEqual(
+            verify_typed_guard_evidence(
+                event, IDENTITY, policy["required_kinds_by_event"], resolver,
+                policy["event_reference_fields"], policy["conditional_guards"],
+                {"author_type": "HUMAN"},
+            ),
+            (),
+        )
+
+    def test_withdrawal_outside_guarded_states_does_not_require_impact(self):
+        from pathlib import Path
+        policy_path = Path(__file__).resolve().parents[2] / "docs" / "ncgs" / "candidate" / "lifecycle-guard-evidence-policy-candidate.json"
+        policy = json.loads(policy_path.read_text(encoding="utf-8"))
+        decision = record("OWNER_DECISION", "decision-withdraw-rejected")
+        event, resolver = event_with([("OWNER_DECISION", "decision-withdraw-rejected", decision)])
+        event.update(event_type="withdraw", from_state="REJECTED",
+                     owner_decision_ref="decision-withdraw-rejected")
+        self.assertEqual(
+            verify_typed_guard_evidence(
+                event, IDENTITY, policy["required_kinds_by_event"], resolver,
+                policy["event_reference_fields"], policy["conditional_guards"], {},
+            ),
+            (),
+        )
+
     def test_conditional_guard_fails_closed_when_author_type_context_is_missing(self):
         from pathlib import Path
         policy_path = Path(__file__).resolve().parents[2] / "docs" / "ncgs" / "candidate" / "lifecycle-guard-evidence-policy-candidate.json"
