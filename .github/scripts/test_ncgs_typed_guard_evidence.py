@@ -306,7 +306,7 @@ class TypedGuardEvidenceOracleTests(unittest.TestCase):
         invalid = {"approve": [{"when": {"author_type": "AI"},
                                 "require": ["HUMAN_ATTESTATION"]}]}
         self.assertIn(
-            "CONDITIONAL_GUARD[0]:POLICY_SHAPE_INVALID",
+            "CONDITIONAL_GUARD[0]:CONDITION_INVALID",
             verify_typed_guard_evidence(
                 event, IDENTITY, {"approve": {}}, resolver, {},
                 invalid, {"author_type": "AI"},
