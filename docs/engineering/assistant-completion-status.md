@@ -466,6 +466,8 @@ The following A–Z items were materially exercised by the ADR-006 Stage 3 resea
 
 **Additional Stage 3 evidence (EC-ADR006-20261214-32):** explicit unpruned Cartesian algebraic search-tree certificate and separate Fraction-based verifier; canonical pair/piece coverage, branch child completeness, node connectivity, unique mixed-radix leaves and exact leaf-to-primal/dual/Farkas record mapping; default 250,000-node cap fails closed. Solver commit `e1c25613a8e79f4a8f9c2098534866b8efec5a77`, verifier commit `91c026a1d81988c95a7b9b1a0f486ecba78a2f65`, exact test commit `171155f6bb5b43aedecc01288594277ab8cd7a2d`, run `49250360857`, validate SUCCESS, 366 tests in 92.656 seconds, four new tree methods and all seven ledger integrity methods PASS, analyze SKIPPED. This is an unpruned full tree; EPC-026 branch pruning remains NOT IMPLEMENTED. Activity mapping only; no A–Z state transition. Relevant existing IDs: O01,O03,O07,O11,S01,S02,S03,S05,S06,S07,S08,S09,T02,T03,T05,T06,T08,T10,V01,V03,V06,V07,V08,V09,V10,W09,W10,X07,X10,X11,X12,X14,X15,Y01,Y02,Y03,Y04,Y05,Y06,Y09,Y10.
 
+**Additional Stage 3 evidence (EC-ADR006-20261214-33):** depth-limited partial-LP relaxation and post-hoc safe pruning proof tree. Exact prefix LPs at depths 0 and 1 carry primal/dual upper-bound certificates or normalized Farkas witnesses; bound pruning requires strict (U<\Delta^*), equal bounds remain expanded. Independent verifier reconstructs prefix constraints, checks proof identities and full assignment coverage. Runtime search remains exhaustive; no runtime B&B acceleration is claimed. Exact code/test commit `52bbda2a356deefaa136bdd86f3451dcff80a848`, workflow run `49254692940`, validate SUCCESS, 372 tests in 99.529 seconds, terminal OK; strict/equal-bound, Farkas, tamper, cap and all seven ledger integrity tests PASS; analyze SKIPPED. Activity mapping only; no A–Z state transition. Relevant existing IDs: O01,O03,O07,O11,S01,S02,S03,S05,S06,S07,S08,S09,T02,T03,T05,T06,T08,T10,V01,V03,V06,V07,V08,V09,V10,W09,W10,X07,X10,X11,X12,X14,X15,Y01,Y02,Y03,Y04,Y05,Y06,Y09,Y10.
+
 ## 5. Append-only transition history
 
 | Date | Event | State changes | Evidence |
@@ -496,6 +498,8 @@ The following A–Z items were materially exercised by the ADR-006 Stage 3 resea
 
 | 2026-12-14 | `EC-ADR006-20261214-32`: complete unpruned algebraic search-tree certificate and independent verifier. | **None.** Evidence activity only; no A–Z item state changed. | PR #121 test head `171155f6bb5b43aedecc01288594277ab8cd7a2d`; run `49250360857`; validate SUCCESS; 366 tests PASS; four tree methods and seven ledger integrity methods PASS; analyze SKIPPED. |
 
+| 2026-12-14 | `EC-ADR006-20261214-33`: depth-limited partial-relaxation and safe post-hoc pruning certificate. | **None.** Evidence activity only; no A–Z item state changed. | PR #123 exact test head `52bbda2a356deefaa136bdd86f3451dcff80a848`; run `49254692940`; validate SUCCESS; 372 tests PASS; bound/Farkas tamper tests and seven ledger-integrity methods PASS; analyze SKIPPED. |
+
 Future entries must record previous state, new state, reason, exact acceptance procedure, artifact identity, test/CI evidence, and limitations. Never erase prior transitions.
 
 ## 6. Governance and reconciliation rules
@@ -508,5 +512,5 @@ Future entries must record previous state, new state, reason, exact acceptance p
 6. The Independent Auditor remains a separate role. Engineering self-review and CI are not independent audit acceptance.
 7. Do not write to protected `main`, merge PRs, or change releases without separate explicit authorization.
 
-**Last verified ledger integrity:** 306/306 canonical IDs reconciled; 0 wording mismatches; state totals remain DONE 24, IMPLEMENTED_NOT_VERIFIED 2, BLOCKED 1, NOT_STARTED 279, NOT_APPLICABLE 0. Latest exact-head integrity run before EC32 append: commit `171155f6bb5b43aedecc01288594277ab8cd7a2d`, workflow run `49250360857`; validate SUCCESS; full suite 366 tests in 92.656 seconds; all seven ledger integrity methods PASS; analyze SKIPPED. EC32 is activity-only and changes no A–Z state.
+**Last verified ledger integrity:** 306/306 canonical IDs reconciled; 0 wording mismatches; state totals remain DONE 24, IMPLEMENTED_NOT_VERIFIED 2, BLOCKED 1, NOT_STARTED 279, NOT_APPLICABLE 0. Latest exact-head integrity run before EC33 append: commit `52bbda2a356deefaa136bdd86f3451dcff80a848`, workflow run `49254692940`; validate SUCCESS; 372 tests in 99.529 seconds; all seven ledger integrity methods PASS; analyze SKIPPED. EC33 is activity-only and changes no A–Z state.
 **Current persistence status:** committed on branch `engineering/adr006-candidate-contract-20261212`; PR #81 is the current pointer to the branch revision. It is not present on `main` until a separately authorized merge.

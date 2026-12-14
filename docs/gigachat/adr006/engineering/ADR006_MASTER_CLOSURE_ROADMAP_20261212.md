@@ -916,3 +916,26 @@ Only when all mandatory gates are satisfied may the contract be presented for fi
 ### Current Stage 3 next action — supersedes EC31 action 4 as of 2026-12-14
 
 Proceed with EPC-026 safe branch-and-bound. For each partial assignment, construct a rigorously defined relaxation that omits only unassigned pair constraints and prove it is a superset of every descendant feasible set. A partial node may be pruned only when an independently verified Farkas witness proves infeasibility or an independently verified dual upper bound is strictly below the final certified primary incumbent. Equal primary bounds must remain expanded unless a separately verified secondary-objective bound proves safe elimination. The verifier must reconstruct node relaxations from raw inputs, validate parent/child coverage and prune witnesses, and reject missing, duplicated, tampered, over-budget or unresolved nodes as NOT CERTIFIED. Keep the unpruned EPC-027 certificate as the baseline oracle and regression target.
+
+
+### EC-ADR006-20261214-33 — depth-limited partial-relaxation proofs and safe post-hoc pruning
+
+- **Observed on:** 2026-12-14.
+- **Baseline:** EPC-027 complete unpruned search-tree certificate and independent verifier are preserved as the baseline.
+- **Formal result:** for prefix (q), the partial LP (R(q)) contains base constraints plus only the assigned pair-piece constraints. Every descendant full-assignment feasible set is a subset of (R(q)). Therefore partial infeasibility excludes all descendants, and a feasible partial LP's exact maximum-slack value is an upper bound for every descendant.
+- **Prune rules:** infeasible prefixes require an independently verified normalized Farkas witness. Feasible prefixes require primal feasibility and a dual optimum certificate. A bound prune is accepted only for exact (U(q)<\Delta^*). Equality is retained to preserve secondary total-trim and stable-ID tie-break candidates.
+- **Implementation:** tree schema `nagaplas.epc-coupled-algebraic-search-tree.v2`; node types `BRANCH`, `PRUNED_BOUND`, `PRUNED_INFEASIBLE`, `LEAF`; verifier reconstructs evaluated prefix LPs from raw pair/edge/fixed-station inputs and verifies coverage by leaves plus pruned subtrees.
+- **Depth boundary:** default `max_relaxation_depth=2`; partial LP proofs and pruning are evaluated at prefix depths 0 and 1. Deeper nodes are expanded with complete child coverage but no LP bound/pruning.
+- **Execution boundary:** the reference solver still exhaustively enumerates complete assignments to establish the incumbent, then constructs the pruned tree post hoc. Runtime branch-and-bound acceleration is NOT IMPLEMENTED.
+- **Resource limits:** separate fail-closed caps for full-tree nodes, aggregate relaxation vertex combinations, and relaxation-certificate search attempts; defaults 250,000 each. Invalid limits, exceeded caps or missing proofs return NOT CERTIFIED.
+- **Red Team tests:** strict-bound pruning, equal-bound retention, Farkas pruning, tampered bound witness rejection, tampered Farkas witness rejection, aggregate vertex cap, certificate-search cap, invalid boolean limit.
+- **Exact code/test commit:** `52bbda2a356deefaa136bdd86f3451dcff80a848`.
+- **Exact CI:** run `49254692940`; validate SUCCESS; Python syntax validation SUCCESS; full suite **372 tests in 99.529 seconds, terminal OK**; all pruning/tamper tests and all seven 306-item ledger integrity tests passed; analyze SKIPPED.
+- **Candidate:** Rev 3.0 §A.13 created at commit `0a41f2e895fcde5bc00933a419f81418340dc37d`; proof dossier `ADR006_STAGE3_EPC026_DEPTH_LIMITED_PRUNING_CERTIFICATE_20261214.md` created at commit `95a02b98b3f45cc2aba3dd76b290135baa74563c`.
+- **PR state:** PR #123 OPEN / DRAFT on `research/adr006-epc026-certified-pruning-20261214`, stacked on PR #121. No merge or protected-branch update.
+- **A–Z mapping:** evidence activity only; no A–Z item state transition.
+- **Disposition:** EPC-026 PARTIALLY IMPLEMENTED / EXACT-HEAD CI-VERIFIED for depth-limited post-hoc pruning proof certificates. EPC-027 remains IMPLEMENTED / CI-VERIFIED. Runtime branch-and-bound, deeper relaxation levels, production integration, independent audit and owner acceptance remain open. Stage 3 OPEN; ADR-006 OPEN; Implementation Gate NOT AUTHORIZED.
+
+### Current Stage 3 next action — supersedes EC32 action as of 2026-12-14
+
+Integrate the verified proof rules into an actual online branch-and-bound search rather than post-hoc tree construction. Maintain an incumbent during traversal; evaluate partial LP relaxations incrementally; expand the relaxation depth under explicit aggregate caps; prune only with independently verified Farkas infeasibility or strict dual upper bound (U<\Delta^*); preserve equality branches until secondary bounds are independently certified. Retain the exhaustive reference solver as a differential oracle. Require the final pruned tree to cover the full Cartesian assignment domain, and return NOT CERTIFIED on unresolved arithmetic, resource limits, missing nodes, or any verifier disagreement. Continue general-oblique EPC and the owner decisions for R-10/R-27 without changing their semantics silently.
