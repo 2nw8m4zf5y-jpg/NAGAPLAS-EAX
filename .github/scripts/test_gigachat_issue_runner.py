@@ -1073,7 +1073,7 @@ class DeterministicFindingCitationTests(unittest.TestCase):
             ["### C02-B01\nPART-003.md:10-10"], files, original
         )
         self.assertIn("PART-003.md:10-10", normalized[0])
-        self.assertIn("Exact source line.", normalized[0])
+        self.assertIn("Exact source line 10.", normalized[0])
 
     def test_retry_prompt_uses_original_finding_ranges_not_invalid_model_range(self):
         original_prompt = (
@@ -3063,6 +3063,15 @@ class InvalidOriginalRangeConsistencyTests(unittest.TestCase):
             },
             runner.contract_finding_source_ranges(report)
         )
+
+    def test_mixed_valid_and_overwide_original_citations_invalidate_the_whole_boundary(self):
+        report = "\\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B01**",
+            "PART-007.md:0001-0010",
+            "Additional locator PART-007.md:0020-0031"
+        ])
+        self.assertEqual({"C02-B01": []}, runner.contract_finding_source_ranges(report))
 
     def test_overwide_original_range_allows_reviewed_range_remap_to_another_part(self):
         original = "\n".join([
