@@ -186,6 +186,51 @@ class TypedGuardEvidenceOracleTests(unittest.TestCase):
             (),
         )
 
+    def test_conditional_guards_are_not_enforced_by_reference_resolver(self):
+        from pathlib import Path
+        policy_path = Path(__file__).resolve().parents[2] / "docs" / "ncgs" / "candidate" / "lifecycle-guard-evidence-policy-candidate.json"
+        policy = json.loads(policy_path.read_text(encoding="utf-8"))
+
+        approve_records = [
+            ("OWNER_DECISION", "decision-approve", record("OWNER_DECISION", "decision-approve")),
+            ("REVIEW_COMPLETION", "review-complete", record("REVIEW_COMPLETION", "review-complete")),
+            ("CONFLICT_SNAPSHOT", "conflicts-clear", record("CONFLICT_SNAPSHOT", "conflicts-clear")),
+        ]
+        approve_event, approve_resolver = event_with(approve_records)
+        approve_event.update(
+            event_type="approve",
+            author_type="AI",
+            owner_decision_ref="decision-approve",
+        )
+        self.assertIn("HUMAN_ATTESTATION", policy["conditional_guards"]["approve"][0]["require"])
+        self.assertEqual(
+            verify_typed_guard_evidence(
+                approve_event, IDENTITY, policy["required_kinds_by_event"],
+                approve_resolver, policy["event_reference_fields"],
+            ),
+            (),
+        )
+
+        withdraw_records = [
+            ("OWNER_DECISION", "decision-withdraw", record("OWNER_DECISION", "decision-withdraw")),
+        ]
+        withdraw_event, withdraw_resolver = event_with(withdraw_records)
+        withdraw_event.update(
+            event_type="withdraw",
+            from_state="ACTIVE",
+            owner_decision_ref="decision-withdraw",
+        )
+        self.assertIn("WITHDRAWAL_IMPACT", policy["conditional_guards"]["withdraw"][0]["require"])
+        self.assertEqual(
+            verify_typed_guard_evidence(
+                withdraw_event, IDENTITY, policy["required_kinds_by_event"],
+                withdraw_resolver, policy["event_reference_fields"],
+            ),
+            (),
+        )
+        # PASS means the missing conditional requirements are reproducibly not enforced.
+        # This is a characterized candidate gap, not lifecycle conformance.
+
     def test_candidate_reference_schema_rejects_unknown_fields_and_bad_hashes(self):
         from pathlib import Path
         schema_path = Path(__file__).resolve().parents[2] / "docs" / "ncgs" / "candidate" / "typed-lifecycle-guard-evidence-ref.schema.json"
