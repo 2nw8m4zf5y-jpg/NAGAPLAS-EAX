@@ -593,3 +593,8 @@ HRA-019 registry synchronization verified by E-078 on exact EAX HEAD 88c97327cab
 
 
 HRA-020 register synchronization verified by E-081 on exact EAX HEAD 822597e6a8bfb1ece2d5ec6216b94f124f8601bf: push 504 tests, NCGS PR 532 tests, GigaChat validation 532 tests, all SUCCESS. All 15 revocation impact-scope tests passed. MTR rows T-272..T-276, F-020 and HRA-020 are synchronized. Candidate remains non-normative; AC-019 remains open.
+
+
+## HRA-021 — Delegation validity interval semantics
+
+The source delegation schema validates valid_from and expires_at as date-time fields but accepts equal or reversed endpoints; no separate semantic validator was found. CE-021-A reproduces acceptance. EAX-only temporal oracle requires timezone-aware timestamps and valid_from < expires_at, and evaluates an injected instant. Eleven tests pass in E-083. NCGS-F-021 MEDIUM / REQUIRED. The [start-inclusive, expiry-exclusive) convention remains HYPOTHESIS / owner confirmation required. Signatures, authority, scope, capabilities, revocation and production integration remain open; AC-020 NOT SATISFIED.

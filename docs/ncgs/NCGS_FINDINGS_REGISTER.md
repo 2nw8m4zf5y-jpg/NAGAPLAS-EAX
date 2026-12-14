@@ -332,3 +332,18 @@ Status: CORRECTED / VERIFIED BY E-076. This is an auditor process finding, not a
 **Limits:** Candidate is not normative. Issuer authority/authenticity, cryptographic signatures, impact discovery, downstream verification recomputation and durable storage are not verified. Documents source was not modified.
 
 **Status:** SOURCE FALSE ACCEPTANCE VERIFIED / EAX CANDIDATE TESTED / OWNER REVIEW REQUIRED / AC-019 NOT SATISFIED.
+
+
+## NCGS-F-021 — Delegation validity interval has no non-empty ordering rule (MEDIUM / REQUIRED)
+
+**Normative location:** Rev0.3.2 §24.8; AC-020.
+
+**Source location:** `contracts/NCGS/schemas/delegation-record.schema.json`, Documents source blob `c7faa19c0cf25c47be5b292b599580c0519e8793`.
+
+**Defect:** The schema validates `valid_from` and `expires_at` individually as date-time values but does not require `valid_from < expires_at`. A full source-schema-valid delegation with a reversed interval, and one with equal endpoints, were accepted (CE-021-A). No separate semantic interval validator was found in the EAX research artifacts.
+
+**Correction:** EAX-only semantic oracle requires timezone-aware timestamps and rejects missing, malformed, equal or reversed intervals; it evaluates a supplied instant against the interval. Eleven tests pass in E-083. The proposed `[valid_from, expires_at)` boundary convention remains a hypothesis because endpoint inclusivity is not explicit in §24.8.
+
+**Limits:** Signature/key verification, authority, approval, scope, capabilities, revocation and production authorization integration remain unverified. Documents source was not modified.
+
+**Status:** SOURCE FALSE ACCEPTANCE VERIFIED / EAX SEMANTIC ORACLE TESTED / TIME BOUNDARY UNDERSPECIFIED / AC-020 NOT SATISFIED.

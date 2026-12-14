@@ -71,3 +71,8 @@ The current source evidence-bundle schema does not fully enforce the normative r
 ## NCGS-F-020 — §24.7 / AC-019 revocation impact scope
 
 The current closed revocation schema can represent affected contracts but has no typed fields for affected requirements, decisions or baselines, although §24.7 requires those impacts to be recorded. CE-020-A is recorded in HRA-020. EAX candidate adds all four impact arrays and rejects blank/duplicate identifiers; E-079 preserves the first failed whitespace probe and E-080 verifies the correction. Candidate remains non-normative. AC-019 remains NOT EXECUTED end-to-end because issuer authentication, revocation application, downstream evidence recomputation and persistence are not implemented/verified.
+
+
+## NCGS-F-021 — §24.8 / AC-020 delegation interval semantics
+
+The current delegation schema accepts individually valid date-time fields even when valid_from is equal to or later than expires_at. HRA-021 records the exact source-schema counterexample. An EAX-only semantic oracle rejects missing, malformed, timezone-naive, equal or reversed intervals and tests an injected evaluation instant; E-083 passes. The [valid_from, expires_at) boundary convention remains a hypothesis because §24.8 does not define endpoint inclusivity. AC-020 remains NOT EXECUTED end-to-end pending signature/authority, scope, revocation and production authorization verification.
