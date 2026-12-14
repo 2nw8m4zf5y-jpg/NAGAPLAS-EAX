@@ -1319,6 +1319,8 @@ def contract_finding_source_ranges(original_answer):
         allowed[finding_id] = [
             (match.group(1) + ".md", int(match.group(2)), int(match.group(3)))
             for match in citation_pattern.finditer(block)
+            if int(match.group(2)) <= int(match.group(3))
+            and int(match.group(3)) - int(match.group(2)) + 1 <= 10
         ]
     return allowed
 
@@ -1365,8 +1367,10 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
         valid_original_ranges = []
         for allowed_part, allowed_first, allowed_last in declared_original_ranges:
             numbered_allowed = source_by_name.get(allowed_part, {}).get("numbered", {})
-            if allowed_first <= allowed_last and all(
-                number in numbered_allowed for number in range(allowed_first, allowed_last + 1)
+            if (
+                allowed_first <= allowed_last
+                and allowed_last - allowed_first + 1 <= 10
+                and all(number in numbered_allowed for number in range(allowed_first, allowed_last + 1))
             ):
                 valid_original_ranges.append((allowed_part, allowed_first, allowed_last))
         # A wrong/out-of-file original citation may be corrected to another
