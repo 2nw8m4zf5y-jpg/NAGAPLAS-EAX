@@ -7,7 +7,10 @@ from types import SimpleNamespace
 
 from adr006_epc_active_piece_oracle import PairwiseAlgebraicResult
 from adr006_epc_algebraic_vertex_solver import (
-    NOT_CERTIFIED, solve_coupled_algebraic_vertex_reference,
+    NOT_CERTIFIED,
+    _enumerate_vertices,
+    _encode_element,
+    solve_coupled_algebraic_vertex_reference,
 )
 from adr006_epc_algebraic_lp_certificate_verifier import (
     _build_rows,
