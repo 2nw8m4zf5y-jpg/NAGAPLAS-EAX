@@ -222,3 +222,6 @@
 
 
 | NCGS-E-102 | Final exact synchronized-head CI confirmation | EAX exact HEAD `dbf660753608fdfbbef05136150932c2515370c4`; push run 49328872319/job 151792199015; PR run 49328893236/job 151792273696; GigaChat run 49328893232/job 151792274215 | SUCCESS: 576 push tests, 604 PR tests, 604 GigaChat tests | All T-294..T-309 and T-303 passed on the exact branch head containing the synchronized package. PR merge checkout dd26d2bc6c3765128559e9e0fcc8d4e8ca6468bc, parents 65627f204275f984e2b133f7a7e912062b7a4a4c + branch HEAD. GigaChat analyze skipped. Documents unchanged. |
+
+
+| NCGS-E-103 | Final exact branch-head test verification | EAX exact HEAD `ab910d438c12f0cf5138401bb52b0098cbd7d7d1`; push run 49329278940/job 151793624259; PR run 49329300199/job 151793699536; GigaChat run 49329300109/job 151793700545 | SUCCESS: 576 push tests, 604 PR tests, 604 GigaChat tests | All T-294..T-309 and T-303 passed on the exact branch head containing the synchronized package. PR merge checkout 919db4a48b43dd27051f44d460b45645efc9cca7, parents 65627f204275f984e2b133f7a7e912062b7a4a4c + branch HEAD. GigaChat analyze skipped. Documents unchanged. |
