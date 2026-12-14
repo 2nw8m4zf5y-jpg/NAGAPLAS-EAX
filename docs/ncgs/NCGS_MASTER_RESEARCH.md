@@ -582,3 +582,6 @@ HRA-018 post-reconciliation verification: EAX HEAD e6d9085fb4875959ab539daef89c6
 ## HRA-019 — Evidence authorship and human-attestation false acceptance
 
 The exact Documents evidence-bundle schema accepts (1) AI-authored FAIL evidence without human attestation and (2) materially AI-assisted evidence encoded as HUMAN without author_type, AI provenance or attestation. Both counterexamples were reproduced. §24.8 requires AI/MIXED provenance and separate human review attestation regardless of result. EAX-only candidate schema adds author_type HUMAN/AI/MIXED and requires provenance plus attestation for AI/MIXED. A separate procedural oracle and 16 tests passed in E-077. NCGS-F-019 is HIGH / REQUIRED. Candidate is NOT NORMATIVE; Documents untouched; AC-021 remains NOT SATISFIED.
+
+
+HRA-019 registry synchronization verified by E-078 on exact EAX HEAD 88c97327cab526ed3950684feca4ab816622e287: push 489 tests, NCGS PR 517 tests, GigaChat validation 517 tests, all SUCCESS. All 16 evidence-authorship tests passed. MTR rows T-268..T-271, F-019 and HRA-019 are synchronized. Candidate remains non-normative; AC-021 remains open.

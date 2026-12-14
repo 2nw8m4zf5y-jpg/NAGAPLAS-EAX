@@ -6,7 +6,7 @@ Finding: NCGS-F-019
 Change request: NCGS-CHG-038
 Normative source: Documents PR #4, Rev0.3.2, blob 2eab2b84e087d60aba96e736aa000d7ae119d95d
 Source schema: `contracts/NCGS/schemas/evidence-bundle.schema.json`, blob `f80c16400481b1e2ce878da0a720cb0d506785e9`
-Status: SOURCE FALSE ACCEPTANCE REPRODUCED / EAX CANDIDATE CORRECTION TESTED / NOT NORMATIVE
+Status: SOURCE FALSE ACCEPTANCE REPRODUCED / EAX CANDIDATE AND REGISTER VERIFIED / NOT NORMATIVE
 
 ## 1. Normative rule
 
@@ -101,3 +101,8 @@ The candidate requires a non-empty attestation reference but does not prove that
 - MTR: T-268..T-271 added under NCGS-CHG-038; MTR remains DRAFT / NOT FROZEN.
 
 The owner must review the candidate's explicit `author_type` field and its requirement on all evidence records before any normative schema migration. No production or Documents adoption is claimed.
+
+
+## 8. Register synchronization exact-head CI — E-078
+
+The HRA-019 report, finding, change ledger, requirements register and MTR rows T-268..T-271 were committed at EAX HEAD `88c97327cab526ed3950684feca4ab816622e287`. Exact-head push run 49264617428/job 151567007666 passed 489 tests in 6.280s. NCGS PR run 49264632168/job 151567056898 passed 517 tests in 7.440s on merge checkout `35ed3dda4e5ec68a9284779eace7e9f4b34efc1b`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD. GigaChat Runner PR validation 49264632089/job 151567056775 passed 517 tests in 5.485s; analyze skipped. All 16 new tests passed. MTR and HRA-019 synchronization is VERIFIED; candidate remains non-normative and AC-021 remains open.

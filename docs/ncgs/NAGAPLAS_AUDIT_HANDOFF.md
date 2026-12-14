@@ -176,3 +176,8 @@ EAX HEAD e6d9085fb4875959ab539daef89c6be03945f952 passed exact-head push CI 4926
 - Added EAX-only candidate `docs/ncgs/candidate/evidence-bundle-ai-attestation-candidate.schema.json`, semantic oracle and 16 tests. Candidate requires author_type HUMAN/AI/MIXED; AI/MIXED require provenance and human attestation regardless of result.
 - E-077: push run 49264011186 (489 tests), NCGS PR run 49264023145 (517 tests), GigaChat validation 49264023168 (517 tests); all SUCCESS. Exact candidate HEAD 827204079c75cad7be16110a0db3d1a05b2f79e0; PR merge f1f6f40cdcf9cfbd69d6f32859e63f30d95373c5.
 - NCGS-F-019 HIGH / REQUIRED. Candidate NOT NORMATIVE; Documents unchanged; owner review required; AC-021 remains NOT SATISFIED.
+
+
+## HRA-019 register synchronization — E-078
+
+EAX HEAD 88c97327cab526ed3950684feca4ab816622e287 passed push run 49264617428/job 151567007666 (489 tests in 6.280s), NCGS PR run 49264632168/job 151567056898 (517 tests in 7.440s), and GigaChat Runner PR validation 49264632089/job 151567056775 (517 tests in 5.485s; analyze skipped). Push checked out exact HEAD; PR merge checkout 35ed3dda4e5ec68a9284779eace7e9f4b34efc1b has parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch HEAD 88c97327..., confirmed by logs. All 16 new tests passed. HRA-019/MTR synchronization VERIFIED. NCGS-F-019 candidate remains NOT NORMATIVE; AC-021 remains NOT SATISFIED.

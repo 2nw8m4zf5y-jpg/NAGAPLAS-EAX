@@ -312,7 +312,7 @@ Status: CORRECTED / VERIFIED BY E-076. This is an auditor process finding, not a
 
 **Root cause:** actor/executor identity is used as a proxy for authorship class; the attestation condition is incorrectly narrowed to PASS results.
 
-**Correction:** EAX-only candidate introduces required `author_type` HUMAN/AI/MIXED; AI/MIXED require AI provenance and human attestation irrespective of result; AI actor must correspond to AI/MIXED authorship. Candidate schema, independent procedural oracle and 16 tests pass in E-077.
+**Correction:** EAX-only candidate introduces required `author_type` HUMAN/AI/MIXED; AI/MIXED require AI provenance and human attestation irrespective of result; AI actor must correspond to AI/MIXED authorship. Candidate schema, independent procedural oracle and 16 tests pass in E-077 and E-078.
 
 **Limits:** Candidate is not normative. Signature authenticity, trusted reviewer authority, attestation-to-artifact byte binding and durable storage are not verified. Documents source and PR #4 were not changed.
 

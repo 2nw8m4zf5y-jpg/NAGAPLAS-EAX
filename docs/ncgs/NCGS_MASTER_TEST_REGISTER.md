@@ -398,8 +398,8 @@ This reconciliation does not change any NCGS acceptance criterion status or appr
 
 ## NCGS-CHG-038 — evidence authorship and attestation false-acceptance tests
 
-| NCGS-T-268 | MANDATORY | F-019 / AC-021 | Current schema: AI-authored FAIL evidence without human attestation | Counterexample accepted by source schema | Exact source-schema validator probe | PASS (FALSE ACCEPTANCE REPRODUCED) — E-077 |
-| NCGS-T-269 | MANDATORY | F-019 / AC-021 | Current schema: materially AI-assisted evidence encoded as HUMAN | Counterexample accepted without author_type, provenance or attestation | Exact source-schema validator probe | PASS (FALSE ACCEPTANCE REPRODUCED) — E-077 |
+| NCGS-T-268 | MANDATORY | F-019 / AC-021 | Current schema: AI-authored FAIL evidence without human attestation | Counterexample accepted by source schema | Exact source-schema validator probe | PASS (FALSE ACCEPTANCE REPRODUCED) — E-077 / E-078 |
+| NCGS-T-269 | MANDATORY | F-019 / AC-021 | Current schema: materially AI-assisted evidence encoded as HUMAN | Counterexample accepted without author_type, provenance or attestation | Exact source-schema validator probe | PASS (FALSE ACCEPTANCE REPRODUCED) — E-077 / E-078 |
 | NCGS-T-270 | MANDATORY | F-019 / AC-021 | Candidate schema enforces author_type, provenance and attestation for AI/MIXED regardless of result | AI/MIXED missing any required field rejected; valid human-only accepted | Draft 2020-12 candidate schema validation | PASS — E-077 (EAX CANDIDATE ONLY) |
 | NCGS-T-271 | MANDATORY | F-019 / AC-021 | Independent authorship-policy oracle | AI/MIXED implication checks agree with candidate policy across positive/negative vectors | Independent procedural semantic oracle | PASS — E-077 (BASIC POLICY ONLY) |
 
