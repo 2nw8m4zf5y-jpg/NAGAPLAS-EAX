@@ -12,6 +12,25 @@ runner = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(runner)
 
 
+class MarkdownQuotePresentationNormalizationTests(unittest.TestCase):
+    def test_bold_and_inline_code_markup_do_not_change_exact_source_matching(self):
+        files = [("PART-012.md", "0016 | - " + chr(96) + "E_proj" + chr(96) + " operation-level binary64 proof: " + chr(96) + "UNDERSPECIFIED / NOT PROVEN" + chr(96) + ".")]
+        quote = "**E_proj** operation-level binary64 proof: **UNDERSPECIFIED / NOT PROVEN**."
+        self.assertEqual(
+            ("PART-012.md", 16, 16),
+            runner.contract_resolve_quote_to_source(quote, files)
+        )
+
+    def test_markdown_quote_normalization_does_not_remove_words_or_operators(self):
+        files = [("PART-001.md", "0001 | alpha + beta = gamma")]
+        self.assertEqual(
+            ("PART-001.md", 1, 1),
+            runner.contract_resolve_quote_to_source("**alpha** + beta = gamma", files)
+        )
+        with self.assertRaises(ValueError):
+            runner.contract_resolve_quote_to_source("alpha - beta = gamma", files)
+
+
 class LocalCitationManifestTests(unittest.TestCase):
     def test_manifest_reports_independent_local_bounds_for_each_file(self):
         files = [
