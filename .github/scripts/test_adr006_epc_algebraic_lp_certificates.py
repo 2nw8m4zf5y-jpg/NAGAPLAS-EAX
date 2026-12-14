@@ -711,5 +711,19 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         self.assertNotIn("certificate_bundle", result)
         self.assertNotIn("search_tree_certificate", result)
 
+
+    def test_search_tree_relaxation_certificate_budget_fails_closed(self):
+        field = MultiQuadraticField(())
+        piece = _split_pair_result(field)
+        pairs = {("a", "b"): piece, ("b", "a"): piece}
+        result = solve_coupled_algebraic_vertex_reference(
+            pairs, (("a", "b", F(1)),), {},
+            max_total_relaxation_certificate_combinations=1,
+        )
+        self.assertEqual(result["status"], NOT_CERTIFIED)
+        self.assertEqual(result["reason"], "ALGEBRAIC_CERTIFICATE_SEARCH_LIMIT")
+        self.assertNotIn("certificate_bundle", result)
+        self.assertNotIn("search_tree_certificate", result)
+
 if __name__ == "__main__":
     unittest.main()
