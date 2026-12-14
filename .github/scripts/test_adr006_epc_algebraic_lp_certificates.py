@@ -467,5 +467,85 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         self.assertEqual(result["reason"], "INVALID_TOTAL_CERTIFICATE_LIMIT")
 
 
+
+    def test_secondary_equality_prefix_tampering_is_rejected(self):
+        field = MultiQuadraticField(())
+        piece = _split_pair_result(field)
+        pairs = {("a", "b"): piece, ("b", "a"): piece}
+        edges = (("a", "b", F(1)),)
+        result = solve_coupled_algebraic_vertex_reference(pairs, edges, {})
+        self.assertEqual(result["status"], "FEASIBLE")
+        self.assertTrue(verify_coupled_algebraic_certificate(
+            pairs, edges, {}, result
+        ))
+
+        damaged = copy.deepcopy(result)
+        first = damaged["secondary_certificate_bundle"]["assignments"][0]["stages"][0]
+        self.assertEqual(first["objective"], "MIN_TOTAL_TRIM")
+        first["value"] = {"coefficients": [["999", "1"]]}
+        self.assertFalse(verify_coupled_algebraic_certificate(
+            pairs, edges, {}, damaged
+        ))
+
+    def test_secondary_later_station_stage_tampering_is_rejected(self):
+        field = MultiQuadraticField(())
+        piece = _split_pair_result(field)
+        pairs = {("a", "b"): piece, ("b", "a"): piece}
+        edges = (("a", "b", F(1)),)
+        result = solve_coupled_algebraic_vertex_reference(pairs, edges, {})
+        self.assertTrue(verify_coupled_algebraic_certificate(
+            pairs, edges, {}, result
+        ))
+
+        damaged = copy.deepcopy(result)
+        stages = damaged["secondary_certificate_bundle"]["assignments"][0]["stages"]
+        self.assertEqual(stages[-1]["objective"], "MIN_STATION")
+        stages[-1]["value"] = {"coefficients": [["999", "1"]]}
+        self.assertFalse(verify_coupled_algebraic_certificate(
+            pairs, edges, {}, damaged
+        ))
+
+    def test_secondary_station_stage_omission_is_rejected(self):
+        field = MultiQuadraticField(())
+        piece = _split_pair_result(field)
+        pairs = {("a", "b"): piece, ("b", "a"): piece}
+        edges = (("a", "b", F(1)),)
+        result = solve_coupled_algebraic_vertex_reference(pairs, edges, {})
+        self.assertTrue(verify_coupled_algebraic_certificate(
+            pairs, edges, {}, result
+        ))
+
+        damaged = copy.deepcopy(result)
+        stages = damaged["secondary_certificate_bundle"]["assignments"][0]["stages"]
+        self.assertGreaterEqual(len(stages), 2)
+        stages.pop()
+        self.assertFalse(verify_coupled_algebraic_certificate(
+            pairs, edges, {}, damaged
+        ))
+
+    def test_secondary_certificate_budget_exhaustion_fails_closed(self):
+        field = MultiQuadraticField((F(2),))
+        zero, half, one = (
+            field.rational(0), field.rational(F(1, 2)), field.rational(1)
+        )
+        pieces = (
+            SimpleNamespace(lower=zero, upper=half,
+                            intercept=zero, slope=zero),
+            SimpleNamespace(lower=half, upper=one,
+                            intercept=zero, slope=zero),
+        )
+        pair = _pair_result(field, zero, pieces)
+        pairs = {("a", "b"): pair, ("b", "a"): pair}
+        result = solve_coupled_algebraic_vertex_reference(
+            pairs,
+            (("a", "u", F(1)), ("b", "v", F(1))),
+            {"u": F(3, 4), "v": F(3, 4)},
+            max_total_certificate_combinations=1,
+        )
+        self.assertEqual(result["status"], NOT_CERTIFIED)
+        self.assertEqual(result["reason"], "ALGEBRAIC_CERTIFICATE_SEARCH_LIMIT")
+        self.assertNotIn("certificate_bundle", result)
+        self.assertNotIn("secondary_certificate_bundle", result)
+
 if __name__ == "__main__":
     unittest.main()
