@@ -939,3 +939,42 @@ Proceed with EPC-026 safe branch-and-bound. For each partial assignment, constru
 ### Current Stage 3 next action — supersedes EC32 action as of 2026-12-14
 
 Integrate the verified proof rules into an actual online branch-and-bound search rather than post-hoc tree construction. Maintain an incumbent during traversal; evaluate partial LP relaxations incrementally; expand the relaxation depth under explicit aggregate caps; prune only with independently verified Farkas infeasibility or strict dual upper bound (U<\Delta^*); preserve equality branches until secondary bounds are independently certified. Retain the exhaustive reference solver as a differential oracle. Require the final pruned tree to cover the full Cartesian assignment domain, and return NOT CERTIFIED on unresolved arithmetic, resource limits, missing nodes, or any verifier disagreement. Continue general-oblique EPC and the owner decisions for R-10/R-27 without changing their semantics silently.
+
+
+### EC-ADR006-20261214-34 — online proof-carrying branch-and-bound and independent rational differential oracle
+
+- Observed on: 2026-12-14.
+- Baseline: EPC-027 complete unpruned tree certificate and EPC-026 depth-limited post-hoc proof rules from EC32/EC33; implementation branch based on PR #123 exact head c0b2251d7e2c5a177d957f78c630f81519d2db5f.
+- Online implementation: deterministic DFS traverses the Cartesian assignment tree directly. It maintains an incumbent from fully certified leaves, constructs prefix LP relaxations during traversal, prunes only with exact normalized Farkas infeasibility or a strict dual bound below a previously certified incumbent, and retains equal bounds. The tree is emitted as it is searched; sparse assignment records correspond only to explicit leaves.
+- Verifier: validates causal incumbent order, independently reconstructs evaluated prefix LPs, checks primal/dual/Farkas witnesses, exact child-choice coverage, sparse leaf mappings, and full Cartesian coverage by leaves plus pruned subtrees.
+- Differential-oracle correction: the previous exhaustive helper shared the candidate solver vertex enumerator and verifier row-builder/normalizer. That common-mode risk was removed. The new Q-domain oracle independently constructs constraints and uses its own exact Fraction Gaussian elimination to enumerate every assignment and compare exact per-assignment points, primary maxima, the complete primary-tie set, and secondary lexicographic values.
+- Explicit differential boundary: the independent oracle is Q-valued only. Irrational multiquadratic inputs continue to be checked by the algebraic proof verifier and dedicated tests; an independent exhaustive multiquadratic oracle is NOT ESTABLISHED.
+- Adversarial cases: all-infeasible/root-Farkas coverage; equal-primary retention; incumbent improvement followed by strict pruning; input-order invariance; prior causal-incumbent and tampered-proof tests remain active.
+- Exact implementation/test history: online implementation commit fc184bcdb033e0c58eb260b766eaf2c4457ea46e; sparse-verifier corrections 0a5fc7a135f7b8661644daa3eec44b60fd58d8cf, fde8482f4db36c67cff94ea591550f174435b45e, 85298126b0ab04966a72b1ec2d37e78bf0a40c22; causal incumbent check cb55965e5cbf2764b7629eed4670360511c2bb05; independent Fraction differential oracle test commit 7a14b2c78a674aaaaec6890e929a834cdde1ab88; final incumbent fixture commit 71d05c5854282b8240362a94d795095e25c7511c.
+- Final exact CI: workflow run 49273036343 on commit 71d05c5854282b8240362a94d795095e25c7511c; validate SUCCESS; Python syntax validation SUCCESS; full suite 378 tests in 102.431 seconds, terminal OK; all seven 306-item ledger integrity methods PASS; analyze SKIPPED.
+- Intermediate CI failures preserved: run 49271741559 exposed a false assumption that every assignment must have a leaf record even when a root Farkas prune covers the domain; run 49272419427 exposed a fixture that did not create a strict prune; run 49272899995 exposed an incorrect expected primary value in the fixture. The corrected final fixture and oracle passed on run 49273036343.
+- PR state: PR #124 OPEN / DRAFT on research/adr006-epc026-online-bnb-20261214, stacked on PR #123 branch research/adr006-epc026-certified-pruning-20261214. No merge or protected-branch update.
+- A–Z activity mapping only: O01, O03, O05, O07, O09, V09, V10. No A–Z state transition.
+- Disposition: EPC-026 PARTIALLY IMPLEMENTED / EXACT-HEAD CI-VERIFIED for online DFS B&B with default relaxation depth 2 and the stated rational differential scope. Deeper relaxations, broader algebraic differential oracle, general-oblique EPC, production integration, Independent Auditor acceptance and owner acceptance remain open. Stage 3 OPEN; ADR-006 OPEN; Implementation Gate NOT AUTHORIZED.
+
+### Current Stage 3 next action — supersedes EC33 action as of 2026-12-14
+
+Extend prefix LP evaluation beyond depths 0 and 1 under the existing aggregate vertex/certificate caps. Add a bounded fixture with more than two directed-pair levels where a later prefix obtains a strict bound prune only after a prior complete leaf improves the incumbent. Differentially compare every rational assignment and secondary tie result against the independent Fraction oracle; retain equal bounds; prove exact coverage and fail-closed behavior on aggregate budget exhaustion. Do not silently change the default depth or claim deeper-level coverage until the exact-head tests demonstrate it.
+
+
+### EC-ADR006-20261214-35 — configurable depth-four prefix proof and aggregate-budget fail-closed verification
+
+- **Observed on:** 2026-12-14.
+- **Baseline:** EC34 online DFS B&B, causal-incumbent verifier, sparse proof records, complete coverage, and independent Q-domain Fraction oracle.
+- **Depth semantics:** max_relaxation_depth is an exclusive prefix-depth limit. Default 2 evaluates prefix lengths 0 and 1. Explicit value 4 evaluates lengths 0 through 3.
+- **Four-directed-pair fixture:** two disjoint edge-owned station pairs, four canonical directed-pair levels, and three choices on the third directed pair. DFS explores assignment 0, then assignment 1; the second certified leaf improves the incumbent to exact 2/5. Prefix [0,0,2] is then pruned only after its exact relaxation upper bound is proven strictly below the incumbent.
+- **Independent differential:** the Fraction oracle enumerates all three full assignments independently and agrees on per-assignment primal results, global primary optimum, and secondary lexicographic semantics.
+- **Resource control:** the same fixture with max_total_relaxation_combinations=1 returns NOT CERTIFIED with ALGEBRAIC_SEARCH_TREE_TOTAL_RELAXATION_LIMIT and no partial primary/secondary/tree proof output.
+- **Exact test commit:** 1494f0d3a74955037da59a5ed50b7922d631b3e2.
+- **Exact CI:** workflow run 49276309148; validate SUCCESS; Python syntax validation SUCCESS; full suite 380 tests in 145.508 seconds, terminal OK; depth-three-prefix strict-prune, deeper budget fail-closed, online differential, incumbent progression, input-order invariance, and all seven ledger-integrity tests PASS; analyze SKIPPED.
+- **A–Z activity mapping only:** O01, O03, O05, O07, O09, V09, V10. No A–Z state transition.
+- **Disposition:** EPC-026 PARTIALLY IMPLEMENTED / EXACT-HEAD CI-VERIFIED for online B&B at default depth 2 and explicit depth limit 4 (prefix lengths 0–3) on the bounded rational fixture. Automatic full-depth policy, depths beyond prefix length 3, irrational multiquadratic differential oracle, general-oblique EPC, production integration, Independent Auditor acceptance and owner acceptance remain open. Stage 3 OPEN; ADR-006 OPEN; Implementation Gate NOT AUTHORIZED.
+
+### Current Stage 3 next action — supersedes EC34 action as of 2026-12-14
+
+Characterize the trade-off between relaxation depth and proof-search cost under the existing independent aggregate caps. Add deterministic measurements for node counts, assignment vertex bases, relaxation vertex bases, and certificate-search attempts at depths 2 and 4; then select an explicit bounded policy without silently changing the default. In parallel, specify the next independent-oracle strategy for irrational multiquadratic inputs. Do not claim a full-depth or production performance benefit from the current bounded fixture.
