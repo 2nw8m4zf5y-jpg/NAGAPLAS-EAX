@@ -152,7 +152,7 @@ def _registry_projection(contracts: Iterable[dict[str, Any]]) -> list[dict[str, 
 
 _BLOB_SHA_RE = re.compile(r"^(?:[a-f0-9]{40}|[a-f0-9]{64})$")
 _GIT_SHA_RE = re.compile(r"^[a-f0-9]{40}$")
-_GITHUB_REPOSITORY_RE = re.compile(r"^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+_GITHUB_REPOSITORY_RE = re.compile(r"^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 _REF_FIELDS = {"ref", "sha256"}
 
 
