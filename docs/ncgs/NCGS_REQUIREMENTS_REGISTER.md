@@ -112,3 +112,10 @@ No NCGS acceptance criterion is closed by this research mapping. The Master Test
 | Source clause | Requirement / control | Current observed state | Evidence / finding |
 |---|---|---|---|
 | Rev0.3.2 §§24.3, 24.4, 24.8 | Conditional lifecycle guard context must be bound to exact contract metadata and transition-event identity; AI/MIXED authorship cannot be replaced by caller assertion | EAX candidate derives `author_type` from metadata and `from_state` from event bytes; verifies JCS hashes against externally trusted pins and metadata/event projection binding. Thirteen tests PASS. Trusted-pin acquisition and real artifact resolution remain NOT EXECUTED. | NCGS-F-032 / T-321 / E-119 / HRA-027; PARTIAL, no AC closure |
+
+
+## HRA-029 traceability delta — T-322 / F-028
+
+| Source clause | Requirement / control | Current observed state | Evidence / finding |
+|---|---|---|---|
+| Rev0.3.2 §§12.3, 24.8; source `human-review-attestation.schema.json` | Authenticated human reviewer and Ed25519 attestation envelope | EAX candidate verifies domain-separated JCS payload against a digest-pinned reviewer key registry, checks identity/scope/validity/revocation/independence and verifies Ed25519. 18 tests PASS. Registry digest trust-root, real key custody, delegation and owner-decision signatures remain NOT EXECUTED. | NCGS-F-028 / T-322 / E-121 / HRA-029; PARTIAL, no AC closure |

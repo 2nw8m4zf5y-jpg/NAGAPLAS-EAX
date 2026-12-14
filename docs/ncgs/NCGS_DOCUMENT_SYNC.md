@@ -346,3 +346,12 @@ The HRA-025 synchronization memo is persisted in the Documents PR #4 branch:
 ## 2026-12-14 — HRA-028 audit finding Issue intake
 
 All 34 original NCGS Finding IDs were imported as canonical GitHub Issues, with one ACKNOWLEDGED engineering comment per Issue. The mapping is in `docs/ncgs/NCGS_FINDINGS_REGISTER.md`; evidence E-120. F-011 duplicate intake Issue #137 is explicitly marked duplicate and closed; canonical Issue #138 retains the original Finding ID and full intake response. No original finding was deleted or renumbered. Severity: 17 HIGH, 15 MEDIUM, 2 UNCLASSIFIED. Repository-specific NCGS/audit/status labels are absent; no incorrect generic labels were applied. This sync does not close any finding or approve NCGS.
+
+
+## 2026-12-14 — HRA-029 / T-322 signature verification candidate
+
+- EAX HEAD `a5469c2877e2b5e0ef81801981e129b012f54701`.
+- Added human-review Ed25519 signature oracle, Node crypto verifier, candidate trusted-key registry schema, domain-separated JCS signature profile and 18 tests.
+- Push 49397514230/job 152038048505: 734 tests SUCCESS; PR 49397525256/job 152038086245: 762 tests SUCCESS; GigaChat validate 49397525258/job 152038086182: 762 tests SUCCESS; analyze job 152038088943 SKIPPED.
+- Source human-review schema already requires Ed25519 envelope; source does not define canonical payload or trusted registry format. Candidate profile is not normative.
+- External registry digest trust-root, key custody/rotation/revocation history, delegation and owner-decision signature verification remain open. T-322 PARTIAL; no AC closed, no independent verification claimed.

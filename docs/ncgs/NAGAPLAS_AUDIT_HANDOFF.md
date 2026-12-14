@@ -409,3 +409,17 @@ Next: T-322, while preserving T-320/T-321 as open integration work.
 - Duplicate: Issue #137 for F-011 marked DUPLICATE, `duplicate` label applied, closed with canonical Issue #138 referenced; history preserved.
 - Labels: repository has only generic labels; NCGS/audit/status taxonomy absent. No misleading labels applied.
 - Register-to-Issue read-back remains to be verified after the synchronization commit.
+
+
+## HRA-029 — T-322 human-review signature candidate
+
+- NCGS-F-028: original whitespace-only authority defect corrected in EAX candidate; T-322 extends the candidate with Ed25519 human-review-attestation verification. Issue #155 remains OPEN.
+- EAX HEAD: `a5469c2877e2b5e0ef81801981e129b012f54701`.
+- T-322: PARTIAL; 18 new tests PASS, including RFC 8032 known-answer and replay/tampering/revocation/expiry/identity/scope checks.
+- Push run 49397514230/job 152038048505: 734 tests SUCCESS; exact branch checkout.
+- PR run 49397525256/job 152038086245: 762 tests SUCCESS; merge checkout `0def412ac8aebe685a9c7babc454a171cbe774d7`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD.
+- GigaChat validate 49397525258/job 152038086182: 762 tests SUCCESS; analyze SKIPPED.
+- External trusted registry digest origin, real registry, key enrollment/rotation/revocation custody, owner-approval and delegation signatures remain NOT VERIFIED. No independent audit handoff or AC closure.
+- F-011 Issue #138, F-033 Issue #159 and F-034 Issue #160 remain OPEN and outside this correction.
+
+Next: T-323 general review-record lifecycle, with T-322 trust-root integration preserved as open work.

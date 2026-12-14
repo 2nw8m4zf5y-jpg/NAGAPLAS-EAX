@@ -489,7 +489,7 @@ The initial bootstrap candidate accepted a Rev0.3.2 fixture and did not require 
 
 ## NCGS-F-028 — reviewer authority accepted whitespace-only identity/key/scope values (MEDIUM / EAX CANDIDATE DEFECT)
 
-The first reviewer-authority candidate allowed whitespace-only identity_ref, key_id and scope values because minLength alone does not reject whitespace. The EAX oracle and schema now reject these values and test membership, scope, validity, revocation and independence. T-314 / E-108. CORRECTED IN EAX CANDIDATE. Cryptographic signature verification, authenticated identity and trusted key custody remain NOT VERIFIED.
+The first reviewer-authority candidate allowed whitespace-only identity_ref, key_id and scope values because minLength alone does not reject whitespace. The EAX oracle and schema now reject these values and test membership, scope, validity, revocation and independence. T-314 / E-108. The T-322 candidate now also verifies Ed25519 human-review-attestation signatures against a digest-pinned reviewer key registry, with domain-separated JCS payload bytes and 18 passing regression tests (E-121). T-322 remains PARTIAL: registry digest origin/custody, real reviewer registry, key enrollment/rotation/revocation history, delegation signatures and owner-approval signatures are NOT VERIFIED. NCGS-F-028 remains OPEN / PARTIALLY CORRECTED IN EAX CANDIDATE; no independent closure.
 
 ## NCGS-F-029 — revision lineage oracle could raise on malformed input (MEDIUM / EAX CANDIDATE DEFECT)
 
@@ -565,3 +565,8 @@ The prior register contained 34 stable NCGS Finding IDs but no corresponding NCG
 | NCGS-F-034 | HIGH | [#160](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/160) | ACKNOWLEDGED | OPEN / UNDERSPECIFIED |
 
 Intake totals: 34 canonical findings / 34 canonical open Issues / 34 engineering acknowledgements / 0 disputes / 0 clarification responses / 0 independently closed findings. Severity: 17 HIGH, 15 MEDIUM, 2 UNCLASSIFIED; 0 BLOCKER and 0 CRITICAL. The repository has no `ncgs`, `audit-finding`, `engineering-action-required`, or `status:*` labels; only generic labels are available. No misleading generic label was applied to the finding Issues. The duplicate issue #137 is closed with the existing `duplicate` label and points to canonical F-011 Issue #138.
+
+
+## NCGS-F-028 / T-322 signature verification update — E-121
+
+The EAX candidate now cryptographically verifies human-review-attestation Ed25519 signatures using a candidate canonical payload (domain-separated RFC 8785 JCS with only signature.value omitted), a digest-pinned candidate reviewer-key registry, reviewer identity/scope/validity/revocation checks and independent-review enforcement. Eighteen tests, including RFC 8032 known-answer, tampering, replay, revocation, expiry, identity, scope, duplicate-key and runtime-failure cases, pass on EAX HEAD a5469c2877e2b5e0ef81801981e129b012f54701 (push 734; PR 762; GigaChat validate 762). T-322 remains PARTIAL because the registry digest trust anchor and key custody are external/unimplemented; owner-approval and delegation signatures are not covered. No normative source or AC closure.
