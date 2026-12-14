@@ -117,3 +117,6 @@
 
 
 | NCGS-E-062 | F-017/F-018 / T-199..T-218 | HRA-014 external witness commit/recovery protocol model | EAX research branch base HEAD 7213cbc73a96b4cfecc17845bb3db2de152076cb; files ncgs_witness_protocol_model.py, test_ncgs_witness_protocol_model.py, NCGS_HRA_014_WITNESS_PROTOCOL.md | CI PENDING | Protocol model defines witness append as commit point, exact-byte payload custody, CAS, idempotent retries, crash replay, local projection rebuild and rollback detection against a separate anchor. No physical witness or production persistence is claimed. |
+
+
+| NCGS-E-063 | EAX-OPS-001 / HRA-014 | Detection of incorrect base tree in first HRA-014 commit and corrective restoration | Initial commit ea2b740e57a54142ad806a00bbd5b5503704b042 tree 3f1b17649eb24559ee018d9cf6e275dbddae3bf5; expected parent tree 85fa6eafe16bd599031fe3e8187794a2eb6cf7d8 | OBSERVED: initial tree had 282 entries, omitted .github/workflows/ncgs-audit.yml and contained only 8 docs/ncgs paths versus 79 in the parent research tree. Correction is being constructed from the verified parent tree and preserves the erroneous commit in ancestry. | CORRECTION PENDING | Do not treat initial HRA-014 commit as a valid complete research snapshot. |

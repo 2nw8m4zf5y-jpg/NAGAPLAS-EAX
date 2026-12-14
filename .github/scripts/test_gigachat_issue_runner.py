@@ -1,0 +1,2812 @@
+import importlib.util
+import json
+import os
+import pathlib
+import tempfile
+import unittest
+from unittest.mock import patch
+
+MODULE_PATH = pathlib.Path(__file__).with_name("gigachat_issue_runner.py")
+SPEC = importlib.util.spec_from_file_location("gigachat_issue_runner", MODULE_PATH)
+runner = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(runner)
+
+
+class LocalCitationManifestTests(unittest.TestCase):
+    def test_manifest_reports_independent_local_bounds_for_each_file(self):
+        files = [
+            ("docs/source/PART-009.md", "0001 | first\n0002 | second\n0003 | third"),
+            ("docs/source/PART-011.md", "0001 | alpha\n0002 | beta"),
+        ]
+        manifest = runner.format_local_file_manifest(files)
+        self.assertIn("PART-009.md: local numbered lines 0001-0003", manifest)
+        self.assertIn("PART-011.md: local numbered lines 0001-0002", manifest)
+        self.assertNotIn("0004", manifest)
+
+    def test_manifest_marks_files_without_numbered_lines_as_not_citable(self):
+        manifest = runner.format_local_file_manifest([("docs/empty.md", "plain text\nno prefixes")])
+        self.assertIn("no numbered lines; do not cite this file", manifest)
+
+    def test_contract_system_forbids_cross_file_line_offsets(self):
+        self.assertIn("никогда не используй сквозную нумерацию", runner.CONTRACT_SYSTEM)
+        self.assertIn("LOCAL LINE MANIFEST", runner.CONTRACT_SYSTEM)
+
+
+class ContractOutputBudgetTests(unittest.TestCase):
+    def test_contract_review_has_safe_output_headroom_and_compact_report_budget(self):
+        self.assertEqual(8000, runner.MAX_CONTRACT_OUTPUT_TOKENS)
+        self.assertIn("не более 5 500 токенов", runner.CONTRACT_SYSTEM)
+        self.assertIn("не более 12 уникальных тестов", runner.CONTRACT_SYSTEM)
+        self.assertIn("каждый исходный ID без пропусков", runner.CONTRACT_SYSTEM)
+
+class FindingIdNormalizationTests(unittest.TestCase):
+    def test_duplicate_finding_ids_are_renamed_deterministically_and_traceably(self):
+        report = "\n".join([
+            "FINDINGS",
+            "- **BLOCKER C02-B03:** first defect",
+            "PART-003.md:1-1",
+            "- **MAJOR C02-B03:** second defect",
+            "PART-003.md:2-2"
+        ])
+        normalized, changes = runner.contract_normalize_duplicate_finding_ids(report)
+        self.assertIn("BLOCKER C02-B03:**", normalized)
+        self.assertIn("MAJOR C02-B03-DUP-02:**", normalized)
+        self.assertEqual(
+            [{
+                "original_id": "C02-B03",
+                "normalized_id": "C02-B03-DUP-02",
+                "occurrence": 2,
+                "reason": "duplicate model-generated Finding ID; marker renamed deterministically"
+            }],
+            changes
+        )
+        self.assertEqual(
+            ["C02-B03", "C02-B03-DUP-02"],
+            list(runner.contract_finding_blocks(normalized))
+        )
+
+    def test_unique_finding_ids_are_left_byte_identical(self):
+        report = "\n".join([
+            "FINDINGS",
+            "- **BLOCKER C02-B01:** first defect",
+            "- **MAJOR C02-B02:** second defect"
+        ])
+        normalized, changes = runner.contract_normalize_duplicate_finding_ids(report)
+        self.assertEqual(report, normalized)
+        self.assertEqual([], changes)
+
+    def test_duplicate_normalization_avoids_existing_suffix_collision(self):
+        report = "\n".join([
+            "- **BLOCKER C02-B03:** first",
+            "- **MAJOR C02-B03:** second",
+            "- **MINOR C02-B03-DUP-02:** already used"
+        ])
+        normalized, changes = runner.contract_normalize_duplicate_finding_ids(report)
+        self.assertIn("C02-B03-DUP-02-2:**", normalized)
+        self.assertEqual("C02-B03-DUP-02-2", changes[0]["normalized_id"])
+        self.assertEqual(
+            ["C02-B03", "C02-B03-DUP-02-2", "C02-B03-DUP-02"],
+            list(runner.contract_finding_blocks(normalized))
+        )
+
+    def test_duplicate_normalization_does_not_change_existing_addenda(self):
+        report = "\n".join([
+            "- **BLOCKER C02-B03:** first",
+            "- **MAJOR C02-B03:** second",
+            "## FINDING EVIDENCE ADDENDUM",
+            "### C02-B03",
+            "C02-B03:2-2"
+        ])
+        normalized, changes = runner.contract_normalize_duplicate_finding_ids(report)
+        self.assertEqual(1, len(changes))
+        self.assertTrue(normalized.endswith("### C02-B03\nC02-B03:2-2"))
+
+
+class FindingEvidenceRepairTests(unittest.TestCase):
+    def test_extract_addendum_accepts_section_id_and_severity_suffix_but_normalizes_header(self):
+        response = "\n".join([
+            "## FINDING EVIDENCE ADDENDUM: C02-B01",
+            "### C02-B01 (BLOCKER)",
+            "PART-003.md:26-26",
+            "**ЦИТАТА:** «Значит, пересечение находится позади первого луча, хотя сектор выпуклый и θ=170°.»"
+        ])
+        entries = runner.contract_extract_addendum_entries(
+            response, "## FINDING EVIDENCE ADDENDUM", ["C02-B01"]
+        )
+        self.assertEqual(
+            ["### C02-B01\nPART-003.md:26-26\n**ЦИТАТА:** «Значит, пересечение находится позади первого луча, хотя сектор выпуклый и θ=170°.»"],
+            entries
+        )
+
+    def test_extract_addendum_accepts_one_matching_finding_heading_before_section(self):
+        response = "\n".join([
+            "### ID-FIND-001",
+            "## FINDING EVIDENCE ADDENDUM",
+            "### ID-FIND-001",
+            "PART-003.md:9-11",
+            "ЦИТАТА: «An exact source quote that supports this finding.»"
+        ])
+        entries = runner.contract_extract_addendum_entries(
+            response, "## FINDING EVIDENCE ADDENDUM", ["ID-FIND-001"]
+        )
+        self.assertEqual(
+            ["### ID-FIND-001\nPART-003.md:9-11\nЦИТАТА: «An exact source quote that supports this finding.»"],
+            entries
+        )
+
+    def test_extract_addendum_rejects_mismatched_finding_heading_before_section(self):
+        response = "\n".join([
+            "### C02-B01",
+            "## FINDING EVIDENCE ADDENDUM",
+            "### ID-FIND-001",
+            "PART-003.md:9-11"
+        ])
+        with self.assertRaisesRegex(ValueError, "Перед разделом addendum"):
+            runner.contract_extract_addendum_entries(
+                response, "## FINDING EVIDENCE ADDENDUM", ["ID-FIND-001"]
+            )
+
+    def test_evidence_repair_prompt_uses_requested_id_instead_of_fixed_example(self):
+        files = [("PART-003.md", "0009 | An exact source sentence supporting this finding.")]
+        original = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER FINDINGS",
+            "1. **ID-FIND-001: C02-B01 — finding title**",
+            "- Severity: BLOCKER",
+            "PART-003.md:9-9"
+        ])
+        prompt = runner.contract_evidence_repair_prompt(
+            ["ID-FIND-001"], [], files, original
+        )
+        self.assertIn("Пример заголовка для текущего пакета: `### ID-FIND-001`", prompt)
+        self.assertNotIn("Пример заголовка: `### C02-B01`", prompt)
+
+    def test_extract_addendum_accepts_sectionless_single_finding_retry(self):
+        response = "\n".join([
+            "### C02-B01",
+            "PART-003.md:30-39"
+        ])
+        entries = runner.contract_extract_addendum_entries(
+            response, "## FINDING EVIDENCE ADDENDUM", ["C02-B01"]
+        )
+        self.assertEqual(["### C02-B01\nPART-003.md:30-39"], entries)
+
+    def test_extract_addendum_rejects_sectionless_multi_finding_response(self):
+        response = "\n".join([
+            "### C02-B01",
+            "PART-003.md:30-39",
+            "### C02-B02",
+            "PART-003.md:40-42"
+        ])
+        with self.assertRaises(ValueError):
+            runner.contract_extract_addendum_entries(
+                response, "## FINDING EVIDENCE ADDENDUM", ["C02-B01", "C02-B02"]
+            )
+
+    def test_extract_addendum_normalizes_one_redundant_markdown_heading_prefix(self):
+        response = "\n".join([
+            "## FINDING EVIDENCE ADDENDUM",
+            "### ### C02-B01",
+            "PART-003.md:26-26",
+            "ЦИТАТА: «Значит, пересечение находится позади первого луча, хотя сектор выпуклый и θ=170°.»"
+        ])
+        entries = runner.contract_extract_addendum_entries(
+            response, "## FINDING EVIDENCE ADDENDUM", ["C02-B01"]
+        )
+        self.assertEqual(
+            ["### C02-B01\nPART-003.md:26-26\nЦИТАТА: «Значит, пересечение находится позади первого луча, хотя сектор выпуклый и θ=170°.»"],
+            entries
+        )
+
+    def test_extract_addendum_rejects_multiple_redundant_heading_prefixes(self):
+        response = "\n".join([
+            "## FINDING EVIDENCE ADDENDUM",
+            "### ### ### C02-B01",
+            "PART-003.md:26-26",
+            "ЦИТАТА: «quote»"
+        ])
+        with self.assertRaises(ValueError):
+            runner.contract_extract_addendum_entries(
+                response, "## FINDING EVIDENCE ADDENDUM", ["C02-B01"]
+            )
+
+    def test_extract_addendum_rejects_section_suffix_for_wrong_finding_id(self):
+        response = "\n".join([
+            "## FINDING EVIDENCE ADDENDUM: C02-B03",
+            "### C02-B01 (BLOCKER)",
+            "PART-003.md:26-26",
+            "ЦИТАТА: «quote»"
+        ])
+        with self.assertRaises(ValueError):
+            runner.contract_extract_addendum_entries(
+                response, "## FINDING EVIDENCE ADDENDUM", ["C02-B01"]
+            )
+
+    def test_extract_addendum_still_rejects_missing_or_reordered_finding_ids(self):
+        response = "\n".join([
+            "## FINDING EVIDENCE ADDENDUM",
+            "### ID: C02-B03",
+            "PART-003.md:32-43",
+            "ЦИТАТА: «quote»"
+        ])
+        with self.assertRaises(ValueError):
+            runner.contract_extract_addendum_entries(
+                response, "## FINDING EVIDENCE ADDENDUM",
+                ["C02-B01", "C02-B03"]
+            )
+
+    def test_retry_source_context_expands_cited_ranges_from_exact_numbered_sources(self):
+        previous = "C02-B01: PART-003.md:26-28\nЦИТАТА: «invented paraphrase»"
+        files = [("PART-003.md", "\n".join([
+            "0026 | Exact source line twenty-six",
+            "0027 | Exact source line twenty-seven",
+            "0028 | Exact source line twenty-eight"
+        ]))]
+        context = runner.contract_retry_source_context(previous, files)
+        self.assertIn("EXACT SOURCE RANGE: PART-003.md:26-28", context)
+        self.assertIn("0026 | Exact source line twenty-six", context)
+        self.assertIn("0028 | Exact source line twenty-eight", context)
+
+    def test_retry_source_context_falls_back_to_full_file_for_invalid_ranges(self):
+        previous = "PART-003.md:28-26\nPART-999.md:1-1\nPART-003.md:1-99"
+        files = [("PART-003.md", "0026 | Exact source line")]
+        context = runner.contract_retry_source_context(previous, files)
+        self.assertIn("FULL NUMBERED SOURCE FILE: PART-003.md:26-26", context)
+        self.assertIn("0026 | Exact source line", context)
+        self.assertNotIn("PART-999.md", context)
+
+    def test_initial_finding_evidence_prompt_includes_all_parts_when_original_range_is_invalid(self):
+        files = [
+            ("PART-004.md", "\n".join(f"{number:04d} | Part four line {number}." for number in range(1, 38))),
+            ("PART-003.md", "\n".join(f"{number:04d} | Part three line {number}." for number in range(1, 115)))
+        ]
+        original = "\n".join([
+            "### MAJOR FINDINGS",
+            "**ID: C02-B06**",
+            "The required test coverage is missing.",
+            "PART-004.md:100-101"
+        ])
+        prompt = runner.contract_evidence_repair_prompt(["C02-B06"], [], files, original)
+        self.assertIn("0091 | Part three line 91.", prompt)
+        self.assertIn("0001 | Part four line 1.", prompt)
+        self.assertIn("исходная ссылка не существует в локальной нумерации", prompt)
+        self.assertIn("любого переданного PART-файла", prompt)
+
+    def test_finding_retry_prompt_allows_source_remap_only_when_original_range_is_invalid(self):
+        files = [
+            ("PART-004.md", "\n".join(f"{number:04d} | Part four line {number}." for number in range(1, 38))),
+            ("PART-003.md", "\n".join(f"{number:04d} | Part three line {number}." for number in range(1, 115)))
+        ]
+        original_prompt = "\n".join([
+            "===== ORIGINAL FINDING: C02-B06 =====",
+            "**ID: C02-B06**",
+            "PART-004.md:100-101",
+            "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:",
+            "===== SOURCE FILE: PART-004.md ====="
+        ])
+        prompt = runner.contract_finding_evidence_retry_prompt(
+            original_prompt,
+            "rejected answer",
+            ["C02-B06"],
+            ["Finding C02-B06 contains an invalid local source range."],
+            files
+        )
+        self.assertIn("Исходная ссылка этого Finding недействительна", prompt)
+        self.assertIn("Доступные PART-файлы: PART-003.md, PART-004.md", prompt)
+        self.assertIn("любого переданного PART-файла", prompt)
+        self.assertIn("UNSUPPORTED: <содержательная причина не короче 15 символов>", prompt)
+        self.assertNotIn("rejected answer", prompt)
+
+    def test_initial_finding_evidence_prompt_requests_range_not_model_authored_quote(self):
+        files = [("PART-003.md", "0007 | Exact source line supporting the finding.")]
+        original = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B01 — example finding**",
+            "PART-003.md:7-7"
+        ])
+        prompt = runner.contract_evidence_repair_prompt(
+            ["C02-B01"], [], files, original
+        )
+        self.assertIn("ровно одну локальную ссылку вида PART-NNN.md:ПЕРВАЯ-ПОСЛЕДНЯЯ", prompt)
+        self.assertIn("одну–десять последовательных строк", prompt)
+        self.assertIn("Не возвращай поле PART:, ЦИТАТА или пересказ", prompt)
+        self.assertIn("runner проверит диапазон", prompt)
+        self.assertNotIn("одну строку ЦИТАТА: «...» длиной 20–500", prompt)
+
+    def test_finding_retry_prompt_includes_exact_source_lines_for_model_citations(self):
+        files = [("PART-003.md", "0026 | Exact source line twenty-six")]
+        original_prompt = (
+            "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:\n"
+            "===== EXACT SOURCE RANGE: PART-003.md:26-26 =====\n"
+        )
+        prompt = runner.contract_finding_evidence_retry_prompt(
+            original_prompt,
+            "C02-B01: PART-003.md:26-26\nЦИТАТА: «invented paraphrase»",
+            ["C02-B01"],
+            ["quote is not verbatim"],
+            files
+        )
+        self.assertIn("ТОЧНЫЕ НУМЕРОВАННЫЕ СТРОКИ ДЛЯ ВЫБОРА ДИАПАЗОНА", prompt)
+        self.assertIn("0026 | Exact source line twenty-six", prompt)
+        self.assertIn("Выбери один короткий диапазон из этих строк", prompt)
+        self.assertIn("Не возвращай ЦИТАТА", prompt)
+        self.assertIn("runner проверит диапазон", prompt)
+        self.assertIn("одну–десять последовательных строк", prompt)
+        self.assertNotIn("invented paraphrase", prompt)
+        self.assertNotIn("посимвольно", prompt)
+    def test_finding_retry_prompt_contains_exact_errors_and_one_attempt_constraint(self):
+        prompt = runner.contract_finding_evidence_retry_prompt(
+            "original bounded prompt",
+            "### ID: C02-B01\nЦИТАТА: «duplicate quote»",
+            ["C02-B01", "C02-B03"],
+            ["C02-B01 has two quote lines"]
+        )
+        self.assertIn("ОДНА ПОВТОРНАЯ ПОПЫТКА", prompt)
+        self.assertIn("### C02-B01", prompt)
+        self.assertIn("Не пиши ID: перед ID.", prompt)
+        self.assertIn("C02-B01, C02-B03", prompt)
+        self.assertIn("C02-B01 has two quote lines", prompt)
+        self.assertNotIn("duplicate quote", prompt)
+
+    def test_finding_retry_prompt_requires_one_contiguous_source_excerpt(self):
+        source = "\n".join(
+            f"{number:04d} | Exact local source line {number}." for number in range(7, 29)
+        )
+        original_prompt = "\n".join([
+            "===== ORIGINAL FINDING: C02-B05 =====",
+            "PART-003.md:7-28",
+            "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:",
+            "===== EXACT SOURCE RANGE: PART-003.md:7-28 ====="
+        ])
+        prompt = runner.contract_finding_evidence_retry_prompt(
+            original_prompt,
+            "previous rejected quote",
+            ["C02-B05"],
+            ["quote is not a continuous source excerpt"],
+            [("PART-003.md", source)]
+        )
+        self.assertIn("одну–десять последовательных строк", prompt)
+        self.assertIn("внутри исходного диапазона этого Finding", prompt)
+        self.assertIn("runner проверит диапазон", prompt)
+        self.assertIn("Отклонённый ответ модели не передаётся повторно", prompt)
+        self.assertNotIn("previous rejected quote", prompt)
+
+    def test_finding_addendum_validator_rejects_multiple_quotes(self):
+        original = "\n".join([
+            "FINDINGS",
+            "- **BLOCKER C02-B01:** defect"
+        ])
+        entries = [
+            "\n".join([
+                "### C02-B01", "PART-003.md:1-1",
+                "ЦИТАТА: «source line one»",
+                "ЦИТАТА: «source line one repeated»"
+            ])
+        ]
+        files = [("PART-003.md", "0001 | source line one")]
+        issues = runner.contract_finding_addendum_validation_issues(
+            original, entries, ["C02-B01"], files
+        )
+        self.assertTrue(any("одну однострочную цитату" in issue for issue in issues))
+
+    def test_finding_addendum_validator_rejects_quote_not_in_cited_range(self):
+        original = "\n".join(["FINDINGS", "- **BLOCKER C02-B01:** defect"])
+        entries = ["\n".join([
+            "### C02-B01", "PART-003.md:26-26",
+            "ЦИТАТА: «invented quote»"
+        ])]
+        files = [("PART-003.md", "0026 | Значит, пересечение находится позади первого луча.")]
+        issues = runner.contract_finding_addendum_validation_issues(
+            original, entries, ["C02-B01"], files
+        )
+        self.assertTrue(any("цитату, отсутствующую в указанном диапазоне" in issue for issue in issues))
+
+    def test_finding_addendum_validator_accepts_exact_single_quote(self):
+        original = "\n".join([
+            "FINDINGS",
+            "- **BLOCKER C02-B01:** defect"
+        ])
+        entries = ["\n".join([
+            "### C02-B01", "PART-003.md:1-1",
+            "ЦИТАТА: «source line one»"
+        ])]
+        files = [("PART-003.md", "0001 | source line one")]
+        self.assertEqual(
+            [],
+            runner.contract_finding_addendum_validation_issues(
+                original, entries, ["C02-B01"], files
+            )
+        )
+
+    def test_repair_batches_default_to_one_finding_per_request(self):
+        self.assertEqual(
+            [["C02-B01"], ["C02-B02"], ["C02-B03"]],
+            runner.contract_repair_batches(["C02-B01", "C02-B02", "C02-B03"])
+        )
+
+    def test_repair_batches_can_be_bounded_to_two_findings(self):
+        self.assertEqual(
+            [["F01", "F02"], ["F03", "F04"], ["F05"]],
+            runner.contract_repair_batches(["F01", "F02", "F03", "F04", "F05"], 2)
+        )
+
+
+class SeverityListFindingTests(unittest.TestCase):
+    def test_output_gate_extracts_ids_from_numbered_items_inside_severity_sections(self):
+        report = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER",
+            "1. **C02-B01 (R-08):** defect",
+            "PART-003.md:26-26",
+            "ЦИТАТА: «source sentence»",
+            "### MAJOR",
+            "1. **C02-M01 (R-28):** another defect",
+            "PART-003.md:26-26",
+            "ЦИТАТА: «source sentence»"
+        ])
+        files = [("PART-003.md", "0026 | source sentence")]
+        issues = runner.contract_output_issues(report, files)
+        self.assertFalse(any("не имеет уникального ID finding" in issue for issue in issues))
+        self.assertFalse(any("Finding C02-B01" in issue for issue in issues))
+        self.assertFalse(any("Finding C02-M01" in issue for issue in issues))
+
+    def test_finding_blocks_extracts_numbered_ids_only_within_severity_sections(self):
+        report = "\n".join([
+            "### BLOCKER",
+            "1. **C02-B01 (R-08):** defect",
+            "### MAJOR",
+            "1. **C02-M01 (R-28):** another defect",
+            "## TEST ORACLE PROPOSALS",
+            "1. **R08-09:** test proposal"
+        ])
+        blocks = runner.contract_finding_blocks(report)
+        self.assertEqual(["C02-B01", "C02-M01"], list(blocks))
+        self.assertNotIn("R08-09", blocks)
+
+    def test_severity_prefix_and_requirement_reference_are_not_misread_as_finding_id(self):
+        report = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER FINDINGS",
+            "1. **BLOCKER C02-B01: R-08 — first defect**",
+            "- ID: R-08",
+            "2. **BLOCKER C02-B03: R-08 — second defect**",
+            "- ID: R-08"
+        ])
+        blocks = runner.contract_finding_blocks(report)
+        self.assertEqual(["C02-B01", "C02-B03"], list(blocks))
+        normalized, changes = runner.contract_normalize_duplicate_finding_ids(report)
+        self.assertEqual([], changes)
+        self.assertIn("- ID: R-08", normalized)
+        self.assertNotIn("R-08-DUP", normalized)
+
+    def test_output_gate_targets_actual_finding_ids_not_requirement_references(self):
+        report = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER FINDINGS",
+            "1. **BLOCKER C02-B01: R-08 — first defect**",
+            "- ID: R-08",
+            "2. **BLOCKER C02-B03: R-08 — second defect**",
+            "- ID: R-08"
+        ])
+        issues = runner.contract_output_issues(report, [])
+        self.assertTrue(any("Finding C02-B01" in issue for issue in issues))
+        self.assertTrue(any("Finding C02-B03" in issue for issue in issues))
+        self.assertFalse(any("Finding R-08" in issue for issue in issues))
+        ids, _ = runner.contract_repair_targets(issues)
+        self.assertEqual(["C02-B01", "C02-B03"], ids)
+
+    def test_duplicate_finding_ids_in_severity_lists_are_normalized(self):
+        report = "\n".join([
+            "### BLOCKER",
+            "1. **C02-B01 (R-08):** first defect",
+            "2. **C02-B01 (R-09):** second defect"
+        ])
+        normalized, changes = runner.contract_normalize_duplicate_finding_ids(report)
+        self.assertIn("C02-B01-DUP-02", normalized)
+        self.assertEqual("C02-B01-DUP-02", changes[0]["normalized_id"])
+        self.assertEqual(
+            ["C02-B01", "C02-B01-DUP-02"],
+            list(runner.contract_finding_blocks(normalized))
+        )
+
+
+class ScopeCoverageNormalizationTests(unittest.TestCase):
+    def test_scope_coverage_replaces_global_ranges_with_exact_transmitted_parts(self):
+        report = "\n".join([
+            "## SCOPE / SOURCE COVERAGE",
+            "- PART-001.md: 1–99",
+            "- PART-002.md: 100–248",
+            "## CLAUSE REGISTER",
+            "| R-07 | Requirement |"
+        ])
+        files = [
+            ("docs/PART-001.md", "0001 | first"),
+            ("docs/PART-002.md", "0001 | second")
+        ]
+        normalized, changed = runner.contract_normalize_scope_coverage(report, files)
+        self.assertTrue(changed)
+        self.assertIn("- PART-001.md", normalized)
+        self.assertIn("- PART-002.md", normalized)
+        self.assertNotIn("100–248", normalized)
+        self.assertIn("## CLAUSE REGISTER", normalized)
+        self.assertIn("каждая часть имеет собственную локальную нумерацию строк", normalized)
+
+    def test_scope_coverage_normalization_does_not_change_other_report_citations(self):
+        report = "\n".join([
+            "## SCOPE / SOURCE COVERAGE",
+            "- PART-001.md: 1–99",
+            "## FINDINGS",
+            "C02-B01: PART-001.md:26-26"
+        ])
+        files = [("PART-001.md", "0001 | source")]
+        normalized, changed = runner.contract_normalize_scope_coverage(report, files)
+        self.assertTrue(changed)
+        self.assertIn("C02-B01: PART-001.md:26-26", normalized)
+
+
+class FindingReferenceTagTests(unittest.TestCase):
+    def test_output_gate_extracts_id_with_requirement_reference_parenthesis(self):
+        report = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B01 (R-08)**",
+            "- **Severity:** BLOCKER",
+            "PART-003.md:26-26",
+            "ЦИТАТА: «source sentence»"
+        ])
+        files = [("PART-003.md", "0026 | source sentence")]
+        issues = runner.contract_output_issues(report, files)
+        self.assertFalse(any("Finding C02-B01" in issue for issue in issues))
+        self.assertFalse(any("не имеет уникального ID finding" in issue for issue in issues))
+        self.assertEqual(["C02-B01"], list(runner.contract_finding_blocks(report)))
+
+    def test_invalid_local_range_with_requirement_tag_targets_the_finding_for_repair(self):
+        report = "\n".join([
+            "### MINOR FINDINGS",
+            "1. **ID: C02-B08 (R-08)**",
+            "- **Severity:** MINOR",
+            "PART-003.md:113-119",
+            "ЦИТАТА: «source sentence»"
+        ])
+        files = [("PART-003.md", "0026 | source sentence")]
+        issues = runner.contract_output_issues(report, files)
+        finding_ids, missing_parts = runner.contract_repair_targets(issues)
+        self.assertIn("C02-B08", finding_ids)
+        self.assertEqual(["PART-003.md"], missing_parts)
+
+    def test_duplicate_normalization_recognizes_requirement_reference_tags(self):
+        report = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B01 (R-08)**",
+            "2. **ID: C02-B01 (R-09)**"
+        ])
+        normalized, changes = runner.contract_normalize_duplicate_finding_ids(report)
+        self.assertIn("ID: C02-B01-DUP-02 (R-09)", normalized)
+        self.assertEqual("C02-B01-DUP-02", changes[0]["normalized_id"])
+        self.assertEqual(
+            ["C02-B01", "C02-B01-DUP-02"],
+            list(runner.contract_finding_blocks(normalized))
+        )
+
+    def test_repair_addendum_header_normalizes_requirement_reference_suffix(self):
+        response = "\n".join([
+            "## FINDING EVIDENCE ADDENDUM",
+            "### ID: C02-B01 (R-08)",
+            "PART-003.md:26-26",
+            "ЦИТАТА: «source sentence»"
+        ])
+        entries = runner.contract_extract_addendum_entries(
+            response, "## FINDING EVIDENCE ADDENDUM", ["C02-B01"]
+        )
+        self.assertEqual(
+            ["### C02-B01\nPART-003.md:26-26\nЦИТАТА: «source sentence»"],
+            entries
+        )
+
+
+class FindingSeverityHeaderTests(unittest.TestCase):
+    def test_severity_findings_heading_and_inline_id_severity_are_parsed(self):
+        report = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B01 (R-08)** - **Severity: BLOCKER**",
+            "PART-003.md:26-26",
+            "ЦИТАТА: «source sentence»"
+        ])
+        files = [("PART-003.md", "0026 | source sentence")]
+        issues = runner.contract_output_issues(report, files)
+        self.assertEqual([], issues)
+        self.assertEqual(["C02-B01"], list(runner.contract_finding_blocks(report)))
+
+    def test_missing_citation_in_inline_id_severity_format_targets_finding(self):
+        report = "\n".join([
+            "### MINOR FINDINGS",
+            "1. **ID: C02-B08 (R-08)** - **Severity: MINOR**",
+            "ЦИТАТА: «source sentence»"
+        ])
+        files = [("PART-003.md", "0026 | source sentence")]
+        issues = runner.contract_output_issues(report, files)
+        finding_ids, _ = runner.contract_repair_targets(issues)
+        self.assertIn("C02-B08", finding_ids)
+
+    def test_severity_bullet_is_not_misclassified_as_a_finding_id(self):
+        report = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B01 (R-08)** - **Severity: BLOCKER**",
+            "- **Severity:** BLOCKER",
+            "PART-003.md:26-26",
+            "ЦИТАТА: «source sentence»"
+        ])
+        blocks = runner.contract_finding_blocks(report)
+        self.assertEqual(["C02-B01"], list(blocks))
+        self.assertNotIn("Severity", blocks)
+
+    def test_severity_mismatch_is_rejected(self):
+        report = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B01 (R-08)** - **Severity: MAJOR**",
+            "PART-003.md:26-26",
+            "ЦИТАТА: «source sentence»"
+        ])
+        files = [("PART-003.md", "0026 | source sentence")]
+        issues = runner.contract_output_issues(report, files)
+        self.assertTrue(any("Severity, не совпадающий" in issue for issue in issues))
+
+
+class DeterministicFindingCitationTests(unittest.TestCase):
+    def test_quote_resolver_finds_exact_single_line_quote(self):
+        files = [("PART-003.md", "0026 | Exact source sentence here")]
+        self.assertEqual(
+            ("PART-003.md", 26, 26),
+            runner.contract_resolve_quote_to_source("Exact source sentence here", files)
+        )
+
+    def test_quote_resolver_maps_multiline_quote_to_local_line_span(self):
+        files = [("PART-003.md", "0026 | First exact sentence\n0027 | second exact sentence")]
+        self.assertEqual(
+            ("PART-003.md", 26, 27),
+            runner.contract_resolve_quote_to_source(
+                "First exact sentence second exact sentence", files
+            )
+        )
+
+    def test_quote_resolver_ignores_inline_code_delimiters_and_missing_terminal_period(self):
+        files = [("PART-003.md", "0026 | It is \x60θ=170°\x60 and the formula \x60s_i,s_{i+1}>0\x60 is false.")]
+        self.assertEqual(
+            ("PART-003.md", 26, 26),
+            runner.contract_resolve_quote_to_source(
+                "It is θ=170° and the formula s_i,s_{i+1}>0 is false", files
+            )
+        )
+
+    def test_quote_resolver_does_not_normalize_internal_words_or_operators(self):
+        files = [("PART-003.md", "0026 | The exact result is \x60θ=170°\x60 and \x60s_i>0\x60.")]
+        with self.assertRaises(ValueError):
+            runner.contract_resolve_quote_to_source(
+                "The exact result is θ=171° and s_i>0", files
+            )
+
+    def test_quote_resolver_rejects_non_verbatim_or_unavailable_quote(self):
+        files = [("PART-003.md", "0026 | Exact source sentence here")]
+        with self.assertRaises(ValueError):
+            runner.contract_resolve_quote_to_source("Paraphrased source sentence", files)
+
+    def test_quote_resolver_chooses_first_deterministic_source_match(self):
+        files = [
+            ("PART-004.md", "0004 | repeated exact phrase"),
+            ("PART-003.md", "0008 | repeated exact phrase")
+        ]
+        self.assertEqual(
+            ("PART-003.md", 8, 8),
+            runner.contract_resolve_quote_to_source("repeated exact phrase", files)
+        )
+
+    def test_finding_entry_normalizer_derives_quote_from_valid_short_source_range(self):
+        raw_entries = ["\n".join([
+            "### C02-B01",
+            "ЦИТАТА: «model paraphrase ignored»",
+            "Источник: PART-003.md:26-27"
+        ])]
+        files = [("PART-003.md", "\n".join([
+            "0026 | Exact source sentence here.",
+            "0027 | Additional exact source line."
+        ]))]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw_entries, files)
+        self.assertEqual(
+            ["### C02-B01\nPART-003.md:26-27\nЦИТАТА: «Exact source sentence here. Additional exact source line.»"],
+            normalized
+        )
+
+    def test_finding_entry_normalizer_allows_corrected_part_when_original_range_is_invalid(self):
+        original = "\n".join([
+            "### MAJOR FINDINGS",
+            "**ID: C02-B06**",
+            "The test coverage recommendation is in the source.",
+            "PART-004.md:100-101"
+        ])
+        part_three_lines = [
+            f"{number:04d} | Part three context line {number}."
+            for number in range(1, 115)
+        ]
+        part_three_lines[90:98] = [
+            f"{number:04d} | R08-{number - 90:02d}: Add a regression test for the specified geometry case."
+            for number in range(91, 99)
+        ]
+        files = [
+            ("PART-003.md", "\n".join(part_three_lines)),
+            ("PART-004.md", "\n".join(
+                f"{number:04d} | Part four context line {number}."
+                for number in range(1, 38)
+            ))
+        ]
+        normalized = runner.contract_normalize_finding_addendum_entries(
+            ["### C02-B06\nPART-003.md:91-98"], files, original
+        )
+        self.assertIn("PART-003.md:91-98", normalized[0])
+        self.assertIn("R08-01: Add a regression test", normalized[0])
+        self.assertNotIn("PART-004.md:100-101", normalized[0])
+
+    def test_finding_entry_normalizer_rejects_part_remap_when_original_range_is_valid(self):
+        original = "\n".join([
+            "### MAJOR FINDINGS",
+            "**ID: C02-B06**",
+            "A claim with a valid original range.",
+            "PART-004.md:10-15"
+        ])
+        files = [
+            ("PART-003.md", "\n".join(
+                f"{number:04d} | Part three line {number}." for number in range(1, 115)
+            )),
+            ("PART-004.md", "\n".join(
+                f"{number:04d} | Part four line {number}." for number in range(1, 38)
+            ))
+        ]
+        with self.assertRaisesRegex(ValueError, "leaves its originally cited PART file"):
+            runner.contract_normalize_finding_addendum_entries(
+                ["### C02-B06\nPART-003.md:91-98"], files, original
+            )
+
+    def test_finding_entry_normalizer_canonicalizes_shorthand_part_single_line_citation(self):
+        original = "\n".join([
+            "## FINDINGS",
+            "### MAJOR FINDINGS",
+            "1. **ID: C02-B10 (MAJOR)**",
+            "Owner decision remains open.",
+            "PART-001.md:16-16"
+        ])
+        raw_entries = ["\n".join([
+            "### C02-B10",
+            "ЦИТАТА: «Exact owner decision source sentence.»",
+            "PART-001:16"
+        ])]
+        files = [("PART-001.md", "0016 | Exact owner decision source sentence.")]
+        normalized = runner.contract_normalize_finding_addendum_entries(
+            raw_entries, files, original
+        )
+        self.assertEqual(
+            ["### C02-B10\nPART-001.md:16-16\nЦИТАТА: «Exact owner decision source sentence.»"],
+            normalized
+        )
+
+    def test_finding_entry_normalizer_preserves_unsupported_status_even_with_valid_range(self):
+        raw_entries = ["\n".join([
+            "### C02-B01",
+            "UNSUPPORTED: source does not establish this claim",
+            "PART-003.md:26-26"
+        ])]
+        files = [("PART-003.md", "0026 | Exact source sentence here.")]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw_entries, files)
+        self.assertIn("UNSUPPORTED: source does not establish this claim", normalized[0])
+        self.assertIn("REVIEWED SOURCE RANGE: PART-003.md:26-26", normalized[0])
+
+    def test_unsupported_duplicate_identical_citations_are_collapsed_safely(self):
+        original = "\n".join([
+            "## FINDINGS",
+            "### MAJOR FINDINGS",
+            "1. **ID: C02-B08 (MAJOR)**",
+            "Owner-controlled thresholds remain unresolved.",
+            "PART-003.md:89-100"
+        ])
+        files = [("PART-003.md", "\n".join(
+            f"{number:04d} | Source line {number}." for number in range(89, 101)
+        ))]
+        raw_entries = ["\n".join([
+            "### C02-B08",
+            "UNSUPPORTED: The reviewed source does not establish a numeric threshold value.",
+            "The reviewed instruction appears in PART-003.md:99.",
+            "ЦИТАТА: «Source line 99.»",
+            "Ссылка: PART-003.md:99"
+        ])]
+        normalized = runner.contract_normalize_finding_addendum_entries(
+            raw_entries, files, original
+        )
+        self.assertEqual(
+            ["### C02-B08\nUNSUPPORTED: The reviewed source does not establish a numeric threshold value.\n"
+             "REVIEWED SOURCE RANGE: PART-003.md:99-99"],
+            normalized
+        )
+        issues = runner.contract_finding_addendum_validation_issues(
+            original, normalized, ["C02-B08"], files
+        )
+        self.assertEqual([], issues)
+
+    def test_unsupported_distinct_citations_are_not_silently_collapsed(self):
+        original = "\n".join([
+            "## FINDINGS",
+            "### MAJOR FINDINGS",
+            "1. **ID: C02-B08 (MAJOR)**",
+            "Owner-controlled thresholds remain unresolved.",
+            "PART-003.md:89-100"
+        ])
+        files = [("PART-003.md", "\n".join(
+            f"{number:04d} | Source line {number}." for number in range(89, 101)
+        ))]
+        raw_entries = ["\n".join([
+            "### C02-B08",
+            "UNSUPPORTED: The reviewed source does not establish a numeric threshold value.",
+            "PART-003.md:90",
+            "REVIEWED SOURCE RANGE: PART-003.md:99-99"
+        ])]
+        with self.assertRaisesRegex(ValueError, "должен содержать ровно одну ссылку"):
+            runner.contract_normalize_finding_addendum_entries(
+                raw_entries, files, original
+            )
+
+    def test_unsupported_addendum_discards_quoted_sentence_with_terminal_period(self):
+        original = "\n".join([
+            "## FINDINGS",
+            "### OBSERVATION FINDINGS",
+            "1. **ID: C02-B12 (OBSERVATION)**",
+            "A source passage was reviewed but does not establish the asserted rule."
+        ])
+        files = [("PART-002.md", "\n".join(
+            f"{number:04d} | Exact source line {number}." for number in range(63, 73)
+        ))]
+        raw = "\n".join([
+            "## FINDING EVIDENCE ADDENDUM",
+            "### C02-B12",
+            "**ID: C02-B12 (OBSERVATION)**",
+            "**Описание:** Недостающие уточнения по bevel endpoints.",
+            "**Ссылка:** PART-002.md:63-72",
+            "**ЦИТАТА:** «Отчёт предлагает пересечение offset supporting lines с bevel cutoff line, но это предложение не утверждено».",
+            "UNSUPPORTED: The reviewed passage describes a proposal, not an accepted normative rule."
+        ])
+        entries = runner.contract_extract_addendum_entries(
+            raw, "## FINDING EVIDENCE ADDENDUM", ["C02-B12"]
+        )
+        normalized = runner.contract_normalize_finding_addendum_entries(entries, files, original)
+        self.assertIn("UNSUPPORTED: The reviewed passage describes a proposal", normalized[0])
+        self.assertIn("REVIEWED SOURCE RANGE: PART-002.md:63-72", normalized[0])
+        self.assertNotIn("ЦИТАТА:", normalized[0])
+        issues = runner.contract_finding_addendum_validation_issues(
+            original, normalized, ["C02-B12"], files
+        )
+        self.assertEqual([], issues)
+
+    def test_finding_entry_normalizer_preserves_unsupported_reason_and_reviewed_range(self):
+        original = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **BLOCKER C02-B01: R-08 — first**",
+            "PART-003.md:7-28"
+        ])
+        files = [("PART-003.md", "\n".join(
+            [f"{number:04d} | source line {number}" for number in range(7, 29)]
+        ))]
+        raw = ["\n".join([
+            "### C02-B01",
+            "**UNSUPPORTED**",
+            "Ссылка: PART-003.md:13-28",
+            "The cited counterexample does not establish the universal claim."
+        ])]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw, files, original)
+        self.assertIn("UNSUPPORTED: The cited counterexample does not establish the universal claim.", normalized[0])
+        self.assertIn("REVIEWED SOURCE RANGE: PART-003.md:13-28", normalized[0])
+        self.assertNotIn("ЦИТАТА:", normalized[0])
+
+    def test_finding_entry_normalizer_accepts_inline_unsupported_reason(self):
+        original = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **BLOCKER C02-B01: R-08 — first**",
+            "PART-003.md:7-28"
+        ])
+        files = [("PART-003.md", "\n".join(
+            [f"{number:04d} | source line {number}" for number in range(7, 29)]
+        ))]
+        raw = ["### C02-B01\nUNSUPPORTED: This source does not establish the asserted universal condition.\nPART-003.md:13-28"]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw, files, original)
+        self.assertIn("UNSUPPORTED: This source does not establish the asserted universal condition.", normalized[0])
+
+    def test_finding_entry_normalizer_rejects_unsupported_without_reason(self):
+        original = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **BLOCKER C02-B01: R-08 — first**",
+            "PART-003.md:7-28"
+        ])
+        files = [("PART-003.md", "\n".join(
+            [f"{number:04d} | source line {number}" for number in range(7, 29)]
+        ))]
+        raw = ["### C02-B01\nUNSUPPORTED\nPART-003.md:13-28"]
+        with self.assertRaisesRegex(ValueError, "substantive reason"):
+            runner.contract_normalize_finding_addendum_entries(raw, files, original)
+
+    def test_finding_entry_normalizer_rejects_unsupported_range_outside_original(self):
+        original = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **BLOCKER C02-B01: R-08 — first**",
+            "PART-003.md:7-28"
+        ])
+        files = [("PART-003.md", "\n".join(
+            [f"{number:04d} | source line {number}" for number in range(7, 41)]
+        ))]
+        raw = ["### C02-B01\nUNSUPPORTED: reason is sufficiently detailed here.\nPART-003.md:30-35"]
+        with self.assertRaisesRegex(ValueError, "outside its original Finding source range"):
+            runner.contract_normalize_finding_addendum_entries(raw, files, original)
+
+    def test_output_gate_accepts_unsupported_disposition_without_supporting_quote(self):
+        original = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **BLOCKER C02-B01: R-08 — first**",
+            "PART-003.md:7-28"
+        ])
+        files = [("PART-003.md", "\n".join(
+            [f"{number:04d} | source line {number}" for number in range(7, 29)]
+        ))]
+        addendum = "\n".join([
+            "## FINDING EVIDENCE ADDENDUM",
+            "### C02-B01",
+            "UNSUPPORTED: The cited counterexample does not establish the universal claim.",
+            "REVIEWED SOURCE RANGE: PART-003.md:13-28"
+        ])
+        issues = runner.contract_output_issues(original + "\n\n" + addendum, files)
+        self.assertEqual([], [issue for issue in issues if "C02-B01" in issue or "FINDING EVIDENCE ADDENDUM" in issue])
+
+    def test_finding_entry_normalizer_rejects_missing_citation_even_with_quote(self):
+        raw_entries = ["\n".join([
+            "### C02-B01",
+            "ЦИТАТА: «Exact source sentence here.»"
+        ])]
+        files = [("PART-003.md", "0026 | Exact source sentence here.")]
+        with self.assertRaisesRegex(ValueError, "PART: PART-NNN.md"):
+            runner.contract_normalize_finding_addendum_entries(raw_entries, files)
+
+    def test_finding_source_ranges_are_extracted_per_original_finding(self):
+        original = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **BLOCKER C02-B01: R-08 — first**",
+            "PART-003.md:7-28",
+            "2. **BLOCKER C02-B03: R-09 — second**",
+            "PART-003.md:30-47"
+        ])
+        self.assertEqual(
+            {"C02-B01": [("PART-003.md", 7, 28)],
+             "C02-B03": [("PART-003.md", 30, 47)]},
+            runner.contract_finding_source_ranges(original)
+        )
+
+    def test_finding_normalizer_rejects_range_outside_original_finding_reference(self):
+        original = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **BLOCKER C02-B01: R-08 — first**",
+            "PART-003.md:7-28"
+        ])
+        files = [("PART-003.md", "\n".join(
+            [f"{number:04d} | Original valid source line {number}." for number in range(7, 29)]
+            + [
+                "0030 | Valid source line but outside the original Finding range.",
+                "0031 | Another line."
+            ]
+        ))]
+        with self.assertRaisesRegex(ValueError, "outside its original Finding source range"):
+            runner.contract_normalize_finding_addendum_entries(
+                ["### C02-B01\nPART-003.md:30-31"], files, original
+            )
+
+    def test_finding_normalizer_accepts_subrange_inside_original_finding_reference(self):
+        original = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **BLOCKER C02-B01: R-08 — first**",
+            "PART-003.md:7-28"
+        ])
+        files = [("PART-003.md", "0026 | Exact source line.")]
+        normalized = runner.contract_normalize_finding_addendum_entries(
+            ["### C02-B01\nPART-003.md:26-26"], files, original
+        )
+        self.assertIn("PART-003.md:26-26", normalized[0])
+        self.assertIn("Exact source line.", normalized[0])
+
+    def test_retry_prompt_uses_original_finding_ranges_not_invalid_model_range(self):
+        original_prompt = (
+            "===== ORIGINAL FINDING: C02-B01 =====\n"
+            "PART-003.md:7-28\n"
+            "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:\n"
+            "===== EXACT SOURCE RANGE: PART-003.md:7-28 =====\n"
+        )
+        previous_answer = "PART-003.md:30-39"
+        files = [("PART-003.md", "\n".join(
+            [f"{number:04d} | source line {number}" for number in range(7, 29)]
+            + ["0030 | Invalid model-selected range"]
+        ))]
+        prompt = runner.contract_finding_evidence_retry_prompt(
+            original_prompt, previous_answer, ["C02-B01"],
+            ["range outside original Finding source range"], files
+        )
+        self.assertIn("0007 | source line 7", prompt)
+        self.assertNotIn("0030 | Invalid model-selected range", prompt)
+        self.assertIn("внутри исходного диапазона этого Finding", prompt)
+        self.assertNotIn("PART-003.md:30-39", prompt)
+    def test_finding_entry_normalizer_rejects_invalid_or_too_wide_source_range(self):
+        files = [("PART-003.md", "\n".join(
+            f"{number:04d} | Source line {number}." for number in range(26, 37)
+        ))]
+        for citation in ("PART-003.md:29-26", "PART-003.md:26-36", "PART-003.md:37-37"):
+            with self.subTest(citation=citation):
+                with self.assertRaises(ValueError):
+                    runner.contract_normalize_finding_addendum_entries(
+                        ["### C02-B01\n" + citation], files
+                    )
+
+    def test_finding_entry_normalizer_accepts_ten_consecutive_source_lines(self):
+        files = [("PART-003.md", "\n".join(
+            f"{number:04d} | Source line {number}." for number in range(26, 36)
+        ))]
+        normalized = runner.contract_normalize_finding_addendum_entries(
+            ["### C02-B01\nPART-003.md:26-35"], files
+        )
+        self.assertIn("PART-003.md:26-35", normalized[0])
+        self.assertIn("Source line 35.", normalized[0])
+
+    def test_finding_entry_normalizer_rejects_multiple_source_ranges(self):
+        raw = ["### C02-B01\nPART-003.md:26-26\nPART-003.md:27-27"]
+        files = [("PART-003.md", "0026 | First.\n0027 | Second.")]
+        with self.assertRaisesRegex(ValueError, "ровно одну ссылку"):
+            runner.contract_normalize_finding_addendum_entries(raw, files)
+
+    def test_retry_prompt_requests_short_source_range_not_model_quote(self):
+        prompt = runner.contract_finding_evidence_retry_prompt(
+            "original bounded prompt", "previous answer", ["C02-B01"],
+            ["range must be no more than ten lines"], []
+        )
+        self.assertIn("одну–десять последовательных строк", prompt)
+        self.assertIn("Не возвращай поле PART:, ЦИТАТА", prompt)
+        self.assertIn("runner проверит диапазон", prompt)
+        self.assertNotIn("20–500 символов", prompt)
+        self.assertNotIn("runner разрешит цитату в локальный диапазон", prompt)
+    def test_retry_prompt_includes_exact_source_lines_and_requests_only_a_range(self):
+        files = [("PART-003.md", "\n".join([
+            "0026 | Exact source line one.",
+            "0027 | Exact source line two."
+        ]))]
+        original_prompt = (
+            "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:\n"
+            "===== EXACT SOURCE RANGE: PART-003.md:26-27 =====\n"
+        )
+        prompt = runner.contract_finding_evidence_retry_prompt(
+            original_prompt,
+            "C02-B01: PART-003.md:26-27",
+            ["C02-B01"],
+            ["range must be no more than ten lines"],
+            files
+        )
+        self.assertIn("0026 | Exact source line one.", prompt)
+        self.assertIn("Выбери один короткий диапазон из этих строк", prompt)
+        self.assertIn("Не возвращай поле PART:, ЦИТАТА", prompt)
+        self.assertIn("runner проверит диапазон", prompt)
+        self.assertNotIn("Верни PART: PART-NNN.md", prompt)
+        self.assertNotIn("runner сам вычислит локальный диапазон", prompt)
+
+
+
+class FindingIdFindingFormatTests(unittest.TestCase):
+    def test_finding_blocks_recognize_bold_id_labels_without_capturing_requirement_ids(self):
+        original = "\n".join([
+            "### BLOCKER FINDINGS",
+            "**ID: C02-B01**",
+            "**Тип:** BLOCKER",
+            "The convex miter claim is contradicted.",
+            "**ID: R-08**",
+            "This is a requirement identifier, not a Finding.",
+            "### MAJOR FINDINGS",
+            "**ID: M01**",
+            "**Тип:** MAJOR",
+            "The bevel construction needs correction."
+        ])
+        blocks = runner.contract_finding_blocks(original)
+        self.assertEqual(["C02-B01", "M01"], list(blocks))
+        self.assertIn("The convex miter claim is contradicted.", blocks["C02-B01"])
+        self.assertIn("The bevel construction needs correction.", blocks["M01"])
+        self.assertNotIn("R-08", blocks)
+
+    def test_finding_blocks_recognize_numbered_id_finding_markers(self):
+        original = "\n".join([
+            "## FINDINGS",
+            "1. **ID-FINDING-01**",
+            "**Severity:** BLOCKER",
+            "Evidence PART-003.md:999-1000.",
+            "2. **ID-FINDING-02**",
+            "**Severity:** MAJOR",
+            "Evidence PART-004.md:888-900."
+        ])
+        blocks = runner.contract_finding_blocks(original)
+        self.assertEqual(["ID-FINDING-01", "ID-FINDING-02"], list(blocks))
+        self.assertIn("PART-003.md:999-1000", blocks["ID-FINDING-01"])
+
+    def test_invalid_citation_is_attributed_to_finding_and_becomes_repair_target(self):
+        report = "\n".join([
+            "## FINDINGS",
+            "1. **ID-FINDING-01**",
+            "**Severity:** BLOCKER",
+            "Evidence PART-003.md:999-1000."
+        ])
+        issues = runner.contract_output_issues(
+            report,
+            [("PART-003.md", "0001 | Exact source line.")]
+        )
+        self.assertTrue(any("Finding ID-FINDING-01" in issue for issue in issues))
+        self.assertEqual((["ID-FINDING-01"], ["PART-003.md"]), runner.contract_repair_targets(issues))
+
+    def test_finding_quote_resolves_when_original_local_range_is_invalid(self):
+        original = "\n".join([
+            "## FINDINGS",
+            "1. **ID-FINDING-01**",
+            "**Severity:** BLOCKER",
+            "Evidence PART-003.md:999-1000."
+        ])
+        files = [("PART-003.md", "0026 | Exact source sentence used to support the finding.")]
+        raw = ["\n".join([
+            "### ID-FINDING-01",
+            "PART: PART-003.md",
+            "ЦИТАТА: «Exact source sentence used to support the finding.»"
+        ])]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw, files, original)
+        self.assertEqual(
+            ["### ID-FINDING-01\nPART-003.md:26-26\nЦИТАТА: «Exact source sentence used to support the finding.»"],
+            normalized
+        )
+
+    def test_finding_quote_accepts_bold_part_label_and_long_exact_excerpt(self):
+        original = "\n".join([
+            "## FINDINGS",
+            "1. **ID-FINDING-01**",
+            "Evidence PART-003.md:999-1000."
+        ])
+        quote = (
+            "The source states that the geometric construction must preserve the specified supporting-line "
+            "conditions for every permitted positive offset, and that the resulting intersection must remain "
+            "within the required sector."
+        )
+        self.assertGreater(len(quote), 120)
+        files = [("PART-003.md", "0026 | " + quote)]
+        raw = ["\n".join([
+            "### ID-FINDING-01",
+            "**PART:** PART-003.md",
+            "**ЦИТАТА:** «" + quote + "»"
+        ])]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw, files, original)
+        self.assertEqual(
+            ["### ID-FINDING-01\nPART-003.md:26-26\nЦИТАТА: «" + quote + "»"],
+            normalized
+        )
+
+    def test_finding_quote_is_resolved_inside_original_part_even_if_model_range_is_wrong(self):
+        original = "\n".join([
+            "## FINDINGS",
+            "1. **ID-FINDING-01**",
+            "Evidence PART-003.md:26-26."
+        ])
+        files = [("PART-003.md", "0026 | Original source line.\n0027 | Another exact sentence supporting the finding.")]
+        raw = ["\n".join([
+            "### ID-FINDING-01",
+            "PART: PART-003.md",
+            "ЦИТАТА: «Another exact sentence supporting the finding.»"
+        ])]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw, files, original)
+        self.assertEqual(
+            ["### ID-FINDING-01\nPART-003.md:27-27\nЦИТАТА: «Another exact sentence supporting the finding.»"],
+            normalized
+        )
+
+    def test_separate_quote_and_model_citation_are_resolved_from_exact_source_text(self):
+        original = "\n".join([
+            "## FINDINGS",
+            "1. **ID-FINDING-01**",
+            "Evidence PART-003:28-30."
+        ])
+        files = [("PART-003.md", "\n".join([
+            "0009 | Exact source evidence sentence for this finding.",
+            "0010 |",
+            "0011 | Another supporting source sentence."
+        ]))]
+        raw = ["\n".join([
+            "### ID-FINDING-01",
+            "**VERIFIED**",
+            "ЦИТАТА: «Exact source evidence sentence for this finding.»",
+            "ССЫЛКА: PART-003.md:10-12"
+        ])]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw, files, original)
+        self.assertEqual(
+            ["### ID-FINDING-01\nPART-003.md:9-9\nЦИТАТА: «Exact source evidence sentence for this finding.»"],
+            normalized
+        )
+
+
+class MultilineExactQuoteResolutionTests(unittest.TestCase):
+    def test_exact_quote_with_blank_source_line_normalizes_whitespace(self):
+        original = "\n".join([
+            "## FINDINGS",
+            "1. **ID-FINDING-01**",
+            "Evidence PART-003:28-30."
+        ])
+        files = [("PART-003.md", "\n".join([
+            "0009 | First exact source sentence.",
+            "0010 |",
+            "0011 | Second exact source sentence."
+        ]))]
+        raw = ["\n".join([
+            "### ID-FINDING-01",
+            "ЦИТАТА: «First exact source sentence. Second exact source sentence.»",
+            "ССЫЛКА: PART-003.md:10-12"
+        ])]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw, files, original)
+        self.assertEqual(
+            ["### ID-FINDING-01\nPART-003.md:9-11\nЦИТАТА: «First exact source sentence.  Second exact source sentence.»"],
+            normalized
+        )
+
+
+class NestedEvidenceCitationTests(unittest.TestCase):
+    def test_quote_line_citation_is_selected_from_nested_enclosing_range(self):
+        original = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER (ID: C02-B01)",
+            "Evidence PART-003:9-26."
+        ])
+        numbered = "\n".join(
+            f"{line:04d} | source line {line} is part of the original bounded evidence range."
+            for line in range(9, 27)
+        )
+        files = [("PART-003.md", numbered)]
+        raw = ["\n".join([
+            "### C02-B01",
+            "PART-003.md:9-26",
+            "- **ЦИТАТА:** «Model quote is not trusted as source text.» (PART-003.md:13-13)"
+        ])]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw, files, original)
+        self.assertEqual(
+            ["### C02-B01\nPART-003.md:13-13\nЦИТАТА: «source line 13 is part of the original bounded evidence range.»"],
+            normalized
+        )
+
+    def test_quote_line_citation_outside_enclosing_range_is_rejected(self):
+        original = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER (ID: C02-B01)",
+            "Evidence PART-003:9-12."
+        ])
+        numbered = "\n".join(
+            f"{line:04d} | source line {line} exists in the file."
+            for line in range(9, 27)
+        )
+        files = [("PART-003.md", numbered)]
+        raw = ["\n".join([
+            "### C02-B01",
+            "PART-003.md:9-12",
+            "- **ЦИТАТА:** «Model quote.» (PART-003.md:13-13)"
+        ])]
+        with self.assertRaisesRegex(ValueError, "nested inside the enclosing source range"):
+            runner.contract_normalize_finding_addendum_entries(raw, files, original)
+
+
+class SingleLineEvidenceCitationTests(unittest.TestCase):
+    def test_single_line_citation_is_normalized_to_exact_local_source_quote(self):
+        original = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER (ID: C02-B01)",
+            "Evidence PART-003:28-30."
+        ])
+        files = [("PART-003.md", "0028 | Exact source evidence line copied from the original PART file.")]
+        raw = ["\n".join([
+            "### C02-B01",
+            "**VERIFIED**",
+            "PART-003.md:28",
+            "«Model-authored explanation that is not the source quote.»"
+        ])]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw, files, original)
+        self.assertEqual(
+            ["### C02-B01\nPART-003.md:28-28\nЦИТАТА: «Exact source evidence line copied from the original PART file.»"],
+            normalized
+        )
+
+    def test_retry_source_context_accepts_part_reference_without_md(self):
+        files = [("PART-003.md", "0028 | exact source line 28\n0029 | exact source line 29")]
+        context = runner.contract_retry_source_context("Evidence PART-003:28-29.", files)
+        self.assertIn("EXACT SOURCE RANGE: PART-003.md:28-29", context)
+        self.assertIn("0028 | exact source line 28", context)
+        self.assertIn("0029 | exact source line 29", context)
+
+
+class GigaChatBoldFindingTitleTests(unittest.TestCase):
+    def test_bold_finding_titles_are_parsed_without_misclassifying_requirement_ids(self):
+        report = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER FINDINGS",
+            "**C02-B01: first blocker finding**",
+            "- **ID:** C02-B01",
+            "ЦИТАТА: «An exact source quote that supports this finding.»",
+            "ССЫЛКА: PART-003.md:28-28",
+            "**R-08: requirement reference, not a finding**",
+            "### MAJOR FINDINGS",
+            "**C02-M01: first major finding**",
+            "- **ID:** C02-M01",
+            "ЦИТАТА: «A second exact source quote that supports this finding.»",
+            "ССЫЛКА: PART-003.md:29-29"
+        ])
+        blocks = runner.contract_finding_blocks(report)
+        self.assertEqual(["C02-B01", "C02-M01"], list(blocks))
+        files = [("PART-003.md", "\n".join([
+            "0028 | An exact source quote that supports this finding.",
+            "0029 | A second exact source quote that supports this finding."
+        ]))]
+        issues = runner.contract_output_issues(report, files)
+        self.assertEqual([], issues)
+
+    def test_bold_title_parser_does_not_capture_requirement_ids(self):
+        markers = runner.contract_group_finding_markers("\n".join([
+            "**R-08: requirement reference**",
+            "**C02-B01: actual finding**"
+        ]))
+        self.assertEqual(["C02-B01"], [item[1] for item in markers])
+
+class GigaChatSeverityGroupFindingTests(unittest.TestCase):
+    def test_severity_headers_with_parenthetical_labels_parse_all_top_level_finding_ids(self):
+        report = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER (CRITICAL)",
+            "1. **ID: C02-B01 (BLOCKER)** - First blocker.",
+            "   - ID: R-08",
+            "### MAJOR",
+            "6. **ID: C02-B06 (MAJOR)** - Major finding.",
+            "   - ID: R-08",
+            "### MINOR",
+            "9. **ID: M01 (MINOR)** - Minor finding.",
+            "   - ID: R-08",
+            "### OBSERVATION",
+            "11. **ID: UNDERSPECIFIED (OBSERVATION)** - Observation."
+        ])
+        blocks = runner.contract_finding_blocks(report)
+        self.assertEqual(
+            ["C02-B01", "C02-B06", "M01", "UNDERSPECIFIED"],
+            list(blocks)
+        )
+
+    def test_numbered_verified_findings_with_dash_titles_ignore_nested_requirement_ids(self):
+        report = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER FINDINGS",
+            "1. **C02-B01 (VERIFIED)** - First finding title.",
+            "   - ID: R-08",
+            "   - Ссылка: PART-003.md:7-7",
+            "   - ЦИТАТА: «Exact evidence one.»",
+            "2. **C02-B02 (VERIFIED)** - Second finding title.",
+            "   - ID: R-08",
+            "   - Ссылка: PART-003.md:8-8",
+            "   - ЦИТАТА: «Exact evidence two.»"
+        ])
+        source = "\n".join([
+            "0007 | Exact evidence one.",
+            "0008 | Exact evidence two."
+        ])
+        files = [("PART-003.md", source)]
+        blocks = runner.contract_finding_blocks(report)
+        self.assertEqual(["C02-B01", "C02-B02"], list(blocks))
+        issues = runner.contract_output_issues(report, files)
+        self.assertEqual([], issues)
+
+    def report(self):
+        return "\n".join([
+            "## FINDINGS",
+            "### BLOCKER FINDINGS (ID: BXX)",
+            "1. **B01: first blocker finding**",
+            "- ID: R-10",
+            "Evidence PART-003:28-30.",
+            "2. **B02: second blocker finding**",
+            "- ID: R-08",
+            "Evidence PART-003:31-33.",
+            "### MAJOR FINDINGS (ID: MXX)",
+            "1. **M01: first major finding**",
+            "- ID: R-10",
+            "Evidence PART-003:34-36."
+        ])
+
+    def test_group_placeholders_are_not_findings_and_requirement_ids_are_not_renamed(self):
+        report = self.report()
+        blocks = runner.contract_finding_blocks(report)
+        self.assertEqual(["B01", "B02", "M01"], list(blocks))
+        normalized, changes = runner.contract_normalize_duplicate_finding_ids(report)
+        self.assertEqual([], changes)
+        self.assertEqual(report, normalized)
+
+    def test_group_finding_ids_become_repair_targets(self):
+        report = self.report()
+        issues = runner.contract_output_issues(
+            report,
+            [("PART-003.md", "0028 | First evidence line.\n0029 | Second evidence line.\n0030 | Third evidence line.")]
+        )
+        targets, missing = runner.contract_repair_targets(issues)
+        self.assertEqual(["B01", "B02", "M01"], targets)
+        self.assertIn("PART-003.md", missing)
+
+    def test_source_ranges_accept_part_reference_without_md_suffix(self):
+        allowed = runner.contract_finding_source_ranges(self.report())
+        self.assertEqual(
+            [("PART-003.md", 28, 30)],
+            allowed["B01"]
+        )
+
+    def test_bold_id_prefix_before_parenthesized_citation_is_parsed(self):
+        report = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B07** (PART-003.md:114-118)",
+            "Описание первого Finding.",
+            "### MAJOR FINDINGS",
+            "1. **ID: C02-B08** (PART-003.md:119-127)",
+            "Описание второго Finding."
+        ])
+        source = "\n".join(
+            f"{number:04d} | Source line {number}."
+            for number in range(1, 116)
+        )
+        files = [("PART-003.md", source)]
+        blocks = runner.contract_finding_blocks(report)
+        self.assertEqual(["C02-B07", "C02-B08"], list(blocks))
+        issues = runner.contract_output_issues(report, files)
+        self.assertTrue(any("Finding C02-B07" in issue for issue in issues))
+        self.assertTrue(any("Finding C02-B08" in issue for issue in issues))
+        finding_ids, _ = runner.contract_repair_targets(issues)
+        self.assertEqual(["C02-B07", "C02-B08"], finding_ids)
+
+    def test_repair_prompt_supplies_original_part_for_invalid_finding_ranges(self):
+        report = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B07** (PART-003.md:114-118)",
+            "Description of first Finding.",
+            "### MAJOR FINDINGS",
+            "1. **ID: C02-B08** (PART-003.md:119-127)",
+            "Description of second Finding."
+        ])
+        source = "\n".join(
+            f"{number:04d} | Source line {number}."
+            for number in range(1, 116)
+        )
+        prompt = runner.contract_evidence_repair_prompt(
+            ["C02-B07", "C02-B08"], [], [("PART-003.md", source)], report
+        )
+        self.assertIn("===== SOURCE FILE: PART-003.md =====", prompt)
+        self.assertIn("0001 | Source line 1.", prompt)
+        self.assertIn("0115 | Source line 115.", prompt)
+
+
+class SourceCoverageCaseNormalizationTests(unittest.TestCase):
+    def test_case_only_model_quote_difference_is_canonicalized_to_exact_source(self):
+        files = [("PART-001.md", "0001 | NAGAPLAS / BIMOB — INDEPENDENT ENGINEERING AUDIT REPORT (V2).")]
+        raw = ["\n".join([
+            "### PART-001.md",
+            "ЦИТАТА: «NAGAPLAS / Bimob — INDEPENDENT ENGINEERING AUDIT REPORT (V2)»"
+        ])]
+        normalized = runner.contract_normalize_source_coverage_entries(raw, files)
+        self.assertEqual(
+            ["### PART-001.md\nPART-001.md:1-1\nЦИТАТА: «NAGAPLAS / BIMOB — INDEPENDENT ENGINEERING AUDIT REPORT (V2).»"],
+            normalized
+        )
+
+    def test_quote_resolver_remains_case_sensitive_by_default(self):
+        files = [("PART-001.md", "0001 | NAGAPLAS / BIMOB — INDEPENDENT ENGINEERING AUDIT REPORT (V2).")]
+        with self.assertRaises(ValueError):
+            runner.contract_resolve_quote_to_source(
+                "NAGAPLAS / Bimob — INDEPENDENT ENGINEERING AUDIT REPORT (V2)", files
+            )
+
+class InvalidCitationRepairTargetTests(unittest.TestCase):
+    def test_missing_local_source_range_is_attributed_to_owning_finding(self):
+        report = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER FINDINGS",
+            "1. **B01: finding with invalid source range**",
+            "ЦИТАТА: «An exact source quote that supports this finding.»",
+            "ССЫЛКА: PART-003.md:114-116"
+        ])
+        files = [("PART-003.md", "0114 | Available source line one.\n0115 | Available source line two.")]
+        issues = runner.contract_output_issues(report, files)
+        targets, missing = runner.contract_repair_targets(issues)
+        self.assertIn("B01", targets)
+        self.assertEqual(["PART-003.md"], missing)
+
+class SourceDerivedClauseRegisterTests(unittest.TestCase):
+    def source(self):
+        rows = [
+            "0001 | ## 3. Реестр требований R-07…R-29",
+            "0002 |",
+            "0003 | **Важно:** таблица фиксирует только явно присутствующее в аудиторском отчёте.",
+            "0004 |",
+            "0005 | | ID | Название | Статус |",
+            "0006 | |---|---|---|"
+        ]
+        rows.extend(
+            f"{number + 7:04d} | | R-{number:02d} | Requirement {number} | UNKNOWN |"
+            for number in range(7, 30)
+        )
+        rows.append("0031 | ## 4. Следующий раздел")
+        return "\n".join(rows)
+
+    def test_clause_register_is_copied_verbatim_from_part_001(self):
+        register = runner.contract_build_clause_register([("PART-001.md", self.source())])
+        self.assertIn("## CLAUSE REGISTER", register)
+        self.assertIn("**Важно:** таблица фиксирует только явно присутствующее в аудиторском отчёте.", register)
+        for number in range(7, 30):
+            self.assertIn(f"| R-{number:02d} | Requirement {number} | UNKNOWN |", register)
+
+    def test_clause_register_is_inserted_before_findings(self):
+        answer = "## SCOPE\nCoverage.\n\n## FINDINGS\nNo findings."
+        updated, changed = runner.contract_apply_clause_register(answer, [("PART-001.md", self.source())])
+        self.assertTrue(changed)
+        self.assertLess(updated.index("## CLAUSE REGISTER"), updated.index("## FINDINGS"))
+        self.assertIn("| R-29 | Requirement 29 | UNKNOWN |", updated)
+
+    def test_incomplete_clause_register_is_replaced_with_source_register(self):
+        answer = "## CLAUSE REGISTER\n| R-07 | incomplete |\n\n## FINDINGS\nNo findings."
+        updated, changed = runner.contract_apply_clause_register(answer, [("PART-001.md", self.source())])
+        self.assertTrue(changed)
+        self.assertIn("| R-29 | Requirement 29 | UNKNOWN |", updated)
+        self.assertNotIn("| R-07 | incomplete |", updated)
+
+
+class ContractOutputGateTests(unittest.TestCase):
+    def test_rejects_findings_without_line_citations(self):
+        issues = runner.contract_output_issues(
+            "## FINDINGS\n**ID: B01**\nProblem and consequence.",
+            [("docs/audit/PART-001.md", "0018 | The source evidence line.\n0019 | another source line")]
+        )
+        self.assertTrue(any("ссылки" in issue for issue in issues))
+        self.assertTrue(any("B01" in issue for issue in issues))
+
+    def test_accepts_exact_line_citation_for_each_finding_and_part(self):
+        answer = "## FINDINGS\n**ID: B01**\nEvidence PART-001.md:18-19.\nЦИТАТА: «The source evidence line.»"
+        self.assertEqual([], runner.contract_output_issues(
+            answer, [("docs/audit/PART-001.md", "0018 | The source evidence line.\n0019 | another source line")]
+        ))
+
+    def test_rejects_part_reference_without_md_extension(self):
+        answer = "**ID: B01**\nEvidence PART-001:18-19.\nЦИТАТА: «The source evidence line.»"
+        issues = runner.contract_output_issues(
+            answer, [("docs/audit/PART-001.md", "0018 | The source evidence line.\n0019 | another source line")]
+        )
+        self.assertTrue(any("точную ссылку" in issue for issue in issues))
+
+    def test_requires_every_transmitted_part_to_be_cited(self):
+        answer = "**ID: B01**\nEvidence PART-003.md:10-11.\nЦИТАТА: «The source evidence line.»"
+        issues = runner.contract_output_issues(answer, [
+            ("docs/audit/PART-001.md", "0001 | one"),
+            ("docs/audit/PART-002.md", "0001 | two"),
+            ("docs/audit/PART-003.md", "0010 | The source evidence line.\n0011 | three"),
+            ("docs/audit/PART-004.md", "0001 | four")
+        ])
+        self.assertTrue(any("PART-001.md" in issue and "PART-004.md" in issue for issue in issues))
+
+    def test_repair_targets_extract_missing_parts_without_finding_ids(self):
+        issues = ["В отчёте отсутствуют точные ссылки на переданные части: PART-001.md, PART-004.md"]
+        self.assertEqual(
+            ([], ["PART-001.md", "PART-004.md"]),
+            runner.contract_repair_targets(issues)
+        )
+
+    def test_evidence_repair_prompt_contains_only_missing_parts_when_no_findings_need_repair(self):
+        files = [
+            ("docs/PART-001.md", "0001 | First part heading"),
+            ("docs/PART-002.md", "0001 | Second part heading"),
+            ("docs/PART-003.md", "0001 | Third part heading"),
+            ("docs/PART-004.md", "0001 | Fourth part heading")
+        ]
+        prompt = runner.contract_evidence_repair_prompt(
+            [], ["PART-001.md", "PART-004.md"], files, "existing report"
+        )
+        self.assertIn("PART-001.md", prompt)
+        self.assertIn("PART-004.md", prompt)
+        self.assertIn("### PART-NNN.md", prompt)
+        self.assertIn("локальную ссылку вида PART-NNN.md:line-line", prompt)
+        self.assertIn("Не возвращай цитату", prompt)
+        self.assertNotIn("SOURCE FILE: PART-002.md", prompt)
+        self.assertNotIn("SOURCE FILE: PART-003.md", prompt)
+        self.assertIn("Не переписывай", prompt)
+
+    def test_evidence_repair_prompt_rejects_missing_source(self):
+        with self.assertRaises(ValueError):
+            runner.contract_evidence_repair_prompt(
+                [], ["PART-004.md"], [("PART-001.md", "source")], "existing report"
+            )
+
+    def test_appended_source_coverage_satisfies_only_missing_part_citations(self):
+        files = [
+            ("PART-001.md", "0001 | Part one heading"),
+            ("PART-002.md", "0001 | Part two heading"),
+            ("PART-003.md", "0001 | Part three evidence"),
+            ("PART-004.md", "0001 | Part four heading")
+        ]
+        answer = "\n".join([
+            "## FINDINGS", "**ID: B01**",
+            "Evidence PART-003.md:1-1.", "ЦИТАТА: «Part three evidence»",
+            "## SOURCE COVERAGE ADDENDUM",
+            "### PART-001.md", "PART-001.md:1-1", "ЦИТАТА: «Part one heading»",
+            "### PART-002.md", "PART-002.md:1-1", "ЦИТАТА: «Part two heading»",
+            "### PART-004.md", "PART-004.md:1-1", "ЦИТАТА: «Part four heading»"
+        ])
+        self.assertEqual([], runner.contract_output_issues(answer, files))
+
+    def test_source_coverage_normalizer_derives_quote_from_selected_substantive_range(self):
+        files = [(
+            "docs/PART-004.md",
+            "0001 | # Heading only\n0002 | This is the substantive source passage selected during the audit."
+        )]
+        raw_entries = ["### PART-004.md\nPART-004.md:2-2"]
+        entries = runner.contract_normalize_source_coverage_entries(raw_entries, files)
+        self.assertEqual(
+            ["### PART-004.md\nPART-004.md:2-2\nЦИТАТА: «This is the substantive source passage selected during the audit.»"],
+            entries
+        )
+        answer = runner.contract_format_source_coverage_addendum(entries)
+        self.assertEqual([], runner.contract_output_issues(answer, files))
+
+    def test_source_coverage_normalizer_shrinks_oversized_range_to_longest_safe_subrange(self):
+        source_lines = [
+            "| Table header",
+            "|---|",
+            "Row with nested quote «not safe»",
+            "Another row with nested quote «not safe»",
+            "Safe substantive owner clarification line twenty-two with enough text.",
+            "Safe substantive owner clarification line twenty-three with enough text.",
+            "Safe substantive owner clarification line twenty-four with enough text.",
+            "Safe substantive owner clarification line twenty-five with enough text.",
+            "Safe substantive owner clarification line twenty-six with enough text.",
+            "Safe substantive owner clarification line twenty-seven with enough text.",
+            "Safe substantive owner clarification line twenty-eight with enough text.",
+            "Later row with nested quote «not safe»",
+            "Additional substantive text line thirty.",
+            "Additional substantive text line thirty-one.",
+            "Additional substantive text line thirty-two.",
+            "Additional substantive text line thirty-three.",
+            "Additional substantive text line thirty-four.",
+            "Additional substantive text line thirty-five.",
+            "Additional substantive text line thirty-six.",
+            "Additional substantive text line thirty-seven."
+        ]
+        source = "\n".join(
+            f"{number:04d} | {line}" for number, line in enumerate(source_lines, start=18)
+        )
+        entries = runner.contract_normalize_source_coverage_entries(
+            ["### PART-004.md\nPART-004.md:18-37"], [("PART-004.md", source)]
+        )
+        self.assertIn("PART-004.md:30-37", entries[0])
+        self.assertNotIn("PART-004.md:18-37", entries[0])
+        self.assertIn("Additional substantive text line thirty.", entries[0])
+
+    def test_source_coverage_normalizer_ignores_model_quote_when_valid_range_supplied(self):
+        files = [(
+            "docs/PART-001.md",
+            "0001 | # ADR-006 title\n0002 | This is the exact substantive source passage selected for coverage.\n0003 | Another exact source line."
+        )]
+        raw_entries = [
+            "### PART-001.md\nPART-001.md:2-3\nЦИТАТА: «A fabricated sentence that is not present in the source.»"
+        ]
+        entries = runner.contract_normalize_source_coverage_entries(raw_entries, files)
+        self.assertEqual(
+            ["### PART-001.md\nPART-001.md:2-3\nЦИТАТА: «This is the exact substantive source passage selected for coverage. Another exact source line.»"],
+            entries
+        )
+
+    def test_source_coverage_rejects_recovery_metadata_only_range(self):
+        files = [(
+            "PART-001.md",
+            "0001 | # ADR-006 title\n0002 | \n0003 | **Рабочий документ восстановления источника. Не является историческим оригиналом ADR-006 Rev 2.**\n0004 | **Статус:** RECOVERY WORKING COPY / NON-NORMATIVE / NOT APPROVED"
+        )]
+        raw_entries = ["### PART-001.md\nPART-001.md:1-4"]
+        with self.assertRaisesRegex(ValueError, "заголовок, метаданные или пустые строки"):
+            runner.contract_normalize_source_coverage_entries(raw_entries, files)
+
+    def test_source_coverage_normalizer_resolves_verbatim_quote_to_exact_range(self):
+        files = [(
+            "docs/PART-004.md",
+            "0001 | # Heading only\n0002 | This is the substantive source passage selected during the audit."
+        )]
+        raw_entries = [
+            "### PART-004.md\nЦИТАТА: «This is the substantive source passage selected during the audit.»"
+        ]
+        entries = runner.contract_normalize_source_coverage_entries(raw_entries, files)
+        self.assertEqual(
+            ["### PART-004.md\nPART-004.md:2-2\nЦИТАТА: «This is the substantive source passage selected during the audit.»"],
+            entries
+        )
+
+    def test_source_coverage_normalizer_shrinks_reviewed_range_over_thirty_lines(self):
+        # Every preceding 10-line window contains a quote or metadata and is unsafe.
+        source_lines = [
+            "# Heading only",
+            "**Статус:** metadata only",
+            "A nested «quoted phrase» that cannot be emitted.",
+            'A nested "quoted phrase" that cannot be emitted.',
+            "A nested «another quoted phrase» that cannot be emitted."
+        ] + [
+            f"Substantive reviewed source statement number {number} with enough text."
+            for number in range(6, 46)
+        ]
+        source = "\n".join(
+            f"{number:04d} | {line}" for number, line in enumerate(source_lines, start=1)
+        )
+        entries = runner.contract_normalize_source_coverage_entries(
+            ["### PART-004.md\nPART-004.md:1-45"], [("PART-004.md", source)]
+        )
+        self.assertIn("PART-004.md:6-15", entries[0])
+        self.assertNotIn("PART-004.md:1-45", entries[0])
+        self.assertIn("Substantive reviewed source statement number 6", entries[0])
+
+    def test_source_coverage_normalizer_rejects_range_outside_file_without_unbounded_iteration(self):
+        files = [("PART-004.md", "0001 | # Heading only\n0002 | Substantive source passage with enough text.")]
+        with self.assertRaisesRegex(ValueError, "границы переданного файла"):
+            runner.contract_normalize_source_coverage_entries(
+                ["### PART-004.md\nPART-004.md:1-999999999"], files
+            )
+
+    def test_source_coverage_quote_normalizer_collapses_repeated_whitespace(self):
+        files = [(
+            "PART-004.md",
+            "0001 | This is the exact source passage with single spaces between words."
+        )]
+        entries = runner.contract_normalize_source_coverage_entries(
+            ["### PART-004.md\nЦИТАТА: «This  is the exact source passage with single spaces between words.»"],
+            files
+        )
+        self.assertIn("PART-004.md:1-1", entries[0])
+        self.assertIn("This is the exact source passage with single spaces between words.", entries[0])
+
+    def test_source_coverage_normalizer_rejects_non_verbatim_quote(self):
+        files = [("PART-004.md", "0001 | A substantive passage from the source document.")]
+        with self.assertRaisesRegex(ValueError, "не найдена"):
+            runner.contract_normalize_source_coverage_entries(
+                ["### PART-004.md\nЦИТАТА: «A different sentence not present in the source document.»"],
+                files
+            )
+
+    def test_source_coverage_quote_matching_canonicalizes_case_variant(self):
+        files = [("PART-004.md", "0001 | The exact source uses BIMOB in uppercase.")]
+        normalized = runner.contract_normalize_source_coverage_entries(
+            ["### PART-004.md\nЦИТАТА: «The exact source uses Bimob in uppercase.»"],
+            files
+        )
+        self.assertEqual(
+            ["### PART-004.md\nPART-004.md:1-1\nЦИТАТА: «The exact source uses BIMOB in uppercase.»"],
+            normalized
+        )
+
+    def test_source_coverage_formatter_uses_real_line_breaks_and_passes_gate(self):
+        files = [("PART-004.md", "0001 | # Heading\n0002 | A substantive passage reviewed by the model.")]
+        entries = runner.contract_normalize_source_coverage_entries(
+            ["### PART-004.md\nPART-004.md:2-2"], files
+        )
+        addendum = runner.contract_format_source_coverage_addendum(entries)
+        self.assertEqual(
+            "## SOURCE COVERAGE ADDENDUM\n\n### PART-004.md\nPART-004.md:2-2\nЦИТАТА: «A substantive passage reviewed by the model.»",
+            addendum
+        )
+        self.assertEqual([], runner.contract_output_issues(addendum, files))
+        self.assertEqual("", runner.contract_format_source_coverage_addendum([]))
+
+    def test_source_coverage_retry_prompt_includes_local_full_file_and_omits_rejected_answer(self):
+        source = "\n".join(
+            f"{number:04d} | Substantive local source statement {number}."
+            for number in range(1, 100)
+        )
+        rejected = (
+            "### PART-001.md\nPART-001.md:68-109 — UNREVIEWED because the part seems irrelevant."
+        )
+        prompt = runner.contract_source_coverage_retry_prompt(
+            "original prompt with numbered source lines",
+            rejected,
+            "PART-001.md",
+            ["Source coverage для PART-001.md выходит за границы переданного файла."],
+            [("PART-001.md", source)]
+        )
+        self.assertIn("ОДНА ПОВТОРНАЯ ПОПЫТКА", prompt)
+        self.assertIn("PART-001.md", prompt)
+        self.assertNotIn("68-109", prompt)  # rejected model output is intentionally omitted
+        self.assertIn("локальные номера 1-99", prompt)
+        self.assertIn("0001 | Substantive local source statement 1.", prompt)
+        self.assertIn("0099 | Substantive local source statement 99.", prompt)
+        self.assertIn("не используй глобальные номера строк полного документа", prompt)
+        self.assertIn("обязательна для Stage 1", prompt)
+        self.assertNotIn("UNREVIEWED because the part seems irrelevant", prompt)
+        self.assertIn("одной до десяти последовательных строк", prompt)
+        self.assertIn("Runner извлечёт точный текст", prompt)
+
+    def test_source_coverage_retry_requires_transmitted_part_file(self):
+        with self.assertRaisesRegex(ValueError, "отсутствует переданный PART-файл"):
+            runner.contract_source_coverage_retry_prompt(
+                "original prompt", "rejected answer", "PART-001.md",
+                ["range invalid"], [("PART-002.md", "0001 | Different part.")]
+            )
+
+    def test_source_coverage_response_selects_first_substantive_valid_local_candidate(self):
+        lines = [
+            "# ADR-006 title",
+            "",
+            "**Рабочий документ:** provenance metadata",
+            "**Статус:** metadata only",
+            "**Дата создания:** date metadata",
+            "**Репозиторий:** repository metadata",
+            "**Зафиксированная база аудита:** base metadata",
+            "**Tree SHA из отчёта:** tree metadata",
+            "",
+            "---"
+        ]
+        lines.extend(
+            f"Context line {number} with enough substantive source text."
+            for number in range(11, 69)
+        )
+        lines.extend([
+            "| ID | Requirement area |",
+            "| R-07 | JoinPriority tuple; canonical ordering and NaN behavior. |"
+        ])
+        lines.extend(
+            f"Additional substantive source line {number}."
+            for number in range(71, 100)
+        )
+        source = "\n".join(f"{number:04d} | {line}" for number, line in enumerate(lines, start=1))
+        answer = "\n".join([
+            "## SOURCE COVERAGE ADDENDUM",
+            "PART-001.md:1-10 — header-only candidate",
+            "PART-001.md:69-70 — verified R-07 register row",
+            "PART-001.md:89-90 — verified semantic no-op row"
+        ])
+        entries = runner.contract_normalize_source_coverage_response(
+            answer, "PART-001.md", [("PART-001.md", source)]
+        )
+        self.assertIn("PART-001.md:69-70", entries[0])
+        self.assertIn("R-07 | JoinPriority tuple", entries[0])
+        self.assertNotIn("PART-001.md:1-10", entries[0])
+
+    def test_source_coverage_response_rejects_global_or_out_of_file_ranges(self):
+        source = "\n".join(
+            f"{number:04d} | Substantive local source statement {number}."
+            for number in range(1, 100)
+        )
+        answer = (
+            "## SOURCE COVERAGE ADDENDUM\n"
+            "PART-001.md:68-109 — global range"
+        )
+        with self.assertRaisesRegex(ValueError, "вне локальных границ"):
+            runner.contract_normalize_source_coverage_response(
+                answer, "PART-001.md", [("PART-001.md", source)]
+            )
+
+    def test_source_coverage_response_rejects_unreviewed_even_if_range_exists(self):
+        source = "0001 | Substantive local source statement with enough detail."
+        answer = (
+            "## SOURCE COVERAGE ADDENDUM\n"
+            "PART-001.md:1-1 — UNREVIEWED (because the part seems irrelevant)."
+        )
+        with self.assertRaisesRegex(ValueError, "UNREVIEWED"):
+            runner.contract_normalize_source_coverage_response(
+                answer, "PART-001.md", [("PART-001.md", source)]
+            )
+
+    def test_source_coverage_normalizer_rejects_heading_only_and_missing_ranges(self):
+        files = [("PART-004.md", "0001 | # Heading only\n0002 | Substantive content for source coverage.")]
+        with self.assertRaisesRegex(ValueError, "только заголовок"):
+            runner.contract_normalize_source_coverage_entries(
+                ["### PART-004.md\nPART-004.md:1-1"], files
+            )
+        structural_files = [(
+            "PART-004.md",
+            "0001 | # Heading only\n0002 | **Статус:** metadata only\n0003 | ---"
+        )]
+        with self.assertRaisesRegex(ValueError, "только заголовок"):
+            runner.contract_normalize_source_coverage_entries(
+                ["### PART-004.md\nPART-004.md:1-3"], structural_files
+            )
+        with self.assertRaisesRegex(ValueError, "ровно одну ссылку"):
+            runner.contract_normalize_source_coverage_entries(
+                ["### PART-004.md\nUNREVIEWED: not reviewed"], files
+            )
+
+    def test_source_coverage_normalizer_rejects_missing_or_unquotable_source(self):
+        with self.assertRaises(ValueError):
+            runner.contract_normalize_source_coverage_entries(
+                ["### PART-004.md\nPART-004.md:1-1"], [("PART-001.md", "0001 | other")]
+            )
+        with self.assertRaises(ValueError):
+            runner.contract_normalize_source_coverage_entries(
+                ["### PART-004.md\nPART-004.md:1-1"],
+                [("PART-004.md", "0001 | # Heading only")]
+            )
+
+    def test_appended_source_coverage_rejects_quote_outside_cited_range(self):
+        files = [
+            ("PART-001.md", "0001 | Part one heading"),
+            ("PART-002.md", "0001 | Part two heading")
+        ]
+        answer = "\n".join([
+            "## SOURCE COVERAGE ADDENDUM",
+            "### PART-001.md", "PART-001.md:1-1", "ЦИТАТА: «fabricated quote»",
+            "### PART-002.md", "PART-002.md:1-1", "ЦИТАТА: «Part two heading»"
+        ])
+        issues = runner.contract_output_issues(answer, files)
+        self.assertTrue(any("цитату вне указанного диапазона" in issue for issue in issues))
+
+    def test_failure_diagnostics_preserve_finish_reason_and_redact_secrets(self):
+        secret_sample = "api_key = " + '"' + ("A" * 24) + '"'
+        with tempfile.TemporaryDirectory() as temp_dir:
+            env = {
+                "RUNNER_TEMP": temp_dir,
+                "GITHUB_RUN_ID": "12345",
+                "GITHUB_SERVER_URL": "https://github.com",
+                "GITHUB_REPOSITORY": "owner/repo"
+            }
+            with patch.dict(os.environ, env), patch.object(runner, "comment") as comment_mock:
+                runner.write_contract_failure_diagnostics(
+                    3, "unused-token", "<!-- run -->", "owner/source", "abc123",
+                    "main", "GigaChat", [("PART-001.md", "0001 | source")],
+                    100, secret_sample, "stop", {"completion_tokens": 10},
+                    ["missing citation"], "repair output", "length",
+                    {"completion_tokens": 20}
+                )
+            diagnostic_path = pathlib.Path(temp_dir) / "gigachat-contract-review-diagnostics.json"
+            diagnostics = json.loads(diagnostic_path.read_text(encoding="utf-8"))
+        self.assertEqual("REJECTED_NOT_ACCEPTED", diagnostics["status"])
+        self.assertEqual("stop", diagnostics["initial_finish_reason"])
+        self.assertEqual("length", diagnostics["repair_finish_reason"])
+        self.assertIn("REDACTED", diagnostics["initial_answer"])
+        self.assertEqual(["missing citation"], diagnostics["validation_issues"])
+        comment_mock.assert_called_once()
+
+    def test_rejects_citation_to_untransmitted_part(self):
+        answer = "**ID: B01**\nEvidence PART-005.md:10-15."
+        issues = runner.contract_output_issues(answer, [("docs/audit/PART-001.md", "one")])
+        self.assertTrue(any("непереданный файл" in issue for issue in issues))
+
+
+
+    def test_rejects_citation_outside_source_line_range(self):
+        issues = runner.contract_output_issues(
+            "**ID: B01**\nEvidence PART-001.md:1-99.",
+            [("docs/audit/PART-001.md", "0001 | one line\n0002 | second line")]
+        )
+        self.assertTrue(any("содержит отсутствующие строки" in issue for issue in issues))
+
+    def test_rejects_missing_requirement_ids_from_source_register(self):
+        source = "\n".join([
+            "0064 | ## 3. Реестр требований R-07…R-29",
+            "0070 | | R-07 | JoinPriority |",
+            "0071 | | R-08 | X-junction |",
+            "0080 | | R-17 | Semantic no-op |",
+            "0085 | | R-22 | Visual snap indicators |",
+            "0093 | ## 4. Mathematical review"
+        ])
+        answer = "\n".join([
+            "## CLAUSE REGISTER",
+            "| R-07 | JoinPriority | PROVEN | PART-001.md:70-70 |",
+            "## FINDINGS",
+            "**ID: B01**",
+            "Problem PART-001.md:70-71.", "ЦИТАТА: «JoinPriority»"
+        ])
+        issues = runner.contract_output_issues(answer, [("PART-001.md", source)])
+        self.assertTrue(any("R-08" in issue for issue in issues))
+
+    def test_accepts_complete_requirement_register(self):
+        source = "\n".join([
+            "0064 | ## 3. Реестр требований R-07…R-29",
+            "0070 | | R-07 | JoinPriority |",
+            "0071 | | R-08 | X-junction |",
+            "0080 | | R-17 | Semantic no-op |",
+            "0085 | | R-22 | Visual snap indicators |",
+            "0093 | ## 4. Mathematical review"
+        ])
+        answer = "\n".join([
+            "## CLAUSE REGISTER",
+            "| R-07 | JoinPriority | PROVEN | PART-001.md:70-70 |",
+            "| R-08 | X-junction | UNDERSPECIFIED | PART-001.md:71-71 |",
+            "| R-17 | Semantic no-op | UNKNOWN | PART-001.md:80-80 |",
+            "| R-22 | Visual snap indicators | UNDERSPECIFIED | PART-001.md:85-85 |",
+            "## FINDINGS",
+            "**ID: B01**",
+            "Problem PART-001.md:70-71.", "ЦИТАТА: «JoinPriority»"
+        ])
+        self.assertEqual([], runner.contract_output_issues(answer, [("PART-001.md", source)]))
+
+
+    def test_rejects_quote_not_present_in_cited_line_range(self):
+        answer = "\n".join(["## FINDINGS", "**ID: B01**", "Evidence PART-003.md:1-3.", "ЦИТАТА: «A claim that is not in this excerpt.»"])
+        issues = runner.contract_output_issues(answer, [("docs/audit/PART-003.md", "0001 | First source line.\n0002 | Second source line\n0003 | Third source line")])
+        self.assertTrue(any("отсутствующую в указанном диапазоне" in issue for issue in issues))
+
+    def test_rejects_missing_r17_and_r22_under_plain_heading(self):
+        source = "\n".join(["0064 | ## 3. Реестр требований R-07…R-29", "0070 | | R-07 | JoinPriority |", "0080 | | R-17 | Semantic no-op |", "0085 | | R-22 | Visual snap indicators |", "0093 | ## 4. Mathematical review"])
+        answer = "\n".join(["CLAUSE REGISTER", "| R-07 | JoinPriority | PROVEN | PART-001.md:70-70 |", "НАЙДЕННЫЕ ПРОБЛЕМЫ", "**ID: B01**", "Evidence PART-001.md:70-70. ЦИТАТА: «JoinPriority»"])
+        issues = runner.contract_output_issues(answer, [("PART-001.md", source)])
+        self.assertTrue(any("R-17, R-22" in issue for issue in issues))
+
+    def test_accepts_id_line_inside_severity_section(self):
+        answer = "\n".join([
+            "### BLOCKER",
+            "**ID: C02-B01**",
+            "Evidence PART-001.md:1-1.",
+            "ЦИТАТА: «source evidence»"
+        ])
+        issues = runner.contract_output_issues(answer, [("PART-001.md", "0001 | source evidence")])
+        self.assertEqual([], issues)
+
+    def test_accepts_multiple_id_lines_inside_one_severity_section(self):
+        answer = "\n".join([
+            "### MAJOR",
+            "**ID: M-01**",
+            "Evidence PART-001.md:1-1.",
+            "ЦИТАТА: «first evidence»",
+            "**ID: M-02**",
+            "Evidence PART-002.md:1-1.",
+            "ЦИТАТА: «second evidence»"
+        ])
+        issues = runner.contract_output_issues(answer, [
+            ("PART-001.md", "0001 | first evidence"),
+            ("PART-002.md", "0001 | second evidence")
+        ])
+        self.assertEqual([], issues)
+
+    def test_rejects_duplicate_finding_ids_in_severity_section(self):
+        answer = "\n".join([
+            "### BLOCKER",
+            "ID: B-01",
+            "Evidence PART-001.md:1-1.",
+            "ЦИТАТА: «source evidence»",
+            "ID: B-01",
+            "Evidence PART-001.md:1-1.",
+            "ЦИТАТА: «source evidence»"
+        ])
+        issues = runner.contract_output_issues(answer, [("PART-001.md", "0001 | source evidence")])
+        self.assertTrue(any("дублируется" in issue for issue in issues))
+
+    def test_recognizes_severity_heading_with_parenthesized_finding_id(self):
+        answer = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER (ID: C02-B01): convex sector counterexample",
+            "Evidence PART-003.md:7-28.",
+            "ЦИТАТА: «Это неверно для разрешённых предложением произвольных положительных»",
+            "SCOPE: PART-001.md:1-1; PART-002.md:1-1; PART-004.md:1-1"
+        ])
+        part3_lines = [f"source line {i}" for i in range(1, 29)]
+        part3_lines[11] = "Это неверно для разрешённых предложением произвольных положительных"
+        source3 = "\n".join(f"{i:04d} | {line}" for i, line in enumerate(part3_lines, 1))
+        issues = runner.contract_output_issues(answer, [
+            ("PART-001.md", "0001 | clause"),
+            ("PART-002.md", "0001 | source"),
+            ("PART-003.md", source3),
+            ("PART-004.md", "0001 | source")
+        ])
+        self.assertEqual([], issues)
+
+    def test_rejects_severity_heading_without_citation(self):
+        issues = runner.contract_output_issues(
+            "### BLOCKER (ID: C02-B01): title\nNo source reference.",
+            [("PART-001.md", "0001 | source")]
+        )
+        self.assertTrue(any("Finding C02-B01 не содержит точную ссылку" in issue for issue in issues))
+
+    def test_rejects_severity_heading_without_finding_id(self):
+        issues = runner.contract_output_issues(
+            "### OBSERVATION\nEvidence PART-001.md:1-1.\nЦИТАТА: «source»",
+            [("PART-001.md", "0001 | source")]
+        )
+        self.assertTrue(any("не имеет уникального ID" in issue for issue in issues))
+
+    def test_rejects_multiline_quote_for_finding(self):
+        issues = runner.contract_output_issues(
+            "### BLOCKER (ID: C02-B01): title\nEvidence PART-001.md:1-2.\nЦИТАТА: «source\nquote»",
+            [("PART-001.md", "0001 | source\n0002 | quote")]
+        )
+        self.assertTrue(any("однострочную дословную цитату" in issue for issue in issues))
+
+    def test_requires_exact_citation_for_each_transmitted_part(self):
+        issues = runner.contract_output_issues(
+            "### BLOCKER (ID: C02-B01): title\nEvidence PART-001.md:1-1.\nЦИТАТА: «source»",
+            [
+                ("PART-001.md", "0001 | source"),
+                ("PART-002.md", "0001 | other")
+            ]
+        )
+        self.assertTrue(any("PART-002.md" in issue for issue in issues))
+
+    def test_rejects_gap_inside_cited_source_interval(self):
+        issues = runner.contract_output_issues(
+            "**ID: B01**\nEvidence PART-001.md:1-3.\nЦИТАТА: «first»",
+            [("PART-001.md", "0001 | first\n0003 | third")]
+        )
+        self.assertTrue(any("содержит отсутствующие строки" in issue for issue in issues))
+
+
+
+    def test_contract_repair_targets_extracts_findings_and_missing_parts_together(self):
+        issues = [
+            "Finding C02-B01 не содержит точную ссылку PART-NNN.md:строка-строка",
+            "Finding R08-14 содержит цитату, отсутствующую в указанном диапазоне",
+            "В отчёте отсутствуют точные ссылки на переданные части: PART-001.md, PART-004.md"
+        ]
+        self.assertEqual(
+            (["C02-B01", "R08-14"], ["PART-001.md", "PART-004.md"]),
+            runner.contract_repair_targets(issues)
+        )
+
+    def test_evidence_repair_prompt_is_append_only_and_contains_requested_sources(self):
+        files = [
+            ("docs/PART-001.md", "0001 | First part heading"),
+            ("docs/PART-002.md", "0001 | Second part heading"),
+            ("docs/PART-003.md", "0001 | Third part evidence"),
+            ("docs/PART-004.md", "0001 | Fourth part heading")
+        ]
+        original = "\n".join([
+            "## FINDINGS",
+            "**ID: C02-B01**", "First finding evidence.",
+            "**ID: R08-14**", "Second finding evidence."
+        ])
+        prompt = runner.contract_evidence_repair_prompt(
+            ["C02-B01", "R08-14"], [], files, original
+        )
+        self.assertIn("## FINDING EVIDENCE ADDENDUM", prompt)
+        self.assertIn("C02-B01, R08-14", prompt)
+        self.assertIn("First finding evidence.", prompt)
+        self.assertIn("Second finding evidence.", prompt)
+        self.assertNotIn("## SOURCE COVERAGE ADDENDUM", prompt)
+        self.assertIn("Не создавай новые Findings", prompt)
+        coverage_prompt = runner.contract_evidence_repair_prompt(
+            [], ["PART-001.md", "PART-004.md"], files, original
+        )
+        self.assertIn("## SOURCE COVERAGE ADDENDUM", coverage_prompt)
+        self.assertIn("PART-001.md, PART-004.md", coverage_prompt)
+        self.assertIn("First finding evidence.", coverage_prompt)
+        self.assertIn("локальную ссылку вида PART-NNN.md:line-line", coverage_prompt)
+        self.assertIn("обычный содержательный текст", coverage_prompt)
+        self.assertIn("Не возвращай цитату", coverage_prompt)
+        self.assertIn("runner извлечёт точный текст", coverage_prompt)
+        self.assertNotIn("SOURCE FILE: PART-002.md", coverage_prompt)
+        self.assertNotIn("SOURCE FILE: PART-003.md", coverage_prompt)
+        self.assertNotIn("Создай новый полный отчёт", prompt)
+
+    def test_finding_evidence_addendum_repairs_missing_and_reversed_citations(self):
+        files = [
+            ("PART-001.md", "0001 | Part one heading"),
+            ("PART-002.md", "0001 | Part two heading"),
+            ("PART-003.md", "0001 | Part three evidence"),
+            ("PART-004.md", "0001 | Part four heading")
+        ]
+        original = "\n".join([
+            "## FINDINGS", "### BLOCKER (ID: B01): first",
+            "Evidence PART-003:1-1.", "ЦИТАТА: «Part three evidence»",
+            "### MAJOR (ID: B02): second",
+            "Evidence PART-003.md:1-0.", "ЦИТАТА: «Part three evidence»"
+        ])
+        addendum = "\n".join([
+            "## FINDING EVIDENCE ADDENDUM",
+            "### B01", "PART-003.md:1-1", "ЦИТАТА: «Part three evidence»",
+            "### B02", "PART-003.md:1-1", "ЦИТАТА: «Part three evidence»",
+            "## SOURCE COVERAGE ADDENDUM",
+            "### PART-001.md", "PART-001.md:1-1", "ЦИТАТА: «Part one heading»",
+            "### PART-002.md", "PART-002.md:1-1", "ЦИТАТА: «Part two heading»",
+            "### PART-004.md", "PART-004.md:1-1", "ЦИТАТА: «Part four heading»"
+        ])
+        self.assertEqual([], runner.contract_output_issues(original + "\n\n" + addendum, files))
+
+    def test_contract_repair_batches_preserve_order_and_bound_response_size(self):
+        ids = ["C02-B01", "C02-B02", "C02-B03", "C02-B04", "C02-B05", "C02-B06", "C02-B07"]
+        self.assertEqual(
+            [["C02-B01", "C02-B02", "C02-B03", "C02-B04"],
+             ["C02-B05", "C02-B06", "C02-B07"]],
+            runner.contract_repair_batches(ids, 4)
+        )
+        with self.assertRaises(ValueError):
+            runner.contract_repair_batches(["B01", "B01"], 4)
+        with self.assertRaises(ValueError):
+            runner.contract_repair_batches(ids, 0)
+
+    def test_repair_prompt_contains_only_requested_original_finding_blocks(self):
+        files = [
+            ("PART-001.md", "0001 | First source"),
+            ("PART-002.md", "0001 | Second source")
+        ]
+        original = "\n".join([
+            "## FINDINGS",
+            "**ID: B01**", "Only finding one context.", "PART-001.md:1-1",
+            "**ID: B02**", "Only finding two context.", "PART-002.md:1-1",
+            "**ID: B03**", "Unrequested finding context."
+        ])
+        prompt = runner.contract_evidence_repair_prompt(["B01", "B02"], [], files, original)
+        self.assertIn("Only finding one context.", prompt)
+        self.assertIn("Only finding two context.", prompt)
+        self.assertNotIn("Unrequested finding context.", prompt)
+        self.assertIn("SOURCE FILE: PART-001.md", prompt)
+        self.assertIn("SOURCE FILE: PART-002.md", prompt)
+
+    def test_contract_finding_blocks_supports_legacy_severity_suffix(self):
+        original = "\n".join([
+            "## FINDINGS",
+            "1. **ID: C02-B01 (BLOCKER)**",
+            "First finding text.",
+            "- **ID: C02-B02 (MAJOR)**",
+            "Second finding text."
+        ])
+        blocks = runner.contract_finding_blocks(original)
+        self.assertIn("First finding text.", blocks["C02-B01"])
+        self.assertIn("Second finding text.", blocks["C02-B02"])
+        self.assertNotIn("Second finding text.", blocks["C02-B01"])
+
+    def test_repair_prompt_rejects_missing_original_finding_context(self):
+        with self.assertRaises(ValueError):
+            runner.contract_evidence_repair_prompt(
+                ["MISSING"], [], [("PART-001.md", "0001 | source")],
+                "## FINDINGS\n**ID: B01**\nExisting finding."
+            )
+
+    def test_addendum_response_requires_exact_requested_ids_once(self):
+        response = "\n".join([
+            "## FINDING EVIDENCE ADDENDUM",
+            "### B01", "PART-001.md:1-1", "ЦИТАТА: «source one»",
+            "### B02", "PART-002.md:1-1", "ЦИТАТА: «source two»"
+        ])
+        entries = runner.contract_extract_addendum_entries(
+            response, "## FINDING EVIDENCE ADDENDUM", ["B01", "B02"]
+        )
+        self.assertEqual(["### B01", "### B02"], [entry.splitlines()[0] for entry in entries])
+        with self.assertRaises(ValueError):
+            runner.contract_extract_addendum_entries(
+                response, "## FINDING EVIDENCE ADDENDUM", ["B01", "B02", "B03"]
+            )
+        duplicate = response.replace("### B02", "### B01")
+        with self.assertRaises(ValueError):
+            runner.contract_extract_addendum_entries(
+                duplicate, "## FINDING EVIDENCE ADDENDUM", ["B01", "B02"]
+            )
+        repeated = response + "\n\n## FINDING EVIDENCE ADDENDUM\n\n### B01\nrepeat"
+        with self.assertRaises(ValueError):
+            runner.contract_extract_addendum_entries(
+                repeated, "## FINDING EVIDENCE ADDENDUM", ["B01", "B02"]
+            )
+
+    def test_addendum_response_rejects_unrequested_extra_section(self):
+        response = "\n".join([
+            "## FINDING EVIDENCE ADDENDUM",
+            "### B01", "PART-001.md:1-1", "ЦИТАТА: «source one»",
+            "## SOURCE COVERAGE ADDENDUM",
+            "### PART-001.md", "PART-001.md:1-1", "ЦИТАТА: «source one»"
+        ])
+        with self.assertRaises(ValueError):
+            runner.contract_extract_addendum_entries(
+                response, "## FINDING EVIDENCE ADDENDUM", ["B01"]
+            )
+
+    def test_contract_parser_recognizes_gigachat_bold_severity_bullet_findings(self):
+        files = [
+            ("PART-001.md", "0001 | Part one exact evidence"),
+            ("PART-002.md", "0001 | Part two exact evidence"),
+            ("PART-003.md", "0001 | Part three exact evidence"),
+            ("PART-004.md", "0001 | Part four exact evidence")
+        ]
+        original = "\n".join([
+            "EXECUTIVE RESULT",
+            "## FINDINGS",
+            "- **BLOCKER C02-B01:** First blocker",
+            "- **BLOCKER C02-B02:** Second blocker",
+            "- **BLOCKER C02-B03:** Third blocker",
+            "- **BLOCKER C02-B04:** Fourth blocker",
+            "- **BLOCKER C02-B05:** Fifth blocker"
+        ])
+
+        initial_issues = runner.contract_output_issues(original, files)
+        finding_ids, missing_parts = runner.contract_repair_targets(initial_issues)
+        self.assertEqual(
+            ["C02-B01", "C02-B02", "C02-B03", "C02-B04", "C02-B05"],
+            finding_ids
+        )
+        self.assertEqual(
+            ["PART-001.md", "PART-002.md", "PART-003.md", "PART-004.md"],
+            missing_parts
+        )
+
+        addendum_lines = ["## FINDING EVIDENCE ADDENDUM"]
+        for finding_id in finding_ids:
+            addendum_lines.extend([
+                "### " + finding_id,
+                "PART-003.md:1-1",
+                "**ЦИТАТА:** «Part three exact evidence»"
+            ])
+        addendum_lines.append("## SOURCE COVERAGE ADDENDUM")
+        for part, quote in [
+            ("PART-001.md", "Part one exact evidence"),
+            ("PART-002.md", "Part two exact evidence"),
+            ("PART-003.md", "Part three exact evidence"),
+            ("PART-004.md", "Part four exact evidence")
+        ]:
+            addendum_lines.extend([
+                "### " + part,
+                part + ":1-1",
+                "**ЦИТАТА:** «" + quote + "»"
+            ])
+        repaired = original + "\n\n" + "\n".join(addendum_lines)
+        self.assertEqual([], runner.contract_output_issues(repaired, files))
+
+    def test_contract_parser_recognizes_bulleted_gigachat_id_severity_lines(self):
+        files = [
+            ("PART-001.md", "0001 | First part exact evidence"),
+            ("PART-002.md", "0001 | Second part exact evidence"),
+            ("PART-003.md", "0001 | Third part exact evidence"),
+            ("PART-004.md", "0001 | Fourth part exact evidence")
+        ]
+        original = "\n".join([
+            "## FINDINGS",
+            "- **ID: C02-B01 (BLOCKER)**",
+            "**Title:** First blocker",
+            "- **ID: C02-B03 (BLOCKER)**",
+            "**Title:** Third blocker",
+            "- **ID: C02-B04 (BLOCKER)**",
+            "**Title:** Fourth blocker"
+        ])
+        issues = runner.contract_output_issues(original, files)
+        finding_ids, missing_parts = runner.contract_repair_targets(issues)
+        self.assertEqual(["C02-B01", "C02-B03", "C02-B04"], finding_ids)
+        self.assertEqual(
+            ["PART-001.md", "PART-002.md", "PART-003.md", "PART-004.md"],
+            missing_parts
+        )
+
+    def test_source_coverage_followup_is_isolated_from_finding_repair(self):
+        files = [
+            ("PART-001.md", "0001 | Part one exact evidence"),
+            ("PART-002.md", "0001 | Part two exact evidence"),
+            ("PART-003.md", "0001 | Part three exact evidence"),
+            ("PART-004.md", "0001 | Part four exact evidence")
+        ]
+        original = "\n".join([
+            "## FINDINGS",
+            "- **ID: C02-B01 (BLOCKER)**",
+            "Finding description."
+        ])
+        finding_addendum = "\n".join([
+            "## FINDING EVIDENCE ADDENDUM",
+            "### C02-B01",
+            "PART-003.md:1-1",
+            "ЦИТАТА: «Part three exact evidence»"
+        ])
+        combined = original + "\n\n" + finding_addendum
+        issues = runner.contract_output_issues(combined, files)
+        finding_ids, missing_parts = runner.contract_repair_targets(issues)
+        self.assertEqual([], finding_ids)
+        # PART-003 is already covered by the exact finding evidence citation.
+        self.assertEqual(
+            ["PART-001.md", "PART-002.md", "PART-004.md"],
+            missing_parts
+        )
+        prompt = runner.contract_evidence_repair_prompt(
+            [], missing_parts, files, combined
+        )
+        self.assertIn("## SOURCE COVERAGE ADDENDUM", prompt)
+        self.assertIn("PART-001.md", prompt)
+        self.assertIn("Finding description.", prompt)
+        self.assertIn("PART-001.md, PART-002.md, PART-004.md", prompt)
+
+    def test_contract_parser_accepts_gigachat_markdown_finding_and_quote_format(self):
+        files = [
+            ("PART-001.md", "0001 | First part exact phrase"),
+            ("PART-002.md", "0001 | Second part exact phrase"),
+            ("PART-003.md", "0001 | Third part exact phrase"),
+            ("PART-004.md", "0001 | Fourth part exact phrase")
+        ]
+        original = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B01 (BLOCKER)**",
+            "**Title:** First finding",
+            "2. **ID: C02-B02 (BLOCKER)**",
+            "**Title:** Second finding",
+            "3. **ID: C02-B03 (BLOCKER)**",
+            "**Title:** Third finding"
+        ])
+        initial_issues = runner.contract_output_issues(original, files)
+        finding_ids, missing_parts = runner.contract_repair_targets(initial_issues)
+        self.assertEqual(["C02-B01", "C02-B02", "C02-B03"], finding_ids)
+        self.assertEqual(
+            ["PART-001.md", "PART-002.md", "PART-003.md", "PART-004.md"],
+            missing_parts
+        )
+        addendum = "\n".join([
+            "## FINDING EVIDENCE ADDENDUM",
+            "### C02-B01", "PART-003.md:1-1", "**ЦИТАТА:** «Third part exact phrase»",
+            "### C02-B02", "PART-003.md:1-1", "**ЦИТАТА:** «Third part exact phrase»",
+            "### C02-B03", "PART-003.md:1-1", "**ЦИТАТА:** «Third part exact phrase»",
+            "## SOURCE COVERAGE ADDENDUM",
+            "### PART-001.md", "PART-001.md:1-1", "**ЦИТАТА:** «First part exact phrase»",
+            "### PART-002.md", "PART-002.md:1-1", "**ЦИТАТА:** «Second part exact phrase»",
+            "### PART-004.md", "PART-004.md:1-1", "**ЦИТАТА:** «Fourth part exact phrase»"
+        ])
+        self.assertEqual([], runner.contract_output_issues(original + "\n\n" + addendum, files))
+
+    def test_finding_evidence_addendum_rejects_unknown_finding_id(self):
+        answer = "\n".join([
+            "## FINDINGS", "### BLOCKER (ID: B01): first",
+            "Evidence PART-001.md:1-1.", "ЦИТАТА: «source one»",
+            "## FINDING EVIDENCE ADDENDUM",
+            "### NOT-A-FINDING", "PART-001.md:1-1", "ЦИТАТА: «source one»"
+        ])
+        issues = runner.contract_output_issues(answer, [("PART-001.md", "0001 | source one")])
+        self.assertTrue(any("неизвестный Finding ID" in issue for issue in issues))
+
+    def test_finding_evidence_addendum_rejects_quote_outside_exact_range(self):
+        answer = "\n".join([
+            "## FINDINGS", "### BLOCKER (ID: B01): first",
+            "No inline source evidence.",
+            "## FINDING EVIDENCE ADDENDUM",
+            "### B01", "PART-001.md:1-1", "ЦИТАТА: «source two»"
+        ])
+        issues = runner.contract_output_issues(answer, [("PART-001.md", "0001 | source one\n0002 | source two")])
+        self.assertTrue(any("цитату, отсутствующую" in issue for issue in issues))
+
+    def test_finding_evidence_addendum_must_cover_each_finding_without_inline_evidence(self):
+        answer = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER (ID: B01): first", "No source.",
+            "### MAJOR (ID: B02): second", "No source.",
+            "## FINDING EVIDENCE ADDENDUM",
+            "### B01", "PART-001.md:1-1", "ЦИТАТА: «source one»"
+        ])
+        issues = runner.contract_output_issues(answer, [("PART-001.md", "0001 | source one")])
+        self.assertTrue(any("Finding B02 не содержит точную ссылку" in issue for issue in issues))
+
+    def test_bad_inline_range_is_superseded_only_by_valid_matching_finding_addendum(self):
+        files = [("PART-001.md", "0001 | source one")]
+        answer = "\n".join([
+            "## FINDINGS",
+            "### BLOCKER (ID: B01): first",
+            "Evidence PART-001.md:9-1.", "ЦИТАТА: «source one»",
+            "## FINDING EVIDENCE ADDENDUM",
+            "### B01", "PART-001.md:1-1", "ЦИТАТА: «source one»"
+        ])
+        self.assertEqual([], runner.contract_output_issues(answer, files))
+        bad_addendum = answer.replace("PART-001.md:1-1", "PART-001.md:1-9")
+        issues = runner.contract_output_issues(bad_addendum, files)
+        self.assertTrue(any("FINDING EVIDENCE ADDENDUM" in issue for issue in issues))
+
+    def test_replayed_full_report_is_not_accepted_as_evidence_addendum(self):
+        report = "\n".join([
+            "## FINDINGS", "### BLOCKER (ID: B01): first",
+            "No source evidence."
+        ])
+        replayed = report + "\n\n" + report
+        issues = runner.contract_output_issues(
+            replayed, [("PART-001.md", "0001 | source one")]
+        )
+        self.assertTrue(any("дублируется" in issue for issue in issues))
+        self.assertTrue(any("не содержит точную ссылку" in issue for issue in issues))
+
+
+class ModeSelectionTests(unittest.TestCase):
+    def test_private_control_repository_uses_authenticated_checkout_remote(self):
+        self.assertEqual("origin", runner.source_remote(
+            "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+            "2nw8m4zf5y-jpg/NAGAPLAS-EAX"
+        ))
+
+    def test_public_product_repository_uses_https_remote(self):
+        self.assertEqual(
+            "https://github.com/2nw8m4zf5y-jpg/Bimob.git",
+            runner.source_remote("2nw8m4zf5y-jpg/Bimob", "2nw8m4zf5y-jpg/NAGAPLAS-EAX")
+        )
+
+    def test_default_source_repository_is_product_repository(self):
+        self.assertEqual("2nw8m4zf5y-jpg/Bimob", runner.target_repository("ordinary task"))
+
+    def test_explicit_source_repository_can_select_eax(self):
+        self.assertEqual(
+            "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+            runner.target_repository("SOURCE_REPOSITORY: 2nw8m4zf5y-jpg/NAGAPLAS-EAX")
+        )
+
+    def test_duplicate_source_repository_is_rejected(self):
+        with self.assertRaises(ValueError):
+            runner.target_repository(
+                "SOURCE_REPOSITORY: 2nw8m4zf5y-jpg/Bimob\n"
+                "SOURCE_REPOSITORY: 2nw8m4zf5y-jpg/NAGAPLAS-EAX"
+            )
+
+    def test_malformed_source_repository_is_rejected(self):
+        with self.assertRaises(ValueError):
+            runner.target_repository("SOURCE_REPOSITORY: https://example.com/repo")
+    
+    def test_default_mode_preserves_implementation_review(self):
+        self.assertEqual("implementation_review", runner.requested_mode("ordinary issue"))
+
+    def test_contract_review_mode_is_explicit(self):
+        self.assertEqual("contract_review", runner.requested_mode("GIGACHAT_MODE: contract_review"))
+
+    def test_unknown_mode_is_rejected(self):
+        with self.assertRaises(ValueError):
+            runner.requested_mode("GIGACHAT_MODE: autonomous_development")
+
+    def test_duplicate_mode_is_rejected(self):
+        with self.assertRaises(ValueError):
+            runner.requested_mode("GIGACHAT_MODE: contract_review\nGIGACHAT_MODE: implementation_review")
+
+
+class TriggerTests(unittest.TestCase):
+    def event(self, event_name, body, sender="2nw8m4zf5y-jpg", pull_request=False):
+        issue = {"number": 27, "body": body}
+        if pull_request:
+            issue["pull_request"] = {"url": "https://api.github.com/repos/example/example/pulls/1"}
+        event = {"sender": {"login": sender}, "issue": issue}
+        if event_name == "issue_comment":
+            event["comment"] = {"body": body, "id": 123}
+        return event
+
+    def test_exact_standalone_command_is_accepted_in_issue_body(self):
+        event = self.event("issues", "Task description\n/gigachat analyze\nMore details")
+        self.assertTrue(runner.is_authorized_trigger(event, "issues", "2nw8m4zf5y-jpg/Bimob"))
+
+    def test_command_mentioned_in_prose_is_rejected(self):
+        event = self.event("issue_comment", "Please run /gigachat analyze when ready.")
+        self.assertFalse(runner.is_authorized_trigger(event, "issue_comment", "2nw8m4zf5y-jpg/Bimob"))
+
+    def test_command_inside_markdown_fence_is_rejected(self):
+        event = self.event("issue_comment", "Example:\n~~~text\n/gigachat analyze\n~~~")
+        self.assertFalse(runner.is_authorized_trigger(event, "issue_comment", "2nw8m4zf5y-jpg/Bimob"))
+
+    def test_shorter_fence_does_not_close_longer_fence(self):
+        event = self.event("issue_comment", "Example:\n~~~~text\n~~~\n/gigachat analyze")
+        self.assertFalse(runner.is_authorized_trigger(event, "issue_comment", "2nw8m4zf5y-jpg/Bimob"))
+
+    def test_command_inside_html_comment_is_rejected(self):
+        event = self.event("issue_comment", "Example:\n<!--\n/gigachat analyze\n-->")
+        self.assertFalse(runner.is_authorized_trigger(event, "issue_comment", "2nw8m4zf5y-jpg/Bimob"))
+
+    def test_quoted_command_is_rejected(self):
+        event = self.event("issue_comment", "> /gigachat analyze")
+        self.assertFalse(runner.is_authorized_trigger(event, "issue_comment", "2nw8m4zf5y-jpg/Bimob"))
+
+    def test_non_owner_is_rejected(self):
+        event = self.event("issue_comment", "/gigachat analyze", sender="someone-else")
+        self.assertFalse(runner.is_authorized_trigger(event, "issue_comment", "2nw8m4zf5y-jpg/Bimob"))
+
+    def test_pull_request_comment_is_rejected(self):
+        event = self.event("issue_comment", "/gigachat analyze", pull_request=True)
+        self.assertFalse(runner.is_authorized_trigger(event, "issue_comment", "2nw8m4zf5y-jpg/Bimob"))
+
+    def test_unrelated_event_is_rejected(self):
+        event = self.event("issue_comment", "/gigachat analyze")
+        self.assertFalse(runner.is_authorized_trigger(event, "pull_request", "2nw8m4zf5y-jpg/Bimob"))
+
+
+class SecretScannerTests(unittest.TestCase):
+    def test_github_token_is_detected(self):
+        sample = "token = 'ghp_" + ("A" * 36) + "'"
+        self.assertIn("github_token", runner.secret_findings(sample))
+
+    def test_generic_credential_assignment_is_detected(self):
+        sample = "api_key = " + '"' + "AbCdEf" + "0123456789_XYZ" + '"'
+        self.assertIn("credential_assignment", runner.secret_findings(sample))
+
+    def test_private_key_marker_is_detected(self):
+        self.assertIn("private_key", runner.secret_findings("-" * 5 + "BEGIN RSA PRIVATE KEY" + "-" * 5))
+
+    def test_authorization_header_is_detected(self):
+        sample = "Authorization: Bearer " + ("a" * 32)
+        self.assertIn("authorization_header", runner.secret_findings(sample))
+
+    def test_documented_placeholder_is_not_flagged(self):
+        self.assertEqual([], runner.secret_findings('api_key = "YOUR_API_KEY"'))
+
+    def test_github_secret_reference_is_not_flagged(self):
+        self.assertEqual([], runner.secret_findings("password: secrets.DATABASE_PASSWORD"))
+
+    def test_environment_lookup_is_not_flagged(self):
+        self.assertEqual([], runner.secret_findings('token = os.environ.get("GIGACHAT_AUTH_KEY")'))
+
+    def test_url_credentials_are_detected(self):
+        sample = "https://user:" + "Password123456" + "@example.invalid/path"
+        self.assertIn("url_credentials", runner.secret_findings(sample))
+
+    def test_bare_token_assignment_is_detected(self):
+        sample = "token = " + '"' + ("T" * 32) + '"'
+        self.assertIn("credential_assignment", runner.secret_findings(sample))
+
+    def test_runner_and_test_sources_do_not_contain_detectable_secrets(self):
+        for path in (MODULE_PATH, pathlib.Path(__file__)):
+            self.assertEqual([], runner.secret_findings(path.read_text(encoding="utf-8")), str(path))
+
+
+class RequestedPathsTests(unittest.TestCase):
+    def test_requested_paths_parses_plain_files_to_analyze_label_inside_batch_scope(self):
+        body = "\n".join([
+            "## Batch scope",
+            "Original ADR-006 source lines: 400–785",
+            "Files to analyze:",
+            "- docs/gigachat/adr006/source/PART-005.md",
+            "- docs/gigachat/adr006/source/PART-006.md",
+            "- docs/gigachat/adr006/source/PART-007.md",
+            "- docs/gigachat/adr006/source/PART-008.md",
+            "",
+            "## Required response",
+            "1. EXECUTIVE RESULT"
+        ])
+        self.assertEqual(
+            [
+                "docs/gigachat/adr006/source/PART-005.md",
+                "docs/gigachat/adr006/source/PART-006.md",
+                "docs/gigachat/adr006/source/PART-007.md",
+                "docs/gigachat/adr006/source/PART-008.md"
+            ],
+            runner.requested_paths(body)
+        )
+
+    def test_requested_paths_parses_markdown_heading_variant(self):
+        body = "\n".join([
+            "## Files to analyze",
+            "- docs/gigachat/adr006/source/PART-001.md",
+            "- docs/gigachat/adr006/source/PART-002.md",
+            "## Required response"
+        ])
+        self.assertEqual(
+            [
+                "docs/gigachat/adr006/source/PART-001.md",
+                "docs/gigachat/adr006/source/PART-002.md"
+            ],
+            runner.requested_paths(body)
+        )
+
+    def test_contract_review_scope_fails_closed_when_explicit_paths_are_missing(self):
+        with self.assertRaisesRegex(ValueError, "CONTRACT_REVIEW_SCOPE_MISSING"):
+            runner.contract_scope_paths("contract_review", "## Batch scope\nNo file list.")
+
+    def test_non_contract_review_can_keep_default_file_selection(self):
+        self.assertEqual([], runner.contract_scope_paths("code_review", "No explicit file list."))
+
+
+class PathSafetyTests(unittest.TestCase):
+    def test_path_traversal_is_rejected(self):
+        self.assertFalse(runner.allowed("../.env"))
+        self.assertFalse(runner.allowed("/tmp/secret.txt"))
+        self.assertFalse(runner.allowed("docs/../secret.md"))
+
+    def test_normal_document_is_allowed(self):
+        self.assertTrue(runner.allowed("docs/ADR-006.md"))
+
+
+class ContractContinuationTests(unittest.TestCase):
+    def test_batch_chain_is_strictly_sequential_and_finite(self):
+        self.assertEqual(5, runner.contract_batch_next_issue(3))
+        self.assertEqual(6, runner.contract_batch_next_issue(5))
+        self.assertEqual(7, runner.contract_batch_next_issue(6))
+        self.assertEqual(8, runner.contract_batch_next_issue(7))
+        self.assertEqual(9, runner.contract_batch_next_issue(8))
+        self.assertIsNone(runner.contract_batch_next_issue(9))
+
+    def test_dispatch_context_requires_bot_and_exact_predecessor(self):
+        event = {"inputs": {
+            "issue_number": "6",
+            "root_run_id": "100",
+            "parent_run_id": "101",
+            "parent_issue_number": "5"
+        }}
+        self.assertIsNone(runner.contract_dispatch_context(event, "owner"))
+        self.assertEqual(
+            {
+                "issue_number": 6,
+                "root_run_id": 100,
+                "parent_run_id": 101,
+                "parent_issue_number": 5
+            },
+            runner.contract_dispatch_context(event, "github-actions[bot]")
+        )
+        wrong_parent = {"inputs": dict(event["inputs"], parent_issue_number="3")}
+        self.assertIsNone(
+            runner.contract_dispatch_context(wrong_parent, "github-actions[bot]")
+        )
+
+    def test_dispatch_context_rejects_nonpositive_and_unknown_issue_numbers(self):
+        for inputs in (
+            {"issue_number": "10", "root_run_id": "1", "parent_run_id": "2", "parent_issue_number": "9"},
+            {"issue_number": "6", "root_run_id": "0", "parent_run_id": "2", "parent_issue_number": "5"},
+            {"issue_number": "six", "root_run_id": "1", "parent_run_id": "2", "parent_issue_number": "5"}
+        ):
+            self.assertIsNone(
+                runner.contract_dispatch_context({"inputs": inputs}, "github-actions[bot]")
+            )
+
+    def test_contract_run_success_requires_expected_workflow_main_and_success(self):
+        valid = {
+            "path": runner.CONTRACT_WORKFLOW_PATH,
+            "head_branch": "main",
+            "status": "completed",
+            "conclusion": "success"
+        }
+        self.assertTrue(runner.contract_run_succeeded(valid))
+        for changed in (
+            dict(valid, path=".github/workflows/other.yml"),
+            dict(valid, head_branch="feature/branch"),
+            dict(valid, status="in_progress"),
+            dict(valid, conclusion="failure")
+        ):
+            self.assertFalse(runner.contract_run_succeeded(changed))
+
+    @patch.object(runner, "gh")
+    def test_continuation_requires_owner_root_and_both_success_markers(self, mock_gh):
+        event = {"inputs": {
+            "issue_number": "6",
+            "root_run_id": "100",
+            "parent_run_id": "101",
+            "parent_issue_number": "5"
+        }}
+        root = {
+            "path": runner.CONTRACT_WORKFLOW_PATH,
+            "head_branch": "main",
+            "status": "completed",
+            "conclusion": "success",
+            "event": "issue_comment",
+            "actor": {"login": "2nw8m4zf5y-jpg"}
+        }
+        parent = {
+            "path": runner.CONTRACT_WORKFLOW_PATH,
+            "head_branch": "main",
+            "status": "completed",
+            "conclusion": "success",
+            "event": "workflow_dispatch",
+            "actor": {"login": "github-actions[bot]"}
+        }
+        root_marker = "<!-- nagaplas-contract-stage-success:3:100:100 -->"
+        parent_marker = "<!-- nagaplas-contract-stage-success:5:100:101 -->"
+        mock_gh.side_effect = [
+            root,
+            parent,
+            [{"user": {"login": "github-actions[bot]"}, "body": root_marker}],
+            [{"user": {"login": "github-actions[bot]"}, "body": parent_marker}]
+        ]
+        self.assertTrue(
+            runner.is_authorized_workflow_continuation(
+                event, "2nw8m4zf5y-jpg/NAGAPLAS-EAX", "token", "github-actions[bot]"
+            )
+        )
+
+    @patch.object(runner, "gh")
+    def test_continuation_rejects_missing_parent_success_marker(self, mock_gh):
+        event = {"inputs": {
+            "issue_number": "6",
+            "root_run_id": "100",
+            "parent_run_id": "101",
+            "parent_issue_number": "5"
+        }}
+        root = {
+            "path": runner.CONTRACT_WORKFLOW_PATH,
+            "head_branch": "main",
+            "status": "completed",
+            "conclusion": "success",
+            "event": "issue_comment",
+            "actor": {"login": "2nw8m4zf5y-jpg"}
+        }
+        parent = {
+            "path": runner.CONTRACT_WORKFLOW_PATH,
+            "head_branch": "main",
+            "status": "completed",
+            "conclusion": "success",
+            "event": "workflow_dispatch"
+        }
+        mock_gh.side_effect = [
+            root, parent,
+            [{"user": {"login": "github-actions[bot]"}, "body": "<!-- nagaplas-contract-stage-success:3:100:100 -->"}],
+            [{"user": {"login": "github-actions[bot]"}, "body": "wrong marker"}]
+        ]
+        self.assertFalse(
+            runner.is_authorized_workflow_continuation(
+                event, "2nw8m4zf5y-jpg/NAGAPLAS-EAX", "token", "github-actions[bot]"
+            )
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()

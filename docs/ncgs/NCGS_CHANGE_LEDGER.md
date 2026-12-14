@@ -157,3 +157,6 @@ EAX head `35029c83c3fdb2c039833683817d01e27e96ac34`:
 
 
 | NCGS-CHG-027 | Formalize external witness commit point and crash-recovery state model | CANDIDATE ADDED / CI PENDING | NCGS-F-017/F-018; AC-016; §§24.3–24.4; HRA-014; T-199..T-218 | EAX model, tests and report only | CI PENDING | Physical durable witness, independent custody, anti-rollback root and cross-process implementation remain unverified; no Documents patch |
+
+
+| NCGS-CHG-028 | Correct EAX tree-base selection during HRA-014 commit construction | CORRECTED / SELF-AUDIT EVIDENCE RETAINED | EAX-OPS-001; HRA-014; branch tree integrity | Initial commit ea2b740e57a54142ad806a00bbd5b5503704b042 used the archive bootstrap tree as its base instead of the EAX research parent tree. This temporarily omitted the NCGS audit workflow and most research paths from the branch snapshot. The intermediate commit remains in history. A corrective descendant restores the exact parent research tree and reapplies only the HRA-014 files and registers. | CORRECTION COMMIT PENDING READ-BACK | No force-push; correction uses fast-forward update and preserves the mistaken commit as historical evidence. |

@@ -66,3 +66,8 @@ Verify HRA-014 exact-head CI, correct any test/model defects without weakening t
 ## Explicit non-authorizations
 
 No protected branch update, PR merge, release, owner approval, lifecycle approval, implementation authorization, or production deployment. No change to the Engineering Assistant or auditor plugin package.
+
+
+## EAX-OPS-001 — HRA-014 tree-base correction
+
+The first HRA-014 commit ea2b740e57a54142ad806a00bbd5b5503704b042 was accidentally created using the conversation-archive tree as its base tree. Direct tree inspection observed 282 entries, absence of the NCGS audit workflow, and only 8 docs/ncgs paths versus 79 in the verified parent research tree (154 entries). This was detected before any claim of CI verification. The intermediate commit is preserved. A corrective descendant is being created from the verified research parent tree 85fa6eafe16bd599031fe3e8187794a2eb6cf7d8 and reapplies the HRA-014 model, tests, report and registers. No force-push or main update.
