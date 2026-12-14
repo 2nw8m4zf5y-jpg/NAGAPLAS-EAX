@@ -960,3 +960,21 @@ Integrate the verified proof rules into an actual online branch-and-bound search
 ### Current Stage 3 next action — supersedes EC33 action as of 2026-12-14
 
 Extend prefix LP evaluation beyond depths 0 and 1 under the existing aggregate vertex/certificate caps. Add a bounded fixture with more than two directed-pair levels where a later prefix obtains a strict bound prune only after a prior complete leaf improves the incumbent. Differentially compare every rational assignment and secondary tie result against the independent Fraction oracle; retain equal bounds; prove exact coverage and fail-closed behavior on aggregate budget exhaustion. Do not silently change the default depth or claim deeper-level coverage until the exact-head tests demonstrate it.
+
+
+### EC-ADR006-20261214-35 — configurable depth-four prefix proof and aggregate-budget fail-closed verification
+
+- **Observed on:** 2026-12-14.
+- **Baseline:** EC34 online DFS B&B, causal-incumbent verifier, sparse proof records, complete coverage, and independent Q-domain Fraction oracle.
+- **Depth semantics:** max_relaxation_depth is an exclusive prefix-depth limit. Default 2 evaluates prefix lengths 0 and 1. Explicit value 4 evaluates lengths 0 through 3.
+- **Four-directed-pair fixture:** two disjoint edge-owned station pairs, four canonical directed-pair levels, and three choices on the third directed pair. DFS explores assignment 0, then assignment 1; the second certified leaf improves the incumbent to exact 2/5. Prefix [0,0,2] is then pruned only after its exact relaxation upper bound is proven strictly below the incumbent.
+- **Independent differential:** the Fraction oracle enumerates all three full assignments independently and agrees on per-assignment primal results, global primary optimum, and secondary lexicographic semantics.
+- **Resource control:** the same fixture with max_total_relaxation_combinations=1 returns NOT CERTIFIED with ALGEBRAIC_SEARCH_TREE_TOTAL_RELAXATION_LIMIT and no partial primary/secondary/tree proof output.
+- **Exact test commit:** 1494f0d3a74955037da59a5ed50b7922d631b3e2.
+- **Exact CI:** workflow run 49276309148; validate SUCCESS; Python syntax validation SUCCESS; full suite 380 tests in 145.508 seconds, terminal OK; depth-three-prefix strict-prune, deeper budget fail-closed, online differential, incumbent progression, input-order invariance, and all seven ledger-integrity tests PASS; analyze SKIPPED.
+- **A–Z activity mapping only:** O01, O03, O05, O07, O09, V09, V10. No A–Z state transition.
+- **Disposition:** EPC-026 PARTIALLY IMPLEMENTED / EXACT-HEAD CI-VERIFIED for online B&B at default depth 2 and explicit depth limit 4 (prefix lengths 0–3) on the bounded rational fixture. Automatic full-depth policy, depths beyond prefix length 3, irrational multiquadratic differential oracle, general-oblique EPC, production integration, Independent Auditor acceptance and owner acceptance remain open. Stage 3 OPEN; ADR-006 OPEN; Implementation Gate NOT AUTHORIZED.
+
+### Current Stage 3 next action — supersedes EC34 action as of 2026-12-14
+
+Characterize the trade-off between relaxation depth and proof-search cost under the existing independent aggregate caps. Add deterministic measurements for node counts, assignment vertex bases, relaxation vertex bases, and certificate-search attempts at depths 2 and 4; then select an explicit bounded policy without silently changing the default. In parallel, specify the next independent-oracle strategy for irrational multiquadratic inputs. Do not claim a full-depth or production performance benefit from the current bounded fixture.
