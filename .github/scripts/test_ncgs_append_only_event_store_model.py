@@ -105,7 +105,7 @@ class AppendOnlyEventStoreModelTests(unittest.TestCase):
             second.snapshot.spec_hash,
             second.snapshot.events[:1],
         )
-        self.assertEqual(verify_event_chain(truncated.events,event_schema=SCHEMA)["errors"],())
+        self.assertEqual(verify_event_chain(truncated.events,event_schema=SCHEMA)["errors"],[])
         self.assertTrue(validate_store_snapshot(
             truncated,second.next_head_hash,second.next_sequence,SCHEMA
         ))
