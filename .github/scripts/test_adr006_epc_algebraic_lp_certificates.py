@@ -188,9 +188,16 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         )
         self.assertEqual(result["status"], "FEASIBLE")
         records = result["certificate_bundle"]["assignments"]
-        self.assertEqual(len(records), 4)
-        self.assertEqual(sum(r["status"] == "OPTIMAL" for r in records), 1)
-        self.assertEqual(sum(r["status"] == "INFEASIBLE" for r in records), 3)
+        tree = result["search_tree_certificate"]
+        self.assertEqual(len(records), tree["leaf_count"])
+        self.assertLess(len(records), tree["assignment_count"])
+        self.assertEqual(tree["assignment_count"], 4)
+        self.assertGreater(tree["pruned_node_count"], 0)
+        self.assertEqual(
+            sum(r["status"] == "OPTIMAL" for r in records),
+            result["feasible_assignments"],
+        )
+        self.assertTrue(any(r["status"] == "INFEASIBLE" for r in records))
         for record in records:
             expected = (
                 "ALGEBRAIC_DUAL_OPTIMALITY"

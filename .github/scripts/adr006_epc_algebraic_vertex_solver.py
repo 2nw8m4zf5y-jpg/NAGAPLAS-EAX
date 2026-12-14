@@ -617,7 +617,6 @@ def _run_online_branch_and_bound(
             "search_mode": "ONLINE_DEPTH_FIRST_BRANCH_AND_BOUND",
             "relaxation_candidate_bases": relaxation_candidate_bases,
             "assignment_candidate_bases": total_assignment_candidate_bases,
-            "max_total_combinations": max_total_combinations,
             "relaxation_depth_limit": max_relaxation_depth,
             "relaxation_certificate_attempts": relaxation_certificate_budget[0],
             "max_total_relaxation_certificate_combinations": max_total_relaxation_certificate_combinations,
@@ -1148,8 +1147,7 @@ def solve_coupled_algebraic_vertex_reference(
                 max_total_relaxation_combinations=max_total_relaxation_combinations,
                 max_relaxation_depth=max_relaxation_depth,
                 max_total_relaxation_certificate_combinations=max_total_relaxation_certificate_combinations,
-                max_combinations=max_combinations,
-                max_total_combinations=max_total_combinations):
+                max_combinations=max_combinations):
             return {
                 **result,
                 "status": NOT_CERTIFIED,
