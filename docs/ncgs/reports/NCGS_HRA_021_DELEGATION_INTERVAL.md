@@ -104,3 +104,8 @@ No implementation authorization or owner approval is inferred.
 ## 9. Register synchronization exact-head CI — E-084
 
 The HRA-021 report, finding, change ledger, requirements register and MTR rows T-277..T-280 were committed at EAX HEAD `e0f8d7762577dbb46c863edb4bad70e161d049e8`. Exact-head push run 49266957256/job 151575069978 passed 515 tests in 7.629s. NCGS PR run 49266977209/job 151575139857 passed 543 tests in 5.299s on merge checkout `8dc599385fe49da03b4706dc12c6f9305a05a49b`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD. GigaChat Runner PR validation 49266976930/job 151575140419 passed 543 tests in 3.454s; analyze skipped. All 11 delegation interval tests passed. MTR and HRA-021 synchronization is VERIFIED; AC-020 remains open.
+
+
+## 10. Post-report exact-head CI — E-084
+
+EAX HEAD `13500f1de72eb6103fe0e48d46b28ad6ed28f0fc` passed push run 49267518250/job 151576999404 (515 tests in 6.416s), NCGS PR run 49267530324/job 151577042967 (543 tests in 7.963s) on merge checkout `214eb952ab421b09a029fedb8c9c2837b32ad079`, and GigaChat Runner validation 49267530113/job 151577042534 (543 tests in 3.796s; analyze skipped). Exact push and PR identities were confirmed in logs. All 11 delegation interval tests passed. HRA-021/MTR synchronization VERIFIED; AC-020 remains NOT EXECUTED end-to-end.

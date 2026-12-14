@@ -604,3 +604,6 @@ HRA-020 evidence-register synchronization verified by E-082 on exact EAX HEAD cf
 
 
 HRA-021 register synchronization verified by E-084 on exact EAX HEAD e0f8d7762577dbb46c863edb4bad70e161d049e8: push 515 tests, NCGS PR 543 tests, GigaChat validation 543 tests, all SUCCESS. All 11 delegation interval tests passed. MTR rows T-277..T-280, F-021 and HRA-021 are synchronized. Time boundary remains HYPOTHESIS; AC-020 remains open.
+
+
+HRA-021 post-report synchronization verified by E-084 on exact EAX HEAD 13500f1de72eb6103fe0e48d46b28ad6ed28f0fc: push 515 tests, NCGS PR 543 tests, GigaChat validation 543 tests, all SUCCESS. MTR T-277..T-280 all cite E-083/E-084. Endpoint convention remains HYPOTHESIS; AC-020 remains open.
