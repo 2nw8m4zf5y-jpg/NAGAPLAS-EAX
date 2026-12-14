@@ -22,8 +22,8 @@ class BootstrapVariantTests(unittest.TestCase):
             if trace is not None:
                 self.assertLess(trace.index("owner_approve_exact_revision"),trace.index("activate"))
                 self.assertLess(trace.index("generate_final_manifest"),trace.index("activate"))
-    def test_candidate_precedes_distinct_final_manifest(self):
-        trace,_=reachable(policy_options()["B+C"])
+    def test_candidate_precedes_distinct_final_manifest_on_rev020_exception_path(self):
+        trace,_=reachable(Policy("0.2.0","0.2.0",True,"provisional"))
         self.assertLess(trace.index("generate_candidate"),trace.index("generate_final_manifest"))
     def test_later_revision_cannot_inherit_one_time_exception(self):
         p=Policy("0.3.3","0.3.2",True,"provisional")
