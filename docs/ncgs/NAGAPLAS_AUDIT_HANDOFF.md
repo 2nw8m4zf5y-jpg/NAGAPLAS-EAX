@@ -166,3 +166,13 @@ Commit 037fae2b8150013213b195bbe0aa613c343b9c30 was read back. Current MTR has 2
 ## HRA-018 post-reconciliation verification — E-076
 
 EAX HEAD e6d9085fb4875959ab539daef89c6be03945f952 passed exact-head push CI 49263244698/job 151562306489 (473 tests in 4.028s), NCGS PR CI 49263258832/job 151562358237 (501 tests in 4.031s), and GigaChat Runner PR validation 49263258712/job 151562358629 (501 tests in 3.947s; analyze skipped). Push checked out exact HEAD; PR merge checkout 4261bda225ee83e9737a875d6bd3ba63d76e8027 has parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch HEAD e6d9085..., confirmed by logs. All runs emitted matching source spec_hash/raw SHA-256 75bee5d0a8d94878eea32b777e0dfadab545b67a2372878bf3bd92f8f756926a. MTR reconciliation VERIFIED by E-076. NCGS end-to-end acceptance remains OPEN.
+
+
+## HRA-019 — NCGS-F-019 evidence authorship / human attestation
+
+- Exact normative source: Documents Rev0.3.2, evidence-bundle schema blob f80c16400481b1e2ce878da0a720cb0d506785e9; §24.8 / AC-021.
+- Reproduced CE-019-A: AI actor + FAIL + provenance + no human attestation is accepted by source schema.
+- Reproduced CE-019-B: materially AI-assisted evidence represented as HUMAN with no author_type/provenance/attestation is accepted by source schema.
+- Added EAX-only candidate `docs/ncgs/candidate/evidence-bundle-ai-attestation-candidate.schema.json`, semantic oracle and 16 tests. Candidate requires author_type HUMAN/AI/MIXED; AI/MIXED require provenance and human attestation regardless of result.
+- E-077: push run 49264011186 (489 tests), NCGS PR run 49264023145 (517 tests), GigaChat validation 49264023168 (517 tests); all SUCCESS. Exact candidate HEAD 827204079c75cad7be16110a0db3d1a05b2f79e0; PR merge f1f6f40cdcf9cfbd69d6f32859e63f30d95373c5.
+- NCGS-F-019 HIGH / REQUIRED. Candidate NOT NORMATIVE; Documents unchanged; owner review required; AC-021 remains NOT SATISFIED.

@@ -298,3 +298,22 @@ The Master Test Register retained NOT EXECUTED / CI PENDING labels for multiple 
 Correction: HRA-018 reconciles 211 existing test rows to exact evidence IDs and explicitly marks broad end-to-end criteria PARTIAL or NOT EXECUTED where component tests do not satisfy the full acceptance scope. No test ID was invented, no failed evidence was deleted, and the historical stale labels remain recoverable in Git history.
 
 Status: CORRECTED / VERIFIED BY E-076. This is an auditor process finding, not an NCGS normative finding. E-075 is baseline CI for the pre-reconciliation HEAD only.
+
+
+## NCGS-F-019 — Evidence authorship does not guarantee human attestation for all AI/MIXED evidence (HIGH / REQUIRED)
+
+**Normative location:** Rev0.3.2 §24.8; AC-021.
+
+**Source location:** `contracts/NCGS/schemas/evidence-bundle.schema.json`, Documents source blob `f80c16400481b1e2ce878da0a720cb0d506785e9`.
+
+**Defect:** The schema requires `ai_provenance` only when `actor_type=AI` and requires `human_review_attestation_ref` only when `actor_type=AI AND result=PASS`. It has no `author_type` field. §24.8 requires a separate human attestation for AI-authored or materially AI-assisted evidence regardless of whether its result is PASS, FAIL, INCONCLUSIVE or another result.
+
+**Counterexamples:** CE-019-A: AI actor + FAIL + valid AI provenance + no attestation is accepted. CE-019-B: materially AI-assisted evidence represented as HUMAN with no author_type/provenance/attestation is accepted. Both were reproduced against the exact source schema in HRA-019 / T-268 / T-269.
+
+**Root cause:** actor/executor identity is used as a proxy for authorship class; the attestation condition is incorrectly narrowed to PASS results.
+
+**Correction:** EAX-only candidate introduces required `author_type` HUMAN/AI/MIXED; AI/MIXED require AI provenance and human attestation irrespective of result; AI actor must correspond to AI/MIXED authorship. Candidate schema, independent procedural oracle and 16 tests pass in E-077.
+
+**Limits:** Candidate is not normative. Signature authenticity, trusted reviewer authority, attestation-to-artifact byte binding and durable storage are not verified. Documents source and PR #4 were not changed.
+
+**Status:** SOURCE FALSE ACCEPTANCE VERIFIED / EAX CANDIDATE TESTED / OWNER REVIEW REQUIRED / AC-021 NOT SATISFIED.

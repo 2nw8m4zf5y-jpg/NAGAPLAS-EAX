@@ -61,3 +61,8 @@ The full requirement-to-acceptance-to-component-to-test-to-oracle-to-evidence ch
 ## HRA-018 — execution status clarification
 
 The Master Test Register has been reconciled against exact historical CI evidence. PASS in the MTR means the identified candidate test procedure executed successfully on its recorded research SHA; it does not mean the related NCGS acceptance criterion is satisfied. AC-016 and AC-017 remain NOT EXECUTED end-to-end; AC-018/022 remain NOT EXECUTED pending an owner-selected bootstrap policy and actual pilot/final-manifest execution; AC-019/020/021 remain NOT EXECUTED pending complete evidence-revocation and delegation-lifecycle coverage. See HRA-018 and the per-test limitations in NCGS-MTR-001.
+
+
+## NCGS-F-019 — §24.8 / AC-021 evidence authorship and attestation
+
+The current source evidence-bundle schema does not fully enforce the normative rule: AI FAIL evidence may omit human attestation, and materially AI-assisted evidence may be represented as HUMAN without author_type or AI provenance. Exact counterexamples are recorded in HRA-019. EAX candidate introduces author_type HUMAN/AI/MIXED and requires provenance plus attestation for AI/MIXED regardless of result; candidate tests pass in E-077. This is a research candidate only. AC-021 remains NOT EXECUTED end-to-end pending authenticated reviewer, signature verification, exact artifact/diff binding and integration.

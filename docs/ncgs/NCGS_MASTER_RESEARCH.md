@@ -577,3 +577,8 @@ A live audit found stale NOT EXECUTED / CI PENDING labels for candidate suites a
 
 
 HRA-018 post-reconciliation verification: EAX HEAD e6d9085fb4875959ab539daef89c6be03945f952 passed push CI run 49263244698 (473 tests), NCGS PR run 49263258832 (501 tests) and GigaChat validation run 49263258712 (501 tests). Push checked out exact HEAD; PR merge parents verified. Evidence NCGS-E-076. MTR reconciliation is VERIFIED; NCGS AC-016..AC-022 end-to-end statuses remain open as stated in HRA-018.
+
+
+## HRA-019 — Evidence authorship and human-attestation false acceptance
+
+The exact Documents evidence-bundle schema accepts (1) AI-authored FAIL evidence without human attestation and (2) materially AI-assisted evidence encoded as HUMAN without author_type, AI provenance or attestation. Both counterexamples were reproduced. §24.8 requires AI/MIXED provenance and separate human review attestation regardless of result. EAX-only candidate schema adds author_type HUMAN/AI/MIXED and requires provenance plus attestation for AI/MIXED. A separate procedural oracle and 16 tests passed in E-077. NCGS-F-019 is HIGH / REQUIRED. Candidate is NOT NORMATIVE; Documents untouched; AC-021 remains NOT SATISFIED.
