@@ -221,3 +221,11 @@ All 21 witness backend tests passed. T-233's restore fixture now clears stale WA
 
 
 | NCGS-CHG-043 | Add independent cross-record verifier for human attestation identity, artifact hashes and reviewed diff | EAX RESEARCH VERIFIER IMPLEMENTED / EXACT-HEAD CI VERIFIED / NOT PRODUCTION | NCGS-F-024; HRA-024; T-290..T-293; E-091; §24.8 / AC-021 | EAX verifier, tests, MTR, evidence, findings, requirements, research and handoff | PASS — E-091 / E-092; production cryptographic trust and integration remain open | HRA-019 only checked a non-empty attestation reference. New checker resolves a supplied attestation object and compares record identities/artifact hashes/diff digest. No Documents change. |
+
+
+## NCGS-CHG-044 execution and corrective history — E-093 / E-094
+
+- Initial commit `228e6f9c61e499f6b1c915b66024e78e56fec33b` failed push/PR/GigaChat because two lifecycle test methods had an unexpected indent (Python ImportError at line 100). Failed evidence is retained in E-094; no failure was hidden.
+- Syntax correction commit `f5ba2c6cdd57dd71bfdab5074cb30ba1849a4c55` passed push run 49324238258/job 151775575951, PR run 49324255793/job 151775636088 and GigaChat run 49324255813/job 151775636630. This fixed test collection only; the lifecycle oracle self-comparison remained until the next correction.
+- Final research-oracle correction commit `6bb6a3e30485caf2cfc797bef0ba102fe70b291c` removes the event-self-hash fallback and requires externally supplied contract ID, revision and spec hash for every event type. Push run 49324597877/job 151776891701: 567 tests SUCCESS; PR run 49324616610/job 151776960048: 595 tests SUCCESS; GigaChat run 49324616561/job 151776958905: 595 tests SUCCESS (analyze skipped). Exact run SHA is the branch HEAD; PR merge checkout and parents are recorded in E-093.
+- T-294..T-300 are source-schema counterexample characterization, not conformance passes. T-301/T-302 are corrected oracle regression tests. No Documents source/schema change, no normative candidate promotion and no AC PASS.

@@ -110,3 +110,22 @@ The contract's verification-state list omits UNVERIFIED and BLOCKED, while the c
 This delta records cross-contract findings and corrections in EAX research only. No Documents contract, source schema, normative registry or protected branch was changed. No new official finding ID, acceptance PASS, owner decision, implementation authorization or production-conformance claim is assigned by this report.
 
 Next research focus: continue whole-contract test coverage across requirement-to-schema-to-oracle traceability, typed lifecycle evidence binding, review records, revision provenance, per-revision persistence and event-chain scope. The 52-field scan is represented by T-294; false-acceptance cases are represented by T-295..T-302 and await exact-head CI.
+
+
+## 8. Exact-head test execution and corrections — 2026-12-14
+
+The new EAX tests now run on exact HEAD `6bb6a3e30485caf2cfc797bef0ba102fe70b291c`:
+
+- Push run 49324597877 / job 151776891701: **567 tests, SUCCESS**, 7.719 seconds.
+- NCGS PR run 49324616610 / job 151776960048: **595 tests, SUCCESS**, 7.706 seconds. Checkout `e8407bbbd4680810ffcf0e2fa1f391f6d2ea5364`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` and branch HEAD `6bb6a3e...`.
+- GigaChat PR validation 49324616561 / job 151776958905: **595 tests, SUCCESS**, 5.739 seconds; analyze job skipped.
+
+The initial commit `228e6f9c61e499f6b1c915b66024e78e56fec33b` failed all three test jobs because of an unexpected indentation in the lifecycle test module (E-094). The syntax correction at `f5ba2c6cdd57dd71bfdab5074cb30ba1849a4c55` passed push/PR/GigaChat; a subsequent commit `6bb6a3e...` removed the self-comparison fallback and added fail-closed external identity checks. All failed attempts remain recorded.
+
+T-294..T-300 demonstrate source-schema false accepts: empty required strings, incomplete evidence references, duplicate baseline conflicts/contract revisions, unvalidated nested transition hash and revision, relation whitespace/target revision, delegation identity/scope/signature, human attestation fields and revocation references. These PASS only as counterexample reproduction, not normative conformance. T-301/T-302 pass as EAX oracle regression checks: every event kind requires external contract ID, revision and spec hash; missing identity and mismatches are rejected, including INITIALIZE and TRANSITION_REJECTED.
+
+**Baseline correction:** the initial delta incorrectly claimed that `manifest_sha256` lacked a SHA-256 pattern and that `graph_status` accepted arbitrary values. Exact current source shows a lowercase 64-hex pattern and enum `VALID|BLOCKED|INCOMPLETE`; those two claims are withdrawn. Remaining gaps are duplicate `unresolved_conflicts`, duplicate contract/revision pairs, non-SemVer `contracts[].revision` and unconstrained `contracts[].transition_head`.
+
+**Finding-ID correction:** references to official F-025/F-026 in the first delta were erroneous. The official Findings Register at that point ended at F-024. No F-025 or F-026 is assigned by this tranche.
+
+Documents push/PR CI on exact source HEAD `3250d017...` passed 13 tests (runs 49148371499 and 49148376907). EAX research tests do not alter Documents source/schema. MTR remains DRAFT / NOT FROZEN; no NCGS AC is closed.

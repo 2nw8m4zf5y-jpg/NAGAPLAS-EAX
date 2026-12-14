@@ -402,3 +402,12 @@ A separate research report records the full 2026-12-14 cross-contract scan and c
 ## Baseline-manifest evidence correction
 
 A fresh read of the exact EAX source mirror showed that the first whole-contract delta overstated two baseline-schema defects. The current schema DOES pattern-check `manifest_sha256` as 64 lowercase hexadecimal characters and DOES constrain `graph_status` to the enum `VALID|BLOCKED|INCOMPLETE` (although it omits an explicit `type`). Those two alleged defects are withdrawn. The remaining counterexamples are tested in NCGS-T-296: duplicate unresolved-conflict entries, duplicate contract/revision pairs, non-SemVer baseline revision and malformed transition_head. The nested contract item remains open to additional properties. This correction supersedes the earlier inaccurate wording; no source schema was changed.
+
+
+## CHG-044 exact-head test outcome and audit corrections — 2026-12-14
+
+The 52-field scan and concrete schema counterexamples are now reproduced in EAX CI. T-294..T-300 PASS only as defect-characterization tests: the seven source schemas accept the documented empty-string/duplicate/format counterexamples. They do not indicate conformance. The EAX lifecycle oracle self-comparison defect is corrected: missing external contract ID, revision or spec hash now fails closed, and mismatches are rejected for ordinary transitions, INITIALIZE and TRANSITION_REJECTED. T-301/T-302 pass as EAX research-oracle regressions, not production verification.
+
+Exact final SHA `6bb6a3e30485caf2cfc797bef0ba102fe70b291c`: push run 49324597877 (567 tests), NCGS PR run 49324616610 (595 tests), GigaChat PR run 49324616561 (595 tests); all SUCCESS, with GigaChat analyze skipped. Initial failed run 49323932048/49323952373/49323952341 is retained as E-094; root cause was a Python indentation error in the added test file, fixed at `f5ba2c6...` before the final semantic oracle correction.
+
+The baseline-manifest review also withdraws two inaccurate claims from the first whole-contract delta: `manifest_sha256` already has a 64-lowercase-hex pattern, and `graph_status` already has an enum restricting it to VALID/BLOCKED/INCOMPLETE. Remaining baseline gaps are separately characterized in T-296. No normative Documents artifact changed and no NCGS acceptance criterion is closed.

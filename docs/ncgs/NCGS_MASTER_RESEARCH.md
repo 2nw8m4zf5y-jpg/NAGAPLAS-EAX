@@ -641,3 +641,8 @@ The complete delta is recorded in `reports/NCGS_WHOLE_CONTRACT_RESEARCH_DELTA_20
 ## 2026-12-14 — baseline-manifest claim correction and counterexample tranche
 
 The initial whole-contract delta overstated two baseline schema gaps. Current source blob enforces a 64-lowercase-hex pattern for manifest_sha256 and constrains graph_status to VALID/BLOCKED/INCOMPLETE. Those claims are withdrawn. Remaining gaps are duplicate unresolved_conflicts, duplicate (contract_id, revision), unvalidated contracts[].revision and unvalidated contracts[].transition_head. T-294..T-302 characterize the seven-schema empty-string surface, concrete schema false accepts and lifecycle oracle expected-identity bypass. Exact-head GitHub CI pending.
+
+
+## 2026-12-14 — CHG-044 exact-head outcome
+
+T-294..T-300 now have exact-head EAX CI evidence for their source-schema counterexamples. These PASS statuses mean the current normative schemas accept the documented false-complete/empty-string/duplicate/format inputs; they are not conformance passes. T-301/T-302 now pass after correcting the EAX lifecycle oracle to require externally supplied `contract_id`, `contract_revision` and `spec_hash` for every event type. Exact EAX HEAD `6bb6a3e30485caf2cfc797bef0ba102fe70b291c`: push run 49324597877 (567 tests), PR run 49324616610 (595 tests), GigaChat run 49324616561 (595 tests), all SUCCESS; GigaChat analyze skipped. Initial indentation failure and syntax-only correction are retained in E-094. Baseline `manifest_sha256` pattern and `graph_status` enum claims from the first delta were withdrawn after exact source reread. Documents source/schema unchanged; no NCGS AC closed.
