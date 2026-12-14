@@ -883,18 +883,17 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
 
     def test_online_incumbent_improves_and_later_bound_prunes(self):
         field = MultiQuadraticField(())
-        zero, third, three_quarters, one = (
+        zero, third, half, one = (
             field.rational(0), field.rational(F(1, 3)),
-            field.rational(F(3, 4)), field.rational(1),
+            field.rational(F(1, 2)), field.rational(1),
         )
         forward = _pair_result(field, zero, (
             SimpleNamespace(lower=zero, upper=third,
-                            intercept=zero, slope=one),
-            SimpleNamespace(lower=third, upper=three_quarters,
-                            intercept=field.rational(F(-1, 3)),
-                            slope=field.rational(2)),
-            SimpleNamespace(lower=three_quarters, upper=one,
-                            intercept=field.rational(F(7, 6)), slope=zero),
+                            intercept=zero, slope=field.rational(F(1, 2))),
+            SimpleNamespace(lower=third, upper=half,
+                            intercept=zero, slope=field.rational(F(1, 2))),
+            SimpleNamespace(lower=half, upper=one,
+                            intercept=zero, slope=field.rational(F(1, 2))),
         ))
         reverse = _pair_result(field, zero)
         pairs = {("a", "b"): forward, ("b", "a"): reverse}
@@ -905,7 +904,7 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
             self, field, pairs, edges, {}, result
         )
         self.assertEqual(
-            _oracle_decode_element(result["candidate"]["delta"]), F(5, 12)
+            _oracle_decode_element(result["candidate"]["delta"]), F(2, 5)
         )
         tree = result["search_tree_certificate"]
         leaves = [node for node in tree["nodes"] if node["kind"] == "LEAF"]
@@ -917,6 +916,10 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         self.assertLess(
             max(node["visit_order"] for node in leaves),
             pruned[0]["visit_order"],
+        )
+        self.assertLess(
+            _oracle_decode_element(pruned[0]["relaxation_proof"]["upper_bound"]),
+            _oracle_decode_element(pruned[0]["incumbent_value"]),
         )
         self.assertTrue(verify_coupled_algebraic_certificate(
             pairs, edges, {}, result
