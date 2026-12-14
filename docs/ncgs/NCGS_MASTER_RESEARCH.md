@@ -574,3 +574,6 @@ Corrective commit 037fae2b8150013213b195bbe0aa613c343b9c30 was read back from th
 ## HRA-018 — Master Test Register execution-state reconciliation
 
 A live audit found stale NOT EXECUTED / CI PENDING labels for candidate suites already covered by exact-head CI. 211 existing MTR rows were reconciled against E-030, E-034, E-040, E-043, E-046, E-050, E-054, E-056, E-059, E-060, E-061, E-066, E-068, E-070 and E-073. T-023/T-024/T-026/T-027 are explicitly PARTIAL; T-025 is PASS only for same-Ubuntu Python/Node parity. AC-016..AC-022 end-to-end statuses are unchanged. Report: docs/ncgs/reports/NCGS_HRA_018_MTR_STATUS_RECONCILIATION.md. Baseline CI E-075 on HEAD e0777f24... passed 473 push / 501 PR / 501 GigaChat validation tests, but predates this reconciliation commit. No Documents change and no owner policy selected.
+
+
+HRA-018 post-reconciliation verification: EAX HEAD e6d9085fb4875959ab539daef89c6be03945f952 passed push CI run 49263244698 (473 tests), NCGS PR run 49263258832 (501 tests) and GigaChat validation run 49263258712 (501 tests). Push checked out exact HEAD; PR merge parents verified. Evidence NCGS-E-076. MTR reconciliation is VERIFIED; NCGS AC-016..AC-022 end-to-end statuses remain open as stated in HRA-018.

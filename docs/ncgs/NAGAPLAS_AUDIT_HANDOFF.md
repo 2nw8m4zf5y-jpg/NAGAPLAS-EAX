@@ -161,3 +161,8 @@ Commit 037fae2b8150013213b195bbe0aa613c343b9c30 was read back. Current MTR has 2
 - AC-016..AC-022 end-to-end acceptance remains open; no Documents source, main branch, owner decision, merge or release changed.
 - HRA-018 report: docs/ncgs/reports/NCGS_HRA_018_MTR_STATUS_RECONCILIATION.md.
 - Post-reconciliation exact-head CI is pending; E-075 is explicitly pre-reconciliation baseline evidence only.
+
+
+## HRA-018 post-reconciliation verification — E-076
+
+EAX HEAD e6d9085fb4875959ab539daef89c6be03945f952 passed exact-head push CI 49263244698/job 151562306489 (473 tests in 4.028s), NCGS PR CI 49263258832/job 151562358237 (501 tests in 4.031s), and GigaChat Runner PR validation 49263258712/job 151562358629 (501 tests in 3.947s; analyze skipped). Push checked out exact HEAD; PR merge checkout 4261bda225ee83e9737a875d6bd3ba63d76e8027 has parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch HEAD e6d9085..., confirmed by logs. All runs emitted matching source spec_hash/raw SHA-256 75bee5d0a8d94878eea32b777e0dfadab545b67a2372878bf3bd92f8f756926a. MTR reconciliation VERIFIED by E-076. NCGS end-to-end acceptance remains OPEN.

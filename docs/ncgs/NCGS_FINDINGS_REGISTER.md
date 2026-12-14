@@ -297,4 +297,4 @@ The Master Test Register retained NOT EXECUTED / CI PENDING labels for multiple 
 
 Correction: HRA-018 reconciles 211 existing test rows to exact evidence IDs and explicitly marks broad end-to-end criteria PARTIAL or NOT EXECUTED where component tests do not satisfy the full acceptance scope. No test ID was invented, no failed evidence was deleted, and the historical stale labels remain recoverable in Git history.
 
-Status: CORRECTED IN EAX WORKING BRANCH / POST-CHANGE CI PENDING. This is an auditor process finding, not an NCGS normative finding. E-075 is baseline CI for the pre-reconciliation HEAD only.
+Status: CORRECTED / VERIFIED BY E-076. This is an auditor process finding, not an NCGS normative finding. E-075 is baseline CI for the pre-reconciliation HEAD only.

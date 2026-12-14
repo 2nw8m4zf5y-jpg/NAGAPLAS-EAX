@@ -5,7 +5,7 @@ Mission: NAGAPLAS-NCGS-AUDIT-001
 Related: NCGS-MTR-001, EAX-REG-003, E-029..E-075, NCGS-AC-016..AC-022
 Normative source: Documents PR #4, Rev0.3.2, blob 2eab2b84e087d60aba96e736aa000d7ae119d95d
 Research branch baseline: e0777f24b24fac85a00b57844c7fc436f7e5d167
-Status: REGISTER RECONCILIATION APPLIED / POST-CHANGE CI PENDING / NCGS ACCEPTANCE OPEN
+Status: REGISTER RECONCILIATION VERIFIED BY E-076 / NCGS ACCEPTANCE OPEN
 
 ## 1. Finding
 
@@ -68,3 +68,14 @@ Only EAX audit artifacts were changed. No normative Documents file, Documents/ma
 ## 6. Required post-change verification
 
 The updated MTR, report, evidence, handoff, research and ledger records must be read back from the new branch HEAD. The EAX audit workflow must run on that exact HEAD and the PR merge tree. Its results must be recorded as a later evidence entry; E-075 is the pre-reconciliation baseline only.
+
+
+## 7. Post-reconciliation exact-head CI — E-076
+
+On EAX HEAD `e6d9085fb4875959ab539daef89c6be03945f952`:
+- Push run 49263244698 / job 151562306489: SUCCESS; 473 tests in 4.028s; CHECKED_OUT_SHA equals exact HEAD.
+- NCGS PR run 49263258832 / job 151562358237: SUCCESS; 501 tests in 4.031s; merge checkout `4261bda225ee83e9737a875d6bd3ba63d76e8027`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD `e6d9085fb4875959ab539daef89c6be03945f952`.
+- GigaChat Runner PR run 49263258712 / validate job 151562358629: SUCCESS; 501 tests in 3.947s; analyze skipped.
+- All three runs emitted the same spec_hash and raw SHA-256: `75bee5d0a8d94878eea32b777e0dfadab545b67a2372878bf3bd92f8f756926a`.
+
+The MTR execution-state reconciliation is VERIFIED on this exact research SHA and its PR merge tree. This verifies the configured test suite and register changes only; NCGS end-to-end acceptance remains open.
