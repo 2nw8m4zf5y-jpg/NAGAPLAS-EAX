@@ -1436,8 +1436,10 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
                         for part in original_parts if part in source_by_name
                     ]
                     try:
+                        # Case-insensitive lookup is only a locator aid. The
+                        # normalized entry below always emits the exact source line.
                         resolved_part, resolved_first, resolved_last = contract_resolve_quote_to_source(
-                            original_quote, quote_files
+                            original_quote, quote_files, case_sensitive=False
                         )
                     except ValueError:
                         resolved_part = None
