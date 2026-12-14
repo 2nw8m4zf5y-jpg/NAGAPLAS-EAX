@@ -462,6 +462,93 @@ The following A–Z items were materially exercised by the ADR-006 Stage 3 resea
 
 **Additional Stage 3 evidence (EC-ADR006-20261213-27):** explicit algebraic primal-feasibility, dual-optimality and normalized Farkas proof objects for every finite active-piece assignment; independent exact verifier reconstructs the LP and validates the field basis, all assignments and the global primary delta optimum. Exact code/test commit a40e3d2cdb15ea5e1c8ce956c2b7b4401febaea6, run 49144652133, validate SUCCESS, 343 tests in 76.472 seconds, all 10 algebraic certificate methods PASS, all 8 algebraic vertex methods PASS, all 7 ledger integrity methods PASS; analyze SKIPPED. Primary delta only; secondary tie-break and branch-and-bound remain open. No A–Z state transition. Relevant IDs: L01, L17, L18, O01, O03, O07, O09, O11, O14, P04, P05, Q02, Q03, Q05, Q08, Q09, R07, R08, R09, R10, R11, R12, S01, S02, S03, S05, S06, S07, S08, S09, S10, V01, V06, V07, V09, V10, W04, W05, W07, W08, W09, X03, X04, X05, X06, X07, X10, X14, X15, Y03, Y04, Y05, Y10.
 
+
+
+### NCGS Independent Audit Activity Mapping (2026-12-14; no A–Z state transitions)
+
+This mapping records material exercise of A–Z items by NCGS audit work HRA-014 through HRA-017. It is an activity/evidence index only. It does **not** mean any item's complete acceptance condition passed, and no imported state is changed.
+
+| ID | NCGS audit activity / limitation |
+|---|---|
+| `L01` | HRA-016 quorum-intersection inequalities and HRA-017 §24.4 byte-level hash rule formally specified; no NAGAPLAS geometry algorithm audited. |
+| `L17` | HRA-016 brute-force subset enumeration provides an independent combinatorial oracle for the quorum intersection formula; production geometry oracle independence remains outside this scope. |
+| `L18` | Counterexample 2-of-3 with one Byzantine replica: minimum quorum intersection is one, possibly only the Byzantine replica. |
+| `O01` | HRA-014, HRA-015, HRA-016 and HRA-017 added unit-level research tests; exact-head suite passed on NCGS PR head e0777f24. |
+| `O03` | Regression suites executed across corrected HRA-014/015 and HRA-016/017 revisions; failed T-233 fixture retained and corrected. |
+| `O07` | Exact combinatorial enumeration checked quorum intersection; §24.4 canonical byte transform checked by independent hash output. |
+| `O09` | Oracle boundaries explicitly recorded; arithmetic oracle is methodologically separate, but deployed witness custody independence remains NOT ESTABLISHED. |
+| `O11` | Exact commit SHA and workflow IDs bind repeatable results. |
+| `O14` | Regression checks include crash windows, retry, cross-process race, source-hash edge cases and register reconciliation. |
+| `P03` | Normative Documents source separated from EAX research prototypes, source mirrors, and non-normative witness/quorum proposals. |
+| `P04` | F-017/F-018 and §24.4/§27 traced to specific EAX model, canonicalizer and test artifacts; no production implementation claim. |
+| `P05` | Master Test Register updated through T-267 with exact requirement and evidence links. |
+| `P06` | Source-copy one-line drift and unaccounted MTR ID ranges 081–091 and 107–126 recorded; not silently normalized. |
+| `P07` | F-018 trust-domain, durable witness, anti-rollback and view-change requirements remain open/underspecified. |
+| `P08` | No new normative requirement or owner policy invented; Documents source unchanged. |
+| `P09` | All research changes isolated to authorized EAX research branch; exact findings, failed runs and corrective history retained. |
+| `Q01` | HRA-014 through HRA-017 specify witness model, SQLite prototype, quorum arithmetic and source hash procedure. |
+| `Q02` | Quorum formula and §24.4 canonicalization formalized. |
+| `Q03` | Sequence/head continuity, one-vote-per-sequence and quorum-intersection invariants specified. |
+| `Q04` | Expected-head, stream identity, sequence and predecessor preconditions exercised. |
+| `Q05` | Atomic event/metadata update, receipt and idempotent retry postconditions tested in prototype. |
+| `Q06` | Stale head, duplicate event, invalid JSON, tamper, invalid UTF-8 and quorum errors specified/tested. |
+| `Q07` | Witness prepare/commit/recovery and vote-lock states modeled; full distributed view-change remains open. |
+| `Q08` | Finite acceptance conditions added to MTR T-199..T-267. |
+| `Q09` | Exhaustive quorum subset oracle and exact §24.4 SHA-256 oracle implemented. |
+| `Q10` | Feasibility condition n≥3f+1 derived for Byzantine safety plus f-unavailable liveness; no topology selected. |
+| `R01` | Research divided into bounded HRA-014..HRA-017 deliverables, preserving prior checkpoint. |
+| `R02` | Prior EAX and Documents baselines, source blob and exact branch heads recorded. |
+| `R03` | Changed files and commit contents inspected. |
+| `R04` | Only EAX research artifacts and this operational activity ledger changed; Documents source/main excluded. |
+| `R07` | NCGS research remains isolated on research/ncgs-governance-audit-20261213. |
+| `R08` | Commit diffs and PR #96 head inspected; duplicate register rows corrected and read back. |
+| `R09` | Unit, regression, crash-injection and source canonicalization tests executed. |
+| `R10` | Push, NCGS PR and GigaChat Runner logs inspected at exact SHA. |
+| `R11` | Research delivered through existing Draft PR #96; no merge. |
+| `R12` | HRA reports, evidence, change ledger, findings and handoff updated. |
+| `S01` | Factual claims bound to Documents source, EAX blobs, CI logs and archived records. |
+| `S02` | Research and evidence bound to exact commit SHA. |
+| `S03` | CI checkout and PR merge parents verified against exact SHA. |
+| `S05` | Observed, inferred and hypothetical findings distinguished; T-233 root cause marked inferred. |
+| `S06` | PROVEN quorum arithmetic separated from VERIFIED CI, OBSERVED test results and UNKNOWN production custody. |
+| `S07` | Failed and successful workflow logs retained. |
+| `S08` | Test counts and specific test outcomes recorded. |
+| `S09` | PR #96 and workflow run IDs recorded in evidence register. |
+| `S10` | Oracle and trust-domain independence limits explicitly recorded as NOT ESTABLISHED. |
+| `T01` | Checkpoint reports HRA-014..HRA-017 prepared. |
+| `T02` | Normative source, EAX mirrors, reports, tests, ledger and evidence files read. |
+| `T03` | Changed files identified in exact commits. |
+| `T05` | T-199..T-267 test specifications and implementations registered. |
+| `T06` | Exact terminal outcomes and failed T-233 first run retained. |
+| `T08` | Owner policy, independent custody, metadata sidecar and MTR ID gaps remain open. |
+| `T09` | Same-host witness risk, anti-rollback, view-change and source provenance risks recorded. |
+| `T10` | Exact research branch, PR #96, source blob and CI checkpoint recorded. |
+| `U01` | EAX main and Documents main were not modified. |
+| `U02` | PR #96 and PR #4 remain open/draft; no PR merged. |
+| `V01` | Green CI explicitly not treated as proof of full NCGS or production architecture. |
+| `V03` | T-233 rollback assertion was not weakened; only restore fixture WAL/SHM cleanup was corrected. |
+| `V06` | SQLite and quorum artifacts are labeled research prototypes, not production-ready. |
+| `V07` | Test results are taken from observed workflow logs; timeout/failure not treated as PASS. |
+| `V08` | Source references and historical IDs not invented; unexplained gaps remain UNKNOWN. |
+| `V09` | Common-mode and trust-domain independence limits recorded. |
+| `V10` | Reported test counts and checked-out SHAs matched against workflow logs. |
+| `X10` | Push, PR and GigaChat CI outcomes analyzed. |
+| `X12` | Work resumed from the archived NCGS checkpoint without resetting earlier evidence. |
+| `X14` | Full configured regression suites passed on exact NCGS research head e0777f24. |
+| `X15` | Independent audit reports, proof notes, findings and handoff updated. |
+| `Y01` | NCGS audit scope and HRA sequence recorded. |
+| `Y02` | Active NCGS research branch recorded. |
+| `Y03` | Exact branch and code commit SHAs recorded. |
+| `Y04` | Latest applicable CI runs recorded. |
+| `Y05` | F-017/F-018, AC-016, MTR gaps and missing metadata sidecar remain visible. |
+| `Y06` | Quorum arithmetic result distinguished from deployment proposal and owner policy. |
+| `Y08` | Owner decisions on trust topology and lifecycle metadata remain blocked/not selected. |
+| `Y09` | EAX conversation archive and prior research checkpoint recovered. |
+| `Y10` | Current source, branches, PRs, files and CI re-read before reporting. |
+| `Z14` | Cross-session conversation archive and repository checkpoint restored; sequence gaps explicitly retained. |
+
+**NCGS evidence anchors:** research branch `research/ncgs-governance-audit-20261213`, head `e0777f24b24fac85a00b57844c7fc436f7e5d167`, Draft PR #96 OPEN / UNMERGED; Documents PR #4 OPEN / DRAFT / UNMERGED; normative source blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`; §24.4 spec_hash `75bee5d0a8d94878eea32b777e0dfadab545b67a2372878bf3bd92f8f756926a`. Latest exact-head runs: push `49258521293` (473 tests), NCGS PR `49258532918` (501 tests), GigaChat Runner PR `49258532940` (501 tests; analyze SKIPPED). Earlier dedicated evidence: HRA-014 E-066, HRA-015 E-068, HRA-016 E-070, HRA-017 E-073. Production witness custody, consensus, full NCGS acceptance and owner policy remain open.
+
 ## 5. Append-only transition history
 
 | Date | Event | State changes | Evidence |
@@ -487,6 +574,8 @@ The following A–Z items were materially exercised by the ADR-006 Stage 3 resea
 | 2026-12-13 | `EC-ADR006-20261213-25`: first multiquadratic coupled-LP constraint/vertex integration slice; exact Q(sqrt(2)) vertex, rational-field differential comparison, shared two-radical assembly and fail-closed cap. | **None.** Research activity only; no A–Z state transition. | Commit `7bae4a8660cf59f7fd16127f7a22264663acf867`; run `49139865261`; validate SUCCESS; 332 tests PASS; seven dedicated algebraic coupled-vertex methods PASS; analyze SKIPPED. Multi-radical full vertex search and algebraic certificates remain open. |
 | 2026-12-13 | `EC-ADR006-20261213-26`: aggregate algebraic vertex-search work cap; preflight assignment-count × candidate-basis budget and invalid-limit rejection. | **None.** Research activity only; no A–Z state transition. | Commit `5960f0ce22aa8b8277cb2bc26d6958e69a6186b5`; run `49140922668`; validate SUCCESS; 333 tests PASS; eight dedicated algebraic coupled-vertex methods PASS; analyze SKIPPED. |
 | 2026-12-13 | `EC-ADR006-20261213-27`: multiquadratic primal/dual/Farkas proof objects and independent exact verifier; complete finite assignment coverage and global primary delta proof. | **None.** Research activity only; no A–Z state transition. | Commit `a40e3d2cdb15ea5e1c8ce956c2b7b4401febaea6`; run `49144652133`; validate SUCCESS; 343 tests PASS; 10 algebraic certificate methods PASS; analyze SKIPPED. Secondary tie-break and branch-and-bound remain open. |
+
+| 2026-12-14 | `NCGS-AUDIT-ACTIVITY-001`: mapped HRA-014..HRA-017 work to the materially exercised A–Z items listed in §4. | **None.** Activity mapping only; all 306 imported states remain unchanged. | NAGAPLAS-EAX branch `research/ncgs-governance-audit-20261213` head `e0777f24b24fac85a00b57844c7fc436f7e5d167`; PR #96; HRA-014 E-066, HRA-015 E-068, HRA-016 E-070, HRA-017 E-073; latest push/PR/GigaChat runs `49258521293`, `49258532918`, `49258532940`. |
 
 Future entries must record previous state, new state, reason, exact acceptance procedure, artifact identity, test/CI evidence, and limitations. Never erase prior transitions.
 
