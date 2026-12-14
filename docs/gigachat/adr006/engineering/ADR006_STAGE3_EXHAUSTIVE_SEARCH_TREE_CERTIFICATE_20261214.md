@@ -40,9 +40,9 @@ All four methods passed in the exact-head CI run. The same run passed all seven 
 
 ## 5. Proof boundary
 
-This implementation is deliberately **unpruned**. It provides explicit, independently verified complete Cartesian search-tree coverage but does not construct partial-node LP relaxations or prune any branch. Therefore:
+This implementation is deliberately **unpruned**. It provides explicit, independently verified complete Cartesian search-tree coverage and completes the EPC-027 finite-tree certificate requirement for the declared model, but it does not construct partial-node LP relaxations or prune any branch. Therefore:
 
-- EPC-027: PARTIALLY IMPLEMENTED / CI-VERIFIED for the unpruned exhaustive-tree coverage component.
+- EPC-027: IMPLEMENTED / EXACT-HEAD CI-VERIFIED for the declared finite bounded multi-pair algebraic model, including complete unpruned tree coverage plus the existing primary and secondary proof objects/verifier. Integration review, independent audit and owner acceptance remain open.
 - EPC-026 safe branch-and-bound: NOT IMPLEMENTED.
 - Partial-node dual upper-bound and Farkas pruning proofs: NOT IMPLEMENTED.
 - Equal-bound retention and secondary-bound pruning: NOT IMPLEMENTED.
