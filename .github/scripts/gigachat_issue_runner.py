@@ -620,6 +620,10 @@ def contract_output_issues(answer_text, files):
                     issues.append("FINDING EVIDENCE ADDENDUM для " + finding_id + " содержит недопустимый диапазон " + f"{part}:{first}-{last}")
                     citations_valid = False
                     continue
+                if last - first + 1 > 10:
+                    issues.append("FINDING EVIDENCE ADDENDUM для " + finding_id + " citation превышает десять локальных строк")
+                    citations_valid = False
+                    continue
                 quote_for_comparison = re.sub(r"\s+", " ", (quote or "").replace(chr(96), "")).strip().rstrip(".")
                 normalized_cited_text = re.sub(r"\s+", " ", (cited_text or "").replace(chr(96), "")).strip()
                 if quote_for_comparison and quote_for_comparison in normalized_cited_text:
@@ -676,6 +680,9 @@ def contract_output_issues(answer_text, files):
         for citation in finding_citations:
             part = citation.group(1)
             first, last = int(citation.group(2)), int(citation.group(3))
+            if last - first + 1 > 10:
+                issues.append("Finding " + finding_id + " citation превышает десять локальных строк")
+                continue
             cited_text = range_text(part, first, last)
             if cited_text is not None and quote and quote in cited_text:
                 quote_verified = True
@@ -1694,6 +1701,7 @@ def contract_prompt_original_source_policy(original_prompt, finding_id, files):
             and first in numbered
             and last in numbered
             and all(number in numbered for number in range(first, last + 1))
+            and last - first + 1 <= 10
         ):
             has_valid = True
             break
@@ -1741,6 +1749,7 @@ def contract_strip_invalid_finding_citations_from_retry_prompt(original_prompt, 
                 and first in numbered
                 and last in numbered
                 and all(number in numbered for number in range(first, last + 1))
+                and last - first + 1 <= 10
             ):
                 has_valid_local_locator = True
                 break
@@ -1772,7 +1781,7 @@ def contract_finding_evidence_retry_prompt(original_prompt, previous_answer, fin
     if invalid_original_range:
         exact_source_context = ""
         range_policy = (
-            "Исходная ссылка этого Finding недействительна в локальной нумерации. Не повторяй её. "
+            "Исходная ссылка этого Finding недопустима: она отсутствует в локальной нумерации или превышает десять строк. Не повторяй её. "
             "Исправь привязку: выбери одну локальную ссылку из любого переданного PART-файла, который непосредственно подтверждает Finding. "
             "Доступные PART-файлы: " + ", ".join(available_parts) + ". "
             "Полные исходники этих PART-файлов уже включены в исходный запрос выше. "
@@ -1817,7 +1826,8 @@ def contract_finding_evidence_retry_prompt(original_prompt, previous_answer, fin
         + "Если источник не подтверждает Finding, верни ровно две строки: UNSUPPORTED: <содержательная причина не короче 15 символов> "
         + "и REVIEWED SOURCE RANGE: PART-NNN.md:ПЕРВАЯ-ПОСЛЕДНЯЯ. Не возвращай одиночное UNSUPPORTED без причины. "
         + unsupported_range_policy
-        + "Reviewed source range не должен превышать тридцати последовательных локальных строк. "
+        + "Для UNSUPPORTED REVIEWED SOURCE RANGE допускает не более 30 последовательных локальных строк, а не весь PART-файл. "
+        + "Пример: PART-005.md:0001-0110 недопустим; выбери только один реально проверенный диапазон не длиннее PART-005.md:0001-0030. "
         + "Не включай цитату или дополнительные PART-ссылки в текст причины. "
         + "Не создавай новые Findings, severity, выводы или решения владельца. Не возвращай SOURCE COVERAGE ADDENDUM или другие разделы. "
         + "\n\nОБЯЗАТЕЛЬНЫЕ FINDING ID В ПОРЯДКЕ ВЫВОДА: " + manifest + ".\n\n"
@@ -1895,6 +1905,7 @@ def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_
                     first in numbered
                     and last in numbered
                     and all(number in numbered for number in range(first, last + 1))
+                    and last - first + 1 <= 10
                 ):
                     has_valid_local_range = True
                     break
@@ -1947,7 +1958,7 @@ def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_
             "Для каждого подтверждённого Finding укажи ровно одну локальную ссылку вида PART-NNN.md:ПЕРВАЯ-ПОСЛЕДНЯЯ на одну–десять последовательных строк. "
             + (
                 "Для Finding ID " + ", ".join(invalid_original_range_ids)
-                + " исходная ссылка не существует в локальной нумерации. Исправь привязку: выбери подтверждающий диапазон из любого переданного PART-файла; "
+                + " исходная ссылка отсутствует в локальной нумерации или превышает десять строк. Исправь привязку: выбери подтверждающий диапазон из любого переданного PART-файла; "
                 + "не повторяй ошибочную ссылку. Доступные PART-файлы: " + ", ".join(ordered_names) + ". "
                 if invalid_original_range_ids else
                 "Диапазон должен находиться в том же PART-файле и внутри исходного диапазона этого Finding. "
