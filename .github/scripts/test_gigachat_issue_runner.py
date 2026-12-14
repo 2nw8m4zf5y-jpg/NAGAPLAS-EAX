@@ -946,32 +946,32 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         original = "\n".join([
             "### BLOCKER FINDINGS",
             "1. **BLOCKER C02-B01: R-08 — first**",
-            "PART-003.md:7-28"
+            "PART-003.md:7-16"
         ])
         files = [("PART-003.md", "\n".join(
-            [f"{number:04d} | source line {number}" for number in range(7, 29)]
+            [f"{number:04d} | source line {number}" for number in range(7, 17)]
         ))]
         raw = ["\n".join([
             "### C02-B01",
             "**UNSUPPORTED**",
-            "Ссылка: PART-003.md:13-28",
+            "Ссылка: PART-003.md:13-16",
             "The cited counterexample does not establish the universal claim."
         ])]
         normalized = runner.contract_normalize_finding_addendum_entries(raw, files, original)
         self.assertIn("UNSUPPORTED: The cited counterexample does not establish the universal claim.", normalized[0])
-        self.assertIn("REVIEWED SOURCE RANGE: PART-003.md:13-28", normalized[0])
+        self.assertIn("REVIEWED SOURCE RANGE: PART-003.md:13-16", normalized[0])
         self.assertNotIn("ЦИТАТА:", normalized[0])
 
     def test_finding_entry_normalizer_accepts_inline_unsupported_reason(self):
         original = "\n".join([
             "### BLOCKER FINDINGS",
             "1. **BLOCKER C02-B01: R-08 — first**",
-            "PART-003.md:7-28"
+            "PART-003.md:7-16"
         ])
         files = [("PART-003.md", "\n".join(
-            [f"{number:04d} | source line {number}" for number in range(7, 29)]
+            [f"{number:04d} | source line {number}" for number in range(7, 17)]
         ))]
-        raw = ["### C02-B01\nUNSUPPORTED: This source does not establish the asserted universal condition.\nPART-003.md:13-28"]
+        raw = ["### C02-B01\nUNSUPPORTED: This source does not establish the asserted universal condition.\nPART-003.md:13-16"]
         normalized = runner.contract_normalize_finding_addendum_entries(raw, files, original)
         self.assertIn("UNSUPPORTED: This source does not establish the asserted universal condition.", normalized[0])
 
@@ -979,12 +979,12 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         original = "\n".join([
             "### BLOCKER FINDINGS",
             "1. **BLOCKER C02-B01: R-08 — first**",
-            "PART-003.md:7-28"
+            "PART-003.md:7-16"
         ])
         files = [("PART-003.md", "\n".join(
-            [f"{number:04d} | source line {number}" for number in range(7, 29)]
+            [f"{number:04d} | source line {number}" for number in range(7, 17)]
         ))]
-        raw = ["### C02-B01\nUNSUPPORTED\nPART-003.md:13-28"]
+        raw = ["### C02-B01\nUNSUPPORTED\nPART-003.md:13-16"]
         with self.assertRaisesRegex(ValueError, "substantive reason"):
             runner.contract_normalize_finding_addendum_entries(raw, files, original)
 
@@ -992,7 +992,7 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         original = "\n".join([
             "### BLOCKER FINDINGS",
             "1. **BLOCKER C02-B01: R-08 — first**",
-            "PART-003.md:7-28"
+            "PART-003.md:7-16"
         ])
         files = [("PART-003.md", "\n".join(
             [f"{number:04d} | source line {number}" for number in range(7, 41)]
@@ -1005,16 +1005,16 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         original = "\n".join([
             "### BLOCKER FINDINGS",
             "1. **BLOCKER C02-B01: R-08 — first**",
-            "PART-003.md:7-28"
+            "PART-003.md:7-16"
         ])
         files = [("PART-003.md", "\n".join(
-            [f"{number:04d} | source line {number}" for number in range(7, 29)]
+            [f"{number:04d} | source line {number}" for number in range(7, 17)]
         ))]
         addendum = "\n".join([
             "## FINDING EVIDENCE ADDENDUM",
             "### C02-B01",
             "UNSUPPORTED: The cited counterexample does not establish the universal claim.",
-            "REVIEWED SOURCE RANGE: PART-003.md:13-28"
+            "REVIEWED SOURCE RANGE: PART-003.md:13-16"
         ])
         issues = runner.contract_output_issues(original + "\n\n" + addendum, files)
         self.assertEqual([], [issue for issue in issues if "C02-B01" in issue or "FINDING EVIDENCE ADDENDUM" in issue])
@@ -1032,13 +1032,13 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         original = "\n".join([
             "### BLOCKER FINDINGS",
             "1. **BLOCKER C02-B01: R-08 — first**",
-            "PART-003.md:7-28",
+            "PART-003.md:7-16",
             "2. **BLOCKER C02-B03: R-09 — second**",
-            "PART-003.md:30-47"
+            "PART-003.md:30-39"
         ])
         self.assertEqual(
-            {"C02-B01": [("PART-003.md", 7, 28)],
-             "C02-B03": [("PART-003.md", 30, 47)]},
+            {"C02-B01": [("PART-003.md", 7, 16)],
+             "C02-B03": [("PART-003.md", 30, 39)]},
             runner.contract_finding_source_ranges(original)
         )
 
@@ -1046,10 +1046,10 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         original = "\n".join([
             "### BLOCKER FINDINGS",
             "1. **BLOCKER C02-B01: R-08 — first**",
-            "PART-003.md:7-28"
+            "PART-003.md:7-16"
         ])
         files = [("PART-003.md", "\n".join(
-            [f"{number:04d} | Original valid source line {number}." for number in range(7, 29)]
+            [f"{number:04d} | Original valid source line {number}." for number in range(7, 17)]
             + [
                 "0030 | Valid source line but outside the original Finding range.",
                 "0031 | Another line."
@@ -1064,13 +1064,13 @@ class DeterministicFindingCitationTests(unittest.TestCase):
         original = "\n".join([
             "### BLOCKER FINDINGS",
             "1. **BLOCKER C02-B01: R-08 — first**",
-            "PART-003.md:7-28"
+            "PART-003.md:7-16"
         ])
-        files = [("PART-003.md", "0026 | Exact source line.")]
+        files = [("PART-003.md", "0010 | Exact source line.")]
         normalized = runner.contract_normalize_finding_addendum_entries(
-            ["### C02-B01\nPART-003.md:26-26"], files, original
+            ["### C02-B01\nPART-003.md:10-10"], files, original
         )
-        self.assertIn("PART-003.md:26-26", normalized[0])
+        self.assertIn("PART-003.md:10-10", normalized[0])
         self.assertIn("Exact source line.", normalized[0])
 
     def test_retry_prompt_uses_original_finding_ranges_not_invalid_model_range(self):
@@ -3043,6 +3043,47 @@ class ContractContinuationTests(unittest.TestCase):
             )
         )
 
+
+class InvalidOriginalRangeConsistencyTests(unittest.TestCase):
+    def test_overwide_original_range_is_not_an_allowed_source_boundary(self):
+        report = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B01**",
+            "PART-007.md:62-74",
+            "### MAJOR FINDINGS",
+            "1. **ID: C02-M01**",
+            "PART-007.md:80-89"
+        ])
+        self.assertEqual(
+            {
+                "C02-B01": [],
+                "C02-M01": [("PART-007.md", 80, 89)]
+            },
+            runner.contract_finding_source_ranges(report)
+        )
+
+    def test_overwide_original_range_allows_reviewed_range_remap_to_another_part(self):
+        original = "\n".join([
+            "### BLOCKER FINDINGS",
+            "1. **ID: C02-B01**",
+            "Описание: physical union model lacks normative support.",
+            "Ссылка: PART-007.md:0062-0074"
+        ])
+        files = [
+            ("PART-007.md", "\n".join(
+                f"{number:04d} | Part seven line {number}." for number in range(1, 120)
+            )),
+            ("PART-005.md", "\n".join(
+                f"{number:04d} | Part five line {number}." for number in range(1, 150)
+            ))
+        ]
+        normalized = runner.contract_normalize_finding_addendum_entries(
+            ["### C02-B01\nUNSUPPORTED: The original locator exceeds the ten-line evidence bound.\nREVIEWED SOURCE RANGE: PART-005.md:1-30"],
+            files,
+            original
+        )
+        self.assertIn("UNSUPPORTED:", normalized[0])
+        self.assertIn("REVIEWED SOURCE RANGE: PART-005.md:1-30", normalized[0])
 
 class FindingSectionBoundaryTests(unittest.TestCase):
     def test_last_finding_block_excludes_following_sections_and_their_citations(self):
