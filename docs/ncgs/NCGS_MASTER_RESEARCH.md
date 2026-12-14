@@ -764,3 +764,14 @@ Limit: the resolver is callback-driven; no live GitHub API adapter and no comple
 ### HRA-026 Documents synchronization — E-118
 
 The NON-NORMATIVE HRA-026 memo is persisted and read back in Documents PR #4 at `contracts/NCGS/research/NCGS_AUDIT_SYNC_2026-12-14_HRA-026.md`; commit `67fedf396a6befb6e3ae4175267362ec724202de`, blob `d324af33ac43f909be4c79960f898092a129a179`. Documents push and PR validation each passed 13 tests (runs 49386147185/job 151997619065 and 49386162312/job 151997668903). Rev0.3.2 and historical Rev0.2.0 source blobs remain unchanged. Documents PR #4 remains OPEN / DRAFT / UNMERGED. T-320 remains PARTIAL; no NCGS AC closed.
+
+
+## HRA-027 — authenticated guard-context provenance (2026-12-14)
+
+**Finding:** NCGS-F-032 (HIGH), Issue #126. **Test:** T-321. **Result:** PARTIAL / EAX research candidate only.
+
+The public typed guard verifier now takes raw metadata/event bytes and independently expected identity plus externally trusted meta_hash/event_hash pins; it does not accept caller-supplied guard_context. It validates the metadata and candidate event schemas, recomputes RFC 8785 hashes, binds both records to the exact contract identity, requires metadata.current_transition_event_id to equal event.event_id, requires that event ID in lifecycle_event_refs, and checks metadata.lifecycle_state == event.to_state. It derives author_type from metadata and from_state from the exact event. Thirteen tests cover valid derivation, missing pins, forged author_type/from_state, stale event ID, missing event reference, projection mismatch, identity mismatch, AI approval attestation and duplicate JSON properties. The source schema permits AUTOMATION author_type; the evaluator now accepts that value without misclassifying it as AI/MIXED.
+
+Exact EAX HEAD `d389ad1215478980465ed27fe0a757f17d9fb09b`: push run 49391111660 (716 tests), NCGS PR run 49391126481 (744 tests), GigaChat validate run 49391126467 (744 tests), all SUCCESS. The PR merge checkout is `bf9db7c2cf9f8c1e1f3d466ba40a27568a69e443`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + exact branch head. Failed runs on `0a0e143...` and `e700380...` are retained; see E-112/E-119 and HRA-027.
+
+**Trust boundary:** trusted_meta_hash must be sourced from an independently verified baseline/registry and trusted_event_hash from an independently trusted event-chain checkpoint/witness. The verifier checks these pins but does not retrieve or authenticate their origin. No real metadata sidecars/event records exist in the Documents tree; live resolution remains NOT EXECUTED. T-320/T-321 remain PARTIAL; F-031 transition_head representation remains unresolved. No NCGS AC closed and no normative Documents artifact changed.

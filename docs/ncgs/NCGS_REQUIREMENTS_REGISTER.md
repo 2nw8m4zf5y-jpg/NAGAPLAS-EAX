@@ -105,3 +105,10 @@ The HRA-019 candidate validator checked only a non-empty attestation reference. 
 | §24.3 / §24.8 | Separation of initiator, decision-maker, record author, writer and signer | F-034 | T-325 / E-111 | UNDERSPECIFIED; NOT EXECUTED |
 
 No NCGS acceptance criterion is closed by this research mapping. The Master Test Register remains DRAFT / NOT FROZEN.
+
+
+## HRA-027 traceability delta — T-321 / F-032
+
+| Source clause | Requirement / control | Current observed state | Evidence / finding |
+|---|---|---|---|
+| Rev0.3.2 §§24.3, 24.4, 24.8 | Conditional lifecycle guard context must be bound to exact contract metadata and transition-event identity; AI/MIXED authorship cannot be replaced by caller assertion | EAX candidate derives `author_type` from metadata and `from_state` from event bytes; verifies JCS hashes against externally trusted pins and metadata/event projection binding. Thirteen tests PASS. Trusted-pin acquisition and real artifact resolution remain NOT EXECUTED. | NCGS-F-032 / T-321 / E-119 / HRA-027; PARTIAL, no AC closure |

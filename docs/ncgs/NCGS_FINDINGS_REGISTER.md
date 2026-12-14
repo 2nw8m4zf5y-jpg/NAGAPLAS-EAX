@@ -505,7 +505,7 @@ The baseline generator requires transition_head to be a SHA-256 string; the appr
 
 ## NCGS-F-032 — conditional lifecycle guards were not evaluated by the initial typed-reference resolver (HIGH / EAX CANDIDATE DEFECT, PARTIALLY CORRECTED)
 
-The policy defined conditional HUMAN_ATTESTATION for AI/MIXED approvals and WITHDRAWAL_IMPACT for selected withdrawal source states, but the initial resolver considered only unconditional required_kinds_by_event. EAX now evaluates explicit conditional_guards, requires explicit context, rejects missing/invalid context and never infers author_type from actor_type. T-319 / E-107. CORRECTED IN EAX CANDIDATE. Caller-supplied guard_context provenance/authenticity remains NOT VERIFIED (T-321).
+The policy defined conditional HUMAN_ATTESTATION for AI/MIXED approvals and WITHDRAWAL_IMPACT for selected withdrawal source states, but the initial resolver considered only unconditional required_kinds_by_event. EAX now evaluates explicit conditional_guards, requires explicit context, rejects missing/invalid context and never infers author_type from actor_type. T-319 / E-107. Conditional evaluation is corrected in the EAX candidate. T-321 now derives author_type/from_state from exact metadata/event bytes, verifies JCS hashes against independent pins, and binds event ID/state to the metadata projection. Thirteen candidate tests pass in exact-head CI (E-119). T-321 remains PARTIAL because trusted-pin acquisition is not integrated and real metadata/event records are absent. NCGS-F-032 remains OPEN / PARTIALLY CORRECTED IN EAX CANDIDATE; no independent closure.
 
 ## NCGS-F-033 — general review-record lifecycle has no source schema (MEDIUM / SOURCE MODEL GAP)
 
@@ -516,3 +516,8 @@ The contract describes review assignment, scope, findings, recommendations, owne
 Existing actor/decision/reviewer fields do not establish an unambiguous mapping among operation initiator, authorized decision-maker, record author, persistence writer and cryptographic signer. No inference from actor_type or author_type is permitted. T-317/T-325 / E-111. OPEN / UNDERSPECIFIED; owner-approved identity/authority model and cross-record tests are required.
 
 Historical ID clarification: earlier §4 statements that no F-025/F-026 IDs were assigned describe only the initial scan snapshot. F-025 was formally assigned later in §17. The provisional F-026 wording in the initial draft was non-official; the official F-026 above is the §24.6 baseline-provenance source-schema gap. No prior evidence or historical report is deleted.
+
+
+## NCGS-F-032 / T-321 provenance correction update — E-119
+
+The public typed-guard verifier no longer accepts caller-provided guard_context. It derives author_type from exact metadata bytes and from_state from exact event bytes; recomputes meta_hash/event_hash using RFC 8785 JCS; compares both to separately supplied trusted pins; checks shared contract identity; and binds the event ID and to_state to the metadata projection. The candidate event schema adds typed guard references without changing the Documents source schema. Thirteen regression tests pass on EAX HEAD d389ad1215478980465ed27fe0a757f17d9fb09b (push 716, PR 744, GigaChat validate 744). Trust-pin origin and live artifact resolution remain unverified; T-320/T-321 PARTIAL. See HRA-027 and E-119. Issue #126 remains OPEN; no independent verification or NCGS AC closure.

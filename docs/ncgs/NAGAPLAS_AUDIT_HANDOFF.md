@@ -2,7 +2,7 @@
 
 As of: 2026-12-14
 Mission: NAGAPLAS-NCGS-AUDIT-001
-Current task: continue holistic NCGS Rev0.3.2 research; HRA-018 reconciles MTR execution states, while full NCGS acceptance remains open.
+Current task: continue holistic NCGS Rev0.3.2 research; HRA-027 advances T-321 to PARTIAL with 13 passing candidate tests, while trusted-pin acquisition and full NCGS acceptance remain open.
 
 ## Normative source and authority
 
@@ -382,3 +382,18 @@ HRA-026's NON-NORMATIVE memo is persisted and read back in Documents PR #4:
 - Documents PR #4 remains OPEN / DRAFT / UNMERGED.
 
 EAX E-118 records final synchronized HRA-026 CI at HEAD `ea10f685464b7f84ed7640df7e0aa02d3af59f3c`: push 703, NCGS PR 731, GigaChat validate 731, all SUCCESS; analyze SKIPPED. The next code/research seam is T-321: authenticate guard_context from exact contract metadata and event identity. T-320 remains PARTIAL because the resolver has no live GitHub API adapter and the complete real artifact set was not resolved. MTR remains DRAFT / NOT FROZEN; no NCGS AC closed.
+
+
+## HRA-027 — T-321 authenticated guard-context provenance candidate
+
+- Finding: NCGS-F-032 (HIGH), GitHub Issue #126; engineering response ACKNOWLEDGED.
+- EAX HEAD: `d389ad1215478980465ed27fe0a757f17d9fb09b`.
+- T-321: PARTIAL. Thirteen new candidate tests pass; public verifier no longer accepts caller-supplied context.
+- Push run 49391111660/job 152015276359: 716 tests SUCCESS; exact branch checkout.
+- PR run 49391126481/job 152015329896: 744 tests SUCCESS; merge checkout `bf9db7c2cf9f8c1e1f3d466ba40a27568a69e443`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD.
+- GigaChat validate run 49391126467/job 152015329238: 744 tests SUCCESS; analyze SKIPPED.
+- Failed intermediate runs remain preserved: 49390757440, 49390769658, 49390769446, 49390946226, 49390963427, 49390963625.
+- Trust-pin origin is not authenticated by this helper; pins must come from a separately verified baseline/checkpoint. Live GitHub resolver and real metadata/event records are not yet available. T-320/T-321 remain PARTIAL; no AC closed.
+- No Documents normative source/schema changed. No independent audit handoff submitted because the real trust-pin acquisition path remains incomplete.
+
+Next: T-322, while preserving T-320/T-321 as open integration work.

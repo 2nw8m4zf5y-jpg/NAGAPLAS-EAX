@@ -329,3 +329,15 @@ The HRA-025 synchronization memo is persisted in the Documents PR #4 branch:
 - Read-back matched the exact memo blob. Documents push 49386147185/job 151997619065 and PR 49386162312/job 151997668903 each passed 13 tests.
 - Rev0.3.2 source blob `2eab2b84e087d60aba96e736aa000d7ae119d95d` and historical Rev0.2.0 source blob `d5daba603be0a4a0ee81073b936bedb9f8170b91` are unchanged.
 - Documents PR #4 remains OPEN / DRAFT / UNMERGED. Memo is research-only; no normative source/schema change, no approval and no NCGS AC closure.
+
+
+## 2026-12-14 — HRA-027 / T-321 research synchronization
+
+- EAX exact branch HEAD: `d389ad1215478980465ed27fe0a757f17d9fb09b`.
+- EAX candidate changes: authenticated guard-context public verifier, 13 new tests, candidate event schema extension, HRA-027 report, F-032/T-321/MTR/Evidence/Change Ledger/Master Research/Handoff synchronization.
+- Push run 49391111660/job 152015276359: 716 tests SUCCESS; exact checkout equals HEAD.
+- NCGS PR run 49391126481/job 152015329896: 744 tests SUCCESS; merge checkout `bf9db7c2cf9f8c1e1f3d466ba40a27568a69e443`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD.
+- GigaChat validate run 49391126467/job 152015329238: 744 tests SUCCESS; analyze SKIPPED.
+- Thirteen new T-321 provenance tests are visible as passing in the final logs. Failed intermediate CI runs remain preserved in E-119/HRA-027.
+- Documents Rev0.3.2 source blob `2eab2b84e087d60aba96e736aa000d7ae119d95d` and source schema blobs remain unchanged; Documents PR #4 remains OPEN / DRAFT / UNMERGED.
+- T-321 remains PARTIAL because independent trusted-pin acquisition and resolution of real metadata/event artifacts were not executed. No NCGS AC closed; no independent closure claimed.
