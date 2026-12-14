@@ -179,3 +179,11 @@ The prototype provides SQLite WAL/synchronous=FULL, immutable event-row triggers
 - EAX exact HEAD `6bb6a3e30485caf2cfc797bef0ba102fe70b291c`: push 49324597877/job 151776891701 SUCCESS, 567 tests; PR 49324616610/job 151776960048 SUCCESS, 595 tests; GigaChat 49324616561/job 151776958905 SUCCESS, 595 tests. GigaChat analyze skipped. PR merge checkout `e8407bbbd4680810ffcf0e2fa1f391f6d2ea5364`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD.
 - T-294..T-300 reproduce source-schema false accepts and are not conformance PASS. T-301/T-302 verify the corrected EAX oracle fails closed on missing/mismatched external contract identity.
 - Failed run and correction history preserved in E-094. No Documents normative source or schema changed; AC-001..AC-022 remain unclosed by this tranche.
+
+
+## 2026-12-14 — NCGS-T-303 source snapshot integrity gate
+
+- Active exact source mirror: `docs/ncgs/source/revisions/Rev0.3.2-candidate-02/source-manifest.json`, blob `1605ae18c2dbfd79918c693e7261a652fd1c0c6f`.
+- Pinned Documents source HEAD `3250d017b83ae67d3f2e97bdfa0fb4641f070054`; contract blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`.
+- New test recomputes Git blob SHA-1 for every manifested path, verifies no duplicate path entries and checks contract/test snapshot presence. T-303 pending exact-head EAX CI.
+- This preserves the historical Rev0.3.2 snapshot and verifies candidate-02 without modifying Documents. No normative status or AC result inferred.

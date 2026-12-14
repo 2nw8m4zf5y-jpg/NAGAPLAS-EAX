@@ -646,3 +646,8 @@ The initial whole-contract delta overstated two baseline schema gaps. Current so
 ## 2026-12-14 — CHG-044 exact-head outcome
 
 T-294..T-300 now have exact-head EAX CI evidence for their source-schema counterexamples. These PASS statuses mean the current normative schemas accept the documented false-complete/empty-string/duplicate/format inputs; they are not conformance passes. T-301/T-302 now pass after correcting the EAX lifecycle oracle to require externally supplied `contract_id`, `contract_revision` and `spec_hash` for every event type. Exact EAX HEAD `6bb6a3e30485caf2cfc797bef0ba102fe70b291c`: push run 49324597877 (567 tests), PR run 49324616610 (595 tests), GigaChat run 49324616561 (595 tests), all SUCCESS; GigaChat analyze skipped. Initial indentation failure and syntax-only correction are retained in E-094. Baseline `manifest_sha256` pattern and `graph_status` enum claims from the first delta were withdrawn after exact source reread. Documents source/schema unchanged; no NCGS AC closed.
+
+
+## 2026-12-14 — source snapshot integrity gate added
+
+Added MTR T-303 and `.github/scripts/test_ncgs_source_snapshot_integrity.py`. The test recomputes Git blob SHA-1 for every path in `Rev0.3.2-candidate-02/source-manifest.json`, checks path uniqueness/existence and pins the exact Documents source commit `3250d017b83ae67d3f2e97bdfa0fb4641f070054` and contract blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`. This is a provenance-integrity check, not contract conformance. CI pending. Historical Rev0.3.2 snapshot remains untouched.

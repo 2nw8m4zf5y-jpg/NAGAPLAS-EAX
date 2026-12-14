@@ -472,3 +472,10 @@ Four bounded test groups (T-290..T-293) were added after inspection showed the H
 | NCGS-T-302 | MANDATORY | Lifecycle oracle expected identity | INITIALIZE and TRANSITION_REJECTED with mismatched external identity | Both event types enforce external contract identity | EAX lifecycle semantic oracle | PASS — E-093 (EAX RESEARCH ORACLE ONLY) |
 
 The nine tests above separate two result classes. T-294..T-300 are characterization tests: PASS means the source-schema false acceptance was reproduced, not that the schema conforms. T-301..T-302 are corrective regression tests: PASS means the EAX research lifecycle oracle now rejects missing or mismatched externally supplied identity. No normative Documents schema or lifecycle implementation changed. EAX research oracle only; no NCGS AC is closed. MTR remains DRAFT / NOT FROZEN.
+
+
+## NCGS-CHG-045 — immutable source snapshot integrity
+
+| NCGS-T-303 | MANDATORY | Source provenance | Verify Rev0.3.2-candidate-02 source manifest, exact Documents commit/contract blob, unique manifested paths and every source Git blob SHA | All manifested files exist and match their declared Git blob SHA; manifest pins Documents HEAD 3250d017... | Independent Git blob SHA-1 recomputation | PENDING — exact-head EAX GitHub CI |
+
+This test protects source provenance only. The older Rev0.3.2 snapshot remains immutable history; candidate-02 is the current exact source mirror. No normative Documents artifact is modified. MTR remains DRAFT / NOT FROZEN.
