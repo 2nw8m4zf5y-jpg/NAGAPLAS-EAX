@@ -167,7 +167,7 @@ def make_decision_chain(event_type, include_ref=True, include_digest=True):
     owner_events={"approve","reject","reopen_for_revision","withdraw","reinstate"}
     for index,(kind,from_state,to_state) in enumerate(transitions, start=1):
         event=make_event(f"evt-{index}",index,previous_hash,kind,from_state,to_state)
-        is_target=(kind==event_type and index==len(transitions))
+        is_target=(kind==event_type and index==len(transitions)+1)
         if kind in owner_events and (not is_target or include_ref):
             event["owner_decision_ref"]="owner-decision-001"
         if kind in owner_events and (not is_target or include_digest):
