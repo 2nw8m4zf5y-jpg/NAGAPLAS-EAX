@@ -171,6 +171,11 @@ class SQLiteWitnessStoreTests(unittest.TestCase):
         second_raw, second_event = make_event("evt-2", 2, first.event_hash)
         self.store.append(second_raw, 1, first.event_hash)
         self.store.close()
+        # A database-file restore must not reuse WAL/SHM sidecars from the newer image.
+        for suffix in ("-wal", "-shm"):
+            sidecar = self.path + suffix
+            if os.path.exists(sidecar):
+                os.remove(sidecar)
         os.replace(backup, self.path)
         self.store = SQLiteWitnessStore(self.path, STREAM)
         with self.assertRaises(WitnessIntegrityError):
