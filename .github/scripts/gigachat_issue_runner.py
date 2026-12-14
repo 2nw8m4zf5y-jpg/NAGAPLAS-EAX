@@ -36,6 +36,7 @@ CONTRACT_SYSTEM = (
     "Для каждого существенного Finding укажи уникальный ID, ровно одну severity BLOCKER/MAJOR/MINOR/OBSERVATION и ровно одну ссылку PART-NNN.md:СТРОКА-СТРОКА на диапазон не более десяти соседних локальных строк, непосредственно подтверждающих Finding. "
     "В каждом Finding обязательно добавь ровно одну отдельную строку вида ЦИТАТА: «дословный непрерывный фрагмент из указанного диапазона». Цитата должна буквально находиться внутри диапазона, без пересказа, нормализации или добавленных слов; runner проверит её точное совпадение. "
     "Не повторяй ссылку в других полях и не добавляй дополнительные supporting-range citations. Если исходник не подтверждает Finding, явно пометь его UNSUPPORTED, дай краткое обоснование и укажи один проверенный диапазон внутри исходной ссылки этого Finding (не более тридцати строк); для UNSUPPORTED цитату не добавляй. "
+    "Если источник прямо помечает соответствующее правило как UNDERSPECIFIED, NOT PROVEN или OWNER CONTRACT CLARIFICATION REQUIRED, это подтверждает Finding о незакрытом правиле: сузь формулировку до точного отсутствующего определения и процитируй эту пометку, не объявляй Finding UNSUPPORTED лишь потому, что окончательное значение не задано. "
     "Формат отчёта: используй ровно десять заголовков уровня H2, каждый ровно один раз и строго в порядке: ## EXECUTIVE RESULT; ## SCOPE / SOURCE COVERAGE; ## CLAUSE REGISTER; ## FINDINGS; ## MATHEMATICAL / NUMERICAL REVIEW; ## DEPENDENCY MAP; ## OWNER DECISIONS; ## TEST ORACLE PROPOSALS; ## STATUS; ## NEXT SYNTHESIS INPUT. Не используй H1 и не дублируй разделы. "
     "Внутри ## FINDINGS используй только четыре заголовка уровня H3: ### BLOCKER FINDINGS, ### MAJOR FINDINGS, ### MINOR FINDINGS, ### OBSERVATION FINDINGS. Внутри каждого severity-раздела каждый Finding оформляй только нумерованным элементом списка: 1. **ID: C02-B01** — краткий заголовок; далее отдельные поля Статус, Описание, Ссылка, Последствие и Кандидатное исправление. Не используй заголовки Markdown для отдельных Findings. "
     "Каждый Finding ID должен встречаться ровно один раз во всём отчёте и находиться ровно в одном severity-разделе. Не копируй один Finding в несколько severity-разделов; если один дефект имеет несколько последствий, опиши их внутри одного Finding. Не создавай искусственные новые ID для повторов. "
@@ -1848,9 +1849,17 @@ def contract_finding_evidence_retry_prompt(original_prompt, previous_answer, fin
             "Доступные PART-файлы: " + ", ".join(available_parts) + ". "
             "Полные исходники этих PART-файлов уже включены в исходный запрос выше. "
         )
-        unsupported_range_policy = (
-            "Если Finding действительно не подтверждается, reviewed source range можно выбрать из любого переданного PART-файла. "
-        )
+        retained_original_parts = [part for part in original_parts if part in available_parts]
+        if retained_original_parts:
+            unsupported_range_policy = (
+                "Если Finding действительно не подтверждается, REVIEWED SOURCE RANGE обязан оставаться в исходном PART-файле "
+                + ", ".join(retained_original_parts)
+                + "; не переходи на соседний PART только потому, что исходный номер строки оказался недопустимым. "
+            )
+        else:
+            unsupported_range_policy = (
+                "Если Finding действительно не подтверждается, reviewed source range можно выбрать из любого переданного PART-файла. "
+            )
     elif original_parts:
         exact_source_context = contract_retry_source_context(original_source_context, files or [])
         range_policy = (
@@ -1889,6 +1898,8 @@ def contract_finding_evidence_retry_prompt(original_prompt, previous_answer, fin
         + "и REVIEWED SOURCE RANGE: PART-NNN.md:ПЕРВАЯ-ПОСЛЕДНЯЯ. Не возвращай одиночное UNSUPPORTED без причины. "
         + unsupported_range_policy
         + "Для UNSUPPORTED REVIEWED SOURCE RANGE допускает не более 30 последовательных локальных строк, а не весь PART-файл. "
+        + "Если исходная ссылка указывает на существующий PART, но её локальный диапазон неверен, для UNSUPPORTED используй тот же PART и его фактическую границу из LOCAL LINE MANIFEST. "
+        + "Не используй полный файл как reviewed range; выбери один узкий проверенный диапазон не длиннее тридцати строк. "
         + "Пример: PART-005.md:0001-0110 недопустим; выбери только один реально проверенный диапазон не длиннее PART-005.md:0001-0030. "
         + "Не включай цитату или дополнительные PART-ссылки в текст причины. "
         + "Не создавай новые Findings, severity, выводы или решения владельца. Не возвращай SOURCE COVERAGE ADDENDUM или другие разделы. "
