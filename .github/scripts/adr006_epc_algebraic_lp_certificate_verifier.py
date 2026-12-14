@@ -644,7 +644,9 @@ def _verify_exhaustive_search_tree_certificate(
         return False
     if (type(max_search_tree_nodes) is not int or max_search_tree_nodes <= 0
             or type(max_total_relaxation_combinations) is not int
-            or max_total_relaxation_combinations <= 0):
+            or max_total_relaxation_combinations <= 0
+            or type(max_total_relaxation_certificate_combinations) is not int
+            or max_total_relaxation_certificate_combinations <= 0):
         return False
 
     piece_counts = [len(pair_map[pair]["pieces"]) for pair in ordered_pairs]
