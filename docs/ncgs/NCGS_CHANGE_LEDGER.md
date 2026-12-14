@@ -320,3 +320,8 @@ The owner-decision and approval-binding oracles previously used Python `json.loa
 **Evidence:** NCGS-T-310/T-311; E-104. Code commit `456a0727a1a89e118f95bdfd862d26d7c534d85e`; push 578 tests, PR 606 tests, GigaChat 606 tests, all SUCCESS. The exact CI logs show both new tests passing in all three contexts.
 
 **Boundary:** This corrects EAX research-verifier parsing. It does not modify Documents source/schemas, establish a production defect, resolve signature/authority verification, or close NCGS-AC-016/AC-013/AC-015.
+
+
+## NCGS-CHG-047 final synchronized-head verification — E-105
+
+After synchronizing T-310/T-311, E-104, F-025, Master Research, Document Sync, Audit Handoff and the whole-contract report, the exact synchronized EAX HEAD `7a3d4f9ebac8fa6de1c98a5bb268c6d4d79bbf4e` passed the complete suite: push 49358514915/job 151898837237 (578), PR 49358527082/job 151898885224 (606), GigaChat 49358527093/job 151898885715 (606), all SUCCESS. PR merge checkout `eade6624d14121a3edd21ed7f29166337bf51cfa`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD. This verifies the synchronized documentation and unchanged code/tests on that exact head. GigaChat analyze skipped. No Documents normative change; no NCGS AC closed.

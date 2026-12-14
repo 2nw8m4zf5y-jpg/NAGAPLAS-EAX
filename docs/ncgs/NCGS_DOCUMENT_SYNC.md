@@ -278,3 +278,12 @@ The prototype provides SQLite WAL/synchronous=FULL, immutable event-row triggers
 - PR run 49357928236/job 151896752707: 606 tests SUCCESS; merge checkout `1ea909f67c1effb4ee97b76de5c4c358819f3c0c`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD.
 - GigaChat run 49357928218/job 151896750143: 606 tests SUCCESS; analyze skipped.
 - Both new duplicate-key tests are visible as passing in all three job logs. E-104 is research-verifier regression evidence only; no NCGS AC closed.
+
+
+## 2026-12-14 — E-105 final synchronized-head verification
+
+- Exact EAX branch HEAD `7a3d4f9ebac8fa6de1c98a5bb268c6d4d79bbf4e` contains all NCGS-F-025 / T-310/T-311 code and register/report synchronization.
+- Push run 49358514915/job 151898837237: 578 tests SUCCESS; checkout exact synchronized HEAD.
+- PR run 49358527082/job 151898885224: 606 tests SUCCESS; merge checkout `eade6624d14121a3edd21ed7f29166337bf51cfa`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD.
+- GigaChat run 49358527093/job 151898885715: 606 tests SUCCESS; analyze skipped.
+- Both T-310/T-311 passed in all three logs. Documents source remains `3250d017b83ae67d3f2e97bdfa0fb4641f070054`; no normative file changed and no AC closed.

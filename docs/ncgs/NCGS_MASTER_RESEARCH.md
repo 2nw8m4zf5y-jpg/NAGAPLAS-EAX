@@ -707,3 +707,8 @@ Source and contract review identified a robustness defect in two EAX-only semant
 Added strict object-pairs parsing to both verifiers and two regression tests, NCGS-T-310/T-311. Each test includes a duplicate `decision_id` property, keeps the later value equal to the expected object, and updates the event digest to the exact ambiguous bytes. The verifier now returns `DECISION_BYTES_INVALID_JSON` before semantic binding. This is a research-oracle correction, not a normative-schema patch or proof of a production exploit.
 
 E-104 records exact CI on code HEAD `456a0727a1a89e118f95bdfd862d26d7c534d85e`: push 578 tests, PR 606 tests and GigaChat 606 tests, all SUCCESS; both new tests passed in all three job logs. PR merge checkout `1ea909f67c1effb4ee97b76de5c4c358819f3c0c`. Documents source HEAD remains `3250d017b83ae67d3f2e97bdfa0fb4641f070054`; no normative Documents file/schema changed. No NCGS acceptance criterion closed.
+
+
+## 2026-12-14 — E-105 final synchronized-head verification
+
+After the F-025 correction and all register/report updates, exact EAX HEAD `7a3d4f9ebac8fa6de1c98a5bb268c6d4d79bbf4e` passed push 578 tests, PR 606 tests and GigaChat 606 tests, all SUCCESS. Runs/jobs: 49358514915/151898837237, 49358527082/151898885224, 49358527093/151898885715. PR merge checkout `eade6624d14121a3edd21ed7f29166337bf51cfa`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD. The two duplicate-key regression tests passed in all three logs; GigaChat analyze skipped. This exact head contains the synchronized MTR, Evidence, Change Ledger, Findings, Master Research, Document Sync, Handoff and whole-contract report. Documents source remains `3250d017b83ae67d3f2e97bdfa0fb4641f070054`; no normative file changed and no AC closed.

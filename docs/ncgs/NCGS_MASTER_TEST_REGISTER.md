@@ -501,3 +501,8 @@ These are characterization tests for cross-section gaps/ambiguities. PASS means 
 | NCGS-T-311 | MANDATORY | F-025 | Supply approval-decision bytes containing a duplicate top-level JSON property while the last occurrence matches the separately supplied object and the event digest matches the exact bytes | Reject the ambiguous artifact before approval binding | Strict JSON object-pairs parser in approval-binding oracle | PASS — E-104; duplicate-key regression test executed in all three exact-SHA CI contexts |
 
 These tests verify EAX research-verifier behavior only. The duplicate-key rejection rule is explicitly stated in Rev0.3.2 §24.4 for JCS metadata/event hash inputs; this finding does not assert that the current owner-decision artifact schema itself is invalid or that a production lifecycle service accepted an ambiguous decision. No normative Documents artifact changed and no NCGS acceptance criterion closed.
+
+
+## Final synchronized-head confirmation — E-105
+
+T-310 and T-311 remain EAX research-verifier regression tests. The complete suite passed after the MTR, Evidence, Change Ledger, Findings, Master Research, Document Sync, Audit Handoff and whole-contract report were synchronized at exact EAX HEAD `7a3d4f9ebac8fa6de1c98a5bb268c6d4d79bbf4e`: push 578 tests, PR 606 tests, GigaChat 606 tests, all SUCCESS. E-105 records exact jobs and PR merge ancestry. No normative Documents artifact changed and no NCGS acceptance criterion closed.

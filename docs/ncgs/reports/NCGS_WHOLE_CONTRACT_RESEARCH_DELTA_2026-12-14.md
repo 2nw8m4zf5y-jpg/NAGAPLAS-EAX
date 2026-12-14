@@ -255,3 +255,15 @@ Both `ncgs_owner_decision_oracle.py` and `ncgs_approval_binding_oracle.py` now u
 ### Limits
 
 This establishes and corrects an EAX research-verifier defect. It does not prove that the normative decision schema itself violates a direct duplicate-key requirement, that a production lifecycle service accepted an ambiguous artifact, or that signature cryptography, authority resolution, trusted identity, durable event storage or end-to-end NCGS-AC-016 is verified. Documents source HEAD remains `3250d017b83ae67d3f2e97bdfa0fb4641f070054`; no normative Documents artifact changed. No NCGS acceptance criterion is closed.
+
+
+## 18. Final synchronized-head verification — E-105
+
+After the NCGS-F-025 correction and synchronization of all research registers, handoff and this report, exact EAX HEAD `7a3d4f9ebac8fa6de1c98a5bb268c6d4d79bbf4e` passed the complete configured suite:
+
+- Push run 49358514915/job 151898837237: 578 tests SUCCESS; exact checkout at synchronized HEAD.
+- NCGS PR run 49358527082/job 151898885224: 606 tests SUCCESS; merge checkout `eade6624d14121a3edd21ed7f29166337bf51cfa`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD.
+- GigaChat run 49358527093/job 151898885715: 606 tests SUCCESS; analyze skipped.
+- Both T-310 and T-311 duplicate-key regressions are visible as passing in all three logs.
+
+This confirms the synchronized EAX research package and unchanged test/code state on the exact branch head. It does not establish production verification, owner approval or NCGS acceptance-criterion closure. Documents source remains `3250d017b83ae67d3f2e97bdfa0fb4641f070054`; no normative Documents file/schema changed.

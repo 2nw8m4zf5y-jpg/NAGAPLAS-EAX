@@ -475,3 +475,6 @@ Exact EAX HEAD `ab910d438c12f0cf5138401bb52b0098cbd7d7d1` passed push 576 tests,
 **Limits:** EAX research-oracle defect only. No claim is made that the normative decision schema violates a directly stated duplicate-key rule, that a production service accepted such an artifact, or that signature cryptography, owner authority, trusted identity, durable storage or end-to-end AC-016 are verified. No Documents artifact changed. NCGS ACs remain open.
 
 **Status:** CORRECTED IN EAX RESEARCH / EXACT-SHA CI VERIFIED / NOT PRODUCTION / NO AC CLOSED.
+
+
+**Final synchronized-head confirmation — E-105:** After all research registers and the whole-contract report were synchronized, exact EAX HEAD `7a3d4f9ebac8fa6de1c98a5bb268c6d4d79bbf4e` passed push 578, PR 606 and GigaChat 606 tests, all SUCCESS. Runs/jobs: 49358514915/151898837237, 49358527082/151898885224, 49358527093/151898885715. PR merge checkout `eade6624d14121a3edd21ed7f29166337bf51cfa`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD. Both T-310/T-311 passed in all logs; GigaChat analyze skipped. This is final synchronized-head evidence, not production verification or AC closure.
