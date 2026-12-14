@@ -203,7 +203,7 @@ class TypedGuardEvidenceOracleTests(unittest.TestCase):
 
     def test_missing_conditional_guard_policy_fails_closed(self):
         event, resolver = event_with(self.records)
-        errors = _verify_typed_guard_evidence(event, IDENTITY, POLICY, resolver)
+        errors = verify_typed_guard_evidence(event, IDENTITY, POLICY, resolver)
         self.assertIn("CONDITIONAL_GUARD_POLICY_REQUIRED", errors)
 
     def test_conditional_guards_require_human_attestation_for_ai_authored_contract(self):
@@ -601,7 +601,10 @@ class AuthenticatedGuardContextTests(unittest.TestCase):
         self.assertEqual(errors, ())
 
     def test_automation_author_type_is_valid_context_but_does_not_trigger_ai_attestation(self):
-        event, resolver = event_with(self.records)
+        records = [
+            ("OWNER_DECISION", "decision-1", record("OWNER_DECISION", "decision-1")),
+        ]
+        event, resolver = event_with(records)
         event.update(event_type="approve", owner_decision_ref="decision-1")
         errors = _verify_typed_guard_evidence_with_context(
             event, IDENTITY, {"approve": {}}, resolver, {},
