@@ -109,3 +109,8 @@ The HRA-021 report, finding, change ledger, requirements register and MTR rows T
 ## 10. Post-report exact-head CI — E-084
 
 EAX HEAD `13500f1de72eb6103fe0e48d46b28ad6ed28f0fc` passed push run 49267518250/job 151576999404 (515 tests in 6.416s), NCGS PR run 49267530324/job 151577042967 (543 tests in 7.963s) on merge checkout `214eb952ab421b09a029fedb8c9c2837b32ad079`, and GigaChat Runner validation 49267530113/job 151577042534 (543 tests in 3.796s; analyze skipped). Exact push and PR identities were confirmed in logs. All 11 delegation interval tests passed. HRA-021/MTR synchronization VERIFIED; AC-020 remains NOT EXECUTED end-to-end.
+
+
+## 11. Final register synchronization — E-085
+
+The HRA-021 report/MTR/evidence synchronization at EAX HEAD `bda63f54dcf06117b0037955fbf559d9f924e0ca` passed push run 49267841477/job 151578114598 (515 tests in 6.416s), NCGS PR run 49267856966/job 151578167684 (543 tests in 7.963s), and GigaChat Runner validation 49267857049/job 151578167819 (543 tests in 3.796s). Push and PR merge identities were confirmed. E-085 records the final HRA-021 registry sync; endpoint convention remains HYPOTHESIS.

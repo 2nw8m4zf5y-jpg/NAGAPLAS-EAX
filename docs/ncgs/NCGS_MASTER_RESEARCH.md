@@ -607,3 +607,8 @@ HRA-021 register synchronization verified by E-084 on exact EAX HEAD e0f8d776257
 
 
 HRA-021 post-report synchronization verified by E-084 on exact EAX HEAD 13500f1de72eb6103fe0e48d46b28ad6ed28f0fc: push 515 tests, NCGS PR 543 tests, GigaChat validation 543 tests, all SUCCESS. MTR T-277..T-280 all cite E-083/E-084. Endpoint convention remains HYPOTHESIS; AC-020 remains open.
+
+
+## HRA-022 — Immutable evidence correction-link completeness
+
+§24.5 requires every correction to create a new evidence ID linked to the replaced record, but the closed source evidence-bundle schema has no record-kind or replacement-reference property. EAX candidate extends the HRA-019 schema with ORIGINAL/CORRECTION and replaces_evidence_id; independent graph oracle checks target existence, self-links, duplicates and cycles. Twelve tests passed in E-086. NCGS-F-022 MEDIUM / REQUIRED. Candidate NOT NORMATIVE; Documents unchanged; artifact-byte immutability and durable storage remain open.

@@ -425,3 +425,13 @@ Five tests (T-272..T-276) were added after CE-020-A demonstrated that the source
 | NCGS-T-280 | MANDATORY | F-021 / AC-020 | Invalid time inputs fail closed | Missing, malformed and timezone-naive timestamps rejected | Independent procedural temporal oracle | PASS — E-083 / E-084 |
 
 Four tests (T-277..T-280) were added after CE-021-A reproduced an inverted interval accepted by the source schema. The start-inclusive / expiry-exclusive convention is a candidate hypothesis only; no normative owner decision is implied.
+
+
+## NCGS-CHG-041 — immutable evidence correction links
+
+| NCGS-T-281 | MANDATORY | F-022 / §24.5 | Current schema cannot encode a correction link | Source schema accepts new evidence record without predecessor link | Exact source-schema validator probe | PASS (SCHEMA GAP REPRODUCED) — E-086 |
+| NCGS-T-282 | MANDATORY | F-022 / §24.5 | Candidate distinguishes ORIGINAL and CORRECTION records | CORRECTION requires replaces_evidence_id; ORIGINAL forbids it | Draft 2020-12 candidate schema validation | PASS — E-086 (EAX CANDIDATE ONLY) |
+| NCGS-T-283 | MANDATORY | F-022 / §24.5 | Independent oracle validates correction target | Missing target, self-reference and duplicate IDs rejected | Independent procedural graph oracle | PASS — E-086 |
+| NCGS-T-284 | MANDATORY | F-022 / §24.5 | Correction graph must be acyclic | Cyclic correction references rejected; acyclic chain accepted | Independent procedural graph oracle | PASS — E-086 |
+
+Four tests (T-281..T-284) were added after §24.5's correction-link rule was found unrepresentable in the closed source evidence-bundle schema. The candidate extends the HRA-019 schema; no existing test or source record was removed.

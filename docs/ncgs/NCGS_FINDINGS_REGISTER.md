@@ -347,3 +347,18 @@ Status: CORRECTED / VERIFIED BY E-076. This is an auditor process finding, not a
 **Limits:** Signature/key verification, authority, approval, scope, capabilities, revocation and production authorization integration remain unverified. Documents source was not modified.
 
 **Status:** SOURCE FALSE ACCEPTANCE VERIFIED / EAX SEMANTIC ORACLE TESTED / TIME BOUNDARY UNDERSPECIFIED / AC-020 NOT SATISFIED.
+
+
+## NCGS-F-022 — Evidence bundle cannot link a correction to its replaced record (MEDIUM / REQUIRED)
+
+**Normative location:** Rev0.3.2 §24.5.
+
+**Source location:** `contracts/NCGS/schemas/evidence-bundle.schema.json`, Documents source blob `f80c16400481b1e2ce878da0a720cb0d506785e9`.
+
+**Defect:** §24.5 requires corrections to create a new evidence ID and link to the replaced record. The closed evidence-bundle schema contains no record-kind or replacement-reference property, so a correction cannot be represented with a typed link in the evidence item.
+
+**Correction:** EAX-only candidate extends the HRA-019 evidence candidate with `record_kind=ORIGINAL|CORRECTION` and conditional `replaces_evidence_id`. An independent graph oracle checks target existence, self-reference, duplicate IDs and cycles. Twelve tests pass in E-086.
+
+**Limits:** Candidate is not normative. Artifact-byte immutability, signature authenticity, distributed uniqueness, atomic writes and durable storage are not verified. Documents source unchanged.
+
+**Status:** SOURCE SCHEMA GAP VERIFIED / EAX CANDIDATE TESTED / OWNER REVIEW REQUIRED.

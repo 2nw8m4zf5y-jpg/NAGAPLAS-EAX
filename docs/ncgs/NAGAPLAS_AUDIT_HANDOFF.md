@@ -220,3 +220,12 @@ EAX HEAD e0f8d7762577dbb46c863edb4bad70e161d049e8 passed push run 49266957256/jo
 ## HRA-021 post-report synchronization — E-084
 
 EAX HEAD 13500f1de72eb6103fe0e48d46b28ad6ed28f0fc passed push run 49267518250/job 151576999404 (515 tests in 6.416s), NCGS PR run 49267530324/job 151577042967 (543 tests in 7.963s), and GigaChat Runner PR validation 49267530113/job 151577042534 (543 tests in 3.796s; analyze skipped). Push checked out exact HEAD; PR merge checkout 214eb952ab421b09a029fedb8c9c2837b32ad079 has parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch HEAD 13500f1d..., confirmed by logs. All 11 delegation interval tests passed. HRA-021/MTR synchronization VERIFIED. Time boundary remains HYPOTHESIS; AC-020 NOT SATISFIED.
+
+
+## HRA-022 — NCGS-F-022 evidence correction link
+
+- Exact normative source: Documents Rev0.3.2, evidence-bundle schema blob f80c16400481b1e2ce878da0a720cb0d506785e9; §24.5.
+- Source schema has no record_kind or replacement-reference field; its closed root prevents a typed correction link.
+- EAX candidate extends the HRA-019 schema with record_kind ORIGINAL/CORRECTION and replaces_evidence_id; independent oracle checks target existence, self-reference, duplicates and cycles.
+- E-086: push run 49268092890 (527 tests), NCGS PR run 49268105437 (555 tests), GigaChat validation 49268105433 (555 tests); all SUCCESS. Exact candidate HEAD 6aa92627294056cb970feca07eeb86b878b780ec; PR merge a52337b85f0435454e98efa7c6d212ecbac00677.
+- Twelve new correction-link tests passed. NCGS-F-022 MEDIUM / REQUIRED; candidate NOT NORMATIVE; Documents unchanged.

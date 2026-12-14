@@ -212,3 +212,6 @@ All 21 witness backend tests passed. T-233's restore fixture now clears stale WA
 
 
 | NCGS-CHG-040 | Add delegation validity interval counterexample and independent semantic oracle | CANDIDATE IMPLEMENTED / REGISTER SYNC VERIFIED BY E-084 / NOT NORMATIVE | NCGS-F-021; HRA-021; T-277..T-280; E-083; §24.8 / AC-020 | EAX semantic oracle, tests, MTR, findings, requirements, research and handoff | PASS — E-083 / E-084; endpoint convention remains owner-controlled; post-report synchronization E-084 | Source schema accepts equal/reversed interval timestamps. Oracle enforces non-empty timezone-aware interval; start-inclusive/expiry-exclusive remains a candidate hypothesis. No Documents change. AC-020 remains NOT EXECUTED end-to-end. |
+
+
+| NCGS-CHG-041 | Add typed evidence correction links and independent replacement-graph validation | CANDIDATE IMPLEMENTED / EXACT-HEAD CI VERIFIED / NOT NORMATIVE | NCGS-F-022; HRA-022; T-281..T-284; E-086; §24.5 | EAX candidate evidence schema, semantic graph oracle, tests, MTR, findings, requirements, research and handoff | PASS — E-086; owner review required before Documents adoption | Closed source schema cannot encode the §24.5 correction link. Candidate distinguishes ORIGINAL/CORRECTION and checks graph integrity. No normative source or Documents schema changed. |

@@ -76,3 +76,8 @@ The current closed revocation schema can represent affected contracts but has no
 ## NCGS-F-021 — §24.8 / AC-020 delegation interval semantics
 
 The current delegation schema accepts individually valid date-time fields even when valid_from is equal to or later than expires_at. HRA-021 records the exact source-schema counterexample. An EAX-only semantic oracle rejects missing, malformed, timezone-naive, equal or reversed intervals and tests an injected evaluation instant; E-083 passes. The [valid_from, expires_at) boundary convention remains a hypothesis because §24.8 does not define endpoint inclusivity. AC-020 remains NOT EXECUTED end-to-end pending signature/authority, scope, revocation and production authorization verification.
+
+
+## NCGS-F-022 — §24.5 immutable evidence correction link
+
+The source evidence-bundle schema cannot represent the required link from a correction to the replaced evidence record. HRA-022 records the source schema gap. EAX-only candidate adds record_kind ORIGINAL/CORRECTION and replaces_evidence_id, with an independent acyclic reference-graph oracle; 12 tests pass in E-086. Candidate remains non-normative pending owner review. Durable immutability and atomic persistence remain unverified.
