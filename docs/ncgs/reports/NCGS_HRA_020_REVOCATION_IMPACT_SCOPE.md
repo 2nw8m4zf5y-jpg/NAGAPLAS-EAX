@@ -6,7 +6,7 @@ Finding: NCGS-F-020
 Change request: NCGS-CHG-039
 Normative source: Documents PR #4, Rev0.3.2, blob 2eab2b84e087d60aba96e736aa000d7ae119d95d
 Source schema: `contracts/NCGS/schemas/revocation-record.schema.json`, blob `c84e14f12e9d9283a14d398918b5b585ab909fd5`
-Status: SOURCE FALSE ACCEPTANCE REPRODUCED / EAX CANDIDATE AND REGISTER VERIFIED / NOT NORMATIVE
+Status: SOURCE FALSE ACCEPTANCE REPRODUCED / EAX CANDIDATE AND REGISTER VERIFIED BY E-082 / NOT NORMATIVE
 
 ## 1. Normative requirement
 
@@ -104,3 +104,8 @@ The candidate is a direct representation of the four impact categories named in 
 ## 8. Register synchronization exact-head CI — E-081
 
 The HRA-020 report, finding, change ledger, requirements register and MTR rows T-272..T-276 were committed at EAX HEAD `822597e6a8bfb1ece2d5ec6216b94f124f8601bf`. Exact-head push run 49266016499/job 151571820582 passed 504 tests in 7.993s. NCGS PR run 49266031112/job 151571871459 passed 532 tests in 5.360s on merge checkout `45e4a2249390c9b14b2f9370f0561f027dbcec4c`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD. GigaChat Runner PR validation 49266030973/job 151571872144 passed 532 tests in 15.387s; analyze skipped. All 15 revocation impact-scope tests passed. MTR and HRA-020 synchronization is VERIFIED; candidate remains non-normative and AC-019 remains open.
+
+
+## 9. Evidence-register synchronization — E-082
+
+E-082 records the exact-head CI for the HRA-020 report/evidence synchronization commit `cf1185a62dbf0a6629fb055ca2ca6fc2a5cf0049`: push run 49266304989/job 151572837964 passed 504 tests in 5.679s; NCGS PR run 49266320191/job 151572891192 passed 532 tests in 4.291s on merge checkout `16efd3618ef0ed8edaf4bdb49ded104d06d21927`; GigaChat Runner validation 49266320250/job 151572891304 passed 532 tests in 5.803s. Push and PR merge identities were confirmed in logs. The HRA-020 evidence/report register synchronization is VERIFIED. AC-019 remains NOT EXECUTED end-to-end.

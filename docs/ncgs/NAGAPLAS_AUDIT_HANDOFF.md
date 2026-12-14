@@ -205,3 +205,8 @@ EAX HEAD 822597e6a8bfb1ece2d5ec6216b94f124f8601bf passed push run 49266016499/jo
 - EAX-only temporal oracle requires timezone-aware timestamps and valid_from < expires_at; it evaluates an injected instant without reading system time.
 - E-083: push run 49266566934 (515 tests), NCGS PR 49266577923 (543 tests), GigaChat validation 49266577926 (543 tests); all SUCCESS. Exact candidate HEAD 317c0a796795936a1c08021e8eb57241bc002692; PR merge 0b351f75064c911f21a09d1288756e3c4d1233b3.
 - Eleven new tests passed. Start-inclusive / expiry-exclusive is HYPOTHESIS / owner confirmation required. NCGS-F-021 MEDIUM / REQUIRED; candidate NOT NORMATIVE; AC-020 NOT SATISFIED.
+
+
+## HRA-020 evidence-register synchronization — E-082
+
+EAX HEAD cf1185a62dbf0a6629fb055ca2ca6fc2a5cf0049 passed push run 49266304989/job 151572837964 (504 tests in 5.679s), NCGS PR run 49266320191/job 151572891192 (532 tests in 4.291s), and GigaChat Runner PR validation 49266320250/job 151572891304 (532 tests in 5.803s; analyze skipped). Push checked out exact HEAD; PR merge checkout 16efd3618ef0ed8edaf4bdb49ded104d06d21927 has parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch HEAD cf1185a6..., confirmed by logs. HRA-020 report/evidence synchronization VERIFIED. AC-019 remains NOT SATISFIED.
