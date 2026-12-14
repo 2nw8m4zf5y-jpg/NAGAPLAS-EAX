@@ -547,18 +547,6 @@ The Documents PR #4 source blob 2eab2b84e087d60aba96e736aa000d7ae119d95d exactly
 Documents PR #4 recursive tree has 35 entries and no NCGS metadata sidecar or lifecycle events directory/records. The README identifies metadata sidecars and lifecycle event records as incomplete. No canonical roadmap or A-Z operational ledger path was found in the recursive trees of EAX research or Documents PR #4; no A-Z item is claimed updated. Broader product roadmap linkage remains UNKNOWN pending the canonical roadmap source.
 
 
-## HRA-016 — Byzantine witness quorum arithmetic — E-070
-
-EAX code HEAD 3afe92d13e48e1c465e9dd079eae1b82fa21a004: push run 49255067325/job 151534499599 SUCCESS, 466 tests in 7.519s; NCGS PR run 49255081496/job 151534550750 SUCCESS, 494 tests in 4.951s; GigaChat Runner PR run 49255081570/job 151534550903 SUCCESS, 494 tests in 3.506s. All 20 HRA-016 tests passed, including exhaustive quorum-intersection enumeration for n≤7.
-
-Formal result: safe and available quorum threshold requires 2q−n≥f+1 and q≤n−f; feasible iff n≥3f+1; q_min=ceil((n+f+1)/2). This is arithmetic under stated assumptions, not a selected topology or consensus implementation. View-change, signatures and independent administration remain open.
-
-## NCGS source-copy provenance
-
-The Documents PR #4 source blob 2eab2b84e087d60aba96e736aa000d7ae119d95d exactly matches EAX source copy docs/ncgs/source/revisions/Rev0.3.2-candidate-02/NCGS_Contract_Governance_Standard_Rev0.3.2.md. The separate EAX copy under docs/ncgs/source/revisions/Rev0.3.2/ has blob ada08305479286482475d92a43a09bcbe681f9d6 and differs by exactly one line, line 1004: it says Rev0.3.1 where the Documents source says Rev0.3.2. Treat the latter path as a stale/historical snapshot, not as the normative source. It is retained unchanged; no silent overwrite. The Documents/main branch still lacks the NCGS source; the current normative working source is on Documents PR #4.
-
-Documents PR #4 recursive tree has 35 entries and no NCGS metadata sidecar or lifecycle events directory/records. The README identifies metadata sidecars and lifecycle event records as incomplete. No canonical roadmap or A-Z operational ledger path was found in the recursive trees of EAX research or Documents PR #4; no A-Z item is claimed updated. Broader product roadmap linkage remains UNKNOWN pending the canonical roadmap source.
-
 ## Master Test Register ID gaps — E-072
 
 IDs 081–091 and 107–126 are absent from the current register. The first gap is visible at commit 49e2b2df25da97514e880cde0824997c9458cdac (after contiguous 001–080 in e32928e7124d407271c53be97a5a7e6c2c313a76); the second is visible at commit 351b65676d360899ce35f766c178e15aa5c996b8 (after 092–106 in 08ee40cc12e8eb64de1e7af4c814e339c3bb6b23). No rationale is recorded in the register. Do not invent or backfill rows. Keep MTR DRAFT / NOT FROZEN pending provenance recovery.
@@ -571,3 +559,8 @@ Documents PR #4 source blob 2eab2b84e087d60aba96e736aa000d7ae119d95d exactly mat
 CI on EAX HEAD 4331c627d461bc30343b821e1c04d1a6b8a51228: push run 49257253705/job 151541969284 SUCCESS, 473 tests; NCGS PR run 49257264703/job 151542006426 SUCCESS, 501 tests; GigaChat Runner PR run 49257264539/job 151542005775 SUCCESS, 501 tests. All 7 source-hash tests passed; all three runs emitted the same spec_hash.
 
 The hash is a computed revision identifier only. It is not written to Documents because the metadata sidecar and lifecycle event record are absent and no owner-approved lifecycle event exists. No normative source change.
+
+
+## EAX-REG-002 — audit artifact duplicate normalization
+
+Self-audit of the synchronization commit found duplicate copies of HRA-016/source-provenance sections, duplicate T-241..T-260 rows, and exact duplicate CHG-032/CHG-033 and E-070/E-071 rows. The current MTR, findings, ledger, evidence and handoff are being normalized to unique canonical entries. Git commit 5d7655c8fc48ff247b28f2031afd4796703e27c3 preserves the pre-correction state. The initial E-068 pending row is retained as E-068-INITIAL, while final CI evidence remains E-068. This is an auditor synchronization defect, not an NCGS product finding. No underlying test or evidence result is discarded.

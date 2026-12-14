@@ -350,31 +350,11 @@ T-233 historical note: E-067 failed because the restore fixture did not clear th
 | NCGS-T-259 | MANDATORY | F-018/AC-016 | Certificate predecessor/sequence binding | Exact binding accepted; altered predecessor rejected | Certificate verifier model | PASS — E-070 |
 | NCGS-T-260 | MANDATORY | F-018/AC-016 | Boolean values passed as integer quorum parameters | Invalid parameter type rejected | Quorum arithmetic oracle | PASS — E-070 |
 
-| NCGS-T-241 | MANDATORY | F-018/AC-016 | Exhaustive quorum subset intersection for n≤7 | Minimum intersection equals max(0,2q−n) | Independent combinatorial oracle | PASS — E-070 |
-| NCGS-T-242 | MANDATORY | F-018/AC-016 | n=4, f=1 | Minimum safe/available quorum is q=3 | Quorum arithmetic oracle | PASS — E-070 |
-| NCGS-T-243 | MANDATORY | F-018/AC-016 | n=7, f=2 | Minimum safe/available quorum is q=5 | Quorum arithmetic oracle | PASS — E-070 |
-| NCGS-T-244 | MANDATORY | F-018/AC-016 | n=8, f=2 | Minimum safe/available quorum is q=6 | Quorum arithmetic oracle | PASS — E-070 |
-| NCGS-T-245 | MANDATORY | F-018/AC-016 | n<3f+1 | No quorum satisfies both Byzantine safety and f-failure availability | Quorum arithmetic oracle | PASS — E-070 |
-| NCGS-T-246 | MANDATORY | F-018/AC-016 | 2-of-3 with f=1 Byzantine replica | Unsafe: minimum intersection is only one | Quorum counterexample | PASS — E-070 |
-| NCGS-T-247 | MANDATORY | F-018/AC-016 | 3-of-4 with f=1 | Safe and available under stated assumptions | Quorum arithmetic oracle | PASS — E-070 |
-| NCGS-T-248 | MANDATORY | F-018/AC-016 | 2-of-3 with f=0 | Safe under zero-Byzantine assumption | Quorum arithmetic oracle | PASS — E-070 |
-| NCGS-T-249 | MANDATORY | F-018/AC-016 | Quorum below safety minimum | Profile infeasible | Quorum arithmetic oracle | PASS — E-070 |
-| NCGS-T-250 | MANDATORY | F-018/AC-016 | Quorum above n−f | Availability condition fails | Quorum arithmetic oracle | PASS — E-070 |
-| NCGS-T-251 | MANDATORY | F-018/AC-016 | Minimum quorum across n≤12 and all f<n | Returned quorum satisfies both inequalities or no feasible quorum exists | Quorum arithmetic oracle | PASS — E-070 |
-| NCGS-T-252 | MANDATORY | F-018/AC-016 | Exact vote retry | Same replica returns same vote | Replica vote ledger model | PASS — E-070 |
-| NCGS-T-253 | MANDATORY | F-018/AC-016 | Same replica votes conflicting digest at same sequence | ReplicaEquivocation | Replica vote ledger model | PASS — E-070 |
-| NCGS-T-254 | MANDATORY | F-018/AC-016 | Same replica votes next sequence | Next sequence vote allowed with prior digest as predecessor | Replica vote ledger model | PASS — E-070 |
-| NCGS-T-255 | MANDATORY | F-018/AC-016 | Certificate below q distinct replicas | QUORUM_THRESHOLD_NOT_MET | Certificate verifier model | PASS — E-070 |
-| NCGS-T-256 | MANDATORY | F-018/AC-016 | Duplicate replica IDs in certificate | DUPLICATE_REPLICA_VOTE | Certificate verifier model | PASS — E-070 |
-| NCGS-T-257 | MANDATORY | F-018/AC-016 | Certificate votes disagree on event digest | CONFLICTING_CERTIFICATE_BINDING | Certificate verifier model | PASS — E-070 |
-| NCGS-T-258 | MANDATORY | F-018/AC-016 | Unsafe quorum profile | QUORUM_PROFILE_NOT_SAFE_AND_AVAILABLE | Certificate verifier model | PASS — E-070 |
-| NCGS-T-259 | MANDATORY | F-018/AC-016 | Certificate predecessor/sequence binding | Exact binding accepted; altered predecessor rejected | Certificate verifier model | PASS — E-070 |
-| NCGS-T-260 | MANDATORY | F-018/AC-016 | Boolean values passed as integer quorum parameters | Invalid parameter type rejected | Quorum arithmetic oracle | PASS — E-070 |
 
 
 ## Test-ID continuity reconciliation — E-072
 
-Current register IDs are present in ranges 001–080, 092–106 and 127–260. Two unexplained gaps remain: 081–091 and 107–126. Historical comparison shows:
+Current register IDs are present in ranges 001–080, 092–106 and 127–267. Two unexplained gaps remain: 081–091 and 107–126. Historical comparison shows:
 - Commit e32928e7124d407271c53be97a5a7e6c2c313a76 had contiguous IDs 001–080.
 - Commit 49e2b2df25da97514e880cde0824997c9458cdac first showed the 081–091 gap; the register delta added only T-092.
 - Commit 08ee40cc12e8eb64de1e7af4c814e339c3bb6b23 had 092–106 present with the first gap.
@@ -393,3 +373,8 @@ The current register contains no explanation that either range is reserved, reti
 ## Source hash evidence — E-073
 
 The exact current source mirror computed spec_hash 75bee5d0a8d94878eea32b777e0dfadab545b67a2372878bf3bd92f8f756926a. Raw SHA-256 equals canonical SHA-256; source is UTF-8 without BOM and has LF line endings. This hash is recorded in EAX evidence only; the Documents metadata sidecar remains absent. Master Test Register remains DRAFT / NOT FROZEN.
+
+
+## EAX-REG-002 — duplicate row normalization
+
+A repeated synchronization introduced duplicate copies of T-241..T-260 in the current MTR. The current version retains one row per test ID; the duplicate-bearing version remains in Git history at commit 5d7655c8fc48ff247b28f2031afd4796703e27c3. No test definition or result was removed; duplicate copies were not independent tests. MTR remains DRAFT / NOT FROZEN.
