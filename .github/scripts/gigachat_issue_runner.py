@@ -1593,12 +1593,49 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
                 raise ValueError("Finding " + finding_id + " ссылается на непереданный источник " + part)
             if original_parts and part not in original_parts and not original_range_invalid:
                 raise ValueError("Finding " + finding_id + " UNSUPPORTED range leaves its originally cited PART file.")
+            numbered = source_by_name[part]["numbered"]
+            range_normalization_note = None
+            if (
+                first_line <= last_line
+                and all(number in numbered for number in range(first_line, last_line + 1))
+                and last_line - first_line > 29
+                and original_block
+            ):
+                # A model may return a reviewed range slightly wider than the
+                # 30-line policy even though the original Finding already
+                # identifies a narrower source window. Intersect the model's
+                # reviewed range with its own original citation and emit only
+                # that verified subset; never expand or move to another PART.
+                original_window_candidates = []
+                for original_citation in citation_pattern.finditer(original_block):
+                    original_part = original_citation.group(1)
+                    original_first = int(original_citation.group(2))
+                    original_last = int(original_citation.group(3) or original_first)
+                    original_numbered = source_by_name.get(original_part, {}).get("numbered", {})
+                    if (
+                        original_part == part
+                        and original_first <= original_last
+                        and all(number in original_numbered for number in range(original_first, original_last + 1))
+                    ):
+                        overlap_first = max(first_line, original_first)
+                        overlap_last = min(last_line, original_last)
+                        if overlap_first <= overlap_last:
+                            clipped_last = min(overlap_last, overlap_first + 29)
+                            original_window_candidates.append((overlap_first, clipped_last))
+                if original_window_candidates:
+                    first_line, last_line = max(
+                        original_window_candidates,
+                        key=lambda item: (item[1] - item[0], -item[0])
+                    )
+                    range_normalization_note = (
+                        "The submitted reviewed range was narrowed to its intersection with the original Finding citation "
+                        "to satisfy the 30-line limit."
+                    )
             if valid_original_ranges and not any(
                 allowed_part == part and first_line >= allowed_first and last_line <= allowed_last
                 for allowed_part, allowed_first, allowed_last in valid_original_ranges
             ):
                 raise ValueError("Finding " + finding_id + " reviewed range is outside its original Finding source range.")
-            numbered = source_by_name[part]["numbered"]
             if first_line > last_line or last_line - first_line > 29 or any(
                 number not in numbered for number in range(first_line, last_line + 1)
             ):
@@ -1606,6 +1643,8 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
             reason_parts = []
             if unsupported_marker.group(1).strip():
                 reason_parts.append(unsupported_marker.group(1).strip())
+            if range_normalization_note:
+                reason_parts.append(range_normalization_note)
             for line in lines[1:]:
                 if quote_pattern.match(line):
                     continue
