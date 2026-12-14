@@ -951,7 +951,7 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
     def test_online_depth_three_prefix_prunes_after_incumbent_update(self):
         field, pairs, edges = _depth_three_online_fixture()
         result = solve_coupled_algebraic_vertex_reference(
-            pairs, edges, {}, max_relaxation_depth=3
+            pairs, edges, {}, max_relaxation_depth=4
         )
         self.assertEqual(result["status"], "FEASIBLE", result)
         _assert_online_matches_exhaustive_oracle(
@@ -961,7 +961,7 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
             _oracle_decode_element(result["candidate"]["delta"]), F(2, 5)
         )
         tree = result["search_tree_certificate"]
-        self.assertEqual(tree["relaxation_depth_limit"], 3)
+        self.assertEqual(tree["relaxation_depth_limit"], 4)
         leaves = [node for node in tree["nodes"] if node["kind"] == "LEAF"]
         pruned = [node for node in tree["nodes"] if node["kind"] == "PRUNED_BOUND"]
         self.assertEqual([node["assignment_index"] for node in leaves], [0, 1])
@@ -973,14 +973,14 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
             _oracle_decode_element(pruned[0]["incumbent_value"]),
         )
         self.assertTrue(verify_coupled_algebraic_certificate(
-            pairs, edges, {}, result, max_relaxation_depth=3
+            pairs, edges, {}, result, max_relaxation_depth=4
         ))
 
     def test_online_depth_three_relaxation_budget_fails_closed(self):
         field, pairs, edges = _depth_three_online_fixture()
         result = solve_coupled_algebraic_vertex_reference(
             pairs, edges, {},
-            max_relaxation_depth=3,
+            max_relaxation_depth=4,
             max_total_relaxation_combinations=1,
         )
         self.assertEqual(result["status"], NOT_CERTIFIED)
