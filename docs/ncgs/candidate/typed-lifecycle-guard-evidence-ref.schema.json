@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nagaplas.example/ncgs/candidate/typed-lifecycle-guard-evidence-ref.schema.json",
+  "title": "NCGS Typed Lifecycle Guard Evidence Reference Candidate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "ref",
+    "sha256"
+  ],
+  "properties": {
+    "kind": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]{1,63}$"
+    },
+    "ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

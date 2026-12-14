@@ -1,0 +1,105 @@
+"""Research candidate verifier for NCGS §14.1 / §24.6 revision lineage.
+
+It validates predecessor existence, acyclic lineage and declared SemVer
+classification. It cannot infer whether a diff is semantically breaking,
+backward-compatible or editorial; that classification remains reviewed input.
+"""
+from __future__ import annotations
+
+import re
+from typing import Any, Iterable
+
+_SEMVER = re.compile(r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$")
+_CLASSIFICATIONS = {"MAJOR", "MINOR", "PATCH"}
+
+
+class RevisionLineageError(ValueError):
+    pass
+
+
+def _parse_revision(value: Any):
+    if not isinstance(value, str):
+        return None
+    match = _SEMVER.fullmatch(value)
+    return tuple(int(part) for part in match.groups()) if match else None
+
+
+def validate_revision_lineage(
+    candidate: dict[str, Any],
+    existing_records: Iterable[dict[str, Any]],
+) -> tuple[str, ...]:
+    errors = []
+    if not isinstance(candidate, dict):
+        return ("REVISION_CANDIDATE_MUST_BE_OBJECT",)
+    contract_id = candidate.get("contract_id")
+    revision = candidate.get("revision")
+    predecessor = candidate.get("predecessor_revision")
+    classification = candidate.get("change_classification")
+    if not isinstance(contract_id, str) or not contract_id.strip():
+        errors.append("CONTRACT_ID_REQUIRED")
+    current_version = _parse_revision(revision)
+    if current_version is None:
+        errors.append("REVISION_SEMVER_INVALID")
+
+    try:
+        records = list(existing_records)
+    except TypeError:
+        return tuple(sorted(set(errors + ["EXISTING_LINEAGE_MUST_BE_COLLECTION"])))
+    by_revision = {}
+    for index, record in enumerate(records):
+        if not isinstance(record, dict):
+            errors.append(f"EXISTING_LINEAGE_RECORD_INVALID:{index}")
+            continue
+        if record.get("contract_id") != contract_id:
+            errors.append(f"EXISTING_LINEAGE_CONTRACT_MISMATCH:{index}")
+            continue
+        existing_revision = record.get("revision")
+        if _parse_revision(existing_revision) is None:
+            errors.append(f"EXISTING_LINEAGE_REVISION_INVALID:{index}")
+            continue
+        if existing_revision in by_revision:
+            errors.append(f"DUPLICATE_REGISTERED_REVISION:{existing_revision}")
+            continue
+        by_revision[existing_revision] = record.get("predecessor_revision")
+
+    for start in by_revision:
+        visited = set()
+        current = start
+        while current is not None and current in by_revision:
+            if current in visited:
+                errors.append("EXISTING_REVISION_LINEAGE_CYCLE")
+                break
+            visited.add(current)
+            current = by_revision[current]
+        if current is not None and current not in by_revision:
+            errors.append(f"EXISTING_PREDECESSOR_NOT_REGISTERED:{current}")
+
+    if revision in by_revision:
+        errors.append("REVISION_ALREADY_REGISTERED")
+    if not records:
+        if predecessor is not None:
+            errors.append("INITIAL_REVISION_MUST_NOT_HAVE_PREDECESSOR")
+        if classification is not None:
+            errors.append("INITIAL_REVISION_CLASSIFICATION_MUST_BE_NULL")
+        return tuple(sorted(set(errors)))
+
+    if not isinstance(predecessor, str) or predecessor not in by_revision:
+        errors.append("PREDECESSOR_REVISION_NOT_REGISTERED")
+        previous_version = None
+    else:
+        previous_version = _parse_revision(predecessor)
+
+    if classification not in _CLASSIFICATIONS:
+        errors.append("CHANGE_CLASSIFICATION_INVALID")
+    elif current_version is not None and previous_version is not None:
+        major, minor, patch = previous_version
+        new_major, new_minor, new_patch = current_version
+        if classification == "MAJOR":
+            valid = new_major > major and new_minor == 0 and new_patch == 0
+        elif classification == "MINOR":
+            valid = new_major == major and new_minor > minor and new_patch == 0
+        else:
+            valid = new_major == major and new_minor == minor and new_patch > patch
+        if not valid:
+            errors.append("CHANGE_CLASSIFICATION_VERSION_INCREMENT_MISMATCH")
+    return tuple(sorted(set(errors)))
