@@ -139,3 +139,17 @@ All 21 HRA-015 tests passed. This provides evidence for this SQLite prototype's 
 - Unexplained ranges: 081–091 and 107–126.
 - First gap visible at commit 49e2b2df25da97514e880cde0824997c9458cdac (only T-092 added after 001–080); second at 351b65676d360899ce35f766c178e15aa5c996b8 (new rows start at T-127 after prior T-106).
 - No rationale in current register. No rows fabricated. MTR remains DRAFT / NOT FROZEN.
+
+
+## HRA-017 — source spec_hash
+
+- Exact normative working source: Documents PR #4, path contracts/NCGS/NCGS_Contract_Governance_Standard_Rev0.3.md, Git blob 2eab2b84e087d60aba96e736aa000d7ae119d95d.
+- Exact EAX mirror: docs/ncgs/source/revisions/Rev0.3.2-candidate-02/... (same Git blob SHA).
+- §24.4 spec_hash computed and CI-confirmed: `75bee5d0a8d94878eea32b777e0dfadab545b67a2372878bf3bd92f8f756926a`.
+- Raw SHA-256 equals canonical SHA-256; 76,574 bytes; 1,067 split lines; UTF-8 without BOM.
+- Three exact-head runs succeeded: push 473 tests, NCGS PR 501 tests, GigaChat PR 501 tests.
+- This hash is not yet recorded in a Documents metadata sidecar because that sidecar and lifecycle events are absent. No normative source update.
+
+## Test-register continuity blocker
+
+IDs 081–091 and 107–126 remain unexplained. Historical commit deltas show the first gap at 49e2b2df25da97514e880cde0824997c9458cdac and the second at 351b65676d360899ce35f766c178e15aa5c996b8. No rows were invented. Master Test Register remains DRAFT / NOT FROZEN.

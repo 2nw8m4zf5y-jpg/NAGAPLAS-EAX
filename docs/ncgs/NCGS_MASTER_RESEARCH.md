@@ -562,3 +562,12 @@ Documents PR #4 recursive tree has 35 entries and no NCGS metadata sidecar or li
 ## Master Test Register ID gaps — E-072
 
 IDs 081–091 and 107–126 are absent from the current register. The first gap is visible at commit 49e2b2df25da97514e880cde0824997c9458cdac (after contiguous 001–080 in e32928e7124d407271c53be97a5a7e6c2c313a76); the second is visible at commit 351b65676d360899ce35f766c178e15aa5c996b8 (after 092–106 in 08ee40cc12e8eb64de1e7af4c814e339c3bb6b23). No rationale is recorded in the register. Do not invent or backfill rows. Keep MTR DRAFT / NOT FROZEN pending provenance recovery.
+
+
+## HRA-017 — normative source spec_hash — E-073
+
+Documents PR #4 source blob 2eab2b84e087d60aba96e736aa000d7ae119d95d exactly matches the EAX candidate-02 mirror. The §24.4 canonicalizer and source probe passed all 7 tests. Exact spec_hash: 75bee5d0a8d94878eea32b777e0dfadab545b67a2372878bf3bd92f8f756926a. Raw SHA-256 is identical, confirming no BOM and no CRLF/bare-CR transformations were required. Source bytes: 76,574; splitlines count: 1,067.
+
+CI on EAX HEAD 4331c627d461bc30343b821e1c04d1a6b8a51228: push run 49257253705/job 151541969284 SUCCESS, 473 tests; NCGS PR run 49257264703/job 151542006426 SUCCESS, 501 tests; GigaChat Runner PR run 49257264539/job 151542005775 SUCCESS, 501 tests. All 7 source-hash tests passed; all three runs emitted the same spec_hash.
+
+The hash is a computed revision identifier only. It is not written to Documents because the metadata sidecar and lifecycle event record are absent and no owner-approved lifecycle event exists. No normative source change.

@@ -37,3 +37,12 @@ The test prints spec_hash, raw SHA-256, byte count and line count. Since the EAX
 The computed spec_hash is an immutable revision identifier only. It does not create the missing metadata sidecar, event chain, approval decision or lifecycle state. Documents/main still lacks the source; PR #4 remains DRAFT / OPEN / UNMERGED. NCGS remains PROPOSED / NOT OWNER-APPROVED.
 
 No Documents normative source is modified.
+
+
+## 5. Exact-head CI result — E-073
+
+EAX HEAD 4331c627d461bc30343b821e1c04d1a6b8a51228: push run 49257253705/job 151541969284 SUCCESS, 473 tests; NCGS PR run 49257264703/job 151542006426 SUCCESS, 501 tests; GigaChat Runner PR run 49257264539/job 151542005775 SUCCESS, 501 tests. All seven source-hash tests passed and all three runs emitted the same digest:
+
+`spec_hash = 75bee5d0a8d94878eea32b777e0dfadab545b67a2372878bf3bd92f8f756926a`
+
+Raw SHA-256 equals canonical SHA-256. The source has 76,574 raw bytes and 1,067 split lines. The digest is recorded in EAX evidence only; the Documents metadata sidecar is absent.

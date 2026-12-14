@@ -381,3 +381,15 @@ Current register IDs are present in ranges 001–080, 092–106 and 127–260. T
 - Commit 351b65676d360899ce35f766c178e15aa5c996b8 first showed the 107–126 gap; its register delta added T-127..T-135.
 
 The current register contains no explanation that either range is reserved, retired, superseded or moved. No missing test rows are reconstructed. Status: UNKNOWN / OPEN. Preserve both gaps and recover their provenance before freezing the Master Test Register.
+
+| NCGS-T-261 | MANDATORY | §24.4 | CRLF and bare CR normalization | Canonical bytes contain LF line endings only | Spec-hash oracle | PASS — E-073 |
+| NCGS-T-262 | MANDATORY | §24.4 | Preserve trailing spaces, tabs and blank lines | No whitespace trimming or blank-line collapse | Spec-hash oracle | PASS — E-073 |
+| NCGS-T-263 | MANDATORY | §24.4 | Preserve Unicode normalization form | NFC and NFD source sequences remain distinct | Spec-hash oracle | PASS — E-073 |
+| NCGS-T-264 | MANDATORY | §24.4 | UTF-8 BOM | BOM rejected | Spec-hash oracle | PASS — E-073 |
+| NCGS-T-265 | MANDATORY | §24.4 | Invalid UTF-8 | INVALID_UTF8 | Spec-hash oracle | PASS — E-073 |
+| NCGS-T-266 | MANDATORY | §24.4 | Non-byte source input | NORMATIVE_SOURCE_MUST_BE_BYTES | Spec-hash oracle | PASS — E-073 |
+| NCGS-T-267 | MANDATORY | §24.4/§27 | Current normative source mirror | Compute SHA-256 over canonical bytes and emit exact spec_hash | EAX candidate-02 exact mirror of Documents source | PASS — E-073 |
+
+## Source hash evidence — E-073
+
+The exact current source mirror computed spec_hash 75bee5d0a8d94878eea32b777e0dfadab545b67a2372878bf3bd92f8f756926a. Raw SHA-256 equals canonical SHA-256; source is UTF-8 without BOM and has LF line endings. This hash is recorded in EAX evidence only; the Documents metadata sidecar remains absent. Master Test Register remains DRAFT / NOT FROZEN.

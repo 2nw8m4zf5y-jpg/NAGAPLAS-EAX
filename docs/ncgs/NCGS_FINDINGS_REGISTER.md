@@ -284,3 +284,8 @@ The Documents PR #4 source blob 2eab2b84e087d60aba96e736aa000d7ae119d95d exactly
 ### EAX-REG-001 — Master Test Register ID gaps (INFORMATIONAL / GOVERNANCE)
 
 The current register contains IDs 001–080, 092–106 and 127 onward. Ranges 081–091 and 107–126 have no rows and no reservation/retirement/supersession note. The first gap appears in commit 49e2b2df25da97514e880cde0824997c9458cdac, where the only added row is T-092; the second appears in commit 351b65676d360899ce35f766c178e15aa5c996b8, where the new rows start at T-127 after the prior T-106. The historical reason is UNKNOWN. Do not infer missing tests or fabricate register rows. Master Test Register remains DRAFT / NOT FROZEN until provenance is recovered.
+
+
+### HRA-017 — exact NCGS spec_hash computed
+
+The §24.4 canonicalizer passed seven tests on exact source mirror. Documents PR #4 source and EAX candidate-02 have identical Git blob SHA 2eab2b84e087d60aba96e736aa000d7ae119d95d. Computed spec_hash: 75bee5d0a8d94878eea32b777e0dfadab545b67a2372878bf3bd92f8f756926a. Raw and canonical SHA-256 match. This does not fill the missing metadata sidecar or prove approval/lifecycle state. No Documents change.

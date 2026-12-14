@@ -45,3 +45,17 @@ No canonical roadmap or A-Z operational ledger path was found in the recursive t
 ## Conclusion
 
 The normative working source is unambiguous: Documents PR #4 source file, blob 2eab2b84e087d60aba96e736aa000d7ae119d95d. EAX candidate-02 is its exact mirror. The other Rev0.3.2 path is a stale one-line snapshot and must not be used for normative claims. No normative source or Documents branch was modified.
+
+
+## §24.4 spec_hash computation
+
+EAX candidate-02 exact mirror was processed by the §24.4 canonicalizer in CI. Result:
+
+- spec_hash: 75bee5d0a8d94878eea32b777e0dfadab545b67a2372878bf3bd92f8f756926a
+- Raw SHA-256: same value.
+- Raw bytes: 76,574.
+- splitlines count: 1,067.
+- UTF-8 BOM: absent (tested).
+- CRLF/bare CR: none required for canonicalization (raw and canonical digest identical).
+
+The Git blob SHA remains 2eab2b84e087d60aba96e736aa000d7ae119d95d. Git blob SHA and spec_hash are different identifiers. No metadata sidecar was created in Documents.
