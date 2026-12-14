@@ -280,3 +280,8 @@ Latest verified EAX research HEAD: `6bb6a3e30485caf2cfc797bef0ba102fe70b291c`. R
 ## Next bounded verification — NCGS-T-303
 
 Run `.github/scripts/test_ncgs_source_snapshot_integrity.py` through the EAX GitHub Actions workflow. It must prove the candidate-02 manifest's source commit and every manifested file SHA. If it fails, inspect the exact path/hash mismatch, correct the source snapshot/manifest only when justified by the Documents branch, and rerun push/PR/GigaChat. Do not overwrite the historical Rev0.3.2 snapshot. Then synchronize E-095 and update MTR T-303 / CHG-045. Continue the whole-contract matrix after this provenance gate; no acceptance closure is implied.
+
+
+## 2026-12-14 handoff — CHG-045 complete
+
+T-303 is VERIFIED by E-095. Active source snapshot `Rev0.3.2-candidate-02` is pinned to Documents HEAD `3250d017b83ae67d3f2e97bdfa0fb4641f070054` and every manifested file's Git blob SHA is checked in CI. Exact EAX test HEAD `33e63d3c3313e9bac900fc7c7c8b6e3e90e2805e`: push 570 tests, PR 598 tests, GigaChat 598 tests, all SUCCESS; analyze skipped. Read E-093..E-095 and MTR T-294..T-303 before continuing. Next focus remains whole-contract gaps not yet given exact counterexamples/tests: typed lifecycle guard evidence, general review-record persistence, revision/change-classification provenance, per-revision event-chain paths, actor/writer authority and verification-state vocabulary. Continue only via GitHub test runs and register/archive synchronization. MTR remains DRAFT / NOT FROZEN; no AC status is closed.

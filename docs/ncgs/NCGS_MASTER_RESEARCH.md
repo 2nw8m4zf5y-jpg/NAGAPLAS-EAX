@@ -651,3 +651,8 @@ T-294..T-300 now have exact-head EAX CI evidence for their source-schema counter
 ## 2026-12-14 — source snapshot integrity gate added
 
 Added MTR T-303 and `.github/scripts/test_ncgs_source_snapshot_integrity.py`. The test recomputes Git blob SHA-1 for every path in `Rev0.3.2-candidate-02/source-manifest.json`, checks path uniqueness/existence and pins the exact Documents source commit `3250d017b83ae67d3f2e97bdfa0fb4641f070054` and contract blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`. This is a provenance-integrity check, not contract conformance. CI pending. Historical Rev0.3.2 snapshot remains untouched.
+
+
+## 2026-12-14 — CHG-045 source snapshot integrity verified
+
+MTR T-303 passed on EAX exact HEAD `33e63d3c3313e9bac900fc7c7c8b6e3e90e2805e`. The test pins Documents HEAD `3250d017b83ae67d3f2e97bdfa0fb4641f070054`, contract blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`, verifies unique manifest paths and recomputes every manifested Git blob SHA. Push run 49325545041: 570 tests SUCCESS; PR run 49325573846: 598 tests SUCCESS; GigaChat run 49325573947: 598 tests SUCCESS (analyze skipped). E-095 records exact jobs and PR merge ancestry. This is source-provenance verification only; no NCGS AC is closed.

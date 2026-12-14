@@ -231,4 +231,14 @@ All 21 witness backend tests passed. T-233's restore fixture now clears stale WA
 - T-294..T-300 are source-schema counterexample characterization, not conformance passes. T-301/T-302 are corrected oracle regression tests. No Documents source/schema change, no normative candidate promotion and no AC PASS.
 
 
-| NCGS-CHG-045 | Add exact Git-blob integrity test for current Rev0.3.2-candidate-02 source snapshot | TEST ADDED / CI PENDING | NCGS-T-303; Documents HEAD 3250d017b83ae67d3f2e97bdfa0fb4641f070054; source manifest blob 1605ae18c2dbfd79918c693e7261a652fd1c0c6f | EAX snapshot verifier and test registry only | PENDING exact-head EAX CI | No owner policy decision; no normative Documents mutation |
+| NCGS-CHG-045 | Add exact Git-blob integrity test for current Rev0.3.2-candidate-02 source snapshot | EXACT-HEAD CI VERIFIED / REGISTER SYNCED | NCGS-T-303; E-095; Documents HEAD 3250d017b83ae67d3f2e97bdfa0fb4641f070054; source manifest blob 1605ae18c2dbfd79918c693e7261a652fd1c0c6f | EAX snapshot verifier and test registry only | PASS — E-095: 570 push / 598 PR / 598 GigaChat tests | No owner policy decision; no normative Documents mutation |
+
+
+## NCGS-CHG-045 exact-head verification — E-095
+
+- EAX HEAD `33e63d3c3313e9bac900fc7c7c8b6e3e90e2805e`.
+- Push run 49325545041/job 151780261884: 570 tests, SUCCESS; checked out exact HEAD 33e63d3...
+- PR run 49325573846/job 151780356186: 598 tests, SUCCESS; merge checkout 34393d41faf2842ef3854445f5ff6b0ca3e6023c, parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch HEAD 33e63d...
+- GigaChat run 49325573947/job 151780357370: 598 tests, SUCCESS; analyze skipped.
+- All three source snapshot integrity checks passed: manifest source identity, every file's Git blob SHA, and contract/test inclusion.
+- No Documents file changed. T-303 is source-provenance verification only; no NCGS acceptance criterion closed.

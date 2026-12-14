@@ -476,6 +476,6 @@ The nine tests above separate two result classes. T-294..T-300 are characterizat
 
 ## NCGS-CHG-045 — immutable source snapshot integrity
 
-| NCGS-T-303 | MANDATORY | Source provenance | Verify Rev0.3.2-candidate-02 source manifest, exact Documents commit/contract blob, unique manifested paths and every source Git blob SHA | All manifested files exist and match their declared Git blob SHA; manifest pins Documents HEAD 3250d017... | Independent Git blob SHA-1 recomputation | PENDING — exact-head EAX GitHub CI |
+| NCGS-T-303 | MANDATORY | Source provenance | Verify Rev0.3.2-candidate-02 source manifest, exact Documents commit/contract blob, unique manifested paths and every source Git blob SHA | All manifested files exist and match their declared Git blob SHA; manifest pins Documents HEAD 3250d017... | Independent Git blob SHA-1 recomputation | PASS — E-095 (570 push / 598 PR / 598 GigaChat tests) |
 
 This test protects source provenance only. The older Rev0.3.2 snapshot remains immutable history; candidate-02 is the current exact source mirror. No normative Documents artifact is modified. MTR remains DRAFT / NOT FROZEN.

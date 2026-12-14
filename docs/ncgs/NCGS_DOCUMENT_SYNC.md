@@ -187,3 +187,12 @@ The prototype provides SQLite WAL/synchronous=FULL, immutable event-row triggers
 - Pinned Documents source HEAD `3250d017b83ae67d3f2e97bdfa0fb4641f070054`; contract blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`.
 - New test recomputes Git blob SHA-1 for every manifested path, verifies no duplicate path entries and checks contract/test snapshot presence. T-303 pending exact-head EAX CI.
 - This preserves the historical Rev0.3.2 snapshot and verifies candidate-02 without modifying Documents. No normative status or AC result inferred.
+
+
+## 2026-12-14 — T-303 source snapshot integrity synchronized
+
+- Exact current EAX research HEAD at test: `33e63d3c3313e9bac900fc7c7c8b6e3e90e2805e`.
+- Documents source identity pinned: HEAD `3250d017b83ae67d3f2e97bdfa0fb4641f070054`, NCGS contract blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`.
+- EAX push run 49325545041/job 151780261884: 570 tests SUCCESS; PR run 49325573846/job 151780356186: 598 tests SUCCESS; GigaChat run 49325573947/job 151780357370: 598 tests SUCCESS; GigaChat analyze skipped.
+- T-303's three checks passed: exact manifest identity, unique/existing paths with every Git blob SHA verified, and current contract/test included.
+- E-095 / CHG-045 synchronized. No Documents source or schema was changed.
