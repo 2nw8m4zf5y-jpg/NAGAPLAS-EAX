@@ -491,3 +491,13 @@ This test protects source provenance only. The older Rev0.3.2 snapshot remains i
 | NCGS-T-309 | MANDATORY | Actor/writer authority | Compare AI transition-record prohibition with event actor_type enum | AI/AUTOMATION are allowed actor types while record-creation authority remains ambiguous | Contract/schema cross-reference | PASS (CROSS-SECTION GAP REPRODUCED; NOT CONFORMANCE) — E-096 / E-097 / E-098 / E-099 / E-100 / E-101 / E-102 / E-103 |
 
 These are characterization tests for cross-section gaps/ambiguities. PASS means the gap is reproduced, not that the contract is conformant. T-309 records an actor/writer/signer ambiguity; it does not prove that actor_type denotes the record author. No normative schema or contract text is modified by this test tranche. MTR remains DRAFT / NOT FROZEN.
+
+
+## Decision-artifact JSON parser hardening — T-310/T-311
+
+| Test ID | Class | Finding | Fixture / action | Expected result | Oracle | Result / execution scope |
+|---|---|---|---|---|---|---|
+| NCGS-T-310 | MANDATORY | F-025 | Supply owner-decision bytes containing a duplicate top-level JSON property while the last occurrence matches the separately supplied object and the event digest matches the exact bytes | Reject the ambiguous artifact before semantic binding | Strict JSON object-pairs parser in owner-decision oracle | PASS — E-104; duplicate-key regression test executed in all three exact-SHA CI contexts |
+| NCGS-T-311 | MANDATORY | F-025 | Supply approval-decision bytes containing a duplicate top-level JSON property while the last occurrence matches the separately supplied object and the event digest matches the exact bytes | Reject the ambiguous artifact before approval binding | Strict JSON object-pairs parser in approval-binding oracle | PASS — E-104; duplicate-key regression test executed in all three exact-SHA CI contexts |
+
+These tests verify EAX research-verifier behavior only. The duplicate-key rejection rule is explicitly stated in Rev0.3.2 §24.4 for JCS metadata/event hash inputs; this finding does not assert that the current owner-decision artifact schema itself is invalid or that a production lifecycle service accepted an ambiguous decision. No normative Documents artifact changed and no NCGS acceptance criterion closed.

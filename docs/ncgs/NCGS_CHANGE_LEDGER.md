@@ -309,3 +309,14 @@ After the final research report/evidence synchronization at `1f6c3924ec946476539
 - PR run 49329300199/job 151793699536: 604 tests SUCCESS; merge checkout `919db4a48b43dd27051f44d460b45645efc9cca7`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD.
 - GigaChat run 49329300109/job 151793700545: 604 tests SUCCESS; analyze skipped.
 - This confirms the final branch head and complete current suite. No normative Documents artifact changed; no NCGS AC closed.
+
+
+## NCGS-CHG-047 — strict duplicate-key parsing for owner-decision research verifiers
+
+**Scope:** EAX research verifier and regression tests only.
+
+The owner-decision and approval-binding oracles previously used Python `json.loads` without `object_pairs_hook`. Python therefore accepted duplicate object properties using last-value-wins behavior. A crafted immutable decision byte sequence could parse to the same Python object as the separately supplied decision while remaining ambiguous as JSON. Added duplicate-key rejecting object-pairs hooks to both oracles and regression tests that retain a matching exact-byte digest, proving rejection is due to duplicate properties rather than digest mismatch.
+
+**Evidence:** NCGS-T-310/T-311; E-104. Code commit `456a0727a1a89e118f95bdfd862d26d7c534d85e`; push 578 tests, PR 606 tests, GigaChat 606 tests, all SUCCESS. The exact CI logs show both new tests passing in all three contexts.
+
+**Boundary:** This corrects EAX research-verifier parsing. It does not modify Documents source/schemas, establish a production defect, resolve signature/authority verification, or close NCGS-AC-016/AC-013/AC-015.

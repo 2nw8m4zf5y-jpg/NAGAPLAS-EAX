@@ -460,3 +460,18 @@ Exact EAX HEAD `dbf660753608fdfbbef05136150932c2515370c4` passed push 576 tests,
 ## Final exact branch-head confirmation — E-103
 
 Exact EAX HEAD `ab910d438c12f0cf5138401bb52b0098cbd7d7d1` passed push 576 tests, PR 604 tests and GigaChat 604 tests. Runs/jobs: 49329278940/151793624259, 49329300199/151793699536, 49329300109/151793700545. PR merge checkout `919db4a48b43dd27051f44d460b45645efc9cca7`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD. GigaChat analyze skipped. E-103 confirms the final branch head and complete current suite. No normative Documents mutation or NCGS AC closure.
+
+
+## NCGS-F-025 — Owner-decision research oracles accepted duplicate JSON properties (MEDIUM / EAX RESEARCH VERIFIER DEFECT)
+
+**Normative context:** Rev0.3.2 §24.4 explicitly requires duplicate-key rejection for RFC 8785 JCS metadata/event hash inputs. The owner-decision artifact verifier also interprets immutable JSON bytes and compares the parsed object with a separately supplied decision object before binding the exact-byte digest.
+
+**Defect:** Both `.github/scripts/ncgs_owner_decision_oracle.py` and `.github/scripts/ncgs_approval_binding_oracle.py` used ordinary `json.loads` without duplicate-property detection. Python's default last-value-wins behavior allowed an input containing the same top-level property twice to decode to the same object as the supplied decision. If the event digest was computed over those exact bytes, the prior verifier could accept the ambiguous byte representation.
+
+**Correction:** Both EAX oracles now parse with an `object_pairs_hook` that raises on a repeated key. Invalid/ambiguous decision bytes produce `DECISION_BYTES_INVALID_JSON`. Added NCGS-T-310 and T-311; each regression fixture deliberately keeps the later value equal to the expected object and binds the exact ambiguous bytes by digest, isolating the duplicate-key failure.
+
+**Verification:** E-104. Exact code HEAD `456a0727a1a89e118f95bdfd862d26d7c534d85e`: push run 49357914211/job 151896712063 — 578 tests SUCCESS; PR run 49357928236/job 151896752707 — 606 tests SUCCESS; GigaChat run 49357928218/job 151896750143 — 606 tests SUCCESS, analyze skipped. Both new tests are visible as `ok` in all three job logs.
+
+**Limits:** EAX research-oracle defect only. No claim is made that the normative decision schema violates a directly stated duplicate-key rule, that a production service accepted such an artifact, or that signature cryptography, owner authority, trusted identity, durable storage or end-to-end AC-016 are verified. No Documents artifact changed. NCGS ACs remain open.
+
+**Status:** CORRECTED IN EAX RESEARCH / EXACT-SHA CI VERIFIED / NOT PRODUCTION / NO AC CLOSED.

@@ -228,3 +228,30 @@ The complete EAX suite passed on exact branch HEAD `ab910d438c12f0cf5138401bb52b
 - GigaChat run 49329300109/job 151793700545: 604 tests SUCCESS; analyze skipped.
 
 This confirms the complete current suite on the exact branch head containing the synchronized research package. Counterexample tests do not establish conformance; actor/writer remains UNDERSPECIFIED; no normative Documents artifact changed; no NCGS acceptance criterion closed.
+
+
+## 17. Owner-decision JSON duplicate-property parser defect — NCGS-F-025
+
+### Source and contract check
+
+Rev0.3.2 §24.4 requires duplicate-key rejection for JCS metadata/event hash inputs. The EAX owner-decision and approval-binding research verifiers parse immutable decision JSON bytes, compare the parsed value with a separately supplied decision object, and bind the event to the SHA-256 of the exact stored bytes. The source verifier code used Python's ordinary `json.loads`, which silently resolves duplicate properties by keeping the last value.
+
+### Reproduction
+
+The new fixtures prepend a duplicate `decision_id` property to the decision JSON bytes while preserving the original later `decision_id` value. The separately supplied decision object therefore equals the last-value-wins parsed result. The event's `owner_decision_sha256` is recomputed over the exact ambiguous bytes, so the prior implementation had no remaining mismatch to detect. This isolates parser ambiguity rather than a stale digest or object mismatch.
+
+### Correction and tests
+
+Both `ncgs_owner_decision_oracle.py` and `ncgs_approval_binding_oracle.py` now use strict object-pairs parsing and reject repeated property names. Duplicate/invalid decision JSON returns `DECISION_BYTES_INVALID_JSON`. Added NCGS-T-310 and T-311 to test both code paths. The correction is confined to EAX research code and tests.
+
+### Exact CI evidence — E-104
+
+- Code HEAD: `456a0727a1a89e118f95bdfd862d26d7c534d85e`.
+- Push run 49357914211/job 151896712063: 578 tests SUCCESS; exact checkout at code HEAD.
+- PR run 49357928236/job 151896752707: 606 tests SUCCESS; merge checkout `1ea909f67c1effb4ee97b76de5c4c358819f3c0c`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` and branch HEAD.
+- GigaChat run 49357928218/job 151896750143: 606 tests SUCCESS; analyze skipped.
+- Both new test methods appear as `ok` in all three logs.
+
+### Limits
+
+This establishes and corrects an EAX research-verifier defect. It does not prove that the normative decision schema itself violates a direct duplicate-key requirement, that a production lifecycle service accepted an ambiguous artifact, or that signature cryptography, authority resolution, trusted identity, durable event storage or end-to-end NCGS-AC-016 is verified. Documents source HEAD remains `3250d017b83ae67d3f2e97bdfa0fb4641f070054`; no normative Documents artifact changed. No NCGS acceptance criterion is closed.

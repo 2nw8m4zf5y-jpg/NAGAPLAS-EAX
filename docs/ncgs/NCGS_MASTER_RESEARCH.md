@@ -698,3 +698,12 @@ The complete EAX suite passed on final research HEAD `dbf660753608fdfbbef0513615
 ## 2026-12-14 — E-103 final branch-head verification
 
 The complete EAX suite passed on final research HEAD `ab910d438c12f0cf5138401bb52b0098cbd7d7d1`: push 576 tests, PR 604 tests, GigaChat 604 tests, all SUCCESS. E-103 records exact job IDs and PR merge ancestry. The final synchronized package includes MTR T-294..T-309, E-093..E-103, CHG-044..046 and the whole-contract report. No Documents normative source/schema changed; no NCGS acceptance criterion closed.
+
+
+## 2026-12-14 — owner-decision duplicate-key parser defect corrected (NCGS-F-025)
+
+Source and contract review identified a robustness defect in two EAX-only semantic verifiers: Python's default JSON decoder accepted duplicate object properties with last-value-wins semantics. A crafted decision byte sequence could decode to the same object as the caller-supplied decision while the event digest correctly bound the exact ambiguous bytes. This affected both the general owner-decision oracle and approval-binding oracle.
+
+Added strict object-pairs parsing to both verifiers and two regression tests, NCGS-T-310/T-311. Each test includes a duplicate `decision_id` property, keeps the later value equal to the expected object, and updates the event digest to the exact ambiguous bytes. The verifier now returns `DECISION_BYTES_INVALID_JSON` before semantic binding. This is a research-oracle correction, not a normative-schema patch or proof of a production exploit.
+
+E-104 records exact CI on code HEAD `456a0727a1a89e118f95bdfd862d26d7c534d85e`: push 578 tests, PR 606 tests and GigaChat 606 tests, all SUCCESS; both new tests passed in all three job logs. PR merge checkout `1ea909f67c1effb4ee97b76de5c4c358819f3c0c`. Documents source HEAD remains `3250d017b83ae67d3f2e97bdfa0fb4641f070054`; no normative Documents file/schema changed. No NCGS acceptance criterion closed.

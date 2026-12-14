@@ -327,3 +327,8 @@ Latest synchronized and exact-head-tested EAX commit: `dbf660753608fdfbbef051361
 ## Latest continuation point — E-103
 
 Latest synchronized and exact-head-tested EAX commit: `ab910d438c12f0cf5138401bb52b0098cbd7d7d1`. Push/PR/GigaChat suites: 576/604/604 tests, all SUCCESS; exact jobs and PR merge ancestry in E-103. Read E-093..E-103 and MTR T-294..T-309. Current tranche is saved; next research seams are baseline deterministic generation, typed lifecycle guard evidence, general review-record model, revision lineage/event storage, owner decision references and actor/writer/signer authority. Continue with GitHub tests and synchronization only; preserve every failed run and distinguish counterexample reproduction from conformance. MTR remains DRAFT / NOT FROZEN; no NCGS AC closed.
+
+
+## Latest continuation point — E-104 / NCGS-F-025
+
+Current code HEAD `456a0727a1a89e118f95bdfd862d26d7c534d85e` corrects duplicate JSON property acceptance in both owner-decision EAX research verifiers. NCGS-T-310/T-311 pass. E-104 records push/PR/GigaChat 578/606/606 tests, all SUCCESS; exact jobs 151896712063/151896752707/151896750143. PR merge checkout `1ea909f67c1effb4ee97b76de5c4c358819f3c0c`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD. Both new regression tests are visible as passing in all three logs; GigaChat analyze skipped. This is an EAX research-verifier correction, not production verification or normative Documents change. No NCGS AC closed. Continue next with deterministic baseline generation, typed lifecycle guard evidence, general review authority, revision lineage/event storage and the separate actor/writer/signer authority question. MTR remains DRAFT / NOT FROZEN.

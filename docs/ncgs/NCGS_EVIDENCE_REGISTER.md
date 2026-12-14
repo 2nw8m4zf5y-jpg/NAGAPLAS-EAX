@@ -225,3 +225,6 @@
 
 
 | NCGS-E-103 | Final exact branch-head test verification | EAX exact HEAD `ab910d438c12f0cf5138401bb52b0098cbd7d7d1`; push run 49329278940/job 151793624259; PR run 49329300199/job 151793699536; GigaChat run 49329300109/job 151793700545 | SUCCESS: 576 push tests, 604 PR tests, 604 GigaChat tests | All T-294..T-309 and T-303 passed on the exact branch head containing the synchronized package. PR merge checkout 919db4a48b43dd27051f44d460b45645efc9cca7, parents 65627f204275f984e2b133f7a7e912062b7a4a4c + branch HEAD. GigaChat analyze skipped. Documents unchanged. |
+
+
+| NCGS-E-104 | Duplicate-key rejection in owner-decision research verifiers | EAX code HEAD `456a0727a1a89e118f95bdfd862d26d7c534d85e`; push run 49357914211/job 151896712063; PR run 49357928236/job 151896752707; GigaChat run 49357928218/job 151896750143 | SUCCESS: 578 push tests, 606 PR tests, 606 GigaChat tests | Both new duplicate-key regression tests passed. Push checked out exact branch HEAD. PR merge checkout `1ea909f67c1effb4ee97b76de5c4c358819f3c0c`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD. GigaChat analyze skipped. EAX research-oracle correction only; Documents source/schema unchanged; no NCGS AC closed. |
