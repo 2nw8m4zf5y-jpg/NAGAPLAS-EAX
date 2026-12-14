@@ -129,6 +129,44 @@ class RevisionLineageCandidateTests(unittest.TestCase):
         self.assertIn("EXISTING_LINEAGE_ROOT_COUNT_INVALID",
                       validate_revision_lineage(candidate, existing))
 
+    def test_malformed_existing_predecessor_fails_closed(self):
+        existing = [
+            {"contract_id":"NAGAPLAS-CGF-001","revision":"0.3.1",
+             "predecessor_revision":None,"change_classification":None},
+            {"contract_id":"NAGAPLAS-CGF-001","revision":"0.3.2",
+             "predecessor_revision":["0.3.1"],"change_classification":"PATCH"},
+        ]
+        candidate = {"contract_id":"NAGAPLAS-CGF-001","revision":"0.3.3",
+                     "predecessor_revision":"0.3.1","change_classification":"PATCH"}
+        self.assertIn("EXISTING_PREDECESSOR_REVISION_INVALID:0.3.2",
+                      validate_revision_lineage(candidate, existing))
+
+    def test_unhashable_existing_change_classification_fails_closed(self):
+        existing = [
+            {"contract_id":"NAGAPLAS-CGF-001","revision":"0.3.1",
+             "predecessor_revision":None,"change_classification":None},
+            {"contract_id":"NAGAPLAS-CGF-001","revision":"0.3.2",
+             "predecessor_revision":"0.3.1","change_classification":["PATCH"]},
+        ]
+        candidate = {"contract_id":"NAGAPLAS-CGF-001","revision":"0.3.3",
+                     "predecessor_revision":"0.3.2","change_classification":"PATCH"}
+        self.assertIn("EXISTING_CHANGE_CLASSIFICATION_INVALID:0.3.2",
+                      validate_revision_lineage(candidate, existing))
+
+    def test_unhashable_candidate_change_classification_fails_closed(self):
+        existing = [{"contract_id":"NAGAPLAS-CGF-001","revision":"0.3.2",
+                     "predecessor_revision":None,"change_classification":None}]
+        candidate = {"contract_id":"NAGAPLAS-CGF-001","revision":"0.3.3",
+                     "predecessor_revision":"0.3.2","change_classification":["PATCH"]}
+        self.assertIn("CHANGE_CLASSIFICATION_INVALID",
+                      validate_revision_lineage(candidate, existing))
+
+    def test_extremely_large_semver_component_fails_closed(self):
+        huge_revision = "9" * 5000 + ".0.0"
+        candidate = {"contract_id":"NAGAPLAS-CGF-001","revision":huge_revision,
+                     "predecessor_revision":None,"change_classification":None}
+        self.assertIn("REVISION_SEMVER_INVALID", validate_revision_lineage(candidate, ()))
+
     def test_candidate_schema_is_valid_and_requires_lineage_fields(self):
         path = Path(__file__).resolve().parents[2] / "docs" / "ncgs" / "candidate" / "revision-lineage-candidate.schema.json"
         schema = json.loads(path.read_text(encoding="utf-8"))

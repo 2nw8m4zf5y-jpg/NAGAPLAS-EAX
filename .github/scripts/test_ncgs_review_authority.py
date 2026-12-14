@@ -95,6 +95,27 @@ class ReviewerAuthorityCandidateTests(unittest.TestCase):
         self.assertIn("AUTHORITY_CHECK_TIME_INVALID", self.verify(at_time="not-a-time"))
         self.assertIn("TRUSTED_REVIEWER_REGISTRY_REQUIRED", self.verify(registry={}))
 
+    def test_whitespace_only_authenticated_identity_reference_is_rejected(self):
+        attestation = dict(ATTESTATION, authenticated_identity_ref="   ")
+        registry = {"reviewer-1": dict(REGISTRY["reviewer-1"], identity_ref="   ")}
+        self.assertIn("REVIEWER_IDENTITY_BINDING_MISMATCH",
+                      self.verify(attestation, registry))
+
+    def test_whitespace_only_signing_key_reference_is_rejected(self):
+        attestation = dict(
+            ATTESTATION,
+            signature={"algorithm":"Ed25519","key_id":"   ","value":"sig"},
+        )
+        registry = {"reviewer-1": dict(REGISTRY["reviewer-1"], key_ids=["   "])}
+        self.assertIn("REVIEW_SIGNING_KEY_NOT_AUTHORIZED",
+                      self.verify(attestation, registry))
+
+    def test_blank_scope_entries_are_rejected(self):
+        registry = {"reviewer-1": dict(REGISTRY["reviewer-1"],
+                                       scopes=["FULL_CONTRACT", "   "])}
+        self.assertIn("REVIEWER_SCOPE_NOT_AUTHORIZED",
+                      self.verify(registry=registry))
+
     def test_candidate_registry_schema_is_valid_and_rejects_unknown_fields(self):
         import json
         from pathlib import Path
@@ -105,6 +126,14 @@ class ReviewerAuthorityCandidateTests(unittest.TestCase):
         self.assertTrue(validator.is_valid(REGISTRY["reviewer-1"]))
         invalid = dict(REGISTRY["reviewer-1"], admin=True)
         self.assertFalse(validator.is_valid(invalid))
+        for field, value in (("identity_ref", " "), ("reviewer_id", " ")):
+            with self.subTest(field=field):
+                bad = dict(REGISTRY["reviewer-1"], **{field:value})
+                self.assertFalse(validator.is_valid(bad))
+        for field in ("key_ids", "scopes"):
+            with self.subTest(field=field):
+                bad = dict(REGISTRY["reviewer-1"], **{field:[" "]})
+                self.assertFalse(validator.is_valid(bad))
 
     def test_metadata_membership_does_not_claim_signature_cryptographic_verification(self):
         attestation = dict(ATTESTATION, signature={"algorithm":"Ed25519","key_id":"key-1","value":"not-cryptographically-valid"})

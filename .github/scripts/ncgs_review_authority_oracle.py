@@ -72,7 +72,12 @@ def validate_reviewer_authority(
         if reviewer.get("reviewer_id") != reviewer_id:
             errors.append("TRUSTED_REVIEWER_ID_MISMATCH")
         identity_ref = attestation.get("authenticated_identity_ref")
-        if not isinstance(identity_ref, str) or identity_ref != reviewer.get("identity_ref"):
+        trusted_identity_ref = reviewer.get("identity_ref")
+        if (
+            not isinstance(identity_ref, str) or not identity_ref.strip()
+            or not isinstance(trusted_identity_ref, str) or not trusted_identity_ref.strip()
+            or identity_ref != trusted_identity_ref
+        ):
             errors.append("REVIEWER_IDENTITY_BINDING_MISMATCH")
         if reviewer.get("revoked") is not False:
             errors.append("REVIEWER_AUTHORITY_REVOKED_OR_INVALID")
@@ -82,13 +87,23 @@ def validate_reviewer_authority(
             errors.append("REVIEW_SIGNATURE_ENVELOPE_INVALID")
         else:
             key_id = signature.get("key_id")
-            if not isinstance(key_ids, list) or key_id not in key_ids:
+            if (
+                not isinstance(key_ids, list)
+                or any(not isinstance(item, str) or not item.strip() for item in key_ids)
+                or not isinstance(key_id, str)
+                or not key_id.strip()
+                or key_id not in key_ids
+            ):
                 errors.append("REVIEW_SIGNING_KEY_NOT_AUTHORIZED")
             value = signature.get("value")
             if not isinstance(value, str) or not value.strip():
                 errors.append("REVIEW_SIGNATURE_VALUE_REQUIRED")
         scopes = reviewer.get("scopes")
-        if not isinstance(scopes, list) or required_scope not in scopes:
+        if (
+            not isinstance(scopes, list)
+            or any(not isinstance(item, str) or not item.strip() for item in scopes)
+            or required_scope not in scopes
+        ):
             errors.append("REVIEWER_SCOPE_NOT_AUTHORIZED")
         valid_from = _timestamp(reviewer.get("valid_from"))
         valid_until = _timestamp(reviewer.get("valid_until"))

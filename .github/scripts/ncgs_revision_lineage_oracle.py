@@ -22,7 +22,12 @@ def _parse_revision(value: Any):
     if not isinstance(value, str):
         return None
     match = _SEMVER.fullmatch(value)
-    return tuple(int(part) for part in match.groups()) if match else None
+    if not match:
+        return None
+    try:
+        return tuple(int(part) for part in match.groups())
+    except ValueError:
+        return None
 
 
 def validate_revision_lineage(
@@ -62,7 +67,11 @@ def validate_revision_lineage(
         if existing_revision in by_revision:
             errors.append(f"DUPLICATE_REGISTERED_REVISION:{existing_revision}")
             continue
-        by_revision[existing_revision] = record.get("predecessor_revision")
+        existing_predecessor = record.get("predecessor_revision")
+        if existing_predecessor is not None and _parse_revision(existing_predecessor) is None:
+            errors.append(f"EXISTING_PREDECESSOR_REVISION_INVALID:{existing_revision}")
+            continue
+        by_revision[existing_revision] = existing_predecessor
         records_by_revision[existing_revision] = record
 
     roots = [revision for revision, predecessor in by_revision.items() if predecessor is None]
@@ -75,7 +84,7 @@ def validate_revision_lineage(
             if existing_classification is not None:
                 errors.append(f"EXISTING_ROOT_CLASSIFICATION_INVALID:{existing_revision}")
             continue
-        if existing_classification not in _CLASSIFICATIONS:
+        if not isinstance(existing_classification, str) or existing_classification not in _CLASSIFICATIONS:
             errors.append(f"EXISTING_CHANGE_CLASSIFICATION_INVALID:{existing_revision}")
             continue
         previous_version = _parse_revision(existing_predecessor)
@@ -104,7 +113,7 @@ def validate_revision_lineage(
         if current is not None and current not in by_revision:
             errors.append(f"EXISTING_PREDECESSOR_NOT_REGISTERED:{current}")
 
-    if revision in by_revision:
+    if isinstance(revision, str) and revision in by_revision:
         errors.append("REVISION_ALREADY_REGISTERED")
     if not records:
         if predecessor is not None:
@@ -119,7 +128,7 @@ def validate_revision_lineage(
     else:
         previous_version = _parse_revision(predecessor)
 
-    if classification not in _CLASSIFICATIONS:
+    if not isinstance(classification, str) or classification not in _CLASSIFICATIONS:
         errors.append("CHANGE_CLASSIFICATION_INVALID")
     elif current_version is not None and previous_version is not None:
         major, minor, patch = previous_version
