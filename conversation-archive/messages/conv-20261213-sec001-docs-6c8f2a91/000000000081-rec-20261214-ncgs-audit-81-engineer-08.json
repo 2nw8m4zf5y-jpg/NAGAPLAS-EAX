@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261214-ncgs-audit-81-engineer-08",
+  "conversation_id": "conv-20261213-sec001-docs-6c8f2a91",
+  "turn_id": "turn-20261214-ncgs-audit-36",
+  "sequence": 81,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-14T16:04:27.452Z",
+  "previous_record_id": "rec-20261214-ncgs-audit-80-engineer-07",
+  "previous_record_blob_sha": "babe899950c07e48f70b052a78edcfcf6808df73",
+  "content_format": "text/markdown",
+  "content": "Первый новый тестовый прогон выявил конкретную ошибку: два добавленных метода оказались с неверным отступом, поэтому Python не смог импортировать модуль. Это не дефект NCGS, а ошибка тестового файла. Я сохранил неудачные CI-запуски, исправил отступы и одновременно устранил самопроверку `spec_hash`: теперь исследовательский oracle требует внешние `contract_id`, `contract_revision` и `spec_hash`, включая события инициализации и отклонённого перехода."
+}
