@@ -307,3 +307,8 @@ Latest synchronized and exact-head-tested EAX commit: `1f6c3924ec946476539389e69
 ## Latest continuation point — E-099
 
 Latest synchronized and exact-head-tested EAX commit: `bd10c4536b81ea18a2363da043e740f04c74d951`. Push/PR/GigaChat suites: 576/604/604 tests, all SUCCESS; exact jobs and PR merge ancestry in E-099. Read E-093..E-099 and MTR T-294..T-309. Current tranche is saved; next research seams are baseline deterministic generation, typed lifecycle guard evidence, general review-record model, revision lineage/event storage, owner decision references and actor/writer/signer authority. Continue with GitHub tests and synchronization only; preserve every failed run and distinguish counterexample reproduction from conformance. MTR remains DRAFT / NOT FROZEN; no NCGS AC closed.
+
+
+## Latest continuation point — E-100
+
+Latest synchronized and exact-head-tested EAX commit: `f67432892897ef61d76a2454080d338bc3cc6275`. Push/PR/GigaChat suites: 576/604/604 tests, all SUCCESS; exact jobs and PR merge ancestry in E-100. Read E-093..E-100 and MTR T-294..T-309. Current tranche is saved; next research seams are baseline deterministic generation, typed lifecycle guard evidence, general review-record model, revision lineage/event storage, owner decision references and actor/writer/signer authority. Continue with GitHub tests and synchronization only; preserve every failed run and distinguish counterexample reproduction from conformance. MTR remains DRAFT / NOT FROZEN; no NCGS AC closed.

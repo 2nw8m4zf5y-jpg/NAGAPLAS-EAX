@@ -232,3 +232,12 @@ The prototype provides SQLite WAL/synchronous=FULL, immutable event-row triggers
 - PR run 49327518051/job 151787318613: 604 tests SUCCESS; merge checkout `6b65f00ff5bad662d0dba25c32e09bc640e75d62`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD.
 - GigaChat run 49327518042/job 151787318527: 604 tests SUCCESS; analyze skipped.
 - Current full suite includes the 52-field scan, schema counterexamples, corrected lifecycle oracle, source snapshot SHA verification and six cross-section tests. All passed. Documents remains at source HEAD `3250d017b83ae67d3f2e97bdfa0fb4641f070054`; no normative file changed.
+
+
+## 2026-12-14 — E-100 final synchronized research-head verification
+
+- Exact EAX branch HEAD `f67432892897ef61d76a2454080d338bc3cc6275`.
+- Push run 49328028330/job 151789137607: 576 tests SUCCESS.
+- PR run 49328046450/job 151789202627: 604 tests SUCCESS; merge checkout `2227c27e05bc843fc78fb4f50087c16ec1f536ab`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD.
+- GigaChat run 49328046424/job 151789201601: 604 tests SUCCESS; analyze skipped.
+- T-294..T-309 and T-303 all passed on the same commit that contains the full synchronized research/evidence package. Documents remains at source HEAD `3250d017b83ae67d3f2e97bdfa0fb4641f070054`; no normative file changed.
