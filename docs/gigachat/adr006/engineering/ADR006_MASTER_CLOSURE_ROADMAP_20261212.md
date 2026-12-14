@@ -882,6 +882,19 @@ Only when all mandatory gates are satisfied may the contract be presented for fi
 - **Remaining proof obligations:** EPC-026 safe partial-assignment branch-and-bound is NOT IMPLEMENTED; EPC-027 complete branch/search-tree certificate is NOT IMPLEMENTED. General-oblique coupled EPC, portable input/certificate identity, R-10 cutoff generation, R-27 ownership policy, production geometry, Native/Kotlin parity and target ABI remain open.
 - **Disposition:** the named secondary-certificate adversarial cases are CI-VERIFIED. Stage 3 OPEN; ADR-006 OPEN; Independent Auditor NOT CONDUCTED; owner acceptance NOT RECORDED; Implementation Gate NOT AUTHORIZED.
 
+### EC-ADR006-20261214-32 — Stage 4–5 numerical source reconciliation
+
+- **Observed on:** 2026-12-14.
+- **Baseline:** Rev 2.8 candidate branch `research/adr006-epc027-secondary-adversarial-20261214`, HEAD `ec0c86fac176b177cab61e7f7478a28d52dc77b3`; source mirror commit `9605858e5eeaabcd611b8c28835841541011b283`.
+- **Source scope:** manually reconciled PART-013…PART-019 against candidate §§4.2–4.5. This is a source-grounded research note, not a GigaChat Stage 4/5 report or independent audit.
+- **Stage 4 status:** GigaChat runs `49247855990`, `49248758175` and `49249303778` did not pass the report gate. PR #120 isolates the same-PART unsupported-range correction; exact head `36ab013d060f64ee84bee3ac68ac0fd00d6ddec5`; CI run `49250092723` SUCCESS, 241 tests. PR #120 remains OPEN and unmerged; no Stage 4 rerun on this correction has been recorded.
+- **Stage 5 status:** NOT CONDUCTED by GigaChat. The exact source was manually reviewed. No Stage 5 report or GigaChat acceptance is claimed.
+- **Mathematical reconciliation:** (1) split TwoSum, D2 and D3 statuses; TwoSum intermediate bounds PROVEN, final EFT identity conditional on the external theorem, D2 PROVEN under its exact domain/DAG, D3 CONDITIONALLY ACCEPTABLE for the local-origin-zero DAG only; (2) freeze a complete strict-convexity oracle; (3) retain the PART-016 composition counterexample as a proof of non-closure of the local M input domain, not a single-call arithmetic failure; (4) add conditional range-transfer rules and exact ceil64/static-DAG plus runtime-consumer guard obligations; (5) correct PART-019's contradictory min-extrema sentence and strict `>` clearance comparison to non-strict `>=` for the stated non-strict requirement.
+- **Artifact:** `docs/gigachat/adr006/engineering/ADR006_STAGE4_STAGE5_NUMERICAL_SOURCE_RECONCILIATION_20261214.md`.
+- **Candidate effect:** Rev 2.8 was not changed. All range-transfer rules remain PROPOSED; outward binary64 primitives, full-DAG range analyzer, runtime guards, compiler/FENV/ABI conformance and production SAT tests remain NOT IMPLEMENTED / NOT VERIFIED / NOT EXECUTED as applicable.
+- **A–Z mapping:** research and evidence activity only; no item state transition.
+- **Disposition:** Stage 4 NOT ACCEPTED; Stage 5 NOT CONDUCTED; ADR-006 OPEN; independent audit NOT CONDUCTED; owner approval NOT RECORDED; Implementation Gate NOT AUTHORIZED.
+
 ### Current action register — supersedes stale portions of §14 as of 2026-12-14
 
 1. Preserve PR #81 as the candidate integration line. PR #97 is already merged into its candidate branch; do not repeat or recreate that integration.

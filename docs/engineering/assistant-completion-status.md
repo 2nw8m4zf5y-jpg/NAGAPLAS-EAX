@@ -464,6 +464,9 @@ The following A–Z items were materially exercised by the ADR-006 Stage 3 resea
 
 **Additional Stage 3 evidence (EC-ADR006-20261214-31):** secondary lexicographic certificate verifier adversarial checks for equality-prefix tampering, later station-stage tampering, omitted stage rejection, and certificate-budget exhaustion; exact test commit `6ad50a393119f62ddbbe6d1158da34e8ca10aa85`, workflow run `49249087772`, validate SUCCESS, 362 tests in 117.598 seconds, all four new methods and all seven ledger integrity methods PASS, analyze SKIPPED. Cross-repository source/manifest identity was verified; a stale Documents Rev 2.7 candidate omission was identified and a full Rev 2.8 candidate synchronization was prepared. Activity mapping only; no A–Z state transition. Relevant existing IDs: O01,O03,O07,O11,S01,S02,S03,S05,S06,S07,S08,S09,T02,T03,T05,T06,T08,T10,V01,V03,V06,V07,V08,V09,V10,W09,W10,X07,X10,X11,X12,X14,X15,Y01,Y02,Y03,Y04,Y05,Y06,Y09,Y10.
 
+
+**Additional ADR-006 evidence activity (EC-ADR006-20261214-32):** manual source reconciliation of PART-013…PART-019 against Rev 2.8; separated TwoSum/D2/D3 statuses; identified strict-convexity predicate gap, composition-bound obligations, full interval/SAT range-transfer requirements, the min-extrema editorial contradiction, and the strict-versus-non-strict clearance comparison. GigaChat Stage 4 remains NOT ACCEPTED and Stage 5 NOT CONDUCTED. Runner PR #120 exact head `36ab013d060f64ee84bee3ac68ac0fd00d6ddec5`; CI run `49250092723` SUCCESS, 241 tests; PR remains OPEN/unmerged. Activity mapping only; no A–Z state transition. Relevant IDs: O01, O03, O07, O11, P06, P07, R07, R08, R09, R10, R11, R12, S01, S02, S03, S07, S08, S09, T01, T03, T05, T06, T07, T08, T09, T10, V01, V06, V07, V08, V10, X03, X04, X05, X06, X07, X10, X11, X12, X14, X15, Y01, Y02, Y03, Y04, Y05, Y06, Y09, Y10.
+
 ## 5. Append-only transition history
 
 | Date | Event | State changes | Evidence |
