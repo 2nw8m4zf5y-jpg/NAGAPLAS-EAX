@@ -67,18 +67,18 @@ def validate_revision_lineage(
     roots = [revision for revision, predecessor in by_revision.items() if predecessor is None]
     if by_revision and len(roots) != 1:
         errors.append("EXISTING_LINEAGE_ROOT_COUNT_INVALID")
-    for revision, record in records_by_revision.items():
-        predecessor = by_revision[revision]
+    for existing_revision, record in records_by_revision.items():
+        predecessor = by_revision[existing_revision]
         classification = record.get("change_classification")
         if predecessor is None:
             if classification is not None:
-                errors.append(f"EXISTING_ROOT_CLASSIFICATION_INVALID:{revision}")
+                errors.append(f"EXISTING_ROOT_CLASSIFICATION_INVALID:{existing_revision}")
             continue
         if classification not in _CLASSIFICATIONS:
-            errors.append(f"EXISTING_CHANGE_CLASSIFICATION_INVALID:{revision}")
+            errors.append(f"EXISTING_CHANGE_CLASSIFICATION_INVALID:{existing_revision}")
             continue
         previous_version = _parse_revision(predecessor)
-        current_version = _parse_revision(revision)
+        current_version = _parse_revision(existing_revision)
         if previous_version is not None and current_version is not None:
             major, minor, patch = previous_version
             new_major, new_minor, new_patch = current_version
@@ -89,7 +89,7 @@ def validate_revision_lineage(
             else:
                 valid = new_major == major and new_minor == minor and new_patch > patch
             if not valid:
-                errors.append(f"EXISTING_CHANGE_CLASSIFICATION_VERSION_MISMATCH:{revision}")
+                errors.append(f"EXISTING_CHANGE_CLASSIFICATION_VERSION_MISMATCH:{existing_revision}")
 
     for start in by_revision:
         visited = set()

@@ -89,7 +89,8 @@ class EventAddressCandidateTests(unittest.TestCase):
         schema = json.loads(path.read_text(encoding="utf-8"))
         Draft202012Validator.check_schema(schema)
         address = build_event_address(IDENTITY, raw_event())
-        self.assertTrue(Draft202012Validator(schema).is_valid(address.as_dict()))
+        errors = list(Draft202012Validator(schema).iter_errors(address.as_dict()))
+        self.assertEqual(errors, [], [error.message for error in errors])
 
     def test_duplicate_json_keys_are_rejected(self):
         raw = b'{"event_id":"event-1","event_id":"shadow"}'

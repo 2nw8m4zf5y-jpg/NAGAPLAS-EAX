@@ -25,8 +25,12 @@ class RevisionLineageCandidateTests(unittest.TestCase):
         self.assertEqual(validate_revision_lineage(candidate, existing), ())
 
     def test_minor_and_major_revision_increments_are_classified(self):
-        existing = [{"contract_id":"NAGAPLAS-CGF-001","revision":"0.3.2",
-                     "predecessor_revision":"0.3.1","change_classification":"PATCH"}]
+        existing = [
+            {"contract_id":"NAGAPLAS-CGF-001","revision":"0.3.1",
+             "predecessor_revision":None,"change_classification":None},
+            {"contract_id":"NAGAPLAS-CGF-001","revision":"0.3.2",
+             "predecessor_revision":"0.3.1","change_classification":"PATCH"},
+        ]
         minor = {"contract_id":"NAGAPLAS-CGF-001","revision":"0.4.0",
                  "predecessor_revision":"0.3.2","change_classification":"MINOR"}
         major = {"contract_id":"NAGAPLAS-CGF-001","revision":"1.0.0",
