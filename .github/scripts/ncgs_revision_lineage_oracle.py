@@ -68,23 +68,23 @@ def validate_revision_lineage(
     if by_revision and len(roots) != 1:
         errors.append("EXISTING_LINEAGE_ROOT_COUNT_INVALID")
     for existing_revision, record in records_by_revision.items():
-        predecessor = by_revision[existing_revision]
-        classification = record.get("change_classification")
-        if predecessor is None:
-            if classification is not None:
+        existing_predecessor = by_revision[existing_revision]
+        existing_classification = record.get("change_classification")
+        if existing_predecessor is None:
+            if existing_classification is not None:
                 errors.append(f"EXISTING_ROOT_CLASSIFICATION_INVALID:{existing_revision}")
             continue
-        if classification not in _CLASSIFICATIONS:
+        if existing_classification not in _CLASSIFICATIONS:
             errors.append(f"EXISTING_CHANGE_CLASSIFICATION_INVALID:{existing_revision}")
             continue
-        previous_version = _parse_revision(predecessor)
-        current_version = _parse_revision(existing_revision)
-        if previous_version is not None and current_version is not None:
+        previous_version = _parse_revision(existing_predecessor)
+        existing_version = _parse_revision(existing_revision)
+        if previous_version is not None and existing_version is not None:
             major, minor, patch = previous_version
-            new_major, new_minor, new_patch = current_version
-            if classification == "MAJOR":
+            new_major, new_minor, new_patch = existing_version
+            if existing_classification == "MAJOR":
                 valid = new_major > major and new_minor == 0 and new_patch == 0
-            elif classification == "MINOR":
+            elif existing_classification == "MINOR":
                 valid = new_major == major and new_minor > minor and new_patch == 0
             else:
                 valid = new_major == major and new_minor == minor and new_patch > patch
