@@ -59,3 +59,14 @@ EAX candidate-02 exact mirror was processed by the §24.4 canonicalizer in CI. R
 - CRLF/bare CR: none required for canonicalization (raw and canonical digest identical).
 
 The Git blob SHA remains 2eab2b84e087d60aba96e736aa000d7ae119d95d. Git blob SHA and spec_hash are different identifiers. No metadata sidecar was created in Documents.
+
+## 2026-12-14 — HRA-025 source identity recheck
+
+The Documents working source was read back again before research synchronization:
+- Documents PR #4 branch HEAD: 3250d017b83ae67d3f2e97bdfa0fb4641f070054.
+- Rev0.3.2 source blob: 2eab2b84e087d60aba96e736aa000d7ae119d95d.
+- Historical Rev0.2.0 source blob: d5daba603be0a4a0ee81073b936bedb9f8170b91.
+- Rev0.3.2 spec_hash: 75bee5d0a8d94878eea32b777e0dfadab545b67a2372878bf3bd92f8f756926a.
+- Documents PR #4 remains OPEN / DRAFT / UNMERGED.
+
+No normative source file or source schema was modified by HRA-025. The EAX research branch adds a separate audit report and candidate-only corrections. A separate non-normative synchronization memo is planned under contracts/NCGS/research/; it must not be mistaken for an approved contract revision.

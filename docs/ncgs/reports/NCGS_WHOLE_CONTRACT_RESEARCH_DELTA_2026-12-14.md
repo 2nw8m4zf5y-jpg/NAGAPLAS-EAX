@@ -267,3 +267,51 @@ After the NCGS-F-025 correction and synchronization of all research registers, h
 - Both T-310 and T-311 duplicate-key regressions are visible as passing in all three logs.
 
 This confirms the synchronized EAX research package and unchanged test/code state on the exact branch head. It does not establish production verification, owner approval or NCGS acceptance-criterion closure. Documents source remains `3250d017b83ae67d3f2e97bdfa0fb4641f070054`; no normative Documents file/schema changed.
+
+## Historical finding-ID clarification for the initial scan
+
+The earlier §4 statements that no F-025/F-026 IDs were assigned describe only the initial scan snapshot. NCGS-F-025 was formally assigned later in §17. The provisional F-026 wording in the initial draft was explicitly non-official; the official F-026 in this continuation is the §24.6 baseline-provenance source-schema gap. The historical notes are retained and time-bounded; no finding or evidence is silently renamed.
+
+## 19. Deterministic baseline and bootstrap approval binding — HRA-025
+
+The source §24.6 requires repository/branch/tag/commit identity, source artifact identities, approved exceptions/conflicts and test-evidence baseline. The source baseline schema does not encode the provenance object. EAX candidate adds deterministic registry projection, RFC 8785/JCS digest, strict duplicate-key/non-finite parsing and provenance shape. T-312 (34 tests) passes on synthetic fixtures. F-026 remains open because the candidate does not resolve every path/ref against actual GitHub bytes.
+
+The initial-bootstrap candidate was found to accept Rev0.3.2 and to omit cross-record equality between approval spec_hash and the corresponding registry row. Source §24.10 limits the one-time bootstrap exception to NAGAPLAS-CGF-001 Rev0.2.0. EAX candidate now constrains contract ID/revision, requires exactly one matching APPROVED registry row, compares spec_hash and requires a non-null SHA-256 transition head. The older approval-binding fixture was corrected to Rev0.2.0. T-312 passes; F-027 is corrected in EAX only. Actual approval/event artifact resolution and real baseline generation remain NOT EXECUTED.
+
+## 20. Typed lifecycle evidence and conditional guards — HRA-025
+
+The typed-evidence candidate resolves exact immutable bytes, checks record_type, contract_id, contract_revision, spec_hash, duplicate reference IDs, duplicate JSON properties, non-finite JSON and event-field-to-reference binding.
+
+The first version only evaluated unconditional required_kinds_by_event. The candidate now evaluates explicit conditional policy for AI/MIXED approval and selected withdrawal states. Missing conditional policy, missing author_type context and invalid author_type fail closed. The caller-supplied guard_context is not authenticated by this oracle and author_type is never inferred from event actor_type. T-313 (17 core tests) and T-319 (9 conditional tests) pass. F-032 is partially corrected in EAX only.
+
+## 21. Reviewer authority — HRA-025
+
+The candidate reviewer registry checks reviewer membership, authenticated identity reference, scope, validity interval, revocation, authorized signing key and reviewer/author independence. Whitespace-only reviewer IDs, identity refs, scopes and key IDs are rejected. T-314 (19 tests) passes.
+
+The candidate does not verify signature cryptography, trusted-key custody/rotation or a complete general review-record lifecycle. A reviewer registry entry is not a review record. T-322/T-323 remain NOT EXECUTED. F-028 is corrected in EAX candidate; F-033 remains open.
+
+## 22. Revision lineage — HRA-025
+
+The candidate lineage oracle validates SemVer syntax, predecessor existence, one-root lineage, acyclicity and declared change classification. It now fails closed on malformed predecessor/classification types and oversized numeric components. T-315 (18 tests) passes.
+
+The oracle does not derive PATCH/MINOR/MAJOR from semantic diff and does not prove migration compatibility. T-326 NOT EXECUTED. F-029 corrected in EAX candidate.
+
+## 23. Event-store addressing — HRA-025
+
+The event-address candidate binds store identity, contract ID, revision, spec_hash, stream, sequence, event ID/hash and exact raw-byte digest. T-316 (10 tests) passes.
+
+It does not define a canonical URI/path or implement physical storage, append-only durability, crash recovery or concurrency. T-324 NOT EXECUTED. F-030 remains open.
+
+## 24. Transition-head representation conflict — HRA-025
+
+T-318 reproduces a direct candidate inconsistency: the baseline generator requires a SHA-256 transition_head, while the approval-binding oracle compares transition_head to event_id. Source §24.6 and its schema do not define the representation. F-031 remains OPEN / OWNER DECISION REQUIRED. No unilateral interpretation was selected.
+
+## 25. Cross-section residuals — HRA-025
+
+Eight new T-317 tests reproduce remaining source/candidate gaps, including missing general review-record schema, event-address resolution contract, provenance fields and initiator/writer/signer separation. F-033 and F-034 remain open. No source schema or normative contract text was changed.
+
+## 26. Exact-head CI and preserved failures — E-112 / E-113
+
+All failed iterative runs remain in GitHub Actions history and are enumerated in E-112. The final exact EAX code head 20151806bdd0f4f6c3c2eb93ed26cf33f6b35d82 passed push 696 tests, NCGS PR 724 tests and GigaChat validation 724 tests. GigaChat analyze was skipped. PR merge checkout 4ed93a48e8c80c3efe47a89509b76c168e214cf6 has parents main 65627f204275f984e2b133f7a7e912062b7a4a4c plus exact branch head. The 28-test difference between push and PR/GigaChat is due to base-main tests in the merge checkout; results are bound to their own SHAs.
+
+Verdict: HRA-025 is PARTIALLY COMPLETE. Candidate models and tests are verified on the EAX research branch. Source gaps, owner decisions, actual artifact resolution, production persistence, signature verification, review lifecycle, identity-role separation and actual Rev0.2.0/pilot baseline remain open. No NCGS AC is closed. MTR remains DRAFT / NOT FROZEN.
