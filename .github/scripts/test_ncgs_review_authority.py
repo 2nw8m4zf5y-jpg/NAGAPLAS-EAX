@@ -56,6 +56,11 @@ class ReviewerAuthorityCandidateTests(unittest.TestCase):
         attestation = dict(ATTESTATION, signature={"algorithm":"Ed25519","key_id":"other","value":"sig"})
         self.assertIn("REVIEW_SIGNING_KEY_NOT_AUTHORIZED", self.verify(attestation))
 
+    def test_attestation_scope_must_match_requested_review_scope(self):
+        attestation = dict(ATTESTATION, review_scope="SECURITY_REVIEW")
+        self.assertIn("ATTESTATION_REVIEW_SCOPE_MISMATCH",
+                      self.verify(attestation, required_scope="FULL_CONTRACT"))
+
     def test_review_scope_must_be_authorized(self):
         self.assertIn("REVIEWER_SCOPE_NOT_AUTHORIZED", self.verify(required_scope="SECURITY_REVIEW"))
 

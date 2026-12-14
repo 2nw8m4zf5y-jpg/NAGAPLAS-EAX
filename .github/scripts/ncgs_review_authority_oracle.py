@@ -51,6 +51,8 @@ def validate_reviewer_authority(
 
     if attestation.get("reviewer_type") != "HUMAN":
         errors.append("REVIEWER_MUST_BE_HUMAN")
+    if attestation.get("review_scope") != required_scope:
+        errors.append("ATTESTATION_REVIEW_SCOPE_MISMATCH")
     reviewer_id = attestation.get("reviewer_id")
     if not isinstance(reviewer_id, str) or not reviewer_id.strip():
         errors.append("REVIEWER_ID_REQUIRED")
