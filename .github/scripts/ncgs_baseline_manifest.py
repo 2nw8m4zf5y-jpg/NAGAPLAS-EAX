@@ -7,6 +7,7 @@ signatures, or approve/activate any contract.
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 from typing import Any, Iterable
 
@@ -30,6 +31,48 @@ _STATES = {"DRAFT", "PROPOSED", "IN_REVIEW", "APPROVED", "ACTIVE", "DEPRECATED",
 
 class BaselineManifestError(ValueError):
     """Raised when baseline inputs or the resulting manifest are invalid."""
+
+
+def _unique_json_object(pairs):
+    value = {}
+    for key, item in pairs:
+        if key in value:
+            raise BaselineManifestError(f"DUPLICATE_JSON_PROPERTY:{key}")
+        value[key] = item
+    return value
+
+
+def _reject_json_constant(value):
+    raise BaselineManifestError(f"NON_FINITE_JSON_NUMBER:{value}")
+
+
+def parse_baseline_manifest_bytes(raw: bytes) -> dict[str, Any]:
+    """Strictly parse manifest bytes before schema and semantic verification."""
+    if type(raw) is not bytes:
+        raise TypeError("MANIFEST_INPUT_MUST_BE_BYTES")
+    try:
+        text = raw.decode("utf-8", errors="strict")
+    except UnicodeDecodeError as exc:
+        raise BaselineManifestError("MANIFEST_INVALID_UTF8") from exc
+    try:
+        value = json.loads(
+            text,
+            object_pairs_hook=_unique_json_object,
+            parse_constant=_reject_json_constant,
+        )
+    except json.JSONDecodeError as exc:
+        raise BaselineManifestError("MANIFEST_INVALID_JSON") from exc
+    if not isinstance(value, dict):
+        raise BaselineManifestError("MANIFEST_ROOT_MUST_BE_OBJECT")
+    return value
+
+
+def verify_baseline_manifest_bytes(raw: bytes, schema: dict[str, Any]) -> tuple[str, ...]:
+    try:
+        manifest = parse_baseline_manifest_bytes(raw)
+    except (BaselineManifestError, TypeError) as exc:
+        return (str(exc),)
+    return verify_baseline_manifest(manifest, schema)
 
 
 def _sha256_jcs(value: Any) -> str:
