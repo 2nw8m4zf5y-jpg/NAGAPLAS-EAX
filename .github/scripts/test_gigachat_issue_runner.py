@@ -3096,6 +3096,22 @@ class InvalidOriginalRangeConsistencyTests(unittest.TestCase):
         self.assertIn("UNSUPPORTED:", normalized[0])
         self.assertIn("REVIEWED SOURCE RANGE: PART-005.md:1-30", normalized[0])
 
+class InvalidLocalOriginalRangeTests(unittest.TestCase):
+    def test_original_range_with_zero_line_is_invalid_against_local_part_manifest(self):
+        report = "\n".join([
+            "### OBSERVATION FINDINGS",
+            "1. **ID: C02-O01**",
+            "PART-006.md:0-4"
+        ])
+        source = "\n".join(
+            f"{number:04d} | Part six line {number}." for number in range(1, 6)
+        )
+        self.assertEqual(
+            {"C02-O01": []},
+            runner.contract_finding_source_ranges(report, [("PART-006.md", source)])
+        )
+
+
 class FindingSectionBoundaryTests(unittest.TestCase):
     def test_last_finding_block_excludes_following_sections_and_their_citations(self):
         report = "\n".join([
