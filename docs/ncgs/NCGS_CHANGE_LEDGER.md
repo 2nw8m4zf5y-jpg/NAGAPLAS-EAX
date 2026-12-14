@@ -325,3 +325,27 @@ The owner-decision and approval-binding oracles previously used Python `json.loa
 ## NCGS-CHG-047 final synchronized-head verification — E-105
 
 After synchronizing T-310/T-311, E-104, F-025, Master Research, Document Sync, Audit Handoff and the whole-contract report, the exact synchronized EAX HEAD `7a3d4f9ebac8fa6de1c98a5bb268c6d4d79bbf4e` passed the complete suite: push 49358514915/job 151898837237 (578), PR 49358527082/job 151898885224 (606), GigaChat 49358527093/job 151898885715 (606), all SUCCESS. PR merge checkout `eade6624d14121a3edd21ed7f29166337bf51cfa`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD. This verifies the synchronized documentation and unchanged code/tests on that exact head. GigaChat analyze skipped. No Documents normative change; no NCGS AC closed.
+
+## NCGS-CHG-048 — deterministic baseline and bootstrap approval binding
+Added an EAX-only baseline manifest generator/verifier with deterministic registry projection, canonical JCS hashing, strict duplicate-key/non-finite JSON rejection and provenance shape checks. Corrected bootstrap to NAGAPLAS-CGF-001 Rev0.2.0, exactly one APPROVED registry row and matching spec_hash. Fixture corrected from Rev0.3.2 to the §24.10 Rev0.2.0 exception. T-312 / E-106. Actual artifact resolution and real baseline generation remain NOT EXECUTED.
+
+## NCGS-CHG-049 — typed lifecycle evidence and conditional guards
+Added exact-byte typed evidence resolution and explicit conditional guard evaluation: AI/MIXED approvals require HUMAN_ATTESTATION; withdrawals from APPROVED/ACTIVE/DEPRECATED require WITHDRAWAL_IMPACT. Missing policy/context and invalid author_type fail closed. T-313/T-319 / E-107. Caller-supplied context is not authenticated.
+
+## NCGS-CHG-050 — reviewer authority blank-identity correction
+Reviewer authority oracle/schema reject whitespace-only reviewer IDs, identity refs, scopes and key IDs. Membership, scope, validity, revocation, self-review and key authorization tested. T-314 / E-108. Cryptographic signature verification and trusted key custody remain NOT EXECUTED.
+
+## NCGS-CHG-051 — revision lineage malformed-input correction
+Lineage oracle rejects malformed predecessor/classification types and catches oversized SemVer numeric conversion without uncaught TypeError/ValueError. T-315 / E-109. Semantic diff classification and migration compatibility remain NOT EXECUTED.
+
+## NCGS-CHG-052 — structured event address candidate
+Added address tuple binding store identity, contract/revision/spec_hash, stream, sequence, event ID/hash and raw-byte digest. T-316 / E-110. No normative URI/path or durable storage.
+
+## NCGS-CHG-053 — cross-section gap characterization
+Added eight tests covering provenance, typed event refs, review records, event address resolution and identity-role separation. T-317 / E-111. PASS means gap reproduced, not conformance.
+
+## NCGS-CHG-054 — transition_head representation conflict
+Differential test proves baseline generator expects SHA-256 transition_head while approval-binding oracle expects event_id. Source §24.6/schema do not specify representation. T-318 / E-111. Owner decision required.
+
+## NCGS-CHG-055 — iterative CI failure preservation and final exact-head verification
+Failed workflow attempts in E-112 remain preserved. Exact EAX HEAD 20151806bdd0f4f6c3c2eb93ed26cf33f6b35d82 passed push 696, PR 724 and GigaChat validate 724; analyze skipped. E-113. No NCGS acceptance criterion closed.
