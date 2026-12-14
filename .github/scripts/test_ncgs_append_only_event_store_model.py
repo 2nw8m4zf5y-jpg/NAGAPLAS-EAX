@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
-from ncgs_event_chain_oracle import compute_event_hash
+from ncgs_event_chain_oracle import compute_event_hash, verify_event_chain
 from ncgs_append_only_event_store_model import (
     EventStoreSnapshot,
     append_event,
@@ -95,6 +95,20 @@ class AppendOnlyEventStoreModelTests(unittest.TestCase):
         )
         self.assertFalse(loser.accepted)
         self.assertIn("STALE_EXPECTED_HEAD",loser.errors)
+
+    def test_truncated_prefix_is_indistinguishable_without_external_anchor(self):
+        first=append_genesis()
+        second=append_submit(first.snapshot,first.next_head_hash)
+        truncated=EventStoreSnapshot(
+            second.snapshot.contract_id,
+            second.snapshot.contract_revision,
+            second.snapshot.spec_hash,
+            second.snapshot.events[:1],
+        )
+        self.assertEqual(verify_event_chain(truncated.events,event_schema=SCHEMA)["errors"],())
+        self.assertTrue(validate_store_snapshot(
+            truncated,second.next_head_hash,second.next_sequence,SCHEMA
+        ))
 
     def test_truncated_snapshot_is_detected_by_external_head_and_sequence_anchor(self):
         first=append_genesis()
