@@ -378,3 +378,6 @@ The exact current source mirror computed spec_hash 75bee5d0a8d94878eea32b777e0df
 ## EAX-REG-002 — duplicate row normalization
 
 A repeated synchronization introduced duplicate copies of T-241..T-260 in the current MTR. The current version retains one row per test ID; the duplicate-bearing version remains in Git history at commit 5d7655c8fc48ff247b28f2031afd4796703e27c3. No test definition or result was removed; duplicate copies were not independent tests. MTR remains DRAFT / NOT FROZEN.
+
+
+EAX-REG-002 read-back verification: commit 037fae2b8150013213b195bbe0aa613c343b9c30. The current register has 236 rows for 236 unique IDs, range 001–267 with only the documented gaps 081–091 and 107–126. Duplicate T-241..T-260 rows are absent. MTR remains DRAFT / NOT FROZEN.

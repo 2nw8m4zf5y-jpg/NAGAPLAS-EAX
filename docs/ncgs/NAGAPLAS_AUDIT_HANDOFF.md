@@ -144,3 +144,8 @@ IDs 081–091 and 107–126 remain unexplained. Historical commit deltas show th
 ## EAX-REG-002 — registry normalization
 
 The prior synchronization commit 5d7655c8fc48ff247b28f2031afd4796703e27c3 contained duplicate T-241..T-260 rows, repeated HRA-016/source-provenance sections, and exact duplicate ledger/evidence rows. Current MTR/findings/ledger/evidence/handoff are normalized; Git history preserves the pre-correction version. E-068's initial pending registration is renamed E-068-INITIAL; final successful evidence remains E-068. No tests or evidence outcomes were discarded.
+
+
+## EAX-REG-002 — correction verified
+
+Commit 037fae2b8150013213b195bbe0aa613c343b9c30 was read back. Current MTR has 236 rows and 236 unique test IDs; duplicate T-241..T-260 rows are absent. Change Ledger and Evidence Register have no exact duplicate rows. Master Research, Findings and Handoff each contain one HRA-016 and one source-provenance section. E-068-INITIAL and final E-068 have unique IDs. Git history retains the duplicate-bearing prior commit. Unexplained test ID gaps 081–091 and 107–126 remain OPEN / UNKNOWN.

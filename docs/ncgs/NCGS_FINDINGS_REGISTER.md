@@ -286,3 +286,6 @@ The §24.4 canonicalizer passed seven tests on exact source mirror. Documents PR
 ### EAX-REG-002 — duplicate audit-register synchronization (INFORMATIONAL / PROCESS)
 
 Repeated document synchronization created duplicate copies of T-241..T-260 and duplicate HRA-016/source-provenance and ledger/evidence rows. Current registries are being normalized to unique canonical entries; the duplicate-bearing commit 5d7655c8fc48ff247b28f2031afd4796703e27c remains in Git history. No test result or original failed evidence is discarded. This is an auditor process defect, not an NCGS normative finding.
+
+
+EAX-REG-002 correction status: CORRECTED / READ-BACK VERIFIED at commit 037fae2b8150013213b195bbe0aa613c343b9c30. Current MTR has 236 rows / 236 unique IDs; duplicate rows and repeated HRA-016/source-provenance sections are absent. Historical duplicate-bearing commit remains in Git history. Unexplained ID gaps remain UNKNOWN.

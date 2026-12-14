@@ -564,3 +564,8 @@ The hash is a computed revision identifier only. It is not written to Documents 
 ## EAX-REG-002 — audit artifact duplicate normalization
 
 Self-audit of the synchronization commit found duplicate copies of HRA-016/source-provenance sections, duplicate T-241..T-260 rows, and exact duplicate CHG-032/CHG-033 and E-070/E-071 rows. The current MTR, findings, ledger, evidence and handoff are being normalized to unique canonical entries. Git commit 5d7655c8fc48ff247b28f2031afd4796703e27c3 preserves the pre-correction state. The initial E-068 pending row is retained as E-068-INITIAL, while final CI evidence remains E-068. This is an auditor synchronization defect, not an NCGS product finding. No underlying test or evidence result is discarded.
+
+
+## EAX-REG-002 read-back verification
+
+Corrective commit 037fae2b8150013213b195bbe0aa613c343b9c30 was read back from the research branch. MTR has 236 rows and 236 unique test IDs; duplicate T-241..T-260 rows are absent. Exact duplicate CHG/E rows are absent; one HRA-016 and one source-provenance section remain in Master Research, Findings and Handoff. E-068-INITIAL and final E-068 have unique identifiers. Git history retains the pre-correction state. The only unresolved test ID gaps are 081–091 and 107–126.

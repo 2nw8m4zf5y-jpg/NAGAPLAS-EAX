@@ -1,7 +1,7 @@
 # NCGS Audit Register Reconciliation
 
 Date: 2026-12-14
-Status: CORRECTION COMMITTED / READ-BACK PENDING
+Status: CORRECTED / READ-BACK VERIFIED
 
 ## 1. Test ID gaps
 
@@ -44,3 +44,8 @@ Read back the corrected files from the branch and verify:
 - no accidental changes to normative Documents source.
 
 No Documents source or protected branch was modified.
+
+
+## 4. Read-back verification
+
+Corrective commit 037fae2b8150013213b195bbe0aa613c343b9c30 was read back from the research branch. The current Master Test Register contains 236 rows and 236 unique IDs. Duplicate T-241..T-260 rows are absent. Change Ledger and Evidence Register contain no exact duplicate rows; Master Research, Findings and Handoff each contain one HRA-016 and one source-provenance section. E-068-INITIAL and final E-068 have unique IDs. The pre-correction commit remains in Git history. Unexplained ID gaps 081–091 and 107–126 remain open.
