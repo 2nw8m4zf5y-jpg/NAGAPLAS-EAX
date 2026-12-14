@@ -1420,6 +1420,48 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
         unsupported_marker = re.search(
             r"(?im)^[ \t]*(?:\*\*)?UNSUPPORTED(?:\*\*)?[ \t]*:?[ \t]*(.*)$", entry
         )
+        if unsupported_marker and original_block:
+            # A later UNSUPPORTED retry cannot override a verbatim source quote
+            # already present in the original Finding when that quote resolves
+            # inside its cited PART/range. Recover that independently verified
+            # evidence instead of preserving a contradictory unsupported status.
+            original_quotes = list(re.finditer(quote_pattern, original_block))
+            if len(original_quotes) == 1 and original_parts:
+                original_quote = contract_normalize_quote_presentation(
+                    original_quotes[0].group(1)
+                ).rstrip(".")
+                if 20 <= len(original_quote) <= 500:
+                    quote_files = [
+                        (source_by_name[part]["path"], source_by_name[part]["text"])
+                        for part in original_parts if part in source_by_name
+                    ]
+                    try:
+                        resolved_part, resolved_first, resolved_last = contract_resolve_quote_to_source(
+                            original_quote, quote_files
+                        )
+                    except ValueError:
+                        resolved_part = None
+                    if resolved_part is not None and resolved_last - resolved_first <= 9:
+                        within_original_range = (
+                            original_range_invalid
+                            or any(
+                                allowed_part == resolved_part
+                                and resolved_first >= allowed_first
+                                and resolved_last <= allowed_last
+                                for allowed_part, allowed_first, allowed_last in valid_original_ranges
+                            )
+                        )
+                        if within_original_range:
+                            numbered = source_by_name[resolved_part]["numbered"]
+                            exact_quote = " ".join(
+                                numbered[number] for number in range(resolved_first, resolved_last + 1)
+                            ).strip()
+                            normalized_entries.append(
+                                "### " + finding_id + "\n"
+                                + resolved_part + ":" + str(resolved_first) + "-" + str(resolved_last) + "\n"
+                                + "ЦИТАТА: «" + exact_quote + "»"
+                            )
+                            continue
         citations = list(citation_pattern.finditer(entry))
         part_matches = list(part_pattern.finditer(entry))
         quote_matches = list(re.finditer(quote_pattern, entry))
