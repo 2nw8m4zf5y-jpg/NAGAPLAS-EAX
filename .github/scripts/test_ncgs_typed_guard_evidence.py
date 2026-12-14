@@ -156,6 +156,36 @@ class TypedGuardEvidenceOracleTests(unittest.TestCase):
         self.assertIn("EVENT_REFERENCE_FIELD_MISSING:owner_decision_ref",
                       verify_typed_guard_evidence(event, IDENTITY, policy, resolver, fields))
 
+    def test_candidate_policy_defines_guard_kinds_for_all_lifecycle_events(self):
+        from pathlib import Path
+        policy_path = Path(__file__).resolve().parents[2] / "docs" / "ncgs" / "candidate" / "lifecycle-guard-evidence-policy-candidate.json"
+        policy = json.loads(policy_path.read_text(encoding="utf-8"))
+        self.assertEqual(policy["status"], "PROPOSED_CANDIDATE_NOT_NORMATIVE")
+        required = policy["required_kinds_by_event"]
+        for event_type in (
+            "INITIALIZE", "submit_for_review", "start_review", "approve", "reject",
+            "return_for_revision", "escalate_timeout", "reopen_for_revision",
+            "activate", "withdraw", "deprecate", "supersede", "reinstate",
+            "TRANSITION_REJECTED",
+        ):
+            self.assertTrue(required[event_type], event_type)
+        self.assertEqual(policy["event_reference_fields"]["approve"]["owner_decision_ref"],
+                         "OWNER_DECISION")
+        self.assertIn("HUMAN_ATTESTATION", policy["conditional_guards"]["approve"][0]["require"])
+
+    def test_policy_file_drives_typed_start_review_evidence_resolution(self):
+        from pathlib import Path
+        policy_path = Path(__file__).resolve().parents[2] / "docs" / "ncgs" / "candidate" / "lifecycle-guard-evidence-policy-candidate.json"
+        policy = json.loads(policy_path.read_text(encoding="utf-8"))
+        event, resolver = event_with(self.records)
+        self.assertEqual(
+            verify_typed_guard_evidence(
+                event, IDENTITY, policy["required_kinds_by_event"], resolver,
+                policy["event_reference_fields"],
+            ),
+            (),
+        )
+
     def test_candidate_reference_schema_rejects_unknown_fields_and_bad_hashes(self):
         from pathlib import Path
         schema_path = Path(__file__).resolve().parents[2] / "docs" / "ncgs" / "candidate" / "typed-lifecycle-guard-evidence-ref.schema.json"
