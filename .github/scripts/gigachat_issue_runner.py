@@ -647,8 +647,8 @@ def contract_output_issues(answer_text, files):
                     issues.append("FINDING EVIDENCE ADDENDUM для " + finding_id + " citation превышает десять локальных строк")
                     citations_valid = False
                     continue
-                quote_for_comparison = re.sub(r"\s+", " ", (quote or "").replace(chr(96), "")).strip().rstrip(".")
-                normalized_cited_text = re.sub(r"\s+", " ", (cited_text or "").replace(chr(96), "")).strip()
+                quote_for_comparison = contract_normalize_quote_presentation(quote).rstrip(".")
+                normalized_cited_text = contract_normalize_quote_presentation(cited_text)
                 if quote_for_comparison and quote_for_comparison in normalized_cited_text:
                     quote_verified = True
             if citations_valid and quote_verified:
@@ -1456,7 +1456,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
                 raise ValueError("Finding " + finding_id + " quote ссылается на непереданный источник " + part)
             if original_parts and part not in original_parts and not original_range_invalid:
                 raise ValueError("Finding " + finding_id + " quote must remain in its originally cited PART file.")
-            quote = re.sub(r"\s+", " ", quote_matches[0].group(1).replace(chr(96), "")).strip().rstrip(".")
+            quote = contract_normalize_quote_presentation(quote_matches[0].group(1)).rstrip(".")
             if len(quote) < 20 or len(quote) > 500:
                 raise ValueError("Finding " + finding_id + " quote must contain 20–500 characters.")
 
@@ -1474,8 +1474,8 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
                 if resolved_part != part or last_line - first_line > 9:
                     raise ValueError("Finding " + finding_id + " quote resolves outside the ten-line evidence bound.")
                 exact_quote = " ".join(numbered[number] for number in range(first_line, last_line + 1)).strip()
-                model_quote = re.sub(r"\s+", " ", quote_matches[0].group(1).replace(chr(96), "")).strip().rstrip(".")
-                source_quote = re.sub(r"\s+", " ", exact_quote.replace(chr(96), "")).strip().rstrip(".")
+                model_quote = contract_normalize_quote_presentation(quote_matches[0].group(1)).rstrip(".")
+                source_quote = contract_normalize_quote_presentation(exact_quote).rstrip(".")
                 if model_quote not in source_quote:
                     raise ValueError("Finding " + finding_id + " quote does not match the exact source excerpt.")
             else:
@@ -1591,7 +1591,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
                 raise ValueError("Finding " + finding_id + " quote ссылается на непереданный источник " + part)
             if original_parts and part not in original_parts and not original_range_invalid:
                 raise ValueError("Finding " + finding_id + " quote must remain in its originally cited PART file.")
-            quote = re.sub(r"\s+", " ", quote_matches[0].group(1).replace(chr(96), "")).strip().rstrip(".")
+            quote = contract_normalize_quote_presentation(quote_matches[0].group(1)).rstrip(".")
             if len(quote) < 20 or len(quote) > 500:
                 raise ValueError("Finding " + finding_id + " quote must contain 20–500 characters.")
             resolved_part, first_line, last_line = contract_resolve_quote_to_source(
@@ -1606,8 +1606,8 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
                 raise ValueError("Finding " + finding_id + " quote is outside its valid original source range.")
             numbered = source_by_name[part]["numbered"]
             exact_quote = " ".join(numbered[number] for number in range(first_line, last_line + 1)).strip()
-            model_quote = re.sub(r"\s+", " ", quote_matches[0].group(1).replace(chr(96), "")).strip().rstrip(".")
-            source_quote = re.sub(r"\s+", " ", exact_quote.replace(chr(96), "")).strip().rstrip(".")
+            model_quote = contract_normalize_quote_presentation(quote_matches[0].group(1)).rstrip(".")
+            source_quote = contract_normalize_quote_presentation(exact_quote).rstrip(".")
             if model_quote not in source_quote:
                 raise ValueError("Finding " + finding_id + " quote does not match the exact source excerpt.")
         else:
@@ -2167,7 +2167,7 @@ def contract_normalize_source_coverage_entries(entries, files):
                 raise ValueError("Заголовок и citation source coverage указывают на разные PART-файлы.")
             first, last = int(citation.group(2)), int(citation.group(3))
         else:
-            quote = re.sub(r"\s+", " ", quotes[0].group(1).replace(chr(96), "")).strip().rstrip(".")
+            quote = contract_normalize_quote_presentation(quotes[0].group(1)).rstrip(".")
             if len(quote) < 20:
                 raise ValueError("Source coverage для " + part + " содержит слишком короткую цитату.")
             try:
