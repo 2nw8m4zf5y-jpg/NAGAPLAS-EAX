@@ -672,7 +672,7 @@ def contract_output_issues(answer_text, files):
                  if begin <= citation.start() < finish),
                 None
             )
-            if valid_finding_addenda.get(owning_finding) is True:
+            if valid_finding_addenda.get(owning_finding) in (True, "UNSUPPORTED"):
                 continue
             finding_prefix = ("Finding " + owning_finding + " ") if owning_finding else ""
             if first > last:
