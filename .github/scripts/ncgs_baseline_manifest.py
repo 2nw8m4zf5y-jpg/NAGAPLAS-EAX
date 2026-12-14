@@ -320,7 +320,7 @@ def verify_baseline_provenance_artifacts(provenance: dict[str, Any], blob_resolv
         raw = resolve(item["repository"], item["commit_sha"], item["path"], "SOURCE_ARTIFACT")
         if raw is None:
             continue
-        header = b"blob " + str(len(raw)).encode("ascii") + b"\\x00"
+        header = b"blob " + str(len(raw)).encode("ascii") + b"\x00"
         actual = hashlib.sha1(header + raw).hexdigest()
         if actual != item["blob_sha"]:
             errors.append(f"SOURCE_ARTIFACT_BLOB_SHA_MISMATCH:{item['path']}")

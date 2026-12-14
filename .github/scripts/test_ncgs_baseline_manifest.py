@@ -272,7 +272,7 @@ class DeterministicBaselineManifestTests(unittest.TestCase):
         source = provenance["source_artifact_identities"][0]
         evidence = provenance["test_evidence_baseline"][0]
         source["blob_sha"] = hashlib.sha1(
-            b"blob " + str(len(source_bytes)).encode() + b"\\x00" + source_bytes
+            b"blob " + str(len(source_bytes)).encode() + b"\x00" + source_bytes
         ).hexdigest()
         evidence["sha256"] = hashlib.sha256(evidence_bytes).hexdigest()
         blobs = {
@@ -298,7 +298,7 @@ class DeterministicBaselineManifestTests(unittest.TestCase):
         provenance = copy.deepcopy(PROVENANCE)
         raw = b"declared source"
         provenance["source_artifact_identities"][0]["blob_sha"] = hashlib.sha1(
-            b"blob " + str(len(raw)).encode() + b"\\x00" + raw
+            b"blob " + str(len(raw)).encode() + b"\x00" + raw
         ).hexdigest()
         errors = verify_baseline_provenance_artifacts(
             provenance, lambda _repo, _commit, path: b"tampered" if path.endswith(".md") else b"evidence"
