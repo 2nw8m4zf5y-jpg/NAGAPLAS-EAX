@@ -24,6 +24,7 @@ REGISTRY = {
     }
 }
 NOW = "2026-12-14T12:00:00Z"
+ATTESTATION["reviewed_at"] = NOW
 
 
 class ReviewerAuthorityCandidateTests(unittest.TestCase):
@@ -81,6 +82,14 @@ class ReviewerAuthorityCandidateTests(unittest.TestCase):
                       self.verify(artifact_author_ids=("reviewer-1",), independent_review_required=True))
         self.assertEqual(self.verify(artifact_author_ids=("reviewer-1",),
                                      independent_review_required=False), ())
+
+    def test_authority_time_must_match_attestation_reviewed_at(self):
+        self.assertIn("AUTHORITY_CHECK_TIME_MISMATCH",
+                      self.verify(at_time="2026-12-15T12:00:00Z"))
+
+    def test_independence_policy_requires_artifact_author_identity_input(self):
+        self.assertIn("ARTIFACT_AUTHOR_IDENTITIES_REQUIRED_FOR_INDEPENDENCE",
+                      self.verify(artifact_author_ids=(), independent_review_required=True))
 
     def test_invalid_time_or_registry_fails_closed(self):
         self.assertIn("AUTHORITY_CHECK_TIME_INVALID", self.verify(at_time="not-a-time"))

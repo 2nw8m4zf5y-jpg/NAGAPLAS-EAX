@@ -49,6 +49,7 @@ def verify_typed_guard_evidence(
     expected_identity: Mapping[str, str],
     required_kinds_by_event: Mapping[str, Mapping[str, int]],
     evidence_resolver: Mapping[str, bytes],
+    event_reference_fields: Mapping[str, Mapping[str, str]] | None = None,
 ) -> tuple[str, ...]:
     """Resolve and verify all typed guard references for one lifecycle event.
 
@@ -99,6 +100,7 @@ def verify_typed_guard_evidence(
         evidence_resolver = {}
 
     counts = {kind: 0 for kind in normalized_policy}
+    resolved_refs_by_kind: dict[str, set[str]] = {}
     seen_refs = set()
     for index, item in enumerate(refs):
         prefix = f"GUARD_REF[{index}]"
@@ -144,6 +146,27 @@ def verify_typed_guard_evidence(
                 errors.append(f"{prefix}:RECORD_{field.upper()}_MISMATCH")
         if not any(code.startswith(f"{prefix}:") for code in errors):
             counts[kind] += 1
+            resolved_refs_by_kind.setdefault(kind, set()).add(ref)
+
+    field_policy = {}
+    if event_reference_fields is not None:
+        if not isinstance(event_reference_fields, Mapping):
+            errors.append("EVENT_REFERENCE_FIELD_POLICY_INVALID")
+        else:
+            candidate_fields = event_reference_fields.get(event_type, {})
+            if not isinstance(candidate_fields, Mapping):
+                errors.append("EVENT_REFERENCE_FIELD_POLICY_INVALID")
+            else:
+                field_policy = candidate_fields
+    for field, kind in field_policy.items():
+        if not isinstance(field, str) or not isinstance(kind, str) or kind not in normalized_policy:
+            errors.append("EVENT_REFERENCE_FIELD_POLICY_ENTRY_INVALID")
+            continue
+        value = event.get(field)
+        if not isinstance(value, str) or not value.strip():
+            errors.append(f"EVENT_REFERENCE_FIELD_MISSING:{field}")
+        elif value not in resolved_refs_by_kind.get(kind, set()):
+            errors.append(f"EVENT_REFERENCE_FIELD_NOT_BOUND:{field}")
 
     for kind, minimum in normalized_policy.items():
         if counts.get(kind, 0) < minimum:

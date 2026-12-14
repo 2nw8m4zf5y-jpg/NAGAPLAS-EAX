@@ -135,6 +135,27 @@ class TypedGuardEvidenceOracleTests(unittest.TestCase):
                                                           "contract_revision": IDENTITY["contract_revision"]},
                                                   POLICY, resolver))
 
+    def test_owner_decision_event_field_must_bind_to_resolved_typed_reference(self):
+        owner = record("OWNER_DECISION", "decision-1")
+        event, resolver = event_with([("OWNER_DECISION", "decision-1", owner)])
+        event["event_type"] = "approve"
+        event["owner_decision_ref"] = "decision-1"
+        policy = {"approve": {"OWNER_DECISION": 1}}
+        fields = {"approve": {"owner_decision_ref": "OWNER_DECISION"}}
+        self.assertEqual(verify_typed_guard_evidence(event, IDENTITY, policy, resolver, fields), ())
+        event["owner_decision_ref"] = "different-decision"
+        self.assertIn("EVENT_REFERENCE_FIELD_NOT_BOUND:owner_decision_ref",
+                      verify_typed_guard_evidence(event, IDENTITY, policy, resolver, fields))
+
+    def test_event_reference_field_cannot_be_omitted_when_policy_binds_it(self):
+        owner = record("OWNER_DECISION", "decision-1")
+        event, resolver = event_with([("OWNER_DECISION", "decision-1", owner)])
+        event["event_type"] = "approve"
+        policy = {"approve": {"OWNER_DECISION": 1}}
+        fields = {"approve": {"owner_decision_ref": "OWNER_DECISION"}}
+        self.assertIn("EVENT_REFERENCE_FIELD_MISSING:owner_decision_ref",
+                      verify_typed_guard_evidence(event, IDENTITY, policy, resolver, fields))
+
     def test_candidate_reference_schema_rejects_unknown_fields_and_bad_hashes(self):
         from pathlib import Path
         schema_path = Path(__file__).resolve().parents[2] / "docs" / "ncgs" / "candidate" / "typed-lifecycle-guard-evidence-ref.schema.json"

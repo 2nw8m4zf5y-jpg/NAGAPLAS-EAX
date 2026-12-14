@@ -46,8 +46,13 @@ def validate_reviewer_authority(
         errors.append("ARTIFACT_AUTHOR_IDENTITIES_INVALID")
         artifact_author_ids = ()
     instant = _timestamp(at_time)
+    reviewed_at = _timestamp(attestation.get("reviewed_at"))
     if instant is None:
         errors.append("AUTHORITY_CHECK_TIME_INVALID")
+    if reviewed_at is None:
+        errors.append("ATTESTATION_REVIEWED_AT_INVALID")
+    elif instant is not None and reviewed_at != instant:
+        errors.append("AUTHORITY_CHECK_TIME_MISMATCH")
 
     if attestation.get("reviewer_type") != "HUMAN":
         errors.append("REVIEWER_MUST_BE_HUMAN")
@@ -92,6 +97,8 @@ def validate_reviewer_authority(
         elif instant is not None and not (valid_from <= instant < valid_until):
             errors.append("REVIEWER_AUTHORITY_OUTSIDE_VALIDITY_INTERVAL")
 
+    if independent_review_required is True and not artifact_author_ids:
+        errors.append("ARTIFACT_AUTHOR_IDENTITIES_REQUIRED_FOR_INDEPENDENCE")
     if independent_review_required is True and reviewer_id in artifact_author_ids:
         errors.append("INDEPENDENT_REVIEWER_MUST_NOT_BE_ARTIFACT_AUTHOR")
     return tuple(sorted(set(errors)))
