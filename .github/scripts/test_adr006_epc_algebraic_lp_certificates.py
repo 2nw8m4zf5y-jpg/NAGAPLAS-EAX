@@ -2,6 +2,7 @@
 import copy
 import unittest
 from fractions import Fraction as F
+from itertools import product
 from types import SimpleNamespace
 
 from adr006_epc_active_piece_oracle import PairwiseAlgebraicResult
@@ -9,6 +10,8 @@ from adr006_epc_algebraic_vertex_solver import (
     NOT_CERTIFIED, solve_coupled_algebraic_vertex_reference,
 )
 from adr006_epc_algebraic_lp_certificate_verifier import (
+    _build_rows,
+    _normalize_inputs,
     verify_coupled_algebraic_certificate,
 )
 from adr006_multiquadratic_field import MultiQuadraticField
@@ -36,6 +39,75 @@ def _split_pair_result(field):
         SimpleNamespace(lower=half, upper=one,
                        intercept=zero, slope=zero),
     ))
+
+
+
+
+def _exhaustive_cartesian_primary_oracle(field, pairs, edges, external):
+    """Independent no-pruning assignment traversal using verifier-built LP rows.
+
+    The oracle deliberately shares only the exact vertex primitive with the
+    candidate solver. It reconstructs normalized inputs and every full LP via
+    the separate Fraction-based verifier, then visits the complete Cartesian
+    assignment domain without consulting the search tree or any pruning bound.
+    """
+    generators = tuple(field.generators)
+    station_ids, ordered_pairs, pair_map, normalized_edges, fixed, _ = (
+        _normalize_inputs(pairs, edges, external, generators)
+    )
+    variable_count = len(station_ids) + 1
+    zero = field.rational(0)
+    piece_counts = tuple(len(pair_map[pair]["pieces"]) for pair in ordered_pairs)
+    values = []
+    for assignment in product(*(range(count) for count in piece_counts)):
+        raw_rows = _build_rows(
+            station_ids, ordered_pairs, pair_map, normalized_edges, fixed,
+            assignment, generators
+        )
+        rows = [
+            (tuple(field.element(coefficient) for coefficient in row),
+             field.element(bound))
+            for row, bound in raw_rows
+        ]
+        vertices = _enumerate_vertices(
+            variable_count, rows, 250000, zero
+        )
+        values.append(max((point[-1] for point in vertices), default=None))
+    return values
+
+
+def _assert_online_matches_exhaustive_oracle(test_case, field, pairs, edges, external, result):
+    oracle_values = _exhaustive_cartesian_primary_oracle(
+        field, pairs, edges, external
+    )
+    feasible_values = [value for value in oracle_values if value is not None]
+    oracle_maximum = max(feasible_values) if feasible_values else None
+    records = result["certificate_bundle"]["assignments"]
+    record_map = {record["assignment_index"]: record for record in records}
+    test_case.assertEqual(
+        result["search_tree_certificate"]["assignment_count"], len(oracle_values)
+    )
+    test_case.assertEqual(
+        result["search_tree_certificate"]["leaf_count"], len(records)
+    )
+    if oracle_maximum is None:
+        test_case.assertIsNone(result["candidate"])
+    else:
+        test_case.assertEqual(
+            result["candidate"]["delta"], _encode_element(oracle_maximum)
+        )
+    for index, record in record_map.items():
+        oracle_value = oracle_values[index]
+        if record["status"] == "INFEASIBLE":
+            test_case.assertIsNone(oracle_value)
+        else:
+            test_case.assertEqual(
+                record["primal_certificate"]["objective_value"],
+                _encode_element(oracle_value),
+            )
+    for index, oracle_value in enumerate(oracle_values):
+        if index not in record_map and oracle_value is not None:
+            test_case.assertLess(oracle_value, oracle_maximum)
 
 
 class AlgebraicCoupledCertificateTests(unittest.TestCase):
@@ -173,6 +245,9 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         self.assertTrue(verify_coupled_algebraic_certificate(
             pairs, edges, external, result
         ))
+        _assert_online_matches_exhaustive_oracle(
+            self, field, pairs, edges, external, result
+        )
 
     def test_piece_assignments_include_dual_and_farkas_proofs(self):
         field = MultiQuadraticField((F(2),))
@@ -554,6 +629,33 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         self.assertNotIn("certificate_bundle", result)
         self.assertNotIn("secondary_certificate_bundle", result)
 
+
+
+    def test_online_branch_and_bound_matches_cartesian_exhaustive_oracle(self):
+        field = MultiQuadraticField(())
+        zero, half, one = (
+            field.rational(0), field.rational(F(1, 2)), field.rational(1)
+        )
+        forward = _pair_result(field, zero, (
+            SimpleNamespace(lower=zero, upper=half,
+                            intercept=zero, slope=one),
+            SimpleNamespace(lower=half, upper=one,
+                            intercept=field.rational(F(-1, 2)),
+                            slope=field.rational(2)),
+        ))
+        reverse = _pair_result(field, zero)
+        pairs = {("a", "b"): forward, ("b", "a"): reverse}
+        edges = (("a", "b", F(1)),)
+        result = solve_coupled_algebraic_vertex_reference(pairs, edges, {})
+        self.assertEqual(result["status"], "FEASIBLE", result)
+        _assert_online_matches_exhaustive_oracle(
+            self, field, pairs, edges, {}, result
+        )
+        self.assertLess(
+            len(result["certificate_bundle"]["assignments"],
+                result["certificate_bundle"]["assignment_count"],
+            )
+        self.assertGreater(result["search_tree_certificate"]["pruned_node_count"], 0)
 
     def test_exhaustive_search_tree_certificate_is_complete(self):
         field = MultiQuadraticField(())
