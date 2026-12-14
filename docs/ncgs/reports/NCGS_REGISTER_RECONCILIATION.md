@@ -49,3 +49,11 @@ No Documents source or protected branch was modified.
 ## 4. Read-back verification
 
 Corrective commit 037fae2b8150013213b195bbe0aa613c343b9c30 was read back from the research branch. The current Master Test Register contains 236 rows and 236 unique IDs. Duplicate T-241..T-260 rows are absent. Change Ledger and Evidence Register contain no exact duplicate rows; Master Research, Findings and Handoff each contain one HRA-016 and one source-provenance section. E-068-INITIAL and final E-068 have unique IDs. The pre-correction commit remains in Git history. Unexplained ID gaps 081–091 and 107–126 remain open.
+
+## 2026-12-14 — HRA-025 register reconciliation
+
+- MTR added T-312..T-319 with explicit PASS semantics; T-320..T-328 are specified but NOT EXECUTED/BLOCKED.
+- New official findings F-026..F-034 and changes CHG-048..CHG-055 each have evidence references E-106..E-114.
+- Cross-section tests T-317/T-318 are separated from the prior T-304..T-309 set; T-319 isolates conditional guard evaluation.
+- The historical T-ID gaps 081–091 and 107–126 remain UNKNOWN / OPEN; no definitions were reconstructed.
+- Read-back and uniqueness verification must be rerun after this synchronization commit. MTR remains DRAFT / NOT FROZEN.

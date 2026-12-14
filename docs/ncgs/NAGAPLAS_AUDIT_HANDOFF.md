@@ -337,3 +337,11 @@ Current code HEAD `456a0727a1a89e118f95bdfd862d26d7c534d85e` corrects duplicate 
 ## Final synchronized continuation point — E-105
 
 Latest synchronized and exact-head-tested EAX commit: `7a3d4f9ebac8fa6de1c98a5bb268c6d4d79bbf4e`. Push/PR/GigaChat suites: 578/606/606 tests, all SUCCESS; jobs 151898837237/151898885224/151898885715. PR merge checkout `eade6624d14121a3edd21ed7f29166337bf51cfa`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD. Read E-104/E-105, F-025 and T-310/T-311. The duplicate-key parser issue in both owner-decision EAX research oracles is corrected and the regression tests pass. GigaChat analyze skipped. Documents source unchanged; no NCGS AC closed; MTR remains DRAFT / NOT FROZEN. Continue with baseline determinism, typed lifecycle guard evidence, general review authority, revision lineage/event storage, and explicit actor/writer/signer authority boundaries.
+
+## Latest continuation point — HRA-025 / E-113
+
+Latest exact code/test head: 20151806bdd0f4f6c3c2eb93ed26cf33f6b35d82. Exact CI: push 696 tests PASS; NCGS PR 724 tests PASS; GigaChat validate 724 tests PASS; analyze SKIPPED. Jobs/runs are in E-113. Read HRA-025, E-106..E-114, F-026..F-034, CHG-048..CHG-055 and MTR T-312..T-328.
+
+Candidate work now covers deterministic baseline generation, exact Rev0.2.0 bootstrap row binding, typed guard evidence, conditional guards, reviewer authority, revision lineage and structured event address. Candidate corrections are not production verification. F-026/F-030/F-031/F-033/F-034 remain OPEN or UNDERSPECIFIED; T-320..T-328 remain NOT EXECUTED/BLOCKED. No NCGS AC closed. MTR remains DRAFT / NOT FROZEN.
+
+Next: exact GitHub artifact resolver for baseline provenance; authenticate caller-supplied guard_context; cryptographic reviewer signature/trust store; full review-record lifecycle; canonical event-store address and durable append/recovery; owner-approved transition_head representation; initiator/decision-maker/record-author/writer/signer separation; semantic revision classification; actual Rev0.2.0 bootstrap/pilot baseline. Keep all work on the EAX research branch. Do not edit normative Documents source or schemas without explicit approval; add only a separate non-normative research memo in Documents PR #4 branch.

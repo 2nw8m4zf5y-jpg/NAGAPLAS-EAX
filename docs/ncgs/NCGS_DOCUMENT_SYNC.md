@@ -287,3 +287,14 @@ The prototype provides SQLite WAL/synchronous=FULL, immutable event-row triggers
 - PR run 49358527082/job 151898885224: 606 tests SUCCESS; merge checkout `eade6624d14121a3edd21ed7f29166337bf51cfa`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD.
 - GigaChat run 49358527093/job 151898885715: 606 tests SUCCESS; analyze skipped.
 - Both T-310/T-311 passed in all three logs. Documents source remains `3250d017b83ae67d3f2e97bdfa0fb4641f070054`; no normative file changed and no AC closed.
+
+## 2026-12-14 — HRA-025 exact-head research synchronization (E-113)
+
+- EAX research branch research/ncgs-governance-audit-20261213, code head 20151806bdd0f4f6c3c2eb93ed26cf33f6b35d82.
+- Exact push CI 49376184508/job 151962069357: 696 tests SUCCESS.
+- NCGS PR CI 49376198058/job 151962119265: 724 tests SUCCESS; merge checkout 4ed93a48e8c80c3efe47a89509b76c168e214cf6, parents main 65627f204275f984e2b133f7a7e912062b7a4a4c + branch head.
+- GigaChat validation 49376198042/job 151962121145: 724 tests SUCCESS; analyze skipped.
+- Source spec_hash: 75bee5d0a8d94878eea32b777e0dfadab545b67a2372878bf3bd92f8f756926a.
+- Documents source remains PR #4 branch HEAD 3250d017b83ae67d3f2e97bdfa0fb4641f070054, Rev0.3.2 blob 2eab2b84e087d60aba96e736aa000d7ae119d95d; Rev0.2.0 blob d5daba603be0a4a0ee81073b936bedb9f8170b91.
+- EAX HRA-025 report, MTR T-312..T-328, evidence E-106..E-114, findings F-026..F-034 and change ledger CHG-048..CHG-055 are synchronized in this commit.
+- Documents PR #4 is OPEN / DRAFT / UNMERGED. A separate NON-NORMATIVE audit memo will be added under contracts/NCGS/research/; the normative source file and source schemas remain byte-identical. No NCGS AC closed.
