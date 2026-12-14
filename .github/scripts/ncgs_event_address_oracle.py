@@ -33,7 +33,7 @@ class EventAddress:
     raw_sha256: str
 
     @property
-    def key(self) -> tuple[str, str, str, int, str, str, str]:
+    def key(self) -> tuple[str, str, str, str, int, str, str, str]:
         return (
             self.stream_id,
             self.contract_id,
