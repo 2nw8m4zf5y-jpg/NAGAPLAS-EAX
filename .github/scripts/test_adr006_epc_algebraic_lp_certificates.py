@@ -556,13 +556,13 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         result = solve_coupled_algebraic_vertex_reference(pairs, edges, {})
         tree = result["search_tree_certificate"]
         self.assertEqual(tree["schema"],
-                         "nagaplas.epc-coupled-algebraic-search-tree.v1")
+                         "nagaplas.epc-coupled-algebraic-search-tree.v2")
         self.assertEqual(tree["piece_counts"], [2, 2])
         self.assertEqual(tree["assignment_count"], 4)
         self.assertEqual(tree["leaf_count"], 4)
         self.assertEqual(tree["node_count"], 7)
         self.assertEqual(tree["pruning_policy"],
-                         "NO_PRUNING_FULL_CARTESIAN_TREE")
+                         "STRICT_PRIMARY_BOUND_OR_FARKAS")
         self.assertEqual(
             sum(node["kind"] == "LEAF" for node in tree["nodes"]), 4
         )
@@ -612,6 +612,102 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
         self.assertNotIn("certificate_bundle", result)
         self.assertNotIn("search_tree_certificate", result)
 
+
+
+    def test_search_tree_strict_primary_bound_prunes_only_below_incumbent(self):
+        field = MultiQuadraticField(())
+        zero, half, one = (
+            field.rational(0), field.rational(F(1, 2)), field.rational(1)
+        )
+        forward = _pair_result(field, zero, (
+            SimpleNamespace(lower=zero, upper=half,
+                            intercept=zero, slope=one),
+            SimpleNamespace(lower=half, upper=one,
+                            intercept=F(-1, 2), slope=F(2)),
+        ))
+        reverse = _pair_result(field, zero)
+        pairs = {("a", "b"): forward, ("b", "a"): reverse}
+        result = solve_coupled_algebraic_vertex_reference(
+            pairs, (("a", "b", F(1)),), {}
+        )
+        self.assertEqual(result["status"], "FEASIBLE")
+        self.assertEqual(
+            result["candidate"]["delta"]["coefficients"], [["1", "3"]]
+        )
+        tree = result["search_tree_certificate"]
+        pruned = [
+            node for node in tree["nodes"] if node["kind"] == "PRUNED_BOUND"
+        ]
+        self.assertEqual(len(pruned), 1)
+        self.assertEqual(pruned[0]["prefix_piece_indices"], [1])
+        self.assertEqual(
+            pruned[0]["relaxation_proof"]["upper_bound"]["coefficients"],
+            [["0", "1"]],
+        )
+        equal_bound = next(
+            node for node in tree["nodes"]
+            if node["kind"] == "BRANCH"
+            and node["depth"] == 1
+            and node["prefix_piece_indices"] == [0]
+        )
+        self.assertEqual(
+            equal_bound["relaxation_proof"]["upper_bound"]["coefficients"],
+            [["1", "3"]],
+        )
+        self.assertTrue(equal_bound["children"])
+        self.assertTrue(verify_coupled_algebraic_certificate(
+            pairs, (("a", "b", F(1)),), {}, result
+        ))
+
+    def test_search_tree_infeasible_partial_relaxation_is_farkas_pruned(self):
+        field = MultiQuadraticField(())
+        zero, half, one = (
+            field.rational(0), field.rational(F(1, 2)), field.rational(1)
+        )
+        piece = _pair_result(field, zero, (
+            SimpleNamespace(lower=zero, upper=half,
+                            intercept=zero, slope=zero),
+            SimpleNamespace(lower=half, upper=one,
+                            intercept=zero, slope=zero),
+        ))
+        pairs = {("a", "b"): piece, ("b", "a"): piece}
+        edges = (("a", "u", F(1)), ("b", "v", F(1)))
+        external = {"u": F(3, 4), "v": F(3, 4)}
+        result = solve_coupled_algebraic_vertex_reference(
+            pairs, edges, external
+        )
+        self.assertNotEqual(result["status"], NOT_CERTIFIED)
+        tree = result["search_tree_certificate"]
+        pruned = [
+            node for node in tree["nodes"]
+            if node["kind"] == "PRUNED_INFEASIBLE"
+        ]
+        self.assertTrue(pruned)
+        self.assertEqual(
+            pruned[0]["relaxation_proof"]["status"], "INFEASIBLE"
+        )
+        self.assertEqual(
+            pruned[0]["relaxation_proof"]["farkas_certificate"]["kind"],
+            "ALGEBRAIC_FARKAS_INFEASIBILITY",
+        )
+        self.assertTrue(verify_coupled_algebraic_certificate(
+            pairs, edges, external, result
+        ))
+
+    def test_search_tree_total_relaxation_budget_fails_closed(self):
+        field = MultiQuadraticField(())
+        piece = _split_pair_result(field)
+        pairs = {("a", "b"): piece, ("b", "a"): piece}
+        result = solve_coupled_algebraic_vertex_reference(
+            pairs, (("a", "b", F(1)),), {},
+            max_total_relaxation_combinations=1,
+        )
+        self.assertEqual(result["status"], NOT_CERTIFIED)
+        self.assertEqual(
+            result["reason"], "ALGEBRAIC_SEARCH_TREE_TOTAL_RELAXATION_LIMIT"
+        )
+        self.assertNotIn("certificate_bundle", result)
+        self.assertNotIn("search_tree_certificate", result)
 
 if __name__ == "__main__":
     unittest.main()
