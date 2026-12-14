@@ -1640,6 +1640,8 @@ class OverwideFindingRangeTests(unittest.TestCase):
         self.assertIn("Исходная ссылка этого Finding недопустима", prompt)
         self.assertIn("PART-005.md:0001-0110 недопустим", prompt)
         self.assertNotIn("Ссылка: PART-005.md:0001-0110", prompt)
+        self.assertNotIn("EXACT SOURCE RANGE: PART-005.md:0001-0110", prompt)
+        self.assertIn("[INVALID ORIGINAL SOURCE CONTEXT REMOVED]", prompt)
 
 
 class InvalidCitationRepairTargetTests(unittest.TestCase):
