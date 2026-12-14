@@ -883,18 +883,18 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
 
     def test_online_incumbent_improves_and_later_bound_prunes(self):
         field = MultiQuadraticField(())
-        zero, third, two_thirds, one = (
+        zero, third, three_quarters, one = (
             field.rational(0), field.rational(F(1, 3)),
-            field.rational(F(2, 3)), field.rational(1),
+            field.rational(F(3, 4)), field.rational(1),
         )
         forward = _pair_result(field, zero, (
             SimpleNamespace(lower=zero, upper=third,
                             intercept=zero, slope=one),
-            SimpleNamespace(lower=third, upper=two_thirds,
+            SimpleNamespace(lower=third, upper=three_quarters,
                             intercept=field.rational(F(-1, 3)),
                             slope=field.rational(2)),
-            SimpleNamespace(lower=two_thirds, upper=one,
-                            intercept=one, slope=zero),
+            SimpleNamespace(lower=three_quarters, upper=one,
+                            intercept=field.rational(F(7, 6)), slope=zero),
         ))
         reverse = _pair_result(field, zero)
         pairs = {("a", "b"): forward, ("b", "a"): reverse}
@@ -905,7 +905,7 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
             self, field, pairs, edges, {}, result
         )
         self.assertEqual(
-            _oracle_decode_element(result["candidate"]["delta"]), F(1, 3)
+            _oracle_decode_element(result["candidate"]["delta"]), F(5, 12)
         )
         tree = result["search_tree_certificate"]
         leaves = [node for node in tree["nodes"] if node["kind"] == "LEAF"]
@@ -924,18 +924,18 @@ class AlgebraicCoupledCertificateTests(unittest.TestCase):
 
     def test_online_result_is_invariant_to_input_mapping_order(self):
         field = MultiQuadraticField(())
-        zero, third, two_thirds, one = (
+        zero, third, three_quarters, one = (
             field.rational(0), field.rational(F(1, 3)),
-            field.rational(F(2, 3)), field.rational(1),
+            field.rational(F(3, 4)), field.rational(1),
         )
         forward = _pair_result(field, zero, (
             SimpleNamespace(lower=zero, upper=third,
                             intercept=zero, slope=one),
-            SimpleNamespace(lower=third, upper=two_thirds,
+            SimpleNamespace(lower=third, upper=three_quarters,
                             intercept=field.rational(F(-1, 3)),
                             slope=field.rational(2)),
-            SimpleNamespace(lower=two_thirds, upper=one,
-                            intercept=one, slope=zero),
+            SimpleNamespace(lower=three_quarters, upper=one,
+                            intercept=field.rational(F(7, 6)), slope=zero),
         ))
         reverse = _pair_result(field, zero)
         pairs_forward = {("a", "b"): forward, ("b", "a"): reverse}
