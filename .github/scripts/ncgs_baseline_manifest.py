@@ -23,7 +23,7 @@ _REGISTRY_FIELDS = (
     "transition_head",
 )
 _CONTRACT_ID_RE = re.compile(r"^[A-Z][A-Z0-9-]{2,63}$")
-_SEMVER_RE = re.compile(r"^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$")
+_SEMVER_RE = re.compile(r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$")
 _HASH_RE = re.compile(r"^[a-f0-9]{64}$")
 _STATES = {"DRAFT", "PROPOSED", "IN_REVIEW", "APPROVED", "ACTIVE", "DEPRECATED", "SUPERSEDED", "WITHDRAWN", "REJECTED"}
 
@@ -78,7 +78,7 @@ def _registry_projection(contracts: Iterable[dict[str, Any]]) -> list[dict[str, 
             raise BaselineManifestError(f"CONTRACT_ID_INVALID:{index}")
         if not isinstance(item["revision"], str) or not _SEMVER_RE.fullmatch(item["revision"]):
             raise BaselineManifestError(f"CONTRACT_REVISION_INVALID:{index}")
-        if item["lifecycle_state"] not in _STATES:
+        if not isinstance(item["lifecycle_state"], str) or item["lifecycle_state"] not in _STATES:
             raise BaselineManifestError(f"CONTRACT_LIFECYCLE_STATE_INVALID:{index}")
         if not isinstance(item["spec_hash"], str) or not _HASH_RE.fullmatch(item["spec_hash"]):
             raise BaselineManifestError(f"CONTRACT_SPEC_HASH_INVALID:{index}")
