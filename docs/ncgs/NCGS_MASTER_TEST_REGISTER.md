@@ -479,3 +479,15 @@ The nine tests above separate two result classes. T-294..T-300 are characterizat
 | NCGS-T-303 | MANDATORY | Source provenance | Verify Rev0.3.2-candidate-02 source manifest, exact Documents commit/contract blob, unique manifested paths and every source Git blob SHA | All manifested files exist and match their declared Git blob SHA; manifest pins Documents HEAD 3250d017... | Independent Git blob SHA-1 recomputation | PASS — E-095 (570 push / 598 PR / 598 GigaChat tests) |
 
 This test protects source provenance only. The older Rev0.3.2 snapshot remains immutable history; candidate-02 is the current exact source mirror. No normative Documents artifact is modified. MTR remains DRAFT / NOT FROZEN.
+
+
+## NCGS-CHG-046 — cross-section lifecycle/review/revision vocabulary tranche
+
+| NCGS-T-304 | MANDATORY | Lifecycle authority | Owner-controlled reject/withdraw/reopen/reinstate events without owner_decision_ref | Source event schema accepts the records despite contract guard requirements | Draft 2020-12 source-schema validation | PENDING — exact-head EAX CI |
+| NCGS-T-305 | MANDATORY | Lifecycle guard evidence | Compare transition-event properties with baseline, impact, successor/migration, deprecation and review guard evidence | Typed evidence references are absent from the source event schema | Schema inventory + contract clause cross-reference | PENDING — exact-head EAX CI |
+| NCGS-T-306 | MANDATORY | Review protocol | Compare the general review-record obligations with the seven source schema inventory | Review record is described but no dedicated source schema exists | Complete source schema directory inventory | PENDING — exact-head EAX CI |
+| NCGS-T-307 | MANDATORY | Revision provenance | Compare predecessor/change-classification requirement with contract-record and baseline item properties | Required revision provenance is not represented in either metadata schema | Draft 2020-12 schema structure + contract text | PENDING — exact-head EAX CI |
+| NCGS-T-308 | MANDATORY | Verification vocabulary | Compare §8.2 verification values with contract-record.verification_state enum | UNVERIFIED and BLOCKED appear in schema but not in §8.2 verification list | Literal vocabulary comparison | PENDING — exact-head EAX CI |
+| NCGS-T-309 | MANDATORY | Actor/writer authority | Compare AI transition-record prohibition with event actor_type enum | AI/AUTOMATION are allowed actor types while record-creation authority remains ambiguous | Contract/schema cross-reference | PENDING — exact-head EAX CI |
+
+These are characterization tests for cross-section gaps/ambiguities. PASS will mean the gap is reproduced, not that the contract is conformant. No normative schema or contract text is modified by this test tranche. MTR remains DRAFT / NOT FROZEN.

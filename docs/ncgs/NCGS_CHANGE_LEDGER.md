@@ -242,3 +242,6 @@ All 21 witness backend tests passed. T-233's restore fixture now clears stale WA
 - GigaChat run 49325573947/job 151780357370: 598 tests, SUCCESS; analyze skipped.
 - All three source snapshot integrity checks passed: manifest source identity, every file's Git blob SHA, and contract/test inclusion.
 - No Documents file changed. T-303 is source-provenance verification only; no NCGS acceptance criterion closed.
+
+
+| NCGS-CHG-046 | Add cross-section regression characterization for lifecycle authority, typed guard evidence, review records, revision provenance, verification vocabulary and actor/writer distinction | TESTS ADDED / CI PENDING | NCGS-T-304..T-309; exact Rev0.3.2-candidate-02 source snapshot | EAX tests and research registers only | PENDING exact-head EAX CI | No owner policy decision; no normative Documents mutation |
