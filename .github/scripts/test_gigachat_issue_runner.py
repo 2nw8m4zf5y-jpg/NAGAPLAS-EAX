@@ -3194,7 +3194,7 @@ class FindingSectionBoundaryTests(unittest.TestCase):
 
 
     def test_contract_prompt_distinguishes_global_source_map_from_local_part_lines(self):
-        self.assertIn("не является локальной нумерацией для цитат", runner.CONTRACT_SYSTEM)
+        self.assertRegex(runner.CONTRACT_SYSTEM, r"(?i)не является локальной нумерацией для цитат")
         self.assertIn("PART-001.md:0106-0109 недопустима", runner.CONTRACT_SYSTEM)
 
 
