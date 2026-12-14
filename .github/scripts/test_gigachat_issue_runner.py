@@ -12,6 +12,33 @@ runner = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(runner)
 
 
+class UnsupportedRangeIntersectionNormalizationTests(unittest.TestCase):
+    def test_overwide_review_range_is_narrowed_to_original_citation_intersection(self):
+        source = "\n".join(
+            f"{number:04d} | Part sixteen line {number}." for number in range(1, 99)
+        )
+        files = [("PART-016.md", source)]
+        original = "\n".join([
+            "## FINDINGS",
+            "### MAJOR FINDINGS",
+            "1. **ID: C02-M03**",
+            "Описание: IntervalAdd composition may exceed the single-call input bound.",
+            "Ссылка: PART-016.md:0072-0097"
+        ])
+        raw = ["\n".join([
+            "### C02-M03",
+            "UNSUPPORTED: The reviewed source does not establish a general composition guarantee.",
+            "REVIEWED SOURCE RANGE: PART-016.md:0066-0097"
+        ])]
+        normalized = runner.contract_normalize_finding_addendum_entries(raw, files, original)
+        self.assertIn("REVIEWED SOURCE RANGE: PART-016.md:72-97", normalized[0])
+        self.assertIn("narrowed to its intersection with the original Finding citation", normalized[0])
+        issues = runner.contract_finding_addendum_validation_issues(
+            original, normalized, ["C02-M03"], files
+        )
+        self.assertEqual([], issues)
+
+
 class OriginalQuoteRecoveryTests(unittest.TestCase):
     def test_exact_original_quote_overrides_contradictory_unsupported_multi_range_retry(self):
         files = [
