@@ -125,7 +125,7 @@ def _assert_online_matches_exhaustive_oracle(
         test_case.assertIsNone(result["candidate"])
         test_case.assertIsNone(result["certificate_bundle"]["global_optimum"])
         test_case.assertIsNone(result["secondary_certificate_bundle"])
-        test_case.assertEqual(len(record_map), len(oracle_values))
+        test_case.assertTrue(all(value is None for value in oracle_values))
     else:
         assignment_index, piece_indices = best_assignment
         test_case.assertEqual(
