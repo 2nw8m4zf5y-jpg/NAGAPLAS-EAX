@@ -181,55 +181,102 @@ class TypedGuardEvidenceOracleTests(unittest.TestCase):
         self.assertEqual(
             verify_typed_guard_evidence(
                 event, IDENTITY, policy["required_kinds_by_event"], resolver,
-                policy["event_reference_fields"],
+                policy["event_reference_fields"], policy["conditional_guards"],
+                {"author_type": "HUMAN"},
             ),
             (),
         )
 
-    def test_conditional_guards_are_not_enforced_by_reference_resolver(self):
+    def test_conditional_guards_require_human_attestation_for_ai_authored_contract(self):
         from pathlib import Path
         policy_path = Path(__file__).resolve().parents[2] / "docs" / "ncgs" / "candidate" / "lifecycle-guard-evidence-policy-candidate.json"
         policy = json.loads(policy_path.read_text(encoding="utf-8"))
-
-        approve_records = [
+        records = [
             ("OWNER_DECISION", "decision-approve", record("OWNER_DECISION", "decision-approve")),
             ("REVIEW_COMPLETION", "review-complete", record("REVIEW_COMPLETION", "review-complete")),
             ("CONFLICT_SNAPSHOT", "conflicts-clear", record("CONFLICT_SNAPSHOT", "conflicts-clear")),
         ]
-        approve_event, approve_resolver = event_with(approve_records)
-        approve_event.update(
-            event_type="approve",
-            author_type="AI",
-            owner_decision_ref="decision-approve",
+        event, resolver = event_with(records)
+        event.update(event_type="approve", owner_decision_ref="decision-approve")
+        errors = verify_typed_guard_evidence(
+            event, IDENTITY, policy["required_kinds_by_event"], resolver,
+            policy["event_reference_fields"], policy["conditional_guards"],
+            {"author_type": "AI"},
         )
-        self.assertIn("HUMAN_ATTESTATION", policy["conditional_guards"]["approve"][0]["require"])
+        self.assertIn("REQUIRED_GUARD_EVIDENCE_MISSING:HUMAN_ATTESTATION", errors)
+        attestation = record("HUMAN_ATTESTATION", "attestation-1")
+        event["guard_evidence_refs"].append({
+            "kind": "HUMAN_ATTESTATION", "ref": "attestation-1",
+            "sha256": hashlib.sha256(attestation).hexdigest(),
+        })
+        resolver["attestation-1"] = attestation
         self.assertEqual(
             verify_typed_guard_evidence(
-                approve_event, IDENTITY, policy["required_kinds_by_event"],
-                approve_resolver, policy["event_reference_fields"],
+                event, IDENTITY, policy["required_kinds_by_event"], resolver,
+                policy["event_reference_fields"], policy["conditional_guards"],
+                {"author_type": "AI"},
             ),
             (),
         )
 
-        withdraw_records = [
-            ("OWNER_DECISION", "decision-withdraw", record("OWNER_DECISION", "decision-withdraw")),
-        ]
-        withdraw_event, withdraw_resolver = event_with(withdraw_records)
-        withdraw_event.update(
-            event_type="withdraw",
-            from_state="ACTIVE",
-            owner_decision_ref="decision-withdraw",
+    def test_conditional_withdraw_requires_impact_for_active_contract(self):
+        from pathlib import Path
+        policy_path = Path(__file__).resolve().parents[2] / "docs" / "ncgs" / "candidate" / "lifecycle-guard-evidence-policy-candidate.json"
+        policy = json.loads(policy_path.read_text(encoding="utf-8"))
+        decision = record("OWNER_DECISION", "decision-withdraw")
+        event, resolver = event_with([("OWNER_DECISION", "decision-withdraw", decision)])
+        event.update(event_type="withdraw", from_state="ACTIVE",
+                     owner_decision_ref="decision-withdraw")
+        errors = verify_typed_guard_evidence(
+            event, IDENTITY, policy["required_kinds_by_event"], resolver,
+            policy["event_reference_fields"], policy["conditional_guards"], {},
         )
-        self.assertIn("WITHDRAWAL_IMPACT", policy["conditional_guards"]["withdraw"][0]["require"])
+        self.assertIn("REQUIRED_GUARD_EVIDENCE_MISSING:WITHDRAWAL_IMPACT", errors)
+        impact = record("WITHDRAWAL_IMPACT", "impact-1")
+        event["guard_evidence_refs"].append({
+            "kind": "WITHDRAWAL_IMPACT", "ref": "impact-1",
+            "sha256": hashlib.sha256(impact).hexdigest(),
+        })
+        resolver["impact-1"] = impact
         self.assertEqual(
             verify_typed_guard_evidence(
-                withdraw_event, IDENTITY, policy["required_kinds_by_event"],
-                withdraw_resolver, policy["event_reference_fields"],
+                event, IDENTITY, policy["required_kinds_by_event"], resolver,
+                policy["event_reference_fields"], policy["conditional_guards"], {},
             ),
             (),
         )
-        # PASS means the missing conditional requirements are reproducibly not enforced.
-        # This is a characterized candidate gap, not lifecycle conformance.
+
+    def test_conditional_guard_fails_closed_when_author_type_context_is_missing(self):
+        from pathlib import Path
+        policy_path = Path(__file__).resolve().parents[2] / "docs" / "ncgs" / "candidate" / "lifecycle-guard-evidence-policy-candidate.json"
+        policy = json.loads(policy_path.read_text(encoding="utf-8"))
+        records = [
+            ("OWNER_DECISION", "decision-approve", record("OWNER_DECISION", "decision-approve")),
+            ("REVIEW_COMPLETION", "review-complete", record("REVIEW_COMPLETION", "review-complete")),
+            ("CONFLICT_SNAPSHOT", "conflicts-clear", record("CONFLICT_SNAPSHOT", "conflicts-clear")),
+        ]
+        event, resolver = event_with(records)
+        event.update(event_type="approve", owner_decision_ref="decision-approve")
+        self.assertIn(
+            "CONDITIONAL_GUARD_CONTEXT_MISSING:author_type",
+            verify_typed_guard_evidence(
+                event, IDENTITY, policy["required_kinds_by_event"], resolver,
+                policy["event_reference_fields"], policy["conditional_guards"], {},
+            ),
+        )
+
+    def test_invalid_conditional_guard_policy_fails_closed(self):
+        event, resolver = event_with(self.records)
+        event["event_type"] = "approve"
+        invalid = {"approve": [{"when": {"author_type": "AI"},
+                                "require": ["HUMAN_ATTESTATION"]}]}
+        self.assertIn(
+            "CONDITIONAL_GUARD[0]:POLICY_SHAPE_INVALID",
+            verify_typed_guard_evidence(
+                event, IDENTITY, {"approve": {}}, resolver, {},
+                invalid, {"author_type": "AI"},
+            ),
+        )
 
     def test_candidate_reference_schema_rejects_unknown_fields_and_bad_hashes(self):
         from pathlib import Path

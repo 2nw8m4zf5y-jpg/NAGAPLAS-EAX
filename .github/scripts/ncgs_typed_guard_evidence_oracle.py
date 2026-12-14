@@ -50,13 +50,15 @@ def verify_typed_guard_evidence(
     required_kinds_by_event: Mapping[str, Mapping[str, int]],
     evidence_resolver: Mapping[str, bytes],
     event_reference_fields: Mapping[str, Mapping[str, str]] | None = None,
+    conditional_guards: Mapping[str, Any] | None = None,
+    guard_context: Mapping[str, Any] | None = None,
 ) -> tuple[str, ...]:
     """Resolve and verify all typed guard references for one lifecycle event.
 
     Evidence references are candidate immutable record IDs. Each resolved JSON
     record must carry record_id, record_type, contract_id, contract_revision
     and spec_hash. Required evidence kinds and minimum multiplicities are
-    supplied explicitly; this function never infers a policy from event names.
+    supplied explicitly. Conditional guards are evaluated only from the separately supplied candidate policy and authoritative guard context; author_type is never inferred from event actor_type.
     """
     errors = []
     if not isinstance(event, Mapping):
@@ -89,6 +91,60 @@ def verify_typed_guard_evidence(
             errors.append(f"GUARD_EVIDENCE_POLICY_COUNT_INVALID:{kind}")
             continue
         normalized_policy[kind] = minimum
+
+    if conditional_guards is not None:
+        if not isinstance(conditional_guards, Mapping):
+            errors.append("CONDITIONAL_GUARD_POLICY_INVALID")
+        else:
+            rules = conditional_guards.get(event_type, [])
+            if not isinstance(rules, list):
+                errors.append(f"CONDITIONAL_GUARD_POLICY_INVALID:{event_type}")
+            else:
+                for rule_index, rule in enumerate(rules):
+                    prefix = f"CONDITIONAL_GUARD[{rule_index}]"
+                    if not isinstance(rule, Mapping) or set(rule) != {"when", "require"}:
+                        errors.append(f"{prefix}:POLICY_SHAPE_INVALID")
+                        continue
+                    when = rule.get("when")
+                    required = rule.get("require")
+                    if (
+                        not isinstance(when, Mapping) or not when
+                        or not isinstance(required, list) or not required
+                    ):
+                        errors.append(f"{prefix}:POLICY_SHAPE_INVALID")
+                        continue
+                    matched = True
+                    rule_valid = True
+                    for field, allowed in when.items():
+                        if (
+                            not isinstance(field, str) or not field.strip()
+                            or not isinstance(allowed, list) or not allowed
+                            or any(not isinstance(value, str) or not value.strip() for value in allowed)
+                        ):
+                            errors.append(f"{prefix}:CONDITION_INVALID")
+                            rule_valid = False
+                            matched = False
+                            continue
+                        if field == "from_state":
+                            actual = event.get("from_state")
+                        else:
+                            actual = guard_context.get(field) if isinstance(guard_context, Mapping) else None
+                        if not isinstance(actual, str) or not actual.strip():
+                            errors.append(f"CONDITIONAL_GUARD_CONTEXT_MISSING:{field}")
+                            rule_valid = False
+                            matched = False
+                        elif actual not in allowed:
+                            matched = False
+                    normalized_required = []
+                    for kind in required:
+                        if not isinstance(kind, str) or not _KIND.fullmatch(kind):
+                            errors.append(f"{prefix}:REQUIRED_KIND_INVALID")
+                            rule_valid = False
+                        else:
+                            normalized_required.append(kind)
+                    if rule_valid and matched:
+                        for kind in normalized_required:
+                            normalized_policy[kind] = max(normalized_policy.get(kind, 0), 1)
 
     refs = event.get("guard_evidence_refs")
     if not isinstance(refs, list):
