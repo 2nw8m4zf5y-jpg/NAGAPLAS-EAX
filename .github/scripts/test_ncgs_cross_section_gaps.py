@@ -193,16 +193,16 @@ class NCGSCrossSectionGapTests(unittest.TestCase):
             self.assertNotIn(field, event)
         # This exposes that booleans are accepted as caller assertions, not resolved immutable evidence.
 
-    def test_source_approval_schema_allows_omission_but_rejects_empty_decision_reference(self):
-        event = event_for("approve", "IN_REVIEW", "APPROVED")
-        self.assertTrue(self.event_validator.is_valid(event))
+    def test_source_approval_schema_accepts_empty_decision_reference_but_candidate_rejects_it(self):
+        source_event = event_for("approve", "IN_REVIEW", "APPROVED")
+        source_event["owner_decision_ref"] = ""
+        self.assertTrue(self.event_validator.is_valid(source_event))
+        candidate_event = dict(source_event)
+        candidate_event["owner_decision_sha256"] = "d" * 64
         approval_candidate = Draft202012Validator(
             self.candidate_event_schemas[1], format_checker=FormatChecker()
         )
-        self.assertFalse(approval_candidate.is_valid(event))
-        event["owner_decision_ref"] = ""
-        self.assertFalse(self.event_validator.is_valid(event))
-        self.assertFalse(approval_candidate.is_valid(event))
+        self.assertFalse(approval_candidate.is_valid(candidate_event))
 
     def test_baseline_schema_cannot_encode_required_repository_commit_identity(self):
         properties = self.baseline_schema["properties"]

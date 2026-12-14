@@ -226,7 +226,7 @@ class DeterministicBaselineManifestTests(unittest.TestCase):
         self.assertIn("NON_FINITE_JSON_NUMBER:NaN", verify_baseline_manifest_bytes(raw, self.source_schema))
 
     def test_invalid_utf8_manifest_is_rejected(self):
-        self.assertIn("MANIFEST_INVALID_UTF8", verify_baseline_manifest_bytes(b"\\xff", self.source_schema))
+        self.assertIn("MANIFEST_INVALID_UTF8", verify_baseline_manifest_bytes(b"\xff", self.source_schema))
 
     def test_bootstrap_schema_rejects_missing_approval_binding(self):
         with self.assertRaises(BaselineManifestError):

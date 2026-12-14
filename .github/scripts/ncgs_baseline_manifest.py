@@ -167,11 +167,11 @@ def build_baseline_manifest(
     §24.6. The manifest digest omits only generated_at and manifest_sha256;
     manifest_id remains in the digest input.
     """
-    if not isinstance(manifest_id, str) or not manifest_id.strip()
+    if not isinstance(manifest_id, str) or not manifest_id.strip():
         raise BaselineManifestError("MANIFEST_ID_REQUIRED")
     if not isinstance(generated_at, str) or not generated_at:
         raise BaselineManifestError("GENERATED_AT_REQUIRED")
-    if not isinstance(generator_version, str) or not generator_version.strip()
+    if not isinstance(generator_version, str) or not generator_version.strip():
         raise BaselineManifestError("GENERATOR_VERSION_REQUIRED")
     if not isinstance(schema, dict):
         raise BaselineManifestError("MANIFEST_SCHEMA_REQUIRED")
