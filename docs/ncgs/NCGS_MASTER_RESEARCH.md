@@ -791,3 +791,16 @@ The Documents source human-review-attestation schema requires an Ed25519 envelop
 EAX HEAD `a5469c2877e2b5e0ef81801981e129b012f54701`: 18 new tests pass, including RFC8032 known-answer, tampered payload, cross-domain replay, missing/mismatched pin, revocation, expiry, scope, identity, independence, invalid key/signature and unavailable runtime. Push 49397514230/job 152038048505: 734 tests SUCCESS; PR 49397525256/job 152038086245: 762 tests SUCCESS; GigaChat validate 49397525258/job 152038086182: 762 tests SUCCESS; analyze job 152038088943 SKIPPED. PR merge checkout `0def412ac8aebe685a9c7babc454a171cbe774d7`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD.
 
 **Trust boundary:** expected registry digest must come from an independent trust anchor. No real reviewer registry, trusted digest source, key enrollment/rotation/revocation service or archival key history exists in the Documents PR tree. The candidate verifier does not prove custody. T-322 remains PARTIAL. F-011 owner-decision signature, delegation signatures, F-033 review-record lifecycle and F-034 actor separation remain open. No AC-021 end-to-end acceptance or normative Documents change.
+
+
+## 2026-12-15 — Documents research archive consolidation
+
+The complete EAX NCGS research package was synchronized into Documents PR #4 without changing the normative contract or source schemas.
+
+- Documents commit: `6400f3a699eaf22bbdda492a0d254a5d7a7cc3de`.
+- EAX source snapshot: branch `research/ncgs-governance-audit-20261213`, HEAD `5c4a4e06ed46e17361bd6f3dfeb9935ac9c49a1c`.
+- 164 research files imported under `contracts/NCGS/research/eax-snapshot/`; all Git blob SHAs matched exactly.
+- Added a single restoration dossier, research README, EAX snapshot manifest and raw conversation archive pointer.
+- Documents push run 49428021928 and PR run 49428030285 both SUCCESS on the exact Documents commit; each ran 13 tests and logged `OK`.
+- Normative source remains `contracts/NCGS/NCGS_Contract_Governance_Standard_Rev0.3.md`, blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`. PR #4 remains OPEN / DRAFT / UNMERGED.
+- No NCGS acceptance criterion, finding, lifecycle state or Owner approval was changed by this synchronization. E-122 / CHG-062 record the evidence.

@@ -355,3 +355,17 @@ All 34 original NCGS Finding IDs were imported as canonical GitHub Issues, with 
 - Push 49397514230/job 152038048505: 734 tests SUCCESS; PR 49397525256/job 152038086245: 762 tests SUCCESS; GigaChat validate 49397525258/job 152038086182: 762 tests SUCCESS; analyze job 152038088943 SKIPPED.
 - Source human-review schema already requires Ed25519 envelope; source does not define canonical payload or trusted registry format. Candidate profile is not normative.
 - External registry digest trust-root, key custody/rotation/revocation history, delegation and owner-decision signature verification remain open. T-322 PARTIAL; no AC closed, no independent verification claimed.
+
+
+## 2026-12-15 — Documents NCGS complete research snapshot synchronization
+
+- Documents repository: `2nw8m4zf5y-jpg/Documents`.
+- Documents branch: `contracts/120-functions-and-ai-copilot-20261213`.
+- Documents commit: `6400f3a699eaf22bbdda492a0d254a5d7a7cc3de`; tree `954a9cfc2a991b9882c2cfc85e6dbe400f11c42a`.
+- Documents PR #4 remains OPEN / DRAFT / UNMERGED; base `main`.
+- The existing normative contract file remains at `contracts/NCGS/NCGS_Contract_Governance_Standard_Rev0.3.md`, exact blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`; no normative bytes changed.
+- Imported 164 EAX research artifacts from EAX HEAD `5c4a4e06ed46e17361bd6f3dfeb9935ac9c49a1c` into `contracts/NCGS/research/eax-snapshot/`. All 164 destination blob SHAs exactly match their source EAX Git blob SHAs. Manifest: Documents blob `9317f3bec8e69be07e083b6555b37b95a7361755`.
+- Added master dossier `contracts/NCGS/research/NCGS_RESEARCH_MASTER_DOSSIER.md`, source identity README, exact snapshot manifest and raw EAX archive pointer.
+- Documents push run 49428021928/job 152145465222: 13 tests, SUCCESS; PR run 49428030285/job 152145492878: 13 tests, SUCCESS. Both checked out exact Documents HEAD `6400f3a699eaf22bbdda492a0d254a5d7a7cc3de`; logs show all 13 test cases `ok`, `Ran 13 tests`, `OK`.
+- Source Rev0.3.2 and seven normative source schemas remain unchanged. No NCGS acceptance criterion closed, no Owner approval, no implementation authorization, and no merge occurred.
+- Evidence: NCGS-E-122. Change record: NCGS-CHG-062.

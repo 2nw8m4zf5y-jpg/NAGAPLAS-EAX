@@ -423,3 +423,16 @@ Next: T-322, while preserving T-320/T-321 as open integration work.
 - F-011 Issue #138, F-033 Issue #159 and F-034 Issue #160 remain OPEN and outside this correction.
 
 Next: T-323 general review-record lifecycle, with T-322 trust-root integration preserved as open work.
+
+
+## 2026-12-15 — Documents NCGS research package restoration point
+
+- Documents PR #4 branch `contracts/120-functions-and-ai-copilot-20261213`, exact HEAD `6400f3a699eaf22bbdda492a0d254a5d7a7cc3de`, OPEN / DRAFT / UNMERGED.
+- Canonical proposal remains `contracts/NCGS/NCGS_Contract_Governance_Standard_Rev0.3.md`, revision 0.3.2, blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`.
+- Full research snapshot: 164 EAX artifacts copied under `contracts/NCGS/research/eax-snapshot/`; exact blob identity 164/164. Master dossier and manifest are in `contracts/NCGS/research/`.
+- Documents push 49428021928/job 152145465222 and PR 49428030285/job 152145492878: 13/13 tests SUCCESS on exact Documents HEAD; terminal output `OK`.
+- EAX snapshot source HEAD: `5c4a4e06ed46e17361bd6f3dfeb9935ac9c49a1c`. EAX PR #96 remains OPEN / DRAFT / UNMERGED.
+- Archive pointer records 92 raw messages across sequences 1–94; missing sequences 13 and 14 remain UNKNOWN, not reconstructed.
+- Current NCGS intake remains 34 canonical open findings, all acknowledged; 0 independently closed. MTR remains DRAFT / NOT FROZEN; no NCGS AC closed.
+- Next bounded work: T-323 / F-033 general review-record lifecycle; preserve open work T-320/T-321/T-322, F-026/F-028/F-030/F-031/F-032/F-034 and Owner decision on `transition_head`.
+- This checkpoint is documentation synchronization, not independent audit closure, normative approval or implementation authorization.
