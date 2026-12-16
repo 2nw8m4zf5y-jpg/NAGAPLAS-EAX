@@ -436,3 +436,17 @@ Next: T-323 general review-record lifecycle, with T-322 trust-root integration p
 - Current NCGS intake remains 34 canonical open findings, all acknowledged; 0 independently closed. MTR remains DRAFT / NOT FROZEN; no NCGS AC closed.
 - Next bounded work: T-323 / F-033 general review-record lifecycle; preserve open work T-320/T-321/T-322, F-026/F-028/F-030/F-031/F-032/F-034 and Owner decision on `transition_head`.
 - This checkpoint is documentation synchronization, not independent audit closure, normative approval or implementation authorization.
+
+
+## Latest continuation point — HRA-030 / HRA-031 / E-123 / E-124
+
+- EAX research branch: `research/ncgs-governance-audit-20261213`.
+- Exact research HEAD at this handoff: `5e3e5edc298216b463cb10f48c1a19bbd85f806f` (register synchronization commits follow; update this pointer after their final CI).
+- Draft PR #96 remains OPEN / DRAFT / UNMERGED; no merge or base change requested.
+- Documents canonical source remains `contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md`, blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`; no normative Documents file/schema changed.
+- HRA-030 added the general review-record candidate for F-033/T-323. Thirty-four new tests pass; T-323 is PARTIAL; Issue #159 remains OPEN.
+- HRA-031 reconciled the stale T-324 row. T-316 and HRA-012…HRA-016 already provide address/store/witness candidates; 94 store/witness tests pass on current HEAD. T-324 is PARTIAL, not complete. F-030/F-017/F-018 remain OPEN.
+- Exact current-head CI for code HEAD `5e3e5edc298216b463cb10f48c1a19bbd85f806f`: push 49716233774/job 153148523424, 768 tests SUCCESS; NCGS PR 49716241353/job 153148548840, 796 tests SUCCESS; GigaChat validation 49716241355/job 153148548810, 796 tests SUCCESS; GigaChat analyze 153148551334 SKIPPED.
+- Main branch and Documents main remain unchanged by this tranche. No NCGS AC closed; MTR remains DRAFT / NOT FROZEN.
+
+Next bounded work: T-325 / F-034 — formalize the distinction and cross-record bindings for operation initiator, authorized decision-maker, record author, persistence writer and cryptographic signer without inferring one identity from actor_type/author_type. Preserve open integration work T-320/T-321/T-322, T-324, T-326 semantic revision classification, T-327 real Rev0.2.0 baseline and T-328 Owner decision on transition_head. Do not change normative Documents schemas or select Owner-controlled policy without explicit approval.

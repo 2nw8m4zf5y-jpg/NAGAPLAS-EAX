@@ -134,3 +134,16 @@ Research CI pins rfc8785 0.1.4 (Apache-2.0) and compares it with a separate Node
 
 Status: RESEARCH DEPENDENCY PINNED / OWNER REVIEW REQUIRED / NOT NORMATIVE.
 
+
+
+## D-023 — Keep the general review-record candidate separate from owner-decision authority
+
+HRA-030 adds a non-normative review-record schema and transition oracle. The review record references owner-decision artifacts; it does not embed or manufacture owner decisions. Reviewer-authority, human-attestation and owner-decision references remain opaque until their own trusted artifact resolution and signature/authority paths are verified. The candidate does not resolve initiator / decision-maker / record-author / writer / signer roles (F-034 / T-325).
+
+Status: EAX RESEARCH CANDIDATE / PARTIAL / OWNER REVIEW REQUIRED / NOT NORMATIVE.
+
+## D-024 — Preserve T-324 as PARTIAL, not complete or unimplemented
+
+HRA-031 reconciles the stale MTR row with existing T-316 and HRA-012…HRA-016 event-address, append-only store, SQLite, witness and quorum candidates. Their 94 store/witness test methods pass on the current exact EAX HEAD. These candidates do not prove independent witness custody, authenticated checkpoint/receipt, cross-host consensus, production integration or AC-016 end-to-end. Do not select a witness topology or trust-root policy without Owner review.
+
+Status: REGISTER RECONCILIATION VERIFIED / IMPLEMENTATION CANDIDATES PARTIAL / NO NORMATIVE CHANGE.
