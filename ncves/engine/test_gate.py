@@ -28,7 +28,10 @@ def main(argv=None, *, loader_factory=None, runner_factory=None) -> int:
     except KeyboardInterrupt:
         print("NCVES_TEST_GATE_FAIL: test execution interrupted",file=sys.stderr)
         return 130
-    except Exception as exc:
+    except SystemExit as exc:
+        print(f"NCVES_TEST_GATE_FAIL: runner attempted SystemExit({exc.code})",file=sys.stderr)
+        return 2
+    except BaseException as exc:
         print(f"NCVES_TEST_GATE_FAIL: test execution error: {type(exc).__name__}: {exc}",file=sys.stderr)
         return 2
     rendered=output.getvalue()
