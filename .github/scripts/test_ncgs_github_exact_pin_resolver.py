@@ -4,6 +4,7 @@ import json
 import os
 import unittest
 from urllib.error import HTTPError
+from unittest.mock import patch
 
 from ncgs_baseline_manifest import verify_baseline_provenance_artifacts
 from ncgs_github_exact_pin_resolver import GitHubExactPinResolutionError, GitHubExactPinResolver
@@ -91,9 +92,10 @@ class GitHubExactPinResolverUnitTests(unittest.TestCase):
             self.resolver("https://github.com/owner/repo", "a"*40, "docs/artifact.txt")
 
     def test_missing_token_fails_closed(self):
-        resolver = GitHubExactPinResolver(None, api_base_url="https://api.github.test", opener=self.opener)
-        with self.assertRaisesRegex(GitHubExactPinResolutionError, "GITHUB_READ_TOKEN_REQUIRED"):
-            resolver("https://github.com/owner/repo", "a"*40, "docs/artifact.txt")
+        with patch.dict(os.environ, {"GH_TOKEN": "", "GITHUB_TOKEN": ""}):
+            resolver = GitHubExactPinResolver(None, api_base_url="https://api.github.test", opener=self.opener)
+            with self.assertRaisesRegex(GitHubExactPinResolutionError, "GITHUB_READ_TOKEN_REQUIRED"):
+                resolver("https://github.com/owner/repo", "a"*40, "docs/artifact.txt")
 
 
 class GitHubExactPinResolverLiveTests(unittest.TestCase):
