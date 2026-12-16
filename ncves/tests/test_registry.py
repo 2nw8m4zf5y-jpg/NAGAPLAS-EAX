@@ -129,7 +129,8 @@ class FindingLifecycleGuardTests(unittest.TestCase):
    self.assertEqual(item["specification_status"],"SPECIFIED")
    self.assertTrue(item["preconditions"] and item["procedure"] and item["evidence_requirements"])
  def test_fixture_contains_only_synthetic_sources(self):
-  for source in self.registry["records"]["sources"]:
+  registry=load_json(FIXTURE)
+  for source in registry["records"]["sources"]:
    self.assertEqual(source["source_status"],"SYNTHETIC_FIXTURE")
    self.assertEqual(source["provenance"]["kind"],"SYNTHETIC_FIXTURE")
  
