@@ -18,6 +18,7 @@ def main(argv=None) -> int:
     github_artifact.add_argument("--run-attempt",type=int,required=True)
     github_artifact.add_argument("--artifact-name",required=True)
     github_artifact.add_argument("--expected-source-sha",required=True)
+    github_artifact.add_argument("--workflow-identity",required=True)
     args=parser.parse_args(argv)
     token,repository=os.environ.get("GITHUB_TOKEN"),os.environ.get("GITHUB_REPOSITORY")
     if args.command=="compare-artifact-input":
@@ -32,7 +33,7 @@ def main(argv=None) -> int:
         if not token or not repository:
             print("ARTIFACT_NOT_VERIFIED: GITHUB_TOKEN and GITHUB_REPOSITORY are required",file=sys.stderr); return 2
         resolver=GitHubArtifactBytesResolver(repository,token)
-        result=resolver.verify(args.run_id,args.run_attempt,args.artifact_name,args.expected_source_sha)
+        result=resolver.verify(args.run_id,args.run_attempt,args.artifact_name,args.expected_source_sha,args.workflow_identity)
         print(f"NCVES_ARTIFACT_{result['status']} reason={result['reason']} actual_sha256={result.get('actual_sha256')}")
         return 0 if result["status"]=="VERIFIED" else 1
     try:
