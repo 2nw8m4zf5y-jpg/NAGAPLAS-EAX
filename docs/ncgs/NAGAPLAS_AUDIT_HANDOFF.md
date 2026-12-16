@@ -492,3 +492,20 @@ Owner decision required: identify the authoritative location/revision of the NCG
 - Documents is private. EAX workflow `GITHUB_TOKEN` is scoped to EAX and cannot read Documents. No PAT, repository secret, credential or access control was created or changed. Cross-repository live verification is BLOCKED pending Owner-controlled read-only credential provisioning.
 - The §14.3 source baseline-manifest provenance object and approved-exception/conflict resolution remain incomplete. T-320 PARTIAL; F-026 HIGH / OPEN.
 - HRA-033 source authority gap remains: Documents-main metadata sidecar, lifecycle event chain and current schema package are absent; approval/activation not verified under §0/§27.
+
+
+## Final session synchronization — 2026-12-16
+
+- Current EAX research branch HEAD: `8ce18bed37db88eca5681cbb88d32a1a8aa414e7`.
+- Exact-head push run 49729598199/job 153192291884: 810 tests, SUCCESS; checked-out SHA equals current branch HEAD.
+- Exact-head NCGS PR run 49729603888/job 153192309975: 838 tests, SUCCESS; PR_HEAD_SHA equals current branch HEAD; merge checkout `5f81b6941c663373cf6aad006013ee8782e0bcef`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD.
+- Exact-head GigaChat validation 49729603878/job 153192310089: 838 tests, SUCCESS; live exact-pin test SKIPPED because this runner has no read token; analyze job 153192311402 SKIPPED.
+- Startup polling: executed manually in this session; no scheduled/persistent poll configured.
+- Issue event listener: `gigachat-issue-runner.yml` listens to `issues: opened/edited` and `issue_comment: created`, but its analysis job requires the repository owner to post the exact standalone `/gigachat analyze` command. This is an on-demand GigaChat analysis path, not automatic engineering acknowledgement or delivery to the ChatGPT Engineering Assistant.
+- NCGS Independent Audit workflow triggers only on push and pull_request; it has no workflow_dispatch and no issue-event trigger.
+- Direct real-time notification to the Engineering Assistant: NOT CONFIGURED. Do not equate GitHub event delivery to GigaChat with assistant retrieval or acknowledgement.
+- GitHub Issue/Register synchronization: 34 canonical open findings, all 34 ACKNOWLEDGED; 17 HIGH, 15 MEDIUM, 2 UNCLASSIFIED; no BLOCKER/CRITICAL, no disputed or clarification statuses, no independent closures. Duplicate Issue #137 remains closed as duplicate; canonical F-011 remains #138.
+- Register read-back: verified after the EAX register commits. Finding Issues #153 and #160 and PR #96 comments read back successfully.
+- Source authority: Documents main canonical Markdown blob verified; lifecycle/approval authority BLOCKED / NOT VERIFIED under §0/§27 due missing metadata sidecar and event chain. No approval or activation inferred.
+- Main branches unchanged: EAX main `65627f204275f984e2b133f7a7e912062b7a4a4c`; Documents main `32c829fca9c33a6fcc44867ee819f3586f3a6679`.
+- PR #96 remains OPEN / DRAFT / UNMERGED. No merge, approval, secret, credential or access-control mutation.

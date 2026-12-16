@@ -163,3 +163,12 @@ Status: SOURCE IDENTITY VERIFIED / APPROVAL AND LIFECYCLE NOT VERIFIED / OWNER D
 The EAX workflow token is scoped to private NAGAPLAS-EAX and cannot read private Documents. The live exact-pin adapter is verified against EAX only. Do not create, expose or modify a PAT or repository secret from the Engineering Assistant. If the Owner requires live cross-repository resolution of Documents source/evidence, the Owner must provision a narrowly scoped read-only credential through the approved repository secret-management process and authorize its use.
 
 Status: OPEN / OWNER ACTION REQUIRED / NO CREDENTIAL OR ACCESS-CONTROL CHANGE.
+
+
+## D-027 — Distinguish GigaChat issue-event processing from Engineering Assistant notification
+
+The GigaChat Issue Runner listens to GitHub `issues: opened/edited` and `issue_comment: created` events. Its analysis job runs only when the repository owner submits the exact standalone `/gigachat analyze` command (or the configured owner-authorized workflow dispatch). It does not automatically acknowledge every NCGS audit finding and does not forward results to the ChatGPT Engineering Assistant. The NCGS Independent Audit workflow itself is push/PR-triggered only.
+
+Therefore direct real-time Engineering Assistant notification remains NOT CONFIGURED. Startup GitHub polling remains the verified intake mechanism. No new webhook, automation, secret or permission change is authorized by this record.
+
+Status: OPERATING LIMITATION RECORDED / NO AUTOMATION CHANGE.
