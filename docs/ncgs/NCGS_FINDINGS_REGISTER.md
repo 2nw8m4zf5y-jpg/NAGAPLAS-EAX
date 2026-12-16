@@ -539,7 +539,7 @@ The prior register contained 34 stable NCGS Finding IDs but no corresponding NCG
 | NCGS-F-008 | MEDIUM | [#134](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/134) | ACKNOWLEDGED | CORRECTED IN PROPOSAL / OWNER APPROVAL PENDING |
 | NCGS-F-009 | MEDIUM | [#135](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/135) | ACKNOWLEDGED | CORRECTED IN PROPOSAL / OWNER APPROVAL PENDING |
 | NCGS-F-010 | HIGH | [#136](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/136) | ACKNOWLEDGED | INTEGRATED CANDIDATE TESTS PASS / OWNER POLICY OPEN |
-| NCGS-F-011 | HIGH | [#138](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/138) | ACKNOWLEDGED | CANDIDATE CREATED / SIGNATURE-AUTHORITY-STORE OPEN |
+| NCGS-F-011 | HIGH | [#138](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/138) | ACKNOWLEDGED | APPROVAL SIGNATURE CANDIDATE / EXACT-HEAD CI VERIFIED / OWNER TRUST ROOT & AUTHORITY POLICY OPEN |
 | NCGS-F-012 | MEDIUM | [#139](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/139) | ACKNOWLEDGED | VERIFIED ABSENCE / ADOPTION GAP |
 | NCGS-F-013 | HIGH | [#140](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/140) | ACKNOWLEDGED | UNDERSPECIFIED / OWNER DECISION REQUIRED |
 | NCGS-F-014 | HIGH | [#141](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/141) | ACKNOWLEDGED | SOURCE GAP CONFIRMED / CANDIDATE TESTS PASS |
@@ -629,3 +629,8 @@ The new semantic revision-diff candidate is implemented and exact-head CI verifi
 HRA-038 adds an EAX-only cross-binding layer from every general review-record `reviewer_attestation_ref` to the T-322 Ed25519 verifier. Twenty-two new tests verify exact contract/revision/spec_hash binding, reviewer assignment, attested decision, exact reviewed-artifact set, deterministic review-record snapshot digest, trusted-registry pin enforcement, signature verification, resolver failures and self-review rejection. Initial fixture-only CI failure is preserved in HRA-038; the fixture was corrected without weakening assertions.
 
 Final implementation/test HEAD `1d03df5d6b707bb68ad90423b0d7f9a837f99754`: push 49797871164 (869 tests) SUCCESS; NCGS PR 49797880385 (897 tests) SUCCESS; GigaChat validation 49797880423 (897 tests, 2 skipped; analyze SKIPPED). This is a candidate-level integration only. The resolver, registry bytes and trusted digest are supplied externally; no real trusted root, production identity/key custody, canonical lifecycle records or durable review-record store is verified. T-323 PARTIAL; F-033 OPEN. T-322 PARTIAL; F-028 OPEN. No normative source or acceptance status changed.
+
+
+## NCGS-F-011 / T-329 update — HRA-039 / E-133
+
+Added a separate EAX-only Ed25519 signature profile for immutable owner approval decisions. The candidate uses its own domain separator, strict exact-byte parsing, an independently pinned owner-key registry snapshot, owner identity/authority/scope/validity/revocation checks, cryptographic signature verification and the existing exact decision-to-approval-event binding oracle. Fourteen tests pass on implementation/test HEAD `11f39385835428f8174a488153ee443ff46ab6ae`; push 49801860190 (883 tests) SUCCESS; NCGS PR 49801868946 (911) SUCCESS; GigaChat validation 49801868991 (911) SUCCESS, analyze SKIPPED. F-011 remains OPEN; T-329 PARTIAL. Registry trust-root origin/custody, real owner identity/key enrollment, rotation/revocation history and Owner approval of the Ed25519 policy remain unresolved. No Documents normative source/schema change or acceptance closure.

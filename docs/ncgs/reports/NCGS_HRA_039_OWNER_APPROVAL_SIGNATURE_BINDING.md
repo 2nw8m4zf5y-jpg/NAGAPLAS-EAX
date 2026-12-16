@@ -4,7 +4,7 @@ Date: 2026-12-16
 Mission: NAGAPLAS-NCGS-AUDIT-001  
 Finding: NCGS-F-011 (Issue #138); related F-013 / F-014 / F-027 / F-031 / F-034  
 Test: extension of NCGS-T-322 / approval-binding T-068  
-Status: EAX RESEARCH CANDIDATE / EXACT-HEAD CI PENDING / PARTIAL / NOT NORMATIVE
+Status: EAX RESEARCH CANDIDATE / EXACT-HEAD CI VERIFIED / PARTIAL / NOT NORMATIVE
 
 ## 1. Canonical source and authority
 
@@ -62,7 +62,16 @@ Fourteen new tests use synthetic RFC 8032 Ed25519 key material and cover:
 
 The private key is a public RFC 8032 test vector used only for synthetic tests. No production key or credential is present.
 
-## 5. Remaining limitations
+## 5. Exact-head CI evidence
+
+Implementation/test HEAD `11f39385835428f8174a488153ee443ff46ab6ae`.
+- Push run [49801860190](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49801860190), job `153435819081`: SUCCESS; 883 tests; checked-out SHA exactly equals implementation HEAD.
+- NCGS PR run [49801868946](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49801868946), job `153435849164`: SUCCESS; 911 tests; PR head exactly equals implementation HEAD. Merge checkout `c6c3eca2e5c4d6b3a1691d6fb4b1b1f69ab14386`, parents EAX main `65627f204275f984e2b133f7a7e912062b7a4a4c` + implementation HEAD; PR event base `5a913d3b42721c7be047d9f1177a9f023a0c4c2c`.
+- GigaChat PR validation [49801868991](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49801868991), job `153435850013`: SUCCESS; 911 tests; analyze job `153435853830` SKIPPED.
+
+All 14 new owner-approval signature tests are visible in the push and PR full-suite logs. Synthetic RFC 8032 key material only; no production key is present.
+
+## 6. Remaining limitations
 
 - The trusted owner-registry digest origin/custody is not established.
 - No real owner registry, identity proofing, owner key enrollment, rotation/revocation history or hardware-backed custody exists in Documents.
@@ -72,6 +81,6 @@ The private key is a public RFC 8032 test vector used only for synthetic tests. 
 - No real approval decision, lifecycle event, bootstrap manifest, activation or Owner acceptance is created.
 - F-011 remains OPEN; T-322 remains PARTIAL. No finding is closed.
 
-## 6. Next boundary
+## 7. Next boundary
 
 Keep this candidate separate from the human-review signature protocol. Next, bind owner-decision signatures to authenticated owner authority and typed lifecycle-event persistence only after the Owner-controlled trust-root and lifecycle-record interfaces are available. No normative source change is authorized or implied.

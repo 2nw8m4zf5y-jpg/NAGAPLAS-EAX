@@ -179,3 +179,10 @@ Status: OPERATING LIMITATION RECORDED / NO AUTOMATION CHANGE.
 The HRA-035 live integration resolves schema and policy artifacts from an immutable EAX commit but generates metadata, event and typed-evidence records in memory. It verifies adapter/oracle integration only. It MUST NOT be represented as proof of real Documents lifecycle records, an independent trusted pin root, reviewer authority, production signature verification or active NCGS state.
 
 Status: ENGINEERING EVIDENCE BOUNDARY / T-321 PARTIAL / F-032 OPEN.
+
+
+## D-029 — Keep owner approval signatures separate from human-review attestation signatures
+
+The EAX research candidate uses a distinct domain separator and candidate trusted-owner registry for immutable approval-decision signatures. It does not reuse reviewer identities, reviewer key registry, or the human-review signature domain. Ed25519 is a security-strengthening candidate choice because §28.3 requires an immutable external approval decision but does not explicitly prescribe a signature algorithm. The owner registry digest trust anchor, identity proofing, authority policy, key lifecycle and hardware custody remain Owner-controlled and absent. No normative adoption is implied.
+
+Status: EAX RESEARCH CANDIDATE / OWNER POLICY REQUIRED / NOT NORMATIVE.

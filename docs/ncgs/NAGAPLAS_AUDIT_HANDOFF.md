@@ -573,3 +573,16 @@ Last exact verified register/research HEAD before this handoff-only update: `103
 - Roadmap alignment remains BLOCKED / NOT VERIFIED: no canonical roadmap artifact was found in the current Documents main or Bimob main trees.
 
 Next bounded action: continue high-severity cross-record trust and persistence work without inventing Owner-controlled policy; retain the explicit blockers for real registry trust-root custody and canonical lifecycle records.
+
+
+## HRA-039 final verification and next handoff
+
+- Implementation/test HEAD: `11f39385835428f8174a488153ee443ff46ab6ae`.
+- Added owner-approval signature verifier blob `449da2352666b173486c33dbf1cf6522814cc492`, tests blob `0808912d76bd8755afc0780b48d1494599e9131f`, owner-registry schema blob `cf771a136909a12d64bd80d0adcc111d08fda7ea`, signature profile blob `80fcdf9f3c2384317dcfb652aeaf042365d897ae`, and report path `docs/ncgs/reports/NCGS_HRA_039_OWNER_APPROVAL_SIGNATURE_BINDING.md`.
+- Push 49801860190/job 153435819081: 883 tests SUCCESS; exact branch checkout.
+- NCGS PR 49801868946/job 153435849164: 911 tests SUCCESS; PR head exact; merge checkout `c6c3eca2e5c4d6b3a1691d6fb4b1b1f69ab14386`, parents EAX main `65627f204275f984e2b133f7a7e912062b7a4a4c` + tested branch HEAD.
+- GigaChat PR validation 49801868991/job 153435850013: 911 tests SUCCESS; analyze SKIPPED.
+- HRA-039 / E-133 / CHG-073 synchronized in EAX registers. F-011 remains OPEN; T-329 PARTIAL; T-322 remains PARTIAL. No finding or acceptance criterion closed.
+- Owner registry trust-root custody, authenticated identity proofing, key enrollment/rotation/revocation, delegation semantics and Owner approval of Ed25519 policy remain NOT VERIFIED. No Documents normative change.
+
+Next bounded action: continue F-014 by binding the existing owner-decision candidate to reject-event references and exact event bytes, without inventing Owner policy or changing canonical Documents schemas.

@@ -412,3 +412,13 @@ Final EAX register synchronization commit: `845222b4be65f1af643ba92bbe1444596cd8
 - Documents main and Bimob main trees still contain no canonical NAGAPLAS roadmap artifact; roadmap alignment remains BLOCKED / NOT VERIFIED.
 - EAX main remains `65627f204275f984e2b133f7a7e912062b7a4a4c`; PR #96 remains OPEN / DRAFT / UNMERGED.
 - Evidence: E-132. Change: CHG-072. T-323 PARTIAL; F-033/F-028 OPEN; no NCGS acceptance closure.
+
+
+## 2026-12-16 — EAX-only HRA-039 / T-329 owner approval signature candidate; no Documents source synchronization required
+
+- EAX implementation/test branch HEAD: `11f39385835428f8174a488153ee443ff46ab6ae`.
+- Added an EAX-only owner-approval Ed25519 signature verifier, trusted-owner registry candidate schema, distinct signature profile, 14 tests and HRA-039 / E-133 / CHG-073 research records.
+- Documents main remains `93216726ff4cf8d92319855753083f0133cda188`; canonical Rev0.3.2 Markdown blob remains `2eab2b84e087d60aba96e736aa000d7ae119d95d`. No Documents source/schema/metadata/event/approval record changed.
+- Push 49801860190 (883 tests), NCGS PR 49801868946 (911 tests), and GigaChat validation 49801868991 (911 tests) all SUCCESS; GigaChat analyze SKIPPED.
+- EAX main remains `65627f204275f984e2b133f7a7e912062b7a4a4c`; PR #96 remains OPEN / DRAFT / UNMERGED.
+- F-011 OPEN; T-329 PARTIAL. No NCGS acceptance criterion closed.
