@@ -570,3 +570,12 @@ Intake totals: 34 canonical findings / 34 canonical open Issues / 34 engineering
 ## NCGS-F-028 / T-322 signature verification update — E-121
 
 The EAX candidate now cryptographically verifies human-review-attestation Ed25519 signatures using a candidate canonical payload (domain-separated RFC 8785 JCS with only signature.value omitted), a digest-pinned candidate reviewer-key registry, reviewer identity/scope/validity/revocation checks and independent-review enforcement. Eighteen tests, including RFC 8032 known-answer, tampering, replay, revocation, expiry, identity, scope, duplicate-key and runtime-failure cases, pass on EAX HEAD a5469c2877e2b5e0ef81801981e129b012f54701 (push 734; PR 762; GigaChat validate 762). T-322 remains PARTIAL because the registry digest trust anchor and key custody are external/unimplemented; owner-approval and delegation signatures are not covered. No normative source or AC closure.
+
+
+## NCGS-F-033 / T-323 update — HRA-030 / E-123
+
+An EAX-only general review-record schema and lifecycle oracle have been added. Thirty-four new tests pass on exact HEAD `5e3e5edc298216b463cb10f48c1a19bbd85f806f` (push 768 total; PR and GigaChat validation 796 total). The candidate separates findings, recommendations, owner-decision references, corrections, verification and closure, binds the record to contract/revision/spec_hash, and applies §24.8 AI/MIXED provenance requirements. External reviewer/owner-decision artifact resolution, trusted signatures, append-only persistence and independent verification remain NOT EXECUTED. F-033 remains OPEN; no source schema or AC closure.
+
+## NCGS-F-030 / F-017 / F-018 / T-324 update — HRA-031 / E-124
+
+The prior T-324 `NOT IMPLEMENTED / NOT EXECUTED` label was stale. Existing EAX candidates include the T-316 event-address oracle, HRA-012 append-only model, HRA-013 SQLite event store, HRA-014 witness protocol model, HRA-015 SQLite witness/process-fault prototype and HRA-016 quorum model. The five store/witness test classes total 94 methods and all pass in the current exact-head CI (push 768; PR/GigaChat validate 796). T-324 is therefore PARTIAL, not complete. Independent witness custody, authenticated receipts/trusted key registry, anti-rollback checkpoint custody, cross-host consensus, production integration and AC-016 end-to-end remain unverified. F-030, F-017 and F-018 remain OPEN.
