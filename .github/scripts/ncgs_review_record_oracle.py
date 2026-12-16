@@ -28,6 +28,12 @@ def _nonblank(value: Any) -> bool:
     return isinstance(value, str) and bool(value.strip())
 
 
+def _string_set(values: Any) -> set[str]:
+    if not isinstance(values, list):
+        return set()
+    return {value for value in values if _nonblank(value)}
+
+
 def validate_review_record(
     record: Mapping[str, Any],
     schema: Mapping[str, Any],
@@ -67,24 +73,34 @@ def validate_review_record(
         return set(valid)
 
     finding_ids = unique_ids(findings, "finding_id", "FINDING")
-    recommendation_ids = unique_ids(recommendations, "recommendation_id", "RECOMMENDATION")
-    correction_ids = unique_ids(corrections, "correction_id", "CORRECTION")
+    unique_ids(recommendations, "recommendation_id", "RECOMMENDATION")
+    unique_ids(corrections, "correction_id", "CORRECTION")
     assignment_ids = unique_ids(assignments, "assignment_id", "REVIEWER_ASSIGNMENT")
 
-    reviewer_ids = [item.get("reviewer_id") for item in assignments if isinstance(item, Mapping)]
-    if any(not _nonblank(value) for value in reviewer_ids):
+    reviewer_ids = [
+        item.get("reviewer_id") for item in assignments if isinstance(item, Mapping)
+    ] if isinstance(assignments, list) else []
+    valid_reviewer_ids = [value for value in reviewer_ids if _nonblank(value)]
+    if len(valid_reviewer_ids) != len(reviewer_ids):
         errors.append("REVIEWER_IDENTITIES_MUST_BE_NONEMPTY")
-    if len(reviewer_ids) != len(set(reviewer_ids)):
+    if len(valid_reviewer_ids) != len(set(valid_reviewer_ids)):
         errors.append("REVIEWER_ASSIGNMENTS_MUST_NOT_DUPLICATE_REVIEWER")
-    if len(assignment_ids) != len(assignments):
+    if isinstance(assignments, list) and len(assignment_ids) != len(assignments):
         errors.append("REVIEWER_ASSIGNMENT_IDENTITY_INVALID")
 
     scope = record.get("review_scope")
-    scope_requirements = set(scope.get("requirement_ids", [])) if isinstance(scope, Mapping) else set()
+    raw_scope_requirements = scope.get("requirement_ids", []) if isinstance(scope, Mapping) else []
+    scope_requirements = _string_set(raw_scope_requirements)
+    if isinstance(raw_scope_requirements, list) and len(scope_requirements) != len(raw_scope_requirements):
+        errors.append("REVIEW_SCOPE_REQUIREMENT_IDS_INVALID")
+
     for finding in findings if isinstance(findings, list) else ():
         if not isinstance(finding, Mapping):
             continue
-        required = set(finding.get("source_requirement_ids", []))
+        raw_required = finding.get("source_requirement_ids", [])
+        required = _string_set(raw_required)
+        if isinstance(raw_required, list) and len(required) != len(raw_required):
+            errors.append("FINDING_REQUIREMENT_IDS_INVALID")
         if scope_requirements and not required.issubset(scope_requirements):
             errors.append("FINDING_REQUIREMENT_OUTSIDE_REVIEW_SCOPE")
 
@@ -92,30 +108,44 @@ def validate_review_record(
         if not isinstance(recommendation, Mapping):
             continue
         refs = recommendation.get("finding_ids", [])
-        if any(value not in finding_ids for value in refs):
+        if not isinstance(refs, list) or any(
+            not _nonblank(value) or value not in finding_ids for value in refs
+        ):
             errors.append("RECOMMENDATION_REFERENCES_UNKNOWN_FINDING")
 
     for correction in corrections if isinstance(corrections, list) else ():
         if not isinstance(correction, Mapping):
             continue
-        if correction.get("finding_id") not in finding_ids:
+        finding_ref = correction.get("finding_id")
+        if not _nonblank(finding_ref) or finding_ref not in finding_ids:
             errors.append("CORRECTION_REFERENCES_UNKNOWN_FINDING")
 
-    roles = {item.get("review_role") for item in assignments if isinstance(item, Mapping)}
+    roles = {
+        item.get("review_role") for item in assignments
+        if isinstance(item, Mapping) and _nonblank(item.get("review_role"))
+    } if isinstance(assignments, list) else set()
+    if not isinstance(required_review_roles, (tuple, list)):
+        errors.append("REQUIRED_REVIEW_ROLES_INVALID")
+        required_review_roles = ()
     for role in required_review_roles:
-        if role not in roles:
+        if not _nonblank(role):
+            errors.append("REQUIRED_REVIEW_ROLE_INVALID")
+        elif role not in roles:
             errors.append(f"REQUIRED_REVIEW_ROLE_MISSING:{role}")
-    if require_independent_reviewer and "INDEPENDENT" not in roles:
+    if type(require_independent_reviewer) is not bool:
+        errors.append("INDEPENDENT_REVIEW_POLICY_MUST_BE_BOOLEAN")
+    elif require_independent_reviewer and "INDEPENDENT" not in roles:
         errors.append("INDEPENDENT_REVIEWER_ASSIGNMENT_REQUIRED")
 
-    if status in {
+    author_type = record.get("author_type")
+    if isinstance(status, str) and status in {
         "REVIEW_COMPLETE", "OWNER_DECISION_PENDING", "CORRECTION_IN_PROGRESS",
         "CORRECTION_PENDING_VERIFICATION", "CLOSED",
-    } and record.get("author_type") in {"AI", "MIXED"}:
+    } and author_type in {"AI", "MIXED"}:
         if not record.get("reviewer_attestation_refs"):
             errors.append("AI_REVIEW_ARTIFACT_REQUIRES_HUMAN_ATTESTATION_REFERENCE")
 
-    if status in {"CORRECTION_IN_PROGRESS", "CORRECTION_PENDING_VERIFICATION"}:
+    if isinstance(status, str) and status in {"CORRECTION_IN_PROGRESS", "CORRECTION_PENDING_VERIFICATION"}:
         if not record.get("owner_decision_refs"):
             errors.append("CORRECTION_REQUIRES_OWNER_DECISION_REFERENCE")
         if not corrections:
@@ -138,9 +168,10 @@ def validate_review_record(
                for correction in corrections if isinstance(correction, Mapping)):
             errors.append("CLOSED_REVIEW_REQUIRES_VERIFIED_CORRECTION_REFERENCES")
 
-    if record.get("record_revision") == 1 and record.get("previous_record_ref") is not None:
+    revision = record.get("record_revision")
+    if type(revision) is int and revision == 1 and record.get("previous_record_ref") is not None:
         errors.append("INITIAL_REVIEW_RECORD_MUST_NOT_HAVE_PREDECESSOR")
-    if isinstance(record.get("record_revision"), int) and record.get("record_revision") > 1:
+    if type(revision) is int and revision > 1:
         if not _nonblank(record.get("previous_record_ref")):
             errors.append("REVIEW_RECORD_REVISION_REQUIRES_PREDECESSOR")
 
@@ -176,7 +207,9 @@ def validate_review_transition(
         if previous.get(field) != current.get(field):
             errors.append(f"REVIEW_IDENTITY_OR_SCOPE_CHANGED:{field}")
 
-    if current.get("record_revision") != previous.get("record_revision", 0) + 1:
+    previous_revision = previous.get("record_revision")
+    current_revision = current.get("record_revision")
+    if type(previous_revision) is not int or type(current_revision) is not int or current_revision != previous_revision + 1:
         errors.append("REVIEW_RECORD_REVISION_MUST_INCREMENT_BY_ONE")
     if current.get("previous_record_ref") != previous.get("record_ref"):
         errors.append("REVIEW_RECORD_PREDECESSOR_REFERENCE_MISMATCH")
@@ -185,7 +218,8 @@ def validate_review_transition(
 
     before = previous.get("review_status")
     after = current.get("review_status")
-    if after not in _REVIEW_TRANSITIONS.get(before, set()):
+    allowed = _REVIEW_TRANSITIONS.get(before, set()) if isinstance(before, str) else set()
+    if not isinstance(after, str) or after not in allowed:
         errors.append(f"ILLEGAL_REVIEW_STATUS_TRANSITION:{before}->{after}")
 
     if after == "OWNER_DECISION_PENDING":

@@ -322,5 +322,49 @@ class GeneralReviewRecordCandidateTests(unittest.TestCase):
         self.assertEqual(validate_review_transition(verification, closed, SCHEMA), ())
 
 
+    def test_malformed_reviewer_identity_fails_closed_without_exception(self):
+        assignment = reviewer_assignment()
+        assignment["reviewer_id"] = {"untrusted": "object"}
+        record = base_record(review_status="IN_REVIEW", reviewer_assignments=[assignment])
+        self.assertIn("REVIEWER_IDENTITIES_MUST_BE_NONEMPTY", self.validate(record))
+
+    def test_malformed_scope_requirement_values_fail_closed_without_exception(self):
+        record = base_record()
+        record["review_scope"]["requirement_ids"] = [{"untrusted": "object"}]
+        record["findings"] = [finding()]
+        self.assertIn("REVIEW_SCOPE_REQUIREMENT_IDS_INVALID", self.validate(record))
+
+    def test_malformed_recommendation_finding_reference_fails_closed_without_exception(self):
+        item = recommendation()
+        item["finding_ids"] = [{"untrusted": "object"}]
+        record = base_record(recommendations=[item])
+        self.assertIn("RECOMMENDATION_REFERENCES_UNKNOWN_FINDING", self.validate(record))
+
+    def test_malformed_correction_finding_reference_fails_closed_without_exception(self):
+        item = correction()
+        item["finding_id"] = {"untrusted": "object"}
+        record = base_record(corrections=[item])
+        self.assertIn("CORRECTION_REFERENCES_UNKNOWN_FINDING", self.validate(record))
+
+    def test_malformed_status_and_revision_fail_closed_without_exception(self):
+        previous = base_record()
+        current = base_record()
+        previous["review_status"] = {"invalid": "status"}
+        previous["record_revision"] = {"invalid": "revision"}
+        current["review_status"] = {"invalid": "status"}
+        current["record_revision"] = {"invalid": "revision"}
+        errors = validate_review_transition(previous, current, SCHEMA)
+        self.assertIn("REVIEW_RECORD_REVISION_MUST_INCREMENT_BY_ONE", errors)
+        self.assertTrue(any(error.startswith("ILLEGAL_REVIEW_STATUS_TRANSITION") for error in errors))
+
+    def test_invalid_required_review_role_input_fails_closed(self):
+        record = base_record(review_status="IN_REVIEW", reviewer_assignments=[reviewer_assignment()])
+        self.assertIn("REQUIRED_REVIEW_ROLES_INVALID", self.validate(record, required_review_roles={"not-a-list"}))
+
+    def test_independence_policy_type_is_validated(self):
+        record = base_record(review_status="IN_REVIEW", reviewer_assignments=[reviewer_assignment()])
+        self.assertIn("INDEPENDENT_REVIEW_POLICY_MUST_BE_BOOLEAN",
+                      self.validate(record, require_independent_reviewer="yes"))
+
 if __name__ == "__main__":
     unittest.main()
