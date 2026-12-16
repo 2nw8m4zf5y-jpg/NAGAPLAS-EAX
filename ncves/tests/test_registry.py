@@ -27,11 +27,30 @@ class RegistryVerificationTests(unittest.TestCase):
  def test_source_revision_binding_must_match_exact_source(self):
   c=copy.deepcopy(self.registry); c["records"]["tests"][0]["source_revision_bindings"][0]["revision"]["value"]="synthetic-other-revision"
   self.assertTrue(any("SOURCE_REVISION_MISMATCH" in x for x in validate_registry(c)))
+ def test_source_blob_binding_must_match_exact_source(self):
+  c=copy.deepcopy(self.registry); c["records"]["evidence"][0]["source_bindings"][0]["blob_identity"]["value"]="synthetic-other-blob"
+  self.assertTrue(any("SOURCE_BLOB_MISMATCH" in x for x in validate_registry(c)))
  def test_prohibited_cycle_is_rejected(self):
   c=copy.deepcopy(self.registry); edge=copy.deepcopy(c["records"]["dependencies"][0])
   edge.update(id="DEP-SYNTHETIC-002",source_node="REQ-SYNTHETIC-002",target_node="REQ-SYNTHETIC-001")
   c["records"]["dependencies"].append(edge); c["records"]["requirements"][1]["dependency_refs"]=["DEP-SYNTHETIC-002"]
   self.assertTrue(any("PROHIBITED_CYCLE" in x for x in validate_registry(c)))
+ def test_overlapping_cycle_cannot_hide_prohibited_edge(self):
+  c=copy.deepcopy(self.registry)
+  req3=copy.deepcopy(c["records"]["requirements"][1])
+  req3.update(id="REQ-SYNTHETIC-003",exact_source_location={"path":"sample.md","line_start":3,"line_end":3},source_text_reference="SYNTHETIC-EXCERPT-003",dependency_refs=[])
+  c["records"]["requirements"].append(req3)
+  c["records"]["dependencies"][0]["cycle_policy"]="PERMITTED"
+  edges=[
+   ("DEP-SYNTHETIC-002","REQ-SYNTHETIC-002","REQ-SYNTHETIC-003","PERMITTED"),
+   ("DEP-SYNTHETIC-003","REQ-SYNTHETIC-003","REQ-SYNTHETIC-001","PERMITTED"),
+   ("DEP-SYNTHETIC-004","REQ-SYNTHETIC-001","REQ-SYNTHETIC-003","PROHIBITED")
+  ]
+  for did,source,target,policy in edges:
+   edge=copy.deepcopy(c["records"]["dependencies"][0])
+   edge.update(id=did,source_node=source,target_node=target,cycle_policy=policy)
+   c["records"]["dependencies"].append(edge)
+  self.assertTrue(any("PROHIBITED_CYCLE" in x and "DEP-SYNTHETIC-004" in x for x in validate_registry(c)))
  def test_mixed_permitted_and_prohibited_cycle_is_rejected(self):
   c=copy.deepcopy(self.registry); c["records"]["dependencies"][0]["cycle_policy"]="PERMITTED"
   edge=copy.deepcopy(c["records"]["dependencies"][0])

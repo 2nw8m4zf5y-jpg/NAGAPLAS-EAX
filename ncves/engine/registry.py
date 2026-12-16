@@ -18,35 +18,32 @@ def _pointer(path: Any) -> str:
     return "/" + "/".join(str(p).replace("~", "~0").replace("/", "~1") for p in path)
 
 
-def _cycles(edges: list[dict[str, Any]]) -> list[list[dict[str, Any]]]:
-    """Return directed cycles over all edges; policy is evaluated after detection."""
-    graph: dict[str, list[dict[str, Any]]] = {}
+def _cyclic_edges(edges: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Return every edge that belongs to at least one directed cycle."""
+    graph: dict[str, list[str]] = {}
     for edge in edges:
-        graph.setdefault(edge["source_node"], []).append(edge)
-    for values in graph.values():
-        values.sort(key=lambda e: (e["target_node"], e["id"]))
-    color, nodes, path_edges, found = {}, [], [], []
+        graph.setdefault(edge["source_node"], []).append(edge["target_node"])
+    for targets in graph.values():
+        targets.sort()
 
-    def visit(node: str) -> None:
-        color[node] = 1
-        nodes.append(node)
-        for edge in graph.get(node, []):
-            target = edge["target_node"]
-            if color.get(target, 0) == 0:
-                path_edges.append(edge)
-                visit(target)
-                path_edges.pop()
-            elif color.get(target) == 1:
-                found.append(path_edges[nodes.index(target):] + [edge])
-        nodes.pop()
-        color[node] = 2
+    def reaches(start: str, goal: str) -> bool:
+        pending = [start]
+        visited: set[str] = set()
+        while pending:
+            node = pending.pop()
+            if node == goal:
+                return True
+            if node in visited:
+                continue
+            visited.add(node)
+            pending.extend(reversed(graph.get(node, [])))
+        return False
 
-    all_nodes = sorted(set(graph) | {e["target_node"] for e in edges})
-    for node in all_nodes:
-        if color.get(node, 0) == 0:
-            visit(node)
-    return found
-
+    cyclic = []
+    for edge in sorted(edges, key=lambda item: item["id"]):
+        if edge["source_node"] == edge["target_node"] or reaches(edge["target_node"], edge["source_node"]):
+            cyclic.append(edge)
+    return cyclic
 
 def _same_identity(left: dict[str, Any], right: dict[str, Any]) -> bool:
     return left.get("kind") == right.get("kind") and left.get("value") == right.get("value")
@@ -160,13 +157,11 @@ def validate_registry(registry: Any, schema: dict[str, Any] | None = None) -> li
             if not audited:
                 errors.append(f"AUDITOR_AUTHORITY: {item['id']} claims INDEPENDENTLY_VERIFIED without an evidence-backed Auditor event")
 
-    for cycle in _cycles(records["dependencies"]):
-        prohibited = [edge["id"] for edge in cycle if edge["cycle_policy"] == "PROHIBITED"]
-        unjustified = [edge["id"] for edge in cycle if edge["cycle_policy"] == "JUSTIFICATION_REQUIRED" and len(edge.get("cycle_justification", "").strip()) < 12]
-        if prohibited:
-            errors.append("PROHIBITED_CYCLE: " + " -> ".join(prohibited))
-        elif unjustified:
-            errors.append("UNJUSTIFIED_CYCLE: " + " -> ".join(unjustified))
+    for edge in _cyclic_edges(records["dependencies"]):
+        if edge["cycle_policy"] == "PROHIBITED":
+            errors.append(f"PROHIBITED_CYCLE: edge {edge['id']} belongs to a directed cycle")
+        elif edge["cycle_policy"] == "JUSTIFICATION_REQUIRED" and len(edge.get("cycle_justification", "").strip()) < 12:
+            errors.append(f"UNJUSTIFIED_CYCLE: edge {edge['id']} belongs to a cycle without sufficient justification")
     return sorted(set(errors))
 
 
