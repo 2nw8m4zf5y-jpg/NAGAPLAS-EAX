@@ -49,7 +49,7 @@ No production write permissions were added. Workflow permissions remain read-onl
 |---|---|---|---|---|
 | NCVES-AUD-001 — Incomplete Reference Integrity | Added typed resolution, target-type checks, dangling-reference rejection, superseded-source handling, historical-link semantics and evidence freshness checks. | `ncves/engine/registry.py`, `ncves/schemas/registry.schema.json`, `ncves/tests/test_remediation.py` | VERIFIED by the current 81-test CI for covered reference classes | Independent auditor must review schema-wide completeness and historical semantics. |
 | NCVES-AUD-002 — Actor Identity and Authority | Added GitHub Actions API resolver, identity/role separation, OWNER ID check, engineering push check, verification workflow check, run replay rejection and evidence commit binding. Removed caller-supplied identity boolean from lifecycle transitions. | `ncves/engine/authority.py`, `ncves/engine/lifecycle.py`, `ncves/engine/registry.py`, schema and adversarial tests | BLOCKED for full closure | AUDITOR authority is deliberately rejected until an independently controlled, owner-approved auditor identity mapping exists. Live owner/auditor events were not exercised in this CI fixture. |
-| NCVES-AUD-003 — Actual SHA-256 Artifact Verification | Added actual archive-byte hashing and comparison with GitHub Actions artifact API digest, run attempt, workflow identity, source SHA and artifact size. Added a real CI evidence artifact and verified its downloaded ZIP bytes against GitHub's authenticated artifact metadata. | `ncves/engine/integrity.py`, `ncves/engine/cli.py`, `.github/workflows/ncves-bootstrap.yml`, adversarial tests | LIVE ARTIFACT BYTE DIGEST VERIFIED; PYTHON RESOLVER LIVE API PATH NOT EXECUTED | Run #81's actual archive bytes match GitHub's reported SHA-256 and size for the exact run/source SHA. The Python resolver's own live API call path remains unexecuted; independent auditor should exercise it. |
+| NCVES-AUD-003 — Actual SHA-256 Artifact Verification | Added actual archive-byte hashing, authenticated GitHub Actions run/artifact lookup, prior-run selection by workflow/branch/order, and exact run/source/digest/size verification. The live resolver is exercised by CI against a real prior completed run artifact. | `ncves/engine/integrity.py`, `ncves/engine/cli.py`, `.github/workflows/ncves-bootstrap.yml`, `ncves/tests/test_remediation.py` | VERIFIED for the GitHub Actions artifact path | Run #86 executed the Python resolver against completed run #85 and verified artifact ID `17052603547`, source SHA `305a9c48c16d0f8089219b1f4c8d3e11be924451`, and archive SHA-256 `aa2097b0d1bc98cd1d41f7dc29bb3cbe8843cb0352c1c1ceaed3b9b219a6c7fe`. Independent auditor should reproduce this live check. |
 | NCVES-AUD-004 — Fail-Closed Test Gate | Public gate rejects empty suites, skipped tests, expected failures, unexpected successes, count mismatch, malformed results, missing output, interrupted execution, runner exceptions and SystemExit. | `ncves/engine/test_gate.py`, `ncves/tests/test_remediation.py` | VERIFIED by current 81-test CI | Independent auditor should reproduce the public CLI gate on its own environment. |
 | NCVES-AUD-005 — Independent Test Oracle | Added explicit reference inventories, direct expected SHA-256 values, source/blob comparisons and independent expected-value assertions. | `ncves/tests/test_remediation.py` | IMPLEMENTED_NOT_VERIFIED | Independence is bounded; common-mode risk remains for broader lifecycle and architecture invariants. |
 | NCVES-AUD-006 — Duplicate Test Definition | Removed the shadowed duplicate; added AST-based uniqueness test and exact catalog/discovery equality. | `ncves/tests/test_registry.py`, `ncves/tests/TEST_CATALOG_v0.1.json` | VERIFIED by current 81-test CI | None known within the tested Python test-method scope. |
@@ -76,25 +76,25 @@ The read-only source adapter, freshness recomputation and EAX archive read-back 
 ## 5. Test and CI evidence
 
 **Latest branch-head verification run:**
-- GitHub Actions run: [#49912576193](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49912576193)
-- Run number: #83, attempt 1
-- Head SHA: `b0dc6b589fed70c1f1117149e025a0caa2c84236`
+- GitHub Actions run: [#49913475528](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49913475528)
+- Run number: #86, attempt 1
+- Head SHA: `d79f89a31f2e1ab8bb92c9f7ec1c9edfcae79944`
 - Branch: `feature/ncves-bootstrap-audit-remediation`
 - Conclusion: SUCCESS
-- Discovered / executed / PASS: 81 / 81 / 81
+- Discovered / executed / PASS: 82 / 82 / 82
 - FAIL: 0; SKIPPED: 0
-- Gate output: `NCVES_TEST_GATE_PASS discovered=81 executed=81 skipped=0`
+- Gate output: `NCVES_TEST_GATE_PASS discovered=82 executed=82 skipped=0`
 - Registry fixture output: `NCVES_VALIDATION_PASS`
-- Evidence artifact: `ncves-bootstrap-evidence`, artifact ID `17050663603`, 2,544 bytes.
-- GitHub artifact API digest: `sha256:3347589ec2d9f17919fc6ed3e96582f6733d845279c25a136791061e4623e984`.
-- Downloaded ZIP SHA-256, independently recomputed from the actual downloaded bytes: `3347589ec2d9f17919fc6ed3e96582f6733d845279c25a136791061e4623e984` (exact match).
-- ZIP contents bind run ID `49912576193`, attempt `1`, branch and exact head SHA `b0dc6b589fed70c1f1117149e025a0caa2c84236`.
-- Artifact expires: 2026-12-30T21:45:19Z.
+- Live resolver output: `NCVES_ARTIFACT_VERIFIED reason=GITHUB_RUN_AND_ARCHIVE_BYTES_VERIFIED previous_run_id=49913286133 actual_sha256=aa2097b0d1bc98cd1d41f7dc29bb3cbe8843cb0352c1c1ceaed3b9b219a6c7fe`.
+- The live resolver selected completed successful run #85, artifact ID `17052603547`, exact source SHA `305a9c48c16d0f8089219b1f4c8d3e11be924451`, and verified its actual downloaded archive bytes against GitHub's authenticated digest metadata.
+- Run #86 evidence artifact: `ncves-bootstrap-evidence`, artifact ID `17052857800`, 2,871 bytes.
+- Run #86 GitHub artifact API digest: `sha256:b74ec8eca046fb899b24863fc0726afcba7f8c8686a905028cdc43ae8fcb5fa9`.
+- Downloaded run #86 ZIP SHA-256 independently recomputed from actual bytes: `b74ec8eca046fb899b24863fc0726afcba7f8c8686a905028cdc43ae8fcb5fa9` (exact match).
+- Run #86 archive contains test-gate log, registry validation log, live artifact-verification log and run metadata binding exact run ID, attempt, branch and head SHA.
+- Artifact expires: 2026-12-30T21:50:13Z.
 - Runner: GitHub Actions, ubuntu-latest, Python 3.14.
 
-Prior branch-head runs #81 ([49912103791](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49912103791)) and #82 ([49912339857](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49912339857)) also produced evidence artifacts whose downloaded ZIP bytes matched GitHub's SHA-256 metadata.
-
-This establishes live archive-byte integrity for run #83. It does **not** establish that the Python `GitHubArtifactBytesResolver` itself has been executed against the live API; that integration path remains for independent verification.
+Prior branch-head runs #81–85 also produced successful evidence artifacts; run #86 is the first verified branch-head run that executes the Python artifact resolver against a real previous completed artifact through the live authenticated GitHub API.
 
 ### Preserved intermediate CI history
 
@@ -151,9 +151,9 @@ The branch contains a sequence of individually recorded commits; PR #162 exposes
 The Independent Auditor should:
 1. Read the immutable original report and Audit Request v0.2.
 2. Check out the remediation branch at the final PR head SHA.
-3. Reproduce the 81-test gate and registry fixture validation.
+3. Reproduce the 82-test gate, registry fixture validation and live prior-run artifact verification.
 4. Independently inspect every AUD-001–008 remediation and the cycle-justification boundary.
-5. Independently execute the Python GitHub artifact resolver against a real completed Actions artifact; the run #81 archive bytes have already been downloaded and SHA-256 matched against GitHub artifact API metadata, but the resolver's own live API call path remains unexecuted.
+5. Independently reproduce the live Python GitHub artifact resolver check. Engineering run #86 verified the real artifact from completed run #85 through authenticated GitHub APIs; this is engineering evidence, not independent auditor acceptance.
 6. Verify OWNER/ENGINEERING/VERIFICATION identity against live GitHub metadata and confirm AUDITOR remains blocked until a trusted mapping is approved.
 7. Review the architecture blockers before declaring Gate 9 or Bootstrap acceptance.
 8. Issue its own findings and verdict. No finding is pre-accepted by this engineering handoff.
