@@ -13,6 +13,7 @@
 - **Deliverable traceability:** [NCVES-001–020 status](architecture/NCVES_DELIVERABLE_TRACEABILITY_v0.1.md)
 - **Independent audit handoff:** [Current Audit Request v0.2](audit/NCVES_BOOTSTRAP_AUDIT_REQUEST_v0.2.md)
 - **Remediation evidence package:** [NCVES Bootstrap Remediation Handoff v0.1](%D0%BE%D1%82%D1%87%D0%B5%D1%82%20%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%BE%D1%80%D0%B0/NCVES_BOOTSTRAP_REMEDIATION_HANDOFF_v0.1.md)
+  The handoff preserves the audit-baseline retrieval limitation, prior CI failures, per-finding dispositions and open architecture gates.
 - **Historical audit report:** [Independent Audit Report v0.1](отчет%20аудитора/NCVES_BOOTSTRAP_INDEPENDENT_AUDIT_REPORT_v0.1.md), preserved unchanged
 
 ## Phase A boundary
