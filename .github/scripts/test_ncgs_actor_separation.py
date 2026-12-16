@@ -40,6 +40,19 @@ def fixture():
     activate("persistence_writer",actor_type="AUTOMATION",write_receipt_ref="receipt://write",persisted_artifact_sha256=digest)
     activate("cryptographic_signer",key_ref="key://signer",signature_ref="signature://signer",
              signature_scheme="TEST-ORACLE",signed_payload_sha256=digest)
+
+    # These are explicit policy aliases: the authentication record and authority
+    # subject are separately referenced, but identity equality is declared.
+    for alias, source in [("authenticated_identity", "request_initiator"),
+                          ("authorized_identity", "decision_maker")]:
+        alias_slot = record["roles"][alias]
+        source_slot = record["roles"][source]
+        alias_slot["actor_id"] = source_slot["actor_id"]
+        alias_slot["actor_type"] = source_slot["actor_type"]
+        alias_slot["identity_ref"] = source_slot["identity_ref"]
+        ids[alias] = ids[source]
+        refs[(alias_slot["authentication_ref"], "AUTHENTICATION")]["identity_id"] = ids[source]
+
     for role,ref,principal,cap in [
       ("authorized_identity","authority://grant",ids["authorized_identity"],"grant"),
       ("reviewer","authority://review",ids["reviewer"],"review"),

@@ -5,8 +5,8 @@ from typing import Any
 from jsonschema import Draft202012Validator, FormatChecker
 
 ROLE_NAMES = (
- "request_initiator","action_performer","authenticated_identity","authorized_identity",
- "responsible_authority","reviewer","approver","decision_maker","record_author",
+ "request_initiator","action_performer","authenticated_identity","responsible_authority",
+ "authorized_identity","reviewer","approver","decision_maker","record_author",
  "event_creator","persistence_writer","cryptographic_signer",
 )
 AUTHORITY_ROLES={"authorized_identity","reviewer","approver","decision_maker"}
@@ -155,7 +155,9 @@ def validate_actor_separation(context: Mapping[str,Any],schema: Mapping[str,Any]
   mapped=policy.get(key)
   if mapped not in ROLE_NAMES: errors.append(f"{key.upper()}_MAPPING_POLICY_REQUIRED")
   elif mapped not in identities or source not in identities: errors.append(f"{key.upper()}_MAPPED_ROLE_NOT_RESOLVED")
-  elif identities[mapped]!=identities[source]: errors.append(f"{key.upper()}_IDENTITY_BINDING_MISMATCH")
+  elif identities[mapped]!=identities[source]:
+   label = "AUTHENTICATED_IDENTITY" if key == "authenticated_identity_subject_role" else "AUTHORIZED_IDENTITY"
+   errors.append(f"{label}_IDENTITY_BINDING_MISMATCH")
  check_mapping("authenticated_identity_subject_role","authenticated_identity")
  check_mapping("authorized_identity_subject_role","authorized_identity")
  event_actor_role=policy.get("event_actor_role")
