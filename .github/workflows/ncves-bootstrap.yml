@@ -4,11 +4,13 @@ on:
   push:
     branches:
       - research/ncves-bootstrap
+      - feature/ncves-bootstrap-audit-remediation
     paths:
       - "ncves/**"
       - ".github/workflows/ncves-bootstrap.yml"
 
 permissions:
+  actions: read
   contents: read
 
 concurrency:
@@ -36,4 +38,6 @@ jobs:
       - name: Run fail-closed unit and adversarial test gate
         run: python -m ncves.engine.test_gate
       - name: Validate the synthetic registry fixture
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python -m ncves.engine.cli validate ncves/fixtures/valid/registry.json
