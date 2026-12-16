@@ -14,7 +14,7 @@
 | NCVES-007 | Finding lifecycle and dispute protocol | engine/lifecycle.py; lifecycle tests | PARTIAL | Append-only event persistence, concurrency, retries and recovery not implemented |
 | NCVES-008 | Verification engine and ten-layer model | engine/registry.py; engine/cli.py; architecture spec | PARTIAL | Only initial structural, reference, dependency and authority slices executable |
 | NCVES-009 | Formal and semantic verification boundaries | Architecture spec §4 and mandate boundary | SPECIFIED / NOT IMPLEMENTED | Formal models and semantic analysis require bounded acceptance criteria |
-| NCVES-010 | Cross-contract verification protocol | Phase A architecture boundary | DEFERRED | No individual contract selected or analyzed |
+| NCVES-010 | GitHub Integration and Workflow Security | .github/workflows/ncves-bootstrap.yml; research-only workflow checks | PARTIAL | Actions run identity is checked read-only; broader workflow threat-model verification remains |
 | NCVES-011 | Engineering/verification exchange protocol | Architecture spec §5 | SPECIFIED / NOT IMPLEMENTED | Durable typed exchange, idempotency and partial-write recovery |
 | NCVES-012 | Independent audit interface and independence model | registry.schema.json audit record; audit/NCVES_BOOTSTRAP_AUDIT_REQUEST_v0.2.md targets 620fad5c7006509e83d0dbe55a7770f472ffacd9 | READY FOR INDEPENDENT REVIEW / NOT AUDITED | Auditor review of exact target SHA remains outstanding |
 | NCVES-013 | Evidence, provenance and freshness model | registry.schema.json; exact binding/digest checks | PARTIAL | Dependency-aware freshness engine, signed provenance and persistence |
@@ -22,7 +22,7 @@
 | NCVES-015 | NCVES self-conformance test specification | TEST_CATALOG_v0.1.json; 31 deterministic tests; run 49825613577 at 620fad5c7006509e83d0dbe55a7770f472ffacd9, 31/31 PASS | CI VERIFIED FOR EXACT RECORDED SHAs | Freeze finite acceptance suite only after independent scope review |
 | NCVES-016 | Failure recovery and consistency protocol | Architecture spec §9 | SPECIFIED / NOT IMPLEMENTED | Crash-point, interrupted-write, concurrency and replay implementation |
 | NCVES-017 | Security, permissions and threat model | Research workflow permissions; AD-NCVES-005 | PARTIAL | Full threat model and adversarial workflow tests |
-| NCVES-018 | NCGS compatibility and governance mapping | Explicit Phase A exclusion | DEFERRED | No contract content read; owner selection required after bootstrap |
+| NCVES-018 | EAX Continuity and Archive Integration | EAX archive protocol boundary and NCVES evidence/traceability model | PARTIAL / NOT IMPLEMENTED | Raw transcript archive remains separate; durable NCVES-to-EAX evidence integration is not implemented |
 | NCVES-019 | Implementation and migration roadmap | Architecture spec §10; architecture decisions | PARTIAL | Bounded milestones and dependency sequencing |
 | NCVES-020 | Bootstrap acceptance criteria and owner handoff | Mandate v2.2 gates; this matrix; test catalog | PARTIAL | Complete finite evidence set and independent audit before owner review |
 
