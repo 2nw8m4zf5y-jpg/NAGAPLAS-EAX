@@ -1718,6 +1718,90 @@
         "Job conclusion",
         "Test log showing method result"
       ]
+    },
+    {
+      "test_id": "NCVES-T-062",
+      "requirement_refs": [
+        "NBR-006"
+      ],
+      "test_method": "test_github_artifact_resolver_binds_run_sha_and_archive_digest",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures and mocked GitHub API responses"
+      ],
+      "input_fixture": "Synthetic evidence record and authenticated workflow/artifact metadata response",
+      "procedure": [
+        "Execute test_github_artifact_resolver_binds_run_sha_and_archive_digest through the fail-closed unittest gate"
+      ],
+      "expected_result": "The trusted GitHub run and artifact metadata are bound to exact source bytes; replay and mismatches fail closed.",
+      "failure_condition": "An unauthenticated, replayed or mismatched run/artifact is accepted.",
+      "oracle": "Independent expected SHA-256 from fixture bytes and explicit expected workflow-run metadata.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-063",
+      "requirement_refs": [
+        "NBR-006"
+      ],
+      "test_method": "test_github_artifact_resolver_rejects_wrong_source_sha",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures and mocked GitHub API responses"
+      ],
+      "input_fixture": "Synthetic evidence record and authenticated workflow/artifact metadata response",
+      "procedure": [
+        "Execute test_github_artifact_resolver_rejects_wrong_source_sha through the fail-closed unittest gate"
+      ],
+      "expected_result": "The trusted GitHub run and artifact metadata are bound to exact source bytes; replay and mismatches fail closed.",
+      "failure_condition": "An unauthenticated, replayed or mismatched run/artifact is accepted.",
+      "oracle": "Independent expected SHA-256 from fixture bytes and explicit expected workflow-run metadata.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-064",
+      "requirement_refs": [
+        "NBR-005"
+      ],
+      "test_method": "test_replayed_authority_run_is_rejected",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures and mocked GitHub API responses"
+      ],
+      "input_fixture": "Synthetic evidence record and authenticated workflow/artifact metadata response",
+      "procedure": [
+        "Execute test_replayed_authority_run_is_rejected through the fail-closed unittest gate"
+      ],
+      "expected_result": "The trusted GitHub run and artifact metadata are bound to exact source bytes; replay and mismatches fail closed.",
+      "failure_condition": "An unauthenticated, replayed or mismatched run/artifact is accepted.",
+      "oracle": "Independent expected SHA-256 from fixture bytes and explicit expected workflow-run metadata.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
     }
   ]
 }
