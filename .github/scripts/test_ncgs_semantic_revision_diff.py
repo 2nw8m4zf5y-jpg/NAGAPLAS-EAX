@@ -58,6 +58,8 @@ class SemanticRevisionDiffTests(unittest.TestCase):
     def setUp(self):
         self.before = b"# Contract\n\n## 1. Scope\nOld scope.\n\n## 2. Rules\nSame.\n"
         self.after = b"# Contract\n\n## 1. Scope\nNew incompatible scope.\n\n## 2. Rules\nSame.\n"
+        self.minor_after = b"# Contract\n\n## 1. Scope\nOptional backward-compatible addition.\n\n## 2. Rules\nSame.\n"
+        self.patch_after = b"# Contract\n\n## 1. Scope\nScope wording clarified without semantic change.\n\n## 2. Rules\nSame.\n"
 
     def test_valid_major_change_requires_migration_consumer_tests_and_owner_approval(self):
         manifest = base_manifest(self.before,self.after,classification="MAJOR",impact="BREAKING",
@@ -68,15 +70,15 @@ class SemanticRevisionDiffTests(unittest.TestCase):
         self.assertEqual(validate_semantic_revision_diff(self.before,self.after,manifest),())
 
     def test_valid_minor_change_requires_compatibility_impact_and_tests(self):
-        manifest = base_manifest(self.before,self.after,classification="MINOR",impact="BACKWARD_COMPATIBLE",
+        manifest = base_manifest(self.before,self.minor_after,classification="MINOR",impact="BACKWARD_COMPATIBLE",
                                  from_revision="0.3.2",to_revision="0.4.0")
         manifest.update({"compatibility_impact_ref":"compatibility://C-001","compatibility_test_refs":["test://T-002"]})
-        self.assertEqual(validate_semantic_revision_diff(self.before,self.after,manifest),())
+        self.assertEqual(validate_semantic_revision_diff(self.before,self.minor_after,manifest),())
 
     def test_valid_patch_change_requires_explicit_no_semantic_change_review(self):
-        manifest = base_manifest(self.before,self.after,classification="PATCH",impact="NON_NORMATIVE")
+        manifest = base_manifest(self.before,self.patch_after,classification="PATCH",impact="NON_NORMATIVE")
         manifest["editorial_no_semantic_change_ref"]="review://editorial-001"
-        self.assertEqual(validate_semantic_revision_diff(self.before,self.after,manifest),())
+        self.assertEqual(validate_semantic_revision_diff(self.before,self.patch_after,manifest),())
 
     def test_breaking_impact_cannot_be_declared_patch(self):
         manifest=base_manifest(self.before,self.after,classification="PATCH",impact="BREAKING",
@@ -87,13 +89,13 @@ class SemanticRevisionDiffTests(unittest.TestCase):
                       validate_semantic_revision_diff(self.before,self.after,manifest))
 
     def test_backward_compatible_impact_cannot_be_declared_patch(self):
-        manifest=base_manifest(self.before,self.after,classification="PATCH",impact="BACKWARD_COMPATIBLE")
+        manifest=base_manifest(self.before,self.minor_after,classification="PATCH",impact="BACKWARD_COMPATIBLE")
         manifest["editorial_no_semantic_change_ref"]="review://r"
         self.assertIn("DECLARED_CHANGE_CLASSIFICATION_DOES_NOT_MATCH_IMPACT",
                       validate_semantic_revision_diff(self.before,self.after,manifest))
 
     def test_non_normative_change_cannot_be_declared_minor(self):
-        manifest=base_manifest(self.before,self.after,classification="MINOR",impact="NON_NORMATIVE")
+        manifest=base_manifest(self.before,self.patch_after,classification="MINOR",impact="NON_NORMATIVE")
         manifest.update({"compatibility_impact_ref":"c","compatibility_test_refs":["t"]})
         self.assertIn("DECLARED_CHANGE_CLASSIFICATION_DOES_NOT_MATCH_IMPACT",
                       validate_semantic_revision_diff(self.before,self.after,manifest))
@@ -201,7 +203,7 @@ class SemanticRevisionDiffTests(unittest.TestCase):
         self.assertEqual(validate_semantic_revision_diff(before,after,manifest),())
 
     def test_schema_is_valid_and_rejects_unknown_fields(self):
-        manifest=base_manifest(self.before,self.after,classification="PATCH",impact="NON_NORMATIVE")
+        manifest=base_manifest(self.before,self.patch_after,classification="PATCH",impact="NON_NORMATIVE")
         manifest["editorial_no_semantic_change_ref"]="review://r"
         self.assertEqual(list(Draft202012Validator(SCHEMA).iter_errors(manifest)),[])
         manifest["unrecognized"]=True
@@ -228,6 +230,16 @@ class SemanticRevisionDiffTests(unittest.TestCase):
         manifest["transitive_impact_status"]=["INSPECTED"]
         errors=validate_semantic_revision_diff(self.before,self.after,manifest)
         self.assertIn("TRANSITIVE_IMPACT_STATUS_INVALID",errors)
+
+
+    def test_breaking_impact_dominates_mixed_change_set(self):
+        mixed_after=b"# Contract\n\n## 1. Scope\nBreaking scope change.\n\n## 2. Rules\nBackward-compatible addition.\n"
+        manifest=base_manifest(self.before,mixed_after,classification="MAJOR",impact="BREAKING",
+                               from_revision="0.3.2",to_revision="1.0.0")
+        manifest["changed_sections"][1]["semantic_impact"]="BACKWARD_COMPATIBLE"
+        manifest.update({"migration_strategy_ref":"m","consumer_inventory_ref":"c",
+                         "regression_test_refs":["r"],"compatibility_test_refs":["c"],"owner_approval_ref":"o"})
+        self.assertEqual(validate_semantic_revision_diff(self.before,mixed_after,manifest),())
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
