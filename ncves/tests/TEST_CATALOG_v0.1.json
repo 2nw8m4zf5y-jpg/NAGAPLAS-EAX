@@ -877,6 +877,651 @@
         "Job conclusion",
         "Test log showing method result"
       ]
+    },
+    {
+      "test_id": "NCVES-T-032",
+      "requirement_refs": [
+        "NBR-002"
+      ],
+      "test_method": "test_reference_resolver_rejects_dangling_history_evidence",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_reference_resolver_rejects_dangling_history_evidence through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-033",
+      "requirement_refs": [
+        "NBR-002"
+      ],
+      "test_method": "test_reference_resolver_rejects_wrong_type_predecessor",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_reference_resolver_rejects_wrong_type_predecessor through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-034",
+      "requirement_refs": [
+        "NBR-002"
+      ],
+      "test_method": "test_reference_resolver_rejects_superseded_source_for_active_requirement",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_reference_resolver_rejects_superseded_source_for_active_requirement through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-035",
+      "requirement_refs": [
+        "NBR-002"
+      ],
+      "test_method": "test_reference_resolver_checks_source_supersession_and_dependency_evidence",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_reference_resolver_checks_source_supersession_and_dependency_evidence through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-036",
+      "requirement_refs": [
+        "NBR-002"
+      ],
+      "test_method": "test_reference_resolver_checks_finding_test_audit_and_decision_links",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_reference_resolver_checks_finding_test_audit_and_decision_links through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-037",
+      "requirement_refs": [
+        "NBR-005"
+      ],
+      "test_method": "test_authority_promotion_requires_authenticated_identity",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_authority_promotion_requires_authenticated_identity through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-038",
+      "requirement_refs": [
+        "NBR-005"
+      ],
+      "test_method": "test_forged_auditor_role_is_not_authenticated_by_label",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_forged_auditor_role_is_not_authenticated_by_label through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-039",
+      "requirement_refs": [
+        "NBR-005"
+      ],
+      "test_method": "test_forged_owner_identity_is_rejected",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_forged_owner_identity_is_rejected through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-040",
+      "requirement_refs": [
+        "NBR-005"
+      ],
+      "test_method": "test_valid_owner_identity_is_accepted_by_authority_resolver",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_valid_owner_identity_is_accepted_by_authority_resolver through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-041",
+      "requirement_refs": [
+        "NBR-006"
+      ],
+      "test_method": "test_artifact_bytes_match_independent_sha256_oracle",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_artifact_bytes_match_independent_sha256_oracle through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-042",
+      "requirement_refs": [
+        "NBR-006"
+      ],
+      "test_method": "test_modified_artifact_bytes_are_rejected",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_modified_artifact_bytes_are_rejected through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-043",
+      "requirement_refs": [
+        "NBR-006"
+      ],
+      "test_method": "test_digest_strings_without_artifact_bytes_are_not_verified",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_digest_strings_without_artifact_bytes_are_not_verified through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-044",
+      "requirement_refs": [
+        "NBR-006"
+      ],
+      "test_method": "test_artifact_verification_rejects_source_revision_mismatch",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_artifact_verification_rejects_source_revision_mismatch through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-045",
+      "requirement_refs": [
+        "NBR-006"
+      ],
+      "test_method": "test_artifact_verification_rejects_invalid_expected_digest",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_artifact_verification_rejects_invalid_expected_digest through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-046",
+      "requirement_refs": [
+        "NBR-004"
+      ],
+      "test_method": "test_cycle_justification_requires_structured_evidence",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_cycle_justification_requires_structured_evidence through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-047",
+      "requirement_refs": [
+        "NBR-002"
+      ],
+      "test_method": "test_independent_oracle_rejects_dangling_and_wrong_typed_lineage",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_independent_oracle_rejects_dangling_and_wrong_typed_lineage through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-048",
+      "requirement_refs": [
+        "NBR-007"
+      ],
+      "test_method": "test_gate_main_rejects_empty_suite",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_gate_main_rejects_empty_suite through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-049",
+      "requirement_refs": [
+        "NBR-007"
+      ],
+      "test_method": "test_gate_main_rejects_skipped_tests",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_gate_main_rejects_skipped_tests through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-050",
+      "requirement_refs": [
+        "NBR-007"
+      ],
+      "test_method": "test_gate_main_rejects_expected_failures_and_unexpected_successes",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_gate_main_rejects_expected_failures_and_unexpected_successes through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-051",
+      "requirement_refs": [
+        "NBR-007"
+      ],
+      "test_method": "test_gate_main_rejects_discovered_executed_mismatch_and_malformed_result",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_gate_main_rejects_discovered_executed_mismatch_and_malformed_result through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-052",
+      "requirement_refs": [
+        "NBR-007"
+      ],
+      "test_method": "test_gate_main_rejects_missing_output_and_interrupted_execution",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_gate_main_rejects_missing_output_and_interrupted_execution through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-053",
+      "requirement_refs": [
+        "NBR-007"
+      ],
+      "test_method": "test_gate_main_rejects_runner_failures_and_runner_exceptions",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_gate_main_rejects_runner_failures_and_runner_exceptions through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-054",
+      "requirement_refs": [
+        "NBR-001",
+        "NBR-002"
+      ],
+      "test_method": "test_traceability_ids_and_audited_mappings_are_consistent",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_traceability_ids_and_audited_mappings_are_consistent through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
     }
   ]
 }
