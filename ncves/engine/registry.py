@@ -19,10 +19,10 @@ def _pointer(path: Any) -> str:
 
 
 def _cycles(edges: list[dict[str, Any]]) -> list[list[dict[str, Any]]]:
+    """Return directed cycles over all edges; policy is evaluated after detection."""
     graph: dict[str, list[dict[str, Any]]] = {}
     for edge in edges:
-        if edge["cycle_policy"] != "PERMITTED":
-            graph.setdefault(edge["source_node"], []).append(edge)
+        graph.setdefault(edge["source_node"], []).append(edge)
     for values in graph.values():
         values.sort(key=lambda e: (e["target_node"], e["id"]))
     color, nodes, path_edges, found = {}, [], [], []
@@ -41,11 +41,15 @@ def _cycles(edges: list[dict[str, Any]]) -> list[list[dict[str, Any]]]:
         nodes.pop()
         color[node] = 2
 
-    all_nodes = sorted(set(graph) | {e["target_node"] for e in edges if e["cycle_policy"] != "PERMITTED"})
+    all_nodes = sorted(set(graph) | {e["target_node"] for e in edges})
     for node in all_nodes:
         if color.get(node, 0) == 0:
             visit(node)
     return found
+
+
+def _same_identity(left: dict[str, Any], right: dict[str, Any]) -> bool:
+    return left.get("kind") == right.get("kind") and left.get("value") == right.get("value")
 
 
 def validate_registry(registry: Any, schema: dict[str, Any] | None = None) -> list[str]:
@@ -82,18 +86,30 @@ def validate_registry(registry: Any, schema: dict[str, Any] | None = None) -> li
         if target not in valid:
             errors.append(f"DANGLING_REFERENCE: {owner}.{field} -> {target}")
 
+    def check_source_binding(owner: str, binding: dict[str, Any]) -> None:
+        source = sources.get(binding["source_id"])
+        if source is None:
+            errors.append(f"DANGLING_REFERENCE: {owner}.source_binding -> {binding['source_id']}")
+            return
+        if not _same_identity(binding["revision"], source["source_revision"]):
+            errors.append(f"SOURCE_REVISION_MISMATCH: {owner} binds a different source revision")
+        if not _same_identity(binding["blob_identity"], source["blob_identity"]):
+            errors.append(f"SOURCE_BLOB_MISMATCH: {owner} binds a different source blob")
+
     for req in records["requirements"]:
         rid = req["id"]
+        source = sources.get(req["source_id"])
         check(rid, "source_id", req["source_id"], sources)
+        if source and req["exact_source_location"]["path"] != source["relative_path"]:
+            errors.append(f"SOURCE_LOCATION_MISMATCH: {rid} location does not match its source path")
         for target in req["dependency_refs"]: check(rid, "dependency_refs", target, dependencies)
         for target in req["test_refs"]: check(rid, "test_refs", target, tests)
         for target in req["finding_refs"]: check(rid, "finding_refs", target, findings)
         for target in req["evidence_refs"]: check(rid, "evidence_refs", target, evidence)
 
     for edge in records["dependencies"]:
-        did = edge["id"]
-        check(did, "source_node", edge["source_node"], requirements)
-        check(did, "target_node", edge["target_node"], requirements)
+        check(edge["id"], "source_node", edge["source_node"], requirements)
+        check(edge["id"], "target_node", edge["target_node"], requirements)
 
     for finding in records["findings"]:
         for target in finding["affected_sources"]: check(finding["id"], "affected_sources", target, sources)
@@ -102,11 +118,15 @@ def validate_registry(registry: Any, schema: dict[str, Any] | None = None) -> li
 
     for test in records["tests"]:
         for target in test["requirement_refs"]: check(test["id"], "requirement_refs", target, requirements)
-        for binding in test["source_revision_bindings"]: check(test["id"], "source_revision_bindings", binding["source_id"], sources)
+        for binding in test["source_revision_bindings"]: check_source_binding(test["id"], binding)
         for target in test["evidence_refs"]: check(test["id"], "evidence_refs", target, evidence)
 
     for item in records["evidence"]:
-        for binding in item["source_bindings"]: check(item["id"], "source_bindings", binding["source_id"], sources)
+        for binding in item["source_bindings"]: check_source_binding(item["id"], binding)
+        artifact = item["artifact_identity"]
+        digest = item["integrity_digest"]
+        if artifact is not None and digest is not None and artifact["sha256"] != digest:
+            errors.append(f"ARTIFACT_DIGEST_MISMATCH: {item['id']} artifact digest differs from integrity_digest")
 
     for audit in records["audits"]:
         for target in audit["reviewed_items"]: check(audit["id"], "reviewed_items", target, by_id)
@@ -115,19 +135,30 @@ def validate_registry(registry: Any, schema: dict[str, Any] | None = None) -> li
 
     for decision in records["decisions"]:
         for target in decision["subject_refs"]: check(decision["id"], "subject_refs", target, by_id)
+        if decision["status"] in {"OWNER_ACCEPTED", "OWNER_REJECTED"}:
+            expected_event = decision["status"]
+            has_owner_event = any(e["actor"] == "OWNER" and e["event_type"] == expected_event and e["evidence_refs"] for e in decision["history"])
+            if not has_owner_event:
+                errors.append(f"OWNER_AUTHORITY: {decision['id']} has no evidence-backed owner decision event")
 
     for item in by_id.values():
+        if item["owner_decision_status"] in {"OWNER_ACCEPTED", "OWNER_REJECTED"}:
+            event_type = item["owner_decision_status"]
+            has_owner_event = any(e["actor"] == "OWNER" and e["event_type"] == event_type and e["evidence_refs"] for e in item["history"])
+            if not has_owner_event:
+                errors.append(f"OWNER_AUTHORITY: {item['id']} has an owner decision state without an evidence-backed owner event")
         if item["maturity_status"] == "OWNER_APPROVED":
-            authorized = item["created_by"] == "OWNER" or any(
-                event["actor"] == "OWNER" and event["event_type"] in {"OWNER_ACCEPTED", "OWNER_APPROVED"}
-                for event in item["history"]
-            )
+            authorized = any(e["actor"] == "OWNER" and e["event_type"] in {"OWNER_ACCEPTED", "OWNER_APPROVED"} and e["evidence_refs"] for e in item["history"])
             if not authorized:
-                errors.append(f"OWNER_AUTHORITY: {item['id']} claims OWNER_APPROVED without an owner event")
+                errors.append(f"OWNER_AUTHORITY: {item['id']} claims OWNER_APPROVED without an evidence-backed owner event")
+        if item["maturity_status"] == "VERIFIED":
+            verified = any(e["actor"] == "VERIFICATION" and e["event_type"] == "VERIFIED" and e["evidence_refs"] for e in item["history"])
+            if not verified:
+                errors.append(f"VERIFICATION_AUTHORITY: {item['id']} claims VERIFIED without a verification evidence event")
         if item["maturity_status"] == "INDEPENDENTLY_VERIFIED":
-            authorized = any(event["actor"] == "AUDITOR" and event["event_type"] == "INDEPENDENTLY_VERIFIED" for event in item["history"])
-            if not authorized:
-                errors.append(f"AUDITOR_AUTHORITY: {item['id']} claims INDEPENDENTLY_VERIFIED without an Auditor event")
+            audited = any(e["actor"] == "AUDITOR" and e["event_type"] == "INDEPENDENTLY_VERIFIED" and e["evidence_refs"] for e in item["history"])
+            if not audited:
+                errors.append(f"AUDITOR_AUTHORITY: {item['id']} claims INDEPENDENTLY_VERIFIED without an evidence-backed Auditor event")
 
     for cycle in _cycles(records["dependencies"]):
         prohibited = [edge["id"] for edge in cycle if edge["cycle_policy"] == "PROHIBITED"]

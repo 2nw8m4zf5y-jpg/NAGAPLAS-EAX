@@ -33,7 +33,7 @@ The initial registry uses JSON Schema Draft 2020-12. Eight typed record classes 
 
 Git commit SHA and Git blob SHA are 40-character Git object identifiers. Artifact SHA-256 is a 64-character digest of artifact bytes. Workflow run IDs and check-run IDs are separate integer identities. Synthetic fixture identities are explicitly typed and cannot be mistaken for Git identities.
 
-The first registry implementation checks global ID uniqueness, source and requirement references, evidence references, dependency endpoints, and selected status/actor constraints. It rejects dangling references and prohibited dependency cycles. PERMITTED cycles are retained; JUSTIFICATION_REQUIRED edges require an explicit justification in the data model. (The first executable cycle check is deliberately limited to prohibited/permission-classified cycles.)
+The first registry implementation checks entity-specific ID prefixes, global uniqueness, dangling references, exact source revision/blob bindings, artifact digest consistency, owner/Auditor/Verification evidence events, and dependency endpoints. Cycle detection examines all edges before applying per-edge policy, so a PERMITTED edge cannot hide a cycle containing a PROHIBITED edge. A cycle is rejected when any edge prohibits it; otherwise JUSTIFICATION_REQUIRED edges need a sufficient justification. (The first executable cycle check is deliberately limited to prohibited/permission-classified cycles.)
 
 ## 4. Verification layers and implementation status
 

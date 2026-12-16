@@ -11,38 +11,67 @@ class RegistryVerificationTests(unittest.TestCase):
  def setUp(self): self.registry=load_json(FIXTURE)
  def test_synthetic_registry_passes(self): self.assertEqual(validate_registry(self.registry),[])
  def test_unknown_property_is_rejected(self):
-  candidate=copy.deepcopy(self.registry); candidate["records"]["sources"][0]["unexpected"]=True
-  self.assertTrue(any(x.startswith("SCHEMA ") for x in validate_registry(candidate)))
+  c=copy.deepcopy(self.registry); c["records"]["sources"][0]["unexpected"]=True
+  self.assertTrue(any(x.startswith("SCHEMA ") for x in validate_registry(c)))
+ def test_record_id_prefix_must_match_entity_type(self):
+  c=copy.deepcopy(self.registry); c["records"]["requirements"][0]["id"]="SRC-WRONG-001"
+  self.assertTrue(any(x.startswith("SCHEMA ") for x in validate_registry(c)))
  def test_global_duplicate_id_is_rejected(self):
-  candidate=copy.deepcopy(self.registry); duplicate=copy.deepcopy(candidate["records"]["requirements"][0])
-  candidate["records"]["requirements"].append(duplicate)
-  self.assertTrue(any("DUPLICATE_ID" in x for x in validate_registry(candidate)))
+  c=copy.deepcopy(self.registry); c["records"]["requirements"].append(copy.deepcopy(c["records"]["requirements"][0]))
+  self.assertTrue(any("DUPLICATE_ID" in x for x in validate_registry(c)))
  def test_dangling_source_reference_is_rejected(self):
-  candidate=copy.deepcopy(self.registry); candidate["records"]["requirements"][0]["source_id"]="SRC-MISSING-001"
-  self.assertTrue(any("DANGLING_REFERENCE" in x for x in validate_registry(candidate)))
+  c=copy.deepcopy(self.registry); c["records"]["requirements"][0]["source_id"]="SRC-MISSING-001"
+  self.assertTrue(any("DANGLING_REFERENCE" in x for x in validate_registry(c)))
+ def test_source_revision_binding_must_match_exact_source(self):
+  c=copy.deepcopy(self.registry); c["records"]["tests"][0]["source_revision_bindings"][0]["revision"]["value"]="synthetic-other-revision"
+  self.assertTrue(any("SOURCE_REVISION_MISMATCH" in x for x in validate_registry(c)))
  def test_prohibited_cycle_is_rejected(self):
-  candidate=copy.deepcopy(self.registry); edge=copy.deepcopy(candidate["records"]["dependencies"][0])
+  c=copy.deepcopy(self.registry); edge=copy.deepcopy(c["records"]["dependencies"][0])
   edge.update(id="DEP-SYNTHETIC-002",source_node="REQ-SYNTHETIC-002",target_node="REQ-SYNTHETIC-001")
-  candidate["records"]["dependencies"].append(edge); candidate["records"]["requirements"][1]["dependency_refs"]=["DEP-SYNTHETIC-002"]
-  self.assertTrue(any("PROHIBITED_CYCLE" in x for x in validate_registry(candidate)))
+  c["records"]["dependencies"].append(edge); c["records"]["requirements"][1]["dependency_refs"]=["DEP-SYNTHETIC-002"]
+  self.assertTrue(any("PROHIBITED_CYCLE" in x for x in validate_registry(c)))
+ def test_mixed_permitted_and_prohibited_cycle_is_rejected(self):
+  c=copy.deepcopy(self.registry); c["records"]["dependencies"][0]["cycle_policy"]="PERMITTED"
+  edge=copy.deepcopy(c["records"]["dependencies"][0])
+  edge.update(id="DEP-SYNTHETIC-002",source_node="REQ-SYNTHETIC-002",target_node="REQ-SYNTHETIC-001",cycle_policy="PROHIBITED")
+  c["records"]["dependencies"].append(edge); c["records"]["requirements"][1]["dependency_refs"]=["DEP-SYNTHETIC-002"]
+  self.assertTrue(any("PROHIBITED_CYCLE" in x for x in validate_registry(c)))
  def test_permitted_cycle_is_allowed(self):
-  candidate=copy.deepcopy(self.registry); candidate["records"]["dependencies"][0]["cycle_policy"]="PERMITTED"
-  edge=copy.deepcopy(candidate["records"]["dependencies"][0])
+  c=copy.deepcopy(self.registry); c["records"]["dependencies"][0]["cycle_policy"]="PERMITTED"
+  edge=copy.deepcopy(c["records"]["dependencies"][0])
   edge.update(id="DEP-SYNTHETIC-002",source_node="REQ-SYNTHETIC-002",target_node="REQ-SYNTHETIC-001")
-  candidate["records"]["dependencies"].append(edge); candidate["records"]["requirements"][1]["dependency_refs"]=["DEP-SYNTHETIC-002"]
-  self.assertEqual(validate_registry(candidate),[])
+  c["records"]["dependencies"].append(edge); c["records"]["requirements"][1]["dependency_refs"]=["DEP-SYNTHETIC-002"]
+  self.assertEqual(validate_registry(c),[])
+ def test_justified_cycle_is_allowed(self):
+  c=copy.deepcopy(self.registry); e1=c["records"]["dependencies"][0]
+  e1.update(cycle_policy="JUSTIFICATION_REQUIRED",cycle_justification="Synthetic justified cycle for test.")
+  e2=copy.deepcopy(e1); e2.update(id="DEP-SYNTHETIC-002",source_node="REQ-SYNTHETIC-002",target_node="REQ-SYNTHETIC-001")
+  c["records"]["dependencies"].append(e2); c["records"]["requirements"][1]["dependency_refs"]=["DEP-SYNTHETIC-002"]
+  self.assertEqual(validate_registry(c),[])
  def test_owner_decision_is_owner_only(self):
-  candidate=copy.deepcopy(self.registry); candidate["records"]["decisions"][0].update(status="OWNER_ACCEPTED",decision_actor="ENGINEERING")
-  self.assertTrue(any(x.startswith("SCHEMA ") for x in validate_registry(candidate)))
+  c=copy.deepcopy(self.registry); c["records"]["decisions"][0].update(status="OWNER_ACCEPTED",decision_actor="ENGINEERING")
+  self.assertTrue(any(x.startswith("SCHEMA ") for x in validate_registry(c)))
+ def test_owner_decision_status_requires_owner_event(self):
+  c=copy.deepcopy(self.registry); c["records"]["findings"][0]["owner_decision_status"]="OWNER_ACCEPTED"
+  self.assertTrue(any("OWNER_AUTHORITY" in x for x in validate_registry(c)))
  def test_owner_approved_status_needs_owner_event(self):
-  candidate=copy.deepcopy(self.registry); candidate["records"]["requirements"][0]["maturity_status"]="OWNER_APPROVED"
-  self.assertTrue(any("OWNER_AUTHORITY" in x for x in validate_registry(candidate)))
+  c=copy.deepcopy(self.registry); c["records"]["requirements"][0]["maturity_status"]="OWNER_APPROVED"
+  self.assertTrue(any("OWNER_AUTHORITY" in x for x in validate_registry(c)))
+ def test_verified_status_needs_verification_evidence_event(self):
+  c=copy.deepcopy(self.registry); c["records"]["requirements"][0]["maturity_status"]="VERIFIED"
+  self.assertTrue(any("VERIFICATION_AUTHORITY" in x for x in validate_registry(c)))
+ def test_independent_status_needs_auditor_evidence_event(self):
+  c=copy.deepcopy(self.registry); c["records"]["findings"][0]["maturity_status"]="INDEPENDENTLY_VERIFIED"
+  self.assertTrue(any("AUDITOR_AUTHORITY" in x for x in validate_registry(c)))
  def test_artifact_digest_uses_sha256_width(self):
-  candidate=copy.deepcopy(self.registry); candidate["records"]["evidence"][0]["artifact_identity"]["sha256"]="a"*40
-  self.assertTrue(any(x.startswith("SCHEMA ") for x in validate_registry(candidate)))
+  c=copy.deepcopy(self.registry); c["records"]["evidence"][0]["artifact_identity"]["sha256"]="a"*40
+  self.assertTrue(any(x.startswith("SCHEMA ") for x in validate_registry(c)))
+ def test_artifact_integrity_digest_must_match_artifact(self):
+  c=copy.deepcopy(self.registry); c["records"]["evidence"][0]["integrity_digest"]="b"*64
+  self.assertTrue(any("ARTIFACT_DIGEST_MISMATCH" in x for x in validate_registry(c)))
  def test_audit_record_requires_auditor_creator(self):
-  candidate=copy.deepcopy(self.registry); candidate["records"]["audits"][0]["created_by"]="ENGINEERING"
-  self.assertTrue(any(x.startswith("SCHEMA ") for x in validate_registry(candidate)))
+  c=copy.deepcopy(self.registry); c["records"]["audits"][0]["created_by"]="ENGINEERING"
+  self.assertTrue(any(x.startswith("SCHEMA ") for x in validate_registry(c)))
 
 class FindingLifecycleGuardTests(unittest.TestCase):
  def test_engineering_cannot_independently_verify(self):

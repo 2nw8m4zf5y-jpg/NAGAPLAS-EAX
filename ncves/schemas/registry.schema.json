@@ -31,162 +31,10 @@
       "format": "date-time"
     },
     "created_by": {
-      "type": "string",
-      "enum": [
-        "OWNER",
-        "ENGINEERING",
-        "VERIFICATION",
-        "AUDITOR",
-        "SYSTEM"
-      ]
+      "$ref": "#/$defs/actor"
     },
     "provenance": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "kind",
-        "repository",
-        "path",
-        "revision",
-        "blob_identity"
-      ],
-      "properties": {
-        "kind": {
-          "enum": [
-            "GITHUB",
-            "SYNTHETIC_FIXTURE",
-            "LOCAL"
-          ]
-        },
-        "repository": {
-          "type": "string",
-          "minLength": 1
-        },
-        "path": {
-          "type": "string",
-          "minLength": 1
-        },
-        "revision": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "kind",
-            "value"
-          ],
-          "properties": {
-            "kind": {
-              "enum": [
-                "GIT_COMMIT",
-                "SYNTHETIC"
-              ]
-            },
-            "value": {
-              "type": "string",
-              "minLength": 1
-            }
-          },
-          "allOf": [
-            {
-              "if": {
-                "properties": {
-                  "kind": {
-                    "const": "GIT_COMMIT"
-                  }
-                },
-                "required": [
-                  "kind"
-                ]
-              },
-              "then": {
-                "properties": {
-                  "value": {
-                    "pattern": "^[0-9a-f]{40}$"
-                  }
-                }
-              }
-            },
-            {
-              "if": {
-                "properties": {
-                  "kind": {
-                    "const": "SYNTHETIC"
-                  }
-                },
-                "required": [
-                  "kind"
-                ]
-              },
-              "then": {
-                "properties": {
-                  "value": {
-                    "pattern": "^synthetic-[A-Za-z0-9._-]+$"
-                  }
-                }
-              }
-            }
-          ]
-        },
-        "blob_identity": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "kind",
-            "value"
-          ],
-          "properties": {
-            "kind": {
-              "enum": [
-                "GIT_BLOB",
-                "SYNTHETIC"
-              ]
-            },
-            "value": {
-              "type": "string",
-              "minLength": 1
-            }
-          },
-          "allOf": [
-            {
-              "if": {
-                "properties": {
-                  "kind": {
-                    "const": "GIT_BLOB"
-                  }
-                },
-                "required": [
-                  "kind"
-                ]
-              },
-              "then": {
-                "properties": {
-                  "value": {
-                    "pattern": "^[0-9a-f]{40}$"
-                  }
-                }
-              }
-            },
-            {
-              "if": {
-                "properties": {
-                  "kind": {
-                    "const": "SYNTHETIC"
-                  }
-                },
-                "required": [
-                  "kind"
-                ]
-              },
-              "then": {
-                "properties": {
-                  "value": {
-                    "pattern": "^synthetic-[A-Za-z0-9._-]+$"
-                  }
-                }
-              }
-            }
-          ]
-        }
-      }
+      "$ref": "#/$defs/provenance"
     },
     "records": {
       "type": "object",
@@ -592,21 +440,14 @@
         },
         "id": {
           "type": "string",
-          "pattern": "^(SRC|REQ|DEP|FND|TST|EVD|AUD|DEC)-[A-Z0-9][A-Z0-9-]{2,}$"
+          "pattern": "^SRC-[A-Z0-9][A-Z0-9-]{2,}$"
         },
         "created_at": {
           "type": "string",
           "format": "date-time"
         },
         "created_by": {
-          "type": "string",
-          "enum": [
-            "OWNER",
-            "ENGINEERING",
-            "VERIFICATION",
-            "AUDITOR",
-            "SYSTEM"
-          ]
+          "$ref": "#/$defs/actor"
         },
         "maturity_status": {
           "enum": [
@@ -652,206 +493,13 @@
           ]
         },
         "provenance": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "kind",
-            "repository",
-            "path",
-            "revision",
-            "blob_identity"
-          ],
-          "properties": {
-            "kind": {
-              "enum": [
-                "GITHUB",
-                "SYNTHETIC_FIXTURE",
-                "LOCAL"
-              ]
-            },
-            "repository": {
-              "type": "string",
-              "minLength": 1
-            },
-            "path": {
-              "type": "string",
-              "minLength": 1
-            },
-            "revision": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "kind",
-                "value"
-              ],
-              "properties": {
-                "kind": {
-                  "enum": [
-                    "GIT_COMMIT",
-                    "SYNTHETIC"
-                  ]
-                },
-                "value": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              },
-              "allOf": [
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "GIT_COMMIT"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^[0-9a-f]{40}$"
-                      }
-                    }
-                  }
-                },
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "SYNTHETIC"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^synthetic-[A-Za-z0-9._-]+$"
-                      }
-                    }
-                  }
-                }
-              ]
-            },
-            "blob_identity": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "kind",
-                "value"
-              ],
-              "properties": {
-                "kind": {
-                  "enum": [
-                    "GIT_BLOB",
-                    "SYNTHETIC"
-                  ]
-                },
-                "value": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              },
-              "allOf": [
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "GIT_BLOB"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^[0-9a-f]{40}$"
-                      }
-                    }
-                  }
-                },
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "SYNTHETIC"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^synthetic-[A-Za-z0-9._-]+$"
-                      }
-                    }
-                  }
-                }
-              ]
-            }
-          }
+          "$ref": "#/$defs/provenance"
         },
         "history": {
           "type": "array",
           "minItems": 1,
           "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "event_id",
-              "event_type",
-              "actor",
-              "timestamp",
-              "evidence_refs",
-              "previous_event_hash"
-            ],
-            "properties": {
-              "event_id": {
-                "type": "string",
-                "minLength": 3
-              },
-              "event_type": {
-                "type": "string",
-                "minLength": 2
-              },
-              "actor": {
-                "type": "string",
-                "enum": [
-                  "OWNER",
-                  "ENGINEERING",
-                  "VERIFICATION",
-                  "AUDITOR",
-                  "SYSTEM"
-                ]
-              },
-              "timestamp": {
-                "type": "string",
-                "format": "date-time"
-              },
-              "evidence_refs": {
-                "type": "array",
-                "uniqueItems": true,
-                "items": {
-                  "type": "string",
-                  "pattern": "^EVD-[A-Z0-9][A-Z0-9-]{2,}$"
-                }
-              },
-              "previous_event_hash": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "pattern": "^[0-9a-f]{64}$"
-              }
-            }
+            "$ref": "#/$defs/historyEvent"
           }
         },
         "record_type": {
@@ -873,124 +521,10 @@
           }
         },
         "source_revision": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "kind",
-            "value"
-          ],
-          "properties": {
-            "kind": {
-              "enum": [
-                "GIT_COMMIT",
-                "SYNTHETIC"
-              ]
-            },
-            "value": {
-              "type": "string",
-              "minLength": 1
-            }
-          },
-          "allOf": [
-            {
-              "if": {
-                "properties": {
-                  "kind": {
-                    "const": "GIT_COMMIT"
-                  }
-                },
-                "required": [
-                  "kind"
-                ]
-              },
-              "then": {
-                "properties": {
-                  "value": {
-                    "pattern": "^[0-9a-f]{40}$"
-                  }
-                }
-              }
-            },
-            {
-              "if": {
-                "properties": {
-                  "kind": {
-                    "const": "SYNTHETIC"
-                  }
-                },
-                "required": [
-                  "kind"
-                ]
-              },
-              "then": {
-                "properties": {
-                  "value": {
-                    "pattern": "^synthetic-[A-Za-z0-9._-]+$"
-                  }
-                }
-              }
-            }
-          ]
+          "$ref": "#/$defs/revisionIdentity"
         },
         "blob_identity": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "kind",
-            "value"
-          ],
-          "properties": {
-            "kind": {
-              "enum": [
-                "GIT_BLOB",
-                "SYNTHETIC"
-              ]
-            },
-            "value": {
-              "type": "string",
-              "minLength": 1
-            }
-          },
-          "allOf": [
-            {
-              "if": {
-                "properties": {
-                  "kind": {
-                    "const": "GIT_BLOB"
-                  }
-                },
-                "required": [
-                  "kind"
-                ]
-              },
-              "then": {
-                "properties": {
-                  "value": {
-                    "pattern": "^[0-9a-f]{40}$"
-                  }
-                }
-              }
-            },
-            {
-              "if": {
-                "properties": {
-                  "kind": {
-                    "const": "SYNTHETIC"
-                  }
-                },
-                "required": [
-                  "kind"
-                ]
-              },
-              "then": {
-                "properties": {
-                  "value": {
-                    "pattern": "^synthetic-[A-Za-z0-9._-]+$"
-                  }
-                }
-              }
-            }
-          ]
+          "$ref": "#/$defs/blobIdentity"
         },
         "contract_identity": {
           "type": "string",
@@ -1072,21 +606,14 @@
         },
         "id": {
           "type": "string",
-          "pattern": "^(SRC|REQ|DEP|FND|TST|EVD|AUD|DEC)-[A-Z0-9][A-Z0-9-]{2,}$"
+          "pattern": "^REQ-[A-Z0-9][A-Z0-9-]{2,}$"
         },
         "created_at": {
           "type": "string",
           "format": "date-time"
         },
         "created_by": {
-          "type": "string",
-          "enum": [
-            "OWNER",
-            "ENGINEERING",
-            "VERIFICATION",
-            "AUDITOR",
-            "SYSTEM"
-          ]
+          "$ref": "#/$defs/actor"
         },
         "maturity_status": {
           "enum": [
@@ -1132,206 +659,13 @@
           ]
         },
         "provenance": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "kind",
-            "repository",
-            "path",
-            "revision",
-            "blob_identity"
-          ],
-          "properties": {
-            "kind": {
-              "enum": [
-                "GITHUB",
-                "SYNTHETIC_FIXTURE",
-                "LOCAL"
-              ]
-            },
-            "repository": {
-              "type": "string",
-              "minLength": 1
-            },
-            "path": {
-              "type": "string",
-              "minLength": 1
-            },
-            "revision": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "kind",
-                "value"
-              ],
-              "properties": {
-                "kind": {
-                  "enum": [
-                    "GIT_COMMIT",
-                    "SYNTHETIC"
-                  ]
-                },
-                "value": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              },
-              "allOf": [
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "GIT_COMMIT"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^[0-9a-f]{40}$"
-                      }
-                    }
-                  }
-                },
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "SYNTHETIC"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^synthetic-[A-Za-z0-9._-]+$"
-                      }
-                    }
-                  }
-                }
-              ]
-            },
-            "blob_identity": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "kind",
-                "value"
-              ],
-              "properties": {
-                "kind": {
-                  "enum": [
-                    "GIT_BLOB",
-                    "SYNTHETIC"
-                  ]
-                },
-                "value": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              },
-              "allOf": [
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "GIT_BLOB"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^[0-9a-f]{40}$"
-                      }
-                    }
-                  }
-                },
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "SYNTHETIC"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^synthetic-[A-Za-z0-9._-]+$"
-                      }
-                    }
-                  }
-                }
-              ]
-            }
-          }
+          "$ref": "#/$defs/provenance"
         },
         "history": {
           "type": "array",
           "minItems": 1,
           "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "event_id",
-              "event_type",
-              "actor",
-              "timestamp",
-              "evidence_refs",
-              "previous_event_hash"
-            ],
-            "properties": {
-              "event_id": {
-                "type": "string",
-                "minLength": 3
-              },
-              "event_type": {
-                "type": "string",
-                "minLength": 2
-              },
-              "actor": {
-                "type": "string",
-                "enum": [
-                  "OWNER",
-                  "ENGINEERING",
-                  "VERIFICATION",
-                  "AUDITOR",
-                  "SYSTEM"
-                ]
-              },
-              "timestamp": {
-                "type": "string",
-                "format": "date-time"
-              },
-              "evidence_refs": {
-                "type": "array",
-                "uniqueItems": true,
-                "items": {
-                  "type": "string",
-                  "pattern": "^EVD-[A-Z0-9][A-Z0-9-]{2,}$"
-                }
-              },
-              "previous_event_hash": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "pattern": "^[0-9a-f]{64}$"
-              }
-            }
+            "$ref": "#/$defs/historyEvent"
           }
         },
         "record_type": {
@@ -1495,64 +829,7 @@
             ],
             "properties": {
               "revision": {
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "kind",
-                  "value"
-                ],
-                "properties": {
-                  "kind": {
-                    "enum": [
-                      "GIT_COMMIT",
-                      "SYNTHETIC"
-                    ]
-                  },
-                  "value": {
-                    "type": "string",
-                    "minLength": 1
-                  }
-                },
-                "allOf": [
-                  {
-                    "if": {
-                      "properties": {
-                        "kind": {
-                          "const": "GIT_COMMIT"
-                        }
-                      },
-                      "required": [
-                        "kind"
-                      ]
-                    },
-                    "then": {
-                      "properties": {
-                        "value": {
-                          "pattern": "^[0-9a-f]{40}$"
-                        }
-                      }
-                    }
-                  },
-                  {
-                    "if": {
-                      "properties": {
-                        "kind": {
-                          "const": "SYNTHETIC"
-                        }
-                      },
-                      "required": [
-                        "kind"
-                      ]
-                    },
-                    "then": {
-                      "properties": {
-                        "value": {
-                          "pattern": "^synthetic-[A-Za-z0-9._-]+$"
-                        }
-                      }
-                    }
-                  }
-                ]
+                "$ref": "#/$defs/revisionIdentity"
               },
               "change_class": {
                 "enum": [
@@ -1616,21 +893,14 @@
         },
         "id": {
           "type": "string",
-          "pattern": "^(SRC|REQ|DEP|FND|TST|EVD|AUD|DEC)-[A-Z0-9][A-Z0-9-]{2,}$"
+          "pattern": "^DEP-[A-Z0-9][A-Z0-9-]{2,}$"
         },
         "created_at": {
           "type": "string",
           "format": "date-time"
         },
         "created_by": {
-          "type": "string",
-          "enum": [
-            "OWNER",
-            "ENGINEERING",
-            "VERIFICATION",
-            "AUDITOR",
-            "SYSTEM"
-          ]
+          "$ref": "#/$defs/actor"
         },
         "maturity_status": {
           "enum": [
@@ -1676,206 +946,13 @@
           ]
         },
         "provenance": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "kind",
-            "repository",
-            "path",
-            "revision",
-            "blob_identity"
-          ],
-          "properties": {
-            "kind": {
-              "enum": [
-                "GITHUB",
-                "SYNTHETIC_FIXTURE",
-                "LOCAL"
-              ]
-            },
-            "repository": {
-              "type": "string",
-              "minLength": 1
-            },
-            "path": {
-              "type": "string",
-              "minLength": 1
-            },
-            "revision": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "kind",
-                "value"
-              ],
-              "properties": {
-                "kind": {
-                  "enum": [
-                    "GIT_COMMIT",
-                    "SYNTHETIC"
-                  ]
-                },
-                "value": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              },
-              "allOf": [
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "GIT_COMMIT"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^[0-9a-f]{40}$"
-                      }
-                    }
-                  }
-                },
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "SYNTHETIC"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^synthetic-[A-Za-z0-9._-]+$"
-                      }
-                    }
-                  }
-                }
-              ]
-            },
-            "blob_identity": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "kind",
-                "value"
-              ],
-              "properties": {
-                "kind": {
-                  "enum": [
-                    "GIT_BLOB",
-                    "SYNTHETIC"
-                  ]
-                },
-                "value": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              },
-              "allOf": [
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "GIT_BLOB"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^[0-9a-f]{40}$"
-                      }
-                    }
-                  }
-                },
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "SYNTHETIC"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^synthetic-[A-Za-z0-9._-]+$"
-                      }
-                    }
-                  }
-                }
-              ]
-            }
-          }
+          "$ref": "#/$defs/provenance"
         },
         "history": {
           "type": "array",
           "minItems": 1,
           "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "event_id",
-              "event_type",
-              "actor",
-              "timestamp",
-              "evidence_refs",
-              "previous_event_hash"
-            ],
-            "properties": {
-              "event_id": {
-                "type": "string",
-                "minLength": 3
-              },
-              "event_type": {
-                "type": "string",
-                "minLength": 2
-              },
-              "actor": {
-                "type": "string",
-                "enum": [
-                  "OWNER",
-                  "ENGINEERING",
-                  "VERIFICATION",
-                  "AUDITOR",
-                  "SYSTEM"
-                ]
-              },
-              "timestamp": {
-                "type": "string",
-                "format": "date-time"
-              },
-              "evidence_refs": {
-                "type": "array",
-                "uniqueItems": true,
-                "items": {
-                  "type": "string",
-                  "pattern": "^EVD-[A-Z0-9][A-Z0-9-]{2,}$"
-                }
-              },
-              "previous_event_hash": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "pattern": "^[0-9a-f]{64}$"
-              }
-            }
+            "$ref": "#/$defs/historyEvent"
           }
         },
         "record_type": {
@@ -1923,64 +1000,7 @@
         "source_revision_bindings": {
           "type": "array",
           "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "kind",
-              "value"
-            ],
-            "properties": {
-              "kind": {
-                "enum": [
-                  "GIT_COMMIT",
-                  "SYNTHETIC"
-                ]
-              },
-              "value": {
-                "type": "string",
-                "minLength": 1
-              }
-            },
-            "allOf": [
-              {
-                "if": {
-                  "properties": {
-                    "kind": {
-                      "const": "GIT_COMMIT"
-                    }
-                  },
-                  "required": [
-                    "kind"
-                  ]
-                },
-                "then": {
-                  "properties": {
-                    "value": {
-                      "pattern": "^[0-9a-f]{40}$"
-                    }
-                  }
-                }
-              },
-              {
-                "if": {
-                  "properties": {
-                    "kind": {
-                      "const": "SYNTHETIC"
-                    }
-                  },
-                  "required": [
-                    "kind"
-                  ]
-                },
-                "then": {
-                  "properties": {
-                    "value": {
-                      "pattern": "^synthetic-[A-Za-z0-9._-]+$"
-                    }
-                  }
-                }
-              }
-            ]
+            "$ref": "#/$defs/revisionIdentity"
           }
         },
         "evidence_refs": {
@@ -2023,21 +1043,14 @@
         },
         "id": {
           "type": "string",
-          "pattern": "^(SRC|REQ|DEP|FND|TST|EVD|AUD|DEC)-[A-Z0-9][A-Z0-9-]{2,}$"
+          "pattern": "^FND-[A-Z0-9][A-Z0-9-]{2,}$"
         },
         "created_at": {
           "type": "string",
           "format": "date-time"
         },
         "created_by": {
-          "type": "string",
-          "enum": [
-            "OWNER",
-            "ENGINEERING",
-            "VERIFICATION",
-            "AUDITOR",
-            "SYSTEM"
-          ]
+          "$ref": "#/$defs/actor"
         },
         "maturity_status": {
           "enum": [
@@ -2083,206 +1096,13 @@
           ]
         },
         "provenance": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "kind",
-            "repository",
-            "path",
-            "revision",
-            "blob_identity"
-          ],
-          "properties": {
-            "kind": {
-              "enum": [
-                "GITHUB",
-                "SYNTHETIC_FIXTURE",
-                "LOCAL"
-              ]
-            },
-            "repository": {
-              "type": "string",
-              "minLength": 1
-            },
-            "path": {
-              "type": "string",
-              "minLength": 1
-            },
-            "revision": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "kind",
-                "value"
-              ],
-              "properties": {
-                "kind": {
-                  "enum": [
-                    "GIT_COMMIT",
-                    "SYNTHETIC"
-                  ]
-                },
-                "value": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              },
-              "allOf": [
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "GIT_COMMIT"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^[0-9a-f]{40}$"
-                      }
-                    }
-                  }
-                },
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "SYNTHETIC"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^synthetic-[A-Za-z0-9._-]+$"
-                      }
-                    }
-                  }
-                }
-              ]
-            },
-            "blob_identity": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "kind",
-                "value"
-              ],
-              "properties": {
-                "kind": {
-                  "enum": [
-                    "GIT_BLOB",
-                    "SYNTHETIC"
-                  ]
-                },
-                "value": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              },
-              "allOf": [
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "GIT_BLOB"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^[0-9a-f]{40}$"
-                      }
-                    }
-                  }
-                },
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "SYNTHETIC"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^synthetic-[A-Za-z0-9._-]+$"
-                      }
-                    }
-                  }
-                }
-              ]
-            }
-          }
+          "$ref": "#/$defs/provenance"
         },
         "history": {
           "type": "array",
           "minItems": 1,
           "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "event_id",
-              "event_type",
-              "actor",
-              "timestamp",
-              "evidence_refs",
-              "previous_event_hash"
-            ],
-            "properties": {
-              "event_id": {
-                "type": "string",
-                "minLength": 3
-              },
-              "event_type": {
-                "type": "string",
-                "minLength": 2
-              },
-              "actor": {
-                "type": "string",
-                "enum": [
-                  "OWNER",
-                  "ENGINEERING",
-                  "VERIFICATION",
-                  "AUDITOR",
-                  "SYSTEM"
-                ]
-              },
-              "timestamp": {
-                "type": "string",
-                "format": "date-time"
-              },
-              "evidence_refs": {
-                "type": "array",
-                "uniqueItems": true,
-                "items": {
-                  "type": "string",
-                  "pattern": "^EVD-[A-Z0-9][A-Z0-9-]{2,}$"
-                }
-              },
-              "previous_event_hash": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "pattern": "^[0-9a-f]{64}$"
-              }
-            }
+            "$ref": "#/$defs/historyEvent"
           }
         },
         "record_type": {
@@ -2378,55 +1198,7 @@
         "lifecycle_history": {
           "type": "array",
           "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "event_id",
-              "event_type",
-              "actor",
-              "timestamp",
-              "evidence_refs",
-              "previous_event_hash"
-            ],
-            "properties": {
-              "event_id": {
-                "type": "string",
-                "minLength": 3
-              },
-              "event_type": {
-                "type": "string",
-                "minLength": 2
-              },
-              "actor": {
-                "type": "string",
-                "enum": [
-                  "OWNER",
-                  "ENGINEERING",
-                  "VERIFICATION",
-                  "AUDITOR",
-                  "SYSTEM"
-                ]
-              },
-              "timestamp": {
-                "type": "string",
-                "format": "date-time"
-              },
-              "evidence_refs": {
-                "type": "array",
-                "uniqueItems": true,
-                "items": {
-                  "type": "string",
-                  "pattern": "^EVD-[A-Z0-9][A-Z0-9-]{2,}$"
-                }
-              },
-              "previous_event_hash": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "pattern": "^[0-9a-f]{64}$"
-              }
-            }
+            "$ref": "#/$defs/historyEvent"
           }
         }
       },
@@ -2468,21 +1240,14 @@
         },
         "id": {
           "type": "string",
-          "pattern": "^(SRC|REQ|DEP|FND|TST|EVD|AUD|DEC)-[A-Z0-9][A-Z0-9-]{2,}$"
+          "pattern": "^TST-[A-Z0-9][A-Z0-9-]{2,}$"
         },
         "created_at": {
           "type": "string",
           "format": "date-time"
         },
         "created_by": {
-          "type": "string",
-          "enum": [
-            "OWNER",
-            "ENGINEERING",
-            "VERIFICATION",
-            "AUDITOR",
-            "SYSTEM"
-          ]
+          "$ref": "#/$defs/actor"
         },
         "maturity_status": {
           "enum": [
@@ -2528,206 +1293,13 @@
           ]
         },
         "provenance": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "kind",
-            "repository",
-            "path",
-            "revision",
-            "blob_identity"
-          ],
-          "properties": {
-            "kind": {
-              "enum": [
-                "GITHUB",
-                "SYNTHETIC_FIXTURE",
-                "LOCAL"
-              ]
-            },
-            "repository": {
-              "type": "string",
-              "minLength": 1
-            },
-            "path": {
-              "type": "string",
-              "minLength": 1
-            },
-            "revision": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "kind",
-                "value"
-              ],
-              "properties": {
-                "kind": {
-                  "enum": [
-                    "GIT_COMMIT",
-                    "SYNTHETIC"
-                  ]
-                },
-                "value": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              },
-              "allOf": [
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "GIT_COMMIT"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^[0-9a-f]{40}$"
-                      }
-                    }
-                  }
-                },
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "SYNTHETIC"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^synthetic-[A-Za-z0-9._-]+$"
-                      }
-                    }
-                  }
-                }
-              ]
-            },
-            "blob_identity": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "kind",
-                "value"
-              ],
-              "properties": {
-                "kind": {
-                  "enum": [
-                    "GIT_BLOB",
-                    "SYNTHETIC"
-                  ]
-                },
-                "value": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              },
-              "allOf": [
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "GIT_BLOB"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^[0-9a-f]{40}$"
-                      }
-                    }
-                  }
-                },
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "SYNTHETIC"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^synthetic-[A-Za-z0-9._-]+$"
-                      }
-                    }
-                  }
-                }
-              ]
-            }
-          }
+          "$ref": "#/$defs/provenance"
         },
         "history": {
           "type": "array",
           "minItems": 1,
           "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "event_id",
-              "event_type",
-              "actor",
-              "timestamp",
-              "evidence_refs",
-              "previous_event_hash"
-            ],
-            "properties": {
-              "event_id": {
-                "type": "string",
-                "minLength": 3
-              },
-              "event_type": {
-                "type": "string",
-                "minLength": 2
-              },
-              "actor": {
-                "type": "string",
-                "enum": [
-                  "OWNER",
-                  "ENGINEERING",
-                  "VERIFICATION",
-                  "AUDITOR",
-                  "SYSTEM"
-                ]
-              },
-              "timestamp": {
-                "type": "string",
-                "format": "date-time"
-              },
-              "evidence_refs": {
-                "type": "array",
-                "uniqueItems": true,
-                "items": {
-                  "type": "string",
-                  "pattern": "^EVD-[A-Z0-9][A-Z0-9-]{2,}$"
-                }
-              },
-              "previous_event_hash": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "pattern": "^[0-9a-f]{64}$"
-              }
-            }
+            "$ref": "#/$defs/historyEvent"
           }
         },
         "record_type": {
@@ -2758,124 +1330,10 @@
                 "pattern": "^SRC-[A-Z0-9][A-Z0-9-]{2,}$"
               },
               "revision": {
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "kind",
-                  "value"
-                ],
-                "properties": {
-                  "kind": {
-                    "enum": [
-                      "GIT_COMMIT",
-                      "SYNTHETIC"
-                    ]
-                  },
-                  "value": {
-                    "type": "string",
-                    "minLength": 1
-                  }
-                },
-                "allOf": [
-                  {
-                    "if": {
-                      "properties": {
-                        "kind": {
-                          "const": "GIT_COMMIT"
-                        }
-                      },
-                      "required": [
-                        "kind"
-                      ]
-                    },
-                    "then": {
-                      "properties": {
-                        "value": {
-                          "pattern": "^[0-9a-f]{40}$"
-                        }
-                      }
-                    }
-                  },
-                  {
-                    "if": {
-                      "properties": {
-                        "kind": {
-                          "const": "SYNTHETIC"
-                        }
-                      },
-                      "required": [
-                        "kind"
-                      ]
-                    },
-                    "then": {
-                      "properties": {
-                        "value": {
-                          "pattern": "^synthetic-[A-Za-z0-9._-]+$"
-                        }
-                      }
-                    }
-                  }
-                ]
+                "$ref": "#/$defs/revisionIdentity"
               },
               "blob_identity": {
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "kind",
-                  "value"
-                ],
-                "properties": {
-                  "kind": {
-                    "enum": [
-                      "GIT_BLOB",
-                      "SYNTHETIC"
-                    ]
-                  },
-                  "value": {
-                    "type": "string",
-                    "minLength": 1
-                  }
-                },
-                "allOf": [
-                  {
-                    "if": {
-                      "properties": {
-                        "kind": {
-                          "const": "GIT_BLOB"
-                        }
-                      },
-                      "required": [
-                        "kind"
-                      ]
-                    },
-                    "then": {
-                      "properties": {
-                        "value": {
-                          "pattern": "^[0-9a-f]{40}$"
-                        }
-                      }
-                    }
-                  },
-                  {
-                    "if": {
-                      "properties": {
-                        "kind": {
-                          "const": "SYNTHETIC"
-                        }
-                      },
-                      "required": [
-                        "kind"
-                      ]
-                    },
-                    "then": {
-                      "properties": {
-                        "value": {
-                          "pattern": "^synthetic-[A-Za-z0-9._-]+$"
-                        }
-                      }
-                    }
-                  }
-                ]
+                "$ref": "#/$defs/blobIdentity"
               }
             }
           }
@@ -2975,21 +1433,14 @@
         },
         "id": {
           "type": "string",
-          "pattern": "^(SRC|REQ|DEP|FND|TST|EVD|AUD|DEC)-[A-Z0-9][A-Z0-9-]{2,}$"
+          "pattern": "^EVD-[A-Z0-9][A-Z0-9-]{2,}$"
         },
         "created_at": {
           "type": "string",
           "format": "date-time"
         },
         "created_by": {
-          "type": "string",
-          "enum": [
-            "OWNER",
-            "ENGINEERING",
-            "VERIFICATION",
-            "AUDITOR",
-            "SYSTEM"
-          ]
+          "$ref": "#/$defs/actor"
         },
         "maturity_status": {
           "enum": [
@@ -3035,206 +1486,13 @@
           ]
         },
         "provenance": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "kind",
-            "repository",
-            "path",
-            "revision",
-            "blob_identity"
-          ],
-          "properties": {
-            "kind": {
-              "enum": [
-                "GITHUB",
-                "SYNTHETIC_FIXTURE",
-                "LOCAL"
-              ]
-            },
-            "repository": {
-              "type": "string",
-              "minLength": 1
-            },
-            "path": {
-              "type": "string",
-              "minLength": 1
-            },
-            "revision": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "kind",
-                "value"
-              ],
-              "properties": {
-                "kind": {
-                  "enum": [
-                    "GIT_COMMIT",
-                    "SYNTHETIC"
-                  ]
-                },
-                "value": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              },
-              "allOf": [
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "GIT_COMMIT"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^[0-9a-f]{40}$"
-                      }
-                    }
-                  }
-                },
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "SYNTHETIC"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^synthetic-[A-Za-z0-9._-]+$"
-                      }
-                    }
-                  }
-                }
-              ]
-            },
-            "blob_identity": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "kind",
-                "value"
-              ],
-              "properties": {
-                "kind": {
-                  "enum": [
-                    "GIT_BLOB",
-                    "SYNTHETIC"
-                  ]
-                },
-                "value": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              },
-              "allOf": [
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "GIT_BLOB"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^[0-9a-f]{40}$"
-                      }
-                    }
-                  }
-                },
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "SYNTHETIC"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^synthetic-[A-Za-z0-9._-]+$"
-                      }
-                    }
-                  }
-                }
-              ]
-            }
-          }
+          "$ref": "#/$defs/provenance"
         },
         "history": {
           "type": "array",
           "minItems": 1,
           "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "event_id",
-              "event_type",
-              "actor",
-              "timestamp",
-              "evidence_refs",
-              "previous_event_hash"
-            ],
-            "properties": {
-              "event_id": {
-                "type": "string",
-                "minLength": 3
-              },
-              "event_type": {
-                "type": "string",
-                "minLength": 2
-              },
-              "actor": {
-                "type": "string",
-                "enum": [
-                  "OWNER",
-                  "ENGINEERING",
-                  "VERIFICATION",
-                  "AUDITOR",
-                  "SYSTEM"
-                ]
-              },
-              "timestamp": {
-                "type": "string",
-                "format": "date-time"
-              },
-              "evidence_refs": {
-                "type": "array",
-                "uniqueItems": true,
-                "items": {
-                  "type": "string",
-                  "pattern": "^EVD-[A-Z0-9][A-Z0-9-]{2,}$"
-                }
-              },
-              "previous_event_hash": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "pattern": "^[0-9a-f]{64}$"
-              }
-            }
+            "$ref": "#/$defs/historyEvent"
           }
         },
         "record_type": {
@@ -3267,124 +1525,10 @@
                 "pattern": "^SRC-[A-Z0-9][A-Z0-9-]{2,}$"
               },
               "revision": {
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "kind",
-                  "value"
-                ],
-                "properties": {
-                  "kind": {
-                    "enum": [
-                      "GIT_COMMIT",
-                      "SYNTHETIC"
-                    ]
-                  },
-                  "value": {
-                    "type": "string",
-                    "minLength": 1
-                  }
-                },
-                "allOf": [
-                  {
-                    "if": {
-                      "properties": {
-                        "kind": {
-                          "const": "GIT_COMMIT"
-                        }
-                      },
-                      "required": [
-                        "kind"
-                      ]
-                    },
-                    "then": {
-                      "properties": {
-                        "value": {
-                          "pattern": "^[0-9a-f]{40}$"
-                        }
-                      }
-                    }
-                  },
-                  {
-                    "if": {
-                      "properties": {
-                        "kind": {
-                          "const": "SYNTHETIC"
-                        }
-                      },
-                      "required": [
-                        "kind"
-                      ]
-                    },
-                    "then": {
-                      "properties": {
-                        "value": {
-                          "pattern": "^synthetic-[A-Za-z0-9._-]+$"
-                        }
-                      }
-                    }
-                  }
-                ]
+                "$ref": "#/$defs/revisionIdentity"
               },
               "blob_identity": {
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "kind",
-                  "value"
-                ],
-                "properties": {
-                  "kind": {
-                    "enum": [
-                      "GIT_BLOB",
-                      "SYNTHETIC"
-                    ]
-                  },
-                  "value": {
-                    "type": "string",
-                    "minLength": 1
-                  }
-                },
-                "allOf": [
-                  {
-                    "if": {
-                      "properties": {
-                        "kind": {
-                          "const": "GIT_BLOB"
-                        }
-                      },
-                      "required": [
-                        "kind"
-                      ]
-                    },
-                    "then": {
-                      "properties": {
-                        "value": {
-                          "pattern": "^[0-9a-f]{40}$"
-                        }
-                      }
-                    }
-                  },
-                  {
-                    "if": {
-                      "properties": {
-                        "kind": {
-                          "const": "SYNTHETIC"
-                        }
-                      },
-                      "required": [
-                        "kind"
-                      ]
-                    },
-                    "then": {
-                      "properties": {
-                        "value": {
-                          "pattern": "^synthetic-[A-Za-z0-9._-]+$"
-                        }
-                      }
-                    }
-                  }
-                ]
+                "$ref": "#/$defs/blobIdentity"
               }
             }
           }
@@ -3550,7 +1694,7 @@
         },
         "id": {
           "type": "string",
-          "pattern": "^(SRC|REQ|DEP|FND|TST|EVD|AUD|DEC)-[A-Z0-9][A-Z0-9-]{2,}$"
+          "pattern": "^AUD-[A-Z0-9][A-Z0-9-]{2,}$"
         },
         "created_at": {
           "type": "string",
@@ -3603,270 +1747,20 @@
           ]
         },
         "provenance": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "kind",
-            "repository",
-            "path",
-            "revision",
-            "blob_identity"
-          ],
-          "properties": {
-            "kind": {
-              "enum": [
-                "GITHUB",
-                "SYNTHETIC_FIXTURE",
-                "LOCAL"
-              ]
-            },
-            "repository": {
-              "type": "string",
-              "minLength": 1
-            },
-            "path": {
-              "type": "string",
-              "minLength": 1
-            },
-            "revision": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "kind",
-                "value"
-              ],
-              "properties": {
-                "kind": {
-                  "enum": [
-                    "GIT_COMMIT",
-                    "SYNTHETIC"
-                  ]
-                },
-                "value": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              },
-              "allOf": [
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "GIT_COMMIT"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^[0-9a-f]{40}$"
-                      }
-                    }
-                  }
-                },
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "SYNTHETIC"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^synthetic-[A-Za-z0-9._-]+$"
-                      }
-                    }
-                  }
-                }
-              ]
-            },
-            "blob_identity": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "kind",
-                "value"
-              ],
-              "properties": {
-                "kind": {
-                  "enum": [
-                    "GIT_BLOB",
-                    "SYNTHETIC"
-                  ]
-                },
-                "value": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              },
-              "allOf": [
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "GIT_BLOB"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^[0-9a-f]{40}$"
-                      }
-                    }
-                  }
-                },
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "SYNTHETIC"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^synthetic-[A-Za-z0-9._-]+$"
-                      }
-                    }
-                  }
-                }
-              ]
-            }
-          }
+          "$ref": "#/$defs/provenance"
         },
         "history": {
           "type": "array",
           "minItems": 1,
           "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "event_id",
-              "event_type",
-              "actor",
-              "timestamp",
-              "evidence_refs",
-              "previous_event_hash"
-            ],
-            "properties": {
-              "event_id": {
-                "type": "string",
-                "minLength": 3
-              },
-              "event_type": {
-                "type": "string",
-                "minLength": 2
-              },
-              "actor": {
-                "type": "string",
-                "enum": [
-                  "OWNER",
-                  "ENGINEERING",
-                  "VERIFICATION",
-                  "AUDITOR",
-                  "SYSTEM"
-                ]
-              },
-              "timestamp": {
-                "type": "string",
-                "format": "date-time"
-              },
-              "evidence_refs": {
-                "type": "array",
-                "uniqueItems": true,
-                "items": {
-                  "type": "string",
-                  "pattern": "^EVD-[A-Z0-9][A-Z0-9-]{2,}$"
-                }
-              },
-              "previous_event_hash": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "pattern": "^[0-9a-f]{64}$"
-              }
-            }
+            "$ref": "#/$defs/historyEvent"
           }
         },
         "record_type": {
           "const": "AUDIT"
         },
         "target_revision": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "kind",
-            "value"
-          ],
-          "properties": {
-            "kind": {
-              "enum": [
-                "GIT_COMMIT",
-                "SYNTHETIC"
-              ]
-            },
-            "value": {
-              "type": "string",
-              "minLength": 1
-            }
-          },
-          "allOf": [
-            {
-              "if": {
-                "properties": {
-                  "kind": {
-                    "const": "GIT_COMMIT"
-                  }
-                },
-                "required": [
-                  "kind"
-                ]
-              },
-              "then": {
-                "properties": {
-                  "value": {
-                    "pattern": "^[0-9a-f]{40}$"
-                  }
-                }
-              }
-            },
-            {
-              "if": {
-                "properties": {
-                  "kind": {
-                    "const": "SYNTHETIC"
-                  }
-                },
-                "required": [
-                  "kind"
-                ]
-              },
-              "then": {
-                "properties": {
-                  "value": {
-                    "pattern": "^synthetic-[A-Za-z0-9._-]+$"
-                  }
-                }
-              }
-            }
-          ]
+          "$ref": "#/$defs/revisionIdentity"
         },
         "scope": {
           "type": "array",
@@ -3966,21 +1860,14 @@
         },
         "id": {
           "type": "string",
-          "pattern": "^(SRC|REQ|DEP|FND|TST|EVD|AUD|DEC)-[A-Z0-9][A-Z0-9-]{2,}$"
+          "pattern": "^DEC-[A-Z0-9][A-Z0-9-]{2,}$"
         },
         "created_at": {
           "type": "string",
           "format": "date-time"
         },
         "created_by": {
-          "type": "string",
-          "enum": [
-            "OWNER",
-            "ENGINEERING",
-            "VERIFICATION",
-            "AUDITOR",
-            "SYSTEM"
-          ]
+          "$ref": "#/$defs/actor"
         },
         "maturity_status": {
           "enum": [
@@ -4026,206 +1913,13 @@
           ]
         },
         "provenance": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "kind",
-            "repository",
-            "path",
-            "revision",
-            "blob_identity"
-          ],
-          "properties": {
-            "kind": {
-              "enum": [
-                "GITHUB",
-                "SYNTHETIC_FIXTURE",
-                "LOCAL"
-              ]
-            },
-            "repository": {
-              "type": "string",
-              "minLength": 1
-            },
-            "path": {
-              "type": "string",
-              "minLength": 1
-            },
-            "revision": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "kind",
-                "value"
-              ],
-              "properties": {
-                "kind": {
-                  "enum": [
-                    "GIT_COMMIT",
-                    "SYNTHETIC"
-                  ]
-                },
-                "value": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              },
-              "allOf": [
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "GIT_COMMIT"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^[0-9a-f]{40}$"
-                      }
-                    }
-                  }
-                },
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "SYNTHETIC"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^synthetic-[A-Za-z0-9._-]+$"
-                      }
-                    }
-                  }
-                }
-              ]
-            },
-            "blob_identity": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "kind",
-                "value"
-              ],
-              "properties": {
-                "kind": {
-                  "enum": [
-                    "GIT_BLOB",
-                    "SYNTHETIC"
-                  ]
-                },
-                "value": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              },
-              "allOf": [
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "GIT_BLOB"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^[0-9a-f]{40}$"
-                      }
-                    }
-                  }
-                },
-                {
-                  "if": {
-                    "properties": {
-                      "kind": {
-                        "const": "SYNTHETIC"
-                      }
-                    },
-                    "required": [
-                      "kind"
-                    ]
-                  },
-                  "then": {
-                    "properties": {
-                      "value": {
-                        "pattern": "^synthetic-[A-Za-z0-9._-]+$"
-                      }
-                    }
-                  }
-                }
-              ]
-            }
-          }
+          "$ref": "#/$defs/provenance"
         },
         "history": {
           "type": "array",
           "minItems": 1,
           "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "event_id",
-              "event_type",
-              "actor",
-              "timestamp",
-              "evidence_refs",
-              "previous_event_hash"
-            ],
-            "properties": {
-              "event_id": {
-                "type": "string",
-                "minLength": 3
-              },
-              "event_type": {
-                "type": "string",
-                "minLength": 2
-              },
-              "actor": {
-                "type": "string",
-                "enum": [
-                  "OWNER",
-                  "ENGINEERING",
-                  "VERIFICATION",
-                  "AUDITOR",
-                  "SYSTEM"
-                ]
-              },
-              "timestamp": {
-                "type": "string",
-                "format": "date-time"
-              },
-              "evidence_refs": {
-                "type": "array",
-                "uniqueItems": true,
-                "items": {
-                  "type": "string",
-                  "pattern": "^EVD-[A-Z0-9][A-Z0-9-]{2,}$"
-                }
-              },
-              "previous_event_hash": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "pattern": "^[0-9a-f]{64}$"
-              }
-            }
+            "$ref": "#/$defs/historyEvent"
           }
         },
         "record_type": {
@@ -4244,14 +1938,7 @@
           }
         },
         "decision_actor": {
-          "type": "string",
-          "enum": [
-            "OWNER",
-            "ENGINEERING",
-            "VERIFICATION",
-            "AUDITOR",
-            "SYSTEM"
-          ]
+          "$ref": "#/$defs/actor"
         },
         "authority_basis": {
           "type": "string",
