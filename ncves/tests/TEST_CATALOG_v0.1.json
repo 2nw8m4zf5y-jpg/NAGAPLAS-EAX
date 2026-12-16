@@ -2223,6 +2223,64 @@
         "Job conclusion",
         "Test log showing method result"
       ]
+    },
+    {
+      "test_id": "NCVES-T-080",
+      "requirement_refs": [
+        "NBR-010",
+        "NBR-017"
+      ],
+      "test_method": "test_artifact_download_redirect_strips_github_token_cross_host",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Mocked HTTP redirect response"
+      ],
+      "input_fixture": "GitHub API bearer-authenticated request redirected to same-host or cross-host destination",
+      "procedure": [
+        "Execute test_artifact_download_redirect_strips_github_token_cross_host through the fail-closed unittest gate"
+      ],
+      "expected_result": "GitHub bearer credentials are removed on cross-host redirects and retained only on same-host redirects.",
+      "failure_condition": "A bearer token is forwarded to an untrusted redirect host.",
+      "oracle": "Explicit Request header inspection after redirect construction.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-081",
+      "requirement_refs": [
+        "NBR-010",
+        "NBR-017"
+      ],
+      "test_method": "test_artifact_download_redirect_preserves_same_host_authentication",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Mocked HTTP redirect response"
+      ],
+      "input_fixture": "GitHub API bearer-authenticated request redirected to same-host or cross-host destination",
+      "procedure": [
+        "Execute test_artifact_download_redirect_preserves_same_host_authentication through the fail-closed unittest gate"
+      ],
+      "expected_result": "GitHub bearer credentials are removed on cross-host redirects and retained only on same-host redirects.",
+      "failure_condition": "A bearer token is forwarded to an untrusted redirect host.",
+      "oracle": "Explicit Request header inspection after redirect construction.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
     }
   ]
 }
