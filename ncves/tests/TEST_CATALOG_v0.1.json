@@ -1858,6 +1858,34 @@
         "Job conclusion",
         "Test log showing method result"
       ]
+    },
+    {
+      "test_id": "NCVES-T-067",
+      "requirement_refs": [
+        "NBR-008"
+      ],
+      "test_method": "test_registry_rejects_eax_archive_binding_without_readback_resolver",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "EAX archive binding is read-only"
+      ],
+      "input_fixture": "Synthetic evidence record with an EAX archive binding and no configured read-back resolver",
+      "procedure": [
+        "Execute test_registry_rejects_eax_archive_binding_without_readback_resolver through the fail-closed unittest gate"
+      ],
+      "expected_result": "Registry validation refuses to accept an unverified EAX archive reference.",
+      "failure_condition": "An EAX reference is accepted without read-back verification.",
+      "oracle": "Explicit expected EAX_ARCHIVE_UNVERIFIED error assertion.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
     }
   ]
 }
