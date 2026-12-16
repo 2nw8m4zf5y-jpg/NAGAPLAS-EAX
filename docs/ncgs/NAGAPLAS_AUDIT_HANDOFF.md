@@ -546,3 +546,15 @@ Last exact verified register/research HEAD before this handoff-only update: `103
 - E-130 / CHG-070 / HRA-036 synchronized in EAX registers. F-030/F-017/F-018 remain OPEN; T-324 PARTIAL; AC-016 NOT EXECUTED end-to-end.
 - Documents main and EAX main unchanged. PR #96 remains OPEN / DRAFT / UNMERGED. No canonical source changes, no Owner approval, no independent audit closure and no NCGS acceptance closure.
 - Next bounded task: T-326 / F-029 semantic revision-diff and migration-compatibility candidate. First re-read the full F-029 issue, §14.1 source clauses and existing revision-lineage oracle; preserve T-315 as PARTIAL and do not invent normative change-class rules.
+
+
+## HRA-037 final verification and next handoff
+
+- Implementation/test HEAD: `214efd908d5897e14545d802739d223f8c42e7ee`.
+- Added semantic revision-diff oracle, strict candidate schema and 24 regression tests.
+- Push 49739027996/job 153223000228: 847 tests, SUCCESS, exact branch SHA.
+- NCGS PR 49739034564/job 153223019428: 875 tests, SUCCESS, PR head exact; merge checkout `67c2c8fb02fee01d47043555695f55c3ee86dee0`, parents EAX main `65627f204275f984e2b133f7a7e912062b7a4a4c` + tested branch HEAD.
+- GigaChat validation 49739034354/job 153223018908: 875 tests, SUCCESS, 2 skipped; analyze SKIPPED.
+- E-131 / CHG-071 / HRA-037 added to EAX registers. F-029 remains OPEN; T-326 PARTIAL; T-315 PARTIAL.
+- Documents main and EAX main unchanged. PR #96 remains OPEN / DRAFT / UNMERGED. No canonical source changes, no Owner approval, no independent audit closure and no NCGS acceptance closure.
+- No predecessor NCGS revision is present in Documents main. Do not fabricate one or infer a historical diff. Next bounded candidate: T-323 cross-binding of general review-record attestation references to the T-322 signature verifier, with explicit synthetic-fixture boundaries and no production trust claim.

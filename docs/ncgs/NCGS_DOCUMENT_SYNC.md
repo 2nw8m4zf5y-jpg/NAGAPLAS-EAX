@@ -393,3 +393,13 @@ All 34 original NCGS Finding IDs were imported as canonical GitHub Issues, with 
 
 
 Final EAX register synchronization commit: `845222b4be65f1af643ba92bbe1444596cd84c73` (parent `789f0bef276dec2a47333930e730241606643bf0`). Exact sync-head CI: push 49737118427 (823) SUCCESS; NCGS PR 49737126322 (851) SUCCESS; GigaChat validation 49737126265 (851) SUCCESS, two skipped; analyze skipped. Documents main remains unchanged.
+
+## 2026-12-16 — EAX-only HRA-037 / T-326 research update; no Documents source synchronization required
+
+- EAX implementation/test branch HEAD: `214efd908d5897e14545d802739d223f8c42e7ee`.
+- Added only EAX research candidate oracle/schema/tests and EAX registers for T-326 / HRA-037 / E-131.
+- Current source snapshot resolves through EAX manifest blob `7780aed4c89b6451d8c56e8e04188c40af539053` to canonical Documents Markdown blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`.
+- Documents main remains `32c829fca9c33a6fcc44867ee819f3586f3a6679`; no prior canonical NCGS revision file is present in its complete tree.
+- No canonical Documents contract/schema, metadata sidecar, event chain, approval record or lifecycle state was created or modified.
+- EAX main remains `65627f204275f984e2b133f7a7e912062b7a4a4c`; PR #96 remains OPEN / DRAFT / UNMERGED.
+- Evidence: E-131. Change record: CHG-071. T-326 PARTIAL; F-029 OPEN; no NCGS acceptance criterion closed.

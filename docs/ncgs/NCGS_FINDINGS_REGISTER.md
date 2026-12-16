@@ -493,7 +493,7 @@ The first reviewer-authority candidate allowed whitespace-only identity_ref, key
 
 ## NCGS-F-029 — revision lineage oracle could raise on malformed input (MEDIUM / EAX CANDIDATE DEFECT)
 
-List/dict predecessor or change-classification values could reach hash/set membership and raise uncaught TypeError; extremely large SemVer numeric components could raise ValueError. The EAX oracle now validates types before membership, skips malformed predecessor nodes with explicit errors and catches numeric conversion limits. T-315 / E-109. CORRECTED IN EAX CANDIDATE. Semantic diff classification and migration compatibility remain NOT VERIFIED.
+List/dict predecessor or change-classification values could reach hash/set membership and raise uncaught TypeError; extremely large SemVer numeric components could raise ValueError. The EAX oracle now validates types before membership, skips malformed predecessor nodes with explicit errors and catches numeric conversion limits. T-315 / E-109. CORRECTED IN EAX CANDIDATE. HRA-037 / T-326 / E-131 adds an exact before/after source and section hash oracle, complete changed-section coverage, UNKNOWN-impact fail-closed behavior, reviewed impact-to-MAJOR/MINOR/PATCH consistency, version increment checks and required migration/consumer/test/Owner-decision references; 24 tests pass, including the exact pinned current Rev0.3.2 source snapshot parser check. No predecessor NCGS revision exists in Documents main, so no real historical diff or migration was tested. Semantic impact and evidence refs remain reviewer-declared/unverified. F-029 OPEN / PARTIALLY CORRECTED IN EAX CANDIDATE; T-326 PARTIAL; T-315 remains PARTIAL.
 
 ## NCGS-F-030 — event-store address has no normative canonical resolution/persistence contract (HIGH / UNDERSPECIFIED)
 
@@ -619,3 +619,7 @@ The EAX research branch now includes a SQLite witnessed-store integration candid
 
 
 HRA-036 / E-130 register synchronization commit `845222b4be65f1af643ba92bbe1444596cd84c73` passed push 49737118427 (823), NCGS PR 49737126322 (851) and GigaChat validation 49737126265 (851; two skipped). This is documentation synchronization only; F-030/F-017/F-018 remain OPEN.
+
+## NCGS-F-029 / T-326 update — HRA-037 / E-131
+
+The new semantic revision-diff candidate is implemented and exact-head CI verified. It proves source-byte and numbered-section hash/coverage consistency, rejects unlisted or invented changed sections and unresolved semantic impact, maps reviewed impact declarations to version class, and checks required migration/compatibility/Owner-reference presence. It does not infer semantic meaning or authenticate the referenced approvals/evidence. Only the current Rev0.3.2 canonical source snapshot is available; no predecessor revision exists in Documents main, so no real historical diff or migration was executed. T-326 PARTIAL; T-315 PARTIAL; F-029 remains OPEN / PARTIALLY CORRECTED IN EAX CANDIDATE.

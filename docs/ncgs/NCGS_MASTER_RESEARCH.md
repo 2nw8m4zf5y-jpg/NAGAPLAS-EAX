@@ -870,3 +870,11 @@ The event-authority callback and external checkpoint are injected interfaces; te
 
 
 HRA-036 / E-130 register synchronization commit `845222b4be65f1af643ba92bbe1444596cd84c73` passed exact-head push CI 49737118427 (823), NCGS PR CI 49737126322 (851), and GigaChat validation 49737126265 (851; two skipped; analyze skipped). Code/test evidence remains tied to `789f0bef276dec2a47333930e730241606643bf0`.
+
+## HRA-037 — T-326 semantic revision-diff and migration-evidence candidate (2026-12-16)
+
+Added an EAX-only candidate oracle/schema that binds exact before/after source bytes and changed numbered sections to a declared semantic impact class. It requires exact section coverage and hashes, fails closed on UNKNOWN impact, derives MAJOR/MINOR/PATCH consistently with §§13.1/14.1, checks version increments and requires the relevant migration, consumer, regression, compatibility, Owner-approval or no-semantic-change review references. Twenty-four tests pass on implementation/test HEAD `214efd908d5897e14545d802739d223f8c42e7ee`; one test verifies the exact Git blob SHA of the current Rev0.3.2 canonical source snapshot and parses §§13.1, 14.1 and 24.6.
+
+CI: push 49739027996/job 153223000228 (847) SUCCESS; NCGS PR 49739034564/job 153223019428 (875) SUCCESS; GigaChat 49739034354/job 153223018908 (875) SUCCESS, 2 skipped, analyze skipped.
+
+The semantic class is not inferred; it is declared by a reviewer/Owner and only consistency is validated. The oracle does not authenticate or resolve evidence references. Documents main has no predecessor NCGS revision, so no real historical diff or migration was verified. T-326 PARTIAL; F-029 OPEN; T-315 PARTIAL. No canonical source changes or NCGS acceptance closure.
