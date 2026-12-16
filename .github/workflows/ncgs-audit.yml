@@ -47,4 +47,7 @@ jobs:
       - name: Install pinned schema and JCS validators
         run: python -m pip install --disable-pip-version-check 'jsonschema[format]==4.23.0' 'rfc8785==0.1.4'
       - name: Run EAX Python regression suite including NCGS oracles
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NCGS_LIVE_GITHUB_RESOLVER: "1"
         run: python -m unittest discover -s .github/scripts -p "test_*.py" -v
