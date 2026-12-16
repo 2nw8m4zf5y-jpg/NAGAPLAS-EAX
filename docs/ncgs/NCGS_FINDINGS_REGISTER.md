@@ -602,3 +602,12 @@ Added a read-only GitHub Git-object resolver that traverses a pinned commit tree
 Final exact code HEAD `e9a3df468c57ff42d3d1f3884377d63948d393e7`: push run 49729228858 (810 tests) SUCCESS; NCGS PR run 49729235203 (838 tests) SUCCESS; GigaChat validation 49729235210 (838 tests) SUCCESS, with the live test SKIPPED in GigaChat because no token is provided there. Initial adapter failure runs 49729094502 / 49729100447 / 49729100477 are preserved and corrected.
 
 T-320 remains PARTIAL: EAX GITHUB_TOKEN cannot read private Documents; no cross-repository token was created. The full real source/evidence set, §14.3 provenance object in the source schema, approved-exception/conflict resolution and actual baseline generation remain NOT EXECUTED. F-026 remains HIGH / OPEN; no normative Documents change or NCGS acceptance closure.
+
+
+## NCGS-F-032 / T-321 update — HRA-035 / E-129
+
+Added one live integration test connecting the read-only GitHub exact-pin resolver to the authenticated guard-context oracle and typed lifecycle guard policy. It resolves three pinned EAX artifacts at immutable commit `cbcfe9a1ea94942fda8f8e05c5c9301403479b14`: historical metadata schema, candidate transition-event guard schema and candidate lifecycle guard policy. It then validates synthetic in-memory metadata/event/evidence records using the fetched schemas and policy.
+
+Final code HEAD `0821e8ea5e471198f588b82a7fab2c1b588c032b`: push 49730639594 (811 tests) SUCCESS; NCGS PR 49730645717 (839 tests) SUCCESS; GigaChat validation 49730645761 (839 tests) SUCCESS with live tests skipped due no token. Initial fixture digest failure at 6c949ec is preserved and corrected.
+
+T-321 remains PARTIAL: no real Documents metadata/event records, no independent trusted-pin root, and no canonical current schema package in Documents main. F-032 remains HIGH / OPEN; no NCGS acceptance criterion closed.

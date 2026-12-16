@@ -849,3 +849,12 @@ T-320 advanced from callback-only to a read-only GitHub API adapter. The resolve
 Nine adapter unit tests and one live EAX same-repository source/evidence test pass on code HEAD `e9a3df468c57ff42d3d1f3884377d63948d393e7`. Exact CI: push 49729228858/job 153191079513 (810) SUCCESS; PR 49729235203/job 153191099261 (838) SUCCESS; GigaChat validation 49729235210/job 153191099806 (838) SUCCESS; GigaChat live test skipped due no token; analyze skipped.
 
 The live test pinned the EAX source script blob and HRA-026 evidence report to immutable commit `cbcfe9a1ea94942fda8f8e05c5c9301403479b14`. This is a sample, not the complete NCGS source/evidence set. Documents is private and EAX GITHUB_TOKEN is scoped to EAX; cross-repository Documents access is BLOCKED without Owner-controlled read-only credential provisioning. The source baseline schema still lacks the §14.3 provenance object. T-320 PARTIAL; F-026 OPEN.
+
+
+## HRA-035 — T-321 live exact-pin guard-context integration (2026-12-16)
+
+The new live integration test resolves the historical metadata schema, candidate transition-event guard-evidence schema and candidate guard policy from immutable EAX commit `cbcfe9a1ea94942fda8f8e05c5c9301403479b14`, verifies each Git blob SHA-1, and passes the fetched schema/policy into the authenticated guard-context and typed evidence oracles. Synthetic in-memory metadata, event and evidence fixtures are used. This verifies adapter/oracle integration only; it does not prove real metadata/event retrieval, independent trusted-pin acquisition or production trust.
+
+Fourteen T-321 candidate tests pass when live integration is enabled. Exact code HEAD `0821e8ea5e471198f588b82a7fab2c1b588c032b`: push 49730639594/job 153195665726 (811) SUCCESS; PR 49730645717/job 153195685548 (839) SUCCESS; GigaChat validation 49730645761/job 153195685611 (839) SUCCESS with live tests skipped; analyze skipped. Initial test-fixture NUL separator defect at 6c949ec was corrected and preserved.
+
+T-321 PARTIAL; F-032 OPEN. Documents main still lacks actual metadata/event records and current schema package; HRA-033 applies. No normative change or NCGS acceptance closure.
