@@ -1,4 +1,5 @@
 import hashlib
+import os
 import json
 import unittest
 
@@ -627,3 +628,71 @@ class AuthenticatedGuardContextTests(unittest.TestCase):
         self.assertTrue(any(error.startswith("EVENT_RECORD_INVALID:") for error in errors))
 
 
+
+
+    @unittest.skipUnless(os.getenv("NCGS_LIVE_GITHUB_RESOLVER") == "1" and
+                         (os.getenv("GH_TOKEN") or os.getenv("GITHUB_TOKEN")),
+                         "live guard-context pin integration requires read-only workflow token")
+    def test_live_exact_pin_resolver_feeds_authenticated_guard_context_and_typed_policy(self):
+        from ncgs_github_exact_pin_resolver import GitHubExactPinResolver
+        repo = "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX"
+        commit = "cbcfe9a1ea94942fda8f8e05c5c9301403479b14"
+        pins = {
+            "metadata_schema": (
+                "docs/ncgs/source/schemas/contract-record.schema.json",
+                "f8fdae16428374bb006444b9537bc4e94320e443",
+            ),
+            "event_schema": (
+                "docs/ncgs/candidate/contract-transition-event-guard-evidence-candidate.schema.json",
+                "4233578cc3257098b3790db749eb00b00066db08",
+            ),
+            "guard_policy": (
+                "docs/ncgs/candidate/lifecycle-guard-evidence-policy-candidate.json",
+                "064837bf2892fd5d425fa73816c90948675938cd",
+            ),
+        }
+        fetch = GitHubExactPinResolver()
+        resolved = {}
+        for name, (path, expected_blob_sha) in pins.items():
+            raw = fetch(repo, commit, path)
+            self.assertIsInstance(raw, bytes, name)
+            actual_blob_sha = hashlib.sha1(
+                b"blob " + str(len(raw)).encode("ascii") + b"\\x00" + raw
+            ).hexdigest()
+            self.assertEqual(actual_blob_sha, expected_blob_sha, name)
+            resolved[name] = json.loads(raw.decode("utf-8"))
+
+        metadata, event, _, _ = self.make_records(author_type="AI", event_type="approve")
+        evidence_records = [
+            ("OWNER_DECISION", "decision-1", record("OWNER_DECISION", "decision-1")),
+            ("REVIEW_COMPLETION", "review-complete-1", record("REVIEW_COMPLETION", "review-complete-1")),
+            ("CONFLICT_SNAPSHOT", "conflict-snapshot-1", record("CONFLICT_SNAPSHOT", "conflict-snapshot-1")),
+            ("HUMAN_ATTESTATION", "attestation-1", record("HUMAN_ATTESTATION", "attestation-1")),
+        ]
+        evidence_resolver = {}
+        event["guard_evidence_refs"] = []
+        for kind, ref, raw in evidence_records:
+            evidence_resolver[ref] = raw
+            event["guard_evidence_refs"].append({
+                "kind": kind, "ref": ref, "sha256": hashlib.sha256(raw).hexdigest()
+            })
+        import rfc8785
+        event["event_hash"] = hashlib.sha256(
+            rfc8785.dumps({key: value for key, value in event.items() if key != "event_hash"})
+        ).hexdigest()
+        metadata_raw = json.dumps(metadata, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        event_raw = json.dumps(event, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        errors, resolved_event, guard_context = _resolve_authenticated_guard_context(
+            metadata_raw, event_raw, IDENTITY, metadata["meta_hash"], event["event_hash"],
+            resolved["metadata_schema"], resolved["event_schema"],
+        )
+        self.assertEqual(errors, ())
+        self.assertEqual(guard_context, {"author_type": "AI", "from_state": "IN_REVIEW"})
+        self.assertEqual(
+            _verify_typed_guard_evidence_with_context(
+                resolved_event, IDENTITY, resolved["guard_policy"]["required_kinds_by_event"],
+                evidence_resolver, resolved["guard_policy"]["event_reference_fields"],
+                resolved["guard_policy"]["conditional_guards"], guard_context,
+            ),
+            (),
+        )
