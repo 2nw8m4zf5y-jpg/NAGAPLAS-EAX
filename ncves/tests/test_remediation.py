@@ -530,4 +530,22 @@ class RemediationVerificationTests(unittest.TestCase):
         errors=validate_registry(candidate)
         self.assertTrue(any("INVALID_AUTHORITY_EVIDENCE" in e for e in errors))
 
+
+    def test_artifact_download_redirect_strips_github_token_cross_host(self):
+        import urllib.request
+        from ncves.engine.integrity import _GitHubSafeRedirectHandler
+        request=urllib.request.Request("https://api.github.com/archive",headers={"Authorization":"Bearer secret"})
+        redirected=_GitHubSafeRedirectHandler().redirect_request(
+            request,None,302,"Found",{},"https://objects.githubusercontent.com/archive")
+        self.assertIsNotNone(redirected)
+        self.assertFalse(redirected.has_header("Authorization"))
+
+    def test_artifact_download_redirect_preserves_same_host_authentication(self):
+        import urllib.request
+        from ncves.engine.integrity import _GitHubSafeRedirectHandler
+        request=urllib.request.Request("https://api.github.com/archive",headers={"Authorization":"Bearer secret"})
+        redirected=_GitHubSafeRedirectHandler().redirect_request(
+            request,None,302,"Found",{},"https://api.github.com/archive/redirected")
+        self.assertTrue(redirected.has_header("Authorization"))
+
 if __name__=="__main__": unittest.main()
