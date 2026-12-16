@@ -143,6 +143,7 @@ class FindingLifecycleGuardTests(unittest.TestCase):
   self.assertEqual(errors,[])
   requirement_ids={item["id"] for item in requirements["requirements"]}
   test_ids=[item["test_id"] for item in catalog["tests"]]
+  test_methods=[item["test_method"] for item in catalog["tests"]]
   self.assertEqual(len(test_ids),len(set(test_ids)))
   self.assertEqual(len({item["test_method"] for item in catalog["tests"]}),len(catalog["tests"]))
   for item in catalog["tests"]:
