@@ -28,9 +28,10 @@ def fixture():
         refs[(ar,"AUTHENTICATION")]=_common(record,"AUTHENTICATION",identity_id=iid,status="AUTHENTICATED")
         ids[role]=iid
         return iid
-    activate("request_initiator"); activate("action_performer"); activate("authenticated_identity")
-    activate("authorized_identity",authority_ref="authority://grant")
+    activate("request_initiator"); activate("authenticated_identity")
     activate("responsible_authority")
+    activate("action_performer",authority_ref="authority://perform")
+    activate("authorized_identity",authority_ref="authority://grant")
     activate("reviewer",authority_ref="authority://review",reviewed_artifact_ref="artifact://reviewed")
     activate("approver",authority_ref="authority://approval",decision_ref="decision://approval")
     activate("decision_maker",authority_ref="authority://decision",decision_ref="decision://decision")
@@ -54,6 +55,7 @@ def fixture():
         refs[(alias_slot["authentication_ref"], "AUTHENTICATION")]["identity_id"] = ids[source]
 
     for role,ref,principal,cap in [
+      ("action_performer","authority://perform",ids["action_performer"],"perform"),
       ("authorized_identity","authority://grant",ids["authorized_identity"],"grant"),
       ("reviewer","authority://review",ids["reviewer"],"review"),
       ("approver","authority://approval",ids["approver"],"approve"),
@@ -78,8 +80,8 @@ def fixture():
     refs[("signature://signer","SIGNATURE")]=_common(record,"SIGNATURE",
       signer_identity_id=ids["cryptographic_signer"],key_ref="key://signer",
       signed_payload_sha256=digest,signature_scheme="TEST-ORACLE")
-    policy={"required_roles":list(ROLE_NAMES),"role_capabilities":{"authorized_identity":"grant",
-      "reviewer":"review","approver":"approve","decision_maker":"decide"},
+    policy={"required_roles":list(ROLE_NAMES),"role_capabilities":{"action_performer":"perform",
+      "authorized_identity":"grant","reviewer":"review","approver":"approve","decision_maker":"decide"},
       "authority_issuer_role":"responsible_authority","authenticated_identity_subject_role":"request_initiator",
       "authorized_identity_subject_role":"decision_maker","event_actor_role":"action_performer",
       "distinct_role_pairs":[],"require_human_attestation_for_ai_authored_artifacts":True,
@@ -131,6 +133,13 @@ class ActorSeparationCandidateTests(unittest.TestCase):
     def test_authority_binds_principal_and_issuer(self):
         r,refs,_,p=fixture(); refs[("authority://decision","AUTHORITY")]["principal_identity_id"]="other"
         self.assertIn("DECISION_MAKER_AUTHORITY_PRINCIPAL_MISMATCH",self.validate(r,refs,p))
+    def test_action_performer_must_have_explicit_authority(self):
+        r,refs,_,p=fixture()
+        refs[("authority://perform","AUTHORITY")]["principal_identity_id"]="other"
+        self.assertIn("ACTION_PERFORMER_AUTHORITY_PRINCIPAL_MISMATCH",self.validate(r,refs,p))
+    def test_action_performer_capability_policy_is_required(self):
+        r,refs,_,p=fixture(); del p["role_capabilities"]["action_performer"]
+        self.assertIn("ACTION_PERFORMER_AUTHORITY_CAPABILITY_POLICY_REQUIRED",self.validate(r,refs,p))
     def test_missing_capability_policy_fails_closed(self):
         r,refs,_,p=fixture(); del p["role_capabilities"]["decision_maker"]
         self.assertIn("DECISION_MAKER_AUTHORITY_CAPABILITY_POLICY_REQUIRED",self.validate(r,refs,p))

@@ -5,15 +5,16 @@ from typing import Any
 from jsonschema import Draft202012Validator, FormatChecker
 
 ROLE_NAMES = (
- "request_initiator","action_performer","authenticated_identity","responsible_authority",
+ "request_initiator","authenticated_identity","responsible_authority","action_performer",
  "authorized_identity","reviewer","approver","decision_maker","record_author",
  "event_creator","persistence_writer","cryptographic_signer",
 )
-AUTHORITY_ROLES={"authorized_identity","reviewer","approver","decision_maker"}
+AUTHORITY_ROLES={"action_performer","authorized_identity","reviewer","approver","decision_maker"}
 DECISION_ROLES={"approver","decision_maker"}
 AI_PROTECTED={"OWNER_DECISION","HUMAN_ATTESTATION","DELEGATION","TRANSITION_EVENT"}
 AI_ATTESTED={"CONTRACT","PATCH","EVIDENCE_BUNDLE","REVIEW_ARTIFACT"}
 ROLE_FIELDS={
+ "action_performer":("authority_ref",),
  "authorized_identity":("authority_ref",),
  "reviewer":("authority_ref","reviewed_artifact_ref"),
  "approver":("authority_ref","decision_ref"),
