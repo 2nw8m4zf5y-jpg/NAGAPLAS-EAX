@@ -90,9 +90,9 @@ def validate_registry(registry: Any, schema: dict[str, Any] | None = None, *,
             if actual_type == "EVIDENCE" and target_record.get("freshness_status") in {"STALE","INVALIDATED"}:
                 errors.append(f"INVALID_REFERENCE_TARGET: {owner}.{field} -> stale evidence {target}")
 
-    def resolve_evidence_refs(owner: str, field: str, refs, *, require_current=False) -> None:
+    def resolve_evidence_refs(owner: str, field: str, refs, *, require_current=False, allow_historical=False) -> None:
         for target in refs or []:
-            resolve_reference(owner, field, target, {"EVIDENCE"})
+            resolve_reference(owner, field, target, {"EVIDENCE"}, allow_historical=allow_historical or require_current)
             if require_current and target in evidence:
                 item = evidence[target]
                 if (item.get("freshness_status") != "CURRENT" or computed_freshness.get(target) != "CURRENT" or
@@ -123,17 +123,17 @@ def validate_registry(registry: Any, schema: dict[str, Any] | None = None, *,
     for test in records["tests"]:
         for target in test.get("requirement_refs",[]): resolve_reference(test["id"],"requirement_refs",target,{"REQUIREMENT"})
         for binding in test.get("source_revision_bindings",[]):
-            resolve_reference(test["id"],"source_revision_bindings.source_id",binding["source_id"],{"SOURCE"})
+            resolve_reference(test["id"],"source_revision_bindings.source_id",binding["source_id"],{"SOURCE"},allow_historical=True)
         resolve_evidence_refs(test["id"],"evidence_refs",test.get("evidence_refs",[]))
     for item in records["evidence"]:
         for binding in item.get("source_bindings",[]):
-            resolve_reference(item["id"],"source_bindings.source_id",binding["source_id"],{"SOURCE"})
+            resolve_reference(item["id"],"source_bindings.source_id",binding["source_id"],{"SOURCE"},allow_historical=True)
     for audit in records["audits"]:
-        for target in audit.get("reviewed_items",[]): resolve_reference(audit["id"],"reviewed_items",target)
+        for target in audit.get("reviewed_items",[]): resolve_reference(audit["id"],"reviewed_items",target,allow_historical=True)
         for target in audit.get("finding_refs",[]): resolve_reference(audit["id"],"finding_refs",target,{"FINDING"})
         resolve_evidence_refs(audit["id"],"evidence_refs",audit.get("evidence_refs",[]))
     for decision in records["decisions"]:
-        for target in decision.get("subject_refs",[]): resolve_reference(decision["id"],"subject_refs",target)
+        for target in decision.get("subject_refs",[]): resolve_reference(decision["id"],"subject_refs",target,allow_historical=True)
 
     promotion_roles={"OWNER_ACCEPTED":"OWNER","OWNER_REJECTED":"OWNER","OWNER_APPROVED":"OWNER",
                      "VERIFIED":"VERIFICATION","INDEPENDENTLY_VERIFIED":"AUDITOR"}
@@ -142,7 +142,7 @@ def validate_registry(registry: Any, schema: dict[str, Any] | None = None, *,
         for item in records[group]:
             event_groups=list(item.get("history",[]))+list(item.get("lifecycle_history",[]))
             for event in event_groups:
-                resolve_evidence_refs(item["id"],"history.evidence_refs",event.get("evidence_refs",[]))
+                resolve_evidence_refs(item["id"],"history.evidence_refs",event.get("evidence_refs",[]),allow_historical=True)
                 required_actor=promotion_roles.get(event.get("event_type"))
                 if required_actor:
                     if event.get("actor") != required_actor:
