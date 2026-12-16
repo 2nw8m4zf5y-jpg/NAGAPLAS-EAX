@@ -241,5 +241,19 @@ class SemanticRevisionDiffTests(unittest.TestCase):
                          "regression_test_refs":["r"],"compatibility_test_refs":["c"],"owner_approval_ref":"o"})
         self.assertEqual(validate_semantic_revision_diff(self.before,mixed_after,manifest),())
 
+
+    def test_parser_covers_exact_pinned_current_canonical_source_snapshot(self):
+        manifest_path=ROOT / "docs/ncgs/source/revisions/Rev0.3.2-canonical-main/source-manifest.json"
+        source_manifest=json.loads(manifest_path.read_text(encoding="utf-8"))
+        snapshot_path=ROOT / source_manifest["source_snapshot_path"]
+        source=snapshot_path.read_bytes()
+        git_blob_sha=hashlib.sha1(b"blob "+str(len(source)).encode()+b"\\0"+source).hexdigest()
+        self.assertEqual(git_blob_sha,source_manifest["source_snapshot_blob_sha"])
+        import ncgs_semantic_revision_diff_oracle as oracle
+        sections=oracle._extract_sections(source)
+        self.assertIn("13.1",sections)
+        self.assertIn("14.1",sections)
+        self.assertIn("24.6",sections)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
