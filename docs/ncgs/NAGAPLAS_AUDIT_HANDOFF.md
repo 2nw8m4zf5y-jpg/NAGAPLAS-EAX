@@ -452,3 +452,20 @@ Next: T-323 general review-record lifecycle, with T-322 trust-root integration p
 - This handoff pointer refresh itself changes no candidate source or test code and is followed by exact-head CI.
 
 Next bounded work: T-325 / F-034 — formalize the distinction and cross-record bindings for operation initiator, authorized decision-maker, record author, persistence writer and cryptographic signer without inferring one identity from actor_type/author_type. Preserve open integration work T-320/T-321/T-322, T-324, T-326 semantic revision classification, T-327 real Rev0.2.0 baseline and T-328 Owner decision on transition_head. Do not change normative Documents schemas or select Owner-controlled policy without explicit approval.
+
+
+## Latest continuation point — HRA-032 / T-325 / E-126
+
+- Canonical source: `Documents/contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md`; Documents main `32c829fca9c33a6fcc44867ee819f3586f3a6679`; source blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`. Source bytes unchanged.
+- EAX research branch: `research/ncgs-governance-audit-20261213`; exact tested HEAD `7655937e85906ce8879fa47b86c5f0778fcee52c`.
+- PR #96 remains OPEN / DRAFT / UNMERGED. No merge or approval performed.
+- HRA-032 added an EAX-only actor-separation schema/oracle and 32 tests. T-325 PARTIAL; F-034 HIGH / OPEN. Exact CI: push 49727041880/job 153183948913 (800) SUCCESS; NCGS PR 49727049270/job 153183972755 (828) SUCCESS; GigaChat validate 49727049289/job 153183972283 (828) SUCCESS; analyze 153183974907 SKIPPED. PR merge checkout `f060fb625c4d7ee255467c8f5147314b479b4fdf`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + tested branch HEAD.
+- Initial HRA-032 candidate failure is preserved: six new test failures at HEAD `038b67d288aa3ed945fdf0fd8842b8bd80476995` (runs 49726685185 / 49726691372 / 49726691399). The failure led to explicit identity alias fixture correction, role-order correction and explicit action-performer authority checks; no test was filtered or weakened.
+- Owner decisions still required for event.actor role mapping, role capability matrix, distinct-role policy and role applicability per event type. No trusted identity/authority registry or authority root, production signature/key custody, durable write receipt or production event-store integration was verified.
+- Finding intake: 34 canonical open NCGS findings, all 34 ACKNOWLEDGED; 17 HIGH, 15 MEDIUM, 2 UNCLASSIFIED; no BLOCKER/CRITICAL, no disputes, no clarification responses, no independent closures. Duplicate Issue #137 is closed as duplicate; canonical F-011 remains #138. Audit pointer `docs/audits/NCGS/NCGS_AUDIT_FINDING_REGISTER.md` is verified as a pointer only; operational register is `docs/ncgs/NCGS_FINDINGS_REGISTER.md`.
+- Existing GitHub labels do not include `ncgs`, `audit-finding`, `engineering-action-required` or `status:*`; no misleading labels were added.
+- Roadmap alignment: BLOCKED / NOT VERIFIED. No canonical roadmap file was found in the accessible Documents main tree or Bimob main tree. This work package is NCGS contract engineering; no A–Z product item was inferred.
+- Automation: startup polling was executed in this session; no persistent startup poll exists. Real-time Issue notification is NOT CONFIGURED. GitHub Issue/Register synchronization was read and reconciled; register write/read-back for this tranche follows the next commit. CI is available on push and pull_request; the NCGS workflow has no workflow_dispatch trigger/tool.
+- Main branches and Documents main remain unchanged. No normative contract/schema changed. MTR remains DRAFT / NOT FROZEN; no NCGS acceptance criterion is closed.
+
+Next bounded priority: continue the high-severity cross-record trust/integration work, beginning with T-320 live exact-pin GitHub resolution and its dependencies across F-026/F-030, while preserving T-321/T-322/T-324 limitations. T-326 semantic revision classification remains queued behind higher-severity independent work. Do not select Owner-controlled policy without explicit approval.

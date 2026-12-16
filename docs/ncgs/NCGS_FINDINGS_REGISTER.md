@@ -579,3 +579,10 @@ An EAX-only general review-record schema and lifecycle oracle have been added. T
 ## NCGS-F-030 / F-017 / F-018 / T-324 update — HRA-031 / E-124
 
 The prior T-324 `NOT IMPLEMENTED / NOT EXECUTED` label was stale. Existing EAX candidates include the T-316 event-address oracle, HRA-012 append-only model, HRA-013 SQLite event store, HRA-014 witness protocol model, HRA-015 SQLite witness/process-fault prototype and HRA-016 quorum model. The five store/witness test classes total 94 methods and all pass in the current exact-head CI (push 768; PR/GigaChat validate 796). T-324 is therefore PARTIAL, not complete. Independent witness custody, authenticated receipts/trusted key registry, anti-rollback checkpoint custody, cross-host consensus, production integration and AC-016 end-to-end remain unverified. F-030, F-017 and F-018 remain OPEN.
+
+
+## NCGS-F-034 / T-325 update — HRA-032 / E-126
+
+An EAX-only actor-separation context schema, cross-record oracle and 32 regression tests now exist. The candidate explicitly records request initiator, action performer, authenticated identity, authorized identity, responsible authority, reviewer, approver, decision-maker, record author, event creator, persistence writer and cryptographic signer. It binds external references to the operation and exact contract ID/revision/spec_hash, and refuses to infer roles from actor_type or author_type. The source event actor mapping, authority capabilities and distinct-role constraints are explicit policy inputs rather than invented defaults.
+
+Final exact HEAD `7655937e85906ce8879fa47b86c5f0778fcee52c`: push 800 tests, NCGS PR 828 tests and GigaChat validation 828 tests all SUCCESS (E-126). Initial six-test failure was preserved and corrected. The resolver/signature interfaces are injected; no live trusted identity/authority registry, trusted authority root, production signature/key custody, durable write receipt or event-store adapter has been verified. Owner-controlled role/capability/event-actor policies remain unresolved. T-325 PARTIAL; F-034 OPEN; no normative Documents change or NCGS acceptance criterion closure.
