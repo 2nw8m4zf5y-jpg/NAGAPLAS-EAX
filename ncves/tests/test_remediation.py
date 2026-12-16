@@ -104,6 +104,7 @@ class RemediationVerificationTests(unittest.TestCase):
 
     def test_forged_owner_identity_is_rejected(self):
         candidate=copy.deepcopy(self.registry); self._current_evidence(candidate)
+        candidate["records"]["evidence"][0]["commit_bindings"]=[{"repository":"owner/repo","commit_sha":"a"*40}]
         req=candidate["records"]["requirements"][0]; req["maturity_status"]="OWNER_APPROVED"
         req["history"].append({"event_id":"EVT-OWNER-001","event_type":"OWNER_APPROVED","actor":"OWNER",
             "timestamp":"2026-12-16T00:01:00Z","evidence_refs":["EVD-SYNTHETIC-001"],"previous_event_hash":None,
@@ -114,6 +115,7 @@ class RemediationVerificationTests(unittest.TestCase):
 
     def test_valid_owner_identity_is_accepted_by_authority_resolver(self):
         candidate=copy.deepcopy(self.registry); self._current_evidence(candidate)
+        candidate["records"]["evidence"][0]["commit_bindings"]=[{"repository":"owner/repo","commit_sha":"a"*40}]
         req=candidate["records"]["requirements"][0]; req["maturity_status"]="OWNER_APPROVED"
         req["history"].append({"event_id":"EVT-OWNER-002","event_type":"OWNER_APPROVED","actor":"OWNER",
             "timestamp":"2026-12-16T00:01:00Z","evidence_refs":["EVD-SYNTHETIC-001"],"previous_event_hash":None,
