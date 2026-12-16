@@ -247,7 +247,7 @@ class SemanticRevisionDiffTests(unittest.TestCase):
         source_manifest=json.loads(manifest_path.read_text(encoding="utf-8"))
         snapshot_path=ROOT / source_manifest["source_snapshot_path"]
         source=snapshot_path.read_bytes()
-        git_blob_sha=hashlib.sha1(b"blob "+str(len(source)).encode()+b"\\0"+source).hexdigest()
+        git_blob_sha=hashlib.sha1(b"blob "+str(len(source)).encode()+bytes([0])+source).hexdigest()
         self.assertEqual(git_blob_sha,source_manifest["source_snapshot_blob_sha"])
         import ncgs_semantic_revision_diff_oracle as oracle
         sections=oracle._extract_sections(source)
