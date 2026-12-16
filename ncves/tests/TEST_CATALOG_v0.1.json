@@ -1522,6 +1522,202 @@
         "Job conclusion",
         "Test log showing method result"
       ]
+    },
+    {
+      "test_id": "NCVES-T-055",
+      "requirement_refs": [
+        "NBR-003"
+      ],
+      "test_method": "test_source_adapter_returns_exact_commit_and_blob_identity",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry source bindings and mocked read-only GitHub Contents API response",
+      "procedure": [
+        "Execute test_source_adapter_returns_exact_commit_and_blob_identity through the fail-closed unittest gate"
+      ],
+      "expected_result": "Exact source/blob identity or dependency-aware freshness status is returned; invalid input is rejected.",
+      "failure_condition": "The assertion fails, source revision is not exact, or freshness is falsely retained.",
+      "oracle": "Explicit expected SHA identities and independent source-binding comparison.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-056",
+      "requirement_refs": [
+        "NBR-003"
+      ],
+      "test_method": "test_source_adapter_rejects_non_commit_refs_and_path_traversal",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry source bindings and mocked read-only GitHub Contents API response",
+      "procedure": [
+        "Execute test_source_adapter_rejects_non_commit_refs_and_path_traversal through the fail-closed unittest gate"
+      ],
+      "expected_result": "Exact source/blob identity or dependency-aware freshness status is returned; invalid input is rejected.",
+      "failure_condition": "The assertion fails, source revision is not exact, or freshness is falsely retained.",
+      "oracle": "Explicit expected SHA identities and independent source-binding comparison.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-057",
+      "requirement_refs": [
+        "NBR-003"
+      ],
+      "test_method": "test_source_adapter_rejects_non_file_or_mismatched_response",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry source bindings and mocked read-only GitHub Contents API response",
+      "procedure": [
+        "Execute test_source_adapter_rejects_non_file_or_mismatched_response through the fail-closed unittest gate"
+      ],
+      "expected_result": "Exact source/blob identity or dependency-aware freshness status is returned; invalid input is rejected.",
+      "failure_condition": "The assertion fails, source revision is not exact, or freshness is falsely retained.",
+      "oracle": "Explicit expected SHA identities and independent source-binding comparison.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-058",
+      "requirement_refs": [
+        "NBR-006"
+      ],
+      "test_method": "test_freshness_recomputation_marks_revision_and_blob_changes_stale",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry source bindings and mocked read-only GitHub Contents API response",
+      "procedure": [
+        "Execute test_freshness_recomputation_marks_revision_and_blob_changes_stale through the fail-closed unittest gate"
+      ],
+      "expected_result": "Exact source/blob identity or dependency-aware freshness status is returned; invalid input is rejected.",
+      "failure_condition": "The assertion fails, source revision is not exact, or freshness is falsely retained.",
+      "oracle": "Explicit expected SHA identities and independent source-binding comparison.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-059",
+      "requirement_refs": [
+        "NBR-006"
+      ],
+      "test_method": "test_freshness_recomputation_invalidates_missing_or_superseded_source",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry source bindings and mocked read-only GitHub Contents API response",
+      "procedure": [
+        "Execute test_freshness_recomputation_invalidates_missing_or_superseded_source through the fail-closed unittest gate"
+      ],
+      "expected_result": "Exact source/blob identity or dependency-aware freshness status is returned; invalid input is rejected.",
+      "failure_condition": "The assertion fails, source revision is not exact, or freshness is falsely retained.",
+      "oracle": "Explicit expected SHA identities and independent source-binding comparison.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-060",
+      "requirement_refs": [
+        "NBR-006"
+      ],
+      "test_method": "test_freshness_recomputation_preserves_unaffected_evidence",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry source bindings and mocked read-only GitHub Contents API response",
+      "procedure": [
+        "Execute test_freshness_recomputation_preserves_unaffected_evidence through the fail-closed unittest gate"
+      ],
+      "expected_result": "Exact source/blob identity or dependency-aware freshness status is returned; invalid input is rejected.",
+      "failure_condition": "The assertion fails, source revision is not exact, or freshness is falsely retained.",
+      "oracle": "Explicit expected SHA identities and independent source-binding comparison.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-061",
+      "requirement_refs": [
+        "NBR-006"
+      ],
+      "test_method": "test_freshness_without_source_bindings_is_unbound",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry source bindings and mocked read-only GitHub Contents API response",
+      "procedure": [
+        "Execute test_freshness_without_source_bindings_is_unbound through the fail-closed unittest gate"
+      ],
+      "expected_result": "Exact source/blob identity or dependency-aware freshness status is returned; invalid input is rejected.",
+      "failure_condition": "The assertion fails, source revision is not exact, or freshness is falsely retained.",
+      "oracle": "Explicit expected SHA identities and independent source-binding comparison.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
     }
   ]
 }
