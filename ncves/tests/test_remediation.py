@@ -225,5 +225,58 @@ class RemediationVerificationTests(unittest.TestCase):
             parts=[p.strip() for p in row.split("|")]
             if parts[1] in expected: self.assertEqual(parts[2],expected[parts[1]])
 
+ 
+    def test_source_adapter_returns_exact_commit_and_blob_identity(self):
+        import base64
+        from ncves.engine.sources import GitHubReadOnlySourceAdapter
+        class FakeAdapter(GitHubReadOnlySourceAdapter):
+            def _get_json(self,path):
+                self.requested=path
+                return {"type":"file","path":"contracts/canonical/sample.md","encoding":"base64",
+                        "sha":"b"*40,"content":base64.b64encode(b"canonical bytes").decode()}
+        result=FakeAdapter("owner/Documents","read-token").read_source("contracts/canonical/sample.md","a"*40)
+        self.assertEqual(result["commit_sha"],"a"*40)
+        self.assertEqual(result["blob_sha"],"b"*40)
+        self.assertEqual(result["content_bytes"],b"canonical bytes")
+
+    def test_source_adapter_rejects_non_commit_refs_and_path_traversal(self):
+        from ncves.engine.sources import GitHubReadOnlySourceAdapter
+        adapter=GitHubReadOnlySourceAdapter("owner/repo","read-token")
+        with self.assertRaises(ValueError): adapter.read_source("file.md","main")
+        with self.assertRaises(ValueError): adapter.read_source("../secret.md","a"*40)
+
+    def test_source_adapter_rejects_non_file_or_mismatched_response(self):
+        from ncves.engine.sources import GitHubReadOnlySourceAdapter
+        class FakeAdapter(GitHubReadOnlySourceAdapter):
+            def _get_json(self,path): return {"type":"dir","path":"other","encoding":"none"}
+        with self.assertRaises(ValueError): FakeAdapter("owner/repo","token").read_source("file.md","a"*40)
+
+    def test_freshness_recomputation_marks_revision_and_blob_changes_stale(self):
+        from ncves.engine.freshness import compute_evidence_freshness
+        candidate=copy.deepcopy(self.registry)
+        candidate["records"]["sources"][0]["source_revision"]={"kind":"SYNTHETIC","value":"synthetic-new-revision"}
+        self.assertEqual(compute_evidence_freshness(candidate)["EVD-SYNTHETIC-001"],"STALE")
+
+    def test_freshness_recomputation_invalidates_missing_or_superseded_source(self):
+        from ncves.engine.freshness import compute_evidence_freshness
+        candidate=copy.deepcopy(self.registry)
+        candidate["records"]["sources"][0]["source_status"]="SUPERSEDED"
+        self.assertEqual(compute_evidence_freshness(candidate)["EVD-SYNTHETIC-001"],"INVALIDATED")
+
+    def test_freshness_recomputation_preserves_unaffected_evidence(self):
+        from ncves.engine.freshness import compute_evidence_freshness, apply_evidence_freshness
+        candidate=copy.deepcopy(self.registry)
+        statuses=compute_evidence_freshness(candidate)
+        self.assertEqual(statuses["EVD-SYNTHETIC-001"],"CURRENT")
+        updated=apply_evidence_freshness(candidate)
+        self.assertEqual(updated["records"]["evidence"][0]["freshness_status"],"CURRENT")
+        self.assertEqual(candidate["records"]["evidence"][0]["freshness_status"],"UNBOUND")
+
+    def test_freshness_without_source_bindings_is_unbound(self):
+        from ncves.engine.freshness import compute_evidence_freshness
+        candidate=copy.deepcopy(self.registry)
+        candidate["records"]["evidence"][0]["source_bindings"]=[]
+        self.assertEqual(compute_evidence_freshness(candidate)["EVD-SYNTHETIC-001"],"UNBOUND")
+
 
 if __name__=="__main__": unittest.main()
