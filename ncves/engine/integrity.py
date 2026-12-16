@@ -4,8 +4,19 @@ import hashlib
 import json
 import re
 import urllib.request
+from urllib.parse import urlsplit
 from pathlib import Path
 from typing import Any
+
+
+class _GitHubSafeRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Never forward GitHub bearer credentials to a different host."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        redirected=super().redirect_request(req,fp,code,msg,headers,newurl)
+        if redirected and urlsplit(req.full_url).netloc != urlsplit(newurl).netloc:
+            redirected.remove_header("Authorization")
+            redirected.remove_header("X-GitHub-Api-Version")
+        return redirected
 
 
 def verify_artifact_bytes(artifact_bytes: bytes | None, trusted_expected_sha256: str | None, *,
@@ -40,7 +51,8 @@ class GitHubArtifactBytesResolver:
         request=urllib.request.Request(url,headers={
             "Accept":"application/vnd.github+json","Authorization":f"Bearer {self.token}",
             "X-GitHub-Api-Version":"2022-11-28","User-Agent":"NCVES-artifact-verifier"})
-        with urllib.request.urlopen(request,timeout=15) as response:
+        opener=urllib.request.build_opener(_GitHubSafeRedirectHandler())
+        with opener.open(request,timeout=15) as response:
             return response.read()
 
     def _get_json(self,path: str):
@@ -78,6 +90,8 @@ class GitHubArtifactBytesResolver:
             archive_url=artifact.get("archive_download_url")
             if not archive_url:
                 return {"status":"NOT_VERIFIED","reason":"ARTIFACT_DOWNLOAD_URL_UNAVAILABLE"}
+            if urlsplit(archive_url).scheme!="https" or urlsplit(archive_url).netloc!=urlsplit(self.api_url).netloc:
+                return {"status":"NOT_VERIFIED","reason":"ARTIFACT_DOWNLOAD_HOST_NOT_TRUSTED"}
             archive_bytes=self._get_bytes(archive_url)
             actual=hashlib.sha256(archive_bytes).hexdigest()
             if len(archive_bytes)!=size or actual!=trusted_digest:
