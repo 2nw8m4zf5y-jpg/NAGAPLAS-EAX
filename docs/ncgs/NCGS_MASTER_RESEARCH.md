@@ -867,3 +867,6 @@ The EAX-only `SQLiteWitnessedEventStore` coordinates the existing SQLite lifecyc
 Twelve new integration tests pass on exact branch HEAD `789f0bef276dec2a47333930e730241606643bf0`: push 49736642461/job 153215212743 (823 total) SUCCESS; NCGS PR 49736649409 (851 total) SUCCESS; GigaChat validation 49736649291 (851 total) SUCCESS with two skipped tests and analyze skipped.
 
 The event-authority callback and external checkpoint are injected interfaces; tests use synthetic fixtures. The two SQLite files share host and administrative control. Independent witness custody, authenticated receipts, anti-rollback root custody, cross-host consensus, hardware durability and production integration remain NOT VERIFIED. T-324 PARTIAL; F-030/F-017/F-018 OPEN; AC-016 NOT EXECUTED end-to-end. No Documents source change or NCGS acceptance closure.
+
+
+HRA-036 / E-130 register synchronization commit `845222b4be65f1af643ba92bbe1444596cd84c73` passed exact-head push CI 49737118427 (823), NCGS PR CI 49737126322 (851), and GigaChat validation 49737126265 (851; two skipped; analyze skipped). Code/test evidence remains tied to `789f0bef276dec2a47333930e730241606643bf0`.

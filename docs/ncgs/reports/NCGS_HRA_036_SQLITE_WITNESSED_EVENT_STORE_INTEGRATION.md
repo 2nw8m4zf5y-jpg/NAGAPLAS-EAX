@@ -47,7 +47,7 @@ The test authority callback is a synthetic fixture returning a boolean. It is no
 
 ## 4. Exact-head CI
 
-Final EAX research branch HEAD: `789f0bef276dec2a47333930e730241606643bf0`.
+Implementation/test HEAD: `789f0bef276dec2a47333930e730241606643bf0`.
 
 - Push run [49736642461](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49736642461), job 153215212743: SUCCESS; 823 tests; checked-out SHA equals exact branch HEAD.
 - NCGS PR run [49736649409](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49736649409): SUCCESS; 851 tests; PR head equals exact branch HEAD; merge checkout `9120f60a9d027d66464ba48ad5e571f654c1818f`, parents EAX main `65627f204275f984e2b133f7a7e912062b7a4a4c` and tested branch HEAD.
@@ -60,3 +60,13 @@ Earlier exact-head candidate run at `316c9356257c3759ddca0c8b22010c10970d8b69` p
 T-324 remains PARTIAL; F-030, F-017 and F-018 remain OPEN. The integration does not prove independent administration/custody of the witness; authenticated witness receipts or an independently protected anti-rollback checkpoint; cross-host consensus, quorum implementation, view change/reconfiguration or network-partition behavior; hardware/power-loss durability or operational backup retention; integration with production event writers, lifecycle guards, owner-decision verification or baseline generation; or end-to-end AC-016.
 
 The two SQLite files are separate databases but remain on the same host and under the same administrative control. A passing candidate test suite is not production conformance, independent audit closure, Owner approval or acceptance. MTR remains DRAFT / NOT FROZEN.
+
+
+## 6. Final register synchronization
+
+The report, MTR, evidence, change, research, findings, document-sync and handoff records were synchronized in EAX commit `845222b4be65f1af643ba92bbe1444596cd84c73`, parent implementation/test HEAD `789f0bef276dec2a47333930e730241606643bf0`.
+
+Final register synchronization commit: `845222b4be65f1af643ba92bbe1444596cd84c73`.
+- Push run [49737118427](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49737118427): 823 tests, SUCCESS; checked-out SHA exactly `845222b4be65f1af643ba92bbe1444596cd84c73`.
+- NCGS PR run [49737126322](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49737126322): 851 tests, SUCCESS; PR head exactly `845222b4be65f1af643ba92bbe1444596cd84c73`; merge checkout `3d84d7303a91110d81d9c7aa6c8d1d7bdb2d0757`, parents EAX main `65627f204275f984e2b133f7a7e912062b7a4a4c` + `845222b4be65f1af643ba92bbe1444596cd84c73`.
+- GigaChat validation [49737126265](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49737126265): 851 tests, SUCCESS, 2 skipped; analyze SKIPPED.

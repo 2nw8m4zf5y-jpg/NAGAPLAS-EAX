@@ -616,3 +616,6 @@ T-321 remains PARTIAL: no real Documents metadata/event records, no independent 
 ## NCGS-F-030 / F-017 / F-018 / T-324 update — HRA-036 / E-130
 
 The EAX research branch now includes a SQLite witnessed-store integration candidate and 12 exact-head integration tests. The candidate verifies a supplied checkpoint as a witness prefix, validates event schema and an injected authority callback, rejects divergent local projection state, supports exact retry, and replays witness-committed events after a local projection commit failure. Push 49736642461 (823 tests), NCGS PR 49736649409 (851 tests) and GigaChat validation 49736649291 (851 tests, 2 skipped) all succeeded on branch HEAD `789f0bef276dec2a47333930e730241606643bf0`. This is a material EAX candidate improvement, not a normative source correction. Both SQLite stores remain same-host/same-administration; no independent trust root, authenticated witness receipt, cross-host consensus or production integration exists. T-324 PARTIAL; F-030/F-017/F-018 remain OPEN; AC-016 remains NOT EXECUTED end-to-end.
+
+
+HRA-036 / E-130 register synchronization commit `845222b4be65f1af643ba92bbe1444596cd84c73` passed push 49737118427 (823), NCGS PR 49737126322 (851) and GigaChat validation 49737126265 (851; two skipped). This is documentation synchronization only; F-030/F-017/F-018 remain OPEN.

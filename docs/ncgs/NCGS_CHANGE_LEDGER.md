@@ -409,3 +409,6 @@ Added a Python fail-closed wrapper and Node.js built-in Ed25519 verifier for the
 
 
 | NCGS-CHG-070 | Integrate the EAX SQLite lifecycle event projection with the SQLite witness prototype and exercise witness-first recovery | EAX RESEARCH CANDIDATE / NON-NORMATIVE | HRA-036; E-130; F-030 / F-017 / F-018; T-324 | Added `SQLiteWitnessedEventStore` candidate and 12 integration tests for witness-first append, exact retry, trusted-prefix verification, event authority/schema checks, projection divergence and recovery after local projection failure | Exact branch HEAD `789f0bef276dec2a47333930e730241606643bf0`; push 49736642461 (823) SUCCESS; PR 49736649409 (851) SUCCESS; GigaChat validation 49736649291 (851) SUCCESS, 2 skipped | Two SQLite files remain same-host/same-administration. External checkpoint and authority verifier are injected; no independent witness custody, trusted anti-rollback root, cross-host consensus, production integration or AC-016 end-to-end. T-324 PARTIAL; findings remain OPEN. |
+
+
+HRA-036/CHG-070 register synchronization was committed at `845222b4be65f1af643ba92bbe1444596cd84c73`; exact sync-head CI push 49737118427 (823) SUCCESS, PR 49737126322 (851) SUCCESS, GigaChat 49737126265 (851) SUCCESS with 2 skipped.

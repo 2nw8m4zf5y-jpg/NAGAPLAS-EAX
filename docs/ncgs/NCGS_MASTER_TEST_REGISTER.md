@@ -609,3 +609,6 @@ Twelve EAX integration tests cover witness-first append, replay after witness co
 Final branch HEAD: `789f0bef276dec2a47333930e730241606643bf0`. Push 49736642461/job 153215212743: 823 tests, SUCCESS, exact branch HEAD. NCGS PR 49736649409: 851 tests, SUCCESS; PR head exact; merge checkout `9120f60a9d027d66464ba48ad5e571f654c1818f`, parents EAX main `65627f204275f984e2b133f7a7e912062b7a4a4c` + tested branch HEAD. GigaChat validation 49736649291: 851 tests, SUCCESS, 2 skipped; analyze SKIPPED.
 
 T-324 remains PARTIAL. The witness database is same-host/same-administration SQLite; external checkpoint and event-authority verifier are injected inputs, not independently provisioned trust services. Cross-host consensus, witness custody, signed receipts, anti-rollback root custody, power-loss durability and production lifecycle integration remain NOT VERIFIED. AC-016 remains NOT EXECUTED end-to-end. MTR remains DRAFT / NOT FROZEN; no finding or acceptance criterion is closed.
+
+
+Register synchronization for HRA-036/E-130 was committed at `845222b4be65f1af643ba92bbe1444596cd84c73` after the implementation/test HEAD `789f0bef276dec2a47333930e730241606643bf0`. Exact sync-commit CI: push 49737118427 (823) SUCCESS; NCGS PR 49737126322 (851) SUCCESS; GigaChat validation 49737126265 (851) SUCCESS, 2 skipped; analyze SKIPPED.
