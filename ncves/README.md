@@ -26,6 +26,8 @@ This phase builds and verifies NCVES itself. The implementation and fixtures use
 - Pure finding-lifecycle guard requiring authenticated actor identity; GitHub Actions identity checks are read-only and fail closed. Auditor authority remains blocked until an owner-approved independent identity source exists.
 - Typed resolution for nested history evidence, source supersession, requirement lineage, dependency, test, finding, audit, decision and evidence references.
 - Actual-byte SHA-256 verification API and CLI; matching metadata digest strings alone never establish VERIFIED.
+- Generic read-only GitHub source adapter requiring an exact commit SHA and returning the resolved blob SHA.
+- Dependency-aware evidence freshness recomputation; stale or invalidated evidence cannot support authority promotion. Durable persistence of recomputed state remains unimplemented.
 - Ten proposed bootstrap requirements, a test catalog reconciled against discovered test methods, synthetic positive fixtures, independent-oracle counterexamples, and a public-entry-point fail-closed test gate.
 - Research-only GitHub Actions workflow with read-only permissions.
 
