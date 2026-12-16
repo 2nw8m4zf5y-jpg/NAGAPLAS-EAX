@@ -829,3 +829,14 @@ The oracle resolves typed identity, authentication, authority, decision, reviewe
 Thirty-two new T-325 tests pass on exact HEAD `7655937e85906ce8879fa47b86c5f0778fcee52c`: push 49727041880/job 153183948913 (800 tests) SUCCESS; NCGS PR 49727049270/job 153183972755 (828 tests) SUCCESS; GigaChat validation 49727049289/job 153183972283 (828 tests) SUCCESS; analyze 153183974907 SKIPPED. Initial six-test failure at HEAD `038b67d288aa3ed945fdf0fd8842b8bd80476995` is preserved; corrective commits and final verification are recorded in E-126.
 
 Limitations: resolver/signature verifier are injected; real identity/authentication/authority registries, authority trust root, Owner-approved capability and distinct-role matrices, canonical event.actor role mapping, production signature/key custody, persistent write receipt and event-store integration are NOT VERIFIED. T-325 PARTIAL; F-034 OPEN; no NCGS AC closed and no Documents normative source/schema changed.
+
+
+## HRA-033 — Canonical source authority and external lifecycle record gap (2026-12-16)
+
+The current canonical Markdown is pinned to Documents main `32c829fca9c33a6fcc44867ee819f3586f3a6679`, path `contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md`, blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`. This is an exact blob match with the EAX Rev0.3.2 candidate-02 snapshot. The older EAX root source manifest remains a historical Rev0.3.0 pointer.
+
+The Markdown's static header says repository location `contracts/NCGS/`; §27 declares the metadata record at `contracts/NCGS/NAGAPLAS-CGF-001.meta.json` and event chain at `contracts/NCGS/events/`. Documents main has seven tree entries and no such metadata, events or schema package. Documents PR #4 branch HEAD `6400f3a699eaf22bbdda492a0d254a5d7a7cc3de` contains seven schemas and a candidate transition schema, but no metadata sidecar or lifecycle event records; it is OPEN / DRAFT / UNMERGED.
+
+§0 and §27 prohibit inferring APPROVED or ACTIVE when external records are absent or unverifiable. Source text identity is VERIFIED; lifecycle/approval authority is BLOCKED / NOT VERIFIED. No approval, activation or implementation authorization is inferred. This is an engineering source gap, not a newly assigned auditor Finding ID.
+
+The event schema field names used in HRA-032 are observed in a non-merged PR #4 candidate schema blob `e512cb71acb13de45d93275512c12441358e8c4d` and a historical Rev0.3.0 schema blob `7c27e786d3094bb8f4a69471e55990bc30102734`. Neither is a current canonical schema file in Documents main. T-325 therefore remains exploratory and PARTIAL pending a current authoritative schema and Owner policy for event.actor semantics.
