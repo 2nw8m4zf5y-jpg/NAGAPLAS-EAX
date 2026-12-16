@@ -49,7 +49,7 @@ No production write permissions were added. Workflow permissions remain read-onl
 |---|---|---|---|---|
 | NCVES-AUD-001 — Incomplete Reference Integrity | Added typed resolution, target-type checks, dangling-reference rejection, superseded-source handling, historical-link semantics and evidence freshness checks. | `ncves/engine/registry.py`, `ncves/schemas/registry.schema.json`, `ncves/tests/test_remediation.py` | VERIFIED by the current 81-test CI for covered reference classes | Independent auditor must review schema-wide completeness and historical semantics. |
 | NCVES-AUD-002 — Actor Identity and Authority | Added GitHub Actions API resolver, identity/role separation, OWNER ID check, engineering push check, verification workflow check, run replay rejection and evidence commit binding. Removed caller-supplied identity boolean from lifecycle transitions. | `ncves/engine/authority.py`, `ncves/engine/lifecycle.py`, `ncves/engine/registry.py`, schema and adversarial tests | BLOCKED for full closure | AUDITOR authority is deliberately rejected until an independently controlled, owner-approved auditor identity mapping exists. Live owner/auditor events were not exercised in this CI fixture. |
-| NCVES-AUD-003 — Actual SHA-256 Artifact Verification | Added actual archive-byte hashing, authenticated GitHub Actions run/artifact lookup, prior-run selection by workflow/branch/order, and exact run/source/digest/size verification. The live resolver is exercised by CI against a real prior completed run artifact. | `ncves/engine/integrity.py`, `ncves/engine/cli.py`, `.github/workflows/ncves-bootstrap.yml`, `ncves/tests/test_remediation.py` | VERIFIED for the GitHub Actions artifact path | Run #87 executed the Python resolver against completed run #86 and verified artifact ID `17052857800`, source SHA `d79f89a31f2e1ab8bb92c9f7ec1c9edfcae79944`, and archive SHA-256 `b74ec8eca046fb899b24863fc0726afcba7f8c8686a905028cdc43ae8fcb5fa9`. Independent auditor should reproduce this live check. |
+| NCVES-AUD-003 — Actual SHA-256 Artifact Verification | Added actual archive-byte hashing, authenticated GitHub Actions run/artifact lookup, prior-run selection by workflow/branch/order, and exact run/source/digest/size verification. The live resolver is exercised by CI against a real prior completed run artifact. | `ncves/engine/integrity.py`, `ncves/engine/cli.py`, `.github/workflows/ncves-bootstrap.yml`, `ncves/tests/test_remediation.py` | VERIFIED for the GitHub Actions artifact path | Run #88 executed the Python resolver against completed run #87 and verified artifact ID `17053350288`, source SHA `96c64db2ae8777f94cc9b699f9eccb0b6bb6dcbc`, and archive SHA-256 `70ffc652e1d9299890e174b20c008447bc4b554106eee7142284feddc08f5c67`. Independent auditor should reproduce this live check. |
 | NCVES-AUD-004 — Fail-Closed Test Gate | Public gate rejects empty suites, skipped tests, expected failures, unexpected successes, count mismatch, malformed results, missing output, interrupted execution, runner exceptions and SystemExit. | `ncves/engine/test_gate.py`, `ncves/tests/test_remediation.py` | VERIFIED by current 81-test CI | Independent auditor should reproduce the public CLI gate on its own environment. |
 | NCVES-AUD-005 — Independent Test Oracle | Added explicit reference inventories, direct expected SHA-256 values, source/blob comparisons and independent expected-value assertions. | `ncves/tests/test_remediation.py` | IMPLEMENTED_NOT_VERIFIED | Independence is bounded; common-mode risk remains for broader lifecycle and architecture invariants. |
 | NCVES-AUD-006 — Duplicate Test Definition | Removed the shadowed duplicate; added AST-based uniqueness test and exact catalog/discovery equality. | `ncves/tests/test_registry.py`, `ncves/tests/TEST_CATALOG_v0.1.json` | VERIFIED by current 81-test CI | None known within the tested Python test-method scope. |
@@ -75,26 +75,26 @@ The read-only source adapter, freshness recomputation and EAX archive read-back 
 
 ## 5. Test and CI evidence
 
-**Latest branch-head verification run:**
-- GitHub Actions run: [#49913796960](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49913796960)
-- Run number: #87, attempt 1
-- Head SHA: `96c64db2ae8777f94cc9b699f9eccb0b6bb6dcbc`
+**Latest completed verification before this handoff revision:**
+- GitHub Actions run: [#49914010601](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49914010601)
+- Run number: #88, attempt 1
+- Head SHA: `02f5703c4f09ea1ebfd6d900ec10c566ed86ac35`
 - Branch: `feature/ncves-bootstrap-audit-remediation`
 - Conclusion: SUCCESS
 - Discovered / executed / PASS: 82 / 82 / 82
 - FAIL: 0; SKIPPED: 0
 - Gate output: `NCVES_TEST_GATE_PASS discovered=82 executed=82 skipped=0`
 - Registry fixture output: `NCVES_VALIDATION_PASS`
-- Live resolver output: `NCVES_ARTIFACT_VERIFIED reason=GITHUB_RUN_AND_ARCHIVE_BYTES_VERIFIED previous_run_id=49913475528 actual_sha256=b74ec8eca046fb899b24863fc0726afcba7f8c8686a905028cdc43ae8fcb5fa9`.
-- The live resolver selected completed successful run #86, artifact ID `17052857800`, exact source SHA `d79f89a31f2e1ab8bb92c9f7ec1c9edfcae79944`, and verified its actual archive bytes against GitHub's authenticated digest metadata.
-- Run #87 evidence artifact: `ncves-bootstrap-evidence`, artifact ID `17053350288`, 2,872 bytes.
-- Run #87 GitHub artifact API digest: `sha256:70ffc652e1d9299890e174b20c008447bc4b554106eee7142284feddc08f5c67`.
-- Downloaded run #87 ZIP SHA-256 independently recomputed from actual bytes: `70ffc652e1d9299890e174b20c008447bc4b554106eee7142284feddc08f5c67` (exact match).
-- ZIP contents bind run ID `49913796960`, attempt `1`, branch and exact head SHA `96c64db2ae8777f94cc9b699f9eccb0b6bb6dcbc`; it includes test, validation, live resolver and run metadata logs.
-- Artifact expires: 2026-12-30T21:51:40Z.
+- Live resolver output: `NCVES_ARTIFACT_VERIFIED reason=GITHUB_RUN_AND_ARCHIVE_BYTES_VERIFIED previous_run_id=49913796960 actual_sha256=70ffc652e1d9299890e174b20c008447bc4b554106eee7142284feddc08f5c67`.
+- The live resolver selected completed successful run #87, artifact ID `17053350288`, exact source SHA `96c64db2ae8777f94cc9b699f9eccb0b6bb6dcbc`, and verified its actual archive bytes against GitHub's authenticated digest metadata.
+- Run #88 evidence artifact: `ncves-bootstrap-evidence`, artifact ID `17053081931`, 2,872 bytes.
+- Run #88 GitHub artifact API digest: `sha256:f4d0c4670450da0de2144fe59dd1eb74b1b9ea901de760a86f7e0645fad35d91`.
+- Downloaded run #88 ZIP SHA-256 independently recomputed from actual bytes: `f4d0c4670450da0de2144fe59dd1eb74b1b9ea901de760a86f7e0645fad35d91` (exact match).
+- ZIP contents bind run ID `49914010601`, attempt `1`, branch and exact head SHA `02f5703c4f09ea1ebfd6d900ec10c566ed86ac35`; it includes test, validation, live resolver and run metadata logs.
+- Artifact expires: 2026-12-30T21:52:51Z.
 - Runner: GitHub Actions, ubuntu-latest, Python 3.14.
 
-Prior branch-head runs #81–86 produced successful evidence artifacts. Runs #86 and #87 each executed the Python resolver against the previous completed run artifact; run #87 is the latest exact branch-head verification.
+Prior branch-head runs #81–87 produced successful evidence artifacts. Runs #86–88 each executed the Python resolver against the previous completed run artifact. The final follow-on CI run must verify this updated handoff revision at its exact branch head.
 
 ### Preserved intermediate CI history
 
