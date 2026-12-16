@@ -547,3 +547,13 @@ Eighteen new Ed25519 human-review signature tests pass on exact EAX HEAD `a5469c
 - Exact-head CI for both updates: push 49716233774 (768 tests), NCGS PR 49716241353 (796 tests), GigaChat validation 49716241355 (796 tests), all SUCCESS; GigaChat analyze SKIPPED.
 
 MTR remains DRAFT / NOT FROZEN. No NCGS acceptance criterion is closed.
+
+
+## Final HRA-030 / HRA-031 register-sync CI — E-125
+
+The complete EAX research/register snapshot at HEAD `7656c5dd864f4a1e3d61128ef0c9bef58c9cf9fd` passed exact-head verification:
+- Push run 49716905159 / job 153150746082: SUCCESS; 768 tests; CHECKED_OUT_SHA equals the exact branch HEAD.
+- NCGS PR run 49716911325 / job 153150767722: SUCCESS; 796 tests; merge checkout `324c0b882d3e25386c627db28c582eb0381c728c`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD `7656c5dd864f4a1e3d61128ef0c9bef58c9cf9fd`.
+- GigaChat PR validation run 49716911267 / job 153150767143: SUCCESS; 796 tests. Analyze job 153150769025: SKIPPED.
+
+This confirms the HRA-030/HRA-031 report and register changes are included in a successful full-suite run. T-323 and T-324 remain PARTIAL; all affected findings remain OPEN; MTR remains DRAFT / NOT FROZEN; no NCGS acceptance criterion is closed.
