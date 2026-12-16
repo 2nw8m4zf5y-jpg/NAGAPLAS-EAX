@@ -2227,8 +2227,7 @@
     {
       "test_id": "NCVES-T-080",
       "requirement_refs": [
-        "NBR-010",
-        "NBR-017"
+        "NBR-010"
       ],
       "test_method": "test_artifact_download_redirect_strips_github_token_cross_host",
       "test_level": "ADVERSARIAL",
@@ -2256,8 +2255,7 @@
     {
       "test_id": "NCVES-T-081",
       "requirement_refs": [
-        "NBR-010",
-        "NBR-017"
+        "NBR-010"
       ],
       "test_method": "test_artifact_download_redirect_preserves_same_host_authentication",
       "test_level": "ADVERSARIAL",
