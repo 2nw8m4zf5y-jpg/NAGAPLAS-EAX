@@ -258,6 +258,9 @@ class ReviewRecordAttestationBindingTests(unittest.TestCase):
 
     def test_self_review_is_rejected_when_independence_is_required(self):
         f = list(self.fixture()); f[0]["record_author_id"] = "reviewer-1"
+        attestation = copy.deepcopy(f[1])
+        attestation["reviewed_diff_sha256"] = review_record_attestation_digest(f[0])
+        f[2] = self.resign(attestation, f)
         self.assertIn("INDEPENDENT_REVIEWER_MUST_NOT_BE_ARTIFACT_AUTHOR", self.verify(tuple(f)))
 
     def test_duplicate_attestation_id_across_refs_is_rejected(self):
