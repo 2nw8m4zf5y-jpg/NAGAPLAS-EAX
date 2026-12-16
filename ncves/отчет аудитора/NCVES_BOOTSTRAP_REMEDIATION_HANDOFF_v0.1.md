@@ -123,7 +123,7 @@ The branch comparison from `ef9ae7f8a6e13702394ac4b6df86fe68ac70457d` to `d30bee
 - `ncves/tests/test_registry.py`
 - `ncves/tests/test_remediation.py`
 
-The branch contains 60 small commits. No force-push or history rewrite was used.
+The branch contains a sequence of individually recorded commits; PR #162 exposes the current commit count and full history. No force-push or history rewrite was used.
 
 ## 7. Governance and exclusions
 
