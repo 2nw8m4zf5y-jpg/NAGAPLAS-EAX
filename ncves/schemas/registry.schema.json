@@ -1746,6 +1746,76 @@
           "items": {
             "type": "string"
           }
+        },
+        "archive_bindings": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "repository",
+              "branch",
+              "path",
+              "record_id",
+              "blob_sha",
+              "schema_path",
+              "schema_blob_sha",
+              "sequence",
+              "conversation_id",
+              "previous_record_id",
+              "previous_record_blob_sha"
+            ],
+            "properties": {
+              "repository": {
+                "type": "string",
+                "minLength": 1
+              },
+              "branch": {
+                "const": "conversation-archive/bootstrap"
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "record_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "blob_sha": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "schema_path": {
+                "const": "conversation-archive/protocol/conversation-record.schema.json"
+              },
+              "schema_blob_sha": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "conversation_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "previous_record_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "previous_record_blob_sha": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[0-9a-f]{40}$"
+              }
+            }
+          }
         }
       },
       "required": [
