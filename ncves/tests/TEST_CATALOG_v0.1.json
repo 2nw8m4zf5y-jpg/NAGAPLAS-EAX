@@ -790,6 +790,37 @@
         "Job conclusion",
         "Test log showing method result"
       ]
+    },
+    {
+      "test_id": "NCVES-T-029",
+      "requirement_refs": [
+        "NBR-010"
+      ],
+      "test_method": "test_workflow_is_research_only_and_read_only",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Research branch workflow is present in the repository"
+      ],
+      "input_fixture": ".github/workflows/ncves-bootstrap.yml",
+      "procedure": [
+        "Read workflow source",
+        "Assert read-only permissions",
+        "Assert full-SHA action pins",
+        "Assert no privileged trigger or write permission is present"
+      ],
+      "expected_result": "The workflow is research-only, least-privilege and uses full-SHA-pinned official actions.",
+      "failure_condition": "Any write permission, privileged pull_request_target trigger, unpinned action or workflow_dispatch path is present.",
+      "oracle": "Exact source-text assertions plus GitHub Actions execution on the same head SHA.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Workflow/job conclusion",
+        "Workflow source blob SHA"
+      ]
     }
   ]
 }

@@ -19,7 +19,7 @@
 | NCVES-012 | Independent audit interface and independence model | registry.schema.json audit record; audit request handoff pending | PARTIAL | Independent Auditor must inspect exact implementation SHA; no audit claimed |
 | NCVES-013 | Evidence, provenance and freshness model | registry.schema.json; exact binding/digest checks | PARTIAL | Dependency-aware freshness engine, signed provenance and persistence |
 | NCVES-014 | GitHub CI/CD integration | .github/workflows/ncves-bootstrap.yml; CI run evidence | PARTIAL / CI VERIFIED | Add reports/artifacts and independent workflow only after security review |
-| NCVES-015 | NCVES self-conformance test specification | TEST_CATALOG_v0.1.json; 28 deterministic tests | TEST SPECIFIED / CI PENDING | Execute and bind results to exact commit; freeze finite acceptance suite later |
+| NCVES-015 | NCVES self-conformance test specification | TEST_CATALOG_v0.1.json; 29 deterministic tests | TEST SPECIFIED / CI PENDING | Execute and bind results to exact commit; freeze finite acceptance suite later |
 | NCVES-016 | Failure recovery and consistency protocol | Architecture spec §9 | SPECIFIED / NOT IMPLEMENTED | Crash-point, interrupted-write, concurrency and replay implementation |
 | NCVES-017 | Security, permissions and threat model | Research workflow permissions; AD-NCVES-005 | PARTIAL | Full threat model and adversarial workflow tests |
 | NCVES-018 | NCGS compatibility and governance mapping | Explicit Phase A exclusion | DEFERRED | No contract content read; owner selection required after bootstrap |

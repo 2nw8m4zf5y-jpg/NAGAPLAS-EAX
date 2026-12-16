@@ -48,7 +48,7 @@ The first registry implementation checks entity-specific ID prefixes, global uni
 | 7 Evidence | Provenance, revision identity and digest shape | SCHEMA IMPLEMENTED; freshness engine pending |
 | 8 Cross-source | Multi-source relationships | MODEL CAPABLE; no real source ingestion in Phase A |
 | 9 Regression | Deterministic unit tests and push-triggered CI | WORKFLOW ADDED; CI pending |
-| 10 Self-conformance | Synthetic positive, negative and adversarial fixtures | 28 stable test specifications catalogued; CI pending |
+| 10 Self-conformance | Synthetic positive, negative and adversarial fixtures | 29 stable test specifications catalogued; CI pending |
 
 No row above is independently audited. CI results must bind to the exact commit on which they ran.
 

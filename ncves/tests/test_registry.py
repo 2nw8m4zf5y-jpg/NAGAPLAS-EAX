@@ -134,6 +134,19 @@ class FindingLifecycleGuardTests(unittest.TestCase):
    self.assertEqual(source["source_status"],"SYNTHETIC_FIXTURE")
    self.assertEqual(source["provenance"]["kind"],"SYNTHETIC_FIXTURE")
  
+ def test_workflow_is_research_only_and_read_only(self):
+  root=Path(__file__).resolve().parents[2]
+  workflow=(root/".github"/"workflows"/"ncves-bootstrap.yml").read_text(encoding="utf-8")
+  self.assertIn("permissions:\n  contents: read",workflow)
+  self.assertRegex(workflow,r"uses: actions/checkout@[0-9a-f]{40}")
+  self.assertRegex(workflow,r"uses: actions/setup-python@[0-9a-f]{40}")
+  self.assertIn("research/ncves-bootstrap",workflow)
+  self.assertNotIn("contents: write",workflow)
+  self.assertNotIn("pull_request_target",workflow)
+  self.assertNotIn("workflow_dispatch",workflow)
+  self.assertNotIn("secrets.",workflow)
+
 if __name__=="__main__": unittest.main()
+
 
 
