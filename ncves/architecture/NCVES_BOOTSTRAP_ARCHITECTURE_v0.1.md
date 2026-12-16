@@ -2,8 +2,8 @@
 
 **Status:** UNDER_RESEARCH / NOT APPROVED  
 **Scope:** Phase A only. No individual contract is selected, parsed, or analyzed.  
-**System root:** \`ncves/\`  
-**Mandate:** \`NCVES_Architecture_Mandate_v2.2.md\`
+**System root:** `ncves/`  
+**Mandate:** `NCVES_Architecture_Mandate_v2.2.md`
 
 ## 1. Purpose and boundaries
 

@@ -3,10 +3,15 @@
 **NAGAPLAS Unified Contract Verification & Engineering System**
 
 - **Status:** Research bootstrap / not approved
-- **System root:** \`NAGAPLAS-EAX/ncves/\`
-- **Canonical source root:** \`Documents/contracts/canonical/\` (generic adapter boundary only during Phase A)
+- **System root:** `NAGAPLAS-EAX/ncves/`
+- **Canonical source root:** `Documents/contracts/canonical/` (generic adapter boundary only during Phase A)
 - **Working mandate:** [NCVES v2.2 Architecture Mandate](NCVES_Architecture_Mandate_v2.2.md)
 - **Bootstrap architecture:** [NCVES Bootstrap Architecture v0.1](architecture/NCVES_BOOTSTRAP_ARCHITECTURE_v0.1.md)
+- **Bootstrap requirements:** [NCVES internal requirements](architecture/NCVES_BOOTSTRAP_REQUIREMENTS_v0.1.json)
+- **Test catalog:** [29 stable test specifications](tests/TEST_CATALOG_v0.1.json)
+- **Architecture decisions:** [Proposed decisions](architecture/NCVES_ARCHITECTURE_DECISIONS_v0.1.md)
+- **Deliverable traceability:** [NCVES-001–020 status](architecture/NCVES_DELIVERABLE_TRACEABILITY_v0.1.md)
+- **Independent audit handoff:** [Audit request](audit/NCVES_BOOTSTRAP_AUDIT_REQUEST_v0.1.md)
 
 ## Phase A boundary
 
@@ -18,16 +23,16 @@ This phase builds and verifies NCVES itself. The implementation and fixtures use
 - Deterministic cross-record ID and reference checks.
 - Dependency cycle-policy validation.
 - Pure finding-lifecycle and actor/evidence guard.
-- Ten proposed bootstrap requirements, a stable test catalog, synthetic positive fixture, adversarial unit tests, and an empty/skipped-suite fail-closed gate.
+- Ten proposed bootstrap requirements, a 29-entry stable test catalog, synthetic positive fixture, adversarial unit tests, and an empty/skipped-suite fail-closed gate.
 - Research-only GitHub Actions workflow with read-only permissions.
 
 ## Run locally
 
-\`\`\`sh
+```sh
 python3 -m pip install -r ncves/requirements-dev.txt
 python3 -m ncves.engine.test_gate
 python3 -m ncves.engine.cli validate ncves/fixtures/valid/registry.json
-\`\`\`
+```
 
 ## Evidence discipline
 

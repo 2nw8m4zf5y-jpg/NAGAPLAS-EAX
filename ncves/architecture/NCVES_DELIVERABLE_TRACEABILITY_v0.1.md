@@ -16,10 +16,10 @@
 | NCVES-009 | Formal and semantic verification boundaries | Architecture spec §4 and mandate boundary | SPECIFIED / NOT IMPLEMENTED | Formal models and semantic analysis require bounded acceptance criteria |
 | NCVES-010 | Cross-contract verification protocol | Phase A architecture boundary | DEFERRED | No individual contract selected or analyzed |
 | NCVES-011 | Engineering/verification exchange protocol | Architecture spec §5 | SPECIFIED / NOT IMPLEMENTED | Durable typed exchange, idempotency and partial-write recovery |
-| NCVES-012 | Independent audit interface and independence model | registry.schema.json audit record; audit request handoff pending | PARTIAL | Independent Auditor must inspect exact implementation SHA; no audit claimed |
+| NCVES-012 | Independent audit interface and independence model | registry.schema.json audit record; audit/NCVES_BOOTSTRAP_AUDIT_REQUEST_v0.1.md | READY FOR INDEPENDENT REVIEW / NOT AUDITED | Auditor review of exact target SHA remains outstanding |
 | NCVES-013 | Evidence, provenance and freshness model | registry.schema.json; exact binding/digest checks | PARTIAL | Dependency-aware freshness engine, signed provenance and persistence |
-| NCVES-014 | GitHub CI/CD integration | .github/workflows/ncves-bootstrap.yml; CI run evidence | PARTIAL / CI VERIFIED | Add reports/artifacts and independent workflow only after security review |
-| NCVES-015 | NCVES self-conformance test specification | TEST_CATALOG_v0.1.json; 29 deterministic tests | TEST SPECIFIED / CI PENDING | Execute and bind results to exact commit; freeze finite acceptance suite later |
+| NCVES-014 | GitHub CI/CD integration | .github/workflows/ncves-bootstrap.yml; run 49823618749 at exact target SHA | PARTIAL / CI VERIFIED | Add machine-readable reports/artifacts only after security review |
+| NCVES-015 | NCVES self-conformance test specification | TEST_CATALOG_v0.1.json; 29 deterministic tests; CI run 49823618749 at b15baf069d8e25fa3d5b0f39061d5be0b4c1bb21, 29/29 PASS | CI VERIFIED FOR TARGET SHA | Freeze finite acceptance suite only after independent scope review |
 | NCVES-016 | Failure recovery and consistency protocol | Architecture spec §9 | SPECIFIED / NOT IMPLEMENTED | Crash-point, interrupted-write, concurrency and replay implementation |
 | NCVES-017 | Security, permissions and threat model | Research workflow permissions; AD-NCVES-005 | PARTIAL | Full threat model and adversarial workflow tests |
 | NCVES-018 | NCGS compatibility and governance mapping | Explicit Phase A exclusion | DEFERRED | No contract content read; owner selection required after bootstrap |
