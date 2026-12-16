@@ -378,4 +378,31 @@ class RemediationVerificationTests(unittest.TestCase):
         self.assertTrue(any("EAX_ARCHIVE_UNVERIFIED" in e for e in validate_registry(candidate)))
 
 
+    def test_eax_archive_adapter_reads_back_predecessor_blob(self):
+        import json
+        from ncves.engine.eax_archive import EAXArchiveAdapter
+        schema={"type":"object","required":["record_id","conversation_id","sequence","previous_record_id","previous_record_blob_sha"],
+                "properties":{"record_id":{"type":"string"},"conversation_id":{"type":"string"},"sequence":{"type":"integer"},
+                "previous_record_id":{"type":["string","null"]},"previous_record_blob_sha":{"type":["string","null"]}}}
+        previous={"record_id":"rec-prev","conversation_id":"conv-test","sequence":1,
+                  "previous_record_id":None,"previous_record_blob_sha":None}
+        current={"record_id":"rec-current","conversation_id":"conv-test","sequence":2,
+                 "previous_record_id":"rec-prev","previous_record_blob_sha":"c"*40}
+        class FakeSource:
+            repository="owner/repo"
+            def _get_json(self,path): return {"object":{"sha":"a"*40}}
+            def read_source(self,path,sha):
+                if path.endswith("conversation-record.schema.json"):
+                    return {"blob_sha":"b"*40,"content_bytes":json.dumps(schema).encode()}
+                if path.endswith("000000000001-rec-prev.json"):
+                    return {"blob_sha":"c"*40,"content_bytes":json.dumps(previous).encode()}
+                return {"blob_sha":"d"*40,"content_bytes":json.dumps(current).encode()}
+        binding={"repository":"owner/repo","branch":"conversation-archive/bootstrap",
+            "path":"conversation-archive/messages/conv-test/000000000002-rec-current.json",
+            "record_id":"rec-current","blob_sha":"d"*40,"schema_path":"conversation-archive/protocol/conversation-record.schema.json",
+            "schema_blob_sha":"b"*40,"sequence":2,"conversation_id":"conv-test",
+            "previous_record_id":"rec-prev","previous_record_blob_sha":"c"*40}
+        self.assertEqual(EAXArchiveAdapter(FakeSource()).verify_binding(binding)["status"],"VERIFIED")
+
+
 if __name__=="__main__": unittest.main()
