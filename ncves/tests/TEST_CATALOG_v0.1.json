@@ -1943,6 +1943,258 @@
         "Job conclusion",
         "Test log showing method result"
       ]
+    },
+    {
+      "test_id": "NCVES-T-070",
+      "requirement_refs": [
+        "NBR-007"
+      ],
+      "test_method": "test_test_method_definitions_are_unique",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures and mocked authenticated GitHub API responses"
+      ],
+      "input_fixture": "Synthetic authority claims, workflow run metadata, artifact metadata and adversarial registry evidence",
+      "procedure": [
+        "Execute test_test_method_definitions_are_unique through the fail-closed unittest gate"
+      ],
+      "expected_result": "Only authenticated, non-replayed and provenance-bound evidence is accepted; unsupported roles and invalid runs fail closed.",
+      "failure_condition": "Forged, expired, mismatched or duplicate authority/artifact evidence is accepted.",
+      "oracle": "Explicit expected actor IDs, workflow metadata, archive byte digests and registry state assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-071",
+      "requirement_refs": [
+        "NBR-005"
+      ],
+      "test_method": "test_github_authority_resolver_accepts_authenticated_repository_owner",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures and mocked authenticated GitHub API responses"
+      ],
+      "input_fixture": "Synthetic authority claims, workflow run metadata, artifact metadata and adversarial registry evidence",
+      "procedure": [
+        "Execute test_github_authority_resolver_accepts_authenticated_repository_owner through the fail-closed unittest gate"
+      ],
+      "expected_result": "Only authenticated, non-replayed and provenance-bound evidence is accepted; unsupported roles and invalid runs fail closed.",
+      "failure_condition": "Forged, expired, mismatched or duplicate authority/artifact evidence is accepted.",
+      "oracle": "Explicit expected actor IDs, workflow metadata, archive byte digests and registry state assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-072",
+      "requirement_refs": [
+        "NBR-005"
+      ],
+      "test_method": "test_github_authority_resolver_rejects_forged_owner_identity",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures and mocked authenticated GitHub API responses"
+      ],
+      "input_fixture": "Synthetic authority claims, workflow run metadata, artifact metadata and adversarial registry evidence",
+      "procedure": [
+        "Execute test_github_authority_resolver_rejects_forged_owner_identity through the fail-closed unittest gate"
+      ],
+      "expected_result": "Only authenticated, non-replayed and provenance-bound evidence is accepted; unsupported roles and invalid runs fail closed.",
+      "failure_condition": "Forged, expired, mismatched or duplicate authority/artifact evidence is accepted.",
+      "oracle": "Explicit expected actor IDs, workflow metadata, archive byte digests and registry state assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-073",
+      "requirement_refs": [
+        "NBR-005"
+      ],
+      "test_method": "test_github_authority_resolver_accepts_authenticated_engineering_push",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures and mocked authenticated GitHub API responses"
+      ],
+      "input_fixture": "Synthetic authority claims, workflow run metadata, artifact metadata and adversarial registry evidence",
+      "procedure": [
+        "Execute test_github_authority_resolver_accepts_authenticated_engineering_push through the fail-closed unittest gate"
+      ],
+      "expected_result": "Only authenticated, non-replayed and provenance-bound evidence is accepted; unsupported roles and invalid runs fail closed.",
+      "failure_condition": "Forged, expired, mismatched or duplicate authority/artifact evidence is accepted.",
+      "oracle": "Explicit expected actor IDs, workflow metadata, archive byte digests and registry state assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-074",
+      "requirement_refs": [
+        "NBR-005"
+      ],
+      "test_method": "test_github_authority_resolver_keeps_auditor_role_blocked_without_mapping",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures and mocked authenticated GitHub API responses"
+      ],
+      "input_fixture": "Synthetic authority claims, workflow run metadata, artifact metadata and adversarial registry evidence",
+      "procedure": [
+        "Execute test_github_authority_resolver_keeps_auditor_role_blocked_without_mapping through the fail-closed unittest gate"
+      ],
+      "expected_result": "Only authenticated, non-replayed and provenance-bound evidence is accepted; unsupported roles and invalid runs fail closed.",
+      "failure_condition": "Forged, expired, mismatched or duplicate authority/artifact evidence is accepted.",
+      "oracle": "Explicit expected actor IDs, workflow metadata, archive byte digests and registry state assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-075",
+      "requirement_refs": [
+        "NBR-006"
+      ],
+      "test_method": "test_github_artifact_resolver_rejects_missing_artifact",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures and mocked authenticated GitHub API responses"
+      ],
+      "input_fixture": "Synthetic authority claims, workflow run metadata, artifact metadata and adversarial registry evidence",
+      "procedure": [
+        "Execute test_github_artifact_resolver_rejects_missing_artifact through the fail-closed unittest gate"
+      ],
+      "expected_result": "Only authenticated, non-replayed and provenance-bound evidence is accepted; unsupported roles and invalid runs fail closed.",
+      "failure_condition": "Forged, expired, mismatched or duplicate authority/artifact evidence is accepted.",
+      "oracle": "Explicit expected actor IDs, workflow metadata, archive byte digests and registry state assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-076",
+      "requirement_refs": [
+        "NBR-006"
+      ],
+      "test_method": "test_github_artifact_resolver_rejects_expired_artifact",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures and mocked authenticated GitHub API responses"
+      ],
+      "input_fixture": "Synthetic authority claims, workflow run metadata, artifact metadata and adversarial registry evidence",
+      "procedure": [
+        "Execute test_github_artifact_resolver_rejects_expired_artifact through the fail-closed unittest gate"
+      ],
+      "expected_result": "Only authenticated, non-replayed and provenance-bound evidence is accepted; unsupported roles and invalid runs fail closed.",
+      "failure_condition": "Forged, expired, mismatched or duplicate authority/artifact evidence is accepted.",
+      "oracle": "Explicit expected actor IDs, workflow metadata, archive byte digests and registry state assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-077",
+      "requirement_refs": [
+        "NBR-006"
+      ],
+      "test_method": "test_github_artifact_resolver_rejects_downloaded_byte_digest_mismatch",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures and mocked authenticated GitHub API responses"
+      ],
+      "input_fixture": "Synthetic authority claims, workflow run metadata, artifact metadata and adversarial registry evidence",
+      "procedure": [
+        "Execute test_github_artifact_resolver_rejects_downloaded_byte_digest_mismatch through the fail-closed unittest gate"
+      ],
+      "expected_result": "Only authenticated, non-replayed and provenance-bound evidence is accepted; unsupported roles and invalid runs fail closed.",
+      "failure_condition": "Forged, expired, mismatched or duplicate authority/artifact evidence is accepted.",
+      "oracle": "Explicit expected actor IDs, workflow metadata, archive byte digests and registry state assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-078",
+      "requirement_refs": [
+        "NBR-005"
+      ],
+      "test_method": "test_authority_promotion_rejects_stale_evidence",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures and mocked authenticated GitHub API responses"
+      ],
+      "input_fixture": "Synthetic authority claims, workflow run metadata, artifact metadata and adversarial registry evidence",
+      "procedure": [
+        "Execute test_authority_promotion_rejects_stale_evidence through the fail-closed unittest gate"
+      ],
+      "expected_result": "Only authenticated, non-replayed and provenance-bound evidence is accepted; unsupported roles and invalid runs fail closed.",
+      "failure_condition": "Forged, expired, mismatched or duplicate authority/artifact evidence is accepted.",
+      "oracle": "Explicit expected actor IDs, workflow metadata, archive byte digests and registry state assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
     }
   ]
 }
