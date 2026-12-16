@@ -813,3 +813,8 @@ F-033 / T-323 is PARTIAL. An EAX-only candidate schema and cross-record lifecycl
 ## HRA-031 — T-324 event-store evidence reconciliation (2026-12-16)
 
 A stale MTR label was found: T-324 said NOT IMPLEMENTED / NOT EXECUTED although T-316 and HRA-012…HRA-016 already supplied event-address, append-only model, SQLite event store, witness protocol, SQLite witness and quorum candidates. Five store/witness test classes (18 + 14 + 21 + 21 + 20) total 94 tests and all pass in current exact-head CI. T-324 is corrected to PARTIAL. Independent witness custody, authenticated receipts/trusted keys, anti-rollback root, cross-host consensus, production integration and AC-016 end-to-end remain unverified. F-030/F-017/F-018 remain OPEN. See HRA-031 / E-124.
+
+
+## E-125 — HRA-030 / HRA-031 full register synchronization verification
+
+The consolidated research and register snapshot at EAX HEAD `7656c5dd864f4a1e3d61128ef0c9bef58c9cf9fd` passed exact-head CI: push 49716905159/job 153150746082 (768 tests) SUCCESS; NCGS PR 49716911325/job 153150767722 (796 tests) SUCCESS; GigaChat PR validation 49716911267/job 153150767143 (796 tests) SUCCESS; GigaChat analyze 153150769025 SKIPPED. PR merge checkout `324c0b882d3e25386c627db28c582eb0381c728c` has parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` and branch HEAD. T-323/T-324 remain PARTIAL; no finding or acceptance criterion is closed.

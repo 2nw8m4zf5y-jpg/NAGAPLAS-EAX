@@ -438,15 +438,17 @@ Next: T-323 general review-record lifecycle, with T-322 trust-root integration p
 - This checkpoint is documentation synchronization, not independent audit closure, normative approval or implementation authorization.
 
 
-## Latest continuation point — HRA-030 / HRA-031 / E-123 / E-124
+## Latest continuation point — HRA-030 / HRA-031 / E-123 / E-124 / E-125
 
 - EAX research branch: `research/ncgs-governance-audit-20261213`.
-- Exact research HEAD at this handoff: `5e3e5edc298216b463cb10f48c1a19bbd85f806f` (register synchronization commits follow; update this pointer after their final CI).
+- Last full candidate + register snapshot verified by CI: HEAD `7656c5dd864f4a1e3d61128ef0c9bef58c9cf9fd`. This handoff refresh is a documentation-only pointer update after that verified snapshot.
 - Draft PR #96 remains OPEN / DRAFT / UNMERGED; no merge or base change requested.
 - Documents canonical source remains `contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md`, blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`; no normative Documents file/schema changed.
 - HRA-030 added the general review-record candidate for F-033/T-323. Thirty-four new tests pass; T-323 is PARTIAL; Issue #159 remains OPEN.
-- HRA-031 reconciled the stale T-324 row. T-316 and HRA-012…HRA-016 already provide address/store/witness candidates; 94 store/witness tests pass on current HEAD. T-324 is PARTIAL, not complete. F-030/F-017/F-018 remain OPEN.
-- Exact current-head CI for code HEAD `5e3e5edc298216b463cb10f48c1a19bbd85f806f`: push 49716233774/job 153148523424, 768 tests SUCCESS; NCGS PR 49716241353/job 153148548840, 796 tests SUCCESS; GigaChat validation 49716241355/job 153148548810, 796 tests SUCCESS; GigaChat analyze 153148551334 SKIPPED.
+- HRA-031 reconciled the stale T-324 row. T-316 and HRA-012…HRA-016 provide address/store/witness candidates; 94 store/witness tests pass on the verified snapshot. T-324 is PARTIAL, not complete. F-030/F-017/F-018 remain OPEN.
+- Exact CI for verified snapshot HEAD `7656c5dd864f4a1e3d61128ef0c9bef58c9cf9fd`: push 49716905159/job 153150746082, 768 tests SUCCESS; NCGS PR 49716911325/job 153150767722, 796 tests SUCCESS; GigaChat validation 49716911267/job 153150767143, 796 tests SUCCESS; GigaChat analyze 153150769025 SKIPPED.
+- PR merge checkout `324c0b882d3e25386c627db28c582eb0381c728c`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + branch HEAD `7656c5dd864f4a1e3d61128ef0c9bef58c9cf9fd`.
 - Main branch and Documents main remain unchanged by this tranche. No NCGS AC closed; MTR remains DRAFT / NOT FROZEN.
+- This handoff pointer refresh itself changes no candidate source or test code and is followed by exact-head CI.
 
 Next bounded work: T-325 / F-034 — formalize the distinction and cross-record bindings for operation initiator, authorized decision-maker, record author, persistence writer and cryptographic signer without inferring one identity from actor_type/author_type. Preserve open integration work T-320/T-321/T-322, T-324, T-326 semantic revision classification, T-327 real Rev0.2.0 baseline and T-328 Owner decision on transition_head. Do not change normative Documents schemas or select Owner-controlled policy without explicit approval.
