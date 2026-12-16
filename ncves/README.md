@@ -27,6 +27,7 @@ This phase builds and verifies NCVES itself. The implementation and fixtures use
 - Typed resolution for nested history evidence, source supersession, requirement lineage, dependency, test, finding, audit, decision and evidence references.
 - Actual-byte SHA-256 verification API and CLI; matching metadata digest strings alone never establish VERIFIED.
 - Generic read-only GitHub source adapter requiring an exact commit SHA and returning the resolved blob SHA.
+- Read-only EAX archive adapter verifies immutable record blob SHA, schema blob SHA, conversation ID, sequence and predecessor chain; it does not write or modify raw transcripts.
 - Dependency-aware evidence freshness recomputation; stale or invalidated evidence cannot support authority promotion. Durable persistence of recomputed state remains unimplemented.
 - Ten proposed bootstrap requirements, a test catalog reconciled against discovered test methods, synthetic positive fixtures, independent-oracle counterexamples, and a public-entry-point fail-closed test gate.
 - Research-only GitHub Actions workflow with read-only permissions.
