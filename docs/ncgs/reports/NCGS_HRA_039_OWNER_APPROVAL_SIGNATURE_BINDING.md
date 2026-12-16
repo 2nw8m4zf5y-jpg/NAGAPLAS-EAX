@@ -63,16 +63,27 @@ Fifteen tests total use synthetic RFC 8032 Ed25519 key material (14 initial test
 
 The private key is a public RFC 8032 test vector used only for synthetic tests. No production key or credential is present.
 
-## 5. Exact-head CI evidence
+## 5. Initial implementation CI evidence
 
 Implementation/test HEAD `11f39385835428f8174a488153ee443ff46ab6ae`.
 - Push run [49801860190](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49801860190), job `153435819081`: SUCCESS; 883 tests; checked-out SHA exactly equals implementation HEAD.
 - NCGS PR run [49801868946](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49801868946), job `153435849164`: SUCCESS; 911 tests; PR head exactly equals implementation HEAD. Merge checkout `c6c3eca2e5c4d6b3a1691d6fb4b1b1f69ab14386`, parents EAX main `65627f204275f984e2b133f7a7e912062b7a4a4c` + implementation HEAD; PR event base `5a913d3b42721c7be047d9f1177a9f023a0c4c2c`.
 - GigaChat PR validation [49801868991](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49801868991), job `153435850013`: SUCCESS; 911 tests; analyze job `153435853830` SKIPPED.
 
-All 14 new owner-approval signature tests are visible in the push and PR full-suite logs. Synthetic RFC 8032 key material only; no production key is present.
+All 14 initial owner-approval signature tests are visible in the initial push and PR full-suite logs; the additional malformed-registry test is verified below. Synthetic RFC 8032 key material only; no production key is present.
 
-## 6. Remaining limitations
+## 6. Fail-closed hardening and final exact-head CI
+
+A post-implementation review found that schema-invalid owner-registry structures could reach Python set operations after schema errors had already been recorded. The verifier now returns schema errors before semantic iteration, preventing uncaught type errors. One regression test supplies a non-string owner_id.
+
+Latest implementation/test HEAD: `64d404eeef82126b29be162483257a4cca79585f`, parent `ed6c7b7c6e0c27112520e8fc068cc284f776eb7c`. Verifier blob `7ec3a00238299f524a2037c8d511c90660f3fe4a`; test blob `cd06c3fa5ab85380c89bd71cfbf5d3d497af2efc`.
+- Push [49803268110](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49803268110), job `153440661243`: SUCCESS; 884 tests; checked-out SHA exact.
+- NCGS PR [49803282300](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49803282300), job `153440716620`: SUCCESS; 912 tests; PR head exact. Merge checkout `10f03d8d1e140183458d0e12fbcf72d8aa6a6d3b`, parents EAX main `65627f204275f984e2b133f7a7e912062b7a4a4c` + implementation HEAD; PR event base `5a913d3b42721c7be047d9f1177a9f023a0c4c2c`.
+- GigaChat PR validation [49803281814](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49803281814), job `153440710111`: SUCCESS; 912 tests; analyze job `153440712615` SKIPPED.
+
+All 15 owner-approval signature tests are visible in the final push and PR logs.
+
+## 7. Remaining limitations
 
 - The trusted owner-registry digest origin/custody is not established.
 - No real owner registry, identity proofing, owner key enrollment, rotation/revocation history or hardware-backed custody exists in Documents.
@@ -100,3 +111,13 @@ This verifies the synchronized register/report snapshot, not normative NCGS acce
 ## Current canonical-source recheck
 
 Documents main has since advanced to `ecbdbd8784aa63882b3ae900c39596fce8a330b3` because `Prompts/002_NCVES.md` was added. The canonical NCGS Rev0.3.2 source still reads as blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`; no NCGS contract or schema changed. The new NCVES prompt is a separate research mandate and does not change this NCGS work package.
+
+
+## HRA-039 final register synchronization — EAX commit 2eb2a56ec912b8d799936e89f08e3dc980e053bb
+
+The final report and operational registers were synchronized at commit `2eb2a56ec912b8d799936e89f08e3dc980e053bb`, parent implementation/test HEAD `64d404eeef82126b29be162483257a4cca79585f`. Read-back was performed for all eight updated files.
+- Push [49803715092](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49803715092), job `153442187307`: SUCCESS; 884 tests; checked-out SHA exact.
+- NCGS PR [49803727540](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49803727540), job `153442230659`: SUCCESS; 912 tests; PR head exact. Merge checkout `753d0eb987740449b98db42912664f1566a851f7`, parents EAX main `65627f204275f984e2b133f7a7e912062b7a4a4c` + sync commit; PR event base `5a913d3b42721c7be047d9f1177a9f023a0c4c2c`.
+- GigaChat PR validation [49803727699](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49803727699), job `153442231200`: SUCCESS; 912 tests; analyze job `153442234052` SKIPPED.
+
+Current Documents main is `ecbdbd8784aa63882b3ae900c39596fce8a330b3`; canonical NCGS Rev0.3.2 blob remains `2eab2b84e087d60aba96e736aa000d7ae119d95d`. No normative Documents change. F-011 remains OPEN; T-329 PARTIAL; no Owner approval or independent closure.

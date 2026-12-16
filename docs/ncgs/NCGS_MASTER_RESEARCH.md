@@ -910,3 +910,6 @@ This verifies the synchronized register/report snapshot, not normative NCGS acce
 ## HRA-039 follow-up — malformed owner-registry fail-closed correction (2026-12-16)
 
 The verifier now returns decision/registry schema errors before owner/key semantic iteration. This prevents schema-invalid structures (for example a non-string owner_id) from reaching set operations and raising uncaught exceptions. Added one negative regression. Latest implementation/test HEAD `64d404eeef82126b29be162483257a4cca79585f`; 15 new tests pass. Push 49803268110 (884) SUCCESS; NCGS PR 49803282300 (912) SUCCESS; GigaChat validation 49803281814 (912) SUCCESS, analyze SKIPPED. This improves EAX candidate robustness only; trust-root custody and Owner policy remain unresolved.
+
+
+HRA-039 final synchronization: implementation/test HEAD `64d404eeef82126b29be162483257a4cca79585f` (15 tests; push 49803268110 / 884 SUCCESS; NCGS PR 49803282300 / 912 SUCCESS; GigaChat 49803281814 / 912 SUCCESS, analyze SKIPPED). Final register/report sync commit `2eb2a56ec912b8d799936e89f08e3dc980e053bb`: push 49803715092 / 884 SUCCESS; NCGS PR 49803727540 / 912 SUCCESS; GigaChat 49803727699 / 912 SUCCESS, analyze SKIPPED. All final run heads and PR head were checked against the exact commit.

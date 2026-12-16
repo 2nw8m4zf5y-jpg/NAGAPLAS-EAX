@@ -647,3 +647,6 @@ This verifies the synchronized register/report snapshot, not normative NCGS acce
 ## NCGS-T-329 final execution record — HRA-039 / E-133
 
 Fifteen owner-approval signature tests pass on latest implementation/test HEAD `64d404eeef82126b29be162483257a4cca79585f`. Push 49803268110/job 153440661243: 884 tests SUCCESS; checked-out SHA exact. NCGS PR 49803282300/job 153440716620: 912 tests SUCCESS; PR head exact; merge checkout `10f03d8d1e140183458d0e12fbcf72d8aa6a6d3b`, parents EAX main `65627f204275f984e2b133f7a7e912062b7a4a4c` + tested branch HEAD. GigaChat validation 49803281814/job 153440710111: 912 tests SUCCESS; analyze SKIPPED. T-329 PARTIAL; F-011 OPEN; no acceptance criterion closed.
+
+
+HRA-039 final synchronization: implementation/test HEAD `64d404eeef82126b29be162483257a4cca79585f` (15 tests; push 49803268110 / 884 SUCCESS; NCGS PR 49803282300 / 912 SUCCESS; GigaChat 49803281814 / 912 SUCCESS, analyze SKIPPED). Final register/report sync commit `2eb2a56ec912b8d799936e89f08e3dc980e053bb`: push 49803715092 / 884 SUCCESS; NCGS PR 49803727540 / 912 SUCCESS; GigaChat 49803727699 / 912 SUCCESS, analyze SKIPPED. All final run heads and PR head were checked against the exact commit.
