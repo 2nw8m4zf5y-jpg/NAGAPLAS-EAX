@@ -1886,6 +1886,34 @@
         "Job conclusion",
         "Test log showing method result"
       ]
+    },
+    {
+      "test_id": "NCVES-T-068",
+      "requirement_refs": [
+        "NBR-007"
+      ],
+      "test_method": "test_gate_main_rejects_runner_system_exit_as_invalid_exit",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Controlled test runner exits abnormally"
+      ],
+      "input_fixture": "Synthetic unittest suite and runner raising SystemExit with nonzero code",
+      "procedure": [
+        "Execute test_gate_main_rejects_runner_system_exit_as_invalid_exit through the fail-closed unittest gate"
+      ],
+      "expected_result": "The public gate converts runner SystemExit to a nonzero failure and never emits PASS.",
+      "failure_condition": "The runner SystemExit escapes or is treated as success.",
+      "oracle": "Explicit expected process exit code and diagnostic assertion.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
     }
   ]
 }
