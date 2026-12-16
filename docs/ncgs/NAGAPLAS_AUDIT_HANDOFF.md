@@ -480,3 +480,15 @@ The current canonical text points to `contracts/NCGS/NAGAPLAS-CGF-001.meta.json`
 The event.actor fields used in HRA-032 are from a non-merged PR #4 candidate schema, not a current canonical Documents-main schema. T-325 remains exploratory/PARTIAL. No Documents or EAX main changes were made.
 
 Owner decision required: identify the authoritative location/revision of the NCGS metadata sidecar and append-only lifecycle event chain, and provide or authorize the exact approval/activation records for Rev0.3.2. Until then, do not infer approval, activation, implementation authorization or current actor schema semantics.
+
+
+## HRA-034 — T-320 live GitHub resolver continuation
+
+- EAX code HEAD: `e9a3df468c57ff42d3d1f3884377d63948d393e7`; current synchronized register/report HEAD before this handoff refresh: `b02b1a98f2f1936bf65a6f13be5eff56d5c01cb0`.
+- T-320 / F-026 remains PARTIAL. Read-only GitHub exact-pin resolver added; 9 unit tests + 1 live EAX same-repository integration pass.
+- Exact code CI: push 49729228858/job 153191079513 (810 tests) SUCCESS; PR 49729235203/job 153191099261 (838 tests) SUCCESS; GigaChat validation 49729235210/job 153191099806 (838 tests) SUCCESS; GigaChat live test SKIPPED (no token) and analyze SKIPPED.
+- Initial adapter failure family 49729094502 / 49729100447 / 49729100477 is preserved; URL regex and missing-token test isolation corrected before final pass.
+- Live sample resolves EAX source script and HRA-026 evidence at exact commit `cbcfe9a1ea94942fda8f8e05c5c9301403479b14`. This is not the complete real evidence set.
+- Documents is private. EAX workflow `GITHUB_TOKEN` is scoped to EAX and cannot read Documents. No PAT, repository secret, credential or access control was created or changed. Cross-repository live verification is BLOCKED pending Owner-controlled read-only credential provisioning.
+- The §14.3 source baseline-manifest provenance object and approved-exception/conflict resolution remain incomplete. T-320 PARTIAL; F-026 HIGH / OPEN.
+- HRA-033 source authority gap remains: Documents-main metadata sidecar, lifecycle event chain and current schema package are absent; approval/activation not verified under §0/§27.

@@ -156,3 +156,10 @@ Documents main pins the owner-designated canonical NCGS Rev0.3.2 Markdown at `co
 Under §0 and §27, approval/activation cannot be inferred. Treat source text identity as VERIFIED and lifecycle/approval authority as BLOCKED / NOT VERIFIED. Do not create or populate a metadata sidecar, event chain, approval record or current lifecycle projection without the Owner's explicit source-location and decision authorization.
 
 Status: SOURCE IDENTITY VERIFIED / APPROVAL AND LIFECYCLE NOT VERIFIED / OWNER DECISION REQUIRED / NO NORMATIVE PATCH.
+
+
+## D-026 — Cross-repository exact-pin access requires Owner-controlled credential provisioning
+
+The EAX workflow token is scoped to private NAGAPLAS-EAX and cannot read private Documents. The live exact-pin adapter is verified against EAX only. Do not create, expose or modify a PAT or repository secret from the Engineering Assistant. If the Owner requires live cross-repository resolution of Documents source/evidence, the Owner must provision a narrowly scoped read-only credential through the approved repository secret-management process and authorize its use.
+
+Status: OPEN / OWNER ACTION REQUIRED / NO CREDENTIAL OR ACCESS-CONTROL CHANGE.
