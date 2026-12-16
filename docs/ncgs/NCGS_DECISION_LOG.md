@@ -186,3 +186,10 @@ Status: ENGINEERING EVIDENCE BOUNDARY / T-321 PARTIAL / F-032 OPEN.
 The EAX research candidate uses a distinct domain separator and candidate trusted-owner registry for immutable approval-decision signatures. It does not reuse reviewer identities, reviewer key registry, or the human-review signature domain. Ed25519 is a security-strengthening candidate choice because §28.3 requires an immutable external approval decision but does not explicitly prescribe a signature algorithm. The owner registry digest trust anchor, identity proofing, authority policy, key lifecycle and hardware custody remain Owner-controlled and absent. No normative adoption is implied.
 
 Status: EAX RESEARCH CANDIDATE / OWNER POLICY REQUIRED / NOT NORMATIVE.
+
+
+## D-029 implementation note — malformed registry fail-closed correction
+
+The EAX candidate returns schema errors before semantic iteration, preventing malformed registry structures from triggering uncaught set-operation type errors. One regression test verifies the boundary. This does not resolve Owner-controlled registry trust, identity proofing, key lifecycle or approval policy.
+
+Status: EAX RESEARCH CANDIDATE / TESTED / NOT NORMATIVE.

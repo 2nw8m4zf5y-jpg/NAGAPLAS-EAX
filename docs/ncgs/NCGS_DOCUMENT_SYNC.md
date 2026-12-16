@@ -432,3 +432,11 @@ The HRA-039 report, Findings Register, Master Test Register, Evidence Register, 
 - GigaChat PR validation [49802535477](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49802535477): SUCCESS; 911 tests; analyze SKIPPED.
 
 This verifies the synchronized register/report snapshot, not normative NCGS acceptance. F-011 remains OPEN; T-329 PARTIAL; no Owner approval, independent closure or Documents source change.
+
+
+## Current Documents-main source recheck after NCVES prompt addition
+
+- Current Documents main: `ecbdbd8784aa63882b3ae900c39596fce8a330b3`.
+- Current canonical NCGS Rev0.3.2 source blob: `2eab2b84e087d60aba96e736aa000d7ae119d95d`, unchanged.
+- The tree now contains `Prompts/001_engineering_ncgs_promt.md`, `Prompts/002_NCVES.md` and `Prompts/README.md`. The NCVES prompt addition does not alter NCGS canonical text or schema.
+- Latest NCGS owner-approval candidate HEAD: `64d404eeef82126b29be162483257a4cca79585f`; 15 tests PASS; push 49803268110 (884), NCGS PR 49803282300 (912) and GigaChat validation 49803281814 (912) all SUCCESS; analyze SKIPPED.

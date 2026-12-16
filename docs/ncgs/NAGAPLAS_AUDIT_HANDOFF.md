@@ -596,3 +596,13 @@ The HRA-039 report, Findings Register, Master Test Register, Evidence Register, 
 - GigaChat PR validation [49802535477](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49802535477): SUCCESS; 911 tests; analyze SKIPPED.
 
 This verifies the synchronized register/report snapshot, not normative NCGS acceptance. F-011 remains OPEN; T-329 PARTIAL; no Owner approval, independent closure or Documents source change.
+
+
+## HRA-039 final hardening handoff
+
+- Latest implementation/test HEAD: `64d404eeef82126b29be162483257a4cca79585f`; verifier blob `7ec3a00238299f524a2037c8d511c90660f3fe4a`; test blob `cd06c3fa5ab85380c89bd71cfbf5d3d497af2efc`.
+- Fifteen owner-approval tests pass. Push 49803268110/job 153440661243: 884 SUCCESS; NCGS PR 49803282300/job 153440716620: 912 SUCCESS, PR head exact, merge checkout `10f03d8d1e140183458d0e12fbcf72d8aa6a6d3b`; GigaChat validation 49803281814/job 153440710111: 912 SUCCESS, analyze SKIPPED.
+- Current Documents main is `ecbdbd8784aa63882b3ae900c39596fce8a330b3`; canonical NCGS Rev0.3.2 blob remains `2eab2b84e087d60aba96e736aa000d7ae119d95d`. NCVES prompt 002 was added separately; no NCGS source change.
+- F-011 remains OPEN; T-329 PARTIAL. Owner trust-root custody, identity proofing, key lifecycle and Ed25519 policy approval remain NOT VERIFIED.
+
+Next bounded action: continue F-014 by binding the existing owner-decision candidate to reject-event references and exact event bytes, without inventing Owner policy or changing canonical Documents schemas.

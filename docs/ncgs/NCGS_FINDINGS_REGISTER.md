@@ -644,3 +644,8 @@ The HRA-039 report, Findings Register, Master Test Register, Evidence Register, 
 - GigaChat PR validation [49802535477](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49802535477): SUCCESS; 911 tests; analyze SKIPPED.
 
 This verifies the synchronized register/report snapshot, not normative NCGS acceptance. F-011 remains OPEN; T-329 PARTIAL; no Owner approval, independent closure or Documents source change.
+
+
+## NCGS-F-011 / T-329 fail-closed hardening — HRA-039 / E-133
+
+A post-implementation robustness review found that schema-invalid owner-registry structures could reach set operations after schema errors were collected. The verifier now returns schema errors before semantic iteration; a malformed owner_id regression confirms fail-closed behavior without an uncaught TypeError. Latest implementation/test HEAD `64d404eeef82126b29be162483257a4cca79585f`; 15 owner-approval tests pass. Push 49803268110 (884 tests) SUCCESS; NCGS PR 49803282300 (912) SUCCESS; GigaChat validation 49803281814 (912) SUCCESS, analyze SKIPPED. F-011 remains OPEN; T-329 PARTIAL. Documents main is now `ecbdbd8784aa63882b3ae900c39596fce8a330b3`; canonical NCGS source blob remains `2eab2b84e087d60aba96e736aa000d7ae119d95d`. No normative source change or closure.

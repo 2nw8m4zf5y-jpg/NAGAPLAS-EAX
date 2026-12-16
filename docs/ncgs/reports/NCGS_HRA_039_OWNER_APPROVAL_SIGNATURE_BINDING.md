@@ -44,7 +44,7 @@ The verifier fails closed if Node.js crypto is unavailable. The resolver/trust r
 
 ## 4. Regression tests
 
-Fourteen new tests use synthetic RFC 8032 Ed25519 key material and cover:
+Fifteen tests total use synthetic RFC 8032 Ed25519 key material (14 initial tests plus one fail-closed malformed-registry regression) and cover:
 - valid signed decision and exact event binding;
 - separate owner-approval vs human-review domain separator;
 - signed payload tampering even after the event digest is recomputed;
@@ -58,7 +58,8 @@ Fourteen new tests use synthetic RFC 8032 Ed25519 key material and cover:
 - scope type and requirement-ID authorization;
 - unknown signing key and duplicate key IDs;
 - exact revision/event mismatch;
-- unavailable Node crypto runtime.
+- unavailable Node crypto runtime;
+- malformed owner-registry structure fails closed before set operations.
 
 The private key is a public RFC 8032 test vector used only for synthetic tests. No production key or credential is present.
 
@@ -81,7 +82,7 @@ All 14 new owner-approval signature tests are visible in the push and PR full-su
 - No real approval decision, lifecycle event, bootstrap manifest, activation or Owner acceptance is created.
 - F-011 remains OPEN; T-322 remains PARTIAL. No finding is closed.
 
-## 7. Next boundary
+## 8. Next boundary
 
 Keep this candidate separate from the human-review signature protocol. Next, bind owner-decision signatures to authenticated owner authority and typed lifecycle-event persistence only after the Owner-controlled trust-root and lifecycle-record interfaces are available. No normative source change is authorized or implied.
 
@@ -94,3 +95,8 @@ The HRA-039 report, Findings Register, Master Test Register, Evidence Register, 
 - GigaChat PR validation [49802535477](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49802535477): SUCCESS; 911 tests; analyze SKIPPED.
 
 This verifies the synchronized register/report snapshot, not normative NCGS acceptance. F-011 remains OPEN; T-329 PARTIAL; no Owner approval, independent closure or Documents source change.
+
+
+## Current canonical-source recheck
+
+Documents main has since advanced to `ecbdbd8784aa63882b3ae900c39596fce8a330b3` because `Prompts/002_NCVES.md` was added. The canonical NCGS Rev0.3.2 source still reads as blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`; no NCGS contract or schema changed. The new NCVES prompt is a separate research mandate and does not change this NCGS work package.

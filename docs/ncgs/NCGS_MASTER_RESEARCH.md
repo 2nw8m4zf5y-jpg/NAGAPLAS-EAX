@@ -905,3 +905,8 @@ The HRA-039 report, Findings Register, Master Test Register, Evidence Register, 
 - GigaChat PR validation [49802535477](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49802535477): SUCCESS; 911 tests; analyze SKIPPED.
 
 This verifies the synchronized register/report snapshot, not normative NCGS acceptance. F-011 remains OPEN; T-329 PARTIAL; no Owner approval, independent closure or Documents source change.
+
+
+## HRA-039 follow-up — malformed owner-registry fail-closed correction (2026-12-16)
+
+The verifier now returns decision/registry schema errors before owner/key semantic iteration. This prevents schema-invalid structures (for example a non-string owner_id) from reaching set operations and raising uncaught exceptions. Added one negative regression. Latest implementation/test HEAD `64d404eeef82126b29be162483257a4cca79585f`; 15 new tests pass. Push 49803268110 (884) SUCCESS; NCGS PR 49803282300 (912) SUCCESS; GigaChat validation 49803281814 (912) SUCCESS, analyze SKIPPED. This improves EAX candidate robustness only; trust-root custody and Owner policy remain unresolved.
