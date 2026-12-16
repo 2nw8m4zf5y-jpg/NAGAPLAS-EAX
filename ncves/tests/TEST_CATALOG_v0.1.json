@@ -1914,6 +1914,35 @@
         "Job conclusion",
         "Test log showing method result"
       ]
+    },
+    {
+      "test_id": "NCVES-T-069",
+      "requirement_refs": [
+        "NBR-006",
+        "NBR-010"
+      ],
+      "test_method": "test_github_artifact_resolver_rejects_workflow_identity_mismatch",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Mocked authenticated GitHub Actions API"
+      ],
+      "input_fixture": "Successful but unrelated GitHub Actions workflow run and expected NCVES workflow identity",
+      "procedure": [
+        "Execute test_github_artifact_resolver_rejects_workflow_identity_mismatch through the fail-closed unittest gate"
+      ],
+      "expected_result": "A valid run from an unrelated workflow is not accepted as NCVES artifact evidence.",
+      "failure_condition": "An unrelated workflow run is accepted as evidence.",
+      "oracle": "Exact expected workflow name/path/ID comparison.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
     }
   ]
 }
