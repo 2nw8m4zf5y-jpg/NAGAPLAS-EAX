@@ -177,5 +177,29 @@ class SQLiteStorePairIntegrationTests(unittest.TestCase):
         self.assertEqual(self.event_store.read_raw_events(), ())
 
 
+    def test_projection_failure_after_witness_commit_recovers_on_retry(self):
+        raw = make_event("evt-1", 1, None, "INITIALIZE", None, "DRAFT")
+        self.event_store._connection.execute(
+            """CREATE TRIGGER force_projection_failure BEFORE UPDATE OF head_hash ON store_meta
+               BEGIN SELECT RAISE(ABORT,'FORCED_PROJECTION_FAILURE'); END"""
+        )
+        from ncgs_sqlite_store_pair import ProjectionCommitPending
+        with self.assertRaises(ProjectionCommitPending):
+            self.pair.append(raw)
+        self.assertEqual(self.witness_store.head[0], 1)
+        self.assertEqual(self.event_store.trusted_sequence, 0)
+        self.event_store._connection.execute("DROP TRIGGER force_projection_failure")
+        recovered = self.pair.recover()
+        self.assertEqual((recovered.replayed, recovered.sequence), (1, 1))
+        self.assertEqual(self.event_store.read_raw_events(), (raw,))
+
+    def test_unverified_new_event_is_rejected_before_witness_commit(self):
+        raw = make_event("evt-1", 1, None, "INITIALIZE", None, "DRAFT")
+        self.pair.event_verifier = lambda _raw: False
+        with self.assertRaises(EventAuthorizationRejected):
+            self.pair.append(raw)
+        self.assertEqual(self.witness_store.head, (0, None))
+        self.assertEqual(self.event_store.read_raw_events(), ())
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
