@@ -8,7 +8,7 @@
 - **Working mandate:** [NCVES v2.2 Architecture Mandate](NCVES_Architecture_Mandate_v2.2.md)
 - **Bootstrap architecture:** [NCVES Bootstrap Architecture v0.1](architecture/NCVES_BOOTSTRAP_ARCHITECTURE_v0.1.md)
 - **Bootstrap requirements:** [NCVES internal requirements](architecture/NCVES_BOOTSTRAP_REQUIREMENTS_v0.1.json)
-- **Test catalog:** [79 test specifications reconciled against discovered test methods; latest exact-SHA result recorded in the remediation evidence package](tests/TEST_CATALOG_v0.1.json)
+- **Test catalog:** [81 test specifications reconciled against discovered test methods; latest exact-SHA result recorded in the remediation evidence package](tests/TEST_CATALOG_v0.1.json)
 - **Architecture decisions:** [Proposed decisions](architecture/NCVES_ARCHITECTURE_DECISIONS_v0.1.md)
 - **Deliverable traceability:** [NCVES-001–020 status](architecture/NCVES_DELIVERABLE_TRACEABILITY_v0.1.md)
 - **Independent audit handoff:** [Current Audit Request v0.2](audit/NCVES_BOOTSTRAP_AUDIT_REQUEST_v0.2.md)
