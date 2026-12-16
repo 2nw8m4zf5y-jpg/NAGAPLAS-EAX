@@ -534,3 +534,15 @@ Last exact verified register/research HEAD before this handoff-only update: `103
 - F-032 / Issue #126 remains HIGH / OPEN / PARTIALLY CORRECTED IN EAX CANDIDATE. F-026 / Issue #153 remains HIGH / OPEN / PARTIAL. F-034 / Issue #160 remains HIGH / OPEN / PARTIAL. No auditor closure and no Owner acceptance.
 - Next bounded task: T-322 / F-028 cryptographic reviewer-signature verification and trusted-key registry binding; inspect the full existing HRA-028/HRA-029 evidence before changing code. Keep T-324 event-store/witness production integration open as a separate track.
 - This handoff update is documentation-only; it does not change implementation, tests, source authority or any previous evidence. The new handoff commit must still receive its own exact-head CI before delivery.
+
+
+## HRA-036 final verification and next handoff
+
+- Final research branch HEAD: `789f0bef276dec2a47333930e730241606643bf0`.
+- Added `.github/scripts/ncgs_sqlite_store_pair.py` and `.github/scripts/test_ncgs_sqlite_store_pair.py`; 12 integration tests pass.
+- Push 49736642461/job 153215212743: 823 tests, SUCCESS, exact branch SHA.
+- NCGS PR 49736649409: 851 tests, SUCCESS, PR head exact; merge checkout `9120f60a9d027d66464ba48ad5e571f654c1818f`, parents EAX main `65627f204275f984e2b133f7a7e912062b7a4a4c` + tested branch HEAD.
+- GigaChat validation 49736649291: 851 tests, SUCCESS, two skipped; analyze SKIPPED.
+- E-130 / CHG-070 / HRA-036 synchronized in EAX registers. F-030/F-017/F-018 remain OPEN; T-324 PARTIAL; AC-016 NOT EXECUTED end-to-end.
+- Documents main and EAX main unchanged. PR #96 remains OPEN / DRAFT / UNMERGED. No canonical source changes, no Owner approval, no independent audit closure and no NCGS acceptance closure.
+- Next bounded task: T-326 / F-029 semantic revision-diff and migration-compatibility candidate. First re-read the full F-029 issue, §14.1 source clauses and existing revision-lineage oracle; preserve T-315 as PARTIAL and do not invent normative change-class rules.

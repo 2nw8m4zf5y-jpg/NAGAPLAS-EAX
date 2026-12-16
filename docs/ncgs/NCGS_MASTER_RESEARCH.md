@@ -858,3 +858,12 @@ The new live integration test resolves the historical metadata schema, candidate
 Fourteen T-321 candidate tests pass when live integration is enabled. Exact code HEAD `0821e8ea5e471198f588b82a7fab2c1b588c032b`: push 49730639594/job 153195665726 (811) SUCCESS; PR 49730645717/job 153195685548 (839) SUCCESS; GigaChat validation 49730645761/job 153195685611 (839) SUCCESS with live tests skipped; analyze skipped. Initial test-fixture NUL separator defect at 6c949ec was corrected and preserved.
 
 T-321 PARTIAL; F-032 OPEN. Documents main still lacks actual metadata/event records and current schema package; HRA-033 applies. No normative change or NCGS acceptance closure.
+
+
+## HRA-036 — T-324 SQLite witnessed event-store integration (2026-12-16)
+
+The EAX-only `SQLiteWitnessedEventStore` coordinates the existing SQLite lifecycle-event projection and a separate SQLite witness log. It treats witness append as the commit point, validates the witness chain against the contract event schema and an injected event-authority verifier, checks an externally supplied checkpoint as an exact witness prefix, rejects local projection divergence, and replays witness-committed events missing from the local projection. Exact retries return the original witness receipt; event-ID reuse with different bytes is rejected. A local projection failure after witness commit is reported as pending and recovered on retry.
+
+Twelve new integration tests pass on exact branch HEAD `789f0bef276dec2a47333930e730241606643bf0`: push 49736642461/job 153215212743 (823 total) SUCCESS; NCGS PR 49736649409 (851 total) SUCCESS; GigaChat validation 49736649291 (851 total) SUCCESS with two skipped tests and analyze skipped.
+
+The event-authority callback and external checkpoint are injected interfaces; tests use synthetic fixtures. The two SQLite files share host and administrative control. Independent witness custody, authenticated receipts, anti-rollback root custody, cross-host consensus, hardware durability and production integration remain NOT VERIFIED. T-324 PARTIAL; F-030/F-017/F-018 OPEN; AC-016 NOT EXECUTED end-to-end. No Documents source change or NCGS acceptance closure.

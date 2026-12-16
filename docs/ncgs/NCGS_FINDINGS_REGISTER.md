@@ -497,7 +497,7 @@ List/dict predecessor or change-classification values could reach hash/set membe
 
 ## NCGS-F-030 — event-store address has no normative canonical resolution/persistence contract (HIGH / UNDERSPECIFIED)
 
-The source event reference fields are plain strings and do not define a canonical address format, repository/store identity, stream partition, sequence addressing or exact byte resolution. EAX candidate supplies a structured tuple and exact raw-byte digest, but no canonical URI/path, physical store, durable append, recovery or concurrency behavior. T-316/T-317/T-320/T-324 / E-110/E-111. OPEN / UNDERSPECIFIED.
+The source event reference fields remain plain strings and do not define a canonical address format, repository/store identity, stream partition, sequence addressing or exact byte resolution. EAX candidates now include a structured address tuple, exact raw-byte digest, SQLite append-only event store, separate SQLite witness prototype and a SQLite witnessed-store integration with replay after a witness commit/local projection failure. T-316/T-317/T-320/T-324 / E-110/E-111/E-124/E-130. The new integration is research-only: both SQLite databases share host/admin control, while the external checkpoint and event-authority verifier are injected. Canonical URI/path, independently administered witness, authenticated receipt, trusted anti-rollback root, cross-host consensus and production lifecycle integration remain unresolved. OPEN / UNDERSPECIFIED.
 
 ## NCGS-F-031 — transition_head representation differs between EAX candidate oracles (HIGH / CANDIDATE INCONSISTENCY)
 
@@ -611,3 +611,8 @@ Added one live integration test connecting the read-only GitHub exact-pin resolv
 Final code HEAD `0821e8ea5e471198f588b82a7fab2c1b588c032b`: push 49730639594 (811 tests) SUCCESS; NCGS PR 49730645717 (839 tests) SUCCESS; GigaChat validation 49730645761 (839 tests) SUCCESS with live tests skipped due no token. Initial fixture digest failure at 6c949ec is preserved and corrected.
 
 T-321 remains PARTIAL: no real Documents metadata/event records, no independent trusted-pin root, and no canonical current schema package in Documents main. F-032 remains HIGH / OPEN; no NCGS acceptance criterion closed.
+
+
+## NCGS-F-030 / F-017 / F-018 / T-324 update — HRA-036 / E-130
+
+The EAX research branch now includes a SQLite witnessed-store integration candidate and 12 exact-head integration tests. The candidate verifies a supplied checkpoint as a witness prefix, validates event schema and an injected authority callback, rejects divergent local projection state, supports exact retry, and replays witness-committed events after a local projection commit failure. Push 49736642461 (823 tests), NCGS PR 49736649409 (851 tests) and GigaChat validation 49736649291 (851 tests, 2 skipped) all succeeded on branch HEAD `789f0bef276dec2a47333930e730241606643bf0`. This is a material EAX candidate improvement, not a normative source correction. Both SQLite stores remain same-host/same-administration; no independent trust root, authenticated witness receipt, cross-host consensus or production integration exists. T-324 PARTIAL; F-030/F-017/F-018 remain OPEN; AC-016 remains NOT EXECUTED end-to-end.

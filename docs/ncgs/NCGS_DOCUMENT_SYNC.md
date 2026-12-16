@@ -380,3 +380,13 @@ All 34 original NCGS Finding IDs were imported as canonical GitHub Issues, with 
 - Documents PR #4 branch HEAD `6400f3a699eaf22bbdda492a0d254a5d7a7cc3de` has 224 entries, seven NCGS schemas and a candidate transition-event schema, but no metadata sidecar or lifecycle event records; PR #4 remains OPEN / DRAFT / UNMERGED.
 - §0 and §27 say approval/activation MUST NOT be inferred when the external metadata/event records are absent or unverifiable. Lifecycle/approval authority is BLOCKED / NOT VERIFIED. No normative source or Documents PR change.
 - T-325 event.actor fields are from a non-merged candidate schema and remain exploratory; no canonical current schema or Owner-approved actor mapping is established.
+
+
+## 2026-12-16 — EAX-only HRA-036 research update; no Documents source synchronization required
+
+- EAX branch: `research/ncgs-governance-audit-20261213`, exact HEAD `789f0bef276dec2a47333930e730241606643bf0`.
+- Added only EAX research candidate code/tests and EAX research registers for T-324 / HRA-036 / E-130.
+- Documents main remains `32c829fca9c33a6fcc44867ee819f3586f3a6679`; canonical Rev0.3.2 Markdown blob remains `2eab2b84e087d60aba96e736aa000d7ae119d95d`.
+- No canonical Documents contract/schema, metadata sidecar, event chain, approval record or lifecycle state was created or modified. No Documents PR update was required or performed.
+- EAX main remains `65627f204275f984e2b133f7a7e912062b7a4a4c`; PR #96 remains OPEN / DRAFT / UNMERGED.
+- Evidence: E-130. Change record: CHG-070. T-324 remains PARTIAL; findings remain OPEN; no NCGS acceptance criterion closed.
