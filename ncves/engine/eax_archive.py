@@ -18,7 +18,9 @@ class EAXArchiveAdapter:
                 return {"status":"NOT_VERIFIED","reason":"EAX_REPOSITORY_OR_BRANCH_MISMATCH"}
             if binding.get("schema_path")!=self.SCHEMA_PATH:
                 return {"status":"NOT_VERIFIED","reason":"EAX_SCHEMA_PATH_NOT_CANONICAL"}
-            if not binding.get("path","").startswith("conversation-archive/messages/") or binding.get("record_id") not in binding.get("path",""):
+            expected_path=(f"conversation-archive/messages/{binding.get('conversation_id')}/"
+                           f"{binding.get('sequence',0):012d}-{binding.get('record_id')}.json")
+            if binding.get("path")!=expected_path:
                 return {"status":"NOT_VERIFIED","reason":"EAX_RECORD_PATH_NOT_CANONICAL"}
             branch_ref=urllib.parse.quote(self.branch,safe="/")
             ref=self.source._get_json(f"/repos/{self.source.repository}/git/ref/heads/{branch_ref}")
@@ -29,19 +31,39 @@ class EAXArchiveAdapter:
             schema_file=self.source.read_source(binding["schema_path"],head_sha)
             if schema_file["blob_sha"]!=binding["schema_blob_sha"]:
                 return {"status":"NOT_VERIFIED","reason":"EAX_SCHEMA_BLOB_MISMATCH"}
-            record_json=json.loads(record["content_bytes"].decode("utf-8"))
             schema=json.loads(schema_file["content_bytes"].decode("utf-8"))
-            errors=list(Draft202012Validator(schema,format_checker=FormatChecker()).iter_errors(record_json))
-            if errors:
+            Draft202012Validator.check_schema(schema)
+            validator=Draft202012Validator(schema,format_checker=FormatChecker())
+            record_json=json.loads(record["content_bytes"].decode("utf-8"))
+            if list(validator.iter_errors(record_json)):
                 return {"status":"NOT_VERIFIED","reason":"EAX_RECORD_SCHEMA_INVALID"}
-            expected={
-                "record_id":"record_id","conversation_id":"conversation_id","sequence":"sequence",
-                "previous_record_id":"previous_record_id","previous_record_blob_sha":"previous_record_blob_sha"
-            }
+            expected={"record_id":"record_id","conversation_id":"conversation_id","sequence":"sequence",
+                      "previous_record_id":"previous_record_id","previous_record_blob_sha":"previous_record_blob_sha"}
             if any(record_json.get(field)!=binding.get(key) for key,field in expected.items()):
                 return {"status":"NOT_VERIFIED","reason":"EAX_RECORD_CHAIN_FIELDS_MISMATCH"}
-            return {"status":"VERIFIED","reason":"EAX_RECORD_AND_SCHEMA_READ_BACK_VERIFIED",
+            sequence=binding["sequence"]
+            previous_id=binding["previous_record_id"]
+            previous_blob=binding["previous_record_blob_sha"]
+            if sequence==1:
+                if previous_id is not None or previous_blob is not None:
+                    return {"status":"NOT_VERIFIED","reason":"EAX_FIRST_RECORD_HAS_PREDECESSOR"}
+            else:
+                if not previous_id or not previous_blob:
+                    return {"status":"NOT_VERIFIED","reason":"EAX_PREDECESSOR_BINDING_MISSING"}
+                previous_path=(f"conversation-archive/messages/{binding['conversation_id']}/"
+                               f"{sequence-1:012d}-{previous_id}.json")
+                previous=self.source.read_source(previous_path,head_sha)
+                if previous["blob_sha"]!=previous_blob:
+                    return {"status":"NOT_VERIFIED","reason":"EAX_PREDECESSOR_BLOB_MISMATCH"}
+                previous_json=json.loads(previous["content_bytes"].decode("utf-8"))
+                if list(validator.iter_errors(previous_json)):
+                    return {"status":"NOT_VERIFIED","reason":"EAX_PREDECESSOR_SCHEMA_INVALID"}
+                if (previous_json.get("record_id")!=previous_id or previous_json.get("sequence")!=sequence-1
+                    or previous_json.get("conversation_id")!=binding["conversation_id"]):
+                    return {"status":"NOT_VERIFIED","reason":"EAX_PREDECESSOR_CHAIN_FIELDS_MISMATCH"}
+            return {"status":"VERIFIED","reason":"EAX_RECORD_SCHEMA_AND_PREDECESSOR_READ_BACK_VERIFIED",
                     "head_sha":head_sha,"record_blob_sha":record["blob_sha"],
-                    "schema_blob_sha":schema_file["blob_sha"],"record_id":record_json["record_id"]}
+                    "schema_blob_sha":schema_file["blob_sha"],"record_id":record_json["record_id"],
+                    "previous_record_blob_sha":previous_blob}
         except Exception as exc:
             return {"status":"NOT_VERIFIED","reason":f"EAX_ARCHIVE_LOOKUP_FAILED:{type(exc).__name__}"}
