@@ -2195,6 +2195,34 @@
         "Job conclusion",
         "Test log showing method result"
       ]
+    },
+    {
+      "test_id": "NCVES-T-079",
+      "requirement_refs": [
+        "NBR-008"
+      ],
+      "test_method": "test_eax_archive_adapter_reads_back_predecessor_blob",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "EAX archive remains read-only and separate from NCVES engineering artifacts"
+      ],
+      "input_fixture": "Synthetic predecessor and current EAX archive records with immutable blob identities",
+      "procedure": [
+        "Execute test_eax_archive_adapter_reads_back_predecessor_blob through the fail-closed unittest gate"
+      ],
+      "expected_result": "The predecessor record is read at the same archive head and its exact blob SHA, sequence and conversation identity match.",
+      "failure_condition": "A missing or mismatched predecessor record is accepted.",
+      "oracle": "Explicit predecessor record ID, sequence, conversation ID and Git blob SHA assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
     }
   ]
 }
