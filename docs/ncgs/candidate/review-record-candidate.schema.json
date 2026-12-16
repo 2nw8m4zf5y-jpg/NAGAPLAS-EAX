@@ -1,0 +1,592 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nagaplas.example/ncgs/candidate/review-record-candidate.schema.json",
+  "title": "NCGS General Review Record Candidate",
+  "description": "NON-NORMATIVE EAX research candidate. This schema does not amend the Documents NCGS source or establish production persistence, reviewer authority, owner-decision authenticity, or actor-role separation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "review_id",
+    "record_ref",
+    "record_revision",
+    "previous_record_ref",
+    "contract_id",
+    "contract_revision",
+    "spec_hash",
+    "review_scope",
+    "review_sla",
+    "review_status",
+    "created_at",
+    "updated_at",
+    "record_author_id",
+    "author_type",
+    "reviewer_assignments",
+    "reviewer_attestation_refs",
+    "findings",
+    "recommendations",
+    "owner_decision_refs",
+    "corrections",
+    "closure_basis_refs"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "review_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]{2,127}$"
+    },
+    "record_ref": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "record_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "previous_record_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "contract_id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9-]{2,63}$"
+    },
+    "contract_revision": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "spec_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "review_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope_id",
+        "description",
+        "requirement_ids",
+        "artifact_refs"
+      ],
+      "properties": {
+        "scope_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "requirement_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "artifact_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      }
+    },
+    "review_sla": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sla_ref",
+        "due_at",
+        "escalation_target_ref"
+      ],
+      "properties": {
+        "sla_ref": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "due_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "escalation_target_ref": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      }
+    },
+    "review_status": {
+      "enum": [
+        "DRAFT",
+        "ASSIGNED",
+        "IN_REVIEW",
+        "REVIEW_COMPLETE",
+        "OWNER_DECISION_PENDING",
+        "CORRECTION_IN_PROGRESS",
+        "CORRECTION_PENDING_VERIFICATION",
+        "CLOSED"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "record_author_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "author_type": {
+      "enum": [
+        "HUMAN",
+        "AI",
+        "AUTOMATION",
+        "MIXED"
+      ]
+    },
+    "ai_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "model_version",
+        "prompt_hash",
+        "tool_calls",
+        "source_identities",
+        "generated_artifact_sha256"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "model_version": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "prompt_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "tool_calls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "call_id",
+              "tool_name",
+              "timestamp",
+              "arguments_hash",
+              "result_hash",
+              "outcome"
+            ],
+            "properties": {
+              "call_id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "tool_name": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "timestamp": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "arguments_hash": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "result_hash": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "outcome": {
+                "enum": [
+                  "SUCCESS",
+                  "ERROR",
+                  "DENIED",
+                  "TIMEOUT"
+                ]
+              }
+            }
+          }
+        },
+        "source_identities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source_ref",
+              "revision",
+              "sha256"
+            ],
+            "properties": {
+              "source_ref": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "revision": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          }
+        },
+        "generated_artifact_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "reviewer_assignments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "assignment_id",
+          "reviewer_id",
+          "review_role",
+          "assigned_scope",
+          "assigned_at",
+          "reviewer_authority_ref"
+        ],
+        "properties": {
+          "assignment_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "reviewer_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "review_role": {
+            "enum": [
+              "AUTHOR_REVIEW",
+              "ARCHITECTURE_INTERFACE",
+              "VERIFICATION_EVIDENCE",
+              "SECURITY_IP",
+              "INDEPENDENT"
+            ]
+          },
+          "assigned_scope": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "assigned_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reviewer_authority_ref": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      }
+    },
+    "reviewer_attestation_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "finding_id",
+          "severity",
+          "source_requirement_ids",
+          "description",
+          "status",
+          "evidence_refs"
+        ],
+        "properties": {
+          "finding_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "severity": {
+            "enum": [
+              "BLOCKING",
+              "MAJOR",
+              "MINOR",
+              "INFORMATIONAL"
+            ]
+          },
+          "source_requirement_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "status": {
+            "enum": [
+              "OPEN",
+              "RESOLVED",
+              "DISPUTED",
+              "NEEDS_CLARIFICATION"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          }
+        }
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "recommendation_id",
+          "finding_ids",
+          "description",
+          "proposed_action"
+        ],
+        "properties": {
+          "recommendation_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "finding_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "proposed_action": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      }
+    },
+    "owner_decision_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    },
+    "corrections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "correction_id",
+          "finding_id",
+          "change_ref",
+          "artifact_ref",
+          "implementation_sha",
+          "verification_refs"
+        ],
+        "properties": {
+          "correction_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "finding_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "change_ref": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "artifact_ref": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "implementation_sha": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40,64}$"
+          },
+          "verification_refs": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          }
+        }
+      }
+    },
+    "closure_basis_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "author_type": {
+            "enum": [
+              "AI",
+              "MIXED"
+            ]
+          }
+        },
+        "required": [
+          "author_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "ai_provenance"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "review_status": {
+            "enum": [
+              "ASSIGNED",
+              "IN_REVIEW",
+              "REVIEW_COMPLETE",
+              "OWNER_DECISION_PENDING",
+              "CORRECTION_IN_PROGRESS",
+              "CORRECTION_PENDING_VERIFICATION",
+              "CLOSED"
+            ]
+          }
+        },
+        "required": [
+          "review_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reviewer_assignments": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "record_revision": {
+            "minimum": 2
+          }
+        },
+        "required": [
+          "record_revision"
+        ]
+      },
+      "then": {
+        "properties": {
+          "previous_record_ref": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "record_revision": {
+            "const": 1
+          }
+        },
+        "required": [
+          "record_revision"
+        ]
+      },
+      "then": {
+        "properties": {
+          "previous_record_ref": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}
