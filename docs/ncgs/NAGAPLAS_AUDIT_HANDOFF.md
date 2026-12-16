@@ -558,3 +558,18 @@ Last exact verified register/research HEAD before this handoff-only update: `103
 - E-131 / CHG-071 / HRA-037 added to EAX registers. F-029 remains OPEN; T-326 PARTIAL; T-315 PARTIAL.
 - Documents main and EAX main unchanged. PR #96 remains OPEN / DRAFT / UNMERGED. No canonical source changes, no Owner approval, no independent audit closure and no NCGS acceptance closure.
 - No predecessor NCGS revision is present in Documents main. Do not fabricate one or infer a historical diff. Next bounded candidate: T-323 cross-binding of general review-record attestation references to the T-322 signature verifier, with explicit synthetic-fixture boundaries and no production trust claim.
+
+## HRA-038 final verification and next handoff
+
+- Implementation/test HEAD: `1d03df5d6b707bb68ad90423b0d7f9a837f99754`.
+- Added `.github/scripts/ncgs_review_record_attestation_binding.py` (blob `93a572cc8ee399e364b844e876abad3d8a8ff9b5`) and `.github/scripts/test_ncgs_review_record_attestation_binding.py` (blob `90c4b341ff0cbd3213e3e5eb9164ba1d61737a2a`); 22 new tests.
+- Push 49797871164/job 153421989897: 869 tests SUCCESS, exact branch HEAD.
+- NCGS PR 49797880385/job 153422020368: 897 tests SUCCESS; PR head exact; merge checkout `485d3fc897ba380cc9046227e692509db914d433`, parents EAX main `65627f204275f984e2b133f7a7e912062b7a4a4c` + tested branch HEAD; PR event base `5a913d3b42721c7be047d9f1177a9f023a0c4c2c`.
+- GigaChat validation 49797880423/job 153422020821: 897 tests SUCCESS, 2 skipped; analyze SKIPPED.
+- Initial fixture-only failures on HEAD `1f1d839d45e72f67e828459debf3a86a2dd849af` are preserved in runs 49797699516, 49797710725 and 49797710766. The self-review fixture now recomputes the signed snapshot digest; no test assertion was weakened.
+- E-132 / CHG-072 / HRA-038 added to the EAX research registers. T-323 PARTIAL; F-033 OPEN; T-322 PARTIAL; F-028 OPEN.
+- Documents main commit `93216726ff4cf8d92319855753083f0133cda188`; canonical NCGS Rev0.3.2 blob remains `2eab2b84e087d60aba96e736aa000d7ae119d95d`. No normative Documents change. EAX main unchanged; PR #96 OPEN / DRAFT / UNMERGED.
+- Resolver and trusted registry digest remain injected; real trust-root custody, production identity/key lifecycle, canonical metadata/event records, durable review-record persistence and independent Auditor closure remain NOT VERIFIED. No NCGS acceptance criterion closed.
+- Roadmap alignment remains BLOCKED / NOT VERIFIED: no canonical roadmap artifact was found in the current Documents main or Bimob main trees.
+
+Next bounded action: continue high-severity cross-record trust and persistence work without inventing Owner-controlled policy; retain the explicit blockers for real registry trust-root custody and canonical lifecycle records.

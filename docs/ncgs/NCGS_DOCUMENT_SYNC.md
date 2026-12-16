@@ -403,3 +403,12 @@ Final EAX register synchronization commit: `845222b4be65f1af643ba92bbe1444596cd8
 - No canonical Documents contract/schema, metadata sidecar, event chain, approval record or lifecycle state was created or modified.
 - EAX main remains `65627f204275f984e2b133f7a7e912062b7a4a4c`; PR #96 remains OPEN / DRAFT / UNMERGED.
 - Evidence: E-131. Change record: CHG-071. T-326 PARTIAL; F-029 OPEN; no NCGS acceptance criterion closed.
+
+## 2026-12-16 — EAX-only HRA-038 / T-323 attestation-binding update; no Documents source synchronization required
+
+- EAX implementation/test branch: `research/ncgs-governance-audit-20261213`, HEAD `1d03df5d6b707bb68ad90423b0d7f9a837f99754`.
+- Added only EAX research oracle/tests and NCGS research evidence for T-323 / HRA-038 / E-132.
+- Current Documents main commit is `93216726ff4cf8d92319855753083f0133cda188`; canonical Rev0.3.2 Markdown blob remains `2eab2b84e087d60aba96e736aa000d7ae119d95d`. No canonical source, schema, metadata sidecar, event chain, approval record or lifecycle state changed.
+- Documents main and Bimob main trees still contain no canonical NAGAPLAS roadmap artifact; roadmap alignment remains BLOCKED / NOT VERIFIED.
+- EAX main remains `65627f204275f984e2b133f7a7e912062b7a4a4c`; PR #96 remains OPEN / DRAFT / UNMERGED.
+- Evidence: E-132. Change: CHG-072. T-323 PARTIAL; F-033/F-028 OPEN; no NCGS acceptance closure.

@@ -556,12 +556,12 @@ The prior register contained 34 stable NCGS Finding IDs but no corresponding NCG
 | NCGS-F-025 | MEDIUM | [#152](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/152) | ACKNOWLEDGED | CORRECTED IN EAX RESEARCH / NOT PRODUCTION |
 | NCGS-F-026 | HIGH | [#153](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/153) | ACKNOWLEDGED | PARTIALLY MITIGATED / OPEN |
 | NCGS-F-027 | HIGH | [#154](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/154) | ACKNOWLEDGED | CORRECTED IN EAX CANDIDATE / REAL ARTIFACTS OPEN |
-| NCGS-F-028 | MEDIUM | [#155](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/155) | ACKNOWLEDGED | CORRECTED IN EAX CANDIDATE / CRYPTO TRUST OPEN |
+| NCGS-F-028 | MEDIUM | [#155](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/155) | ACKNOWLEDGED | T-322/T-323 SIGNATURE VERIFICATION + REVIEW-RECORD BINDING CANDIDATE / TRUST ROOT OPEN |
 | NCGS-F-029 | MEDIUM | [#156](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/156) | ACKNOWLEDGED | CORRECTED IN EAX CANDIDATE / SEMANTIC CLASSIFICATION OPEN |
 | NCGS-F-030 | HIGH | [#157](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/157) | ACKNOWLEDGED | OPEN / UNDERSPECIFIED |
 | NCGS-F-031 | HIGH | [#158](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/158) | ACKNOWLEDGED | OPEN / OWNER DECISION REQUIRED |
 | NCGS-F-032 | HIGH | [#126](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/126) | ACKNOWLEDGED | PARTIALLY CORRECTED IN EAX CANDIDATE / OPEN |
-| NCGS-F-033 | MEDIUM | [#159](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/159) | ACKNOWLEDGED | OPEN / SOURCE MODEL GAP |
+| NCGS-F-033 | MEDIUM | [#159](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/159) | ACKNOWLEDGED | EAX REVIEW-RECORD + SIGNED-ATTESTATION BINDING CANDIDATE / CANONICAL SOURCE GAP OPEN |
 | NCGS-F-034 | HIGH | [#160](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/160) | ACKNOWLEDGED | OPEN / UNDERSPECIFIED |
 
 Intake totals: 34 canonical findings / 34 canonical open Issues / 34 engineering acknowledgements / 0 disputes / 0 clarification responses / 0 independently closed findings. Severity: 17 HIGH, 15 MEDIUM, 2 UNCLASSIFIED; 0 BLOCKER and 0 CRITICAL. The repository has no `ncgs`, `audit-finding`, `engineering-action-required`, or `status:*` labels; only generic labels are available. No misleading generic label was applied to the finding Issues. The duplicate issue #137 is closed with the existing `duplicate` label and points to canonical F-011 Issue #138.
@@ -623,3 +623,9 @@ HRA-036 / E-130 register synchronization commit `845222b4be65f1af643ba92bbe14445
 ## NCGS-F-029 / T-326 update — HRA-037 / E-131
 
 The new semantic revision-diff candidate is implemented and exact-head CI verified. It proves source-byte and numbered-section hash/coverage consistency, rejects unlisted or invented changed sections and unresolved semantic impact, maps reviewed impact declarations to version class, and checks required migration/compatibility/Owner-reference presence. It does not infer semantic meaning or authenticate the referenced approvals/evidence. Only the current Rev0.3.2 canonical source snapshot is available; no predecessor revision exists in Documents main, so no real historical diff or migration was executed. T-326 PARTIAL; T-315 PARTIAL; F-029 remains OPEN / PARTIALLY CORRECTED IN EAX CANDIDATE.
+
+## NCGS-F-033 / F-028 / T-323 cross-binding update — HRA-038 / E-132
+
+HRA-038 adds an EAX-only cross-binding layer from every general review-record `reviewer_attestation_ref` to the T-322 Ed25519 verifier. Twenty-two new tests verify exact contract/revision/spec_hash binding, reviewer assignment, attested decision, exact reviewed-artifact set, deterministic review-record snapshot digest, trusted-registry pin enforcement, signature verification, resolver failures and self-review rejection. Initial fixture-only CI failure is preserved in HRA-038; the fixture was corrected without weakening assertions.
+
+Final implementation/test HEAD `1d03df5d6b707bb68ad90423b0d7f9a837f99754`: push 49797871164 (869 tests) SUCCESS; NCGS PR 49797880385 (897 tests) SUCCESS; GigaChat validation 49797880423 (897 tests, 2 skipped; analyze SKIPPED). This is a candidate-level integration only. The resolver, registry bytes and trusted digest are supplied externally; no real trusted root, production identity/key custody, canonical lifecycle records or durable review-record store is verified. T-323 PARTIAL; F-033 OPEN. T-322 PARTIAL; F-028 OPEN. No normative source or acceptance status changed.

@@ -878,3 +878,11 @@ Added an EAX-only candidate oracle/schema that binds exact before/after source b
 CI: push 49739027996/job 153223000228 (847) SUCCESS; NCGS PR 49739034564/job 153223019428 (875) SUCCESS; GigaChat 49739034354/job 153223018908 (875) SUCCESS, 2 skipped, analyze skipped.
 
 The semantic class is not inferred; it is declared by a reviewer/Owner and only consistency is validated. The oracle does not authenticate or resolve evidence references. Documents main has no predecessor NCGS revision, so no real historical diff or migration was verified. T-326 PARTIAL; F-029 OPEN; T-315 PARTIAL. No canonical source changes or NCGS acceptance closure.
+
+## HRA-038 — T-323 review-record / signed-attestation cross-binding (2026-12-16)
+
+The EAX-only binding oracle resolves each `reviewer_attestation_ref` through an injected resolver, strictly parses the attestation, binds it to an assigned reviewer and exact contract_id/contract_revision/spec_hash, requires the configured review scope and ATTESTED decision, and requires exact coverage of the review record plus its declared scope artifacts. It computes a deterministic SHA-256(JCS) digest of the review-record snapshot excluding only the reference list to avoid a circular reference, then invokes the existing T-322 Ed25519 verifier against a digest-pinned reviewer registry.
+
+Twenty-two new regression tests pass on exact implementation/test HEAD `1d03df5d6b707bb68ad90423b0d7f9a837f99754`. Push 49797871164/job 153421989897: 869 tests SUCCESS; NCGS PR 49797880385/job 153422020368: 897 tests SUCCESS, PR head exact; GigaChat validation 49797880423/job 153422020821: 897 tests SUCCESS, 2 skipped, analyze SKIPPED. Initial fixture-only failure on 1f1d839d was preserved and corrected by recomputing/re-signing the fixture; no assertions were weakened.
+
+T-323 remains PARTIAL; F-033 and F-028 remain OPEN. The resolver and trusted registry digest are injected; real registry trust-root custody, authenticated identity/key lifecycle, production external records, canonical lifecycle metadata/event chain, durable review-record persistence and independent Auditor verification remain NOT VERIFIED. No Documents normative source or schema changed; no NCGS acceptance criterion closed.
