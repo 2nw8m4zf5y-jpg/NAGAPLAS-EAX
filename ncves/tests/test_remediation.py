@@ -221,7 +221,7 @@ class RemediationVerificationTests(unittest.TestCase):
         mandate=(ROOT/"NCVES_Architecture_Mandate_v2.2.md").read_text(encoding="utf-8")
         mandate_map={}
         for line in mandate.splitlines():
-            match=re.match(r"^(NCVES-\\d{3}) — (.+)$",line.strip())
+            match=re.match(r"^(NCVES-[0-9]{3}) — (.+)$",line.strip())
             if match: mandate_map[match.group(1)]=match.group(2)
         trace_map={}
         for line in trace.splitlines():
