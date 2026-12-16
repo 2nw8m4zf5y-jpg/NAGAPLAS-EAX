@@ -65,7 +65,12 @@ class RegistryVerificationTests(unittest.TestCase):
   self.assertEqual(validate_registry(c),[])
  def test_justified_cycle_is_allowed(self):
   c=copy.deepcopy(self.registry); e1=c["records"]["dependencies"][0]
-  e1.update(cycle_policy="JUSTIFICATION_REQUIRED",cycle_justification="Synthetic justified cycle for test.")
+  evidence=c["records"]["evidence"][0]
+  evidence.update(maturity_status="SUPPORTED_BY_EVIDENCE",execution_status="PASS",freshness_status="CURRENT")
+  justification={"rationale":"This bounded synthetic cycle is required to represent mutually constrained test fixtures.",
+                 "scope":"Synthetic bootstrap fixture only","consequence":"Rejecting this cycle would remove a deliberately cyclic test model.",
+                 "evidence_refs":["EVD-SYNTHETIC-001"]}
+  e1.update(cycle_policy="JUSTIFICATION_REQUIRED",cycle_justification=justification)
   e2=copy.deepcopy(e1); e2.update(id="DEP-SYNTHETIC-002",source_node="REQ-SYNTHETIC-002",target_node="REQ-SYNTHETIC-001")
   c["records"]["dependencies"].append(e2); c["records"]["requirements"][1]["dependency_refs"]=["DEP-SYNTHETIC-002"]
   self.assertEqual(validate_registry(c),[])
@@ -75,7 +80,7 @@ class RegistryVerificationTests(unittest.TestCase):
   self.assertTrue(any("SOURCE_LOCATION_MISMATCH" in x for x in validate_registry(c)))
  def test_artifact_integrity_digest_must_match_artifact(self):
   c=copy.deepcopy(self.registry); c["records"]["evidence"][0]["integrity_digest"]="b"*64
-  self.assertTrue(any("ARTIFACT_DIGEST_MISMATCH" in x for x in validate_registry(c)))
+  self.assertTrue(any("ARTIFACT_DIGEST_METADATA_MISMATCH" in x for x in validate_registry(c)))
  def test_cycle_justification_is_required_when_policy_demands_it(self):
   c=copy.deepcopy(self.registry); first=c["records"]["dependencies"][0]
   first["cycle_policy"]="JUSTIFICATION_REQUIRED"
@@ -100,9 +105,7 @@ class RegistryVerificationTests(unittest.TestCase):
  def test_artifact_digest_uses_sha256_width(self):
   c=copy.deepcopy(self.registry); c["records"]["evidence"][0]["artifact_identity"]["sha256"]="a"*40
   self.assertTrue(any(x.startswith("SCHEMA ") for x in validate_registry(c)))
- def test_artifact_integrity_digest_must_match_artifact(self):
-  c=copy.deepcopy(self.registry); c["records"]["evidence"][0]["integrity_digest"]="b"*64
-  self.assertTrue(any("ARTIFACT_DIGEST_MISMATCH" in x for x in validate_registry(c)))
+
  def test_audit_record_requires_auditor_creator(self):
   c=copy.deepcopy(self.registry); c["records"]["audits"][0]["created_by"]="ENGINEERING"
   self.assertTrue(any(x.startswith("SCHEMA ") for x in validate_registry(c)))
@@ -113,11 +116,11 @@ class FindingLifecycleGuardTests(unittest.TestCase):
   self.assertFalse(allowed)
  def test_auditor_needs_evidence_to_independently_verify(self):
   denied,_=check_finding_transition("TESTED","INDEPENDENTLY_VERIFIED","AUDITOR")
-  allowed,_=check_finding_transition("TESTED","INDEPENDENTLY_VERIFIED","AUDITOR",["EVD-SYNTHETIC-001"])
+  allowed,_=check_finding_transition("TESTED","INDEPENDENTLY_VERIFIED","AUDITOR",["EVD-SYNTHETIC-001"],identity_verified=True)
   self.assertFalse(denied); self.assertTrue(allowed)
  def test_only_owner_can_accept(self):
   engineer,_=check_finding_transition("OWNER_DECISION_REQUIRED","OWNER_ACCEPTED","ENGINEERING",["EVD-SYNTHETIC-001"])
-  owner,_=check_finding_transition("OWNER_DECISION_REQUIRED","OWNER_ACCEPTED","OWNER",["EVD-SYNTHETIC-001"])
+  owner,_=check_finding_transition("OWNER_DECISION_REQUIRED","OWNER_ACCEPTED","OWNER",["EVD-SYNTHETIC-001"],identity_verified=True)
   self.assertFalse(engineer); self.assertTrue(owner)
  def test_forbidden_transition_does_not_mutate_input(self):
   state="NEW"; allowed,_=check_finding_transition(state,"OWNER_ACCEPTED","OWNER",["EVD-SYNTHETIC-001"])
@@ -147,6 +150,12 @@ class FindingLifecycleGuardTests(unittest.TestCase):
    self.assertEqual(item["source_revision_binding"],"CI_HEAD_SHA")
    self.assertEqual(item["specification_status"],"SPECIFIED")
    self.assertTrue(item["preconditions"] and item["procedure"] and item["evidence_requirements"])
+  def flatten(suite):
+   for case in suite:
+    if isinstance(case,unittest.TestSuite): yield from flatten(case)
+    else: yield case._testMethodName
+  discovered=set(flatten(unittest.defaultTestLoader.discover(str(root/"tests"),pattern="test*.py")))
+  self.assertEqual(set(test_methods),discovered)
  def test_fixture_contains_only_synthetic_sources(self):
   registry=load_json(FIXTURE)
   for source in registry["records"]["sources"]:
