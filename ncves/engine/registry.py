@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from typing import Any, Callable
 from jsonschema import Draft202012Validator, FormatChecker
+from .freshness import compute_evidence_freshness
 
 SCHEMA_PATH = Path(__file__).resolve().parents[1] / "schemas" / "registry.schema.json"
 GROUPS = ("sources", "requirements", "dependencies", "findings", "tests", "evidence", "audits", "decisions")
@@ -69,6 +70,7 @@ def validate_registry(registry: Any, schema: dict[str, Any] | None = None, *,
     findings = {x["id"]:x for x in records["findings"]}
     tests = {x["id"]:x for x in records["tests"]}
     evidence = {x["id"]:x for x in records["evidence"]}
+    computed_freshness = compute_evidence_freshness(registry)
 
     def check(owner: str, field: str, target: str, valid: dict[str, Any]) -> None:
         if target not in valid: errors.append(f"DANGLING_REFERENCE: {owner}.{field} -> {target}")
@@ -93,7 +95,7 @@ def validate_registry(registry: Any, schema: dict[str, Any] | None = None, *,
             resolve_reference(owner, field, target, {"EVIDENCE"})
             if require_current and target in evidence:
                 item = evidence[target]
-                if (item.get("freshness_status") != "CURRENT" or
+                if (item.get("freshness_status") != "CURRENT" or computed_freshness.get(target) != "CURRENT" or
                     item.get("execution_status") not in {"PASS","EXECUTED"} or
                     item.get("maturity_status") == "REJECTED"):
                     errors.append(f"INVALID_AUTHORITY_EVIDENCE: {owner}.{field} -> {target}")
@@ -194,6 +196,8 @@ def validate_registry(registry: Any, schema: dict[str, Any] | None = None, *,
                 errors.append(f"SOURCE_REVISION_MISMATCH: {item['id']} binds a different source revision")
             elif not _same_identity(binding["blob_identity"],source["blob_identity"]):
                 errors.append(f"SOURCE_BLOB_MISMATCH: {item['id']} binds a different source blob")
+        if item.get("provenance",{}).get("kind") != "SYNTHETIC_FIXTURE" and item.get("freshness_status") != computed_freshness.get(item["id"]):
+            errors.append("EVIDENCE_FRESHNESS_MISMATCH: " + item["id"] + " declared=" + str(item.get("freshness_status")) + " computed=" + str(computed_freshness.get(item["id"])))
         artifact,digest=item["artifact_identity"],item["integrity_digest"]
         if artifact is not None and digest is not None and artifact["sha256"] != digest:
             errors.append(f"ARTIFACT_DIGEST_METADATA_MISMATCH: {item['id']} declared digest fields disagree")
