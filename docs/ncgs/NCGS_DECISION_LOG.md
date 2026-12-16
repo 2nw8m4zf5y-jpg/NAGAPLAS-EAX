@@ -147,3 +147,12 @@ Status: EAX RESEARCH CANDIDATE / PARTIAL / OWNER REVIEW REQUIRED / NOT NORMATIVE
 HRA-031 reconciles the stale MTR row with existing T-316 and HRA-012…HRA-016 event-address, append-only store, SQLite, witness and quorum candidates. Their 94 store/witness test methods pass on the current exact EAX HEAD. These candidates do not prove independent witness custody, authenticated checkpoint/receipt, cross-host consensus, production integration or AC-016 end-to-end. Do not select a witness topology or trust-root policy without Owner review.
 
 Status: REGISTER RECONCILIATION VERIFIED / IMPLEMENTATION CANDIDATES PARTIAL / NO NORMATIVE CHANGE.
+
+
+## D-025 — Do not infer NCGS approval or active lifecycle from canonical Markdown alone
+
+Documents main pins the owner-designated canonical NCGS Rev0.3.2 Markdown at `contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md`, blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`. Its §27 points to `contracts/NCGS/NAGAPLAS-CGF-001.meta.json` and `contracts/NCGS/events/`; neither exists in the complete Documents main tree. The unmerged PR #4 branch has candidate schemas but also lacks the metadata sidecar and lifecycle event records.
+
+Under §0 and §27, approval/activation cannot be inferred. Treat source text identity as VERIFIED and lifecycle/approval authority as BLOCKED / NOT VERIFIED. Do not create or populate a metadata sidecar, event chain, approval record or current lifecycle projection without the Owner's explicit source-location and decision authorization.
+
+Status: SOURCE IDENTITY VERIFIED / APPROVAL AND LIFECYCLE NOT VERIFIED / OWNER DECISION REQUIRED / NO NORMATIVE PATCH.

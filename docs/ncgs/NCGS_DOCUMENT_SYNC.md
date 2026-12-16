@@ -369,3 +369,14 @@ All 34 original NCGS Finding IDs were imported as canonical GitHub Issues, with 
 - Documents push run 49428021928/job 152145465222: 13 tests, SUCCESS; PR run 49428030285/job 152145492878: 13 tests, SUCCESS. Both checked out exact Documents HEAD `6400f3a699eaf22bbdda492a0d254a5d7a7cc3de`; logs show all 13 test cases `ok`, `Ran 13 tests`, `OK`.
 - Source Rev0.3.2 and seven normative source schemas remain unchanged. No NCGS acceptance criterion closed, no Owner approval, no implementation authorization, and no merge occurred.
 - Evidence: NCGS-E-122. Change record: NCGS-CHG-062.
+
+
+## 2026-12-16 — HRA-033 canonical source and lifecycle authority reconciliation (E-127)
+
+- Documents main commit `32c829fca9c33a6fcc44867ee819f3586f3a6679`, tree `d216ef507f4fba5a0262f82dac01a659ad8d3b93`.
+- Canonical Markdown: `contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md`, blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`.
+- The EAX Rev0.3.2 candidate-02 snapshot contains the same exact Markdown blob; its previous source manifest referenced Documents PR #4 branch commit `3250d017b83ae67d3f2e97bdfa0fb4641f070054`. New current-main manifest blob: `7780aed4c89b6451d8c56e8e04188c40af539053`.
+- Documents main tree is complete (7 entries); it has no `contracts/NCGS/NAGAPLAS-CGF-001.meta.json`, no `contracts/NCGS/events/` and no NCGS schemas.
+- Documents PR #4 branch HEAD `6400f3a699eaf22bbdda492a0d254a5d7a7cc3de` has 224 entries, seven NCGS schemas and a candidate transition-event schema, but no metadata sidecar or lifecycle event records; PR #4 remains OPEN / DRAFT / UNMERGED.
+- §0 and §27 say approval/activation MUST NOT be inferred when the external metadata/event records are absent or unverifiable. Lifecycle/approval authority is BLOCKED / NOT VERIFIED. No normative source or Documents PR change.
+- T-325 event.actor fields are from a non-merged candidate schema and remain exploratory; no canonical current schema or Owner-approved actor mapping is established.

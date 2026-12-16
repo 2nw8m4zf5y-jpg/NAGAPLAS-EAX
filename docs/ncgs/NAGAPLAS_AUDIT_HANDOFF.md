@@ -469,3 +469,14 @@ Next bounded work: T-325 / F-034 — formalize the distinction and cross-record 
 - Main branches and Documents main remain unchanged. No normative contract/schema changed. MTR remains DRAFT / NOT FROZEN; no NCGS acceptance criterion is closed.
 
 Next bounded priority: continue the high-severity cross-record trust/integration work, beginning with T-320 live exact-pin GitHub resolution and its dependencies across F-026/F-030, while preserving T-321/T-322/T-324 limitations. T-326 semantic revision classification remains queued behind higher-severity independent work. Do not select Owner-controlled policy without explicit approval.
+
+
+## HRA-033 — source authority checkpoint
+
+Canonical text identity is VERIFIED at Documents main `32c829fca9c33a6fcc44867ee819f3586f3a6679`, path `contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md`, blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`. The EAX Rev0.3.2 candidate-02 source snapshot has the same blob. The EAX root source manifest is an older Rev0.3.0 historical snapshot.
+
+The current canonical text points to `contracts/NCGS/NAGAPLAS-CGF-001.meta.json` and `contracts/NCGS/events/`; neither is present in Documents main. The current main tree has no NCGS schemas. The unmerged Documents PR #4 branch has candidate schemas but no metadata sidecar or lifecycle event records. Under §27, NCGS cannot be treated as APPROVED or ACTIVE without those validated external records. Approval/lifecycle state is BLOCKED / NOT VERIFIED.
+
+The event.actor fields used in HRA-032 are from a non-merged PR #4 candidate schema, not a current canonical Documents-main schema. T-325 remains exploratory/PARTIAL. No Documents or EAX main changes were made.
+
+Owner decision required: identify the authoritative location/revision of the NCGS metadata sidecar and append-only lifecycle event chain, and provide or authorize the exact approval/activation records for Rev0.3.2. Until then, do not infer approval, activation, implementation authorization or current actor schema semantics.

@@ -18,7 +18,7 @@ Relevant clauses:
 - §24.3: lifecycle events bind an actor and require valid actor authority.
 - §24.8: AI/automation assistance, provenance, human attestation and prohibitions on AI creating/modifying/signing protected governance records.
 
-The source event schema exposes `actor_id` and `actor_type` (HUMAN/AI/AUTOMATION), but does not define whether that actor is the request initiator, action performer, event creator, record author, persistence writer or signer. HRA-030's `record_author_id` / `author_type` does not resolve that ambiguity.
+The non-merged Documents PR #4 candidate event schema (blob `e512cb71acb13de45d93275512c12441358e8c4d`) and the historical Rev0.3.0 EAX source schema (blob `7c27e786d3094bb8f4a69471e55990bc30102734`) expose `actor_id` and `actor_type` (HUMAN/AI/AUTOMATION), but neither schema is present in Documents main as a current canonical schema. They do not define whether that actor is the request initiator, action performer, event creator, record author, persistence writer or signer. HRA-030's `record_author_id` / `author_type` does not resolve that ambiguity. Accordingly, the actor-field mapping in this candidate is exploratory, not a verified normative interpretation.
 
 ## 2. Research correction
 
@@ -56,3 +56,10 @@ This is a non-normative candidate, not an owner-approved identity/authority mode
 The resolver and signature verifier are injected interfaces. The signature tests use a controlled test oracle, not a production cryptographic trust service. Unit tests do not prove live identity authentication, authority registry trust, key custody, durable persistence or production integration.
 
 No Documents source/schema, EAX main, product repository, lifecycle status or owner decision is changed. F-034 remains OPEN; T-325 is PARTIAL. No NCGS acceptance criterion is closed.
+
+
+## 6. Source-schema authority limitation discovered during whole-contract inspection
+
+The current Documents main tree contains the canonical Markdown only; it does not contain the NCGS metadata sidecar, append-only lifecycle event records or current schema package referenced by the contract. The event schema field names used here are observed in a non-merged PR #4 candidate snapshot and a historical Rev0.3.0 source snapshot. They are not verified as the current normative schema for the Documents-main Rev0.3.2 source. The candidate must remain PARTIAL and exploratory until the Owner establishes the current schema source and the external lifecycle/approval records required by §27.
+
+See HRA-033 / E-127 / D-025. No NCGS approval, activation or implementation authorization is inferred.
