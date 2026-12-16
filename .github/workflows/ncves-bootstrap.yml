@@ -47,12 +47,24 @@ jobs:
         run: |
           set -o pipefail
           python -m ncves.engine.cli validate ncves/fixtures/valid/registry.json 2>&1 | tee ncves-validation.log
+      - name: Verify previous completed run artifact through live GitHub API
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m ncves.engine.cli verify-previous-github-artifact \
+            --current-run-id "$GITHUB_RUN_ID" \
+            --branch "$GITHUB_REF_NAME" \
+            --artifact-name "ncves-bootstrap-evidence" \
+            --workflow-identity "$GITHUB_WORKFLOW" 2>&1 | tee ncves-artifact-verification.log
       - name: Package run evidence
         if: always()
         shell: bash
         run: |
           mkdir -p ncves-evidence
-          for file in ncves-test-gate.log ncves-validation.log; do
+          for file in ncves-test-gate.log ncves-validation.log ncves-artifact-verification.log; do
             if [ -f "$file" ]; then cp "$file" ncves-evidence/; fi
           done
           {

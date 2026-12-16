@@ -4,7 +4,7 @@ import hashlib
 import json
 import re
 import urllib.request
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, quote
 from pathlib import Path
 from typing import Any
 
@@ -101,6 +101,51 @@ class GitHubArtifactBytesResolver:
                     "source_sha":expected_source_sha,"artifact_id":artifact.get("id")}
         except Exception as exc:
             return {"status":"NOT_VERIFIED","reason":f"GITHUB_ARTIFACT_LOOKUP_FAILED:{type(exc).__name__}"}
+
+
+    def verify_previous_completed_run(self,current_run_id: int,branch: str,artifact_name: str,
+                                      expected_workflow_identity: str) -> dict[str,Any]:
+        """Verify the newest prior successful run artifact using authenticated live GitHub APIs."""
+        try:
+            current=self._get_json(f"/repos/{self.repository}/actions/runs/{current_run_id}")
+            workflow_id=current.get("workflow_id")
+            if (current.get("id")!=current_run_id
+                or current.get("repository",{}).get("full_name")!=self.repository
+                or current.get("head_branch")!=branch
+                or current.get("name")!=expected_workflow_identity
+                or current.get("status") not in {"queued","in_progress"}
+                or not isinstance(workflow_id,int)):
+                return {"status":"NOT_VERIFIED","reason":"CURRENT_RUN_IDENTITY_MISMATCH"}
+            query=quote(branch,safe="")
+            runs=self._get_json(
+                f"/repos/{self.repository}/actions/workflows/{workflow_id}/runs"
+                f"?branch={query}&status=success&per_page=100"
+            ).get("workflow_runs",[])
+            candidates=[
+                run for run in runs
+                if run.get("id")!=current_run_id
+                and run.get("workflow_id")==workflow_id
+                and run.get("head_branch")==branch
+                and run.get("status")=="completed"
+                and run.get("conclusion")=="success"
+                and run.get("repository",{}).get("full_name")==self.repository
+                and isinstance(run.get("run_attempt"),int)
+                and isinstance(run.get("head_sha"),str)
+                and re.fullmatch(r"[0-9a-f]{40}",run.get("head_sha",""))
+            ]
+            if not candidates:
+                return {"status":"NOT_VERIFIED","reason":"NO_PRIOR_SUCCESSFUL_RUN_ON_SAME_WORKFLOW_AND_BRANCH"}
+            previous=max(candidates,key=lambda run:(run.get("run_number",0),run.get("created_at","")))
+            result=self.verify(
+                previous["id"],previous["run_attempt"],artifact_name,previous["head_sha"],
+                expected_workflow_identity
+            )
+            if result.get("status")=="VERIFIED":
+                result["previous_run_id"]=previous["id"]
+                result["previous_run_number"]=previous.get("run_number")
+            return result
+        except Exception as exc:
+            return {"status":"NOT_VERIFIED","reason":f"PREVIOUS_RUN_LOOKUP_FAILED:{type(exc).__name__}"}
 
     def __call__(self,evidence: dict) -> dict[str,Any]:
         artifact=evidence.get("artifact_identity")

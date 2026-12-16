@@ -13,6 +13,11 @@ def main(argv=None) -> int:
     artifact=sub.add_parser("compare-artifact-input")
     artifact.add_argument("path"); artifact.add_argument("--expected-sha256",required=True)
     artifact.add_argument("--source-revision",required=True); artifact.add_argument("--expected-source-revision",required=True)
+    previous_artifact=sub.add_parser("verify-previous-github-artifact")
+    previous_artifact.add_argument("--current-run-id",type=int,required=True)
+    previous_artifact.add_argument("--branch",required=True)
+    previous_artifact.add_argument("--artifact-name",required=True)
+    previous_artifact.add_argument("--workflow-identity",required=True)
     github_artifact=sub.add_parser("verify-github-artifact")
     github_artifact.add_argument("--run-id",type=int,required=True)
     github_artifact.add_argument("--run-attempt",type=int,required=True)
@@ -21,6 +26,15 @@ def main(argv=None) -> int:
     github_artifact.add_argument("--workflow-identity",required=True)
     args=parser.parse_args(argv)
     token,repository=os.environ.get("GITHUB_TOKEN"),os.environ.get("GITHUB_REPOSITORY")
+    if args.command=="verify-previous-github-artifact":
+        if not token or not repository:
+            print("ARTIFACT_NOT_VERIFIED: GITHUB_TOKEN and GITHUB_REPOSITORY are required",file=sys.stderr); return 2
+        resolver=GitHubArtifactBytesResolver(repository,token)
+        result=resolver.verify_previous_completed_run(
+            args.current_run_id,args.branch,args.artifact_name,args.workflow_identity)
+        print(f"NCVES_ARTIFACT_{result['status']} reason={result['reason']} "
+              f"previous_run_id={result.get('previous_run_id')} actual_sha256={result.get('actual_sha256')}")
+        return 0 if result["status"]=="VERIFIED" else 1
     if args.command=="compare-artifact-input":
         try:
             result=verify_artifact_bytes(read_artifact_bytes(args.path),args.expected_sha256,

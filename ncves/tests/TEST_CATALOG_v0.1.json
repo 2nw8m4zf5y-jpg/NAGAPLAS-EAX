@@ -2279,6 +2279,36 @@
         "Job conclusion",
         "Test log showing method result"
       ]
+    },
+    {
+      "test_id": "NCVES-T-082",
+      "requirement_refs": [
+        "NBR-006",
+        "NBR-010"
+      ],
+      "test_method": "test_github_artifact_resolver_verifies_previous_completed_run",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "A prior successful completed run with an evidence artifact and a currently running workflow invocation"
+      ],
+      "input_fixture": "Mocked authenticated GitHub Actions current-run metadata, prior-run list, artifact metadata and archive bytes",
+      "procedure": [
+        "Execute test_github_artifact_resolver_verifies_previous_completed_run through the fail-closed unittest gate"
+      ],
+      "expected_result": "The verifier selects only the latest prior completed successful run from the same workflow and branch, then verifies run identity, source SHA and actual artifact archive bytes against GitHub metadata.",
+      "failure_condition": "Current, failed, unrelated-workflow, other-branch, missing or tampered artifact evidence is accepted.",
+      "oracle": "Explicit expected prior run ID, workflow ID, branch, source SHA, artifact ID and independently computed SHA-256.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Prior run ID and head SHA",
+        "Artifact ID and GitHub digest",
+        "Job conclusion and live resolver output"
+      ]
     }
   ]
 }

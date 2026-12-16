@@ -548,4 +548,41 @@ class RemediationVerificationTests(unittest.TestCase):
             request,None,302,"Found",{},"https://api.github.com/archive/redirected")
         self.assertTrue(redirected.has_header("Authorization"))
 
+
+    def test_github_artifact_resolver_verifies_previous_completed_run(self):
+        import hashlib
+        from ncves.engine.integrity import GitHubArtifactBytesResolver
+        archive=b"previous completed GitHub Actions artifact"
+        digest=hashlib.sha256(archive).hexdigest()
+        current={"id":100,"repository":{"full_name":"owner/repo"},"head_branch":"feature/ncves",
+                 "name":"NCVES Bootstrap Verification (Research)","workflow_id":456,
+                 "status":"in_progress"}
+        previous={"id":99,"run_number":84,"run_attempt":1,"repository":{"full_name":"owner/repo"},
+                  "head_branch":"feature/ncves","name":"NCVES Bootstrap Verification (Research)",
+                  "workflow_id":456,"status":"completed","conclusion":"success","head_sha":"a"*40}
+        other_branch={**previous,"id":98,"run_number":100,"head_branch":"main","head_sha":"b"*40}
+        other_workflow={**previous,"id":97,"run_number":101,"workflow_id":999,"head_sha":"c"*40}
+        class FakeResolver(GitHubArtifactBytesResolver):
+            def _get_json(self,path):
+                if path.endswith("/actions/runs/100"): return current
+                if "/actions/workflows/456/runs?" in path:
+                    return {"workflow_runs":[current,other_branch,other_workflow,previous]}
+                if path.endswith("/actions/runs/99"):
+                    return {"id":99,"run_attempt":1,"repository":{"full_name":"owner/repo"},
+                            "head_sha":"a"*40,"status":"completed","conclusion":"success",
+                            "name":"NCVES Bootstrap Verification (Research)","workflow_id":456,
+                            "path":".github/workflows/ncves-bootstrap.yml"}
+                if path.endswith("/actions/runs/99/artifacts?per_page=100"):
+                    return {"artifacts":[{"id":7,"name":"ncves-bootstrap-evidence","digest":"sha256:"+digest,
+                        "expired":False,"size_in_bytes":len(archive),
+                        "archive_download_url":"https://api.github.com/archive"}]}
+                raise AssertionError(path)
+            def _get_bytes(self,url): return archive
+        result=FakeResolver("owner/repo","read-token").verify_previous_completed_run(
+            100,"feature/ncves","ncves-bootstrap-evidence","NCVES Bootstrap Verification (Research)")
+        self.assertEqual(result["status"],"VERIFIED")
+        self.assertEqual(result["previous_run_id"],99)
+        self.assertEqual(result["source_sha"],"a"*40)
+        self.assertEqual(result["artifact_id"],7)
+
 if __name__=="__main__": unittest.main()
