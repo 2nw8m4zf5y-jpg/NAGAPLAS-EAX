@@ -18,14 +18,14 @@ This phase builds and verifies NCVES itself. The implementation and fixtures use
 - Deterministic cross-record ID and reference checks.
 - Dependency cycle-policy validation.
 - Pure finding-lifecycle and actor/evidence guard.
-- Synthetic positive fixture and adversarial unit tests.
+- Synthetic positive fixture and adversarial unit tests with an empty/skipped-suite fail-closed gate.
 - Research-only GitHub Actions workflow with read-only permissions.
 
 ## Run locally
 
 \`\`\`sh
 python3 -m pip install -r ncves/requirements-dev.txt
-python3 -m unittest discover -s ncves/tests -v
+python3 -m ncves.engine.test_gate
 python3 -m ncves.engine.cli validate ncves/fixtures/valid/registry.json
 \`\`\`
 

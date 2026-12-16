@@ -33,7 +33,7 @@ The initial registry uses JSON Schema Draft 2020-12. Eight typed record classes 
 
 Git commit SHA and Git blob SHA are 40-character Git object identifiers. Artifact SHA-256 is a 64-character digest of artifact bytes. Workflow run IDs and check-run IDs are separate integer identities. Synthetic fixture identities are explicitly typed and cannot be mistaken for Git identities.
 
-The first registry implementation checks entity-specific ID prefixes, global uniqueness, dangling references, exact source revision/blob bindings, artifact digest consistency, owner/Auditor/Verification evidence events, and dependency endpoints. Cycle detection examines all edges before applying per-edge policy, so a PERMITTED edge cannot hide a cycle containing a PROHIBITED edge. A cycle is rejected when any edge prohibits it; otherwise JUSTIFICATION_REQUIRED edges need a sufficient justification. (The first executable cycle check is deliberately limited to prohibited/permission-classified cycles.)
+The first registry implementation checks entity-specific ID prefixes, global uniqueness, dangling references, exact source revision/blob bindings, artifact digest consistency, owner/Auditor/Verification evidence events, and dependency endpoints. Cycle detection examines all edges before applying per-edge policy, so a PERMITTED edge cannot hide a cycle containing a PROHIBITED edge. A cycle is rejected when any edge prohibits it; otherwise JUSTIFICATION_REQUIRED edges need a sufficient justification. The test gate rejects empty suites, skipped tests, expected failures, and unexpected successes. (The first executable cycle check is deliberately limited to prohibited/permission-classified cycles.)
 
 ## 4. Verification layers and implementation status
 
@@ -66,7 +66,7 @@ Freshness is dependency-aware in the target design. The initial schema records C
 
 ## 7. GitHub workflow and security
 
-The bootstrap workflow is research-only and push-triggered on the dedicated research branch. It uses read-only repository permissions, a pinned checkout action, no secrets, no privileged artifact execution, and no production enforcement. It runs the finite unit suite and validates the synthetic registry fixture. A workflow file alone is not evidence that CI ran.
+The bootstrap workflow is research-only and push-triggered on the dedicated research branch. It uses read-only repository permissions, a pinned checkout action, no secrets, no privileged artifact execution, and no production enforcement. It pins checkout and Python setup Actions to verified full commit SHAs, runs the fail-closed finite unit suite, rejects empty/skipped suites, and validates the synthetic registry fixture. A workflow file alone is not evidence that CI ran.
 
 The workflow is not a required check and does not change repository rulesets. No workflow-dispatch capability is assumed.
 

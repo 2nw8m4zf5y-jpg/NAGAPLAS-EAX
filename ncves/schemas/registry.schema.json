@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://nagaplas.example/ncves/schemas/registry.schema.json",
+  "$id": "urn:nagaplas:ncves:schema:registry:0.1.0",
   "title": "NCVES typed registry",
   "description": "Phase A typed registry; synthetic fixtures only.",
   "type": "object",

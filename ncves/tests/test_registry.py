@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 from ncves.engine.lifecycle import check_finding_transition
 from ncves.engine.registry import load_json, validate_registry
+from ncves.engine.test_gate import has_nonempty_suite
 
 FIXTURE=Path(__file__).resolve().parents[1]/"fixtures"/"valid"/"registry.json"
 
@@ -48,6 +49,19 @@ class RegistryVerificationTests(unittest.TestCase):
   e2=copy.deepcopy(e1); e2.update(id="DEP-SYNTHETIC-002",source_node="REQ-SYNTHETIC-002",target_node="REQ-SYNTHETIC-001")
   c["records"]["dependencies"].append(e2); c["records"]["requirements"][1]["dependency_refs"]=["DEP-SYNTHETIC-002"]
   self.assertEqual(validate_registry(c),[])
+ def test_empty_suite_is_not_success(self): self.assertFalse(has_nonempty_suite(0)); self.assertTrue(has_nonempty_suite(1))
+ def test_exact_source_path_binding_is_required(self):
+  c=copy.deepcopy(self.registry); c["records"]["requirements"][0]["exact_source_location"]["path"]="different.md"
+  self.assertTrue(any("SOURCE_LOCATION_MISMATCH" in x for x in validate_registry(c)))
+ def test_artifact_integrity_digest_must_match_artifact(self):
+  c=copy.deepcopy(self.registry); c["records"]["evidence"][0]["integrity_digest"]="b"*64
+  self.assertTrue(any("ARTIFACT_DIGEST_MISMATCH" in x for x in validate_registry(c)))
+ def test_cycle_justification_is_required_when_policy_demands_it(self):
+  c=copy.deepcopy(self.registry); first=c["records"]["dependencies"][0]
+  first["cycle_policy"]="JUSTIFICATION_REQUIRED"
+  edge=copy.deepcopy(first); edge.update(id="DEP-SYNTHETIC-002",source_node="REQ-SYNTHETIC-002",target_node="REQ-SYNTHETIC-001",cycle_justification="Sufficient synthetic justification.")
+  c["records"]["dependencies"].append(edge); c["records"]["requirements"][1]["dependency_refs"]=["DEP-SYNTHETIC-002"]
+  self.assertTrue(any("UNJUSTIFIED_CYCLE" in x for x in validate_registry(c)))
  def test_owner_decision_is_owner_only(self):
   c=copy.deepcopy(self.registry); c["records"]["decisions"][0].update(status="OWNER_ACCEPTED",decision_actor="ENGINEERING")
   self.assertTrue(any(x.startswith("SCHEMA ") for x in validate_registry(c)))
