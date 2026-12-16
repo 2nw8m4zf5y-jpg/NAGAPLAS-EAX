@@ -216,16 +216,20 @@ class RemediationVerificationTests(unittest.TestCase):
         self.assertEqual(code,2); self.assertIn("runner failed",errors)
 
     def test_traceability_ids_and_audited_mappings_are_consistent(self):
-        text=(ROOT/"architecture"/"NCVES_DELIVERABLE_TRACEABILITY_v0.1.md").read_text(encoding="utf-8")
-        rows=[line for line in text.splitlines() if line.startswith("| NCVES-")]
-        ids={line.split("|")[1].strip() for line in rows}
-        self.assertEqual(ids,{f"NCVES-{i:03d}" for i in range(1,21)})
-        expected={"NCVES-010":"GitHub Integration and Workflow Security",
-                  "NCVES-014":"Regression and Cross-Source Verification Design",
-                  "NCVES-018":"EAX Continuity and Archive Integration"}
-        for row in rows:
-            parts=[p.strip() for p in row.split("|")]
-            if parts[1] in expected: self.assertEqual(parts[2],expected[parts[1]])
+        import re
+        trace=(ROOT/"architecture"/"NCVES_DELIVERABLE_TRACEABILITY_v0.1.md").read_text(encoding="utf-8")
+        mandate=(ROOT/"NCVES_Architecture_Mandate_v2.2.md").read_text(encoding="utf-8")
+        mandate_map={}
+        for line in mandate.splitlines():
+            match=re.match(r"^(NCVES-\\d{3}) — (.+)$",line.strip())
+            if match: mandate_map[match.group(1)]=match.group(2)
+        trace_map={}
+        for line in trace.splitlines():
+            if line.startswith("| NCVES-"):
+                parts=[part.strip() for part in line.split("|")]
+                trace_map[parts[1]]=parts[2]
+        self.assertEqual(set(mandate_map),{f"NCVES-{i:03d}" for i in range(1,21)})
+        self.assertEqual(trace_map,mandate_map)
 
  
     def test_source_adapter_returns_exact_commit_and_blob_identity(self):
