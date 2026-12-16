@@ -36,13 +36,16 @@ def main(argv=None) -> int:
         print(f"NCVES_ARTIFACT_{result['status']} reason={result['reason']} actual_sha256={result.get('actual_sha256')}")
         return 0 if result["status"]=="VERIFIED" else 1
     try:
-        authority_resolver=None; artifact_resolver=None
+        authority_resolver=None; artifact_resolver=None; archive_resolver=None
         if token and repository:
             from .authority import GitHubActionsAuthorityResolver
+            from .sources import GitHubReadOnlySourceAdapter
+            from .eax_archive import EAXArchiveAdapter
             authority_resolver=GitHubActionsAuthorityResolver(repository,token)
             artifact_resolver=GitHubArtifactBytesResolver(repository,token)
+            archive_resolver=EAXArchiveAdapter(GitHubReadOnlySourceAdapter(repository,token)).verify_binding
         errors=validate_file(args.registry,args.schema,authority_resolver=authority_resolver,
-                             artifact_bytes_resolver=artifact_resolver)
+                             artifact_bytes_resolver=artifact_resolver,archive_resolver=archive_resolver)
     except Exception as exc:
         print(f"VALIDATION_ERROR: {type(exc).__name__}: {exc}",file=sys.stderr); return 2
     if errors:
