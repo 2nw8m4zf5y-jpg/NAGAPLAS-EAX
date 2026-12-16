@@ -54,7 +54,7 @@ def _schema_errors(value: Mapping[str, Any], schema: Mapping[str, Any], label: s
         errors = []
         for issue in validator.iter_errors(value):
             location = "/".join(str(part) for part in issue.absolute_path)
-            errors.append(f"{label}_SCHEMA_INVALID:{location}:{issue.validator}")
+            errors.append(f"{label}_SCHEMA_INVALID:{location}:{issue.validator}:{issue.message}")
         return tuple(sorted(set(errors)))
     except Exception as exc:
         return (f"{label}_SCHEMA_VALIDATION_FAILED:{type(exc).__name__}",)

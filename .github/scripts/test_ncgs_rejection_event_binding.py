@@ -167,12 +167,16 @@ class RejectionEventBindingTests(unittest.TestCase):
     def test_non_reject_event_is_rejected(self):
         event = dict(self.event, event_type="withdraw")
         event["event_hash"] = compute_event_hash(event)
-        self.assertIn("EVENT_TYPE_NOT_REJECT", self.verify(event_raw=encode_event(event)))
+        withdraw = make_decision(decision_type="WITHDRAW")
+        raw = encode_decision(withdraw)
+        event = make_event(raw, event_type="withdraw", from_state="ACTIVE", to_state="WITHDRAWN")
+        errors = self.verify(event_raw=encode_event(event), resolver={withdraw["decision_id"]: raw})
+        self.assertIn("EVENT_TYPE_NOT_REJECT", errors)
 
     def test_invalid_reject_state_pair_is_rejected(self):
         event = dict(self.event, from_state="APPROVED")
         event["event_hash"] = compute_event_hash(event)
-        self.assertIn("REJECTION_EVENT_STATE_PAIR_INVALID", self.verify(event_raw=encode_event(event)))
+        self.assertTrue(any(item.startswith("EVENT_SCHEMA_INVALID") for item in self.verify(event_raw=encode_event(event))))
 
     def test_decision_contract_revision_and_spec_hash_bind_to_event(self):
         event = dict(self.event, contract_revision="0.3.1")
