@@ -50,10 +50,13 @@ class GitHubArtifactBytesResolver:
         return self._request(url)
 
     def verify(self,run_id: int,run_attempt: int,artifact_name: str,expected_source_sha: str,
-               expected_digest: str|None=None,expected_size: int|None=None) -> dict[str,Any]:
+               expected_workflow_identity: str,expected_digest: str|None=None,expected_size: int|None=None) -> dict[str,Any]:
         try:
             run=self._get_json(f"/repos/{self.repository}/actions/runs/{run_id}")
-            if (run.get("id")!=run_id or run.get("run_attempt")!=run_attempt
+            workflow_path=(run.get("path") or "").split("@",1)[0]
+            workflow_ids={run.get("name"),workflow_path,str(run.get("workflow_id"))}
+            if (not expected_workflow_identity or expected_workflow_identity not in workflow_ids
+                or run.get("id")!=run_id or run.get("run_attempt")!=run_attempt
                 or run.get("repository",{}).get("full_name")!=self.repository
                 or run.get("head_sha")!=expected_source_sha
                 or run.get("status")!="completed" or run.get("conclusion")!="success"):
@@ -94,4 +97,4 @@ class GitHubArtifactBytesResolver:
         if len(bindings)!=1:
             return {"status":"NOT_VERIFIED","reason":"SOURCE_COMMIT_BINDING_MISSING_OR_AMBIGUOUS"}
         return self.verify(evidence.get("run_id"),evidence.get("run_attempt"),artifact.get("name"),
-                           next(iter(bindings)),artifact.get("sha256"),artifact.get("size_bytes"))
+                           next(iter(bindings)),evidence.get("workflow_identity"),artifact.get("sha256"),artifact.get("size_bytes"))
