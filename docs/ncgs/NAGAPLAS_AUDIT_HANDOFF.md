@@ -520,3 +520,17 @@ Owner decision required: identify the authoritative location/revision of the NCG
 - T-321 PARTIAL; F-032 HIGH / OPEN. HRA-033 source authority gap still prevents treating any synthetic or candidate record as the canonical lifecycle record.
 - Register/report synchronization commit: `b49c3deda52e754b2c20f78e270a62729c946f03`. Final exact-head CI still to be checked after handoff refresh.
 - Next bounded work: T-322 / F-028 cryptographic reviewer signature verification and trusted-key registry binding, while preserving unresolved authority/key custody. T-324 event-store/witness production integration remains a parallel high-priority blocked track.
+
+
+## HRA-035 final verification and next handoff
+
+Last exact verified implementation/test HEAD: `0821e8ea5e471198f588b82a7fab2c1b588c032b`.
+Last exact verified register/research HEAD before this handoff-only update: `1035f5102ad7ab3ed19209f220f8e1888d9f6d34`.
+
+- Push 49731083164/job 153197091742: 811 tests, SUCCESS; checked-out SHA exactly `1035f5102ad7ab3ed19209f220f8e1888d9f6d34`; both live exact-pin tests PASS.
+- NCGS PR 49731091677/job 153197117747: 839 tests, SUCCESS; `PR_HEAD_SHA` exactly `1035f5102ad7ab3ed19209f220f8e1888d9f6d34`; merge checkout `e8b6f377ee2b6a2d01a692fa5b4e801f6dc1b73c`, parents main `65627f204275f984e2b133f7a7e912062b7a4a4c` + tested branch HEAD; both live tests PASS.
+- GigaChat validation 49731091689/job 153197118623: 839 tests, SUCCESS; both live tests SKIPPED because no read token; analyze job 153197121280 SKIPPED.
+- HRA-035 / E-129 records the T-321 live schema/policy integration. The records are synthetic in-memory fixtures; real Documents metadata/event records and independent trusted-pin root remain NOT VERIFIED.
+- F-032 / Issue #126 remains HIGH / OPEN / PARTIALLY CORRECTED IN EAX CANDIDATE. F-026 / Issue #153 remains HIGH / OPEN / PARTIAL. F-034 / Issue #160 remains HIGH / OPEN / PARTIAL. No auditor closure and no Owner acceptance.
+- Next bounded task: T-322 / F-028 cryptographic reviewer-signature verification and trusted-key registry binding; inspect the full existing HRA-028/HRA-029 evidence before changing code. Keep T-324 event-store/witness production integration open as a separate track.
+- This handoff update is documentation-only; it does not change implementation, tests, source authority or any previous evidence. The new handoff commit must still receive its own exact-head CI before delivery.
