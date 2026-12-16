@@ -1,0 +1,229 @@
+from __future__ import annotations
+import copy
+import hashlib
+import io
+import unittest
+from contextlib import redirect_stdout, redirect_stderr
+from unittest.mock import patch
+from pathlib import Path
+from ncves.engine.integrity import verify_artifact_bytes
+from ncves.engine.registry import load_json, validate_registry
+from ncves.engine.test_gate import main as gate_main
+
+ROOT = Path(__file__).resolve().parents[1]
+FIXTURE = ROOT / "fixtures" / "valid" / "registry.json"
+
+
+class FakeSuite:
+    def __init__(self, count): self.count = count
+    def countTestCases(self): return self.count
+
+
+class FakeLoader:
+    def __init__(self, count): self.count = count
+    def discover(self, *args, **kwargs): return FakeSuite(self.count)
+
+
+class FakeResult:
+    def __init__(self, *, tests_run=1, skipped=(), expected=(), unexpected=(), failures=(), errors=(), successful=True):
+        self.testsRun = tests_run
+        self.skipped = list(skipped)
+        self.expectedFailures = list(expected)
+        self.unexpectedSuccesses = list(unexpected)
+        self.failures = list(failures)
+        self.errors = list(errors)
+        self._successful = successful
+    def wasSuccessful(self): return self._successful
+
+
+class FakeRunner:
+    def __init__(self, result, *, emit=True, exception=None, **kwargs):
+        self.result, self.emit, self.exception = result, emit, exception
+        self.stream = kwargs["stream"]
+    def run(self, suite):
+        if self.exception: raise self.exception
+        if self.emit: self.stream.write("Ran synthetic tests\\nOK\\n")
+        return self.result
+
+
+class RemediationVerificationTests(unittest.TestCase):
+    def setUp(self): self.registry = load_json(FIXTURE)
+
+    def _current_evidence(self, candidate):
+        candidate["records"]["evidence"][0].update(
+            maturity_status="SUPPORTED_BY_EVIDENCE", execution_status="PASS", freshness_status="CURRENT"
+        )
+
+    def test_reference_resolver_rejects_dangling_history_evidence(self):
+        candidate=copy.deepcopy(self.registry)
+        candidate["records"]["sources"][0]["history"][0]["evidence_refs"]=["EVD-MISSING-001"]
+        self.assertTrue(any("DANGLING_REFERENCE" in e and "history.evidence_refs" in e for e in validate_registry(candidate)))
+
+    def test_reference_resolver_rejects_wrong_type_predecessor(self):
+        candidate=copy.deepcopy(self.registry)
+        candidate["records"]["requirements"][0]["revision_lineage"]=[{
+            "revision":{"kind":"SYNTHETIC","value":"synthetic-next"},"change_class":"MODIFIED",
+            "predecessor_ids":["EVD-SYNTHETIC-001"]}]
+        self.assertTrue(any("REFERENCE_TYPE_MISMATCH" in e and "predecessor_ids" in e for e in validate_registry(candidate)))
+
+    def test_reference_resolver_rejects_superseded_source_for_active_requirement(self):
+        candidate=copy.deepcopy(self.registry)
+        candidate["records"]["sources"][0]["source_status"]="SUPERSEDED"
+        self.assertTrue(any("INVALID_REFERENCE_TARGET" in e for e in validate_registry(candidate)))
+
+    def test_reference_resolver_checks_source_supersession_and_dependency_evidence(self):
+        candidate=copy.deepcopy(self.registry)
+        candidate["records"]["sources"][0]["supersession_links"]=["SRC-MISSING-001"]
+        candidate["records"]["dependencies"][0]["evidence_refs"]=["EVD-MISSING-002"]
+        errors=validate_registry(candidate)
+        self.assertTrue(any("supersession_links" in e and "DANGLING_REFERENCE" in e for e in errors))
+        self.assertTrue(any("DANGLING_REFERENCE" in e and "evidence_refs" in e for e in errors))
+
+    def test_reference_resolver_checks_finding_test_audit_and_decision_links(self):
+        candidate=copy.deepcopy(self.registry)
+        candidate["records"]["findings"][0]["evidence_refs"]=["EVD-MISSING-003"]
+        candidate["records"]["tests"][0]["evidence_refs"]=["EVD-MISSING-004"]
+        candidate["records"]["audits"][0]["evidence_refs"]=["EVD-MISSING-005"]
+        candidate["records"]["decisions"][0]["subject_refs"]=["REQ-MISSING-006"]
+        errors=validate_registry(candidate)
+        self.assertGreaterEqual(sum("DANGLING_REFERENCE" in e for e in errors),4)
+
+    def test_authority_promotion_requires_authenticated_identity(self):
+        candidate=copy.deepcopy(self.registry); self._current_evidence(candidate)
+        req=candidate["records"]["requirements"][0]; req["maturity_status"]="VERIFIED"
+        req["history"].append({"event_id":"EVT-VERIFIED-001","event_type":"VERIFIED","actor":"VERIFICATION",
+            "timestamp":"2026-12-16T00:01:00Z","evidence_refs":["EVD-SYNTHETIC-001"],"previous_event_hash":None})
+        self.assertTrue(any("VERIFICATION_AUTHORITY_UNVERIFIED" in e for e in validate_registry(candidate)))
+
+    def test_forged_auditor_role_is_not_authenticated_by_label(self):
+        candidate=copy.deepcopy(self.registry); self._current_evidence(candidate)
+        audit=candidate["records"]["audits"][0]; audit["maturity_status"]="INDEPENDENTLY_VERIFIED"
+        audit["history"].append({"event_id":"EVT-AUDIT-001","event_type":"INDEPENDENTLY_VERIFIED","actor":"AUDITOR",
+            "timestamp":"2026-12-16T00:01:00Z","evidence_refs":["EVD-SYNTHETIC-001"],"previous_event_hash":None})
+        self.assertTrue(any("AUDITOR_AUTHORITY_UNVERIFIED" in e for e in validate_registry(candidate)))
+
+    def test_forged_owner_identity_is_rejected(self):
+        candidate=copy.deepcopy(self.registry); self._current_evidence(candidate)
+        req=candidate["records"]["requirements"][0]; req["maturity_status"]="OWNER_APPROVED"
+        req["history"].append({"event_id":"EVT-OWNER-001","event_type":"OWNER_APPROVED","actor":"OWNER",
+            "timestamp":"2026-12-16T00:01:00Z","evidence_refs":["EVD-SYNTHETIC-001"],"previous_event_hash":None,
+            "actor_identity":{"provider":"GITHUB_ACTIONS","repository":"owner/repo","run_id":7,"run_attempt":1,
+            "actor_login":"forged","actor_id":"999","head_sha":"a"*40,"workflow_path":".github/workflows/ncves-bootstrap.yml","event_name":"push"}})
+        resolver=lambda actor, identity, record, event: False
+        self.assertTrue(any("OWNER_AUTHORITY_UNVERIFIED" in e for e in validate_registry(candidate,authority_resolver=resolver)))
+
+    def test_valid_owner_identity_is_accepted_by_authority_resolver(self):
+        candidate=copy.deepcopy(self.registry); self._current_evidence(candidate)
+        req=candidate["records"]["requirements"][0]; req["maturity_status"]="OWNER_APPROVED"
+        req["history"].append({"event_id":"EVT-OWNER-002","event_type":"OWNER_APPROVED","actor":"OWNER",
+            "timestamp":"2026-12-16T00:01:00Z","evidence_refs":["EVD-SYNTHETIC-001"],"previous_event_hash":None,
+            "actor_identity":{"provider":"GITHUB_ACTIONS","repository":"owner/repo","run_id":7,"run_attempt":1,
+            "actor_login":"repo-owner","actor_id":"100","head_sha":"a"*40,"workflow_path":".github/workflows/ncves-bootstrap.yml","event_name":"push"}})
+        resolver=lambda actor, identity, record, event: actor=="OWNER" and identity["actor_id"]=="100"
+        errors=validate_registry(candidate,authority_resolver=resolver)
+        self.assertFalse(any("OWNER_AUTHORITY_UNVERIFIED" in e for e in errors))
+
+    def test_artifact_bytes_match_independent_sha256_oracle(self):
+        payload=b"NCVES artifact bytes"
+        expected=hashlib.sha256(payload).hexdigest()
+        result=verify_artifact_bytes(payload,expected,source_revision="rev-A",expected_source_revision="rev-A")
+        self.assertEqual(result["status"],"VERIFIED")
+        self.assertEqual(result["actual_sha256"],expected)
+
+    def test_modified_artifact_bytes_are_rejected(self):
+        expected=hashlib.sha256(b"original").hexdigest()
+        result=verify_artifact_bytes(b"modified",expected)
+        self.assertEqual(result["status"],"FAILED")
+        self.assertNotEqual(result["actual_sha256"],expected)
+
+    def test_digest_strings_without_artifact_bytes_are_not_verified(self):
+        self.assertEqual(verify_artifact_bytes(None,"a"*64)["status"],"NOT_VERIFIED")
+
+    def test_artifact_verification_rejects_source_revision_mismatch(self):
+        result=verify_artifact_bytes(b"bytes",hashlib.sha256(b"bytes").hexdigest(),
+                                     source_revision="rev-A",expected_source_revision="rev-B")
+        self.assertEqual(result["status"],"NOT_VERIFIED")
+        self.assertEqual(result["reason"],"SOURCE_REVISION_MISMATCH")
+
+    def test_artifact_verification_rejects_invalid_expected_digest(self):
+        self.assertEqual(verify_artifact_bytes(b"bytes","not-a-digest")["status"],"NOT_VERIFIED")
+
+    def test_cycle_justification_requires_structured_evidence(self):
+        candidate=copy.deepcopy(self.registry); first=candidate["records"]["dependencies"][0]
+        first["cycle_policy"]="JUSTIFICATION_REQUIRED"
+        reverse=copy.deepcopy(first); reverse.update(id="DEP-SYNTHETIC-002",source_node="REQ-SYNTHETIC-002",
+            target_node="REQ-SYNTHETIC-001",cycle_justification="xxxxxxxxxxxx meaningless filler")
+        candidate["records"]["dependencies"].append(reverse)
+        self.assertTrue(any("UNJUSTIFIED_CYCLE" in e for e in validate_registry(candidate)))
+
+    def test_independent_oracle_rejects_dangling_and_wrong_typed_lineage(self):
+        candidate=copy.deepcopy(self.registry)
+        candidate["records"]["sources"][0]["history"][0]["evidence_refs"]=["EVD-ABSENT-001"]
+        candidate["records"]["requirements"][0]["revision_lineage"]=[{
+            "revision":{"kind":"SYNTHETIC","value":"synthetic-r2"},"change_class":"MODIFIED",
+            "predecessor_ids":["EVD-SYNTHETIC-001"]}]
+        groups={"sources":"SOURCE","requirements":"REQUIREMENT","dependencies":"DEPENDENCY",
+                "findings":"FINDING","tests":"TEST_SPEC","evidence":"EVIDENCE","audits":"AUDIT","decisions":"DECISION"}
+        objects={item["id"]:kind for group,kind in groups.items() for item in candidate["records"][group]}
+        oracle=[]
+        for ref in candidate["records"]["sources"][0]["history"][0]["evidence_refs"]:
+            if objects.get(ref)!="EVIDENCE": oracle.append(("EVIDENCE",ref))
+        for ref in candidate["records"]["requirements"][0]["revision_lineage"][0]["predecessor_ids"]:
+            if objects.get(ref)!="REQUIREMENT": oracle.append(("REQUIREMENT",ref))
+        self.assertEqual(set(oracle),{("EVIDENCE","EVD-ABSENT-001"),("REQUIREMENT","EVD-SYNTHETIC-001")})
+        errors=validate_registry(candidate)
+        self.assertTrue(any("DANGLING_REFERENCE" in e for e in errors))
+        self.assertTrue(any("REFERENCE_TYPE_MISMATCH" in e for e in errors))
+
+    def _run_gate(self,result,*,discovered=1,emit=True,exception=None):
+        output,errors=io.StringIO(),io.StringIO()
+        with patch("ncves.engine.test_gate.unittest.TestLoader",lambda:FakeLoader(discovered)), patch(
+            "ncves.engine.test_gate.unittest.TextTestRunner",
+            lambda **kw:FakeRunner(result,emit=emit,exception=exception,**kw)), redirect_stdout(output), redirect_stderr(errors):
+            code=gate_main()
+        return code,output.getvalue(),errors.getvalue()
+
+    def test_gate_main_rejects_empty_suite(self):
+        output,errors=io.StringIO(),io.StringIO()
+        with patch("ncves.engine.test_gate.unittest.TestLoader",lambda:FakeLoader(0)),redirect_stdout(output),redirect_stderr(errors):
+            code=gate_main()
+        self.assertEqual(code,2); self.assertIn("empty",errors.getvalue())
+
+    def test_gate_main_rejects_skipped_tests(self):
+        code,_,errors=self._run_gate(FakeResult(skipped=[("case","reason")]))
+        self.assertEqual(code,1); self.assertIn("skipped=1",errors)
+
+    def test_gate_main_rejects_expected_failures_and_unexpected_successes(self):
+        for result in (FakeResult(expected=[("case","reason")]),FakeResult(unexpected=[("case","reason")])):
+            self.assertEqual(self._run_gate(result)[0],1)
+
+    def test_gate_main_rejects_discovered_executed_mismatch_and_malformed_result(self):
+        self.assertEqual(self._run_gate(FakeResult(tests_run=0),discovered=1)[0],1)
+        code,_,errors=self._run_gate(object())
+        self.assertEqual(code,2); self.assertIn("malformed",errors)
+
+    def test_gate_main_rejects_missing_output_and_interrupted_execution(self):
+        code,_,errors=self._run_gate(FakeResult(),emit=False)
+        self.assertEqual(code,2); self.assertIn("missing test output",errors)
+        code,_,errors=self._run_gate(FakeResult(),exception=KeyboardInterrupt())
+        self.assertEqual(code,130); self.assertIn("interrupted",errors)
+
+    def test_gate_main_rejects_runner_failures_and_runner_exceptions(self):
+        self.assertEqual(self._run_gate(FakeResult(successful=False,failures=[("case","failure")]))[0],1)
+        code,_,errors=self._run_gate(FakeResult(),exception=RuntimeError("runner failed"))
+        self.assertEqual(code,2); self.assertIn("runner failed",errors)
+
+    def test_traceability_ids_and_audited_mappings_are_consistent(self):
+        text=(ROOT/"architecture"/"NCVES_DELIVERABLE_TRACEABILITY_v0.1.md").read_text(encoding="utf-8")
+        rows=[line for line in text.splitlines() if line.startswith("| NCVES-")]
+        ids={line.split("|")[1].strip() for line in rows}
+        self.assertEqual(ids,{f"NCVES-{i:03d}" for i in range(1,21)})
+        expected={"NCVES-010":"GitHub Integration and Workflow Security",
+                  "NCVES-014":"Regression and Cross-Source Verification Design",
+                  "NCVES-018":"EAX Continuity and Archive Integration"}
+        for row in rows:
+            parts=[p.strip() for p in row.split("|")]
+            if parts[1] in expected: self.assertEqual(parts[2],expected[parts[1]])
+
+
+if __name__=="__main__": unittest.main()
