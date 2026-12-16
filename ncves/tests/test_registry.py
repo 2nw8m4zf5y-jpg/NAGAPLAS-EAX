@@ -175,6 +175,18 @@ class FindingLifecycleGuardTests(unittest.TestCase):
   self.assertNotIn("workflow_dispatch",workflow)
   self.assertNotIn("secrets.",workflow)
 
+
+ def test_test_method_definitions_are_unique(self):
+  import ast
+  duplicates=[]
+  for path in Path(__file__).resolve().parent.glob("test*.py"):
+   tree=ast.parse(path.read_text(encoding="utf-8"))
+   for node in ast.walk(tree):
+    if isinstance(node,ast.ClassDef):
+     names=[item.name for item in node.body if isinstance(item,(ast.FunctionDef,ast.AsyncFunctionDef)) and item.name.startswith("test_")]
+     duplicates.extend(f"{path.name}:{name}" for name in set(names) if names.count(name)>1)
+  self.assertEqual(duplicates,[])
+
 if __name__=="__main__": unittest.main()
 
 
