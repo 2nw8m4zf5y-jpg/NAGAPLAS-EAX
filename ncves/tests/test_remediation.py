@@ -324,5 +324,47 @@ class RemediationVerificationTests(unittest.TestCase):
         errors=validate_registry(candidate,authority_resolver=lambda *args: True)
         self.assertTrue(any("AUTHORITY_EVENT_REPLAY" in e for e in errors))
 
+ 
+    def test_eax_archive_adapter_verifies_exact_record_schema_and_chain(self):
+        import json
+        from ncves.engine.eax_archive import EAXArchiveAdapter
+        record={"protocol_version":"0.1.0","record_id":"rec-test-0001","conversation_id":"conv-test",
+                "sequence":1,"previous_record_id":None,"previous_record_blob_sha":None}
+        schema={"type":"object","required":["protocol_version","record_id","conversation_id","sequence",
+                "previous_record_id","previous_record_blob_sha"],"properties":{
+                "protocol_version":{"type":"string"},"record_id":{"type":"string"},"conversation_id":{"type":"string"},
+                "sequence":{"type":"integer"},"previous_record_id":{"type":["string","null"]},
+                "previous_record_blob_sha":{"type":["string","null"]}}}
+        class FakeSource:
+            repository="owner/repo"
+            def _get_json(self,path): return {"object":{"sha":"a"*40}}
+            def read_source(self,path,sha):
+                if path=="archive/schema.json": return {"blob_sha":"b"*40,"content_bytes":json.dumps(schema).encode()}
+                return {"blob_sha":"c"*40,"content_bytes":json.dumps(record).encode()}
+        binding={"repository":"owner/repo","branch":"conversation-archive/bootstrap","path":"archive/record.json",
+                 "record_id":"rec-test-0001","blob_sha":"c"*40,"schema_path":"archive/schema.json",
+                 "schema_blob_sha":"b"*40,"sequence":1,"conversation_id":"conv-test",
+                 "previous_record_id":None,"previous_record_blob_sha":None}
+        result=EAXArchiveAdapter(FakeSource()).verify_binding(binding)
+        self.assertEqual(result["status"],"VERIFIED")
+        self.assertEqual(result["record_blob_sha"],"c"*40)
+
+    def test_eax_archive_adapter_rejects_record_blob_or_chain_mismatch(self):
+        from ncves.engine.eax_archive import EAXArchiveAdapter
+        class FakeSource:
+            repository="owner/repo"
+            def _get_json(self,path): return {"object":{"sha":"a"*40}}
+            def read_source(self,path,sha):
+                if path.endswith("schema.json"):
+                    return {"blob_sha":"b"*40,"content_bytes":b'{"type":"object"}'}
+                return {"blob_sha":"c"*40,"content_bytes":b'{"record_id":"wrong"}'}
+        binding={"repository":"owner/repo","branch":"conversation-archive/bootstrap","path":"archive/record.json",
+                 "record_id":"rec-test-0001","blob_sha":"x"*40,"schema_path":"archive/schema.json",
+                 "schema_blob_sha":"b"*40,"sequence":1,"conversation_id":"conv-test",
+                 "previous_record_id":None,"previous_record_blob_sha":None}
+        result=EAXArchiveAdapter(FakeSource()).verify_binding(binding)
+        self.assertEqual(result["status"],"NOT_VERIFIED")
+        self.assertEqual(result["reason"],"EAX_RECORD_BLOB_MISMATCH")
+
 
 if __name__=="__main__": unittest.main()
