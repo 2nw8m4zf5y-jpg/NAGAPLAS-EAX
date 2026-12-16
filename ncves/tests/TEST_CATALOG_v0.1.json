@@ -704,6 +704,92 @@
         "Job conclusion",
         "Test log showing method result"
       ]
+    },
+    {
+      "test_id": "NCVES-T-026",
+      "requirement_refs": [
+        "NBR-001"
+      ],
+      "test_method": "test_bootstrap_requirements_register_is_valid",
+      "test_level": "SCHEMA",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "NCVES bootstrap requirements register, test catalog, schemas and synthetic registry fixture",
+      "procedure": [
+        "Execute test_bootstrap_requirements_register_is_valid through the fail-closed unittest gate"
+      ],
+      "expected_result": "The catalog or scope invariant validates and all assertions pass.",
+      "failure_condition": "Schema invalidity, duplicate IDs, unresolved requirement references, missing required test fields, or real contract source data.",
+      "oracle": "JSON Schema Draft 2020-12 validation plus deterministic uniqueness and referential-integrity assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-027",
+      "requirement_refs": [
+        "NBR-001",
+        "NBR-002",
+        "NBR-007"
+      ],
+      "test_method": "test_test_catalog_is_valid_and_traceable",
+      "test_level": "SCHEMA",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "NCVES bootstrap requirements register, test catalog, schemas and synthetic registry fixture",
+      "procedure": [
+        "Execute test_test_catalog_is_valid_and_traceable through the fail-closed unittest gate"
+      ],
+      "expected_result": "The catalog or scope invariant validates and all assertions pass.",
+      "failure_condition": "Schema invalidity, duplicate IDs, unresolved requirement references, missing required test fields, or real contract source data.",
+      "oracle": "JSON Schema Draft 2020-12 validation plus deterministic uniqueness and referential-integrity assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-028",
+      "requirement_refs": [
+        "NBR-009"
+      ],
+      "test_method": "test_fixture_contains_only_synthetic_sources",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "NCVES bootstrap requirements register, test catalog, schemas and synthetic registry fixture",
+      "procedure": [
+        "Execute test_fixture_contains_only_synthetic_sources through the fail-closed unittest gate"
+      ],
+      "expected_result": "The catalog or scope invariant validates and all assertions pass.",
+      "failure_condition": "Schema invalidity, duplicate IDs, unresolved requirement references, missing required test fields, or real contract source data.",
+      "oracle": "JSON Schema Draft 2020-12 validation plus deterministic uniqueness and referential-integrity assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
     }
   ]
 }

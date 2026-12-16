@@ -1,6 +1,7 @@
 from __future__ import annotations
 import copy
 import unittest
+from jsonschema import Draft202012Validator, FormatChecker
 from pathlib import Path
 from ncves.engine.lifecycle import check_finding_transition
 from ncves.engine.registry import load_json, validate_registry
@@ -103,5 +104,35 @@ class FindingLifecycleGuardTests(unittest.TestCase):
   state="NEW"; allowed,_=check_finding_transition(state,"OWNER_ACCEPTED","OWNER",["EVD-SYNTHETIC-001"])
   self.assertFalse(allowed); self.assertEqual(state,"NEW")
 
+ def test_bootstrap_requirements_register_is_valid(self):
+  root=Path(__file__).resolve().parents[1]
+  document=load_json(root/"architecture"/"NCVES_BOOTSTRAP_REQUIREMENTS_v0.1.json")
+  schema=load_json(root/"schemas"/"bootstrap-requirements.schema.json")
+  Draft202012Validator.check_schema(schema)
+  errors=list(Draft202012Validator(schema,format_checker=FormatChecker()).iter_errors(document))
+  self.assertEqual(errors,[])
+ def test_test_catalog_is_valid_and_traceable(self):
+  root=Path(__file__).resolve().parents[1]
+  requirements=load_json(root/"architecture"/"NCVES_BOOTSTRAP_REQUIREMENTS_v0.1.json")
+  catalog=load_json(root/"tests"/"TEST_CATALOG_v0.1.json")
+  schema=load_json(root/"schemas"/"test-catalog.schema.json")
+  Draft202012Validator.check_schema(schema)
+  errors=list(Draft202012Validator(schema,format_checker=FormatChecker()).iter_errors(catalog))
+  self.assertEqual(errors,[])
+  requirement_ids={item["id"] for item in requirements["requirements"]}
+  test_ids=[item["test_id"] for item in catalog["tests"]]
+  self.assertEqual(len(test_ids),len(set(test_ids)))
+  self.assertEqual(len({item["test_method"] for item in catalog["tests"]}),len(catalog["tests"]))
+  for item in catalog["tests"]:
+   self.assertTrue(set(item["requirement_refs"]).issubset(requirement_ids),item["test_id"])
+   self.assertEqual(item["source_revision_binding"],"CI_HEAD_SHA")
+   self.assertEqual(item["specification_status"],"SPECIFIED")
+   self.assertTrue(item["preconditions"] and item["procedure"] and item["evidence_requirements"])
+ def test_fixture_contains_only_synthetic_sources(self):
+  for source in self.registry["records"]["sources"]:
+   self.assertEqual(source["source_status"],"SYNTHETIC_FIXTURE")
+   self.assertEqual(source["provenance"]["kind"],"SYNTHETIC_FIXTURE")
+ 
 if __name__=="__main__": unittest.main()
+
 

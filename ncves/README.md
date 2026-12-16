@@ -18,7 +18,7 @@ This phase builds and verifies NCVES itself. The implementation and fixtures use
 - Deterministic cross-record ID and reference checks.
 - Dependency cycle-policy validation.
 - Pure finding-lifecycle and actor/evidence guard.
-- Synthetic positive fixture and adversarial unit tests with an empty/skipped-suite fail-closed gate.
+- Ten proposed bootstrap requirements, a stable test catalog, synthetic positive fixture, adversarial unit tests, and an empty/skipped-suite fail-closed gate.
 - Research-only GitHub Actions workflow with read-only permissions.
 
 ## Run locally
