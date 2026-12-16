@@ -821,6 +821,62 @@
         "Workflow/job conclusion",
         "Workflow source blob SHA"
       ]
+    },
+    {
+      "test_id": "NCVES-T-030",
+      "requirement_refs": [
+        "NBR-003"
+      ],
+      "test_method": "test_source_blob_binding_must_match_exact_source",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "ncves/fixtures/valid/registry.json with deterministic in-memory mutations",
+      "procedure": [
+        "Execute test_source_blob_binding_must_match_exact_source through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared provenance or graph invariant is enforced.",
+      "failure_condition": "The test assertion fails or a prohibited cycle/source mismatch is not detected.",
+      "oracle": "Independent expected-value assertion plus exact registry/source bindings.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-031",
+      "requirement_refs": [
+        "NBR-004"
+      ],
+      "test_method": "test_overlapping_cycle_cannot_hide_prohibited_edge",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "ncves/fixtures/valid/registry.json with deterministic in-memory mutations",
+      "procedure": [
+        "Execute test_overlapping_cycle_cannot_hide_prohibited_edge through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared provenance or graph invariant is enforced.",
+      "failure_condition": "The test assertion fails or a prohibited cycle/source mismatch is not detected.",
+      "oracle": "Independent expected-value assertion plus exact registry/source bindings.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
     }
   ]
 }

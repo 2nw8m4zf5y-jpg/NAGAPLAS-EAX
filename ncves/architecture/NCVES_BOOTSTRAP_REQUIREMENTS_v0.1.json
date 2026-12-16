@@ -30,7 +30,8 @@
       "statement": "Source references bind to the exact declared revision and blob identity, and source locations match the declared source path.",
       "acceptance_criteria": [
         "Mismatched source revision or blob identity is rejected.",
-        "Mismatched source location path is rejected."
+        "Mismatched source location path is rejected.",
+        "Mismatched source blob identity is rejected."
       ]
     },
     {
@@ -40,7 +41,8 @@
       "acceptance_criteria": [
         "Any cycle containing a PROHIBITED edge fails.",
         "PERMITTED cycles pass.",
-        "JUSTIFICATION_REQUIRED cycles need sufficient justification."
+        "JUSTIFICATION_REQUIRED cycles need sufficient justification.",
+        "Overlapping cycles cannot hide a prohibited edge."
       ]
     },
     {
