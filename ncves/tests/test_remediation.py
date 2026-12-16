@@ -6,7 +6,7 @@ import unittest
 from contextlib import redirect_stdout, redirect_stderr
 from unittest.mock import patch
 from pathlib import Path
-from ncves.engine.integrity import verify_artifact_bytes
+from ncves.engine.integrity import verify_artifact_bytes, GitHubArtifactBytesResolver
 from ncves.engine.registry import load_json, validate_registry
 from ncves.engine.test_gate import main as gate_main
 
@@ -127,7 +127,7 @@ class RemediationVerificationTests(unittest.TestCase):
         payload=b"NCVES artifact bytes"
         expected=hashlib.sha256(payload).hexdigest()
         result=verify_artifact_bytes(payload,expected,source_revision="rev-A",expected_source_revision="rev-A")
-        self.assertEqual(result["status"],"VERIFIED")
+        self.assertEqual(result["status"],"MATCHED_INPUT_DIGEST")
         self.assertEqual(result["actual_sha256"],expected)
 
     def test_modified_artifact_bytes_are_rejected(self):
@@ -277,6 +277,50 @@ class RemediationVerificationTests(unittest.TestCase):
         candidate=copy.deepcopy(self.registry)
         candidate["records"]["evidence"][0]["source_bindings"]=[]
         self.assertEqual(compute_evidence_freshness(candidate)["EVD-SYNTHETIC-001"],"UNBOUND")
+
+
+    def test_github_artifact_resolver_binds_run_sha_and_archive_digest(self):
+        import hashlib
+        from ncves.engine.integrity import GitHubArtifactBytesResolver
+        archive=b"verified GitHub artifact archive"
+        digest=hashlib.sha256(archive).hexdigest()
+        class FakeResolver(GitHubArtifactBytesResolver):
+            def _get_json(self,path):
+                if path.endswith("/actions/runs/77"):
+                    return {"id":77,"run_attempt":1,"repository":{"full_name":"owner/repo"},
+                            "head_sha":"a"*40,"status":"completed","conclusion":"success"}
+                return {"artifacts":[{"id":9,"name":"bundle.zip","digest":"sha256:"+digest,
+                    "expired":False,"size_in_bytes":len(archive),"archive_download_url":"https://api.github.com/archive"}]}
+            def _get_bytes(self,url): return archive
+        result=FakeResolver("owner/repo","read-token").verify(77,1,"bundle.zip","a"*40)
+        self.assertEqual(result["status"],"VERIFIED")
+        self.assertEqual(result["actual_sha256"],digest)
+
+    def test_github_artifact_resolver_rejects_wrong_source_sha(self):
+        from ncves.engine.integrity import GitHubArtifactBytesResolver
+        class FakeResolver(GitHubArtifactBytesResolver):
+            def _get_json(self,path):
+                return {"id":77,"run_attempt":1,"repository":{"full_name":"owner/repo"},
+                        "head_sha":"b"*40,"status":"completed","conclusion":"success"}
+        result=FakeResolver("owner/repo","read-token").verify(77,1,"bundle.zip","a"*40)
+        self.assertEqual(result["status"],"NOT_VERIFIED")
+        self.assertEqual(result["reason"],"RUN_IDENTITY_OR_SOURCE_REVISION_MISMATCH")
+
+    def test_replayed_authority_run_is_rejected(self):
+        candidate=copy.deepcopy(self.registry); self._current_evidence(candidate)
+        evidence=candidate["records"]["evidence"][0]
+        evidence["commit_bindings"]=[{"repository":"owner/repo","commit_sha":"a"*40}]
+        identity={"provider":"GITHUB_ACTIONS","repository":"owner/repo","run_id":77,"run_attempt":1,
+            "actor_login":"repo-owner","actor_id":"100","head_sha":"a"*40,
+            "workflow_path":".github/workflows/ncves-bootstrap.yml","event_name":"push"}
+        req=candidate["records"]["requirements"][0]
+        for n in (1,2):
+            req["history"].append({"event_id":f"EVT-OWNER-{n}","event_type":"OWNER_APPROVED","actor":"OWNER",
+                "timestamp":f"2026-12-16T00:0{n}:00Z","evidence_refs":["EVD-SYNTHETIC-001"],
+                "previous_event_hash":None,"actor_identity":identity})
+        req["maturity_status"]="OWNER_APPROVED"
+        errors=validate_registry(candidate,authority_resolver=lambda *args: True)
+        self.assertTrue(any("AUTHORITY_EVENT_REPLAY" in e for e in errors))
 
 
 if __name__=="__main__": unittest.main()
