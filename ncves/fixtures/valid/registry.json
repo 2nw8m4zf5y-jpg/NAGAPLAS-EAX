@@ -1,0 +1,568 @@
+{
+  "schema_version": "0.1.0",
+  "registry_id": "REG-SYNTHETIC-001",
+  "revision": 1,
+  "created_at": "2026-12-16T00:00:00Z",
+  "created_by": "ENGINEERING",
+  "provenance": {
+    "kind": "SYNTHETIC_FIXTURE",
+    "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+    "path": "ncves/fixtures/valid/registry.json",
+    "revision": {
+      "kind": "SYNTHETIC",
+      "value": "synthetic-fixture-revision-001"
+    },
+    "blob_identity": {
+      "kind": "SYNTHETIC",
+      "value": "synthetic-fixture-blob-001"
+    }
+  },
+  "records": {
+    "sources": [
+      {
+        "schema_version": "0.1.0",
+        "record_type": "SOURCE",
+        "id": "SRC-SYNTHETIC-001",
+        "created_at": "2026-12-16T00:00:00Z",
+        "created_by": "ENGINEERING",
+        "maturity_status": "PROPOSED",
+        "execution_status": "NOT_EXECUTED",
+        "owner_decision_status": "NONE",
+        "freshness_status": "UNBOUND",
+        "provenance": {
+          "kind": "SYNTHETIC_FIXTURE",
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "path": "ncves/fixtures/valid/registry.json",
+          "revision": {
+            "kind": "SYNTHETIC",
+            "value": "synthetic-fixture-revision-001"
+          },
+          "blob_identity": {
+            "kind": "SYNTHETIC",
+            "value": "synthetic-fixture-blob-001"
+          }
+        },
+        "history": [
+          {
+            "event_id": "EVT-CREATED-SRC-SYNTHETIC-001",
+            "event_type": "CREATED",
+            "actor": "ENGINEERING",
+            "timestamp": "2026-12-16T00:00:00Z",
+            "evidence_refs": [],
+            "previous_event_hash": null
+          }
+        ],
+        "repository": "SYNTHETIC_FIXTURE",
+        "canonical_root": "SYNTHETIC_FIXTURES/",
+        "relative_path": "sample.md",
+        "source_revision": {
+          "kind": "SYNTHETIC",
+          "value": "synthetic-source-revision-001"
+        },
+        "blob_identity": {
+          "kind": "SYNTHETIC",
+          "value": "synthetic-source-blob-001"
+        },
+        "contract_identity": "SYNTHETIC-CONTRACT-001",
+        "declared_version": "0.0.0-fixture",
+        "approval_state": "UNVERIFIED",
+        "effective_state": "NOT_EFFECTIVE",
+        "source_status": "SYNTHETIC_FIXTURE",
+        "supersession_links": []
+      }
+    ],
+    "requirements": [
+      {
+        "schema_version": "0.1.0",
+        "record_type": "REQUIREMENT",
+        "id": "REQ-SYNTHETIC-001",
+        "created_at": "2026-12-16T00:00:00Z",
+        "created_by": "ENGINEERING",
+        "maturity_status": "PROPOSED",
+        "execution_status": "NOT_EXECUTED",
+        "owner_decision_status": "NONE",
+        "freshness_status": "UNBOUND",
+        "provenance": {
+          "kind": "SYNTHETIC_FIXTURE",
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "path": "ncves/fixtures/valid/registry.json",
+          "revision": {
+            "kind": "SYNTHETIC",
+            "value": "synthetic-fixture-revision-001"
+          },
+          "blob_identity": {
+            "kind": "SYNTHETIC",
+            "value": "synthetic-fixture-blob-001"
+          }
+        },
+        "history": [
+          {
+            "event_id": "EVT-CREATED-REQ-SYNTHETIC-001",
+            "event_type": "CREATED",
+            "actor": "ENGINEERING",
+            "timestamp": "2026-12-16T00:00:00Z",
+            "evidence_refs": [],
+            "previous_event_hash": null
+          }
+        ],
+        "source_id": "SRC-SYNTHETIC-001",
+        "exact_source_location": {
+          "path": "sample.md",
+          "line_start": 1,
+          "line_end": 1
+        },
+        "source_text_reference": "SYNTHETIC-EXCERPT-001",
+        "requirement_type": "OBLIGATION",
+        "normative_strength": "MUST",
+        "authority": "ENGINEERING",
+        "conditions": [],
+        "preconditions": [],
+        "postconditions": [
+          "Synthetic invariant holds"
+        ],
+        "constraints": [],
+        "exceptions": [],
+        "lifecycle_scope": [
+          "BOOTSTRAP_TEST"
+        ],
+        "dependency_refs": [
+          "DEP-SYNTHETIC-001"
+        ],
+        "verification_method": "Deterministic unit test",
+        "test_refs": [
+          "TST-SYNTHETIC-001"
+        ],
+        "finding_refs": [
+          "FND-SYNTHETIC-001"
+        ],
+        "evidence_refs": [
+          "EVD-SYNTHETIC-001"
+        ],
+        "revision_lineage": []
+      },
+      {
+        "schema_version": "0.1.0",
+        "record_type": "REQUIREMENT",
+        "id": "REQ-SYNTHETIC-002",
+        "created_at": "2026-12-16T00:00:00Z",
+        "created_by": "ENGINEERING",
+        "maturity_status": "PROPOSED",
+        "execution_status": "NOT_EXECUTED",
+        "owner_decision_status": "NONE",
+        "freshness_status": "UNBOUND",
+        "provenance": {
+          "kind": "SYNTHETIC_FIXTURE",
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "path": "ncves/fixtures/valid/registry.json",
+          "revision": {
+            "kind": "SYNTHETIC",
+            "value": "synthetic-fixture-revision-001"
+          },
+          "blob_identity": {
+            "kind": "SYNTHETIC",
+            "value": "synthetic-fixture-blob-001"
+          }
+        },
+        "history": [
+          {
+            "event_id": "EVT-CREATED-REQ-SYNTHETIC-002",
+            "event_type": "CREATED",
+            "actor": "ENGINEERING",
+            "timestamp": "2026-12-16T00:00:00Z",
+            "evidence_refs": [],
+            "previous_event_hash": null
+          }
+        ],
+        "source_id": "SRC-SYNTHETIC-001",
+        "exact_source_location": {
+          "path": "sample.md",
+          "line_start": 2,
+          "line_end": 2
+        },
+        "source_text_reference": "SYNTHETIC-EXCERPT-002",
+        "requirement_type": "VERIFICATION",
+        "normative_strength": "SHOULD",
+        "authority": "VERIFICATION",
+        "conditions": [],
+        "preconditions": [],
+        "postconditions": [],
+        "constraints": [],
+        "exceptions": [],
+        "lifecycle_scope": [
+          "BOOTSTRAP_TEST"
+        ],
+        "dependency_refs": [],
+        "verification_method": "Schema and reference validation",
+        "test_refs": [
+          "TST-SYNTHETIC-001"
+        ],
+        "finding_refs": [],
+        "evidence_refs": [
+          "EVD-SYNTHETIC-001"
+        ],
+        "revision_lineage": []
+      }
+    ],
+    "dependencies": [
+      {
+        "schema_version": "0.1.0",
+        "record_type": "DEPENDENCY",
+        "id": "DEP-SYNTHETIC-001",
+        "created_at": "2026-12-16T00:00:00Z",
+        "created_by": "ENGINEERING",
+        "maturity_status": "PROPOSED",
+        "execution_status": "NOT_EXECUTED",
+        "owner_decision_status": "NONE",
+        "freshness_status": "UNBOUND",
+        "provenance": {
+          "kind": "SYNTHETIC_FIXTURE",
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "path": "ncves/fixtures/valid/registry.json",
+          "revision": {
+            "kind": "SYNTHETIC",
+            "value": "synthetic-fixture-revision-001"
+          },
+          "blob_identity": {
+            "kind": "SYNTHETIC",
+            "value": "synthetic-fixture-blob-001"
+          }
+        },
+        "history": [
+          {
+            "event_id": "EVT-CREATED-DEP-SYNTHETIC-001",
+            "event_type": "CREATED",
+            "actor": "ENGINEERING",
+            "timestamp": "2026-12-16T00:00:00Z",
+            "evidence_refs": [],
+            "previous_event_hash": null
+          }
+        ],
+        "source_node": "REQ-SYNTHETIC-001",
+        "target_node": "REQ-SYNTHETIC-002",
+        "dependency_type": "REQUIRES",
+        "direction": "SOURCE_TO_TARGET",
+        "condition": "Always in this synthetic fixture",
+        "cycle_policy": "PROHIBITED",
+        "source_revision_bindings": [
+          {
+            "kind": "SYNTHETIC",
+            "value": "synthetic-source-revision-001"
+          }
+        ],
+        "evidence_refs": []
+      }
+    ],
+    "findings": [
+      {
+        "schema_version": "0.1.0",
+        "record_type": "FINDING",
+        "id": "FND-SYNTHETIC-001",
+        "created_at": "2026-12-16T00:00:00Z",
+        "created_by": "ENGINEERING",
+        "maturity_status": "PROPOSED",
+        "execution_status": "NOT_EXECUTED",
+        "owner_decision_status": "NONE",
+        "freshness_status": "UNBOUND",
+        "provenance": {
+          "kind": "SYNTHETIC_FIXTURE",
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "path": "ncves/fixtures/valid/registry.json",
+          "revision": {
+            "kind": "SYNTHETIC",
+            "value": "synthetic-fixture-revision-001"
+          },
+          "blob_identity": {
+            "kind": "SYNTHETIC",
+            "value": "synthetic-fixture-blob-001"
+          }
+        },
+        "history": [
+          {
+            "event_id": "EVT-CREATED-FND-SYNTHETIC-001",
+            "event_type": "CREATED",
+            "actor": "ENGINEERING",
+            "timestamp": "2026-12-16T00:00:00Z",
+            "evidence_refs": [],
+            "previous_event_hash": null
+          }
+        ],
+        "origin": "ENGINEERING",
+        "affected_sources": [
+          "SRC-SYNTHETIC-001"
+        ],
+        "affected_requirements": [
+          "REQ-SYNTHETIC-001"
+        ],
+        "classification": "BOOTSTRAP_FIXTURE",
+        "severity": "LOW",
+        "description": "Synthetic finding used to exercise typed registry references.",
+        "reproduction": "Load this fixture.",
+        "expected_result": "Registry validates.",
+        "observed_result": "Fixture has not been executed.",
+        "evidence_refs": [
+          "EVD-SYNTHETIC-001"
+        ],
+        "proposed_correction": "No correction proposed.",
+        "test_implications": [
+          "TST-SYNTHETIC-001"
+        ],
+        "auditor_state": "NOT_REVIEWED",
+        "owner_decision_state": "NONE",
+        "lifecycle_history": []
+      }
+    ],
+    "tests": [
+      {
+        "schema_version": "0.1.0",
+        "record_type": "TEST_SPEC",
+        "id": "TST-SYNTHETIC-001",
+        "created_at": "2026-12-16T00:00:00Z",
+        "created_by": "ENGINEERING",
+        "maturity_status": "PROPOSED",
+        "execution_status": "NOT_EXECUTED",
+        "owner_decision_status": "NONE",
+        "freshness_status": "UNBOUND",
+        "provenance": {
+          "kind": "SYNTHETIC_FIXTURE",
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "path": "ncves/fixtures/valid/registry.json",
+          "revision": {
+            "kind": "SYNTHETIC",
+            "value": "synthetic-fixture-revision-001"
+          },
+          "blob_identity": {
+            "kind": "SYNTHETIC",
+            "value": "synthetic-fixture-blob-001"
+          }
+        },
+        "history": [
+          {
+            "event_id": "EVT-CREATED-TST-SYNTHETIC-001",
+            "event_type": "CREATED",
+            "actor": "ENGINEERING",
+            "timestamp": "2026-12-16T00:00:00Z",
+            "evidence_refs": [],
+            "previous_event_hash": null
+          }
+        ],
+        "requirement_refs": [
+          "REQ-SYNTHETIC-001",
+          "REQ-SYNTHETIC-002"
+        ],
+        "source_revision_bindings": [
+          {
+            "source_id": "SRC-SYNTHETIC-001",
+            "revision": {
+              "kind": "SYNTHETIC",
+              "value": "synthetic-source-revision-001"
+            },
+            "blob_identity": {
+              "kind": "SYNTHETIC",
+              "value": "synthetic-source-blob-001"
+            }
+          }
+        ],
+        "test_level": "SCHEMA",
+        "preconditions": [
+          "Synthetic fixture only"
+        ],
+        "input_fixture": "ncves/fixtures/valid/registry.json",
+        "procedure": [
+          "Validate schema",
+          "Validate typed references"
+        ],
+        "expected_result": "No schema or cross-reference errors",
+        "failure_condition": "Any validation error",
+        "oracle": "JSON Schema Draft 2020-12 plus deterministic reference checks",
+        "environment": "Python 3 with pinned jsonschema dependency",
+        "evidence_requirements": [
+          "Exact source and commit binding"
+        ],
+        "evidence_refs": [
+          "EVD-SYNTHETIC-001"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "schema_version": "0.1.0",
+        "record_type": "EVIDENCE",
+        "id": "EVD-SYNTHETIC-001",
+        "created_at": "2026-12-16T00:00:00Z",
+        "created_by": "VERIFICATION",
+        "maturity_status": "PROPOSED",
+        "execution_status": "NOT_EXECUTED",
+        "owner_decision_status": "NONE",
+        "freshness_status": "UNBOUND",
+        "provenance": {
+          "kind": "SYNTHETIC_FIXTURE",
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "path": "ncves/fixtures/valid/registry.json",
+          "revision": {
+            "kind": "SYNTHETIC",
+            "value": "synthetic-fixture-revision-001"
+          },
+          "blob_identity": {
+            "kind": "SYNTHETIC",
+            "value": "synthetic-fixture-blob-001"
+          }
+        },
+        "history": [
+          {
+            "event_id": "EVT-CREATED-EVD-SYNTHETIC-001",
+            "event_type": "CREATED",
+            "actor": "VERIFICATION",
+            "timestamp": "2026-12-16T00:00:00Z",
+            "evidence_refs": [],
+            "previous_event_hash": null
+          }
+        ],
+        "evidence_kind": "TEST_RESULT",
+        "source_bindings": [
+          {
+            "source_id": "SRC-SYNTHETIC-001",
+            "revision": {
+              "kind": "SYNTHETIC",
+              "value": "synthetic-source-revision-001"
+            },
+            "blob_identity": {
+              "kind": "SYNTHETIC",
+              "value": "synthetic-source-blob-001"
+            }
+          }
+        ],
+        "commit_bindings": [],
+        "workflow_identity": null,
+        "run_id": null,
+        "run_attempt": null,
+        "check_run_id": null,
+        "runner_identity": "SYNTHETIC_FIXTURE",
+        "environment_identity": "SYNTHETIC_ONLY",
+        "fixture_identity": "registry-fixture-001",
+        "expected_result": "Schema and reference validation pass",
+        "actual_result": "NOT_EXECUTED_FIXTURE",
+        "timestamp": "2026-12-16T00:00:00Z",
+        "artifact_identity": {
+          "name": "synthetic-report.json",
+          "media_type": "application/json",
+          "size_bytes": 0,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "integrity_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "attestation_reference": null,
+        "limitations": [
+          "Synthetic fixture; not execution evidence"
+        ]
+      }
+    ],
+    "audits": [
+      {
+        "schema_version": "0.1.0",
+        "record_type": "AUDIT",
+        "id": "AUD-SYNTHETIC-001",
+        "created_at": "2026-12-16T00:00:00Z",
+        "created_by": "AUDITOR",
+        "maturity_status": "PROPOSED",
+        "execution_status": "NOT_EXECUTED",
+        "owner_decision_status": "NONE",
+        "freshness_status": "UNBOUND",
+        "provenance": {
+          "kind": "SYNTHETIC_FIXTURE",
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "path": "ncves/fixtures/valid/registry.json",
+          "revision": {
+            "kind": "SYNTHETIC",
+            "value": "synthetic-fixture-revision-001"
+          },
+          "blob_identity": {
+            "kind": "SYNTHETIC",
+            "value": "synthetic-fixture-blob-001"
+          }
+        },
+        "history": [
+          {
+            "event_id": "EVT-CREATED-AUD-SYNTHETIC-001",
+            "event_type": "CREATED",
+            "actor": "AUDITOR",
+            "timestamp": "2026-12-16T00:00:00Z",
+            "evidence_refs": [],
+            "previous_event_hash": null
+          }
+        ],
+        "target_revision": {
+          "kind": "SYNTHETIC",
+          "value": "synthetic-audit-revision-001"
+        },
+        "scope": [
+          "Synthetic registry schema"
+        ],
+        "independent_method": "Fixture-only schema challenge",
+        "reviewed_items": [
+          "SRC-SYNTHETIC-001",
+          "REQ-SYNTHETIC-001",
+          "DEP-SYNTHETIC-001"
+        ],
+        "counterexamples": [],
+        "finding_refs": [
+          "FND-SYNTHETIC-001"
+        ],
+        "evidence_refs": [
+          "EVD-SYNTHETIC-001"
+        ],
+        "conclusion": "NOT_STARTED",
+        "limitations": [
+          "No independent audit has been performed"
+        ],
+        "auditor_identity": "SYNTHETIC-AUDITOR",
+        "audit_timestamp": "2026-12-16T00:00:00Z"
+      }
+    ],
+    "decisions": [
+      {
+        "schema_version": "0.1.0",
+        "record_type": "DECISION",
+        "id": "DEC-SYNTHETIC-001",
+        "created_at": "2026-12-16T00:00:00Z",
+        "created_by": "ENGINEERING",
+        "maturity_status": "PROPOSED",
+        "execution_status": "NOT_EXECUTED",
+        "owner_decision_status": "NONE",
+        "freshness_status": "UNBOUND",
+        "provenance": {
+          "kind": "SYNTHETIC_FIXTURE",
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "path": "ncves/fixtures/valid/registry.json",
+          "revision": {
+            "kind": "SYNTHETIC",
+            "value": "synthetic-fixture-revision-001"
+          },
+          "blob_identity": {
+            "kind": "SYNTHETIC",
+            "value": "synthetic-fixture-blob-001"
+          }
+        },
+        "history": [
+          {
+            "event_id": "EVT-CREATED-DEC-SYNTHETIC-001",
+            "event_type": "CREATED",
+            "actor": "ENGINEERING",
+            "timestamp": "2026-12-16T00:00:00Z",
+            "evidence_refs": [],
+            "previous_event_hash": null
+          }
+        ],
+        "decision_type": "BOOTSTRAP_PROPOSAL",
+        "subject_refs": [
+          "FND-SYNTHETIC-001"
+        ],
+        "decision_actor": "ENGINEERING",
+        "authority_basis": "No owner decision is asserted by this synthetic fixture.",
+        "decision_event_reference": null,
+        "rationale": "Exercise a proposed decision record without asserting approval.",
+        "scope": "Synthetic fixture only",
+        "timestamp": "2026-12-16T00:00:00Z",
+        "status": "PROPOSED"
+      }
+    ]
+  }
+}

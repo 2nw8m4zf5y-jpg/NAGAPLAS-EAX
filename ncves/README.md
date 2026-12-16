@@ -3,39 +3,34 @@
 **NAGAPLAS Unified Contract Verification & Engineering System**
 
 - **Status:** Research bootstrap / not approved
-- **System root:** `NAGAPLAS-EAX/ncves/`
-- **Canonical contract root:** `Documents/contracts/canonical/`
-- **Current mandate:** [NCVES v2.2 Architecture Mandate](NCVES_Architecture_Mandate_v2.2.md)
+- **System root:** \`NAGAPLAS-EAX/ncves/\`
+- **Canonical source root:** \`Documents/contracts/canonical/\` (generic adapter boundary only during Phase A)
+- **Working mandate:** [NCVES v2.2 Architecture Mandate](NCVES_Architecture_Mandate_v2.2.md)
+- **Bootstrap architecture:** [NCVES Bootstrap Architecture v0.1](architecture/NCVES_BOOTSTRAP_ARCHITECTURE_v0.1.md)
 
-## Purpose
+## Phase A boundary
 
-This directory is the dedicated home for the NCVES system architecture,
-schemas, registries, verification engine, test fixtures, evidence
-references, audit interfaces, and implementation documentation.
+This phase builds and verifies NCVES itself. The implementation and fixtures use synthetic NCVES-owned data only. No individual contract is selected, enumerated, fetched, or analyzed. Phase B remains disabled until the owner explicitly accepts the bootstrap and selects a contract scope.
 
-## Bootstrap boundary
+## Current implementation
 
-The first phase builds and verifies NCVES itself. No individual
-contract is selected or substantively analyzed during bootstrap.
+- JSON Schema Draft 2020-12 typed registry for source, requirement, dependency, finding, test, evidence, audit, and decision records.
+- Deterministic cross-record ID and reference checks.
+- Dependency cycle-policy validation.
+- Pure finding-lifecycle and actor/evidence guard.
+- Synthetic positive fixture and adversarial unit tests.
+- Research-only GitHub Actions workflow with read-only permissions.
 
-The owner will select the contract scope only after reviewing and
-accepting the NCVES bootstrap package.
+## Run locally
 
-## Governance
+\`\`\`sh
+python3 -m pip install -r ncves/requirements-dev.txt
+python3 -m unittest discover -s ncves/tests -v
+python3 -m ncves.engine.cli validate ncves/fixtures/valid/registry.json
+\`\`\`
 
-This is a research workspace. Nothing here is an approved normative
-contract or production enforcement policy unless the owner explicitly
-approves it. Work is performed on isolated research branches and
-presented through Draft Pull Requests. Do not write directly to
-`main`, modify canonical contract sources, or activate enforcement
-without separate authorization.
+## Evidence discipline
 
-## Initial contents
+A schema-valid fixture is not a live source record. A test pass is not independent audit or owner approval. CI must be checked against its exact head SHA. Git commit SHA, Git blob SHA, workflow run ID, and artifact SHA-256 are distinct identities.
 
-- `README.md` — system entry point and bootstrap boundary.
-- `NCVES_Architecture_Mandate_v2.2.md` — integrated engineering,
-  verification, audit, security, evidence, and acceptance mandate.
-
-Additional directories and artifacts must be created only as the
-architecture and implementation require them. Do not create empty
-placeholders merely to imply completion.
+No production enforcement, rulesets, repository settings, canonical contract changes, merges, or releases are authorized by this bootstrap.

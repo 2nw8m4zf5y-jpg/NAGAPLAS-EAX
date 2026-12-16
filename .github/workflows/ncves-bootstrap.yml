@@ -1,0 +1,37 @@
+name: NCVES Bootstrap Verification (Research)
+
+on:
+  push:
+    branches:
+      - research/ncves-bootstrap
+    paths:
+      - "ncves/**"
+      - ".github/workflows/ncves-bootstrap.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ncves-bootstrap-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: NCVES deterministic bootstrap checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout exact source revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Report Python runtime
+        run: python3 --version
+      - name: Install pinned verification dependency
+        run: python3 -m pip install --disable-pip-version-check -r ncves/requirements-dev.txt
+      - name: Run finite unit and adversarial tests
+        run: python3 -m unittest discover -s ncves/tests -v
+      - name: Validate the synthetic registry fixture
+        run: python3 -m ncves.engine.cli validate ncves/fixtures/valid/registry.json
