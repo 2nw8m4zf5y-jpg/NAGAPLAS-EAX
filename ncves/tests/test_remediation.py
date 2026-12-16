@@ -423,4 +423,107 @@ class RemediationVerificationTests(unittest.TestCase):
         self.assertEqual(result["status"],"NOT_VERIFIED")
 
 
+
+    def test_github_authority_resolver_accepts_authenticated_repository_owner(self):
+        from ncves.engine.authority import GitHubActionsAuthorityResolver
+        class FakeResolver(GitHubActionsAuthorityResolver):
+            def _get(self,path):
+                if path.endswith("/actions/runs/99"):
+                    return {"id":99,"run_attempt":1,"repository":{"full_name":"owner/repo"},
+                        "actor":{"login":"repo-owner","id":100},"head_sha":"a"*40,
+                        "path":".github/workflows/ncves-bootstrap.yml@refs/heads/feature/test","event":"push"}
+                return {"owner":{"id":100}}
+        identity={"provider":"GITHUB_ACTIONS","repository":"owner/repo","run_id":99,"run_attempt":1,
+            "actor_login":"repo-owner","actor_id":"100","head_sha":"a"*40,
+            "workflow_path":".github/workflows/ncves-bootstrap.yml","event_name":"push"}
+        self.assertTrue(FakeResolver("owner/repo","token")("OWNER",identity,{},{}))
+
+    def test_github_authority_resolver_rejects_forged_owner_identity(self):
+        from ncves.engine.authority import GitHubActionsAuthorityResolver
+        class FakeResolver(GitHubActionsAuthorityResolver):
+            def _get(self,path):
+                if path.endswith("/actions/runs/99"):
+                    return {"id":99,"run_attempt":1,"repository":{"full_name":"owner/repo"},
+                        "actor":{"login":"repo-owner","id":100},"head_sha":"a"*40,
+                        "path":".github/workflows/ncves-bootstrap.yml@refs/heads/feature/test","event":"push"}
+                return {"owner":{"id":100}}
+        identity={"provider":"GITHUB_ACTIONS","repository":"owner/repo","run_id":99,"run_attempt":1,
+            "actor_login":"repo-owner","actor_id":"999","head_sha":"a"*40,
+            "workflow_path":".github/workflows/ncves-bootstrap.yml","event_name":"push"}
+        self.assertFalse(FakeResolver("owner/repo","token")("OWNER",identity,{},{}))
+
+    def test_github_authority_resolver_accepts_authenticated_engineering_push(self):
+        from ncves.engine.authority import GitHubActionsAuthorityResolver
+        class FakeResolver(GitHubActionsAuthorityResolver):
+            def _get(self,path):
+                return {"id":100,"run_attempt":1,"repository":{"full_name":"owner/repo"},
+                    "actor":{"login":"engineer","id":200},"head_sha":"a"*40,
+                    "head_branch":"feature/ncves-bootstrap-audit-remediation",
+                    "path":".github/workflows/ncves-bootstrap.yml@refs/heads/feature/test","event":"push"}
+        identity={"provider":"GITHUB_ACTIONS","repository":"owner/repo","run_id":100,"run_attempt":1,
+            "actor_login":"engineer","actor_id":"200","head_sha":"a"*40,
+            "workflow_path":".github/workflows/ncves-bootstrap.yml","event_name":"push"}
+        self.assertTrue(FakeResolver("owner/repo","token")("ENGINEERING",identity,{},{}))
+
+    def test_github_authority_resolver_keeps_auditor_role_blocked_without_mapping(self):
+        from ncves.engine.authority import GitHubActionsAuthorityResolver
+        resolver=GitHubActionsAuthorityResolver("owner/repo","token")
+        self.assertFalse(resolver("AUDITOR",{"provider":"GITHUB_ACTIONS"}, {}, {}))
+
+    def test_github_artifact_resolver_rejects_missing_artifact(self):
+        from ncves.engine.integrity import GitHubArtifactBytesResolver
+        class FakeResolver(GitHubArtifactBytesResolver):
+            def _get_json(self,path):
+                if path.endswith("/actions/runs/77"):
+                    return {"id":77,"run_attempt":1,"repository":{"full_name":"owner/repo"},
+                        "head_sha":"a"*40,"status":"completed","conclusion":"success",
+                        "name":"NCVES Bootstrap Verification (Research)","workflow_id":456638143,
+                        "path":".github/workflows/ncves-bootstrap.yml"}
+                return {"artifacts":[]}
+        result=FakeResolver("owner/repo","token").verify(77,1,"bundle.zip","a"*40,"NCVES Bootstrap Verification (Research)")
+        self.assertEqual(result["status"],"NOT_VERIFIED")
+        self.assertEqual(result["reason"],"ARTIFACT_MISSING_OR_AMBIGUOUS")
+
+    def test_github_artifact_resolver_rejects_expired_artifact(self):
+        from ncves.engine.integrity import GitHubArtifactBytesResolver
+        class FakeResolver(GitHubArtifactBytesResolver):
+            def _get_json(self,path):
+                if path.endswith("/actions/runs/77"):
+                    return {"id":77,"run_attempt":1,"repository":{"full_name":"owner/repo"},
+                        "head_sha":"a"*40,"status":"completed","conclusion":"success",
+                        "name":"NCVES Bootstrap Verification (Research)","workflow_id":456638143,
+                        "path":".github/workflows/ncves-bootstrap.yml"}
+                return {"artifacts":[{"id":9,"name":"bundle.zip","digest":"sha256:"+"a"*64,
+                    "expired":True,"size_in_bytes":3,"archive_download_url":"https://api.github.com/archive"}]}
+        result=FakeResolver("owner/repo","token").verify(77,1,"bundle.zip","a"*40,"NCVES Bootstrap Verification (Research)")
+        self.assertEqual(result["status"],"NOT_VERIFIED")
+        self.assertEqual(result["reason"],"ARTIFACT_EXPIRED_OR_TRUSTED_DIGEST_UNAVAILABLE")
+
+    def test_github_artifact_resolver_rejects_downloaded_byte_digest_mismatch(self):
+        from ncves.engine.integrity import GitHubArtifactBytesResolver
+        class FakeResolver(GitHubArtifactBytesResolver):
+            def _get_json(self,path):
+                if path.endswith("/actions/runs/77"):
+                    return {"id":77,"run_attempt":1,"repository":{"full_name":"owner/repo"},
+                        "head_sha":"a"*40,"status":"completed","conclusion":"success",
+                        "name":"NCVES Bootstrap Verification (Research)","workflow_id":456638143,
+                        "path":".github/workflows/ncves-bootstrap.yml"}
+                return {"artifacts":[{"id":9,"name":"bundle.zip","digest":"sha256:"+"a"*64,
+                    "expired":False,"size_in_bytes":4,"archive_download_url":"https://api.github.com/archive"}]}
+            def _get_bytes(self,url): return b"data"
+        result=FakeResolver("owner/repo","token").verify(77,1,"bundle.zip","a"*40,"NCVES Bootstrap Verification (Research)")
+        self.assertEqual(result["status"],"FAILED")
+        self.assertEqual(result["reason"],"DOWNLOADED_ARCHIVE_BYTES_MISMATCH")
+
+    def test_authority_promotion_rejects_stale_evidence(self):
+        candidate=copy.deepcopy(self.registry)
+        evidence=candidate["records"]["evidence"][0]
+        evidence.update(freshness_status="STALE",execution_status="PASS")
+        req=candidate["records"]["requirements"][0]
+        req["maturity_status"]="VERIFIED"
+        req["history"].append({"event_id":"EVT-STALE-001","event_type":"VERIFIED","actor":"VERIFICATION",
+            "timestamp":"2026-12-16T00:01:00Z","evidence_refs":["EVD-SYNTHETIC-001"],"previous_event_hash":None})
+        errors=validate_registry(candidate)
+        self.assertTrue(any("INVALID_AUTHORITY_EVIDENCE" in e for e in errors))
+
 if __name__=="__main__": unittest.main()
