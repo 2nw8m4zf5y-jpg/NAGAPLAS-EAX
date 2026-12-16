@@ -290,11 +290,11 @@ class RemediationVerificationTests(unittest.TestCase):
             def _get_json(self,path):
                 if path.endswith("/actions/runs/77"):
                     return {"id":77,"run_attempt":1,"repository":{"full_name":"owner/repo"},
-                            "head_sha":"a"*40,"status":"completed","conclusion":"success"}
+                            "head_sha":"a"*40,"status":"completed","conclusion":"success","name":"NCVES Bootstrap Verification (Research)", "workflow_id":456638143,"path":".github/workflows/ncves-bootstrap.yml"}
                 return {"artifacts":[{"id":9,"name":"bundle.zip","digest":"sha256:"+digest,
                     "expired":False,"size_in_bytes":len(archive),"archive_download_url":"https://api.github.com/archive"}]}
             def _get_bytes(self,url): return archive
-        result=FakeResolver("owner/repo","read-token").verify(77,1,"bundle.zip","a"*40)
+        result=FakeResolver("owner/repo","read-token").verify(77,1,"bundle.zip","a"*40,"NCVES Bootstrap Verification (Research)")
         self.assertEqual(result["status"],"VERIFIED")
         self.assertEqual(result["actual_sha256"],digest)
 
@@ -303,8 +303,8 @@ class RemediationVerificationTests(unittest.TestCase):
         class FakeResolver(GitHubArtifactBytesResolver):
             def _get_json(self,path):
                 return {"id":77,"run_attempt":1,"repository":{"full_name":"owner/repo"},
-                        "head_sha":"b"*40,"status":"completed","conclusion":"success"}
-        result=FakeResolver("owner/repo","read-token").verify(77,1,"bundle.zip","a"*40)
+                        "head_sha":"b"*40,"status":"completed","conclusion":"success","name":"NCVES Bootstrap Verification (Research)", "workflow_id":456638143,"path":".github/workflows/ncves-bootstrap.yml"}
+        result=FakeResolver("owner/repo","read-token").verify(77,1,"bundle.zip","a"*40,"NCVES Bootstrap Verification (Research)")
         self.assertEqual(result["status"],"NOT_VERIFIED")
         self.assertEqual(result["reason"],"RUN_IDENTITY_OR_SOURCE_REVISION_MISMATCH")
 
@@ -409,6 +409,18 @@ class RemediationVerificationTests(unittest.TestCase):
         code,_,errors=self._run_gate(FakeResult(),exception=SystemExit(17))
         self.assertEqual(code,2)
         self.assertIn("SystemExit(17)",errors)
+
+
+    def test_github_artifact_resolver_rejects_workflow_identity_mismatch(self):
+        from ncves.engine.integrity import GitHubArtifactBytesResolver
+        class FakeResolver(GitHubArtifactBytesResolver):
+            def _get_json(self,path):
+                return {"id":77,"run_attempt":1,"repository":{"full_name":"owner/repo"},
+                        "head_sha":"a"*40,"status":"completed","conclusion":"success",
+                        "name":"Different Workflow","workflow_id":99,"path":".github/workflows/other.yml"}
+        result=FakeResolver("owner/repo","read-token").verify(
+            77,1,"bundle.zip","a"*40,"NCVES Bootstrap Verification (Research)")
+        self.assertEqual(result["status"],"NOT_VERIFIED")
 
 
 if __name__=="__main__": unittest.main()
