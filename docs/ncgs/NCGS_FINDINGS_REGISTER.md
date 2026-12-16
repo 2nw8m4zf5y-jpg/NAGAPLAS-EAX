@@ -593,3 +593,12 @@ Final exact HEAD `7655937e85906ce8879fa47b86c5f0778fcee52c`: push 800 tests, NCG
 The current Documents main tree at `32c829fca9c33a6fcc44867ee819f3586f3a6679` contains the owner-designated canonical NCGS Markdown at `contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md`, blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`. Its contents exactly match the EAX Rev0.3.2 candidate-02 source snapshot. The older root EAX source manifest still points to a Rev0.3.0 snapshot; it is retained as historical, not treated as current.
 
 The canonical Markdown's §27 points to `contracts/NCGS/NAGAPLAS-CGF-001.meta.json` and `contracts/NCGS/events/`. Neither exists in Documents main. The complete main tree contains seven entries and no NCGS schema package. The non-merged Documents PR #4 branch contains seven schema files and a candidate transition schema but no metadata sidecar or lifecycle event records; PR #4 remains OPEN / DRAFT / UNMERGED. Approval/lifecycle state is therefore NOT VERIFIED under §0 and §27. This is an engineering source gap, not a new auditor Finding ID.
+
+
+## NCGS-F-026 / T-320 update — HRA-034 / E-128
+
+Added a read-only GitHub Git-object resolver that traverses a pinned commit tree and verifies exact blob bytes using Git blob SHA-1. Nine adapter unit tests and one live same-repository integration test pass. The live test resolved one source artifact and one HRA-026 evidence report from private EAX at exact commit `cbcfe9a1ea94942fda8f8e05c5c9301403479b14`.
+
+Final exact code HEAD `e9a3df468c57ff42d3d1f3884377d63948d393e7`: push run 49729228858 (810 tests) SUCCESS; NCGS PR run 49729235203 (838 tests) SUCCESS; GigaChat validation 49729235210 (838 tests) SUCCESS, with the live test SKIPPED in GigaChat because no token is provided there. Initial adapter failure runs 49729094502 / 49729100447 / 49729100477 are preserved and corrected.
+
+T-320 remains PARTIAL: EAX GITHUB_TOKEN cannot read private Documents; no cross-repository token was created. The full real source/evidence set, §14.3 provenance object in the source schema, approved-exception/conflict resolution and actual baseline generation remain NOT EXECUTED. F-026 remains HIGH / OPEN; no normative Documents change or NCGS acceptance closure.

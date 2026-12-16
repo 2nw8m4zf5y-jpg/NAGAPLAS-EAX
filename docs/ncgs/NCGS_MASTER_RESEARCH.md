@@ -840,3 +840,12 @@ The Markdown's static header says repository location `contracts/NCGS/`; §27 de
 §0 and §27 prohibit inferring APPROVED or ACTIVE when external records are absent or unverifiable. Source text identity is VERIFIED; lifecycle/approval authority is BLOCKED / NOT VERIFIED. No approval, activation or implementation authorization is inferred. This is an engineering source gap, not a newly assigned auditor Finding ID.
 
 The event schema field names used in HRA-032 are observed in a non-merged PR #4 candidate schema blob `e512cb71acb13de45d93275512c12441358e8c4d` and a historical Rev0.3.0 schema blob `7c27e786d3094bb8f4a69471e55990bc30102734`. Neither is a current canonical schema file in Documents main. T-325 therefore remains exploratory and PARTIAL pending a current authoritative schema and Owner policy for event.actor semantics.
+
+
+## HRA-034 — live exact-pin GitHub resolver (2026-12-16)
+
+T-320 advanced from callback-only to a read-only GitHub API adapter. The resolver accepts exact repository URL, full commit SHA and repository-relative path; traverses commit/tree objects; resolves the blob; decodes bytes; validates blob size and recomputes Git blob SHA-1. It rejects malformed pins, missing token, truncated trees, invalid blob metadata, size mismatch and digest mismatch. The NCGS workflow passes its read-only `github.token` only to the test step; no secret or credential was created or modified.
+
+Nine adapter unit tests and one live EAX same-repository source/evidence test pass on code HEAD `e9a3df468c57ff42d3d1f3884377d63948d393e7`. Exact CI: push 49729228858/job 153191079513 (810) SUCCESS; PR 49729235203/job 153191099261 (838) SUCCESS; GigaChat validation 49729235210/job 153191099806 (838) SUCCESS; GigaChat live test skipped due no token; analyze skipped.
+
+The live test pinned the EAX source script blob and HRA-026 evidence report to immutable commit `cbcfe9a1ea94942fda8f8e05c5c9301403479b14`. This is a sample, not the complete NCGS source/evidence set. Documents is private and EAX GITHUB_TOKEN is scoped to EAX; cross-repository Documents access is BLOCKED without Owner-controlled read-only credential provisioning. The source baseline schema still lacks the §14.3 provenance object. T-320 PARTIAL; F-026 OPEN.
