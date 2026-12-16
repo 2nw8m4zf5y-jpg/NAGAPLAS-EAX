@@ -657,7 +657,7 @@ class AuthenticatedGuardContextTests(unittest.TestCase):
             raw = fetch(repo, commit, path)
             self.assertIsInstance(raw, bytes, name)
             actual_blob_sha = hashlib.sha1(
-                b"blob " + str(len(raw)).encode("ascii") + b"\\x00" + raw
+                b"blob " + str(len(raw)).encode("ascii") + b"\x00" + raw
             ).hexdigest()
             self.assertEqual(actual_blob_sha, expected_blob_sha, name)
             resolved[name] = json.loads(raw.decode("utf-8"))
