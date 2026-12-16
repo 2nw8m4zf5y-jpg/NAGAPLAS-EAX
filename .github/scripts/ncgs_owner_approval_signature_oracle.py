@@ -99,6 +99,8 @@ def verify_signed_owner_approval_decision(
         return tuple(sorted(set(errors + [f"OWNER_REGISTRY_BYTES_INVALID:{type(exc).__name__}"])))
     errors.extend(_schema_errors(decision, decision_schema, "APPROVAL_DECISION"))
     errors.extend(_schema_errors(registry, registry_schema, "OWNER_REGISTRY"))
+    if errors:
+        return tuple(sorted(set(errors)))
     try:
         actual_pin = hashlib.sha256(rfc8785.dumps(registry)).hexdigest()
     except Exception as exc:
@@ -107,6 +109,8 @@ def verify_signed_owner_approval_decision(
         errors.append("OWNER_REGISTRY_TRUST_PIN_REQUIRED")
     elif actual_pin != trusted_registry_sha256:
         errors.append("OWNER_REGISTRY_TRUST_PIN_MISMATCH")
+    if errors:
+        return tuple(sorted(set(errors)))
 
     owners = registry.get("owners")
     if not isinstance(owners, list):

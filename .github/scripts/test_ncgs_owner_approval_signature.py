@@ -131,6 +131,16 @@ class NCGSOwnerApprovalSignatureTests(unittest.TestCase):
         self.assertIn("OWNER_REGISTRY_TRUST_PIN_REQUIRED",self.verify(self.fixture(),trusted_registry_sha256=None))
         self.assertIn("OWNER_REGISTRY_TRUST_PIN_MISMATCH",self.verify(self.fixture(),trusted_registry_sha256="0"*64))
 
+    def test_malformed_owner_registry_structure_fails_closed_before_set_operations(self):
+        fixture=list(self.fixture())
+        registry=copy.deepcopy(fixture[1])
+        registry["owners"][0]["owner_id"]=["not-a-string"]
+        fixture[1]=registry
+        fixture[3]=raw_json(registry)
+        fixture[4]=self.repin(registry)
+        errors=self.verify(tuple(fixture))
+        self.assertTrue(any(x.startswith("OWNER_REGISTRY_SCHEMA_INVALID:") for x in errors))
+
     def test_duplicate_json_properties_in_owner_registry_are_rejected(self):
         fixture=list(self.fixture()); fixture[3]=b'{"registry_id":"first","registry_id":"shadow"}'
         self.assertTrue(any(x.startswith("OWNER_REGISTRY_BYTES_INVALID:") for x in self.verify(tuple(fixture))))
