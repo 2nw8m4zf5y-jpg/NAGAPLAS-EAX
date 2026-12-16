@@ -33,7 +33,7 @@ The initial registry uses JSON Schema Draft 2020-12. Eight typed record classes 
 
 Git commit SHA and Git blob SHA are 40-character Git object identifiers. Artifact SHA-256 is a 64-character digest of artifact bytes. Workflow run IDs and check-run IDs are separate integer identities. Synthetic fixture identities are explicitly typed and cannot be mistaken for Git identities.
 
-The first registry implementation checks entity-specific ID prefixes, global uniqueness, dangling references, exact source revision/blob bindings, artifact digest consistency, owner/Auditor/Verification evidence events, and dependency endpoints. Cycle detection examines all edges before applying per-edge policy, so a PERMITTED edge cannot hide a cycle containing a PROHIBITED edge. A cycle is rejected when any edge prohibits it; otherwise JUSTIFICATION_REQUIRED edges need a sufficient justification. The test gate rejects empty suites, skipped tests, expected failures, and unexpected successes. (The first executable cycle check is deliberately limited to prohibited/permission-classified cycles.)
+The first registry implementation checks entity-specific ID prefixes, global uniqueness, dangling references, exact source revision/blob bindings, artifact digest consistency, owner/Auditor/Verification evidence events, and dependency endpoints. Cycle detection examines all edges before applying per-edge policy, so a PERMITTED edge cannot hide a cycle containing a PROHIBITED edge. The verifier checks whether each edge belongs to any directed cycle before applying its policy. A cyclic PROHIBITED edge fails; a cyclic JUSTIFICATION_REQUIRED edge needs a sufficient justification. This avoids missing prohibited edges in overlapping cycles. The test gate rejects empty suites, skipped tests, expected failures, and unexpected successes.
 
 ## 4. Verification layers and implementation status
 
@@ -48,7 +48,7 @@ The first registry implementation checks entity-specific ID prefixes, global uni
 | 7 Evidence | Provenance, revision identity and digest shape | SCHEMA IMPLEMENTED; freshness engine pending |
 | 8 Cross-source | Multi-source relationships | MODEL CAPABLE; no real source ingestion in Phase A |
 | 9 Regression | Deterministic unit tests and push-triggered CI | WORKFLOW ADDED; CI pending |
-| 10 Self-conformance | Synthetic positive, negative and adversarial fixtures | 29 stable test specifications catalogued; CI pending |
+| 10 Self-conformance | Synthetic positive, negative and adversarial fixtures | 31 stable test specifications catalogued; CI pending |
 
 No row above is independently audited. CI results must bind to the exact commit on which they ran.
 

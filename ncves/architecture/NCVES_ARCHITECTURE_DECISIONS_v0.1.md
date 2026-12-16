@@ -60,7 +60,7 @@
 - **Evidence and assumptions:** A directed cycle is a property of the complete edge set; per-edge policy determines whether the cycle is acceptable.
 - **Decision:** Detect cycles over all dependency edges first, then reject any cycle containing PROHIBITED edges and require justification for JUSTIFICATION_REQUIRED edges.
 - **Consequences:** Mixed-policy cycles cannot bypass checks through a PERMITTED edge.
-- **Risks:** The current DFS is a bounded initial implementation; complex overlapping cycle enumeration may need stronger graph analysis and adversarial tests.
+- **Risks:** The current implementation tests reachability for each edge to determine whether it belongs to any directed cycle. This is deterministic and complete for per-edge cycle membership, with O(E(V+E)) worst-case cost; larger graphs may need a strongly-connected-components implementation.
 - **Owner decision:** Broader dependency semantics remain research.
 
 ## AD-NCVES-007 — Distinct hash and identity namespaces
