@@ -36,8 +36,39 @@ jobs:
       - name: Install pinned verification dependencies
         run: python -m pip install --disable-pip-version-check -r ncves/requirements-dev.txt
       - name: Run fail-closed unit and adversarial test gate
-        run: python -m ncves.engine.test_gate
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m ncves.engine.test_gate 2>&1 | tee ncves-test-gate.log
       - name: Validate the synthetic registry fixture
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python -m ncves.engine.cli validate ncves/fixtures/valid/registry.json
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m ncves.engine.cli validate ncves/fixtures/valid/registry.json 2>&1 | tee ncves-validation.log
+      - name: Package run evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p ncves-evidence
+          for file in ncves-test-gate.log ncves-validation.log; do
+            if [ -f "$file" ]; then cp "$file" ncves-evidence/; fi
+          done
+          {
+            printf 'repository=%s\n' "$GITHUB_REPOSITORY"
+            printf 'workflow=%s\n' "$GITHUB_WORKFLOW"
+            printf 'run_id=%s\n' "$GITHUB_RUN_ID"
+            printf 'run_attempt=%s\n' "$GITHUB_RUN_ATTEMPT"
+            printf 'event=%s\n' "$GITHUB_EVENT_NAME"
+            printf 'ref=%s\n' "$GITHUB_REF"
+            printf 'head_sha=%s\n' "$GITHUB_SHA"
+          } > ncves-evidence/run-metadata.txt
+      - name: Upload immutable run evidence archive
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ncves-bootstrap-evidence
+          path: ncves-evidence/
+          if-no-files-found: error
+          retention-days: 14
