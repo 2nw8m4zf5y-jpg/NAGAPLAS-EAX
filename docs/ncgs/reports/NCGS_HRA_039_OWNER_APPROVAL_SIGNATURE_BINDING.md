@@ -1,0 +1,77 @@
+# HRA-039 — Signed owner approval-decision cross-binding candidate
+
+Date: 2026-12-16  
+Mission: NAGAPLAS-NCGS-AUDIT-001  
+Finding: NCGS-F-011 (Issue #138); related F-013 / F-014 / F-027 / F-031 / F-034  
+Test: extension of NCGS-T-322 / approval-binding T-068  
+Status: EAX RESEARCH CANDIDATE / EXACT-HEAD CI PENDING / PARTIAL / NOT NORMATIVE
+
+## 1. Canonical source and authority
+
+Canonical Documents source: contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md, blob 2eab2b84e087d60aba96e736aa000d7ae119d95d, Documents main commit 93216726ff4cf8d92319855753083f0133cda188.
+
+Relevant requirements:
+- §12.3 distinguishes review findings, recommendations, Owner decisions and verified corrections.
+- §18 states the Owner has final project authority and that role titles alone do not establish delegated permission.
+- §24.3 requires an authorized Owner decision for approval, bound to exact spec_hash and applicable review evidence.
+- §24.8 prohibits AI/automation from creating or signing human approval records and keeps human attestation separate from Owner approval.
+- §28.3 requires a separate immutable approval-decision artifact bound to contract_id, exact revision and spec_hash; the approval transition must reference it. No valid external decision means no approval is established.
+
+No canonical Documents source, schema, approval policy, key registry or trust anchor was changed.
+
+## 2. Confirmed gap
+
+HRA-005 created an EAX candidate approval-decision schema and exact decision/event/bootstrap binding oracle, but explicitly left Ed25519 verification and trusted authority-registry resolution unimplemented. HRA-029/T-322 later implemented Ed25519 verification for human-review attestations only, with a separate domain separator and reviewer registry. Reusing the reviewer profile or key registry for owner approval would conflate distinct authority domains.
+
+## 3. EAX-only candidate implementation
+
+Added:
+- .github/scripts/ncgs_owner_approval_signature_oracle.py
+- .github/scripts/test_ncgs_owner_approval_signature.py
+- docs/ncgs/candidate/trusted-owner-key-registry-candidate.schema.json
+- docs/ncgs/candidate/owner-approval-decision-signature-profile-candidate.md
+
+The candidate uses a distinct domain separator, NCGS/OWNER-APPROVAL-DECISION/v1, and RFC 8785 JCS of the complete decision object with only signature.value omitted. It verifies:
+1. Strict UTF-8/JSON parsing, duplicate-property and non-finite-number rejection, exact bytes/object equality.
+2. Decision and owner-registry schema validity with date-time format checks.
+3. Registry snapshot SHA-256(JCS) against an injected expected digest.
+4. Unique owner/key IDs and exact owner identity, authority reference, scope and requirement-set authorization.
+5. Owner and key validity intervals and revocation status at the signed decision time.
+6. Ed25519 signature validity through the existing Node.js crypto verifier, while retaining a distinct owner-approval domain.
+7. Exact decision-to-approval-event binding by the existing T-322 approval oracle: decision ID/reference, exact decision-byte SHA-256, contract/revision/spec_hash, HUMAN event actor/approver identity and decision-before-event chronology.
+
+The verifier fails closed if Node.js crypto is unavailable. The resolver/trust root remains injected; no network or production authority lookup is performed.
+
+## 4. Regression tests
+
+Fourteen new tests use synthetic RFC 8032 Ed25519 key material and cover:
+- valid signed decision and exact event binding;
+- separate owner-approval vs human-review domain separator;
+- signed payload tampering even after the event digest is recomputed;
+- exact decision bytes/object mismatch;
+- missing/mismatched owner-registry trust pin;
+- duplicate JSON properties in registry;
+- owner identity and authority reference mismatch;
+- unknown owner;
+- owner/key revocation;
+- owner/key expiry;
+- scope type and requirement-ID authorization;
+- unknown signing key and duplicate key IDs;
+- exact revision/event mismatch;
+- unavailable Node crypto runtime.
+
+The private key is a public RFC 8032 test vector used only for synthetic tests. No production key or credential is present.
+
+## 5. Remaining limitations
+
+- The trusted owner-registry digest origin/custody is not established.
+- No real owner registry, identity proofing, owner key enrollment, rotation/revocation history or hardware-backed custody exists in Documents.
+- Ed25519 is not explicitly mandated by the source contract for approval decisions; this is a candidate security-strengthening profile requiring Owner approval.
+- The source's owner-delegation and authenticated identity policy remains incomplete.
+- AI/MIXED review-attestation reference matching remains a reference-binding check here; cryptographic human-review verification remains a separate verifier and must be integrated by a future cross-record gate.
+- No real approval decision, lifecycle event, bootstrap manifest, activation or Owner acceptance is created.
+- F-011 remains OPEN; T-322 remains PARTIAL. No finding is closed.
+
+## 6. Next boundary
+
+Keep this candidate separate from the human-review signature protocol. Next, bind owner-decision signatures to authenticated owner authority and typed lifecycle-event persistence only after the Owner-controlled trust-root and lifecycle-record interfaces are available. No normative source change is authorized or implied.

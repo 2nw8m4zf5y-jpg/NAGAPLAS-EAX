@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NCGS Trusted Owner Key Registry Candidate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "registry_id", "revision", "generated_at", "owners"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "registry_id": {"const": "NCGS-TRUSTED-OWNERS"},
+    "revision": {"type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "owners": {"type": "array", "minItems": 1, "items": {
+      "type": "object", "additionalProperties": false,
+      "required": ["owner_id", "identity_ref", "authority_refs", "allowed_scope_types", "allowed_requirement_ids", "valid_from", "valid_until", "revoked", "key_ids", "keys"],
+      "properties": {
+        "owner_id": {"type": "string", "minLength": 1, "pattern": "\\S"},
+        "identity_ref": {"type": "string", "minLength": 1, "pattern": "\\S"},
+        "authority_refs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "pattern": "\\S"}},
+        "allowed_scope_types": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["ENTIRE_CONTRACT", "REQUIREMENT_SET"]}},
+        "allowed_requirement_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1, "pattern": "\\S"}},
+        "valid_from": {"type": "string", "format": "date-time"},
+        "valid_until": {"type": "string", "format": "date-time"},
+        "revoked": {"type": "boolean"},
+        "key_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "pattern": "\\S"}},
+        "keys": {"type": "array", "minItems": 1, "items": {
+          "type": "object", "additionalProperties": false,
+          "required": ["key_id", "algorithm", "public_key_b64", "valid_from", "valid_until", "revoked"],
+          "properties": {
+            "key_id": {"type": "string", "minLength": 1, "pattern": "\\S"},
+            "algorithm": {"const": "Ed25519"},
+            "public_key_b64": {"type": "string", "minLength": 1, "pattern": "^[A-Za-z0-9+/]+={0,2}$"},
+            "valid_from": {"type": "string", "format": "date-time"},
+            "valid_until": {"type": "string", "format": "date-time"},
+            "revoked": {"type": "boolean"}
+          }
+        }}
+      }
+    }}
+  }
+}
