@@ -16,6 +16,10 @@ class EAXArchiveAdapter:
         try:
             if binding.get("repository")!=self.source.repository or binding.get("branch")!=self.branch:
                 return {"status":"NOT_VERIFIED","reason":"EAX_REPOSITORY_OR_BRANCH_MISMATCH"}
+            if binding.get("schema_path")!=self.SCHEMA_PATH:
+                return {"status":"NOT_VERIFIED","reason":"EAX_SCHEMA_PATH_NOT_CANONICAL"}
+            if not binding.get("path","").startswith("conversation-archive/messages/") or binding.get("record_id") not in binding.get("path",""):
+                return {"status":"NOT_VERIFIED","reason":"EAX_RECORD_PATH_NOT_CANONICAL"}
             branch_ref=urllib.parse.quote(self.branch,safe="/")
             ref=self.source._get_json(f"/repos/{self.source.repository}/git/ref/heads/{branch_ref}")
             head_sha=ref["object"]["sha"]
