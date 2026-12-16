@@ -1,0 +1,31 @@
+name: NCGS Contract Validation
+
+on:
+  pull_request:
+    paths:
+      - "contracts/NCGS/**"
+      - ".github/workflows/ncgs-contract-validation.yml"
+  push:
+    branches:
+      - "contracts/120-functions-and-ai-copilot-20261213"
+    paths:
+      - "contracts/NCGS/**"
+      - ".github/workflows/ncgs-contract-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  schema-and-contract-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact revision
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned validator
+        run: python -m pip install --disable-pip-version-check jsonschema==4.23.0
+      - name: Validate NCGS schemas and contract structure
+        run: python -m unittest discover -s contracts/NCGS/tests -v

@@ -1,0 +1,30 @@
+{
+  "mission_id": "NAGAPLAS-NCGS-AUDIT-001",
+  "source_repository": "2nw8m4zf5y-jpg/Documents",
+  "source_ref": "main",
+  "source_commit": "32c829fca9c33a6fcc44867ee819f3586f3a6679",
+  "source_tree": "d216ef507f4fba5a0262f82dac01a659ad8d3b93",
+  "source_contract_path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+  "source_contract_blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
+  "source_snapshot_path": "docs/ncgs/source/revisions/Rev0.3.2-candidate-02/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+  "source_snapshot_blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
+  "snapshot_kind": "IMMUTABLE_RESEARCH_SOURCE_SNAPSHOT_NOT_NORMATIVE",
+  "source_content_identity": "EXACT_BLOB_MATCH",
+  "declared_metadata_record_path": "contracts/NCGS/NAGAPLAS-CGF-001.meta.json",
+  "declared_lifecycle_event_path": "contracts/NCGS/events/",
+  "metadata_record_present_on_documents_main": false,
+  "lifecycle_event_records_present_on_documents_main": false,
+  "current_schema_package_present_on_documents_main": false,
+  "pr4_branch": "contracts/120-functions-and-ai-copilot-20261213",
+  "pr4_head": "6400f3a699eaf22bbdda492a0d254a5d7a7cc3de",
+  "pr4_state": "OPEN / DRAFT / UNMERGED",
+  "pr4_candidate_transition_schema_blob": "e512cb71acb13de45d93275512c12441358e8c4d",
+  "historical_rev0_3_0_transition_schema_blob": "7c27e786d3094bb8f4a69471e55990bc30102734",
+  "lifecycle_approval_state": "NOT VERIFIED; MUST NOT INFER APPROVED OR ACTIVE UNDER NCGS §0 AND §27",
+  "notes": [
+    "The previous EAX root source-manifest.json remains a historical Rev0.3.0 source snapshot and is not rewritten.",
+    "The Rev0.3.2 candidate-02 manifest remains immutable and points to the same Markdown blob through the unmerged PR #4 source ref.",
+    "No metadata sidecar, event record, approval decision, lifecycle event or normative schema is fabricated or copied into Documents.",
+    "The PR #4 schema package is a candidate snapshot, not the current Documents-main canonical schema package."
+  ]
+}
