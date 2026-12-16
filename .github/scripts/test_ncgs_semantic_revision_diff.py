@@ -92,13 +92,13 @@ class SemanticRevisionDiffTests(unittest.TestCase):
         manifest=base_manifest(self.before,self.minor_after,classification="PATCH",impact="BACKWARD_COMPATIBLE")
         manifest["editorial_no_semantic_change_ref"]="review://r"
         self.assertIn("DECLARED_CHANGE_CLASSIFICATION_DOES_NOT_MATCH_IMPACT",
-                      validate_semantic_revision_diff(self.before,self.after,manifest))
+                      validate_semantic_revision_diff(self.before,self.minor_after,manifest))
 
     def test_non_normative_change_cannot_be_declared_minor(self):
         manifest=base_manifest(self.before,self.patch_after,classification="MINOR",impact="NON_NORMATIVE")
         manifest.update({"compatibility_impact_ref":"c","compatibility_test_refs":["t"]})
         self.assertIn("DECLARED_CHANGE_CLASSIFICATION_DOES_NOT_MATCH_IMPACT",
-                      validate_semantic_revision_diff(self.before,self.after,manifest))
+                      validate_semantic_revision_diff(self.before,self.patch_after,manifest))
 
     def test_missing_changed_section_is_rejected(self):
         manifest=base_manifest(self.before,self.after,classification="MAJOR",impact="BREAKING",
