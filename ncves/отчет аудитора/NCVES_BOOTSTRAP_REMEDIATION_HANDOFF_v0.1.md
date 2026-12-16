@@ -76,25 +76,25 @@ The read-only source adapter, freshness recomputation and EAX archive read-back 
 ## 5. Test and CI evidence
 
 **Latest branch-head verification run:**
-- GitHub Actions run: [#49912339857](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49912339857)
-- Run number: #82, attempt 1
-- Head SHA: `df2a627db6d719209b013e6444e82d631ee67bee`
+- GitHub Actions run: [#49912576193](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49912576193)
+- Run number: #83, attempt 1
+- Head SHA: `b0dc6b589fed70c1f1117149e025a0caa2c84236`
 - Branch: `feature/ncves-bootstrap-audit-remediation`
 - Conclusion: SUCCESS
 - Discovered / executed / PASS: 81 / 81 / 81
 - FAIL: 0; SKIPPED: 0
 - Gate output: `NCVES_TEST_GATE_PASS discovered=81 executed=81 skipped=0`
 - Registry fixture output: `NCVES_VALIDATION_PASS`
-- Evidence artifact: `ncves-bootstrap-evidence`, artifact ID `17050773037`, 2,544 bytes.
-- GitHub artifact API digest: `sha256:f2f36f58f210dcffe41d216a5e2a911c42a21cdfa5b38207815dbfa6685de395`.
-- Downloaded ZIP SHA-256, independently recomputed from the actual downloaded bytes: `f2f36f58f210dcffe41d216a5e2a911c42a21cdfa5b38207815dbfa6685de395` (exact match).
-- ZIP contents bind run ID `49912339857`, attempt `1`, branch and exact head SHA `df2a627db6d719209b013e6444e82d631ee67bee`.
-- Artifact expires: 2026-12-30T21:44:17Z.
+- Evidence artifact: `ncves-bootstrap-evidence`, artifact ID `17050663603`, 2,544 bytes.
+- GitHub artifact API digest: `sha256:3347589ec2d9f17919fc6ed3e96582f6733d845279c25a136791061e4623e984`.
+- Downloaded ZIP SHA-256, independently recomputed from the actual downloaded bytes: `3347589ec2d9f17919fc6ed3e96582f6733d845279c25a136791061e4623e984` (exact match).
+- ZIP contents bind run ID `49912576193`, attempt `1`, branch and exact head SHA `b0dc6b589fed70c1f1117149e025a0caa2c84236`.
+- Artifact expires: 2026-12-30T21:45:19Z.
 - Runner: GitHub Actions, ubuntu-latest, Python 3.14.
 
-The prior run #81 ([49912103791](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49912103791)) also produced an evidence artifact whose downloaded ZIP bytes matched GitHub's SHA-256 metadata. Run #82 is the latest exact branch-head evidence.
+Prior branch-head runs #81 ([49912103791](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49912103791)) and #82 ([49912339857](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49912339857)) also produced evidence artifacts whose downloaded ZIP bytes matched GitHub's SHA-256 metadata.
 
-This establishes live archive-byte integrity for run #82. It does **not** establish that the Python `GitHubArtifactBytesResolver` itself has been executed against the live API; that integration path remains for independent verification.
+This establishes live archive-byte integrity for run #83. It does **not** establish that the Python `GitHubArtifactBytesResolver` itself has been executed against the live API; that integration path remains for independent verification.
 
 ### Preserved intermediate CI history
 
