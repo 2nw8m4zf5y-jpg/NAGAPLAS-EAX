@@ -45,7 +45,7 @@ def _same_identity(left: dict[str, Any], right: dict[str, Any]) -> bool:
 
 def validate_registry(registry: Any, schema: dict[str, Any] | None = None, *,
                       authority_resolver: Callable | None = None,
-                      artifact_bytes_resolver: Callable | None = None) -> list[str]:
+                      artifact_bytes_resolver: Callable | None = None, archive_resolver: Callable | None = None) -> list[str]:
     """An empty error list means the implemented structural checks passed."""
     if schema is None: schema = load_json(SCHEMA_PATH)
     try:
@@ -214,6 +214,13 @@ def validate_registry(registry: Any, schema: dict[str, Any] | None = None, *,
                 errors.append(f"SOURCE_BLOB_MISMATCH: {item['id']} binds a different source blob")
         if item.get("provenance",{}).get("kind") != "SYNTHETIC_FIXTURE" and item.get("freshness_status") != computed_freshness.get(item["id"]):
             errors.append("EVIDENCE_FRESHNESS_MISMATCH: " + item["id"] + " declared=" + str(item.get("freshness_status")) + " computed=" + str(computed_freshness.get(item["id"])))
+        for archive_binding in item.get("archive_bindings",[]):
+            archive_result=None
+            if archive_resolver is not None:
+                try: archive_result=archive_resolver(archive_binding)
+                except Exception: archive_result=None
+            if not isinstance(archive_result,dict) or archive_result.get("status")!="VERIFIED":
+                errors.append(f"EAX_ARCHIVE_UNVERIFIED: {item['id']} archive binding was not read back and verified")
         artifact,digest=item["artifact_identity"],item["integrity_digest"]
         if artifact is not None and digest is not None and artifact["sha256"] != digest:
             errors.append(f"ARTIFACT_DIGEST_METADATA_MISMATCH: {item['id']} declared digest fields disagree")
@@ -261,6 +268,6 @@ def validate_registry(registry: Any, schema: dict[str, Any] | None = None, *,
 
 def validate_file(path: str | Path, schema_path: str | Path | None = None, *,
                   authority_resolver: Callable | None = None,
-                  artifact_bytes_resolver: Callable | None = None) -> list[str]:
+                  artifact_bytes_resolver: Callable | None = None, archive_resolver: Callable | None = None) -> list[str]:
     return validate_registry(load_json(path),load_json(schema_path or SCHEMA_PATH),
-                             authority_resolver=authority_resolver,artifact_bytes_resolver=artifact_bytes_resolver)
+                             authority_resolver=authority_resolver,artifact_bytes_resolver=artifact_bytes_resolver,archive_resolver=archive_resolver)
