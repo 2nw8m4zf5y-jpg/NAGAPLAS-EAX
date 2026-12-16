@@ -172,3 +172,10 @@ The GigaChat Issue Runner listens to GitHub `issues: opened/edited` and `issue_c
 Therefore direct real-time Engineering Assistant notification remains NOT CONFIGURED. Startup GitHub polling remains the verified intake mechanism. No new webhook, automation, secret or permission change is authorized by this record.
 
 Status: OPERATING LIMITATION RECORDED / NO AUTOMATION CHANGE.
+
+
+## D-028 — Synthetic T-321 fixtures are not lifecycle or trust-root evidence
+
+The HRA-035 live integration resolves schema and policy artifacts from an immutable EAX commit but generates metadata, event and typed-evidence records in memory. It verifies adapter/oracle integration only. It MUST NOT be represented as proof of real Documents lifecycle records, an independent trusted pin root, reviewer authority, production signature verification or active NCGS state.
+
+Status: ENGINEERING EVIDENCE BOUNDARY / T-321 PARTIAL / F-032 OPEN.

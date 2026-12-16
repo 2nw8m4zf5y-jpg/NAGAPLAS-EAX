@@ -509,3 +509,14 @@ Owner decision required: identify the authoritative location/revision of the NCG
 - Source authority: Documents main canonical Markdown blob verified; lifecycle/approval authority BLOCKED / NOT VERIFIED under §0/§27 due missing metadata sidecar and event chain. No approval or activation inferred.
 - Main branches unchanged: EAX main `65627f204275f984e2b133f7a7e912062b7a4a4c`; Documents main `32c829fca9c33a6fcc44867ee819f3586f3a6679`.
 - PR #96 remains OPEN / DRAFT / UNMERGED. No merge, approval, secret, credential or access-control mutation.
+
+
+## HRA-035 — T-321 typed guard-context live integration
+
+- T-321 / F-032 advanced with one live test that resolves exact-pinned historical metadata schema, candidate transition-event schema and candidate guard policy from EAX commit `cbcfe9a1ea94942fda8f8e05c5c9301403479b14`, then supplies them to the authenticated guard-context and typed-evidence oracle.
+- The metadata/event/evidence records in this test are synthetic in-memory fixtures. This does not establish real Documents metadata/event retrieval, independent trusted-pin acquisition or production trust.
+- Exact code HEAD `0821e8ea5e471198f588b82a7fab2c1b588c032b`: push 49730639594/job 153195665726 (811 tests) SUCCESS; PR 49730645717/job 153195685548 (839 tests) SUCCESS; GigaChat validation 49730645761/job 153195685611 (839 tests) SUCCESS; live tests skipped in GigaChat because no token; analyze skipped.
+- Initial test-fixture NUL separator failure at `6c949ec7694a3d81765d32059c224f862f9545ce` is preserved and corrected. No assertion weakened.
+- T-321 PARTIAL; F-032 HIGH / OPEN. HRA-033 source authority gap still prevents treating any synthetic or candidate record as the canonical lifecycle record.
+- Register/report synchronization commit: `b49c3deda52e754b2c20f78e270a62729c946f03`. Final exact-head CI still to be checked after handoff refresh.
+- Next bounded work: T-322 / F-028 cryptographic reviewer signature verification and trusted-key registry binding, while preserving unresolved authority/key custody. T-324 event-store/witness production integration remains a parallel high-priority blocked track.
