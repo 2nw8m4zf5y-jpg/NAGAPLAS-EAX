@@ -119,3 +119,16 @@ No NCGS acceptance criterion is closed by this research mapping. The Master Test
 | Source clause | Requirement / control | Current observed state | Evidence / finding |
 |---|---|---|---|
 | Rev0.3.2 §§12.3, 24.8; source `human-review-attestation.schema.json` | Authenticated human reviewer and Ed25519 attestation envelope | EAX candidate verifies domain-separated JCS payload against a digest-pinned reviewer key registry, checks identity/scope/validity/revocation/independence and verifies Ed25519. 18 tests PASS. Registry digest trust-root, real key custody, delegation and owner-decision signatures remain NOT EXECUTED. | NCGS-F-028 / T-322 / E-121 / HRA-029; PARTIAL, no AC closure |
+
+
+## HRA-030 traceability delta — T-323 / F-033
+
+| Source clause | Requirement / control | Current observed state | Evidence / finding |
+|---|---|---|---|
+| Rev0.3.2 §§12.3, 24.3, 24.8 | General review record distinguishes assignment, scope/SLA, findings, recommendations, owner decisions and verified corrections; AI/MIXED review artifacts carry provenance and human-attestation references | EAX candidate schema/oracle and 34 regression tests pass on exact HEAD. External reviewer/owner-decision/attestation resolution, event persistence and actor-role separation remain open. | NCGS-F-033 / T-323 / E-123 / HRA-030; PARTIAL, no AC closure |
+
+## HRA-031 traceability delta — T-324 / F-030 / F-017 / F-018
+
+| Source clause | Requirement / control | Current observed state | Evidence / finding |
+|---|---|---|---|
+| Rev0.3.2 §§24.3–24.4; AC-016 | Canonical event identity, append-only persistence, recovery, idempotency and concurrency | Existing T-316 and HRA-012…HRA-016 candidates are re-executed: 94 store/witness tests pass on exact HEAD. Physical independent witness custody, trusted anti-rollback root, cross-host consensus and production lifecycle integration remain unverified. | NCGS-F-030 / F-017 / F-018 / T-324 / E-124 / HRA-031; PARTIAL, no AC closure |

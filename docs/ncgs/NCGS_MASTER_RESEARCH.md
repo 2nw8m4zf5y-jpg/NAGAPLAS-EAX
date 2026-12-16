@@ -804,3 +804,12 @@ The complete EAX NCGS research package was synchronized into Documents PR #4 wit
 - Documents push run 49428021928 and PR run 49428030285 both SUCCESS on the exact Documents commit; each ran 13 tests and logged `OK`.
 - Normative source remains `contracts/NCGS/NCGS_Contract_Governance_Standard_Rev0.3.md`, blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`. PR #4 remains OPEN / DRAFT / UNMERGED.
 - No NCGS acceptance criterion, finding, lifecycle state or Owner approval was changed by this synchronization. E-122 / CHG-062 record the evidence.
+
+
+## HRA-030 — General review-record lifecycle candidate (2026-12-16)
+
+F-033 / T-323 is PARTIAL. An EAX-only candidate schema and cross-record lifecycle oracle were added for review assignment, scope/SLA, reviewer roles, findings, recommendations, owner-decision references, corrections, verification and closure. AI/MIXED provenance is required by the candidate when applicable; human-attestation references are required before review completion. Thirty-four new tests pass on exact EAX HEAD `5e3e5edc298216b463cb10f48c1a19bbd85f806f`: push 768 total, NCGS PR 796 total and GigaChat validate 796 total, all SUCCESS. External artifact/authority resolution, trusted signatures, event-store persistence and independent verification remain open. No normative source or AC closure. See HRA-030 / E-123.
+
+## HRA-031 — T-324 event-store evidence reconciliation (2026-12-16)
+
+A stale MTR label was found: T-324 said NOT IMPLEMENTED / NOT EXECUTED although T-316 and HRA-012…HRA-016 already supplied event-address, append-only model, SQLite event store, witness protocol, SQLite witness and quorum candidates. Five store/witness test classes (18 + 14 + 21 + 21 + 20) total 94 tests and all pass in current exact-head CI. T-324 is corrected to PARTIAL. Independent witness custody, authenticated receipts/trusted keys, anti-rollback root, cross-host consensus, production integration and AC-016 end-to-end remain unverified. F-030/F-017/F-018 remain OPEN. See HRA-031 / E-124.
