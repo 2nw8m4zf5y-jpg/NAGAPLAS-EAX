@@ -1802,6 +1802,62 @@
         "Job conclusion",
         "Test log showing method result"
       ]
+    },
+    {
+      "test_id": "NCVES-T-065",
+      "requirement_refs": [
+        "NBR-008"
+      ],
+      "test_method": "test_eax_archive_adapter_verifies_exact_record_schema_and_chain",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "EAX archive remains read-only and separate from NCVES engineering artifacts"
+      ],
+      "input_fixture": "Synthetic EAX record, archive schema, immutable record blob SHA and predecessor chain",
+      "procedure": [
+        "Execute test_eax_archive_adapter_verifies_exact_record_schema_and_chain through the fail-closed unittest gate"
+      ],
+      "expected_result": "The archive record and schema are resolved at the exact branch head and match the immutable blob and chain fields.",
+      "failure_condition": "A missing, altered, schema-invalid or chain-mismatched archive record is accepted.",
+      "oracle": "Explicit record ID, sequence, predecessor and Git blob SHA assertions independent of the adapter.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-066",
+      "requirement_refs": [
+        "NBR-008"
+      ],
+      "test_method": "test_eax_archive_adapter_rejects_record_blob_or_chain_mismatch",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "EAX archive remains read-only and separate from NCVES engineering artifacts"
+      ],
+      "input_fixture": "Synthetic EAX record, archive schema, immutable record blob SHA and predecessor chain",
+      "procedure": [
+        "Execute test_eax_archive_adapter_rejects_record_blob_or_chain_mismatch through the fail-closed unittest gate"
+      ],
+      "expected_result": "The archive record and schema are resolved at the exact branch head and match the immutable blob and chain fields.",
+      "failure_condition": "A missing, altered, schema-invalid or chain-mismatched archive record is accepted.",
+      "oracle": "Explicit record ID, sequence, predecessor and Git blob SHA assertions independent of the adapter.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
     }
   ]
 }
