@@ -137,6 +137,7 @@ def validate_registry(registry: Any, schema: dict[str, Any] | None = None, *,
 
     promotion_roles={"OWNER_ACCEPTED":"OWNER","OWNER_REJECTED":"OWNER","OWNER_APPROVED":"OWNER",
                      "VERIFIED":"VERIFICATION","INDEPENDENTLY_VERIFIED":"AUDITOR"}
+    used_authority_runs=set()
     for group in GROUPS:
         for item in records[group]:
             event_groups=list(item.get("history",[]))+list(item.get("lifecycle_history",[]))
@@ -147,8 +148,23 @@ def validate_registry(registry: Any, schema: dict[str, Any] | None = None, *,
                     if event.get("actor") != required_actor:
                         errors.append(f"{required_actor}_AUTHORITY: {item['id']} promotion event has actor={event.get('actor')}")
                     resolve_evidence_refs(item["id"],"promotion.evidence_refs",event.get("evidence_refs",[]),require_current=True)
+                    identity=event.get("actor_identity")
+                    if identity:
+                        run_key=(identity.get("repository"),identity.get("run_id"),identity.get("run_attempt"))
+                        if run_key in used_authority_runs:
+                            errors.append(f"AUTHORITY_EVENT_REPLAY: {item['id']} reuses workflow run {run_key}")
+                        used_authority_runs.add(run_key)
+                        bound_sha=identity.get("head_sha")
+                        matching_binding=any(
+                            ref in evidence and any(
+                                binding.get("repository")==identity.get("repository") and binding.get("commit_sha")==bound_sha
+                                for binding in evidence[ref].get("commit_bindings",[])
+                            ) for ref in event.get("evidence_refs",[])
+                        )
+                        if not matching_binding:
+                            errors.append(f"AUTHORITY_EVIDENCE_SOURCE_MISMATCH: {item['id']} evidence does not bind actor run head SHA")
                     authenticated=False
-                    if authority_resolver is not None and event.get("actor_identity"):
+                    if authority_resolver is not None and identity:
                         try: authenticated=bool(authority_resolver(required_actor,event["actor_identity"],item,event))
                         except Exception: authenticated=False
                     if not authenticated:
