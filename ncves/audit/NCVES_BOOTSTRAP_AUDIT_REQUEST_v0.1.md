@@ -9,11 +9,11 @@
 
 - Repository: 2nw8m4zf5y-jpg/NAGAPLAS-EAX
 - Branch: research/ncves-bootstrap
-- Target source commit: b15baf069d8e25fa3d5b0f39061d5be0b4c1bb21
-- Target CI run: 49823618749
+- Target source commit: 1c101f156b4fcfcb31f2cda8de57ffd07f8f4268
+- Target CI run: 49824744321
 - CI URL: https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49823618749
 - CI conclusion: SUCCESS
-- Test result: 29 executed, 29 passed, 0 skipped
+- Test result: 31 executed, 31 passed, 0 skipped
 - CLI fixture result: NCVES_VALIDATION_PASS
 - Target scope: all files under ncves/ plus .github/workflows/ncves-bootstrap.yml as they existed at the exact target commit above.
 - This audit-request document is a later handoff artifact and is not part of the target commit.
