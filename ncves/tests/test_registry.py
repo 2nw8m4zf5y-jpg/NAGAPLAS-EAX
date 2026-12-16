@@ -116,11 +116,11 @@ class FindingLifecycleGuardTests(unittest.TestCase):
   self.assertFalse(allowed)
  def test_auditor_needs_evidence_to_independently_verify(self):
   denied,_=check_finding_transition("TESTED","INDEPENDENTLY_VERIFIED","AUDITOR")
-  allowed,_=check_finding_transition("TESTED","INDEPENDENTLY_VERIFIED","AUDITOR",["EVD-SYNTHETIC-001"],identity_verified=True)
+  allowed,_=check_finding_transition("TESTED","INDEPENDENTLY_VERIFIED","AUDITOR",["EVD-SYNTHETIC-001"],actor_identity={"provider":"test"},authority_resolver=lambda *args: True)
   self.assertFalse(denied); self.assertTrue(allowed)
  def test_only_owner_can_accept(self):
   engineer,_=check_finding_transition("OWNER_DECISION_REQUIRED","OWNER_ACCEPTED","ENGINEERING",["EVD-SYNTHETIC-001"])
-  owner,_=check_finding_transition("OWNER_DECISION_REQUIRED","OWNER_ACCEPTED","OWNER",["EVD-SYNTHETIC-001"],identity_verified=True)
+  owner,_=check_finding_transition("OWNER_DECISION_REQUIRED","OWNER_ACCEPTED","OWNER",["EVD-SYNTHETIC-001"],actor_identity={"provider":"test"},authority_resolver=lambda *args: True)
   self.assertFalse(engineer); self.assertTrue(owner)
  def test_forbidden_transition_does_not_mutate_input(self):
   state="NEW"; allowed,_=check_finding_transition(state,"OWNER_ACCEPTED","OWNER",["EVD-SYNTHETIC-001"])
