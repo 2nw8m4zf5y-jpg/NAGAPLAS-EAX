@@ -554,19 +554,22 @@ class RemediationVerificationTests(unittest.TestCase):
         from ncves.engine.integrity import GitHubArtifactBytesResolver
         archive=b"previous completed GitHub Actions artifact"
         digest=hashlib.sha256(archive).hexdigest()
-        current={"id":100,"repository":{"full_name":"owner/repo"},"head_branch":"feature/ncves",
+        current={"id":100,"run_number":85,"created_at":"2026-12-16T21:49:00Z",
+                 "repository":{"full_name":"owner/repo"},"head_branch":"feature/ncves",
                  "name":"NCVES Bootstrap Verification (Research)","workflow_id":456,
                  "status":"in_progress"}
-        previous={"id":99,"run_number":84,"run_attempt":1,"repository":{"full_name":"owner/repo"},
-                  "head_branch":"feature/ncves","name":"NCVES Bootstrap Verification (Research)",
-                  "workflow_id":456,"status":"completed","conclusion":"success","head_sha":"a"*40}
+        previous={"id":99,"run_number":84,"created_at":"2026-12-16T21:46:46Z","run_attempt":1,
+                  "repository":{"full_name":"owner/repo"},"head_branch":"feature/ncves",
+                  "name":"NCVES Bootstrap Verification (Research)","workflow_id":456,
+                  "status":"completed","conclusion":"success","head_sha":"a"*40}
         other_branch={**previous,"id":98,"run_number":100,"head_branch":"main","head_sha":"b"*40}
         other_workflow={**previous,"id":97,"run_number":101,"workflow_id":999,"head_sha":"c"*40}
+        future_run={**previous,"id":96,"run_number":86,"created_at":"2026-12-16T21:50:00Z","head_sha":"d"*40}
         class FakeResolver(GitHubArtifactBytesResolver):
             def _get_json(self,path):
                 if path.endswith("/actions/runs/100"): return current
                 if "/actions/workflows/456/runs?" in path:
-                    return {"workflow_runs":[current,other_branch,other_workflow,previous]}
+                    return {"workflow_runs":[current,other_branch,other_workflow,future_run,previous]}
                 if path.endswith("/actions/runs/99"):
                     return {"id":99,"run_attempt":1,"repository":{"full_name":"owner/repo"},
                             "head_sha":"a"*40,"status":"completed","conclusion":"success",

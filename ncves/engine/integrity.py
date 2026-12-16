@@ -126,6 +126,12 @@ class GitHubArtifactBytesResolver:
                 if run.get("id")!=current_run_id
                 and run.get("workflow_id")==workflow_id
                 and run.get("head_branch")==branch
+                and isinstance(current.get("run_number"),int)
+                and isinstance(current.get("created_at"),str)
+                and isinstance(run.get("run_number"),int)
+                and run.get("run_number")<current["run_number"]
+                and isinstance(run.get("created_at"),str)
+                and run.get("created_at")<current["created_at"]
                 and run.get("status")=="completed"
                 and run.get("conclusion")=="success"
                 and run.get("repository",{}).get("full_name")==self.repository
