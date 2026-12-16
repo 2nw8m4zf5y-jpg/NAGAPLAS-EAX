@@ -405,4 +405,10 @@ class RemediationVerificationTests(unittest.TestCase):
         self.assertEqual(EAXArchiveAdapter(FakeSource()).verify_binding(binding)["status"],"VERIFIED")
 
 
+    def test_gate_main_rejects_runner_system_exit_as_invalid_exit(self):
+        code,_,errors=self._run_gate(FakeResult(),exception=SystemExit(17))
+        self.assertEqual(code,2)
+        self.assertIn("SystemExit(17)",errors)
+
+
 if __name__=="__main__": unittest.main()
