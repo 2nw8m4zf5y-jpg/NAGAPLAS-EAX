@@ -339,10 +339,10 @@ class RemediationVerificationTests(unittest.TestCase):
             repository="owner/repo"
             def _get_json(self,path): return {"object":{"sha":"a"*40}}
             def read_source(self,path,sha):
-                if path=="archive/schema.json": return {"blob_sha":"b"*40,"content_bytes":json.dumps(schema).encode()}
+                if path=="conversation-archive/protocol/conversation-record.schema.json": return {"blob_sha":"b"*40,"content_bytes":json.dumps(schema).encode()}
                 return {"blob_sha":"c"*40,"content_bytes":json.dumps(record).encode()}
-        binding={"repository":"owner/repo","branch":"conversation-archive/bootstrap","path":"archive/record.json",
-                 "record_id":"rec-test-0001","blob_sha":"c"*40,"schema_path":"archive/schema.json",
+        binding={"repository":"owner/repo","branch":"conversation-archive/bootstrap","path":"conversation-archive/messages/conv-test/000000000001-rec-test-0001.json",
+                 "record_id":"rec-test-0001","blob_sha":"c"*40,"schema_path":"conversation-archive/protocol/conversation-record.schema.json",
                  "schema_blob_sha":"b"*40,"sequence":1,"conversation_id":"conv-test",
                  "previous_record_id":None,"previous_record_blob_sha":None}
         result=EAXArchiveAdapter(FakeSource()).verify_binding(binding)
@@ -355,16 +355,27 @@ class RemediationVerificationTests(unittest.TestCase):
             repository="owner/repo"
             def _get_json(self,path): return {"object":{"sha":"a"*40}}
             def read_source(self,path,sha):
-                if path.endswith("schema.json"):
+                if path.endswith("conversation-record.schema.json"):
                     return {"blob_sha":"b"*40,"content_bytes":b'{"type":"object"}'}
                 return {"blob_sha":"c"*40,"content_bytes":b'{"record_id":"wrong"}'}
-        binding={"repository":"owner/repo","branch":"conversation-archive/bootstrap","path":"archive/record.json",
-                 "record_id":"rec-test-0001","blob_sha":"x"*40,"schema_path":"archive/schema.json",
+        binding={"repository":"owner/repo","branch":"conversation-archive/bootstrap","path":"conversation-archive/messages/conv-test/000000000001-rec-test-0001.json",
+                 "record_id":"rec-test-0001","blob_sha":"x"*40,"schema_path":"conversation-archive/protocol/conversation-record.schema.json",
                  "schema_blob_sha":"b"*40,"sequence":1,"conversation_id":"conv-test",
                  "previous_record_id":None,"previous_record_blob_sha":None}
         result=EAXArchiveAdapter(FakeSource()).verify_binding(binding)
         self.assertEqual(result["status"],"NOT_VERIFIED")
         self.assertEqual(result["reason"],"EAX_RECORD_BLOB_MISMATCH")
+
+
+    def test_registry_rejects_eax_archive_binding_without_readback_resolver(self):
+        candidate=copy.deepcopy(self.registry)
+        candidate["records"]["evidence"][0]["archive_bindings"]=[{
+            "repository":"owner/repo","branch":"conversation-archive/bootstrap",
+            "path":"conversation-archive/messages/conv-test/000000000001-rec-test-0001.json",
+            "record_id":"rec-test-0001","blob_sha":"a"*40,
+            "schema_path":"conversation-archive/protocol/conversation-record.schema.json","schema_blob_sha":"b"*40,
+            "sequence":1,"conversation_id":"conv-test","previous_record_id":None,"previous_record_blob_sha":None}]
+        self.assertTrue(any("EAX_ARCHIVE_UNVERIFIED" in e for e in validate_registry(candidate)))
 
 
 if __name__=="__main__": unittest.main()
