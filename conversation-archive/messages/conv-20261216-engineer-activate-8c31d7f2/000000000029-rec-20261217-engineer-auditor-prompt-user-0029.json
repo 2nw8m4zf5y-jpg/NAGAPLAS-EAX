@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261217-engineer-auditor-prompt-user-0029",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261217-engineer-auditor-prompt-29",
+  "sequence": 29,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-17T06:41:19.425Z",
+  "previous_record_id": "rec-20261217-engineer-continue-asst-0028",
+  "previous_record_blob_sha": "bc2cdfd2dd0f44c494bc3eaccb71d4c533e8da74",
+  "content_format": "text/markdown",
+  "content": "Давай теперь сильный промт для аудитора"
+}
