@@ -385,7 +385,8 @@
   "pr163_state": "OPEN / DRAFT / NOT MERGED",
   "documents_pr8_state": "OPEN / DRAFT / NOT MERGED",
   "supersedes": {
-    "revision": "0.4"
+    "revision": "0.4",
+    "blob_sha": "b0f91b93d8e5210fc5253284ea5ea9c79a40ab04"
   },
   "latest_work_unit": "NCVES-REV033-OWNER-AUTHORIZED-EXECUTION-AND-AUDITOR-HANDOFF",
   "continuation_mission_id": "NCVES-REV033-INDEPENDENT-AUDITOR-VERIFICATION-001"
