@@ -5,9 +5,11 @@ from typing import Any
 
 ROOT=Path(__file__).resolve().parent
 REPO=ROOT.parents[1]
-REGISTER=ROOT/"NCVES_REV03_MASTER_TEST_REGISTER.json"
+FROZEN_REGISTER=ROOT/"NCVES_REV03_MASTER_TEST_REGISTER.json"
+REGISTER=ROOT/"NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json"
 MANIFEST=ROOT/"sources"/"NCVES_REV03_SOURCE_SNAPSHOT_MANIFEST.json"
-REGISTER_BLOB="92368014d371a1a1ac90daca9be4af2d2c8762c6"
+FROZEN_REGISTER_BLOB="92368014d371a1a1ac90daca9be4af2d2c8762c6"
+REGISTER_BLOB="d741c5604ab8c32c03fa821eda8a22b6624bafe9"
 MANIFEST_BLOB="5da41c0d4ec0752bfaad0b9953a76e2f2177aa9a"
 COUNT=250
 LOCATOR_PIN={
@@ -37,7 +39,7 @@ def validate_manifest_identity(raw:bytes)->dict[str,Any]:
  need(blob_sha(raw)==MANIFEST_BLOB,"Source snapshot manifest blob SHA changed; do not trust self-updated source pins.")
  manifest=json.loads(raw.decode("utf-8"))
  need(manifest.get("manifest_id")=="NCVES-REV03-SOURCE-SNAPSHOT-MANIFEST-001","Wrong source snapshot manifest identity.")
- need(manifest.get("frozen_register_blob_sha")==REGISTER_BLOB,"Manifest does not bind the frozen register blob.")
+ need(manifest.get("frozen_register_blob_sha")==FROZEN_REGISTER_BLOB,"Manifest does not bind the frozen register blob.")
  return manifest
 
 def safe_snapshot_file(relative_path:str)->Path:
@@ -130,12 +132,22 @@ def make_case(record):
 class Preflight(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
+  frozen_raw=FROZEN_REGISTER.read_bytes()
+  need(blob_sha(frozen_raw)==FROZEN_REGISTER_BLOB,"Original frozen Rev0.3.1 register blob changed.")
+  frozen=json.loads(frozen_raw.decode("utf-8"))
+  need(frozen.get("revision")=="0.3.1" and frozen.get("freeze",{}).get("state")=="FROZEN","Original frozen register identity/state changed.")
   raw=REGISTER.read_bytes()
-  need(blob_sha(raw)==REGISTER_BLOB,"Frozen register SHA changed; approved Change Request and new revision required.")
+  need(blob_sha(raw)==REGISTER_BLOB,"Approved successor register blob SHA mismatch.")
   cls.register=json.loads(raw.decode("utf-8"))
-  need(cls.register.get("register_id")=="NCVES_REV03_MASTER_TEST_REGISTER","Wrong register identity.")
-  need(cls.register.get("revision")=="0.3.1" and cls.register.get("freeze",{}).get("state")=="FROZEN","Wrong register revision/freeze.")
-  need(len(cls.register.get("tests",[]))==COUNT,"Register must contain exactly 250 records.")
+  need(cls.register.get("register_id")=="NCVES_REV03_MASTER_TEST_REGISTER","Wrong successor register identity.")
+  need(cls.register.get("revision")=="0.3.2" and cls.register.get("freeze",{}).get("state")=="FROZEN","Wrong successor register revision/freeze.")
+  change=cls.register.get("change_control",{})
+  need(change.get("previous_revision")=="0.3.1" and change.get("previous_register_blob_sha")==FROZEN_REGISTER_BLOB,"Successor does not preserve exact frozen parent identity.")
+  need(change.get("approved_change_request_id")=="NCVES-CR-REV03-TEST-REGISTER-QUALITY-001" and change.get("authorized_decision")=="ACCEPT","Successor lacks accepted CR authority.")
+  need(len(cls.register.get("tests",[]))==COUNT,"Successor register must contain exactly 250 records.")
+  old_ids={item["test_id"] for item in frozen.get("tests",[])}
+  new_ids={item["test_id"] for item in cls.register["tests"]}
+  need(old_ids==new_ids and len(new_ids)==COUNT,"Successor changed the frozen test ID set.")
   cls.manifest,cls.sources,cls.locators=load_sources()
   cls.tests=cls.register["tests"]
   need(len({x["test_id"] for x in cls.tests})==COUNT,"Duplicate test IDs.")

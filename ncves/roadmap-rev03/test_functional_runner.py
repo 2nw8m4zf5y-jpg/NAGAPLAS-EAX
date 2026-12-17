@@ -1,4 +1,5 @@
-import unittest
+import unittest, json
+from pathlib import Path
 import functional_runner as runner
 
 class FunctionalRunnerTests(unittest.TestCase):
@@ -27,5 +28,19 @@ class FunctionalRunnerTests(unittest.TestCase):
   report=runner.run_register({"tests":records},__import__("pathlib").Path("/tmp/no-fixtures"),None,__import__("pathlib").Path("/tmp/no-evidence"))
   self.assertEqual(report["executed_count"],0)
   self.assertEqual(report["summary"],{"BLOCKED":250})
+
+
+ def test_dep01_fixture_matches_successor_register_and_hash(self):
+  root=Path(__file__).resolve().parent
+  register=json.loads((root/"NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json").read_text(encoding="utf-8"))
+  record=next(x for x in register["tests"] if x["test_id"]=="NCVES-RM-DEP-01")
+  fixture=json.loads((root/"fixtures/dependencies/NCVES-RM-DEP-01.json").read_text(encoding="utf-8"))
+  runner.validate_fixture(record,fixture)
+  self.assertEqual(fixture["expected_observation"]["disposition"],"BLOCKED")
+  edges=fixture["payload"]["edges"]
+  self.assertEqual([(x["source"]["node_id"],x["target"]["node_id"]) for x in edges],[("A","B"),("B","A")])
+  self.assertTrue(all(x["strict_prerequisite"] is True for x in edges))
+  self.assertTrue(all(x["owner"] and x["rationale"] and x["exit_condition"] for x in edges))
+  self.assertEqual(fixture["payload"]["scope_limit"],"TEST_FIXTURE_ONLY_NOT_A_PRODUCTION_DEPENDENCY_ASSERTION")
 
 if __name__=="__main__": unittest.main()

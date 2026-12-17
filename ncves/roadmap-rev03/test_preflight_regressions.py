@@ -27,3 +27,12 @@ class PreflightRegressionTests(unittest.TestCase):
   self.assertEqual(record["execution_status"],"NOT EXECUTED"); self.assertEqual(record["result_status"],"NOT OBSERVED")
 
 if __name__=="__main__": unittest.main()
+
+ def test_approved_successor_has_four_specific_governance_oracles(self):
+  import json
+  register=json.loads(preflight.REGISTER.read_text(encoding="utf-8"))
+  records=[x for x in register["tests"] if x["test_id"] in {"NCVES-RM-GOV-001","NCVES-RM-GOV-002","NCVES-RM-GOV-003","NCVES-RM-GOV-004"}]
+  self.assertEqual(len(records),4)
+  self.assertTrue(all(x.get("independent_oracle_required") is True for x in records))
+  self.assertEqual(len({tuple(x["procedure"]) for x in records}),4)
+  self.assertEqual(len({x["pass_oracle"] for x in records}),4)

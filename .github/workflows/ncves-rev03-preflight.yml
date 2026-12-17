@@ -12,6 +12,7 @@ on:
       - "ncves/roadmap-rev03/fixtures/**"
       - "ncves/roadmap-rev03/sources/**"
       - "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER.json"
+      - "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json"
       - ".github/workflows/ncves-rev03-preflight.yml"
 
 permissions:
@@ -42,7 +43,7 @@ jobs:
       - name: Generate fail-closed functional readiness report (no adapters registered)
         run: >-
           python ncves/roadmap-rev03/functional_runner.py
-          --register ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER.json
+          --register ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json
           --fixture-root ncves/roadmap-rev03
           --evidence-root ncves/roadmap-rev03/generated-preflight/functional-evidence
           --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.1.json
