@@ -1,0 +1,16 @@
+{
+  "sequence": 87,
+  "record_id": "rec-20261217-engineer-user-0087",
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "content": "Подтверждаю исполнение! Начинай!",
+  "protocol_version": "0.1.0",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261217-ncves-execution-confirmation-0087",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-17T16:46:06.279Z",
+  "previous_record_id": "rec-20261217-engineer-asst-0086",
+  "previous_record_blob_sha": "550c19cc598a7eb059c36dab8bb652623dd0a65a",
+  "content_format": "text/markdown"
+}

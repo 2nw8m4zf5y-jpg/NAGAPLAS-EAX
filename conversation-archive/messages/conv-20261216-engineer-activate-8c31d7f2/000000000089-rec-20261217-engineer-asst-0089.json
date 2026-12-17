@@ -1,0 +1,16 @@
+{
+  "sequence": 89,
+  "record_id": "rec-20261217-engineer-asst-0089",
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "content": "Исправление прошло проверку в CI #22 на точном SHA `3b1733af97efc7d45c31df952d7122922d2ba73b`:\n\n- **22/22** регрессионных теста прошли.\n- **250/250** структурных проверок прошли.\n- Новая проверка подтвердила согласованность реестра, матрицы готовности, реестра dispositions и DEP-01 fixture.\n- Функциональное выполнение по-прежнему **0/250**; независимая проверка **0/250**. Это принципиально разные этапы, и зелёный CI их не подменяет.",
+  "protocol_version": "0.1.0",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261217-ncves-execution-confirmation-0087",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-17T16:46:06.281Z",
+  "previous_record_id": "rec-20261217-engineer-asst-0088",
+  "previous_record_blob_sha": "cccf81771ab2f11a51b61c79faba325c4056ab80",
+  "content_format": "text/markdown"
+}
