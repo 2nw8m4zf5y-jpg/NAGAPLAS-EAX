@@ -140,3 +140,10 @@ The consolidated package explicitly requests an owner disposition for the four-r
 - CI #18: run `50092618848`, code SHA `9d0a9a9eb33390a04b11e97ccfe7ff4e8fefd3e8`, 21/21 regressions and 250/250 structural preflight PASS. Artifact `17133828313`, SHA-256 `2aa48c1a96954f4376bd34f93974fdb6ecb2779d7c2dca2bb0ee052d93e5ada7`.
 - Functional execution remains 0/250; independent verification remains 0/250; no Gate PASS, normative change or NCVES completion is claimed.
 - Derived matrices v0.5 reconcile GOV-001…004 with successor metadata; cross-artifact consistency regression added for CI #19.
+
+
+## CI run #19 — retained failure
+
+- Run `50103197877`, exact SHA `3e6f039aed483d5ea2630a9d33d1fc5d68053509`, conclusion FAILURE.
+- 21 existing regression tests passed; the new owner-authorized cross-artifact test errored because it referenced an undefined module-level `ROOT` symbol. The 250-case preflight was skipped after the regression failure.
+- Exact error: `NameError: name 'ROOT' is not defined`; correction uses `preflight.ROOT`. No assertions were relaxed and no result was reclassified.

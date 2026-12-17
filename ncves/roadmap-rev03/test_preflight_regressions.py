@@ -45,9 +45,9 @@ class PreflightRegressionTests(unittest.TestCase):
 
  def test_owner_authorized_derived_matrices_match_successor_register(self):
   import json
-  matrix=json.loads((ROOT/"NCVES_REV03_FUNCTIONAL_EXECUTION_READINESS_MATRIX_v0.5.json").read_text(encoding="utf-8"))
-  disposition=json.loads((ROOT/"NCVES_REV03_TEST_DISPOSITION_REGISTER_v0.5.json").read_text(encoding="utf-8"))
-  fixture_readiness=json.loads((ROOT/"NCVES_REV03_FIXTURE_READINESS_REGISTER_v0.2.json").read_text(encoding="utf-8"))
+  matrix=json.loads((preflight.ROOT/"NCVES_REV03_FUNCTIONAL_EXECUTION_READINESS_MATRIX_v0.5.json").read_text(encoding="utf-8"))
+  disposition=json.loads((preflight.ROOT/"NCVES_REV03_TEST_DISPOSITION_REGISTER_v0.5.json").read_text(encoding="utf-8"))
+  fixture_readiness=json.loads((preflight.ROOT/"NCVES_REV03_FIXTURE_READINESS_REGISTER_v0.2.json").read_text(encoding="utf-8"))
   self.assertEqual(matrix["successor_register_blob_sha"],REGISTER_BLOB)
   self.assertEqual(disposition["register_blob_sha"],REGISTER_BLOB)
   self.assertEqual(matrix["category_counts"],disposition["candidate_readiness_counts"])

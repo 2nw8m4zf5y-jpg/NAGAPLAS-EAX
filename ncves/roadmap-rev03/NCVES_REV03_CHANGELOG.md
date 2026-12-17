@@ -94,3 +94,11 @@ The consolidated owner package now includes an explicit ACCEPT / REJECT / DEFER 
 - Published fixture-readiness register v0.2 recording DEP-01 synthetic fixture validation by CI #18; this does not assert a production dependency or functional execution.
 - Added regression coverage for matrix/disposition/register consistency, owner-approved categories, DEP-01 fixture identity and non-promotion of execution states.
 - CI #18 remains bound to code SHA `9d0a9a9eb33390a04b11e97ccfe7ff4e8fefd3e8`; the new regression is scheduled for CI #19.
+
+
+## CI run #19 — regression harness defect and bounded correction
+
+- Run `50103197877` tested exact HEAD `3e6f039aed483d5ea2630a9d33d1fc5d68053509` and failed in the new cross-artifact regression before the 250-case preflight ran.
+- Exact failure: `NameError: name 'ROOT' is not defined` in `test_preflight_regressions.py`; the regression module imports `run_preflight` as `preflight` and has no module-level `ROOT`.
+- Correction: resolve the artifact directory through `preflight.ROOT`; no production runner, register, expected result or assertion was weakened.
+- Failed run is retained. A fresh push-triggered CI run is required to verify the correction.
