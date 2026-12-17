@@ -4,14 +4,14 @@
 **Repository:** 2nw8m4zf5y-jpg/NAGAPLAS-EAX  
 **Branch:** research/ncves-roadmap-rev02-20261217  
 **Code/test verification SHA:** f88d9d3c289608e40987764dc0453bfc00544923  
-**Latest supporting-artifact commit:** 826c9834e4d606acc565bb611dead304326ff5c1  
+**EAX branch HEAD before this synchronization:** 9971bd1c44993116c2ed0db00aa9243d64f2f5f3  
 **Historical pre-correction baseline:** 1ce6425832c50e44aa7ea510bf81ebce2c46454a  
 **Frozen register:** revision 0.3.1, blob 92368014d371a1a1ac90daca9be4af2d2c8762c6  
 **PR #163:** OPEN / DRAFT / NOT MERGED.
 
 ## Authority and non-claims
 
-AC-018 remains BLOCKED / AMBIGUOUS. ODR-NCVES-002 remains BLOCKED. Normative Mode remains OFF. Frozen register and canonical Documents sources remain unchanged. This handoff assigns no independent PASS and no owner acceptance.
+AC-018 remains BLOCKED / AMBIGUOUS. ODR-NCVES-002 remains BLOCKED. Normative Mode remains OFF. The frozen register and canonical Documents/main sources remain unchanged. The proposed Rev0.3 roadmap candidate was updated only on the Documents PR #8 working branch. This handoff assigns no independent PASS and no owner acceptance.
 
 ## Live inventory and readiness distribution
 
@@ -84,3 +84,17 @@ The 250 fixture references are grouped into 10 families with explicit adapter/or
 The branch contains the 250-row disposition register, fixture readiness register, functional readiness matrix, 34-row owner decision matrix, findings correction register, GOV CR proposal, NCGS-REQ-0004 review, fixture schema, functional runner, adapter-manifest template and mission completion ledger.
 
 Auditor conclusions must bind to the final branch SHA and CI evidence. No merge or normative activation is authorized.
+
+
+## Roadmap synchronization — revision 0.3.1
+
+The owner requested immediate synchronization of material NCVES engineering changes with the roadmap. The exact working candidate is:
+- Documents PR #8, branch `roadmaps/contract-roadmaps-bootstrap-20261217`.
+- Path: `дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md`.
+- Prior Rev0.3 candidate: commit `ce7a1bc96f96a364f51e7656f49a04db9e8757ff`, blob `26466bc925c9cf2a4781671024bd00344413a4fe`.
+- Synchronized Rev0.3.1 addendum: commit `a50a4abdd241502c938f482876ccf1b86aff7cdf`, blob `e4f5cd67555388df5ab2697d377d7afc4274bb26`.
+- PR #8 remains OPEN / DRAFT / NOT MERGED. The candidate is not canonical on Documents/main and remains NOT APPROVED.
+
+The roadmap addendum records the eight finding dispositions, strict CI result, provisional 250-row readiness distribution, fixture/adapter absence, independent Auditor workload and governance boundaries. It does not change frozen test definitions, acceptance criteria, phase/Gate definitions, owner decisions or NCGS.
+
+The exact updated roadmap is snapshotted at `ncves/roadmap-rev03/sources/SRC-NCVES-REV03-SYNC-001.md`; the immutable cross-repository linkage is in `ncves/roadmap-rev03/NCVES_REV03_ROADMAP_SYNC_REGISTER_v0.1.json`. The original source snapshot manifest and frozen Master Test Register remain unchanged and continue to identify the original Rev0.3 test baseline.

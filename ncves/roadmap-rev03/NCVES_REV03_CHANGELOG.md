@@ -18,3 +18,15 @@
 ## Non-claims
 
 No NCGS source changed. AC-018 remains BLOCKED / NOT EXECUTED. Normative Mode remains OFF. Rev0.3 is not approved, canonical or independently verified. All 250 Master Test Register tests remain NOT EXECUTED.
+
+
+## Engineering execution synchronization 001
+
+On 2026-12-17, the Rev0.3 roadmap candidate was advanced to a separate non-normative synchronization addendum (Documents commit `a50a4abdd241502c938f482876ccf1b86aff7cdf`, blob `e4f5cd67555388df5ab2697d377d7afc4274bb26`; PR #8 remains DRAFT). The addendum records:
+- CI run #11 on code SHA `f88d9d3c289608e40987764dc0453bfc00544923`: 18/18 regression PASS; strict preflight 246 PASS / 4 expected GOV metadata FAIL; CI conclusion FAILURE.
+- Functional readiness: 250 BLOCKED, 0 executed, 0 independently verified.
+- Fixture inventory: 250 references, 0 payloads, 0 SUT adapters.
+- Provisional readiness categories: A0/B1/C21/D56/E34/F138.
+- F-001…F-008 dispositions and pending Auditor/owner boundaries.
+
+This is an evidence/status synchronization only. The frozen test register and its original source snapshot remain unchanged. No phase/Gate PASS, owner approval, NCGS amendment or Normative Mode activation is implied.

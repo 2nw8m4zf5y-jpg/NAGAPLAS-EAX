@@ -57,3 +57,16 @@ All artifact writes are read-back verified before delivery claims.
 - Functional acceptance procedures: 0/250 executed; independent Auditor dispositions pending for all 250; fixture payloads not fabricated.
 - First CI attempt 50039991726 is retained as a failed artifact-upload attempt; test execution itself passed 250/250. Corrected run 50040179254 completed successfully including artifact upload.
 - The successful preflight does not close any semantic audit finding, does not pass AC-018, and does not activate Normative Mode.
+
+
+## Roadmap engineering synchronization addendum
+
+- Updated roadmap candidate: Documents PR #8, branch `roadmaps/contract-roadmaps-bootstrap-20261217`.
+- Path: `дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md`.
+- Revision: 0.3.1 (engineering synchronization addendum), DRAFT / NOT APPROVED.
+- Commit: `a50a4abdd241502c938f482876ccf1b86aff7cdf`.
+- Blob: `e4f5cd67555388df5ab2697d377d7afc4274bb26`.
+- Exact EAX snapshot: `ncves/roadmap-rev03/sources/SRC-NCVES-REV03-SYNC-001.md`, blob `e4f5cd67555388df5ab2697d377d7afc4274bb26`.
+- Cross-repository synchronization record: `ncves/roadmap-rev03/NCVES_REV03_ROADMAP_SYNC_REGISTER_v0.1.json`, blob `da4945efc23dd90fdf55dba61ed76fb92bf0c3e0`.
+- Previous Rev0.3 source baseline remains pinned at commit `ce7a1bc96f96a364f51e7656f49a04db9e8757ff`, blob `26466bc925c9cf2a4781671024bd00344413a4fe`. The frozen Master Test Register and original source snapshot manifest are unchanged.
+- The addendum records the 250-test engineering readiness state, fixture and adapter inventory, CI provenance, eight findings, independent review and owner-decision blockers. It does not modify acceptance criteria or normative sources.
