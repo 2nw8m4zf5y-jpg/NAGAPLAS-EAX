@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   preflight:
-    name: 250-record source and fixture-specification preflight
+    name: Structural, identity and regression preflight
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -31,9 +31,12 @@ jobs:
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: "3.14"
-      - name: Execute all 250 automated preflight cases
+      - name: Execute preflight regression tests
+        run: python -m unittest discover -s ncves/roadmap-rev03 -p "test_*.py" -v
+      - name: Execute all 250 frozen-record preflight cases
         run: python ncves/roadmap-rev03/run_preflight.py
       - name: Upload machine-readable report and Auditor review packet
+        if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: ncves-rev03-preflight-${{ github.sha }}

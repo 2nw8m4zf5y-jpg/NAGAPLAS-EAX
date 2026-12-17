@@ -1,5 +1,5 @@
 from __future__ import annotations
-import hashlib, json, os, re, sys, tempfile, unittest
+import hashlib, json, re, sys, unittest
 from pathlib import Path
 from typing import Any
 
@@ -8,130 +8,208 @@ REPO=ROOT.parents[1]
 REGISTER=ROOT/"NCVES_REV03_MASTER_TEST_REGISTER.json"
 MANIFEST=ROOT/"sources"/"NCVES_REV03_SOURCE_SNAPSHOT_MANIFEST.json"
 REGISTER_BLOB="92368014d371a1a1ac90daca9be4af2d2c8762c6"
+MANIFEST_BLOB="5da41c0d4ec0752bfaad0b9953a76e2f2177aa9a"
 COUNT=250
+LOCATOR_PIN={
+ "source_id":"SRC-NCVES-REV02-AUDIT-LOCATOR",
+ "repository":"2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+ "path":"ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+ "commit_sha":"8e83647e618dbdcdc81d3e50f1647b872025004a",
+ "blob_sha":"dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+ "snapshot_path":"ncves/roadmap-rev03/sources/SRC-NCVES-REV02-AUDIT-LOCATOR.md",
+ "binding_role":"LOCATOR_ONLY_SUPPLEMENT",
+ "locator_aliases":["NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md"]
+}
+REQUIRED_FIELDS=("requirement_id","phase_id","gate_id","preconditions","fixture","procedure","expected_output","pass_oracle","fail_oracle","blocked_condition","evidence_path","source_bindings","observation_method","oracle_author","oracle_source","assumptions","independence_boundary","common_mode_dependencies","evidence_identity","test_specification_status","result_status","independent_verification_status","classification")
 
-def blob_sha(data: bytes)->str:
-    return hashlib.sha1(b"blob "+str(len(data)).encode("ascii")+b"\0"+data).hexdigest()
+def blob_sha(data:bytes)->str:
+ return hashlib.sha1(b"blob "+str(len(data)).encode("ascii")+b"\0"+data).hexdigest()
 
-def need(ok: bool, message: str)->None:
-    if not ok: raise AssertionError(message)
+def need(ok:bool,message:str)->None:
+ if not ok: raise AssertionError(message)
+
+def validate_oracle_metadata(record:dict[str,Any])->None:
+ tid=record.get("test_id","<unknown>")
+ need("independent_oracle_required" in record,f"{tid}: missing independent_oracle_required; frozen-register correction requires an approved CR.")
+ need(record["independent_oracle_required"] is True,f"{tid}: independent_oracle_required must be true for this mandatory record.")
+
+def validate_manifest_identity(raw:bytes)->dict[str,Any]:
+ need(blob_sha(raw)==MANIFEST_BLOB,"Source snapshot manifest blob SHA changed; do not trust self-updated source pins.")
+ manifest=json.loads(raw.decode("utf-8"))
+ need(manifest.get("manifest_id")=="NCVES-REV03-SOURCE-SNAPSHOT-MANIFEST-001","Wrong source snapshot manifest identity.")
+ need(manifest.get("frozen_register_blob_sha")==REGISTER_BLOB,"Manifest does not bind the frozen register blob.")
+ return manifest
+
+def safe_snapshot_file(relative_path:str)->Path:
+ rel=Path(relative_path)
+ need(not rel.is_absolute() and ".." not in rel.parts,f"Unsafe snapshot path: {relative_path}")
+ candidate=(REPO/rel).resolve()
+ need(candidate.is_relative_to(REPO.resolve()),f"Snapshot path escapes repository: {relative_path}")
+ need(candidate.is_file(),f"Snapshot file missing: {relative_path}")
+ return candidate
+
+def validate_locator(locator:dict[str,Any],locator_sources:dict[str,Any])->dict[str,Any]:
+ document=locator.get("document")
+ entry=next((x for x in locator_sources.values() if document in x.get("locator_aliases",[]) or document==Path(x["path"]).name),None)
+ need(entry is not None,f"Unpinned source locator document: {document}")
+ lines=entry["lines"]
+ start,end=int(locator["line_start"]),int(locator["line_end"])
+ need(1<=start<=end<=len(lines),f"Locator line range out of bounds: {document}:{start}-{end}")
+ excerpt="\n".join(lines[start-1:end])
+ need(any(line.strip() for line in lines[start-1:end]),f"Locator points to blank lines: {document}:{start}-{end}")
+ section_match=re.search(r"(\d+)",str(locator.get("section","")))
+ need(section_match is not None,f"Locator section is not parseable: {locator.get('section')}")
+ expected_section=section_match.group(1)
+ headings=[]
+ for index,line in enumerate(lines[:start],start=1):
+  match=re.match(r"^#{1,6}\s+(\d+)\.\s+",line)
+  if match: headings.append((index,match.group(1)))
+ nearest=headings[-1][1] if headings else None
+ need(nearest==expected_section,f"Locator section mismatch: declared §{expected_section}, nearest source heading is {nearest}")
+ return {"source_id":entry["source_id"],"path":entry["path"],"line_start":start,"line_end":end,"section":f"§{expected_section}","excerpt":excerpt,"content_integrity":"VERIFIED","semantic_support":"NOT ASSESSED; INDEPENDENT AUDITOR REQUIRED"}
+
+def load_sources():
+ manifest=validate_manifest_identity(MANIFEST.read_bytes())
+ sources,locators={},{}
+ for collection,target in ((manifest["sources"],sources),(manifest["locator_only_sources"],locators)):
+  for src in collection:
+   sid=src["source_id"]
+   need(sid not in target,f"Duplicate source identity: {sid}")
+   for field in ("repository","path","commit_sha","blob_sha","snapshot_path"):
+    need(isinstance(src.get(field),str) and src[field],f"{sid}: missing source identity field {field}")
+   need(re.fullmatch(r"[0-9a-f]{40}",src["commit_sha"]) is not None,f"{sid}: malformed commit SHA")
+   need(re.fullmatch(r"[0-9a-f]{40}",src["blob_sha"]) is not None,f"{sid}: malformed Git blob SHA")
+   raw=safe_snapshot_file(src["snapshot_path"]).read_bytes()
+   need(blob_sha(raw)==src["blob_sha"],f"Source snapshot SHA mismatch: {sid}")
+   decoded=raw.decode("utf-8")
+   target[sid]={**src,"text":decoded,"lines":decoded.splitlines()}
+ need(len(sources)==5,"Expected exactly five primary source snapshots.")
+ need(len(locators)==1,"Expected exactly one locator-only supplemental source.")
+ actual=next(iter(locators.values()))
+ for field,expected in LOCATOR_PIN.items():
+  need(actual.get(field)==expected,f"Locator source identity drift: {field}")
+ return manifest,sources,locators
+
+def validate_record(record:dict[str,Any],sources:dict[str,Any],locator_sources:dict[str,Any])->None:
+ tid=record.get("test_id","<unknown>")
+ for field in REQUIRED_FIELDS: need(record.get(field) not in (None,"",[]),f"{tid}: missing {field}")
+ validate_oracle_metadata(record)
+ need(record["classification"]=="MANDATORY",tid+": not mandatory")
+ need(record["execution_status"]=="NOT EXECUTED" and record["result_status"]=="NOT OBSERVED" and record["independent_verification_status"]=="NOT VERIFIED",tid+": frozen execution state was altered")
+ fixture=record["fixture"]
+ need(isinstance(fixture,str) and fixture.startswith("fixtures/") and ".." not in Path(fixture).parts,tid+": unsafe fixture reference")
+ need("Independent Auditor" in record["oracle_author"],tid+": Auditor oracle authority missing")
+ need(bool(record["independence_boundary"]) and bool(record["common_mode_dependencies"]),tid+": incomplete oracle independence metadata")
+ bound=set()
+ for binding in record["source_bindings"]:
+  sid=binding["source_id"]
+  need(sid in sources,tid+": missing source pin "+sid)
+  source=sources[sid]
+  for field in ("repository","path","commit_sha","blob_sha"):
+   need(binding.get(field)==source[field],f"{tid}: source mismatch {sid}.{field}")
+  need(binding["commit_sha"] in record["source_revision"] and binding["blob_sha"] in record["source_revision"],tid+": exact source revision pin absent")
+  bound.add(binding["blob_sha"])
+ for oracle in record["oracle_source"]:
+  need(any(oracle.get("commit_sha")==binding.get("commit_sha") and oracle.get("blob_sha")==binding.get("blob_sha") and oracle.get("path")==binding.get("path") for binding in record["source_bindings"]),tid+": oracle source not bound")
+ need(bound.issubset(set(record["evidence_identity"].get("required_source_blob_shas",[]))),tid+": evidence hash list incomplete")
+ if record.get("source_locator"): validate_locator(record["source_locator"],locator_sources)
+ if tid.startswith("NCVES-RM-NCGS-OBL-"):
+  source=sources["SRC-NCGS-REV0.3.2"]
+  match=re.search(r"line\s+(\d+)"," ".join(record["procedure"]))
+  need(match is not None,tid+": exact NCGS line missing")
+  line=int(match.group(1))
+  need(1<=line<=len(source["lines"]),tid+": NCGS line out of bounds")
+  need(any(text.strip() for text in source["lines"][max(0,line-3):min(len(source["lines"]),line+2)]),tid+": NCGS line has no context")
+
+def make_case(record):
+ def run(self): self.check_record(record)
+ run.__name__="test_"+re.sub(r"[^A-Za-z0-9_]","_",record["test_id"])
+ run.__doc__="Source and metadata preflight: "+record["test_id"]
+ return run
 
 class Preflight(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        raw=REGISTER.read_bytes()
-        need(blob_sha(raw)==REGISTER_BLOB,"Frozen register SHA changed; approved Change Request and new revision required.")
-        cls.register=json.loads(raw.decode("utf-8"))
-        need(cls.register.get("register_id")=="NCVES_REV03_MASTER_TEST_REGISTER","Wrong register identity.")
-        need(cls.register.get("revision")=="0.3.1" and cls.register.get("freeze",{}).get("state")=="FROZEN","Wrong register revision/freeze.")
-        need(len(cls.register.get("tests",[]))==COUNT,"Register must contain exactly 250 records.")
-        cls.manifest=json.loads(MANIFEST.read_text(encoding="utf-8"))
-        cls.sources={}
-        for src in cls.manifest["sources"]:
-            raw=(REPO/src["snapshot_path"]).read_bytes()
-            need(blob_sha(raw)==src["blob_sha"],"Source snapshot SHA mismatch: "+src["source_id"])
-            decoded=raw.decode("utf-8")
-            cls.sources[src["source_id"]]={**src,"lines":decoded.splitlines()}
-        cls.locators={}
-        for src in cls.manifest["locator_only_sources"]:
-            raw=(REPO/src["snapshot_path"]).read_bytes()
-            need(blob_sha(raw)==src["blob_sha"],"Locator snapshot SHA mismatch: "+src["source_id"])
-            decoded=raw.decode("utf-8")
-            cls.locators[src["source_id"]]={**src,"lines":decoded.splitlines()}
-        cls.tests=cls.register["tests"]
-        need(len({x["test_id"] for x in cls.tests})==COUNT,"Duplicate test IDs.")
-        need(len({x["fixture"] for x in cls.tests})==COUNT,"Fixture refs are not unique.")
+ @classmethod
+ def setUpClass(cls):
+  raw=REGISTER.read_bytes()
+  need(blob_sha(raw)==REGISTER_BLOB,"Frozen register SHA changed; approved Change Request and new revision required.")
+  cls.register=json.loads(raw.decode("utf-8"))
+  need(cls.register.get("register_id")=="NCVES_REV03_MASTER_TEST_REGISTER","Wrong register identity.")
+  need(cls.register.get("revision")=="0.3.1" and cls.register.get("freeze",{}).get("state")=="FROZEN","Wrong register revision/freeze.")
+  need(len(cls.register.get("tests",[]))==COUNT,"Register must contain exactly 250 records.")
+  cls.manifest,cls.sources,cls.locators=load_sources()
+  cls.tests=cls.register["tests"]
+  need(len({x["test_id"] for x in cls.tests})==COUNT,"Duplicate test IDs.")
+  need(len({x["fixture"] for x in cls.tests})==COUNT,"Fixture refs are not unique.")
+ def check_record(self,record): validate_record(record,self.sources,self.locators)
 
-    def check_record(self,t:dict[str,Any]):
-        tid=t["test_id"]
-        fields=("requirement_id","phase_id","gate_id","preconditions","fixture","procedure","expected_output","pass_oracle","fail_oracle","blocked_condition","evidence_path","source_bindings","observation_method","oracle_author","oracle_source","assumptions","independence_boundary","common_mode_dependencies","evidence_identity","test_specification_status","result_status","independent_verification_status","classification")
-        for f in fields: need(t.get(f) not in (None,"",[]),f"{tid}: missing {f}")
-        need(t["classification"]=="MANDATORY",tid+": not mandatory")
-        need(t["execution_status"]=="NOT EXECUTED" and t["result_status"]=="NOT OBSERVED" and t["independent_verification_status"]=="NOT VERIFIED",tid+": frozen execution state was altered")
-        need(t["fixture"].startswith("fixtures/") and ".." not in Path(t["fixture"]).parts,tid+": unsafe fixture ref")
-        need("Independent Auditor" in t["oracle_author"],tid+": Auditor oracle authority missing")
-        need(t["independence_boundary"] and t["common_mode_dependencies"],tid+": incomplete oracle independence metadata")
-        bound=set()
-        for b in t["source_bindings"]:
-            need(b["source_id"] in self.sources,tid+": missing source pin "+b["source_id"])
-            s=self.sources[b["source_id"]]
-            for f in ("repository","path","commit_sha","blob_sha"): need(b[f]==s[f],tid+f": source mismatch {b['source_id']}.{f}")
-            need(b["commit_sha"] in t["source_revision"] and b["blob_sha"] in t["source_revision"],tid+": exact source revision pin absent")
-            bound.add(b["blob_sha"])
-        for o in t["oracle_source"]:
-            need(any(o.get("commit_sha")==b.get("commit_sha") and o.get("blob_sha")==b.get("blob_sha") and o.get("path")==b.get("path") for b in t["source_bindings"]),tid+": oracle source not bound")
-        need(bound.issubset(set(t["evidence_identity"].get("required_source_blob_shas",[]))),tid+": evidence hash list incomplete")
-        loc=t.get("source_locator")
-        if loc:
-            src=next((x for x in self.locators.values() if loc["document"] in x.get("locator_aliases",[]) or loc["document"]==Path(x["path"]).name),None)
-            need(src is not None,tid+": source_locator not pinned")
-            a,b=int(loc["line_start"]),int(loc["line_end"])
-            need(1<=a<=b<=len(src["lines"]),tid+": locator line range out of bounds")
-            need(any(x.strip() for x in src["lines"][a-1:b]),tid+": locator points to blank lines")
-        if tid.startswith("NCVES-RM-NCGS-OBL-"):
-            src=self.sources["SRC-NCGS-REV0.3.2"]
-            m=re.search(r"line\s+(\d+)"," ".join(t["procedure"]))
-            need(m is not None,tid+": exact NCGS line missing")
-            n=int(m.group(1))
-            need(1<=n<=len(src["lines"]),tid+": NCGS line out of bounds")
-            need(any(x.strip() for x in src["lines"][max(0,n-3):min(len(src["lines"]),n+2)]),tid+": NCGS line has no context")
+for _record in json.loads(REGISTER.read_text(encoding="utf-8"))["tests"]:
+ _case=make_case(_record)
+ setattr(Preflight,_case.__name__,_case)
 
-def _make(t):
-    def run(self): self.check_record(t)
-    run.__name__="test_"+re.sub(r"[^A-Za-z0-9_]","_",t["test_id"])
-    run.__doc__="Source/fixture-specification preflight: "+t["test_id"]
-    return run
-
-for _t in json.loads(REGISTER.read_text(encoding="utf-8"))["tests"]:
-    setattr(Preflight,"test_"+re.sub(r"[^A-Za-z0-9_]","_",_t["test_id"]),_make(_t))
+def navigation_markers(record):
+ markers=[record.get("requirement_id"),record.get("test_id")]
+ component=record.get("component_id","")
+ if component: markers.append(component.split("@",1)[0])
+ phase=record.get("phase_id","")
+ if phase.startswith("PH-"):
+  number=int(phase[3:]); markers.extend([f"Phase {number}",f"Phase {number:02d}"])
+ gate=record.get("gate_id","")
+ match=re.search(r"(\d+)$",gate)
+ if match:
+  number=int(match.group(1)); markers.extend([f"Gate {number}",f"Gate {number:02d}",f"GATE-{number:02d}"])
+ markers.extend(record.get("related_requirement_ids",[]))
+ return [m for m in markers if isinstance(m,str) and m]
 
 def review_packet():
-    entries=[]
-    for t in Preflight.tests:
-        excerpts=[]
-        tid=t["test_id"]
-        if tid.startswith("NCVES-RM-NCGS-OBL-"):
-            s=Preflight.sources["SRC-NCGS-REV0.3.2"]
-            n=int(re.search(r"line\s+(\d+)"," ".join(t["procedure"])).group(1))
-            a,b=max(1,n-3),min(len(s["lines"]),n+3)
-            excerpts.append({"source_id":"SRC-NCGS-REV0.3.2","line_start":a,"line_end":b,"text":"\n".join(s["lines"][a-1:b])})
-        elif t.get("source_locator"):
-            l=t["source_locator"]
-            s=next(x for x in Preflight.locators.values() if l["document"] in x.get("locator_aliases",[]))
-            a,b=int(l["line_start"]),int(l["line_end"])
-            excerpts.append({"source_id":s["source_id"],"line_start":a,"line_end":b,"text":"\n".join(s["lines"][a-1:b])})
-        else:
-            for binding in t["source_bindings"]:
-                s=Preflight.sources[binding["source_id"]]
-                marker=t.get("requirement_id") or t.get("component_id") or tid
-                hits=[i for i,line in enumerate(s["lines"]) if marker and marker in line]
-                if hits:
-                    i=hits[0]; a,b=max(0,i-2),min(len(s["lines"]),i+4)
-                    excerpts.append({"source_id":binding["source_id"],"line_start":a+1,"line_end":b,"text":"\n".join(s["lines"][a:b])})
-        entries.append({"test_id":tid,"requirement_id":t["requirement_id"],"phase_id":t["phase_id"],"gate_id":t["gate_id"],"frozen_fixture_reference":t["fixture"],"fixture_payload_status":"NOT MATERIALIZED; no synthetic inputs invented","expected_output":t["expected_output"],"pass_oracle":t["pass_oracle"],"fail_oracle":t["fail_oracle"],"blocked_condition":t["blocked_condition"],"source_bindings":t["source_bindings"],"source_locator":t.get("source_locator"),"navigation_excerpts":excerpts,"independent_oracle_required":t.get("independent_oracle_required","NOT EXPLICITLY SET"),"oracle_author":t["oracle_author"],"independence_boundary":t["independence_boundary"],"engineering_preflight":"PASS","functional_execution":"NOT EXECUTED","auditor_disposition":"PENDING"})
-    return {"packet_id":"NCVES-REV03-AUDITOR-REVIEW-PACKET-001","revision":"0.1","classification":"NON_NORMATIVE_NAVIGATION_AID","authority":"NOT AN ORACLE, TEST RESULT OR NORMATIVE ARTIFACT","register_blob_sha":REGISTER_BLOB,"test_count":len(entries),"auditor_instruction":"Independently fetch every exact pinned source, reproduce observations and challenge each oracle. These excerpts are navigation aids, not independent evidence.","tests":entries}
+ entries=[]; locator_reviews=[]; missing_navigation=[]
+ for record in Preflight.tests:
+  tid=record["test_id"]; excerpts=[]
+  if tid.startswith("NCVES-RM-NCGS-OBL-"):
+   source=Preflight.sources["SRC-NCGS-REV0.3.2"]
+   match=re.search(r"line\s+(\d+)"," ".join(record["procedure"]))
+   line=int(match.group(1)); start,end=max(1,line-3),min(len(source["lines"]),line+3)
+   excerpts.append({"source_id":"SRC-NCGS-REV0.3.2","line_start":start,"line_end":end,"text":"\n".join(source["lines"][start-1:end]),"excerpt_role":"SOURCE_NAVIGATION_ONLY","semantic_support":"PENDING_INDEPENDENT_AUDITOR"})
+  elif record.get("source_locator"):
+   loc=validate_locator(record["source_locator"],Preflight.locators)
+   excerpts.append({"source_id":loc["source_id"],"line_start":loc["line_start"],"line_end":loc["line_end"],"text":loc["excerpt"],"excerpt_role":"LOCATOR_ONLY_NAVIGATION","semantic_support":loc["semantic_support"]})
+   locator_reviews.append({"test_id":tid,"scenario":record.get("scenario"),"required_correction":record.get("required_correction"),"source_binding_count":len(record["source_bindings"]),"locator":{k:v for k,v in loc.items() if k!="excerpt"},"exact_excerpt":loc["excerpt"],"claim_support_disposition":"PENDING_INDEPENDENT_AUDITOR"})
+  else:
+   for binding in record["source_bindings"]:
+    source=Preflight.sources[binding["source_id"]]; lines=source["lines"]
+    marker=next((candidate for candidate in navigation_markers(record) if any(candidate in line for line in lines)),None)
+    if marker:
+     index=next(i for i,line in enumerate(lines) if marker in line); start,end=max(0,index-2),min(len(lines),index+4)
+     excerpts.append({"source_id":binding["source_id"],"line_start":start+1,"line_end":end,"text":"\n".join(lines[start:end]),"excerpt_role":"SOURCE_NAVIGATION_ONLY","semantic_support":"PENDING_INDEPENDENT_AUDITOR"})
+  nav_status="EXCERPT_AVAILABLE" if excerpts else "NO_NAVIGATION_EXCERPT_SOURCE_BINDINGS_PRESERVED"
+  if not excerpts: missing_navigation.append({"test_id":tid,"source_bindings_present":bool(record["source_bindings"]),"source_binding_count":len(record["source_bindings"]),"source_locator_present":bool(record.get("source_locator")),"navigation_status":nav_status})
+  entries.append({"test_id":tid,"requirement_id":record["requirement_id"],"phase_id":record["phase_id"],"gate_id":record["gate_id"],"frozen_fixture_reference":record["fixture"],"fixture_payload_status":"NOT MATERIALIZED; no synthetic inputs invented","expected_output":record["expected_output"],"pass_oracle":record["pass_oracle"],"fail_oracle":record["fail_oracle"],"blocked_condition":record["blocked_condition"],"source_bindings":record["source_bindings"],"source_locator":record.get("source_locator"),"navigation_excerpts":excerpts,"navigation_status":nav_status,"independent_oracle_required":record.get("independent_oracle_required"),"oracle_author":record["oracle_author"],"independence_boundary":record["independence_boundary"],"engineering_preflight":"PASS" if "independent_oracle_required" in record else "FAIL","functional_execution":"NOT EXECUTED","auditor_disposition":"PENDING"})
+ packet={"packet_id":"NCVES-REV03-AUDITOR-REVIEW-PACKET-002","revision":"0.2","classification":"NON_NORMATIVE_NAVIGATION_AID","authority":"NOT AN ORACLE, TEST RESULT OR NORMATIVE ARTIFACT","register_blob_sha":REGISTER_BLOB,"source_manifest_blob_sha":MANIFEST_BLOB,"test_count":len(entries),"navigation_excerpt_count":len(entries)-len(missing_navigation),"navigation_excerpt_missing_count":len(missing_navigation),"auditor_instruction":"Independently retrieve every exact pinned source, reproduce observations and challenge each oracle. Navigation excerpts do not establish semantic support.","tests":entries}
+ locreg={"register_id":"NCVES-REV03-LOCATOR-SEMANTIC-REVIEW-001","revision":"0.1","classification":"NON_NORMATIVE_AUDITOR_WORKPAPER","register_blob_sha":REGISTER_BLOB,"locator_source_manifest_blob_sha":MANIFEST_BLOB,"locator_count":len(locator_reviews),"content_integrity_verified":len(locator_reviews),"semantic_support_verified":0,"semantic_support_pending":len(locator_reviews),"locators":locator_reviews,"navigation_gaps":missing_navigation,"distinction":"A missing navigation excerpt does not imply a missing source_binding. Every listed gap preserves the exact source_bindings separately."}
+ return packet,locreg
+
+def write_verified_json(directory,name,value):
+ path=directory/name; data=(json.dumps(value,ensure_ascii=False,indent=2)+"\n").encode("utf-8")
+ temporary=path.with_suffix(path.suffix+".tmp"); temporary.write_bytes(data); temporary.replace(path)
+ readback=path.read_bytes(); need(readback==data,f"Generated artifact read-back mismatch: {name}")
+ return hashlib.sha256(readback).hexdigest()
 
 def main():
-    suite=unittest.defaultTestLoader.loadTestsFromTestCase(Preflight)
-    count=suite.countTestCases()
-    if count!=COUNT:
-        print(f"NCVES_REV03_PREFLIGHT_FAIL expected={COUNT} discovered={count}",file=sys.stderr); return 2
-    result=unittest.TextTestRunner(verbosity=2).run(suite)
-    skipped=len(getattr(result,"skipped",[]))
-    if not result.wasSuccessful() or result.testsRun!=COUNT or skipped:
-        print(f"NCVES_REV03_PREFLIGHT_FAIL discovered={count} executed={result.testsRun} skipped={skipped}",file=sys.stderr); return 1
-    report={"report_id":"NCVES-REV03-AUTOMATED-PREFLIGHT-001","revision":"0.1","classification":"NON_NORMATIVE_AUTOMATED_SOURCE_TRACEABILITY_PREFLIGHT","register_path":"ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER.json","register_blob_sha":REGISTER_BLOB,"summary":{"declared_register_tests":COUNT,"automated_preflight_cases_discovered":count,"automated_preflight_cases_executed":result.testsRun,"automated_preflight_passed":COUNT,"automated_preflight_failed":0,"functional_tests_executed":0,"functional_tests_passed":0,"functional_tests_failed":0,"functional_tests_not_executed":COUNT,"independent_auditor_reviews_pending":COUNT,"fixture_payloads_materialized":0},"limitations":["Preflight checks source/fixture-specification integrity and reproducible locators only.","The 250 semantic acceptance procedures are not executed.","No synthetic fixture payloads are invented.","The Independent Auditor owns all final oracles; Engineering cannot self-certify.","AC-018 remains BLOCKED and Normative Mode remains OFF."]}
-    out=ROOT/"generated-preflight"; out.mkdir(parents=True,exist_ok=True)
-    (out/"NCVES_REV03_AUTOMATED_PREFLIGHT_REPORT.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    (out/"NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.1.json").write_text(json.dumps(review_packet(),ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    summary=os.environ.get("GITHUB_STEP_SUMMARY")
-    if summary:
-        with open(summary,"a",encoding="utf-8") as f:
-            f.write("## NCVES Rev0.3 automated preflight\n\n")
-            f.write(f"- Automated source/fixture-specification checks: **{result.testsRun}/{COUNT} PASS**\n")
-            f.write(f"- Functional procedures executed: **0/{COUNT}**\n- Independent Auditor dispositions: **pending ({COUNT})**\n- Fixture payloads: **not fabricated**\n")
-    print(json.dumps(report,ensure_ascii=False,indent=2))
-    print("NCVES_REV03_PREFLIGHT_PASS discovered=250 executed=250 skipped=0")
-    return 0
+ output=ROOT/"generated-preflight"; output.mkdir(parents=True,exist_ok=True)
+ suite=unittest.defaultTestLoader.loadTestsFromTestCase(Preflight); discovered=suite.countTestCases()
+ result=unittest.TextTestRunner(verbosity=2).run(suite) if discovered==COUNT else None
+ failures=[] if result is None else [{"test":test.id(),"message":message} for test,message in result.failures+result.errors]
+ packet=locreg=None
+ try: packet,locreg=review_packet()
+ except Exception as exc: print(f"REVIEW_PACKET_GENERATION_ERROR: {exc}",file=sys.stderr)
+ executed=0 if result is None else result.testsRun; passed=0 if result is None else executed-len(failures)
+ report={"report_id":"NCVES-REV03-AUTOMATED-PREFLIGHT-002","revision":"0.2","classification":"NON_NORMATIVE_STRUCTURAL_AND_SOURCE_IDENTITY_PREFLIGHT","source":{"register_path":str(REGISTER.relative_to(REPO)),"register_blob_sha":REGISTER_BLOB,"manifest_path":str(MANIFEST.relative_to(REPO)),"manifest_blob_sha":MANIFEST_BLOB},"summary":{"declared_register_tests":COUNT,"automated_preflight_cases_discovered":discovered,"automated_preflight_cases_executed":executed,"automated_preflight_passed":passed,"automated_preflight_failed":len(failures),"automated_preflight_skipped":0 if result is None else len(result.skipped),"functional_tests_executed":0,"functional_tests_passed":0,"functional_tests_failed":0,"functional_tests_not_executed":COUNT,"locator_content_integrity_checked":0 if locreg is None else locreg["content_integrity_verified"],"locator_semantic_support_verified":0,"locator_semantic_support_pending":0 if locreg is None else locreg["semantic_support_pending"],"navigation_excerpt_missing":0 if packet is None else packet["navigation_excerpt_missing_count"],"fixture_payloads_materialized":0},"preflight_status":"PASS" if result is not None and result.wasSuccessful() and executed==COUNT else "FAIL","failures":failures,"limitations":["TEST SPECIFICATION COMPLETE is a frozen author-declared field, not proof of semantic completeness or executability.","Preflight validates source identity, structure, metadata and locator integrity; it does not establish semantic support for claims.","All functional procedures remain NOT EXECUTED.","No fixture payload is fabricated or materialized.","The Independent Auditor retains independent semantic and oracle authority.","The frozen register is immutable; missing mandatory metadata requires an approved Change Request and new revision.","AC-018 remains BLOCKED / AMBIGUOUS; ODR-NCVES-002 remains BLOCKED; Normative Mode remains OFF."]}
+ hashes={}
+ if packet is not None: hashes["NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.2.json"]=write_verified_json(output,"NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.2.json",packet)
+ if locreg is not None: hashes["NCVES_REV03_LOCATOR_SEMANTIC_REVIEW_v0.1.json"]=write_verified_json(output,"NCVES_REV03_LOCATOR_SEMANTIC_REVIEW_v0.1.json",locreg)
+ report["generated_artifact_sha256"]=hashes
+ report_sha=write_verified_json(output,"NCVES_REV03_AUTOMATED_PREFLIGHT_REPORT_v0.2.json",report)
+ print(json.dumps(report,ensure_ascii=False,indent=2))
+ print(f"NCVES_REV03_PREFLIGHT_{report['preflight_status']} discovered={discovered} executed={executed} failed={len(failures)} report_sha256={report_sha}")
+ return 0 if report["preflight_status"]=="PASS" else 1
 
 if __name__=="__main__": raise SystemExit(main())
