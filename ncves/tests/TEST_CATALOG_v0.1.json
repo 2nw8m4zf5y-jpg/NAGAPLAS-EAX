@@ -2806,6 +2806,93 @@
         "Job conclusion",
         "Test log showing method result"
       ]
+    },
+    {
+      "test_id": "NCVES-T-100",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_recovery_rebuilds_malformed_projection_from_verified_log",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "A verified file-backed SQLite event log exists or the target path is absent",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic SQLite stream with malformed materialized projection, cross-stream event-ID collision, or absent database path",
+      "procedure": [
+        "Execute test_event_store_recovery_rebuilds_malformed_projection_from_verified_log through the fail-closed unittest gate"
+      ],
+      "expected_result": "Rebuild malformed derived projection from verified immutable history; immutable history is preserved and invalid storage is not represented as a successful empty store.",
+      "failure_condition": "Recovery rewrites event history, duplicate event IDs are accepted, or a missing database is silently created and reported as verified.",
+      "oracle": "Independent SQLite row inspection, exact expected stream state and CLI exit-code/stderr assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-101",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_event_id_is_global_across_streams",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "A verified file-backed SQLite event log exists or the target path is absent",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic SQLite stream with malformed materialized projection, cross-stream event-ID collision, or absent database path",
+      "procedure": [
+        "Execute test_event_store_event_id_is_global_across_streams through the fail-closed unittest gate"
+      ],
+      "expected_result": "Reject global event ID reuse across different streams; immutable history is preserved and invalid storage is not represented as a successful empty store.",
+      "failure_condition": "Recovery rewrites event history, duplicate event IDs are accepted, or a missing database is silently created and reported as verified.",
+      "oracle": "Independent SQLite row inspection, exact expected stream state and CLI exit-code/stderr assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-102",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_cli_rejects_missing_database_instead_of_creating_empty_store",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "A verified file-backed SQLite event log exists or the target path is absent",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic SQLite stream with malformed materialized projection, cross-stream event-ID collision, or absent database path",
+      "procedure": [
+        "Execute test_event_store_cli_rejects_missing_database_instead_of_creating_empty_store through the fail-closed unittest gate"
+      ],
+      "expected_result": "Reject missing database path instead of creating a false empty store; immutable history is preserved and invalid storage is not represented as a successful empty store.",
+      "failure_condition": "Recovery rewrites event history, duplicate event IDs are accepted, or a missing database is silently created and reported as verified.",
+      "oracle": "Independent SQLite row inspection, exact expected stream state and CLI exit-code/stderr assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
     }
   ]
 }

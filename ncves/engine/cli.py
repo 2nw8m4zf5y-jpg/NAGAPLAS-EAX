@@ -2,6 +2,8 @@
 import argparse
 import os
 import sys
+import sqlite3
+from pathlib import Path
 from .registry import validate_file
 from .integrity import read_artifact_bytes, verify_artifact_bytes, GitHubArtifactBytesResolver
 from .event_store import SQLiteEventStore, EventStoreError
@@ -31,10 +33,13 @@ def main(argv=None) -> int:
     event_recover.add_argument("--db",required=True,help="Persistent local filesystem path to the NCVES SQLite database")
     args=parser.parse_args(argv)
     if args.command in {"event-store-verify","event-store-recover"}:
+        if not Path(args.db).is_file():
+            print(f"NCVES_EVENT_STORE_ERROR: database file does not exist: {args.db}",file=sys.stderr)
+            return 2
         try:
             store=SQLiteEventStore(args.db)
             result=store.verify() if args.command=="event-store-verify" else store.recover()
-        except (EventStoreError, OSError, ValueError) as exc:
+        except (EventStoreError, OSError, ValueError, sqlite3.Error) as exc:
             print(f"NCVES_EVENT_STORE_ERROR: {type(exc).__name__}: {exc}",file=sys.stderr)
             return 2
         if args.command=="event-store-verify":

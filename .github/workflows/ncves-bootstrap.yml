@@ -47,7 +47,7 @@ jobs:
         run: |
           set -o pipefail
           python -m ncves.engine.cli validate ncves/fixtures/valid/registry.json 2>&1 | tee ncves-validation.log
-      - name: Verify NCVES event-store CLI on a local persistent test database
+      - name: Verify NCVES event-store CLI on a file-backed local test database
         shell: bash
         run: |
           set -o pipefail

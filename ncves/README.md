@@ -8,7 +8,7 @@
 - **Working mandate:** [NCVES v2.2 Architecture Mandate](NCVES_Architecture_Mandate_v2.2.md)
 - **Bootstrap architecture:** [NCVES Bootstrap Architecture v0.1](architecture/NCVES_BOOTSTRAP_ARCHITECTURE_v0.1.md)
 - **Bootstrap requirements:** [NCVES internal requirements](architecture/NCVES_BOOTSTRAP_REQUIREMENTS_v0.1.json)
-- **Test catalog:** [99 test specifications reconciled against discovered test methods; latest exact-SHA result recorded in the remediation evidence package](tests/TEST_CATALOG_v0.1.json)
+- **Test catalog:** [102 test specifications reconciled against discovered test methods; latest exact-SHA result recorded in the remediation evidence package](tests/TEST_CATALOG_v0.1.json)
 - **Architecture decisions:** [Proposed decisions](architecture/NCVES_ARCHITECTURE_DECISIONS_v0.1.md)
 - **Deliverable traceability:** [NCVES-001–020 status](architecture/NCVES_DELIVERABLE_TRACEABILITY_v0.1.md)
 - **Independent audit handoff:** [Current Audit Request v0.2](audit/NCVES_BOOTSTRAP_AUDIT_REQUEST_v0.2.md)
@@ -33,7 +33,7 @@ This phase builds and verifies NCVES itself. The implementation and fixtures use
 - Dependency-aware evidence freshness recomputation; stale or invalidated evidence cannot support authority promotion. Recomputed freshness can now be persisted as an immutable, source-revision-bound event.
 - SQLite-backed append-only event store with per-stream SHA-256 hash chains, WAL and synchronous FULL commits, atomic event-plus-projection transactions, expected-version compare-and-swap, global event-ID idempotency, integrity verification and projection recovery. Local persistent filesystem required; multi-host storage is not supported.
 - Authenticated finding-lifecycle transitions and evidence-freshness recomputation can be persisted through the same append-only event path.
-- Eleven proposed bootstrap requirements, a 99-test catalog reconciled against discovered test methods, synthetic positive fixtures, independent-oracle counterexamples, and a public-entry-point fail-closed test gate.
+- Eleven proposed bootstrap requirements, a 102-test catalog reconciled against discovered test methods, synthetic positive fixtures, independent-oracle counterexamples, and a public-entry-point fail-closed test gate.
 - Research-only GitHub Actions workflow with read-only permissions.
 
 ## Run locally

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import io
 import json
+from contextlib import redirect_stderr
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import sqlite3
@@ -19,6 +21,7 @@ from ncves.engine.event_store import (
 from ncves.engine.lifecycle import persist_finding_transition
 from ncves.engine.freshness import persist_evidence_freshness
 from ncves.engine.registry import load_json
+from ncves.engine.cli import main as cli_main
 
 
 class EventStoreTests(unittest.TestCase):
@@ -271,6 +274,50 @@ class EventStoreTests(unittest.TestCase):
                          {item["id"]: item["freshness_status"] for item in updated["records"]["evidence"]})
         self.assertEqual(store.get_stream("evidence-freshness:NCVES-BOOTSTRAP")["version"], 1)
         store.verify()
+
+
+    def test_event_store_recovery_rebuilds_malformed_projection_from_verified_log(self):
+        store = self.store()
+        self.append(store)
+        connection = sqlite3.connect(self.path)
+        try:
+            connection.execute(
+                "UPDATE streams SET state_json = ? WHERE stream_id = ?",
+                ("{malformed-json", "finding:FND-001"),
+            )
+            connection.commit()
+        finally:
+            connection.close()
+        with self.assertRaises(StoreCorruptionError):
+            store.verify()
+        report = store.recover()
+        self.assertEqual(report["projections_rebuilt"], 1)
+        self.assertEqual(store.get_stream("finding:FND-001")["state"], {"status": "OPEN"})
+        store.verify()
+
+    def test_event_store_event_id_is_global_across_streams(self):
+        store = self.store()
+        self.append(store)
+        with self.assertRaises(IdempotencyConflict):
+            store.append_event(
+                stream_id="finding:FND-002",
+                event_id="evt-001",
+                event_type="TEST_EVENT",
+                payload={"value": 1},
+                state_after={"status": "OPEN"},
+                expected_version=0,
+                initial_state={"status": "NEW"},
+            )
+        self.assertIsNone(store.get_stream("finding:FND-002"))
+
+    def test_event_store_cli_rejects_missing_database_instead_of_creating_empty_store(self):
+        missing = Path(self.temp.name) / "missing.sqlite3"
+        error = io.StringIO()
+        with redirect_stderr(error):
+            result = cli_main(["event-store-verify", "--db", str(missing)])
+        self.assertEqual(result, 2)
+        self.assertIn("database file does not exist", error.getvalue())
+        self.assertFalse(missing.exists())
 
 
 if __name__ == "__main__":

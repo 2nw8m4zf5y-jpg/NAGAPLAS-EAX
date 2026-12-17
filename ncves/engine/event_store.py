@@ -424,10 +424,10 @@ class SQLiteEventStore:
                 ).fetchall()
                 version, head_hash, last_state_json = self._checked_events(rows, stream["stream_id"])
                 stored_version = int(stream["version"])
-                _decode_canonical(stream["state_json"], "stream state")
                 if stored_version > version:
                     raise StoreCorruptionError(f"Committed stream references missing events: {stream['stream_id']}")
                 if last_state_json is None:
+                    _decode_canonical(stream["state_json"], "stream state")
                     if stored_version != 0 or stream["head_hash"] != GENESIS_HASH:
                         raise StoreCorruptionError(f"Empty stream has invalid committed history: {stream['stream_id']}")
                 elif (stored_version != version or stream["head_hash"] != head_hash
