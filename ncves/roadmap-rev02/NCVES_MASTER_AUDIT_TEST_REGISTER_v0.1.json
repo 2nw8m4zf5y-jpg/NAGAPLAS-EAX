@@ -40,14 +40,15 @@
       "blocked_condition": "Missing owner decision, source or mandatory execution.",
       "evidence_path": "evidence/PH-00/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROPOSED / ROADMAP-LOCAL"
     },
     {
       "test_id": "NCVES-RM-PHASE-01",
       "requirement_id": "ROADMAP-PHASE-ACCEPTANCE",
       "component_id": "NCVES-019@mandate-v1.0",
       "phase_id": "PH-01",
-      "gate_id": "ROADMAP-GATE-01",
+      "gate_id": "ROADMAP-GATE-02",
       "source_revision": "Exact pinned baseline; see source register",
       "preconditions": [
         "Required source pins verified",
@@ -65,14 +66,15 @@
       "blocked_condition": "Missing owner decision, source or mandatory execution.",
       "evidence_path": "evidence/PH-01/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROPOSED / ROADMAP-LOCAL"
     },
     {
       "test_id": "NCVES-RM-PHASE-02",
       "requirement_id": "ROADMAP-PHASE-ACCEPTANCE",
       "component_id": "NCVES-019@mandate-v1.0",
       "phase_id": "PH-02",
-      "gate_id": "ROADMAP-GATE-01",
+      "gate_id": "ROADMAP-GATE-03",
       "source_revision": "Exact pinned baseline; see source register",
       "preconditions": [
         "Required source pins verified",
@@ -90,14 +92,15 @@
       "blocked_condition": "Missing owner decision, source or mandatory execution.",
       "evidence_path": "evidence/PH-02/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROPOSED / ROADMAP-LOCAL"
     },
     {
       "test_id": "NCVES-RM-PHASE-03",
       "requirement_id": "ROADMAP-PHASE-ACCEPTANCE",
       "component_id": "NCVES-019@mandate-v1.0",
       "phase_id": "PH-03",
-      "gate_id": "ROADMAP-GATE-01",
+      "gate_id": "ROADMAP-GATE-04",
       "source_revision": "Exact pinned baseline; see source register",
       "preconditions": [
         "Required source pins verified",
@@ -115,14 +118,15 @@
       "blocked_condition": "Missing owner decision, source or mandatory execution.",
       "evidence_path": "evidence/PH-03/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROPOSED / ROADMAP-LOCAL"
     },
     {
       "test_id": "NCVES-RM-PHASE-04",
       "requirement_id": "ROADMAP-PHASE-ACCEPTANCE",
       "component_id": "NCVES-019@mandate-v1.0",
       "phase_id": "PH-04",
-      "gate_id": "ROADMAP-GATE-01",
+      "gate_id": "ROADMAP-GATE-04",
       "source_revision": "Exact pinned baseline; see source register",
       "preconditions": [
         "Required source pins verified",
@@ -140,14 +144,15 @@
       "blocked_condition": "Missing owner decision, source or mandatory execution.",
       "evidence_path": "evidence/PH-04/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROPOSED / ROADMAP-LOCAL"
     },
     {
       "test_id": "NCVES-RM-PHASE-05",
       "requirement_id": "ROADMAP-PHASE-ACCEPTANCE",
       "component_id": "NCVES-019@mandate-v1.0",
       "phase_id": "PH-05",
-      "gate_id": "ROADMAP-GATE-01",
+      "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
       "preconditions": [
         "Required source pins verified",
@@ -165,14 +170,15 @@
       "blocked_condition": "Missing owner decision, source or mandatory execution.",
       "evidence_path": "evidence/PH-05/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROPOSED / ROADMAP-LOCAL"
     },
     {
       "test_id": "NCVES-RM-PHASE-06",
       "requirement_id": "ROADMAP-PHASE-ACCEPTANCE",
       "component_id": "NCVES-019@mandate-v1.0",
       "phase_id": "PH-06",
-      "gate_id": "ROADMAP-GATE-01",
+      "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
       "preconditions": [
         "Required source pins verified",
@@ -190,14 +196,15 @@
       "blocked_condition": "Missing owner decision, source or mandatory execution.",
       "evidence_path": "evidence/PH-06/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROPOSED / ROADMAP-LOCAL"
     },
     {
       "test_id": "NCVES-RM-PHASE-07",
       "requirement_id": "ROADMAP-PHASE-ACCEPTANCE",
       "component_id": "NCVES-019@mandate-v1.0",
       "phase_id": "PH-07",
-      "gate_id": "ROADMAP-GATE-01",
+      "gate_id": "ROADMAP-GATE-07",
       "source_revision": "Exact pinned baseline; see source register",
       "preconditions": [
         "Required source pins verified",
@@ -215,14 +222,15 @@
       "blocked_condition": "Missing owner decision, source or mandatory execution.",
       "evidence_path": "evidence/PH-07/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROPOSED / ROADMAP-LOCAL"
     },
     {
       "test_id": "NCVES-RM-PHASE-08",
       "requirement_id": "ROADMAP-PHASE-ACCEPTANCE",
       "component_id": "NCVES-019@mandate-v1.0",
       "phase_id": "PH-08",
-      "gate_id": "ROADMAP-GATE-01",
+      "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
       "preconditions": [
         "Required source pins verified",
@@ -240,14 +248,15 @@
       "blocked_condition": "Missing owner decision, source or mandatory execution.",
       "evidence_path": "evidence/PH-08/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROPOSED / ROADMAP-LOCAL"
     },
     {
       "test_id": "NCVES-RM-PHASE-09",
       "requirement_id": "ROADMAP-PHASE-ACCEPTANCE",
       "component_id": "NCVES-019@mandate-v1.0",
       "phase_id": "PH-09",
-      "gate_id": "ROADMAP-GATE-01",
+      "gate_id": "ROADMAP-GATE-10",
       "source_revision": "Exact pinned baseline; see source register",
       "preconditions": [
         "Required source pins verified",
@@ -265,14 +274,15 @@
       "blocked_condition": "Missing owner decision, source or mandatory execution.",
       "evidence_path": "evidence/PH-09/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROPOSED / ROADMAP-LOCAL"
     },
     {
       "test_id": "NCVES-RM-PHASE-10",
       "requirement_id": "ROADMAP-PHASE-ACCEPTANCE",
       "component_id": "NCVES-019@mandate-v1.0",
       "phase_id": "PH-10",
-      "gate_id": "ROADMAP-GATE-01",
+      "gate_id": "ROADMAP-GATE-05",
       "source_revision": "Exact pinned baseline; see source register",
       "preconditions": [
         "Required source pins verified",
@@ -290,14 +300,15 @@
       "blocked_condition": "Missing owner decision, source or mandatory execution.",
       "evidence_path": "evidence/PH-10/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROPOSED / ROADMAP-LOCAL"
     },
     {
       "test_id": "NCVES-RM-PHASE-11",
       "requirement_id": "ROADMAP-PHASE-ACCEPTANCE",
       "component_id": "NCVES-019@mandate-v1.0",
       "phase_id": "PH-11",
-      "gate_id": "ROADMAP-GATE-01",
+      "gate_id": "ROADMAP-GATE-11",
       "source_revision": "Exact pinned baseline; see source register",
       "preconditions": [
         "Required source pins verified",
@@ -315,14 +326,15 @@
       "blocked_condition": "Missing owner decision, source or mandatory execution.",
       "evidence_path": "evidence/PH-11/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROPOSED / ROADMAP-LOCAL"
     },
     {
       "test_id": "NCVES-RM-PHASE-12",
       "requirement_id": "ROADMAP-PHASE-ACCEPTANCE",
       "component_id": "NCVES-019@mandate-v1.0",
       "phase_id": "PH-12",
-      "gate_id": "ROADMAP-GATE-01",
+      "gate_id": "ROADMAP-GATE-12",
       "source_revision": "Exact pinned baseline; see source register",
       "preconditions": [
         "Required source pins verified",
@@ -340,14 +352,15 @@
       "blocked_condition": "Missing owner decision, source or mandatory execution.",
       "evidence_path": "evidence/PH-12/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROPOSED / ROADMAP-LOCAL"
     },
     {
       "test_id": "NCVES-RM-PHASE-13",
       "requirement_id": "ROADMAP-PHASE-ACCEPTANCE",
       "component_id": "NCVES-019@mandate-v1.0",
       "phase_id": "PH-13",
-      "gate_id": "ROADMAP-GATE-01",
+      "gate_id": "ROADMAP-GATE-12",
       "source_revision": "Exact pinned baseline; see source register",
       "preconditions": [
         "Required source pins verified",
@@ -365,7 +378,8 @@
       "blocked_condition": "Missing owner decision, source or mandatory execution.",
       "evidence_path": "evidence/PH-13/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROPOSED / ROADMAP-LOCAL"
     },
     {
       "test_id": "NCVES-RM-GATE-01",
@@ -390,13 +404,14 @@
       "blocked_condition": "Any required test not executed or owner decision missing.",
       "evidence_path": "evidence/GATE-01/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROPOSED / ROADMAP-LOCAL"
     },
     {
       "test_id": "NCVES-RM-GATE-02",
       "requirement_id": "ROADMAP-GATE-ACCEPTANCE",
       "component_id": "NCVES-020@mandate-v1.0",
-      "phase_id": "PH-00",
+      "phase_id": "PH-01",
       "gate_id": "ROADMAP-GATE-02",
       "source_revision": "Exact pinned baseline; see source register",
       "preconditions": [
@@ -415,13 +430,14 @@
       "blocked_condition": "Any required test not executed or owner decision missing.",
       "evidence_path": "evidence/GATE-02/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROPOSED / ROADMAP-LOCAL"
     },
     {
       "test_id": "NCVES-RM-GATE-03",
       "requirement_id": "ROADMAP-GATE-ACCEPTANCE",
       "component_id": "NCVES-020@mandate-v1.0",
-      "phase_id": "PH-00",
+      "phase_id": "PH-02",
       "gate_id": "ROADMAP-GATE-03",
       "source_revision": "Exact pinned baseline; see source register",
       "preconditions": [
@@ -440,13 +456,14 @@
       "blocked_condition": "Any required test not executed or owner decision missing.",
       "evidence_path": "evidence/GATE-03/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROPOSED / ROADMAP-LOCAL"
     },
     {
       "test_id": "NCVES-RM-GATE-04",
       "requirement_id": "ROADMAP-GATE-ACCEPTANCE",
       "component_id": "NCVES-020@mandate-v1.0",
-      "phase_id": "PH-00",
+      "phase_id": "PH-03",
       "gate_id": "ROADMAP-GATE-04",
       "source_revision": "Exact pinned baseline; see source register",
       "preconditions": [
@@ -465,13 +482,14 @@
       "blocked_condition": "Any required test not executed or owner decision missing.",
       "evidence_path": "evidence/GATE-04/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROPOSED / ROADMAP-LOCAL"
     },
     {
       "test_id": "NCVES-RM-GATE-05",
       "requirement_id": "ROADMAP-GATE-ACCEPTANCE",
       "component_id": "NCVES-020@mandate-v1.0",
-      "phase_id": "PH-00",
+      "phase_id": "PH-10",
       "gate_id": "ROADMAP-GATE-05",
       "source_revision": "Exact pinned baseline; see source register",
       "preconditions": [
@@ -490,13 +508,14 @@
       "blocked_condition": "Any required test not executed or owner decision missing.",
       "evidence_path": "evidence/GATE-05/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROPOSED / ROADMAP-LOCAL"
     },
     {
       "test_id": "NCVES-RM-GATE-06",
       "requirement_id": "ROADMAP-GATE-ACCEPTANCE",
       "component_id": "NCVES-020@mandate-v1.0",
-      "phase_id": "PH-00",
+      "phase_id": "PH-10",
       "gate_id": "ROADMAP-GATE-06",
       "source_revision": "Exact pinned baseline; see source register",
       "preconditions": [
@@ -515,13 +534,14 @@
       "blocked_condition": "Any required test not executed or owner decision missing.",
       "evidence_path": "evidence/GATE-06/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROPOSED / ROADMAP-LOCAL"
     },
     {
       "test_id": "NCVES-RM-GATE-07",
       "requirement_id": "ROADMAP-GATE-ACCEPTANCE",
       "component_id": "NCVES-020@mandate-v1.0",
-      "phase_id": "PH-00",
+      "phase_id": "PH-07",
       "gate_id": "ROADMAP-GATE-07",
       "source_revision": "Exact pinned baseline; see source register",
       "preconditions": [
@@ -540,13 +560,14 @@
       "blocked_condition": "Any required test not executed or owner decision missing.",
       "evidence_path": "evidence/GATE-07/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROPOSED / ROADMAP-LOCAL"
     },
     {
       "test_id": "NCVES-RM-GATE-08",
       "requirement_id": "ROADMAP-GATE-ACCEPTANCE",
       "component_id": "NCVES-020@mandate-v1.0",
-      "phase_id": "PH-00",
+      "phase_id": "PH-07",
       "gate_id": "ROADMAP-GATE-08",
       "source_revision": "Exact pinned baseline; see source register",
       "preconditions": [
@@ -565,13 +586,14 @@
       "blocked_condition": "Any required test not executed or owner decision missing.",
       "evidence_path": "evidence/GATE-08/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROPOSED / ROADMAP-LOCAL"
     },
     {
       "test_id": "NCVES-RM-GATE-09",
       "requirement_id": "ROADMAP-GATE-ACCEPTANCE",
       "component_id": "NCVES-020@mandate-v1.0",
-      "phase_id": "PH-00",
+      "phase_id": "PH-09",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
       "preconditions": [
@@ -590,13 +612,14 @@
       "blocked_condition": "Any required test not executed or owner decision missing.",
       "evidence_path": "evidence/GATE-09/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROPOSED / ROADMAP-LOCAL"
     },
     {
       "test_id": "NCVES-RM-GATE-10",
       "requirement_id": "ROADMAP-GATE-ACCEPTANCE",
       "component_id": "NCVES-020@mandate-v1.0",
-      "phase_id": "PH-00",
+      "phase_id": "PH-09",
       "gate_id": "ROADMAP-GATE-10",
       "source_revision": "Exact pinned baseline; see source register",
       "preconditions": [
@@ -615,13 +638,14 @@
       "blocked_condition": "Any required test not executed or owner decision missing.",
       "evidence_path": "evidence/GATE-10/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROPOSED / ROADMAP-LOCAL"
     },
     {
       "test_id": "NCVES-RM-GATE-11",
       "requirement_id": "ROADMAP-GATE-ACCEPTANCE",
       "component_id": "NCVES-020@mandate-v1.0",
-      "phase_id": "PH-00",
+      "phase_id": "PH-11",
       "gate_id": "ROADMAP-GATE-11",
       "source_revision": "Exact pinned baseline; see source register",
       "preconditions": [
@@ -640,13 +664,14 @@
       "blocked_condition": "Any required test not executed or owner decision missing.",
       "evidence_path": "evidence/GATE-11/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROPOSED / ROADMAP-LOCAL"
     },
     {
       "test_id": "NCVES-RM-GATE-12",
       "requirement_id": "ROADMAP-GATE-ACCEPTANCE",
       "component_id": "NCVES-020@mandate-v1.0",
-      "phase_id": "PH-00",
+      "phase_id": "PH-12",
       "gate_id": "ROADMAP-GATE-12",
       "source_revision": "Exact pinned baseline; see source register",
       "preconditions": [
@@ -665,7 +690,8 @@
       "blocked_condition": "Any required test not executed or owner decision missing.",
       "evidence_path": "evidence/GATE-12/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROPOSED / ROADMAP-LOCAL"
     },
     {
       "test_id": "NCVES-RM-AC-001",
@@ -1097,7 +1123,7 @@
       "requirement_id": "NCGS-AC-018",
       "component_id": "NCVES-020@mandate-v1.0",
       "phase_id": "PH-11",
-      "gate_id": "ROADMAP-GATE-07",
+      "gate_id": "ROADMAP-GATE-11",
       "source_revision": "Exact pinned baseline; see source register",
       "preconditions": [
         "Required source pins verified",
@@ -2470,7 +2496,7 @@
     {
       "test_id": "NCVES-RM-NCGS-OBL-0001",
       "requirement_id": "NCGS-OBL-0001",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-01",
       "gate_id": "ROADMAP-GATE-02",
       "source_revision": "Exact pinned baseline; see source register",
@@ -2490,12 +2516,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0001.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0002",
       "requirement_id": "NCGS-OBL-0002",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-01",
       "gate_id": "ROADMAP-GATE-02",
       "source_revision": "Exact pinned baseline; see source register",
@@ -2515,12 +2542,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0002.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0003",
       "requirement_id": "NCGS-OBL-0003",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-01",
       "gate_id": "ROADMAP-GATE-02",
       "source_revision": "Exact pinned baseline; see source register",
@@ -2540,12 +2568,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0003.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0004",
       "requirement_id": "NCGS-OBL-0004",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-01",
       "gate_id": "ROADMAP-GATE-02",
       "source_revision": "Exact pinned baseline; see source register",
@@ -2565,12 +2594,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0004.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0005",
       "requirement_id": "NCGS-OBL-0005",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-01",
       "gate_id": "ROADMAP-GATE-02",
       "source_revision": "Exact pinned baseline; see source register",
@@ -2590,12 +2620,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0005.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0006",
       "requirement_id": "NCGS-OBL-0006",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-01",
       "gate_id": "ROADMAP-GATE-02",
       "source_revision": "Exact pinned baseline; see source register",
@@ -2615,12 +2646,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0006.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0007",
       "requirement_id": "NCGS-OBL-0007",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-01",
       "gate_id": "ROADMAP-GATE-02",
       "source_revision": "Exact pinned baseline; see source register",
@@ -2640,12 +2672,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0007.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0008",
       "requirement_id": "NCGS-OBL-0008",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-01",
       "gate_id": "ROADMAP-GATE-02",
       "source_revision": "Exact pinned baseline; see source register",
@@ -2665,12 +2698,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0008.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0009",
       "requirement_id": "NCGS-OBL-0009",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-01",
       "gate_id": "ROADMAP-GATE-02",
       "source_revision": "Exact pinned baseline; see source register",
@@ -2690,12 +2724,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0009.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0010",
       "requirement_id": "NCGS-OBL-0010",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-01",
       "gate_id": "ROADMAP-GATE-02",
       "source_revision": "Exact pinned baseline; see source register",
@@ -2715,12 +2750,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0010.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0011",
       "requirement_id": "NCGS-OBL-0011",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-01",
       "gate_id": "ROADMAP-GATE-02",
       "source_revision": "Exact pinned baseline; see source register",
@@ -2740,12 +2776,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0011.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0012",
       "requirement_id": "NCGS-OBL-0012",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-01",
       "gate_id": "ROADMAP-GATE-02",
       "source_revision": "Exact pinned baseline; see source register",
@@ -2765,12 +2802,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0012.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0013",
       "requirement_id": "NCGS-OBL-0013",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-01",
       "gate_id": "ROADMAP-GATE-02",
       "source_revision": "Exact pinned baseline; see source register",
@@ -2790,12 +2828,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0013.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0014",
       "requirement_id": "NCGS-OBL-0014",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-01",
       "gate_id": "ROADMAP-GATE-02",
       "source_revision": "Exact pinned baseline; see source register",
@@ -2815,12 +2854,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0014.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0015",
       "requirement_id": "NCGS-OBL-0015",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-01",
       "gate_id": "ROADMAP-GATE-02",
       "source_revision": "Exact pinned baseline; see source register",
@@ -2840,12 +2880,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0015.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0016",
       "requirement_id": "NCGS-OBL-0016",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-01",
       "gate_id": "ROADMAP-GATE-02",
       "source_revision": "Exact pinned baseline; see source register",
@@ -2865,12 +2906,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0016.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0017",
       "requirement_id": "NCGS-OBL-0017",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-01",
       "gate_id": "ROADMAP-GATE-02",
       "source_revision": "Exact pinned baseline; see source register",
@@ -2890,12 +2932,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0017.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0018",
       "requirement_id": "NCGS-OBL-0018",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-01",
       "gate_id": "ROADMAP-GATE-02",
       "source_revision": "Exact pinned baseline; see source register",
@@ -2915,12 +2958,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0018.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0019",
       "requirement_id": "NCGS-OBL-0019",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-03",
       "gate_id": "ROADMAP-GATE-03",
       "source_revision": "Exact pinned baseline; see source register",
@@ -2940,12 +2984,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0019.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0020",
       "requirement_id": "NCGS-OBL-0020",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-03",
       "gate_id": "ROADMAP-GATE-03",
       "source_revision": "Exact pinned baseline; see source register",
@@ -2965,12 +3010,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0020.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0021",
       "requirement_id": "NCGS-OBL-0021",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-03",
       "gate_id": "ROADMAP-GATE-03",
       "source_revision": "Exact pinned baseline; see source register",
@@ -2990,12 +3036,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0021.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0022",
       "requirement_id": "NCGS-OBL-0022",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-03",
       "gate_id": "ROADMAP-GATE-03",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3015,12 +3062,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0022.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0023",
       "requirement_id": "NCGS-OBL-0023",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-03",
       "gate_id": "ROADMAP-GATE-03",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3040,12 +3088,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0023.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0024",
       "requirement_id": "NCGS-OBL-0024",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-03",
       "gate_id": "ROADMAP-GATE-03",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3065,12 +3114,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0024.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0025",
       "requirement_id": "NCGS-OBL-0025",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-03",
       "gate_id": "ROADMAP-GATE-03",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3090,12 +3140,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0025.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0026",
       "requirement_id": "NCGS-OBL-0026",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-03",
       "gate_id": "ROADMAP-GATE-03",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3115,12 +3166,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0026.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0027",
       "requirement_id": "NCGS-OBL-0027",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-03",
       "gate_id": "ROADMAP-GATE-03",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3140,12 +3192,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0027.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0028",
       "requirement_id": "NCGS-OBL-0028",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-03",
       "gate_id": "ROADMAP-GATE-03",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3165,12 +3218,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0028.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0029",
       "requirement_id": "NCGS-OBL-0029",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-04",
       "gate_id": "ROADMAP-GATE-05",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3190,12 +3244,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0029.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0030",
       "requirement_id": "NCGS-OBL-0030",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-04",
       "gate_id": "ROADMAP-GATE-05",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3215,12 +3270,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0030.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0031",
       "requirement_id": "NCGS-OBL-0031",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-04",
       "gate_id": "ROADMAP-GATE-05",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3240,12 +3296,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0031.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0032",
       "requirement_id": "NCGS-OBL-0032",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-04",
       "gate_id": "ROADMAP-GATE-05",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3265,12 +3322,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0032.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0033",
       "requirement_id": "NCGS-OBL-0033",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-04",
       "gate_id": "ROADMAP-GATE-05",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3290,12 +3348,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0033.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0034",
       "requirement_id": "NCGS-OBL-0034",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-04",
       "gate_id": "ROADMAP-GATE-05",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3315,12 +3374,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0034.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0035",
       "requirement_id": "NCGS-OBL-0035",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-04",
       "gate_id": "ROADMAP-GATE-05",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3340,12 +3400,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0035.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0036",
       "requirement_id": "NCGS-OBL-0036",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-04",
       "gate_id": "ROADMAP-GATE-05",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3365,12 +3426,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0036.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0037",
       "requirement_id": "NCGS-OBL-0037",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-07",
       "gate_id": "ROADMAP-GATE-07",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3390,12 +3452,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0037.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0038",
       "requirement_id": "NCGS-OBL-0038",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-07",
       "gate_id": "ROADMAP-GATE-07",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3415,12 +3478,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0038.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0039",
       "requirement_id": "NCGS-OBL-0039",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-07",
       "gate_id": "ROADMAP-GATE-07",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3440,12 +3504,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0039.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0040",
       "requirement_id": "NCGS-OBL-0040",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-07",
       "gate_id": "ROADMAP-GATE-07",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3465,12 +3530,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0040.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0041",
       "requirement_id": "NCGS-OBL-0041",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-07",
       "gate_id": "ROADMAP-GATE-07",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3490,12 +3556,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0041.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0042",
       "requirement_id": "NCGS-OBL-0042",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-07",
       "gate_id": "ROADMAP-GATE-07",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3515,12 +3582,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0042.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0043",
       "requirement_id": "NCGS-OBL-0043",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-07",
       "gate_id": "ROADMAP-GATE-07",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3540,12 +3608,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0043.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0044",
       "requirement_id": "NCGS-OBL-0044",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-07",
       "gate_id": "ROADMAP-GATE-07",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3565,12 +3634,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0044.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0045",
       "requirement_id": "NCGS-OBL-0045",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-07",
       "gate_id": "ROADMAP-GATE-07",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3590,12 +3660,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0045.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0046",
       "requirement_id": "NCGS-OBL-0046",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-07",
       "gate_id": "ROADMAP-GATE-07",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3615,12 +3686,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0046.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0047",
       "requirement_id": "NCGS-OBL-0047",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-07",
       "gate_id": "ROADMAP-GATE-07",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3640,12 +3712,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0047.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0048",
       "requirement_id": "NCGS-OBL-0048",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-07",
       "gate_id": "ROADMAP-GATE-07",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3665,12 +3738,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0048.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0049",
       "requirement_id": "NCGS-OBL-0049",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-07",
       "gate_id": "ROADMAP-GATE-07",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3690,12 +3764,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0049.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0050",
       "requirement_id": "NCGS-OBL-0050",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-07",
       "gate_id": "ROADMAP-GATE-07",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3715,12 +3790,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0050.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0051",
       "requirement_id": "NCGS-OBL-0051",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-07",
       "gate_id": "ROADMAP-GATE-07",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3740,12 +3816,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0051.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0052",
       "requirement_id": "NCGS-OBL-0052",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-07",
       "gate_id": "ROADMAP-GATE-07",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3765,12 +3842,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0052.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0053",
       "requirement_id": "NCGS-OBL-0053",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-07",
       "gate_id": "ROADMAP-GATE-07",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3790,12 +3868,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0053.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0054",
       "requirement_id": "NCGS-OBL-0054",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-07",
       "gate_id": "ROADMAP-GATE-07",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3815,12 +3894,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0054.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0055",
       "requirement_id": "NCGS-OBL-0055",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-08",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3840,12 +3920,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0055.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0056",
       "requirement_id": "NCGS-OBL-0056",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-08",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3865,12 +3946,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0056.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0057",
       "requirement_id": "NCGS-OBL-0057",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-08",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3890,12 +3972,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0057.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0058",
       "requirement_id": "NCGS-OBL-0058",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-08",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3915,12 +3998,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0058.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0059",
       "requirement_id": "NCGS-OBL-0059",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-08",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3940,12 +4024,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0059.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0060",
       "requirement_id": "NCGS-OBL-0060",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-08",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3965,12 +4050,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0060.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0061",
       "requirement_id": "NCGS-OBL-0061",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-08",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -3990,12 +4076,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0061.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0062",
       "requirement_id": "NCGS-OBL-0062",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-08",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4015,12 +4102,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0062.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0063",
       "requirement_id": "NCGS-OBL-0063",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-08",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4040,12 +4128,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0063.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0064",
       "requirement_id": "NCGS-OBL-0064",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-08",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4065,12 +4154,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0064.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0065",
       "requirement_id": "NCGS-OBL-0065",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-06",
       "gate_id": "ROADMAP-GATE-06",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4090,12 +4180,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0065.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0066",
       "requirement_id": "NCGS-OBL-0066",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-06",
       "gate_id": "ROADMAP-GATE-06",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4115,12 +4206,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0066.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0067",
       "requirement_id": "NCGS-OBL-0067",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-06",
       "gate_id": "ROADMAP-GATE-06",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4140,12 +4232,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0067.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0068",
       "requirement_id": "NCGS-OBL-0068",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-06",
       "gate_id": "ROADMAP-GATE-06",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4165,12 +4258,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0068.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0069",
       "requirement_id": "NCGS-OBL-0069",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-06",
       "gate_id": "ROADMAP-GATE-06",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4190,12 +4284,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0069.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0070",
       "requirement_id": "NCGS-OBL-0070",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-06",
       "gate_id": "ROADMAP-GATE-06",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4215,12 +4310,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0070.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0071",
       "requirement_id": "NCGS-OBL-0071",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-06",
       "gate_id": "ROADMAP-GATE-06",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4240,12 +4336,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0071.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0072",
       "requirement_id": "NCGS-OBL-0072",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-06",
       "gate_id": "ROADMAP-GATE-06",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4265,12 +4362,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0072.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0073",
       "requirement_id": "NCGS-OBL-0073",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-06",
       "gate_id": "ROADMAP-GATE-06",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4290,12 +4388,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0073.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0074",
       "requirement_id": "NCGS-OBL-0074",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-11",
       "gate_id": "ROADMAP-GATE-11",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4315,12 +4414,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0074.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0075",
       "requirement_id": "NCGS-OBL-0075",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-11",
       "gate_id": "ROADMAP-GATE-11",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4340,12 +4440,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0075.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0076",
       "requirement_id": "NCGS-OBL-0076",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-11",
       "gate_id": "ROADMAP-GATE-11",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4365,12 +4466,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0076.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0077",
       "requirement_id": "NCGS-OBL-0077",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-11",
       "gate_id": "ROADMAP-GATE-11",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4390,12 +4492,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0077.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0078",
       "requirement_id": "NCGS-OBL-0078",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-11",
       "gate_id": "ROADMAP-GATE-11",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4415,12 +4518,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0078.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0079",
       "requirement_id": "NCGS-OBL-0079",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-11",
       "gate_id": "ROADMAP-GATE-11",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4440,12 +4544,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0079.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0080",
       "requirement_id": "NCGS-OBL-0080",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4465,12 +4570,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0080.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0081",
       "requirement_id": "NCGS-OBL-0081",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4490,12 +4596,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0081.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0082",
       "requirement_id": "NCGS-OBL-0082",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4515,12 +4622,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0082.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0083",
       "requirement_id": "NCGS-OBL-0083",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4540,12 +4648,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0083.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0084",
       "requirement_id": "NCGS-OBL-0084",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4565,12 +4674,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0084.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0085",
       "requirement_id": "NCGS-OBL-0085",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4590,12 +4700,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0085.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0086",
       "requirement_id": "NCGS-OBL-0086",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4615,12 +4726,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0086.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0087",
       "requirement_id": "NCGS-OBL-0087",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4640,12 +4752,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0087.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0088",
       "requirement_id": "NCGS-OBL-0088",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4665,12 +4778,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0088.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0089",
       "requirement_id": "NCGS-OBL-0089",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4690,12 +4804,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0089.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0090",
       "requirement_id": "NCGS-OBL-0090",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4715,12 +4830,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0090.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0091",
       "requirement_id": "NCGS-OBL-0091",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4740,12 +4856,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0091.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0092",
       "requirement_id": "NCGS-OBL-0092",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4765,12 +4882,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0092.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0093",
       "requirement_id": "NCGS-OBL-0093",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4790,12 +4908,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0093.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0094",
       "requirement_id": "NCGS-OBL-0094",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4815,12 +4934,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0094.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0095",
       "requirement_id": "NCGS-OBL-0095",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4840,12 +4960,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0095.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0096",
       "requirement_id": "NCGS-OBL-0096",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4865,12 +4986,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0096.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0097",
       "requirement_id": "NCGS-OBL-0097",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4890,12 +5012,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0097.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0098",
       "requirement_id": "NCGS-OBL-0098",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4915,12 +5038,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0098.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0099",
       "requirement_id": "NCGS-OBL-0099",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4940,12 +5064,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0099.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0100",
       "requirement_id": "NCGS-OBL-0100",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4965,12 +5090,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0100.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0101",
       "requirement_id": "NCGS-OBL-0101",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -4990,12 +5116,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0101.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0102",
       "requirement_id": "NCGS-OBL-0102",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5015,12 +5142,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0102.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0103",
       "requirement_id": "NCGS-OBL-0103",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5040,12 +5168,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0103.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0104",
       "requirement_id": "NCGS-OBL-0104",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5065,12 +5194,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0104.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0105",
       "requirement_id": "NCGS-OBL-0105",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5090,12 +5220,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0105.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0106",
       "requirement_id": "NCGS-OBL-0106",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5115,12 +5246,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0106.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0107",
       "requirement_id": "NCGS-OBL-0107",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5140,12 +5272,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0107.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0108",
       "requirement_id": "NCGS-OBL-0108",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5165,12 +5298,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0108.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0109",
       "requirement_id": "NCGS-OBL-0109",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5190,12 +5324,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0109.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0110",
       "requirement_id": "NCGS-OBL-0110",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5215,12 +5350,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0110.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0111",
       "requirement_id": "NCGS-OBL-0111",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5240,12 +5376,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0111.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0112",
       "requirement_id": "NCGS-OBL-0112",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5265,12 +5402,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0112.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0113",
       "requirement_id": "NCGS-OBL-0113",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5290,12 +5428,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0113.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0114",
       "requirement_id": "NCGS-OBL-0114",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5315,12 +5454,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0114.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0115",
       "requirement_id": "NCGS-OBL-0115",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5340,12 +5480,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0115.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0116",
       "requirement_id": "NCGS-OBL-0116",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5365,12 +5506,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0116.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0117",
       "requirement_id": "NCGS-OBL-0117",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5390,12 +5532,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0117.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0118",
       "requirement_id": "NCGS-OBL-0118",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5415,12 +5558,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0118.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0119",
       "requirement_id": "NCGS-OBL-0119",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5440,12 +5584,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0119.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0120",
       "requirement_id": "NCGS-OBL-0120",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5465,12 +5610,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0120.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0121",
       "requirement_id": "NCGS-OBL-0121",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5490,12 +5636,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0121.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0122",
       "requirement_id": "NCGS-OBL-0122",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5515,12 +5662,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0122.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0123",
       "requirement_id": "NCGS-OBL-0123",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5540,12 +5688,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0123.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0124",
       "requirement_id": "NCGS-OBL-0124",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5565,12 +5714,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0124.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0125",
       "requirement_id": "NCGS-OBL-0125",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5590,12 +5740,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0125.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0126",
       "requirement_id": "NCGS-OBL-0126",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5615,12 +5766,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0126.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0127",
       "requirement_id": "NCGS-OBL-0127",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-05",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5640,12 +5792,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0127.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0128",
       "requirement_id": "NCGS-OBL-0128",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-05",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5665,12 +5818,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0128.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0129",
       "requirement_id": "NCGS-OBL-0129",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-05",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5690,12 +5844,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0129.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0130",
       "requirement_id": "NCGS-OBL-0130",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-05",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5715,12 +5870,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0130.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0131",
       "requirement_id": "NCGS-OBL-0131",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-05",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5740,12 +5896,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0131.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0132",
       "requirement_id": "NCGS-OBL-0132",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-05",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5765,12 +5922,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0132.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0133",
       "requirement_id": "NCGS-OBL-0133",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-05",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5790,12 +5948,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0133.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0134",
       "requirement_id": "NCGS-OBL-0134",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-05",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5815,12 +5974,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0134.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0135",
       "requirement_id": "NCGS-OBL-0135",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-05",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5840,12 +6000,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0135.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0136",
       "requirement_id": "NCGS-OBL-0136",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-05",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5865,12 +6026,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0136.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0137",
       "requirement_id": "NCGS-OBL-0137",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-05",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5890,12 +6052,13 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0137.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     },
     {
       "test_id": "NCVES-RM-NCGS-OBL-0138",
       "requirement_id": "NCGS-OBL-0138",
-      "component_id": "NCVES-018@mandate-v1.0",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
       "phase_id": "PH-05",
       "gate_id": "ROADMAP-GATE-09",
       "source_revision": "Exact pinned baseline; see source register",
@@ -5915,7 +6078,14 @@
       "blocked_condition": "Ambiguity or owner scope prevents disposition.",
       "evidence_path": "ncves/roadmap-rev02/evidence/NCGS-OBL-0138.json",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
     }
+  ],
+  "notes": [
+    "All 236 tests are NOT EXECUTED.",
+    "NCGS obligation-line tests are candidate reviews; component mappings remain unresolved pending mandate namespace selection and semantic adjudication.",
+    "Roadmap-local Gate and Phase mappings are proposed planning mappings, not mandate Gate IDs.",
+    "The register is finite against the pinned source baseline; additions require a documented change request."
   ]
 }
