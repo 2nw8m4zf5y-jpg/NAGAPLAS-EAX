@@ -38,3 +38,22 @@ All artifact writes are read-back verified before delivery claims.
 - 250/250 test-record specification-integrity checks: PASS.
 - 0/250 functional test procedures executed; 250/250 BLOCKED because Rev0.3 fixtures/harness are absent from the pinned EAX tree and independent evidence-based oracles are not yet available.
 - Separate historical bootstrap CI: 31/31 unit tests PASS on commit aa98dde2e23dda5b1445743da411542540d57934; not counted as Rev0.3 test execution.
+
+
+## Automated source preflight and Auditor packet
+
+- Harness: ncves/roadmap-rev03/run_preflight.py
+- Workflow: .github/workflows/ncves-rev03-preflight.yml
+- Source snapshot manifest: ncves/roadmap-rev03/sources/NCVES_REV03_SOURCE_SNAPSHOT_MANIFEST.json
+- Exact source snapshots: ncves/roadmap-rev03/sources/
+- Preflight execution report: NCVES_REV03_AUTOMATED_PREFLIGHT_EXECUTION_REPORT_v0.1.json
+- CI run: 50040179254; SUCCESS; head SHA 83bf0cd57a20b133006901f5dc86123c5eb1c3ae
+- CI URL: https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50040179254
+- Artifact ID: 17109061881
+- Artifact SHA-256: daa74c019dd288a41d76ebb8370b6b6f5187df0e0c5b8fbc27d3f4126b8767e6
+- Automated source/fixture-specification preflight: 250/250 PASS; 0 failed; 0 skipped.
+- Exact NCGS obligation line locators checked: 138. Adversarial audit-report locators checked: 17.
+- Artifact read-back: report JSON and 250-entry Auditor review packet verified; packet has 250 unique test IDs.
+- Functional acceptance procedures: 0/250 executed; independent Auditor dispositions pending for all 250; fixture payloads not fabricated.
+- First CI attempt 50039991726 is retained as a failed artifact-upload attempt; test execution itself passed 250/250. Corrected run 50040179254 completed successfully including artifact upload.
+- The successful preflight does not close any semantic audit finding, does not pass AC-018, and does not activate Normative Mode.
