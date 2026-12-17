@@ -11,7 +11,7 @@
 
 - Repository: 2nw8m4zf5y-jpg/Documents
 - Branch: roadmaps/contract-roadmaps-bootstrap-20261217
-- PR: https://github.com/2nw8m4zf5y-jpg/Documents/pull/8
+- PR #8: OPEN / DRAFT / NOT MERGED
 - File: дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md
 - Commit: ce7a1bc96f96a364f51e7656f49a04db9e8757ff
 - Blob: 26466bc925c9cf2a4781671024bd00344413a4fe
@@ -24,23 +24,29 @@
 - Blob: 2eab2b84e087d60aba96e736aa000d7ae119d95d
 - AC-018: BLOCKED / NOT EXECUTED. No amendment applied.
 
-## Engineering artifacts
+## EAX artifacts and exact blob SHAs
 
-- EAX branch: research/ncves-roadmap-rev02-20261217
-- EAX PR: https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/pull/163
-- Directory: ncves/roadmap-rev03/
-- Changelog: NCVES_REV03_CHANGELOG.md
-- Finding traceability: NCVES_REV03_AUDIT_FINDING_TRACEABILITY.md
-- Atomization: NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION.json
-- Master Test Register: NCVES_REV03_MASTER_TEST_REGISTER.json
-- Validation report: NCVES_REV03_VALIDATION_REPORT.md
-- Evidence index: NCVES_REV03_EVIDENCE_INDEX.md
+Repository: 2nw8m4zf5y-jpg/NAGAPLAS-EAX  
+Branch: research/ncves-roadmap-rev02-20261217  
+PR #163: OPEN / DRAFT / NOT MERGED  
+Package commit: 8c8ae2571e00379bb60dc8c2cd838741816a64b5
+
+| Artifact | Path | Blob SHA |
+|---|---|---|
+| Changelog | ncves/roadmap-rev03/NCVES_REV03_CHANGELOG.md | a3a4a44c5d6b0ab6521778893e3adf944fcff089 |
+| Finding traceability | ncves/roadmap-rev03/NCVES_REV03_AUDIT_FINDING_TRACEABILITY.md | 30fd03f32da4a58d0a4166186c910908280e91de |
+| NCGS atomization | ncves/roadmap-rev03/NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION.json | 5a5c1b527dfa244ef8478903001e2c2fc1309a77 |
+| Master Test Register | ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER.json | 72d577b9743d04b5463ef876afbad028f57250fb |
+| Validation report | ncves/roadmap-rev03/NCVES_REV03_VALIDATION_REPORT.md | f93e5e868798d1a67954da6110eadb9abddd775b |
+| Evidence index | ncves/roadmap-rev03/NCVES_REV03_EVIDENCE_INDEX.md | 267ebe595506ebde4d22a5c00857f7d07b0d8dad |
+
+The engineering handoff is this file, NCVES_REV03_ENGINEERING_HANDOFF.md. Its final blob SHA is reported in the delivery record.
 
 ## Findings submitted for independent verification
 
 - AUD-001: owner decision consistency and exact Research Mode scope.
-- AUD-002: 250-test successor register, source pins, mapping and oracle metadata.
-- AUD-003: 138 candidate dispositions and semantic atomization.
+- AUD-002: 250-test successor register, exact source pins, component mapping and oracle metadata.
+- AUD-003: 138 candidate dispositions and 287 provisional atoms.
 - AUD-004: register freeze and post-freeze Change Request.
 - AUD-005: objective oracle and observation metadata.
 - AUD-006: blocked-work isolation.
@@ -62,7 +68,7 @@
 
 ## Test and verification state
 
-All 250 Rev0.3 Master Test Register tests remain NOT EXECUTED. Structural authoring validation is not independent verification. No audit finding is marked independently closed.
+All 250 Rev0.3 Master Test Register tests remain NOT EXECUTED. The 287 atoms are an Engineering-authored decomposition, not independently reviewed. Structural authoring validation is not independent verification. No audit finding is marked independently closed.
 
 ## Authority and prohibitions
 

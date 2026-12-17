@@ -18,16 +18,13 @@
 - ODR register v0.3: EAX blob 6b845391b3d0732965ce1de2c5d063d5b6f049b1.
 - Research Mode authorization: EAX blob 166f07aa0a08a20f57b0b228a28e9fc4d272baff.
 
-## Generated artifacts
+## Rev0.3 artifact blob identities
 
-The following files are written in ncves/roadmap-rev03/ and must be read back after commit:
-- NCVES_REV03_CHANGELOG.md
-- NCVES_REV03_AUDIT_FINDING_TRACEABILITY.md
-- NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION.json
-- NCVES_REV03_MASTER_TEST_REGISTER.json
-- NCVES_REV03_VALIDATION_REPORT.md
-- NCVES_REV03_ENGINEERING_HANDOFF.md
+- NCVES_REV03_CHANGELOG.md: a3a4a44c5d6b0ab6521778893e3adf944fcff089
+- NCVES_REV03_AUDIT_FINDING_TRACEABILITY.md: 30fd03f32da4a58d0a4166186c910908280e91de
+- NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION.json: 5a5c1b527dfa244ef8478903001e2c2fc1309a77
+- NCVES_REV03_MASTER_TEST_REGISTER.json: 72d577b9743d04b5463ef876afbad028f57250fb
+- NCVES_REV03_VALIDATION_REPORT.md: f93e5e868798d1a67954da6110eadb9abddd775b
 
-## Execution truth
-
-The 250 Rev0.3 Master Test Register tests are specifications only and remain NOT EXECUTED. Engineering authoring validation is separate from Independent Auditor verification. AC-018 remains BLOCKED / NOT EXECUTED. No NCGS conformance or Normative Mode claim is made.
+Initial artifact package commit: 8c8ae2571e00379bb60dc8c2cd838741816a64b5.
+All files are in EAX branch research/ncves-roadmap-rev02-20261217, under ncves/roadmap-rev03/. Exact read-back is required before claiming persistence.

@@ -5283,7 +5283,7 @@
       "component_id": "NCVES-006@mandate-v1.0",
       "phase_id": "PH-03",
       "gate_id": "ROADMAP-GATE-03",
-      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCGS-REV0.3.2@ecbdbd8784aa63882b3ae900c39596fce8a330b3#2eab2b84e087d60aba96e736aa000d7ae119d95d",
       "preconditions": [
         "Relation types, source locators, strictness and owner authority are pinned"
       ],
@@ -5312,6 +5312,14 @@
           "revision": "0.3",
           "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
           "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCGS-REV0.3.2",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+          "revision": "0.3.2",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
         }
       ],
       "observation_method": "Inspect exact Rev0.3 roadmap section and linked source artifacts; execute declared fixture/procedure where an implementation exists; retain raw observations and artifact identities.",
@@ -5322,6 +5330,12 @@
           "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
           "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe",
           "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md"
+        },
+        {
+          "source_id": "SRC-NCGS-REV0.3.2",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
+          "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md"
         }
       ],
       "assumptions": [
@@ -5338,7 +5352,8 @@
       "evidence_identity": {
         "evidence_path": "evidence/DEP-01/",
         "required_source_blob_shas": [
-          "26466bc925c9cf2a4781671024bd00344413a4fe"
+          "26466bc925c9cf2a4781671024bd00344413a4fe",
+          "2eab2b84e087d60aba96e736aa000d7ae119d95d"
         ],
         "artifact_hash_required": true,
         "read_back_required": true
@@ -5354,7 +5369,7 @@
       "component_id": "NCVES-006@mandate-v1.0",
       "phase_id": "PH-03",
       "gate_id": "ROADMAP-GATE-03",
-      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCGS-REV0.3.2@ecbdbd8784aa63882b3ae900c39596fce8a330b3#2eab2b84e087d60aba96e736aa000d7ae119d95d",
       "preconditions": [
         "Relation types, source locators, strictness and owner authority are pinned"
       ],
@@ -5383,6 +5398,14 @@
           "revision": "0.3",
           "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
           "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCGS-REV0.3.2",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+          "revision": "0.3.2",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
         }
       ],
       "observation_method": "Inspect exact Rev0.3 roadmap section and linked source artifacts; execute declared fixture/procedure where an implementation exists; retain raw observations and artifact identities.",
@@ -5393,6 +5416,12 @@
           "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
           "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe",
           "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md"
+        },
+        {
+          "source_id": "SRC-NCGS-REV0.3.2",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
+          "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md"
         }
       ],
       "assumptions": [
@@ -5409,7 +5438,8 @@
       "evidence_identity": {
         "evidence_path": "evidence/DEP-02/",
         "required_source_blob_shas": [
-          "26466bc925c9cf2a4781671024bd00344413a4fe"
+          "26466bc925c9cf2a4781671024bd00344413a4fe",
+          "2eab2b84e087d60aba96e736aa000d7ae119d95d"
         ],
         "artifact_hash_required": true,
         "read_back_required": true
@@ -5425,7 +5455,7 @@
       "component_id": "NCVES-006@mandate-v1.0",
       "phase_id": "PH-03",
       "gate_id": "ROADMAP-GATE-03",
-      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCGS-REV0.3.2@ecbdbd8784aa63882b3ae900c39596fce8a330b3#2eab2b84e087d60aba96e736aa000d7ae119d95d",
       "preconditions": [
         "Relation types, source locators, strictness and owner authority are pinned"
       ],
@@ -5454,6 +5484,14 @@
           "revision": "0.3",
           "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
           "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCGS-REV0.3.2",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+          "revision": "0.3.2",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
         }
       ],
       "observation_method": "Inspect exact Rev0.3 roadmap section and linked source artifacts; execute declared fixture/procedure where an implementation exists; retain raw observations and artifact identities.",
@@ -5464,6 +5502,12 @@
           "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
           "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe",
           "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md"
+        },
+        {
+          "source_id": "SRC-NCGS-REV0.3.2",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
+          "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md"
         }
       ],
       "assumptions": [
@@ -5480,7 +5524,8 @@
       "evidence_identity": {
         "evidence_path": "evidence/DEP-03/",
         "required_source_blob_shas": [
-          "26466bc925c9cf2a4781671024bd00344413a4fe"
+          "26466bc925c9cf2a4781671024bd00344413a4fe",
+          "2eab2b84e087d60aba96e736aa000d7ae119d95d"
         ],
         "artifact_hash_required": true,
         "read_back_required": true
