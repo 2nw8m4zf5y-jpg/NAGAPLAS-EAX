@@ -110,3 +110,11 @@ The consolidated owner package now includes an explicit ACCEPT / REJECT / DEFER 
 - Exact failure: `NameError: name 'REGISTER_BLOB' is not defined`; the regression module imports `run_preflight` as `preflight`, so the constants must be referenced through that module.
 - Correction: changed the new regression to use `preflight.REGISTER_BLOB` and `preflight.COUNT`. No acceptance assertions were weakened.
 - Run #19 and #20 remain retained as failed attempts; a new push-triggered CI run is required.
+
+
+## CI run #21 — regression test fixture access correction
+
+- Run `50103650070` tested exact SHA `6d55eac9efa147f4521ae4f9f17adb6529cd22cb` and failed in the newly added matrix-consistency regression before the 250-case preflight.
+- Exact failure: `AttributeError: 'PreflightRegressionTests' object has no attribute 'register'`; the test register belongs to the `run_preflight` module's `Preflight` class, not the regression test instance.
+- Correction: load the successor register JSON from `preflight.REGISTER` within the regression test and use that local object. No assertions were relaxed.
+- Runs #19–#21 remain retained; the next push-triggered run is required.

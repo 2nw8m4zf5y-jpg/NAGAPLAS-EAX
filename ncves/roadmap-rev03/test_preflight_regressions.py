@@ -48,6 +48,7 @@ class PreflightRegressionTests(unittest.TestCase):
   matrix=json.loads((preflight.ROOT/"NCVES_REV03_FUNCTIONAL_EXECUTION_READINESS_MATRIX_v0.5.json").read_text(encoding="utf-8"))
   disposition=json.loads((preflight.ROOT/"NCVES_REV03_TEST_DISPOSITION_REGISTER_v0.5.json").read_text(encoding="utf-8"))
   fixture_readiness=json.loads((preflight.ROOT/"NCVES_REV03_FIXTURE_READINESS_REGISTER_v0.2.json").read_text(encoding="utf-8"))
+  register=json.loads(preflight.REGISTER.read_text(encoding="utf-8"))
   self.assertEqual(matrix["successor_register_blob_sha"],preflight.REGISTER_BLOB)
   self.assertEqual(disposition["register_blob_sha"],preflight.REGISTER_BLOB)
   self.assertEqual(matrix["category_counts"],disposition["candidate_readiness_counts"])
@@ -60,7 +61,7 @@ class PreflightRegressionTests(unittest.TestCase):
    "NCVES-RM-GOV-003":"C_SPECIFICATION_BLOCKED",
    "NCVES-RM-GOV-004":"E_OWNER_DECISION_REQUIRED",
   }.items():
-   record=next(x for x in self.register["tests"] if x["test_id"]==tid)
+   record=next(x for x in register["tests"] if x["test_id"]==tid)
    self.assertIs(record.get("independent_oracle_required"),True)
    for artifact in (matrix,disposition):
     row=next(x for x in artifact["tests"] if x["test_id"]==tid)

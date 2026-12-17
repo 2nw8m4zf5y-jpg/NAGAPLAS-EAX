@@ -154,3 +154,10 @@ The consolidated package explicitly requests an owner disposition for the four-r
 - Run `50103474606`, exact SHA `09a44c0f9bd7845adb686f46207e45ef6a97b620`, conclusion FAILURE.
 - The cross-artifact regression advanced past path resolution and then errored on unqualified `REGISTER_BLOB`; the module constant is exposed as `preflight.REGISTER_BLOB`. The 250-case preflight was skipped.
 - The next corrective commit qualifies both `REGISTER_BLOB` and `COUNT` through `preflight`; assertions remain unchanged.
+
+
+## CI run #21 — retained failure
+
+- Run `50103650070`, exact SHA `6d55eac9efa147f4521ae4f9f17adb6529cd22cb`, conclusion FAILURE.
+- The cross-artifact regression failed because `PreflightRegressionTests` has no `self.register` attribute. The source register is loaded from `preflight.REGISTER`; the correction loads it explicitly in the test.
+- 250-case strict preflight was skipped after the regression error.
