@@ -55,3 +55,8 @@ CI run #14 (`50066092414`) executed on exact EAX HEAD `ca2123afe4815ec556e1de907
 - F-007 correction record blob: `c3adb06cf5a1c92538e71f9901c518d2ee68b89d`.
 - Corrected derived atomization blob: `102764477766662cbe225ba687754716d2af9c8d`.
 - Frozen register and source manifest were read back at their original blob identities. No new CI run was triggered because the workflow path filter excludes documentation-only paths; CI #14 remains bound to its exact historical tested SHA.
+
+
+## Owner decision package clarification — readiness classification approval boundary
+
+The consolidated owner package now includes an explicit ACCEPT / REJECT / DEFER decision for the four auditor-recommended readiness transitions. The proposal remains unapplied. It affects only a new derived readiness/disposition revision; the frozen Master Test Register remains unchanged. Updated package blob: `53324488e886fa0e00fbb686357cea9b9b28691c`.

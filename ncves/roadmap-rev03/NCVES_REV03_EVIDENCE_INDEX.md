@@ -98,3 +98,8 @@ All artifact writes are read-back verified before delivery claims.
 - F-007 derived correction record: blob `c3adb06cf5a1c92538e71f9901c518d2ee68b89d`.
 - Corrected derived atomization JSON: blob `102764477766662cbe225ba687754716d2af9c8d`.
 - All changed artifacts were fetched back by exact path and their blob SHAs matched the write identities. The frozen register, source manifest and pinned NCGS source remained unchanged.
+
+
+## Owner decision package clarification
+
+The consolidated package explicitly requests an owner disposition for the four-row readiness classification proposal. Updated package blob: `53324488e886fa0e00fbb686357cea9b9b28691c`. The proposal remains unapplied until an explicit decision is recorded.

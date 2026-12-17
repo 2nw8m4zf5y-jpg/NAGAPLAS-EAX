@@ -346,6 +346,20 @@ Exact recommended row changes:
 
 These are proposed category changes only. They are not applied to the frozen register or current derived matrix. No other row is reclassified. Structural, semantic, fixture, functional and independent-oracle dimensions remain separately visible.
 
+
+## 7A. Owner decision C — readiness classification changes
+
+**Status:** AUDITOR-RECOMMENDED / NOT APPLIED / OWNER DECISION REQUIRED.
+
+The owner is asked to ACCEPT, REJECT or DEFER this exact four-row derived-matrix proposal:
+- `NCVES-RM-DEP-01`: B → E.
+- `NCVES-RM-GOV-001`: D → C.
+- `NCVES-RM-GOV-002`: D → C.
+- `NCVES-RM-GOV-003`: D → C.
+- `NCVES-RM-GOV-004`: remains E; no change.
+
+If accepted, Engineering will update only the non-normative readiness/disposition artifacts in a new revision, retain the previous matrix as historical evidence, preserve all five readiness dimensions, and record the exact before/after delta. The frozen Master Test Register, test IDs, test procedures, expected observations and source bindings will not change. If rejected or deferred, the current A0/B1/C21/D56/E34/F138 engineering-provisional distribution remains visible and unchanged. Acceptance of a category transition does not create a fixture, authorize execution, establish an independent oracle, or award PASS. DEP-01 remains blocked from fixture creation until the authority inputs in §6 are supplied.
+
 ## 8. Protected-source and approval boundaries
 
 The following must not be modified without the relevant explicit approval:
