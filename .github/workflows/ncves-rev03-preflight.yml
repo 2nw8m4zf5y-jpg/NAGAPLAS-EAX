@@ -33,6 +33,14 @@ jobs:
           python-version: "3.14"
       - name: Execute preflight regression tests
         run: python -m unittest discover -s ncves/roadmap-rev03 -p "test_*.py" -v
+      - name: Generate fail-closed functional readiness report (no adapters registered)
+        run: >-
+          python ncves/roadmap-rev03/functional_runner.py
+          --register ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER.json
+          --fixture-root ncves/roadmap-rev03
+          --evidence-root ncves/roadmap-rev03/generated-preflight/functional-evidence
+          --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.1.json
+          --readiness-only
       - name: Execute all 250 frozen-record preflight cases
         run: python ncves/roadmap-rev03/run_preflight.py
       - name: Upload machine-readable report and Auditor review packet

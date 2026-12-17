@@ -14,7 +14,8 @@
         "test_preflight_regressions.py",
         ".github/workflows/ncves-rev03-preflight.yml"
       ],
-      "acceptance": "Regression tests pass; 250 cases discovered; missing mandatory oracle metadata fails rather than silently passing."
+      "acceptance": "Regression tests pass; 250 cases discovered; missing mandatory oracle metadata fails rather than silently passing.",
+      "evidence": "17/17 preflight regression tests PASS in Runs 50062366588 and 50062632152. Strict 250-case preflight correctly fails four frozen GOV rows; no register mutation authorized."
     },
     {
       "id": "WP-02",
@@ -45,7 +46,8 @@
         "test_functional_runner.py",
         "NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_TEMPLATE_v0.1.json"
       ],
-      "acceptance": "Separate discovery, fixture loading, SUT execution, observation, oracle evaluation, evidence persistence and final disposition; fail closed."
+      "acceptance": "Separate discovery, fixture loading, SUT execution, observation, oracle evaluation, evidence persistence and final disposition; fail closed.",
+      "evidence": "Runner and 8 runner regressions pass within 17/17 suite. No fixture payloads or SUT adapters; execution count remains zero. Readiness-only CI step added; awaiting next run."
     },
     {
       "id": "WP-05",
@@ -86,5 +88,37 @@
   "a_to_z_ledger": {
     "status": "BLOCKED / BASELINE IMPORT UNAVAILABLE",
     "reason": "The installed completion-control skill's package-root COMPLETION-STATUS.md could not be read from the installed skill resources; the live EAX branch has no docs/engineering/assistant-completion-status.md. Creating 306 NOT_STARTED rows would fabricate the prior published baseline, so no A–Z states were invented."
-  }
+  },
+  "ci_evidence": [
+    {
+      "run_id": 50062366588,
+      "head_sha": "ca79219e122a576812691bd2a28f56b0fa6bd6ce",
+      "conclusion": "FAILURE",
+      "regression_tests": "17/17 PASS",
+      "preflight": "250 discovered / 250 executed / 246 PASS / 4 FAIL",
+      "failure_ids": [
+        "NCVES-RM-GOV-001",
+        "NCVES-RM-GOV-002",
+        "NCVES-RM-GOV-003",
+        "NCVES-RM-GOV-004"
+      ],
+      "artifact_id": 17121440706,
+      "artifact_sha256": "80aabaf23ae98295da2447137de50275cfaf851bfefdce5ea1135ee22bfc2d35"
+    },
+    {
+      "run_id": 50062632152,
+      "head_sha": "10cfa4d9c9c8fcf9ce6c5f44cf86fcafbe7d7d1e",
+      "conclusion": "FAILURE",
+      "regression_tests": "17/17 PASS",
+      "preflight": "250 discovered / 250 executed / 246 PASS / 4 FAIL",
+      "failure_ids": [
+        "NCVES-RM-GOV-001",
+        "NCVES-RM-GOV-002",
+        "NCVES-RM-GOV-003",
+        "NCVES-RM-GOV-004"
+      ],
+      "artifact_id": 17121450999,
+      "artifact_sha256": "bd9950c062e73e5e3d36e89843f73f35f1f6b72865e7a4572575891ffee1a429"
+    }
+  ]
 }

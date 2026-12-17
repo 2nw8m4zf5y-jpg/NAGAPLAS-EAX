@@ -22,4 +22,10 @@ class FunctionalRunnerTests(unittest.TestCase):
   record={"test_id":"T-1","source_revision":"SRC@commit#blob"}
   runner.validate_fixture(record,fixture); fixture["payload_sha256"]="0"*64
   with self.assertRaisesRegex(ValueError,"SHA-256 mismatch"): runner.validate_fixture(record,fixture)
+ def test_empty_adapter_manifest_blocks_all_250_cases(self):
+  records=[{"test_id":f"T-{i:03d}","fixture":"fixtures/missing.json"} for i in range(250)]
+  report=runner.run_register({"tests":records},__import__("pathlib").Path("/tmp/no-fixtures"),None,__import__("pathlib").Path("/tmp/no-evidence"))
+  self.assertEqual(report["executed_count"],0)
+  self.assertEqual(report["summary"],{"BLOCKED":250})
+
 if __name__=="__main__": unittest.main()

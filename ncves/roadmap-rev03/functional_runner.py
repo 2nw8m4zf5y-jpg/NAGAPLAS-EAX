@@ -78,18 +78,19 @@ def run_register(register:dict[str,Any],fixture_root:Path,adapter_manifest:dict[
  results=[execute_case(record,fixture_root,bindings.get(record["test_id"]),evidence_root) for record in records]
  counts={}
  for result in results: counts[result["disposition"]]=counts.get(result["disposition"],0)+1
- return {"report_id":"NCVES-REV03-FUNCTIONAL-EXECUTION-REPORT-001","runner_version":RUNNER_VERSION,"classification":"NON_NORMATIVE_EXECUTION_EVIDENCE","register_id":register.get("register_id"),"register_revision":register.get("revision"),"test_count":len(records),"summary":counts,"executed_count":sum(1 for item in results if item["functional_execution"]=="EXECUTED"),"independently_verified_count":0,"results":results,"non_claims":["Structural register validation is not functional execution.","Execution PASS remains pending separate independent verification.","The runner never changes the frozen register."]}
+ return {"report_id":"NCVES-REV03-FUNCTIONAL-EXECUTION-REPORT-001","runner_version":RUNNER_VERSION,"execution_mode":"READINESS_ONLY_NO_ADAPTER_MANIFEST" if adapter_manifest is None else "EXECUTION","classification":"NON_NORMATIVE_EXECUTION_EVIDENCE","register_id":register.get("register_id"),"register_revision":register.get("revision"),"test_count":len(records),"summary":counts,"executed_count":sum(1 for item in results if item["functional_execution"]=="EXECUTED"),"independently_verified_count":0,"results":results,"non_claims":["Structural register validation is not functional execution.","Execution PASS remains pending separate independent verification.","The runner never changes the frozen register."]}
 def main()->int:
  parser=argparse.ArgumentParser()
- parser.add_argument("--register",required=True); parser.add_argument("--fixture-root",required=True); parser.add_argument("--evidence-root",required=True); parser.add_argument("--adapter-manifest"); parser.add_argument("--output",required=True)
+ parser.add_argument("--register",required=True); parser.add_argument("--fixture-root",required=True); parser.add_argument("--evidence-root",required=True); parser.add_argument("--adapter-manifest"); parser.add_argument("--readiness-only",action="store_true"); parser.add_argument("--output",required=True)
  args=parser.parse_args()
  register=json.loads(Path(args.register).read_text(encoding="utf-8"))
- manifest=json.loads(Path(args.adapter_manifest).read_text(encoding="utf-8")) if args.adapter_manifest else None
+ manifest=None if args.readiness_only else (json.loads(Path(args.adapter_manifest).read_text(encoding="utf-8")) if args.adapter_manifest else None)
  report=run_register(register,Path(args.fixture_root),manifest,Path(args.evidence_root))
  output=Path(args.output); output.parent.mkdir(parents=True,exist_ok=True)
  data=(json.dumps(report,ensure_ascii=False,indent=2)+"\n").encode("utf-8")
  temp=output.with_suffix(output.suffix+".tmp"); temp.write_bytes(data); temp.replace(output)
  if output.read_bytes()!=data: raise IOError("execution report read-back mismatch")
  print(json.dumps(report["summary"],ensure_ascii=False,indent=2))
+ if args.readiness_only: return 0 if report["executed_count"]==0 and report["summary"].get("BLOCKED")==250 else 3
  return 0 if report["executed_count"]==250 else 2
 if __name__=="__main__": raise SystemExit(main())
