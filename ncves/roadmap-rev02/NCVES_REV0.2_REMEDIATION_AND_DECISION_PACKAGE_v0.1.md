@@ -12,7 +12,7 @@
 | NCVES-RM-AUD-005 | MEDIUM | Source baseline omits immutable commit pins | Added exact source pins; unavailable retrieval timestamps are not invented. | IMPLEMENTED_NOT_VERIFIED |
 | NCVES-RM-AUD-006 | MEDIUM | EAX blockers not bound into roadmap baseline | Added exact EAX reports, findings, Gate 9 and catalog statuses; prior findings remain REPORTED. | IMPLEMENTED_NOT_VERIFIED |
 | NCVES-RM-AUD-007 | MEDIUM | Component-to-phase deliverable lists inconsistent | Added 20-component matrix with versioned IDs and phase/Gate/test links. | IMPLEMENTED_NOT_VERIFIED |
-| NCVES-RM-AUD-008 | MEDIUM | Gate/AC evidence lacks test IDs and oracles | Added finite 236-test register. | IMPLEMENTED_NOT_VERIFIED |
+| NCVES-RM-AUD-008 | MEDIUM | Gate/AC evidence lacks test IDs and oracles | Added finite 246-test register. | IMPLEMENTED_NOT_VERIFIED |
 | NCVES-RM-AUD-009 | MEDIUM | Canonical-home wording exceeds current authority | Changed wording to proposed location pending owner approval and merge. | IMPLEMENTED_NOT_VERIFIED |
 | NCVES-RM-AUD-010 | MEDIUM | AC-018 later-revision path underspecified | Added revision-specific decision branch; §24.10 exception not reused; sequence remains owner-decision blocked if ambiguous. | OWNER DECISION REQUIRED |
 
