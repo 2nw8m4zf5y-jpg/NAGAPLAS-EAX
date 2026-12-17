@@ -5,7 +5,13 @@ on:
     branches:
       - research/ncves-roadmap-rev02-20261217
     paths:
-      - "ncves/roadmap-rev03/**"
+      - "ncves/roadmap-rev03/run_preflight.py"
+      - "ncves/roadmap-rev03/test_preflight_regressions.py"
+      - "ncves/roadmap-rev03/functional_runner.py"
+      - "ncves/roadmap-rev03/test_functional_runner.py"
+      - "ncves/roadmap-rev03/fixtures/**"
+      - "ncves/roadmap-rev03/sources/**"
+      - "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER.json"
       - ".github/workflows/ncves-rev03-preflight.yml"
 
 permissions:

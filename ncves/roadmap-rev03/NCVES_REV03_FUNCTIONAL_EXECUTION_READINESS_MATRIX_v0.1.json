@@ -4,6 +4,7 @@
   "classification": "NON_NORMATIVE_ENGINEERING_PROVISIONAL_READINESS",
   "frozen_register_blob_sha": "92368014d371a1a1ac90daca9be4af2d2c8762c6",
   "category_counts": {
+    "A_READY_NOW": 0,
     "C_SPECIFICATION_BLOCKED": 21,
     "D_EXTERNAL_CAPABILITY_BLOCKED": 56,
     "E_OWNER_DECISION_REQUIRED": 34,
@@ -16,7 +17,8 @@
     "semantic": "21 candidate specification-blocked; 4 GOV specificity corrections; 138 NCGS semantic reviews pending; remaining records await independent review.",
     "fixture": "0/250 fixture payloads materialized.",
     "functional": "0/250 executable; fixture payloads and SUT adapters absent.",
-    "independent_oracle": "246/250 explicitly declare required; 0/250 independently verified; 4/250 missing flag."
+    "independent_oracle": "246/250 explicitly declare required; 0/250 independently verified; 4/250 missing flag.",
+    "category_distribution": "A READY NOW 0; B AFTER FIXTURE CREATION 1; C SPECIFICATION BLOCKED 21; D EXTERNAL CAPABILITY BLOCKED 56; E OWNER DECISION REQUIRED 34; F AUDITOR VERIFICATION REQUIRED 138."
   },
   "tests": [
     {

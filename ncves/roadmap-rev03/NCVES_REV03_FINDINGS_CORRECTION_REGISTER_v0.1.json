@@ -11,7 +11,7 @@
       "classification": "CONFIRMED",
       "evidence": "GOV-001…GOV-004 omit independent_oracle_required; prior packet substituted NOT EXPLICITLY SET.",
       "correction": "Preflight enforces field presence and boolean true. Frozen register unchanged.",
-      "status": "IMPLEMENTED; EXPECTED STRICT PREFLIGHT FAILURE UNTIL APPROVED CR AND NEW REGISTER REVISION",
+      "status": "CI VERIFIED: 18/18 regression tests pass; strict 250-case preflight is 246 PASS / 4 FAIL exactly on GOV-001…004. Awaiting approved CR/new register revision.",
       "affected_test_ids": [
         "NCVES-RM-GOV-001",
         "NCVES-RM-GOV-002",
@@ -25,7 +25,7 @@
       "classification": "CONFIRMED",
       "evidence": "Manifest and locator identity were self-declared and not pinned by the preflight implementation.",
       "correction": "Hard-pin manifest Git blob SHA and exact locator source tuple; validate source SHA formats, safe snapshot paths and exact snapshot blob SHA.",
-      "status": "IMPLEMENTED IN CANDIDATE; CI PENDING",
+      "status": "CI VERIFIED on exact correction SHA f88d9d3c289608e40987764dc0453bfc00544923; manifest and locator source identity checks passed.",
       "affected_test_ids": [
         "NCVES-RM-ADV-01",
         "NCVES-RM-ADV-02",
@@ -52,7 +52,7 @@
       "classification": "CONFIRMED_WITH_SEMANTIC_LIMIT",
       "evidence": "Old locator assertions checked only bounds and non-empty text.",
       "correction": "Validate locator alias, exact pinned source, line range and nearest section heading; emit exact excerpts. Semantic support remains Auditor-owned.",
-      "status": "INTEGRITY CHECK IMPLEMENTED; SEMANTIC SUPPORT PENDING AUDITOR",
+      "status": "CI VERIFIED: 17/17 locator content identities/ranges/sections pass; semantic claim support remains 0/17 pending Independent Auditor.",
       "affected_test_ids": [
         "NCVES-RM-ADV-01",
         "NCVES-RM-ADV-02",
@@ -79,7 +79,7 @@
       "classification": "CONFIRMED",
       "evidence": "All 250 rows use TEST SPECIFICATION COMPLETE despite different readiness and execution blockers.",
       "correction": "Separate structural, semantic, fixture, functional-executability and oracle-readiness dimensions in derived matrices; do not use the frozen label as a readiness gate.",
-      "status": "IMPLEMENTED IN DERIVED REGISTERS; FROZEN REGISTER UNCHANGED",
+      "status": "CI VERIFIED: 250-row derived matrix separates five readiness dimensions; frozen TEST SPECIFICATION COMPLETE labels not used as functional proof.",
       "affected_test_ids": [
         "NCVES-RM-PHASE-00",
         "NCVES-RM-PHASE-01",
@@ -353,7 +353,7 @@
       "classification": "CONFIRMED",
       "evidence": "No fixture payloads and no functional execution runner/adapter registry existed in the candidate tree.",
       "correction": "Add fail-closed runner, fixture schema, adapter-manifest template and 250-row fixture inventory. No expected values invented.",
-      "status": "RUNNER AND SCHEMA IMPLEMENTED; 0 FIXTURES / 0 ADAPTERS / 0 FUNCTIONAL RUNS",
+      "status": "CI VERIFIED: runner readiness report generated with 250 BLOCKED / 0 executed; fixture payloads 0 and adapter bindings 0.",
       "affected_test_ids": [
         "NCVES-RM-PHASE-00",
         "NCVES-RM-PHASE-01",
@@ -624,7 +624,7 @@
       "classification": "CONFIRMED_NAVIGATION_GAP_NOT_BINDING_GAP",
       "evidence": "63 prior Auditor packet entries lack navigation excerpts; all 250 records retain source_bindings.",
       "correction": "Keep navigation status separate from source-binding status; preserve exact 63-entry legacy gap list.",
-      "status": "DISTINCTION RECORDED; NO SOURCE BINDING LOSS CLAIMED",
+      "status": "CI VERIFIED: new Auditor packet has navigation excerpts 250/250; historical 63 gaps were navigation-only, with source bindings retained.",
       "affected_test_ids": [
         "NCVES-RM-PHASE-00",
         "NCVES-RM-PHASE-01",
