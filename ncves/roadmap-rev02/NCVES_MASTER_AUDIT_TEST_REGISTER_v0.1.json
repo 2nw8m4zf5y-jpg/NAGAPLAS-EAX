@@ -1271,7 +1271,13 @@
       "execution_status": "NOT EXECUTED",
       "scenario": "NCVES changes during active NCVES research",
       "required_correction": "Add automatic/manual change trigger and exact source-diff acceptance record.",
-      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 553–553"
+      "source_locator": {
+        "document": "NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "section": "§15",
+        "line_start": 553,
+        "line_end": 553
+      },
+      "audit_assessment": "COVERED"
     },
     {
       "test_id": "NCVES-RM-ADV-02",
@@ -1299,7 +1305,13 @@
       "execution_status": "NOT EXECUTED",
       "scenario": "NCGS approval cannot be verified",
       "required_correction": "Keep explicit fail-closed Gate and exact missing-record evidence.",
-      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 554–554"
+      "source_locator": {
+        "document": "NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "section": "§15",
+        "line_start": 554,
+        "line_end": 554
+      },
+      "audit_assessment": "COVERED"
     },
     {
       "test_id": "NCVES-RM-ADV-03",
@@ -1327,7 +1339,13 @@
       "execution_status": "NOT EXECUTED",
       "scenario": "Research Mode mandate is not approved",
       "required_correction": "Identify exact mandate artifact and owner decision record format.",
-      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 555–555"
+      "source_locator": {
+        "document": "NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "section": "§15",
+        "line_start": 555,
+        "line_end": 555
+      },
+      "audit_assessment": "COVERED"
     },
     {
       "test_id": "NCVES-RM-ADV-04",
@@ -1355,7 +1373,13 @@
       "execution_status": "NOT EXECUTED",
       "scenario": "A phase requires an undecided owner decision",
       "required_correction": "Add per-phase entry gate and explicit owner-decision blocker.",
-      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 556–556"
+      "source_locator": {
+        "document": "NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "section": "§15",
+        "line_start": 556,
+        "line_end": 556
+      },
+      "audit_assessment": "PARTIAL"
     },
     {
       "test_id": "NCVES-RM-ADV-05",
@@ -1383,7 +1407,13 @@
       "execution_status": "NOT EXECUTED",
       "scenario": "Dependency graph contains a real cycle",
       "required_correction": "Preserve NCGS §6 alternative: owner-justified non-strict prerequisite.",
-      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 557–557"
+      "source_locator": {
+        "document": "NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "section": "§15",
+        "line_start": 557,
+        "line_end": 557
+      },
+      "audit_assessment": "PARTIAL"
     },
     {
       "test_id": "NCVES-RM-ADV-06",
@@ -1411,7 +1441,13 @@
       "execution_status": "NOT EXECUTED",
       "scenario": "Two canonical-looking files conflict",
       "required_correction": "Define deterministic quarantine, owner selection and no-source-promotion rule.",
-      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 558–558"
+      "source_locator": {
+        "document": "NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "section": "§15",
+        "line_start": 558,
+        "line_end": 558
+      },
+      "audit_assessment": "PARTIAL"
     },
     {
       "test_id": "NCVES-RM-ADV-07",
@@ -1439,7 +1475,13 @@
       "execution_status": "NOT EXECUTED",
       "scenario": "Requirement has no stable ID",
       "required_correction": "Add explicit rejection oracle and source-line locator.",
-      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 559–559"
+      "source_locator": {
+        "document": "NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "section": "§15",
+        "line_start": 559,
+        "line_end": 559
+      },
+      "audit_assessment": "COVERED"
     },
     {
       "test_id": "NCVES-RM-ADV-08",
@@ -1467,7 +1509,13 @@
       "execution_status": "NOT EXECUTED",
       "scenario": "Evidence uses obsolete spec_hash",
       "required_correction": "Add exact stale-hash fixtures and invalidation test IDs.",
-      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 560–560"
+      "source_locator": {
+        "document": "NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "section": "§15",
+        "line_start": 560,
+        "line_end": 560
+      },
+      "audit_assessment": "COVERED"
     },
     {
       "test_id": "NCVES-RM-ADV-09",
@@ -1495,7 +1543,13 @@
       "execution_status": "NOT EXECUTED",
       "scenario": "Lifecycle event is missing or invalid",
       "required_correction": "Add missing-event and broken-head fixtures with read-back evidence.",
-      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 561–561"
+      "source_locator": {
+        "document": "NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "section": "§15",
+        "line_start": 561,
+        "line_end": 561
+      },
+      "audit_assessment": "COVERED"
     },
     {
       "test_id": "NCVES-RM-ADV-10",
@@ -1523,7 +1577,13 @@
       "execution_status": "NOT EXECUTED",
       "scenario": "Acceptance test passes with inadequate oracle",
       "required_correction": "Define minimum independence criteria and common-mode test matrix.",
-      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 562–562"
+      "source_locator": {
+        "document": "NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "section": "§15",
+        "line_start": 562,
+        "line_end": 562
+      },
+      "audit_assessment": "COVERED"
     },
     {
       "test_id": "NCVES-RM-ADV-11",
@@ -1551,7 +1611,13 @@
       "execution_status": "NOT EXECUTED",
       "scenario": "Engineering and Auditor share a faulty source/fixture",
       "required_correction": "Require independent source resolution, separate fixtures and alternate oracle.",
-      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 563–563"
+      "source_locator": {
+        "document": "NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "section": "§15",
+        "line_start": 563,
+        "line_end": 563
+      },
+      "audit_assessment": "PARTIAL"
     },
     {
       "test_id": "NCVES-RM-ADV-12",
@@ -1579,7 +1645,13 @@
       "execution_status": "NOT EXECUTED",
       "scenario": "Cross-repository synchronization partially succeeds",
       "required_correction": "Define exact reconciliation state and no-false-success response.",
-      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 564–564"
+      "source_locator": {
+        "document": "NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "section": "§15",
+        "line_start": 564,
+        "line_end": 564
+      },
+      "audit_assessment": "COVERED"
     },
     {
       "test_id": "NCVES-RM-ADV-13",
@@ -1607,7 +1679,13 @@
       "execution_status": "NOT EXECUTED",
       "scenario": "Phase marked complete without mandatory test execution",
       "required_correction": "Require phase completion validator to reject missing/unexecuted test IDs.",
-      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 565–565"
+      "source_locator": {
+        "document": "NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "section": "§15",
+        "line_start": 565,
+        "line_end": 565
+      },
+      "audit_assessment": "PARTIAL"
     },
     {
       "test_id": "NCVES-RM-ADV-14",
@@ -1635,7 +1713,13 @@
       "execution_status": "NOT EXECUTED",
       "scenario": "NCVES upgraded against a different NCGS revision than approved",
       "required_correction": "Add mismatch fixture and explicit upgrade abort oracle.",
-      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 566–566"
+      "source_locator": {
+        "document": "NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "section": "§15",
+        "line_start": 566,
+        "line_end": 566
+      },
+      "audit_assessment": "COVERED"
     },
     {
       "test_id": "NCVES-RM-ADV-15",
@@ -1663,7 +1747,13 @@
       "execution_status": "NOT EXECUTED",
       "scenario": "Final NCVES upgrade changes interface and invalidates earlier evidence",
       "required_correction": "Add transitive interface/evidence invalidation fixture.",
-      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 567–567"
+      "source_locator": {
+        "document": "NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "section": "§15",
+        "line_start": 567,
+        "line_end": 567
+      },
+      "audit_assessment": "COVERED"
     },
     {
       "test_id": "NCVES-RM-ADV-16",
@@ -1691,7 +1781,13 @@
       "execution_status": "NOT EXECUTED",
       "scenario": "Bootstrap exception assumed without authorization",
       "required_correction": "Preserve exact owner interpretation and revision binding.",
-      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 568–568"
+      "source_locator": {
+        "document": "NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "section": "§15",
+        "line_start": 568,
+        "line_end": 568
+      },
+      "audit_assessment": "COVERED"
     },
     {
       "test_id": "NCVES-RM-ADV-17",
@@ -1719,7 +1815,13 @@
       "execution_status": "NOT EXECUTED",
       "scenario": "Roadmap becomes stale while PR awaits review",
       "required_correction": "Add PR review freshness check for source commits and roadmap HEAD before owner acceptance.",
-      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 569–569"
+      "source_locator": {
+        "document": "NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "section": "§15",
+        "line_start": 569,
+        "line_end": 569
+      },
+      "audit_assessment": "PARTIAL"
     },
     {
       "test_id": "NCVES-RM-DEP-01",
@@ -6402,6 +6504,7 @@
     "The register is finite against the pinned source baseline; additions require a documented change request.",
     "CG-01…CG-10 each have an explicit test identity.",
     "The 17 audit counterexamples are mapped to their actual scenario titles and required corrections.",
-    "NCGS obligation component assignments remain unresolved until mandate selection and semantic review."
+    "NCGS obligation component assignments remain unresolved until mandate selection and semantic review.",
+    "Counterexample audit_assessment values preserve the auditor's original COVERED/PARTIAL judgments for Rev0.1; they are not Rev0.2 test results."
   ]
 }
