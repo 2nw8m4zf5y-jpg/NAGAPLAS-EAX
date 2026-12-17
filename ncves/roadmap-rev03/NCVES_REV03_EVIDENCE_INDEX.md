@@ -147,3 +147,10 @@ The consolidated package explicitly requests an owner disposition for the four-r
 - Run `50103197877`, exact SHA `3e6f039aed483d5ea2630a9d33d1fc5d68053509`, conclusion FAILURE.
 - 21 existing regression tests passed; the new owner-authorized cross-artifact test errored because it referenced an undefined module-level `ROOT` symbol. The 250-case preflight was skipped after the regression failure.
 - Exact error: `NameError: name 'ROOT' is not defined`; correction uses `preflight.ROOT`. No assertions were relaxed and no result was reclassified.
+
+
+## CI run #20 — retained failure
+
+- Run `50103474606`, exact SHA `09a44c0f9bd7845adb686f46207e45ef6a97b620`, conclusion FAILURE.
+- The cross-artifact regression advanced past path resolution and then errored on unqualified `REGISTER_BLOB`; the module constant is exposed as `preflight.REGISTER_BLOB`. The 250-case preflight was skipped.
+- The next corrective commit qualifies both `REGISTER_BLOB` and `COUNT` through `preflight`; assertions remain unchanged.

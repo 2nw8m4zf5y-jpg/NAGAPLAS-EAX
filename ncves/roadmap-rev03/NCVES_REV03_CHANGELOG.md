@@ -102,3 +102,11 @@ The consolidated owner package now includes an explicit ACCEPT / REJECT / DEFER 
 - Exact failure: `NameError: name 'ROOT' is not defined` in `test_preflight_regressions.py`; the regression module imports `run_preflight` as `preflight` and has no module-level `ROOT`.
 - Correction: resolve the artifact directory through `preflight.ROOT`; no production runner, register, expected result or assertion was weakened.
 - Failed run is retained. A fresh push-triggered CI run is required to verify the correction.
+
+
+## CI run #20 — second regression-harness defect and correction
+
+- Run `50103474606` tested exact commit `09a44c0f9bd7845adb686f46207e45ef6a97b620` and failed in the new cross-artifact regression before the 250-case preflight ran.
+- Exact failure: `NameError: name 'REGISTER_BLOB' is not defined`; the regression module imports `run_preflight` as `preflight`, so the constants must be referenced through that module.
+- Correction: changed the new regression to use `preflight.REGISTER_BLOB` and `preflight.COUNT`. No acceptance assertions were weakened.
+- Run #19 and #20 remain retained as failed attempts; a new push-triggered CI run is required.

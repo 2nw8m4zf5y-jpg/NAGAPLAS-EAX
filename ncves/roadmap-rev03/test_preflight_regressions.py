@@ -48,12 +48,12 @@ class PreflightRegressionTests(unittest.TestCase):
   matrix=json.loads((preflight.ROOT/"NCVES_REV03_FUNCTIONAL_EXECUTION_READINESS_MATRIX_v0.5.json").read_text(encoding="utf-8"))
   disposition=json.loads((preflight.ROOT/"NCVES_REV03_TEST_DISPOSITION_REGISTER_v0.5.json").read_text(encoding="utf-8"))
   fixture_readiness=json.loads((preflight.ROOT/"NCVES_REV03_FIXTURE_READINESS_REGISTER_v0.2.json").read_text(encoding="utf-8"))
-  self.assertEqual(matrix["successor_register_blob_sha"],REGISTER_BLOB)
-  self.assertEqual(disposition["register_blob_sha"],REGISTER_BLOB)
+  self.assertEqual(matrix["successor_register_blob_sha"],preflight.REGISTER_BLOB)
+  self.assertEqual(disposition["register_blob_sha"],preflight.REGISTER_BLOB)
   self.assertEqual(matrix["category_counts"],disposition["candidate_readiness_counts"])
-  self.assertEqual(sum(matrix["category_counts"].values()),COUNT)
-  self.assertEqual(len(matrix["tests"]),COUNT)
-  self.assertEqual(len(disposition["tests"]),COUNT)
+  self.assertEqual(sum(matrix["category_counts"].values()),preflight.COUNT)
+  self.assertEqual(len(matrix["tests"]),preflight.COUNT)
+  self.assertEqual(len(disposition["tests"]),preflight.COUNT)
   for tid,category in {
    "NCVES-RM-GOV-001":"C_SPECIFICATION_BLOCKED",
    "NCVES-RM-GOV-002":"C_SPECIFICATION_BLOCKED",
