@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "artifact_id": "NCVES-REV03-NCGS-ATOMIZATION",
-  "revision": "0.1",
+  "revision": "0.2",
   "classification": "DERIVED_ENGINEERING_RESEARCH / NON_NORMATIVE / NOT_APPROVED",
   "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
   "source_baseline": {
@@ -26,17 +26,19 @@
       "Conditional applicability and compound semantics require Auditor review.",
       "No source text is amended and no normative authority is created."
     ],
-    "context_rule": "Each candidate carries source lines from one line before its locator through the next candidate locator plus four lines (bounded to 25 lines), so lead-ins and list fragments can be reviewed with adjacent text."
+    "context_rule": "Each candidate carries source lines from one line before its locator through the next candidate locator plus four lines (bounded to 25 lines), so lead-ins and list fragments can be reviewed with adjacent text.",
+    "refinement_note": "Revision 0.2 removes four non-normative heading/list-number fragments from the active atom set, preserves their IDs as retired records, flags lowercase-modal ambiguity, and captures enumerated list/table members explicitly. It does not claim independent semantic verification."
   },
   "summary": {
     "source_line_candidates": 138,
-    "requirement_atoms": 287,
-    "unique_atom_ids": 287,
+    "requirement_atoms": 283,
+    "unique_atom_ids": 283,
     "context_only_candidates": 7,
     "compound_candidates": 87,
     "enumeration_members": 15,
     "ambiguous_candidates": 60,
-    "contextualized_candidates": 138
+    "contextualized_candidates": 138,
+    "retired_nonrequirement_fragments": 4
   },
   "candidate_disposition_vocabulary": [
     "ATOMIC_REQUIREMENT",
@@ -123,56 +125,11 @@
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
       "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
       "atom_ids": [
-        "NCGS-REQ-0001",
         "NCGS-REQ-0002",
         "NCGS-REQ-0003",
         "NCGS-REQ-0004"
       ],
       "atoms": [
-        {
-          "atom_id": "NCGS-REQ-0001",
-          "source_candidate_id": "NCGS-OBL-0001",
-          "source_id": "SRC-NCGS-REV0.3.2",
-          "source_locator": {
-            "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
-            "revision": "0.3.2",
-            "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
-            "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
-            "section": "0",
-            "line": 10
-          },
-          "exact_source_excerpt": "Normative-effect notice.",
-          "normative_strength": "UNSPECIFIED",
-          "normative_subject": "UNSPECIFIED_IN_SOURCE",
-          "actor": "UNSPECIFIED_IN_SOURCE",
-          "action": "Normative-effect notice.",
-          "object_scope": "Bounded by NCGS §0 and the exact source excerpt; no broader scope inferred.",
-          "conditions": [],
-          "exceptions": [],
-          "applicability": "UNRESOLVED_FROM_ISOLATED_CANDIDATE; inspect the attached exact context range and full source clause.",
-          "related_ncves_requirement_id": "NCVES-ROADMAP-TRACEABILITY",
-          "phase_candidate": "PH-01",
-          "gate_candidate": "ROADMAP-GATE-02",
-          "acceptance_criterion": "Atomic obligation mapped or justified NOT APPLICABLE with exact rationale.",
-          "test_id": "NCVES-RM-NCGS-OBL-0001",
-          "evidence_requirement": [
-            "Exact pinned source bytes and blob identity",
-            "Source locator and candidate-to-atom mapping",
-            "Test observation and retained review evidence",
-            "Independent Auditor disposition"
-          ],
-          "ambiguity_flag": false,
-          "atomicity_rationale": "Split at independent sentence/semicolon boundaries while preserving exact source wording.",
-          "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-          "applicability_status": "PENDING_INDEPENDENT_CONTEXT_REVIEW",
-          "actor_status": "ACTOR_NOT_EXPLICIT_IN_CANDIDATE",
-          "atom_review_questions": [
-            "Is the normative actor explicit in the complete clause?",
-            "Does the full clause add conditions, exceptions or scope limits?",
-            "Is this one independently testable obligation, or should it be split/merged?",
-            "Does the source define applicability beyond the NCGS contract-system default?"
-          ]
-        },
         {
           "atom_id": "NCGS-REQ-0002",
           "source_candidate_id": "NCGS-OBL-0001",
@@ -318,7 +275,8 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0002",
@@ -378,7 +336,7 @@
       },
       "original_normative_strength": "MUST NOT",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0005",
         "NCGS-REQ-0006"
@@ -483,7 +441,25 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 23,
+          "text": "1. one stable requirement identifier;"
+        },
+        {
+          "line": 24,
+          "text": "2. one authoritative source or an explicitly recorded owner decision;"
+        },
+        {
+          "line": 25,
+          "text": "3. a defined scope and applicability;"
+        },
+        {
+          "line": 26,
+          "text": "4. an identified owning contract;"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0003",
@@ -559,7 +535,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "ATOMIC_REQUIREMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0007"
       ],
@@ -619,7 +595,33 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 23,
+          "text": "1. one stable requirement identifier;"
+        },
+        {
+          "line": 24,
+          "text": "2. one authoritative source or an explicitly recorded owner decision;"
+        },
+        {
+          "line": 25,
+          "text": "3. a defined scope and applicability;"
+        },
+        {
+          "line": 26,
+          "text": "4. an identified owning contract;"
+        },
+        {
+          "line": 27,
+          "text": "5. traceability to dependent requirements and, where verifiable, tests or other evidence;"
+        },
+        {
+          "line": 28,
+          "text": "6. a known lifecycle and approval state."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0004",
@@ -743,7 +745,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0008",
         "NCGS-REQ-0009"
@@ -848,7 +850,61 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 41,
+          "text": "- the NAGAPLAS product-level contract and the F001–F120 function registry;"
+        },
+        {
+          "line": 42,
+          "text": "- product and capability contracts;"
+        },
+        {
+          "line": 43,
+          "text": "- roadmap-stage and work-package contracts;"
+        },
+        {
+          "line": 44,
+          "text": "- architecture and architecture-decision records when they carry normative decisions;"
+        },
+        {
+          "line": 45,
+          "text": "- subsystem and component contracts;"
+        },
+        {
+          "line": 46,
+          "text": "- per-function contracts;"
+        },
+        {
+          "line": 47,
+          "text": "- geometry, topology, numerical and computational contracts;"
+        },
+        {
+          "line": 48,
+          "text": "- API, ABI, JNI, AI Copilot ↔ C++20 Core and other interface contracts;"
+        },
+        {
+          "line": 49,
+          "text": "- project-file, serialization, persistence, migration, recovery and interchange contracts;"
+        },
+        {
+          "line": 50,
+          "text": "- security, privacy, intellectual-property, licensing and provenance contracts;"
+        },
+        {
+          "line": 51,
+          "text": "- verification, test-oracle, quality, performance and reliability contracts;"
+        },
+        {
+          "line": 52,
+          "text": "- build, release, delivery and compatibility contracts;"
+        },
+        {
+          "line": 53,
+          "text": "- cross-cutting constraints that apply to multiple contract families."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0005",
@@ -948,7 +1004,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0010",
         "NCGS-REQ-0011"
@@ -1053,7 +1109,45 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 60,
+          "text": "- decide product features or priorities on behalf of the owner;"
+        },
+        {
+          "line": 61,
+          "text": "- replace the canonical roadmap or function registry;"
+        },
+        {
+          "line": 62,
+          "text": "- prescribe a particular implementation unless an approved technical contract does so;"
+        },
+        {
+          "line": 63,
+          "text": "- grant permission to modify protected branches, merge, release, deploy or change credentials;"
+        },
+        {
+          "line": 64,
+          "text": "- convert a proposal, draft, audit report, test plan or generated document into an approved contract;"
+        },
+        {
+          "line": 65,
+          "text": "- prove that implementation conforms merely because the documentation exists."
+        },
+        {
+          "line": 71,
+          "text": "- MUST / MUST NOT: mandatory for conformance."
+        },
+        {
+          "line": 72,
+          "text": "- SHOULD / SHOULD NOT: expected default; deviation requires a recorded rationale and impact assessment."
+        },
+        {
+          "line": 73,
+          "text": "- MAY / OPTIONAL: permitted choice, not a requirement."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0006",
@@ -1105,7 +1199,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "ATOMIC_REQUIREMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0012"
       ],
@@ -1165,7 +1259,21 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 71,
+          "text": "- MUST / MUST NOT: mandatory for conformance."
+        },
+        {
+          "line": 72,
+          "text": "- SHOULD / SHOULD NOT: expected default; deviation requires a recorded rationale and impact assessment."
+        },
+        {
+          "line": 73,
+          "text": "- MAY / OPTIONAL: permitted choice, not a requirement."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0007",
@@ -1213,7 +1321,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0013"
       ],
@@ -1273,7 +1381,17 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 72,
+          "text": "- SHOULD / SHOULD NOT: expected default; deviation requires a recorded rationale and impact assessment."
+        },
+        {
+          "line": 73,
+          "text": "- MAY / OPTIONAL: permitted choice, not a requirement."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0008",
@@ -1321,7 +1439,7 @@
       },
       "original_normative_strength": "SHOULD",
       "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0014"
       ],
@@ -1381,7 +1499,13 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 73,
+          "text": "- MAY / OPTIONAL: permitted choice, not a requirement."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0009",
@@ -1493,7 +1617,8 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0010",
@@ -1666,7 +1791,8 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0011",
@@ -1835,7 +1961,8 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0012",
@@ -2049,7 +2176,8 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0013",
@@ -2125,7 +2253,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0023",
         "NCGS-REQ-0024"
@@ -2230,7 +2358,25 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 98,
+          "text": "1. approval of contract text;"
+        },
+        {
+          "line": 99,
+          "text": "2. authorization to implement the contract;"
+        },
+        {
+          "line": 100,
+          "text": "3. verification that implementation conforms;"
+        },
+        {
+          "line": 101,
+          "text": "4. integration and delivery verification;"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0014",
@@ -2318,7 +2464,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "ATOMIC_REQUIREMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0025"
       ],
@@ -2378,7 +2524,29 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 98,
+          "text": "1. approval of contract text;"
+        },
+        {
+          "line": 99,
+          "text": "2. authorization to implement the contract;"
+        },
+        {
+          "line": 100,
+          "text": "3. verification that implementation conforms;"
+        },
+        {
+          "line": 101,
+          "text": "4. integration and delivery verification;"
+        },
+        {
+          "line": 102,
+          "text": "5. owner acceptance of the delivered result."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0015",
@@ -2633,7 +2801,8 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0016",
@@ -2800,7 +2969,8 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0017",
@@ -2965,7 +3135,8 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0018",
@@ -3089,7 +3260,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0034",
         "NCGS-REQ-0035"
@@ -3196,7 +3367,69 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 128,
+          "text": "| Term | Definition |"
+        },
+        {
+          "line": 130,
+          "text": "| Contract | A controlled normative artifact defining obligations, boundaries, interfaces, constraints and acceptance conditions for a declared scope. |"
+        },
+        {
+          "line": 131,
+          "text": "| Meta-contract | A contract governing the lifecycle and relationships of other contracts. NCGS is the NAGAPLAS meta-contract. |"
+        },
+        {
+          "line": 132,
+          "text": "| Contract family | A classification grouping contracts by subject, such as product, interface or verification. |"
+        },
+        {
+          "line": 133,
+          "text": "| Parent contract | A contract that establishes requirements or boundaries refined by one or more child contracts. |"
+        },
+        {
+          "line": 134,
+          "text": "| Child contract | A contract that refines an explicitly identified parent requirement without silently changing it. |"
+        },
+        {
+          "line": 135,
+          "text": "| Cross-cutting contract | A contract whose requirements apply across multiple domains or levels, such as security or numerical policy. |"
+        },
+        {
+          "line": 136,
+          "text": "| Requirement | A uniquely identified, testable or otherwise assessable obligation. |"
+        },
+        {
+          "line": 137,
+          "text": "| Source artifact | The original file, decision, standard, registry or other evidence from which a requirement is derived. |"
+        },
+        {
+          "line": 138,
+          "text": "| Baseline | A specifically identified revision set used as the controlled reference for work or review. |"
+        },
+        {
+          "line": 139,
+          "text": "| Evidence | A retained artifact that supports a claim, such as a test log, proof, schema validation report or review record. |"
+        },
+        {
+          "line": 140,
+          "text": "| Deviation | An approved, bounded departure from a requirement, with rationale, owner, impact and expiry/review condition. |"
+        },
+        {
+          "line": 141,
+          "text": "| Waiver | A formal decision not to satisfy a requirement within a stated scope and period. |"
+        },
+        {
+          "line": 142,
+          "text": "| Conflict | Two or more applicable requirements or decisions that cannot all be satisfied as written. |"
+        },
+        {
+          "line": 143,
+          "text": "| Implementation authorization | An explicit permission to implement a specified approved contract scope. |"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0019",
@@ -3320,7 +3553,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "ATOMIC_REQUIREMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0036"
       ],
@@ -3380,7 +3613,89 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 152,
+          "text": "- `GOVERNANCE`"
+        },
+        {
+          "line": 153,
+          "text": "- `PRODUCT`"
+        },
+        {
+          "line": 154,
+          "text": "- `ROADMAP_STAGE`"
+        },
+        {
+          "line": 155,
+          "text": "- `ARCHITECTURE`"
+        },
+        {
+          "line": 156,
+          "text": "- `SUBSYSTEM`"
+        },
+        {
+          "line": 157,
+          "text": "- `FUNCTION`"
+        },
+        {
+          "line": 158,
+          "text": "- `GEOMETRY_NUMERICAL`"
+        },
+        {
+          "line": 159,
+          "text": "- `INTERFACE_PROTOCOL`"
+        },
+        {
+          "line": 160,
+          "text": "- `DATA_PERSISTENCE`"
+        },
+        {
+          "line": 161,
+          "text": "- `SECURITY_PRIVACY_IP`"
+        },
+        {
+          "line": 162,
+          "text": "- `VERIFICATION_QUALITY`"
+        },
+        {
+          "line": 163,
+          "text": "- `PERFORMANCE_RELIABILITY`"
+        },
+        {
+          "line": 164,
+          "text": "- `BUILD_RELEASE_DELIVERY`"
+        },
+        {
+          "line": 165,
+          "text": "- `CROSS_CUTTING`"
+        },
+        {
+          "line": 168,
+          "text": "- `L0_GOVERNANCE`: rules for the contract system;"
+        },
+        {
+          "line": 169,
+          "text": "- `L1_PRODUCT`: product outcomes and global product requirements;"
+        },
+        {
+          "line": 170,
+          "text": "- `L2_ARCHITECTURE_OR_STAGE`: architecture boundaries or stage exit conditions;"
+        },
+        {
+          "line": 171,
+          "text": "- `L3_SUBSYSTEM_OR_INTERFACE`: subsystem responsibilities and interoperation;"
+        },
+        {
+          "line": 172,
+          "text": "- `L4_FUNCTION_OR_COMPONENT`: detailed behavior of a feature or component;"
+        },
+        {
+          "line": 173,
+          "text": "- `L5_VERIFICATION`: executable or assessable conformance obligations."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0020",
@@ -3468,7 +3783,7 @@
       },
       "original_normative_strength": "MUST NOT",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0037",
         "NCGS-REQ-0038"
@@ -3573,7 +3888,33 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 181,
+          "text": "1. **NCGS / L0:** governs contract identity, authority, lifecycle and traceability."
+        },
+        {
+          "line": 182,
+          "text": "2. **Product contract / L1:** defines product outcomes, product-wide invariants and capability boundaries."
+        },
+        {
+          "line": 183,
+          "text": "3. **Architecture and stage contracts / L2:** define system decomposition, architecture constraints and stage entry/exit conditions."
+        },
+        {
+          "line": 184,
+          "text": "4. **Subsystem and interface contracts / L3:** define ownership, APIs, data exchange and subsystem obligations."
+        },
+        {
+          "line": 185,
+          "text": "5. **Function and component contracts / L4:** define detailed behavior, inputs, outputs, state transitions and failure semantics."
+        },
+        {
+          "line": 186,
+          "text": "6. **Verification contracts / L5:** define the evidence required to demonstrate conformance."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0021",
@@ -3641,7 +3982,7 @@
       },
       "original_normative_strength": "REQUIRED",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0039",
         "NCGS-REQ-0040"
@@ -3746,7 +4087,25 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 193,
+          "text": "- `NAGAPLAS-PRODUCT-120`: F001–F120 product requirements baseline."
+        },
+        {
+          "line": 194,
+          "text": "- `NAGAPLAS-AI-INTEROP-001`: AI Copilot & C++20 Core Interop Protocol, source version 1.2.0 with review wrapper."
+        },
+        {
+          "line": 195,
+          "text": "- `NAGAPLAS-SEC-001`: Security & IP Protection / SHIELD."
+        },
+        {
+          "line": 196,
+          "text": "- `ADR-006`: architecture decision contract and its controlled revision history."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0022",
@@ -3814,7 +4173,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "ATOMIC_REQUIREMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0041"
       ],
@@ -3874,7 +4233,25 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 193,
+          "text": "- `NAGAPLAS-PRODUCT-120`: F001–F120 product requirements baseline."
+        },
+        {
+          "line": 194,
+          "text": "- `NAGAPLAS-AI-INTEROP-001`: AI Copilot & C++20 Core Interop Protocol, source version 1.2.0 with review wrapper."
+        },
+        {
+          "line": 195,
+          "text": "- `NAGAPLAS-SEC-001`: Security & IP Protection / SHIELD."
+        },
+        {
+          "line": 196,
+          "text": "- `ADR-006`: architecture decision contract and its controlled revision history."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0023",
@@ -3934,7 +4311,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0042",
         "NCGS-REQ-0043"
@@ -4039,7 +4416,17 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 204,
+          "text": "| Relation | Meaning | Required control |"
+        },
+        {
+          "line": 206,
+          "text": "| `GOVERNS` | Governance standard applies to a contract | Scope and applicable clauses |"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0024",
@@ -4091,7 +4478,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "ATOMIC_REQUIREMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0044"
       ],
@@ -4151,7 +4538,25 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 204,
+          "text": "| Relation | Meaning | Required control |"
+        },
+        {
+          "line": 206,
+          "text": "| `GOVERNS` | Governance standard applies to a contract | Scope and applicable clauses |"
+        },
+        {
+          "line": 207,
+          "text": "| `DERIVES_FROM` | Requirement is derived from a source or parent requirement | Source ID, exact revision and rationale |"
+        },
+        {
+          "line": 208,
+          "text": "| `REFINES` | Child adds detail without changing parent meaning | Parent requirement IDs and refinement proof |"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0025",
@@ -4239,7 +4644,7 @@
       },
       "original_normative_strength": "REQUIRED",
       "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
-      "disposition_rationale": "Heading or table header provides structure only and is not counted as an atomic requirement.",
+      "disposition_rationale": "Heading or table header provides structure only and is not counted as an atomic requirement. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [],
       "atoms": [],
       "original_phase_candidate": "PH-03",
@@ -4255,6 +4660,56 @@
       "related_context_candidate_ids": [
         "NCGS-OBL-0024",
         "NCGS-OBL-0026"
+      ],
+      "enumerated_items": [
+        {
+          "line": 206,
+          "text": "| `GOVERNS` | Governance standard applies to a contract | Scope and applicable clauses |"
+        },
+        {
+          "line": 207,
+          "text": "| `DERIVES_FROM` | Requirement is derived from a source or parent requirement | Source ID, exact revision and rationale |"
+        },
+        {
+          "line": 208,
+          "text": "| `REFINES` | Child adds detail without changing parent meaning | Parent requirement IDs and refinement proof |"
+        },
+        {
+          "line": 209,
+          "text": "| `CONSTRAINS` | One contract imposes a boundary on another | Exact constrained scope and resolution rule |"
+        },
+        {
+          "line": 210,
+          "text": "| `IMPLEMENTS` | Implementation artifact claims to realize a contract | Commit/build identity and traceability |"
+        },
+        {
+          "line": 211,
+          "text": "| `VERIFIES` | Test or proof checks a requirement | Test ID, oracle, inputs and evidence |"
+        },
+        {
+          "line": 212,
+          "text": "| `INTERFACES_WITH` | Two contracts define connected sides of an interface | Both owners, schema/version and compatibility |"
+        },
+        {
+          "line": 213,
+          "text": "| `SUPERSEDES` | A new approved revision replaces an older one | Explicit replacement scope and migration |"
+        },
+        {
+          "line": 214,
+          "text": "| `CONFLICTS_WITH` | Requirements cannot currently be reconciled | Conflict record and affected scope |"
+        },
+        {
+          "line": 215,
+          "text": "| `INFORMS` | Non-normative source provides context | Must not be treated as authority |"
+        },
+        {
+          "line": 218,
+          "text": "- `HARD_PREREQUISITE`"
+        },
+        {
+          "line": 219,
+          "text": "- `API_OR_DATA_CONTRACT`"
+        }
       ]
     },
     {
@@ -4307,7 +4762,7 @@
       },
       "original_normative_strength": "MUST NOT",
       "candidate_disposition": "ATOMIC_REQUIREMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0045"
       ],
@@ -4367,7 +4822,25 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 218,
+          "text": "- `HARD_PREREQUISITE`"
+        },
+        {
+          "line": 219,
+          "text": "- `API_OR_DATA_CONTRACT`"
+        },
+        {
+          "line": 220,
+          "text": "- `RUNTIME_DEPENDENCY`"
+        },
+        {
+          "line": 221,
+          "text": "- `INTEGRATION_DEPENDENCY`"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0027",
@@ -4443,7 +4916,7 @@
       },
       "original_normative_strength": "MUST NOT",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0046",
         "NCGS-REQ-0047"
@@ -4550,7 +5023,33 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 218,
+          "text": "- `HARD_PREREQUISITE`"
+        },
+        {
+          "line": 219,
+          "text": "- `API_OR_DATA_CONTRACT`"
+        },
+        {
+          "line": 220,
+          "text": "- `RUNTIME_DEPENDENCY`"
+        },
+        {
+          "line": 221,
+          "text": "- `INTEGRATION_DEPENDENCY`"
+        },
+        {
+          "line": 222,
+          "text": "- `VERIFICATION_DEPENDENCY`"
+        },
+        {
+          "line": 223,
+          "text": "- `OPTIONAL_RELATIONSHIP`"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0028",
@@ -4618,7 +5117,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0048",
         "NCGS-REQ-0049",
@@ -4813,7 +5312,25 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 232,
+          "text": "1. explicit owner decisions and approvals that apply to the exact subject and scope;"
+        },
+        {
+          "line": 233,
+          "text": "2. the canonical registry for stable identities and names;"
+        },
+        {
+          "line": 234,
+          "text": "3. the approved contract that owns the specific requirement;"
+        },
+        {
+          "line": 235,
+          "text": "4. approved parent contracts for requirements that the child is refining;"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0029",
@@ -4889,7 +5406,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0052",
         "NCGS-REQ-0053"
@@ -4994,7 +5511,41 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 232,
+          "text": "1. explicit owner decisions and approvals that apply to the exact subject and scope;"
+        },
+        {
+          "line": 233,
+          "text": "2. the canonical registry for stable identities and names;"
+        },
+        {
+          "line": 234,
+          "text": "3. the approved contract that owns the specific requirement;"
+        },
+        {
+          "line": 235,
+          "text": "4. approved parent contracts for requirements that the child is refining;"
+        },
+        {
+          "line": 236,
+          "text": "5. approved architecture and interface contracts for their declared boundaries;"
+        },
+        {
+          "line": 237,
+          "text": "6. roadmap artifacts for sequencing and work selection, not for silently redefining product behavior;"
+        },
+        {
+          "line": 238,
+          "text": "7. implementation, tests and audit reports as evidence of actual state, not as automatic sources of normative requirements;"
+        },
+        {
+          "line": 239,
+          "text": "8. external standards and law within their actual applicability, with legal interpretation reserved for qualified review where required."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0030",
@@ -5082,7 +5633,7 @@
       },
       "original_normative_strength": "REQUIRED",
       "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0054"
       ],
@@ -5144,7 +5695,45 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 246,
+          "text": "1. assign a unique `CONFLICT-ID`;"
+        },
+        {
+          "line": 247,
+          "text": "2. quote the exact conflicting requirement IDs and revisions;"
+        },
+        {
+          "line": 248,
+          "text": "3. record the affected product, subsystem, interfaces, tests and implementation;"
+        },
+        {
+          "line": 249,
+          "text": "4. classify severity: `BLOCKING`, `MAJOR`, `MINOR` or `INFORMATIONAL`;"
+        },
+        {
+          "line": 250,
+          "text": "5. identify the decision owner and required evidence;"
+        },
+        {
+          "line": 251,
+          "text": "6. mark the affected requirements `CONFLICTED`;"
+        },
+        {
+          "line": 252,
+          "text": "7. block implementation or release of the affected scope when the conflict can change correctness, safety, security, data integrity, compatibility or acceptance;"
+        },
+        {
+          "line": 253,
+          "text": "8. record the explicit resolution, rationale, approver, date and affected revisions;"
+        },
+        {
+          "line": 254,
+          "text": "9. update all impacted contracts and traceability links."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0031",
@@ -5212,7 +5801,7 @@
       },
       "original_normative_strength": "REQUIRED",
       "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0055"
       ],
@@ -5272,7 +5861,25 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 251,
+          "text": "6. mark the affected requirements `CONFLICTED`;"
+        },
+        {
+          "line": 252,
+          "text": "7. block implementation or release of the affected scope when the conflict can change correctness, safety, security, data integrity, compatibility or acceptance;"
+        },
+        {
+          "line": 253,
+          "text": "8. record the explicit resolution, rationale, approver, date and affected revisions;"
+        },
+        {
+          "line": 254,
+          "text": "9. update all impacted contracts and traceability links."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0032",
@@ -5356,7 +5963,7 @@
       },
       "original_normative_strength": "MUST NOT",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0056",
         "NCGS-REQ-0057"
@@ -5461,7 +6068,17 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 268,
+          "text": "| State | Meaning |"
+        },
+        {
+          "line": 270,
+          "text": "| `DRAFT` | Work in progress; incomplete and not authoritative. |"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0033",
@@ -5557,7 +6174,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "ATOMIC_REQUIREMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0058"
       ],
@@ -5617,7 +6234,45 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 268,
+          "text": "| State | Meaning |"
+        },
+        {
+          "line": 270,
+          "text": "| `DRAFT` | Work in progress; incomplete and not authoritative. |"
+        },
+        {
+          "line": 271,
+          "text": "| `PROPOSED` | Complete enough for formal review; not approved. |"
+        },
+        {
+          "line": 272,
+          "text": "| `IN_REVIEW` | Review is active; comments and findings are being resolved. |"
+        },
+        {
+          "line": 273,
+          "text": "| `APPROVED` | Owner has explicitly approved this exact revision. |"
+        },
+        {
+          "line": 274,
+          "text": "| `ACTIVE` | Approved revision is the current normative baseline for its scope. |"
+        },
+        {
+          "line": 275,
+          "text": "| `SUPERSEDED` | Replaced by a specified later approved revision; retained for history. |"
+        },
+        {
+          "line": 276,
+          "text": "| `WITHDRAWN` | Withdrawn by an authorized owner; reason and impact recorded. |"
+        },
+        {
+          "line": 277,
+          "text": "| `REJECTED` | Owner rejected this proposal; retained with rationale. |"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0034",
@@ -5677,7 +6332,7 @@
       },
       "original_normative_strength": "MUST NOT",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0059",
         "NCGS-REQ-0060"
@@ -5782,7 +6437,21 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 285,
+          "text": "- Implementation: `NOT_AUTHORIZED`, `NOT_STARTED`, `IN_PROGRESS`, `IMPLEMENTED`, `BLOCKED`."
+        },
+        {
+          "line": 286,
+          "text": "- Verification: `NOT_PLANNED`, `PLANNED`, `NOT_EXECUTED`, `IN_PROGRESS`, `PASS`, `FAIL`, `INCONCLUSIVE`, `NOT_APPLICABLE`."
+        },
+        {
+          "line": 287,
+          "text": "- Integration: `NOT_ASSESSED`, `NOT_INTEGRATED`, `IN_PROGRESS`, `INTEGRATED`, `BLOCKED`."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0035",
@@ -5906,7 +6575,7 @@
       },
       "original_normative_strength": "MUST NOT",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0061",
         "NCGS-REQ-0062"
@@ -6011,7 +6680,49 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 285,
+          "text": "- Implementation: `NOT_AUTHORIZED`, `NOT_STARTED`, `IN_PROGRESS`, `IMPLEMENTED`, `BLOCKED`."
+        },
+        {
+          "line": 286,
+          "text": "- Verification: `NOT_PLANNED`, `PLANNED`, `NOT_EXECUTED`, `IN_PROGRESS`, `PASS`, `FAIL`, `INCONCLUSIVE`, `NOT_APPLICABLE`."
+        },
+        {
+          "line": 287,
+          "text": "- Integration: `NOT_ASSESSED`, `NOT_INTEGRATED`, `IN_PROGRESS`, `INTEGRATED`, `BLOCKED`."
+        },
+        {
+          "line": 288,
+          "text": "- Delivery: `NOT_DELIVERED`, `DELIVERED`, `REJECTED`."
+        },
+        {
+          "line": 289,
+          "text": "- Owner acceptance: `PENDING`, `ACCEPTED`, `REJECTED`."
+        },
+        {
+          "line": 292,
+          "text": "- contract approval does not authorize implementation;"
+        },
+        {
+          "line": 293,
+          "text": "- implementation does not prove verification;"
+        },
+        {
+          "line": 294,
+          "text": "- verification does not prove integration;"
+        },
+        {
+          "line": 295,
+          "text": "- delivery does not prove acceptance;"
+        },
+        {
+          "line": 296,
+          "text": "- silence does not mean approval or acceptance."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0036",
@@ -6063,7 +6774,7 @@
       },
       "original_normative_strength": "MAY",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0063",
         "NCGS-REQ-0064"
@@ -6168,7 +6879,13 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 310,
+          "text": "1. Document control: stable ID, title, revision, status, owner, reviewers, dates and canonical location."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0037",
@@ -6220,7 +6937,7 @@
       },
       "original_normative_strength": "REQUIRED",
       "candidate_disposition": "CONTEXT_ONLY_LEAD_IN",
-      "disposition_rationale": "Heading or table header provides structure only and is not counted as an atomic requirement.",
+      "disposition_rationale": "Heading or table header provides structure only and is not counted as an atomic requirement. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [],
       "atoms": [],
       "original_phase_candidate": "PH-07",
@@ -6236,6 +6953,20 @@
       "related_context_candidate_ids": [
         "NCGS-OBL-0036",
         "NCGS-OBL-0038"
+      ],
+      "enumerated_items": [
+        {
+          "line": 310,
+          "text": "1. Document control: stable ID, title, revision, status, owner, reviewers, dates and canonical location."
+        },
+        {
+          "line": 311,
+          "text": "2. Purpose and scope: included and excluded behavior, affected systems and users."
+        },
+        {
+          "line": 312,
+          "text": "3. Normative language and definitions."
+        }
       ]
     },
     {
@@ -6356,7 +7087,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "ATOMIC_REQUIREMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0065"
       ],
@@ -6416,7 +7147,73 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 310,
+          "text": "1. Document control: stable ID, title, revision, status, owner, reviewers, dates and canonical location."
+        },
+        {
+          "line": 311,
+          "text": "2. Purpose and scope: included and excluded behavior, affected systems and users."
+        },
+        {
+          "line": 312,
+          "text": "3. Normative language and definitions."
+        },
+        {
+          "line": 313,
+          "text": "4. Authority and source provenance: exact source file, version, commit/blob/hash or stable external citation."
+        },
+        {
+          "line": 314,
+          "text": "5. Assumptions and preconditions."
+        },
+        {
+          "line": 315,
+          "text": "6. Requirements: unique IDs, normative strength, rationale, applicability and acceptance condition."
+        },
+        {
+          "line": 316,
+          "text": "7. Interfaces and ownership: inputs, outputs, data types, units, coordinate frames, state ownership and side effects."
+        },
+        {
+          "line": 317,
+          "text": "8. Invariants and postconditions."
+        },
+        {
+          "line": 318,
+          "text": "9. Failure semantics: errors, rejection behavior, rollback, recovery and observability."
+        },
+        {
+          "line": 319,
+          "text": "10. Dependencies and typed relationships."
+        },
+        {
+          "line": 320,
+          "text": "11. Security, privacy, IP and licensing implications."
+        },
+        {
+          "line": 321,
+          "text": "12. Compatibility, migration and versioning."
+        },
+        {
+          "line": 322,
+          "text": "13. Verification strategy: test cases, proofs, independent oracles, fixtures and evidence expectations."
+        },
+        {
+          "line": 323,
+          "text": "14. Acceptance criteria and exit gates."
+        },
+        {
+          "line": 324,
+          "text": "15. Open issues, conflicts, deviations and risks."
+        },
+        {
+          "line": 325,
+          "text": "16. Change history and approval record."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0039",
@@ -6591,7 +7388,8 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0040",
@@ -6671,7 +7469,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0068",
         "NCGS-REQ-0069"
@@ -6778,7 +7576,21 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 338,
+          "text": "- `NAGAPLAS-CGF-001-LIF-001`"
+        },
+        {
+          "line": 339,
+          "text": "- `NAGAPLAS-PRODUCT-120-F022-REQ-003`"
+        },
+        {
+          "line": 340,
+          "text": "- `NAGAPLAS-AI-INTEROP-001-WRITE-REQ-004`"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0041",
@@ -6838,7 +7650,7 @@
       },
       "original_normative_strength": "MUST NOT",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0070",
         "NCGS-REQ-0071"
@@ -6943,7 +7755,25 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 347,
+          "text": "- atomic and unambiguous;"
+        },
+        {
+          "line": 348,
+          "text": "- necessary and scoped;"
+        },
+        {
+          "line": 349,
+          "text": "- feasible and internally consistent;"
+        },
+        {
+          "line": 350,
+          "text": "- verifiable by a named method;"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0042",
@@ -7067,7 +7897,7 @@
       },
       "original_normative_strength": "SHOULD",
       "candidate_disposition": "ATOMIC_REQUIREMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0072"
       ],
@@ -7127,7 +7957,69 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 347,
+          "text": "- atomic and unambiguous;"
+        },
+        {
+          "line": 348,
+          "text": "- necessary and scoped;"
+        },
+        {
+          "line": 349,
+          "text": "- feasible and internally consistent;"
+        },
+        {
+          "line": 350,
+          "text": "- verifiable by a named method;"
+        },
+        {
+          "line": 351,
+          "text": "- measurable where numeric behavior is involved;"
+        },
+        {
+          "line": 352,
+          "text": "- explicit about input domain, units, coordinate system, precision and edge cases where relevant;"
+        },
+        {
+          "line": 353,
+          "text": "- explicit about failure behavior and state mutation;"
+        },
+        {
+          "line": 354,
+          "text": "- traceable to a source or owner decision."
+        },
+        {
+          "line": 361,
+          "text": "- `PROPOSED`"
+        },
+        {
+          "line": 362,
+          "text": "- `APPROVED`"
+        },
+        {
+          "line": 363,
+          "text": "- `UNDERSPECIFIED`"
+        },
+        {
+          "line": 364,
+          "text": "- `UNKNOWN`"
+        },
+        {
+          "line": 365,
+          "text": "- `CONFLICTED`"
+        },
+        {
+          "line": 366,
+          "text": "- `DEPRECATED`"
+        },
+        {
+          "line": 367,
+          "text": "- `WITHDRAWN`"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0043",
@@ -7292,7 +8184,8 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0044",
@@ -7376,7 +8269,8 @@
       "related_context_candidate_ids": [
         "NCGS-OBL-0043",
         "NCGS-OBL-0045"
-      ]
+      ],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0045",
@@ -7436,7 +8330,7 @@
       },
       "original_normative_strength": "MAY",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0075",
         "NCGS-REQ-0076",
@@ -7586,7 +8480,25 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 384,
+          "text": "- contract ID and title;"
+        },
+        {
+          "line": 385,
+          "text": "- subject family and refinement level;"
+        },
+        {
+          "line": 386,
+          "text": "- current revision and lifecycle state;"
+        },
+        {
+          "line": 387,
+          "text": "- owner and approver;"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0046",
@@ -7678,7 +8590,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "ATOMIC_REQUIREMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0078"
       ],
@@ -7738,7 +8650,49 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 384,
+          "text": "- contract ID and title;"
+        },
+        {
+          "line": 385,
+          "text": "- subject family and refinement level;"
+        },
+        {
+          "line": 386,
+          "text": "- current revision and lifecycle state;"
+        },
+        {
+          "line": 387,
+          "text": "- owner and approver;"
+        },
+        {
+          "line": 388,
+          "text": "- canonical repository/path and exact revision identity;"
+        },
+        {
+          "line": 389,
+          "text": "- parent and child contract links;"
+        },
+        {
+          "line": 390,
+          "text": "- typed inter-contract relationships;"
+        },
+        {
+          "line": 391,
+          "text": "- implementation authorization state;"
+        },
+        {
+          "line": 392,
+          "text": "- verification, integration, delivery and acceptance states;"
+        },
+        {
+          "line": 393,
+          "text": "- open conflicts, deviations and unresolved blockers."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0047",
@@ -7950,7 +8904,8 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0048",
@@ -8152,7 +9107,8 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0049",
@@ -8220,7 +9176,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0085",
         "NCGS-REQ-0086"
@@ -8325,7 +9281,25 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 408,
+          "text": "- tied to exact contract revision and, where relevant, source commit/build SHA;"
+        },
+        {
+          "line": 409,
+          "text": "- reproducible or independently inspectable;"
+        },
+        {
+          "line": 410,
+          "text": "- retained at a stable location;"
+        },
+        {
+          "line": 411,
+          "text": "- explicit about tool/version, inputs, environment and result;"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0050",
@@ -8437,7 +9411,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "ATOMIC_REQUIREMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0087"
       ],
@@ -8497,7 +9471,57 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 408,
+          "text": "- tied to exact contract revision and, where relevant, source commit/build SHA;"
+        },
+        {
+          "line": 409,
+          "text": "- reproducible or independently inspectable;"
+        },
+        {
+          "line": 410,
+          "text": "- retained at a stable location;"
+        },
+        {
+          "line": 411,
+          "text": "- explicit about tool/version, inputs, environment and result;"
+        },
+        {
+          "line": 412,
+          "text": "- distinguishable from a plan, claim, screenshot or summary."
+        },
+        {
+          "line": 419,
+          "text": "- `PLANNED`: verification method defined, not run;"
+        },
+        {
+          "line": 420,
+          "text": "- `NOT_EXECUTED`: no run occurred;"
+        },
+        {
+          "line": 421,
+          "text": "- `PASS`: acceptance condition passed with complete evidence;"
+        },
+        {
+          "line": 422,
+          "text": "- `FAIL`: acceptance condition failed;"
+        },
+        {
+          "line": 423,
+          "text": "- `INCONCLUSIVE`: run did not establish pass or fail;"
+        },
+        {
+          "line": 424,
+          "text": "- `BLOCKED`: required source, permission, tool or environment unavailable;"
+        },
+        {
+          "line": 425,
+          "text": "- `NOT_APPLICABLE`: justified as outside scope."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0051",
@@ -8553,7 +9577,7 @@
       },
       "original_normative_strength": "REQUIRED",
       "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0088"
       ],
@@ -8613,7 +9637,13 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 425,
+          "text": "- `NOT_APPLICABLE`: justified as outside scope."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0052",
@@ -8673,7 +9703,7 @@
       },
       "original_normative_strength": "MUST NOT",
       "candidate_disposition": "ATOMIC_REQUIREMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0089"
       ],
@@ -8733,7 +9763,25 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 432,
+          "text": "- domain/contract author review;"
+        },
+        {
+          "line": 433,
+          "text": "- architecture/interface review;"
+        },
+        {
+          "line": 434,
+          "text": "- verification/evidence review;"
+        },
+        {
+          "line": 435,
+          "text": "- security/IP review;"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0053",
@@ -8805,7 +9853,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "ATOMIC_REQUIREMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0090"
       ],
@@ -8867,7 +9915,29 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 432,
+          "text": "- domain/contract author review;"
+        },
+        {
+          "line": 433,
+          "text": "- architecture/interface review;"
+        },
+        {
+          "line": 434,
+          "text": "- verification/evidence review;"
+        },
+        {
+          "line": 435,
+          "text": "- security/IP review;"
+        },
+        {
+          "line": 436,
+          "text": "- independent review by a reviewer not responsible for the original claim."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0054",
@@ -8927,7 +9997,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0091",
         "NCGS-REQ-0092"
@@ -9032,7 +10102,25 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 443,
+          "text": "1. change ID and requester;"
+        },
+        {
+          "line": 444,
+          "text": "2. affected contract and requirement IDs;"
+        },
+        {
+          "line": 445,
+          "text": "3. reason and source evidence;"
+        },
+        {
+          "line": 446,
+          "text": "4. before/after semantic description;"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0055",
@@ -9108,7 +10196,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "ATOMIC_REQUIREMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0093"
       ],
@@ -9168,7 +10256,49 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 443,
+          "text": "1. change ID and requester;"
+        },
+        {
+          "line": 444,
+          "text": "2. affected contract and requirement IDs;"
+        },
+        {
+          "line": 445,
+          "text": "3. reason and source evidence;"
+        },
+        {
+          "line": 446,
+          "text": "4. before/after semantic description;"
+        },
+        {
+          "line": 447,
+          "text": "5. compatibility and migration impact;"
+        },
+        {
+          "line": 448,
+          "text": "6. affected parent/child contracts and interfaces;"
+        },
+        {
+          "line": 449,
+          "text": "7. affected implementation, tests, proofs, datasets and release artifacts;"
+        },
+        {
+          "line": 450,
+          "text": "8. required reviewers;"
+        },
+        {
+          "line": 451,
+          "text": "9. approval decision and exact revision;"
+        },
+        {
+          "line": 452,
+          "text": "10. verification and rollout requirements."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0056",
@@ -9228,7 +10358,7 @@
       },
       "original_normative_strength": "REQUIRED",
       "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0094"
       ],
@@ -9288,7 +10418,17 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 451,
+          "text": "9. approval decision and exact revision;"
+        },
+        {
+          "line": 452,
+          "text": "10. verification and rollout requirements."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0057",
@@ -9392,7 +10532,7 @@
       },
       "original_normative_strength": "MUST NOT",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0095",
         "NCGS-REQ-0096"
@@ -9501,7 +10641,29 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 461,
+          "text": "- a new major revision;"
+        },
+        {
+          "line": 462,
+          "text": "- explicit migration/deprecation strategy;"
+        },
+        {
+          "line": 463,
+          "text": "- affected consumer inventory;"
+        },
+        {
+          "line": 464,
+          "text": "- regression and compatibility tests;"
+        },
+        {
+          "line": 465,
+          "text": "- owner approval before activation."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0058",
@@ -9605,7 +10767,7 @@
       },
       "original_normative_strength": "MAY",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0097",
         "NCGS-REQ-0098",
@@ -9755,7 +10917,21 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 476,
+          "text": "- MAJOR: incompatible normative change, scope/authority change or breaking interface/acceptance change;"
+        },
+        {
+          "line": 477,
+          "text": "- MINOR: backward-compatible normative additions or refinements;"
+        },
+        {
+          "line": 478,
+          "text": "- PATCH: editorial correction or clarification that demonstrably does not change normative meaning."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0059",
@@ -9815,7 +10991,7 @@
       },
       "original_normative_strength": "MUST NOT",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0100",
         "NCGS-REQ-0101"
@@ -9924,7 +11100,25 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 489,
+          "text": "- exact contract IDs and revisions;"
+        },
+        {
+          "line": 490,
+          "text": "- repository and branch/tag/commit SHA;"
+        },
+        {
+          "line": 491,
+          "text": "- source artifact identities;"
+        },
+        {
+          "line": 492,
+          "text": "- approved exceptions and conflicts;"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0060",
@@ -10012,7 +11206,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "ATOMIC_REQUIREMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0102"
       ],
@@ -10072,7 +11266,29 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 489,
+          "text": "- exact contract IDs and revisions;"
+        },
+        {
+          "line": 490,
+          "text": "- repository and branch/tag/commit SHA;"
+        },
+        {
+          "line": 491,
+          "text": "- source artifact identities;"
+        },
+        {
+          "line": 492,
+          "text": "- approved exceptions and conflicts;"
+        },
+        {
+          "line": 493,
+          "text": "- associated test/evidence baseline."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0061",
@@ -10301,7 +11517,8 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0062",
@@ -10349,7 +11566,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0105"
       ],
@@ -10409,7 +11626,13 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 535,
+          "text": "- old approved revisions MUST remain retrievable and clearly marked superseded."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0063",
@@ -10521,7 +11744,8 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0064",
@@ -10641,7 +11865,8 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0065",
@@ -10755,7 +11980,8 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0066",
@@ -10914,7 +12140,8 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0067",
@@ -11071,7 +12298,8 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0068",
@@ -11131,7 +12359,7 @@
       },
       "original_normative_strength": "MUST NOT",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0113",
         "NCGS-REQ-0114"
@@ -11236,7 +12464,25 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 552,
+          "text": "- unique ID;"
+        },
+        {
+          "line": 553,
+          "text": "- exact requirement and scope;"
+        },
+        {
+          "line": 554,
+          "text": "- reason and supporting evidence;"
+        },
+        {
+          "line": 555,
+          "text": "- risk and impact;"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0069",
@@ -11324,7 +12570,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "ATOMIC_REQUIREMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0115"
       ],
@@ -11384,7 +12630,45 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 552,
+          "text": "- unique ID;"
+        },
+        {
+          "line": 553,
+          "text": "- exact requirement and scope;"
+        },
+        {
+          "line": 554,
+          "text": "- reason and supporting evidence;"
+        },
+        {
+          "line": 555,
+          "text": "- risk and impact;"
+        },
+        {
+          "line": 556,
+          "text": "- compensating controls;"
+        },
+        {
+          "line": 557,
+          "text": "- accountable owner and approver;"
+        },
+        {
+          "line": 558,
+          "text": "- start date and expiry/review date;"
+        },
+        {
+          "line": 559,
+          "text": "- affected implementation, tests and release baselines;"
+        },
+        {
+          "line": 560,
+          "text": "- closure condition."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0070",
@@ -11436,7 +12720,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0116",
         "NCGS-REQ-0117",
@@ -11588,7 +12872,13 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 568,
+          "text": "| Role | Responsibility | Authority boundary |"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0071",
@@ -11660,7 +12950,7 @@
       },
       "original_normative_strength": "MAY",
       "candidate_disposition": "ATOMIC_REQUIREMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0119"
       ],
@@ -11720,7 +13010,37 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 568,
+          "text": "| Role | Responsibility | Authority boundary |"
+        },
+        {
+          "line": 570,
+          "text": "| Product owner | Product scope, priority, product acceptance | Approves owner-controlled requirements and product decisions |"
+        },
+        {
+          "line": 571,
+          "text": "| Contract owner | Completeness and maintenance of a contract | Authors and proposes; cannot self-approve where independent approval is required |"
+        },
+        {
+          "line": 572,
+          "text": "| System architect | Architecture coherence and boundaries | Recommends/approves within delegated architecture authority |"
+        },
+        {
+          "line": 573,
+          "text": "| Domain specialist | Technical correctness in domain | Provides analysis and domain review |"
+        },
+        {
+          "line": 574,
+          "text": "| Verification owner | Test design, oracle quality and evidence | Reports evidence; cannot convert missing evidence into PASS |"
+        },
+        {
+          "line": 575,
+          "text": "| Security/IP reviewer | Security, licensing and provenance review | Raises blockers and recommendations within assigned scope |"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0072",
@@ -11800,7 +13120,7 @@
       },
       "original_normative_strength": "REQUIRED",
       "candidate_disposition": "ATOMIC_REQUIREMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0120"
       ],
@@ -11862,7 +13182,37 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 572,
+          "text": "| System architect | Architecture coherence and boundaries | Recommends/approves within delegated architecture authority |"
+        },
+        {
+          "line": 573,
+          "text": "| Domain specialist | Technical correctness in domain | Provides analysis and domain review |"
+        },
+        {
+          "line": 574,
+          "text": "| Verification owner | Test design, oracle quality and evidence | Reports evidence; cannot convert missing evidence into PASS |"
+        },
+        {
+          "line": 575,
+          "text": "| Security/IP reviewer | Security, licensing and provenance review | Raises blockers and recommendations within assigned scope |"
+        },
+        {
+          "line": 576,
+          "text": "| Independent auditor | Challenges requirements and evidence | Does not approve owner decisions or alter requirements unilaterally |"
+        },
+        {
+          "line": 577,
+          "text": "| Engineering agent/AI | Drafting, analysis, implementation when authorized | No owner approval, acceptance, merge or release authority unless separately delegated |"
+        },
+        {
+          "line": 578,
+          "text": "| Owner | Final project authority | Approves controlled requirements, authorizes implementation and accepts delivered outcomes |"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0073",
@@ -11922,7 +13272,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0121",
         "NCGS-REQ-0122"
@@ -12027,7 +13377,17 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 586,
+          "text": "| ID | Acceptance criterion | Required evidence | Initial status |"
+        },
+        {
+          "line": 588,
+          "text": "| NCGS-AC-001 | Every contract has a unique stable ID and revision | Contract index/schema validation | NOT EXECUTED |"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0074",
@@ -12078,8 +13438,8 @@
         ]
       },
       "original_normative_strength": "MAY",
-      "candidate_disposition": "ATOMIC_REQUIREMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "candidate_disposition": "AMBIGUOUS_REVIEW_REQUIRED",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0123"
       ],
@@ -12097,7 +13457,7 @@
             "line": 584
           },
           "exact_source_excerpt": "NCGS itself may be considered conformant only when all mandatory criteria below have evidence:",
-          "normative_strength": "UNSPECIFIED",
+          "normative_strength": "UNSPECIFIED_LOWERCASE_MODAL",
           "normative_subject": "NCGS itself",
           "actor": "UNSPECIFIED_IN_SOURCE",
           "action": "be considered conformant only when all mandatory criteria below have evidence:",
@@ -12122,7 +13482,7 @@
           ],
           "ambiguity_flag": true,
           "atomicity_rationale": "One provisional source statement retained as an atom; Auditor must challenge hidden sub-obligations and adjacent list context.",
-          "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
+          "status": "AMBIGUOUS_REVIEW_REQUIRED_PENDING_AUDITOR",
           "applicability_status": "PENDING_INDEPENDENT_CONTEXT_REVIEW",
           "actor_status": "ACTOR_NOT_EXPLICIT_IN_CANDIDATE",
           "atom_review_questions": [
@@ -12142,8 +13502,26 @@
         "status": "ROADMAP_LOCAL_MAPPING_NOT_MANDATE_SELECTION"
       },
       "ambiguity_flag": true,
-      "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "status": "AMBIGUOUS_REVIEW_REQUIRED_PENDING_AUDITOR",
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 586,
+          "text": "| ID | Acceptance criterion | Required evidence | Initial status |"
+        },
+        {
+          "line": 588,
+          "text": "| NCGS-AC-001 | Every contract has a unique stable ID and revision | Contract index/schema validation | NOT EXECUTED |"
+        },
+        {
+          "line": 589,
+          "text": "| NCGS-AC-002 | Every contract has one current lifecycle state and separate execution/evidence states | Metadata validation | NOT EXECUTED |"
+        },
+        {
+          "line": 590,
+          "text": "| NCGS-AC-003 | Every approved requirement has a source/owner decision and owning contract | Traceability audit | NOT EXECUTED |"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0075",
@@ -12259,7 +13637,7 @@
       },
       "original_normative_strength": "REQUIRED",
       "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
-      "disposition_rationale": "Heading or table header provides structure only and is not counted as an atomic requirement.",
+      "disposition_rationale": "Heading or table header provides structure only and is not counted as an atomic requirement. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [],
       "atoms": [],
       "original_phase_candidate": "PH-11",
@@ -12275,6 +13653,68 @@
       "related_context_candidate_ids": [
         "NCGS-OBL-0074",
         "NCGS-OBL-0076"
+      ],
+      "enumerated_items": [
+        {
+          "line": 588,
+          "text": "| NCGS-AC-001 | Every contract has a unique stable ID and revision | Contract index/schema validation | NOT EXECUTED |"
+        },
+        {
+          "line": 589,
+          "text": "| NCGS-AC-002 | Every contract has one current lifecycle state and separate execution/evidence states | Metadata validation | NOT EXECUTED |"
+        },
+        {
+          "line": 590,
+          "text": "| NCGS-AC-003 | Every approved requirement has a source/owner decision and owning contract | Traceability audit | NOT EXECUTED |"
+        },
+        {
+          "line": 591,
+          "text": "| NCGS-AC-004 | Parent/child links are bidirectional | Graph consistency test | NOT EXECUTED |"
+        },
+        {
+          "line": 592,
+          "text": "| NCGS-AC-005 | Typed relationships and dependencies are used; untyped dependency ambiguity is visible | Contract graph validation | NOT EXECUTED |"
+        },
+        {
+          "line": 593,
+          "text": "| NCGS-AC-006 | Conflicts are recorded and affected scope is blocked when material | Conflict workflow test | NOT EXECUTED |"
+        },
+        {
+          "line": 594,
+          "text": "| NCGS-AC-007 | Approval, implementation authorization, verification and owner acceptance are separate | Lifecycle state-machine tests | NOT EXECUTED |"
+        },
+        {
+          "line": 595,
+          "text": "| NCGS-AC-008 | Version changes preserve history and include impact analysis | Change-control review | NOT EXECUTED |"
+        },
+        {
+          "line": 596,
+          "text": "| NCGS-AC-009 | Verification claims bind to exact evidence and source identity | Evidence provenance audit | NOT EXECUTED |"
+        },
+        {
+          "line": 597,
+          "text": "| NCGS-AC-010 | Repository structure separates normative text, sources, schemas, tests and evidence | Repository inspection | NOT EXECUTED |"
+        },
+        {
+          "line": 598,
+          "text": "| NCGS-AC-011 | No existing contract is retroactively approved by NCGS publication | Status and approval audit | NOT EXECUTED |"
+        },
+        {
+          "line": 599,
+          "text": "| NCGS-AC-012 | Contract exceptions are scoped, approved, time-bounded and traceable | Deviation workflow test | NOT EXECUTED |"
+        },
+        {
+          "line": 600,
+          "text": "| NCGS-AC-013 | AI/automation cannot self-approve requirements, claim owner acceptance or bypass change gates | Role/authorization tests | NOT EXECUTED |"
+        },
+        {
+          "line": 601,
+          "text": "| NCGS-AC-014 | The contract registry schema validates representative valid and invalid records | JSON Schema Draft 2020-12 validation | NOT EXECUTED |"
+        },
+        {
+          "line": 602,
+          "text": "| NCGS-AC-015 | A sample end-to-end traceability chain can be followed from source to owner acceptance without invented links | Demonstration audit | NOT EXECUTED |"
+        }
       ]
     },
     {
@@ -12335,7 +13775,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0124",
         "NCGS-REQ-0125",
@@ -12487,7 +13927,21 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 610,
+          "text": "1. Owner reviews and approves or rejects NCGS Rev0.1."
+        },
+        {
+          "line": 611,
+          "text": "2. Establish the contract index and assign accountable owners."
+        },
+        {
+          "line": 612,
+          "text": "3. Register existing contracts with their actual revision, source and lifecycle state."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0077",
@@ -12579,7 +14033,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "ATOMIC_REQUIREMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0127"
       ],
@@ -12639,7 +14093,45 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 610,
+          "text": "1. Owner reviews and approves or rejects NCGS Rev0.1."
+        },
+        {
+          "line": 611,
+          "text": "2. Establish the contract index and assign accountable owners."
+        },
+        {
+          "line": 612,
+          "text": "3. Register existing contracts with their actual revision, source and lifecycle state."
+        },
+        {
+          "line": 613,
+          "text": "4. Record conflicts, unknowns and missing provenance without reconstructing them."
+        },
+        {
+          "line": 614,
+          "text": "5. Apply the contract template to new contracts."
+        },
+        {
+          "line": 615,
+          "text": "6. Migrate existing contracts only through controlled revisions and impact analysis."
+        },
+        {
+          "line": 616,
+          "text": "7. Add schema validation and graph/traceability checks to documentation CI when the repository has an approved CI workflow."
+        },
+        {
+          "line": 617,
+          "text": "8. Begin enforcement for new contracts; migrate legacy documents by risk and priority."
+        },
+        {
+          "line": 618,
+          "text": "9. Review NCGS after the first real contract lifecycle has exercised its rules."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0078",
@@ -12763,7 +14255,7 @@
       },
       "original_normative_strength": "MAY",
       "candidate_disposition": "ATOMIC_REQUIREMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0128"
       ],
@@ -12823,7 +14315,65 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 625,
+          "text": "- The complete canonical NAGAPLAS contract inventory has not yet been established."
+        },
+        {
+          "line": 626,
+          "text": "- The current canonical roadmap and all of its stage/axis mappings require live source verification before index entries can be finalized."
+        },
+        {
+          "line": 627,
+          "text": "- Existing ADR-006, SEC-001, Product F001–F120 and AI Interop artifacts have different revisions and approval states; no global approval is implied."
+        },
+        {
+          "line": 628,
+          "text": "- The exact owner/delegate matrix for architecture, security and subsystem approvals remains to be recorded."
+        },
+        {
+          "line": 629,
+          "text": "- Automated contract-index generation and graph validation have not been implemented or tested."
+        },
+        {
+          "line": 630,
+          "text": "- NCGS conformance acceptance criteria have not been executed."
+        },
+        {
+          "line": 631,
+          "text": "- Legal review of applicable statutory requirements is outside this document and has not been performed."
+        },
+        {
+          "line": 637,
+          "text": "| Field | Value |"
+        },
+        {
+          "line": 639,
+          "text": "| Proposed revision | 0.1.0 |"
+        },
+        {
+          "line": 640,
+          "text": "| Proposed status | PROPOSED / NOT OWNER-APPROVED |"
+        },
+        {
+          "line": 641,
+          "text": "| Authoring state | Drafted for owner review |"
+        },
+        {
+          "line": 642,
+          "text": "| Independent review | NOT CONDUCTED |"
+        },
+        {
+          "line": 643,
+          "text": "| Schema validation | NOT EXECUTED |"
+        },
+        {
+          "line": 644,
+          "text": "| Workflow/state-machine tests | NOT EXECUTED |"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0079",
@@ -12947,7 +14497,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0129",
         "NCGS-REQ-0130"
@@ -13054,7 +14604,17 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 653,
+          "text": "| Revision | Date | Change | Status |"
+        },
+        {
+          "line": 655,
+          "text": "| 0.1.0 | 2026-12-13 | Initial governance proposal defining contract taxonomy, authority, lifecycle, traceability, evidence, change control and repository organization | PROPOSED |"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0080",
@@ -13211,7 +14771,8 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0081",
@@ -13423,7 +14984,8 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0082",
@@ -13580,7 +15142,8 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0083",
@@ -13632,7 +15195,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0138",
         "NCGS-REQ-0139",
@@ -13782,7 +15345,17 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 683,
+          "text": "- WITHDRAWN creates a BLOCKING dependency conflict for each active dependent, except non-normative INFORMS links."
+        },
+        {
+          "line": 684,
+          "text": "- SUPERSEDED creates a BLOCKING conflict for each active dependent not explicitly migrated to a compatible successor."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0084",
@@ -13834,7 +15407,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0141",
         "NCGS-REQ-0142",
@@ -14076,7 +15649,25 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 683,
+          "text": "- WITHDRAWN creates a BLOCKING dependency conflict for each active dependent, except non-normative INFORMS links."
+        },
+        {
+          "line": 684,
+          "text": "- SUPERSEDED creates a BLOCKING conflict for each active dependent not explicitly migrated to a compatible successor."
+        },
+        {
+          "line": 685,
+          "text": "- DEPRECATED creates a migration-required conflict; it becomes BLOCKING immediately if no approved migration path exists and otherwise no later than the sunset date."
+        },
+        {
+          "line": 686,
+          "text": "- A successor never automatically migrates dependent contracts."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0085",
@@ -14132,7 +15723,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "ATOMIC_REQUIREMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0146"
       ],
@@ -14192,7 +15783,25 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 683,
+          "text": "- WITHDRAWN creates a BLOCKING dependency conflict for each active dependent, except non-normative INFORMS links."
+        },
+        {
+          "line": 684,
+          "text": "- SUPERSEDED creates a BLOCKING conflict for each active dependent not explicitly migrated to a compatible successor."
+        },
+        {
+          "line": 685,
+          "text": "- DEPRECATED creates a migration-required conflict; it becomes BLOCKING immediately if no approved migration path exists and otherwise no later than the sunset date."
+        },
+        {
+          "line": 686,
+          "text": "- A successor never automatically migrates dependent contracts."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0086",
@@ -14248,7 +15857,7 @@
       },
       "original_normative_strength": "REQUIRED",
       "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0147"
       ],
@@ -14310,7 +15919,13 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 686,
+          "text": "- A successor never automatically migrates dependent contracts."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0087",
@@ -14378,7 +15993,7 @@
       },
       "original_normative_strength": "MUST NOT",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0148",
         "NCGS-REQ-0149",
@@ -14528,7 +16143,13 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 698,
+          "text": "| From | Event | Required guard | To |"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0088",
@@ -14588,7 +16209,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0151",
         "NCGS-REQ-0152",
@@ -14738,7 +16359,25 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 698,
+          "text": "| From | Event | Required guard | To |"
+        },
+        {
+          "line": 700,
+          "text": "| DRAFT | submit_for_review | Required sections complete; unresolved fields explicitly marked; spec_hash computed | PROPOSED |"
+        },
+        {
+          "line": 701,
+          "text": "| PROPOSED | start_review | Reviewers assigned; scope and contract-specific SLA recorded | IN_REVIEW |"
+        },
+        {
+          "line": 702,
+          "text": "| IN_REVIEW | approve | Authorized owner decision; zero open BLOCKING conflicts; required reviews complete; exact spec_hash matches; AI attestation satisfied where applicable | APPROVED |"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0089",
@@ -14790,7 +16429,7 @@
       },
       "original_normative_strength": "REQUIRED",
       "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
-      "disposition_rationale": "Heading or table header provides structure only and is not counted as an atomic requirement.",
+      "disposition_rationale": "Heading or table header provides structure only and is not counted as an atomic requirement. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [],
       "atoms": [],
       "original_phase_candidate": "PH-00",
@@ -14806,6 +16445,28 @@
       "related_context_candidate_ids": [
         "NCGS-OBL-0088",
         "NCGS-OBL-0090"
+      ],
+      "enumerated_items": [
+        {
+          "line": 700,
+          "text": "| DRAFT | submit_for_review | Required sections complete; unresolved fields explicitly marked; spec_hash computed | PROPOSED |"
+        },
+        {
+          "line": 701,
+          "text": "| PROPOSED | start_review | Reviewers assigned; scope and contract-specific SLA recorded | IN_REVIEW |"
+        },
+        {
+          "line": 702,
+          "text": "| IN_REVIEW | approve | Authorized owner decision; zero open BLOCKING conflicts; required reviews complete; exact spec_hash matches; AI attestation satisfied where applicable | APPROVED |"
+        },
+        {
+          "line": 703,
+          "text": "| IN_REVIEW | reject | Authorized owner decision and rationale | REJECTED |"
+        },
+        {
+          "line": 704,
+          "text": "| IN_REVIEW | return_for_revision | Review finding identifies required changes; review record retained | DRAFT |"
+        }
       ]
     },
     {
@@ -14858,7 +16519,7 @@
       },
       "original_normative_strength": "REQUIRED",
       "candidate_disposition": "ATOMIC_REQUIREMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0154"
       ],
@@ -14918,7 +16579,33 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 701,
+          "text": "| PROPOSED | start_review | Reviewers assigned; scope and contract-specific SLA recorded | IN_REVIEW |"
+        },
+        {
+          "line": 702,
+          "text": "| IN_REVIEW | approve | Authorized owner decision; zero open BLOCKING conflicts; required reviews complete; exact spec_hash matches; AI attestation satisfied where applicable | APPROVED |"
+        },
+        {
+          "line": 703,
+          "text": "| IN_REVIEW | reject | Authorized owner decision and rationale | REJECTED |"
+        },
+        {
+          "line": 704,
+          "text": "| IN_REVIEW | return_for_revision | Review finding identifies required changes; review record retained | DRAFT |"
+        },
+        {
+          "line": 705,
+          "text": "| IN_REVIEW | escalate_timeout | Contract-specific review SLA exceeded without owner decision | IN_REVIEW |"
+        },
+        {
+          "line": 706,
+          "text": "| REJECTED | reopen_for_revision | Authorized decision; new revision; rejection history retained | DRAFT |"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0091",
@@ -14970,7 +16657,7 @@
       },
       "original_normative_strength": "REQUIRED",
       "candidate_disposition": "ATOMIC_REQUIREMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0155"
       ],
@@ -15032,7 +16719,33 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 703,
+          "text": "| IN_REVIEW | reject | Authorized owner decision and rationale | REJECTED |"
+        },
+        {
+          "line": 704,
+          "text": "| IN_REVIEW | return_for_revision | Review finding identifies required changes; review record retained | DRAFT |"
+        },
+        {
+          "line": 705,
+          "text": "| IN_REVIEW | escalate_timeout | Contract-specific review SLA exceeded without owner decision | IN_REVIEW |"
+        },
+        {
+          "line": 706,
+          "text": "| REJECTED | reopen_for_revision | Authorized decision; new revision; rejection history retained | DRAFT |"
+        },
+        {
+          "line": 707,
+          "text": "| APPROVED | activate | Valid baseline manifest; zero BLOCKING conflicts; hard prerequisites ACTIVE or covered by approved bootstrap | ACTIVE |"
+        },
+        {
+          "line": 708,
+          "text": "| APPROVED | withdraw | Authorized owner decision and impact record | WITHDRAWN |"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0092",
@@ -15128,7 +16841,7 @@
       },
       "original_normative_strength": "REQUIRED",
       "candidate_disposition": "ATOMIC_REQUIREMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0156"
       ],
@@ -15188,7 +16901,53 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 705,
+          "text": "| IN_REVIEW | escalate_timeout | Contract-specific review SLA exceeded without owner decision | IN_REVIEW |"
+        },
+        {
+          "line": 706,
+          "text": "| REJECTED | reopen_for_revision | Authorized decision; new revision; rejection history retained | DRAFT |"
+        },
+        {
+          "line": 707,
+          "text": "| APPROVED | activate | Valid baseline manifest; zero BLOCKING conflicts; hard prerequisites ACTIVE or covered by approved bootstrap | ACTIVE |"
+        },
+        {
+          "line": 708,
+          "text": "| APPROVED | withdraw | Authorized owner decision and impact record | WITHDRAWN |"
+        },
+        {
+          "line": 709,
+          "text": "| ACTIVE | deprecate | Notice, reason, successor/migration path, owner and sunset date | DEPRECATED |"
+        },
+        {
+          "line": 710,
+          "text": "| ACTIVE | supersede | Compatible successor APPROVED and activated in controlled baseline; migration record | SUPERSEDED |"
+        },
+        {
+          "line": 711,
+          "text": "| ACTIVE | withdraw | Authorized owner decision; graph impact evaluated | WITHDRAWN |"
+        },
+        {
+          "line": 712,
+          "text": "| DEPRECATED | reinstate | Before sunset; owner decision; compatibility and graph checks pass | ACTIVE |"
+        },
+        {
+          "line": 713,
+          "text": "| DEPRECATED | supersede | Compatible successor ACTIVE; dependent migrations recorded | SUPERSEDED |"
+        },
+        {
+          "line": 714,
+          "text": "| DEPRECATED | withdraw | Authorized owner decision; graph impact evaluated | WITHDRAWN |"
+        },
+        {
+          "line": 715,
+          "text": "| DRAFT / PROPOSED / IN_REVIEW / REJECTED | withdraw | Authorized owner decision and reason | WITHDRAWN |"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0093",
@@ -15435,7 +17194,8 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0094",
@@ -15495,7 +17255,7 @@
       },
       "original_normative_strength": "MAY",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0161",
         "NCGS-REQ-0162",
@@ -15737,7 +17497,17 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 726,
+          "text": "- spec_hash: SHA-256 of the normative Markdown file after the canonicalization algorithm below."
+        },
+        {
+          "line": 727,
+          "text": "- meta_hash: SHA-256 of canonical JSON metadata after removing the meta_hash property from the hash input."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0095",
@@ -15789,7 +17559,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0166",
         "NCGS-REQ-0167",
@@ -15984,7 +17754,21 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 726,
+          "text": "- spec_hash: SHA-256 of the normative Markdown file after the canonicalization algorithm below."
+        },
+        {
+          "line": 727,
+          "text": "- meta_hash: SHA-256 of canonical JSON metadata after removing the meta_hash property from the hash input."
+        },
+        {
+          "line": 728,
+          "text": "- Git blob/commit SHA: repository identity; it MUST NOT substitute for spec_hash or meta_hash."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0096",
@@ -16040,7 +17824,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "ATOMIC_REQUIREMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0170"
       ],
@@ -16100,7 +17884,21 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 726,
+          "text": "- spec_hash: SHA-256 of the normative Markdown file after the canonicalization algorithm below."
+        },
+        {
+          "line": 727,
+          "text": "- meta_hash: SHA-256 of canonical JSON metadata after removing the meta_hash property from the hash input."
+        },
+        {
+          "line": 728,
+          "text": "- Git blob/commit SHA: repository identity; it MUST NOT substitute for spec_hash or meta_hash."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0097",
@@ -16212,7 +18010,8 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0098",
@@ -16467,7 +18266,8 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0099",
@@ -16759,7 +18559,8 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0100",
@@ -16973,7 +18774,8 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0101",
@@ -17130,7 +18932,8 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0102",
@@ -17379,7 +19182,8 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0103",
@@ -17597,7 +19401,8 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0104",
@@ -17899,7 +19704,8 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0105",
@@ -18191,7 +19997,8 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0106",
@@ -18438,7 +20245,8 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0107",
@@ -18650,7 +20458,8 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0108",
@@ -18809,7 +20618,8 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0109",
@@ -19021,7 +20831,8 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0110",
@@ -19135,7 +20946,8 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0111",
@@ -19247,7 +21059,8 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0112",
@@ -19453,7 +21266,8 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0113",
@@ -19708,7 +21522,8 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0114",
@@ -19776,7 +21591,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0224",
         "NCGS-REQ-0225",
@@ -19971,7 +21786,25 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 784,
+          "text": "| ID | Acceptance criterion | Required evidence | Initial status |"
+        },
+        {
+          "line": 786,
+          "text": "| NCGS-AC-016 | Every lifecycle transition is checked against the transition table and append-only event chain | State-machine tests and event-chain evidence | NOT EXECUTED |"
+        },
+        {
+          "line": 787,
+          "text": "| NCGS-AC-017 | spec_hash, meta_hash and event hashes are deterministic across environments | RFC 8785 vectors and cross-platform hash tests | NOT EXECUTED |"
+        },
+        {
+          "line": 788,
+          "text": "| NCGS-AC-018 | A deterministic baseline manifest is generated and validated for the initial approved contract set | Baseline manifest and validator output | NOT EXECUTED |"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0115",
@@ -20071,7 +21904,7 @@
       },
       "original_normative_strength": "REQUIRED",
       "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
-      "disposition_rationale": "Heading or table header provides structure only and is not counted as an atomic requirement.",
+      "disposition_rationale": "Heading or table header provides structure only and is not counted as an atomic requirement. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [],
       "atoms": [],
       "original_phase_candidate": "PH-00",
@@ -20087,6 +21920,36 @@
       "related_context_candidate_ids": [
         "NCGS-OBL-0114",
         "NCGS-OBL-0116"
+      ],
+      "enumerated_items": [
+        {
+          "line": 786,
+          "text": "| NCGS-AC-016 | Every lifecycle transition is checked against the transition table and append-only event chain | State-machine tests and event-chain evidence | NOT EXECUTED |"
+        },
+        {
+          "line": 787,
+          "text": "| NCGS-AC-017 | spec_hash, meta_hash and event hashes are deterministic across environments | RFC 8785 vectors and cross-platform hash tests | NOT EXECUTED |"
+        },
+        {
+          "line": 788,
+          "text": "| NCGS-AC-018 | A deterministic baseline manifest is generated and validated for the initial approved contract set | Baseline manifest and validator output | NOT EXECUTED |"
+        },
+        {
+          "line": 789,
+          "text": "| NCGS-AC-019 | Revoked evidence no longer satisfies current requirements; historical records remain intact | Evidence-revocation workflow tests | NOT EXECUTED |"
+        },
+        {
+          "line": 790,
+          "text": "| NCGS-AC-020 | Delegations are scope/time checked, cryptographically verified and revocable | Delegation authorization and revocation tests | NOT EXECUTED |"
+        },
+        {
+          "line": 791,
+          "text": "| NCGS-AC-021 | AI artifacts require valid provenance and exact human review attestation before approval | AI provenance and anti-rubber-stamping tests | NOT EXECUTED |"
+        },
+        {
+          "line": 792,
+          "text": "| NCGS-AC-022 | At least two representative pilot contracts pass metadata, graph, lifecycle, evidence and baseline validation | Pilot validation report | NOT EXECUTED |"
+        }
       ]
     },
     {
@@ -20291,7 +22154,8 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0117",
@@ -20472,7 +22336,8 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0118",
@@ -20596,7 +22461,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0233",
         "NCGS-REQ-0234"
@@ -20701,7 +22566,57 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 814,
+          "text": "| Field | Value |"
+        },
+        {
+          "line": 816,
+          "text": "| Proposed revision | 0.2.0 |"
+        },
+        {
+          "line": 817,
+          "text": "| Proposed status | PROPOSED / NOT OWNER-APPROVED |"
+        },
+        {
+          "line": 818,
+          "text": "| Independent review | NOT CONDUCTED |"
+        },
+        {
+          "line": 819,
+          "text": "| Schema Draft 2020-12 meta-validation | NOT EXECUTED |"
+        },
+        {
+          "line": 820,
+          "text": "| Fixture and state-machine tests | NOT EXECUTED |"
+        },
+        {
+          "line": 821,
+          "text": "| Canonical hash test vectors | NOT EXECUTED |"
+        },
+        {
+          "line": 822,
+          "text": "| Baseline manifest / bootstrap AC-018 | NOT EXECUTED |"
+        },
+        {
+          "line": 823,
+          "text": "| Pilot contract validation | NOT EXECUTED |"
+        },
+        {
+          "line": 824,
+          "text": "| Owner approval | PENDING |"
+        },
+        {
+          "line": 825,
+          "text": "| Implementation authorization | NOT GRANTED |"
+        },
+        {
+          "line": 826,
+          "text": "| Effective date | NONE |"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0119",
@@ -20825,7 +22740,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0235",
         "NCGS-REQ-0236",
@@ -20977,7 +22892,33 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 836,
+          "text": "| Branch | HEAD commit | Recursive tree SHA | Observed files |"
+        },
+        {
+          "line": 838,
+          "text": "| `main` | `58b4bc2b2f5ee63867f4d8f878b17379c7d3b102` | `44264a841254cc29bff06798f0ba7963e992e932` | 1 |"
+        },
+        {
+          "line": 839,
+          "text": "| `docs/sec-001-shield-rename` | `56f46a1e3d428bbbe575bc824da792b6ce16ef07` | `44264a841254cc29bff06798f0ba7963e992e932` | 1 |"
+        },
+        {
+          "line": 840,
+          "text": "| `docs/sec-001-shield-ip-zero-violation` | `df51555670a5e249cae78a6bddcfc61f65683058` | `2e200d3d2d63755a327c28d370760de4585cecd2` | 2 |"
+        },
+        {
+          "line": 841,
+          "text": "| `docs/adr006-main-contract-20261213` | `a78f0b67a4a7e31e9def26714af1fcc52c7db22b` | `8da81c5818c126d9908efb55ec5c9fc2d49600b1` | 10 |"
+        },
+        {
+          "line": 842,
+          "text": "| `contracts/120-functions-and-ai-copilot-20261213` | `5c4d972d85ca7eff667ab4c6aacf24f427d0f8ef` | `8214a9050911d47371d5f9b0b22ae1dfd47a8e4e` | 23 |"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0120",
@@ -21097,7 +23038,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0238",
         "NCGS-REQ-0239"
@@ -21204,7 +23145,53 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 948,
+          "text": "- separate contracts for individual functions F001-F120;"
+        },
+        {
+          "line": 949,
+          "text": "- roadmap-stage or work-package contracts;"
+        },
+        {
+          "line": 950,
+          "text": "- subsystem/component contracts other than the AI interop protocol wrapper;"
+        },
+        {
+          "line": 951,
+          "text": "- standalone geometry/numerical contracts separate from ADR-006;"
+        },
+        {
+          "line": 952,
+          "text": "- project-file, serialization, persistence, migration and recovery contracts;"
+        },
+        {
+          "line": 953,
+          "text": "- standalone verification, test-oracle or quality contracts;"
+        },
+        {
+          "line": 954,
+          "text": "- performance/reliability contracts;"
+        },
+        {
+          "line": 955,
+          "text": "- build, release, delivery and compatibility contracts."
+        },
+        {
+          "line": 963,
+          "text": "- NCGS templates, schemas, tests and CI workflow;"
+        },
+        {
+          "line": 964,
+          "text": "- Product F001-F120 JSON and CSV source snapshot;"
+        },
+        {
+          "line": 965,
+          "text": "- AI Interop source JSON;"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0121",
@@ -21280,7 +23267,7 @@
       },
       "original_normative_strength": "MUST NOT",
       "candidate_disposition": "ATOMIC_REQUIREMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0240"
       ],
@@ -21344,7 +23331,29 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 963,
+          "text": "- NCGS templates, schemas, tests and CI workflow;"
+        },
+        {
+          "line": 964,
+          "text": "- Product F001-F120 JSON and CSV source snapshot;"
+        },
+        {
+          "line": 965,
+          "text": "- AI Interop source JSON;"
+        },
+        {
+          "line": 966,
+          "text": "- ADR-006 source working copy, manifest, prior candidate revisions, research reports and test evidence;"
+        },
+        {
+          "line": 967,
+          "text": "- SEC-001 prior revision snapshots."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0122",
@@ -21404,7 +23413,7 @@
       },
       "original_normative_strength": "MAY",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0241",
         "NCGS-REQ-0242"
@@ -21509,7 +23518,13 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 977,
+          "text": "1. create and validate a metadata sidecar for each registered contract revision using `contract-record.schema.json`;"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0123",
@@ -21609,7 +23624,7 @@
       },
       "original_normative_strength": "REQUIRED",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0243",
         "NCGS-REQ-0244"
@@ -21714,7 +23729,41 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 977,
+          "text": "1. create and validate a metadata sidecar for each registered contract revision using `contract-record.schema.json`;"
+        },
+        {
+          "line": 978,
+          "text": "2. create immutable lifecycle transition events and establish trusted approval/actor records;"
+        },
+        {
+          "line": 979,
+          "text": "3. compute and verify `spec_hash` and `meta_hash` for every registered normative artifact;"
+        },
+        {
+          "line": 980,
+          "text": "4. resolve missing/ambiguous contract IDs and canonical locations;"
+        },
+        {
+          "line": 981,
+          "text": "5. implement deterministic registry generation from metadata and event records;"
+        },
+        {
+          "line": 982,
+          "text": "6. validate typed relationships, target revisions, unresolved conflicts and graph integrity;"
+        },
+        {
+          "line": 983,
+          "text": "7. generate and validate a baseline manifest under the deterministic rules in §24.6."
+        },
+        {
+          "line": 991,
+          "text": "1. **Check for an existing owner.** Search the current register and repository for an existing contract that already owns the requirement. Extend that contract unless a distinct ownership, interface, risk, lifecycle, verification or change boundary justifies a new one."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0124",
@@ -21766,7 +23815,7 @@
       },
       "original_normative_strength": "REQUIRED",
       "candidate_disposition": "CONTEXT_ONLY_LEAD_IN",
-      "disposition_rationale": "Heading or table header provides structure only and is not counted as an atomic requirement.",
+      "disposition_rationale": "Heading or table header provides structure only and is not counted as an atomic requirement. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [],
       "atoms": [],
       "original_phase_candidate": "PH-00",
@@ -21782,6 +23831,20 @@
       "related_context_candidate_ids": [
         "NCGS-OBL-0123",
         "NCGS-OBL-0125"
+      ],
+      "enumerated_items": [
+        {
+          "line": 991,
+          "text": "1. **Check for an existing owner.** Search the current register and repository for an existing contract that already owns the requirement. Extend that contract unless a distinct ownership, interface, risk, lifecycle, verification or change boundary justifies a new one."
+        },
+        {
+          "line": 992,
+          "text": "2. **Reserve identity.** Assign one stable Contract ID, short name, subject family and refinement level. Check for collisions. Do not infer IDs from folder names."
+        },
+        {
+          "line": 993,
+          "text": "3. **Declare scope and authority.** Name the accountable owner, source artifacts, exact parent requirement IDs, out-of-scope topics and approval authority."
+        }
       ]
     },
     {
@@ -21878,7 +23941,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "ATOMIC_REQUIREMENT",
-      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context.",
+      "disposition_rationale": "One provisional obligation retained; independent reviewer must challenge atomicity and context. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0245"
       ],
@@ -21940,7 +24003,53 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 991,
+          "text": "1. **Check for an existing owner.** Search the current register and repository for an existing contract that already owns the requirement. Extend that contract unless a distinct ownership, interface, risk, lifecycle, verification or change boundary justifies a new one."
+        },
+        {
+          "line": 992,
+          "text": "2. **Reserve identity.** Assign one stable Contract ID, short name, subject family and refinement level. Check for collisions. Do not infer IDs from folder names."
+        },
+        {
+          "line": 993,
+          "text": "3. **Declare scope and authority.** Name the accountable owner, source artifacts, exact parent requirement IDs, out-of-scope topics and approval authority."
+        },
+        {
+          "line": 994,
+          "text": "4. **Create the package.** Create `contracts/<CONTRACT-ID>/` with a normative document, README, immutable source snapshots, schemas, tests, evidence and records as applicable. Start from the current NCGS template."
+        },
+        {
+          "line": 995,
+          "text": "5. **Write traceable requirements.** Give each requirement a stable ID, normative strength, source, rationale, applicability and verification/acceptance method. Keep unknowns and conflicts explicit."
+        },
+        {
+          "line": 996,
+          "text": "6. **Register typed relationships.** Use the relation types in §6 and distinguish contract relations from dependency types. Identify exact target revisions and exit conditions. Do not create speculative hard prerequisites."
+        },
+        {
+          "line": 997,
+          "text": "7. **Create metadata and lifecycle records.** Add a schema-valid metadata sidecar, calculate hashes under §24, and append the initial lifecycle event. Missing identity, provenance or actor data blocks registration as a conformant record."
+        },
+        {
+          "line": 998,
+          "text": "8. **Validate the package.** Run schema, link, graph, provenance and document-structure checks. Preserve exact commands, exit codes, stdout, stderr and artifact identities."
+        },
+        {
+          "line": 999,
+          "text": "9. **Review and submit.** Open a Draft PR with source provenance, change-impact analysis, test evidence, unresolved issues and the exact proposed revision."
+        },
+        {
+          "line": 1000,
+          "text": "10. **Obtain owner decision.** Only an explicit owner approval bound to the exact revision and `spec_hash` can move a contract to APPROVED. Implementation authorization, verification, integration, delivery and owner acceptance remain separate decisions."
+        },
+        {
+          "line": 1006,
+          "text": "| Field | Value |"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0126",
@@ -22044,7 +24153,7 @@
       },
       "original_normative_strength": "MUST NOT",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0246",
         "NCGS-REQ-0247"
@@ -22149,7 +24258,45 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 1006,
+          "text": "| Field | Value |"
+        },
+        {
+          "line": 1008,
+          "text": "| Revision | 0.3.2 |"
+        },
+        {
+          "line": 1009,
+          "text": "| Predecessor revision | 0.3.1 |"
+        },
+        {
+          "line": 1010,
+          "text": "| Predecessor source blob | 3d11af10bd26cc26ca5cd3a1fe55aee54f1a9c7c |"
+        },
+        {
+          "line": 1011,
+          "text": "| Current lifecycle state | NOT EMBEDDED IN THIS FILE |"
+        },
+        {
+          "line": 1012,
+          "text": "| Current approval decision | NOT EMBEDDED IN THIS FILE |"
+        },
+        {
+          "line": 1013,
+          "text": "| Metadata record location | contracts/NCGS/NAGAPLAS-CGF-001.meta.json |"
+        },
+        {
+          "line": 1014,
+          "text": "| Lifecycle event location | contracts/NCGS/events/ |"
+        },
+        {
+          "line": 1015,
+          "text": "| Lifecycle authority | Validated metadata projection plus append-only transition-event chain under §24.3 and §24.4 |"
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0127",
@@ -22217,58 +24364,13 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
-        "NCGS-REQ-0248",
         "NCGS-REQ-0249",
         "NCGS-REQ-0250",
         "NCGS-REQ-0251"
       ],
       "atoms": [
-        {
-          "atom_id": "NCGS-REQ-0248",
-          "source_candidate_id": "NCGS-OBL-0127",
-          "source_id": "SRC-NCGS-REV0.3.2",
-          "source_locator": {
-            "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
-            "revision": "0.3.2",
-            "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
-            "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
-            "section": "27",
-            "line": 1017
-          },
-          "exact_source_excerpt": "This section is a static pointer, not a lifecycle or approval record.",
-          "normative_strength": "UNSPECIFIED",
-          "normative_subject": "UNSPECIFIED_IN_SOURCE",
-          "actor": "UNSPECIFIED_IN_SOURCE",
-          "action": "This section is a static pointer, not a lifecycle or approval record.",
-          "object_scope": "Bounded by NCGS §27 and the exact source excerpt; no broader scope inferred.",
-          "conditions": [],
-          "exceptions": [],
-          "applicability": "UNRESOLVED_FROM_ISOLATED_CANDIDATE; inspect the attached exact context range and full source clause.",
-          "related_ncves_requirement_id": "NCVES-ROADMAP-TRACEABILITY",
-          "phase_candidate": "PH-05",
-          "gate_candidate": "ROADMAP-GATE-09",
-          "acceptance_criterion": "Atomic obligation mapped or justified NOT APPLICABLE with exact rationale.",
-          "test_id": "NCVES-RM-NCGS-OBL-0127",
-          "evidence_requirement": [
-            "Exact pinned source bytes and blob identity",
-            "Source locator and candidate-to-atom mapping",
-            "Test observation and retained review evidence",
-            "Independent Auditor disposition"
-          ],
-          "ambiguity_flag": false,
-          "atomicity_rationale": "Split at independent sentence/semicolon boundaries while preserving exact source wording.",
-          "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-          "applicability_status": "PENDING_INDEPENDENT_CONTEXT_REVIEW",
-          "actor_status": "ACTOR_NOT_EXPLICIT_IN_CANDIDATE",
-          "atom_review_questions": [
-            "Is the normative actor explicit in the complete clause?",
-            "Does the full clause add conditions, exceptions or scope limits?",
-            "Is this one independently testable obligation, or should it be split/merged?",
-            "Does the source define applicability beyond the NCGS contract-system default?"
-          ]
-        },
         {
           "atom_id": "NCGS-REQ-0249",
           "source_candidate_id": "NCGS-OBL-0127",
@@ -22414,7 +24516,13 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 1027,
+          "text": "- INITIALIZE is the first event for a contract lifecycle. It MUST have sequence 1, from_state null, to_state DRAFT and previous_event_hash null. It MUST identify an actor with recorded authority to create the contract record. INITIALIZE creates only the DRAFT lifecycle record; it MUST NOT imply PROPOSED, APPROVED, ACTIVE, implementation authorization or owner acceptance."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0128",
@@ -22474,7 +24582,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0252",
         "NCGS-REQ-0253",
@@ -22626,7 +24734,25 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 1027,
+          "text": "- INITIALIZE is the first event for a contract lifecycle. It MUST have sequence 1, from_state null, to_state DRAFT and previous_event_hash null. It MUST identify an actor with recorded authority to create the contract record. INITIALIZE creates only the DRAFT lifecycle record; it MUST NOT imply PROPOSED, APPROVED, ACTIVE, implementation authorization or owner acceptance."
+        },
+        {
+          "line": 1028,
+          "text": "- TRANSITION_REJECTED records an attempted transition that failed validation. It MUST be append-only, identify the unchanged current state in both from_state and to_state, include a non-empty reason and link to the previous event hash. It increments the event sequence but MUST NOT mutate the lifecycle-state projection or satisfy any successful transition guard."
+        },
+        {
+          "line": 1029,
+          "text": "- Every successful transition MUST match exactly one row in the transition table. The validator MUST reject unknown event types, illegal source/event/target combinations, invalid sequence/hash linkage and failed authorization or transition guards."
+        },
+        {
+          "line": 1030,
+          "text": "- A failed transition MUST NOT mutate the current lifecycle state. If the attempt is retained as TRANSITION_REJECTED, it is an audit event only and not a lifecycle transition."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0129",
@@ -22674,7 +24800,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0255",
         "NCGS-REQ-0256",
@@ -22869,7 +24995,21 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 1028,
+          "text": "- TRANSITION_REJECTED records an attempted transition that failed validation. It MUST be append-only, identify the unchanged current state in both from_state and to_state, include a non-empty reason and link to the previous event hash. It increments the event sequence but MUST NOT mutate the lifecycle-state projection or satisfy any successful transition guard."
+        },
+        {
+          "line": 1029,
+          "text": "- Every successful transition MUST match exactly one row in the transition table. The validator MUST reject unknown event types, illegal source/event/target combinations, invalid sequence/hash linkage and failed authorization or transition guards."
+        },
+        {
+          "line": 1030,
+          "text": "- A failed transition MUST NOT mutate the current lifecycle state. If the attempt is retained as TRANSITION_REJECTED, it is an audit event only and not a lifecycle transition."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0130",
@@ -22917,7 +25057,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0259",
         "NCGS-REQ-0260",
@@ -23067,7 +25207,17 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 1029,
+          "text": "- Every successful transition MUST match exactly one row in the transition table. The validator MUST reject unknown event types, illegal source/event/target combinations, invalid sequence/hash linkage and failed authorization or transition guards."
+        },
+        {
+          "line": 1030,
+          "text": "- A failed transition MUST NOT mutate the current lifecycle state. If the attempt is retained as TRANSITION_REJECTED, it is an audit event only and not a lifecycle transition."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0131",
@@ -23115,7 +25265,7 @@
       },
       "original_normative_strength": "MUST",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0262",
         "NCGS-REQ-0263"
@@ -23220,7 +25370,13 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 1030,
+          "text": "- A failed transition MUST NOT mutate the current lifecycle state. If the attempt is retained as TRANSITION_REJECTED, it is an audit event only and not a lifecycle transition."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0132",
@@ -23389,7 +25545,8 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0133",
@@ -23591,7 +25748,8 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0134",
@@ -23801,7 +25959,8 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0135",
@@ -24056,7 +26215,8 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0136",
@@ -24168,7 +26328,7 @@
       },
       "original_normative_strength": "REQUIRED",
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
-      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
+      "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated. Enumerated list/table members are retained as exact context items and must be assessed as separate requirements or values during independent review.",
       "atom_ids": [
         "NCGS-REQ-0276",
         "NCGS-REQ-0277",
@@ -24320,7 +26480,13 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": [
+        {
+          "line": 1061,
+          "text": "1. **Document identity:** stable contract ID, title, revision, accountable owner role and canonical location. Current lifecycle state, approval decision, reviewer assignments, current review outcome and generated timestamps MUST be maintained only in validated metadata and append-only records; they MUST NOT be embedded as mutable fields in normative Markdown. Static historical dates MAY be included only when they are immutable properties of that revision and are not represented as a current generated timestamp. Each contract MUST provide a static pointer to the authoritative metadata and lifecycle-record locations."
+        }
+      ]
     },
     {
       "source_candidate_id": "NCGS-OBL-0137",
@@ -24374,101 +26540,11 @@
       "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
       "disposition_rationale": "Multiple independent sentence/semicolon clauses were separated.",
       "atom_ids": [
-        "NCGS-REQ-0279",
-        "NCGS-REQ-0280",
         "NCGS-REQ-0281",
         "NCGS-REQ-0282",
         "NCGS-REQ-0283"
       ],
       "atoms": [
-        {
-          "atom_id": "NCGS-REQ-0279",
-          "source_candidate_id": "NCGS-OBL-0137",
-          "source_id": "SRC-NCGS-REV0.3.2",
-          "source_locator": {
-            "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
-            "revision": "0.3.2",
-            "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
-            "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
-            "section": "29.1",
-            "line": 1061
-          },
-          "exact_source_excerpt": "1.",
-          "normative_strength": "UNSPECIFIED",
-          "normative_subject": "UNSPECIFIED_IN_SOURCE",
-          "actor": "UNSPECIFIED_IN_SOURCE",
-          "action": "1.",
-          "object_scope": "Bounded by NCGS §29.1 and the exact source excerpt; no broader scope inferred.",
-          "conditions": [],
-          "exceptions": [],
-          "applicability": "UNRESOLVED_FROM_ISOLATED_CANDIDATE; inspect the attached exact context range and full source clause.",
-          "related_ncves_requirement_id": "NCVES-ROADMAP-TRACEABILITY",
-          "phase_candidate": "PH-05",
-          "gate_candidate": "ROADMAP-GATE-09",
-          "acceptance_criterion": "Atomic obligation mapped or justified NOT APPLICABLE with exact rationale.",
-          "test_id": "NCVES-RM-NCGS-OBL-0137",
-          "evidence_requirement": [
-            "Exact pinned source bytes and blob identity",
-            "Source locator and candidate-to-atom mapping",
-            "Test observation and retained review evidence",
-            "Independent Auditor disposition"
-          ],
-          "ambiguity_flag": false,
-          "atomicity_rationale": "Split at independent sentence/semicolon boundaries while preserving exact source wording.",
-          "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-          "applicability_status": "PENDING_INDEPENDENT_CONTEXT_REVIEW",
-          "actor_status": "ACTOR_NOT_EXPLICIT_IN_CANDIDATE",
-          "atom_review_questions": [
-            "Is the normative actor explicit in the complete clause?",
-            "Does the full clause add conditions, exceptions or scope limits?",
-            "Is this one independently testable obligation, or should it be split/merged?",
-            "Does the source define applicability beyond the NCGS contract-system default?"
-          ]
-        },
-        {
-          "atom_id": "NCGS-REQ-0280",
-          "source_candidate_id": "NCGS-OBL-0137",
-          "source_id": "SRC-NCGS-REV0.3.2",
-          "source_locator": {
-            "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
-            "revision": "0.3.2",
-            "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
-            "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
-            "section": "29.1",
-            "line": 1061
-          },
-          "exact_source_excerpt": "Document identity: stable contract ID, title, revision, accountable owner role and canonical location.",
-          "normative_strength": "UNSPECIFIED",
-          "normative_subject": "UNSPECIFIED_IN_SOURCE",
-          "actor": "UNSPECIFIED_IN_SOURCE",
-          "action": "Document identity: stable contract ID, title, revision, accountable owner role and canonical location.",
-          "object_scope": "Bounded by NCGS §29.1 and the exact source excerpt; no broader scope inferred.",
-          "conditions": [],
-          "exceptions": [],
-          "applicability": "UNRESOLVED_FROM_ISOLATED_CANDIDATE; inspect the attached exact context range and full source clause.",
-          "related_ncves_requirement_id": "NCVES-ROADMAP-TRACEABILITY",
-          "phase_candidate": "PH-05",
-          "gate_candidate": "ROADMAP-GATE-09",
-          "acceptance_criterion": "Atomic obligation mapped or justified NOT APPLICABLE with exact rationale.",
-          "test_id": "NCVES-RM-NCGS-OBL-0137",
-          "evidence_requirement": [
-            "Exact pinned source bytes and blob identity",
-            "Source locator and candidate-to-atom mapping",
-            "Test observation and retained review evidence",
-            "Independent Auditor disposition"
-          ],
-          "ambiguity_flag": false,
-          "atomicity_rationale": "Split at independent sentence/semicolon boundaries while preserving exact source wording.",
-          "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-          "applicability_status": "PENDING_INDEPENDENT_CONTEXT_REVIEW",
-          "actor_status": "ACTOR_NOT_EXPLICIT_IN_CANDIDATE",
-          "atom_review_questions": [
-            "Is the normative actor explicit in the complete clause?",
-            "Does the full clause add conditions, exceptions or scope limits?",
-            "Is this one independently testable obligation, or should it be split/merged?",
-            "Does the source define applicability beyond the NCGS contract-system default?"
-          ]
-        },
         {
           "atom_id": "NCGS-REQ-0281",
           "source_candidate_id": "NCGS-OBL-0137",
@@ -24616,7 +26692,8 @@
       },
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0138",
@@ -24859,7 +26936,8 @@
       },
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
-      "related_context_candidate_ids": []
+      "related_context_candidate_ids": [],
+      "enumerated_items": []
     }
   ],
   "coverage_targets": [
@@ -26067,5 +28145,187 @@
       "Verify atom-to-test and atom-to-evidence traceability.",
       "Do not promote this artifact to normative requirements."
     ]
-  }
+  },
+  "retired_atoms": [
+    {
+      "atom_id": "NCGS-REQ-0001",
+      "source_candidate_id": "NCGS-OBL-0001",
+      "source_id": "SRC-NCGS-REV0.3.2",
+      "source_locator": {
+        "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+        "revision": "0.3.2",
+        "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+        "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
+        "section": "0",
+        "line": 10
+      },
+      "exact_source_excerpt": "Normative-effect notice.",
+      "normative_strength": "UNSPECIFIED",
+      "normative_subject": "UNSPECIFIED_IN_SOURCE",
+      "actor": "UNSPECIFIED_IN_SOURCE",
+      "action": "Normative-effect notice.",
+      "object_scope": "Bounded by NCGS §0 and the exact source excerpt; no broader scope inferred.",
+      "conditions": [],
+      "exceptions": [],
+      "applicability": "UNRESOLVED_FROM_ISOLATED_CANDIDATE; inspect the attached exact context range and full source clause.",
+      "related_ncves_requirement_id": "NCVES-ROADMAP-TRACEABILITY",
+      "phase_candidate": "PH-01",
+      "gate_candidate": "ROADMAP-GATE-02",
+      "acceptance_criterion": "Atomic obligation mapped or justified NOT APPLICABLE with exact rationale.",
+      "test_id": "NCVES-RM-NCGS-OBL-0001",
+      "evidence_requirement": [
+        "Exact pinned source bytes and blob identity",
+        "Source locator and candidate-to-atom mapping",
+        "Test observation and retained review evidence",
+        "Independent Auditor disposition"
+      ],
+      "ambiguity_flag": false,
+      "atomicity_rationale": "Split at independent sentence/semicolon boundaries while preserving exact source wording.",
+      "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
+      "applicability_status": "PENDING_INDEPENDENT_CONTEXT_REVIEW",
+      "actor_status": "ACTOR_NOT_EXPLICIT_IN_CANDIDATE",
+      "atom_review_questions": [
+        "Is the normative actor explicit in the complete clause?",
+        "Does the full clause add conditions, exceptions or scope limits?",
+        "Is this one independently testable obligation, or should it be split/merged?",
+        "Does the source define applicability beyond the NCGS contract-system default?"
+      ],
+      "retirement_reason": "Non-normative heading/list-number fragment created by heuristic sentence segmentation; retained as a retired identity and excluded from requirement atom count."
+    },
+    {
+      "atom_id": "NCGS-REQ-0248",
+      "source_candidate_id": "NCGS-OBL-0127",
+      "source_id": "SRC-NCGS-REV0.3.2",
+      "source_locator": {
+        "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+        "revision": "0.3.2",
+        "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+        "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
+        "section": "27",
+        "line": 1017
+      },
+      "exact_source_excerpt": "This section is a static pointer, not a lifecycle or approval record.",
+      "normative_strength": "UNSPECIFIED",
+      "normative_subject": "UNSPECIFIED_IN_SOURCE",
+      "actor": "UNSPECIFIED_IN_SOURCE",
+      "action": "This section is a static pointer, not a lifecycle or approval record.",
+      "object_scope": "Bounded by NCGS §27 and the exact source excerpt; no broader scope inferred.",
+      "conditions": [],
+      "exceptions": [],
+      "applicability": "UNRESOLVED_FROM_ISOLATED_CANDIDATE; inspect the attached exact context range and full source clause.",
+      "related_ncves_requirement_id": "NCVES-ROADMAP-TRACEABILITY",
+      "phase_candidate": "PH-05",
+      "gate_candidate": "ROADMAP-GATE-09",
+      "acceptance_criterion": "Atomic obligation mapped or justified NOT APPLICABLE with exact rationale.",
+      "test_id": "NCVES-RM-NCGS-OBL-0127",
+      "evidence_requirement": [
+        "Exact pinned source bytes and blob identity",
+        "Source locator and candidate-to-atom mapping",
+        "Test observation and retained review evidence",
+        "Independent Auditor disposition"
+      ],
+      "ambiguity_flag": false,
+      "atomicity_rationale": "Split at independent sentence/semicolon boundaries while preserving exact source wording.",
+      "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
+      "applicability_status": "PENDING_INDEPENDENT_CONTEXT_REVIEW",
+      "actor_status": "ACTOR_NOT_EXPLICIT_IN_CANDIDATE",
+      "atom_review_questions": [
+        "Is the normative actor explicit in the complete clause?",
+        "Does the full clause add conditions, exceptions or scope limits?",
+        "Is this one independently testable obligation, or should it be split/merged?",
+        "Does the source define applicability beyond the NCGS contract-system default?"
+      ],
+      "retirement_reason": "Non-normative heading/list-number fragment created by heuristic sentence segmentation; retained as a retired identity and excluded from requirement atom count."
+    },
+    {
+      "atom_id": "NCGS-REQ-0279",
+      "source_candidate_id": "NCGS-OBL-0137",
+      "source_id": "SRC-NCGS-REV0.3.2",
+      "source_locator": {
+        "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+        "revision": "0.3.2",
+        "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+        "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
+        "section": "29.1",
+        "line": 1061
+      },
+      "exact_source_excerpt": "1.",
+      "normative_strength": "UNSPECIFIED",
+      "normative_subject": "UNSPECIFIED_IN_SOURCE",
+      "actor": "UNSPECIFIED_IN_SOURCE",
+      "action": "1.",
+      "object_scope": "Bounded by NCGS §29.1 and the exact source excerpt; no broader scope inferred.",
+      "conditions": [],
+      "exceptions": [],
+      "applicability": "UNRESOLVED_FROM_ISOLATED_CANDIDATE; inspect the attached exact context range and full source clause.",
+      "related_ncves_requirement_id": "NCVES-ROADMAP-TRACEABILITY",
+      "phase_candidate": "PH-05",
+      "gate_candidate": "ROADMAP-GATE-09",
+      "acceptance_criterion": "Atomic obligation mapped or justified NOT APPLICABLE with exact rationale.",
+      "test_id": "NCVES-RM-NCGS-OBL-0137",
+      "evidence_requirement": [
+        "Exact pinned source bytes and blob identity",
+        "Source locator and candidate-to-atom mapping",
+        "Test observation and retained review evidence",
+        "Independent Auditor disposition"
+      ],
+      "ambiguity_flag": false,
+      "atomicity_rationale": "Split at independent sentence/semicolon boundaries while preserving exact source wording.",
+      "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
+      "applicability_status": "PENDING_INDEPENDENT_CONTEXT_REVIEW",
+      "actor_status": "ACTOR_NOT_EXPLICIT_IN_CANDIDATE",
+      "atom_review_questions": [
+        "Is the normative actor explicit in the complete clause?",
+        "Does the full clause add conditions, exceptions or scope limits?",
+        "Is this one independently testable obligation, or should it be split/merged?",
+        "Does the source define applicability beyond the NCGS contract-system default?"
+      ],
+      "retirement_reason": "Non-normative heading/list-number fragment created by heuristic sentence segmentation; retained as a retired identity and excluded from requirement atom count."
+    },
+    {
+      "atom_id": "NCGS-REQ-0280",
+      "source_candidate_id": "NCGS-OBL-0137",
+      "source_id": "SRC-NCGS-REV0.3.2",
+      "source_locator": {
+        "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+        "revision": "0.3.2",
+        "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+        "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
+        "section": "29.1",
+        "line": 1061
+      },
+      "exact_source_excerpt": "Document identity: stable contract ID, title, revision, accountable owner role and canonical location.",
+      "normative_strength": "UNSPECIFIED",
+      "normative_subject": "UNSPECIFIED_IN_SOURCE",
+      "actor": "UNSPECIFIED_IN_SOURCE",
+      "action": "Document identity: stable contract ID, title, revision, accountable owner role and canonical location.",
+      "object_scope": "Bounded by NCGS §29.1 and the exact source excerpt; no broader scope inferred.",
+      "conditions": [],
+      "exceptions": [],
+      "applicability": "UNRESOLVED_FROM_ISOLATED_CANDIDATE; inspect the attached exact context range and full source clause.",
+      "related_ncves_requirement_id": "NCVES-ROADMAP-TRACEABILITY",
+      "phase_candidate": "PH-05",
+      "gate_candidate": "ROADMAP-GATE-09",
+      "acceptance_criterion": "Atomic obligation mapped or justified NOT APPLICABLE with exact rationale.",
+      "test_id": "NCVES-RM-NCGS-OBL-0137",
+      "evidence_requirement": [
+        "Exact pinned source bytes and blob identity",
+        "Source locator and candidate-to-atom mapping",
+        "Test observation and retained review evidence",
+        "Independent Auditor disposition"
+      ],
+      "ambiguity_flag": false,
+      "atomicity_rationale": "Split at independent sentence/semicolon boundaries while preserving exact source wording.",
+      "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
+      "applicability_status": "PENDING_INDEPENDENT_CONTEXT_REVIEW",
+      "actor_status": "ACTOR_NOT_EXPLICIT_IN_CANDIDATE",
+      "atom_review_questions": [
+        "Is the normative actor explicit in the complete clause?",
+        "Does the full clause add conditions, exceptions or scope limits?",
+        "Is this one independently testable obligation, or should it be split/merged?",
+        "Does the source define applicability beyond the NCGS contract-system default?"
+      ],
+      "retirement_reason": "Non-normative heading/list-number fragment created by heuristic sentence segmentation; retained as a retired identity and excluded from requirement atom count."
+    }
+  ]
 }

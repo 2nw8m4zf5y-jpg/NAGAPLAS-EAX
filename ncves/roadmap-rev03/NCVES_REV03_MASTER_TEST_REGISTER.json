@@ -1,7 +1,7 @@
 {
   "schema_version": "0.3",
   "register_id": "NCVES_REV03_MASTER_TEST_REGISTER",
-  "revision": "0.3",
+  "revision": "0.3.1",
   "status": "FROZEN FOR REV0.3 CANDIDATE / DRAFT / NOT APPROVED",
   "classification": "NON_NORMATIVE_ENGINEERING_TEST_SPECIFICATION",
   "source_baseline": {
@@ -8462,7 +8462,6 @@
       "execution_status": "NOT EXECUTED",
       "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED",
       "related_requirement_ids": [
-        "NCGS-REQ-0001",
         "NCGS-REQ-0002",
         "NCGS-REQ-0003",
         "NCGS-REQ-0004"
@@ -20168,7 +20167,6 @@
       "execution_status": "NOT EXECUTED",
       "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED",
       "related_requirement_ids": [
-        "NCGS-REQ-0248",
         "NCGS-REQ-0249",
         "NCGS-REQ-0250",
         "NCGS-REQ-0251"
@@ -21109,8 +21107,6 @@
       "execution_status": "NOT EXECUTED",
       "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED",
       "related_requirement_ids": [
-        "NCGS-REQ-0279",
-        "NCGS-REQ-0280",
         "NCGS-REQ-0281",
         "NCGS-REQ-0282",
         "NCGS-REQ-0283"
@@ -22482,6 +22478,7 @@
     "Four governance tests are added.",
     "No test has been run in this engineering authoring operation.",
     "No NCGS AC conformance result is claimed.",
-    "Frozen definitions and future execution results are separate artifacts."
+    "Frozen definitions and future execution results are separate artifacts.",
+    "Register refinement 0.3.1 updates NCGS obligation-to-atom links after atomization revision 0.2; no test definitions or execution statuses were changed."
   ]
 }

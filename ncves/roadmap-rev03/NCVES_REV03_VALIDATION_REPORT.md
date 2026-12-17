@@ -1,39 +1,41 @@
 # NCVES Rev0.3 Engineering Validation Report
 
-**Status:** STRUCTURAL AUTHORING VALIDATION / NOT INDEPENDENT AUDIT  
+**Status:** STRUCTURAL / TRACEABILITY AUTHORING VALIDATION; NOT INDEPENDENT AUDIT  
 **Candidate:** Documents commit ce7a1bc96f96a364f51e7656f49a04db9e8757ff, blob 26466bc925c9cf2a4781671024bd00344413a4fe.
 
-## Validation observations
+## Roadmap checks
 
-- Roadmap candidate: read-back verified at the exact blob SHA.
-- Roadmap revision metadata and predecessor pin: present.
-- ODR-001…005 positions: represented; no owner decision changed.
-- AC-018: remains BLOCKED / NOT EXECUTED.
-- Normative Mode: OFF.
-- Finite register freeze, Change Request and mission-closure controls: present.
-- Blocked-work isolation: present.
-- All eight audit finding IDs are represented with their engineering disposition.
+- Rev0.3 metadata and Rev0.2 predecessor identity: VERIFIED by exact file read-back.
+- ODR-001…005 positions represented without changing the owner register.
+- AC-018 remains BLOCKED / NOT EXECUTED.
+- Normative Mode remains OFF.
+- Freeze, Change Request, finite mission closure and blocked-work isolation controls present.
+- All AUD-001…008 dispositions represented.
 
-## Atomization checks
+## NCGS atomization checks
 
 - Source-line candidates: 138 / expected 138.
-- Provisional requirement atoms: 287.
-- Unique atom IDs: 287.
-- Candidates with explicit dispositions: 138.
+- Active provisional atoms: 283.
+- Retired non-requirement fragments preserved: 4.
+- Unique active atom IDs: 283.
 - Context-only candidates: 7.
-- All candidates retain source line and exact pinned source context.
+- Ambiguous candidates: 60.
+- Exact source context captured for all 138 candidates.
+- Enumerated list/table items retained as exact context.
 - Independent semantic review: PENDING.
+
+The atomization is an Engineering-authored decomposition aid. It is not an independently verified semantic interpretation. Ambiguous applicability, actor attribution and list decomposition remain explicit Auditor review points.
 
 ## Master Test Register checks
 
-- Total tests: 250 / expected 250.
+- Tests: 250.
 - Unique test IDs: 250.
-- Tests with exact source bindings: 250.
-- Tests with full oracle/observation metadata: 250.
+- Exact source bindings: 250.
+- Complete oracle/observation metadata: 250.
 - Unresolved mandate namespace placeholders: 0.
-- Execution status: all 250 tests NOT EXECUTED.
-- Register freeze: FROZEN FOR REV0.3 CANDIDATE; post-freeze changes require a Change Request and a new register revision.
+- Execution: all 250 tests NOT EXECUTED.
+- Freeze: FROZEN; post-freeze changes require an approved Change Request and a new register revision.
 
-## Limitations and non-claims
+## Non-claims
 
-This report records deterministic authoring/structure checks only. It does not establish semantic completeness, test PASS, NCGS conformance or independent audit. No NCGS source text was changed. AC-018 remains BLOCKED / NOT EXECUTED. Normative Mode remains OFF. Owner acceptance is NOT GRANTED.
+No test PASS is claimed. No NCGS AC conformance is claimed. No independent audit is claimed. No NCGS source was changed. AC-018 remains BLOCKED. Normative Mode remains OFF. Owner acceptance is NOT GRANTED.
