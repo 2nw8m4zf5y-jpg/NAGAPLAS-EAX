@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261217-ncves-roadmap-user-0041",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261217-ncves-roadmap-41",
+  "sequence": 41,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-17T07:18:31.151Z",
+  "previous_record_id": "rec-20261217-ncgs-progress-asst-0040",
+  "previous_record_blob_sha": "c2db62a60a4d5de8863641229e28c04ca369b02c",
+  "content_format": "text/markdown",
+  "content": "Хорошо, создай дорожную карту ncves используя полностью ncgs, и создай в репозиторию documents, папку «дорожные карты контрактов», и создай там канонический файл дорожной карты ncves, в этой папке будем хранить канонические дорожные карты"
+}

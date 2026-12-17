@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261217-ncves-roadmap-asst-0042",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261217-ncves-roadmap-41",
+  "sequence": 42,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-17T07:18:31.151Z",
+  "previous_record_id": "rec-20261217-ncves-roadmap-user-0041",
+  "previous_record_blob_sha": null,
+  "content_format": "text/markdown",
+  "content": "Создал дорожную карту NCVES Rev0.1 и подготовил её в репозитории Documents.\n\n**Файл:**\n`дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.1.md`\n\n[Открыть файл в GitHub](https://github.com/2nw8m4zf5y-jpg/Documents/blob/roadmaps/contract-roadmaps-bootstrap-20261217/%D0%B4%D0%BE%D1%80%D0%BE%D0%B6%D0%BD%D1%8B%D0%B5%20%D0%BA%D0%B0%D1%80%D1%82%D1%8B%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%D0%BE%D0%B2/NCVES_Contract_Roadmap_Rev0.1.md)\n\n### Что вошло в дорожную карту\n\n- Полная карта NCGS Rev0.3.2, §§0–29.\n- Все 22 критерия NCGS-AC-001…022 с целевыми доказательствами.\n- Все 20 исследовательских артефактов NCVES-001…020.\n- Все 12 исследовательских Gate NCVES.\n- Поэтапное завершение NCGS с помощью ограниченного NCVES Research Mode.\n- Отдельный этап нормативного обновления NCVES после утверждения и активации NCGS.\n- Правила хранения будущих канонических дорожных карт в общей папке.\n\n**Важное разграничение:** дорожная карта имеет статус DRAFT / NOT APPROVED. NCGS Rev0.3.2 использован полностью как источник планирования, но его утверждение и активация не предполагаются. Временный мандат на запуск Research Mode также пока не создан и не утверждён.\n\n### GitHub\n\n- Ветка: `roadmaps/contract-roadmaps-bootstrap-20261217`\n- Коммит: `4b31f6ac68ace5670d7766883849a557c64b19f3`\n- Blob файла: `57ac3a1b873e8aff555ae500aa503398c8b1dc51`\n- PR: [#8](https://github.com/2nw8m4zf5y-jpg/Documents/pull/8), OPEN / DRAFT.\n- Файл прочитан обратно из GitHub; SHA совпал.\n- `main` не изменялся, PR не сливался.\n\nПапка и файл уже существуют в отдельной ветке и представлены на рассмотрение через PR #8. После принятия PR эта папка станет общей точкой хранения канонических дорожных карт."
+}
