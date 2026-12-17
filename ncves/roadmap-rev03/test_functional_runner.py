@@ -3,6 +3,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 import functional_runner as runner
 from adapters.dep01 import observe_dep01
+from ncves.engine.dependency_graph import cyclic_edges, strongly_connected_components
 
 class FunctionalRunnerTests(unittest.TestCase):
  def test_template_fixture_reference_is_not_executable_path(self):
@@ -73,5 +74,38 @@ class FunctionalRunnerTests(unittest.TestCase):
    self.assertIsNone(evidence["oracle_result"])
    self.assertIn("NOT VERIFIED",evidence["independent_verification"])
    self.assertEqual(evidence["observation"]["strongly_connected_components"],[["A","B"]])
+
+
+ def test_scc_acyclic_graph_has_no_cyclic_component(self):
+  edges=[{"id":"e1","source_node":"A","target_node":"B"},{"id":"e2","source_node":"B","target_node":"C"}]
+  self.assertEqual(strongly_connected_components(["A","B","C","ISOLATED"],edges),[])
+  self.assertEqual(cyclic_edges(edges),[])
+
+ def test_scc_self_loop_is_a_cyclic_singleton(self):
+  edges=[{"id":"self","source_node":"A","target_node":"A"}]
+  self.assertEqual(strongly_connected_components(["A"],edges),[["A"]])
+  self.assertEqual([x["id"] for x in cyclic_edges(edges)],["self"])
+
+ def test_scc_disjoint_components_exclude_bridge_edge(self):
+  edges=[
+   {"id":"ab","source_node":"A","target_node":"B"},
+   {"id":"ba","source_node":"B","target_node":"A"},
+   {"id":"bc","source_node":"B","target_node":"C"},
+   {"id":"cd","source_node":"C","target_node":"D"},
+   {"id":"dc","source_node":"D","target_node":"C"},
+  ]
+  self.assertEqual(strongly_connected_components(["A","B","C","D"],edges),[["A","B"],["C","D"]])
+  self.assertEqual([x["id"] for x in cyclic_edges(edges)],["ab","ba","cd","dc"])
+
+ def test_scc_overlapping_cycles_merge_into_one_component(self):
+  edges=[
+   {"id":"ab","source_node":"A","target_node":"B"},
+   {"id":"bc","source_node":"B","target_node":"C"},
+   {"id":"ca","source_node":"C","target_node":"A"},
+   {"id":"ad","source_node":"A","target_node":"D"},
+   {"id":"da","source_node":"D","target_node":"A"},
+  ]
+  self.assertEqual(strongly_connected_components(["A","B","C","D"],edges),[["A","B","C","D"]])
+  self.assertEqual([x["id"] for x in cyclic_edges(edges)],["ab","ad","bc","ca","da"])
 
 if __name__=="__main__": unittest.main()
