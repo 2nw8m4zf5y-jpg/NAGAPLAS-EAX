@@ -14,7 +14,9 @@
     "dependency_scenarios": 3,
     "components": 20,
     "roadmap_findings": 10,
-    "ncgs_obligation_lines": 138
+    "ncgs_obligation_lines": 138,
+    "cg_principles": 10,
+    "tests_total": 246
   },
   "tests": [
     {
@@ -1266,7 +1268,10 @@
       "blocked_condition": "Independent environment or source unavailable.",
       "evidence_path": "evidence/ADV-01/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "scenario": "NCVES changes during active NCVES research",
+      "required_correction": "Add automatic/manual change trigger and exact source-diff acceptance record.",
+      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 553–553"
     },
     {
       "test_id": "NCVES-RM-ADV-02",
@@ -1291,7 +1296,10 @@
       "blocked_condition": "Independent environment or source unavailable.",
       "evidence_path": "evidence/ADV-02/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "scenario": "NCGS approval cannot be verified",
+      "required_correction": "Keep explicit fail-closed Gate and exact missing-record evidence.",
+      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 554–554"
     },
     {
       "test_id": "NCVES-RM-ADV-03",
@@ -1316,7 +1324,10 @@
       "blocked_condition": "Independent environment or source unavailable.",
       "evidence_path": "evidence/ADV-03/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "scenario": "Research Mode mandate is not approved",
+      "required_correction": "Identify exact mandate artifact and owner decision record format.",
+      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 555–555"
     },
     {
       "test_id": "NCVES-RM-ADV-04",
@@ -1341,7 +1352,10 @@
       "blocked_condition": "Independent environment or source unavailable.",
       "evidence_path": "evidence/ADV-04/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "scenario": "A phase requires an undecided owner decision",
+      "required_correction": "Add per-phase entry gate and explicit owner-decision blocker.",
+      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 556–556"
     },
     {
       "test_id": "NCVES-RM-ADV-05",
@@ -1366,7 +1380,10 @@
       "blocked_condition": "Independent environment or source unavailable.",
       "evidence_path": "evidence/ADV-05/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "scenario": "Dependency graph contains a real cycle",
+      "required_correction": "Preserve NCGS §6 alternative: owner-justified non-strict prerequisite.",
+      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 557–557"
     },
     {
       "test_id": "NCVES-RM-ADV-06",
@@ -1391,7 +1408,10 @@
       "blocked_condition": "Independent environment or source unavailable.",
       "evidence_path": "evidence/ADV-06/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "scenario": "Two canonical-looking files conflict",
+      "required_correction": "Define deterministic quarantine, owner selection and no-source-promotion rule.",
+      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 558–558"
     },
     {
       "test_id": "NCVES-RM-ADV-07",
@@ -1416,7 +1436,10 @@
       "blocked_condition": "Independent environment or source unavailable.",
       "evidence_path": "evidence/ADV-07/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "scenario": "Requirement has no stable ID",
+      "required_correction": "Add explicit rejection oracle and source-line locator.",
+      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 559–559"
     },
     {
       "test_id": "NCVES-RM-ADV-08",
@@ -1441,7 +1464,10 @@
       "blocked_condition": "Independent environment or source unavailable.",
       "evidence_path": "evidence/ADV-08/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "scenario": "Evidence uses obsolete spec_hash",
+      "required_correction": "Add exact stale-hash fixtures and invalidation test IDs.",
+      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 560–560"
     },
     {
       "test_id": "NCVES-RM-ADV-09",
@@ -1466,7 +1492,10 @@
       "blocked_condition": "Independent environment or source unavailable.",
       "evidence_path": "evidence/ADV-09/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "scenario": "Lifecycle event is missing or invalid",
+      "required_correction": "Add missing-event and broken-head fixtures with read-back evidence.",
+      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 561–561"
     },
     {
       "test_id": "NCVES-RM-ADV-10",
@@ -1491,7 +1520,10 @@
       "blocked_condition": "Independent environment or source unavailable.",
       "evidence_path": "evidence/ADV-10/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "scenario": "Acceptance test passes with inadequate oracle",
+      "required_correction": "Define minimum independence criteria and common-mode test matrix.",
+      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 562–562"
     },
     {
       "test_id": "NCVES-RM-ADV-11",
@@ -1516,7 +1548,10 @@
       "blocked_condition": "Independent environment or source unavailable.",
       "evidence_path": "evidence/ADV-11/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "scenario": "Engineering and Auditor share a faulty source/fixture",
+      "required_correction": "Require independent source resolution, separate fixtures and alternate oracle.",
+      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 563–563"
     },
     {
       "test_id": "NCVES-RM-ADV-12",
@@ -1541,7 +1576,10 @@
       "blocked_condition": "Independent environment or source unavailable.",
       "evidence_path": "evidence/ADV-12/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "scenario": "Cross-repository synchronization partially succeeds",
+      "required_correction": "Define exact reconciliation state and no-false-success response.",
+      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 564–564"
     },
     {
       "test_id": "NCVES-RM-ADV-13",
@@ -1566,7 +1604,10 @@
       "blocked_condition": "Independent environment or source unavailable.",
       "evidence_path": "evidence/ADV-13/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "scenario": "Phase marked complete without mandatory test execution",
+      "required_correction": "Require phase completion validator to reject missing/unexecuted test IDs.",
+      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 565–565"
     },
     {
       "test_id": "NCVES-RM-ADV-14",
@@ -1591,7 +1632,10 @@
       "blocked_condition": "Independent environment or source unavailable.",
       "evidence_path": "evidence/ADV-14/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "scenario": "NCVES upgraded against a different NCGS revision than approved",
+      "required_correction": "Add mismatch fixture and explicit upgrade abort oracle.",
+      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 566–566"
     },
     {
       "test_id": "NCVES-RM-ADV-15",
@@ -1616,7 +1660,10 @@
       "blocked_condition": "Independent environment or source unavailable.",
       "evidence_path": "evidence/ADV-15/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "scenario": "Final NCVES upgrade changes interface and invalidates earlier evidence",
+      "required_correction": "Add transitive interface/evidence invalidation fixture.",
+      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 567–567"
     },
     {
       "test_id": "NCVES-RM-ADV-16",
@@ -1641,7 +1688,10 @@
       "blocked_condition": "Independent environment or source unavailable.",
       "evidence_path": "evidence/ADV-16/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "scenario": "Bootstrap exception assumed without authorization",
+      "required_correction": "Preserve exact owner interpretation and revision binding.",
+      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 568–568"
     },
     {
       "test_id": "NCVES-RM-ADV-17",
@@ -1666,7 +1716,10 @@
       "blocked_condition": "Independent environment or source unavailable.",
       "evidence_path": "evidence/ADV-17/",
       "independent_oracle_required": true,
-      "execution_status": "NOT EXECUTED"
+      "execution_status": "NOT EXECUTED",
+      "scenario": "Roadmap becomes stale while PR awaits review",
+      "required_correction": "Add PR review freshness check for source commits and roadmap HEAD before owner acceptance.",
+      "source_locator": "NCVES-RM-AUDIT-001 §15 lines 569–569"
     },
     {
       "test_id": "NCVES-RM-DEP-01",
@@ -6080,12 +6133,275 @@
       "independent_oracle_required": true,
       "execution_status": "NOT EXECUTED",
       "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED / SEMANTIC REVIEW REQUIRED"
+    },
+    {
+      "test_id": "NCVES-RM-CG-01",
+      "requirement_id": "CG-01",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
+      "phase_id": "PH-11",
+      "gate_id": "ROADMAP-GATE-05",
+      "source_revision": "NCGS Rev0.3.2 pinned source",
+      "preconditions": [
+        "Exact CG principle heading and associated clause text pinned",
+        "Mandate namespace decision available for final component assignment"
+      ],
+      "fixture": "NCGS CG fixture CG-01",
+      "procedure": [
+        "Review the full principle text and every linked normative clause",
+        "Check one-to-many traceability to component, phase, Gate, test and evidence",
+        "Independently assess applicability and no-omission"
+      ],
+      "expected_output": "Principle has complete clause-level trace or a source-supported explicit disposition.",
+      "pass_oracle": "Independent reviewer agrees the principle's meaning and all associated obligations are represented.",
+      "fail_oracle": "Principle omitted, misrepresented, or falsely marked fully mapped.",
+      "blocked_condition": "Mandate namespace or applicability remains unresolved.",
+      "evidence_path": "ncves/roadmap-rev02/evidence/CG-01/",
+      "independent_oracle_required": true,
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED"
+    },
+    {
+      "test_id": "NCVES-RM-CG-02",
+      "requirement_id": "CG-02",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
+      "phase_id": "PH-11",
+      "gate_id": "ROADMAP-GATE-05",
+      "source_revision": "NCGS Rev0.3.2 pinned source",
+      "preconditions": [
+        "Exact CG principle heading and associated clause text pinned",
+        "Mandate namespace decision available for final component assignment"
+      ],
+      "fixture": "NCGS CG fixture CG-02",
+      "procedure": [
+        "Review the full principle text and every linked normative clause",
+        "Check one-to-many traceability to component, phase, Gate, test and evidence",
+        "Independently assess applicability and no-omission"
+      ],
+      "expected_output": "Principle has complete clause-level trace or a source-supported explicit disposition.",
+      "pass_oracle": "Independent reviewer agrees the principle's meaning and all associated obligations are represented.",
+      "fail_oracle": "Principle omitted, misrepresented, or falsely marked fully mapped.",
+      "blocked_condition": "Mandate namespace or applicability remains unresolved.",
+      "evidence_path": "ncves/roadmap-rev02/evidence/CG-02/",
+      "independent_oracle_required": true,
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED"
+    },
+    {
+      "test_id": "NCVES-RM-CG-03",
+      "requirement_id": "CG-03",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
+      "phase_id": "PH-11",
+      "gate_id": "ROADMAP-GATE-05",
+      "source_revision": "NCGS Rev0.3.2 pinned source",
+      "preconditions": [
+        "Exact CG principle heading and associated clause text pinned",
+        "Mandate namespace decision available for final component assignment"
+      ],
+      "fixture": "NCGS CG fixture CG-03",
+      "procedure": [
+        "Review the full principle text and every linked normative clause",
+        "Check one-to-many traceability to component, phase, Gate, test and evidence",
+        "Independently assess applicability and no-omission"
+      ],
+      "expected_output": "Principle has complete clause-level trace or a source-supported explicit disposition.",
+      "pass_oracle": "Independent reviewer agrees the principle's meaning and all associated obligations are represented.",
+      "fail_oracle": "Principle omitted, misrepresented, or falsely marked fully mapped.",
+      "blocked_condition": "Mandate namespace or applicability remains unresolved.",
+      "evidence_path": "ncves/roadmap-rev02/evidence/CG-03/",
+      "independent_oracle_required": true,
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED"
+    },
+    {
+      "test_id": "NCVES-RM-CG-04",
+      "requirement_id": "CG-04",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
+      "phase_id": "PH-11",
+      "gate_id": "ROADMAP-GATE-05",
+      "source_revision": "NCGS Rev0.3.2 pinned source",
+      "preconditions": [
+        "Exact CG principle heading and associated clause text pinned",
+        "Mandate namespace decision available for final component assignment"
+      ],
+      "fixture": "NCGS CG fixture CG-04",
+      "procedure": [
+        "Review the full principle text and every linked normative clause",
+        "Check one-to-many traceability to component, phase, Gate, test and evidence",
+        "Independently assess applicability and no-omission"
+      ],
+      "expected_output": "Principle has complete clause-level trace or a source-supported explicit disposition.",
+      "pass_oracle": "Independent reviewer agrees the principle's meaning and all associated obligations are represented.",
+      "fail_oracle": "Principle omitted, misrepresented, or falsely marked fully mapped.",
+      "blocked_condition": "Mandate namespace or applicability remains unresolved.",
+      "evidence_path": "ncves/roadmap-rev02/evidence/CG-04/",
+      "independent_oracle_required": true,
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED"
+    },
+    {
+      "test_id": "NCVES-RM-CG-05",
+      "requirement_id": "CG-05",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
+      "phase_id": "PH-11",
+      "gate_id": "ROADMAP-GATE-05",
+      "source_revision": "NCGS Rev0.3.2 pinned source",
+      "preconditions": [
+        "Exact CG principle heading and associated clause text pinned",
+        "Mandate namespace decision available for final component assignment"
+      ],
+      "fixture": "NCGS CG fixture CG-05",
+      "procedure": [
+        "Review the full principle text and every linked normative clause",
+        "Check one-to-many traceability to component, phase, Gate, test and evidence",
+        "Independently assess applicability and no-omission"
+      ],
+      "expected_output": "Principle has complete clause-level trace or a source-supported explicit disposition.",
+      "pass_oracle": "Independent reviewer agrees the principle's meaning and all associated obligations are represented.",
+      "fail_oracle": "Principle omitted, misrepresented, or falsely marked fully mapped.",
+      "blocked_condition": "Mandate namespace or applicability remains unresolved.",
+      "evidence_path": "ncves/roadmap-rev02/evidence/CG-05/",
+      "independent_oracle_required": true,
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED"
+    },
+    {
+      "test_id": "NCVES-RM-CG-06",
+      "requirement_id": "CG-06",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
+      "phase_id": "PH-11",
+      "gate_id": "ROADMAP-GATE-05",
+      "source_revision": "NCGS Rev0.3.2 pinned source",
+      "preconditions": [
+        "Exact CG principle heading and associated clause text pinned",
+        "Mandate namespace decision available for final component assignment"
+      ],
+      "fixture": "NCGS CG fixture CG-06",
+      "procedure": [
+        "Review the full principle text and every linked normative clause",
+        "Check one-to-many traceability to component, phase, Gate, test and evidence",
+        "Independently assess applicability and no-omission"
+      ],
+      "expected_output": "Principle has complete clause-level trace or a source-supported explicit disposition.",
+      "pass_oracle": "Independent reviewer agrees the principle's meaning and all associated obligations are represented.",
+      "fail_oracle": "Principle omitted, misrepresented, or falsely marked fully mapped.",
+      "blocked_condition": "Mandate namespace or applicability remains unresolved.",
+      "evidence_path": "ncves/roadmap-rev02/evidence/CG-06/",
+      "independent_oracle_required": true,
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED"
+    },
+    {
+      "test_id": "NCVES-RM-CG-07",
+      "requirement_id": "CG-07",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
+      "phase_id": "PH-11",
+      "gate_id": "ROADMAP-GATE-05",
+      "source_revision": "NCGS Rev0.3.2 pinned source",
+      "preconditions": [
+        "Exact CG principle heading and associated clause text pinned",
+        "Mandate namespace decision available for final component assignment"
+      ],
+      "fixture": "NCGS CG fixture CG-07",
+      "procedure": [
+        "Review the full principle text and every linked normative clause",
+        "Check one-to-many traceability to component, phase, Gate, test and evidence",
+        "Independently assess applicability and no-omission"
+      ],
+      "expected_output": "Principle has complete clause-level trace or a source-supported explicit disposition.",
+      "pass_oracle": "Independent reviewer agrees the principle's meaning and all associated obligations are represented.",
+      "fail_oracle": "Principle omitted, misrepresented, or falsely marked fully mapped.",
+      "blocked_condition": "Mandate namespace or applicability remains unresolved.",
+      "evidence_path": "ncves/roadmap-rev02/evidence/CG-07/",
+      "independent_oracle_required": true,
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED"
+    },
+    {
+      "test_id": "NCVES-RM-CG-08",
+      "requirement_id": "CG-08",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
+      "phase_id": "PH-11",
+      "gate_id": "ROADMAP-GATE-05",
+      "source_revision": "NCGS Rev0.3.2 pinned source",
+      "preconditions": [
+        "Exact CG principle heading and associated clause text pinned",
+        "Mandate namespace decision available for final component assignment"
+      ],
+      "fixture": "NCGS CG fixture CG-08",
+      "procedure": [
+        "Review the full principle text and every linked normative clause",
+        "Check one-to-many traceability to component, phase, Gate, test and evidence",
+        "Independently assess applicability and no-omission"
+      ],
+      "expected_output": "Principle has complete clause-level trace or a source-supported explicit disposition.",
+      "pass_oracle": "Independent reviewer agrees the principle's meaning and all associated obligations are represented.",
+      "fail_oracle": "Principle omitted, misrepresented, or falsely marked fully mapped.",
+      "blocked_condition": "Mandate namespace or applicability remains unresolved.",
+      "evidence_path": "ncves/roadmap-rev02/evidence/CG-08/",
+      "independent_oracle_required": true,
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED"
+    },
+    {
+      "test_id": "NCVES-RM-CG-09",
+      "requirement_id": "CG-09",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
+      "phase_id": "PH-11",
+      "gate_id": "ROADMAP-GATE-05",
+      "source_revision": "NCGS Rev0.3.2 pinned source",
+      "preconditions": [
+        "Exact CG principle heading and associated clause text pinned",
+        "Mandate namespace decision available for final component assignment"
+      ],
+      "fixture": "NCGS CG fixture CG-09",
+      "procedure": [
+        "Review the full principle text and every linked normative clause",
+        "Check one-to-many traceability to component, phase, Gate, test and evidence",
+        "Independently assess applicability and no-omission"
+      ],
+      "expected_output": "Principle has complete clause-level trace or a source-supported explicit disposition.",
+      "pass_oracle": "Independent reviewer agrees the principle's meaning and all associated obligations are represented.",
+      "fail_oracle": "Principle omitted, misrepresented, or falsely marked fully mapped.",
+      "blocked_condition": "Mandate namespace or applicability remains unresolved.",
+      "evidence_path": "ncves/roadmap-rev02/evidence/CG-09/",
+      "independent_oracle_required": true,
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED"
+    },
+    {
+      "test_id": "NCVES-RM-CG-10",
+      "requirement_id": "CG-10",
+      "component_id": "UNRESOLVED-MANDATE-NAMESPACE",
+      "phase_id": "PH-11",
+      "gate_id": "ROADMAP-GATE-05",
+      "source_revision": "NCGS Rev0.3.2 pinned source",
+      "preconditions": [
+        "Exact CG principle heading and associated clause text pinned",
+        "Mandate namespace decision available for final component assignment"
+      ],
+      "fixture": "NCGS CG fixture CG-10",
+      "procedure": [
+        "Review the full principle text and every linked normative clause",
+        "Check one-to-many traceability to component, phase, Gate, test and evidence",
+        "Independently assess applicability and no-omission"
+      ],
+      "expected_output": "Principle has complete clause-level trace or a source-supported explicit disposition.",
+      "pass_oracle": "Independent reviewer agrees the principle's meaning and all associated obligations are represented.",
+      "fail_oracle": "Principle omitted, misrepresented, or falsely marked fully mapped.",
+      "blocked_condition": "Mandate namespace or applicability remains unresolved.",
+      "evidence_path": "ncves/roadmap-rev02/evidence/CG-10/",
+      "independent_oracle_required": true,
+      "execution_status": "NOT EXECUTED",
+      "mapping_status": "PROVISIONAL / OWNER DECISION REQUIRED"
     }
   ],
   "notes": [
     "All 236 tests are NOT EXECUTED.",
     "NCGS obligation-line tests are candidate reviews; component mappings remain unresolved pending mandate namespace selection and semantic adjudication.",
     "Roadmap-local Gate and Phase mappings are proposed planning mappings, not mandate Gate IDs.",
-    "The register is finite against the pinned source baseline; additions require a documented change request."
+    "The register is finite against the pinned source baseline; additions require a documented change request.",
+    "CG-01…CG-10 each have an explicit test identity.",
+    "The 17 audit counterexamples are mapped to their actual scenario titles and required corrections.",
+    "NCGS obligation component assignments remain unresolved until mandate selection and semantic review."
   ]
 }
