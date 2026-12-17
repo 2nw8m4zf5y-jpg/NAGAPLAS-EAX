@@ -130,3 +130,13 @@ The consolidated package explicitly requests an owner disposition for the four-r
 - DEP-01 fixture schema/hash test PASS; inventory: 1 materialized, 167 missing concrete payloads, 82 templates, 0 invalid.
 - Functional execution 0/250; independent verification 0/250; locator semantic support 0/17.
 - Artifact ID `17133828313`, SHA-256 `2aa48c1a96954f4376bd34f93974fdb6ecb2779d7c2dca2bb0ee052d93e5ada7`; preflight report SHA-256 `977312461ef8008f8a82dc26743be65fc6d45e8ebf6f39301d226001287724a8`.
+
+
+## Owner-authorized NCVES Rev0.3.3 execution
+
+- Owner decision record: `ncves/roadmap-rev03/NCVES-REV033-OWNER-DECISION-RECORD-001.md`.
+- Successor Master Test Register Rev0.3.2: blob `d741c5604ab8c32c03fa821eda8a22b6624bafe9`; frozen Rev0.3.1 parent remains `92368014d371a1a1ac90daca9be4af2d2c8762c6`.
+- DEP-01 synthetic fixture: blob `5f19a0f7b0f7634369439fabb34e039a0bd5cd03`; payload SHA-256 `15e6a9fe20f93c1276f278b2f399335c553811c851ee58a8de7bac0d6220362c`.
+- CI #18: run `50092618848`, code SHA `9d0a9a9eb33390a04b11e97ccfe7ff4e8fefd3e8`, 21/21 regressions and 250/250 structural preflight PASS. Artifact `17133828313`, SHA-256 `2aa48c1a96954f4376bd34f93974fdb6ecb2779d7c2dca2bb0ee052d93e5ada7`.
+- Functional execution remains 0/250; independent verification remains 0/250; no Gate PASS, normative change or NCVES completion is claimed.
+- Derived matrices v0.5 reconcile GOV-001…004 with successor metadata; cross-artifact consistency regression added for CI #19.

@@ -85,3 +85,12 @@ The consolidated owner package now includes an explicit ACCEPT / REJECT / DEFER 
 - DEP-01 fixture schema and canonical payload hash validated; fixture inventory reports 1 materialized, 167 missing concrete payloads, 82 template references, 0 invalid.
 - Functional execution remains 0/250; independent verification remains 0/250; locator semantic support remains 0/17.
 - Artifact ID `17133828313`, ZIP SHA-256 `2aa48c1a96954f4376bd34f93974fdb6ecb2779d7c2dca2bb0ee052d93e5ada7`; generated preflight report SHA-256 `977312461ef8008f8a82dc26743be65fc6d45e8ebf6f39301d226001287724a8`.
+
+
+## 2026-12-17 — Owner-authorized execution reconciliation v0.5
+
+- Reconciled the 250-row readiness matrix and disposition register against successor Master Test Register Rev0.3.2.
+- Corrected GOV-001…004 derived rows: all four successor records contain `independent_oracle_required: true`; structural status is complete; independent review remains pending.
+- Published fixture-readiness register v0.2 recording DEP-01 synthetic fixture validation by CI #18; this does not assert a production dependency or functional execution.
+- Added regression coverage for matrix/disposition/register consistency, owner-approved categories, DEP-01 fixture identity and non-promotion of execution states.
+- CI #18 remains bound to code SHA `9d0a9a9eb33390a04b11e97ccfe7ff4e8fefd3e8`; the new regression is scheduled for CI #19.
