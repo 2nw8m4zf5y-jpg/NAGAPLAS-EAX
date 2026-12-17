@@ -1,0 +1,501 @@
+{
+  "crosswalk_id": "NCVES-REV03-LOCATOR-ENGINEERING-CROSSWALK-001",
+  "revision": "0.1",
+  "classification": "NON_NORMATIVE_ENGINEERING_PRELIMINARY_REVIEW",
+  "register_revision": "0.3.2",
+  "register_blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+  "locator_source_commit": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+  "locator_source_blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+  "current_roadmap_commit": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+  "current_roadmap_blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe",
+  "summary": {
+    "locators_content_integrity_verified": 17,
+    "registered_scenario_exact_matches": 16,
+    "registered_scenario_mismatches": 1,
+    "required_correction_semantic_matches": 17,
+    "current_candidate_preliminary_supported": 8,
+    "current_candidate_preliminary_partial": 9,
+    "independent_auditor_dispositions": 0,
+    "independent_semantic_support_verified": 0
+  },
+  "findings": [
+    {
+      "id": "LOCATOR-MISMATCH-ADV-01",
+      "severity": "MATERIAL",
+      "test_id": "NCVES-RM-ADV-01",
+      "source_line": 553,
+      "register_scenario": "NCVES changes during active NCVES research",
+      "source_trigger": "NCGS changes during active NCVES research",
+      "required_action": "Auditor to determine whether the test scenario or locator binding is defective; do not mutate frozen register without approved Change Request."
+    },
+    {
+      "id": "LOCATOR-TEXT-VARIANT-ADV-12",
+      "severity": "EDITORIAL_ONLY",
+      "test_id": "NCVES-RM-ADV-12",
+      "source_line": 564,
+      "details": "Required correction uses 'no-false-success'; source uses 'no false-success'. Normalized semantic text matches."
+    }
+  ],
+  "distinction": "The 16/17 scenario-row matches and 17/17 correction matches are Engineering's source-alignment checks only. They are not independent semantic support verdicts. The current-roadmap labels SUPPORTED/PARTIAL are preliminary text crosswalks, not Auditor dispositions.",
+  "locators": [
+    {
+      "test_id": "NCVES-RM-ADV-01",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 553
+      },
+      "registered_scenario": "NCVES changes during active NCVES research",
+      "source_trigger": "NCGS changes during active NCVES research",
+      "scenario_exact_match": false,
+      "source_roadmap_response": "§1.4 source-change rule; Phase 13 revalidation",
+      "source_assessment": "COVERED",
+      "registered_required_correction": "Add automatic/manual change trigger and exact source-diff acceptance record.",
+      "source_missing_control": "Add automatic/manual change trigger and exact source-diff acceptance record",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 1 | NCGS changes during active NCVES research | §1.4 source-change rule; Phase 13 revalidation | COVERED | Add automatic/manual change trigger and exact source-diff acceptance record |",
+      "current_candidate_preliminary": "PARTIAL",
+      "current_candidate_refs": [
+        "§13, lines 194, 198"
+      ],
+      "current_candidate_rationale": "Source drift and revalidation are addressed, but the locator trigger says NCGS changes while the frozen test scenario says NCVES changes; the exact source-diff acceptance record is not located.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false
+    },
+    {
+      "test_id": "NCVES-RM-ADV-02",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 554
+      },
+      "registered_scenario": "NCGS approval cannot be verified",
+      "source_trigger": "NCGS approval cannot be verified",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "Phase 0 preserves UNKNOWN; Phase 12 requires valid active baseline",
+      "source_assessment": "COVERED",
+      "registered_required_correction": "Keep explicit fail-closed Gate and exact missing-record evidence.",
+      "source_missing_control": "Keep explicit fail-closed Gate and exact missing-record evidence",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 2 | NCGS approval cannot be verified | Phase 0 preserves UNKNOWN; Phase 12 requires valid active baseline | COVERED | Keep explicit fail-closed Gate and exact missing-record evidence |",
+      "current_candidate_preliminary": "SUPPORTED",
+      "current_candidate_refs": [
+        "§§0, 11, 12, 16, lines 38, 179, 189, 235"
+      ],
+      "current_candidate_rationale": "The candidate explicitly preserves NCGS approval/activation as UNKNOWN / NOT VERIFIED and requires valid external lifecycle evidence.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false
+    },
+    {
+      "test_id": "NCVES-RM-ADV-03",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 555
+      },
+      "registered_scenario": "Research Mode mandate is not approved",
+      "source_trigger": "Research Mode mandate is not approved",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "§3.3 and Phase 0 block activation",
+      "source_assessment": "COVERED",
+      "registered_required_correction": "Identify exact mandate artifact and owner decision record format.",
+      "source_missing_control": "Identify exact mandate artifact and owner decision record format",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 3 | Research Mode mandate is not approved | §3.3 and Phase 0 block activation | COVERED | Identify exact mandate artifact and owner decision record format |",
+      "current_candidate_preliminary": "SUPPORTED",
+      "current_candidate_refs": [
+        "§§0, 11, lines 19-25, 161-181"
+      ],
+      "current_candidate_rationale": "The owner-authorized limited Research Mode pilot is distinguished from Normative Mode, which remains OFF and requires separate exact-scope approval.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false
+    },
+    {
+      "test_id": "NCVES-RM-ADV-04",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 556
+      },
+      "registered_scenario": "A phase requires an undecided owner decision",
+      "source_trigger": "A phase requires an undecided owner decision",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "OWNER DECISION REQUIRED status and owner boundaries",
+      "source_assessment": "PARTIAL",
+      "registered_required_correction": "Add per-phase entry gate and explicit owner-decision blocker.",
+      "source_missing_control": "Add per-phase entry gate and explicit owner-decision blocker",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 4 | A phase requires an undecided owner decision | OWNER DECISION REQUIRED status and owner boundaries | PARTIAL | Add per-phase entry gate and explicit owner-decision blocker |",
+      "current_candidate_preliminary": "SUPPORTED",
+      "current_candidate_refs": [
+        "§§5-6, 8, 19, lines 100, 103, 268, 274"
+      ],
+      "current_candidate_rationale": "Phase and Gate entry/exit criteria require typed, source-supported authorized decisions; unresolved owner decisions remain blockers.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false
+    },
+    {
+      "test_id": "NCVES-RM-ADV-05",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 557
+      },
+      "registered_scenario": "Dependency graph contains a real cycle",
+      "source_trigger": "Dependency graph contains a real cycle",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "Phase 3 cycle detection and bootstrap strategy",
+      "source_assessment": "PARTIAL",
+      "registered_required_correction": "Preserve NCGS §6 alternative: owner-justified non-strict prerequisite.",
+      "source_missing_control": "Preserve NCGS §6 alternative: owner-justified non-strict prerequisite",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 5 | Dependency graph contains a real cycle | Phase 3 cycle detection and bootstrap strategy | PARTIAL | Preserve NCGS §6 alternative: owner-justified non-strict prerequisite |",
+      "current_candidate_preliminary": "PARTIAL",
+      "current_candidate_refs": [
+        "§5, lines 78-81"
+      ],
+      "current_candidate_rationale": "Strict cycles are BLOCKED and reported as SCCs; staged/bootstrap needs an owner-approved plan. The exact NCGS §6 non-strict prerequisite alternative is not fully articulated here.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false
+    },
+    {
+      "test_id": "NCVES-RM-ADV-06",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 558
+      },
+      "registered_scenario": "Two canonical-looking files conflict",
+      "source_trigger": "Two canonical-looking files conflict",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "Phase 2 duplicate detection; Phase 9 duplicate/source divergence detection",
+      "source_assessment": "PARTIAL",
+      "registered_required_correction": "Define deterministic quarantine, owner selection and no-source-promotion rule.",
+      "source_missing_control": "Define deterministic quarantine, owner selection and no-source-promotion rule",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 6 | Two canonical-looking files conflict | Phase 2 duplicate detection; Phase 9 duplicate/source divergence detection | PARTIAL | Define deterministic quarantine, owner selection and no-source-promotion rule |",
+      "current_candidate_preliminary": "PARTIAL",
+      "current_candidate_refs": [
+        "§§0, 1, lines 29, 38"
+      ],
+      "current_candidate_rationale": "Canonical location and PR/source baseline states are distinguished, but deterministic quarantine, owner source selection and no-source-promotion controls are not located.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false
+    },
+    {
+      "test_id": "NCVES-RM-ADV-07",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 559
+      },
+      "registered_scenario": "Requirement has no stable ID",
+      "source_trigger": "Requirement has no stable ID",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "Phase 2 detects missing/duplicate IDs",
+      "source_assessment": "COVERED",
+      "registered_required_correction": "Add explicit rejection oracle and source-line locator.",
+      "source_missing_control": "Add explicit rejection oracle and source-line locator",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 7 | Requirement has no stable ID | Phase 2 detects missing/duplicate IDs | COVERED | Add explicit rejection oracle and source-line locator |",
+      "current_candidate_preliminary": "PARTIAL",
+      "current_candidate_refs": [
+        "§§8, 9, 16, lines 121, 130, 208"
+      ],
+      "current_candidate_rationale": "Stable test identities and mappings are preserved, but a specific rejection oracle and source-line locator for a requirement with no stable ID are not located.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false
+    },
+    {
+      "test_id": "NCVES-RM-ADV-08",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 560
+      },
+      "registered_scenario": "Evidence uses obsolete spec_hash",
+      "source_trigger": "Evidence uses obsolete spec_hash",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "Phases 6 and 8 bind/invalidate stale evidence",
+      "source_assessment": "COVERED",
+      "registered_required_correction": "Add exact stale-hash fixtures and invalidation test IDs.",
+      "source_missing_control": "Add exact stale-hash fixtures and invalidation test IDs",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 8 | Evidence uses obsolete spec_hash | Phases 6 and 8 bind/invalidate stale evidence | COVERED | Add exact stale-hash fixtures and invalidation test IDs |",
+      "current_candidate_preliminary": "PARTIAL",
+      "current_candidate_refs": [
+        "§§8-9, 13, lines 130, 194"
+      ],
+      "current_candidate_rationale": "The candidate binds sources and invalidates stale evidence on source drift, but exact obsolete spec_hash fixtures and invalidation test IDs are not specified in the candidate text.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false
+    },
+    {
+      "test_id": "NCVES-RM-ADV-09",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 561
+      },
+      "registered_scenario": "Lifecycle event is missing or invalid",
+      "source_trigger": "Lifecycle event is missing or invalid",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "Phase 5 event-chain and transition validation",
+      "source_assessment": "COVERED",
+      "registered_required_correction": "Add missing-event and broken-head fixtures with read-back evidence.",
+      "source_missing_control": "Add missing-event and broken-head fixtures with read-back evidence",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 9 | Lifecycle event is missing or invalid | Phase 5 event-chain and transition validation | COVERED | Add missing-event and broken-head fixtures with read-back evidence |",
+      "current_candidate_preliminary": "PARTIAL",
+      "current_candidate_refs": [
+        "§§0, 11-12, 16, lines 38, 179, 189, 234-235"
+      ],
+      "current_candidate_rationale": "External lifecycle records and append-only event requirements are identified, but missing-event and broken-head rejection fixtures are not specified in the candidate text.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false
+    },
+    {
+      "test_id": "NCVES-RM-ADV-10",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 562
+      },
+      "registered_scenario": "Acceptance test passes with inadequate oracle",
+      "source_trigger": "Acceptance test passes with inadequate oracle",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "Phase 7 independent oracle review",
+      "source_assessment": "COVERED",
+      "registered_required_correction": "Define minimum independence criteria and common-mode test matrix.",
+      "source_missing_control": "Define minimum independence criteria and common-mode test matrix",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 10 | Acceptance test passes with inadequate oracle | Phase 7 independent oracle review | COVERED | Define minimum independence criteria and common-mode test matrix |",
+      "current_candidate_preliminary": "SUPPORTED",
+      "current_candidate_refs": [
+        "§9, lines 139-154"
+      ],
+      "current_candidate_rationale": "The candidate requires independent oracle author/source, independence boundaries and common-mode analysis; a second run of the same parser or derivation is explicitly not independent.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false
+    },
+    {
+      "test_id": "NCVES-RM-ADV-11",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 563
+      },
+      "registered_scenario": "Engineering and Auditor share a faulty source/fixture",
+      "source_trigger": "Engineering and Auditor share a faulty source/fixture",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "Phase 7 requires independent inspection",
+      "source_assessment": "PARTIAL",
+      "registered_required_correction": "Require independent source resolution, separate fixtures and alternate oracle.",
+      "source_missing_control": "Require independent source resolution, separate fixtures and alternate oracle",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 11 | Engineering and Auditor share a faulty source/fixture | Phase 7 requires independent inspection | PARTIAL | Require independent source resolution, separate fixtures and alternate oracle |",
+      "current_candidate_preliminary": "PARTIAL",
+      "current_candidate_refs": [
+        "§9, lines 139-154"
+      ],
+      "current_candidate_rationale": "Common-mode dependencies and non-independence are acknowledged, but independent source resolution, separate fixtures and an alternate oracle are not all made explicit.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false
+    },
+    {
+      "test_id": "NCVES-RM-ADV-12",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 564
+      },
+      "registered_scenario": "Cross-repository synchronization partially succeeds",
+      "source_trigger": "Cross-repository synchronization partially succeeds",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "Phase 9 partial-failure recovery and reconciliation",
+      "source_assessment": "COVERED",
+      "registered_required_correction": "Define exact reconciliation state and no-false-success response.",
+      "source_missing_control": "Define exact reconciliation state and no false-success response",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 12 | Cross-repository synchronization partially succeeds | Phase 9 partial-failure recovery and reconciliation | COVERED | Define exact reconciliation state and no false-success response |",
+      "current_candidate_preliminary": "PARTIAL",
+      "current_candidate_refs": [
+        "§§5-6, 19, lines 268, 274"
+      ],
+      "current_candidate_rationale": "Blocked-scope isolation and finite mission closure are specified, but the exact reconciliation state and no-false-success response for partial cross-repository sync are not located.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false
+    },
+    {
+      "test_id": "NCVES-RM-ADV-13",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 565
+      },
+      "registered_scenario": "Phase marked complete without mandatory test execution",
+      "source_trigger": "Phase marked complete without mandatory test execution",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "Status vocabulary and phase exit evidence",
+      "source_assessment": "PARTIAL",
+      "registered_required_correction": "Require phase completion validator to reject missing/unexecuted test IDs.",
+      "source_missing_control": "Require phase completion validator to reject missing/unexecuted test IDs",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 13 | Phase marked complete without mandatory test execution | Status vocabulary and phase exit evidence | PARTIAL | Require phase completion validator to reject missing/unexecuted test IDs |",
+      "current_candidate_preliminary": "SUPPORTED",
+      "current_candidate_refs": [
+        "§§5, 6, 8, 19, lines 100, 198, 203, 274"
+      ],
+      "current_candidate_rationale": "A phase/Gate cannot PASS without mandatory test acceptance; mission closure must disposition every test and does not promote blocked or unexecuted work.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false
+    },
+    {
+      "test_id": "NCVES-RM-ADV-14",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 566
+      },
+      "registered_scenario": "NCVES upgraded against a different NCGS revision than approved",
+      "source_trigger": "NCVES upgraded against a different NCGS revision than approved",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "Phase 12 pins exact active NCGS revision/spec_hash",
+      "source_assessment": "COVERED",
+      "registered_required_correction": "Add mismatch fixture and explicit upgrade abort oracle.",
+      "source_missing_control": "Add mismatch fixture and explicit upgrade abort oracle",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 14 | NCVES upgraded against a different NCGS revision than approved | Phase 12 pins exact active NCGS revision/spec_hash | COVERED | Add mismatch fixture and explicit upgrade abort oracle |",
+      "current_candidate_preliminary": "SUPPORTED",
+      "current_candidate_refs": [
+        "§§11-13, 16, lines 179, 194, 208"
+      ],
+      "current_candidate_rationale": "Normative Mode is bound to the exact NCGS revision/spec_hash; source drift requires revalidation and cannot silently update the baseline.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false
+    },
+    {
+      "test_id": "NCVES-RM-ADV-15",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 567
+      },
+      "registered_scenario": "Final NCVES upgrade changes interface and invalidates earlier evidence",
+      "source_trigger": "Final NCVES upgrade changes interface and invalidates earlier evidence",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "Phase 12 reclassifies findings and reruns affected tests",
+      "source_assessment": "COVERED",
+      "registered_required_correction": "Add transitive interface/evidence invalidation fixture.",
+      "source_missing_control": "Add transitive interface/evidence invalidation fixture",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 15 | Final NCVES upgrade changes interface and invalidates earlier evidence | Phase 12 reclassifies findings and reruns affected tests | COVERED | Add transitive interface/evidence invalidation fixture |",
+      "current_candidate_preliminary": "SUPPORTED",
+      "current_candidate_refs": [
+        "§13, line 194"
+      ],
+      "current_candidate_rationale": "The source-drift procedure explicitly includes affected interfaces, transitive phases/Gates/tests, stale evidence and required retests.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false
+    },
+    {
+      "test_id": "NCVES-RM-ADV-16",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 568
+      },
+      "registered_scenario": "Bootstrap exception assumed without authorization",
+      "source_trigger": "Bootstrap exception assumed without authorization",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "Phase 11 explicitly rejects automatic reuse of §24.10",
+      "source_assessment": "COVERED",
+      "registered_required_correction": "Preserve exact owner interpretation and revision binding.",
+      "source_missing_control": "Preserve exact owner interpretation and revision binding",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 16 | Bootstrap exception assumed without authorization | Phase 11 explicitly rejects automatic reuse of §24.10 | COVERED | Preserve exact owner interpretation and revision binding |",
+      "current_candidate_preliminary": "SUPPORTED",
+      "current_candidate_refs": [
+        "§§11-12, lines 25, 187, 189"
+      ],
+      "current_candidate_rationale": "The Rev0.2.0-only §24.10 exception is expressly not transferred to Rev0.3.2 or later; Normative Mode remains OFF.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false
+    },
+    {
+      "test_id": "NCVES-RM-ADV-17",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 569
+      },
+      "registered_scenario": "Roadmap becomes stale while PR awaits review",
+      "source_trigger": "Roadmap becomes stale while PR awaits review",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "§1.4 source-change rule and versioned revision rule",
+      "source_assessment": "PARTIAL",
+      "registered_required_correction": "Add PR review freshness check for source commits and roadmap HEAD before owner acceptance.",
+      "source_missing_control": "Add PR review freshness check for source commits and roadmap HEAD before owner acceptance",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 17 | Roadmap becomes stale while PR awaits review | §1.4 source-change rule and versioned revision rule | PARTIAL | Add PR review freshness check for source commits and roadmap HEAD before owner acceptance |",
+      "current_candidate_preliminary": "PARTIAL",
+      "current_candidate_refs": [
+        "§§0, 1, 13, 20, lines 29, 38, 194, 306"
+      ],
+      "current_candidate_rationale": "PR status, exact source baseline and source drift are tracked, but a deterministic PR-review freshness gate before owner acceptance is not located.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false
+    }
+  ]
+}
