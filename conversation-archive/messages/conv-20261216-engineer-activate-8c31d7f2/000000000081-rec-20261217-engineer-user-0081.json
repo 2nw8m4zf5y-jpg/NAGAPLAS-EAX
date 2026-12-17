@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261217-engineer-user-0081",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261217-engineer-decisions-0081",
+  "sequence": 81,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-17T15:52:22.585Z",
+  "previous_record_id": "rec-20261217-engineer-asst-0080",
+  "previous_record_blob_sha": "bbc45ae4d3793f09549ea9f8e8ad846e1aba1013",
+  "content_format": "text/markdown",
+  "content": "Выбрал."
+}
