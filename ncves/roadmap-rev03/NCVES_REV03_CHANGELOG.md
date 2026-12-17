@@ -60,3 +60,12 @@ CI run #14 (`50066092414`) executed on exact EAX HEAD `ca2123afe4815ec556e1de907
 ## Owner decision package clarification — readiness classification approval boundary
 
 The consolidated owner package now includes an explicit ACCEPT / REJECT / DEFER decision for the four auditor-recommended readiness transitions. The proposal remains unapplied. It affects only a new derived readiness/disposition revision; the frozen Master Test Register remains unchanged. Updated package blob: `53324488e886fa0e00fbb686357cea9b9b28691c`.
+
+
+## 2026-12-17 — Owner-authorized NCVES Rev0.3.3 continuation
+
+- Recorded acceptance of `NCVES-CR-REV03-TEST-REGISTER-QUALITY-001` and created immutable Master Test Register successor Rev0.3.2; frozen Rev0.3.1 remains unchanged.
+- Added test-specific oracle metadata/procedures for GOV-001…GOV-004 and rebound preflight to the successor while independently pinning the original frozen parent.
+- Recorded delegated DEP-01 authority for the synthetic A↔B strict-cycle scenario and created its source-bound fixture. The expected observation remains BLOCKED; no product dependency is asserted.
+- Applied the owner-approved readiness changes, then advanced DEP-01 from E to F after its authority/fixture inputs were recorded; independent Auditor review and SUT/oracle binding remain pending.
+- No functional test execution, independent verification, normative change or Gate PASS is claimed.

@@ -103,3 +103,14 @@ All artifact writes are read-back verified before delivery claims.
 ## Owner decision package clarification
 
 The consolidated package explicitly requests an owner disposition for the four-row readiness classification proposal. Updated package blob: `53324488e886fa0e00fbb686357cea9b9b28691c`. The proposal remains unapplied until an explicit decision is recorded.
+
+
+## Owner-authorized Rev0.3.3 continuation
+
+- Owner decision record: `NCVES-REV033-OWNER-DECISION-RECORD-001.md`.
+- Accepted GOV CR: `NCVES-CR-REV03-TEST-REGISTER-QUALITY-001`.
+- Successor Master Test Register: `NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json` (blob `d741c5604ab8c32c03fa821eda8a22b6624bafe`; parent frozen Rev0.3.1 blob `92368014d371a1a1ac90daca9be4af2d2c8762c6`).
+- DEP-01 delegated authority decision: `NCVES-DEP01-OWNER-DECISION-001`; fixture `fixtures/dependencies/NCVES-RM-DEP-01.json` (payload SHA-256 `15e6a9fe20f93c1276f278b2f399335c553811c851ee58a8de7bac0d6220362c`).
+- Successor readiness/disposition matrices: `NCVES_REV03_FUNCTIONAL_EXECUTION_READINESS_MATRIX_v0.2.json`, `NCVES_REV03_TEST_DISPOSITION_REGISTER_v0.2.json`.
+- Owner decision evidence matrix successor: `NCVES_REV03_OWNER_DECISION_EVIDENCE_MATRIX_v0.2.json`.
+- Validation target: preflight 250/250 on the successor register; functional execution remains 0/250 without SUT adapters/oracle bindings.
