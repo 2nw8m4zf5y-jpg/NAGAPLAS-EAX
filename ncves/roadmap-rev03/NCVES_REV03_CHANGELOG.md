@@ -129,3 +129,14 @@ The consolidated owner package now includes an explicit ACCEPT / REJECT / DEFER 
 - Fixture inventory: 1 materialized, 167 missing concrete, 82 templates, 0 invalid.
 - Artifact ID `17138792099`; ZIP SHA-256 `c1250db95bcf94a00f93934d0159af662f9c2ae8933121cfc3ed6b0b825d360b`. Downloaded and independently rehashed; member hashes recorded in the owner-authorized handoff v0.2.
 - CI #19–#21 harness defects and corrections remain in history; no failed attempt was deleted or hidden.
+
+
+## CI run #24 — first bounded SUT observation and SCC regression expansion
+
+- Added deterministic SCC analysis and routed registry cycle detection through it.
+- Added a DEP-01 SUT adapter and observation-only runner mode; no independent oracle is registered and no PASS is issued.
+- Added four graph edge-case regressions: acyclic graph, self-loop, disjoint SCCs/bridge edge, and overlapping cycles.
+- CI run `50113839932` on exact SHA `5b308a7dbdd5f3c58cf8af12cb4e16e941e38eea`: **28/28 regression tests PASS**, **250/250 structural preflight PASS**.
+- Functional runner: **1/250 executed pending independent oracle**, **249 BLOCKED**; independent verification **0/250**.
+- Artifact `17142279229`, ZIP SHA-256 `f30cdb34b7c1644fd1f409cb613c1717f846110775d8e0d90eb48782657c0932`; DEP-01 evidence SHA-256 `372cdb6ce33c2a3122839c2689e7997ebe5effa453ba49544b0f02a7fa97111d`.
+- Locator crosswalk identified a material ADV-01 mismatch: the register scenario says NCVES changes, while source line 553 says NCGS changes. No frozen-register edit was made; Auditor/Change Request disposition is required.
