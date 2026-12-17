@@ -202,7 +202,6 @@ The roadmap's §7 matrix covers all top-level sections and lists §24.1–24.11,
 | §1.1–1.2 | Scope and exclusions | PARTIALLY MAPPED | NCVES scope is described; explicit applicability/exclusion test against all contract families is not. |
 | §2 | Normative language | FULLY MAPPED | Phase 2 preserves normative strength and distinguishes normative, informative, assumption, hypothesis and unresolved statements. |
 | CG-01 | Distributed ownership | FULLY MAPPED | Phase 1 actor/operation model and Phase 2 ownership fields. |
-er |
 | CG-02 | Single authoritative requirement | FULLY MAPPED | Phase 2 source registry and canonical-source identity. |
 | CG-03 | No silent invention | FULLY MAPPED | Phase 2 explicitly retains UNKNOWN/UNDERSPECIFIED/CONFLICTED. |
 | CG-04 | Explicit authority | FULLY MAPPED | Phases 1 and 4 define authority boundaries and negative authorization tests. |
@@ -317,3 +316,208 @@ The roadmap preserves the component names from the specified v1.0 mandate. This 
 | NCVES-016 | Failure Recovery and Consistency Protocol | 5, 8, 9 | PARTIALLY MAPPED — persistence/recovery boundaries and deployment assumptions need explicit tests |
 | NCVES-017 | Security, Permissions and Separation of Duties | 1, 4, 6 | PARTIALLY MAPPED — correct phase sequence; threat-model acceptance not specified |
 | NCVES-018 | NCGS Compatibility and Governance Mapping | 1–12 | PARTIALLY MAPPED — cross-cutting mapping is broad; it collides with v2.2's NCVES-018 EAX Continuity subject |
+VES-019 | Implementation and Migration Roadmap | 0–13 | PARTIALLY MAPPED — roadmap itself exists; component-level dependency and bounded milestone acceptance remain incomplete |
+| NCVES-020 | Acceptance Criteria and Verification Test Plan | 7–12 | PARTIALLY MAPPED — phase 9 deliverable list omits NCVES-020 despite the broad mapping |
+
+**Component conclusion:** the 20 component IDs are present in the roadmap and correspond to the v1.0 list. This is not enough to establish full component coverage. The roadmap must explicitly bind the ID namespace to mandate v1.0 and reconcile the v2.2 research namespace before the EAX matrix is used as completion evidence.
+
+---
+
+## 9. NCVES Gates 1–12
+
+The Gate names and intended outcomes in Rev0.1 align with the specified NCVES v1.0 mandate. The phase mappings are generally plausible. However, the Gate table contains required outcome, phase mapping and minimum exit evidence only. It does not provide complete entry criteria, Gate-specific test IDs, acceptance oracles, failure statuses, independent review requirements, or owner-decision requirements for every Gate.
+
+| Gate | Roadmap phase mapping | Assessment | Main gap |
+|---|---|---|---|
+| 1 — Source Recovery | 0 | PARTIALLY MAPPED | Exact source inventory completeness oracle and freshness check |
+| 2 — System Definition | 1 | PARTIALLY MAPPED | Scope/authority acceptance checklist and owner approval record binding |
+| 3 — Architectural Completeness | 2–5 | PARTIALLY MAPPED | Component/interface completeness oracle |
+| 4 — Internal Consistency | 1–9 | PARTIALLY MAPPED | Defined contradiction severity/disposition and measurable no-blocking threshold |
+| 5 — NCGS Compatibility | 1–11 provisional; 12 final | PARTIALLY MAPPED | Clause-level matrix and exact NCGS revision binding |
+| 6 — Cross-Contract Compatibility | 3, 4, 10 | PARTIALLY MAPPED | Pilot selection and conflict-detection oracle |
+| 7 — Verification Design | 6–9 | PARTIALLY MAPPED | Test IDs, fixtures, oracle independence and finite coverage |
+| 8 — Independent Auditability | 1, 4, 6, 7, 10–12 | PARTIALLY MAPPED | Explicit independence/common-mode tests and reviewer evidence package |
+| 9 — Evidence Integrity | 0, 5–9 | PARTIALLY MAPPED | EAX Gate 9 has a different v2.2 scope; exact version binding required |
+| 10 — Failure Recovery | 5, 8, 9 | PARTIALLY MAPPED | Recovery environment boundaries and failure-injection acceptance |
+| 11 — Implementation Readiness | 0–10 | PARTIALLY MAPPED | Requires component specs and finite test plan not yet present |
+| 12 — Owner Review | 11–12 | PARTIALLY MAPPED | Owner decision is correctly separate, but the exact package checklist and rejection/rework path are not specified |
+
+The roadmap correctly states that a roadmap document alone does not pass any Gate. It also correctly separates Gate 12 owner review from technical Gates 1–11. Those controls should be preserved.
+
+**Gate conclusion:** the mapping is useful but not yet an executable Gate protocol. Every Gate needs explicit entry, exit, failure, evidence, independent-review and owner-decision rules.
+
+---
+
+## 10. Phase 0–13 implementability analysis
+
+| Phase | Purpose / sequence | Entry conditions | Exit conditions | Audit result |
+|---|---|---|---|---|
+| 0 | Source recovery, baseline and Research Mode authorization | Initial phase; no prior gate stated | Six categories of exit evidence and explicit Research Mode stop gate | PARTIAL — best-defined phase, but no exact completeness oracle for inventory/findings |
+| 1 | Identity, mission, scope, actors and authority | Not explicitly stated | Actor matrix, scope, trust boundaries, authority tests | PARTIAL — no entry gate or coverage threshold |
+| 2 | Contract identity, requirement typing and source registry | Not explicitly stated | Schemas, fixtures, ID/source tests, sample trace | PARTIAL — no exact source/requirement completeness oracle |
+| 3 | Hierarchy, typed relationships and dependency graph | Not explicitly stated | Graph schema, deterministic output, cycle fixtures, orphan detection | PARTIAL — no formal phase dependency graph; cycle semantics incomplete |
+| 4 | Authority, precedence, conflict and decisions | Not explicitly stated | Authority matrix, conflict state, delegation model, tests | PARTIAL — no explicit authority source/owner-decision acceptance oracle |
+| 5 | Lifecycle, metadata, events and deterministic identity | Not explicitly stated | Schema/semantic validators, transition matrix, hash vectors, event-chain/read-back tests | PARTIAL — detailed activity list, but no phase entry gate or objective PASS thresholds |
+| 6 | Evidence, provenance, security/IP, revocation and AI attestation | Not explicitly stated | Evidence, revocation, provenance, delegation and review tests | PARTIAL — broad work package; exact evidence schema and oracle criteria remain to be specified |
+| 7 | Verification engine, semantics, independent audit and self-verification | Not explicitly stated | Test specs/logs, oracle review, adversarial coverage, audit package | PARTIAL — no finite test IDs and no independent-oracle acceptance threshold |
+| 8 | Change control, versioning, baselines, exceptions and adoption | Not explicitly stated | Impact tests, manifest fixtures, exception/revocation tests, migration records | PARTIAL — deterministic baseline acceptance details incomplete |
+| 9 | Repository workflows, CI/CD, synchronization and recovery | Not explicitly stated | CI identities, artifacts, sync/recovery tests, independent inspection | PARTIAL — no precise partial-sync state machine or rollback/reconciliation oracle |
+| 10 | Cross-contract pilot validation | Not explicitly stated | Pilot report, exact source identities, graph, conflicts, tests, audit and owner decisions | PARTIAL — pilot selection/coverage and entry conditions are not objective |
+| 11 | NCGS acceptance, independent review and owner decision | Not explicitly stated | 22 AC results, audit, spec_hash, valid lifecycle and owner decision | PARTIAL — AC-018 path for later revisions needs explicit resolution |
+| 12 | Normative NCVES upgrade against active NCGS | Explicit entry conditions are present | Complete mapping, regression, independent verification and owner approval | PARTIAL — strongest entry gate; still lacks objective per-component regression acceptance |
+| 13 | Controlled operation and continuous governance | Not explicitly stated | Recurring verification, current baseline, impact and audit records | PARTIAL — ongoing phase has no defined trigger/cadence or operational exit/review interval |
+
+### 10.1 Entry-condition result
+
+Phase 0 has an initial start boundary. Phase 12 has explicit entry conditions. The other phases do not state their entry conditions directly. The sequential order implies dependencies, but implication is not an acceptance rule.
+
+### 10.2 Exit-condition result
+
+All phases generally list exit evidence. Evidence artifacts are not automatically objective exit criteria. For most phases, the roadmap does not define:
+
+- a completeness threshold;
+- test/review IDs;
+- exact expected results;
+- PASS and FAIL conditions;
+- BLOCKED behavior;
+- independent review requirement;
+- owner decision requirement;
+- retry/recovery behavior.
+
+### 10.3 Sequencing and parallelization
+
+The sequence is plausible at a high level: identity and authority precede registries; registries and typed graph precede lifecycle/verification; evidence precedes verification and CI integration; cross-contract pilots precede NCGS completion; normative NCVES upgrade follows NCGS activation.
+
+However, Rev0.1 does not provide a phase dependency graph or distinguish hard prerequisites, soft dependencies, conditional dependencies, owner decisions and safe parallel work. The roadmap should not arbitrarily reorder phases, but it must make the dependency logic explicit.
+
+---
+
+## 11. Dependency graph and circular-dependency assessment
+
+### 11.1 Inferred phase dependency graph
+
+The following is an auditor reconstruction from the phase descriptions, not a graph already present in Rev0.1:
+
+```text
+P0 Source recovery + bounded mandate
+  -> P1 Mission / actors / authority
+  -> P2 Identity / requirement typing / source registry
+  -> P3 Hierarchy / typed relations / dependency graph
+  -> P4 Authority / conflicts / decisions
+  -> P5 Lifecycle / metadata / immutable events
+  -> P6 Evidence / provenance / revocation / AI attestations
+  -> P7 Verification / semantics / independent audit / self-tests
+  -> P8 Change / versioning / baselines / adoption
+  -> P9 Repository / CI / synchronization / recovery
+  -> P10 Cross-contract pilots
+  -> P11 NCGS acceptance + independent review + owner decision
+  -> P12 Normative NCVES upgrade against exact ACTIVE NCGS
+  -> P13 Controlled operation
+```
+
+### 11.2 Dependency classifications
+
+| Dependency class | Identified dependency | Status |
+|---|---|---|
+| Hard | Exact source identity and bounded authorization before Research Mode | Explicit in Phase 0 |
+| Hard | Registry identity and typed requirement model before graph validation | Implied by Phases 2–3 |
+| Hard | Lifecycle/metadata model before lifecycle evidence and event-chain acceptance | Explicit in Phase 5 |
+| Hard | Evidence/provenance and test-oracle design before complete verification claims | Implied by Phases 6–7 |
+| Hard | Exact approved and ACTIVE NCGS baseline before normative NCVES upgrade | Explicit in Phase 12 |
+| Soft | Cross-contract pilot work may inform verification and migration specifications | Implied, not formalized |
+| Conditional | SEC-001 applicability depends on its actual approval state and scope | Mentioned in Phase 6; exact applicability remains conditional |
+| Provisional | NCGS Rev0.3.2 proposal is a research source, not an active normative baseline | Explicit |
+| Owner decision | Temporary Research Mode mandate | Explicit |
+| Owner decision | NCGS approval/activation and later NCVES approval | Explicit |
+| Cyclic | NCVES helps research/complete NCGS; normative NCVES depends on active NCGS | Conceptually separated by Research/Normative modes |
+| Unresolved | AC-018 execution path for NCGS Rev0.3.2 or later, where §24.10 exception is not reusable | UNDERSPECIFIED |
+
+### 11.3 Bootstrap verdict
+
+The roadmap's core solution is valid as a staged dependency model:
+
+- Research Mode can inspect candidate NCGS text without claiming normative authority.
+- Normative Mode requires an exact approved and active NCGS baseline.
+- Research history is preserved and affected evidence is revalidated during upgrade.
+- Owner approval remains separate.
+
+This is not a circular dependency if the Research Mode mandate is independently authorized.
+
+**Practical limitation:** EAX working mandate v2.2 says that during Phase A NCVES must not inspect or substantively analyze individual contracts, and Phase B starts only after owner acceptance of the NCVES bootstrap and owner selection of the contract scope. The roadmap's Research Mode proposes the opposite operational order: use NCVES to research and complete NCGS before NCVES bootstrap acceptance. Both v1.0 and v2.2 are marked NOT APPROVED. The roadmap must not silently choose between them. The owner must resolve the operating scope and identifier mapping.
+
+---
+
+## 12. Research Mode / Normative Mode and NCGS §24.10
+
+### Research Mode
+
+The roadmap correctly requires a temporary owner-approved mandate specifying repositories, branches, read/write paths, prohibited operations, authorized research, test environments, EAX archival, provenance, retention, stop conditions, expiry and revocation.
+
+No such approved temporary mandate was established by this audit. This audit authorization is READ-ONLY and does not activate Research Mode.
+
+### Normative Mode
+
+The roadmap correctly requires:
+
+- exact NCGS revision;
+- owner approval bound to that revision/spec_hash;
+- ACTIVE state derived from valid metadata and append-only events;
+- baseline manifest and active normative set;
+- complete compatibility reassessment;
+- revalidation of affected tests/evidence;
+- separate owner decision for upgraded NCVES.
+
+### NCGS §24.10
+
+NCGS Rev0.3.2 §24.10 expressly limits the one-time bootstrap exception to the initial ratification of NCGS Rev0.2.0 and AC-018. It states that the exception is not reusable for other contracts or later NCGS revisions.
+
+Roadmap Phase 11 correctly warns against assuming that this exception applies to Rev0.3.2 or a later revision. This is a strong control and must be preserved.
+
+**Remaining gap:** the roadmap does not define the exact alternative execution sequence for AC-018 when the governing revision is Rev0.3.2 or later. It says all 22 acceptance results are required and that the Rev0.2.0 exception must not be assumed, but it does not specify whether the manifest is generated before approval as an ordinary AC-018 test, or whether an owner-approved NCGS amendment/decision is required. This must remain an explicit owner decision until the exact NCGS interpretation is resolved.
+
+---
+
+## 13. Evidence, testing and independence
+
+### Positive controls in Rev0.1
+
+- Phase 5 requires schema and semantic validators, transition matrices, deterministic hash vectors, event-chain verification and read-back.
+- Phase 6 binds evidence to contract/revision/spec_hash/requirement identity and retains command/environment/exit code/stdout/stderr for automated tests.
+- Phase 7 requires independent test-oracle review and Auditor access to source identities, commands, raw outputs and fixtures.
+- Phase 9 binds CI to exact commit, workflow, run, environment and artifact identity.
+- Phase 12 re-runs affected tests and independent audits after the normative upgrade.
+
+These controls are directionally correct.
+
+### Gaps
+
+1. No frozen roadmap-level test register exists for the 22 NCGS acceptance criteria.
+2. The AC table identifies evidence targets but not criterion-specific test IDs, fixtures, preconditions, actions, expected outputs and PASS/FAIL oracles.
+3. The Gate table does not define how oracle independence is established.
+4. The roadmap does not explicitly require separate fixtures or source-independent expected values for every high-risk invariant.
+5. The phase exit lists do not define how missing logs, incomplete runs, skipped tests, timeouts, stale source bindings or failed read-back block phase completion.
+6. The current EAX evidence includes known persistence/oracle limitations; these are not mapped to concrete Phase 0 blockers.
+
+### EAX audit reports: evidence classification
+
+The following are findings recorded by prior EAX audit reports. This mission inspected the reports but did not re-execute the EAX implementation tests.
+
+**Bootstrap Audit Report v0.1** records a FAIL verdict on its exact target SHA and reports:
+- `NCVES-AUD-001` HIGH — incomplete reference integrity;
+- `NCVES-AUD-002` HIGH — self-asserted role does not establish authority;
+- `NCVES-AUD-003` HIGH — SHA-256 not recomputed from actual artifact bytes;
+- `NCVES-AUD-004` MEDIUM — insufficient negative coverage of the test gate;
+- `NCVES-AUD-005` MEDIUM — test-oracle independence not established;
+- `NCVES-AUD-008` MEDIUM — deliverable-ID traceability mismatch.
+
+**Persistence/Recovery Audit Report v0.2** records:
+- `F-NCVES-PERSIST-007` HIGH OPEN — incomplete SQLite schema identity/trigger validation;
+- `F-NCVES-PERSIST-008` HIGH OPEN — lifecycle idempotent retry bypasses chain validation;
+- `AUD-TEST-001` — T-103 fixture identity mismatch;
+- Gate 9: BLOCKED / NOT PASSED;
+- roadmap alignment: BLOCKED / NOT VERIFIED;
+- owner acceptance: NOT GRANTED;
+- full local rerun of the 108 CI tests: BLOCKED in that prior audit;
+- deployment durability, backup/restore, host/volume loss, multi-host and external trust anchor: NOT VERIFIED.
+
+These are **REPORTED** by the prior audit artifacts, not re-established as implementation defects by this roadmap audit. Nevertheless, the roadmap's Phase 0 must ingest them as known project evidence and preserve their exact statuses
