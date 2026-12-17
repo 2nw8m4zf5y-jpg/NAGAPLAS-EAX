@@ -3,7 +3,8 @@
 **Mission:** NCVES-REV03-AUDIT-CORRECTION-AND-EXECUTION-001  
 **Repository:** 2nw8m4zf5y-jpg/NAGAPLAS-EAX  
 **Branch:** research/ncves-roadmap-rev02-20261217  
-**Correction source SHA:** f88d9d3c289608e40987764dc0453bfc00544923  
+**Code/test verification SHA:** f88d9d3c289608e40987764dc0453bfc00544923  
+**Latest supporting-artifact commit:** 826c9834e4d606acc565bb611dead304326ff5c1  
 **Historical pre-correction baseline:** 1ce6425832c50e44aa7ea510bf81ebce2c46454a  
 **Frozen register:** revision 0.3.1, blob 92368014d371a1a1ac90daca9be4af2d2c8762c6  
 **PR #163:** OPEN / DRAFT / NOT MERGED.

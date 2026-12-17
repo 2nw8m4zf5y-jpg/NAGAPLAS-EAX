@@ -145,7 +145,6 @@
       }
     }
   ],
-  "current_source_head": "fe771761f38cb8cc5a99101d475e0194367f669e",
   "latest_ci_run": {
     "run_id": 50062949873,
     "head_sha": "f88d9d3c289608e40987764dc0453bfc00544923",
@@ -314,5 +313,9 @@
       "activity": "Record latest CI run",
       "state_transition": "NOT CLAIMED; operational baseline unavailable"
     }
-  ]
+  ],
+  "last_code_verified_sha": "f88d9d3c289608e40987764dc0453bfc00544923",
+  "latest_supporting_artifacts_commit": "826c9834e4d606acc565bb611dead304326ff5c1",
+  "pr163_state": "OPEN / DRAFT / NOT MERGED",
+  "documents_pr8_state": "OPEN / DRAFT / NOT CANONICAL"
 }
