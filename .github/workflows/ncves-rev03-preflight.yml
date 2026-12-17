@@ -13,6 +13,9 @@ on:
       - "ncves/roadmap-rev03/sources/**"
       - "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER.json"
       - "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json"
+      - "ncves/engine/**"
+      - "ncves/tests/**"
+      - "ncves/requirements-dev.txt"
       - ".github/workflows/ncves-rev03-preflight.yml"
 
 permissions:
@@ -40,6 +43,10 @@ jobs:
           python-version: "3.14"
       - name: Execute preflight regression tests
         run: python -m unittest discover -s ncves/roadmap-rev03 -p "test_*.py" -v
+      - name: Install NCVES registry validation dependencies
+        run: python -m pip install -r ncves/requirements-dev.txt
+      - name: Execute NCVES registry integration tests
+        run: PYTHONPATH=. python -m unittest discover -s ncves/tests -p "test_*.py" -v
       - name: Generate fail-closed functional readiness report (no adapters registered)
         run: >-
           python ncves/roadmap-rev03/functional_runner.py
