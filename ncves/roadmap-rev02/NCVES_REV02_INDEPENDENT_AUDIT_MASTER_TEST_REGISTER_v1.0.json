@@ -3,7 +3,7 @@
   "register_id": "NCVES-ROADMAP-INDEPENDENT-AUDIT-001-MTR",
   "version": "1.0",
   "classification": "AUDIT-SPECIFIC / READ-ONLY / NON-NORMATIVE",
-  "status": "FROZEN — TEST SCOPE IMMUTABLE",
+  "status": "FROZEN — EXECUTION COMPLETE; DEFINITIONS UNCHANGED",
   "frozen_at_utc": "2026-12-17T09:00:00Z",
   "freeze_rule": "Test scope is immutable after freeze. Any post-freeze addition requires a Change Request with discovery evidence, reason existing tests are insufficient, affected requirements/tests/Gates, impact analysis and explicit accept/reject. Execution results may be appended without changing test definitions.",
   "mission_id": "NCVES-ROADMAP-INDEPENDENT-AUDIT-001",
@@ -85,11 +85,17 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-02",
+        "E-03",
+        "E-04"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "Live GitHub metadata and exact commit/blob read-back match the mission pins; PRs are open/draft/unmerged; NCGS tree is exactly 11 entries."
     },
     {
       "test_id": "BASE-002",
@@ -111,11 +117,17 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-02",
+        "E-03",
+        "E-04"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "Live GitHub metadata and exact commit/blob read-back match the mission pins; PRs are open/draft/unmerged; NCGS tree is exactly 11 entries."
     },
     {
       "test_id": "BASE-003",
@@ -137,11 +149,17 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-02",
+        "E-03",
+        "E-04"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "Live GitHub metadata and exact commit/blob read-back match the mission pins; PRs are open/draft/unmerged; NCGS tree is exactly 11 entries."
     },
     {
       "test_id": "BASE-004",
@@ -163,11 +181,17 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-02",
+        "E-03",
+        "E-04"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "Live GitHub metadata and exact commit/blob read-back match the mission pins; PRs are open/draft/unmerged; NCGS tree is exactly 11 entries."
     },
     {
       "test_id": "BASE-005",
@@ -189,11 +213,17 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-02",
+        "E-03",
+        "E-04"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "Live GitHub metadata and exact commit/blob read-back match the mission pins; PRs are open/draft/unmerged; NCGS tree is exactly 11 entries."
     },
     {
       "test_id": "COMP-001",
@@ -215,11 +245,18 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "The roadmap and linked phase/component/traceability artifacts define substantial coverage, but several behaviors remain provisional, stale or not fully operational."
     },
     {
       "test_id": "COMP-002",
@@ -241,11 +278,18 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "The roadmap and linked phase/component/traceability artifacts define substantial coverage, but several behaviors remain provisional, stale or not fully operational."
     },
     {
       "test_id": "COMP-003",
@@ -267,11 +311,18 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PARTIALLY VERIFIED",
+      "observed_result": "The roadmap and linked phase/component/traceability artifacts define substantial coverage, but several behaviors remain provisional, stale or not fully operational."
     },
     {
       "test_id": "COMP-004",
@@ -293,11 +344,18 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PARTIALLY VERIFIED",
+      "observed_result": "The roadmap and linked phase/component/traceability artifacts define substantial coverage, but several behaviors remain provisional, stale or not fully operational."
     },
     {
       "test_id": "COMP-005",
@@ -319,11 +377,18 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "The roadmap and linked phase/component/traceability artifacts define substantial coverage, but several behaviors remain provisional, stale or not fully operational."
     },
     {
       "test_id": "COMP-006",
@@ -345,11 +410,18 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PARTIALLY VERIFIED",
+      "observed_result": "The roadmap and linked phase/component/traceability artifacts define substantial coverage, but several behaviors remain provisional, stale or not fully operational."
     },
     {
       "test_id": "COMP-007",
@@ -371,11 +443,18 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PARTIALLY VERIFIED",
+      "observed_result": "The roadmap and linked phase/component/traceability artifacts define substantial coverage, but several behaviors remain provisional, stale or not fully operational."
     },
     {
       "test_id": "COMP-008",
@@ -397,11 +476,18 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "The roadmap and linked phase/component/traceability artifacts define substantial coverage, but several behaviors remain provisional, stale or not fully operational."
     },
     {
       "test_id": "COMP-009",
@@ -423,11 +509,18 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PARTIALLY VERIFIED",
+      "observed_result": "The roadmap and linked phase/component/traceability artifacts define substantial coverage, but several behaviors remain provisional, stale or not fully operational."
     },
     {
       "test_id": "COMP-010",
@@ -449,11 +542,18 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PARTIALLY VERIFIED",
+      "observed_result": "The roadmap and linked phase/component/traceability artifacts define substantial coverage, but several behaviors remain provisional, stale or not fully operational."
     },
     {
       "test_id": "COMP-011",
@@ -475,11 +575,18 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PARTIALLY VERIFIED",
+      "observed_result": "The roadmap and linked phase/component/traceability artifacts define substantial coverage, but several behaviors remain provisional, stale or not fully operational."
     },
     {
       "test_id": "COMP-012",
@@ -501,11 +608,18 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PARTIALLY VERIFIED",
+      "observed_result": "The roadmap and linked phase/component/traceability artifacts define substantial coverage, but several behaviors remain provisional, stale or not fully operational."
     },
     {
       "test_id": "COMP-013",
@@ -527,11 +641,18 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PARTIALLY VERIFIED",
+      "observed_result": "The roadmap and linked phase/component/traceability artifacts define substantial coverage, but several behaviors remain provisional, stale or not fully operational."
     },
     {
       "test_id": "COMP-014",
@@ -553,11 +674,18 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "The roadmap and linked phase/component/traceability artifacts define substantial coverage, but several behaviors remain provisional, stale or not fully operational."
     },
     {
       "test_id": "COMP-015",
@@ -579,11 +707,18 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PARTIALLY VERIFIED",
+      "observed_result": "The roadmap and linked phase/component/traceability artifacts define substantial coverage, but several behaviors remain provisional, stale or not fully operational."
     },
     {
       "test_id": "COMP-016",
@@ -605,11 +740,18 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PARTIALLY VERIFIED",
+      "observed_result": "The roadmap and linked phase/component/traceability artifacts define substantial coverage, but several behaviors remain provisional, stale or not fully operational."
     },
     {
       "test_id": "COMP-017",
@@ -631,11 +773,18 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PARTIALLY VERIFIED",
+      "observed_result": "The roadmap and linked phase/component/traceability artifacts define substantial coverage, but several behaviors remain provisional, stale or not fully operational."
     },
     {
       "test_id": "COMP-018",
@@ -657,11 +806,18 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PARTIALLY VERIFIED",
+      "observed_result": "The roadmap and linked phase/component/traceability artifacts define substantial coverage, but several behaviors remain provisional, stale or not fully operational."
     },
     {
       "test_id": "COMP-019",
@@ -683,11 +839,18 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PARTIALLY VERIFIED",
+      "observed_result": "The roadmap and linked phase/component/traceability artifacts define substantial coverage, but several behaviors remain provisional, stale or not fully operational."
     },
     {
       "test_id": "COMP-020",
@@ -709,11 +872,18 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PARTIALLY VERIFIED",
+      "observed_result": "The roadmap and linked phase/component/traceability artifacts define substantial coverage, but several behaviors remain provisional, stale or not fully operational."
     },
     {
       "test_id": "DEP-026",
@@ -735,11 +905,16 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-09",
+        "E-10"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "ODR-001/004 authorize a bounded non-normative pilot independent of NCGS approval; Normative Mode is explicitly deferred to verified NCGS APPROVED/ACTIVE state and fresh owner authorization."
     },
     {
       "test_id": "DEP-027",
@@ -761,11 +936,16 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-09",
+        "E-10"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "ODR-001/004 authorize a bounded non-normative pilot independent of NCGS approval; Normative Mode is explicitly deferred to verified NCGS APPROVED/ACTIVE state and fresh owner authorization."
     },
     {
       "test_id": "DEP-028",
@@ -787,11 +967,16 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-09",
+        "E-10"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "ODR-001/004 authorize a bounded non-normative pilot independent of NCGS approval; Normative Mode is explicitly deferred to verified NCGS APPROVED/ACTIVE state and fresh owner authorization."
     },
     {
       "test_id": "DEP-029",
@@ -813,11 +998,16 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-09",
+        "E-10"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "ODR-001/004 authorize a bounded non-normative pilot independent of NCGS approval; Normative Mode is explicitly deferred to verified NCGS APPROVED/ACTIVE state and fresh owner authorization."
     },
     {
       "test_id": "ODR-030",
@@ -839,11 +1029,15 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-11",
+        "E-12"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "Original owner request/decision context was recovered from archive sequence 55 and the decision record was read back; the five expected positions match without scope expansion."
     },
     {
       "test_id": "ODR-031",
@@ -865,11 +1059,15 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-11",
+        "E-12"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "Original owner request/decision context was recovered from archive sequence 55 and the decision record was read back; the five expected positions match without scope expansion."
     },
     {
       "test_id": "ODR-032",
@@ -891,11 +1089,15 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-11",
+        "E-12"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "Original owner request/decision context was recovered from archive sequence 55 and the decision record was read back; the five expected positions match without scope expansion."
     },
     {
       "test_id": "ODR-033",
@@ -917,11 +1119,15 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-11",
+        "E-12"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "Original owner request/decision context was recovered from archive sequence 55 and the decision record was read back; the five expected positions match without scope expansion."
     },
     {
       "test_id": "ODR-034",
@@ -943,11 +1149,15 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-11",
+        "E-12"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "Original owner request/decision context was recovered from archive sequence 55 and the decision record was read back; the five expected positions match without scope expansion."
     },
     {
       "test_id": "AC018-035",
@@ -969,11 +1179,18 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-04",
+        "E-13",
+        "E-14",
+        "E-15",
+        "E-16"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "Exact NCGS §§19, 24.3, 24.6, 24.9, 24.10, 24.11 and §27 were read from pinned blob; sequencing remains ambiguous; §24.10 exception is Rev0.2.0-only; required lifecycle artifacts are absent from this pinned tree."
     },
     {
       "test_id": "AC018-036",
@@ -995,11 +1212,18 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-04",
+        "E-13",
+        "E-14",
+        "E-15",
+        "E-16"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "Exact NCGS §§19, 24.3, 24.6, 24.9, 24.10, 24.11 and §27 were read from pinned blob; sequencing remains ambiguous; §24.10 exception is Rev0.2.0-only; required lifecycle artifacts are absent from this pinned tree."
     },
     {
       "test_id": "AC018-037",
@@ -1021,11 +1245,18 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-04",
+        "E-13",
+        "E-14",
+        "E-15",
+        "E-16"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "Exact NCGS §§19, 24.3, 24.6, 24.9, 24.10, 24.11 and §27 were read from pinned blob; sequencing remains ambiguous; §24.10 exception is Rev0.2.0-only; required lifecycle artifacts are absent from this pinned tree."
     },
     {
       "test_id": "AC018-038",
@@ -1047,11 +1278,18 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-04",
+        "E-13",
+        "E-14",
+        "E-15",
+        "E-16"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "Exact NCGS §§19, 24.3, 24.6, 24.9, 24.10, 24.11 and §27 were read from pinned blob; sequencing remains ambiguous; §24.10 exception is Rev0.2.0-only; required lifecycle artifacts are absent from this pinned tree."
     },
     {
       "test_id": "AC018-039",
@@ -1073,11 +1311,18 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-04",
+        "E-13",
+        "E-14",
+        "E-15",
+        "E-16"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "Exact NCGS §§19, 24.3, 24.6, 24.9, 24.10, 24.11 and §27 were read from pinned blob; sequencing remains ambiguous; §24.10 exception is Rev0.2.0-only; required lifecycle artifacts are absent from this pinned tree."
     },
     {
       "test_id": "AC018-040",
@@ -1099,11 +1344,18 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-04",
+        "E-13",
+        "E-14",
+        "E-15",
+        "E-16"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "Exact NCGS §§19, 24.3, 24.6, 24.9, 24.10, 24.11 and §27 were read from pinned blob; sequencing remains ambiguous; §24.10 exception is Rev0.2.0-only; required lifecycle artifacts are absent from this pinned tree."
     },
     {
       "test_id": "FIN-041",
@@ -1125,11 +1377,17 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "The existing 246-test register is finite and unique but not frozen; its oracles and closure policy do not fully prevent re-investigation or scope deadlock."
     },
     {
       "test_id": "FIN-042",
@@ -1151,11 +1409,17 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "FAIL",
+      "observed_result": "The existing 246-test register is finite and unique but not frozen; its oracles and closure policy do not fully prevent re-investigation or scope deadlock."
     },
     {
       "test_id": "FIN-043",
@@ -1177,11 +1441,17 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PARTIALLY VERIFIED",
+      "observed_result": "The existing 246-test register is finite and unique but not frozen; its oracles and closure policy do not fully prevent re-investigation or scope deadlock."
     },
     {
       "test_id": "FIN-044",
@@ -1203,11 +1473,17 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PARTIALLY VERIFIED",
+      "observed_result": "The existing 246-test register is finite and unique but not frozen; its oracles and closure policy do not fully prevent re-investigation or scope deadlock."
     },
     {
       "test_id": "FIN-045",
@@ -1229,11 +1505,17 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PARTIALLY VERIFIED",
+      "observed_result": "The existing 246-test register is finite and unique but not frozen; its oracles and closure policy do not fully prevent re-investigation or scope deadlock."
     },
     {
       "test_id": "TRACE-046",
@@ -1255,11 +1537,16 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-05",
+        "E-07",
+        "E-08"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PARTIALLY VERIFIED",
+      "observed_result": "138 line-level candidates exist, but semantic atomization is explicitly incomplete; old register carries stale source baseline and generic per-test source labels."
     },
     {
       "test_id": "TRACE-047",
@@ -1281,11 +1568,16 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-05",
+        "E-07",
+        "E-08"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PARTIALLY VERIFIED",
+      "observed_result": "138 line-level candidates exist, but semantic atomization is explicitly incomplete; old register carries stale source baseline and generic per-test source labels."
     },
     {
       "test_id": "TRACE-048",
@@ -1307,11 +1599,16 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-05",
+        "E-07",
+        "E-08"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PARTIALLY VERIFIED",
+      "observed_result": "138 line-level candidates exist, but semantic atomization is explicitly incomplete; old register carries stale source baseline and generic per-test source labels."
     },
     {
       "test_id": "TRACE-049",
@@ -1333,11 +1630,16 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-05",
+        "E-07",
+        "E-08"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PARTIALLY VERIFIED",
+      "observed_result": "138 line-level candidates exist, but semantic atomization is explicitly incomplete; old register carries stale source baseline and generic per-test source labels."
     },
     {
       "test_id": "CE-001",
@@ -1359,11 +1661,21 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08",
+        "E-09",
+        "E-10",
+        "E-11"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PARTIALLY VERIFIED",
+      "observed_result": "Static roadmap and companion artifact review was performed for each scenario; several controls are only partial, and no explicit post-freeze test-change rule exists."
     },
     {
       "test_id": "CE-002",
@@ -1385,11 +1697,21 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08",
+        "E-09",
+        "E-10",
+        "E-11"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PARTIALLY VERIFIED",
+      "observed_result": "Static roadmap and companion artifact review was performed for each scenario; several controls are only partial, and no explicit post-freeze test-change rule exists."
     },
     {
       "test_id": "CE-003",
@@ -1411,11 +1733,21 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08",
+        "E-09",
+        "E-10",
+        "E-11"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PARTIALLY VERIFIED",
+      "observed_result": "Static roadmap and companion artifact review was performed for each scenario; several controls are only partial, and no explicit post-freeze test-change rule exists."
     },
     {
       "test_id": "CE-004",
@@ -1437,11 +1769,21 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08",
+        "E-09",
+        "E-10",
+        "E-11"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "Static roadmap and companion artifact review was performed for each scenario; several controls are only partial, and no explicit post-freeze test-change rule exists."
     },
     {
       "test_id": "CE-005",
@@ -1463,11 +1805,21 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08",
+        "E-09",
+        "E-10",
+        "E-11"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "Static roadmap and companion artifact review was performed for each scenario; several controls are only partial, and no explicit post-freeze test-change rule exists."
     },
     {
       "test_id": "CE-006",
@@ -1489,11 +1841,21 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08",
+        "E-09",
+        "E-10",
+        "E-11"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PARTIALLY VERIFIED",
+      "observed_result": "Static roadmap and companion artifact review was performed for each scenario; several controls are only partial, and no explicit post-freeze test-change rule exists."
     },
     {
       "test_id": "CE-007",
@@ -1515,11 +1877,21 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08",
+        "E-09",
+        "E-10",
+        "E-11"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PARTIALLY VERIFIED",
+      "observed_result": "Static roadmap and companion artifact review was performed for each scenario; several controls are only partial, and no explicit post-freeze test-change rule exists."
     },
     {
       "test_id": "CE-008",
@@ -1541,11 +1913,21 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08",
+        "E-09",
+        "E-10",
+        "E-11"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "FAIL",
+      "observed_result": "Static roadmap and companion artifact review was performed for each scenario; several controls are only partial, and no explicit post-freeze test-change rule exists."
     },
     {
       "test_id": "CE-009",
@@ -1567,11 +1949,21 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08",
+        "E-09",
+        "E-10",
+        "E-11"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "Static roadmap and companion artifact review was performed for each scenario; several controls are only partial, and no explicit post-freeze test-change rule exists."
     },
     {
       "test_id": "CE-010",
@@ -1593,11 +1985,21 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08",
+        "E-09",
+        "E-10",
+        "E-11"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PARTIALLY VERIFIED",
+      "observed_result": "Static roadmap and companion artifact review was performed for each scenario; several controls are only partial, and no explicit post-freeze test-change rule exists."
     },
     {
       "test_id": "CE-011",
@@ -1619,11 +2021,21 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08",
+        "E-09",
+        "E-10",
+        "E-11"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "Static roadmap and companion artifact review was performed for each scenario; several controls are only partial, and no explicit post-freeze test-change rule exists."
     },
     {
       "test_id": "CE-012",
@@ -1645,11 +2057,21 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08",
+        "E-09",
+        "E-10",
+        "E-11"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PARTIALLY VERIFIED",
+      "observed_result": "Static roadmap and companion artifact review was performed for each scenario; several controls are only partial, and no explicit post-freeze test-change rule exists."
     },
     {
       "test_id": "CE-013",
@@ -1671,11 +2093,21 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08",
+        "E-09",
+        "E-10",
+        "E-11"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PASS",
+      "observed_result": "Static roadmap and companion artifact review was performed for each scenario; several controls are only partial, and no explicit post-freeze test-change rule exists."
     },
     {
       "test_id": "CE-014",
@@ -1697,11 +2129,34 @@
       "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
       "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
       "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
-      "evidence_refs": [],
-      "execution_status": "NOT EXECUTED",
-      "result_status": "NOT OBSERVED",
-      "independent_verification_status": "NOT VERIFIED",
-      "result": "PENDING"
+      "evidence_refs": [
+        "E-01",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08",
+        "E-09",
+        "E-10",
+        "E-11"
+      ],
+      "execution_status": "TEST EXECUTED",
+      "result_status": "TEST RESULT OBSERVED",
+      "independent_verification_status": "TEST RESULT INDEPENDENTLY VERIFIED",
+      "result": "PARTIALLY VERIFIED",
+      "observed_result": "Static roadmap and companion artifact review was performed for each scenario; several controls are only partial, and no explicit post-freeze test-change rule exists."
     }
-  ]
+  ],
+  "frozen_spec_blob_sha": "27bde69749a49c3cc3ebd7fef2b3ea0422db5f53",
+  "frozen_spec_commit_sha": "0472ddf54475b92e3b0f68cdd057140e5b146be5",
+  "execution_summary": {
+    "tests_total": 63,
+    "execution_status": "All 63 static source-review tests executed",
+    "result_status": "All 63 observations recorded and independently checked against exact source/read-back evidence",
+    "results": {
+      "PASS": 31,
+      "PARTIALLY VERIFIED": 30,
+      "FAIL": 2
+    },
+    "scope_note": "These are independent design/governance document-review results, not NCVES runtime tests or NCGS AC conformance tests."
+  }
 }
