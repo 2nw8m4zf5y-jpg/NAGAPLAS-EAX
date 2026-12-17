@@ -2,6 +2,7 @@ from __future__ import annotations
 import hashlib, json, re, sys, unittest
 from pathlib import Path
 from typing import Any
+from functional_runner import validate_fixture
 
 ROOT=Path(__file__).resolve().parent
 REPO=ROOT.parents[1]
@@ -199,6 +200,35 @@ def review_packet():
  locreg={"register_id":"NCVES-REV03-LOCATOR-SEMANTIC-REVIEW-001","revision":"0.1","classification":"NON_NORMATIVE_AUDITOR_WORKPAPER","register_blob_sha":REGISTER_BLOB,"locator_source_manifest_blob_sha":MANIFEST_BLOB,"locator_count":len(locator_reviews),"content_integrity_verified":len(locator_reviews),"semantic_support_verified":0,"semantic_support_pending":len(locator_reviews),"locators":locator_reviews,"navigation_gaps":missing_navigation,"distinction":"A missing navigation excerpt does not imply a missing source_binding. Every listed gap preserves the exact source_bindings separately."}
  return packet,locreg
 
+
+def fixture_payload_inventory()->dict[str,Any]:
+ materialized=0; missing=0; templates=0; invalid=[]
+ root=ROOT.resolve()
+ for record in Preflight.tests:
+  reference=record.get("fixture","")
+  if not isinstance(reference,str) or "{" in reference or "}" in reference:
+   templates+=1
+   continue
+  relative=Path(reference)
+  if relative.is_absolute() or ".." in relative.parts:
+   invalid.append({"test_id":record.get("test_id"),"fixture":reference,"error":"unsafe fixture path"})
+   continue
+  path=(ROOT/relative).resolve()
+  if not path.is_relative_to(root):
+   invalid.append({"test_id":record.get("test_id"),"fixture":reference,"error":"fixture path escapes root"})
+   continue
+  if not path.is_file():
+   missing+=1
+   continue
+  try:
+   fixture=json.loads(path.read_text(encoding="utf-8"))
+   validate_fixture(record,fixture)
+  except (ValueError,FileNotFoundError,KeyError,json.JSONDecodeError) as exc:
+   invalid.append({"test_id":record.get("test_id"),"fixture":reference,"error":str(exc)})
+  else:
+   materialized+=1
+ return {"materialized":materialized,"missing_concrete":missing,"template_references":templates,"invalid":invalid}
+
 def write_verified_json(directory,name,value):
  path=directory/name; data=(json.dumps(value,ensure_ascii=False,indent=2)+"\n").encode("utf-8")
  temporary=path.with_suffix(path.suffix+".tmp"); temporary.write_bytes(data); temporary.replace(path)
@@ -214,7 +244,9 @@ def main():
  try: packet,locreg=review_packet()
  except Exception as exc: print(f"REVIEW_PACKET_GENERATION_ERROR: {exc}",file=sys.stderr)
  executed=0 if result is None else result.testsRun; passed=0 if result is None else executed-len(failures)
- report={"report_id":"NCVES-REV03-AUTOMATED-PREFLIGHT-002","revision":"0.2","classification":"NON_NORMATIVE_STRUCTURAL_AND_SOURCE_IDENTITY_PREFLIGHT","source":{"register_path":str(REGISTER.relative_to(REPO)),"register_blob_sha":REGISTER_BLOB,"manifest_path":str(MANIFEST.relative_to(REPO)),"manifest_blob_sha":MANIFEST_BLOB},"summary":{"declared_register_tests":COUNT,"automated_preflight_cases_discovered":discovered,"automated_preflight_cases_executed":executed,"automated_preflight_passed":passed,"automated_preflight_failed":len(failures),"automated_preflight_skipped":0 if result is None else len(result.skipped),"functional_tests_executed":0,"functional_tests_passed":0,"functional_tests_failed":0,"functional_tests_not_executed":COUNT,"locator_content_integrity_checked":0 if locreg is None else locreg["content_integrity_verified"],"locator_semantic_support_verified":0,"locator_semantic_support_pending":0 if locreg is None else locreg["semantic_support_pending"],"navigation_excerpt_missing":0 if packet is None else packet["navigation_excerpt_missing_count"],"fixture_payloads_materialized":0},"preflight_status":"PASS" if result is not None and result.wasSuccessful() and executed==COUNT else "FAIL","failures":failures,"limitations":["TEST SPECIFICATION COMPLETE is a frozen author-declared field, not proof of semantic completeness or executability.","Preflight validates source identity, structure, metadata and locator integrity; it does not establish semantic support for claims.","All functional procedures remain NOT EXECUTED.","No fixture payload is fabricated or materialized.","The Independent Auditor retains independent semantic and oracle authority.","The frozen register is immutable; missing mandatory metadata requires an approved Change Request and new revision.","AC-018 remains BLOCKED / AMBIGUOUS; ODR-NCVES-002 remains BLOCKED; Normative Mode remains OFF."]}
+ fixture_inventory=fixture_payload_inventory() if result is not None else {"materialized":0,"missing_concrete":0,"template_references":0,"invalid":[]}
+ failures.extend({"test":"fixture_inventory:"+item["test_id"],"message":item["error"]} for item in fixture_inventory["invalid"])
+ report={"report_id":"NCVES-REV03-AUTOMATED-PREFLIGHT-002","revision":"0.2","classification":"NON_NORMATIVE_STRUCTURAL_AND_SOURCE_IDENTITY_PREFLIGHT","source":{"register_path":str(REGISTER.relative_to(REPO)),"register_blob_sha":REGISTER_BLOB,"manifest_path":str(MANIFEST.relative_to(REPO)),"manifest_blob_sha":MANIFEST_BLOB},"summary":{"declared_register_tests":COUNT,"automated_preflight_cases_discovered":discovered,"automated_preflight_cases_executed":executed,"automated_preflight_passed":passed,"automated_preflight_failed":len(failures),"automated_preflight_skipped":0 if result is None else len(result.skipped),"functional_tests_executed":0,"functional_tests_passed":0,"functional_tests_failed":0,"functional_tests_not_executed":COUNT,"locator_content_integrity_checked":0 if locreg is None else locreg["content_integrity_verified"],"locator_semantic_support_verified":0,"locator_semantic_support_pending":0 if locreg is None else locreg["semantic_support_pending"],"navigation_excerpt_missing":0 if packet is None else packet["navigation_excerpt_missing_count"],"fixture_payloads_materialized":fixture_inventory["materialized"],"fixture_payloads_missing_concrete":fixture_inventory["missing_concrete"],"fixture_template_references":fixture_inventory["template_references"],"fixture_payloads_invalid":len(fixture_inventory["invalid"])},"preflight_status":"PASS" if result is not None and result.wasSuccessful() and executed==COUNT and not fixture_inventory["invalid"] else "FAIL","failures":failures,"limitations":["TEST SPECIFICATION COMPLETE is a frozen author-declared field, not proof of semantic completeness or executability.","Preflight validates source identity, structure, metadata and locator integrity; it does not establish semantic support for claims.","All functional procedures remain NOT EXECUTED.","Fixture inventory counts only concrete payloads that pass source-revision and canonical payload-hash validation; materialization does not imply functional execution.","The Independent Auditor retains independent semantic and oracle authority.","The frozen register is immutable; missing mandatory metadata requires an approved Change Request and new revision.","AC-018 remains BLOCKED / AMBIGUOUS; ODR-NCVES-002 remains BLOCKED; Normative Mode remains OFF."]}
  hashes={}
  if packet is not None: hashes["NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.2.json"]=write_verified_json(output,"NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.2.json",packet)
  if locreg is not None: hashes["NCVES_REV03_LOCATOR_SEMANTIC_REVIEW_v0.1.json"]=write_verified_json(output,"NCVES_REV03_LOCATOR_SEMANTIC_REVIEW_v0.1.json",locreg)

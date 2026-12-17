@@ -35,4 +35,11 @@ class PreflightRegressionTests(unittest.TestCase):
   self.assertEqual(len({tuple(x["procedure"]) for x in records}),4)
   self.assertEqual(len({x["pass_oracle"] for x in records}),4)
 
+ def test_fixture_inventory_counts_only_hash_valid_payloads(self):
+  preflight.Preflight.setUpClass()
+  inventory=preflight.fixture_payload_inventory()
+  self.assertEqual(inventory["materialized"],1)
+  self.assertEqual(inventory["invalid"],[])
+  self.assertGreaterEqual(inventory["missing_concrete"],1)
+
 if __name__=="__main__": unittest.main()
