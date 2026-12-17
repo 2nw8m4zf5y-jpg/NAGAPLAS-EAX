@@ -4,7 +4,7 @@
   "version": "1.0",
   "classification": "AUDIT-SPECIFIC / READ-ONLY / NON-NORMATIVE",
   "status": "FROZEN — EXECUTION COMPLETE; DEFINITIONS UNCHANGED",
-  "frozen_at_utc": "2026-12-17T09:00:00Z",
+  "frozen_at_utc": "2026-12-17 (exact UTC time not exposed by the GitHub connector)",
   "freeze_rule": "Test scope is immutable after freeze. Any post-freeze addition requires a Change Request with discovery evidence, reason existing tests are insufficient, affected requirements/tests/Gates, impact analysis and explicit accept/reject. Execution results may be appended without changing test definitions.",
   "mission_id": "NCVES-ROADMAP-INDEPENDENT-AUDIT-001",
   "scope": {
@@ -2158,5 +2158,6 @@
       "FAIL": 2
     },
     "scope_note": "These are independent design/governance document-review results, not NCVES runtime tests or NCGS AC conformance tests."
-  }
+  },
+  "freeze_timestamp_correction": "The first authored timestamp value 2026-12-17T09:00:00Z was not verified and is superseded by this date-only statement. The frozen test-definition blob remains immutable and is identified by frozen_spec_blob_sha."
 }
