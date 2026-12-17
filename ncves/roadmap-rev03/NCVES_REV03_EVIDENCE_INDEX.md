@@ -171,3 +171,16 @@ The consolidated package explicitly requests an owner disposition for the four-r
 - Artifact ID `17138792099`, ZIP SHA-256 `c1250db95bcf94a00f93934d0159af662f9c2ae8933121cfc3ed6b0b825d360b`; member hashes: preflight `977312461ef8008f8a82dc26743be65fc6d45e8ebf6f39301d226001287724a8`, functional `b9ed3423a4959f0e2a7dfd45f244b05efbec905d3ef9d693ae85dbe71bc3d130`, auditor packet `e735eed7cbb03ef6b69e039fbb05309b7da8ba97fcb3a1fb63ae33c018b33f25`, locator workpaper `9a4746bd1bbbd27b99a2f914ed2263d33cc4521bda6e2da33d458f9d7381698f`.
 - ZIP digest independently recomputed and matched GitHub's artifact digest.
 - Owner-authorized handoff v0.2 supersedes v0.1; operational 306-item A–Z ledger remains blocked pending authoritative baseline states.
+
+
+## CI run #24 — DEP-01 observation stage and locator mismatch crosswalk
+
+- Run `50113839932`, exact SHA `5b308a7dbdd5f3c58cf8af12cb4e16e941e38eea`, conclusion SUCCESS.
+- Regression tests: **28/28 PASS**; structural/source-identity preflight: **250/250 PASS**.
+- Functional execution: **1/250 EXECUTED_PENDING_INDEPENDENT_ORACLE** (DEP-01); **249 BLOCKED**; 0 functional PASS.
+- Independent verification: **0/250**.
+- DEP-01 SCC observation: `[["A","B"]]`; both reciprocal strict edges preserved; evidence SHA-256 `372cdb6ce33c2a3122839c2689e7997ebe5effa453ba49544b0f02a7fa97111d`.
+- Artifact ID `17142279229`; ZIP SHA-256 `f30cdb34b7c1644fd1f409cb613c1717f846110775d8e0d90eb48782657c0932`; downloaded and rehashed.
+- Locator crosswalk: 17/17 content-integrity checks; 16/17 exact scenario-trigger matches; ADV-01 material NCGS/NCVES mismatch; 17/17 required corrections semantically align after normalization; independent semantic support remains 0/17.
+- Workpapers: `NCVES_REV03_LOCATOR_ENGINEERING_CROSSWALK_v0.1.md/.json`, `NCVES_REV033_DEP01_EXECUTION_ADDENDUM_v0.1.md`, and `NCVES_REV03_AUDITOR_HANDOFF_CI24_v0.1.md`.
+- No frozen register, canonical NCGS, protected branch or PR merge change.
