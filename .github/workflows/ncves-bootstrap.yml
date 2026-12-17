@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - research/ncves-bootstrap
+      - feature/ncves-bootstrap-audit-remediation
     paths:
       - "ncves/**"
       - ".github/workflows/ncves-bootstrap.yml"
@@ -21,6 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
+      actions: read
       contents: read
     steps:
       - name: Checkout exact source revision
@@ -34,6 +36,64 @@ jobs:
       - name: Install pinned verification dependencies
         run: python -m pip install --disable-pip-version-check -r ncves/requirements-dev.txt
       - name: Run fail-closed unit and adversarial test gate
-        run: python -m ncves.engine.test_gate
-      - name: Validate the synthetic registry fixture
-        run: python -m ncves.engine.cli validate ncves/fixtures/valid/registry.json
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m ncves.engine.test_gate 2>&1 | tee ncves-test-gate.log
+      - name: Validate registry through mandatory durable runtime service
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -o pipefail
+          store_dir="$(mktemp -d)"
+          store_db="$store_dir/ncves.sqlite3"
+          echo "NCVES_RUNTIME_DB=$store_db" >> "$GITHUB_ENV"
+          python -m ncves.engine.cli event-store-create --db "$store_db"
+          python -m ncves.engine.cli validate ncves/fixtures/valid/registry.json --event-store "$store_db" 2>&1 | tee ncves-validation.log
+      - name: Verify NCVES event-store CLI on a file-backed local test database
+        shell: bash
+        run: |
+          set -o pipefail
+          store_db="$NCVES_RUNTIME_DB"
+          python -m ncves.engine.cli event-store-verify --db "$store_db"
+          python -m ncves.engine.cli event-store-recover --db "$store_db"
+          python -m ncves.engine.cli event-store-verify --db "$store_db" | tee ncves-event-store.log
+      - name: Verify previous completed run artifact through live GitHub API
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m ncves.engine.cli verify-previous-github-artifact \
+            --current-run-id "$GITHUB_RUN_ID" \
+            --branch "$GITHUB_REF_NAME" \
+            --artifact-name "ncves-bootstrap-evidence" \
+            --workflow-identity "$GITHUB_WORKFLOW" 2>&1 | tee ncves-artifact-verification.log
+      - name: Package run evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p ncves-evidence
+          for file in ncves-test-gate.log ncves-validation.log ncves-artifact-verification.log ncves-event-store.log; do
+            if [ -f "$file" ]; then cp "$file" ncves-evidence/; fi
+          done
+          {
+            printf 'repository=%s\n' "$GITHUB_REPOSITORY"
+            printf 'workflow=%s\n' "$GITHUB_WORKFLOW"
+            printf 'run_id=%s\n' "$GITHUB_RUN_ID"
+            printf 'run_attempt=%s\n' "$GITHUB_RUN_ATTEMPT"
+            printf 'event=%s\n' "$GITHUB_EVENT_NAME"
+            printf 'ref=%s\n' "$GITHUB_REF"
+            printf 'head_sha=%s\n' "$GITHUB_SHA"
+          } > ncves-evidence/run-metadata.txt
+      - name: Upload immutable run evidence archive
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ncves-bootstrap-evidence
+          path: ncves-evidence/
+          if-no-files-found: error
+          retention-days: 14

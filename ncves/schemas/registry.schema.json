@@ -428,6 +428,63 @@
             "null"
           ],
           "pattern": "^[0-9a-f]{64}$"
+        },
+        "actor_identity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "provider",
+            "repository",
+            "run_id",
+            "run_attempt",
+            "actor_login",
+            "actor_id",
+            "head_sha",
+            "workflow_path",
+            "event_name"
+          ],
+          "properties": {
+            "provider": {
+              "const": "GITHUB_ACTIONS"
+            },
+            "repository": {
+              "type": "string",
+              "minLength": 1
+            },
+            "run_id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "run_attempt": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "actor_login": {
+              "type": "string",
+              "minLength": 1
+            },
+            "actor_id": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            },
+            "head_sha": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "workflow_path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "event_name": {
+              "enum": [
+                "push",
+                "pull_request",
+                "workflow_dispatch",
+                "schedule",
+                "workflow_run"
+              ]
+            }
+          }
         }
       }
     },
@@ -995,7 +1052,44 @@
           ]
         },
         "cycle_justification": {
-          "type": "string"
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "rationale",
+                "scope",
+                "consequence",
+                "evidence_refs"
+              ],
+              "properties": {
+                "rationale": {
+                  "type": "string",
+                  "minLength": 20
+                },
+                "scope": {
+                  "type": "string",
+                  "minLength": 10
+                },
+                "consequence": {
+                  "type": "string",
+                  "minLength": 20
+                },
+                "evidence_refs": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^EVD-[A-Z0-9][A-Z0-9-]{2,}$"
+                  }
+                }
+              }
+            }
+          ]
         },
         "source_revision_bindings": {
           "type": "array",
@@ -1651,6 +1745,76 @@
           "type": "array",
           "items": {
             "type": "string"
+          }
+        },
+        "archive_bindings": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "repository",
+              "branch",
+              "path",
+              "record_id",
+              "blob_sha",
+              "schema_path",
+              "schema_blob_sha",
+              "sequence",
+              "conversation_id",
+              "previous_record_id",
+              "previous_record_blob_sha"
+            ],
+            "properties": {
+              "repository": {
+                "type": "string",
+                "minLength": 1
+              },
+              "branch": {
+                "const": "conversation-archive/bootstrap"
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "record_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "blob_sha": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "schema_path": {
+                "const": "conversation-archive/protocol/conversation-record.schema.json"
+              },
+              "schema_blob_sha": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "conversation_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "previous_record_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "previous_record_blob_sha": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[0-9a-f]{40}$"
+              }
+            }
           }
         }
       },

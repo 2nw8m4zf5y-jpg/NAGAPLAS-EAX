@@ -73,3 +73,14 @@
 - **Risks:** Digest shape and binding do not prove trust or authorship; signed attestations remain future work.
 - **Owner decision:** Proposal only.
 
+
+ 
+## AD-NCVES-008 — SQLite transactional event store and recovery
+
+- **Context:** The pure lifecycle guard does not persist events. Gate 9 requires durable append-only history, atomic persistence, concurrent-update control, crash recovery and partial-write recovery.
+- **Alternatives:** Git commits as a runtime database; ad-hoc JSON append files; SQLite with WAL and full synchronous commits; a shared multi-host database service.
+- **Decision:** Implement a research SQLite event store on an explicitly configured persistent local filesystem. Each stream has a monotonically increasing version and hash-chain head. Each immutable event binds stream ID, sequence, global event ID, type, canonical payload, state-after projection, previous hash and UTC timestamp. Event insertion and stream projection update execute in one BEGIN IMMEDIATE transaction. Use WAL, synchronous FULL, foreign keys and a bounded busy timeout. Writers provide an expected version and expected prior state; stale writes fail. Event IDs provide idempotent retry, while conflicting reuse is rejected. Recovery verifies SQLite integrity and every event hash/sequence, then rebuilds only a stale projection from verified immutable history.
+- **Evidence and assumptions:** SQLite is part of Python's standard library. SQLite transactions and WAL provide atomic local-database commits and writer serialization on a single host. CI tests use temporary local files only and do not prove persistence across ephemeral runners.
+- **Consequences:** Lifecycle transitions and evidence freshness can be persisted through one auditable append path. A process crash before commit leaves no partial event/projection; a crash after commit but before acknowledgement is resolved by retrying the same event ID. A valid event log can reconstruct the materialized projection.
+- **Risks and limitations:** SQLite WAL requires a local filesystem with correct locking/shared-memory semantics. This is not a multi-host distributed store. Hash chaining is tamper-evident only while the trusted head is protected; it is not a digital signature or non-repudiation. Backups, replication, key management, operational retention, and deployment-specific storage provisioning remain outside this research increment.
+- **Owner decision:** Proposed research architecture only; not an approved normative system contract or production deployment decision. This decision supplements the historical AD-NCVES-003 deferral without rewriting it.

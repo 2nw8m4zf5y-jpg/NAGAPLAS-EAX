@@ -101,6 +101,21 @@
         "Actions are pinned to full commit SHAs.",
         "No rulesets or required checks are activated."
       ]
+    },
+    {
+      "id": "NBR-011",
+      "title": "Durable transactional event persistence and recovery",
+      "statement": "NCVES lifecycle and evidence-freshness changes are persisted as immutable, ordered, revision-bound events with atomic state projection updates, concurrency control, idempotent retries, and fail-closed recovery.",
+      "acceptance_criteria": [
+        "Each event has a stable unique event ID, stream sequence, canonical payload, previous-event hash, event hash, and timestamp.",
+        "Event insertion and materialized stream projection update commit in one SQLite transaction with WAL and synchronous FULL.",
+        "Every writer supplies an expected stream version; stale concurrent writes fail without overwriting committed state.",
+        "An exact retry of an already committed event ID returns the existing event; reuse of that ID with different content is rejected.",
+        "Recovery verifies SQLite integrity, event sequence, canonical payloads, and the complete per-stream hash chain.",
+        "A stale materialized projection may be rebuilt from a fully verified immutable event log; missing or corrupted history fails closed.",
+        "Fault-injection tests prove pre-commit interruption leaves no partial event or projection, and post-commit acknowledgement loss is safely retryable.",
+        "Durability is claimed only when the database path is on a persistent local filesystem; ephemeral runners and multi-host deployments are explicitly excluded."
+      ]
     }
   ]
 }

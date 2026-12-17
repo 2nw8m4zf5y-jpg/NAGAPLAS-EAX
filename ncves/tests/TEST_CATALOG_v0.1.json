@@ -877,6 +877,2190 @@
         "Job conclusion",
         "Test log showing method result"
       ]
+    },
+    {
+      "test_id": "NCVES-T-032",
+      "requirement_refs": [
+        "NBR-002"
+      ],
+      "test_method": "test_reference_resolver_rejects_dangling_history_evidence",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_reference_resolver_rejects_dangling_history_evidence through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-033",
+      "requirement_refs": [
+        "NBR-002"
+      ],
+      "test_method": "test_reference_resolver_rejects_wrong_type_predecessor",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_reference_resolver_rejects_wrong_type_predecessor through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-034",
+      "requirement_refs": [
+        "NBR-002"
+      ],
+      "test_method": "test_reference_resolver_rejects_superseded_source_for_active_requirement",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_reference_resolver_rejects_superseded_source_for_active_requirement through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-035",
+      "requirement_refs": [
+        "NBR-002"
+      ],
+      "test_method": "test_reference_resolver_checks_source_supersession_and_dependency_evidence",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_reference_resolver_checks_source_supersession_and_dependency_evidence through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-036",
+      "requirement_refs": [
+        "NBR-002"
+      ],
+      "test_method": "test_reference_resolver_checks_finding_test_audit_and_decision_links",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_reference_resolver_checks_finding_test_audit_and_decision_links through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-037",
+      "requirement_refs": [
+        "NBR-005"
+      ],
+      "test_method": "test_authority_promotion_requires_authenticated_identity",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_authority_promotion_requires_authenticated_identity through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-038",
+      "requirement_refs": [
+        "NBR-005"
+      ],
+      "test_method": "test_forged_auditor_role_is_not_authenticated_by_label",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_forged_auditor_role_is_not_authenticated_by_label through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-039",
+      "requirement_refs": [
+        "NBR-005"
+      ],
+      "test_method": "test_forged_owner_identity_is_rejected",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_forged_owner_identity_is_rejected through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-040",
+      "requirement_refs": [
+        "NBR-005"
+      ],
+      "test_method": "test_valid_owner_identity_is_accepted_by_authority_resolver",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_valid_owner_identity_is_accepted_by_authority_resolver through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-041",
+      "requirement_refs": [
+        "NBR-006"
+      ],
+      "test_method": "test_artifact_bytes_match_independent_sha256_oracle",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_artifact_bytes_match_independent_sha256_oracle through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-042",
+      "requirement_refs": [
+        "NBR-006"
+      ],
+      "test_method": "test_modified_artifact_bytes_are_rejected",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_modified_artifact_bytes_are_rejected through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-043",
+      "requirement_refs": [
+        "NBR-006"
+      ],
+      "test_method": "test_digest_strings_without_artifact_bytes_are_not_verified",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_digest_strings_without_artifact_bytes_are_not_verified through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-044",
+      "requirement_refs": [
+        "NBR-006"
+      ],
+      "test_method": "test_artifact_verification_rejects_source_revision_mismatch",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_artifact_verification_rejects_source_revision_mismatch through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-045",
+      "requirement_refs": [
+        "NBR-006"
+      ],
+      "test_method": "test_artifact_verification_rejects_invalid_expected_digest",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_artifact_verification_rejects_invalid_expected_digest through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-046",
+      "requirement_refs": [
+        "NBR-004"
+      ],
+      "test_method": "test_cycle_justification_requires_structured_evidence",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_cycle_justification_requires_structured_evidence through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-047",
+      "requirement_refs": [
+        "NBR-002"
+      ],
+      "test_method": "test_independent_oracle_rejects_dangling_and_wrong_typed_lineage",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_independent_oracle_rejects_dangling_and_wrong_typed_lineage through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-048",
+      "requirement_refs": [
+        "NBR-007"
+      ],
+      "test_method": "test_gate_main_rejects_empty_suite",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_gate_main_rejects_empty_suite through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-049",
+      "requirement_refs": [
+        "NBR-007"
+      ],
+      "test_method": "test_gate_main_rejects_skipped_tests",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_gate_main_rejects_skipped_tests through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-050",
+      "requirement_refs": [
+        "NBR-007"
+      ],
+      "test_method": "test_gate_main_rejects_expected_failures_and_unexpected_successes",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_gate_main_rejects_expected_failures_and_unexpected_successes through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-051",
+      "requirement_refs": [
+        "NBR-007"
+      ],
+      "test_method": "test_gate_main_rejects_discovered_executed_mismatch_and_malformed_result",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_gate_main_rejects_discovered_executed_mismatch_and_malformed_result through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-052",
+      "requirement_refs": [
+        "NBR-007"
+      ],
+      "test_method": "test_gate_main_rejects_missing_output_and_interrupted_execution",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_gate_main_rejects_missing_output_and_interrupted_execution through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-053",
+      "requirement_refs": [
+        "NBR-007"
+      ],
+      "test_method": "test_gate_main_rejects_runner_failures_and_runner_exceptions",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_gate_main_rejects_runner_failures_and_runner_exceptions through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-054",
+      "requirement_refs": [
+        "NBR-001",
+        "NBR-002"
+      ],
+      "test_method": "test_traceability_ids_and_audited_mappings_are_consistent",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry fixture and controlled in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_traceability_ids_and_audited_mappings_are_consistent through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced by an independently stated expected result.",
+      "failure_condition": "The assertion fails, execution is skipped or the gate does not complete.",
+      "oracle": "Independent expected-value assertions, standard-library SHA-256 where applicable, and explicit typed reference inventory.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-055",
+      "requirement_refs": [
+        "NBR-003"
+      ],
+      "test_method": "test_source_adapter_returns_exact_commit_and_blob_identity",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry source bindings and mocked read-only GitHub Contents API response",
+      "procedure": [
+        "Execute test_source_adapter_returns_exact_commit_and_blob_identity through the fail-closed unittest gate"
+      ],
+      "expected_result": "Exact source/blob identity or dependency-aware freshness status is returned; invalid input is rejected.",
+      "failure_condition": "The assertion fails, source revision is not exact, or freshness is falsely retained.",
+      "oracle": "Explicit expected SHA identities and independent source-binding comparison.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-056",
+      "requirement_refs": [
+        "NBR-003"
+      ],
+      "test_method": "test_source_adapter_rejects_non_commit_refs_and_path_traversal",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry source bindings and mocked read-only GitHub Contents API response",
+      "procedure": [
+        "Execute test_source_adapter_rejects_non_commit_refs_and_path_traversal through the fail-closed unittest gate"
+      ],
+      "expected_result": "Exact source/blob identity or dependency-aware freshness status is returned; invalid input is rejected.",
+      "failure_condition": "The assertion fails, source revision is not exact, or freshness is falsely retained.",
+      "oracle": "Explicit expected SHA identities and independent source-binding comparison.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-057",
+      "requirement_refs": [
+        "NBR-003"
+      ],
+      "test_method": "test_source_adapter_rejects_non_file_or_mismatched_response",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry source bindings and mocked read-only GitHub Contents API response",
+      "procedure": [
+        "Execute test_source_adapter_rejects_non_file_or_mismatched_response through the fail-closed unittest gate"
+      ],
+      "expected_result": "Exact source/blob identity or dependency-aware freshness status is returned; invalid input is rejected.",
+      "failure_condition": "The assertion fails, source revision is not exact, or freshness is falsely retained.",
+      "oracle": "Explicit expected SHA identities and independent source-binding comparison.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-058",
+      "requirement_refs": [
+        "NBR-006"
+      ],
+      "test_method": "test_freshness_recomputation_marks_revision_and_blob_changes_stale",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry source bindings and mocked read-only GitHub Contents API response",
+      "procedure": [
+        "Execute test_freshness_recomputation_marks_revision_and_blob_changes_stale through the fail-closed unittest gate"
+      ],
+      "expected_result": "Exact source/blob identity or dependency-aware freshness status is returned; invalid input is rejected.",
+      "failure_condition": "The assertion fails, source revision is not exact, or freshness is falsely retained.",
+      "oracle": "Explicit expected SHA identities and independent source-binding comparison.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-059",
+      "requirement_refs": [
+        "NBR-006"
+      ],
+      "test_method": "test_freshness_recomputation_invalidates_missing_or_superseded_source",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry source bindings and mocked read-only GitHub Contents API response",
+      "procedure": [
+        "Execute test_freshness_recomputation_invalidates_missing_or_superseded_source through the fail-closed unittest gate"
+      ],
+      "expected_result": "Exact source/blob identity or dependency-aware freshness status is returned; invalid input is rejected.",
+      "failure_condition": "The assertion fails, source revision is not exact, or freshness is falsely retained.",
+      "oracle": "Explicit expected SHA identities and independent source-binding comparison.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-060",
+      "requirement_refs": [
+        "NBR-006"
+      ],
+      "test_method": "test_freshness_recomputation_preserves_unaffected_evidence",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry source bindings and mocked read-only GitHub Contents API response",
+      "procedure": [
+        "Execute test_freshness_recomputation_preserves_unaffected_evidence through the fail-closed unittest gate"
+      ],
+      "expected_result": "Exact source/blob identity or dependency-aware freshness status is returned; invalid input is rejected.",
+      "failure_condition": "The assertion fails, source revision is not exact, or freshness is falsely retained.",
+      "oracle": "Explicit expected SHA identities and independent source-binding comparison.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-061",
+      "requirement_refs": [
+        "NBR-006"
+      ],
+      "test_method": "test_freshness_without_source_bindings_is_unbound",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures; no individual contract content"
+      ],
+      "input_fixture": "Synthetic registry source bindings and mocked read-only GitHub Contents API response",
+      "procedure": [
+        "Execute test_freshness_without_source_bindings_is_unbound through the fail-closed unittest gate"
+      ],
+      "expected_result": "Exact source/blob identity or dependency-aware freshness status is returned; invalid input is rejected.",
+      "failure_condition": "The assertion fails, source revision is not exact, or freshness is falsely retained.",
+      "oracle": "Explicit expected SHA identities and independent source-binding comparison.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-062",
+      "requirement_refs": [
+        "NBR-006"
+      ],
+      "test_method": "test_github_artifact_resolver_binds_run_sha_and_archive_digest",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures and mocked GitHub API responses"
+      ],
+      "input_fixture": "Synthetic evidence record and authenticated workflow/artifact metadata response",
+      "procedure": [
+        "Execute test_github_artifact_resolver_binds_run_sha_and_archive_digest through the fail-closed unittest gate"
+      ],
+      "expected_result": "The trusted GitHub run and artifact metadata are bound to exact source bytes; replay and mismatches fail closed.",
+      "failure_condition": "An unauthenticated, replayed or mismatched run/artifact is accepted.",
+      "oracle": "Independent expected SHA-256 from fixture bytes and explicit expected workflow-run metadata.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-063",
+      "requirement_refs": [
+        "NBR-006"
+      ],
+      "test_method": "test_github_artifact_resolver_rejects_wrong_source_sha",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures and mocked GitHub API responses"
+      ],
+      "input_fixture": "Synthetic evidence record and authenticated workflow/artifact metadata response",
+      "procedure": [
+        "Execute test_github_artifact_resolver_rejects_wrong_source_sha through the fail-closed unittest gate"
+      ],
+      "expected_result": "The trusted GitHub run and artifact metadata are bound to exact source bytes; replay and mismatches fail closed.",
+      "failure_condition": "An unauthenticated, replayed or mismatched run/artifact is accepted.",
+      "oracle": "Independent expected SHA-256 from fixture bytes and explicit expected workflow-run metadata.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-064",
+      "requirement_refs": [
+        "NBR-005"
+      ],
+      "test_method": "test_replayed_authority_run_is_rejected",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures and mocked GitHub API responses"
+      ],
+      "input_fixture": "Synthetic evidence record and authenticated workflow/artifact metadata response",
+      "procedure": [
+        "Execute test_replayed_authority_run_is_rejected through the fail-closed unittest gate"
+      ],
+      "expected_result": "The trusted GitHub run and artifact metadata are bound to exact source bytes; replay and mismatches fail closed.",
+      "failure_condition": "An unauthenticated, replayed or mismatched run/artifact is accepted.",
+      "oracle": "Independent expected SHA-256 from fixture bytes and explicit expected workflow-run metadata.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-065",
+      "requirement_refs": [
+        "NBR-008"
+      ],
+      "test_method": "test_eax_archive_adapter_verifies_exact_record_schema_and_chain",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "EAX archive remains read-only and separate from NCVES engineering artifacts"
+      ],
+      "input_fixture": "Synthetic EAX record, archive schema, immutable record blob SHA and predecessor chain",
+      "procedure": [
+        "Execute test_eax_archive_adapter_verifies_exact_record_schema_and_chain through the fail-closed unittest gate"
+      ],
+      "expected_result": "The archive record and schema are resolved at the exact branch head and match the immutable blob and chain fields.",
+      "failure_condition": "A missing, altered, schema-invalid or chain-mismatched archive record is accepted.",
+      "oracle": "Explicit record ID, sequence, predecessor and Git blob SHA assertions independent of the adapter.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-066",
+      "requirement_refs": [
+        "NBR-008"
+      ],
+      "test_method": "test_eax_archive_adapter_rejects_record_blob_or_chain_mismatch",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "EAX archive remains read-only and separate from NCVES engineering artifacts"
+      ],
+      "input_fixture": "Synthetic EAX record, archive schema, immutable record blob SHA and predecessor chain",
+      "procedure": [
+        "Execute test_eax_archive_adapter_rejects_record_blob_or_chain_mismatch through the fail-closed unittest gate"
+      ],
+      "expected_result": "The archive record and schema are resolved at the exact branch head and match the immutable blob and chain fields.",
+      "failure_condition": "A missing, altered, schema-invalid or chain-mismatched archive record is accepted.",
+      "oracle": "Explicit record ID, sequence, predecessor and Git blob SHA assertions independent of the adapter.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-067",
+      "requirement_refs": [
+        "NBR-008"
+      ],
+      "test_method": "test_registry_rejects_eax_archive_binding_without_readback_resolver",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "EAX archive binding is read-only"
+      ],
+      "input_fixture": "Synthetic evidence record with an EAX archive binding and no configured read-back resolver",
+      "procedure": [
+        "Execute test_registry_rejects_eax_archive_binding_without_readback_resolver through the fail-closed unittest gate"
+      ],
+      "expected_result": "Registry validation refuses to accept an unverified EAX archive reference.",
+      "failure_condition": "An EAX reference is accepted without read-back verification.",
+      "oracle": "Explicit expected EAX_ARCHIVE_UNVERIFIED error assertion.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-068",
+      "requirement_refs": [
+        "NBR-007"
+      ],
+      "test_method": "test_gate_main_rejects_runner_system_exit_as_invalid_exit",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Controlled test runner exits abnormally"
+      ],
+      "input_fixture": "Synthetic unittest suite and runner raising SystemExit with nonzero code",
+      "procedure": [
+        "Execute test_gate_main_rejects_runner_system_exit_as_invalid_exit through the fail-closed unittest gate"
+      ],
+      "expected_result": "The public gate converts runner SystemExit to a nonzero failure and never emits PASS.",
+      "failure_condition": "The runner SystemExit escapes or is treated as success.",
+      "oracle": "Explicit expected process exit code and diagnostic assertion.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-069",
+      "requirement_refs": [
+        "NBR-006",
+        "NBR-010"
+      ],
+      "test_method": "test_github_artifact_resolver_rejects_workflow_identity_mismatch",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Mocked authenticated GitHub Actions API"
+      ],
+      "input_fixture": "Successful but unrelated GitHub Actions workflow run and expected NCVES workflow identity",
+      "procedure": [
+        "Execute test_github_artifact_resolver_rejects_workflow_identity_mismatch through the fail-closed unittest gate"
+      ],
+      "expected_result": "A valid run from an unrelated workflow is not accepted as NCVES artifact evidence.",
+      "failure_condition": "An unrelated workflow run is accepted as evidence.",
+      "oracle": "Exact expected workflow name/path/ID comparison.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-070",
+      "requirement_refs": [
+        "NBR-007"
+      ],
+      "test_method": "test_test_method_definitions_are_unique",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures and mocked authenticated GitHub API responses"
+      ],
+      "input_fixture": "Synthetic authority claims, workflow run metadata, artifact metadata and adversarial registry evidence",
+      "procedure": [
+        "Execute test_test_method_definitions_are_unique through the fail-closed unittest gate"
+      ],
+      "expected_result": "Only authenticated, non-replayed and provenance-bound evidence is accepted; unsupported roles and invalid runs fail closed.",
+      "failure_condition": "Forged, expired, mismatched or duplicate authority/artifact evidence is accepted.",
+      "oracle": "Explicit expected actor IDs, workflow metadata, archive byte digests and registry state assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-071",
+      "requirement_refs": [
+        "NBR-005"
+      ],
+      "test_method": "test_github_authority_resolver_accepts_authenticated_repository_owner",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures and mocked authenticated GitHub API responses"
+      ],
+      "input_fixture": "Synthetic authority claims, workflow run metadata, artifact metadata and adversarial registry evidence",
+      "procedure": [
+        "Execute test_github_authority_resolver_accepts_authenticated_repository_owner through the fail-closed unittest gate"
+      ],
+      "expected_result": "Only authenticated, non-replayed and provenance-bound evidence is accepted; unsupported roles and invalid runs fail closed.",
+      "failure_condition": "Forged, expired, mismatched or duplicate authority/artifact evidence is accepted.",
+      "oracle": "Explicit expected actor IDs, workflow metadata, archive byte digests and registry state assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-072",
+      "requirement_refs": [
+        "NBR-005"
+      ],
+      "test_method": "test_github_authority_resolver_rejects_forged_owner_identity",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures and mocked authenticated GitHub API responses"
+      ],
+      "input_fixture": "Synthetic authority claims, workflow run metadata, artifact metadata and adversarial registry evidence",
+      "procedure": [
+        "Execute test_github_authority_resolver_rejects_forged_owner_identity through the fail-closed unittest gate"
+      ],
+      "expected_result": "Only authenticated, non-replayed and provenance-bound evidence is accepted; unsupported roles and invalid runs fail closed.",
+      "failure_condition": "Forged, expired, mismatched or duplicate authority/artifact evidence is accepted.",
+      "oracle": "Explicit expected actor IDs, workflow metadata, archive byte digests and registry state assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-073",
+      "requirement_refs": [
+        "NBR-005"
+      ],
+      "test_method": "test_github_authority_resolver_accepts_authenticated_engineering_push",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures and mocked authenticated GitHub API responses"
+      ],
+      "input_fixture": "Synthetic authority claims, workflow run metadata, artifact metadata and adversarial registry evidence",
+      "procedure": [
+        "Execute test_github_authority_resolver_accepts_authenticated_engineering_push through the fail-closed unittest gate"
+      ],
+      "expected_result": "Only authenticated, non-replayed and provenance-bound evidence is accepted; unsupported roles and invalid runs fail closed.",
+      "failure_condition": "Forged, expired, mismatched or duplicate authority/artifact evidence is accepted.",
+      "oracle": "Explicit expected actor IDs, workflow metadata, archive byte digests and registry state assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-074",
+      "requirement_refs": [
+        "NBR-005"
+      ],
+      "test_method": "test_github_authority_resolver_keeps_auditor_role_blocked_without_mapping",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures and mocked authenticated GitHub API responses"
+      ],
+      "input_fixture": "Synthetic authority claims, workflow run metadata, artifact metadata and adversarial registry evidence",
+      "procedure": [
+        "Execute test_github_authority_resolver_keeps_auditor_role_blocked_without_mapping through the fail-closed unittest gate"
+      ],
+      "expected_result": "Only authenticated, non-replayed and provenance-bound evidence is accepted; unsupported roles and invalid runs fail closed.",
+      "failure_condition": "Forged, expired, mismatched or duplicate authority/artifact evidence is accepted.",
+      "oracle": "Explicit expected actor IDs, workflow metadata, archive byte digests and registry state assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-075",
+      "requirement_refs": [
+        "NBR-006"
+      ],
+      "test_method": "test_github_artifact_resolver_rejects_missing_artifact",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures and mocked authenticated GitHub API responses"
+      ],
+      "input_fixture": "Synthetic authority claims, workflow run metadata, artifact metadata and adversarial registry evidence",
+      "procedure": [
+        "Execute test_github_artifact_resolver_rejects_missing_artifact through the fail-closed unittest gate"
+      ],
+      "expected_result": "Only authenticated, non-replayed and provenance-bound evidence is accepted; unsupported roles and invalid runs fail closed.",
+      "failure_condition": "Forged, expired, mismatched or duplicate authority/artifact evidence is accepted.",
+      "oracle": "Explicit expected actor IDs, workflow metadata, archive byte digests and registry state assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-076",
+      "requirement_refs": [
+        "NBR-006"
+      ],
+      "test_method": "test_github_artifact_resolver_rejects_expired_artifact",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures and mocked authenticated GitHub API responses"
+      ],
+      "input_fixture": "Synthetic authority claims, workflow run metadata, artifact metadata and adversarial registry evidence",
+      "procedure": [
+        "Execute test_github_artifact_resolver_rejects_expired_artifact through the fail-closed unittest gate"
+      ],
+      "expected_result": "Only authenticated, non-replayed and provenance-bound evidence is accepted; unsupported roles and invalid runs fail closed.",
+      "failure_condition": "Forged, expired, mismatched or duplicate authority/artifact evidence is accepted.",
+      "oracle": "Explicit expected actor IDs, workflow metadata, archive byte digests and registry state assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-077",
+      "requirement_refs": [
+        "NBR-006"
+      ],
+      "test_method": "test_github_artifact_resolver_rejects_downloaded_byte_digest_mismatch",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures and mocked authenticated GitHub API responses"
+      ],
+      "input_fixture": "Synthetic authority claims, workflow run metadata, artifact metadata and adversarial registry evidence",
+      "procedure": [
+        "Execute test_github_artifact_resolver_rejects_downloaded_byte_digest_mismatch through the fail-closed unittest gate"
+      ],
+      "expected_result": "Only authenticated, non-replayed and provenance-bound evidence is accepted; unsupported roles and invalid runs fail closed.",
+      "failure_condition": "Forged, expired, mismatched or duplicate authority/artifact evidence is accepted.",
+      "oracle": "Explicit expected actor IDs, workflow metadata, archive byte digests and registry state assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-078",
+      "requirement_refs": [
+        "NBR-005"
+      ],
+      "test_method": "test_authority_promotion_rejects_stale_evidence",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixtures and mocked authenticated GitHub API responses"
+      ],
+      "input_fixture": "Synthetic authority claims, workflow run metadata, artifact metadata and adversarial registry evidence",
+      "procedure": [
+        "Execute test_authority_promotion_rejects_stale_evidence through the fail-closed unittest gate"
+      ],
+      "expected_result": "Only authenticated, non-replayed and provenance-bound evidence is accepted; unsupported roles and invalid runs fail closed.",
+      "failure_condition": "Forged, expired, mismatched or duplicate authority/artifact evidence is accepted.",
+      "oracle": "Explicit expected actor IDs, workflow metadata, archive byte digests and registry state assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-079",
+      "requirement_refs": [
+        "NBR-008"
+      ],
+      "test_method": "test_eax_archive_adapter_reads_back_predecessor_blob",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "EAX archive remains read-only and separate from NCVES engineering artifacts"
+      ],
+      "input_fixture": "Synthetic predecessor and current EAX archive records with immutable blob identities",
+      "procedure": [
+        "Execute test_eax_archive_adapter_reads_back_predecessor_blob through the fail-closed unittest gate"
+      ],
+      "expected_result": "The predecessor record is read at the same archive head and its exact blob SHA, sequence and conversation identity match.",
+      "failure_condition": "A missing or mismatched predecessor record is accepted.",
+      "oracle": "Explicit predecessor record ID, sequence, conversation ID and Git blob SHA assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-080",
+      "requirement_refs": [
+        "NBR-010"
+      ],
+      "test_method": "test_artifact_download_redirect_strips_github_token_cross_host",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Mocked HTTP redirect response"
+      ],
+      "input_fixture": "GitHub API bearer-authenticated request redirected to same-host or cross-host destination",
+      "procedure": [
+        "Execute test_artifact_download_redirect_strips_github_token_cross_host through the fail-closed unittest gate"
+      ],
+      "expected_result": "GitHub bearer credentials are removed on cross-host redirects and retained only on same-host redirects.",
+      "failure_condition": "A bearer token is forwarded to an untrusted redirect host.",
+      "oracle": "Explicit Request header inspection after redirect construction.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-081",
+      "requirement_refs": [
+        "NBR-010"
+      ],
+      "test_method": "test_artifact_download_redirect_preserves_same_host_authentication",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Mocked HTTP redirect response"
+      ],
+      "input_fixture": "GitHub API bearer-authenticated request redirected to same-host or cross-host destination",
+      "procedure": [
+        "Execute test_artifact_download_redirect_preserves_same_host_authentication through the fail-closed unittest gate"
+      ],
+      "expected_result": "GitHub bearer credentials are removed on cross-host redirects and retained only on same-host redirects.",
+      "failure_condition": "A bearer token is forwarded to an untrusted redirect host.",
+      "oracle": "Explicit Request header inspection after redirect construction.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-082",
+      "requirement_refs": [
+        "NBR-006",
+        "NBR-010"
+      ],
+      "test_method": "test_github_artifact_resolver_verifies_previous_completed_run",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "A prior successful completed run with an evidence artifact and a currently running workflow invocation"
+      ],
+      "input_fixture": "Mocked authenticated GitHub Actions current-run metadata, prior-run list, artifact metadata and archive bytes",
+      "procedure": [
+        "Execute test_github_artifact_resolver_verifies_previous_completed_run through the fail-closed unittest gate"
+      ],
+      "expected_result": "The verifier selects only the latest prior completed successful run from the same workflow and branch, then verifies run identity, source SHA and actual artifact archive bytes against GitHub metadata.",
+      "failure_condition": "Current, failed, unrelated-workflow, other-branch, missing or tampered artifact evidence is accepted.",
+      "oracle": "Explicit expected prior run ID, workflow ID, branch, source SHA, artifact ID and independently computed SHA-256.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Prior run ID and head SHA",
+        "Artifact ID and GitHub digest",
+        "Job conclusion and live resolver output"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-083",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_persists_hash_chained_events_and_reopens",
+      "test_level": "UNIT",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_event_store_persists_hash_chained_events_and_reopens through the fail-closed unittest gate"
+      ],
+      "expected_result": "Persist and reopen a hash-chained event stream; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-084",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_duplicate_event_is_idempotent",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_event_store_duplicate_event_is_idempotent through the fail-closed unittest gate"
+      ],
+      "expected_result": "Retry an identical event ID idempotently; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-085",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_rejects_reused_event_id_with_different_payload",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_event_store_rejects_reused_event_id_with_different_payload through the fail-closed unittest gate"
+      ],
+      "expected_result": "Reject event ID reuse with different content; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-086",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_rejects_stale_expected_version",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_event_store_rejects_stale_expected_version through the fail-closed unittest gate"
+      ],
+      "expected_result": "Reject a stale expected stream version; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-087",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_serializes_concurrent_writers_with_compare_and_swap",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_event_store_serializes_concurrent_writers_with_compare_and_swap through the fail-closed unittest gate"
+      ],
+      "expected_result": "Serialize concurrent writers with compare-and-swap; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-088",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_rolls_back_failure_after_event_insert",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_event_store_rolls_back_failure_after_event_insert through the fail-closed unittest gate"
+      ],
+      "expected_result": "Rollback event insertion on interrupted transaction; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-089",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_rolls_back_failure_after_projection_update",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_event_store_rolls_back_failure_after_projection_update through the fail-closed unittest gate"
+      ],
+      "expected_result": "Rollback state projection update on interrupted transaction; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-090",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_retry_recovers_commit_after_acknowledgement_loss",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_event_store_retry_recovers_commit_after_acknowledgement_loss through the fail-closed unittest gate"
+      ],
+      "expected_result": "Recover committed event after acknowledgement loss; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-091",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_recovery_rebuilds_stale_projection_from_valid_log",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_event_store_recovery_rebuilds_stale_projection_from_valid_log through the fail-closed unittest gate"
+      ],
+      "expected_result": "Rebuild a stale projection from a verified immutable log; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-092",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_fails_closed_on_hash_chain_tampering",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_event_store_fails_closed_on_hash_chain_tampering through the fail-closed unittest gate"
+      ],
+      "expected_result": "Reject event payload tampering through hash-chain verification; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-093",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_fails_closed_on_missing_event_sequence",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_event_store_fails_closed_on_missing_event_sequence through the fail-closed unittest gate"
+      ],
+      "expected_result": "Reject a missing event sequence during recovery; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-094",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_rejects_nonfinite_json",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_event_store_rejects_nonfinite_json through the fail-closed unittest gate"
+      ],
+      "expected_result": "Reject non-finite values in canonical event JSON; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-095",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_rejects_non_durable_memory_database",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_event_store_rejects_non_durable_memory_database through the fail-closed unittest gate"
+      ],
+      "expected_result": "Reject in-memory databases as durable stores; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-096",
+      "requirement_refs": [
+        "NBR-005",
+        "NBR-011"
+      ],
+      "test_method": "test_lifecycle_transition_is_authenticated_and_persisted_atomically",
+      "test_level": "UNIT",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_lifecycle_transition_is_authenticated_and_persisted_atomically through the fail-closed unittest gate"
+      ],
+      "expected_result": "Authenticate and atomically persist finding lifecycle transition; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-097",
+      "requirement_refs": [
+        "NBR-005",
+        "NBR-011"
+      ],
+      "test_method": "test_lifecycle_transition_rejects_unauthenticated_actor_without_persistence",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_lifecycle_transition_rejects_unauthenticated_actor_without_persistence through the fail-closed unittest gate"
+      ],
+      "expected_result": "Reject unauthenticated lifecycle transition without persistence; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-098",
+      "requirement_refs": [
+        "NBR-005",
+        "NBR-011"
+      ],
+      "test_method": "test_lifecycle_transition_retry_is_idempotent_after_lost_acknowledgement",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_lifecycle_transition_retry_is_idempotent_after_lost_acknowledgement through the fail-closed unittest gate"
+      ],
+      "expected_result": "Make lifecycle retry idempotent after lost acknowledgement; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-099",
+      "requirement_refs": [
+        "NBR-006",
+        "NBR-011"
+      ],
+      "test_method": "test_evidence_freshness_recomputation_is_persisted_as_an_event",
+      "test_level": "UNIT",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_evidence_freshness_recomputation_is_persisted_as_an_event through the fail-closed unittest gate"
+      ],
+      "expected_result": "Persist evidence freshness recomputation as an immutable event; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-100",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_recovery_rebuilds_malformed_projection_from_verified_log",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "A verified file-backed SQLite event log exists or the target path is absent",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic SQLite stream with malformed materialized projection, cross-stream event-ID collision, or absent database path",
+      "procedure": [
+        "Execute test_event_store_recovery_rebuilds_malformed_projection_from_verified_log through the fail-closed unittest gate"
+      ],
+      "expected_result": "Rebuild malformed derived projection from verified immutable history; immutable history is preserved and invalid storage is not represented as a successful empty store.",
+      "failure_condition": "Recovery rewrites event history, duplicate event IDs are accepted, or a missing database is silently created and reported as verified.",
+      "oracle": "Independent SQLite row inspection, exact expected stream state and CLI exit-code/stderr assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-101",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_event_id_is_global_across_streams",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "A verified file-backed SQLite event log exists or the target path is absent",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic SQLite stream with malformed materialized projection, cross-stream event-ID collision, or absent database path",
+      "procedure": [
+        "Execute test_event_store_event_id_is_global_across_streams through the fail-closed unittest gate"
+      ],
+      "expected_result": "Reject global event ID reuse across different streams; immutable history is preserved and invalid storage is not represented as a successful empty store.",
+      "failure_condition": "Recovery rewrites event history, duplicate event IDs are accepted, or a missing database is silently created and reported as verified.",
+      "oracle": "Independent SQLite row inspection, exact expected stream state and CLI exit-code/stderr assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-102",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_cli_rejects_missing_database_instead_of_creating_empty_store",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "A verified file-backed SQLite event log exists or the target path is absent",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic SQLite stream with malformed materialized projection, cross-stream event-ID collision, or absent database path",
+      "procedure": [
+        "Execute test_event_store_cli_rejects_missing_database_instead_of_creating_empty_store through the fail-closed unittest gate"
+      ],
+      "expected_result": "Reject missing database path instead of creating a false empty store; immutable history is preserved and invalid storage is not represented as a successful empty store.",
+      "failure_condition": "Recovery rewrites event history, duplicate event IDs are accepted, or a missing database is silently created and reported as verified.",
+      "oracle": "Independent SQLite row inspection, exact expected stream state and CLI exit-code/stderr assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "A newly created file-backed SQLite store or a controlled adversarial database"
+      ],
+      "input_fixture": "Temporary SQLite database, independent process, or valid synthetic registry fixture",
+      "procedure": [
+        "Exercise zero-byte, arbitrary, incomplete, incompatible, malformed and uninitialized SQLite files through verify/recover; compare exact database bytes before and after."
+      ],
+      "failure_condition": "The persistence boundary accepts corruption, loses committed state, mutates invalid databases, or permits bypass of the mandatory runtime store.",
+      "oracle": "Raw SQLite inspection, exact state comparison, independent SHA-256 reference implementation, process exit status, and explicit CLI output.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ],
+      "test_id": "NCVES-T-103",
+      "test_method": "test_existing_unrecognized_databases_fail_closed_without_mutation",
+      "expected_result": "Every unrecognized database fails closed and remains byte-identical; explicit create succeeds only for a new path."
+    },
+    {
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "A newly created file-backed SQLite store or a controlled adversarial database"
+      ],
+      "input_fixture": "Temporary SQLite database, independent process, or valid synthetic registry fixture",
+      "procedure": [
+        "Tamper independently with payload, digest, predecessor, sequence, type, identity and stream head, then attempt duplicate retry and append."
+      ],
+      "failure_condition": "The persistence boundary accepts corruption, loses committed state, mutates invalid databases, or permits bypass of the mandatory runtime store.",
+      "oracle": "Raw SQLite inspection, exact state comparison, independent SHA-256 reference implementation, process exit status, and explicit CLI output.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ],
+      "test_id": "NCVES-T-104",
+      "test_method": "test_append_and_idempotent_retry_reject_corrupt_existing_history",
+      "expected_result": "Both write paths reject corrupt history before acknowledging or extending it; no rows or projections change."
+    },
+    {
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "A newly created file-backed SQLite store or a controlled adversarial database"
+      ],
+      "input_fixture": "Temporary SQLite database, independent process, or valid synthetic registry fixture",
+      "procedure": [
+        "Read raw SQLite rows and independently reconstruct canonical envelopes and SHA-256 chain, sequence, head and projection; inject a shared production digest defect."
+      ],
+      "failure_condition": "The persistence boundary accepts corruption, loses committed state, mutates invalid databases, or permits bypass of the mandatory runtime store.",
+      "oracle": "Raw SQLite inspection, exact state comparison, independent SHA-256 reference implementation, process exit status, and explicit CLI output.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ],
+      "test_id": "NCVES-T-105",
+      "test_method": "test_independent_raw_sqlite_oracle_detects_common_mode_digest_defect",
+      "expected_result": "Independent oracle accepts valid rows and detects a digest defect even when production append and verify share the same faulty function."
+    },
+    {
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "A newly created file-backed SQLite store or a controlled adversarial database"
+      ],
+      "input_fixture": "Temporary SQLite database, independent process, or valid synthetic registry fixture",
+      "procedure": [
+        "Terminate child processes after event insert, after projection update, before commit and after commit; reopen from a fresh process and retry committed event."
+      ],
+      "failure_condition": "The persistence boundary accepts corruption, loses committed state, mutates invalid databases, or permits bypass of the mandatory runtime store.",
+      "oracle": "Raw SQLite inspection, exact state comparison, independent SHA-256 reference implementation, process exit status, and explicit CLI output.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ],
+      "test_id": "NCVES-T-106",
+      "test_method": "test_process_termination_recovers_sqlite_wal_and_lost_acknowledgement",
+      "expected_result": "Pre-commit termination leaves no partial event/projection; post-commit termination preserves exactly one event and exact retry is idempotent."
+    },
+    {
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "A newly created file-backed SQLite store or a controlled adversarial database"
+      ],
+      "input_fixture": "Temporary SQLite database, independent process, or valid synthetic registry fixture",
+      "procedure": [
+        "Synchronize independent subprocess writers on one expected version, then hold a SQLite writer lock beyond a second process's configured timeout."
+      ],
+      "failure_condition": "The persistence boundary accepts corruption, loses committed state, mutates invalid databases, or permits bypass of the mandatory runtime store.",
+      "oracle": "Raw SQLite inspection, exact state comparison, independent SHA-256 reference implementation, process exit status, and explicit CLI output.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ],
+      "test_id": "NCVES-T-107",
+      "test_method": "test_independent_process_writers_conflict_and_busy_timeout_is_bounded",
+      "expected_result": "Exactly one competing writer succeeds, the other receives a version conflict; bounded lock contention returns StoreBusyError without mutation."
+    },
+    {
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "A newly created file-backed SQLite store or a controlled adversarial database"
+      ],
+      "input_fixture": "Temporary SQLite database, independent process, or valid synthetic registry fixture",
+      "procedure": [
+        "Run the public validation CLI through an explicitly created event store, repeat the same registry validation, and transition a finding through the runtime service."
+      ],
+      "failure_condition": "The persistence boundary accepts corruption, loses committed state, mutates invalid databases, or permits bypass of the mandatory runtime store.",
+      "oracle": "Raw SQLite inspection, exact state comparison, independent SHA-256 reference implementation, process exit status, and explicit CLI output.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ],
+      "test_id": "NCVES-T-108",
+      "test_method": "test_normal_runtime_path_persists_registry_and_finding_state",
+      "expected_result": "Normal registry validation and finding transitions persist immutable events; repeated identical validation is idempotent; no validation CLI path bypasses persistence."
     }
   ]
 }
