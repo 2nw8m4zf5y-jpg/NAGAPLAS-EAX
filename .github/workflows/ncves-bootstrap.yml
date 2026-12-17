@@ -40,22 +40,26 @@ jobs:
         run: |
           set -o pipefail
           python -m ncves.engine.test_gate 2>&1 | tee ncves-test-gate.log
-      - name: Validate the synthetic registry fixture
+      - name: Validate registry through mandatory durable runtime service
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -o pipefail
-          python -m ncves.engine.cli validate ncves/fixtures/valid/registry.json 2>&1 | tee ncves-validation.log
-      - name: Verify NCVES event-store CLI on a file-backed local test database
+          GITHUB_REPOSITORY: ${{ github.repository }}
         shell: bash
         run: |
           set -o pipefail
           store_dir="$(mktemp -d)"
-          python -c 'from ncves.engine.event_store import SQLiteEventStore; s=SQLiteEventStore("'"$store_dir"'/ncves.sqlite3"); s.append_event(stream_id="ci-smoke", event_id="ci-smoke-001", event_type="CI_SMOKE", payload={"source":"workflow"}, state_after={"status":"WRITTEN"}, expected_version=0, initial_state={"status":"EMPTY"}); print("NCVES_EVENT_STORE_APPEND_PASS")'
-          python -m ncves.engine.cli event-store-verify --db "$store_dir/ncves.sqlite3"
-          python -m ncves.engine.cli event-store-recover --db "$store_dir/ncves.sqlite3"
-          python -m ncves.engine.cli event-store-verify --db "$store_dir/ncves.sqlite3" | tee ncves-event-store.log
+          store_db="$store_dir/ncves.sqlite3"
+          echo "NCVES_RUNTIME_DB=$store_db" >> "$GITHUB_ENV"
+          python -m ncves.engine.cli event-store-create --db "$store_db"
+          python -m ncves.engine.cli validate ncves/fixtures/valid/registry.json --event-store "$store_db" 2>&1 | tee ncves-validation.log
+      - name: Verify NCVES event-store CLI on a file-backed local test database
+        shell: bash
+        run: |
+          set -o pipefail
+          store_db="$NCVES_RUNTIME_DB"
+          python -m ncves.engine.cli event-store-verify --db "$store_db"
+          python -m ncves.engine.cli event-store-recover --db "$store_db"
+          python -m ncves.engine.cli event-store-verify --db "$store_db" | tee ncves-event-store.log
       - name: Verify previous completed run artifact through live GitHub API
         env:
           GITHUB_TOKEN: ${{ github.token }}
