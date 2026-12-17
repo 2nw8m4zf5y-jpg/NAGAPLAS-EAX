@@ -140,3 +140,12 @@ The consolidated owner package now includes an explicit ACCEPT / REJECT / DEFER 
 - Functional runner: **1/250 executed pending independent oracle**, **249 BLOCKED**; independent verification **0/250**.
 - Artifact `17142279229`, ZIP SHA-256 `f30cdb34b7c1644fd1f409cb613c1717f846110775d8e0d90eb48782657c0932`; DEP-01 evidence SHA-256 `372cdb6ce33c2a3122839c2689e7997ebe5effa453ba49544b0f02a7fa97111d`.
 - Locator crosswalk identified a material ADV-01 mismatch: the register scenario says NCVES changes, while source line 553 says NCGS changes. No frozen-register edit was made; Auditor/Change Request disposition is required.
+
+
+## CI run #25 — registry integration test execution
+
+- Updated Rev03 workflow path filters to include `ncves/engine/**`, `ncves/tests/**` and `ncves/requirements-dev.txt`.
+- Added pinned dependency installation and execution of `ncves/tests/test_registry.py`.
+- CI run `50116468525` on exact SHA `a94d918d19ce97ffde166c8d00a5a1db000ca747`: runner suite **28/28 PASS**, registry integration suite **31/31 PASS**, structural/source-identity preflight **250/250 PASS**.
+- Functional runner: **1/250 executed pending independent oracle**, **249 BLOCKED**; independent verification **0/250**.
+- Artifact `17146300466`, ZIP SHA-256 `9dd315fd8a3e4787781331b7f0d8f6d9ae333a78980663765703efd22203fdf2`; DEP-01 evidence SHA-256 `9765412d60467ddc6b394cc2de78aa32b1d855a056ae6bea09efe00e76d5cf86`.
