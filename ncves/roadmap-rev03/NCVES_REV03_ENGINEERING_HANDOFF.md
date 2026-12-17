@@ -62,7 +62,15 @@ PR #163: OPEN / DRAFT / NOT MERGED
 
 ## Test and verification state
 
-All 250 Rev0.3 tests remain NOT EXECUTED. Atomization is Engineering-authored and not independently reviewed. Structural validation is not NCGS conformance or independent audit. No finding is independently closed.
+The 250-test register was subjected to a per-record specification-integrity pass: 250/250 records passed required-field, unique-ID, source-binding and execution-state checks. This is register integrity validation, not execution of the 250 defined test procedures.
+
+Functional execution result: 0 EXECUTED / 250 BLOCKED / 0 PASS / 0 FAIL. The pinned EAX branch contains no Rev0.3-specific fixture files or executable test harness for the 250 declared fixture references. The available synthetic registry fixture belongs to the earlier bootstrap suite and is not a valid substitute. Independent oracle review remains pending.
+
+Separate historical CI evidence: 31/31 bootstrap unit tests passed at commit aa98dde2e23dda5b1445743da411542540d57934. This is not the Rev0.3 test register and is not counted among the 250.
+
+Execution report: NCVES_REV03_TEST_EXECUTION_REPORT_v0.1.json; blob 874cdeaf9b9ca578f942708ace68b3cd94389739; report commit e5117a405f8197e69746af86b687f2a5ff64798.
+
+Atomization is Engineering-authored and not independently reviewed. Structural validation is not NCGS conformance or independent audit. No finding is independently closed.
 
 ## Prohibitions
 
