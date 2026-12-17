@@ -119,15 +119,8 @@
   "notes": [
     "Exact retrieval timestamps are not exposed by connector; not invented.",
     "NCGS approval and activation remain UNKNOWN pending validated metadata and append-only lifecycle events.",
-    "All nine mandatory input source families are now pinned; timestamps remain UNKNOWN where GitHub connector does not expose retrieval time."
+    "All nine mandatory input source families are now pinned; timestamps remain UNKNOWN where GitHub connector does not expose retrieval time.",
+    "The NCVES Rev0.2 delivery branch/PR head is recorded in the delivery handoff, not in this immutable input-source baseline."
   ],
-  "documents_roadmap_rev0_1_source_commit": "4b31f6ac68ace5670d7766883849a557c64b19f3",
-  "eax_pr163": {
-    "state": "OPEN",
-    "draft": true,
-    "merged": false,
-    "head_sha": "8e83cdab4d122b32b41f94d42b1fd51a10aa2c68",
-    "base_sha": "aa98dde2e23dda5b1445743da411542540d57934"
-  },
-  "eax_rev02_work_branch_head": "8e83cdab4d122b32b41f94d42b1fd51a10aa2c68"
+  "documents_roadmap_rev0_1_source_commit": "4b31f6ac68ace5670d7766883849a557c64b19f3"
 }
