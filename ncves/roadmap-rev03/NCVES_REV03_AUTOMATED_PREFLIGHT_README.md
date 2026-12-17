@@ -26,3 +26,8 @@ Expected honest status after a successful run:
 - Normative Mode: OFF.
 
 The frozen master register is not edited. Definition changes require its approved Change Request process and a new revision.
+
+
+## Observation-only execution stage
+
+The functional runner now supports a strictly separate SUT-observation stage. A registered adapter may execute a materialized fixture and persist its raw observation even when the Independent Auditor oracle is not yet registered. Such a record is EXECUTED_PENDING_INDEPENDENT_ORACLE; it is not PASS, FAIL, independently verified, or accepted. The DEP-01 adapter is the first bounded use of this mode. The remaining cases stay BLOCKED until their own source-grounded fixtures and SUT adapters exist. The Auditor retains sole authority for the independent oracle verdict.

@@ -48,6 +48,15 @@ jobs:
           --evidence-root ncves/roadmap-rev03/generated-preflight/functional-evidence
           --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.1.json
           --readiness-only
+      - name: Record available SUT observations without independent verdicts
+        run: >-
+          python ncves/roadmap-rev03/functional_runner.py
+          --register ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json
+          --fixture-root ncves/roadmap-rev03
+          --evidence-root ncves/roadmap-rev03/generated-preflight/functional-evidence
+          --adapter-manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v0.2.json
+          --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.2.json
+          --allow-partial
       - name: Execute all 250 frozen-record preflight cases
         run: python ncves/roadmap-rev03/run_preflight.py
       - name: Upload machine-readable report and Auditor review packet

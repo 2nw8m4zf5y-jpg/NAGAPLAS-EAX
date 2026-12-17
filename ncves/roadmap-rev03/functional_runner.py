@@ -1,10 +1,13 @@
 from __future__ import annotations
-import argparse, hashlib, importlib, json, re
+import argparse, hashlib, importlib, json, re, sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-RUNNER_VERSION="0.1.0"
+REPOSITORY_ROOT=Path(__file__).resolve().parents[2]
+if str(REPOSITORY_ROOT) not in sys.path: sys.path.insert(0,str(REPOSITORY_ROOT))
+
+RUNNER_VERSION="0.2.0"
 REQUIRED_FIXTURE_FIELDS={"fixture_id","test_id","source_revision","purpose","preconditions","expected_observation","oracle_id","payload","payload_sha256"}
 
 def canonical_json_bytes(value:Any)->bytes:
@@ -49,12 +52,18 @@ def persist_evidence(root:Path,test_id:str,evidence:dict[str,Any])->tuple[str,st
  return str(path),sha256_bytes(readback)
 def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|None,evidence_root:Path)->dict[str,Any]:
  tid=record["test_id"]; base={"test_id":tid,"functional_execution":"NOT EXECUTED","independent_verification":"NOT VERIFIED","evidence_path":None,"evidence_sha256":None}
- if binding is None: return {**base,"disposition":"BLOCKED","reason":"no SUT adapter and oracle binding registered"}
+ if binding is None: return {**base,"disposition":"BLOCKED","reason":"no SUT adapter binding registered"}
  try:
   fixture_path=resolve_fixture_path(fixture_root,record["fixture"]); fixture=json.loads(fixture_path.read_text(encoding="utf-8")); validate_fixture(record,fixture)
-  adapter=load_callable(binding["adapter"]); oracle=load_callable(binding["oracle"])
+  adapter=load_callable(binding.get("adapter",{}))
   observation=adapter(record,fixture)
   if not isinstance(observation,dict) or not observation: raise ValueError("SUT adapter must return a non-empty observation object")
+  oracle_spec=binding.get("oracle")
+  if oracle_spec is None:
+   evidence={"test_id":tid,"runner_version":RUNNER_VERSION,"executed_at":datetime.now(timezone.utc).isoformat(),"source_revision":record["source_revision"],"fixture_reference":record["fixture"],"fixture_file_sha256":sha256_bytes(fixture_path.read_bytes()),"observation":observation,"oracle_result":None,"independent_verification":"NOT VERIFIED; independent Auditor oracle binding is not registered"}
+   evidence_path,evidence_sha=persist_evidence(evidence_root,tid,evidence)
+   return {**base,"functional_execution":"EXECUTED","disposition":"EXECUTED_PENDING_INDEPENDENT_ORACLE","reason":"SUT observation persisted; no verdict issued because the independent Auditor oracle is not registered","evidence_path":evidence_path,"evidence_sha256":evidence_sha}
+  oracle=load_callable(oracle_spec)
   result=oracle(record,fixture,observation)
   if not isinstance(result,dict): raise ValueError("oracle must return a structured decision object")
   decision=result.get("decision")
@@ -65,6 +74,7 @@ def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|No
   return {**base,"functional_execution":"EXECUTED","disposition":disposition_from_decision(decision,True),"oracle_decision":decision,"reason":result["rationale"],"evidence_path":evidence_path,"evidence_sha256":evidence_sha}
  except (ValueError,FileNotFoundError,KeyError,ImportError,AttributeError,json.JSONDecodeError,IOError) as exc:
   return {**base,"disposition":"BLOCKED","reason":str(exc)}
+
 def run_register(register:dict[str,Any],fixture_root:Path,adapter_manifest:dict[str,Any]|None,evidence_root:Path)->dict[str,Any]:
  records=register.get("tests")
  if not isinstance(records,list) or len(records)!=250: raise ValueError("runner requires exactly 250 frozen test records")
@@ -81,7 +91,7 @@ def run_register(register:dict[str,Any],fixture_root:Path,adapter_manifest:dict[
  return {"report_id":"NCVES-REV03-FUNCTIONAL-EXECUTION-REPORT-001","runner_version":RUNNER_VERSION,"execution_mode":"READINESS_ONLY_NO_ADAPTER_MANIFEST" if adapter_manifest is None else "EXECUTION","classification":"NON_NORMATIVE_EXECUTION_EVIDENCE","register_id":register.get("register_id"),"register_revision":register.get("revision"),"test_count":len(records),"summary":counts,"executed_count":sum(1 for item in results if item["functional_execution"]=="EXECUTED"),"independently_verified_count":0,"results":results,"non_claims":["Structural register validation is not functional execution.","Execution PASS remains pending separate independent verification.","The runner never changes the frozen register."]}
 def main()->int:
  parser=argparse.ArgumentParser()
- parser.add_argument("--register",required=True); parser.add_argument("--fixture-root",required=True); parser.add_argument("--evidence-root",required=True); parser.add_argument("--adapter-manifest"); parser.add_argument("--readiness-only",action="store_true"); parser.add_argument("--output",required=True)
+ parser.add_argument("--register",required=True); parser.add_argument("--fixture-root",required=True); parser.add_argument("--evidence-root",required=True); parser.add_argument("--adapter-manifest"); parser.add_argument("--readiness-only",action="store_true"); parser.add_argument("--allow-partial",action="store_true"); parser.add_argument("--output",required=True)
  args=parser.parse_args()
  register=json.loads(Path(args.register).read_text(encoding="utf-8"))
  manifest=None if args.readiness_only else (json.loads(Path(args.adapter_manifest).read_text(encoding="utf-8")) if args.adapter_manifest else None)
@@ -92,5 +102,8 @@ def main()->int:
  if output.read_bytes()!=data: raise IOError("execution report read-back mismatch")
  print(json.dumps(report["summary"],ensure_ascii=False,indent=2))
  if args.readiness_only: return 0 if report["executed_count"]==0 and report["summary"].get("BLOCKED")==250 else 3
+ if args.allow_partial:
+  fatal=any(item["disposition"] in {"EXECUTION_FAIL","INVALID_ORACLE_DECISION"} for item in report["results"])
+  return 0 if report["executed_count"]>0 and not fatal else 2
  return 0 if report["executed_count"]==250 else 2
 if __name__=="__main__": raise SystemExit(main())

@@ -1,6 +1,8 @@
-import unittest, json
+import unittest, json, tempfile, sys
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 import functional_runner as runner
+from adapters.dep01 import observe_dep01
 
 class FunctionalRunnerTests(unittest.TestCase):
  def test_template_fixture_reference_is_not_executable_path(self):
@@ -42,5 +44,34 @@ class FunctionalRunnerTests(unittest.TestCase):
   self.assertTrue(all(x["strict_prerequisite"] is True for x in edges))
   self.assertTrue(all(x["owner"] and x["rationale"] and x["exit_condition"] for x in edges))
   self.assertEqual(fixture["payload"]["scope_limit"],"TEST_FIXTURE_ONLY_NOT_A_PRODUCTION_DEPENDENCY_ASSERTION")
+
+
+ def test_dep01_sut_adapter_reports_scc_and_preserves_original_edges(self):
+  root=Path(__file__).resolve().parent
+  register=json.loads((root/"NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json").read_text(encoding="utf-8"))
+  record=next(x for x in register["tests"] if x["test_id"]=="NCVES-RM-DEP-01")
+  fixture=json.loads((root/"fixtures/dependencies/NCVES-RM-DEP-01.json").read_text(encoding="utf-8"))
+  runner.validate_fixture(record,fixture)
+  observation=observe_dep01(record,fixture)
+  self.assertEqual(observation["strongly_connected_components"],[["A","B"]])
+  self.assertTrue(observation["cycle_present"])
+  self.assertEqual(observation["original_edges"],fixture["expected_observation"]["original_edges"])
+  self.assertEqual(observation["cyclic_edge_ids"],["NCVES-DEP-01-EDGE-A-TO-B","NCVES-DEP-01-EDGE-B-TO-A"])
+  self.assertTrue(observation["original_edges_preserved"])
+  self.assertNotIn("disposition",observation)
+
+ def test_dep01_observation_is_persisted_without_claiming_an_oracle_verdict(self):
+  root=Path(__file__).resolve().parent
+  register=json.loads((root/"NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json").read_text(encoding="utf-8"))
+  record=next(x for x in register["tests"] if x["test_id"]=="NCVES-RM-DEP-01")
+  binding={"adapter":{"module":"adapters.dep01","callable":"observe_dep01"}}
+  with tempfile.TemporaryDirectory() as directory:
+   result=runner.execute_case(record,root,binding,Path(directory))
+   self.assertEqual(result["functional_execution"],"EXECUTED")
+   self.assertEqual(result["disposition"],"EXECUTED_PENDING_INDEPENDENT_ORACLE")
+   evidence=json.loads(Path(result["evidence_path"]).read_text(encoding="utf-8"))
+   self.assertIsNone(evidence["oracle_result"])
+   self.assertIn("NOT VERIFIED",evidence["independent_verification"])
+   self.assertEqual(evidence["observation"]["strongly_connected_components"],[["A","B"]])
 
 if __name__=="__main__": unittest.main()
