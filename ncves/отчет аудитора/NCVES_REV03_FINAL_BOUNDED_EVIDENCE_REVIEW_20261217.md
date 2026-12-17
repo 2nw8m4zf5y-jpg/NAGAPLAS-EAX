@@ -707,6 +707,8 @@ The set comprises COMP-001…COMP-020, CG-01…CG-10, AC-018, DEP-02, DEP-03 and
 
 - Fixture schema: NCVES_REV03_FIXTURE_SCHEMA_v0.1.json, blob 7eac6d63ca04addf604da3ea5cc8db2ce7753e06.
 - Inventory: 250 unique fixture references; 82 template references, 168 concrete path references, 0 materialized payloads.
+- Ten-family plan: phases 14; gates 12; acceptance 22; adversarial 17; dependencies 3; findings 10; components 20; NCGS obligations 138; NCGS principles 10; governance 4 (total 250).
+- Family plan status: ENGINEERING PROPOSAL ONLY; NO FIXTURE PAYLOAD OR EXPECTED VALUE CREATED. Each family names a proposed adapter/oracle and blockers. The NCGS-obligations family explicitly blocks fixture materialization until semantic review; DEP-01 remains authority-input blocked.
 - Adapter manifest: empty bindings array; no SUT adapter or independent oracle is registered.
 - Functional runner validates fixture identity/source revision and canonical payload hash; dynamically loads adapter/oracle callables; requires structured observation and oracle decision; persists/read-backs evidence; leaves independent verification NOT VERIFIED.
 - Runner readiness report: 250 BLOCKED / 0 executed / 0 independently verified.
