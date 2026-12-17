@@ -184,3 +184,18 @@ The consolidated package explicitly requests an owner disposition for the four-r
 - Locator crosswalk: 17/17 content-integrity checks; 16/17 exact scenario-trigger matches; ADV-01 material NCGS/NCVES mismatch; 17/17 required corrections semantically align after normalization; independent semantic support remains 0/17.
 - Workpapers: `NCVES_REV03_LOCATOR_ENGINEERING_CROSSWALK_v0.1.md/.json`, `NCVES_REV033_DEP01_EXECUTION_ADDENDUM_v0.1.md`, and `NCVES_REV03_AUDITOR_HANDOFF_CI24_v0.1.md`.
 - No frozen register, canonical NCGS, protected branch or PR merge change.
+
+
+## CI run #25 — registry integration coverage added
+
+- Run `50116468525`, exact SHA `a94d918d19ce97ffde166c8d00a5a1db000ca747`, conclusion SUCCESS.
+- Functional-runner regression tests: **28/28 PASS**.
+- NCVES registry integration tests: **31/31 PASS**.
+- Structural/source-identity preflight: **250/250 PASS**.
+- Functional execution: **1/250 EXECUTED_PENDING_INDEPENDENT_ORACLE** (DEP-01); **249 BLOCKED**; 0 functional PASS.
+- Independent verification: **0/250**.
+- Artifact ID `17146300466`; ZIP SHA-256 `9dd315fd8a3e4787781331b7f0d8f6d9ae333a78980663765703efd22203fdf2`; downloaded and rehashed.
+- Functional execution report SHA-256 `e70e5919becf7984e048357a471dcfd590a152230ceb755e33b902ab394906be`.
+- DEP-01 evidence SHA-256 `9765412d60467ddc6b394cc2de78aa32b1d855a056ae6bea09efe00e76d5cf86`.
+- Locator integrity remains 17/17; semantic support remains 0/17; ADV-01 mismatch remains open for Auditor/Change Request disposition.
+- Auditor handoff: `NCVES_REV03_AUDITOR_HANDOFF_CI25_v0.1.md`; execution addendum: `NCVES_REV033_DEP01_EXECUTION_ADDENDUM_v0.2.md`.
