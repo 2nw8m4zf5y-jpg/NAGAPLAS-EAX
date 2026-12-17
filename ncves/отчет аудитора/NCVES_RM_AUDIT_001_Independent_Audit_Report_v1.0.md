@@ -520,4 +520,270 @@ The following are findings recorded by prior EAX audit reports. This mission ins
 - full local rerun of the 108 CI tests: BLOCKED in that prior audit;
 - deployment durability, backup/restore, host/volume loss, multi-host and external trust anchor: NOT VERIFIED.
 
-These are **REPORTED** by the prior audit artifacts, not re-established as implementation defects by this roadmap audit. Nevertheless, the roadmap's Phase 0 must ingest them as known project evidence and preserve their exact statuses
+These are **REPORTED** by the prior audit artifacts, not re-established as implementation defects by this roadmap audit. Nevertheless, the roadmap's Phase 0 must ingest them as known project evidence and preserve their exact statusestuses.
+
+---
+
+## 14. Repository and canonical roadmap governance
+
+### Verified facts
+
+- PR #8 is OPEN / DRAFT / NOT MERGED.
+- The roadmap is the only file in the proposed roadmap folder on the PR branch.
+- The folder does not exist on `main`.
+- PR #8 has no reviews, review comments, issue comments, commit statuses or check runs.
+- The roadmap header says DRAFT / NOT APPROVED and Normative effect NONE.
+
+### Assessment
+
+The roadmap does not prove that the folder is already canonical on `main`. The PR metadata confirms the opposite: the proposed folder exists only on the PR branch.
+
+However, §2.1 says “This folder is the canonical home for roadmap documents,” while the document itself is non-normative and not approved. This wording can be read as a governance decision made by the roadmap itself. It should be changed to “proposed canonical location, pending owner approval and merge” until the appropriate decision is recorded.
+
+The roadmap is a planning artifact and must remain distinct from NCGS normative authority. A canonical-looking path, filename, commit or open PR does not establish approval.
+
+---
+
+## 15. Counterexample and adversarial scenario register
+
+The following evaluates the 17 required scenarios. “Covered” means Rev0.1 defines a credible response; it does not mean the response has been implemented or tested.
+
+| # | Trigger | Roadmap response | Assessment | Missing control / correction |
+|---|---|---|---|---|
+| 1 | NCGS changes during active NCVES research | §1.4 source-change rule; Phase 13 revalidation | COVERED | Add automatic/manual change trigger and exact source-diff acceptance record |
+| 2 | NCGS approval cannot be verified | Phase 0 preserves UNKNOWN; Phase 12 requires valid active baseline | COVERED | Keep explicit fail-closed Gate and exact missing-record evidence |
+| 3 | Research Mode mandate is not approved | §3.3 and Phase 0 block activation | COVERED | Identify exact mandate artifact and owner decision record format |
+| 4 | A phase requires an undecided owner decision | OWNER DECISION REQUIRED status and owner boundaries | PARTIAL | Add per-phase entry gate and explicit owner-decision blocker |
+| 5 | Dependency graph contains a real cycle | Phase 3 cycle detection and bootstrap strategy | PARTIAL | Preserve NCGS §6 alternative: owner-justified non-strict prerequisite |
+| 6 | Two canonical-looking files conflict | Phase 2 duplicate detection; Phase 9 duplicate/source divergence detection | PARTIAL | Define deterministic quarantine, owner selection and no-source-promotion rule |
+| 7 | Requirement has no stable ID | Phase 2 detects missing/duplicate IDs | COVERED | Add explicit rejection oracle and source-line locator |
+| 8 | Evidence uses obsolete spec_hash | Phases 6 and 8 bind/invalidate stale evidence | COVERED | Add exact stale-hash fixtures and invalidation test IDs |
+| 9 | Lifecycle event is missing or invalid | Phase 5 event-chain and transition validation | COVERED | Add missing-event and broken-head fixtures with read-back evidence |
+| 10 | Acceptance test passes with inadequate oracle | Phase 7 independent oracle review | COVERED | Define minimum independence criteria and common-mode test matrix |
+| 11 | Engineering and Auditor share a faulty source/fixture | Phase 7 requires independent inspection | PARTIAL | Require independent source resolution, separate fixtures and alternate oracle |
+| 12 | Cross-repository synchronization partially succeeds | Phase 9 partial-failure recovery and reconciliation | COVERED | Define exact reconciliation state and no false-success response |
+| 13 | Phase marked complete without mandatory test execution | Status vocabulary and phase exit evidence | PARTIAL | Require phase completion validator to reject missing/unexecuted test IDs |
+| 14 | NCVES upgraded against a different NCGS revision than approved | Phase 12 pins exact active NCGS revision/spec_hash | COVERED | Add mismatch fixture and explicit upgrade abort oracle |
+| 15 | Final NCVES upgrade changes interface and invalidates earlier evidence | Phase 12 reclassifies findings and reruns affected tests | COVERED | Add transitive interface/evidence invalidation fixture |
+| 16 | Bootstrap exception assumed without authorization | Phase 11 explicitly rejects automatic reuse of §24.10 | COVERED | Preserve exact owner interpretation and revision binding |
+| 17 | Roadmap becomes stale while PR awaits review | §1.4 source-change rule and versioned revision rule | PARTIAL | Add PR review freshness check for source commits and roadmap HEAD before owner acceptance |
+
+No hypothetical scenario above is mislabeled as an observed defect. The table evaluates whether Rev0.1 defines a sufficient response.
+
+---
+
+## 16. Findings register
+
+### NCVES-RM-AUD-001 — HIGH — Phase entry/exit criteria are not objectively executable
+
+- **Category:** Phase governance / acceptance.
+- **Source:** Roadmap §§5–6, lines 206–544.
+- **Exact evidence:** Phases 1–11 and 13 list activities and exit evidence but generally do not state explicit entry conditions. Phase 12 has explicit entry conditions. Gate 1–12 table lists outcomes, phase mapping and minimum evidence, but not complete Gate entry/failure oracles.
+- **Affected NCGS requirements:** §§8, 12, 13, 14, 24.3–24.6.
+- **Affected NCVES components:** NCVES-001, 008, 012, 019, 020.
+- **Affected phases/Gates:** Phases 0–13; Gates 2–11.
+- **Counterexample:** Phase 7 could be declared complete while one required oracle review or test execution never occurred; the phase evidence list does not specify a phase-level acceptance validator that rejects that state.
+- **Root cause confidence:** HIGH — phase descriptions are activity/evidence lists rather than executable phase contracts.
+- **False-PASS risk:** HIGH.
+- **Required correction:** Add per-phase entry conditions, outputs, dependency IDs, test/review IDs, exact PASS/FAIL/BLOCKED rules, independent review and owner-decision requirements, and recovery behavior. Do the same for each Gate.
+- **Objective acceptance condition:** every phase and Gate has an independently reviewable entry/exit contract with source-bound test IDs, oracle, expected result, failure condition and status. No phase can be CLOSED with a mandatory test NOT EXECUTED.
+- **Status:** OBSERVED.
+
+### NCVES-RM-AUD-002 — HIGH — NCGS coverage matrix is not clause-/obligation-complete
+
+- **Category:** Traceability / NCGS conformance.
+- **Source:** Roadmap §7, lines 545–591; §8, lines 592–635; NCGS §§3–18, 24, 26, 28–29.
+- **Exact evidence:** Roadmap §7 provides section-level rows and selected amendment headings. It does not individually map all subclauses, CG-01…CG-10, and every normative obligation to a phase and acceptance oracle. CG-10 proportionality is not mapped; CG-09's specific product-integrity/canonical-domain-state invariant is not explicit.
+- **Affected NCGS requirements:** CG-09, CG-10, §§4–7, 9–11, 14, 19, 24.6, 26.1–26.8, 28.1–28.6, 29.1–29.2.
+- **Affected NCVES components:** NCVES-003, 004, 006, 008, 010, 018, 020.
+- **Affected phases/Gates:** Phases 1–12; Gates 3–7.
+- **Counterexample:** A requirement enforcing proportional contract decomposition or preserving the C++20 Core as the assigned canonical domain-state authority could be omitted while the roadmap's top-level §3 row still appears mapped.
+- **Root cause confidence:** HIGH — the matrix uses top-level sections as a proxy for clause-level coverage.
+- **False-PASS risk:** HIGH.
+- **Required correction:** Create a complete subclause/normative-obligation matrix with exact source locator, requirement strength, phase, component, test/review ID, oracle, evidence and status. Add explicit CG-09/CG-10 controls.
+- **Objective acceptance condition:** every applicable NCGS normative obligation has exactly one owning mapping or an explicit NOT APPLICABLE rationale; no unmapped obligation remains hidden under a top-level section row.
+- **Status:** OBSERVED.
+
+### NCVES-RM-AUD-003 — HIGH — v1.0/v2.2 mandate and component-ID collision is unresolved
+
+- **Category:** Scope / identity / cross-workstream governance.
+- **Source:** Documents `Prompts/002_NCVES.md` v1.0; EAX `NCVES_Architecture_Mandate_v2.2.md`; EAX `NCVES_DELIVERABLE_TRACEABILITY_v0.1.md`.
+- **Exact evidence:** v1.0 defines NCVES-010 as Cross-Contract Verification, NCVES-014 as GitHub CI/CD, and NCVES-018 as NCGS Compatibility. v2.2 defines NCVES-010 as GitHub Integration/Workflow Security, NCVES-014 as Regression/Cross-Source Verification, and NCVES-018 as EAX Continuity. v2.2 also prohibits individual-contract analysis during Phase A and defers contract selection until owner acceptance of bootstrap. Roadmap Rev0.1 uses v1.0 and proposes Research Mode to support NCGS completion before normative NCVES upgrade.
+- **Affected NCGS requirements:** §1, §§5–7, §§11–12, §§18–20, §24.8.
+- **Affected NCVES components:** NCVES-010, NCVES-014, NCVES-018, and any artifacts whose IDs depend on the mandate version.
+- **Affected phases/Gates:** Phases 0–12; Gates 2, 5, 6, 8–11.
+- **Counterexample:** An EAX traceability status for NCVES-018 EAX Continuity could be read as the status of v1.0 NCVES-018 NCGS Compatibility.
+- **Root cause confidence:** HIGH — identifiers are reused with changed meanings and no explicit migration/namespace rule.
+- **False-PASS risk:** HIGH.
+- **Required correction:** Obtain an explicit owner decision naming the controlling mandate for this roadmap and current engineering work. Add a versioned identifier namespace or a complete migration map. Do not silently treat v2.2 as superseding v1.0 or vice versa.
+- **Objective acceptance condition:** one controlling mandate is identified for the roadmap; all 20 IDs and all 12 Gate definitions are reconciled across v1.0, v2.2 and EAX artifacts; no ID is used for two subjects in the active workstream.
+- **Status:** OBSERVED / UNDERSPECIFIED. Both mandate documents state NOT APPROVED.
+
+### NCVES-RM-AUD-004 — MEDIUM — Cycle handling omits NCGS §6's non-prerequisite alternative
+
+- **Category:** Dependency semantics.
+- **Source:** Roadmap Phase 3, lines 269–289; NCGS §6, lines 200–226.
+- **Exact evidence:** Roadmap Phase 3 activity 7 says real cycles require explicit bootstrap/staged strategies. NCGS §6 says a cycle is not automatically a defect and owners may provide a staged/bootstrap strategy OR a justified declaration that the relation is not a strict prerequisite.
+- **Affected NCGS requirements:** §6.
+- **Affected NCVES components:** NCVES-006, NCVES-010.
+- **Affected phases/Gates:** Phase 3; Gates 3, 5, 6.
+- **Counterexample:** A cycle contains an optional or informational relation that the owner determines is not a strict prerequisite. Requiring a bootstrap strategy would overconstrain the model and misrepresent NCGS.
+- **Root cause confidence:** HIGH — one permitted NCGS resolution path is absent from the roadmap wording.
+- **False-PASS risk:** MEDIUM; false BLOCKED/false FAIL risk also exists.
+- **Required correction:** Model dependency type and strict-prerequisite status separately. Permit an owner-justified non-prerequisite declaration as well as a staged/bootstrap resolution.
+- **Objective acceptance condition:** tests cover prohibited hard-prerequisite cycles, valid staged cycles, and cycles resolved by an owner-justified non-prerequisite edge. No cycle is silently removed by ordering.
+- **Status:** OBSERVED.
+
+### NCVES-RM-AUD-005 — MEDIUM — Source baseline omits governing-source commit SHAs
+
+- **Category:** Source identity / provenance.
+- **Source:** Roadmap §§1.1–1.2, lines 32–54; NCGS §14.3.
+- **Exact evidence:** Roadmap records `main` and blob SHA for NCGS and mandate v1.0, but not the source commit SHA.
+- **Affected NCGS requirements:** §14.3, §24.4, §24.6.
+- **Affected NCVES components:** NCVES-003, 005, 013, 018.
+- **Affected phases/Gates:** Phase 0; Gates 1, 5, 9.
+- **Counterexample:** `main` advances while the blob remains retrievable in history; a later auditor cannot identify which repository snapshot was the roadmap's declared source baseline without reconstructing the commit.
+- **Root cause confidence:** HIGH.
+- **False-PASS risk:** MEDIUM.
+- **Required correction:** Add exact source commit SHA, retrieval date/time, source status and blob SHA for every governing source.
+- **Objective acceptance condition:** each source row contains repository, path, ref, commit SHA, blob SHA, revision, status and observed retrieval result.
+- **Status:** OBSERVED.
+
+### NCVES-RM-AUD-006 — MEDIUM — Current EAX blockers are not explicitly bound into the roadmap baseline
+
+- **Category:** Evidence freshness / continuity.
+- **Source:** Roadmap Phase 0 and §14; EAX Audit Report v0.1 and Persistence/Recovery Audit v0.2.
+- **Exact evidence:** Roadmap Phase 0 generically requires EAX recovery; §14 lists implementation/trusted-service status as unresolved. EAX v0.2 later records F-NCVES-PERSIST-007 HIGH OPEN, F-NCVES-PERSIST-008 HIGH OPEN, AUD-TEST-001 and Gate 9 BLOCKED / NOT PASSED. The v0.2 report commit postdates the roadmap commit.
+- **Affected NCGS requirements:** §§12, 14, 24.4–24.8.
+- **Affected NCVES components:** NCVES-007, 008, 011, 012, 013, 016, 018, 020 under their respective mandate versions.
+- **Affected phases/Gates:** Phase 0, 5–9, 11–12; Gate 9 and Gate 10 under v1.0, with explicit version binding.
+- **Counterexample:** Phase 0 is marked complete from a generic EAX archive snapshot while two HIGH persistence findings and Gate 9 remain open in the latest EAX report.
+- **Root cause confidence:** HIGH — the roadmap predates the v0.2 report and does not bind known findings to exact records.
+- **False-PASS risk:** HIGH.
+- **Required correction:** Add a Phase 0 EAX source inventory with exact report paths/SHAs, finding IDs, current statuses, affected gates and required disposition. Keep prior reports as REPORTED until re-executed.
+- **Objective acceptance condition:** every current EAX finding, test register, audit report and gate status is listed with exact source identity and status; Phase 0 cannot close while a mandatory blocker is omitted.
+- **Status:** OBSERVED; prior implementation findings are REPORTED by their source audit.
+
+### NCVES-RM-AUD-007 — MEDIUM — Component-to-phase deliverable lists are internally inconsistent
+
+- **Category:** Traceability / work-package completeness.
+- **Source:** Roadmap §§5 and 9, lines 206–524 and 636–663.
+- **Exact evidence:** NCVES-011 is mapped to Phases 1, 7 and 9 in §9 but is absent from the deliverable lists of those phases. NCVES-012 is mapped to Phases 1, 6, 7 and 10 but appears only in Phase 6 and 7 deliverable lists. NCVES-020 is mapped to Phases 7–12 but omitted from Phase 9's deliverable list.
+- **Affected NCGS requirements:** §§11–12, 15, 18, 24.8.
+- **Affected NCVES components:** NCVES-011, 012, 020.
+- **Affected phases/Gates:** Phases 1, 6, 7, 9, 10; Gates 7–10.
+- **Counterexample:** a phase is reported complete while a component mapped to that phase has no named deliverable or phase exit evidence.
+- **Root cause confidence:** HIGH.
+- **False-PASS risk:** MEDIUM.
+- **Required correction:** Reconcile §9 phase numbers with each phase's explicit deliverable list. For every component define the artifact/output, input/output interface, dependency, verification, evidence and exit criteria.
+- **Objective acceptance condition:** every component-phase mapping appears consistently in both tables or is explicitly labeled cross-cutting with a named owning phase and acceptance rule.
+- **Status:** OBSERVED.
+
+### NCVES-RM-AUD-008 — MEDIUM — Gate and AC evidence targets lack criterion-specific test/oracle identities
+
+- **Category:** Test design / acceptance.
+- **Source:** Roadmap §§6–8, lines 526–635.
+- **Exact evidence:** NCGS-AC-001…022 have evidence target descriptions, but no unique test/review IDs, exact fixture, precondition, action, expected output, oracle or PASS/FAIL condition per criterion. The Gate table similarly lists minimum evidence but not a Gate-specific test matrix.
+- **Affected NCGS requirements:** §§12, 19, 24.5, 24.9.
+- **Affected NCVES components:** NCVES-008, 009, 012, 015, 020.
+- **Affected phases/Gates:** Phases 6–12; Gates 1–12.
+- **Counterexample:** AC-017 may be claimed complete because “RFC 8785 vectors and cross-platform hash tests” exist, without a frozen vector set, expected byte outputs or independent hash oracle.
+- **Root cause confidence:** HIGH.
+- **False-PASS risk:** HIGH.
+- **Required correction:** Assign stable test/review IDs and criterion-specific oracle packages. Define execution status, independent review and evidence binding.
+- **Objective acceptance condition:** every AC and Gate has a frozen, finite, reproducible test/review package with exact source revision, preconditions, fixture, procedure, expected result, failure condition, oracle and evidence reference.
+- **Status:** OBSERVED.
+
+### NCVES-RM-AUD-009 — MEDIUM — Canonical-home wording exceeds the document's current authority state
+
+- **Category:** Repository governance / authority.
+- **Source:** Roadmap header and §2.1, lines 1–13 and 84–90; PR #8 live metadata.
+- **Exact evidence:** The document is DRAFT / NOT APPROVED and states Normative effect NONE. §2.1 nevertheless says the folder “is the canonical home.” PR #8 is OPEN / DRAFT, unmerged, and the folder is absent from `main`.
+- **Affected NCGS requirements:** §§1, 7.1, 15.
+- **Affected NCVES components:** NCVES-003, 014, 019.
+- **Affected phases/Gates:** Phase 9; Gate 11.
+- **Counterexample:** another contributor treats the proposed folder as an already approved canonical repository rule while PR #8 remains unmerged.
+- **Root cause confidence:** MEDIUM — wording may be intended as a proposal, but is not explicitly conditional.
+- **False-PASS risk:** MEDIUM.
+- **Required correction:** Use “proposed canonical location pending owner approval and merge.” Keep folder governance separate from roadmap content.
+- **Objective acceptance condition:** the file and PR state never imply canonical-on-main, approved or active status before the actual owner decision and merge.
+- **Status:** OBSERVED.
+
+### NCVES-RM-AUD-010 — MEDIUM — AC-018 execution path for Rev0.3.2 and later is underspecified
+
+- **Category:** Bootstrap / acceptance sequencing.
+- **Source:** Roadmap Phase 11, lines 453–476; NCGS §19 AC-018 and §24.10.
+- **Exact evidence:** Roadmap correctly states that the §24.10 exception is limited to initial ratification of Rev0.2.0 and cannot be assumed for Rev0.3.2 or later. It still requires all 22 acceptance results but does not specify the normal AC-018 execution sequence for later revisions.
+- **Affected NCGS requirements:** AC-018, §§14, 19, 24.6, 24.10.
+- **Affected NCVES components:** NCVES-018, 019, 020.
+- **Affected phases/Gates:** Phase 11; Gates 5, 9, 11, 12.
+- **Counterexample:** the owner selects NCGS Rev0.3.2, but the team cannot determine whether AC-018 must be generated before approval, after approval but before activation, or through a controlled amendment because the only explicit bootstrap sequence is Rev0.2.0-specific.
+- **Root cause confidence:** MEDIUM — the roadmap identifies the issue but does not define the decision branch.
+- **False-PASS risk:** HIGH if the exception is silently reused; BLOCKED risk if no valid path is specified.
+- **Required correction:** Add an explicit decision branch tied to the exact NCGS revision. Do not reuse the Rev0.2.0 exception. If the normal AC-018 order is ambiguous, keep Phase 11 BLOCKED pending an owner-approved NCGS interpretation/change.
+- **Objective acceptance condition:** AC-018 has a revision-specific, source-supported sequence and evidence oracle; no later revision uses the Rev0.2.0 exception by analogy.
+- **Status:** UNDERSPECIFIED.
+
+---
+
+## 17. Overall verdict and separate readiness verdicts
+
+### 17.1 Overall verdict
+
+**B — ACCEPTABLE WITH REQUIRED CORRECTIONS.**
+
+This means the staged architecture and planning structure are worth retaining, but Rev0.1 must not be accepted as a complete canonical roadmap until the HIGH findings and required MEDIUM corrections are addressed. It does not mean the roadmap is approved.
+
+### 17.2 Separate verdicts
+
+| Audit area | Verdict | Reason |
+|---|---|---|
+| 1. NCGS clause coverage | PARTIALLY VERIFIED | Broad top-level map exists; subclause/normative-obligation coverage is incomplete |
+| 2. NCVES component coverage | PARTIALLY VERIFIED | All v1.0 IDs listed; component I/O, interfaces, acceptance and phase mappings incomplete |
+| 3. Dependency/bootstrap correctness | PARTIALLY VERIFIED | Research/Normative split is sound; v1.0/v2.2 scope collision and cycle-policy omission remain |
+| 4. Phase sequencing and implementability | NOT VERIFIED | Phase order is plausible; most entry/exit criteria are not objectively executable |
+| 5. Gate and acceptance completeness | NOT VERIFIED | Gates and ACs mapped, but test/oracle and failure criteria incomplete |
+| 6. Evidence and independent verification | PARTIALLY VERIFIED | Good evidence principles; known EAX Gate 9 blockers and oracle gaps remain |
+| 7. Canonical roadmap governance | NOT VERIFIED | PR #8 is DRAFT and unmerged; folder is not on main |
+| 8. Readiness for owner review | NOT READY | HIGH findings and mandatory corrections remain |
+| 9. Readiness to begin bounded Research Mode | NOT AUTHORIZED / NOT VERIFIED | No approved temporary mandate; v2.2 currently prohibits contract selection/analysis during Phase A |
+| 10. Readiness for later normative NCVES upgrade | BLOCKED | NCGS approval/ACTIVE state is UNKNOWN; external lifecycle records absent; AC-001…022 NOT EXECUTED |
+
+---
+
+## 18. Required corrections ordered by severity and dependency
+
+### Priority 1 — Before any acceptance of Rev0.1
+
+1. **Resolve mandate authority and identifier namespace.** Owner must identify whether this roadmap is governed by v1.0, v2.2, or a separately approved successor. Produce a complete 20-component and 12-Gate mapping without reusing IDs for different meanings.
+2. **Add complete NCGS subclause traceability.** Include CG-01…CG-10, all applicable subclauses, amendments, lifecycle and evidence obligations, and exact acceptance links.
+3. **Make phases and Gates executable.** Add entry conditions, exit oracles, failure conditions, BLOCKED behavior, evidence, independent review and owner decision requirements.
+4. **Correct dependency-cycle semantics.** Preserve both NCGS §6 outcomes: valid staged/bootstrap strategy OR justified non-strict prerequisite.
+5. **Add criterion-specific AC/Gate test IDs and oracles.** Do not mark any unexecuted test PASS.
+6. **Integrate current EAX blockers.** Add exact EAX report paths/SHAs, F-007/F-008, AUD-TEST-001, Gate 9 and prior audit dispositions as Phase 0 inputs, with statuses preserved as REPORTED unless reverified.
+
+### Priority 2 — Before owner review
+
+7. Add source commit SHAs for NCGS and the NCVES mandate to the source baseline.
+8. Reconcile component-to-phase mappings, especially NCVES-011, 012 and 020.
+9. Define per-component inputs, outputs, interfaces, dependencies, verification and evidence requirements.
+10. Change “canonical home” wording to “proposed canonical location” until the required owner decision and merge occur.
+11. Define the AC-018 path for NCGS Rev0.3.2/later without reusing the Rev0.2.0-only exception.
+12. Add a typed phase dependency graph distinguishing hard, soft, conditional, provisional and owner-decision dependencies.
+
+### Priority 3 — Before any Gate is declared passed
+
+13. Freeze the finite test register and its oracle definitions.
+14. Execute the specified tests on exact source revisions and preserve raw outputs.
+15. Obtain independent review of high-risk oracles and common-mode assumptions.
+16. Read back all persisted evidence and verify hashes.
+17. Obtain owner decisions only where the source governance assigns authority to the owner.
+
+---
+
+## 19. Conditions for accepting Rev0.1
+
+Rev0.1 may be accepted only after:
+
+- all HIGH findings are corrected or explicitly rejected by an owner decision with rationale;
+- the mandate version and ID namespace are resolved
