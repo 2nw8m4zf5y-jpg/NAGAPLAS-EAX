@@ -93,7 +93,7 @@ NCGS Rev0.3.2 §27 identifies the expected external lifecycle locations as:
 - `contracts/NCGS/NAGAPLAS-CGF-001.meta.json`
 - `contracts/NCGS/events/`
 
-The live Documents `main` tree has only `contracts/canonical/` under `contracts/`; the canonical folder contains the Markdown sources but not the cited NCGS metadata sidecar or lifecycle event directory.The `contracts/NCGS/` location is not present in the inspected `main` tree.
+The live Documents `main` tree has only `contracts/canonical/` under `contracts/`; the canonical folder contains the Markdown sources but not the cited NCGS metadata sidecar or lifecycle event directory. The `contracts/NCGS/` location is not present in the inspected `main` tree.
 
 **Result:** NCGS approval and activation remain **UNKNOWN / NOT VERIFIED**. This is not an inference from the Markdown status; it follows the NCGS §27 rule that approval/activation must be derived from validated external metadata and append-only lifecycle events.
 
@@ -520,7 +520,7 @@ The following are findings recorded by prior EAX audit reports. This mission ins
 - full local rerun of the 108 CI tests: BLOCKED in that prior audit;
 - deployment durability, backup/restore, host/volume loss, multi-host and external trust anchor: NOT VERIFIED.
 
-These are **REPORTED** by the prior audit artifacts, not re-established as implementation defects by this roadmap audit. Nevertheless, the roadmap's Phase 0 must ingest them as known project evidence and preserve their exact statusestuses.
+These are **REPORTED** by the prior audit artifacts, not re-established as implementation defects by this roadmap audit. Nevertheless, the roadmap's Phase 0 must ingest them as known project evidence and preserve their exact statuses.
 
 ---
 
