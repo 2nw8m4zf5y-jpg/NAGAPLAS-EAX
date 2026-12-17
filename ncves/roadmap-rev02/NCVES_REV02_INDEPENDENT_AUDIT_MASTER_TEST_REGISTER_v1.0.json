@@ -1,0 +1,1707 @@
+{
+  "schema_version": "1.0",
+  "register_id": "NCVES-ROADMAP-INDEPENDENT-AUDIT-001-MTR",
+  "version": "1.0",
+  "classification": "AUDIT-SPECIFIC / READ-ONLY / NON-NORMATIVE",
+  "status": "FROZEN — TEST SCOPE IMMUTABLE",
+  "frozen_at_utc": "2026-12-17T09:00:00Z",
+  "freeze_rule": "Test scope is immutable after freeze. Any post-freeze addition requires a Change Request with discovery evidence, reason existing tests are insufficient, affected requirements/tests/Gates, impact analysis and explicit accept/reject. Execution results may be appended without changing test definitions.",
+  "mission_id": "NCVES-ROADMAP-INDEPENDENT-AUDIT-001",
+  "scope": {
+    "total_tests": 63,
+    "mandatory": 63,
+    "conditional": 0,
+    "optional": 0,
+    "out_of_scope": 0,
+    "categories": {
+      "BASELINE": 5,
+      "ROADMAP_COMPLETENESS": 20,
+      "DEPENDENCY": 4,
+      "OWNER_DECISION": 5,
+      "AC018": 6,
+      "FINITE_EXECUTION": 5,
+      "TRACEABILITY": 4,
+      "COUNTEREXAMPLE": 14
+    },
+    "execution_mode": "STATIC DOCUMENT / SOURCE / LIVE REPOSITORY REVIEW",
+    "exclusions": [
+      "NCGS-AC-001…022 conformance execution",
+      "NCVES runtime implementation tests",
+      "Changing NCGS or roadmap source",
+      "Approving or activating any contract or mode"
+    ]
+  },
+  "source_baseline": {
+    "roadmap": {
+      "repository": "2nw8m4zf5y-jpg/Documents",
+      "branch": "roadmaps/contract-roadmaps-bootstrap-20261217",
+      "commit": "e016c4923b16b19e846d21858c8e5036fd332ffd",
+      "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.2.md",
+      "blob": "a79866f5957abde0403c0044ffb5f7b8233fb0f2"
+    },
+    "ncgs": {
+      "repository": "2nw8m4zf5y-jpg/Documents",
+      "commit": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+      "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+      "blob": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
+    },
+    "eax": {
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "branch": "research/ncves-roadmap-rev02-20261217",
+      "commit": "b12d595ee881286300312b7a8a6eca73674df10b",
+      "pr": 163,
+      "base_branch": "research/ncves-bootstrap",
+      "base_commit": "aa98dde2e23dda5b1445743da411542540d57934"
+    }
+  },
+  "test_state_vocabulary": [
+    "TEST SPECIFICATION COMPLETE",
+    "TEST READY FOR EXECUTION",
+    "TEST EXECUTED",
+    "TEST RESULT OBSERVED",
+    "TEST RESULT INDEPENDENTLY VERIFIED",
+    "NOT EXECUTED",
+    "NOT EXECUTABLE IN CURRENT ENVIRONMENT",
+    "BLOCKED"
+  ],
+  "tests": [
+    {
+      "test_id": "BASE-001",
+      "classification": "MANDATORY",
+      "category": "BASELINE",
+      "summary": "Exact Rev0.2 commit/blob identity",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "BASE-002",
+      "classification": "MANDATORY",
+      "category": "BASELINE",
+      "summary": "PR #8 live state and merge status",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "BASE-003",
+      "classification": "MANDATORY",
+      "category": "BASELINE",
+      "summary": "PR #163 live state, head/base and branch",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "BASE-004",
+      "classification": "MANDATORY",
+      "category": "BASELINE",
+      "summary": "Exact NCGS source commit/blob identity",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "BASE-005",
+      "classification": "MANDATORY",
+      "category": "BASELINE",
+      "summary": "Pinned NCGS tree inventory and scoped absence claims",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "COMP-001",
+      "classification": "MANDATORY",
+      "category": "ROADMAP_COMPLETENESS",
+      "summary": "Mission and purpose",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "COMP-002",
+      "classification": "MANDATORY",
+      "category": "ROADMAP_COMPLETENESS",
+      "summary": "Scope and boundaries",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "COMP-003",
+      "classification": "MANDATORY",
+      "category": "ROADMAP_COMPLETENESS",
+      "summary": "Contract classification and identity",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "COMP-004",
+      "classification": "MANDATORY",
+      "category": "ROADMAP_COMPLETENESS",
+      "summary": "Hierarchy and precedence",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "COMP-005",
+      "classification": "MANDATORY",
+      "category": "ROADMAP_COMPLETENESS",
+      "summary": "Dependencies",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "COMP-006",
+      "classification": "MANDATORY",
+      "category": "ROADMAP_COMPLETENESS",
+      "summary": "Lifecycle and state transitions",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "COMP-007",
+      "classification": "MANDATORY",
+      "category": "ROADMAP_COMPLETENESS",
+      "summary": "Authority and decision ownership",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "COMP-008",
+      "classification": "MANDATORY",
+      "category": "ROADMAP_COMPLETENESS",
+      "summary": "Evidence and provenance",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "COMP-009",
+      "classification": "MANDATORY",
+      "category": "ROADMAP_COMPLETENESS",
+      "summary": "Validation and acceptance criteria",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "COMP-010",
+      "classification": "MANDATORY",
+      "category": "ROADMAP_COMPLETENESS",
+      "summary": "Research workflow",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "COMP-011",
+      "classification": "MANDATORY",
+      "category": "ROADMAP_COMPLETENESS",
+      "summary": "Audit workflow",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "COMP-012",
+      "classification": "MANDATORY",
+      "category": "ROADMAP_COMPLETENESS",
+      "summary": "Findings registration and resolution",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "COMP-013",
+      "classification": "MANDATORY",
+      "category": "ROADMAP_COMPLETENESS",
+      "summary": "Change control",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "COMP-014",
+      "classification": "MANDATORY",
+      "category": "ROADMAP_COMPLETENESS",
+      "summary": "Versioning and revision control",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "COMP-015",
+      "classification": "MANDATORY",
+      "category": "ROADMAP_COMPLETENESS",
+      "summary": "Repository and artifact organization",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "COMP-016",
+      "classification": "MANDATORY",
+      "category": "ROADMAP_COMPLETENESS",
+      "summary": "Cross-repository synchronization",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "COMP-017",
+      "classification": "MANDATORY",
+      "category": "ROADMAP_COMPLETENESS",
+      "summary": "Engineering/Auditor communication",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "COMP-018",
+      "classification": "MANDATORY",
+      "category": "ROADMAP_COMPLETENESS",
+      "summary": "Owner decision intake",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "COMP-019",
+      "classification": "MANDATORY",
+      "category": "ROADMAP_COMPLETENESS",
+      "summary": "Completion and closure conditions",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "COMP-020",
+      "classification": "MANDATORY",
+      "category": "ROADMAP_COMPLETENESS",
+      "summary": "Recovery and continuity",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "DEP-026",
+      "classification": "MANDATORY",
+      "category": "DEPENDENCY",
+      "summary": "NCVES research versus NCGS completion",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "DEP-027",
+      "classification": "MANDATORY",
+      "category": "DEPENDENCY",
+      "summary": "NCGS completion versus NCVES full completion",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "DEP-028",
+      "classification": "MANDATORY",
+      "category": "DEPENDENCY",
+      "summary": "Independent bootstrap procedure",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "DEP-029",
+      "classification": "MANDATORY",
+      "category": "DEPENDENCY",
+      "summary": "Normative transition boundary",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "ODR-030",
+      "classification": "MANDATORY",
+      "category": "OWNER_DECISION",
+      "summary": "ODR-NCVES-001 Option C successor mandate and narrow research bridge",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "ODR-031",
+      "classification": "MANDATORY",
+      "category": "OWNER_DECISION",
+      "summary": "ODR-NCVES-002 Option C; no reuse of Rev0.2.0 exception; AC-018 gate remains blocked",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "ODR-032",
+      "classification": "MANDATORY",
+      "category": "OWNER_DECISION",
+      "summary": "ODR-NCVES-003 target folder approved but not canonical on main before merge",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "ODR-033",
+      "classification": "MANDATORY",
+      "category": "OWNER_DECISION",
+      "summary": "ODR-NCVES-004 bounded NCGS Rev0.3.2 pilot authorized",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "ODR-034",
+      "classification": "MANDATORY",
+      "category": "OWNER_DECISION",
+      "summary": "ODR-NCVES-005 Normative Mode deferred pending fresh owner approval",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "AC018-035",
+      "classification": "MANDATORY",
+      "category": "AC018",
+      "summary": "§19 conformance versus approval sequencing",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "AC018-036",
+      "classification": "MANDATORY",
+      "category": "AC018",
+      "summary": "§24.3 APPROVED and ACTIVE transition guards",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "AC018-037",
+      "classification": "MANDATORY",
+      "category": "AC018",
+      "summary": "§24.6 APPROVED-but-not-ACTIVE manifest state",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "AC018-038",
+      "classification": "MANDATORY",
+      "category": "AC018",
+      "summary": "§24.9 AC-018 requirement and missing timing",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "AC018-039",
+      "classification": "MANDATORY",
+      "category": "AC018",
+      "summary": "§24.10 Rev0.2.0-only exception scope",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "AC018-040",
+      "classification": "MANDATORY",
+      "category": "AC018",
+      "summary": "§24.11 adoption order and §27 external record paths",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "FIN-041",
+      "classification": "MANDATORY",
+      "category": "FINITE_EXECUTION",
+      "summary": "Existing 246-test inventory finite and unique",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "FIN-042",
+      "classification": "MANDATORY",
+      "category": "FINITE_EXECUTION",
+      "summary": "Register freeze and post-freeze change control",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "FIN-043",
+      "classification": "MANDATORY",
+      "category": "FINITE_EXECUTION",
+      "summary": "Objective oracle and independence specification",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "FIN-044",
+      "classification": "MANDATORY",
+      "category": "FINITE_EXECUTION",
+      "summary": "Finite mission closure with environmental limitations",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "FIN-045",
+      "classification": "MANDATORY",
+      "category": "FINITE_EXECUTION",
+      "summary": "No indefinite re-investigation; unrelated work continues",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "TRACE-046",
+      "classification": "MANDATORY",
+      "category": "TRACEABILITY",
+      "summary": "138 clause-line candidates versus semantic atomization",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "TRACE-047",
+      "classification": "MANDATORY",
+      "category": "TRACEABILITY",
+      "summary": "Component/phase/Gate/test mapping completeness",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "TRACE-048",
+      "classification": "MANDATORY",
+      "category": "TRACEABILITY",
+      "summary": "Exact source binding per test",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "TRACE-049",
+      "classification": "MANDATORY",
+      "category": "TRACEABILITY",
+      "summary": "Requirement-to-verdict evidence chain completeness",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "CE-001",
+      "classification": "MANDATORY",
+      "category": "COUNTEREXAMPLE",
+      "summary": "Contract has no explicit owner",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "CE-002",
+      "classification": "MANDATORY",
+      "category": "COUNTEREXAMPLE",
+      "summary": "Two contracts define conflicting authority",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "CE-003",
+      "classification": "MANDATORY",
+      "category": "COUNTEREXAMPLE",
+      "summary": "Mandatory dependency is missing",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "CE-004",
+      "classification": "MANDATORY",
+      "category": "COUNTEREXAMPLE",
+      "summary": "Source revision changes during research",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "CE-005",
+      "classification": "MANDATORY",
+      "category": "COUNTEREXAMPLE",
+      "summary": "Test passes using same implementation as oracle",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "CE-006",
+      "classification": "MANDATORY",
+      "category": "COUNTEREXAMPLE",
+      "summary": "Audit report references nonexistent artifact",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "CE-007",
+      "classification": "MANDATORY",
+      "category": "COUNTEREXAMPLE",
+      "summary": "Finding marked resolved without independent verification",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "CE-008",
+      "classification": "MANDATORY",
+      "category": "COUNTEREXAMPLE",
+      "summary": "New test added after register freeze",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "CE-009",
+      "classification": "MANDATORY",
+      "category": "COUNTEREXAMPLE",
+      "summary": "Research proposal treated as normative",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "CE-010",
+      "classification": "MANDATORY",
+      "category": "COUNTEREXAMPLE",
+      "summary": "Owner decision missing or ambiguous",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "CE-011",
+      "classification": "MANDATORY",
+      "category": "COUNTEREXAMPLE",
+      "summary": "Artifact exists in PR but not main",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "CE-012",
+      "classification": "MANDATORY",
+      "category": "COUNTEREXAMPLE",
+      "summary": "Session ends before handoff is persisted",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "CE-013",
+      "classification": "MANDATORY",
+      "category": "COUNTEREXAMPLE",
+      "summary": "Roadmap becomes prerequisite for every research action",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    },
+    {
+      "test_id": "CE-014",
+      "classification": "MANDATORY",
+      "category": "COUNTEREXAMPLE",
+      "summary": "Blocked test prevents unrelated work from continuing",
+      "preconditions": [
+        "Pinned sources and live repository metadata accessible",
+        "Static design audit only; no runtime conformance claim"
+      ],
+      "fixture": "Exact source references listed in source_baseline and evidence index; relevant roadmap sections and companion artifacts.",
+      "procedure": [
+        "Read exact source at pinned ref",
+        "Compare defined behavior to the test expectation",
+        "Record exact observation, source locator and blob SHA"
+      ],
+      "expected_result": "Behavior is explicitly defined, sufficiently precise, testable and consistent with owner authority.",
+      "observation_method": "Independent GitHub source inspection and metadata read-back.",
+      "oracle": "Exact pinned source text plus live GitHub state; absence is limited to the inspected tree/ref.",
+      "pass_criteria": "Explicit source behavior and traceable evidence satisfy expected_result.",
+      "fail_criteria": "Behavior absent, ambiguous, contradictory, stale, unsupported or not traceable.",
+      "evidence_refs": [],
+      "execution_status": "NOT EXECUTED",
+      "result_status": "NOT OBSERVED",
+      "independent_verification_status": "NOT VERIFIED",
+      "result": "PENDING"
+    }
+  ]
+}
