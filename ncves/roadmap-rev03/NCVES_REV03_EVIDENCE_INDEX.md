@@ -29,3 +29,12 @@
 Branch: research/ncves-roadmap-rev02-20261217  
 Previous package commit: d25f27e7df54639f927ebc5578245629946bebfe  
 All artifact writes are read-back verified before delivery claims.
+
+## Rev0.3 test execution assessment
+
+- Report: NCVES_REV03_TEST_EXECUTION_REPORT_v0.1.json
+- Blob: 874cdeaf9b9ca578f942708ace68b3cd94389739
+- Commit: e5117a405f8197e69746af86b687f2a5ff64798b
+- 250/250 test-record specification-integrity checks: PASS.
+- 0/250 functional test procedures executed; 250/250 BLOCKED because Rev0.3 fixtures/harness are absent from the pinned EAX tree and independent evidence-based oracles are not yet available.
+- Separate historical bootstrap CI: 31/31 unit tests PASS on commit aa98dde2e23dda5b1445743da411542540d57934; not counted as Rev0.3 test execution.
