@@ -7021,5 +7021,119 @@
         "payload_sha256"
       ]
     }
-  ]
+  ],
+  "family_plan": [
+    {
+      "family": "phases",
+      "count": 14,
+      "reference_pattern": "{entry,valid-output,missing-output,missing-test,stale-source}",
+      "proposal": "Create distinct phase-entry and phase-exit cases only after each phase's exact outputs and mandatory test mapping are source-confirmed.",
+      "required_adapter": "phase-state adapter",
+      "oracle": "Independent Auditor compares exact phase output, prerequisite state and evidence.",
+      "blockers": [
+        "Phase-specific acceptance outputs require further specification."
+      ]
+    },
+    {
+      "family": "gates",
+      "count": 12,
+      "reference_pattern": "{pass,fail,blocked}",
+      "proposal": "Create Gate-specific pass/fail/blocked fixtures; never reuse one generic fixture across Gates.",
+      "required_adapter": "gate-evaluation adapter",
+      "oracle": "Independent Auditor evaluates exact Gate criteria and predecessor state.",
+      "blockers": [
+        "21 phase/Gate candidates remain specification-blocked; Gate mapping must be reviewed."
+      ]
+    },
+    {
+      "family": "acceptance",
+      "count": 22,
+      "reference_pattern": "{valid,invalid,boundary}",
+      "proposal": "Build positive, negative and boundary cases from exact acceptance criteria; do not generate values from prose alone.",
+      "required_adapter": "acceptance-state adapter",
+      "oracle": "Independent Auditor validates expected state transition and evidence.",
+      "blockers": [
+        "AC-018 remains BLOCKED / AMBIGUOUS; no acceptance decision inferred."
+      ]
+    },
+    {
+      "family": "adversarial",
+      "count": 17,
+      "reference_pattern": "one scenario-specific JSON per ADV record",
+      "proposal": "One isolated trigger and observation contract per adversarial scenario, preserving exact source identity and prior state.",
+      "required_adapter": "adversarial-trigger adapter",
+      "oracle": "Independent Auditor derives expected fail-closed response from pinned source.",
+      "blockers": [
+        "External trigger/capability and semantic oracle evidence required."
+      ]
+    },
+    {
+      "family": "dependencies",
+      "count": 3,
+      "reference_pattern": "one concrete JSON per DEP record",
+      "proposal": "DEP-01 is the sole fixture-only candidate; DEP-02/03 remain owner-decision dependent. Preserve all original graph edges.",
+      "required_adapter": "dependency-graph/SCC adapter",
+      "oracle": "Independent graph oracle plus owner authority evidence.",
+      "blockers": [
+        "DEP-02/03 owner decisions and edge semantics unresolved."
+      ]
+    },
+    {
+      "family": "findings",
+      "count": 10,
+      "reference_pattern": "{corrected,missing-evidence,false-closure}",
+      "proposal": "Represent the original finding, severity, exact source, correction evidence and closure transition without changing historical records.",
+      "required_adapter": "finding-lifecycle adapter",
+      "oracle": "Independent Auditor reproduces disposition and rejects false closure.",
+      "blockers": [
+        "Original source and evidence must be pinned per finding."
+      ]
+    },
+    {
+      "family": "components",
+      "count": 20,
+      "reference_pattern": "{v1,v2,collision}",
+      "proposal": "Keep mandate versions separate; create v1, v2 and collision cases only after owner selects the controlling namespace.",
+      "required_adapter": "component-registry adapter",
+      "oracle": "Independent architecture review checks identity, interfaces and cross-links.",
+      "blockers": [
+        "Owner mandate selection required; no cross-version equivalence inferred."
+      ]
+    },
+    {
+      "family": "ncgs-obligations",
+      "count": 138,
+      "reference_pattern": "one obligation-specific JSON per NCGS-OBL",
+      "proposal": "Do not materialize fixtures before independent semantic review of exact source excerpt, actor, modality, scope, condition, exception and applicability.",
+      "required_adapter": "contract-obligation adapter",
+      "oracle": "Independent Auditor-owned semantic oracle.",
+      "blockers": [
+        "138 candidate atomizations awaiting independent review; NCGS-REQ-0004 extraction correction proposed."
+      ]
+    },
+    {
+      "family": "ncgs",
+      "count": 10,
+      "reference_pattern": "source-and-counterexamples.json",
+      "proposal": "Create per-principle source and counterexample cases after applicability and obligation mapping are reviewed.",
+      "required_adapter": "NCGS-principle traceability adapter",
+      "oracle": "Independent Auditor confirms no normative duty omitted or weakened.",
+      "blockers": [
+        "Mandate namespace and applicability decisions remain unresolved."
+      ]
+    },
+    {
+      "family": "governance",
+      "count": 4,
+      "reference_pattern": "{valid,invalid,blocked}",
+      "proposal": "Four distinct procedures: post-freeze CR, finite closure, blocked-work isolation, owner-decision boundaries. Proposed register changes remain unapproved.",
+      "required_adapter": "NCVES-governance-state adapter",
+      "oracle": "Independent Auditor verifies state transitions and immutable history.",
+      "blockers": [
+        "F-001 missing metadata and F-005 generic procedures require approved CR/new register revision."
+      ]
+    }
+  ],
+  "family_plan_status": "ENGINEERING PROPOSAL ONLY; NO FIXTURE PAYLOAD OR EXPECTED VALUE CREATED",
+  "family_plan_rule": "Family plans are implementation sequencing guidance, not executable fixtures and not independent acceptance criteria."
 }

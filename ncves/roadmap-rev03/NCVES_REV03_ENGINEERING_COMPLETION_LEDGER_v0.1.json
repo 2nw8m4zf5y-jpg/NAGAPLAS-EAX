@@ -35,7 +35,7 @@
         "NCVES_REV03_FIXTURE_SCHEMA_v0.1.json",
         "NCVES_REV03_FIXTURE_READINESS_REGISTER_v0.1.json"
       ],
-      "acceptance": "250 fixture references inventoried; no fabricated payloads; readiness grouped by family."
+      "acceptance": "250 fixture references inventoried by 10 families; family-level implementation proposal and schema persisted; no synthetic payloads."
     },
     {
       "id": "WP-04",
@@ -67,7 +67,8 @@
       "scope": [
         "NCVES_REV03_OWNER_DECISION_EVIDENCE_MATRIX_v0.1.json"
       ],
-      "acceptance": "34 owner decision dependencies listed; no decision inferred."
+      "acceptance": "34 owner decision dependencies listed; no decision inferred.",
+      "evidence": "34 exact owner-decision dependencies listed; decisions remain pending and are not inferred."
     }
   ],
   "functional_execution": {
@@ -79,16 +80,16 @@
   },
   "governance": {
     "ac018": "BLOCKED / AMBIGUOUS",
-    "odr_n_cves_002": "BLOCKED",
     "normative_mode": "OFF",
     "frozen_register_modified": false,
     "canonical_documents_modified": false,
     "main_modified": false,
-    "pr163_merged": false
+    "pr163_merged": false,
+    "odr_ncves_002": "BLOCKED"
   },
   "a_to_z_ledger": {
     "status": "BLOCKED / BASELINE IMPORT UNAVAILABLE",
-    "reason": "The installed completion-control skill's package-root COMPLETION-STATUS.md could not be read from the installed skill resources; the live EAX branch has no docs/engineering/assistant-completion-status.md. Creating 306 NOT_STARTED rows would fabricate the prior published baseline, so no A–Z states were invented."
+    "reason": "The package-root COMPLETION-STATUS.md is not exposed by the installed skill resource; the EAX branch has no docs/engineering/assistant-completion-status.md. The exact 306 item registry is available, but the last published baseline states are not. Do not create 306 NOT_STARTED rows or assign transitions without that baseline. Operational A-Z ledger remains BLOCKED."
   },
   "ci_evidence": [
     {
@@ -144,7 +145,7 @@
       }
     }
   ],
-  "current_source_head": "f88d9d3c289608e40987764dc0453bfc00544923",
+  "current_source_head": "fe771761f38cb8cc5a99101d475e0194367f669e",
   "latest_ci_run": {
     "run_id": 50062949873,
     "head_sha": "f88d9d3c289608e40987764dc0453bfc00544923",
@@ -166,5 +167,152 @@
       "locator_review": "7e7396b8a2cce27a3fad01dfa48fc472c190b3c67a810def961f1f0a5df85172",
       "functional_readiness": "5237b6a870e05f52e34b9804c5d90bdd9c8e727f8e7cb1b65c3c474a6f0c6e97"
     }
-  }
+  },
+  "a_to_z_mapping_candidates": [
+    {
+      "item_id": "E07",
+      "activity": "Read and verify GitHub Actions YAML",
+      "state_transition": "NOT CLAIMED; operational baseline unavailable"
+    },
+    {
+      "item_id": "E15",
+      "activity": "Read PR #163 and Documents PR #8",
+      "state_transition": "NOT CLAIMED; operational baseline unavailable"
+    },
+    {
+      "item_id": "F03",
+      "activity": "Inspect exact commits and diffs",
+      "state_transition": "NOT CLAIMED; operational baseline unavailable"
+    },
+    {
+      "item_id": "F06",
+      "activity": "Prepare controlled feature-branch changes",
+      "state_transition": "NOT CLAIMED; operational baseline unavailable"
+    },
+    {
+      "item_id": "F07",
+      "activity": "Create feature-branch commits",
+      "state_transition": "NOT CLAIMED; operational baseline unavailable"
+    },
+    {
+      "item_id": "G05",
+      "activity": "Inspect workflow history",
+      "state_transition": "NOT CLAIMED; operational baseline unavailable"
+    },
+    {
+      "item_id": "G07",
+      "activity": "Inspect CI jobs and steps",
+      "state_transition": "NOT CLAIMED; operational baseline unavailable"
+    },
+    {
+      "item_id": "G09",
+      "activity": "Inspect CI logs",
+      "state_transition": "NOT CLAIMED; operational baseline unavailable"
+    },
+    {
+      "item_id": "G12",
+      "activity": "Retrieve and verify CI artifacts",
+      "state_transition": "NOT CLAIMED; operational baseline unavailable"
+    },
+    {
+      "item_id": "G14",
+      "activity": "Bind CI run to exact head SHA",
+      "state_transition": "NOT CLAIMED; operational baseline unavailable"
+    },
+    {
+      "item_id": "G15",
+      "activity": "Separate regression success from preflight failure",
+      "state_transition": "NOT CLAIMED; operational baseline unavailable"
+    },
+    {
+      "item_id": "O03",
+      "activity": "Run regression suite",
+      "state_transition": "NOT CLAIMED; operational baseline unavailable"
+    },
+    {
+      "item_id": "O09",
+      "activity": "Preserve independent oracle boundary",
+      "state_transition": "NOT CLAIMED; operational baseline unavailable"
+    },
+    {
+      "item_id": "P04",
+      "activity": "Preserve requirement/source traceability",
+      "state_transition": "NOT CLAIMED; operational baseline unavailable"
+    },
+    {
+      "item_id": "P05",
+      "activity": "Map test register to source and evidence",
+      "state_transition": "NOT CLAIMED; operational baseline unavailable"
+    },
+    {
+      "item_id": "P07",
+      "activity": "Record underspecified and ambiguous items",
+      "state_transition": "NOT CLAIMED; operational baseline unavailable"
+    },
+    {
+      "item_id": "P08",
+      "activity": "Avoid inventing normative requirements or expected outputs",
+      "state_transition": "NOT CLAIMED; operational baseline unavailable"
+    },
+    {
+      "item_id": "P09",
+      "activity": "Prepare formal CR without modifying frozen register",
+      "state_transition": "NOT CLAIMED; operational baseline unavailable"
+    },
+    {
+      "item_id": "S02",
+      "activity": "Bind results to commit SHA",
+      "state_transition": "NOT CLAIMED; operational baseline unavailable"
+    },
+    {
+      "item_id": "S03",
+      "activity": "Bind CI to exact commit SHA",
+      "state_transition": "NOT CLAIMED; operational baseline unavailable"
+    },
+    {
+      "item_id": "S07",
+      "activity": "Preserve CI logs and artifacts",
+      "state_transition": "NOT CLAIMED; operational baseline unavailable"
+    },
+    {
+      "item_id": "U01",
+      "activity": "Avoid writes to main",
+      "state_transition": "NOT CLAIMED; operational baseline unavailable"
+    },
+    {
+      "item_id": "U02",
+      "activity": "Do not merge PR",
+      "state_transition": "NOT CLAIMED; operational baseline unavailable"
+    },
+    {
+      "item_id": "V07",
+      "activity": "Do not manufacture test results",
+      "state_transition": "NOT CLAIMED; operational baseline unavailable"
+    },
+    {
+      "item_id": "V09",
+      "activity": "Maintain independent oracle boundary",
+      "state_transition": "NOT CLAIMED; operational baseline unavailable"
+    },
+    {
+      "item_id": "Y01",
+      "activity": "Record mission and recovery checkpoint",
+      "state_transition": "NOT CLAIMED; operational baseline unavailable"
+    },
+    {
+      "item_id": "Y02",
+      "activity": "Record working branch",
+      "state_transition": "NOT CLAIMED; operational baseline unavailable"
+    },
+    {
+      "item_id": "Y03",
+      "activity": "Record current SHA",
+      "state_transition": "NOT CLAIMED; operational baseline unavailable"
+    },
+    {
+      "item_id": "Y04",
+      "activity": "Record latest CI run",
+      "state_transition": "NOT CLAIMED; operational baseline unavailable"
+    }
+  ]
 }

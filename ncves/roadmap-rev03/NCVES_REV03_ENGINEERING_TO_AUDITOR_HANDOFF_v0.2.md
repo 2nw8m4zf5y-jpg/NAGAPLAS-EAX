@@ -74,6 +74,10 @@ See `NCVES_REV03_FINDINGS_CORRECTION_REGISTER_v0.1.json`.
 7. Review fixture schema, runner, 250-row inventory and 34 owner-decision records.
 8. Do not issue functional PASS: there are no fixture payloads or SUT adapters.
 
+## Fixture-family proposal
+
+The 250 fixture references are grouped into 10 families with explicit adapter/oracle prerequisites in `NCVES_REV03_FIXTURE_READINESS_REGISTER_v0.1.json`. The proposal does not create fixture payloads or expected values. DEP-01 remains the only after-fixture candidate; DEP-02/03 remain owner-decision dependent.
+
 ## Artifacts
 
 The branch contains the 250-row disposition register, fixture readiness register, functional readiness matrix, 34-row owner decision matrix, findings correction register, GOV CR proposal, NCGS-REQ-0004 review, fixture schema, functional runner, adapter-manifest template and mission completion ledger.
