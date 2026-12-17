@@ -53,10 +53,83 @@
       "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
       "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
       "status": "INDEPENDENT AUDIT / CORRECTIONS REQUIRED"
+    },
+    "Roadmap_Audit_v1_0": {
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+      "ref": "research/ncves-bootstrap",
+      "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+      "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+      "revision": "1.0",
+      "approval_status": "AUDIT REPORT",
+      "lifecycle_status": "VERDICT B / CORRECTIONS REQUIRED",
+      "retrieved_at_utc": "UNKNOWN / NOT EXPOSED",
+      "verification_status": "VERIFIED"
+    },
+    "Bootstrap_Audit_v0_1": {
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "path": "ncves/отчет аудитора/NCVES_BOOTSTRAP_INDEPENDENT_AUDIT_REPORT_v0.1.md",
+      "ref": "research/ncves-bootstrap",
+      "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+      "blob_sha": "3f134dd8131e8274b8f2e716476b6ac654b519ed",
+      "revision": "0.1",
+      "approval_status": "HISTORICAL AUDIT",
+      "lifecycle_status": "FAIL AT HISTORICAL TARGET SHA",
+      "retrieved_at_utc": "UNKNOWN / NOT EXPOSED",
+      "verification_status": "VERIFIED"
+    },
+    "Persistence_Audit_v0_1": {
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "path": "ncves/отчет аудитора/NCVES_PERSISTENCE_RECOVERY_INDEPENDENT_AUDIT_v0.1.md",
+      "ref": "research/ncves-bootstrap",
+      "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+      "blob_sha": "b31eb5d980f7105925d6c8f120053ebb6057f844",
+      "revision": "0.1",
+      "approval_status": "HISTORICAL AUDIT",
+      "lifecycle_status": "HISTORICAL / RETAINED",
+      "retrieved_at_utc": "UNKNOWN / NOT EXPOSED",
+      "verification_status": "VERIFIED"
+    },
+    "Persistence_Audit_v0_2": {
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "path": "ncves/отчет аудитора/NCVES_PERSISTENCE_RECOVERY_INDEPENDENT_AUDIT_v0.2.md",
+      "ref": "research/ncves-bootstrap",
+      "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+      "blob_sha": "79f15b00e1cc6d0a21b3eab32277961b1a59cb15",
+      "revision": "0.2",
+      "approval_status": "INDEPENDENT AUDIT",
+      "lifecycle_status": "F-007/F-008 HIGH OPEN; GATE 9 BLOCKED",
+      "retrieved_at_utc": "UNKNOWN / NOT EXPOSED",
+      "verification_status": "VERIFIED"
+    },
+    "Deliverable_Traceability_v0_1": {
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "path": "ncves/architecture/NCVES_DELIVERABLE_TRACEABILITY_v0.1.md",
+      "ref": "research/ncves-bootstrap",
+      "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+      "blob_sha": "7d4baf5b17305e2aae8640d33c4f95ecf66e3e17",
+      "revision": "0.1",
+      "approval_status": "RESEARCH INVENTORY / NOT APPROVED",
+      "lifecycle_status": "V2.2 PHASE A",
+      "retrieved_at_utc": "UNKNOWN / NOT EXPOSED",
+      "verification_status": "VERIFIED"
+    },
+    "Test_Catalog_v0_1": {
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "path": "ncves/tests/TEST_CATALOG_v0.1.json",
+      "ref": "research/ncves-bootstrap",
+      "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+      "blob_sha": "0ee4a83b72d0264171e3ceab4a203afc3423ca7a",
+      "revision": "0.1",
+      "approval_status": "TEST SPECIFICATION",
+      "lifecycle_status": "31 PHASE-A TESTS",
+      "retrieved_at_utc": "UNKNOWN / NOT EXPOSED",
+      "verification_status": "VERIFIED"
     }
   },
   "notes": [
     "Exact retrieval timestamps are not exposed by connector; not invented.",
-    "NCGS approval and activation remain UNKNOWN pending validated metadata and append-only lifecycle events."
+    "NCGS approval and activation remain UNKNOWN pending validated metadata and append-only lifecycle events.",
+    "All nine mandatory input source families are now pinned; timestamps remain UNKNOWN where GitHub connector does not expose retrieval time."
   ]
 }
