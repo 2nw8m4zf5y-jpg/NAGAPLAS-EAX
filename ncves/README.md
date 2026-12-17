@@ -11,6 +11,7 @@
 - **Current persistence architecture review:** [NCVES Bootstrap Remediation Architecture Review v0.2](architecture/NCVES_BOOTSTRAP_REMEDIATION_ARCHITECTURE_REVIEW_v0.2.md)
 - **Storage trust boundary:** [NCVES Storage Trust Boundary Review v0.2](architecture/NCVES_STORAGE_TRUST_BOUNDARY_REVIEW_v0.2.md)
 - **Persistence traceability:** [Persistence Remediation Traceability Addendum v0.1](architecture/NCVES_DELIVERABLE_TRACEABILITY_REMEDIATION_ADDENDUM_v0.1.md)
+- **Final CI evidence:** [Persistence Recovery CI Evidence Addendum v0.1](architecture/NCVES_PERSISTENCE_RECOVERY_CI_EVIDENCE_ADDENDUM_v0.1.md)
 - **Bootstrap requirements:** [NCVES internal requirements](architecture/NCVES_BOOTSTRAP_REQUIREMENTS_v0.1.json)
 - **Test catalog:** [108 test specifications reconciled against discovered test methods; exact-SHA run #101 passed 108/108](tests/TEST_CATALOG_v0.1.json)
 - **Architecture decisions:** [Proposed decisions](architecture/NCVES_ARCHITECTURE_DECISIONS_v0.1.md)
