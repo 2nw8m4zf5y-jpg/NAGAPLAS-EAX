@@ -85,11 +85,11 @@ Additional integration:
 
 ## 5. Test and CI evidence
 
-**Latest exact branch-head verification:**
-- GitHub Actions run: [#49982050036 / run #93](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49982050036)
+**Latest completed branch-head verification before this handoff refresh:**
+- GitHub Actions run: [#49982304958 / run #94](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49982304958)
 - Run attempt: 1
 - Branch: `feature/ncves-bootstrap-audit-remediation`
-- Exact head SHA: `16e23b6aa619d0c96fdc0e0d9fa2374de3783f24`
+- Exact head SHA: `8f8efb6831fd4c854f7ccdbfbc4b094255ec9f69`
 - Conclusion: SUCCESS
 - Discovered / executed / PASS: 102 / 102 / 102
 - FAIL: 0; SKIPPED: 0
@@ -100,14 +100,14 @@ Additional integration:
   - `NCVES_EVENT_STORE_VERIFIED streams=1 events=1`
   - `NCVES_EVENT_STORE_RECOVERED streams=1 events=1 projections_rebuilt=0`
   - second verification: `NCVES_EVENT_STORE_VERIFIED streams=1 events=1`
-- Live prior-artifact resolver: `NCVES_ARTIFACT_VERIFIED reason=GITHUB_RUN_AND_ARCHIVE_BYTES_VERIFIED previous_run_id=49981841469 actual_sha256=cc3e2fd6afdd89d0272331eaf1775dba6793771122111af2eba27442fbebd6db`.
-- The live resolver selected completed successful run #92, exact source SHA `667cd35f2e96cbb63c9978f30ad6cd382c4641b9`, and verified the downloaded run #92 archive bytes against GitHub's authenticated artifact metadata.
-- Run #93 evidence artifact: `ncves-bootstrap-evidence`, artifact ID `17082807703`, size 3,518 bytes.
-- Run #93 GitHub artifact API digest: `sha256:1de6008260da2802579ca1f90abd6e71be4c7046ef4cea3be1b6f2387e0f8f21`.
-- Run #93 artifact metadata binds run ID `49982050036`, attempt `1`, branch and exact head SHA above. The artifact is retained until 2026-12-31T05:14:46Z.
+- Live prior-artifact resolver: `NCVES_ARTIFACT_VERIFIED reason=GITHUB_RUN_AND_ARCHIVE_BYTES_VERIFIED previous_run_id=49982050036 actual_sha256=1de6008260da2802579ca1f90abd6e71be4c7046ef4cea3be1b6f2387e0f8f21`.
+- The live resolver selected completed successful run #93, exact source SHA `16e23b6aa619d0c96fdc0e0d9fa2374de3783f24`, and verified its actual archive bytes against GitHub's authenticated artifact metadata.
+- Run #94 evidence artifact: `ncves-bootstrap-evidence`, artifact ID `17082174024`, size 3,519 bytes.
+- Run #94 GitHub artifact API digest: `sha256:eeec3e3b436ef3fcb55945ba09bed70a2f0b674ec541c3f15e2eec7f2716bc1d`.
+- Run #94 artifact metadata binds run ID `49982304958`, attempt `1`, branch and exact head SHA above. The artifact is retained until 2026-12-31T05:16:36Z.
 - Runner: GitHub Actions ubuntu-latest, Python 3.14. SQLite tests use a file-backed temporary local database; this does not prove durability across destruction of the hosted runner.
 
-Run #92 on SHA `667cd35f2e96cbb63c9978f30ad6cd382c4641b9` was the prior 99/99 verification and produced the artifact whose actual bytes run #93 verified. Run #93 is the current final exact-SHA verification after the additional recovery and CLI negative tests.
+Run #93 verified the code/test increment on SHA `16e23b6aa619d0c96fdc0e0d9fa2374de3783f24`. Run #94 then verified the exact branch head after the architecture review and handoff updates. This handoff refresh itself is documentation-only; its own exact branch-head run must be checked in the PR before claiming final-revision CI.
 
 ### Preserved intermediate CI history
 
@@ -179,4 +179,4 @@ The Independent Auditor should:
 9. Issue its own findings and verdict. No finding is pre-accepted by this engineering handoff.
 
 **Final engineering status: PARTIALLY REMEDIATED.**  
-The 102-test suite passes on the latest exact branch head. The event-store, transaction, concurrency, recovery, idempotency and CLI checks pass in engineering CI; the live Python artifact resolver also verified the preceding run's actual artifact bytes. The five requested architecture capabilities are IMPLEMENTED and ENGINEERING-VERIFIED for the tested local SQLite scenarios. Deployment durability on a separately provisioned persistent filesystem, multi-host storage, physical power-loss testing, AUD-002 auditor identity, AUD-005 common-mode limitations and independent audit acceptance remain open.
+The 102-test suite passed on exact branch-head run #94 before this documentation-only handoff refresh. The event-store, transaction, concurrency, recovery, idempotency and CLI checks pass in engineering CI; the live Python artifact resolver also verified the preceding run's actual artifact bytes. The five requested architecture capabilities are IMPLEMENTED and ENGINEERING-VERIFIED for the tested local SQLite scenarios. Deployment durability on a separately provisioned persistent filesystem, multi-host storage, physical power-loss testing, AUD-002 auditor identity, AUD-005 common-mode limitations and independent audit acceptance remain open.
