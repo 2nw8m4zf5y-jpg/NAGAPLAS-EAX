@@ -36,7 +36,9 @@ Implemented and tested:
 - exact mapping of all 20 deliverable IDs/titles to Architecture Mandate v2.2;
 - structured cycle justification with current evidence binding;
 - exact-commit read-only GitHub source adapter;
-- dependency-aware evidence freshness recomputation;
+- dependency-aware evidence freshness recomputation, now persistable as immutable events;
+- SQLite-backed append-only event store with per-stream SHA-256 hash chains, atomic event/projection transactions, optimistic version checks, global event-ID idempotency, and integrity recovery;
+- authenticated finding lifecycle persistence and evidence-freshness event persistence;
 - read-only EAX archive record/schema/predecessor read-back verifier;
 - security-safe cross-host artifact redirect handling that strips GitHub bearer credentials;
 - synchronized README, traceability and architecture review.
@@ -47,13 +49,13 @@ No production write permissions were added. Workflow permissions remain read-onl
 
 | Finding | Engineering change | Key implementation / test locations | Engineering status | Remaining limitation |
 |---|---|---|---|---|
-| NCVES-AUD-001 — Incomplete Reference Integrity | Added typed resolution, target-type checks, dangling-reference rejection, superseded-source handling, historical-link semantics and evidence freshness checks. | `ncves/engine/registry.py`, `ncves/schemas/registry.schema.json`, `ncves/tests/test_remediation.py` | VERIFIED by the current 81-test CI for covered reference classes | Independent auditor must review schema-wide completeness and historical semantics. |
+| NCVES-AUD-001 — Incomplete Reference Integrity | Added typed resolution, target-type checks, dangling-reference rejection, superseded-source handling, historical-link semantics and evidence freshness checks. | `ncves/engine/registry.py`, `ncves/schemas/registry.schema.json`, `ncves/tests/test_remediation.py` | ENGINEERING_VERIFIED by exact-SHA 102-test CI for covered reference classes; independent schema-wide audit remains pending | Independent auditor must review schema-wide completeness and historical semantics. |
 | NCVES-AUD-002 — Actor Identity and Authority | Added GitHub Actions API resolver, identity/role separation, OWNER ID check, engineering push check, verification workflow check, run replay rejection and evidence commit binding. Removed caller-supplied identity boolean from lifecycle transitions. | `ncves/engine/authority.py`, `ncves/engine/lifecycle.py`, `ncves/engine/registry.py`, schema and adversarial tests | BLOCKED for full closure | AUDITOR authority is deliberately rejected until an independently controlled, owner-approved auditor identity mapping exists. Live owner/auditor events were not exercised in this CI fixture. |
 | NCVES-AUD-003 — Actual SHA-256 Artifact Verification | Added actual archive-byte hashing, authenticated GitHub Actions run/artifact lookup, prior-run selection by workflow/branch/order, and exact run/source/digest/size verification. The live resolver is exercised by CI against a real prior completed run artifact. | `ncves/engine/integrity.py`, `ncves/engine/cli.py`, `.github/workflows/ncves-bootstrap.yml`, `ncves/tests/test_remediation.py` | VERIFIED for the GitHub Actions artifact path | Run #88 executed the Python resolver against completed run #87 and verified artifact ID `17053350288`, source SHA `96c64db2ae8777f94cc9b699f9eccb0b6bb6dcbc`, and archive SHA-256 `70ffc652e1d9299890e174b20c008447bc4b554106eee7142284feddc08f5c67`. Independent auditor should reproduce this live check. |
-| NCVES-AUD-004 — Fail-Closed Test Gate | Public gate rejects empty suites, skipped tests, expected failures, unexpected successes, count mismatch, malformed results, missing output, interrupted execution, runner exceptions and SystemExit. | `ncves/engine/test_gate.py`, `ncves/tests/test_remediation.py` | VERIFIED by current 81-test CI | Independent auditor should reproduce the public CLI gate on its own environment. |
+| NCVES-AUD-004 — Fail-Closed Test Gate | Public gate rejects empty suites, skipped tests, expected failures, unexpected successes, count mismatch, malformed results, missing output, interrupted execution, runner exceptions and SystemExit. | `ncves/engine/test_gate.py`, `ncves/tests/test_remediation.py` | ENGINEERING_VERIFIED by exact-SHA 102-test CI | Independent auditor should reproduce the public CLI gate on its own environment. |
 | NCVES-AUD-005 — Independent Test Oracle | Added explicit reference inventories, direct expected SHA-256 values, source/blob comparisons and independent expected-value assertions. | `ncves/tests/test_remediation.py` | IMPLEMENTED_NOT_VERIFIED | Independence is bounded; common-mode risk remains for broader lifecycle and architecture invariants. |
 | NCVES-AUD-006 — Duplicate Test Definition | Removed the shadowed duplicate; added AST-based uniqueness test and exact catalog/discovery equality. | `ncves/tests/test_registry.py`, `ncves/tests/TEST_CATALOG_v0.1.json` | VERIFIED by current 81-test CI | None known within the tested Python test-method scope. |
-| NCVES-AUD-007 — Stale README | Updated Audit Request reference to v0.2, immutable report link, source adapter, evidence freshness, EAX integration and current 81-test suite description. | `ncves/README.md`, test catalog checks | VERIFIED by source read-back and current CI | README describes the current implementation boundary; architecture blockers remain in the architecture review. |
+| NCVES-AUD-007 — Stale README | Updated Audit Request reference to v0.2, immutable report link, source adapter, evidence freshness, EAX integration and current 81-test suite description. | `ncves/README.md`, test catalog checks | ENGINEERING_VERIFIED by source read-back and exact-SHA 102-test CI | README describes the current implementation boundary; architecture blockers remain in the architecture review. |
 | NCVES-AUD-008 — Traceability ID Mapping | Corrected all 20 titles and added a test that parses the canonical Mandate v2.2 list and compares every ID/title to the traceability matrix. | `ncves/architecture/NCVES_DELIVERABLE_TRACEABILITY_v0.1.md`, `ncves/tests/test_remediation.py` | VERIFIED by current 81-test CI | Implementation/evidence maturity for some deliverables remains partial, as shown in the matrix. |
 
 ### Additional issue — Cycle Justification Quality
@@ -62,39 +64,50 @@ The minimum-length-only check was replaced by a structured object requiring rati
 
 ## 4. Architecture review and open gates
 
-See [NCVES_BOOTSTRAP_REMEDIATION_ARCHITECTURE_REVIEW_v0.1.md](../architecture/NCVES_BOOTSTRAP_REMEDIATION_ARCHITECTURE_REVIEW_v0.1.md).
+See [NCVES_BOOTSTRAP_REMEDIATION_ARCHITECTURE_REVIEW_v0.1.md](../architecture/NCVES_BOOTSTRAP_REMEDIATION_ARCHITECTURE_REVIEW_v0.1.md) and [NCVES_DURABLE_EVENT_STORE_DESIGN_v0.1.md](../architecture/NCVES_DURABLE_EVENT_STORE_DESIGN_v0.1.md).
 
-The following are REQUIRED BEFORE GATE 9 and remain NOT IMPLEMENTED:
-- durable NCVES event store;
-- atomic persistence through an NCVES-owned append path;
-- concurrent update conflict detection / compare-and-swap;
-- crash recovery;
-- partial-write recovery and idempotent retry.
+The five previously unimplemented capabilities now have a concrete research implementation and exact-SHA engineering CI evidence:
 
-The read-only source adapter, freshness recomputation and EAX archive read-back adapter are implemented but not independently verified. Freshness invalidation is computed in memory; durable persistence of invalidation is not implemented. Cross-source verification remains dormant until the owner selects scope. Cycle semantics remain human-reviewed.
+- **Durable event store:** file-backed SQLite database, WAL, synchronous FULL, immutable per-stream event log, canonical JSON and SHA-256 hash chain.
+- **Atomic persistence:** event insert and materialized stream projection update are committed in one SQLite transaction.
+- **Concurrent update protection:** BEGIN IMMEDIATE writer serialization plus expected-version and expected-state compare-and-swap; stale writers fail without overwriting newer state.
+- **Crash recovery:** SQLite transaction/WAL recovery plus NCVES integrity and event-chain verification; verified event history can rebuild a stale materialized projection.
+- **Partial-write recovery:** injected pre-commit failures roll back both event and projection; post-commit acknowledgement loss is resolved by exact event-ID retry without duplicate append.
+
+Additional integration:
+- Finding lifecycle transitions are persisted only after the existing actor/authority guard permits them.
+- Evidence freshness recomputation is persisted as a revision-bound append-only event.
+- Recovery fails closed on missing sequence, malformed event payload, hash mismatch, or stream version ahead of event history.
+
+**Evidence boundary:** run #93 passed all 102 tests on exact SHA `16e23b6aa619d0c96fdc0e0d9fa2374de3783f24`. This verifies the implemented local-file behavior and injected failure scenarios. It does not prove survival of physical power loss or host destruction, cross-process/multi-host deployment behavior, or durability on a deployment filesystem that has not been provisioned and tested. SQLite WAL is limited to a supported local filesystem; a multi-host database, backup/replication service, signed attestation and production storage policy remain outside this increment.
+
+**Gate 9 remains OPEN** pending independent auditor reproduction and owner review of the storage/deployment boundary. No production service or persistent deployment path was configured.
 
 ## 5. Test and CI evidence
 
-**Latest completed verification before this handoff revision:**
-- GitHub Actions run: [#49914010601](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49914010601)
-- Run number: #88, attempt 1
-- Head SHA: `02f5703c4f09ea1ebfd6d900ec10c566ed86ac35`
+**Latest exact branch-head verification:**
+- GitHub Actions run: [#49982050036 / run #93](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49982050036)
+- Run attempt: 1
 - Branch: `feature/ncves-bootstrap-audit-remediation`
+- Exact head SHA: `16e23b6aa619d0c96fdc0e0d9fa2374de3783f24`
 - Conclusion: SUCCESS
-- Discovered / executed / PASS: 82 / 82 / 82
+- Discovered / executed / PASS: 102 / 102 / 102
 - FAIL: 0; SKIPPED: 0
-- Gate output: `NCVES_TEST_GATE_PASS discovered=82 executed=82 skipped=0`
-- Registry fixture output: `NCVES_VALIDATION_PASS`
-- Live resolver output: `NCVES_ARTIFACT_VERIFIED reason=GITHUB_RUN_AND_ARCHIVE_BYTES_VERIFIED previous_run_id=49913796960 actual_sha256=70ffc652e1d9299890e174b20c008447bc4b554106eee7142284feddc08f5c67`.
-- The live resolver selected completed successful run #87, artifact ID `17053350288`, exact source SHA `96c64db2ae8777f94cc9b699f9eccb0b6bb6dcbc`, and verified its actual archive bytes against GitHub's authenticated digest metadata.
-- Run #88 evidence artifact: `ncves-bootstrap-evidence`, artifact ID `17053081931`, 2,872 bytes.
-- Run #88 GitHub artifact API digest: `sha256:f4d0c4670450da0de2144fe59dd1eb74b1b9ea901de760a86f7e0645fad35d91`.
-- Downloaded run #88 ZIP SHA-256 independently recomputed from actual bytes: `f4d0c4670450da0de2144fe59dd1eb74b1b9ea901de760a86f7e0645fad35d91` (exact match).
-- ZIP contents bind run ID `49914010601`, attempt `1`, branch and exact head SHA `02f5703c4f09ea1ebfd6d900ec10c566ed86ac35`; it includes test, validation, live resolver and run metadata logs.
-- Artifact expires: 2026-12-30T21:52:51Z.
-- Runner: GitHub Actions, ubuntu-latest, Python 3.14.
+- Fail-closed gate: `NCVES_TEST_GATE_PASS discovered=102 executed=102 skipped=0`
+- Synthetic registry validation: `NCVES_VALIDATION_PASS`
+- Event-store CLI smoke:
+  - `NCVES_EVENT_STORE_APPEND_PASS`
+  - `NCVES_EVENT_STORE_VERIFIED streams=1 events=1`
+  - `NCVES_EVENT_STORE_RECOVERED streams=1 events=1 projections_rebuilt=0`
+  - second verification: `NCVES_EVENT_STORE_VERIFIED streams=1 events=1`
+- Live prior-artifact resolver: `NCVES_ARTIFACT_VERIFIED reason=GITHUB_RUN_AND_ARCHIVE_BYTES_VERIFIED previous_run_id=49981841469 actual_sha256=cc3e2fd6afdd89d0272331eaf1775dba6793771122111af2eba27442fbebd6db`.
+- The live resolver selected completed successful run #92, exact source SHA `667cd35f2e96cbb63c9978f30ad6cd382c4641b9`, and verified the downloaded run #92 archive bytes against GitHub's authenticated artifact metadata.
+- Run #93 evidence artifact: `ncves-bootstrap-evidence`, artifact ID `17082807703`, size 3,518 bytes.
+- Run #93 GitHub artifact API digest: `sha256:1de6008260da2802579ca1f90abd6e71be4c7046ef4cea3be1b6f2387e0f8f21`.
+- Run #93 artifact metadata binds run ID `49982050036`, attempt `1`, branch and exact head SHA above. The artifact is retained until 2026-12-31T05:14:46Z.
+- Runner: GitHub Actions ubuntu-latest, Python 3.14. SQLite tests use a file-backed temporary local database; this does not prove durability across destruction of the hosted runner.
 
-Prior branch-head runs #81–87 produced successful evidence artifacts. Runs #86–88 each executed the Python resolver against the previous completed run artifact. The final follow-on CI run must verify this updated handoff revision at its exact branch head.
+Run #92 on SHA `667cd35f2e96cbb63c9978f30ad6cd382c4641b9` was the prior 99/99 verification and produced the artifact whose actual bytes run #93 verified. Run #93 is the current final exact-SHA verification after the additional recovery and CLI negative tests.
 
 ### Preserved intermediate CI history
 
@@ -109,15 +122,20 @@ Failed runs were not deleted or rewritten:
 
 ## 6. Changed files
 
-The branch comparison from `ef9ae7f8a6e13702394ac4b6df86fe68ac70457d` to the current branch head contains 18 changed files:
+The branch comparison from `ef9ae7f8a6e13702394ac4b6df86fe68ac70457d` to the current branch head contains 24 changed files:
 
 - `.github/workflows/ncves-bootstrap.yml`
 - `ncves/README.md`
+- `ncves/architecture/NCVES_ARCHITECTURE_DECISIONS_v0.1.md`
+- `ncves/architecture/NCVES_BOOTSTRAP_ARCHITECTURE_v0.1.md`
 - `ncves/architecture/NCVES_BOOTSTRAP_REMEDIATION_ARCHITECTURE_REVIEW_v0.1.md`
+- `ncves/architecture/NCVES_BOOTSTRAP_REQUIREMENTS_v0.1.json`
 - `ncves/architecture/NCVES_DELIVERABLE_TRACEABILITY_v0.1.md`
+- `ncves/architecture/NCVES_DURABLE_EVENT_STORE_DESIGN_v0.1.md`
 - `ncves/engine/authority.py`
 - `ncves/engine/cli.py`
 - `ncves/engine/eax_archive.py`
+- `ncves/engine/event_store.py`
 - `ncves/engine/freshness.py`
 - `ncves/engine/integrity.py`
 - `ncves/engine/lifecycle.py`
@@ -126,6 +144,7 @@ The branch comparison from `ef9ae7f8a6e13702394ac4b6df86fe68ac70457d` to the cur
 - `ncves/engine/test_gate.py`
 - `ncves/schemas/registry.schema.json`
 - `ncves/tests/TEST_CATALOG_v0.1.json`
+- `ncves/tests/test_event_store.py`
 - `ncves/tests/test_registry.py`
 - `ncves/tests/test_remediation.py`
 - `ncves/отчет аудитора/NCVES_BOOTSTRAP_REMEDIATION_HANDOFF_v0.1.md`
@@ -150,13 +169,14 @@ The branch contains a sequence of individually recorded commits; PR #162 exposes
 
 The Independent Auditor should:
 1. Read the immutable original report and Audit Request v0.2.
-2. Check out the remediation branch at the final PR head SHA.
-3. Reproduce the 82-test gate, registry fixture validation and live prior-run artifact verification.
+2. Check out the remediation branch at exact head SHA `16e23b6aa619d0c96fdc0e0d9fa2374de3783f24`.
+3. Reproduce the 102-test gate, synthetic registry validation, event-store CLI smoke and live prior-run artifact verification.
 4. Independently inspect every AUD-001–008 remediation and the cycle-justification boundary.
-5. Independently reproduce the live Python GitHub artifact resolver check. Engineering run #86 verified the real artifact from completed run #85 through authenticated GitHub APIs; this is engineering evidence, not independent auditor acceptance.
+5. Challenge the five persistence capabilities: transaction atomicity, two-writer race, stale-version rejection, rollback at both pre-commit fault points, lost-ack idempotency, projection reconstruction, missing sequence, malformed projection and hash-chain tampering.
 6. Verify OWNER/ENGINEERING/VERIFICATION identity against live GitHub metadata and confirm AUDITOR remains blocked until a trusted mapping is approved.
-7. Review the architecture blockers before declaring Gate 9 or Bootstrap acceptance.
-8. Issue its own findings and verdict. No finding is pre-accepted by this engineering handoff.
+7. Confirm that SQLite's persistent-local-filesystem assumption is explicit and that CI's ephemeral runner is not presented as a deployment durability test. Multi-host operation, backups and power-loss testing remain outside this implementation.
+8. Review the architecture blockers before declaring Gate 9 or Bootstrap acceptance.
+9. Issue its own findings and verdict. No finding is pre-accepted by this engineering handoff.
 
 **Final engineering status: PARTIALLY REMEDIATED.**  
-The 81-test suite passes on the latest exact branch head, and the actual run #81 artifact archive bytes match GitHub's SHA-256 metadata. AUD-002 auditor identity, live execution of the Python artifact resolver, durable persistence/recovery and independent audit acceptance remain open.
+The 102-test suite passes on the latest exact branch head. The event-store, transaction, concurrency, recovery, idempotency and CLI checks pass in engineering CI; the live Python artifact resolver also verified the preceding run's actual artifact bytes. The five requested architecture capabilities are IMPLEMENTED and ENGINEERING-VERIFIED for the tested local SQLite scenarios. Deployment durability on a separately provisioned persistent filesystem, multi-host storage, physical power-loss testing, AUD-002 auditor identity, AUD-005 common-mode limitations and independent audit acceptance remain open.
