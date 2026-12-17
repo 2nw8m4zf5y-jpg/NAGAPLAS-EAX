@@ -118,3 +118,14 @@ The consolidated owner package now includes an explicit ACCEPT / REJECT / DEFER 
 - Exact failure: `AttributeError: 'PreflightRegressionTests' object has no attribute 'register'`; the test register belongs to the `run_preflight` module's `Preflight` class, not the regression test instance.
 - Correction: load the successor register JSON from `preflight.REGISTER` within the regression test and use that local object. No assertions were relaxed.
 - Runs #19–#21 remain retained; the next push-triggered run is required.
+
+
+## CI run #22 — owner-authorized cross-artifact verification
+
+- Run `50103953269` completed SUCCESS on exact SHA `3b1733af97efc7d45c31df952d7122922d2ba73b`.
+- Regression suite: **22/22 PASS**, including the new successor-register/readiness/disposition/DEP-01 cross-artifact consistency test.
+- Strict source/register preflight: **250/250 PASS**, 0 failed.
+- Readiness-only functional report: 250 BLOCKED; 0 executed; 0 independently verified.
+- Fixture inventory: 1 materialized, 167 missing concrete, 82 templates, 0 invalid.
+- Artifact ID `17138792099`; ZIP SHA-256 `c1250db95bcf94a00f93934d0159af662f9c2ae8933121cfc3ed6b0b825d360b`. Downloaded and independently rehashed; member hashes recorded in the owner-authorized handoff v0.2.
+- CI #19–#21 harness defects and corrections remain in history; no failed attempt was deleted or hidden.

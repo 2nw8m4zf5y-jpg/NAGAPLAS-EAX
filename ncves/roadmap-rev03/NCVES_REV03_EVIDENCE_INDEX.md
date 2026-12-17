@@ -161,3 +161,13 @@ The consolidated package explicitly requests an owner disposition for the four-r
 - Run `50103650070`, exact SHA `6d55eac9efa147f4521ae4f9f17adb6529cd22cb`, conclusion FAILURE.
 - The cross-artifact regression failed because `PreflightRegressionTests` has no `self.register` attribute. The source register is loaded from `preflight.REGISTER`; the correction loads it explicitly in the test.
 - 250-case strict preflight was skipped after the regression error.
+
+
+## CI run #22 — verified owner-authorized execution package
+
+- Run `50103953269`, exact SHA `3b1733af97efc7d45c31df952d7122922d2ba73b`, conclusion SUCCESS.
+- 22/22 regression tests PASS; 250/250 structural/source-identity preflight PASS; cross-artifact consistency test PASS.
+- Functional execution 0/250; readiness-only 250 BLOCKED; independent verification 0/250; locator semantic support 0/17.
+- Artifact ID `17138792099`, ZIP SHA-256 `c1250db95bcf94a00f93934d0159af662f9c2ae8933121cfc3ed6b0b825d360b`; member hashes: preflight `977312461ef8008f8a82dc26743be65fc6d45e8ebf6f39301d226001287724a8`, functional `b9ed3423a4959f0e2a7dfd45f244b05efbec905d3ef9d693ae85dbe71bc3d130`, auditor packet `e735eed7cbb03ef6b69e039fbb05309b7da8ba97fcb3a1fb63ae33c018b33f25`, locator workpaper `9a4746bd1bbbd27b99a2f914ed2263d33cc4521bda6e2da33d458f9d7381698f`.
+- ZIP digest independently recomputed and matched GitHub's artifact digest.
+- Owner-authorized handoff v0.2 supersedes v0.1; operational 306-item A–Z ledger remains blocked pending authoritative baseline states.
