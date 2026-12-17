@@ -1,7 +1,7 @@
 # NCVES Rev0.3 Engineering Handoff for Independent Auditor
 
 **Mission:** NCVES-REV02-CORRECTION-AND-REV03-001  
-**Candidate status:** DRAFT / NOT APPROVED / NORMATIVE EFFECT NONE  
+**Candidate:** DRAFT / NOT APPROVED / NORMATIVE EFFECT NONE  
 **Owner acceptance:** NOT GRANTED  
 **Normative Mode:** OFF
 
@@ -22,45 +22,43 @@
 - Blob: 2eab2b84e087d60aba96e736aa000d7ae119d95d
 - AC-018: BLOCKED / NOT EXECUTED. No amendment applied.
 
-## EAX package
+## EAX artifact identities
 
-- Repository: 2nw8m4zf5y-jpg/NAGAPLAS-EAX
-- Branch: research/ncves-roadmap-rev02-20261217
-- PR #163: OPEN / DRAFT / NOT MERGED
-- Directory: ncves/roadmap-rev03/
-- Package history: initial commit 8c8ae2571e00379bb60dc8c2cd838741816a64b5; refinement commit SHA is recorded in the final delivery report.
+Repository: 2nw8m4zf5y-jpg/NAGAPLAS-EAX  
+Branch: research/ncves-roadmap-rev02-20261217  
+PR #163: OPEN / DRAFT / NOT MERGED
 
 | Artifact | Blob SHA |
 |---|---|
 | NCVES_REV03_CHANGELOG.md | a3a4a44c5d6b0ab6521778893e3adf944fcff089 |
 | NCVES_REV03_AUDIT_FINDING_TRACEABILITY.md | 30fd03f32da4a58d0a4166186c910908280e91de |
-| NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION.json | df140cc86aa947f41a964962d7a7bd59c3313b39 |
-| NCVES_REV03_MASTER_TEST_REGISTER.json | 44bfd8a82649295cfb932833003c7c4c51e56c51 |
-| NCVES_REV03_VALIDATION_REPORT.md | 4acfbdc035ac681215a0b1db9afaf3c39fd84c97 |
-| NCVES_REV03_EVIDENCE_INDEX.md | 3fc4f9b73d00da527aefc7ff00993c52b1632dc6 |
-| NCVES_REV03_ENGINEERING_HANDOFF.md | this handoff; exact final blob in delivery report |
+| NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION.json | 231d4d3fd5142077515ea5b267e105b9a758feba |
+| NCVES_REV03_MASTER_TEST_REGISTER.json | 92368014d371a1a1ac90daca9be4af2d2c8762c6 |
+| NCVES_REV03_VALIDATION_REPORT.md | 474b6f5bff498bb74cba7a31b67b1ba1d4e7cccb |
+| NCVES_REV03_EVIDENCE_INDEX.md | 98ef3acef098df5aab9bea825d2444e14c6b3bba |
+| NCVES_REV03_ENGINEERING_HANDOFF.md | this file; final blob SHA in delivery report |
 
-## Finding disposition submitted for independent verification
+## Findings for independent verification
 
-- AUD-001 HIGH: ODR consistency and bounded Research Mode scope corrected in candidate.
-- AUD-002 HIGH: 250-test successor register with exact source bindings and oracle metadata prepared.
-- AUD-003 HIGH: 138 candidate dispositions and 283 active provisional atoms prepared; four heuristic non-requirement fragments retained as retired records. Independent semantic review pending.
-- AUD-004 MEDIUM: freeze and post-freeze Change Request rules added.
-- AUD-005 MEDIUM: per-test oracle and observation metadata added.
-- AUD-006 MEDIUM: blocked-work isolation and finite remediation added.
-- AUD-007 MEDIUM: exact-SHA authoring validation refreshed.
-- AUD-008 MEDIUM: external NCGS metadata/event prerequisite remains open and outside roadmap correction.
+- AUD-001 HIGH: owner decision consistency and bounded Research Mode scope.
+- AUD-002 HIGH: 250-test successor register with exact source bindings and oracle metadata.
+- AUD-003 HIGH: 138 candidate dispositions, 283 active provisional atoms, four retired fragments; independent semantic review pending.
+- AUD-004 MEDIUM: freeze and post-freeze Change Request.
+- AUD-005 MEDIUM: objective oracle and observation metadata.
+- AUD-006 MEDIUM: blocked-work isolation and finite remediation.
+- AUD-007 MEDIUM: exact-SHA validation.
+- AUD-008 MEDIUM: external NCGS metadata/event prerequisite remains open.
 
-## Auditor questions
+## Auditor verification questions
 
-1. Verify every ODR statement against the original owner decision request and register.
-2. Independently review all 138 candidate dispositions and exact context ranges.
-3. Challenge the 283 active atom boundaries, four retired fragments, lowercase-modal ambiguity and list/table handling.
+1. Verify ODR-001…005 against original owner decision evidence.
+2. Independently review all 138 candidate dispositions and context ranges.
+3. Challenge 283 active atom boundaries, four retired fragments, lowercase-modal ambiguity and list/table treatment.
 4. Identify any omitted, duplicated, over-split or under-split NCGS obligation.
-5. Verify all 250 test IDs, exact source bindings, mapping dispositions and oracle metadata.
-6. Verify the frozen-register, Change Request, finite closure and blocked-work isolation controls.
+5. Verify all 250 tests, source bindings, mapping dispositions and oracle metadata.
+6. Verify finite freeze/Change Request/closure and blocked-work isolation.
 7. Confirm AC-018 remains BLOCKED and Normative Mode OFF.
-8. Reassess AUD-001…007 individually; do not mark any closed without independent evidence.
+8. Reassess AUD-001…007 individually; do not close findings without independent evidence.
 
 ## Test and verification state
 
@@ -68,4 +66,4 @@ All 250 Rev0.3 tests remain NOT EXECUTED. Atomization is Engineering-authored an
 
 ## Prohibitions
 
-No NCGS source edit, no main write, no PR merge, no owner-decision change, no AC-018 PASS, no Normative Mode activation, and no owner acceptance.
+No NCGS source edit, no main write, no PR merge, no owner-decision change, no AC-018 PASS, no Normative Mode activation, no owner acceptance.

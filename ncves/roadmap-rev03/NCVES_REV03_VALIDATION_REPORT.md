@@ -10,32 +10,30 @@
 - AC-018 remains BLOCKED / NOT EXECUTED.
 - Normative Mode remains OFF.
 - Freeze, Change Request, finite mission closure and blocked-work isolation controls present.
-- All AUD-001…008 dispositions represented.
+- AUD-001…008 dispositions represented.
 
 ## NCGS atomization checks
 
-- Source-line candidates: 138 / expected 138.
+- Source-line candidates: 138.
 - Active provisional atoms: 283.
 - Retired non-requirement fragments preserved: 4.
-- Unique active atom IDs: 283.
 - Context-only candidates: 7.
 - Ambiguous candidates: 60.
 - Exact source context captured for all 138 candidates.
-- Enumerated list/table items retained as exact context.
+- Enumerated list/table items attached to the corresponding source candidate/atom where applicable.
+- Lowercase-modal candidate NCGS-OBL-0074 remains explicitly ambiguous.
 - Independent semantic review: PENDING.
-
-The atomization is an Engineering-authored decomposition aid. It is not an independently verified semantic interpretation. Ambiguous applicability, actor attribution and list decomposition remain explicit Auditor review points.
 
 ## Master Test Register checks
 
-- Tests: 250.
-- Unique test IDs: 250.
+- Tests: 250; unique IDs: 250.
 - Exact source bindings: 250.
 - Complete oracle/observation metadata: 250.
 - Unresolved mandate namespace placeholders: 0.
+- NCGS-OBL-0074 disposition: AMBIGUOUS_REVIEW_REQUIRED_PENDING_AUDITOR.
 - Execution: all 250 tests NOT EXECUTED.
-- Freeze: FROZEN; post-freeze changes require an approved Change Request and a new register revision.
+- Freeze: FROZEN; post-freeze changes require an approved Change Request and new register revision.
 
 ## Non-claims
 
-No test PASS is claimed. No NCGS AC conformance is claimed. No independent audit is claimed. No NCGS source was changed. AC-018 remains BLOCKED. Normative Mode remains OFF. Owner acceptance is NOT GRANTED.
+No test PASS, NCGS AC conformance, independent audit, owner acceptance or Normative Mode activation is claimed. NCGS source remains unchanged; AC-018 remains BLOCKED.

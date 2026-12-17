@@ -442,24 +442,7 @@
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 23,
-          "text": "1. one stable requirement identifier;"
-        },
-        {
-          "line": 24,
-          "text": "2. one authoritative source or an explicitly recorded owner decision;"
-        },
-        {
-          "line": 25,
-          "text": "3. a defined scope and applicability;"
-        },
-        {
-          "line": 26,
-          "text": "4. an identified owning contract;"
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0003",
@@ -582,6 +565,32 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 23,
+              "text": "1. one stable requirement identifier;"
+            },
+            {
+              "line": 24,
+              "text": "2. one authoritative source or an explicitly recorded owner decision;"
+            },
+            {
+              "line": 25,
+              "text": "3. a defined scope and applicability;"
+            },
+            {
+              "line": 26,
+              "text": "4. an identified owning contract;"
+            },
+            {
+              "line": 27,
+              "text": "5. traceability to dependent requirements and, where verifiable, tests or other evidence;"
+            },
+            {
+              "line": 28,
+              "text": "6. a known lifecycle and approval state."
+            }
           ]
         }
       ],
@@ -793,6 +802,60 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 41,
+              "text": "- the NAGAPLAS product-level contract and the F001–F120 function registry;"
+            },
+            {
+              "line": 42,
+              "text": "- product and capability contracts;"
+            },
+            {
+              "line": 43,
+              "text": "- roadmap-stage and work-package contracts;"
+            },
+            {
+              "line": 44,
+              "text": "- architecture and architecture-decision records when they carry normative decisions;"
+            },
+            {
+              "line": 45,
+              "text": "- subsystem and component contracts;"
+            },
+            {
+              "line": 46,
+              "text": "- per-function contracts;"
+            },
+            {
+              "line": 47,
+              "text": "- geometry, topology, numerical and computational contracts;"
+            },
+            {
+              "line": 48,
+              "text": "- API, ABI, JNI, AI Copilot ↔ C++20 Core and other interface contracts;"
+            },
+            {
+              "line": 49,
+              "text": "- project-file, serialization, persistence, migration, recovery and interchange contracts;"
+            },
+            {
+              "line": 50,
+              "text": "- security, privacy, intellectual-property, licensing and provenance contracts;"
+            },
+            {
+              "line": 51,
+              "text": "- verification, test-oracle, quality, performance and reliability contracts;"
+            },
+            {
+              "line": 52,
+              "text": "- build, release, delivery and compatibility contracts;"
+            },
+            {
+              "line": 53,
+              "text": "- cross-cutting constraints that apply to multiple contract families."
+            }
           ]
         },
         {
@@ -837,6 +900,60 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 41,
+              "text": "- the NAGAPLAS product-level contract and the F001–F120 function registry;"
+            },
+            {
+              "line": 42,
+              "text": "- product and capability contracts;"
+            },
+            {
+              "line": 43,
+              "text": "- roadmap-stage and work-package contracts;"
+            },
+            {
+              "line": 44,
+              "text": "- architecture and architecture-decision records when they carry normative decisions;"
+            },
+            {
+              "line": 45,
+              "text": "- subsystem and component contracts;"
+            },
+            {
+              "line": 46,
+              "text": "- per-function contracts;"
+            },
+            {
+              "line": 47,
+              "text": "- geometry, topology, numerical and computational contracts;"
+            },
+            {
+              "line": 48,
+              "text": "- API, ABI, JNI, AI Copilot ↔ C++20 Core and other interface contracts;"
+            },
+            {
+              "line": 49,
+              "text": "- project-file, serialization, persistence, migration, recovery and interchange contracts;"
+            },
+            {
+              "line": 50,
+              "text": "- security, privacy, intellectual-property, licensing and provenance contracts;"
+            },
+            {
+              "line": 51,
+              "text": "- verification, test-oracle, quality, performance and reliability contracts;"
+            },
+            {
+              "line": 52,
+              "text": "- build, release, delivery and compatibility contracts;"
+            },
+            {
+              "line": 53,
+              "text": "- cross-cutting constraints that apply to multiple contract families."
+            }
           ]
         }
       ],
@@ -1052,6 +1169,32 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 60,
+              "text": "- decide product features or priorities on behalf of the owner;"
+            },
+            {
+              "line": 61,
+              "text": "- replace the canonical roadmap or function registry;"
+            },
+            {
+              "line": 62,
+              "text": "- prescribe a particular implementation unless an approved technical contract does so;"
+            },
+            {
+              "line": 63,
+              "text": "- grant permission to modify protected branches, merge, release, deploy or change credentials;"
+            },
+            {
+              "line": 64,
+              "text": "- convert a proposal, draft, audit report, test plan or generated document into an approved contract;"
+            },
+            {
+              "line": 65,
+              "text": "- prove that implementation conforms merely because the documentation exists."
+            }
           ]
         },
         {
@@ -1096,6 +1239,32 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 60,
+              "text": "- decide product features or priorities on behalf of the owner;"
+            },
+            {
+              "line": 61,
+              "text": "- replace the canonical roadmap or function registry;"
+            },
+            {
+              "line": 62,
+              "text": "- prescribe a particular implementation unless an approved technical contract does so;"
+            },
+            {
+              "line": 63,
+              "text": "- grant permission to modify protected branches, merge, release, deploy or change credentials;"
+            },
+            {
+              "line": 64,
+              "text": "- convert a proposal, draft, audit report, test plan or generated document into an approved contract;"
+            },
+            {
+              "line": 65,
+              "text": "- prove that implementation conforms merely because the documentation exists."
+            }
           ]
         }
       ],
@@ -1134,18 +1303,6 @@
         {
           "line": 65,
           "text": "- prove that implementation conforms merely because the documentation exists."
-        },
-        {
-          "line": 71,
-          "text": "- MUST / MUST NOT: mandatory for conformance."
-        },
-        {
-          "line": 72,
-          "text": "- SHOULD / SHOULD NOT: expected default; deviation requires a recorded rationale and impact assessment."
-        },
-        {
-          "line": 73,
-          "text": "- MAY / OPTIONAL: permitted choice, not a requirement."
         }
       ]
     },
@@ -1260,20 +1417,7 @@
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 71,
-          "text": "- MUST / MUST NOT: mandatory for conformance."
-        },
-        {
-          "line": 72,
-          "text": "- SHOULD / SHOULD NOT: expected default; deviation requires a recorded rationale and impact assessment."
-        },
-        {
-          "line": 73,
-          "text": "- MAY / OPTIONAL: permitted choice, not a requirement."
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0007",
@@ -1382,16 +1526,7 @@
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 72,
-          "text": "- SHOULD / SHOULD NOT: expected default; deviation requires a recorded rationale and impact assessment."
-        },
-        {
-          "line": 73,
-          "text": "- MAY / OPTIONAL: permitted choice, not a requirement."
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0008",
@@ -1500,12 +1635,7 @@
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 73,
-          "text": "- MAY / OPTIONAL: permitted choice, not a requirement."
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0009",
@@ -2359,24 +2489,7 @@
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 98,
-          "text": "1. approval of contract text;"
-        },
-        {
-          "line": 99,
-          "text": "2. authorization to implement the contract;"
-        },
-        {
-          "line": 100,
-          "text": "3. verification that implementation conforms;"
-        },
-        {
-          "line": 101,
-          "text": "4. integration and delivery verification;"
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0014",
@@ -2511,6 +2624,28 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 98,
+              "text": "1. approval of contract text;"
+            },
+            {
+              "line": 99,
+              "text": "2. authorization to implement the contract;"
+            },
+            {
+              "line": 100,
+              "text": "3. verification that implementation conforms;"
+            },
+            {
+              "line": 101,
+              "text": "4. integration and delivery verification;"
+            },
+            {
+              "line": 102,
+              "text": "5. owner acceptance of the delivered result."
+            }
           ]
         }
       ],
@@ -3308,6 +3443,68 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 128,
+              "text": "| Term | Definition |"
+            },
+            {
+              "line": 130,
+              "text": "| Contract | A controlled normative artifact defining obligations, boundaries, interfaces, constraints and acceptance conditions for a declared scope. |"
+            },
+            {
+              "line": 131,
+              "text": "| Meta-contract | A contract governing the lifecycle and relationships of other contracts. NCGS is the NAGAPLAS meta-contract. |"
+            },
+            {
+              "line": 132,
+              "text": "| Contract family | A classification grouping contracts by subject, such as product, interface or verification. |"
+            },
+            {
+              "line": 133,
+              "text": "| Parent contract | A contract that establishes requirements or boundaries refined by one or more child contracts. |"
+            },
+            {
+              "line": 134,
+              "text": "| Child contract | A contract that refines an explicitly identified parent requirement without silently changing it. |"
+            },
+            {
+              "line": 135,
+              "text": "| Cross-cutting contract | A contract whose requirements apply across multiple domains or levels, such as security or numerical policy. |"
+            },
+            {
+              "line": 136,
+              "text": "| Requirement | A uniquely identified, testable or otherwise assessable obligation. |"
+            },
+            {
+              "line": 137,
+              "text": "| Source artifact | The original file, decision, standard, registry or other evidence from which a requirement is derived. |"
+            },
+            {
+              "line": 138,
+              "text": "| Baseline | A specifically identified revision set used as the controlled reference for work or review. |"
+            },
+            {
+              "line": 139,
+              "text": "| Evidence | A retained artifact that supports a claim, such as a test log, proof, schema validation report or review record. |"
+            },
+            {
+              "line": 140,
+              "text": "| Deviation | An approved, bounded departure from a requirement, with rationale, owner, impact and expiry/review condition. |"
+            },
+            {
+              "line": 141,
+              "text": "| Waiver | A formal decision not to satisfy a requirement within a stated scope and period. |"
+            },
+            {
+              "line": 142,
+              "text": "| Conflict | Two or more applicable requirements or decisions that cannot all be satisfied as written. |"
+            },
+            {
+              "line": 143,
+              "text": "| Implementation authorization | An explicit permission to implement a specified approved contract scope. |"
+            }
           ]
         },
         {
@@ -3354,6 +3551,68 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 128,
+              "text": "| Term | Definition |"
+            },
+            {
+              "line": 130,
+              "text": "| Contract | A controlled normative artifact defining obligations, boundaries, interfaces, constraints and acceptance conditions for a declared scope. |"
+            },
+            {
+              "line": 131,
+              "text": "| Meta-contract | A contract governing the lifecycle and relationships of other contracts. NCGS is the NAGAPLAS meta-contract. |"
+            },
+            {
+              "line": 132,
+              "text": "| Contract family | A classification grouping contracts by subject, such as product, interface or verification. |"
+            },
+            {
+              "line": 133,
+              "text": "| Parent contract | A contract that establishes requirements or boundaries refined by one or more child contracts. |"
+            },
+            {
+              "line": 134,
+              "text": "| Child contract | A contract that refines an explicitly identified parent requirement without silently changing it. |"
+            },
+            {
+              "line": 135,
+              "text": "| Cross-cutting contract | A contract whose requirements apply across multiple domains or levels, such as security or numerical policy. |"
+            },
+            {
+              "line": 136,
+              "text": "| Requirement | A uniquely identified, testable or otherwise assessable obligation. |"
+            },
+            {
+              "line": 137,
+              "text": "| Source artifact | The original file, decision, standard, registry or other evidence from which a requirement is derived. |"
+            },
+            {
+              "line": 138,
+              "text": "| Baseline | A specifically identified revision set used as the controlled reference for work or review. |"
+            },
+            {
+              "line": 139,
+              "text": "| Evidence | A retained artifact that supports a claim, such as a test log, proof, schema validation report or review record. |"
+            },
+            {
+              "line": 140,
+              "text": "| Deviation | An approved, bounded departure from a requirement, with rationale, owner, impact and expiry/review condition. |"
+            },
+            {
+              "line": 141,
+              "text": "| Waiver | A formal decision not to satisfy a requirement within a stated scope and period. |"
+            },
+            {
+              "line": 142,
+              "text": "| Conflict | Two or more applicable requirements or decisions that cannot all be satisfied as written. |"
+            },
+            {
+              "line": 143,
+              "text": "| Implementation authorization | An explicit permission to implement a specified approved contract scope. |"
+            }
           ]
         }
       ],
@@ -3600,6 +3859,88 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 152,
+              "text": "- `GOVERNANCE`"
+            },
+            {
+              "line": 153,
+              "text": "- `PRODUCT`"
+            },
+            {
+              "line": 154,
+              "text": "- `ROADMAP_STAGE`"
+            },
+            {
+              "line": 155,
+              "text": "- `ARCHITECTURE`"
+            },
+            {
+              "line": 156,
+              "text": "- `SUBSYSTEM`"
+            },
+            {
+              "line": 157,
+              "text": "- `FUNCTION`"
+            },
+            {
+              "line": 158,
+              "text": "- `GEOMETRY_NUMERICAL`"
+            },
+            {
+              "line": 159,
+              "text": "- `INTERFACE_PROTOCOL`"
+            },
+            {
+              "line": 160,
+              "text": "- `DATA_PERSISTENCE`"
+            },
+            {
+              "line": 161,
+              "text": "- `SECURITY_PRIVACY_IP`"
+            },
+            {
+              "line": 162,
+              "text": "- `VERIFICATION_QUALITY`"
+            },
+            {
+              "line": 163,
+              "text": "- `PERFORMANCE_RELIABILITY`"
+            },
+            {
+              "line": 164,
+              "text": "- `BUILD_RELEASE_DELIVERY`"
+            },
+            {
+              "line": 165,
+              "text": "- `CROSS_CUTTING`"
+            },
+            {
+              "line": 168,
+              "text": "- `L0_GOVERNANCE`: rules for the contract system;"
+            },
+            {
+              "line": 169,
+              "text": "- `L1_PRODUCT`: product outcomes and global product requirements;"
+            },
+            {
+              "line": 170,
+              "text": "- `L2_ARCHITECTURE_OR_STAGE`: architecture boundaries or stage exit conditions;"
+            },
+            {
+              "line": 171,
+              "text": "- `L3_SUBSYSTEM_OR_INTERFACE`: subsystem responsibilities and interoperation;"
+            },
+            {
+              "line": 172,
+              "text": "- `L4_FUNCTION_OR_COMPONENT`: detailed behavior of a feature or component;"
+            },
+            {
+              "line": 173,
+              "text": "- `L5_VERIFICATION`: executable or assessable conformance obligations."
+            }
           ]
         }
       ],
@@ -3831,6 +4172,28 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 181,
+              "text": "1. **NCGS / L0:** governs contract identity, authority, lifecycle and traceability."
+            },
+            {
+              "line": 182,
+              "text": "2. **Product contract / L1:** defines product outcomes, product-wide invariants and capability boundaries."
+            },
+            {
+              "line": 183,
+              "text": "3. **Architecture and stage contracts / L2:** define system decomposition, architecture constraints and stage entry/exit conditions."
+            },
+            {
+              "line": 184,
+              "text": "4. **Subsystem and interface contracts / L3:** define ownership, APIs, data exchange and subsystem obligations."
+            },
+            {
+              "line": 185,
+              "text": "5. **Function and component contracts / L4:** define detailed behavior, inputs, outputs, state transitions and failure semantics."
+            }
           ]
         },
         {
@@ -3875,6 +4238,28 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 181,
+              "text": "1. **NCGS / L0:** governs contract identity, authority, lifecycle and traceability."
+            },
+            {
+              "line": 182,
+              "text": "2. **Product contract / L1:** defines product outcomes, product-wide invariants and capability boundaries."
+            },
+            {
+              "line": 183,
+              "text": "3. **Architecture and stage contracts / L2:** define system decomposition, architecture constraints and stage entry/exit conditions."
+            },
+            {
+              "line": 184,
+              "text": "4. **Subsystem and interface contracts / L3:** define ownership, APIs, data exchange and subsystem obligations."
+            },
+            {
+              "line": 185,
+              "text": "5. **Function and component contracts / L4:** define detailed behavior, inputs, outputs, state transitions and failure semantics."
+            }
           ]
         }
       ],
@@ -3909,10 +4294,6 @@
         {
           "line": 185,
           "text": "5. **Function and component contracts / L4:** define detailed behavior, inputs, outputs, state transitions and failure semantics."
-        },
-        {
-          "line": 186,
-          "text": "6. **Verification contracts / L5:** define the evidence required to demonstrate conformance."
         }
       ]
     },
@@ -4088,24 +4469,7 @@
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 193,
-          "text": "- `NAGAPLAS-PRODUCT-120`: F001–F120 product requirements baseline."
-        },
-        {
-          "line": 194,
-          "text": "- `NAGAPLAS-AI-INTEROP-001`: AI Copilot & C++20 Core Interop Protocol, source version 1.2.0 with review wrapper."
-        },
-        {
-          "line": 195,
-          "text": "- `NAGAPLAS-SEC-001`: Security & IP Protection / SHIELD."
-        },
-        {
-          "line": 196,
-          "text": "- `ADR-006`: architecture decision contract and its controlled revision history."
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0022",
@@ -4220,6 +4584,24 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 193,
+              "text": "- `NAGAPLAS-PRODUCT-120`: F001–F120 product requirements baseline."
+            },
+            {
+              "line": 194,
+              "text": "- `NAGAPLAS-AI-INTEROP-001`: AI Copilot & C++20 Core Interop Protocol, source version 1.2.0 with review wrapper."
+            },
+            {
+              "line": 195,
+              "text": "- `NAGAPLAS-SEC-001`: Security & IP Protection / SHIELD."
+            },
+            {
+              "line": 196,
+              "text": "- `ADR-006`: architecture decision contract and its controlled revision history."
+            }
           ]
         }
       ],
@@ -4417,16 +4799,7 @@
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 204,
-          "text": "| Relation | Meaning | Required control |"
-        },
-        {
-          "line": 206,
-          "text": "| `GOVERNS` | Governance standard applies to a contract | Scope and applicable clauses |"
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0024",
@@ -4539,24 +4912,7 @@
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 204,
-          "text": "| Relation | Meaning | Required control |"
-        },
-        {
-          "line": 206,
-          "text": "| `GOVERNS` | Governance standard applies to a contract | Scope and applicable clauses |"
-        },
-        {
-          "line": 207,
-          "text": "| `DERIVES_FROM` | Requirement is derived from a source or parent requirement | Source ID, exact revision and rationale |"
-        },
-        {
-          "line": 208,
-          "text": "| `REFINES` | Child adds detail without changing parent meaning | Parent requirement IDs and refinement proof |"
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0025",
@@ -4697,18 +5053,6 @@
         {
           "line": 214,
           "text": "| `CONFLICTS_WITH` | Requirements cannot currently be reconciled | Conflict record and affected scope |"
-        },
-        {
-          "line": 215,
-          "text": "| `INFORMS` | Non-normative source provides context | Must not be treated as authority |"
-        },
-        {
-          "line": 218,
-          "text": "- `HARD_PREREQUISITE`"
-        },
-        {
-          "line": 219,
-          "text": "- `API_OR_DATA_CONTRACT`"
         }
       ]
     },
@@ -4823,24 +5167,7 @@
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 218,
-          "text": "- `HARD_PREREQUISITE`"
-        },
-        {
-          "line": 219,
-          "text": "- `API_OR_DATA_CONTRACT`"
-        },
-        {
-          "line": 220,
-          "text": "- `RUNTIME_DEPENDENCY`"
-        },
-        {
-          "line": 221,
-          "text": "- `INTEGRATION_DEPENDENCY`"
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0027",
@@ -4964,6 +5291,32 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 218,
+              "text": "- `HARD_PREREQUISITE`"
+            },
+            {
+              "line": 219,
+              "text": "- `API_OR_DATA_CONTRACT`"
+            },
+            {
+              "line": 220,
+              "text": "- `RUNTIME_DEPENDENCY`"
+            },
+            {
+              "line": 221,
+              "text": "- `INTEGRATION_DEPENDENCY`"
+            },
+            {
+              "line": 222,
+              "text": "- `VERIFICATION_DEPENDENCY`"
+            },
+            {
+              "line": 223,
+              "text": "- `OPTIONAL_RELATIONSHIP`"
+            }
           ]
         },
         {
@@ -5010,6 +5363,32 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 218,
+              "text": "- `HARD_PREREQUISITE`"
+            },
+            {
+              "line": 219,
+              "text": "- `API_OR_DATA_CONTRACT`"
+            },
+            {
+              "line": 220,
+              "text": "- `RUNTIME_DEPENDENCY`"
+            },
+            {
+              "line": 221,
+              "text": "- `INTEGRATION_DEPENDENCY`"
+            },
+            {
+              "line": 222,
+              "text": "- `VERIFICATION_DEPENDENCY`"
+            },
+            {
+              "line": 223,
+              "text": "- `OPTIONAL_RELATIONSHIP`"
+            }
           ]
         }
       ],
@@ -5313,24 +5692,7 @@
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 232,
-          "text": "1. explicit owner decisions and approvals that apply to the exact subject and scope;"
-        },
-        {
-          "line": 233,
-          "text": "2. the canonical registry for stable identities and names;"
-        },
-        {
-          "line": 234,
-          "text": "3. the approved contract that owns the specific requirement;"
-        },
-        {
-          "line": 235,
-          "text": "4. approved parent contracts for requirements that the child is refining;"
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0029",
@@ -5454,6 +5816,36 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 232,
+              "text": "1. explicit owner decisions and approvals that apply to the exact subject and scope;"
+            },
+            {
+              "line": 233,
+              "text": "2. the canonical registry for stable identities and names;"
+            },
+            {
+              "line": 234,
+              "text": "3. the approved contract that owns the specific requirement;"
+            },
+            {
+              "line": 235,
+              "text": "4. approved parent contracts for requirements that the child is refining;"
+            },
+            {
+              "line": 236,
+              "text": "5. approved architecture and interface contracts for their declared boundaries;"
+            },
+            {
+              "line": 237,
+              "text": "6. roadmap artifacts for sequencing and work selection, not for silently redefining product behavior;"
+            },
+            {
+              "line": 238,
+              "text": "7. implementation, tests and audit reports as evidence of actual state, not as automatic sources of normative requirements;"
+            }
           ]
         },
         {
@@ -5498,6 +5890,36 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 232,
+              "text": "1. explicit owner decisions and approvals that apply to the exact subject and scope;"
+            },
+            {
+              "line": 233,
+              "text": "2. the canonical registry for stable identities and names;"
+            },
+            {
+              "line": 234,
+              "text": "3. the approved contract that owns the specific requirement;"
+            },
+            {
+              "line": 235,
+              "text": "4. approved parent contracts for requirements that the child is refining;"
+            },
+            {
+              "line": 236,
+              "text": "5. approved architecture and interface contracts for their declared boundaries;"
+            },
+            {
+              "line": 237,
+              "text": "6. roadmap artifacts for sequencing and work selection, not for silently redefining product behavior;"
+            },
+            {
+              "line": 238,
+              "text": "7. implementation, tests and audit reports as evidence of actual state, not as automatic sources of normative requirements;"
+            }
           ]
         }
       ],
@@ -5540,10 +5962,6 @@
         {
           "line": 238,
           "text": "7. implementation, tests and audit reports as evidence of actual state, not as automatic sources of normative requirements;"
-        },
-        {
-          "line": 239,
-          "text": "8. external standards and law within their actual applicability, with legal interpretation reserved for qualified review where required."
         }
       ]
     },
@@ -5682,6 +6100,24 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 246,
+              "text": "1. assign a unique `CONFLICT-ID`;"
+            },
+            {
+              "line": 247,
+              "text": "2. quote the exact conflicting requirement IDs and revisions;"
+            },
+            {
+              "line": 248,
+              "text": "3. record the affected product, subsystem, interfaces, tests and implementation;"
+            },
+            {
+              "line": 249,
+              "text": "4. classify severity: `BLOCKING`, `MAJOR`, `MINOR` or `INFORMATIONAL`;"
+            }
           ]
         }
       ],
@@ -5712,26 +6148,6 @@
         {
           "line": 249,
           "text": "4. classify severity: `BLOCKING`, `MAJOR`, `MINOR` or `INFORMATIONAL`;"
-        },
-        {
-          "line": 250,
-          "text": "5. identify the decision owner and required evidence;"
-        },
-        {
-          "line": 251,
-          "text": "6. mark the affected requirements `CONFLICTED`;"
-        },
-        {
-          "line": 252,
-          "text": "7. block implementation or release of the affected scope when the conflict can change correctness, safety, security, data integrity, compatibility or acceptance;"
-        },
-        {
-          "line": 253,
-          "text": "8. record the explicit resolution, rationale, approver, date and affected revisions;"
-        },
-        {
-          "line": 254,
-          "text": "9. update all impacted contracts and traceability links."
         }
       ]
     },
@@ -5848,6 +6264,24 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 251,
+              "text": "6. mark the affected requirements `CONFLICTED`;"
+            },
+            {
+              "line": 252,
+              "text": "7. block implementation or release of the affected scope when the conflict can change correctness, safety, security, data integrity, compatibility or acceptance;"
+            },
+            {
+              "line": 253,
+              "text": "8. record the explicit resolution, rationale, approver, date and affected revisions;"
+            },
+            {
+              "line": 254,
+              "text": "9. update all impacted contracts and traceability links."
+            }
           ]
         }
       ],
@@ -6069,16 +6503,7 @@
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 268,
-          "text": "| State | Meaning |"
-        },
-        {
-          "line": 270,
-          "text": "| `DRAFT` | Work in progress; incomplete and not authoritative. |"
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0033",
@@ -6221,6 +6646,44 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 268,
+              "text": "| State | Meaning |"
+            },
+            {
+              "line": 270,
+              "text": "| `DRAFT` | Work in progress; incomplete and not authoritative. |"
+            },
+            {
+              "line": 271,
+              "text": "| `PROPOSED` | Complete enough for formal review; not approved. |"
+            },
+            {
+              "line": 272,
+              "text": "| `IN_REVIEW` | Review is active; comments and findings are being resolved. |"
+            },
+            {
+              "line": 273,
+              "text": "| `APPROVED` | Owner has explicitly approved this exact revision. |"
+            },
+            {
+              "line": 274,
+              "text": "| `ACTIVE` | Approved revision is the current normative baseline for its scope. |"
+            },
+            {
+              "line": 275,
+              "text": "| `SUPERSEDED` | Replaced by a specified later approved revision; retained for history. |"
+            },
+            {
+              "line": 276,
+              "text": "| `WITHDRAWN` | Withdrawn by an authorized owner; reason and impact recorded. |"
+            },
+            {
+              "line": 277,
+              "text": "| `REJECTED` | Owner rejected this proposal; retained with rationale. |"
+            }
           ]
         }
       ],
@@ -6438,20 +6901,7 @@
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 285,
-          "text": "- Implementation: `NOT_AUTHORIZED`, `NOT_STARTED`, `IN_PROGRESS`, `IMPLEMENTED`, `BLOCKED`."
-        },
-        {
-          "line": 286,
-          "text": "- Verification: `NOT_PLANNED`, `PLANNED`, `NOT_EXECUTED`, `IN_PROGRESS`, `PASS`, `FAIL`, `INCONCLUSIVE`, `NOT_APPLICABLE`."
-        },
-        {
-          "line": 287,
-          "text": "- Integration: `NOT_ASSESSED`, `NOT_INTEGRATED`, `IN_PROGRESS`, `INTEGRATED`, `BLOCKED`."
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0035",
@@ -6623,6 +7073,48 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 285,
+              "text": "- Implementation: `NOT_AUTHORIZED`, `NOT_STARTED`, `IN_PROGRESS`, `IMPLEMENTED`, `BLOCKED`."
+            },
+            {
+              "line": 286,
+              "text": "- Verification: `NOT_PLANNED`, `PLANNED`, `NOT_EXECUTED`, `IN_PROGRESS`, `PASS`, `FAIL`, `INCONCLUSIVE`, `NOT_APPLICABLE`."
+            },
+            {
+              "line": 287,
+              "text": "- Integration: `NOT_ASSESSED`, `NOT_INTEGRATED`, `IN_PROGRESS`, `INTEGRATED`, `BLOCKED`."
+            },
+            {
+              "line": 288,
+              "text": "- Delivery: `NOT_DELIVERED`, `DELIVERED`, `REJECTED`."
+            },
+            {
+              "line": 289,
+              "text": "- Owner acceptance: `PENDING`, `ACCEPTED`, `REJECTED`."
+            },
+            {
+              "line": 292,
+              "text": "- contract approval does not authorize implementation;"
+            },
+            {
+              "line": 293,
+              "text": "- implementation does not prove verification;"
+            },
+            {
+              "line": 294,
+              "text": "- verification does not prove integration;"
+            },
+            {
+              "line": 295,
+              "text": "- delivery does not prove acceptance;"
+            },
+            {
+              "line": 296,
+              "text": "- silence does not mean approval or acceptance."
+            }
           ]
         },
         {
@@ -6667,6 +7159,48 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 285,
+              "text": "- Implementation: `NOT_AUTHORIZED`, `NOT_STARTED`, `IN_PROGRESS`, `IMPLEMENTED`, `BLOCKED`."
+            },
+            {
+              "line": 286,
+              "text": "- Verification: `NOT_PLANNED`, `PLANNED`, `NOT_EXECUTED`, `IN_PROGRESS`, `PASS`, `FAIL`, `INCONCLUSIVE`, `NOT_APPLICABLE`."
+            },
+            {
+              "line": 287,
+              "text": "- Integration: `NOT_ASSESSED`, `NOT_INTEGRATED`, `IN_PROGRESS`, `INTEGRATED`, `BLOCKED`."
+            },
+            {
+              "line": 288,
+              "text": "- Delivery: `NOT_DELIVERED`, `DELIVERED`, `REJECTED`."
+            },
+            {
+              "line": 289,
+              "text": "- Owner acceptance: `PENDING`, `ACCEPTED`, `REJECTED`."
+            },
+            {
+              "line": 292,
+              "text": "- contract approval does not authorize implementation;"
+            },
+            {
+              "line": 293,
+              "text": "- implementation does not prove verification;"
+            },
+            {
+              "line": 294,
+              "text": "- verification does not prove integration;"
+            },
+            {
+              "line": 295,
+              "text": "- delivery does not prove acceptance;"
+            },
+            {
+              "line": 296,
+              "text": "- silence does not mean approval or acceptance."
+            }
           ]
         }
       ],
@@ -6880,12 +7414,7 @@
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 310,
-          "text": "1. Document control: stable ID, title, revision, status, owner, reviewers, dates and canonical location."
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0037",
@@ -6954,20 +7483,7 @@
         "NCGS-OBL-0036",
         "NCGS-OBL-0038"
       ],
-      "enumerated_items": [
-        {
-          "line": 310,
-          "text": "1. Document control: stable ID, title, revision, status, owner, reviewers, dates and canonical location."
-        },
-        {
-          "line": 311,
-          "text": "2. Purpose and scope: included and excluded behavior, affected systems and users."
-        },
-        {
-          "line": 312,
-          "text": "3. Normative language and definitions."
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0038",
@@ -7134,6 +7650,72 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 310,
+              "text": "1. Document control: stable ID, title, revision, status, owner, reviewers, dates and canonical location."
+            },
+            {
+              "line": 311,
+              "text": "2. Purpose and scope: included and excluded behavior, affected systems and users."
+            },
+            {
+              "line": 312,
+              "text": "3. Normative language and definitions."
+            },
+            {
+              "line": 313,
+              "text": "4. Authority and source provenance: exact source file, version, commit/blob/hash or stable external citation."
+            },
+            {
+              "line": 314,
+              "text": "5. Assumptions and preconditions."
+            },
+            {
+              "line": 315,
+              "text": "6. Requirements: unique IDs, normative strength, rationale, applicability and acceptance condition."
+            },
+            {
+              "line": 316,
+              "text": "7. Interfaces and ownership: inputs, outputs, data types, units, coordinate frames, state ownership and side effects."
+            },
+            {
+              "line": 317,
+              "text": "8. Invariants and postconditions."
+            },
+            {
+              "line": 318,
+              "text": "9. Failure semantics: errors, rejection behavior, rollback, recovery and observability."
+            },
+            {
+              "line": 319,
+              "text": "10. Dependencies and typed relationships."
+            },
+            {
+              "line": 320,
+              "text": "11. Security, privacy, IP and licensing implications."
+            },
+            {
+              "line": 321,
+              "text": "12. Compatibility, migration and versioning."
+            },
+            {
+              "line": 322,
+              "text": "13. Verification strategy: test cases, proofs, independent oracles, fixtures and evidence expectations."
+            },
+            {
+              "line": 323,
+              "text": "14. Acceptance criteria and exit gates."
+            },
+            {
+              "line": 324,
+              "text": "15. Open issues, conflicts, deviations and risks."
+            },
+            {
+              "line": 325,
+              "text": "16. Change history and approval record."
+            }
           ]
         }
       ],
@@ -7519,6 +8101,20 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 338,
+              "text": "- `NAGAPLAS-CGF-001-LIF-001`"
+            },
+            {
+              "line": 339,
+              "text": "- `NAGAPLAS-PRODUCT-120-F022-REQ-003`"
+            },
+            {
+              "line": 340,
+              "text": "- `NAGAPLAS-AI-INTEROP-001-WRITE-REQ-004`"
+            }
           ]
         },
         {
@@ -7563,6 +8159,20 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 338,
+              "text": "- `NAGAPLAS-CGF-001-LIF-001`"
+            },
+            {
+              "line": 339,
+              "text": "- `NAGAPLAS-PRODUCT-120-F022-REQ-003`"
+            },
+            {
+              "line": 340,
+              "text": "- `NAGAPLAS-AI-INTEROP-001-WRITE-REQ-004`"
+            }
           ]
         }
       ],
@@ -7756,24 +8366,7 @@
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 347,
-          "text": "- atomic and unambiguous;"
-        },
-        {
-          "line": 348,
-          "text": "- necessary and scoped;"
-        },
-        {
-          "line": 349,
-          "text": "- feasible and internally consistent;"
-        },
-        {
-          "line": 350,
-          "text": "- verifiable by a named method;"
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0042",
@@ -7944,6 +8537,68 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 347,
+              "text": "- atomic and unambiguous;"
+            },
+            {
+              "line": 348,
+              "text": "- necessary and scoped;"
+            },
+            {
+              "line": 349,
+              "text": "- feasible and internally consistent;"
+            },
+            {
+              "line": 350,
+              "text": "- verifiable by a named method;"
+            },
+            {
+              "line": 351,
+              "text": "- measurable where numeric behavior is involved;"
+            },
+            {
+              "line": 352,
+              "text": "- explicit about input domain, units, coordinate system, precision and edge cases where relevant;"
+            },
+            {
+              "line": 353,
+              "text": "- explicit about failure behavior and state mutation;"
+            },
+            {
+              "line": 354,
+              "text": "- traceable to a source or owner decision."
+            },
+            {
+              "line": 361,
+              "text": "- `PROPOSED`"
+            },
+            {
+              "line": 362,
+              "text": "- `APPROVED`"
+            },
+            {
+              "line": 363,
+              "text": "- `UNDERSPECIFIED`"
+            },
+            {
+              "line": 364,
+              "text": "- `UNKNOWN`"
+            },
+            {
+              "line": 365,
+              "text": "- `CONFLICTED`"
+            },
+            {
+              "line": 366,
+              "text": "- `DEPRECATED`"
+            },
+            {
+              "line": 367,
+              "text": "- `WITHDRAWN`"
+            }
           ]
         }
       ],
@@ -8481,24 +9136,7 @@
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 384,
-          "text": "- contract ID and title;"
-        },
-        {
-          "line": 385,
-          "text": "- subject family and refinement level;"
-        },
-        {
-          "line": 386,
-          "text": "- current revision and lifecycle state;"
-        },
-        {
-          "line": 387,
-          "text": "- owner and approver;"
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0046",
@@ -8637,6 +9275,48 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 384,
+              "text": "- contract ID and title;"
+            },
+            {
+              "line": 385,
+              "text": "- subject family and refinement level;"
+            },
+            {
+              "line": 386,
+              "text": "- current revision and lifecycle state;"
+            },
+            {
+              "line": 387,
+              "text": "- owner and approver;"
+            },
+            {
+              "line": 388,
+              "text": "- canonical repository/path and exact revision identity;"
+            },
+            {
+              "line": 389,
+              "text": "- parent and child contract links;"
+            },
+            {
+              "line": 390,
+              "text": "- typed inter-contract relationships;"
+            },
+            {
+              "line": 391,
+              "text": "- implementation authorization state;"
+            },
+            {
+              "line": 392,
+              "text": "- verification, integration, delivery and acceptance states;"
+            },
+            {
+              "line": 393,
+              "text": "- open conflicts, deviations and unresolved blockers."
+            }
           ]
         }
       ],
@@ -9282,24 +9962,7 @@
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 408,
-          "text": "- tied to exact contract revision and, where relevant, source commit/build SHA;"
-        },
-        {
-          "line": 409,
-          "text": "- reproducible or independently inspectable;"
-        },
-        {
-          "line": 410,
-          "text": "- retained at a stable location;"
-        },
-        {
-          "line": 411,
-          "text": "- explicit about tool/version, inputs, environment and result;"
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0050",
@@ -9458,6 +10121,48 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 408,
+              "text": "- tied to exact contract revision and, where relevant, source commit/build SHA;"
+            },
+            {
+              "line": 409,
+              "text": "- reproducible or independently inspectable;"
+            },
+            {
+              "line": 410,
+              "text": "- retained at a stable location;"
+            },
+            {
+              "line": 411,
+              "text": "- explicit about tool/version, inputs, environment and result;"
+            },
+            {
+              "line": 412,
+              "text": "- distinguishable from a plan, claim, screenshot or summary."
+            },
+            {
+              "line": 419,
+              "text": "- `PLANNED`: verification method defined, not run;"
+            },
+            {
+              "line": 420,
+              "text": "- `NOT_EXECUTED`: no run occurred;"
+            },
+            {
+              "line": 421,
+              "text": "- `PASS`: acceptance condition passed with complete evidence;"
+            },
+            {
+              "line": 422,
+              "text": "- `FAIL`: acceptance condition failed;"
+            },
+            {
+              "line": 423,
+              "text": "- `INCONCLUSIVE`: run did not establish pass or fail;"
+            }
           ]
         }
       ],
@@ -9512,14 +10217,6 @@
         {
           "line": 423,
           "text": "- `INCONCLUSIVE`: run did not establish pass or fail;"
-        },
-        {
-          "line": 424,
-          "text": "- `BLOCKED`: required source, permission, tool or environment unavailable;"
-        },
-        {
-          "line": 425,
-          "text": "- `NOT_APPLICABLE`: justified as outside scope."
         }
       ]
     },
@@ -9624,6 +10321,12 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 425,
+              "text": "- `NOT_APPLICABLE`: justified as outside scope."
+            }
           ]
         }
       ],
@@ -9764,24 +10467,7 @@
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 432,
-          "text": "- domain/contract author review;"
-        },
-        {
-          "line": 433,
-          "text": "- architecture/interface review;"
-        },
-        {
-          "line": 434,
-          "text": "- verification/evidence review;"
-        },
-        {
-          "line": 435,
-          "text": "- security/IP review;"
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0053",
@@ -9902,6 +10588,28 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 432,
+              "text": "- domain/contract author review;"
+            },
+            {
+              "line": 433,
+              "text": "- architecture/interface review;"
+            },
+            {
+              "line": 434,
+              "text": "- verification/evidence review;"
+            },
+            {
+              "line": 435,
+              "text": "- security/IP review;"
+            },
+            {
+              "line": 436,
+              "text": "- independent review by a reviewer not responsible for the original claim."
+            }
           ]
         }
       ],
@@ -10103,24 +10811,7 @@
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 443,
-          "text": "1. change ID and requester;"
-        },
-        {
-          "line": 444,
-          "text": "2. affected contract and requirement IDs;"
-        },
-        {
-          "line": 445,
-          "text": "3. reason and source evidence;"
-        },
-        {
-          "line": 446,
-          "text": "4. before/after semantic description;"
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0055",
@@ -10243,6 +10934,36 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 443,
+              "text": "1. change ID and requester;"
+            },
+            {
+              "line": 444,
+              "text": "2. affected contract and requirement IDs;"
+            },
+            {
+              "line": 445,
+              "text": "3. reason and source evidence;"
+            },
+            {
+              "line": 446,
+              "text": "4. before/after semantic description;"
+            },
+            {
+              "line": 447,
+              "text": "5. compatibility and migration impact;"
+            },
+            {
+              "line": 448,
+              "text": "6. affected parent/child contracts and interfaces;"
+            },
+            {
+              "line": 449,
+              "text": "7. affected implementation, tests, proofs, datasets and release artifacts;"
+            }
           ]
         }
       ],
@@ -10285,18 +11006,6 @@
         {
           "line": 449,
           "text": "7. affected implementation, tests, proofs, datasets and release artifacts;"
-        },
-        {
-          "line": 450,
-          "text": "8. required reviewers;"
-        },
-        {
-          "line": 451,
-          "text": "9. approval decision and exact revision;"
-        },
-        {
-          "line": 452,
-          "text": "10. verification and rollout requirements."
         }
       ]
     },
@@ -10405,6 +11114,16 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 451,
+              "text": "9. approval decision and exact revision;"
+            },
+            {
+              "line": 452,
+              "text": "10. verification and rollout requirements."
+            }
           ]
         }
       ],
@@ -10582,6 +11301,28 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 461,
+              "text": "- a new major revision;"
+            },
+            {
+              "line": 462,
+              "text": "- explicit migration/deprecation strategy;"
+            },
+            {
+              "line": 463,
+              "text": "- affected consumer inventory;"
+            },
+            {
+              "line": 464,
+              "text": "- regression and compatibility tests;"
+            },
+            {
+              "line": 465,
+              "text": "- owner approval before activation."
+            }
           ]
         },
         {
@@ -10628,6 +11369,28 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 461,
+              "text": "- a new major revision;"
+            },
+            {
+              "line": 462,
+              "text": "- explicit migration/deprecation strategy;"
+            },
+            {
+              "line": 463,
+              "text": "- affected consumer inventory;"
+            },
+            {
+              "line": 464,
+              "text": "- regression and compatibility tests;"
+            },
+            {
+              "line": 465,
+              "text": "- owner approval before activation."
+            }
           ]
         }
       ],
@@ -10816,6 +11579,20 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 476,
+              "text": "- MAJOR: incompatible normative change, scope/authority change or breaking interface/acceptance change;"
+            },
+            {
+              "line": 477,
+              "text": "- MINOR: backward-compatible normative additions or refinements;"
+            },
+            {
+              "line": 478,
+              "text": "- PATCH: editorial correction or clarification that demonstrably does not change normative meaning."
+            }
           ]
         },
         {
@@ -10860,6 +11637,20 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 476,
+              "text": "- MAJOR: incompatible normative change, scope/authority change or breaking interface/acceptance change;"
+            },
+            {
+              "line": 477,
+              "text": "- MINOR: backward-compatible normative additions or refinements;"
+            },
+            {
+              "line": 478,
+              "text": "- PATCH: editorial correction or clarification that demonstrably does not change normative meaning."
+            }
           ]
         },
         {
@@ -10904,6 +11695,20 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 476,
+              "text": "- MAJOR: incompatible normative change, scope/authority change or breaking interface/acceptance change;"
+            },
+            {
+              "line": 477,
+              "text": "- MINOR: backward-compatible normative additions or refinements;"
+            },
+            {
+              "line": 478,
+              "text": "- PATCH: editorial correction or clarification that demonstrably does not change normative meaning."
+            }
           ]
         }
       ],
@@ -11101,24 +11906,7 @@
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 489,
-          "text": "- exact contract IDs and revisions;"
-        },
-        {
-          "line": 490,
-          "text": "- repository and branch/tag/commit SHA;"
-        },
-        {
-          "line": 491,
-          "text": "- source artifact identities;"
-        },
-        {
-          "line": 492,
-          "text": "- approved exceptions and conflicts;"
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0060",
@@ -11253,6 +12041,28 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 489,
+              "text": "- exact contract IDs and revisions;"
+            },
+            {
+              "line": 490,
+              "text": "- repository and branch/tag/commit SHA;"
+            },
+            {
+              "line": 491,
+              "text": "- source artifact identities;"
+            },
+            {
+              "line": 492,
+              "text": "- approved exceptions and conflicts;"
+            },
+            {
+              "line": 493,
+              "text": "- associated test/evidence baseline."
+            }
           ]
         }
       ],
@@ -11627,12 +12437,7 @@
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 535,
-          "text": "- old approved revisions MUST remain retrievable and clearly marked superseded."
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0063",
@@ -12465,24 +13270,7 @@
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 552,
-          "text": "- unique ID;"
-        },
-        {
-          "line": 553,
-          "text": "- exact requirement and scope;"
-        },
-        {
-          "line": 554,
-          "text": "- reason and supporting evidence;"
-        },
-        {
-          "line": 555,
-          "text": "- risk and impact;"
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0069",
@@ -12617,6 +13405,44 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 552,
+              "text": "- unique ID;"
+            },
+            {
+              "line": 553,
+              "text": "- exact requirement and scope;"
+            },
+            {
+              "line": 554,
+              "text": "- reason and supporting evidence;"
+            },
+            {
+              "line": 555,
+              "text": "- risk and impact;"
+            },
+            {
+              "line": 556,
+              "text": "- compensating controls;"
+            },
+            {
+              "line": 557,
+              "text": "- accountable owner and approver;"
+            },
+            {
+              "line": 558,
+              "text": "- start date and expiry/review date;"
+            },
+            {
+              "line": 559,
+              "text": "- affected implementation, tests and release baselines;"
+            },
+            {
+              "line": 560,
+              "text": "- closure condition."
+            }
           ]
         }
       ],
@@ -12873,12 +13699,7 @@
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 568,
-          "text": "| Role | Responsibility | Authority boundary |"
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0071",
@@ -12997,6 +13818,16 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 568,
+              "text": "| Role | Responsibility | Authority boundary |"
+            },
+            {
+              "line": 570,
+              "text": "| Product owner | Product scope, priority, product acceptance | Approves owner-controlled requirements and product decisions |"
+            }
           ]
         }
       ],
@@ -13019,26 +13850,6 @@
         {
           "line": 570,
           "text": "| Product owner | Product scope, priority, product acceptance | Approves owner-controlled requirements and product decisions |"
-        },
-        {
-          "line": 571,
-          "text": "| Contract owner | Completeness and maintenance of a contract | Authors and proposes; cannot self-approve where independent approval is required |"
-        },
-        {
-          "line": 572,
-          "text": "| System architect | Architecture coherence and boundaries | Recommends/approves within delegated architecture authority |"
-        },
-        {
-          "line": 573,
-          "text": "| Domain specialist | Technical correctness in domain | Provides analysis and domain review |"
-        },
-        {
-          "line": 574,
-          "text": "| Verification owner | Test design, oracle quality and evidence | Reports evidence; cannot convert missing evidence into PASS |"
-        },
-        {
-          "line": 575,
-          "text": "| Security/IP reviewer | Security, licensing and provenance review | Raises blockers and recommendations within assigned scope |"
         }
       ]
     },
@@ -13169,6 +13980,36 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 572,
+              "text": "| System architect | Architecture coherence and boundaries | Recommends/approves within delegated architecture authority |"
+            },
+            {
+              "line": 573,
+              "text": "| Domain specialist | Technical correctness in domain | Provides analysis and domain review |"
+            },
+            {
+              "line": 574,
+              "text": "| Verification owner | Test design, oracle quality and evidence | Reports evidence; cannot convert missing evidence into PASS |"
+            },
+            {
+              "line": 575,
+              "text": "| Security/IP reviewer | Security, licensing and provenance review | Raises blockers and recommendations within assigned scope |"
+            },
+            {
+              "line": 576,
+              "text": "| Independent auditor | Challenges requirements and evidence | Does not approve owner decisions or alter requirements unilaterally |"
+            },
+            {
+              "line": 577,
+              "text": "| Engineering agent/AI | Drafting, analysis, implementation when authorized | No owner approval, acceptance, merge or release authority unless separately delegated |"
+            },
+            {
+              "line": 578,
+              "text": "| Owner | Final project authority | Approves controlled requirements, authorizes implementation and accepts delivered outcomes |"
+            }
           ]
         }
       ],
@@ -13378,16 +14219,7 @@
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 586,
-          "text": "| ID | Acceptance criterion | Required evidence | Initial status |"
-        },
-        {
-          "line": 588,
-          "text": "| NCGS-AC-001 | Every contract has a unique stable ID and revision | Contract index/schema validation | NOT EXECUTED |"
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0074",
@@ -13504,24 +14336,7 @@
       "ambiguity_flag": true,
       "status": "AMBIGUOUS_REVIEW_REQUIRED_PENDING_AUDITOR",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 586,
-          "text": "| ID | Acceptance criterion | Required evidence | Initial status |"
-        },
-        {
-          "line": 588,
-          "text": "| NCGS-AC-001 | Every contract has a unique stable ID and revision | Contract index/schema validation | NOT EXECUTED |"
-        },
-        {
-          "line": 589,
-          "text": "| NCGS-AC-002 | Every contract has one current lifecycle state and separate execution/evidence states | Metadata validation | NOT EXECUTED |"
-        },
-        {
-          "line": 590,
-          "text": "| NCGS-AC-003 | Every approved requirement has a source/owner decision and owning contract | Traceability audit | NOT EXECUTED |"
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0075",
@@ -13928,20 +14743,7 @@
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 610,
-          "text": "1. Owner reviews and approves or rejects NCGS Rev0.1."
-        },
-        {
-          "line": 611,
-          "text": "2. Establish the contract index and assign accountable owners."
-        },
-        {
-          "line": 612,
-          "text": "3. Register existing contracts with their actual revision, source and lifecycle state."
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0077",
@@ -14080,6 +14882,44 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 610,
+              "text": "1. Owner reviews and approves or rejects NCGS Rev0.1."
+            },
+            {
+              "line": 611,
+              "text": "2. Establish the contract index and assign accountable owners."
+            },
+            {
+              "line": 612,
+              "text": "3. Register existing contracts with their actual revision, source and lifecycle state."
+            },
+            {
+              "line": 613,
+              "text": "4. Record conflicts, unknowns and missing provenance without reconstructing them."
+            },
+            {
+              "line": 614,
+              "text": "5. Apply the contract template to new contracts."
+            },
+            {
+              "line": 615,
+              "text": "6. Migrate existing contracts only through controlled revisions and impact analysis."
+            },
+            {
+              "line": 616,
+              "text": "7. Add schema validation and graph/traceability checks to documentation CI when the repository has an approved CI workflow."
+            },
+            {
+              "line": 617,
+              "text": "8. Begin enforcement for new contracts; migrate legacy documents by risk and priority."
+            },
+            {
+              "line": 618,
+              "text": "9. Review NCGS after the first real contract lifecycle has exercised its rules."
+            }
           ]
         }
       ],
@@ -14302,6 +15142,64 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 625,
+              "text": "- The complete canonical NAGAPLAS contract inventory has not yet been established."
+            },
+            {
+              "line": 626,
+              "text": "- The current canonical roadmap and all of its stage/axis mappings require live source verification before index entries can be finalized."
+            },
+            {
+              "line": 627,
+              "text": "- Existing ADR-006, SEC-001, Product F001–F120 and AI Interop artifacts have different revisions and approval states; no global approval is implied."
+            },
+            {
+              "line": 628,
+              "text": "- The exact owner/delegate matrix for architecture, security and subsystem approvals remains to be recorded."
+            },
+            {
+              "line": 629,
+              "text": "- Automated contract-index generation and graph validation have not been implemented or tested."
+            },
+            {
+              "line": 630,
+              "text": "- NCGS conformance acceptance criteria have not been executed."
+            },
+            {
+              "line": 631,
+              "text": "- Legal review of applicable statutory requirements is outside this document and has not been performed."
+            },
+            {
+              "line": 637,
+              "text": "| Field | Value |"
+            },
+            {
+              "line": 639,
+              "text": "| Proposed revision | 0.1.0 |"
+            },
+            {
+              "line": 640,
+              "text": "| Proposed status | PROPOSED / NOT OWNER-APPROVED |"
+            },
+            {
+              "line": 641,
+              "text": "| Authoring state | Drafted for owner review |"
+            },
+            {
+              "line": 642,
+              "text": "| Independent review | NOT CONDUCTED |"
+            },
+            {
+              "line": 643,
+              "text": "| Schema validation | NOT EXECUTED |"
+            },
+            {
+              "line": 644,
+              "text": "| Workflow/state-machine tests | NOT EXECUTED |"
+            }
           ]
         }
       ],
@@ -14545,6 +15443,16 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 653,
+              "text": "| Revision | Date | Change | Status |"
+            },
+            {
+              "line": 655,
+              "text": "| 0.1.0 | 2026-12-13 | Initial governance proposal defining contract taxonomy, authority, lifecycle, traceability, evidence, change control and repository organization | PROPOSED |"
+            }
           ]
         },
         {
@@ -14591,6 +15499,16 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 653,
+              "text": "| Revision | Date | Change | Status |"
+            },
+            {
+              "line": 655,
+              "text": "| 0.1.0 | 2026-12-13 | Initial governance proposal defining contract taxonomy, authority, lifecycle, traceability, evidence, change control and repository organization | PROPOSED |"
+            }
           ]
         }
       ],
@@ -15346,16 +16264,7 @@
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 683,
-          "text": "- WITHDRAWN creates a BLOCKING dependency conflict for each active dependent, except non-normative INFORMS links."
-        },
-        {
-          "line": 684,
-          "text": "- SUPERSEDED creates a BLOCKING conflict for each active dependent not explicitly migrated to a compatible successor."
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0084",
@@ -15650,24 +16559,7 @@
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 683,
-          "text": "- WITHDRAWN creates a BLOCKING dependency conflict for each active dependent, except non-normative INFORMS links."
-        },
-        {
-          "line": 684,
-          "text": "- SUPERSEDED creates a BLOCKING conflict for each active dependent not explicitly migrated to a compatible successor."
-        },
-        {
-          "line": 685,
-          "text": "- DEPRECATED creates a migration-required conflict; it becomes BLOCKING immediately if no approved migration path exists and otherwise no later than the sunset date."
-        },
-        {
-          "line": 686,
-          "text": "- A successor never automatically migrates dependent contracts."
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0085",
@@ -15770,6 +16662,16 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 683,
+              "text": "- WITHDRAWN creates a BLOCKING dependency conflict for each active dependent, except non-normative INFORMS links."
+            },
+            {
+              "line": 684,
+              "text": "- SUPERSEDED creates a BLOCKING conflict for each active dependent not explicitly migrated to a compatible successor."
+            }
           ]
         }
       ],
@@ -15792,14 +16694,6 @@
         {
           "line": 684,
           "text": "- SUPERSEDED creates a BLOCKING conflict for each active dependent not explicitly migrated to a compatible successor."
-        },
-        {
-          "line": 685,
-          "text": "- DEPRECATED creates a migration-required conflict; it becomes BLOCKING immediately if no approved migration path exists and otherwise no later than the sunset date."
-        },
-        {
-          "line": 686,
-          "text": "- A successor never automatically migrates dependent contracts."
         }
       ]
     },
@@ -15906,6 +16800,12 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 686,
+              "text": "- A successor never automatically migrates dependent contracts."
+            }
           ]
         }
       ],
@@ -16144,12 +17044,7 @@
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 698,
-          "text": "| From | Event | Required guard | To |"
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0088",
@@ -16360,24 +17255,7 @@
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 698,
-          "text": "| From | Event | Required guard | To |"
-        },
-        {
-          "line": 700,
-          "text": "| DRAFT | submit_for_review | Required sections complete; unresolved fields explicitly marked; spec_hash computed | PROPOSED |"
-        },
-        {
-          "line": 701,
-          "text": "| PROPOSED | start_review | Reviewers assigned; scope and contract-specific SLA recorded | IN_REVIEW |"
-        },
-        {
-          "line": 702,
-          "text": "| IN_REVIEW | approve | Authorized owner decision; zero open BLOCKING conflicts; required reviews complete; exact spec_hash matches; AI attestation satisfied where applicable | APPROVED |"
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0089",
@@ -16446,28 +17324,7 @@
         "NCGS-OBL-0088",
         "NCGS-OBL-0090"
       ],
-      "enumerated_items": [
-        {
-          "line": 700,
-          "text": "| DRAFT | submit_for_review | Required sections complete; unresolved fields explicitly marked; spec_hash computed | PROPOSED |"
-        },
-        {
-          "line": 701,
-          "text": "| PROPOSED | start_review | Reviewers assigned; scope and contract-specific SLA recorded | IN_REVIEW |"
-        },
-        {
-          "line": 702,
-          "text": "| IN_REVIEW | approve | Authorized owner decision; zero open BLOCKING conflicts; required reviews complete; exact spec_hash matches; AI attestation satisfied where applicable | APPROVED |"
-        },
-        {
-          "line": 703,
-          "text": "| IN_REVIEW | reject | Authorized owner decision and rationale | REJECTED |"
-        },
-        {
-          "line": 704,
-          "text": "| IN_REVIEW | return_for_revision | Review finding identifies required changes; review record retained | DRAFT |"
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0090",
@@ -16566,6 +17423,12 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 701,
+              "text": "| PROPOSED | start_review | Reviewers assigned; scope and contract-specific SLA recorded | IN_REVIEW |"
+            }
           ]
         }
       ],
@@ -16584,26 +17447,6 @@
         {
           "line": 701,
           "text": "| PROPOSED | start_review | Reviewers assigned; scope and contract-specific SLA recorded | IN_REVIEW |"
-        },
-        {
-          "line": 702,
-          "text": "| IN_REVIEW | approve | Authorized owner decision; zero open BLOCKING conflicts; required reviews complete; exact spec_hash matches; AI attestation satisfied where applicable | APPROVED |"
-        },
-        {
-          "line": 703,
-          "text": "| IN_REVIEW | reject | Authorized owner decision and rationale | REJECTED |"
-        },
-        {
-          "line": 704,
-          "text": "| IN_REVIEW | return_for_revision | Review finding identifies required changes; review record retained | DRAFT |"
-        },
-        {
-          "line": 705,
-          "text": "| IN_REVIEW | escalate_timeout | Contract-specific review SLA exceeded without owner decision | IN_REVIEW |"
-        },
-        {
-          "line": 706,
-          "text": "| REJECTED | reopen_for_revision | Authorized decision; new revision; rejection history retained | DRAFT |"
         }
       ]
     },
@@ -16706,6 +17549,12 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 703,
+              "text": "| IN_REVIEW | reject | Authorized owner decision and rationale | REJECTED |"
+            }
           ]
         }
       ],
@@ -16724,26 +17573,6 @@
         {
           "line": 703,
           "text": "| IN_REVIEW | reject | Authorized owner decision and rationale | REJECTED |"
-        },
-        {
-          "line": 704,
-          "text": "| IN_REVIEW | return_for_revision | Review finding identifies required changes; review record retained | DRAFT |"
-        },
-        {
-          "line": 705,
-          "text": "| IN_REVIEW | escalate_timeout | Contract-specific review SLA exceeded without owner decision | IN_REVIEW |"
-        },
-        {
-          "line": 706,
-          "text": "| REJECTED | reopen_for_revision | Authorized decision; new revision; rejection history retained | DRAFT |"
-        },
-        {
-          "line": 707,
-          "text": "| APPROVED | activate | Valid baseline manifest; zero BLOCKING conflicts; hard prerequisites ACTIVE or covered by approved bootstrap | ACTIVE |"
-        },
-        {
-          "line": 708,
-          "text": "| APPROVED | withdraw | Authorized owner decision and impact record | WITHDRAWN |"
         }
       ]
     },
@@ -16888,6 +17717,52 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 705,
+              "text": "| IN_REVIEW | escalate_timeout | Contract-specific review SLA exceeded without owner decision | IN_REVIEW |"
+            },
+            {
+              "line": 706,
+              "text": "| REJECTED | reopen_for_revision | Authorized decision; new revision; rejection history retained | DRAFT |"
+            },
+            {
+              "line": 707,
+              "text": "| APPROVED | activate | Valid baseline manifest; zero BLOCKING conflicts; hard prerequisites ACTIVE or covered by approved bootstrap | ACTIVE |"
+            },
+            {
+              "line": 708,
+              "text": "| APPROVED | withdraw | Authorized owner decision and impact record | WITHDRAWN |"
+            },
+            {
+              "line": 709,
+              "text": "| ACTIVE | deprecate | Notice, reason, successor/migration path, owner and sunset date | DEPRECATED |"
+            },
+            {
+              "line": 710,
+              "text": "| ACTIVE | supersede | Compatible successor APPROVED and activated in controlled baseline; migration record | SUPERSEDED |"
+            },
+            {
+              "line": 711,
+              "text": "| ACTIVE | withdraw | Authorized owner decision; graph impact evaluated | WITHDRAWN |"
+            },
+            {
+              "line": 712,
+              "text": "| DEPRECATED | reinstate | Before sunset; owner decision; compatibility and graph checks pass | ACTIVE |"
+            },
+            {
+              "line": 713,
+              "text": "| DEPRECATED | supersede | Compatible successor ACTIVE; dependent migrations recorded | SUPERSEDED |"
+            },
+            {
+              "line": 714,
+              "text": "| DEPRECATED | withdraw | Authorized owner decision; graph impact evaluated | WITHDRAWN |"
+            },
+            {
+              "line": 715,
+              "text": "| DRAFT / PROPOSED / IN_REVIEW / REJECTED | withdraw | Authorized owner decision and reason | WITHDRAWN |"
+            }
           ]
         }
       ],
@@ -17498,16 +18373,7 @@
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 726,
-          "text": "- spec_hash: SHA-256 of the normative Markdown file after the canonicalization algorithm below."
-        },
-        {
-          "line": 727,
-          "text": "- meta_hash: SHA-256 of canonical JSON metadata after removing the meta_hash property from the hash input."
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0095",
@@ -17755,20 +18621,7 @@
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 726,
-          "text": "- spec_hash: SHA-256 of the normative Markdown file after the canonicalization algorithm below."
-        },
-        {
-          "line": 727,
-          "text": "- meta_hash: SHA-256 of canonical JSON metadata after removing the meta_hash property from the hash input."
-        },
-        {
-          "line": 728,
-          "text": "- Git blob/commit SHA: repository identity; it MUST NOT substitute for spec_hash or meta_hash."
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0096",
@@ -17871,6 +18724,16 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 726,
+              "text": "- spec_hash: SHA-256 of the normative Markdown file after the canonicalization algorithm below."
+            },
+            {
+              "line": 727,
+              "text": "- meta_hash: SHA-256 of canonical JSON metadata after removing the meta_hash property from the hash input."
+            }
           ]
         }
       ],
@@ -17893,10 +18756,6 @@
         {
           "line": 727,
           "text": "- meta_hash: SHA-256 of canonical JSON metadata after removing the meta_hash property from the hash input."
-        },
-        {
-          "line": 728,
-          "text": "- Git blob/commit SHA: repository identity; it MUST NOT substitute for spec_hash or meta_hash."
         }
       ]
     },
@@ -21787,24 +22646,7 @@
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 784,
-          "text": "| ID | Acceptance criterion | Required evidence | Initial status |"
-        },
-        {
-          "line": 786,
-          "text": "| NCGS-AC-016 | Every lifecycle transition is checked against the transition table and append-only event chain | State-machine tests and event-chain evidence | NOT EXECUTED |"
-        },
-        {
-          "line": 787,
-          "text": "| NCGS-AC-017 | spec_hash, meta_hash and event hashes are deterministic across environments | RFC 8785 vectors and cross-platform hash tests | NOT EXECUTED |"
-        },
-        {
-          "line": 788,
-          "text": "| NCGS-AC-018 | A deterministic baseline manifest is generated and validated for the initial approved contract set | Baseline manifest and validator output | NOT EXECUTED |"
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0115",
@@ -22509,6 +23351,56 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 814,
+              "text": "| Field | Value |"
+            },
+            {
+              "line": 816,
+              "text": "| Proposed revision | 0.2.0 |"
+            },
+            {
+              "line": 817,
+              "text": "| Proposed status | PROPOSED / NOT OWNER-APPROVED |"
+            },
+            {
+              "line": 818,
+              "text": "| Independent review | NOT CONDUCTED |"
+            },
+            {
+              "line": 819,
+              "text": "| Schema Draft 2020-12 meta-validation | NOT EXECUTED |"
+            },
+            {
+              "line": 820,
+              "text": "| Fixture and state-machine tests | NOT EXECUTED |"
+            },
+            {
+              "line": 821,
+              "text": "| Canonical hash test vectors | NOT EXECUTED |"
+            },
+            {
+              "line": 822,
+              "text": "| Baseline manifest / bootstrap AC-018 | NOT EXECUTED |"
+            },
+            {
+              "line": 823,
+              "text": "| Pilot contract validation | NOT EXECUTED |"
+            },
+            {
+              "line": 824,
+              "text": "| Owner approval | PENDING |"
+            },
+            {
+              "line": 825,
+              "text": "| Implementation authorization | NOT GRANTED |"
+            },
+            {
+              "line": 826,
+              "text": "| Effective date | NONE |"
+            }
           ]
         },
         {
@@ -22553,6 +23445,56 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 814,
+              "text": "| Field | Value |"
+            },
+            {
+              "line": 816,
+              "text": "| Proposed revision | 0.2.0 |"
+            },
+            {
+              "line": 817,
+              "text": "| Proposed status | PROPOSED / NOT OWNER-APPROVED |"
+            },
+            {
+              "line": 818,
+              "text": "| Independent review | NOT CONDUCTED |"
+            },
+            {
+              "line": 819,
+              "text": "| Schema Draft 2020-12 meta-validation | NOT EXECUTED |"
+            },
+            {
+              "line": 820,
+              "text": "| Fixture and state-machine tests | NOT EXECUTED |"
+            },
+            {
+              "line": 821,
+              "text": "| Canonical hash test vectors | NOT EXECUTED |"
+            },
+            {
+              "line": 822,
+              "text": "| Baseline manifest / bootstrap AC-018 | NOT EXECUTED |"
+            },
+            {
+              "line": 823,
+              "text": "| Pilot contract validation | NOT EXECUTED |"
+            },
+            {
+              "line": 824,
+              "text": "| Owner approval | PENDING |"
+            },
+            {
+              "line": 825,
+              "text": "| Implementation authorization | NOT GRANTED |"
+            },
+            {
+              "line": 826,
+              "text": "| Effective date | NONE |"
+            }
           ]
         }
       ],
@@ -22789,6 +23731,32 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 836,
+              "text": "| Branch | HEAD commit | Recursive tree SHA | Observed files |"
+            },
+            {
+              "line": 838,
+              "text": "| `main` | `58b4bc2b2f5ee63867f4d8f878b17379c7d3b102` | `44264a841254cc29bff06798f0ba7963e992e932` | 1 |"
+            },
+            {
+              "line": 839,
+              "text": "| `docs/sec-001-shield-rename` | `56f46a1e3d428bbbe575bc824da792b6ce16ef07` | `44264a841254cc29bff06798f0ba7963e992e932` | 1 |"
+            },
+            {
+              "line": 840,
+              "text": "| `docs/sec-001-shield-ip-zero-violation` | `df51555670a5e249cae78a6bddcfc61f65683058` | `2e200d3d2d63755a327c28d370760de4585cecd2` | 2 |"
+            },
+            {
+              "line": 841,
+              "text": "| `docs/adr006-main-contract-20261213` | `a78f0b67a4a7e31e9def26714af1fcc52c7db22b` | `8da81c5818c126d9908efb55ec5c9fc2d49600b1` | 10 |"
+            },
+            {
+              "line": 842,
+              "text": "| `contracts/120-functions-and-ai-copilot-20261213` | `5c4d972d85ca7eff667ab4c6aacf24f427d0f8ef` | `8214a9050911d47371d5f9b0b22ae1dfd47a8e4e` | 23 |"
+            }
           ]
         },
         {
@@ -22835,6 +23803,32 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 836,
+              "text": "| Branch | HEAD commit | Recursive tree SHA | Observed files |"
+            },
+            {
+              "line": 838,
+              "text": "| `main` | `58b4bc2b2f5ee63867f4d8f878b17379c7d3b102` | `44264a841254cc29bff06798f0ba7963e992e932` | 1 |"
+            },
+            {
+              "line": 839,
+              "text": "| `docs/sec-001-shield-rename` | `56f46a1e3d428bbbe575bc824da792b6ce16ef07` | `44264a841254cc29bff06798f0ba7963e992e932` | 1 |"
+            },
+            {
+              "line": 840,
+              "text": "| `docs/sec-001-shield-ip-zero-violation` | `df51555670a5e249cae78a6bddcfc61f65683058` | `2e200d3d2d63755a327c28d370760de4585cecd2` | 2 |"
+            },
+            {
+              "line": 841,
+              "text": "| `docs/adr006-main-contract-20261213` | `a78f0b67a4a7e31e9def26714af1fcc52c7db22b` | `8da81c5818c126d9908efb55ec5c9fc2d49600b1` | 10 |"
+            },
+            {
+              "line": 842,
+              "text": "| `contracts/120-functions-and-ai-copilot-20261213` | `5c4d972d85ca7eff667ab4c6aacf24f427d0f8ef` | `8214a9050911d47371d5f9b0b22ae1dfd47a8e4e` | 23 |"
+            }
           ]
         },
         {
@@ -22879,6 +23873,32 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 836,
+              "text": "| Branch | HEAD commit | Recursive tree SHA | Observed files |"
+            },
+            {
+              "line": 838,
+              "text": "| `main` | `58b4bc2b2f5ee63867f4d8f878b17379c7d3b102` | `44264a841254cc29bff06798f0ba7963e992e932` | 1 |"
+            },
+            {
+              "line": 839,
+              "text": "| `docs/sec-001-shield-rename` | `56f46a1e3d428bbbe575bc824da792b6ce16ef07` | `44264a841254cc29bff06798f0ba7963e992e932` | 1 |"
+            },
+            {
+              "line": 840,
+              "text": "| `docs/sec-001-shield-ip-zero-violation` | `df51555670a5e249cae78a6bddcfc61f65683058` | `2e200d3d2d63755a327c28d370760de4585cecd2` | 2 |"
+            },
+            {
+              "line": 841,
+              "text": "| `docs/adr006-main-contract-20261213` | `a78f0b67a4a7e31e9def26714af1fcc52c7db22b` | `8da81c5818c126d9908efb55ec5c9fc2d49600b1` | 10 |"
+            },
+            {
+              "line": 842,
+              "text": "| `contracts/120-functions-and-ai-copilot-20261213` | `5c4d972d85ca7eff667ab4c6aacf24f427d0f8ef` | `8214a9050911d47371d5f9b0b22ae1dfd47a8e4e` | 23 |"
+            }
           ]
         }
       ],
@@ -23088,6 +24108,40 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 948,
+              "text": "- separate contracts for individual functions F001-F120;"
+            },
+            {
+              "line": 949,
+              "text": "- roadmap-stage or work-package contracts;"
+            },
+            {
+              "line": 950,
+              "text": "- subsystem/component contracts other than the AI interop protocol wrapper;"
+            },
+            {
+              "line": 951,
+              "text": "- standalone geometry/numerical contracts separate from ADR-006;"
+            },
+            {
+              "line": 952,
+              "text": "- project-file, serialization, persistence, migration and recovery contracts;"
+            },
+            {
+              "line": 953,
+              "text": "- standalone verification, test-oracle or quality contracts;"
+            },
+            {
+              "line": 954,
+              "text": "- performance/reliability contracts;"
+            },
+            {
+              "line": 955,
+              "text": "- build, release, delivery and compatibility contracts."
+            }
           ]
         },
         {
@@ -23132,6 +24186,40 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 948,
+              "text": "- separate contracts for individual functions F001-F120;"
+            },
+            {
+              "line": 949,
+              "text": "- roadmap-stage or work-package contracts;"
+            },
+            {
+              "line": 950,
+              "text": "- subsystem/component contracts other than the AI interop protocol wrapper;"
+            },
+            {
+              "line": 951,
+              "text": "- standalone geometry/numerical contracts separate from ADR-006;"
+            },
+            {
+              "line": 952,
+              "text": "- project-file, serialization, persistence, migration and recovery contracts;"
+            },
+            {
+              "line": 953,
+              "text": "- standalone verification, test-oracle or quality contracts;"
+            },
+            {
+              "line": 954,
+              "text": "- performance/reliability contracts;"
+            },
+            {
+              "line": 955,
+              "text": "- build, release, delivery and compatibility contracts."
+            }
           ]
         }
       ],
@@ -23178,18 +24266,6 @@
         {
           "line": 955,
           "text": "- build, release, delivery and compatibility contracts."
-        },
-        {
-          "line": 963,
-          "text": "- NCGS templates, schemas, tests and CI workflow;"
-        },
-        {
-          "line": 964,
-          "text": "- Product F001-F120 JSON and CSV source snapshot;"
-        },
-        {
-          "line": 965,
-          "text": "- AI Interop source JSON;"
         }
       ]
     },
@@ -23318,6 +24394,28 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 963,
+              "text": "- NCGS templates, schemas, tests and CI workflow;"
+            },
+            {
+              "line": 964,
+              "text": "- Product F001-F120 JSON and CSV source snapshot;"
+            },
+            {
+              "line": 965,
+              "text": "- AI Interop source JSON;"
+            },
+            {
+              "line": 966,
+              "text": "- ADR-006 source working copy, manifest, prior candidate revisions, research reports and test evidence;"
+            },
+            {
+              "line": 967,
+              "text": "- SEC-001 prior revision snapshots."
+            }
           ]
         }
       ],
@@ -23519,12 +24617,7 @@
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 977,
-          "text": "1. create and validate a metadata sidecar for each registered contract revision using `contract-record.schema.json`;"
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0123",
@@ -23672,6 +24765,36 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 977,
+              "text": "1. create and validate a metadata sidecar for each registered contract revision using `contract-record.schema.json`;"
+            },
+            {
+              "line": 978,
+              "text": "2. create immutable lifecycle transition events and establish trusted approval/actor records;"
+            },
+            {
+              "line": 979,
+              "text": "3. compute and verify `spec_hash` and `meta_hash` for every registered normative artifact;"
+            },
+            {
+              "line": 980,
+              "text": "4. resolve missing/ambiguous contract IDs and canonical locations;"
+            },
+            {
+              "line": 981,
+              "text": "5. implement deterministic registry generation from metadata and event records;"
+            },
+            {
+              "line": 982,
+              "text": "6. validate typed relationships, target revisions, unresolved conflicts and graph integrity;"
+            },
+            {
+              "line": 983,
+              "text": "7. generate and validate a baseline manifest under the deterministic rules in §24.6."
+            }
           ]
         },
         {
@@ -23716,6 +24839,36 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 977,
+              "text": "1. create and validate a metadata sidecar for each registered contract revision using `contract-record.schema.json`;"
+            },
+            {
+              "line": 978,
+              "text": "2. create immutable lifecycle transition events and establish trusted approval/actor records;"
+            },
+            {
+              "line": 979,
+              "text": "3. compute and verify `spec_hash` and `meta_hash` for every registered normative artifact;"
+            },
+            {
+              "line": 980,
+              "text": "4. resolve missing/ambiguous contract IDs and canonical locations;"
+            },
+            {
+              "line": 981,
+              "text": "5. implement deterministic registry generation from metadata and event records;"
+            },
+            {
+              "line": 982,
+              "text": "6. validate typed relationships, target revisions, unresolved conflicts and graph integrity;"
+            },
+            {
+              "line": 983,
+              "text": "7. generate and validate a baseline manifest under the deterministic rules in §24.6."
+            }
           ]
         }
       ],
@@ -23758,10 +24911,6 @@
         {
           "line": 983,
           "text": "7. generate and validate a baseline manifest under the deterministic rules in §24.6."
-        },
-        {
-          "line": 991,
-          "text": "1. **Check for an existing owner.** Search the current register and repository for an existing contract that already owns the requirement. Extend that contract unless a distinct ownership, interface, risk, lifecycle, verification or change boundary justifies a new one."
         }
       ]
     },
@@ -23832,20 +24981,7 @@
         "NCGS-OBL-0123",
         "NCGS-OBL-0125"
       ],
-      "enumerated_items": [
-        {
-          "line": 991,
-          "text": "1. **Check for an existing owner.** Search the current register and repository for an existing contract that already owns the requirement. Extend that contract unless a distinct ownership, interface, risk, lifecycle, verification or change boundary justifies a new one."
-        },
-        {
-          "line": 992,
-          "text": "2. **Reserve identity.** Assign one stable Contract ID, short name, subject family and refinement level. Check for collisions. Do not infer IDs from folder names."
-        },
-        {
-          "line": 993,
-          "text": "3. **Declare scope and authority.** Name the accountable owner, source artifacts, exact parent requirement IDs, out-of-scope topics and approval authority."
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0125",
@@ -23990,6 +25126,48 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 991,
+              "text": "1. **Check for an existing owner.** Search the current register and repository for an existing contract that already owns the requirement. Extend that contract unless a distinct ownership, interface, risk, lifecycle, verification or change boundary justifies a new one."
+            },
+            {
+              "line": 992,
+              "text": "2. **Reserve identity.** Assign one stable Contract ID, short name, subject family and refinement level. Check for collisions. Do not infer IDs from folder names."
+            },
+            {
+              "line": 993,
+              "text": "3. **Declare scope and authority.** Name the accountable owner, source artifacts, exact parent requirement IDs, out-of-scope topics and approval authority."
+            },
+            {
+              "line": 994,
+              "text": "4. **Create the package.** Create `contracts/<CONTRACT-ID>/` with a normative document, README, immutable source snapshots, schemas, tests, evidence and records as applicable. Start from the current NCGS template."
+            },
+            {
+              "line": 995,
+              "text": "5. **Write traceable requirements.** Give each requirement a stable ID, normative strength, source, rationale, applicability and verification/acceptance method. Keep unknowns and conflicts explicit."
+            },
+            {
+              "line": 996,
+              "text": "6. **Register typed relationships.** Use the relation types in §6 and distinguish contract relations from dependency types. Identify exact target revisions and exit conditions. Do not create speculative hard prerequisites."
+            },
+            {
+              "line": 997,
+              "text": "7. **Create metadata and lifecycle records.** Add a schema-valid metadata sidecar, calculate hashes under §24, and append the initial lifecycle event. Missing identity, provenance or actor data blocks registration as a conformant record."
+            },
+            {
+              "line": 998,
+              "text": "8. **Validate the package.** Run schema, link, graph, provenance and document-structure checks. Preserve exact commands, exit codes, stdout, stderr and artifact identities."
+            },
+            {
+              "line": 999,
+              "text": "9. **Review and submit.** Open a Draft PR with source provenance, change-impact analysis, test evidence, unresolved issues and the exact proposed revision."
+            },
+            {
+              "line": 1000,
+              "text": "10. **Obtain owner decision.** Only an explicit owner approval bound to the exact revision and `spec_hash` can move a contract to APPROVED. Implementation authorization, verification, integration, delivery and owner acceptance remain separate decisions."
+            }
           ]
         }
       ],
@@ -24044,10 +25222,6 @@
         {
           "line": 1000,
           "text": "10. **Obtain owner decision.** Only an explicit owner approval bound to the exact revision and `spec_hash` can move a contract to APPROVED. Implementation authorization, verification, integration, delivery and owner acceptance remain separate decisions."
-        },
-        {
-          "line": 1006,
-          "text": "| Field | Value |"
         }
       ]
     },
@@ -24201,6 +25375,44 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 1006,
+              "text": "| Field | Value |"
+            },
+            {
+              "line": 1008,
+              "text": "| Revision | 0.3.2 |"
+            },
+            {
+              "line": 1009,
+              "text": "| Predecessor revision | 0.3.1 |"
+            },
+            {
+              "line": 1010,
+              "text": "| Predecessor source blob | 3d11af10bd26cc26ca5cd3a1fe55aee54f1a9c7c |"
+            },
+            {
+              "line": 1011,
+              "text": "| Current lifecycle state | NOT EMBEDDED IN THIS FILE |"
+            },
+            {
+              "line": 1012,
+              "text": "| Current approval decision | NOT EMBEDDED IN THIS FILE |"
+            },
+            {
+              "line": 1013,
+              "text": "| Metadata record location | contracts/NCGS/NAGAPLAS-CGF-001.meta.json |"
+            },
+            {
+              "line": 1014,
+              "text": "| Lifecycle event location | contracts/NCGS/events/ |"
+            },
+            {
+              "line": 1015,
+              "text": "| Lifecycle authority | Validated metadata projection plus append-only transition-event chain under §24.3 and §24.4 |"
+            }
           ]
         },
         {
@@ -24245,6 +25457,44 @@
             "Does the full clause add conditions, exceptions or scope limits?",
             "Is this one independently testable obligation, or should it be split/merged?",
             "Does the source define applicability beyond the NCGS contract-system default?"
+          ],
+          "enumerated_items": [
+            {
+              "line": 1006,
+              "text": "| Field | Value |"
+            },
+            {
+              "line": 1008,
+              "text": "| Revision | 0.3.2 |"
+            },
+            {
+              "line": 1009,
+              "text": "| Predecessor revision | 0.3.1 |"
+            },
+            {
+              "line": 1010,
+              "text": "| Predecessor source blob | 3d11af10bd26cc26ca5cd3a1fe55aee54f1a9c7c |"
+            },
+            {
+              "line": 1011,
+              "text": "| Current lifecycle state | NOT EMBEDDED IN THIS FILE |"
+            },
+            {
+              "line": 1012,
+              "text": "| Current approval decision | NOT EMBEDDED IN THIS FILE |"
+            },
+            {
+              "line": 1013,
+              "text": "| Metadata record location | contracts/NCGS/NAGAPLAS-CGF-001.meta.json |"
+            },
+            {
+              "line": 1014,
+              "text": "| Lifecycle event location | contracts/NCGS/events/ |"
+            },
+            {
+              "line": 1015,
+              "text": "| Lifecycle authority | Validated metadata projection plus append-only transition-event chain under §24.3 and §24.4 |"
+            }
           ]
         }
       ],
@@ -24517,12 +25767,7 @@
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 1027,
-          "text": "- INITIALIZE is the first event for a contract lifecycle. It MUST have sequence 1, from_state null, to_state DRAFT and previous_event_hash null. It MUST identify an actor with recorded authority to create the contract record. INITIALIZE creates only the DRAFT lifecycle record; it MUST NOT imply PROPOSED, APPROVED, ACTIVE, implementation authorization or owner acceptance."
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0128",
@@ -24735,24 +25980,7 @@
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 1027,
-          "text": "- INITIALIZE is the first event for a contract lifecycle. It MUST have sequence 1, from_state null, to_state DRAFT and previous_event_hash null. It MUST identify an actor with recorded authority to create the contract record. INITIALIZE creates only the DRAFT lifecycle record; it MUST NOT imply PROPOSED, APPROVED, ACTIVE, implementation authorization or owner acceptance."
-        },
-        {
-          "line": 1028,
-          "text": "- TRANSITION_REJECTED records an attempted transition that failed validation. It MUST be append-only, identify the unchanged current state in both from_state and to_state, include a non-empty reason and link to the previous event hash. It increments the event sequence but MUST NOT mutate the lifecycle-state projection or satisfy any successful transition guard."
-        },
-        {
-          "line": 1029,
-          "text": "- Every successful transition MUST match exactly one row in the transition table. The validator MUST reject unknown event types, illegal source/event/target combinations, invalid sequence/hash linkage and failed authorization or transition guards."
-        },
-        {
-          "line": 1030,
-          "text": "- A failed transition MUST NOT mutate the current lifecycle state. If the attempt is retained as TRANSITION_REJECTED, it is an audit event only and not a lifecycle transition."
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0129",
@@ -24996,20 +26224,7 @@
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 1028,
-          "text": "- TRANSITION_REJECTED records an attempted transition that failed validation. It MUST be append-only, identify the unchanged current state in both from_state and to_state, include a non-empty reason and link to the previous event hash. It increments the event sequence but MUST NOT mutate the lifecycle-state projection or satisfy any successful transition guard."
-        },
-        {
-          "line": 1029,
-          "text": "- Every successful transition MUST match exactly one row in the transition table. The validator MUST reject unknown event types, illegal source/event/target combinations, invalid sequence/hash linkage and failed authorization or transition guards."
-        },
-        {
-          "line": 1030,
-          "text": "- A failed transition MUST NOT mutate the current lifecycle state. If the attempt is retained as TRANSITION_REJECTED, it is an audit event only and not a lifecycle transition."
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0130",
@@ -25208,16 +26423,7 @@
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 1029,
-          "text": "- Every successful transition MUST match exactly one row in the transition table. The validator MUST reject unknown event types, illegal source/event/target combinations, invalid sequence/hash linkage and failed authorization or transition guards."
-        },
-        {
-          "line": 1030,
-          "text": "- A failed transition MUST NOT mutate the current lifecycle state. If the attempt is retained as TRANSITION_REJECTED, it is an audit event only and not a lifecycle transition."
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0131",
@@ -25371,12 +26577,7 @@
       "ambiguity_flag": false,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 1030,
-          "text": "- A failed transition MUST NOT mutate the current lifecycle state. If the attempt is retained as TRANSITION_REJECTED, it is an audit event only and not a lifecycle transition."
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0132",
@@ -26481,12 +27682,7 @@
       "ambiguity_flag": true,
       "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
       "related_context_candidate_ids": [],
-      "enumerated_items": [
-        {
-          "line": 1061,
-          "text": "1. **Document identity:** stable contract ID, title, revision, accountable owner role and canonical location. Current lifecycle state, approval decision, reviewer assignments, current review outcome and generated timestamps MUST be maintained only in validated metadata and append-only records; they MUST NOT be embedded as mutable fields in normative Markdown. Static historical dates MAY be included only when they are immutable properties of that revision and are not represented as a current generated timestamp. Each contract MUST provide a static pointer to the authoritative metadata and lifecycle-record locations."
-        }
-      ]
+      "enumerated_items": []
     },
     {
       "source_candidate_id": "NCGS-OBL-0137",

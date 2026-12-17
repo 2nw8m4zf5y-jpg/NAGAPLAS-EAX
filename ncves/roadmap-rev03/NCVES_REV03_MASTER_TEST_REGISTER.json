@@ -15225,7 +15225,7 @@
       "related_requirement_ids": [
         "NCGS-REQ-0123"
       ],
-      "traceability_disposition": "ATOMIZED_PENDING_AUDITOR",
+      "traceability_disposition": "AMBIGUOUS_REVIEW_REQUIRED_PENDING_AUDITOR",
       "component_namespace": "ROADMAP_LOCAL",
       "component_mapping_status": "RESOLVED_ROADMAP_LOCAL",
       "component_mapping_rationale": "No complete successor mandate/component map is approved. This test is a roadmap-local NCGS traceability/governance control; no mandate component is assigned by guesswork.",

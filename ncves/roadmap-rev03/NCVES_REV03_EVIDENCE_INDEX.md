@@ -19,10 +19,13 @@
 
 - Changelog: a3a4a44c5d6b0ab6521778893e3adf944fcff089
 - Finding traceability: 30fd03f32da4a58d0a4166186c910908280e91de
-- Atomization revision 0.2: df140cc86aa947f41a964962d7a7bd59c3313b39
-- Master Test Register revision 0.3.1: 44bfd8a82649295cfb932833003c7c4c51e56c51
-- Validation report: 4acfbdc035ac681215a0b1db9afaf3c39fd84c97
-- Engineering handoff: current path ncves/roadmap-rev03/NCVES_REV03_ENGINEERING_HANDOFF.md; final blob SHA recorded in delivery report.
+- Atomization: 231d4d3fd5142077515ea5b267e105b9a758feba
+- Master Test Register: 92368014d371a1a1ac90daca9be4af2d2c8762c6
+- Validation report: 474b6f5bff498bb74cba7a31b67b1ba1d4e7cccb
+- Engineering handoff: final blob identity recorded in delivery report.
 
-Initial package commit: 8c8ae2571e00379bb60dc8c2cd838741816a64b5.
-Refinement commit: being created from current EAX branch head; exact resulting SHA is recorded in the final delivery report.
+## EAX package
+
+Branch: research/ncves-roadmap-rev02-20261217  
+Previous package commit: d25f27e7df54639f927ebc5578245629946bebfe  
+All artifact writes are read-back verified before delivery claims.
