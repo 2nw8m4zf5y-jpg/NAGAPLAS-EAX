@@ -69,7 +69,7 @@ The proposed roadmap folder is not canonical on main. ODR-NCVES-003 approves it 
 - Base branch: `research/ncves-bootstrap`.
 - Base SHA: `aa98dde2e23dda5b1445743da411542540d57934`.
 - Head branch: `research/ncves-roadmap-rev02-20261217`.
-- The head advanced during this mission as the authorized audit artifacts were committed. The final live head is recorded in the handoff and delivery message.
+- The head advanced during this mission as the authorized audit artifacts were committed. The final live head was independently confirmed by re-reading both the branch ref and PR metadata after the artifact writes; see the delivery record.
 
 No PR was merged. The PR's open state does not establish owner acceptance.
 
@@ -270,7 +270,7 @@ No automatic follow-on audit is opened. Reopen a closed audit check only on new 
 
 The report and its companion artifacts are persisted only in the EAX research branch associated with PR #163. They are not on EAX main. PR #163 remains OPEN/DRAFT/NOT MERGED. Documents PR #8 remains OPEN/DRAFT/NOT MERGED. No source contract was changed.
 
-Each created file was read back after writing. Exact commit/blob identities are recorded in the final handoff and delivery message. A successful write response alone was not treated as persistence verification.
+Each created file was read back after writing. Exact commit/blob identities are listed in the delivery message; the handoff records scope, status, artifact paths and next action. A successful write response alone was not treated as persistence verification.
 
 ## 18. Roadmap readiness verdicts
 
