@@ -10,14 +10,15 @@
 - **Persistence recovery design:** [NCVES Durable Event Store Design v0.2](architecture/NCVES_DURABLE_EVENT_STORE_DESIGN_v0.2.md)
 - **Current persistence architecture review:** [NCVES Bootstrap Remediation Architecture Review v0.2](architecture/NCVES_BOOTSTRAP_REMEDIATION_ARCHITECTURE_REVIEW_v0.2.md)
 - **Storage trust boundary:** [NCVES Storage Trust Boundary Review v0.2](architecture/NCVES_STORAGE_TRUST_BOUNDARY_REVIEW_v0.2.md)
+- **Persistence traceability:** [Persistence Remediation Traceability Addendum v0.1](architecture/NCVES_DELIVERABLE_TRACEABILITY_REMEDIATION_ADDENDUM_v0.1.md)
 - **Bootstrap requirements:** [NCVES internal requirements](architecture/NCVES_BOOTSTRAP_REQUIREMENTS_v0.1.json)
-- **Test catalog:** [108 test specifications reconciled against discovered test methods; exact-SHA run #100 passed 108/108](tests/TEST_CATALOG_v0.1.json)
+- **Test catalog:** [108 test specifications reconciled against discovered test methods; exact-SHA run #101 passed 108/108](tests/TEST_CATALOG_v0.1.json)
 - **Architecture decisions:** [Proposed decisions](architecture/NCVES_ARCHITECTURE_DECISIONS_v0.1.md)
 - **Deliverable traceability:** [NCVES-001–020 status](architecture/NCVES_DELIVERABLE_TRACEABILITY_v0.1.md)
 - **Independent audit handoff:** [Current Audit Request v0.2](audit/NCVES_BOOTSTRAP_AUDIT_REQUEST_v0.2.md)
-- **Persistence engineering report:** [NCVES Persistence Recovery Remediation Report v0.2](%D0%BE%D1%82%D1%87%D0%B5%D1%82%20%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%BE%D1%80%D0%B0/NCVES_PERSISTENCE_RECOVERY_REMEDIATION_ENGINEERING_REPORT_v0.2.md)
-- **Independent Auditor handoff:** [NCVES Persistence Recovery Auditor Handoff v0.1](%D0%BE%D1%82%D1%87%D0%B5%D1%82%20%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%BE%D1%80%D0%B0/NCVES_PERSISTENCE_RECOVERY_INDEPENDENT_AUDITOR_HANDOFF_v0.1.md)
-- **Prior bootstrap remediation handoff:** [NCVES Bootstrap Remediation Handoff v0.1](%D0%BE%D1%87%D0%B5%D1%82%20%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%BE%D1%80%D0%B0/NCVES_BOOTSTRAP_REMEDIATION_HANDOFF_v0.1.md)
+- **Persistence engineering report:** [NCVES Persistence Recovery Remediation Report v0.3](%D0%BE%D1%82%D1%87%D0%B5%D1%82%20%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%BE%D1%80%D0%B0/NCVES_PERSISTENCE_RECOVERY_REMEDIATION_ENGINEERING_REPORT_v0.3.md)
+- **Independent Auditor handoff:** [NCVES Persistence Recovery Auditor Handoff v0.2](%D0%BE%D1%82%D1%87%D0%B5%D1%82%20%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%BE%D1%80%D0%B0/NCVES_PERSISTENCE_RECOVERY_INDEPENDENT_AUDITOR_HANDOFF_v0.2.md)
+- **Prior bootstrap remediation handoff:** [NCVES Bootstrap Remediation Handoff v0.1](%D0%BE%D1%82%D1%87%D0%B5%D1%82%20%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%BE%D1%80%D0%B0/NCVES_BOOTSTRAP_REMEDIATION_HANDOFF_v0.1.md)
 - **Historical audit report:** [Independent Audit Report v0.1](отчет%20аудитора/NCVES_BOOTSTRAP_INDEPENDENT_AUDIT_REPORT_v0.1.md), preserved unchanged
 
 ## Phase A boundary
@@ -45,7 +46,9 @@ This phase builds and verifies NCVES itself. The implementation and fixtures use
 ```sh
 python3 -m pip install -r ncves/requirements-dev.txt
 python3 -m ncves.engine.test_gate
-python3 -m ncves.engine.cli validate ncves/fixtures/valid/registry.json
+python3 -m ncves.engine.cli event-store-create --db /persistent/path/ncves.sqlite3
+python3 -m ncves.engine.cli validate ncves/fixtures/valid/registry.json --event-store /persistent/path/ncves.sqlite3
+python3 -m ncves.engine.cli event-store-verify --db /persistent/path/ncves.sqlite3
 ```
 
 ## Evidence discipline
