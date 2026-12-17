@@ -93,4 +93,112 @@ NCGS Rev0.3.2 §27 identifies the expected external lifecycle locations as:
 - `contracts/NCGS/NAGAPLAS-CGF-001.meta.json`
 - `contracts/NCGS/events/`
 
-The live Documents `main` tree has only `contracts/canonical/` under `contracts/`; the canonical folder contains the Markdown sources but not the cited NCGS metadata sidecar or lifecycle event directory.
+The live Documents `main` tree has only `contracts/canonical/` under `contracts/`; the canonical folder contains the Markdown sources but not the cited NCGS metadata sidecar or lifecycle event directory.The `contracts/NCGS/` location is not present in the inspected `main` tree.
+
+**Result:** NCGS approval and activation remain **UNKNOWN / NOT VERIFIED**. This is not an inference from the Markdown status; it follows the NCGS §27 rule that approval/activation must be derived from validated external metadata and append-only lifecycle events.
+
+NCGS Rev0.3.2 lists NCGS-AC-001 through NCGS-AC-022 as NOT EXECUTED. The roadmap correctly preserves these statuses and does not claim that they passed.
+
+---
+
+## 4. PR #8 live state
+
+| Field | Live result |
+|---|---|
+| PR | #8 |
+| State | OPEN |
+| Draft | YES |
+| Merged | NO |
+| Mergeable | YES |
+| Base | `main` |
+| Base SHA | `ecbdbd8784aa63882b3ae900c39596fce8a330b3` |
+| Head branch | `roadmaps/contract-roadmaps-bootstrap-20261217` |
+| Head SHA | `4b31f6ac68ace5670d7766883849a557c64b19f3` |
+| Changed files | 1 |
+| Additions / deletions | +750 / 0 |
+| PR reviews | 0 |
+| Review comments | 0 |
+| Issue comments | 0 |
+| Commit statuses | 0 |
+| Check runs | 0 |
+
+The PR adds exactly one file: `дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.1.md`. The folder contains only this roadmap on the PR branch. The folder does not exist on `main`.
+
+**Canonical status:** the file is a DRAFT candidate in an unmerged PR. It is not yet a canonical document on `main`. No false claim of merge or approval is accepted.
+
+---
+
+## 5. Frozen Master Audit/Test Register
+
+**Register:** NCVES-RM-AUDIT-001-MATR v1.0  
+**Status:** FROZEN for this audit.  
+**Freeze rule:** no new checks were added after the detailed evaluation began. Any additional future check requires a Change Request with discovery evidence, reason, affected requirements, affected tests/Gates, impact on previous results, and accept/reject decision.
+
+### 5.1 Mandatory checks
+
+| ID | Mandatory check | Acceptance oracle | Result |
+|---|---|---|---|
+| SRC-001 | Verify PR #8 live state, base/head refs and exact SHAs | PR API, branch refs and commit objects agree | TEST RESULT INDEPENDENTLY VERIFIED |
+| SRC-002 | Verify complete roadmap source identity and blob SHA | Exact file read-back at PR head matches declared blob | TEST RESULT INDEPENDENTLY VERIFIED |
+| SRC-003 | Verify NCGS Rev0.3.2 exact source identity | Exact file read-back, revision and blob SHA agree | TEST RESULT INDEPENDENTLY VERIFIED |
+| SRC-004 | Verify NCVES mandate v1.0 exact source identity | Exact file read-back, version and blob SHA agree | TEST RESULT INDEPENDENTLY VERIFIED |
+| SRC-005 | Verify source commit pins are present in roadmap | Every governing source has repo/path/ref/commit/blob/revision | TEST RESULT OBSERVED — FAIL |
+| SRC-006 | Verify NCGS external metadata and event records | Expected sidecar and event chain exist and validate | TEST RESULT INDEPENDENTLY VERIFIED — NOT PRESENT |
+| GOV-001 | Verify canonical roadmap folder status | Folder exists on main only after accepted/merged governance change | TEST RESULT INDEPENDENTLY VERIFIED — PR BRANCH ONLY |
+| GOV-002 | Verify roadmap does not claim approval or active status | Draft/non-normative status and PR metadata agree | TEST RESULT INDEPENDENTLY VERIFIED |
+| MAP-001 | Verify NCGS §§0–29 and amendments coverage | Each applicable subclause and normative obligation maps to phase and evidence | TEST RESULT OBSERVED — PARTIAL |
+| MAP-002 | Verify NCGS-AC-001…022 coverage | Each criterion maps to test/review oracle and evidence package | TEST RESULT OBSERVED — PARTIAL |
+| MAP-003 | Verify NCVES-001…020 coverage | Each component has phase, inputs/outputs, dependencies, interfaces and acceptance | TEST RESULT OBSERVED — PARTIAL |
+| MAP-004 | Verify NCVES Gates 1–12 | Each Gate has entry, exit, oracle, failure status, review and owner decision | TEST RESULT OBSERVED — PARTIAL |
+| PHASE-001 | Verify Phase 0–13 sequence | All phases are finite and dependency-justified | TEST RESULT OBSERVED — PARTIAL |
+| PHASE-002 | Verify phase entry/exit criteria | Each phase has objective entry and exit conditions | TEST RESULT OBSERVED — FAIL / PARTIAL |
+| DEP-001 | Verify typed dependency model and cycle handling | NCGS §6 semantics preserved, including justified non-prerequisite edges | TEST RESULT OBSERVED — PARTIAL |
+| BOOT-001 | Verify Research Mode / Normative Mode split | Research authority does not imply normative authority; Normative Mode pins exact active NCGS | TEST RESULT OBSERVED — CORE SPLIT PRESENT |
+| BOOT-002 | Verify NCGS §24.10 is not generalized | No later revision inherits Rev0.2.0 exception without authority | TEST RESULT INDEPENDENTLY VERIFIED |
+| EVD-001 | Verify test evidence and oracle requirements | Every mandatory check has independent/reproducible oracle and exact source binding | TEST RESULT OBSERVED — PARTIAL |
+| EAX-001 | Inspect current EAX findings and audit reports | Live report content, exact target identities and statuses are recovered | TEST RESULT OBSERVED |
+| ADV-001 | Challenge all 17 required counterexamples | Each scenario has a defined response, gap, severity and correction | TEST RESULT OBSERVED — PARTIAL |
+| REG-001 | Verify finite audit register and status discipline | Register frozen; no unexecuted check marked PASS | TEST SPECIFICATION COMPLETE |
+
+### 5.2 Conditional checks
+
+- Re-run source identity checks if NCGS, the NCVES mandate, the roadmap branch, or PR #8 changes during the audit.
+- Re-run the clause impact assessment if the governing NCGS revision changes.
+- Reconcile the component and Gate namespaces if the owner selects v2.2 or another mandate revision as controlling.
+- Re-evaluate the canonical folder decision if PR #8 is merged or a competing roadmap appears.
+
+No such source change was observed for the Documents `main` source baseline during this audit. EAX research evidence did change after the roadmap commit.
+
+### 5.3 Optional checks
+
+- Full implementation-level audit of NCVES SQLite persistence and event-store code.
+- Full independent rerun of EAX CI test suites.
+- Formal model checking of the complete phase dependency graph.
+- Legal review of applicable statutory requirements.
+
+These are not substituted for the required document/roadmap audit.
+
+### 5.4 Out of scope
+
+- Editing the roadmap or NCGS.
+- Creating branches, commits, files or PR changes in Documents or EAX.
+- Merging, approving or closing PR #8 or EAX PRs.
+- Approving/activating NCGS or NCVES.
+- Activating Research Mode or selecting contracts for NCVES Phase B.
+- Implementing NCVES, changing plugin behavior, or authorizing Engineering work.
+- Treating prior EAX reports as independently re-executed evidence.
+
+---
+
+## 6. NCGS clause-by-clause coverage assessment
+
+**Coverage status meanings:** FULLY MAPPED means the roadmap contains an identifiable workstream/phase and sufficient subject-level work to preserve the provision. PARTIALLY MAPPED means the subject appears, but one or more obligations, subclauses, acceptance oracles, or explicit trace links are missing. NOT MAPPED means no adequate roadmap treatment was identified. UNKNOWN means the source or applicability cannot be established.
+
+The roadmap's §7 matrix covers all top-level sections and lists §24.1–24.11, but it does not provide a complete row for every subclause and normative obligation. The matrix below is the auditor's adjudication of the actual roadmap content, not a claim that the roadmap itself already contains this matrix.
+
+| NCGS provision | Main subject | Status | Audit observation |
+|---|---|---|---|
+| §0.1–0.3 | Purpose, governing rule, contract-system objective | PARTIALLY MAPPED | Source and authority are covered, but no explicit contract-document completeness test is mapped. |
+| §1.1–1.2 | Scope and exclusions | PARTIALLY MAPPED | NCVES scope is described; explicit applicability/exclusion test against all contract families is not. |
+| §2 | Normative language | FULLY MAPPED | Phase 2 preserves normative strength and distinguishes normative, informative, assumption, hypothesis and unresolved statements. |
+| CG-01 | Distributed ownership | FULLY MAPPED | Phase 1 actor/operation model and Phase 2 ownership fields. |
