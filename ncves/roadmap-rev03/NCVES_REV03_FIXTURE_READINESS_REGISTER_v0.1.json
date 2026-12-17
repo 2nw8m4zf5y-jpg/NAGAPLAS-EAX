@@ -1855,7 +1855,7 @@
       "reference_is_template": false,
       "concrete_payload_path": "fixtures/dependencies/NCVES-RM-DEP-01.json",
       "payload_exists": false,
-      "fixture_status": "NOT MATERIALIZED",
+      "fixture_status": "BLOCKED — AUTHORITY INPUTS NOT PINNED; NOT MATERIALIZED",
       "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCGS-REV0.3.2@ecbdbd8784aa63882b3ae900c39596fce8a330b3#2eab2b84e087d60aba96e736aa000d7ae119d95d",
       "purpose": "NOT AUTHORITATIVELY SPECIFIED AS A CONCRETE PAYLOAD",
       "preconditions": [
@@ -1873,7 +1873,27 @@
         "oracle_id",
         "payload",
         "payload_sha256"
-      ]
+      ],
+      "authority_input_review": {
+        "status": "BLOCKED_PENDING_AUTHORITATIVE_INPUTS",
+        "missing_inputs": [
+          "Exact responsible owner identity and authority for the dependency edges",
+          "Authoritative owner decision or source evidence establishing that no owner decision exists",
+          "Source-grounded rationale for each dependency edge",
+          "Source-grounded exit condition for each dependency edge"
+        ],
+        "source_basis": [
+          "Frozen test record NCVES-RM-DEP-01 preconditions and procedure",
+          "NCGS Rev0.3.2 §6 dependency semantics",
+          "NCVES Rev0.3 roadmap §5 dependency semantics"
+        ],
+        "prohibitions": [
+          "Do not invent owner identities, authority, decisions, rationales or exit conditions",
+          "Do not materialize a fixture or infer PASS while required inputs remain unpinned",
+          "Do not change the frozen Master Test Register or its expected observation"
+        ],
+        "readiness_category": "B_AFTER_FIXTURE_CREATION remains ENGINEERING PROVISIONAL and is explicitly challenged for Independent Auditor review"
+      }
     },
     {
       "test_id": "NCVES-RM-DEP-02",
@@ -7135,5 +7155,6 @@
     }
   ],
   "family_plan_status": "ENGINEERING PROPOSAL ONLY; NO FIXTURE PAYLOAD OR EXPECTED VALUE CREATED",
-  "family_plan_rule": "Family plans are implementation sequencing guidance, not executable fixtures and not independent acceptance criteria."
+  "family_plan_rule": "Family plans are implementation sequencing guidance, not executable fixtures and not independent acceptance criteria.",
+  "authority_review_note": "DEP-01 fixture construction is blocked pending authoritative owner/edge inputs. The original frozen test and source bindings remain unchanged."
 }
