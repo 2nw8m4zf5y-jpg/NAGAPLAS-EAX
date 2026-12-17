@@ -316,7 +316,7 @@ The roadmap preserves the component names from the specified v1.0 mandate. This 
 | NCVES-016 | Failure Recovery and Consistency Protocol | 5, 8, 9 | PARTIALLY MAPPED — persistence/recovery boundaries and deployment assumptions need explicit tests |
 | NCVES-017 | Security, Permissions and Separation of Duties | 1, 4, 6 | PARTIALLY MAPPED — correct phase sequence; threat-model acceptance not specified |
 | NCVES-018 | NCGS Compatibility and Governance Mapping | 1–12 | PARTIALLY MAPPED — cross-cutting mapping is broad; it collides with v2.2's NCVES-018 EAX Continuity subject |
-VES-019 | Implementation and Migration Roadmap | 0–13 | PARTIALLY MAPPED — roadmap itself exists; component-level dependency and bounded milestone acceptance remain incomplete |
+| NCVES-019 | Implementation and Migration Roadmap | 0–13 | PARTIALLY MAPPED — roadmap itself exists; component-level dependency and bounded milestone acceptance remain incomplete |
 | NCVES-020 | Acceptance Criteria and Verification Test Plan | 7–12 | PARTIALLY MAPPED — phase 9 deliverable list omits NCVES-020 despite the broad mapping |
 
 **Component conclusion:** the 20 component IDs are present in the roadmap and correspond to the v1.0 list. This is not enough to establish full component coverage. The roadmap must explicitly bind the ID namespace to mandate v1.0 and reconcile the v2.2 research namespace before the EAX matrix is used as completion evidence.
