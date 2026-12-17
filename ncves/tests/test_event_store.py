@@ -413,7 +413,7 @@ class EventStoreTests(unittest.TestCase):
 
     @staticmethod
     def _independent_oracle(path):
-        prefix=b"NCVES_EVENT_V1\\0"
+        prefix=b"NCVES_EVENT_V1\x00"
         db=sqlite3.connect(f"file:{path}?mode=ro",uri=True)
         try:
             streams=db.execute("SELECT stream_id,version,head_hash,state_json FROM streams ORDER BY stream_id").fetchall()
