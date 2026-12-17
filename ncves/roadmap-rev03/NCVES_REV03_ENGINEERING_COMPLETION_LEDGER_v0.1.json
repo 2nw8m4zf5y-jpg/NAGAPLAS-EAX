@@ -1,0 +1,90 @@
+{
+  "ledger_id": "NCVES-REV03-ENGINEERING-COMPLETION-LEDGER-001",
+  "revision": "0.1",
+  "mission_id": "NCVES-REV03-AUDIT-CORRECTION-AND-EXECUTION-001",
+  "classification": "NON_NORMATIVE_MISSION_EXECUTION_LEDGER",
+  "baseline_head": "1ce6425832c50e44aa7ea510bf81ebce2c46454a",
+  "work_packages": [
+    {
+      "id": "WP-01",
+      "name": "Pre-flight correction",
+      "status": "IMPLEMENTED_NOT_VERIFIED",
+      "scope": [
+        "run_preflight.py",
+        "test_preflight_regressions.py",
+        ".github/workflows/ncves-rev03-preflight.yml"
+      ],
+      "acceptance": "Regression tests pass; 250 cases discovered; missing mandatory oracle metadata fails rather than silently passing."
+    },
+    {
+      "id": "WP-02",
+      "name": "Register quality and 250-row dispositions",
+      "status": "IMPLEMENTED_NOT_VERIFIED",
+      "scope": [
+        "NCVES_REV03_TEST_DISPOSITION_REGISTER_v0.1.json",
+        "NCVES_REV03_FUNCTIONAL_EXECUTION_READINESS_MATRIX_v0.1.json"
+      ],
+      "acceptance": "Exactly 250 unique rows bound to frozen register blob; statuses separated."
+    },
+    {
+      "id": "WP-03",
+      "name": "Fixture infrastructure",
+      "status": "IMPLEMENTED_NOT_VERIFIED",
+      "scope": [
+        "NCVES_REV03_FIXTURE_SCHEMA_v0.1.json",
+        "NCVES_REV03_FIXTURE_READINESS_REGISTER_v0.1.json"
+      ],
+      "acceptance": "250 fixture references inventoried; no fabricated payloads; readiness grouped by family."
+    },
+    {
+      "id": "WP-04",
+      "name": "Functional runner",
+      "status": "IMPLEMENTED_NOT_VERIFIED",
+      "scope": [
+        "functional_runner.py",
+        "test_functional_runner.py",
+        "NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_TEMPLATE_v0.1.json"
+      ],
+      "acceptance": "Separate discovery, fixture loading, SUT execution, observation, oracle evaluation, evidence persistence and final disposition; fail closed."
+    },
+    {
+      "id": "WP-05",
+      "name": "Auditor coordination",
+      "status": "IMPLEMENTED_NOT_VERIFIED",
+      "scope": [
+        "NCVES_REV03_ENGINEERING_TO_AUDITOR_HANDOFF_v0.2.md",
+        "generated preflight packet and locator review workpaper"
+      ],
+      "acceptance": "138 NCGS obligations and 17 locator claims prepared for independent review; navigation gaps distinguished."
+    },
+    {
+      "id": "WP-06",
+      "name": "Owner decisions",
+      "status": "BLOCKED",
+      "scope": [
+        "NCVES_REV03_OWNER_DECISION_EVIDENCE_MATRIX_v0.1.json"
+      ],
+      "acceptance": "34 owner decision dependencies listed; no decision inferred."
+    }
+  ],
+  "functional_execution": {
+    "executed": 0,
+    "passed": 0,
+    "failed": 0,
+    "blocked": 250,
+    "independently_verified": 0
+  },
+  "governance": {
+    "ac018": "BLOCKED / AMBIGUOUS",
+    "odr_n_cves_002": "BLOCKED",
+    "normative_mode": "OFF",
+    "frozen_register_modified": false,
+    "canonical_documents_modified": false,
+    "main_modified": false,
+    "pr163_merged": false
+  },
+  "a_to_z_ledger": {
+    "status": "BLOCKED / BASELINE IMPORT UNAVAILABLE",
+    "reason": "The installed completion-control skill's package-root COMPLETION-STATUS.md could not be read from the installed skill resources; the live EAX branch has no docs/engineering/assistant-completion-status.md. Creating 306 NOT_STARTED rows would fabricate the prior published baseline, so no A–Z states were invented."
+  }
+}
