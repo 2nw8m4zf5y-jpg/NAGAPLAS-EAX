@@ -69,3 +69,10 @@ The consolidated owner package now includes an explicit ACCEPT / REJECT / DEFER 
 - Recorded delegated DEP-01 authority for the synthetic A↔B strict-cycle scenario and created its source-bound fixture. The expected observation remains BLOCKED; no product dependency is asserted.
 - Applied the owner-approved readiness changes, then advanced DEP-01 from E to F after its authority/fixture inputs were recorded; independent Auditor review and SUT/oracle binding remain pending.
 - No functional test execution, independent verification, normative change or Gate PASS is claimed.
+
+
+## CI run #16 — corrective failure retained
+
+- Push workflow run `50091619765` tested exact commit `fc2ce30fea417c511743e7b484b4dc0d48a5a3c9` and failed before preflight execution.
+- Root cause: `test_preflight_regressions.py` placed a new test method after the module-level `unittest.main()`, producing `IndentationError: unexpected indent` at line 31.
+- Corrective action: move the method into the test class before the module-level entry point. The failed run is retained; no failure is suppressed. A new push-triggered retest is required.

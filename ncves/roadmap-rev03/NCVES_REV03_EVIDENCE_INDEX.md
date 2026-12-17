@@ -114,3 +114,10 @@ The consolidated package explicitly requests an owner disposition for the four-r
 - Successor readiness/disposition matrices: `NCVES_REV03_FUNCTIONAL_EXECUTION_READINESS_MATRIX_v0.2.json`, `NCVES_REV03_TEST_DISPOSITION_REGISTER_v0.2.json`.
 - Owner decision evidence matrix successor: `NCVES_REV03_OWNER_DECISION_EVIDENCE_MATRIX_v0.2.json`.
 - Validation target: preflight 250/250 on the successor register; functional execution remains 0/250 without SUT adapters/oracle bindings.
+
+
+## CI failure and correction
+
+- CI run #16: `50091619765`, exact SHA `fc2ce30fea417c511743e7b484b4dc0d48a5a3c9`, FAILURE before test execution.
+- Exact failure: `IndentationError: unexpected indent` in `test_preflight_regressions.py` because the added method was placed after the module entry point.
+- Corrective change: the method is now inside `PreflightRegressionTests`; readiness/disposition successor matrices are advanced to v0.3 with corrected summary counts and dimensions. Retest pending.
