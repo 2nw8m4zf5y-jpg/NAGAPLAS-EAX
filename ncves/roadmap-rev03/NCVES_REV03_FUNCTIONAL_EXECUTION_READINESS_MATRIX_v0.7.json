@@ -2635,7 +2635,7 @@
       "semantic_specification_status": "ENGINEERING_SPECIFIED_PENDING_AUDITOR",
       "test_specification_status": "TEST SPECIFICATION COMPLETE",
       "fixture_reference": "fixtures/dependencies/NCVES-RM-DEP-01.json",
-      "fixture_payload_status": "MATERIALIZED_SCHEMA_AND_HASH_VERIFIED; EXECUTED_ON_CI_RUN_24",
+      "fixture_payload_status": "MATERIALIZED_SCHEMA_AND_HASH_VERIFIED; EXECUTED_ON_CI_RUN_25",
       "functional_executability": "SUT_ADAPTER_EXECUTED; INDEPENDENT_ORACLE_PENDING",
       "independent_oracle_readiness": "CANDIDATE_SPECIFIED_PENDING_AUDITOR",
       "candidate_readiness_category": "F_AUDITOR_VERIFICATION_REQUIRED",
@@ -2664,7 +2664,7 @@
       "result_status": "OBSERVATION_RECORDED; NO_ORACLE_VERDICT",
       "independent_verification_status": "NOT VERIFIED",
       "blocked_condition": "DEP-01 SUT observation is persisted. Independent Auditor oracle binding and independent verification remain pending; no PASS/FAIL verdict is issued.",
-      "evidence_path": "CI artifact 17142279229 / functional-evidence/NCVES-RM-DEP-01.json",
+      "evidence_path": "CI artifact 17146300466 / functional-evidence/NCVES-RM-DEP-01.json",
       "decision_record_id": "NCVES-DEP01-OWNER-DECISION-001",
       "fixture_payload_sha256": "15e6a9fe20f93c1276f278b2f399335c553811c851ee58a8de7bac0d6220362c",
       "fixture_file_blob_sha": "5f19a0f7b0f7634369439fabb34e039a0bd5cd03"
