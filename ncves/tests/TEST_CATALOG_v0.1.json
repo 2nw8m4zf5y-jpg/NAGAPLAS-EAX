@@ -2893,6 +2893,174 @@
         "Job conclusion",
         "Test log showing method result"
       ]
+    },
+    {
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "A newly created file-backed SQLite store or a controlled adversarial database"
+      ],
+      "input_fixture": "Temporary SQLite database, independent process, or valid synthetic registry fixture",
+      "procedure": [
+        "Exercise zero-byte, arbitrary, incomplete, incompatible, malformed and uninitialized SQLite files through verify/recover; compare exact database bytes before and after."
+      ],
+      "failure_condition": "The persistence boundary accepts corruption, loses committed state, mutates invalid databases, or permits bypass of the mandatory runtime store.",
+      "oracle": "Raw SQLite inspection, exact state comparison, independent SHA-256 reference implementation, process exit status, and explicit CLI output.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ],
+      "test_id": "NCVES-T-103",
+      "test_method": "test_existing_unrecognized_databases_fail_closed_without_mutation",
+      "expected_result": "Every unrecognized database fails closed and remains byte-identical; explicit create succeeds only for a new path."
+    },
+    {
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "A newly created file-backed SQLite store or a controlled adversarial database"
+      ],
+      "input_fixture": "Temporary SQLite database, independent process, or valid synthetic registry fixture",
+      "procedure": [
+        "Tamper independently with payload, digest, predecessor, sequence, type, identity and stream head, then attempt duplicate retry and append."
+      ],
+      "failure_condition": "The persistence boundary accepts corruption, loses committed state, mutates invalid databases, or permits bypass of the mandatory runtime store.",
+      "oracle": "Raw SQLite inspection, exact state comparison, independent SHA-256 reference implementation, process exit status, and explicit CLI output.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ],
+      "test_id": "NCVES-T-104",
+      "test_method": "test_append_and_idempotent_retry_reject_corrupt_existing_history",
+      "expected_result": "Both write paths reject corrupt history before acknowledging or extending it; no rows or projections change."
+    },
+    {
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "A newly created file-backed SQLite store or a controlled adversarial database"
+      ],
+      "input_fixture": "Temporary SQLite database, independent process, or valid synthetic registry fixture",
+      "procedure": [
+        "Read raw SQLite rows and independently reconstruct canonical envelopes and SHA-256 chain, sequence, head and projection; inject a shared production digest defect."
+      ],
+      "failure_condition": "The persistence boundary accepts corruption, loses committed state, mutates invalid databases, or permits bypass of the mandatory runtime store.",
+      "oracle": "Raw SQLite inspection, exact state comparison, independent SHA-256 reference implementation, process exit status, and explicit CLI output.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ],
+      "test_id": "NCVES-T-105",
+      "test_method": "test_independent_raw_sqlite_oracle_detects_common_mode_digest_defect",
+      "expected_result": "Independent oracle accepts valid rows and detects a digest defect even when production append and verify share the same faulty function."
+    },
+    {
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "A newly created file-backed SQLite store or a controlled adversarial database"
+      ],
+      "input_fixture": "Temporary SQLite database, independent process, or valid synthetic registry fixture",
+      "procedure": [
+        "Terminate child processes after event insert, after projection update, before commit and after commit; reopen from a fresh process and retry committed event."
+      ],
+      "failure_condition": "The persistence boundary accepts corruption, loses committed state, mutates invalid databases, or permits bypass of the mandatory runtime store.",
+      "oracle": "Raw SQLite inspection, exact state comparison, independent SHA-256 reference implementation, process exit status, and explicit CLI output.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ],
+      "test_id": "NCVES-T-106",
+      "test_method": "test_process_termination_recovers_sqlite_wal_and_lost_acknowledgement",
+      "expected_result": "Pre-commit termination leaves no partial event/projection; post-commit termination preserves exactly one event and exact retry is idempotent."
+    },
+    {
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "A newly created file-backed SQLite store or a controlled adversarial database"
+      ],
+      "input_fixture": "Temporary SQLite database, independent process, or valid synthetic registry fixture",
+      "procedure": [
+        "Synchronize independent subprocess writers on one expected version, then hold a SQLite writer lock beyond a second process's configured timeout."
+      ],
+      "failure_condition": "The persistence boundary accepts corruption, loses committed state, mutates invalid databases, or permits bypass of the mandatory runtime store.",
+      "oracle": "Raw SQLite inspection, exact state comparison, independent SHA-256 reference implementation, process exit status, and explicit CLI output.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ],
+      "test_id": "NCVES-T-107",
+      "test_method": "test_independent_process_writers_conflict_and_busy_timeout_is_bounded",
+      "expected_result": "Exactly one competing writer succeeds, the other receives a version conflict; bounded lock contention returns StoreBusyError without mutation."
+    },
+    {
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "A newly created file-backed SQLite store or a controlled adversarial database"
+      ],
+      "input_fixture": "Temporary SQLite database, independent process, or valid synthetic registry fixture",
+      "procedure": [
+        "Run the public validation CLI through an explicitly created event store, repeat the same registry validation, and transition a finding through the runtime service."
+      ],
+      "failure_condition": "The persistence boundary accepts corruption, loses committed state, mutates invalid databases, or permits bypass of the mandatory runtime store.",
+      "oracle": "Raw SQLite inspection, exact state comparison, independent SHA-256 reference implementation, process exit status, and explicit CLI output.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ],
+      "test_id": "NCVES-T-108",
+      "test_method": "test_normal_runtime_path_persists_registry_and_finding_state",
+      "expected_result": "Normal registry validation and finding transitions persist immutable events; repeated identical validation is idempotent; no validation CLI path bypasses persistence."
     }
   ]
 }
