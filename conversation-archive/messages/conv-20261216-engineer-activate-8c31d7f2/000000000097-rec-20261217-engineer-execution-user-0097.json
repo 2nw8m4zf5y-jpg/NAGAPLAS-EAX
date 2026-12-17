@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261217-engineer-execution-user-0097",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261217-engineer-execution-0097",
+  "sequence": 97,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-17T17:43:00.000Z",
+  "previous_record_id": "rec-20261217-engineer-execution-archive-0096",
+  "previous_record_blob_sha": "c9d80ce4e9420787bbcdabcb8908aea3fdf4312f",
+  "content_format": "text/markdown",
+  "content": "Действуй!!!"
+}

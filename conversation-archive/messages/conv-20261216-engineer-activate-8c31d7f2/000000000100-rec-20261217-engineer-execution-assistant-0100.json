@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261217-engineer-execution-assistant-0100",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261217-engineer-execution-0097",
+  "sequence": 100,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-17T17:43:00.000Z",
+  "previous_record_id": "rec-20261217-engineer-execution-assistant-0099",
+  "previous_record_blob_sha": "a90e754053174aba3cb3c6387cad2434caa0cab2",
+  "content_format": "text/markdown",
+  "content": "**Первое реальное изменение уже внесено** в рабочую ветку `research/ncves-roadmap-rev02-20261217`, коммит `e53559cccf4e7106dded83ef48fc4306b33c22f8`.\n\nЧто изменено:\n- добавлен детерминированный SCC-анализ в движок NCVES;\n- создан SUT-адаптер для синтетического DEP-01;\n- runner теперь умеет сохранять наблюдение отдельно от независимого вердикта;\n- отсутствие Auditor oracle больше не мешает сохранить наблюдение, но и не превращается в `PASS`;\n- CI дополнен запуском этого этапа.\n\n<badge color=\"info\">CI #23 выполняется</badge>\n\nОжидаемая честная граница после этого запуска: DEP-01 может стать `EXECUTED_PENDING_INDEPENDENT_ORACLE`, остальные 249 тестов останутся заблокированными до появления их собственных входов и адаптеров."
+}
