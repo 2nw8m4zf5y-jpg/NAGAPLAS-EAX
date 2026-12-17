@@ -176,5 +176,6 @@
     "preliminary_candidate_partial": 9,
     "independent_semantic_support_verified": 0,
     "material_finding": "NCVES-RM-ADV-01: registered scenario says NCVES changes; pinned source line 553 says NCGS changes."
-  }
+  },
+  "previous_sync_record_blob_sha": "be9f4137066162415869bf9b342b04091b8b1d72"
 }
