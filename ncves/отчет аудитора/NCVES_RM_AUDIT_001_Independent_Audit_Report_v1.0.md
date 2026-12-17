@@ -202,3 +202,118 @@ The roadmap's §7 matrix covers all top-level sections and lists §24.1–24.11,
 | §1.1–1.2 | Scope and exclusions | PARTIALLY MAPPED | NCVES scope is described; explicit applicability/exclusion test against all contract families is not. |
 | §2 | Normative language | FULLY MAPPED | Phase 2 preserves normative strength and distinguishes normative, informative, assumption, hypothesis and unresolved statements. |
 | CG-01 | Distributed ownership | FULLY MAPPED | Phase 1 actor/operation model and Phase 2 ownership fields. |
+er |
+| CG-02 | Single authoritative requirement | FULLY MAPPED | Phase 2 source registry and canonical-source identity. |
+| CG-03 | No silent invention | FULLY MAPPED | Phase 2 explicitly retains UNKNOWN/UNDERSPECIFIED/CONFLICTED. |
+| CG-04 | Explicit authority | FULLY MAPPED | Phases 1 and 4 define authority boundaries and negative authorization tests. |
+| CG-05 | Separation of decisions | FULLY MAPPED | Phases 1, 4, 11 and 12 distinguish owner approval, implementation authorization, verification, delivery and acceptance. |
+| CG-06 | Evidence over assertion | FULLY MAPPED | Phases 6, 7 and 9 require retained source-bound evidence and no false PASS. |
+| CG-07 | Transitive change impact | FULLY MAPPED | Phases 8 and 13 define transitive impact and revalidation. |
+| CG-08 | Preserve history | FULLY MAPPED | Phases 0, 5, 6, 8 and 13 preserve append-only history and revision lineage. |
+| CG-09 | Product integrity / no second source of truth | PARTIALLY MAPPED | General cross-contract checks exist, but the specific NCGS invariant about preserving the assigned canonical geometry/domain-state authority, including C++20 Core where applicable, is not explicit. |
+| CG-10 | Proportionality of contract decomposition | NOT MAPPED | No explicit work item or acceptance test prevents unnecessary contract splitting or treats document count as a quality metric. |
+| §4 | Terms and definitions | PARTIALLY MAPPED | Typed requirement and contract models are planned; no explicit controlled vocabulary/definition registry or definition-conflict test is mapped. |
+| §5.1–5.3 | Subject family, refinement level, hierarchy, known contract families | PARTIALLY MAPPED | Phase 3 models dimensions and levels; Phase 0/10 inventories families. Exact per-family metadata and source identities remain Phase 0/10 work. |
+| §6 | Typed relations, dependency classes, cycle semantics | PARTIALLY MAPPED | Typed relations and cycles are covered, but the NCGS option to justify that an edge is not a strict prerequisite is omitted from the roadmap's cycle rule. |
+| §7.1–7.3 | Scoped authority, conflict procedure, no recency/specificity precedence | PARTIALLY MAPPED | Phase 4 covers owner decisions and conflict records; exact precedence cases and explicit no-recency/no-specificity override tests are not mapped. |
+| §8.1–8.3 | Lifecycle states, separate execution/evidence states, transition gates | FULLY MAPPED | Phase 5 includes state separation, exact transition tuples and lifecycle guards. |
+| §9 | Required contract structure | PARTIALLY MAPPED | Phase 2 models identity and requirements, but does not explicitly build/validate the complete required contract section set or N/A rationale. |
+| §10.1–10.3 | Stable IDs, requirement quality, requirement status | PARTIALLY MAPPED | IDs and statuses are covered; atomicity, ambiguity, feasibility, measurable terms, units, edge cases and quality review need explicit acceptance checks. |
+| §11.1–11.3 | Full traceability chain, index, bidirectional links | PARTIALLY MAPPED | Registry, graph and index are covered, but the complete source→requirement→implementation→test→evidence→integration→delivery→owner acceptance chain lacks a per-link acceptance matrix. |
+| §12.1–12.3 | Evidence, evidence states, independent review | FULLY MAPPED | Phases 6–7 define source-bound evidence, logs, independent review and oracle quality. |
+| §13.1–13.2 | Change control, breaking and emergency changes | FULLY MAPPED | Phase 8 includes change records, impact, migration, breaking/emergency handling and bounded exceptions. |
+| §14.1–14.3 | Version format, pre-approval revisions, immutable baseline | PARTIALLY MAPPED | Revision lineage and baseline manifest are planned; exact version-classification and full deterministic manifest/hash rules are not translated into testable acceptance items. |
+| §15 | Repository organization and naming | FULLY MAPPED | Phases 2, 8 and 9 cover canonical locations, artifact classes, generated indexes and repository checks. |
+| §16 | Security, privacy, IP and provenance | FULLY MAPPED | Phase 6 explicitly covers provenance, IP quarantine, licensing, privacy and AI provenance. |
+| §17 | Exceptions, deviations, waivers and revocation | FULLY MAPPED | Phases 4, 6 and 8 cover bounded approval, expiry, revocation and retained history. |
+| §18 | Roles and decision rights | FULLY MAPPED | Phases 1, 4 and 6 cover role separation, delegated authority and AI restrictions. |
+| §19 / AC-001…015 | Original NCGS acceptance criteria | PARTIALLY MAPPED | Each criterion has an evidence target in §8, but no stable test/review ID, fixture, precondition, oracle and criterion-specific PASS/FAIL condition. |
+| §20 | Incremental adoption | FULLY MAPPED | Phases 8–10 cover registration, migration, pilot and controlled adoption. |
+| §21 | Open issues | PARTIALLY MAPPED | Phase 0/11 recover findings and issues, but no explicit open-issue disposition matrix is specified. |
+| §22 | Approval record | FULLY MAPPED | Phase 11 requires exact owner decision and lifecycle evidence. |
+| §23 | Change history | FULLY MAPPED | Roadmap revision/change-history rule and append-only history are explicit. |
+| §24.1 | Normative language amendment | FULLY MAPPED | Phases 1–2 preserve requirement strength and classification. |
+| §24.2 | Typed graph and lifecycle integrity | FULLY MAPPED | Phases 3 and 5 cover typed relations, graph checks and lifecycle integrity. |
+| §24.3 | Lifecycle state machine | FULLY MAPPED | Phase 5 covers exact transitions and guards. |
+| §24.4 | Metadata and deterministic hashes | FULLY MAPPED | Phase 5 names spec_hash/meta_hash/event_hash and JCS. |
+| §24.5 | Evidence bundle and revocation | FULLY MAPPED | Phase 6 defines immutable evidence and revocation behavior. |
+| §24.6 | Baseline and revision identity | PARTIALLY MAPPED | Phase 8 calls for deterministic manifests but omits explicit sorted projection/JCS acceptance details. |
+| §24.7 | Revocation control | FULLY MAPPED | Phases 4, 6 and 8 cover revocation authority and affected records. |
+| §24.8 | AI provenance, human attestation and delegation | FULLY MAPPED | Phases 1, 4 and 6 cover AI provenance, human review and delegation. |
+| §24.9 / AC-016…022 | Additional acceptance criteria | PARTIALLY MAPPED | All criteria appear in §8, but no per-criterion executable/review oracle is assigned. |
+| §24.10 | One-time Rev0.2.0 bootstrap exception | FULLY MAPPED | Phase 11 explicitly prohibits assuming the exception applies to Rev0.3.2 or later. |
+| §24.11 | Adoption and operational limitations | FULLY MAPPED | Phases 8–11 cover the listed adoption capabilities and limitations. |
+| §25 | Historical Rev0.2.0 approval record | PARTIALLY MAPPED | Phase 11 preserves history but does not identify a specific historical-record verification task. |
+| §26.1 | Inventory snapshot scope/provenance | PARTIALLY MAPPED | Phase 0 calls for live inventory; the roadmap does not explicitly mark the NCGS §26.1 inventory as a dated snapshot rather than a live registry. |
+| §26.2 | Contract tree | PARTIALLY MAPPED | Phase 3 covers taxonomy/graph, but does not require a separate validation of the tree's exact source/revision claims. |
+| §26.3 | Observed contract register | PARTIALLY MAPPED | Phase 0/10 inventory covers it; no per-row revalidation oracle is specified. |
+| §26.4 | Relationship and hierarchy limits | PARTIALLY MAPPED | Phase 3 covers typed relations, but no exact reconciliation task for each candidate relation is listed. |
+| §26.5 | Missing contract families | PARTIALLY MAPPED | Phase 10 lists several families, but no complete inventory-to-gap closure test is defined. |
+| §26.6 | Supporting artifacts are not separate contracts | FULLY MAPPED | Phases 2 and 9 distinguish sources, schemas, tests, evidence and generated views. |
+| §26.7 | Registry implementation boundary | FULLY MAPPED | Phases 2, 5 and 9 preserve the distinction between observed inventory and validated generated registry. |
+| §26.8 | New contract registration workflow | PARTIALLY MAPPED | Activities are distributed across Phases 2, 3, 5, 8 and 9, but the section-level matrix lists only Phases 0, 3 and 10. |
+| §27 | External lifecycle record for NCGS Rev0.3.2 | FULLY MAPPED | Phases 0, 5 and 11 require external metadata/event verification and UNKNOWN when absent. |
+| §28.1–28.6 | Rev0.3.1 lifecycle, identity and evidence clarifications | FULLY MAPPED | Phase 5 covers initialization, rejected transitions, immutable identity and event-chain semantics; Phases 6–7 cover evidence/independent validation. |
+| §29.1–29.2 | Rev0.3.2 document-control correction and provenance | PARTIALLY MAPPED | Phase 5 covers external mutable state, but Phase 2/5 traceability does not explicitly distinguish every static identity field from mutable workflow metadata. |
+
+**NCGS coverage conclusion:** top-level coverage is broad, but the roadmap's claim of complete coverage is not yet demonstrated at the subclause and normative-obligation level. CG-10 is not mapped. CG-09 and several subclauses are only partially mapped. The roadmap's §7 matrix is a useful index, not a complete conformance traceability matrix.
+
+---
+
+## 7. NCGS-AC-001 through NCGS-AC-022
+
+The roadmap lists all 22 criteria and gives a target evidence category for each. This is positive. However, the criteria table does not assign stable test/review IDs, exact preconditions, fixtures, actions, expected output, acceptance oracle, failure condition, or independent-review status per criterion.
+
+| Criterion | Roadmap evidence target | Status | Missing acceptance detail |
+|---|---|---|---|
+| AC-001 | Identity registry, duplicate/collision tests, contract index | PARTIALLY MAPPED | Exact registry fixture and uniqueness oracle |
+| AC-002 | Metadata schema and state-projection tests | PARTIALLY MAPPED | Exact lifecycle/evidence-state separation assertions |
+| AC-003 | Bidirectional source-to-requirement traceability audit | PARTIALLY MAPPED | Exact sample inventory and completeness oracle |
+| AC-004 | Graph reverse-edge and orphan tests | PARTIALLY MAPPED | Exact parent/child fixtures and invalid-link assertions |
+| AC-005 | Typed graph schema and invalid-edge tests | PARTIALLY MAPPED | All permitted/forbidden relation and dependency types |
+| AC-006 | Conflict workflow, propagation and unblock authorization tests | PARTIALLY MAPPED | Severity and material-scope blocking oracle |
+| AC-007 | Actor/state-machine tests | PARTIALLY MAPPED | Exact actor authority source and forbidden transition matrix |
+| AC-008 | Revision lineage and transitive change-impact evidence | PARTIALLY MAPPED | Exact changed-requirement fixture and expected transitive set |
+| AC-009 | Evidence provenance and stale-evidence tests | PARTIALLY MAPPED | Exact stale spec_hash fixture and invalidation oracle |
+| AC-010 | Repository inspection and inventory | PARTIALLY MAPPED | Exact required path inventory and missing-path failure conditions |
+| AC-011 | Lifecycle/approval audit across inventory | PARTIALLY MAPPED | Exact rule for proving no retroactive approval |
+| AC-012 | Waiver/deviation/revocation tests | PARTIALLY MAPPED | Expiry, scope, issuer authority and revocation matrix |
+| AC-013 | Negative authorization and AI provenance tests | PARTIALLY MAPPED | Forged owner/auditor and unauthorized AI-action fixtures |
+| AC-014 | Draft 2020-12 schema test suite | PARTIALLY MAPPED | Exact valid/invalid record set and independent schema oracle |
+| AC-015 | End-to-end traceability demonstration | PARTIALLY MAPPED | Exact sample chain and independent source-to-acceptance verification |
+| AC-016 | Exhaustive transition and event-chain tests | PARTIALLY MAPPED | Full tuple matrix, initialization/rejection and event-chain fixtures |
+| AC-017 | RFC 8785 vectors and cross-platform hash tests | PARTIALLY MAPPED | Exact vector catalogue and byte-level oracle |
+| AC-018 | Manifest fixture, sorted projection, hash and validator evidence | PARTIALLY MAPPED | Exact bootstrap sequence for Rev0.3.2/later revisions |
+| AC-019 | Evidence revocation and historical immutability tests | PARTIALLY MAPPED | Exact revoked-evidence state recomputation oracle |
+| AC-020 | Delegation authorization and revocation tests | PARTIALLY MAPPED | Trusted key registry, time/scope and revoked-signature fixtures |
+| AC-021 | Provenance completeness and anti-rubber-stamping tests | PARTIALLY MAPPED | Exact attestation binding and reviewer independence oracle |
+| AC-022 | Two or more pilot validation packages with independent review | PARTIALLY MAPPED | Pilot selection criteria, full evidence package and independent acceptance oracle |
+
+**Result:** all 22 are represented at evidence-target level; none is fully specified at test-case/oracle level in Rev0.1. The source NCGS statuses remain NOT EXECUTED.
+
+---
+
+## 8. NCVES-001 through NCVES-020 component coverage
+
+The roadmap preserves the component names from the specified v1.0 mandate. This is correct for the declared source baseline. But the mapping table gives only a subject and phase numbers. It does not define component-specific inputs, outputs, interfaces, dependencies, verification obligations, evidence schema, or measurable completion criteria.
+
+| ID | v1.0 component subject | Roadmap phase mapping | Assessment |
+|---|---|---|---|
+| NCVES-001 | System Mission, Scope and Authority Model | 1 | PARTIALLY MAPPED — correct phase; no complete component acceptance contract |
+| NCVES-002 | System Context and Component Architecture | 1, 3 | PARTIALLY MAPPED — interfaces/data ownership not individually accepted |
+| NCVES-003 | Contract Source Registry Specification | 2, 3, 5, 9 | PARTIALLY MAPPED — source adapter and live ingestion boundaries need explicit interface criteria |
+| NCVES-004 | Typed Requirement Registry Specification | 2 | PARTIALLY MAPPED — type semantics and lineage migration need per-component acceptance |
+| NCVES-005 | Requirement Identity and Revision Lineage | 2, 5 | PARTIALLY MAPPED — split/merge/supersession identity rules lack test mapping |
+| NCVES-006 | Dependency Graph Specification | 3 | PARTIALLY MAPPED — exact NCGS dependency classes and non-prerequisite cycle path missing |
+| NCVES-007 | Finding Lifecycle and Dispute Protocol | 4, 5 | PARTIALLY MAPPED — event lifecycle and persistence acceptance need component-level oracle |
+| NCVES-008 | Verification Engine Architecture | 6, 7 | PARTIALLY MAPPED — ten-layer inputs/outputs and oracle independence need explicit contracts |
+| NCVES-009 | Formal and Semantic Verification Model | 7 | PARTIALLY MAPPED — method selection, limits and independent oracle criteria are not phase exit tests |
+| NCVES-010 | Cross-Contract Verification Protocol | 3, 7, 10 | PARTIALLY MAPPED — mapping is faithful to v1.0 but conflicts with v2.2 ID use |
+| NCVES-011 | Engineering and Verification Exchange Protocol | 1, 7, 9 | PARTIALLY MAPPED — appears in §9 but is omitted from all three corresponding phase deliverable lists |
+| NCVES-012 | Independent Audit Integration Protocol | 1, 6, 7, 10 | PARTIALLY MAPPED — included in Phases 6–7 but omitted from Phase 1 and Phase 10 deliverable lists |
+| NCVES-013 | Evidence and Provenance Model | 6 | PARTIALLY MAPPED — no component-specific freshness/revocation acceptance matrix |
+| NCVES-014 | GitHub CI/CD Integration Specification | 8, 9 | PARTIALLY MAPPED — faithful to v1.0; v2.2 reuses ID 014 for a different subject |
+| NCVES-015 | NCVES Self-Verification Specification | 7 | PARTIALLY MAPPED — no frozen component-level test oracle set |
+| NCVES-016 | Failure Recovery and Consistency Protocol | 5, 8, 9 | PARTIALLY MAPPED — persistence/recovery boundaries and deployment assumptions need explicit tests |
+| NCVES-017 | Security, Permissions and Separation of Duties | 1, 4, 6 | PARTIALLY MAPPED — correct phase sequence; threat-model acceptance not specified |
+| NCVES-018 | NCGS Compatibility and Governance Mapping | 1–12 | PARTIALLY MAPPED — cross-cutting mapping is broad; it collides with v2.2's NCVES-018 EAX Continuity subject |
