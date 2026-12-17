@@ -64,7 +64,7 @@ PR #163: OPEN / DRAFT / NOT MERGED
 
 The 250-test register was subjected to a per-record specification-integrity pass: 250/250 records passed required-field, unique-ID, source-binding and execution-state checks. This is register integrity validation, not execution of the 250 defined test procedures.
 
-Functional execution result: 0 EXECUTED / 250 BLOCKED / 0 PASS / 0 FAIL. The pinned EAX branch contains no Rev0.3-specific fixture files or executable test harness for the 250 declared fixture references. The available synthetic registry fixture belongs to the earlier bootstrap suite and is not a valid substitute. Independent oracle review remains pending.
+Functional execution result remains 0 EXECUTED / 250 BLOCKED / 0 PASS / 0 FAIL. The EAX branch now contains a reproducible 250-case source/fixture-specification preflight harness, exact pinned source snapshots, and a generated Auditor navigation packet. The frozen fixture payloads are still not materialized. The available synthetic registry fixture belongs to the earlier bootstrap suite and is not a valid substitute. Independent semantic oracle review remains pending.
 
 Separate historical CI evidence: 31/31 bootstrap unit tests passed at commit aa98dde2e23dda5b1445743da411542540d57934. This is not the Rev0.3 test register and is not counted among the 250.
 
@@ -75,3 +75,22 @@ Atomization is Engineering-authored and not independently reviewed. Structural v
 ## Prohibitions
 
 No NCGS source edit, no main write, no PR merge, no owner-decision change, no AC-018 PASS, no Normative Mode activation, no owner acceptance.
+
+
+## Automated preflight implementation and CI evidence
+
+- Harness: ncves/roadmap-rev03/run_preflight.py
+- Workflow: .github/workflows/ncves-rev03-preflight.yml
+- Source snapshot manifest: ncves/roadmap-rev03/sources/NCVES_REV03_SOURCE_SNAPSHOT_MANIFEST.json
+- Exact source snapshots: ncves/roadmap-rev03/sources/
+- Preflight evidence report: ncves/roadmap-rev03/NCVES_REV03_AUTOMATED_PREFLIGHT_EXECUTION_REPORT_v0.1.json
+- Successful CI run: 50040179254
+- Run URL: https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50040179254
+- Executed head SHA: 83bf0cd57a20b133006901f5dc86123c5eb1c3ae
+- Result: 250/250 automated source/fixture-specification checks PASS; 0 failed; 0 skipped.
+- Exact NCGS obligation line locators checked: 138; adversarial audit-report locators checked: 17.
+- Artifact ID: 17109061881; SHA-256: daa74c019dd288a41d76ebb8370b6b6f5187df0e0c5b8fbc27d3f4126b8767e6.
+- Artifact read-back verified. It contains the machine-readable preflight report and a 250-entry Auditor review packet with 250 unique test IDs.
+- The Auditor packet is a navigation aid only. Independent Auditor must retrieve exact pinned sources and independently challenge each semantic oracle.
+
+The 250 automated preflight cases are not the 250 functional acceptance procedures. Functional execution remains 0/250, all 250 independent Auditor dispositions remain pending, and no fixture payloads were fabricated. No semantic finding is closed by this CI result.
