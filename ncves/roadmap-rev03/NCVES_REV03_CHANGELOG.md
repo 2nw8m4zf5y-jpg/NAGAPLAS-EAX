@@ -46,3 +46,12 @@ CI run #14 (`50066092414`) executed on exact EAX HEAD `ca2123afe4815ec556e1de907
 - GOV Change Request remains PROPOSED / NOT APPROVED / NOT APPLIED. Frozen register Rev0.3.1 remains unchanged.
 - DEP-01 remains BLOCKED / OWNER DECISION REQUIRED; no fixture created.
 - 250-row recommendations remain unapplied; AC-018, ODR-NCVES-002 and Normative Mode states unchanged.
+
+
+## Controlled remediation persistence record
+
+- Sync record: `ncves/roadmap-rev03/NCVES_REV033_REMEDIATION_SYNC_RECORD_v0.1.json` (initially persisted in follow-on commit; see its artifact identities and validation matrix).
+- Consolidated package blob at remediation commit `4e939daf0a393679da1d2ed67732caa83cea26b3`: `a22523d17e447a6f08b93f80fcb1fefc38f3040a`.
+- F-007 correction record blob: `c3adb06cf5a1c92538e71f9901c518d2ee68b89d`.
+- Corrected derived atomization blob: `102764477766662cbe225ba687754716d2af9c8d`.
+- Frozen register and source manifest were read back at their original blob identities. No new CI run was triggered because the workflow path filter excludes documentation-only paths; CI #14 remains bound to its exact historical tested SHA.

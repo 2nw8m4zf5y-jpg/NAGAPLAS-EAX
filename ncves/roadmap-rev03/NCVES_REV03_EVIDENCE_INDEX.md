@@ -89,3 +89,12 @@ All artifact writes are read-back verified before delivery claims.
 - F-007 derived atom correction record: `ncves/roadmap-rev03/NCVES_REV033_F007_DERIVED_ATOM_CORRECTION_001.md`.
 - F-007 corrected derived atomization artifact: `ncves/roadmap-rev03/NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION.json`.
 - Live baseline and CI #14 provenance are recorded in the package. The package is non-normative and does not change frozen source identities or owner-controlled states.
+
+
+## Controlled remediation persistence record
+
+- Sync record: `ncves/roadmap-rev03/NCVES_REV033_REMEDIATION_SYNC_RECORD_v0.1.json`.
+- Consolidated owner-decision/remediation package: blob `a22523d17e447a6f08b93f80fcb1fefc38f3040a` at commit `4e939daf0a393679da1d2ed67732caa83cea26b3`.
+- F-007 derived correction record: blob `c3adb06cf5a1c92538e71f9901c518d2ee68b89d`.
+- Corrected derived atomization JSON: blob `102764477766662cbe225ba687754716d2af9c8d`.
+- All changed artifacts were fetched back by exact path and their blob SHAs matched the write identities. The frozen register, source manifest and pinned NCGS source remained unchanged.
