@@ -4,15 +4,16 @@ import os
 import sys
 import sqlite3
 from pathlib import Path
-from .registry import validate_file
 from .integrity import read_artifact_bytes, verify_artifact_bytes, GitHubArtifactBytesResolver
 from .event_store import SQLiteEventStore, EventStoreError
+from .runtime import NCVESRuntimeService
 
 
 def main(argv=None) -> int:
     parser=argparse.ArgumentParser(description="Validate an NCVES typed registry and evidence.")
     sub=parser.add_subparsers(dest="command",required=True)
     validate=sub.add_parser("validate"); validate.add_argument("registry"); validate.add_argument("--schema",default=None)
+    validate.add_argument("--event-store",required=True,help="Existing NCVES event-store database; create it explicitly first")
     artifact=sub.add_parser("compare-artifact-input")
     artifact.add_argument("path"); artifact.add_argument("--expected-sha256",required=True)
     artifact.add_argument("--source-revision",required=True); artifact.add_argument("--expected-source-revision",required=True)
@@ -27,17 +28,27 @@ def main(argv=None) -> int:
     github_artifact.add_argument("--artifact-name",required=True)
     github_artifact.add_argument("--expected-source-sha",required=True)
     github_artifact.add_argument("--workflow-identity",required=True)
+    event_create=sub.add_parser("event-store-create")
+    event_create.add_argument("--db",required=True,help="New persistent local filesystem path; existing files are never initialized")
     event_verify=sub.add_parser("event-store-verify")
-    event_verify.add_argument("--db",required=True,help="Persistent local filesystem path to the NCVES SQLite database")
+    event_verify.add_argument("--db",required=True,help="Existing NCVES SQLite database; verification is read-only")
     event_recover=sub.add_parser("event-store-recover")
     event_recover.add_argument("--db",required=True,help="Persistent local filesystem path to the NCVES SQLite database")
     args=parser.parse_args(argv)
+    if args.command=="event-store-create":
+        try:
+            SQLiteEventStore.create_new(args.db)
+        except (EventStoreError, OSError, ValueError, sqlite3.Error) as exc:
+            print(f"NCVES_EVENT_STORE_CREATE_ERROR: {type(exc).__name__}: {exc}",file=sys.stderr)
+            return 2
+        print(f"NCVES_EVENT_STORE_CREATED path={args.db}")
+        return 0
     if args.command in {"event-store-verify","event-store-recover"}:
         if not Path(args.db).is_file():
             print(f"NCVES_EVENT_STORE_ERROR: database file does not exist: {args.db}",file=sys.stderr)
             return 2
         try:
-            store=SQLiteEventStore(args.db)
+            store=SQLiteEventStore.open_existing(args.db)
             result=store.verify() if args.command=="event-store-verify" else store.recover()
         except (EventStoreError, OSError, ValueError, sqlite3.Error) as exc:
             print(f"NCVES_EVENT_STORE_ERROR: {type(exc).__name__}: {exc}",file=sys.stderr)
@@ -81,13 +92,17 @@ def main(argv=None) -> int:
             authority_resolver=GitHubActionsAuthorityResolver(repository,token)
             artifact_resolver=GitHubArtifactBytesResolver(repository,token)
             archive_resolver=EAXArchiveAdapter(GitHubReadOnlySourceAdapter(repository,token)).verify_binding
-        errors=validate_file(args.registry,args.schema,authority_resolver=authority_resolver,
-                             artifact_bytes_resolver=artifact_resolver,archive_resolver=archive_resolver)
+        store=SQLiteEventStore.open_existing(args.event_store)
+        runtime=NCVESRuntimeService(store)
+        errors,event=runtime.validate_registry_file(args.registry,args.schema,
+            authority_resolver=authority_resolver,artifact_bytes_resolver=artifact_resolver,
+            archive_resolver=archive_resolver)
     except Exception as exc:
         print(f"VALIDATION_ERROR: {type(exc).__name__}: {exc}",file=sys.stderr); return 2
     if errors:
         for error in errors: print(error,file=sys.stderr)
         print(f"NCVES_VALIDATION_FAIL errors={len(errors)}"); return 1
+    print(f"NCVES_RUNTIME_PERSISTED event_id={event['event_id']} sequence={event['sequence']} idempotent={str(event['idempotent']).lower()}")
     print("NCVES_VALIDATION_PASS"); return 0
 
 if __name__=="__main__": raise SystemExit(main())

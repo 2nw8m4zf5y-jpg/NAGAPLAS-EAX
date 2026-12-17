@@ -88,27 +88,67 @@ class SQLiteEventStore:
 
     def __init__(self, path: str | Path, *, busy_timeout_ms: int = 5000,
                  fault_hook: Callable[[str], None] | None = None):
+        self._configure(path, busy_timeout_ms, fault_hook)
+        if not self.path.is_file():
+            raise StoreCorruptionError(f"Existing event-store database does not exist: {self.path}")
+        self._validate_existing()
+
+    def _configure(self, path: str | Path, busy_timeout_ms: int,
+                   fault_hook: Callable[[str], None] | None) -> None:
         raw_path = str(path)
         if raw_path == ":memory:" or raw_path.startswith("file:"):
             raise ValueError("A durable local filesystem database path is required")
         if busy_timeout_ms < 0:
             raise ValueError("busy_timeout_ms must be non-negative")
         self.path = Path(raw_path).expanduser().resolve()
-        self.path.parent.mkdir(parents=True, exist_ok=True)
         self.busy_timeout_ms = busy_timeout_ms
         self._fault_hook = fault_hook
-        self._initialize()
 
-    def _connect(self) -> sqlite3.Connection:
-        connection = sqlite3.connect(
-            str(self.path), timeout=self.busy_timeout_ms / 1000,
-            isolation_level=None,
-        )
+    @classmethod
+    def create_new(cls, path: str | Path, *, busy_timeout_ms: int = 5000,
+                   fault_hook: Callable[[str], None] | None = None) -> "SQLiteEventStore":
+        instance = cls.__new__(cls)
+        instance._configure(path, busy_timeout_ms, fault_hook)
+        if instance.path.exists():
+            raise FileExistsError(f"Refusing to initialize an existing database: {instance.path}")
+        instance.path.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            instance._initialize()
+            instance._validate_existing()
+        except Exception:
+            for suffix in ("", "-wal", "-shm"):
+                try:
+                    Path(str(instance.path) + suffix).unlink(missing_ok=True)
+                except OSError:
+                    pass
+            raise
+        return instance
+
+    @classmethod
+    def open_existing(cls, path: str | Path, *, busy_timeout_ms: int = 5000,
+                      fault_hook: Callable[[str], None] | None = None) -> "SQLiteEventStore":
+        return cls(path, busy_timeout_ms=busy_timeout_ms, fault_hook=fault_hook)
+
+    def _connect(self, *, readonly: bool = False) -> sqlite3.Connection:
+        target = self.path.as_uri() + "?mode=ro" if readonly else str(self.path)
+        connection = sqlite3.connect(target, uri=readonly,
+            timeout=self.busy_timeout_ms / 1000, isolation_level=None)
         connection.row_factory = sqlite3.Row
         connection.execute("PRAGMA foreign_keys = ON")
         connection.execute(f"PRAGMA busy_timeout = {int(self.busy_timeout_ms)}")
         connection.execute("PRAGMA synchronous = FULL")
         return connection
+
+    def _validate_existing(self) -> None:
+        connection = self._connect(readonly=True)
+        try:
+            connection.execute("BEGIN")
+            self._check_database(connection)
+            connection.rollback()
+        except sqlite3.DatabaseError as exc:
+            raise StoreCorruptionError(f"Unrecognized or malformed event-store database: {exc}") from exc
+        finally:
+            connection.close()
 
     def _initialize(self) -> None:
         connection = self._connect()
@@ -148,6 +188,12 @@ class SQLiteEventStore:
                     )
                 """)
                 connection.execute("CREATE INDEX IF NOT EXISTS events_stream_event ON events(stream_id, event_id)")
+                connection.execute("""CREATE TRIGGER IF NOT EXISTS events_no_update
+                    BEFORE UPDATE ON events
+                    BEGIN SELECT RAISE(ABORT, 'NCVES event history is immutable'); END""")
+                connection.execute("""CREATE TRIGGER IF NOT EXISTS events_no_delete
+                    BEFORE DELETE ON events
+                    BEGIN SELECT RAISE(ABORT, 'NCVES event history is immutable'); END""")
                 connection.execute(f"PRAGMA application_id = {APPLICATION_ID}")
                 connection.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
                 connection.commit()
@@ -160,6 +206,35 @@ class SQLiteEventStore:
             raise
         finally:
             connection.close()
+
+    @staticmethod
+    def _validate_schema(connection: sqlite3.Connection) -> None:
+        application_id = int(connection.execute("PRAGMA application_id").fetchone()[0])
+        user_version = int(connection.execute("PRAGMA user_version").fetchone()[0])
+        if application_id != APPLICATION_ID:
+            raise StoreCorruptionError(f"Incorrect event-store application_id: {application_id}")
+        if user_version != SCHEMA_VERSION:
+            raise StoreCorruptionError(f"Unsupported event-store schema version: {user_version}")
+        tables = {row[0] for row in connection.execute(
+            "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"
+        ).fetchall()}
+        required = {"streams", "events"}
+        if not required.issubset(tables):
+            raise StoreCorruptionError(f"Required event-store tables are missing: {sorted(required - tables)}")
+        columns = {
+            "streams": {"stream_id", "version", "head_hash", "state_json", "updated_at"},
+            "events": {"stream_id", "sequence", "event_id", "event_type", "payload_json",
+                       "state_after_json", "previous_hash", "event_hash", "created_at"},
+        }
+        for table, expected in columns.items():
+            actual = {row[1] for row in connection.execute(f"PRAGMA table_info({table})").fetchall()}
+            if not expected.issubset(actual):
+                raise StoreCorruptionError(f"Malformed {table} table; missing columns: {sorted(expected - actual)}")
+        triggers = {row[0] for row in connection.execute(
+            "SELECT name FROM sqlite_master WHERE type='trigger'"
+        ).fetchall()}
+        if not {"events_no_update", "events_no_delete"}.issubset(triggers):
+            raise StoreCorruptionError("Event-store immutability triggers are missing")
 
     def _inject(self, stage: str) -> None:
         if self._fault_hook is not None:
@@ -242,10 +317,12 @@ class SQLiteEventStore:
                     raise StoreBusyError(str(exc)) from exc
                 raise
             try:
+                self._check_database(connection)
                 existing = connection.execute(
                     "SELECT * FROM events WHERE event_id = ?", (event_id,)
                 ).fetchone()
                 if existing is not None:
+                    self._validate_stream(connection, existing["stream_id"])
                     same = (
                         existing["stream_id"] == stream_id
                         and existing["event_type"] == event_type
@@ -259,10 +336,7 @@ class SQLiteEventStore:
                     connection.rollback()
                     return result
 
-                stream = connection.execute(
-                    "SELECT version, head_hash, state_json FROM streams WHERE stream_id = ?",
-                    (stream_id,),
-                ).fetchone()
+                stream = self._validate_stream(connection, stream_id)
                 if stream is None:
                     if expected_version != 0:
                         raise ConcurrencyConflict(
@@ -313,6 +387,7 @@ class SQLiteEventStore:
                 if updated.rowcount != 1:
                     raise ConcurrencyConflict(f"Stream {stream_id} compare-and-swap failed")
                 self._inject("after_stream_update")
+                self._inject("before_commit")
                 connection.commit()
                 result = {
                     "stream_id": stream_id, "sequence": sequence, "event_id": event_id,
@@ -360,7 +435,28 @@ class SQLiteEventStore:
         return expected_sequence - 1, previous_hash, last_state_json
 
     @staticmethod
+    def _validate_stream(connection: sqlite3.Connection, stream_id: str) -> sqlite3.Row | None:
+        stream = connection.execute(
+            "SELECT stream_id, version, head_hash, state_json, updated_at FROM streams WHERE stream_id = ?",
+            (stream_id,),
+        ).fetchone()
+        if stream is None:
+            return None
+        rows = connection.execute("SELECT * FROM events WHERE stream_id = ? ORDER BY sequence", (stream_id,)).fetchall()
+        version, head_hash, last_state_json = SQLiteEventStore._checked_events(rows, stream_id)
+        state_json = stream["state_json"]
+        _decode_canonical(state_json, "stream state")
+        if int(stream["version"]) != version or stream["head_hash"] != head_hash:
+            raise StoreCorruptionError(f"Stream projection identity mismatch: {stream_id}")
+        if last_state_json is not None and state_json != last_state_json:
+            raise StoreCorruptionError(f"Stream projection state mismatch: {stream_id}")
+        if last_state_json is None and (version != 0 or head_hash != GENESIS_HASH):
+            raise StoreCorruptionError(f"Empty stream has invalid head: {stream_id}")
+        return stream
+
+    @staticmethod
     def _check_database(connection: sqlite3.Connection) -> None:
+        SQLiteEventStore._validate_schema(connection)
         result = connection.execute("PRAGMA integrity_check").fetchall()
         if len(result) != 1 or result[0][0] != "ok":
             raise StoreCorruptionError(f"SQLite integrity_check failed: {[row[0] for row in result]}")
@@ -369,7 +465,8 @@ class SQLiteEventStore:
             raise StoreCorruptionError("SQLite foreign_key_check found orphaned rows")
 
     def verify(self) -> dict[str, int]:
-        connection = self._connect()
+        """Verify an existing store using a read-only SQLite connection."""
+        connection = self._connect(readonly=True)
         try:
             connection.execute("BEGIN")
             self._check_database(connection)
