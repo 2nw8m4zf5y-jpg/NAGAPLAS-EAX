@@ -1,4 +1,4 @@
-"""Dependency-aware evidence freshness recomputation."""
+"""Dependency-aware evidence freshness recomputation and persistence."""
 from __future__ import annotations
 import copy
 from typing import Any
@@ -36,3 +36,44 @@ def apply_evidence_freshness(registry: dict[str, Any]) -> dict[str, Any]:
     for evidence in updated["records"]["evidence"]:
         evidence["freshness_status"]=statuses[evidence["id"]]
     return updated
+
+
+def persist_evidence_freshness(registry: dict[str, Any], store, *, stream_id: str,
+                               event_id: str, expected_version: int) -> tuple[dict[str, Any],dict[str, Any]]:
+    """Persist a revision-bound freshness result as an immutable event."""
+    updated = apply_evidence_freshness(registry)
+    statuses = compute_evidence_freshness(updated)
+    sources = {
+        source["id"]: {
+            "source_revision": source["source_revision"],
+            "blob_identity": source["blob_identity"],
+            "source_status": source.get("source_status"),
+        }
+        for source in updated["records"]["sources"]
+    }
+    payload = {"evidence_freshness": statuses, "source_bindings": sources}
+    snapshot = store.get_stream(stream_id)
+    if snapshot is None:
+        if expected_version != 0:
+            from .event_store import ConcurrencyConflict
+            raise ConcurrencyConflict(f"Freshness stream does not exist; expected version {expected_version}")
+        state_before = {}
+        initial_state = {}
+    else:
+        state_before = snapshot["state"]
+        initial_state = None
+    state_after = {
+        "evidence_freshness": statuses,
+        "source_bindings": sources,
+    }
+    event = store.append_event(
+        stream_id=stream_id,
+        event_id=event_id,
+        event_type="EVIDENCE_FRESHNESS_RECOMPUTED",
+        payload=payload,
+        state_after=state_after,
+        expected_version=expected_version,
+        initial_state=initial_state,
+        expected_state=state_before if snapshot is not None else None,
+    )
+    return updated, event

@@ -4,6 +4,7 @@ import os
 import sys
 from .registry import validate_file
 from .integrity import read_artifact_bytes, verify_artifact_bytes, GitHubArtifactBytesResolver
+from .event_store import SQLiteEventStore, EventStoreError
 
 
 def main(argv=None) -> int:
@@ -24,7 +25,23 @@ def main(argv=None) -> int:
     github_artifact.add_argument("--artifact-name",required=True)
     github_artifact.add_argument("--expected-source-sha",required=True)
     github_artifact.add_argument("--workflow-identity",required=True)
+    event_verify=sub.add_parser("event-store-verify")
+    event_verify.add_argument("--db",required=True,help="Persistent local filesystem path to the NCVES SQLite database")
+    event_recover=sub.add_parser("event-store-recover")
+    event_recover.add_argument("--db",required=True,help="Persistent local filesystem path to the NCVES SQLite database")
     args=parser.parse_args(argv)
+    if args.command in {"event-store-verify","event-store-recover"}:
+        try:
+            store=SQLiteEventStore(args.db)
+            result=store.verify() if args.command=="event-store-verify" else store.recover()
+        except (EventStoreError, OSError, ValueError) as exc:
+            print(f"NCVES_EVENT_STORE_ERROR: {type(exc).__name__}: {exc}",file=sys.stderr)
+            return 2
+        if args.command=="event-store-verify":
+            print(f"NCVES_EVENT_STORE_VERIFIED streams={result['streams_checked']} events={result['events_checked']}")
+        else:
+            print(f"NCVES_EVENT_STORE_RECOVERED streams={result['streams_checked']} events={result['events_checked']} projections_rebuilt={result['projections_rebuilt']}")
+        return 0
     token,repository=os.environ.get("GITHUB_TOKEN"),os.environ.get("GITHUB_REPOSITORY")
     if args.command=="verify-previous-github-artifact":
         if not token or not repository:
