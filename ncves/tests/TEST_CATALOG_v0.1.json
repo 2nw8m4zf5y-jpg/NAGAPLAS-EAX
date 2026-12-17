@@ -2309,6 +2309,503 @@
         "Artifact ID and GitHub digest",
         "Job conclusion and live resolver output"
       ]
+    },
+    {
+      "test_id": "NCVES-T-083",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_persists_hash_chained_events_and_reopens",
+      "test_level": "UNIT",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_event_store_persists_hash_chained_events_and_reopens through the fail-closed unittest gate"
+      ],
+      "expected_result": "Persist and reopen a hash-chained event stream; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-084",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_duplicate_event_is_idempotent",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_event_store_duplicate_event_is_idempotent through the fail-closed unittest gate"
+      ],
+      "expected_result": "Retry an identical event ID idempotently; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-085",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_rejects_reused_event_id_with_different_payload",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_event_store_rejects_reused_event_id_with_different_payload through the fail-closed unittest gate"
+      ],
+      "expected_result": "Reject event ID reuse with different content; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-086",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_rejects_stale_expected_version",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_event_store_rejects_stale_expected_version through the fail-closed unittest gate"
+      ],
+      "expected_result": "Reject a stale expected stream version; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-087",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_serializes_concurrent_writers_with_compare_and_swap",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_event_store_serializes_concurrent_writers_with_compare_and_swap through the fail-closed unittest gate"
+      ],
+      "expected_result": "Serialize concurrent writers with compare-and-swap; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-088",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_rolls_back_failure_after_event_insert",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_event_store_rolls_back_failure_after_event_insert through the fail-closed unittest gate"
+      ],
+      "expected_result": "Rollback event insertion on interrupted transaction; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-089",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_rolls_back_failure_after_projection_update",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_event_store_rolls_back_failure_after_projection_update through the fail-closed unittest gate"
+      ],
+      "expected_result": "Rollback state projection update on interrupted transaction; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-090",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_retry_recovers_commit_after_acknowledgement_loss",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_event_store_retry_recovers_commit_after_acknowledgement_loss through the fail-closed unittest gate"
+      ],
+      "expected_result": "Recover committed event after acknowledgement loss; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-091",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_recovery_rebuilds_stale_projection_from_valid_log",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_event_store_recovery_rebuilds_stale_projection_from_valid_log through the fail-closed unittest gate"
+      ],
+      "expected_result": "Rebuild a stale projection from a verified immutable log; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-092",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_fails_closed_on_hash_chain_tampering",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_event_store_fails_closed_on_hash_chain_tampering through the fail-closed unittest gate"
+      ],
+      "expected_result": "Reject event payload tampering through hash-chain verification; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-093",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_fails_closed_on_missing_event_sequence",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_event_store_fails_closed_on_missing_event_sequence through the fail-closed unittest gate"
+      ],
+      "expected_result": "Reject a missing event sequence during recovery; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-094",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_rejects_nonfinite_json",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_event_store_rejects_nonfinite_json through the fail-closed unittest gate"
+      ],
+      "expected_result": "Reject non-finite values in canonical event JSON; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-095",
+      "requirement_refs": [
+        "NBR-011"
+      ],
+      "test_method": "test_event_store_rejects_non_durable_memory_database",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_event_store_rejects_non_durable_memory_database through the fail-closed unittest gate"
+      ],
+      "expected_result": "Reject in-memory databases as durable stores; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-096",
+      "requirement_refs": [
+        "NBR-005",
+        "NBR-011"
+      ],
+      "test_method": "test_lifecycle_transition_is_authenticated_and_persisted_atomically",
+      "test_level": "UNIT",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_lifecycle_transition_is_authenticated_and_persisted_atomically through the fail-closed unittest gate"
+      ],
+      "expected_result": "Authenticate and atomically persist finding lifecycle transition; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-097",
+      "requirement_refs": [
+        "NBR-005",
+        "NBR-011"
+      ],
+      "test_method": "test_lifecycle_transition_rejects_unauthenticated_actor_without_persistence",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_lifecycle_transition_rejects_unauthenticated_actor_without_persistence through the fail-closed unittest gate"
+      ],
+      "expected_result": "Reject unauthenticated lifecycle transition without persistence; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-098",
+      "requirement_refs": [
+        "NBR-005",
+        "NBR-011"
+      ],
+      "test_method": "test_lifecycle_transition_retry_is_idempotent_after_lost_acknowledgement",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_lifecycle_transition_retry_is_idempotent_after_lost_acknowledgement through the fail-closed unittest gate"
+      ],
+      "expected_result": "Make lifecycle retry idempotent after lost acknowledgement; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-099",
+      "requirement_refs": [
+        "NBR-006",
+        "NBR-011"
+      ],
+      "test_method": "test_evidence_freshness_recomputation_is_persisted_as_an_event",
+      "test_level": "UNIT",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "SQLite database is created in an isolated temporary local directory",
+        "No individual contract content is used"
+      ],
+      "input_fixture": "Synthetic event stream, lifecycle state, or NCVES-owned registry fixture with controlled SQLite fault injection",
+      "procedure": [
+        "Execute test_evidence_freshness_recomputation_is_persisted_as_an_event through the fail-closed unittest gate"
+      ],
+      "expected_result": "Persist evidence freshness recomputation as an immutable event; immutable event history and the current projection remain consistent.",
+      "failure_condition": "A partial write is visible, a stale writer overwrites newer state, an invalid hash chain is accepted, or a retry duplicates or changes an event.",
+      "oracle": "Independent SQLite row inspection, exact expected sequence/version/state, canonical JSON comparison, and independently recomputed SHA-256 event-chain digest.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14, SQLite from the runner; temporary local filesystem database.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
     }
   ]
 }

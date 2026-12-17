@@ -9,13 +9,13 @@
 
 | Capability | Mandate / gate | Current disposition | Evidence boundary and remaining work |
 |---|---|---|---|
-| Durable event store | §12, Gate 9 | REQUIRED BEFORE GATE 9 / NOT IMPLEMENTED | Registry history is file data, not a durable append-only event service. A storage authority and write path must be approved and implemented. |
-| Atomic persistence | §12, Gate 9 | REQUIRED BEFORE GATE 9 / NOT IMPLEMENTED | Git commit/ref updates can provide atomic branch-head movement, but NCVES has no event append service using compare-and-swap and read-back. |
-| Concurrent updates | §12, §15 | REQUIRED BEFORE GATE 9 / NOT IMPLEMENTED | No runtime append conflict detection, expected-head lease, idempotency key or bounded retry protocol is implemented. |
-| Crash recovery | §12, §15, Gate 9 | REQUIRED BEFORE GATE 9 / NOT IMPLEMENTED | No NCVES recovery scanner or durable transaction journal exists. |
-| Partial-write recovery | §12, §15, Gate 9 | REQUIRED BEFORE GATE 9 / NOT IMPLEMENTED | No persistent idempotency/reconciliation mechanism exists for a crash between object creation and branch-ref advancement. |
+| Durable event store | §12, Gate 9 | IMPLEMENTED_NOT_VERIFIED | ncves/engine/event_store.py adds SQLite WAL storage, append-only per-stream events, global idempotency IDs, canonical JSON and SHA-256 hash chains. Runtime durability depends on an explicitly persistent local filesystem; multi-host storage is not supported. |
+| Atomic persistence | §12, Gate 9 | IMPLEMENTED_NOT_VERIFIED | Event insertion and materialized stream projection update run in one BEGIN IMMEDIATE transaction with WAL and synchronous FULL. Fault-injection tests cover interruption before commit. |
+| Concurrent updates | §12, §15 | IMPLEMENTED_NOT_VERIFIED | Expected stream version/state compare-and-swap, SQLite writer serialization, global event-ID idempotency and conflict rejection are implemented. Concurrent-writer and stale-version tests are added. |
+| Crash recovery | §12, §15, Gate 9 | IMPLEMENTED_NOT_VERIFIED | SQLite WAL recovery plus verify()/recover() check database integrity and event hash chains, and reconstruct stale projections only from verified committed history. |
+| Partial-write recovery | §12, §15, Gate 9 | IMPLEMENTED_NOT_VERIFIED | Event and projection writes are one transaction. Pre-commit fault injection verifies rollback; post-commit lost acknowledgement retries resolve by exact event ID and content. Missing sequence or tampered history fails closed. |
 | Generic read-only source adapter | NCVES-003, Phase A boundary | REQUIRED BEFORE PHASE B / IMPLEMENTED_NOT_VERIFIED | `GitHubReadOnlySourceAdapter` requires an exact 40-character commit SHA, validates the requested path and returns exact bytes plus Git blob SHA. Cross-repository authorization and large-file fallback remain unverified. |
-| Evidence freshness recomputation | §7, §15, Gate 9 | REQUIRED BEFORE PHASE B / IMPLEMENTED_NOT_VERIFIED | Freshness is recomputed from source revision/blob bindings. `apply_evidence_freshness` returns a new in-memory registry; durable persistence of invalidation is not implemented. |
+| Evidence freshness recomputation | §7, §15, Gate 9 | IMPLEMENTED_NOT_VERIFIED | Freshness is recomputed from source revision/blob bindings and persist_evidence_freshness appends a revision-bound EVIDENCE_FRESHNESS_RECOMPUTED event. Registry source records are not silently rewritten. |
 | Evidence provenance | §7, §12, §16 | REQUIRED NOW / VERIFIED for GitHub Actions artifact path | Registry source/commit bindings, authenticated run identity and actual archive-byte verification are exercised live. Run #86's resolver selected completed run #85 on the same workflow/branch and verified its artifact digest and source SHA. Broader cross-repository authorization and non-GitHub source provenance are outside this live test. |
 | Formal / semantic verification | §11 | DEFERRED / HUMAN_REVIEWED | Cycle justification now has structured rationale, scope, consequence and current evidence references. Semantic sufficiency is not machine-claimed; it requires human review. No AI confidence is treated as proof. |
 | Cross-source verification | Layer 8, NCVES-014 | OUT OF CURRENT SCOPE | Mandate §10 keeps Layer 8 dormant until the owner selects scope. No individual contract was selected or analyzed. |
@@ -44,9 +44,20 @@ These are machine-checkable structural conditions only. They do not prove that t
 
 ## 4. Gate consequences
 
-The current remediation can be submitted for independent re-audit of the code-level findings after exact-SHA CI completes. It cannot be described as full Bootstrap acceptance while the durable event store, atomic persistence, concurrency, crash recovery and partial-write recovery remain unimplemented. Gate 9 and the downstream self-conformance / delivery readiness gates therefore remain open.
+The five previously missing persistence capabilities now have a concrete research implementation and adversarial tests. Their status remains IMPLEMENTED_NOT_VERIFIED until the exact feature-branch head passes CI and an independent auditor reproduces the recovery, concurrency and failure-injection tests. Gate 9 remains open pending those checks, independent audit and confirmation that a deployment supplies a persistent local filesystem. The SQLite implementation is not a multi-host runtime service and is not production-approved.
 
-## 5. Explicit exclusions
+## 5. Persistence and recovery invariants
+
+1. An event ID is globally unique. An exact retry is idempotent; different content under the same ID is rejected.
+2. Event sequence starts at one per stream and is contiguous. Each event hash binds canonical payload, state-after snapshot, timestamp, stream identity, sequence and predecessor hash.
+3. Event insertion and current stream projection update commit in one SQLite transaction.
+4. A writer must provide the expected stream version and, when loaded, the expected previous state. A stale writer never overwrites a newer version.
+5. A pre-commit interruption rolls back both event and projection. A post-commit acknowledgement loss is recovered by retrying the same event ID.
+6. Recovery may rebuild a stale projection only after the complete event chain verifies. Missing events, sequence gaps, invalid JSON, or hash mismatches fail closed and immutable event rows are never rewritten.
+7. WAL mode, synchronous FULL, foreign keys and a bounded busy timeout are configured. WAL requires a supported local filesystem.
+8. CI uses ephemeral runner storage only to exercise behavior. It does not prove that a deployed path survives runner/host destruction. No shared multi-host store, backup/replication service, signed attestation or production retention policy is claimed.
+
+## 6. Explicit exclusions
 
 - No individual NAGAPLAS contract was selected, enumerated or substantively analyzed.
 - Documents/contracts/canonical/, ADR-006, NCGS, main, Independent Auditor plugin and repository security settings were not modified.

@@ -11,6 +11,7 @@ import unittest
 from ncves.engine.event_store import (
     ConcurrencyConflict,
     EventStoreError,
+    GENESIS_HASH,
     IdempotencyConflict,
     SQLiteEventStore,
     StoreCorruptionError,
@@ -47,7 +48,7 @@ class EventStoreTests(unittest.TestCase):
         events = reopened.read_events("finding:FND-001")
         self.assertEqual(len(events), 1)
         self.assertEqual(events[0]["event_hash"], first["event_hash"])
-        self.assertEqual(events[0]["previous_hash"], reopened.get_stream("finding:FND-001")["head_hash"] if False else events[0]["previous_hash"])
+        self.assertEqual(events[0]["previous_hash"], GENESIS_HASH)
         self.assertEqual(reopened.get_stream("finding:FND-001")["state"], {"status": "OPEN"})
         self.assertEqual(reopened.verify(), {"streams_checked": 1, "events_checked": 1})
 

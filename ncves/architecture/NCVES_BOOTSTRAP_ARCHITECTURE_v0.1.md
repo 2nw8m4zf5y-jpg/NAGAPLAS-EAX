@@ -22,7 +22,7 @@ No content in this directory is an approved normative contract. A schema-valid r
 | Requirement Registry | Typed requirement records and lineage | Schema defined; synthetic fixture |
 | Dependency Engine | Typed edges, references and cycle policy | Deterministic reference/cycle checks implemented |
 | Verification Engine | Schema, registry, reference, authority and lifecycle checks | Initial executable slice |
-| Evidence Store | Evidence identity, commit binding, artifact digest and freshness | Schema defined; persistence adapter not implemented |
+| Evidence Store | Evidence identity, commit binding, artifact digest, freshness and immutable event persistence | SQLite event store, hash chain, atomic projection and freshness-event persistence implemented; CI verification pending |
 | Independent Auditor | Separate review identity and counterexamples | Interface specified; no audit performed |
 | EAX Continuity | Raw transcripts on dedicated archive branch; engineering artifacts under ncves/ | Existing archive protocol remains external |
 | Owner Gate | Owner-only decisions and Phase B authorization | Schema/guard constraints; no owner decision asserted |
@@ -56,7 +56,7 @@ No row above is independently audited. CI results must bind to the exact commit 
 
 The finding lifecycle is append-only. A transition guard is a pure decision function: it does not persist, overwrite, or close records. Engineering may investigate and propose corrections; verification may record test evidence; Auditor alone may assert independent verification; Owner alone may make owner decisions. Evidence-bearing transitions require evidence references. Rejected transitions leave the current state unchanged.
 
-The bootstrap does not provide a production event store, atomic persistence, cryptographic event-chain writer, or concurrency-safe registry service. Those remain explicit implementation work, not implied capabilities.
+The bootstrap now includes a research SQLite event store with append-only per-stream hash chains, atomic event-plus-projection transactions, optimistic version checks, global event-ID idempotency, and recovery verification. It is not a multi-host database, a signed/non-repudiable log, or a production service. Runtime durability depends on a persistent local filesystem path supplied by the deployment host.
 
 ## 6. Evidence and freshness
 
@@ -81,13 +81,13 @@ Engineering implementation and self-tests are not independent audit. The audit r
 - Prohibited cycles fail validation; permitted cycles are not rejected by assumption.
 - Owner-only and Auditor-only transitions are rejected by the pure guard.
 - Missing tools, unexecuted CI, and unavailable external persistence remain NOT EXECUTED or BLOCKED, never PASS.
-- Semantic completeness, natural-language contradiction detection, formal proof, durable event persistence, source ingestion, independent audit, and owner approval are outside this first slice.
+- Semantic completeness, natural-language contradiction detection, formal proof, source ingestion, independent audit, and owner approval remain outside this first slice. The new event-store implementation still requires exact-SHA CI and independent audit; no production persistence path is configured.
 
 ## 10. Next bounded increments
 
 1. Execute the bootstrap suite on the exact branch head and correct any failures.
 2. Add machine-readable verification reports with source/fixture/commit binding.
-3. Add immutable finding and decision event serialization plus interrupted-write recovery tests.
+3. Integrate the SQLite event store with authenticated finding lifecycle transitions and persist evidence-freshness invalidation as immutable events.
 4. Add dependency-aware evidence freshness evaluation.
 5. Add a generic, read-only source adapter that accepts only owner-selected source identities; do not activate it for individual contracts during Phase A.
 6. Add independent Auditor challenge and record its actual result.
