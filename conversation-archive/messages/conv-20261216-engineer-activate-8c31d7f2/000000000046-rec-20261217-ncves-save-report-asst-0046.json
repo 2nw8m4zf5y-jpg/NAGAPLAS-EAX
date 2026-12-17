@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261217-ncves-save-report-asst-0046",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261217-ncves-save-report-45",
+  "sequence": 46,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-17T07:28:45.239Z",
+  "previous_record_id": "rec-20261217-ncves-save-report-user-0045",
+  "previous_record_blob_sha": "0355743f60c0d2863bbfc5d13b5e4d0d6cf16870",
+  "content_format": "text/markdown",
+  "content": "Отчёт сохранён и проверен чтением обратно из GitHub.\n\n**Файл:** [NCVES_PERSISTENCE_RECOVERY_INDEPENDENT_AUDIT_v0.2.md](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/blob/research/ncves-bootstrap/ncves/%D0%BE%D1%82%D1%87%D0%B5%D1%82%20%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%BE%D1%80%D0%B0/NCVES_PERSISTENCE_RECOVERY_INDEPENDENT_AUDIT_v0.2.md)\n\n- Репозиторий: `2nw8m4zf5y-jpg/NAGAPLAS-EAX`\n- Папка: `ncves/отчет аудитора/`\n- Ветка: `research/ncves-bootstrap`\n- Commit: `bd950005afddfd107f34d9225c229a38cd438cf4`\n- Blob SHA: `79f15b00e1cc6d0a21b3eab32277961b1a59cb15`\n- Read-back: **VERIFIED**, содержимое и blob SHA совпали.\n- Проверенный PR HEAD остался `226357ec3cd4a53c260a920fdece92f929943a63`.\n\nВажное последствие: отчёт опубликован в существующей research/base-ветке, поэтому её head продвинут. PR #162 остался на том же feature HEAD; код, тесты и workflow не менялись. GitHub PR metadata по-прежнему показывает base SHA `ef9ae7f8a6e13702394ac4b6df86fe68ac70457d`, тогда как живая research-ветка уже на `bd950005afddfd107f34d9225c229a38cd438cf4`. Это расхождение base metadata сохранено как наблюдение, не скрыто. Gate 9 остаётся **BLOCKED / NOT PASSED**."
+}
