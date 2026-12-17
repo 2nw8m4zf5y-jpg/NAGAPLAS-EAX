@@ -3493,6 +3493,376 @@
       "test_id": null
     },
     {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "20",
+      "source_locator": {
+        "line": 606,
+        "heading": "## 20. Initial adoption plan"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "21",
+      "source_locator": {
+        "line": 622,
+        "heading": "## 21. Open issues at Rev0.1"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "22",
+      "source_locator": {
+        "line": 635,
+        "heading": "## 22. Approval record"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "23",
+      "source_locator": {
+        "line": 651,
+        "heading": "## 23. Change history"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "24",
+      "source_locator": {
+        "line": 664,
+        "heading": "## 24. Rev0.2.0 normative amendment register"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "24.1",
+      "source_locator": {
+        "line": 668,
+        "heading": "### 24.1 Amendment to §2: contract language"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "24.2",
+      "source_locator": {
+        "line": 674,
+        "heading": "### 24.2 Amendment to §6: typed graph and lifecycle integrity"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "24.3",
+      "source_locator": {
+        "line": 690,
+        "heading": "### 24.3 Amendment to §8: lifecycle state machine"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "24.4",
+      "source_locator": {
+        "line": 721,
+        "heading": "### 24.4 Amendment to §11: metadata and deterministic hashing"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "24.5",
+      "source_locator": {
+        "line": 738,
+        "heading": "### 24.5 Amendment to §12: evidence bundle and revocation"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "24.6",
+      "source_locator": {
+        "line": 752,
+        "heading": "### 24.6 Amendment to §14: baseline and revision identity"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "24.7",
+      "source_locator": {
+        "line": 760,
+        "heading": "### 24.7 Amendment to §17: revocation control"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "24.8",
+      "source_locator": {
+        "line": 766,
+        "heading": "### 24.8 Amendment to §18: AI provenance, human attestation and delegation"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "24.9",
+      "source_locator": {
+        "line": 780,
+        "heading": "### 24.9 Additional NCGS acceptance criteria"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "24.10",
+      "source_locator": {
+        "line": 796,
+        "heading": "### 24.10 Initial NCGS bootstrap exception"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "24.11",
+      "source_locator": {
+        "line": 806,
+        "heading": "### 24.11 Adoption and operational limitations"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "25",
+      "source_locator": {
+        "line": 812,
+        "heading": "## 25. Rev0.2.0 approval record"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "26",
+      "source_locator": {
+        "line": 830,
+        "heading": "## 26. Rev0.3.0 amendment — Initial observed contract inventory and tree"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "26.1",
+      "source_locator": {
+        "line": 832,
+        "heading": "### 26.1 Inventory snapshot scope and provenance"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "26.2",
+      "source_locator": {
+        "line": 848,
+        "heading": "### 26.2 Contract tree"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "26.3",
+      "source_locator": {
+        "line": 911,
+        "heading": "### 26.3 Observed contract register"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "26.4",
+      "source_locator": {
+        "line": 930,
+        "heading": "### 26.4 Contract relationships and hierarchy limits"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "26.5",
+      "source_locator": {
+        "line": 944,
+        "heading": "### 26.5 Missing contract families and coverage gaps"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "26.6",
+      "source_locator": {
+        "line": 959,
+        "heading": "### 26.6 Supporting artifacts are not separate contracts"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "26.7",
+      "source_locator": {
+        "line": 971,
+        "heading": "### 26.7 Registry implementation boundary"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "26.8",
+      "source_locator": {
+        "line": 987,
+        "heading": "### 26.8 Required workflow for creating and registering a new contract"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "27",
+      "source_locator": {
+        "line": 1004,
+        "heading": "## 27. Rev0.3.2 revision identity and external lifecycle record"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "28",
+      "source_locator": {
+        "line": 1019,
+        "heading": "## 28. Rev0.3.1 corrective normative amendments"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "28.1",
+      "source_locator": {
+        "line": 1021,
+        "heading": "### 28.1 Clarification to §24.3: initialization and rejected-transition events"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "28.2",
+      "source_locator": {
+        "line": 1032,
+        "heading": "### 28.2 Clarification to §24.4: immutable normative identity"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "28.3",
+      "source_locator": {
+        "line": 1038,
+        "heading": "### 28.3 Clarification to §27: approval evidence is external"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "28.4",
+      "source_locator": {
+        "line": 1042,
+        "heading": "### 28.4 Refinement to NCGS-AC-016"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "28.5",
+      "source_locator": {
+        "line": 1046,
+        "heading": "### 28.5 Evidence and implementation boundary"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "28.6",
+      "source_locator": {
+        "line": 1050,
+        "heading": "### 28.6 Revision provenance"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "29",
+      "source_locator": {
+        "line": 1055,
+        "heading": "## 29. Rev0.3.2 corrective normative amendment"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "29.1",
+      "source_locator": {
+        "line": 1057,
+        "heading": "### 29.1 Amendment to §9: document control and mutable workflow state"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
+      "target_type": "SECTION_OR_SUBSECTION",
+      "target_id": "29.2",
+      "source_locator": {
+        "line": 1065,
+        "heading": "### 29.2 Revision provenance"
+      },
+      "status": "NOT EXECUTED",
+      "test_id": null
+    },
+    {
       "target_type": "NCGS_ACCEPTANCE_CRITERION",
       "target_id": "NCGS-AC-001",
       "source_locator": {
@@ -3658,157 +4028,6 @@
       "test_id": "NCVES-RM-AC-015"
     },
     {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "20",
-      "source_locator": {
-        "line": 606,
-        "heading": "## 20. Initial adoption plan"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "21",
-      "source_locator": {
-        "line": 622,
-        "heading": "## 21. Open issues at Rev0.1"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "22",
-      "source_locator": {
-        "line": 635,
-        "heading": "## 22. Approval record"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "23",
-      "source_locator": {
-        "line": 651,
-        "heading": "## 23. Change history"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "24",
-      "source_locator": {
-        "line": 664,
-        "heading": "## 24. Rev0.2.0 normative amendment register"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "24.1",
-      "source_locator": {
-        "line": 668,
-        "heading": "### 24.1 Amendment to §2: contract language"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "24.2",
-      "source_locator": {
-        "line": 674,
-        "heading": "### 24.2 Amendment to §6: typed graph and lifecycle integrity"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "24.3",
-      "source_locator": {
-        "line": 690,
-        "heading": "### 24.3 Amendment to §8: lifecycle state machine"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "24.4",
-      "source_locator": {
-        "line": 721,
-        "heading": "### 24.4 Amendment to §11: metadata and deterministic hashing"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "24.5",
-      "source_locator": {
-        "line": 738,
-        "heading": "### 24.5 Amendment to §12: evidence bundle and revocation"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "24.6",
-      "source_locator": {
-        "line": 752,
-        "heading": "### 24.6 Amendment to §14: baseline and revision identity"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "24.7",
-      "source_locator": {
-        "line": 760,
-        "heading": "### 24.7 Amendment to §17: revocation control"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "24.8",
-      "source_locator": {
-        "line": 766,
-        "heading": "### 24.8 Amendment to §18: AI provenance, human attestation and delegation"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "24.9",
-      "source_locator": {
-        "line": 780,
-        "heading": "### 24.9 Additional NCGS acceptance criteria"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "NCGS_ACCEPTANCE_CRITERION",
-      "target_id": "NCGS-AC-001",
-      "source_locator": {
-        "line": 782,
-        "section": "19 / 24.9",
-        "text": "The original NCGS-AC-001 through NCGS-AC-015 remain in force. Add the following criteria:"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": "NCVES-RM-AC-001"
-    },
-    {
       "target_type": "NCGS_ACCEPTANCE_CRITERION",
       "target_id": "NCGS-AC-016",
       "source_locator": {
@@ -3884,296 +4103,11 @@
       },
       "status": "NOT EXECUTED",
       "test_id": "NCVES-RM-AC-022"
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "24.10",
-      "source_locator": {
-        "line": 796,
-        "heading": "### 24.10 Initial NCGS bootstrap exception"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "NCGS_ACCEPTANCE_CRITERION",
-      "target_id": "NCGS-AC-018",
-      "source_locator": {
-        "line": 798,
-        "section": "19 / 24.9",
-        "text": "The initial ratification of NCGS Rev0.2.0 MAY use a one-time exception limited to NCGS-AC-018. The owner MAY approve the exact revision only if AC-001 through AC-017 and AC-019 through AC-022 have independently recorded PASS evidence. AC-018 MUST then be completed within 24 hours of owner approval and is a mandatory gate for APPROVED → ACTIVE."
-      },
-      "status": "NOT EXECUTED",
-      "test_id": "NCVES-RM-AC-018"
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "24.11",
-      "source_locator": {
-        "line": 806,
-        "heading": "### 24.11 Adoption and operational limitations"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "25",
-      "source_locator": {
-        "line": 812,
-        "heading": "## 25. Rev0.2.0 approval record"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "26",
-      "source_locator": {
-        "line": 830,
-        "heading": "## 26. Rev0.3.0 amendment — Initial observed contract inventory and tree"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "26.1",
-      "source_locator": {
-        "line": 832,
-        "heading": "### 26.1 Inventory snapshot scope and provenance"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "26.2",
-      "source_locator": {
-        "line": 848,
-        "heading": "### 26.2 Contract tree"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "26.3",
-      "source_locator": {
-        "line": 911,
-        "heading": "### 26.3 Observed contract register"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "26.4",
-      "source_locator": {
-        "line": 930,
-        "heading": "### 26.4 Contract relationships and hierarchy limits"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "26.5",
-      "source_locator": {
-        "line": 944,
-        "heading": "### 26.5 Missing contract families and coverage gaps"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "26.6",
-      "source_locator": {
-        "line": 959,
-        "heading": "### 26.6 Supporting artifacts are not separate contracts"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "26.7",
-      "source_locator": {
-        "line": 971,
-        "heading": "### 26.7 Registry implementation boundary"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "NCGS_ACCEPTANCE_CRITERION",
-      "target_id": "NCGS-AC-001",
-      "source_locator": {
-        "line": 985,
-        "section": "19 / 24.9",
-        "text": "Until those prerequisites are completed, this appendix is the authoritative *observed inventory snapshot for this revision only*, while the canonical generated registry remains `NOT IMPLEMENTED / NOT VERIFIED`. Do not claim NCGS-AC-001, AC-002, AC-004, AC-005 or AC-018 has passed on the strength of this table."
-      },
-      "status": "NOT EXECUTED",
-      "test_id": "NCVES-RM-AC-001"
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "26.8",
-      "source_locator": {
-        "line": 987,
-        "heading": "### 26.8 Required workflow for creating and registering a new contract"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "27",
-      "source_locator": {
-        "line": 1004,
-        "heading": "## 27. Rev0.3.2 revision identity and external lifecycle record"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "28",
-      "source_locator": {
-        "line": 1019,
-        "heading": "## 28. Rev0.3.1 corrective normative amendments"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "28.1",
-      "source_locator": {
-        "line": 1021,
-        "heading": "### 28.1 Clarification to §24.3: initialization and rejected-transition events"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "28.2",
-      "source_locator": {
-        "line": 1032,
-        "heading": "### 28.2 Clarification to §24.4: immutable normative identity"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "28.3",
-      "source_locator": {
-        "line": 1038,
-        "heading": "### 28.3 Clarification to §27: approval evidence is external"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "28.4",
-      "source_locator": {
-        "line": 1042,
-        "heading": "### 28.4 Refinement to NCGS-AC-016"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "NCGS_ACCEPTANCE_CRITERION",
-      "target_id": "NCGS-AC-016",
-      "source_locator": {
-        "line": 1042,
-        "section": "19 / 24.9",
-        "text": "### 28.4 Refinement to NCGS-AC-016"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": "NCVES-RM-AC-016"
-    },
-    {
-      "target_type": "NCGS_ACCEPTANCE_CRITERION",
-      "target_id": "NCGS-AC-016",
-      "source_locator": {
-        "line": 1044,
-        "section": "19 / 24.9",
-        "text": "NCGS-AC-016 includes exhaustive validation of the complete state/event/target matrix, initialization semantics, rejected-transition state preservation, required transition guards and append-only event-chain integrity. Positive and negative fixtures MUST cover every defined transition and every forbidden state/event/target combination. The criterion remains NOT EXECUTED until the complete validator and event-chain evidence are retained."
-      },
-      "status": "NOT EXECUTED",
-      "test_id": "NCVES-RM-AC-016"
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "28.5",
-      "source_locator": {
-        "line": 1046,
-        "heading": "### 28.5 Evidence and implementation boundary"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "NCGS_ACCEPTANCE_CRITERION",
-      "target_id": "NCGS-AC-016",
-      "source_locator": {
-        "line": 1048,
-        "section": "19 / 24.9",
-        "text": "The research candidate schema and independent oracle are supporting research artifacts. Their local test results do not by themselves establish full NCGS-AC-016 conformance. The canonical event-chain verifier, trusted actor/authority registry, event-hash verifier, graph validator and persistent append-only storage remain separate acceptance obligations. No lifecycle state or owner approval is inferred by this amendment."
-      },
-      "status": "NOT EXECUTED",
-      "test_id": "NCVES-RM-AC-016"
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "28.6",
-      "source_locator": {
-        "line": 1050,
-        "heading": "### 28.6 Revision provenance"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "29",
-      "source_locator": {
-        "line": 1055,
-        "heading": "## 29. Rev0.3.2 corrective normative amendment"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "29.1",
-      "source_locator": {
-        "line": 1057,
-        "heading": "### 29.1 Amendment to §9: document control and mutable workflow state"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
-    },
-    {
-      "target_type": "SECTION_OR_SUBSECTION",
-      "target_id": "29.2",
-      "source_locator": {
-        "line": 1065,
-        "heading": "### 29.2 Revision provenance"
-      },
-      "status": "NOT EXECUTED",
-      "test_id": null
     }
   ],
   "coverage_summary": {
     "cg_principles": 10,
-    "ncgs_acceptance_criteria": 28,
+    "ncgs_acceptance_criteria": 22,
     "section_and_subsection_headings": 85,
     "amendment_headings": 27
   }
