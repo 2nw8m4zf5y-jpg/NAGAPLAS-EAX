@@ -30,3 +30,8 @@ On 2026-12-17, the Rev0.3 roadmap candidate was advanced to a separate non-norma
 - F-001…F-008 dispositions and pending Auditor/owner boundaries.
 
 This is an evidence/status synchronization only. The frozen test register and its original source snapshot remain unchanged. No phase/Gate PASS, owner approval, NCGS amendment or Normative Mode activation is implied.
+
+
+## CI evidence synchronization — run #14
+
+CI run #14 (`50066092414`) executed on exact EAX HEAD `ca2123afe4815ec556e1de90788b91bbe6574758`. Regression tests passed 18/18; strict preflight discovered/executed all 250 records and failed exactly four GOV records missing `independent_oracle_required`; readiness mode reported 250 BLOCKED and 0 functional executions. Artifact ID `17121953903` and ZIP SHA-256 `6acb69c8d96a0dce35aab346127238c8ff8334c770abeeefedcc0d8b4b5a3bf8` were independently verified. No frozen-register change or acceptance weakening was made. See `ncves/roadmap-rev03/NCVES_REV03_CI_EVIDENCE_RUN_14_v0.1.md`.

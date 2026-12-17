@@ -70,3 +70,14 @@ All artifact writes are read-back verified before delivery claims.
 - Cross-repository synchronization record: `ncves/roadmap-rev03/NCVES_REV03_ROADMAP_SYNC_REGISTER_v0.1.json`, blob `da4945efc23dd90fdf55dba61ed76fb92bf0c3e0`.
 - Previous Rev0.3 source baseline remains pinned at commit `ce7a1bc96f96a364f51e7656f49a04db9e8757ff`, blob `26466bc925c9cf2a4781671024bd00344413a4fe`. The frozen Master Test Register and original source snapshot manifest are unchanged.
 - The addendum records the 250-test engineering readiness state, fixture and adapter inventory, CI provenance, eight findings, independent review and owner-decision blockers. It does not modify acceptance criteria or normative sources.
+
+
+## CI run #14 — exact synchronized EAX HEAD
+
+- Report: `ncves/roadmap-rev03/NCVES_REV03_CI_EVIDENCE_RUN_14_v0.1.md`.
+- Auditor handoff: `ncves/roadmap-rev03/NCVES_REV03_CI_AUDITOR_HANDOFF_ADDENDUM_v0.1.md`.
+- Workflow run: 50066092414, push event, exact SHA `ca2123afe4815ec556e1de90788b91bbe6574758`, conclusion FAILURE.
+- Regression: 18/18 PASS; strict preflight: 246 PASS / 4 GOV metadata FAIL; readiness-only: 250 BLOCKED, 0 executed.
+- Artifact ID 17121953903; ZIP SHA-256 `6acb69c8d96a0dce35aab346127238c8ff8334c770abeeefedcc0d8b4b5a3bf8`, independently recomputed and matched.
+- All four member hashes and JSON summaries independently checked; details in the report.
+- Documents roadmap Rev0.3.3: commit `18b3b30d9b90de7ad62adbdab673d4f95d1283ab`, blob `f761e4e2474b4a19d09e38d4bef7659f7db32c71`, PR #8 remains DRAFT.

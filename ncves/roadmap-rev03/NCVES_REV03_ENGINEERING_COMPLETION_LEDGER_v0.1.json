@@ -15,7 +15,7 @@
         ".github/workflows/ncves-rev03-preflight.yml"
       ],
       "acceptance": "Regression tests pass; 250 cases discovered; missing mandatory oracle metadata fails rather than silently passing.",
-      "evidence": "18/18 regression tests PASS. Strict preflight 246/250; four expected F-001 failures remain until approved CR/new frozen-register revision."
+      "evidence": "18/18 regression tests PASS. Strict preflight 246/250; four expected F-001 failures remain until approved CR/new frozen-register revision. CI run #14 (50066092414), exact head SHA ca2123afe4815ec556e1de90788b91bbe6574758: regression 18/18 PASS; strict preflight 246 PASS / 4 FAIL (GOV-001…004 missing independent_oracle_required); functional readiness 250 BLOCKED, 0 executed, 0 independently verified. Artifact ID 17121953903, ZIP SHA-256 6acb69c8d96a0dce35aab346127238c8ff8334c770abeeefedcc0d8b4b5a3bf8; member hashes independently recomputed."
     },
     {
       "id": "WP-02",
@@ -47,7 +47,7 @@
         "NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_TEMPLATE_v0.1.json"
       ],
       "acceptance": "Separate discovery, fixture loading, SUT execution, observation, oracle evaluation, evidence persistence and final disposition; fail closed.",
-      "evidence": "Runner readiness CI verified: 250 BLOCKED, 0 executed, 0 independently verified. Runner tests included in 18/18 PASS."
+      "evidence": "Runner readiness CI verified: 250 BLOCKED, 0 executed, 0 independently verified. Runner tests included in 18/18 PASS. CI run #14 (50066092414), exact head SHA ca2123afe4815ec556e1de90788b91bbe6574758: regression 18/18 PASS; strict preflight 246 PASS / 4 FAIL (GOV-001…004 missing independent_oracle_required); functional readiness 250 BLOCKED, 0 executed, 0 independently verified. Artifact ID 17121953903, ZIP SHA-256 6acb69c8d96a0dce35aab346127238c8ff8334c770abeeefedcc0d8b4b5a3bf8; member hashes independently recomputed."
     },
     {
       "id": "WP-05",
