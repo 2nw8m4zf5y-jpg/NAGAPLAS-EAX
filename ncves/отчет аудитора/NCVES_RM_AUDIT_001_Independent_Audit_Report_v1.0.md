@@ -786,4 +786,92 @@ This means the staged architecture and planning structure are worth retaining, b
 Rev0.1 may be accepted only after:
 
 - all HIGH findings are corrected or explicitly rejected by an owner decision with rationale;
-- the mandate version and ID namespace are resolved
+- the mandate version and ID namespace are resolved;
+- every applicable NCGS obligation is traceable;
+- all phases have objective entry/exit criteria;
+- all Gates have finite acceptance oracles and failure statuses;
+- the component map and phase deliverables are consistent;
+- the cycle semantics match NCGS §6;
+- current EAX blockers are reflected accurately;
+- source baselines include exact commit and blob identities;
+- canonical-folder language is consistent with the actual PR/approval state;
+- an independent review verifies the corrected roadmap;
+- the owner explicitly accepts the exact roadmap revision.
+
+A positive audit does not itself approve the roadmap.
+
+## 20. Conditions for preparing Rev0.2
+
+The correction set is structural, not merely editorial. The recommended path is a new immutable roadmap revision, Rev0.2, rather than editing Rev0.1 in place.
+
+Rev0.2 should include:
+1. an explicit controlling-mandate decision and ID migration map;
+2. complete clause-level NCGS traceability;
+3. a phase dependency graph;
+4. phase entry/exit contracts;
+5. Gate 1–12 acceptance specifications;
+6. NCGS-AC-001…022 test/review mapping;
+7. NCVES-001…020 component I/O and acceptance mapping;
+8. EAX finding/evidence baseline;
+9. revision-specific AC-018 sequence;
+10. a versioned change record explaining every correction.
+
+Rev0.1 must remain preserved as the historical candidate.
+
+---
+
+## 21. Auditor self-audit and limitations
+
+1. The Documents sources, PR #8, branch refs, file blobs and relevant EAX artifacts were retrieved through GitHub read operations and checked against exact SHAs.
+2. The audit did not execute the NCVES implementation test suite. This was a roadmap/document audit, not a new implementation audit.
+3. The EAX persistence findings F-007/F-008 and the prior Gate 9 verdict are reported by the inspected EAX audit v0.2. They were not independently reproduced in this mission.
+4. The absence of NCGS metadata/event paths was checked against the live Documents `main` tree. No approval or ACTIVE state was inferred.
+5. The v2.2 EAX mandate is a working research artifact marked NOT APPROVED. It was not treated as a normative replacement for the Documents v1.0 mandate.
+6. The auditor did not decide which mandate the owner should adopt. That remains an owner decision.
+7. No source was modified, no PR was changed, no branch was created, and no commit was written.
+8. This report has not been persisted in NAGAPLAS-EAX because the mission is READ-ONLY and does not authorize repository commits. It is provided as a user-visible artifact.
+
+---
+
+## 22. Final authorization state and handoff
+
+| Item | Final state |
+|---|---|
+| NCVES-RM-AUDIT-001 | COMPLETED within accessible read-only scope |
+| Audit report revision | v1.0 |
+| Overall verdict | B — ACCEPTABLE WITH REQUIRED CORRECTIONS |
+| Roadmap Rev0.1 approval | NOT GRANTED |
+| PR #8 | OPEN / DRAFT / NOT MERGED |
+| NCGS approval | UNKNOWN / NOT VERIFIED |
+| NCGS activation | UNKNOWN / NOT VERIFIED |
+| NCGS-AC-001…022 | NOT EXECUTED in source baseline |
+| Research Mode | NOT AUTHORIZED / NOT VERIFIED |
+| Normative NCVES upgrade | BLOCKED |
+| Report persistence in EAX | NOT PERSISTED — READ-ONLY boundary |
+| Documents/EAX modifications | NONE |
+
+### Next single bounded action
+
+Prepare **NCVES Roadmap Rev0.2 correction specification** from the findings above, preserving Rev0.1 and requiring an owner decision on the v1.0/v2.2 mandate boundary before any component or Gate IDs are treated as the active NCVES namespace.
+
+**Final statement:** Rev0.1 contains the right central idea and a credible high-level sequence. It is not yet sufficiently traceable or executable to serve as the accepted canonical roadmap. Preserve it, correct it under a new revision, and do not activate Research Mode or claim normative conformance from this audit.
+
+---
+
+## Source references
+
+### Documents
+- [NCVES Roadmap Rev0.1 at exact PR head](https://github.com/2nw8m4zf5y-jpg/Documents/blob/4b31f6ac68ace5670d7766883849a557c64b19f3/%D0%B4%D0%BE%D1%80%D0%BE%D0%B6%D0%BD%D1%8B%D0%B5%20%D0%BA%D0%B0%D1%80%D1%82%D1%8B%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%D0%BE%D0%B2/NCVES_Contract_Roadmap_Rev0.1.md)
+- [NCGS Rev0.3.2 at exact Documents main commit](https://github.com/2nw8m4zf5y-jpg/Documents/blob/ecbdbd8784aa63882b3ae900c39596fce8a330b3/contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md)
+- [NCVES original mandate v1.0](https://github.com/2nw8m4zf5y-jpg/Documents/blob/ecbdbd8784aa63882b3ae900c39596fce8a330b3/Prompts/002_NCVES.md)
+- [Documents PR #8](https://github.com/2nw8m4zf5y-jpg/Documents/pull/8)
+
+### NAGAPLAS-EAX
+- [NCVES Architecture Mandate v2.2](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/blob/research/ncves-bootstrap/ncves/NCVES_Architecture_Mandate_v2.2.md)
+- [NCVES Deliverable Traceability v0.1](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/blob/research/ncves-bootstrap/ncves/architecture/NCVES_DELIVERABLE_TRACEABILITY_v0.1.md)
+- [NCVES Bootstrap Independent Audit Report v0.1](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/blob/research/ncves-bootstrap/ncves/%D0%BE%D1%82%D1%87%D0%B5%D1%82%20%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%BE%D1%80%D0%B0/NCVES_BOOTSTRAP_INDEPENDENT_AUDIT_REPORT_v0.1.md)
+- [NCVES Persistence/Recovery Independent Audit v0.2](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/blob/research/ncves-bootstrap/ncves/%D0%BE%D1%82%D1%87%D0%B5%D1%82%20%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%BE%D1%80%D0%B0/NCVES_PERSISTENCE_RECOVERY_INDEPENDENT_AUDIT_v0.2.md)
+- [NCVES Phase A Audit Request v0.2](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/blob/research/ncves-bootstrap/ncves/audit/NCVES_BOOTSTRAP_AUDIT_REQUEST_v0.2.md)
+- [EAX PR #162](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/pull/162)
+
+**END OF REPORT**
