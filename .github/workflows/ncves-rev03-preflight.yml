@@ -1,0 +1,42 @@
+name: NCVES Rev0.3 Automated Source Preflight
+
+on:
+  push:
+    branches:
+      - research/ncves-roadmap-rev02-20261217
+    paths:
+      - "ncves/roadmap-rev03/**"
+      - ".github/workflows/ncves-rev03-preflight.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ncves-rev03-preflight-\${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    name: 250-record source and fixture-specification preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout exact source revision
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Set up Python 3.14
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.14"
+      - name: Execute all 250 automated preflight cases
+        run: python ncves/roadmap-rev03/run_preflight.py
+      - name: Upload machine-readable report and Auditor review packet
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ncves-rev03-preflight-\${{ github.sha }}
+          path: \${{ runner.temp }}/ncves-rev03-preflight/
+          if-no-files-found: error
+          retention-days: 30
