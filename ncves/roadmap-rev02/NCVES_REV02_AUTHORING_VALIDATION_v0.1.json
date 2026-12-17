@@ -3,7 +3,7 @@
     {
       "id": "VAL-001",
       "result": "PASS",
-      "observed": "236 unique test IDs"
+      "observed": "246 unique test IDs"
     },
     {
       "id": "VAL-002",
@@ -34,6 +34,11 @@
       "id": "VAL-007",
       "result": "PASS",
       "observed": "All test execution statuses NOT EXECUTED"
+    },
+    {
+      "id": "VAL-008",
+      "result": "PASS",
+      "observed": "10 CG principle test IDs"
     }
   ],
   "limitations": [
