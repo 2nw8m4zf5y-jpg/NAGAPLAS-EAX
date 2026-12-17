@@ -1,0 +1,882 @@
+{
+  "schema_version": "0.1.0",
+  "catalog_id": "NCVES-BOOTSTRAP-TEST-CATALOG-001",
+  "status": "RESEARCH_ONLY",
+  "phase": "PHASE_A",
+  "tests": [
+    {
+      "test_id": "NCVES-T-001",
+      "requirement_refs": [
+        "NBR-001",
+        "NBR-009"
+      ],
+      "test_method": "test_synthetic_registry_passes",
+      "test_level": "SCHEMA",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "ncves/fixtures/valid/registry.json and deterministic in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_synthetic_registry_passes through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced and the assertion passes.",
+      "failure_condition": "The assertion fails, the test is skipped, or the test suite is empty.",
+      "oracle": "Expected-value assertions plus JSON Schema Draft 2020-12 and deterministic registry checks.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-002",
+      "requirement_refs": [
+        "NBR-001"
+      ],
+      "test_method": "test_unknown_property_is_rejected",
+      "test_level": "SCHEMA",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "ncves/fixtures/valid/registry.json and deterministic in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_unknown_property_is_rejected through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced and the assertion passes.",
+      "failure_condition": "The assertion fails, the test is skipped, or the test suite is empty.",
+      "oracle": "Expected-value assertions plus JSON Schema Draft 2020-12 and deterministic registry checks.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-003",
+      "requirement_refs": [
+        "NBR-001"
+      ],
+      "test_method": "test_record_id_prefix_must_match_entity_type",
+      "test_level": "SCHEMA",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "ncves/fixtures/valid/registry.json and deterministic in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_record_id_prefix_must_match_entity_type through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced and the assertion passes.",
+      "failure_condition": "The assertion fails, the test is skipped, or the test suite is empty.",
+      "oracle": "Expected-value assertions plus JSON Schema Draft 2020-12 and deterministic registry checks.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-004",
+      "requirement_refs": [
+        "NBR-002"
+      ],
+      "test_method": "test_global_duplicate_id_is_rejected",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "ncves/fixtures/valid/registry.json and deterministic in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_global_duplicate_id_is_rejected through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced and the assertion passes.",
+      "failure_condition": "The assertion fails, the test is skipped, or the test suite is empty.",
+      "oracle": "Expected-value assertions plus JSON Schema Draft 2020-12 and deterministic registry checks.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-005",
+      "requirement_refs": [
+        "NBR-002"
+      ],
+      "test_method": "test_dangling_source_reference_is_rejected",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "ncves/fixtures/valid/registry.json and deterministic in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_dangling_source_reference_is_rejected through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced and the assertion passes.",
+      "failure_condition": "The assertion fails, the test is skipped, or the test suite is empty.",
+      "oracle": "Expected-value assertions plus JSON Schema Draft 2020-12 and deterministic registry checks.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-006",
+      "requirement_refs": [
+        "NBR-003"
+      ],
+      "test_method": "test_source_revision_binding_must_match_exact_source",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "ncves/fixtures/valid/registry.json and deterministic in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_source_revision_binding_must_match_exact_source through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced and the assertion passes.",
+      "failure_condition": "The assertion fails, the test is skipped, or the test suite is empty.",
+      "oracle": "Expected-value assertions plus JSON Schema Draft 2020-12 and deterministic registry checks.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-007",
+      "requirement_refs": [
+        "NBR-004"
+      ],
+      "test_method": "test_prohibited_cycle_is_rejected",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "ncves/fixtures/valid/registry.json and deterministic in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_prohibited_cycle_is_rejected through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced and the assertion passes.",
+      "failure_condition": "The assertion fails, the test is skipped, or the test suite is empty.",
+      "oracle": "Expected-value assertions plus JSON Schema Draft 2020-12 and deterministic registry checks.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-008",
+      "requirement_refs": [
+        "NBR-004"
+      ],
+      "test_method": "test_mixed_permitted_and_prohibited_cycle_is_rejected",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "ncves/fixtures/valid/registry.json and deterministic in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_mixed_permitted_and_prohibited_cycle_is_rejected through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced and the assertion passes.",
+      "failure_condition": "The assertion fails, the test is skipped, or the test suite is empty.",
+      "oracle": "Expected-value assertions plus JSON Schema Draft 2020-12 and deterministic registry checks.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-009",
+      "requirement_refs": [
+        "NBR-004"
+      ],
+      "test_method": "test_permitted_cycle_is_allowed",
+      "test_level": "UNIT",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "ncves/fixtures/valid/registry.json and deterministic in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_permitted_cycle_is_allowed through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced and the assertion passes.",
+      "failure_condition": "The assertion fails, the test is skipped, or the test suite is empty.",
+      "oracle": "Expected-value assertions plus JSON Schema Draft 2020-12 and deterministic registry checks.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-010",
+      "requirement_refs": [
+        "NBR-004"
+      ],
+      "test_method": "test_justified_cycle_is_allowed",
+      "test_level": "UNIT",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "ncves/fixtures/valid/registry.json and deterministic in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_justified_cycle_is_allowed through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced and the assertion passes.",
+      "failure_condition": "The assertion fails, the test is skipped, or the test suite is empty.",
+      "oracle": "Expected-value assertions plus JSON Schema Draft 2020-12 and deterministic registry checks.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-011",
+      "requirement_refs": [
+        "NBR-004"
+      ],
+      "test_method": "test_cycle_justification_is_required_when_policy_demands_it",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "ncves/fixtures/valid/registry.json and deterministic in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_cycle_justification_is_required_when_policy_demands_it through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced and the assertion passes.",
+      "failure_condition": "The assertion fails, the test is skipped, or the test suite is empty.",
+      "oracle": "Expected-value assertions plus JSON Schema Draft 2020-12 and deterministic registry checks.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-012",
+      "requirement_refs": [
+        "NBR-007"
+      ],
+      "test_method": "test_empty_suite_is_not_success",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "ncves/fixtures/valid/registry.json and deterministic in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_empty_suite_is_not_success through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced and the assertion passes.",
+      "failure_condition": "The assertion fails, the test is skipped, or the test suite is empty.",
+      "oracle": "Expected-value assertions plus JSON Schema Draft 2020-12 and deterministic registry checks.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-013",
+      "requirement_refs": [
+        "NBR-003"
+      ],
+      "test_method": "test_exact_source_path_binding_is_required",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "ncves/fixtures/valid/registry.json and deterministic in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_exact_source_path_binding_is_required through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced and the assertion passes.",
+      "failure_condition": "The assertion fails, the test is skipped, or the test suite is empty.",
+      "oracle": "Expected-value assertions plus JSON Schema Draft 2020-12 and deterministic registry checks.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-014",
+      "requirement_refs": [
+        "NBR-006"
+      ],
+      "test_method": "test_artifact_integrity_digest_must_match_artifact",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "ncves/fixtures/valid/registry.json and deterministic in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_artifact_integrity_digest_must_match_artifact through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced and the assertion passes.",
+      "failure_condition": "The assertion fails, the test is skipped, or the test suite is empty.",
+      "oracle": "Expected-value assertions plus JSON Schema Draft 2020-12 and deterministic registry checks.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-015",
+      "requirement_refs": [
+        "NBR-005"
+      ],
+      "test_method": "test_owner_decision_is_owner_only",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "ncves/fixtures/valid/registry.json and deterministic in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_owner_decision_is_owner_only through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced and the assertion passes.",
+      "failure_condition": "The assertion fails, the test is skipped, or the test suite is empty.",
+      "oracle": "Expected-value assertions plus JSON Schema Draft 2020-12 and deterministic registry checks.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-016",
+      "requirement_refs": [
+        "NBR-005"
+      ],
+      "test_method": "test_owner_decision_status_requires_owner_event",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "ncves/fixtures/valid/registry.json and deterministic in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_owner_decision_status_requires_owner_event through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced and the assertion passes.",
+      "failure_condition": "The assertion fails, the test is skipped, or the test suite is empty.",
+      "oracle": "Expected-value assertions plus JSON Schema Draft 2020-12 and deterministic registry checks.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-017",
+      "requirement_refs": [
+        "NBR-005"
+      ],
+      "test_method": "test_owner_approved_status_needs_owner_event",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "ncves/fixtures/valid/registry.json and deterministic in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_owner_approved_status_needs_owner_event through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced and the assertion passes.",
+      "failure_condition": "The assertion fails, the test is skipped, or the test suite is empty.",
+      "oracle": "Expected-value assertions plus JSON Schema Draft 2020-12 and deterministic registry checks.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-018",
+      "requirement_refs": [
+        "NBR-005"
+      ],
+      "test_method": "test_verified_status_needs_verification_evidence_event",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "ncves/fixtures/valid/registry.json and deterministic in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_verified_status_needs_verification_evidence_event through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced and the assertion passes.",
+      "failure_condition": "The assertion fails, the test is skipped, or the test suite is empty.",
+      "oracle": "Expected-value assertions plus JSON Schema Draft 2020-12 and deterministic registry checks.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-019",
+      "requirement_refs": [
+        "NBR-005"
+      ],
+      "test_method": "test_independent_status_needs_auditor_evidence_event",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "ncves/fixtures/valid/registry.json and deterministic in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_independent_status_needs_auditor_evidence_event through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced and the assertion passes.",
+      "failure_condition": "The assertion fails, the test is skipped, or the test suite is empty.",
+      "oracle": "Expected-value assertions plus JSON Schema Draft 2020-12 and deterministic registry checks.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-020",
+      "requirement_refs": [
+        "NBR-006"
+      ],
+      "test_method": "test_artifact_digest_uses_sha256_width",
+      "test_level": "SCHEMA",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "ncves/fixtures/valid/registry.json and deterministic in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_artifact_digest_uses_sha256_width through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced and the assertion passes.",
+      "failure_condition": "The assertion fails, the test is skipped, or the test suite is empty.",
+      "oracle": "Expected-value assertions plus JSON Schema Draft 2020-12 and deterministic registry checks.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-021",
+      "requirement_refs": [
+        "NBR-008"
+      ],
+      "test_method": "test_audit_record_requires_auditor_creator",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "ncves/fixtures/valid/registry.json and deterministic in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_audit_record_requires_auditor_creator through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced and the assertion passes.",
+      "failure_condition": "The assertion fails, the test is skipped, or the test suite is empty.",
+      "oracle": "Expected-value assertions plus JSON Schema Draft 2020-12 and deterministic registry checks.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-022",
+      "requirement_refs": [
+        "NBR-005"
+      ],
+      "test_method": "test_engineering_cannot_independently_verify",
+      "test_level": "UNIT",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "ncves/fixtures/valid/registry.json and deterministic in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_engineering_cannot_independently_verify through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced and the assertion passes.",
+      "failure_condition": "The assertion fails, the test is skipped, or the test suite is empty.",
+      "oracle": "Expected-value assertions plus JSON Schema Draft 2020-12 and deterministic registry checks.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-023",
+      "requirement_refs": [
+        "NBR-005"
+      ],
+      "test_method": "test_auditor_needs_evidence_to_independently_verify",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "ncves/fixtures/valid/registry.json and deterministic in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_auditor_needs_evidence_to_independently_verify through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced and the assertion passes.",
+      "failure_condition": "The assertion fails, the test is skipped, or the test suite is empty.",
+      "oracle": "Expected-value assertions plus JSON Schema Draft 2020-12 and deterministic registry checks.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-024",
+      "requirement_refs": [
+        "NBR-005"
+      ],
+      "test_method": "test_only_owner_can_accept",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "ncves/fixtures/valid/registry.json and deterministic in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_only_owner_can_accept through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced and the assertion passes.",
+      "failure_condition": "The assertion fails, the test is skipped, or the test suite is empty.",
+      "oracle": "Expected-value assertions plus JSON Schema Draft 2020-12 and deterministic registry checks.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-025",
+      "requirement_refs": [
+        "NBR-005"
+      ],
+      "test_method": "test_forbidden_transition_does_not_mutate_input",
+      "test_level": "UNIT",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "ncves/fixtures/valid/registry.json and deterministic in-memory adversarial mutations",
+      "procedure": [
+        "Execute test_forbidden_transition_does_not_mutate_input through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared invariant is enforced and the assertion passes.",
+      "failure_condition": "The assertion fails, the test is skipped, or the test suite is empty.",
+      "oracle": "Expected-value assertions plus JSON Schema Draft 2020-12 and deterministic registry checks.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-026",
+      "requirement_refs": [
+        "NBR-001"
+      ],
+      "test_method": "test_bootstrap_requirements_register_is_valid",
+      "test_level": "SCHEMA",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "NCVES bootstrap requirements register, test catalog, schemas and synthetic registry fixture",
+      "procedure": [
+        "Execute test_bootstrap_requirements_register_is_valid through the fail-closed unittest gate"
+      ],
+      "expected_result": "The catalog or scope invariant validates and all assertions pass.",
+      "failure_condition": "Schema invalidity, duplicate IDs, unresolved requirement references, missing required test fields, or real contract source data.",
+      "oracle": "JSON Schema Draft 2020-12 validation plus deterministic uniqueness and referential-integrity assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-027",
+      "requirement_refs": [
+        "NBR-001",
+        "NBR-002",
+        "NBR-007"
+      ],
+      "test_method": "test_test_catalog_is_valid_and_traceable",
+      "test_level": "SCHEMA",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "NCVES bootstrap requirements register, test catalog, schemas and synthetic registry fixture",
+      "procedure": [
+        "Execute test_test_catalog_is_valid_and_traceable through the fail-closed unittest gate"
+      ],
+      "expected_result": "The catalog or scope invariant validates and all assertions pass.",
+      "failure_condition": "Schema invalidity, duplicate IDs, unresolved requirement references, missing required test fields, or real contract source data.",
+      "oracle": "JSON Schema Draft 2020-12 validation plus deterministic uniqueness and referential-integrity assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-028",
+      "requirement_refs": [
+        "NBR-009"
+      ],
+      "test_method": "test_fixture_contains_only_synthetic_sources",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "NCVES bootstrap requirements register, test catalog, schemas and synthetic registry fixture",
+      "procedure": [
+        "Execute test_fixture_contains_only_synthetic_sources through the fail-closed unittest gate"
+      ],
+      "expected_result": "The catalog or scope invariant validates and all assertions pass.",
+      "failure_condition": "Schema invalidity, duplicate IDs, unresolved requirement references, missing required test fields, or real contract source data.",
+      "oracle": "JSON Schema Draft 2020-12 validation plus deterministic uniqueness and referential-integrity assertions.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14; exact patch version recorded in run log.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-029",
+      "requirement_refs": [
+        "NBR-010"
+      ],
+      "test_method": "test_workflow_is_research_only_and_read_only",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Research branch workflow is present in the repository"
+      ],
+      "input_fixture": ".github/workflows/ncves-bootstrap.yml",
+      "procedure": [
+        "Read workflow source",
+        "Assert read-only permissions",
+        "Assert full-SHA action pins",
+        "Assert no privileged trigger or write permission is present"
+      ],
+      "expected_result": "The workflow is research-only, least-privilege and uses full-SHA-pinned official actions.",
+      "failure_condition": "Any write permission, privileged pull_request_target trigger, unpinned action or workflow_dispatch path is present.",
+      "oracle": "Exact source-text assertions plus GitHub Actions execution on the same head SHA.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Workflow/job conclusion",
+        "Workflow source blob SHA"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-030",
+      "requirement_refs": [
+        "NBR-003"
+      ],
+      "test_method": "test_source_blob_binding_must_match_exact_source",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "ncves/fixtures/valid/registry.json with deterministic in-memory mutations",
+      "procedure": [
+        "Execute test_source_blob_binding_must_match_exact_source through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared provenance or graph invariant is enforced.",
+      "failure_condition": "The test assertion fails or a prohibited cycle/source mismatch is not detected.",
+      "oracle": "Independent expected-value assertion plus exact registry/source bindings.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    },
+    {
+      "test_id": "NCVES-T-031",
+      "requirement_refs": [
+        "NBR-004"
+      ],
+      "test_method": "test_overlapping_cycle_cannot_hide_prohibited_edge",
+      "test_level": "ADVERSARIAL",
+      "source_revision_binding": "CI_HEAD_SHA",
+      "specification_status": "SPECIFIED",
+      "preconditions": [
+        "NCVES Phase A only",
+        "Synthetic fixture data; no individual contract content"
+      ],
+      "input_fixture": "ncves/fixtures/valid/registry.json with deterministic in-memory mutations",
+      "procedure": [
+        "Execute test_overlapping_cycle_cannot_hide_prohibited_edge through the fail-closed unittest gate"
+      ],
+      "expected_result": "The declared provenance or graph invariant is enforced.",
+      "failure_condition": "The test assertion fails or a prohibited cycle/source mismatch is not detected.",
+      "oracle": "Independent expected-value assertion plus exact registry/source bindings.",
+      "environment": "GitHub Actions ubuntu-latest, Python 3.14.",
+      "evidence_requirements": [
+        "Workflow run ID and attempt",
+        "Exact run head SHA",
+        "Job conclusion",
+        "Test log showing method result"
+      ]
+    }
+  ]
+}

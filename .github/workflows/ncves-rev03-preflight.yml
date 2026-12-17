@@ -1,0 +1,59 @@
+name: NCVES Rev0.3 Automated Source Preflight
+
+on:
+  push:
+    branches:
+      - research/ncves-roadmap-rev02-20261217
+    paths:
+      - "ncves/roadmap-rev03/run_preflight.py"
+      - "ncves/roadmap-rev03/test_preflight_regressions.py"
+      - "ncves/roadmap-rev03/functional_runner.py"
+      - "ncves/roadmap-rev03/test_functional_runner.py"
+      - "ncves/roadmap-rev03/fixtures/**"
+      - "ncves/roadmap-rev03/sources/**"
+      - "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER.json"
+      - ".github/workflows/ncves-rev03-preflight.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ncves-rev03-preflight-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    name: Structural, identity and regression preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout exact source revision
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Set up Python 3.14
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.14"
+      - name: Execute preflight regression tests
+        run: python -m unittest discover -s ncves/roadmap-rev03 -p "test_*.py" -v
+      - name: Generate fail-closed functional readiness report (no adapters registered)
+        run: >-
+          python ncves/roadmap-rev03/functional_runner.py
+          --register ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER.json
+          --fixture-root ncves/roadmap-rev03
+          --evidence-root ncves/roadmap-rev03/generated-preflight/functional-evidence
+          --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.1.json
+          --readiness-only
+      - name: Execute all 250 frozen-record preflight cases
+        run: python ncves/roadmap-rev03/run_preflight.py
+      - name: Upload machine-readable report and Auditor review packet
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ncves-rev03-preflight-${{ github.sha }}
+          path: ncves/roadmap-rev03/generated-preflight/
+          if-no-files-found: error
+          retention-days: 30
