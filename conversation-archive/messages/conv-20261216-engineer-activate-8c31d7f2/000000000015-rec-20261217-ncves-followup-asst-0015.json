@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261217-ncves-followup-asst-0015",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261217-ncves-followup-06",
+  "sequence": 15,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-16T21:56:37.070Z",
+  "previous_record_id": "rec-20261217-ncves-followup-user-0014",
+  "previous_record_blob_sha": "aa9ec185f50e5ae5df84a0e7001daf52d3771c0f",
+  "content_format": "text/markdown",
+  "content": "Продолжаю. Укрепил NCVES и закрыл живую проверку AUD-003.\n\n**Что теперь подтверждено**\n- CI workflow публикует evidence ZIP и на следующем запуске через реальный GitHub API выбирает предыдущий успешный запуск той же ветки и workflow.\n- Python `GitHubArtifactBytesResolver` проверяет run identity, workflow, branch, порядок запусков, source SHA, GitHub artifact digest, размер и фактические байты ZIP.\n- Финальный CI [run #89](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49914345368) завершился SUCCESS на SHA `6f2ecac3b0bfb5768909e8eccfc0fbb8b3787323`: 82/82 теста, 0 пропусков, `NCVES_VALIDATION_PASS`.\n- В run #89 live resolver подтвердил артефакт run #88: `NCVES_ARTIFACT_VERIFIED`, SHA-256 `f4d0c4670450da0de2144fe59dd1eb74b1b9ea901de760a86f7e0645fad35d91`.\n- Собственный artifact run #89 (ID `17051663888`) также скачан: вычисленный SHA-256 `79800899c164a71ddc1640ba86e060c9ca3cd960035fe14101ea5ee3d6dce3d0` точно совпал с GitHub API digest.\n\n**Доставка**\n- [Draft PR #162](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/pull/162) открыт, base `research/ncves-bootstrap`, merge не выполнялся.\n- [Remediation handoff](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/blob/feature/ncves-bootstrap-audit-remediation/ncves/%D0%BE%D1%82%D1%87%D0%B5%D1%82%20%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%BE%D1%80%D0%B0/NCVES_BOOTSTRAP_REMEDIATION_HANDOFF_v0.1.md) и [architecture review](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/blob/feature/ncves-bootstrap-audit-remediation/ncves/architecture/NCVES_BOOTSTRAP_REMEDIATION_ARCHITECTURE_REVIEW_v0.1.md) обновлены.\n- PR #161, ветка `research/ncves-bootstrap`, исходный аудиторский отчёт и `main` не изменялись. Канонические Documents, ADR-006, NCGS и Independent Auditor plugin также не затрагивались.\n\n**Оставшиеся блокеры**\n- AUD-002: независимая роль AUDITOR остаётся закрытой до утверждения доверенной identity mapping.\n- AUD-005: независимость oracle улучшена, но common-mode риски требуют отдельной проверки.\n- Durable event store, atomic persistence, контроль конкурентных обновлений, crash recovery и partial-write recovery не реализованы. Они обязательны до Gate 9.\n- Семантическая достаточность cycle justification остаётся HUMAN-REVIEWED.\n- Независимый аудитор ещё не проводил повторную приёмку.\n\n**Итог: PARTIALLY REMEDIATED.** AUD-003 теперь подтверждён живым выполнением resolver и фактическими байтами; Gate 9 и независимая приёмка не объявляются завершёнными. Статусы 306 пунктов A–Z не менялись: доступный baseline completion ledger не был подтверждён.\n\nEAX continuity восстановлена и проверена. Текущая пара сообщений будет записана с точной последовательностью и SHA-связью.\n"
+}

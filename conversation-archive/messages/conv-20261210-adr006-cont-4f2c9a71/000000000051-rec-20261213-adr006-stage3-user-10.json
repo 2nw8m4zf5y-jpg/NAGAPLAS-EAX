@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261213-adr006-stage3-user-10",
+  "conversation_id": "conv-20261210-adr006-cont-4f2c9a71",
+  "turn_id": "turn-20261213-adr006-stage3-10",
+  "sequence": 51,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-13T03:48:11.997Z",
+  "previous_record_id": "rec-20261212-adr006-roadmap-assistant-09",
+  "previous_record_blob_sha": "525a3489aa5a9ab0fbd48da3c9152379f8ea68e6",
+  "content_format": "text/markdown",
+  "content": "Отлично продолжай исследования контракта!"
+}

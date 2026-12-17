@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261213-sec001-docs-user-08",
+  "conversation_id": "conv-20261213-sec001-docs-6c8f2a91",
+  "turn_id": "turn-20261213-sec001-docs-08",
+  "sequence": 15,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-13T08:50:34.342Z",
+  "previous_record_id": "rec-20261213-sec001-docs-assistant-07",
+  "previous_record_blob_sha": "3ef2d8b811c2e2e61e69f2fc8d3accbb2b7550c3",
+  "content_format": "text/markdown",
+  "content": "А основной контракт nagaplas где 120 функций?"
+}

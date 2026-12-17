@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261213-ncgs-update-user-13",
+  "conversation_id": "conv-20261213-sec001-docs-6c8f2a91",
+  "turn_id": "turn-20261213-ncgs-rev02-update-13",
+  "sequence": 25,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-13T13:12:26.984Z",
+  "previous_record_id": "rec-20261213-ncgs-fulltext-assistant-12",
+  "previous_record_blob_sha": "67e4c323c58a45244491a7c9fc80c80778ae4a62",
+  "content_format": "text/markdown",
+  "content": "Отлично! Обнови контракт со всеми этими улучшениями!"
+}

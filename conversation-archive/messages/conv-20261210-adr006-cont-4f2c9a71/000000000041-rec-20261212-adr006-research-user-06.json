@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261212-adr006-research-user-06",
+  "conversation_id": "conv-20261210-adr006-cont-4f2c9a71",
+  "turn_id": "turn-20261212-adr006-research-06",
+  "sequence": 41,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-12T15:25:52.601Z",
+  "previous_record_id": "rec-20261212-adr006-continue-assistant-05",
+  "previous_record_blob_sha": "bed52a11d8ca8f6fa85f982b2cdd91dd8c71fc6d",
+  "content_format": "text/markdown",
+  "content": "Отлично! Продолжай исследования контракта adr 006, когда надо будет используй гигачат, можешь использовать слияние в репозиторий nagaplas aex!"
+}

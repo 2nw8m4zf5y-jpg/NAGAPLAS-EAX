@@ -232,12 +232,12 @@
           },
           "exact_source_excerpt": "If the required external records are absent, invalid or unverifiable, approval and activation MUST NOT be inferred.",
           "normative_strength": "MUST NOT",
-          "normative_subject": "If the",
+          "normative_subject": "approval and activation",
           "actor": "UNSPECIFIED_IN_SOURCE",
-          "action": "external records are absent, invalid or unverifiable, approval and activation MUST NOT be inferred.",
+          "action": "be inferred",
           "object_scope": "Bounded by NCGS §0 and the exact source excerpt; no broader scope inferred.",
           "conditions": [
-            "If the required external records are absent, invalid or unverifiable, approval and activation MUST NOT be inferred"
+            "required external records are absent, invalid or unverifiable"
           ],
           "exceptions": [],
           "applicability": "UNRESOLVED_FROM_ISOLATED_CANDIDATE; inspect the attached exact context range and full source clause.",

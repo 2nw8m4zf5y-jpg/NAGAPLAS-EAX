@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261212-eax-run90-assistant-45",
+  "conversation_id": "conv-20261211-engineer-start-5e8c1d42",
+  "turn_id": "turn-20261212-eax-run90-45",
+  "sequence": 97,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-12T06:09:36.000Z",
+  "previous_record_id": "rec-20261212-eax-run90-user-45",
+  "previous_record_blob_sha": "bbe41550d211ab3d3da6dc75f560dd6caceff891",
+  "content_format": "text/markdown",
+  "content": "Исправления выполнены в NAGAPLAS-EAX, слияния проведены после успешного CI.\n\n1. PR #20 объединил адресную проверку source coverage и защитный механизм повторной проверки; CI прошёл: 79 тестов, OK. Merge commit: 4a67f1721ce0616af6d3c0dbeae8d44b7d4f69ed.\n2. PR #21 заменил запрос модели на механическую генерацию точных ссылок и цитат из нумерованного исходника. Это более надёжно для проверки покрытия; строгий Quality Gate сохранён. CI: 78 тестов, OK. Merge commit: aebb0ee862f929ec974434298dcdcdcde9aa8fb0.\n3. PR #22 исправил ограничение длины отчёта: лимит генерации повышен с 7 000 до 8 000 токенов, а системный prompt требует компактный полный отчёт, не более 12 уникальных тестовых предложений, без повторяющихся Findings и с сохранением всех ID реестра. CI прошёл. Merge commit: a83ac2a3307467808e8dc9fb4797fa1ec107ab29.\n\nДля каждого PR прошёл CI; post-merge проверки main также завершились успешно. Текущий main: a83ac2a3307467808e8dc9fb4797fa1ec107ab29. Устаревший Draft PR #19 закрыт как заменённый PR #21.\n\nStage 1 повторно запущен после последнего успешного CI: https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/48940006285. На момент этой записи предварительные шаги завершены: точная команда принята, сертификат проверен, наличие секрета подтверждено без раскрытия значения. Сам READ-ONLY анализ GigaChat ещё выполняется; финальный результат и Quality Gate пока неизвестны.\n\nRun #87 завершился FAIL / NOT ACCEPTED из-за finish_reason=length при 7 000 completion-токенов. Это послужило основанием для PR #22. Новый запуск не объявляется успешным до проверки полного отчёта и строгого Quality Gate.\n\nНи ADR-006 source-файлы, ни продуктовый код не изменялись. Stage 2–5 не запускались. Implementation Gate остаётся NOT AUTHORIZED."
+}

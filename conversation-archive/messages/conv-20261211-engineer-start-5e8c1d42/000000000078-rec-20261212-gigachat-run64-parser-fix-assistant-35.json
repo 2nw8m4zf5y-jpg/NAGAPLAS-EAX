@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261212-gigachat-run64-parser-fix-assistant-35",
+  "conversation_id": "conv-20261211-engineer-start-5e8c1d42",
+  "turn_id": "turn-20261212-gigachat-run64-parser-fix-35",
+  "sequence": 78,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-12T05:18:33.305Z",
+  "previous_record_id": "rec-20261212-gigachat-run64-parser-fix-user-35",
+  "previous_record_blob_sha": "d5751a1b3645537fd2bcadd5556db2b87a925c01",
+  "content_format": "text/markdown",
+  "content": "Исправление парсера готово и проверено на отдельной ветке, но Stage 1 пока не перезапускался: workflow GigaChat для комментария Issue загружает код из `main`.\n\n**Проверка PR #15**\n- Ветка: `fix/gigachat-markdown-evidence-parser`\n- Коммит: `4e7a53a870a9766f7dace686448e222677ddad1f`\n- [Draft PR #15](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/pull/15)\n- [CI Run #48935392148](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/48935392148): **SUCCESS**\n- Python syntax check: **PASS**\n- Регрессионный тест нового формата: **PASS**\n- Полный набор: **65 tests, OK**\n\nИсправлены два дефекта разбора: формат `1. **ID: C02-B01 (BLOCKER)**` теперь распознаётся, а метка `**ЦИТАТА:**` обрабатывается так же, как обычная `ЦИТАТА:`. Проверка точных ссылок, диапазонов и буквального совпадения цитат не ослаблялась.\n\n**Статус ADR-006:** Run #64 остаётся `FAIL`; Stage 1 — **NOT ACCEPTED**. Зелёный CI PR #15 подтверждает исправление парсера и его тестов, но ещё не подтверждает новый отчёт GigaChat.\n\nЯ не менял `main` и не объединял PR #15. Предыдущее разрешение на объединение относилось к PR #14, а не к этому новому PR. Следующий технический шаг — объединить PR #15 в `main`, после чего повторно запустить Stage 1 и проверить уже сам отчёт. Для объединения требуется отдельное разрешение."
+}

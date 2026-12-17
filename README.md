@@ -19,8 +19,3 @@ across the NAGAPLAS project.
 
 EAX does not grant implementation authority.
 Final approval and gate decisions remain with the project owner.
-
-
-## GigaChat engineering service
-
-The GigaChat control plane, workflows, runner, regression tests and contract-review records are maintained in `docs/gigachat/` and `.github/workflows/gigachat-*`. The product repository remains separate.

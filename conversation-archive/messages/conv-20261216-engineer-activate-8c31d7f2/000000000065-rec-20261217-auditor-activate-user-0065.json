@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261217-auditor-activate-user-0065",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261217-auditor-activate-0065",
+  "sequence": 65,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-17T11:22:00Z",
+  "previous_record_id": "rec-20261217-ncves-preflight-fix-asst-0064",
+  "previous_record_blob_sha": "05ab8ba0321973500655558346876d6fdc642671",
+  "content_format": "text/markdown",
+  "content": "[$nagaplas-independent-auditor](app://plugins_6b12acf55d4081919b35f1c6fd6084bf)"
+}

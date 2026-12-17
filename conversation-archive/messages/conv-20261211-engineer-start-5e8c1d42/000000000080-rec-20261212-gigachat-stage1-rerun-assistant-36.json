@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261212-gigachat-stage1-rerun-assistant-36",
+  "conversation_id": "conv-20261211-engineer-start-5e8c1d42",
+  "turn_id": "turn-20261212-gigachat-stage1-rerun-36",
+  "sequence": 80,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-12T05:20:54.103Z",
+  "previous_record_id": "rec-20261212-gigachat-stage1-rerun-user-36",
+  "previous_record_blob_sha": "adf3df22827b535859e7377f554b8e44a3bb8e0a",
+  "content_format": "text/markdown",
+  "content": "Исправление внесено в `main`, и повторный Stage 1 уже запущен.\n\n**Что исправлено и проверено**\n- PR [#15](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/pull/15) объединён.\n- Merge commit: `88dbde56aee91a54a8aaf27bae13be6bde7889e3`.\n- Исправлен разбор Finding ID вида `1. **ID: C02-B01 (BLOCKER)**`.\n- Исправлен разбор выделенной Markdown-метки `**ЦИТАТА:**`.\n- Строгая проверка идентификаторов, точных диапазонов и дословных цитат сохранена.\n- [CI Run #48935392148](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/48935392148): **SUCCESS**, синтаксис Python проверен, регрессионный тест пройден, полный набор **65 tests, OK**.\n\n**Повторный аудит ADR-006**\n- [Stage 1, Run #68](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/48935624628)\n- Запущен на `main` SHA `88dbde56aee91a54a8aaf27bae13be6bde7889e3`.\n- GigaChat подтвердил приём команды; проверка CA и наличие секрета прошли.\n- На момент последней проверки шаг `Run read-only GigaChat analysis` ещё выполнялся.\n\n**Важно:** итог Stage 1 пока `IN PROGRESS`, а не `PASS`. `NOT ACCEPTED` остаётся действующим до завершения Run #68 и проверки итогового отчёта. Если Quality Gate снова отклонит отчёт, разберу новый диагностический артефакт и продолжу исправление без ослабления критериев. Более поздние этапы ADR-006 пока не запускаю."
+}

@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261212-clarify-status-user-50",
+  "conversation_id": "conv-20261211-engineer-start-5e8c1d42",
+  "turn_id": "turn-20261212-clarify-status-50",
+  "sequence": 107,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-12T10:12:58Z",
+  "previous_record_id": "rec-20261212-adr-19parts-assistant-49",
+  "previous_record_blob_sha": "7109c04d47eb63d056988deaa38abd564b46e703",
+  "content_format": "text/markdown",
+  "content": "?"
+}

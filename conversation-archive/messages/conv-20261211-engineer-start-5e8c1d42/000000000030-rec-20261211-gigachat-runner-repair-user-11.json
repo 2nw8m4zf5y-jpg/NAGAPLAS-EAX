@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261211-gigachat-runner-repair-user-11",
+  "conversation_id": "conv-20261211-engineer-start-5e8c1d42",
+  "turn_id": "turn-20261211-gigachat-runner-repair-11",
+  "sequence": 30,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-11T15:02:30Z",
+  "previous_record_id": "rec-20261211-nagaplas-raw-manifest-assistant-10",
+  "previous_record_blob_sha": "c3fb76b147a702ee386b3780e550dbfea2b36d65",
+  "content_format": "text/markdown",
+  "content": "Хорошо, тогда убери все ссылки raw обратно, раз они не нужны. И исправь все, чтобы начал работать наконец этот ии!!!!!!"
+}

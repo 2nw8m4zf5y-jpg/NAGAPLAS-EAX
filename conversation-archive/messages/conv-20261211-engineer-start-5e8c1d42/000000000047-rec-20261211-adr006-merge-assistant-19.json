@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261211-adr006-merge-assistant-19",
+  "conversation_id": "conv-20261211-engineer-start-5e8c1d42",
+  "turn_id": "turn-20261211-adr006-merge-pr4-19",
+  "sequence": 47,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-11T17:22:02.979Z",
+  "previous_record_id": "rec-20261211-adr006-merge-user-19",
+  "previous_record_blob_sha": "7f098468b6648bd41fe2ca94ee32877aa6285c69",
+  "content_format": "text/markdown",
+  "content": "PR #4 успешно переведён из Draft в Ready и объединён с `main`.\n\n**Результат**\n- [PR #4: Fix ADR-006 contract-review evidence gates](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/pull/4) — `MERGED`.\n- Merge commit: `192c3effec01b8a21aff45f04f2b26e189d12c23`.\n- Текущий `main` подтверждён на этом же SHA.\n- [CI run #21](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/48816195803) — SUCCESS. Проверка Python прошла, регрессионный набор: **41/41 тестов пройден**.\n- В PR изменены только три файла EAX: runner, его тесты и workflow. ADR-006 source, продуктовый код NAGAPLAS и секреты не менялись.\n\n**Следующий барьер: GigaChat OAuth**\n\nЯ проверил workflow [GigaChat OAuth smoke check](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/workflows/gigachat-oauth-check.yml). Он запускается вручную через `workflow_dispatch` и проверяет OAuth плюс каталог моделей без генерации ответа и расхода LLM-токенов.\n\nВ текущем подключении GitHub у меня нет доступной операции запуска `workflow_dispatch`. Поэтому я не буду выдавать незапущенную проверку за выполненную.\n\nС iPhone открой ссылку выше, нажми **Run workflow**, оставь ветку `main` и нажми зелёную кнопку **Run workflow**. Сам ключ нигде не копируй и не отправляй.\n\nПосле завершения проверки я смогу прочитать её результат. Только если OAuth и каталог моделей пройдут успешно, запускаем этапы строго по порядку: **#3 → #5 → #6 → #7 → #8**, затем синтез в Issue #9.\n\nРежим ADR остаётся `DESIGN ONLY / READ-ONLY`. Implementation Gate закрыт."
+}

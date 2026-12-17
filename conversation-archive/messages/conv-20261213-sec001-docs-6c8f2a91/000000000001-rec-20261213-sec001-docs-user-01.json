@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261213-sec001-docs-user-01",
+  "conversation_id": "conv-20261213-sec001-docs-6c8f2a91",
+  "turn_id": "turn-20261213-sec001-docs-01",
+  "sequence": 1,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-13T06:17:11.222Z",
+  "previous_record_id": null,
+  "previous_record_blob_sha": null,
+  "content_format": "text/markdown",
+  "content": "Отлично! Я создал репозиторию “documents” создай там файл контракта, в этой репозитории будем хранить все контракты!"
+}

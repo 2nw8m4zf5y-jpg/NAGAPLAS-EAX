@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261214-ncgs-whole-contract-user-33",
+  "conversation_id": "conv-20261213-sec001-docs-6c8f2a91",
+  "turn_id": "turn-20261214-ncgs-whole-contract-audit-33",
+  "sequence": 64,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-14T13:14:51.626Z",
+  "previous_record_id": "rec-20261214-ncgs-engineer-assistant-32",
+  "previous_record_blob_sha": "e1f9447a9d0f5054a6126bc5417fb43be3f2f5d1",
+  "content_format": "text/markdown",
+  "content": "И почему остановился? Работай! Исследуй все! Появляется ошибка исправляй и продолжай!"
+}

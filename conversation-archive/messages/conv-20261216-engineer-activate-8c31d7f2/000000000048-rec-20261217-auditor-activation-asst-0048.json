@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261217-auditor-activation-asst-0048",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261217-auditor-activation-47",
+  "sequence": 48,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-17T07:29:30.000Z",
+  "previous_record_id": "rec-20261217-auditor-activation-user-0047",
+  "previous_record_blob_sha": "3fa8e36fe5dfcc216a06796bb54f7cf9cf57f72b",
+  "content_format": "text/markdown",
+  "content": "Плагин NAGAPLAS Independent Auditor активирован. Контекст восстановлен: NCVES Roadmap Rev0.1 и подготовленный мандат её полного независимого аудита в режиме READ-ONLY. Также обнаружена последняя запись о сохранении отчёта NCVES в `NAGAPLAS-EAX`.\n\nСам аудит дорожной карты пока не запускал: текущее сообщение содержит только вызов плагина, без отдельного поручения начать проверку.\n\n**Восстановление:** последние записи архива доступны; в более ранних записях 42 и 44 отсутствует `previous_record_blob_sha`, поэтому целостность всей исторической цепочки не подтверждена. Текущая запись будет продолжена от фактически прочитанной записи 46."
+}

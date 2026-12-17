@@ -81,3 +81,11 @@ All artifact writes are read-back verified before delivery claims.
 - Artifact ID 17121953903; ZIP SHA-256 `6acb69c8d96a0dce35aab346127238c8ff8334c770abeeefedcc0d8b4b5a3bf8`, independently recomputed and matched.
 - All four member hashes and JSON summaries independently checked; details in the report.
 - Documents roadmap Rev0.3.3: commit `18b3b30d9b90de7ad62adbdab673d4f95d1283ab`, blob `f761e4e2474b4a19d09e38d4bef7659f7db32c71`, PR #8 remains DRAFT.
+
+
+## NCVES Rev0.3.3 engineering remediation and owner decisions
+
+- Consolidated engineering remediation / owner decision package: `ncves/roadmap-rev03/NCVES_REV033_ENGINEERING_REMEDIATION_AND_OWNER_DECISION_PACKAGE_v0.1.md`.
+- F-007 derived atom correction record: `ncves/roadmap-rev03/NCVES_REV033_F007_DERIVED_ATOM_CORRECTION_001.md`.
+- F-007 corrected derived atomization artifact: `ncves/roadmap-rev03/NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION.json`.
+- Live baseline and CI #14 provenance are recorded in the package. The package is non-normative and does not change frozen source identities or owner-controlled states.

@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261217-ncves-followup-user-0014",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261217-ncves-followup-06",
+  "sequence": 14,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-16T21:56:37.070Z",
+  "previous_record_id": "rec-20261216-ncves-remed-archive-correction-0013",
+  "previous_record_blob_sha": "7b7e52ac4bfeee0c85043bd4bddab645a1502da8",
+  "content_format": "text/markdown",
+  "content": "Не спать!"
+}

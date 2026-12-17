@@ -35,3 +35,14 @@ This is an evidence/status synchronization only. The frozen test register and it
 ## CI evidence synchronization — run #14
 
 CI run #14 (`50066092414`) executed on exact EAX HEAD `ca2123afe4815ec556e1de90788b91bbe6574758`. Regression tests passed 18/18; strict preflight discovered/executed all 250 records and failed exactly four GOV records missing `independent_oracle_required`; readiness mode reported 250 BLOCKED and 0 functional executions. Artifact ID `17121953903` and ZIP SHA-256 `6acb69c8d96a0dce35aab346127238c8ff8334c770abeeefedcc0d8b4b5a3bf8` were independently verified. No frozen-register change or acceptance weakening was made. See `ncves/roadmap-rev03/NCVES_REV03_CI_EVIDENCE_RUN_14_v0.1.md`.
+
+
+## NCVES Rev0.3.3 controlled engineering remediation handoff
+
+- Engineering remediation and consolidated owner-decision package: `ncves/roadmap-rev03/NCVES_REV033_ENGINEERING_REMEDIATION_AND_OWNER_DECISION_PACKAGE_v0.1.md`.
+- F-007 derived atom correction record: `ncves/roadmap-rev03/NCVES_REV033_F007_DERIVED_ATOM_CORRECTION_001.md`.
+- Derived atomization JSON corrected only for `NCGS-REQ-0004`: `ncves/roadmap-rev03/NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION.json`.
+- Correction changes subject/action/condition only; actor, MUST NOT strength, object scope and independent-review state are preserved.
+- GOV Change Request remains PROPOSED / NOT APPROVED / NOT APPLIED. Frozen register Rev0.3.1 remains unchanged.
+- DEP-01 remains BLOCKED / OWNER DECISION REQUIRED; no fixture created.
+- 250-row recommendations remain unapplied; AC-018, ODR-NCVES-002 and Normative Mode states unchanged.

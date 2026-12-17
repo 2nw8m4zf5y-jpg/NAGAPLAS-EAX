@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261216-ncves-remed-archive-correction-0013",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261216-ncves-remed-archive-correction-05",
+  "sequence": 13,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-16T19:24:00Z",
+  "previous_record_id": "rec-20261216-ncves-remed-asst-0012",
+  "previous_record_blob_sha": "6b086c8bc25a9c97a6e985cb338938823493cedc",
+  "content_format": "text/markdown",
+  "content": "## EAX archive correction\n\nThe prior closeout line claiming `ARCHIVED / VERIFIED` was incorrect. Read-back confirmed:\n\n- Assistant record #12 content matched the authored assistant response.\n- User record #11 content contains zero backtick characters, while the supplied user message contains inline-code delimiters. This is a `CONTENT_MISMATCH`.\n- Existing immutable records were not modified.\n\nPer the EAX protocol, this turn's archive status is `PARTIAL` (one of two message records verified), not `ARCHIVED / VERIFIED`. No replacement user record was written, and no zero-loss capture claim is made."
+}
