@@ -76,3 +76,12 @@ The consolidated owner package now includes an explicit ACCEPT / REJECT / DEFER 
 - Push workflow run `50091619765` tested exact commit `fc2ce30fea417c511743e7b484b4dc0d48a5a3c9` and failed before preflight execution.
 - Root cause: `test_preflight_regressions.py` placed a new test method after the module-level `unittest.main()`, producing `IndentationError: unexpected indent` at line 31.
 - Corrective action: move the method into the test class before the module-level entry point. The failed run is retained; no failure is suppressed. A new push-triggered retest is required.
+
+
+## CI run #18 — successor preflight verified
+
+- Workflow run `50092618848` (#18) completed SUCCESS on exact code SHA `9d0a9a9eb33390a04b11e97ccfe7ff4e8fefd3e8`.
+- Regression suite: 21/21 PASS. Strict successor preflight: 250/250 PASS, 0 failed.
+- DEP-01 fixture schema and canonical payload hash validated; fixture inventory reports 1 materialized, 167 missing concrete payloads, 82 template references, 0 invalid.
+- Functional execution remains 0/250; independent verification remains 0/250; locator semantic support remains 0/17.
+- Artifact ID `17133828313`, ZIP SHA-256 `2aa48c1a96954f4376bd34f93974fdb6ecb2779d7c2dca2bb0ee052d93e5ada7`; generated preflight report SHA-256 `977312461ef8008f8a82dc26743be65fc6d45e8ebf6f39301d226001287724a8`.

@@ -121,3 +121,12 @@ The consolidated package explicitly requests an owner disposition for the four-r
 - CI run #16: `50091619765`, exact SHA `fc2ce30fea417c511743e7b484b4dc0d48a5a3c9`, FAILURE before test execution.
 - Exact failure: `IndentationError: unexpected indent` in `test_preflight_regressions.py` because the added method was placed after the module entry point.
 - Corrective change: the method is now inside `PreflightRegressionTests`; readiness/disposition successor matrices are advanced to v0.3 with corrected summary counts and dimensions. Retest pending.
+
+
+## CI run #18 — verified successor evidence
+
+- Workflow: [NCVES Rev0.3 Automated Source Preflight](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50092618848), run ID `50092618848`, exact SHA `9d0a9a9eb33390a04b11e97ccfe7ff4e8fefd3e8`.
+- 21/21 regression tests PASS; 250/250 structural/source-identity preflight cases PASS.
+- DEP-01 fixture schema/hash test PASS; inventory: 1 materialized, 167 missing concrete payloads, 82 templates, 0 invalid.
+- Functional execution 0/250; independent verification 0/250; locator semantic support 0/17.
+- Artifact ID `17133828313`, SHA-256 `2aa48c1a96954f4376bd34f93974fdb6ecb2779d7c2dca2bb0ee052d93e5ada7`; preflight report SHA-256 `977312461ef8008f8a82dc26743be65fc6d45e8ebf6f39301d226001287724a8`.
