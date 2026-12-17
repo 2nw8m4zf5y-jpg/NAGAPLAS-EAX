@@ -54,18 +54,6 @@
       "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
       "status": "INDEPENDENT AUDIT / CORRECTIONS REQUIRED"
     },
-    "Roadmap_Audit_v1_0": {
-      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
-      "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
-      "ref": "research/ncves-bootstrap",
-      "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
-      "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
-      "revision": "1.0",
-      "approval_status": "AUDIT REPORT",
-      "lifecycle_status": "VERDICT B / CORRECTIONS REQUIRED",
-      "retrieved_at_utc": "UNKNOWN / NOT EXPOSED",
-      "verification_status": "VERIFIED"
-    },
     "Bootstrap_Audit_v0_1": {
       "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
       "path": "ncves/отчет аудитора/NCVES_BOOTSTRAP_INDEPENDENT_AUDIT_REPORT_v0.1.md",
