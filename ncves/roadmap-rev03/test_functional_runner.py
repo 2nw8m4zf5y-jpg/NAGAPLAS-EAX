@@ -11,8 +11,11 @@ class FunctionalRunnerTests(unittest.TestCase):
   self.assertEqual(runner.required_execution_class("NCVES-RM-CG-01"),"SOURCE_CAPTURE_ONLY")
   self.assertEqual(runner.required_execution_class("NCVES-RM-ADV-01"),"CONTROL_OBSERVED")
   self.assertEqual(runner.required_execution_class("NCVES-RM-DEP-01"),"SUT_EXECUTED")
+  self.assertEqual(runner.required_adapter_binding("NCVES-RM-ADV-01"),{"module":"adapters.ncgs_review","callable":"observe_adversarial_locator"})
   with self.assertRaisesRegex(ValueError,"classification mismatch"):
    runner.execute_case({"test_id":"NCVES-RM-ADV-01","fixture":"missing.json"},Path("/tmp"),{"execution_class":"SUT_EXECUTED","adapter":{"module":"missing","callable":"missing"}},Path("/tmp/evidence"))
+  with self.assertRaisesRegex(ValueError,"adapter binding does not match"):
+   runner.execute_case({"test_id":"NCVES-RM-ADV-01","fixture":"missing.json"},Path("/tmp"),{"execution_class":"CONTROL_OBSERVED","adapter":{"module":"adapters.remaining","callable":"observe_remaining"}},Path("/tmp/evidence"))
  def test_execution_manifest_schema_rejects_malformed_source_pin_policy(self):
   manifest=json.loads((Path(__file__).resolve().parent/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v1.7.json").read_text(encoding="utf-8"))
   runner.validate_manifest_schema(manifest)

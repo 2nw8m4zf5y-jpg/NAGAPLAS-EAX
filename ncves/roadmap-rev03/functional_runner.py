@@ -33,10 +33,23 @@ def validate_execution_classification(expected_class:str, observation:dict[str,A
   raise ValueError("adapter observation_type is inconsistent with its execution_class")
 
 
-def required_execution_class(test_id:str)->str:
- if test_id.startswith(("NCVES-RM-NCGS-OBL-","NCVES-RM-CG-")):
-  return "SOURCE_CAPTURE_ONLY"
+def required_adapter_binding(test_id:str)->dict[str,str]:
+ if test_id.startswith("NCVES-RM-NCGS-OBL-"):
+  return {"module":"adapters.ncgs_obligation","callable":"observe_ncgs_obligation"}
+ if test_id.startswith("NCVES-RM-CG-"):
+  return {"module":"adapters.ncgs_review","callable":"observe_ncgs_principle"}
  if test_id.startswith("NCVES-RM-ADV-"):
+  return {"module":"adapters.ncgs_review","callable":"observe_adversarial_locator"}
+ if test_id=="NCVES-RM-DEP-01":
+  return {"module":"adapters.dep01","callable":"observe_dep01"}
+ return {"module":"adapters.remaining","callable":"observe_remaining"}
+
+
+def required_execution_class(test_id:str)->str:
+ adapter=required_adapter_binding(test_id)
+ if adapter=={"module":"adapters.ncgs_obligation","callable":"observe_ncgs_obligation"} or adapter=={"module":"adapters.ncgs_review","callable":"observe_ncgs_principle"}:
+  return "SOURCE_CAPTURE_ONLY"
+ if adapter=={"module":"adapters.ncgs_review","callable":"observe_adversarial_locator"}:
   return "CONTROL_OBSERVED"
  return "SUT_EXECUTED"
 
@@ -136,6 +149,9 @@ def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|No
  fixture_reference=record.get("fixture")
  fixture_path_reference=None
  try:
+  expected_adapter=required_adapter_binding(tid)
+  if binding.get("adapter")!=expected_adapter:
+   raise ValueError(f"adapter binding does not match the reviewed execution family for {tid}")
   manifest_class=binding.get("execution_class")
   if manifest_class is not None and manifest_class not in {"SUT_EXECUTED","CONTROL_OBSERVED","SOURCE_CAPTURE_ONLY"}:
    raise ValueError("adapter manifest execution_class is invalid")
@@ -252,6 +268,7 @@ def run_register(register:dict[str,Any],fixture_root:Path,adapter_manifest:dict[
    test_id=item.get("test_id")
    if not test_id or test_id in bindings: raise ValueError("adapter manifest has missing or duplicate test_id")
    if item.get("execution_class") not in {"SUT_EXECUTED","CONTROL_OBSERVED","SOURCE_CAPTURE_ONLY"}: raise ValueError("adapter manifest has an unclassified test")
+   if item.get("adapter")!=required_adapter_binding(test_id): raise ValueError(f"manifest adapter binding mismatch for {test_id}")
    required_class=required_execution_class(test_id)
    if item.get("execution_class")!=required_class: raise ValueError(f"manifest classification mismatch for {test_id}: expected {required_class}")
    bindings[test_id]=item
