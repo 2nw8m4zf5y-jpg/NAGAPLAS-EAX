@@ -1,0 +1,75 @@
+{
+  "checks": [
+    {
+      "id": "VAL-001",
+      "result": "PASS",
+      "observed": "10 required source records present"
+    },
+    {
+      "id": "VAL-002",
+      "result": "PASS",
+      "observed": "138 NCGS source-line candidates"
+    },
+    {
+      "id": "VAL-003",
+      "result": "PASS",
+      "observed": "10 CG principle coverage targets and 10 stable tests"
+    },
+    {
+      "id": "VAL-004",
+      "result": "PASS",
+      "observed": "22 NCGS AC coverage targets and 22 stable tests"
+    },
+    {
+      "id": "VAL-005",
+      "result": "PASS",
+      "observed": "85 section/subsection headings indexed"
+    },
+    {
+      "id": "VAL-006",
+      "result": "PASS",
+      "observed": "27 amendment subsection headings indexed"
+    },
+    {
+      "id": "VAL-007",
+      "result": "PASS",
+      "observed": "246 unique test IDs"
+    },
+    {
+      "id": "VAL-008",
+      "result": "PASS",
+      "observed": "All 14 phase tests and 12 Gate tests present"
+    },
+    {
+      "id": "VAL-009",
+      "result": "PASS",
+      "observed": "All 17 counterexamples mapped to exact audit lines 553–569 and original COVERED/PARTIAL assessment"
+    },
+    {
+      "id": "VAL-010",
+      "result": "PASS",
+      "observed": "All 138 NCGS source-line records linked to test IDs"
+    },
+    {
+      "id": "VAL-011",
+      "result": "PASS",
+      "observed": "All 246 tests remain NOT EXECUTED"
+    },
+    {
+      "id": "VAL-012",
+      "result": "PASS",
+      "observed": "6 EAX evidence intake records and 4 owner decisions present"
+    },
+    {
+      "id": "VAL-013",
+      "result": "PASS",
+      "observed": "Conflicting NCGS obligation component mappings remain explicitly unresolved pending owner mandate decision"
+    }
+  ],
+  "limitations": [
+    "These are deterministic structural and read-back checks executed against GitHub-fetched JSON and Markdown artifacts.",
+    "They do not establish semantic completeness of the 138 obligation candidates, completeness of component specifications, adequacy of every test fixture/oracle, or successful execution of the 246 tests.",
+    "No NCVES implementation test suite or dedicated roadmap CI test workflow was executed.",
+    "No Independent Auditor review or owner acceptance has occurred."
+  ]
+}

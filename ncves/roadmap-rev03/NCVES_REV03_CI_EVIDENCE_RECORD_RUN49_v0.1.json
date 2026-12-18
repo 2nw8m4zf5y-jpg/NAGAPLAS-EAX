@@ -1,0 +1,197 @@
+{
+  "record_id": "NCVES-REV03-CI-EVIDENCE-RECORD-049",
+  "revision": "0.1",
+  "classification": "NON_NORMATIVE_CI_AND_FUNCTIONAL_OBSERVATION_EVIDENCE",
+  "created_at": "2026-12-18T07:15:56Z",
+  "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+  "branch": "research/ncves-roadmap-rev02-20261217",
+  "pull_request": {
+    "number": 163,
+    "state": "OPEN",
+    "draft": true,
+    "merged": false,
+    "head_sha": "035369036f7156b391dadbfdc930832d4f31dcdf",
+    "base": "research/ncves-bootstrap"
+  },
+  "workflow": {
+    "name": "NCVES Rev0.3 Automated Source Preflight",
+    "path": ".github/workflows/ncves-rev03-preflight.yml",
+    "run_id": 50246632908,
+    "run_number": 49,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50246632908",
+    "job_id": 154971732836,
+    "job_name": "Structural, identity and regression preflight",
+    "job_conclusion": "success"
+  },
+  "tests": {
+    "regression_suite": {
+      "passed": 49,
+      "failed": 0,
+      "skipped": 0
+    },
+    "registry_integration_suite": {
+      "passed": 80,
+      "failed": 0,
+      "skipped": 0
+    },
+    "frozen_register_preflight": {
+      "declared": 250,
+      "discovered": 250,
+      "executed": 250,
+      "passed": 250,
+      "failed": 0,
+      "skipped": 0
+    },
+    "functional_observations": {
+      "executed": 250,
+      "executed_pending_independent_oracle": 250,
+      "pass": 0,
+      "fail": 0,
+      "blocked": 0,
+      "not_executed": 0,
+      "unclassified": 0,
+      "independently_verified": 0
+    },
+    "fixtures": {
+      "materialized": 250,
+      "missing_concrete": 0,
+      "template_references_remaining": 0,
+      "frozen_template_references": 82,
+      "resolved_template_references": 82,
+      "invalid": 0
+    },
+    "locator_review": {
+      "content_integrity_checked": 17,
+      "semantic_support_verified": 0,
+      "semantic_support_pending": 17,
+      "navigation_excerpt_missing": 0
+    }
+  },
+  "artifact": {
+    "id": 17204441619,
+    "name": "ncves-rev03-preflight-035369036f7156b391dadbfdc930832d4f31dcdf",
+    "size_bytes": 1155404,
+    "sha256": "d0a0251de474bd7601c79db90e7210a1e18233a78ee52ee1172b02db6e02fc7f",
+    "sha256_verified_from_download": true,
+    "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50246632908/artifacts/17204441619",
+    "members": 507,
+    "uncompressed_size_bytes": 4749384
+  },
+  "reports": {
+    "preflight": {
+      "path": "generated-preflight/NCVES_REV03_AUTOMATED_PREFLIGHT_REPORT_v0.4.json",
+      "sha256": "02d60505925c174c79a5827e5ab329e8f16240cbc6ddc2c550294d7b5decddf9"
+    },
+    "functional_execution": {
+      "path": "generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.2.json",
+      "sha256": "f8176ff503cf15fe74c2a847cf356a550e2b0a60239899d9379a69e46a478d34"
+    },
+    "auditor_review_packet": {
+      "path": "generated-preflight/NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.4.json",
+      "sha256": "d089a240f6fc2fb29ffa8d6794118edeb5cb8890b4943f5b1b5915054a42b5f9"
+    },
+    "locator_semantic_review": {
+      "path": "generated-preflight/NCVES_REV03_LOCATOR_SEMANTIC_REVIEW_v0.2.json",
+      "sha256": "b192a7485744ad36dba8f887e17aaa7002888308ea303df08a2d9c90075da514"
+    }
+  },
+  "dependency_observations": {
+    "NCVES-RM-DEP-02": {
+      "evidence_path": "generated-preflight/functional-evidence/NCVES-RM-DEP-02.json",
+      "evidence_sha256": "764d800015d419a185dfe3115690c2f8384bbd4eb262ac9446d5512d8498b8df",
+      "owner_decision_id": "NCVES-DEP02-OWNER-DECISION-001",
+      "owner_decision_record_blob_sha": "a2d29fe985b9d06b502cf9aeb9a525a51e307961",
+      "fixture_path": "fixtures/concrete/NCVES-RM-DEP-02.json",
+      "fixture_file_sha256": "209e3f44f09d2d039995fa754495c788c43a66d95a28dbcbb92b68e72d9c1542",
+      "fixture_payload_sha256": "fca38f57587371c08b8a24175a9a5c011f0a4916d929b835c67960ad49aedcb1",
+      "graph_nodes": [
+        "A0",
+        "A1",
+        "B"
+      ],
+      "execution_order": [
+        "A0",
+        "B",
+        "A1"
+      ],
+      "strict_edges": [
+        [
+          "A0",
+          "B"
+        ],
+        [
+          "B",
+          "A1"
+        ]
+      ],
+      "strict_scc": [],
+      "original_edge_directions_preserved": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "A"
+        ]
+      ],
+      "oracle_status": "PENDING_INDEPENDENT_AUDITOR",
+      "semantic_verdict": "NOT_ISSUED"
+    },
+    "NCVES-RM-DEP-03": {
+      "evidence_path": "generated-preflight/functional-evidence/NCVES-RM-DEP-03.json",
+      "evidence_sha256": "aa78a450f92c3defdc63b4276ace759382c8a04aa168cf8f8fe951e8443d28a3",
+      "owner_decision_id": "NCVES-DEP03-OWNER-DECISION-001",
+      "owner_decision_record_blob_sha": "a2d29fe985b9d06b502cf9aeb9a525a51e307961",
+      "fixture_path": "fixtures/concrete/NCVES-RM-DEP-03.json",
+      "fixture_file_sha256": "c698af18a2ee69056612b9d28e1a5f8aa5660c55ffe0a625cadd9176e0d95f87",
+      "fixture_payload_sha256": "f3d1d6a7635800a6d50c5980db720749bd6c368d112d3638433fe7d123c4c000",
+      "edges": [
+        {
+          "from": "A",
+          "to": "B",
+          "relation": "CONSTRAINS",
+          "dependency_class": "HARD_PREREQUISITE",
+          "strict": true
+        },
+        {
+          "from": "B",
+          "to": "A",
+          "relation": "INFORMS",
+          "dependency_class": "OPTIONAL_RELATIONSHIP",
+          "strict": false
+        }
+      ],
+      "strict_scc": [],
+      "oracle_status": "PENDING_INDEPENDENT_AUDITOR",
+      "semantic_verdict": "NOT_ISSUED"
+    }
+  },
+  "failed_prior_attempt": {
+    "run_id": 50246478933,
+    "run_number": 48,
+    "head_sha": "76073a485783d5da4dd21b1fb12d863fb4034d4a",
+    "conclusion": "failure",
+    "failure": "Python test discovery SyntaxError: literal escaped newline remained in test_remaining_adapters.py. 42 tests passed before import failure; registry integration, materialization and 250-case preflight were skipped.",
+    "artifact_id": 17204356752,
+    "artifact_sha256": "683e5aa3d4f5045b2e546e5d5c45436d383945a7d812f8b9274b1a9fc5bac105",
+    "superseded_by_commit": "035369036f7156b391dadbfdc930832d4f31dcdf"
+  },
+  "source_pins": {
+    "ncgs_rev032_blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
+    "ncves_roadmap_rev03_blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe",
+    "owner_decision_record_002_blob_sha": "a2d29fe985b9d06b502cf9aeb9a525a51e307961",
+    "owner_decision_matrix_v04_blob_sha": "02e7af0f4790ffe1a4f417e76cca64a4c85026bd"
+  },
+  "non_claims": [
+    "250/250 is source-grounded functional observation execution, not 250 functional PASS results.",
+    "No functional PASS or FAIL was issued; all 250 observations remain pending independent oracle.",
+    "No independent verification has been completed (0/250).",
+    "The two DEP observations were produced by the Engineering-authored adapter; independent Auditor reproduction remains mandatory.",
+    "Locator semantic support remains 0/17 independently verified.",
+    "No Phase/Gate PASS, Normative Mode activation, production dependency assertion, NCVES completion, merge or release is claimed."
+  ]
+}

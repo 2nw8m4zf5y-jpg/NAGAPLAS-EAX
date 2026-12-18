@@ -1,0 +1,83 @@
+{
+  "artifact_type": "NCVES_RESEARCH_AUTHORING_VALIDATION",
+  "version": "0.1",
+  "classification": "STRUCTURAL_READBACK_ONLY_NOT_NCGS_CONFORMANCE",
+  "checked_against_commit": "10547cac298fa52e2d0b8289669c9d9ee7dffed8",
+  "source_commit": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+  "source_blob": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
+  "checks": [
+    {
+      "id": "RAV-001",
+      "check": "All four research artifacts read back",
+      "result": "PASS"
+    },
+    {
+      "id": "RAV-002",
+      "check": "Source commit pinned exactly",
+      "result": "PASS"
+    },
+    {
+      "id": "RAV-003",
+      "check": "Source blob pinned exactly",
+      "result": "PASS"
+    },
+    {
+      "id": "RAV-004",
+      "check": "Source tree inventory count is 11",
+      "result": "PASS"
+    },
+    {
+      "id": "RAV-005",
+      "check": "Five contract source files enumerated",
+      "result": "PASS"
+    },
+    {
+      "id": "RAV-006",
+      "check": "Metadata and event records marked absent in pinned tree",
+      "result": "PASS"
+    },
+    {
+      "id": "RAV-007",
+      "check": "AC-018 ambiguity retained",
+      "result": "PASS"
+    },
+    {
+      "id": "RAV-008",
+      "check": "ODR-002 gate remains blocked",
+      "result": "PASS"
+    },
+    {
+      "id": "RAV-009",
+      "check": "Ten unique sequence test specifications",
+      "result": "PASS"
+    },
+    {
+      "id": "RAV-010",
+      "check": "All sequence tests remain NOT EXECUTED",
+      "result": "PASS"
+    },
+    {
+      "id": "RAV-011",
+      "check": "Analysis distinguishes proposal from normative rule",
+      "result": "PASS"
+    },
+    {
+      "id": "RAV-012",
+      "check": "Amendment proposal remains unapproved and unapplied",
+      "result": "PASS"
+    }
+  ],
+  "totals": {
+    "passed": 12,
+    "failed": 0,
+    "total": 12
+  },
+  "limitations": [
+    "These are artifact authoring, structural and read-back checks only.",
+    "They are not execution of NCGS-AC-001 through NCGS-AC-022.",
+    "They are not a baseline manifest validator run.",
+    "They are not an independent audit.",
+    "They do not establish NCGS approval or activation."
+  ],
+  "overall": "PASS_STRUCTURAL_READBACK_ONLY"
+}

@@ -1,0 +1,164 @@
+{
+  "ledger_id": "NCVES-REV033-POST-AUDIT-REMEDIATION-LEDGER-001",
+  "revision": "0.2",
+  "classification": "NON_NORMATIVE_APPEND_ONLY_REMEDIATION_LEDGER",
+  "mission_id": "NCVES-REV033-POST-AUDIT-REMEDIATION-001",
+  "baseline": {
+    "audit_report": "NAGAPLAS_AUDIT_HANDOFF.md",
+    "audit_report_sha256": "863b85ed1304fa0f1391355fd4109f2da097407f9052b536ce1584711b3d9e53",
+    "audit_mission_id": "NCVES-REV033-INDEPENDENT-VERIFICATION-003",
+    "audit_verdict": "BLOCKED / NOT PASSED"
+  },
+  "scope": [
+    "ADV-01 post-freeze change-control package",
+    "Documents PR #8 §22.7 non-normative synchronization addendum"
+  ],
+  "entries": [
+    {
+      "id": "ADV-01",
+      "finding": "AUD-01 / AUD-ADV01-SOURCE-MISMATCH",
+      "status": "CR_AND_SUCCESSOR_CANDIDATE_PERSISTED / REGRESSION_CI_VERIFIED / OWNER_DECISION_PENDING",
+      "artifact_paths": [
+        "ncves/roadmap-rev03/NCVES_REV03_ADV01_CHANGE_REQUEST_001.md",
+        "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.3_CANDIDATE.json",
+        "ncves/roadmap-rev03/NCVES_REV03_ADV01_CHANGE_TRACEABILITY_v0.1.json"
+      ],
+      "owner_decision": "PENDING",
+      "independent_auditor_review": "REQUIRED",
+      "ci": {
+        "run_id": 50215761831,
+        "run_number": 26,
+        "head_sha": "adf090cd699f5cb270082e1dd50461934ecad3a8",
+        "conclusion": "SUCCESS",
+        "runner_regression": "30/30",
+        "registry_integration": "31/31",
+        "structural_preflight": "250/250",
+        "functional_execution": "1/250",
+        "functional_pass": 0,
+        "independent_verification_ci": "0/250",
+        "artifact_id": 17190998570,
+        "artifact_sha256": "14b58c096760c446745ec4078e0fd17fcb73ff32e8a52df7f5453e45c2442461"
+      }
+    },
+    {
+      "id": "AUD-07",
+      "finding": "Documents PR #8 §22.7 stale evidence",
+      "status": "ADDENDUM_PERSISTED / READ_BACK_VERIFIED / PR_OPEN_DRAFT",
+      "target_repository": "2nw8m4zf5y-jpg/Documents",
+      "target_pr": 8,
+      "owner_decision": "NON_NORMATIVE_FACTUAL_ADDENDUM; OWNER REVIEW REQUIRED",
+      "artifact_paths": [
+        "2nw8m4zf5y-jpg/Documents#PR8",
+        "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md §22.9"
+      ],
+      "documents_commit": "b16c8183bd31548d852873ab5310eb253c1438c9",
+      "documents_blob": "64d7cfad8b95e4b761d1b18f9413ac8d225a7a21"
+    },
+    {
+      "id": "AUD-03",
+      "finding": "Auditor review_packet() hardcodes NOT MATERIALIZED / NOT EXECUTED",
+      "status": "OPEN / PRESERVED / OUT OF SCOPE / REPRODUCED IN CI #26 ARTIFACT",
+      "root_cause": "Generator does not derive per-test fixture/execution fields from validated fixture inventory and functional execution report.",
+      "false_blocked_risk": "A materialized/executed DEP-01 case can be misrepresented as not materialized/not executed, causing false BLOCKED/readiness conclusions.",
+      "required_future_treatment": "Derive packet fields from validated live inventory/report or explicitly label packet as frozen-baseline-only. No generator correction is included in this mission."
+    }
+  ],
+  "preserved_audit_totals": {
+    "tests_total": 250,
+    "structural_preflight": "250/250 PASS",
+    "functional_execution": "1/250",
+    "not_executed": "249/250",
+    "functional_pass": 0,
+    "independent_verification_ci": "0/250",
+    "independent_verification_audit": "1/250",
+    "locator": {
+      "supported": 2,
+      "partially_supported": 13,
+      "not_supported": 1,
+      "source_mismatch": 1,
+      "unknown": 0
+    },
+    "fixtures": {
+      "materialized": 1,
+      "missing_concrete": 167,
+      "templates": 82,
+      "invalid": 0
+    },
+    "ci25": {
+      "runner_regression": "28/28",
+      "registry_integration": "31/31",
+      "strict_preflight": "250/250",
+      "functional_execution": "1/250",
+      "oracle_result": null
+    }
+  },
+  "open_findings": [
+    "AUD-02",
+    "AUD-03",
+    "AUD-04",
+    "AUD-05",
+    "AUD-06",
+    "AUD-07",
+    "ADV-12",
+    "13 partial locator claims",
+    "1 unsupported locator claim",
+    "21 phase/gate specifications requiring clarification",
+    "91 engineering-specified cases pending Auditor review",
+    "138 NCGS obligation cases pending semantic review"
+  ],
+  "governance": {
+    "canonical_ncgs_modified": false,
+    "frozen_rev032_modified": false,
+    "main_modified": false,
+    "pr163_state": "OPEN / DRAFT / NOT MERGED",
+    "pr8_state": "OPEN / DRAFT / NOT MERGED",
+    "normative_mode": "OFF",
+    "phase_gate_passes": 0,
+    "owner_acceptance": "NOT GRANTED"
+  },
+  "previous_ledger_blob_sha": "4e73816a9fa47daa99d340bd72925170828f2aa4",
+  "ci26": {
+    "run_id": 50215761831,
+    "run_number": 26,
+    "workflow": "NCVES Rev0.3 Automated Source Preflight",
+    "head_sha": "adf090cd699f5cb270082e1dd50461934ecad3a8",
+    "conclusion": "SUCCESS",
+    "runner_regression": "30/30",
+    "registry_integration": "31/31",
+    "structural_preflight": "250/250",
+    "functional_execution": {
+      "executed": 1,
+      "blocked": 249,
+      "passed": 0,
+      "independent_verification_ci": 0,
+      "oracle_result": null
+    },
+    "artifact": {
+      "id": 17190998570,
+      "zip_sha256": "14b58c096760c446745ec4078e0fd17fcb73ff32e8a52df7f5453e45c2442461",
+      "size_bytes": 56109
+    },
+    "dep01_functional_report_sha256": "ad8890eeda18669a086c7add108a78da8e1b99bc1c349618ade92a05b5da8e7b",
+    "dep01_evidence_sha256": "942332dc5789138f970510f60ba8677c54e40654bca8920af3856a503293f455",
+    "auditor_packet_sha256": "e735eed7cbb03ef6b69e039fbb05309b7da8ba97fcb3a1fb63ae33c018b33f25",
+    "auditor_packet_dep01_fields": "NOT MATERIALIZED / NOT EXECUTED; stale"
+  },
+  "documents_sync": {
+    "repository": "2nw8m4zf5y-jpg/Documents",
+    "pr_number": 8,
+    "branch": "roadmaps/contract-roadmaps-bootstrap-20261217",
+    "head_sha": "b16c8183bd31548d852873ab5310eb253c1438c9",
+    "file_path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+    "file_blob_sha": "64d7cfad8b95e4b761d1b18f9413ac8d225a7a21",
+    "section": "§22.9",
+    "status": "PERSISTED / READ_BACK_VERIFIED / OPEN / DRAFT / NOT MERGED"
+  },
+  "evidence_status": {
+    "adv01_cr": "PREPARED / PENDING OWNER DECISION",
+    "adv01_successor_candidate": "PREPARED / NOT FROZEN / NOT APPROVED",
+    "adv01_regression": "CI VERIFIED ON EXACT COMMIT",
+    "documents_addendum": "PERSISTED / READ-BACK VERIFIED",
+    "auditor_packet_defect": "OPEN / NOT CORRECTED",
+    "dep01": "SUT OBSERVATION 1/250; AUDITOR VERIFICATION 1/250; EXPECTED BLOCKED; NO PASS"
+  }
+}
