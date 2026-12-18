@@ -110,10 +110,26 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
   self.assertEqual(result["unqualified_cross_version_merge"],"REJECTED")
   self.assertEqual(result["active_namespace_selection"],"NO_SINGLE_SUCCESSOR_SELECTED_BY_ODR001")
   self.assertEqual(result["owner_decision_status"],"RECORDED_OPTION_C")
- def test_owner_decision_guard_rejects_missing_and_non_owner_decisions(self):
-  self.assertEqual(evaluate_owner_decision("T",{"status":"OWNER DECISION REQUIRED"},None)["decision"],"BLOCKED")
-  bad={"decision_id":"D","actor":"ENGINEERING","decision":"ACCEPT","scope":"x","source_blob_sha":"a","rationale":"x"}
-  self.assertEqual(evaluate_owner_decision("T",{},bad)["decision"],"FAIL")
+ def test_owner_decision_guard_requires_exact_actor_scope_and_record_blob(self):
+  self.assertEqual(evaluate_owner_decision("T",None,None)["decision"],"BLOCKED")
+  record=b"Decision ID: D\\nDecision actor: DELEGATED_ENGINEERING_AUTHORITY\\nDecision: ACCEPT\\nScope: T\\n"
+  blob=git_blob_sha(record)
+  matrix={"test_id":"T","decision_id":"D","allowed_actor":"DELEGATED_ENGINEERING_AUTHORITY","authority_kind":"DELEGATED","allowed_decisions":["ACCEPT"],"scope":"T","source_blob_sha":"a"*40,"record_blob_sha":blob,"record_required_text":["Decision ID: D","Decision actor: DELEGATED_ENGINEERING_AUTHORITY","Decision: ACCEPT","Scope: T"]}
+  explicit={"test_id":"T","decision_id":"D","actor":"DELEGATED_ENGINEERING_AUTHORITY","decision":"ACCEPT","scope":"T","source_blob_sha":"a"*40,"record_blob_sha":blob,"rationale":"bounded delegated acceptance"}
+  result=evaluate_owner_decision("T",matrix,explicit,record)
+  self.assertEqual(result["decision"],"OBSERVED_DELEGATED_AUTHORITY_DECISION")
+  self.assertEqual(result["authority_kind"],"DELEGATED")
+  bad_actor={**explicit,"actor":"ENGINEERING"}
+  self.assertEqual(evaluate_owner_decision("T",matrix,bad_actor,record)["decision"],"FAIL")
+  bad_scope={**explicit,"scope":"OTHER"}
+  self.assertEqual(evaluate_owner_decision("T",matrix,bad_scope,record)["decision"],"FAIL")
+  bad_blob={**matrix,"record_blob_sha":"0"*40}
+  self.assertEqual(evaluate_owner_decision("T",bad_blob,explicit,record)["decision"],"FAIL")
+  owner_record=b"Decision authority: OWNER\\nDecision ID: D2\\nDecision: DEFER\\nScope: T2\\n"
+  owner_blob=git_blob_sha(owner_record)
+  owner_matrix={"test_id":"T2","decision_id":"D2","allowed_actor":"OWNER","authority_kind":"OWNER","allowed_decisions":["DEFER"],"scope":"T2","source_blob_sha":"b"*40,"record_blob_sha":owner_blob,"record_required_text":["Decision authority: OWNER","Decision ID: D2","Decision: DEFER","Scope: T2"]}
+  owner_explicit={"test_id":"T2","decision_id":"D2","actor":"OWNER","decision":"DEFER","scope":"T2","source_blob_sha":"b"*40,"record_blob_sha":owner_blob,"rationale":"owner deferred activation"}
+  self.assertEqual(evaluate_owner_decision("T2",owner_matrix,owner_explicit,owner_record)["decision"],"OBSERVED_OWNER_DECISION")
  def test_blocked_work_scope_follows_only_explicit_strict_edges(self):
   edges=[{"source_node":"A","target_node":"B","strict_prerequisite":True},{"source_node":"B","target_node":"C","strict_prerequisite":True},{"source_node":"A","target_node":"D","strict_prerequisite":False}]
   self.assertEqual(affected_dependants(["A"],edges),["A","B","C"])

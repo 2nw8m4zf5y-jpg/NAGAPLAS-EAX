@@ -1,15 +1,62 @@
 """Owner-authority and blocked-work controls; no inferred approvals."""
 from __future__ import annotations
-from collections import deque
+import hashlib\nimport re\nfrom collections import deque
 from typing import Any
-def evaluate_owner_decision(test_id:str,matrix_item:dict[str,Any]|None,explicit_record:dict[str,Any]|None)->dict[str,Any]:
-    if matrix_item is None: return {"decision":"BLOCKED","reason":"no exact owner-decision matrix item is registered"}
-    if explicit_record is None: return {"decision":"BLOCKED","reason":"no explicit owner decision record exists for this exact test/scope"}
-    required={"decision_id","actor","decision","scope","source_blob_sha","rationale"};missing=sorted(required-set(explicit_record))
-    if missing: return {"decision":"BLOCKED","reason":"owner decision evidence incomplete","missing_fields":missing}
-    if explicit_record["actor"]!="OWNER": return {"decision":"FAIL","reason":"non-owner actor attempted an owner decision"}
-    if explicit_record["decision"] not in {"ACCEPT","REJECT","DEFER"}: return {"decision":"FAIL","reason":"unsupported owner decision value"}
-    return {"decision":"OBSERVED_OWNER_DECISION","decision_id":explicit_record["decision_id"],"value":explicit_record["decision"]}
+def _git_blob_sha(data: bytes) -> str:
+    import hashlib
+    return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\\0" + data).hexdigest()
+
+
+def evaluate_owner_decision(test_id:str,matrix_item:dict[str,Any]|None,explicit_record:dict[str,Any]|None,record_bytes:bytes|None=None)->dict[str,Any]:
+    """Verify exact test, authority, scope, source and persisted record identity."""
+    if not isinstance(matrix_item,dict):
+        return {"decision":"BLOCKED","reason":"no exact owner-decision matrix item is registered"}
+    if not isinstance(explicit_record,dict):
+        return {"decision":"BLOCKED","reason":"no explicit owner decision record exists for this exact test/scope"}
+    matrix_fields={"test_id","decision_id","allowed_actor","authority_kind","allowed_decisions","scope","source_blob_sha","record_blob_sha","record_required_text"}
+    missing_matrix=sorted(matrix_fields-set(matrix_item))
+    if missing_matrix:
+        return {"decision":"BLOCKED","reason":"owner decision matrix evidence incomplete","missing_fields":missing_matrix}
+    record_fields={"test_id","decision_id","actor","decision","scope","source_blob_sha","record_blob_sha","rationale"}
+    missing_record=sorted(record_fields-set(explicit_record))
+    if missing_record:
+        return {"decision":"BLOCKED","reason":"owner decision evidence incomplete","missing_fields":missing_record}
+    if matrix_item["test_id"]!=test_id or explicit_record["test_id"]!=test_id:
+        return {"decision":"FAIL","reason":"test identity mismatch"}
+    for field in ("decision_id","scope","source_blob_sha","record_blob_sha"):
+        if explicit_record[field]!=matrix_item[field]:
+            return {"decision":"FAIL","reason":"decision binding mismatch","field":field}
+    actor=explicit_record["actor"]
+    if actor!=matrix_item["allowed_actor"]:
+        return {"decision":"FAIL","reason":"decision actor is not authorized by the matrix","actor":actor}
+    authority={"OWNER":"OWNER","DELEGATED_ENGINEERING_AUTHORITY":"DELEGATED"}.get(actor)
+    if authority is None or authority!=matrix_item["authority_kind"]:
+        return {"decision":"FAIL","reason":"authority kind does not match the recorded actor"}
+    if explicit_record["decision"] not in matrix_item["allowed_decisions"]:
+        return {"decision":"FAIL","reason":"decision value is not authorized"}
+    if not explicit_record["rationale"]:
+        return {"decision":"BLOCKED","reason":"decision rationale missing"}
+    import re
+    sha=re.compile(r"^[0-9a-f]{40}$")
+    if not sha.fullmatch(str(matrix_item["source_blob_sha"])) or not sha.fullmatch(str(matrix_item["record_blob_sha"])):
+        return {"decision":"FAIL","reason":"source or record blob SHA is malformed"}
+    if not isinstance(record_bytes,bytes):
+        return {"decision":"BLOCKED","reason":"exact owner decision record bytes unavailable"}
+    actual=_git_blob_sha(record_bytes)
+    if actual!=matrix_item["record_blob_sha"]:
+        return {"decision":"FAIL","reason":"owner decision record blob SHA mismatch","expected":matrix_item["record_blob_sha"],"actual":actual}
+    try:
+        text=record_bytes.decode("utf-8")
+    except UnicodeDecodeError:
+        return {"decision":"FAIL","reason":"owner decision record is not UTF-8"}
+    anchors=matrix_item["record_required_text"]
+    if not isinstance(anchors,list) or not anchors:
+        return {"decision":"BLOCKED","reason":"exact record text anchors missing from matrix"}
+    missing_anchors=[anchor for anchor in anchors if not isinstance(anchor,str) or anchor not in text]
+    if missing_anchors:
+        return {"decision":"FAIL","reason":"owner decision record does not contain its exact binding anchors","missing_anchors":missing_anchors}
+    observed="OBSERVED_OWNER_DECISION" if actor=="OWNER" else "OBSERVED_DELEGATED_AUTHORITY_DECISION"
+    return {"decision":observed,"test_id":test_id,"decision_id":explicit_record["decision_id"],"actor":actor,"authority_kind":authority,"value":explicit_record["decision"],"scope":explicit_record["scope"],"source_blob_sha":explicit_record["source_blob_sha"],"record_blob_sha":actual}
 def affected_dependants(blocked_nodes:list[str],edges:list[dict[str,Any]])->list[str]:
     graph:dict[str,set[str]]={}
     for edge in edges:
