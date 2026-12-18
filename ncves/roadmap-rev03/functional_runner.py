@@ -1,5 +1,5 @@
 from __future__ import annotations
-import argparse, hashlib, importlib, json, os, re, sys
+import argparse, hashlib, importlib, inspect, json, os, re, sys, uuid
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
@@ -11,7 +11,7 @@ if str(REPOSITORY_ROOT) not in sys.path: sys.path.insert(0,str(REPOSITORY_ROOT))
 
 from ncves.engine.phase_gate import git_blob_sha
 
-RUNNER_VERSION="0.3.1"
+RUNNER_VERSION="0.3.2"
 REQUIRED_FIXTURE_FIELDS={"fixture_id","test_id","source_revision","purpose","preconditions","expected_observation","oracle_id","payload","payload_sha256"}
 
 EXECUTION_OBSERVATION_TYPES={
@@ -97,8 +97,11 @@ def _persist_failure(record:dict[str,Any],evidence_root:Path,base:dict[str,Any],
 def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|None,evidence_root:Path,manifest_blob_sha:str|None=None,register_blob_sha:str|None=None,execution_context:dict[str,Any]|None=None)->dict[str,Any]:
  tid=record["test_id"]
  base={"test_id":tid,"functional_execution":"NOT EXECUTED","execution_class":"NOT_EXECUTED","independent_verification":"NOT VERIFIED","evidence_path":None,"evidence_sha256":None,"fixture_reference":record.get("fixture"),"fixture_path_used":None,"oracle_status":"NOT_REGISTERED"}
+ adapter_context=_execution_context(execution_context)
+ adapter_context["evidence_root"]=str(Path(evidence_root).resolve())
+ adapter_context.setdefault("execution_id",f"{adapter_context.get('run_id','local')}-{adapter_context.get('run_attempt','0')}-{uuid.uuid4().hex}")
  if binding is None:
-  return _persist_failure(record,evidence_root,base,"no SUT adapter binding registered","ADAPTER_BINDING_MISSING",execution_context,manifest_blob_sha,register_blob_sha)
+  return _persist_failure(record,evidence_root,base,"no SUT adapter binding registered","ADAPTER_BINDING_MISSING",adapter_context,manifest_blob_sha,register_blob_sha)
  fixture_reference=record.get("fixture")
  fixture_path_reference=None
  try:
@@ -110,7 +113,11 @@ def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|No
   fixture=json.loads(fixture_path.read_text(encoding="utf-8"))
   validate_fixture(record,fixture)
   adapter=load_callable(binding.get("adapter",{}))
-  observation=adapter(record,fixture)
+  try:
+   accepts_context="execution_context" in inspect.signature(adapter).parameters
+  except (TypeError,ValueError):
+   accepts_context=False
+  observation=adapter(record,fixture,execution_context=adapter_context) if accepts_context else adapter(record,fixture)
   if not isinstance(observation,dict) or not observation:
    raise ValueError("adapter must return a non-empty structured observation")
   if manifest_class is None:
@@ -151,7 +158,7 @@ def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|No
    "observation":observation,"oracle_result":oracle_result,"oracle_status":oracle_status,
    "adapter_binding":binding.get("adapter"),"oracle_binding":oracle_spec,
    "adapter_manifest_blob_sha":manifest_blob_sha,"register_blob_sha":register_blob_sha,
-   "execution_context":_execution_context(execution_context),
+   "execution_context":_execution_context(adapter_context),
    "independent_verification":"NOT VERIFIED; separate independent Auditor execution and evidence are required."
   }
   evidence_path,evidence_sha=persist_evidence(evidence_root,tid,evidence)
@@ -167,7 +174,7 @@ def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|No
   }
  except Exception as exc:
   base={**base,"fixture_path_used":fixture_path_reference}
-  return _persist_failure(record,evidence_root,base,str(exc),"ADAPTER_EXECUTION_ERROR",execution_context,manifest_blob_sha,register_blob_sha)
+  return _persist_failure(record,evidence_root,base,str(exc),"ADAPTER_EXECUTION_ERROR",adapter_context,manifest_blob_sha,register_blob_sha)
 
 
 def verify_manifest_source_pins(manifest:dict[str,Any],repo_root:Path=REPOSITORY_ROOT)->dict[str,Any]:

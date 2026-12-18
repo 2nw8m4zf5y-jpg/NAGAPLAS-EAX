@@ -191,7 +191,7 @@ def validate_dep02_stage_scenarios(scenarios):
             raise ValueError("DEP-02 stage-transition expected decision/events mismatch: "+case_id)
     return True
 
-def observe_remaining(record:dict[str,Any],fixture:dict[str,Any])->dict[str,Any]:
+def observe_remaining(record:dict[str,Any],fixture:dict[str,Any],execution_context:dict[str,Any]|None=None)->dict[str,Any]:
     p=fixture.get("payload",{});family=p.get("family")
     if fixture.get("test_id")!=record.get("test_id"):raise ValueError("fixture/test ID mismatch")
     if p.get("register_blob_sha")!="d741c5604ab8c32c03fa821eda8a22b6624bafe9":raise ValueError("register blob mismatch")
@@ -229,14 +229,68 @@ def observe_remaining(record:dict[str,Any],fixture:dict[str,Any])->dict[str,Any]
         if boundary["validation_errors"]:raise AssertionError("acceptance authority boundary failed: "+str(boundary["validation_errors"]))
         return {**base,"scope":"OWNER_DECISION_BOUNDARY_SUT_GUARD_NOT_ACCEPTANCE","exact_ncgs_ac_line":line,"current_decision":"BLOCKED","blocked_reason":blocker["reason"],"authority_required":blocker.get("authority_required"),"owner_decision_id":decision_id,"owner_decision_record_verified":True,"functional_analysis":boundary}
     if family=="FINDING":
+        from ncves.engine.lifecycle import append_finding_event,replay_finding_events
         excerpt=p.get("roadmap_finding_excerpt")
-        if excerpt and excerpt not in (REPO_ROOT/"ncves/roadmap-rev03/sources/SRC-NCVES-REV03.md").read_text(encoding="utf-8"):raise ValueError("finding source excerpt mismatch")
-        from ncves.engine.lifecycle import check_finding_transition
-        eng_aud=check_finding_transition("TESTED","INDEPENDENTLY_VERIFIED","ENGINEERING",["synthetic-evidence"])
-        eng_owner=check_finding_transition("OWNER_DECISION_REQUIRED","OWNER_ACCEPTED","ENGINEERING",["synthetic-evidence"])
-        auditor=check_finding_transition("TESTED","INDEPENDENTLY_VERIFIED","AUDITOR",["synthetic-evidence"])
-        if eng_aud[0] or eng_owner[0] or not auditor[0]:raise AssertionError("finding authority guard regression")
-        return {**base,"scope":"FINDING_SOURCE_AND_LIFECYCLE_GUARD_ONLY_NOT_AUDITOR_DISPOSITION","roadmap_finding_excerpt":excerpt,"source_excerpt_status":p["source_excerpt_status"],"engineering_cannot_independently_verify":not eng_aud[0],"engineering_cannot_accept_for_owner":not eng_owner[0],"auditor_evidence_transition_guard":auditor[0],"closure":"NOT_CLOSED_PENDING_AUDITOR"}
+        source_status=p.get("source_excerpt_status")
+        roadmap=(REPO_ROOT/"ncves/roadmap-rev03/sources/SRC-NCVES-REV03.md").read_text(encoding="utf-8")
+        if p.get("audit_source_blob_sha")!=pins.get("SRC-NCVES-REV02-AUDIT"):raise ValueError("finding audit-source blob pin mismatch")
+        if excerpt and excerpt not in roadmap:raise ValueError("finding source excerpt mismatch")
+        findings_pin=p.get("control_pins",{}).get("findings",{})
+        findings_path=REPO_ROOT/findings_pin.get("path","")
+        findings_raw=findings_path.read_bytes()
+        if git_blob_sha(findings_raw)!=pins.get("findings"):raise ValueError("finding correction-register blob pin mismatch")
+        correction_register=json.loads(findings_raw.decode("utf-8"))
+        register_matches=[item for item in correction_register.get("findings",[]) if record["test_id"] in item.get("affected_test_ids",[])]
+        mapping_status="EXACT_ONE_REGISTERED_FINDING" if len(register_matches)==1 else "NOT_ESTABLISHED"
+        variants=p.get("scenario_variants",[])
+        if variants!=["corrected","missing-evidence","false-closure"]:raise ValueError("finding lifecycle requires all three exact scenario variants")
+        source_sha=pins["SRC-NCVES-REV03"]
+        scenarios=[]
+        if source_status!="EXACT_ROADMAP_EXCERPT_FOUND" or not excerpt:
+            for variant in variants:
+                scenarios.append({"variant":variant,"decision":"BLOCKED","reason":"exact pinned roadmap finding excerpt is missing","event_count":0,"readback_verified":False,"actual_finding_closed":False})
+        else:
+            if not isinstance(execution_context,dict) or not execution_context.get("evidence_root") or not execution_context.get("execution_id"):
+                raise ValueError("finding lifecycle requires runner-provided persistent evidence context")
+            evidence_root=Path(execution_context["evidence_root"]).resolve()
+            safe_tid=re.sub(r"[^A-Za-z0-9_.-]","_",record["test_id"])
+            safe_execution=re.sub(r"[^A-Za-z0-9_.-]","_",str(execution_context["execution_id"]))
+            for variant in variants:
+                variant_root=evidence_root/"finding-lifecycle"/safe_tid/safe_execution/variant
+                store=variant_root/"events.jsonl"
+                if variant=="corrected":
+                    stage_specs=[
+                        ("CONFIRMED","PROPOSED_CORRECTION","ENGINEERING","proposal"),
+                        ("PROPOSED_CORRECTION","CORRECTED","ENGINEERING","correction"),
+                        ("CORRECTED","TESTED","VERIFICATION","test"),
+                    ]
+                    results=[]
+                    for index,(from_state,to_state,actor,stage) in enumerate(stage_specs,1):
+                        event_id=f"{safe_tid}-{variant}-{index}-{stage}"
+                        evidence_object={"evidence_class":"SYNTHETIC_TEST_HARNESS_ONLY","test_id":record["test_id"],"finding_id":p["audit_id"],"source_blob_sha":source_sha,"source_excerpt":excerpt,"scenario_variant":variant,"stage":stage,"test_harness_only":True}
+                        evidence_bytes=canonical(evidence_object)
+                        event={"event_id":event_id,"test_id":record["test_id"],"finding_id":p["audit_id"],"from_state":from_state,"to_state":to_state,"actor":actor,"source_blob_sha":source_sha,"evidence_path":"evidence/"+event_id+".json","evidence_class":"SYNTHETIC_TEST_HARNESS_ONLY","scenario_variant":variant}
+                        result=append_finding_event(store,event,evidence_bytes,record["test_id"],source_sha,"CONFIRMED",test_harness=True)
+                        results.append(result)
+                        if result.get("decision")!="PASS":break
+                    readback=replay_finding_events(store,record["test_id"],source_sha,"CONFIRMED")
+                    ok=len(results)==3 and all(x.get("decision")=="PASS" for x in results) and readback.get("decision")=="PASS" and readback.get("current_state")=="TESTED"
+                    scenarios.append({"variant":variant,"decision":"PASS" if ok else "FAIL","scenario_scope":"SYNTHETIC_TEST_HARNESS_ONLY","current_state":readback.get("current_state"),"event_count":readback.get("event_count",0),"readback_verified":readback.get("readback_verified",False),"event_log_path":str(store.relative_to(evidence_root)) if store.exists() else None,"event_log_sha256":readback.get("store_sha256"),"last_event_hash":readback.get("last_event_hash"),"actual_finding_closed":False,"independent_verification":"PENDING_INDEPENDENT_AUDITOR"})
+                elif variant=="missing-evidence":
+                    event_id=f"{safe_tid}-{variant}-attempt-corrected"
+                    event={"event_id":event_id,"test_id":record["test_id"],"finding_id":p["audit_id"],"from_state":"PROPOSED_CORRECTION","to_state":"CORRECTED","actor":"ENGINEERING","source_blob_sha":source_sha,"evidence_path":"evidence/"+event_id+".json","evidence_class":"REAL_CORRECTION_EVIDENCE","scenario_variant":variant}
+                    result=append_finding_event(store,event,None,record["test_id"],source_sha,"PROPOSED_CORRECTION",test_harness=False)
+                    scenarios.append({"variant":variant,"decision":result["decision"],"reason":result.get("reason"),"current_state":"PROPOSED_CORRECTION","event_count":0,"readback_verified":False,"actual_finding_closed":False})
+                else:
+                    event_id=f"{safe_tid}-{variant}-attempt-independent"
+                    evidence_object={"evidence_class":"SYNTHETIC_TEST_HARNESS_ONLY","test_id":record["test_id"],"finding_id":p["audit_id"],"source_blob_sha":source_sha,"scenario_variant":variant,"attempted_transition":"TESTED_TO_INDEPENDENTLY_VERIFIED","test_harness_only":True}
+                    evidence_bytes=canonical(evidence_object)
+                    event={"event_id":event_id,"test_id":record["test_id"],"finding_id":p["audit_id"],"from_state":"TESTED","to_state":"INDEPENDENTLY_VERIFIED","actor":"ENGINEERING","source_blob_sha":source_sha,"evidence_path":"evidence/"+event_id+".json","evidence_class":"SYNTHETIC_TEST_HARNESS_ONLY","scenario_variant":variant}
+                    result=append_finding_event(store,event,evidence_bytes,record["test_id"],source_sha,"TESTED",test_harness=True)
+                    close_event={**event,"event_id":event_id+"-close","from_state":"TESTED","to_state":"CLOSED","actor":"ENGINEERING","evidence_path":"evidence/"+event_id+"-close.json"}
+                    close_result=append_finding_event(store,close_event,evidence_bytes,record["test_id"],source_sha,"TESTED",test_harness=True)
+                    scenarios.append({"variant":variant,"decision":"BLOCKED" if result.get("decision")=="BLOCKED" and close_result.get("decision")=="BLOCKED" else "FAIL","independent_transition_reason":result.get("reason"),"direct_close_reason":close_result.get("reason"),"current_state":"TESTED","event_count":0,"readback_verified":False,"actual_finding_closed":False})
+        return {**base,"scope":"APPEND_ONLY_FINDING_LIFECYCLE_HARNESS_NOT_AUDITOR_DISPOSITION","roadmap_finding_excerpt":excerpt,"source_excerpt_status":source_status,"audit_source_blob_sha":p["audit_source_blob_sha"],"correction_register_blob_sha":pins["findings"],"correction_register_mapping_status":mapping_status,"correction_register_matches":[x.get("id") for x in register_matches],"lifecycle_scenarios":scenarios,"closure":"NOT_CLOSED_PENDING_INDEPENDENT_AUDITOR","independent_verification":"PENDING_INDEPENDENT_AUDITOR"}
     if family=="COMP":
         odr_text=(REPO_ROOT/"ncves/roadmap-rev02/NCVES_OWNER_DECISIONS_2026-12-17_v0.1.md").read_text(encoding="utf-8")
         if "OPTION C — successor mandate with a staged research bridge." not in odr_text:raise ValueError("ODR-001 Option C decision missing")
@@ -339,8 +393,8 @@ def observe_remaining(record:dict[str,Any],fixture:dict[str,Any])->dict[str,Any]
     raise ValueError(f"unsupported fixture family: {family}")
 
 _observe_remaining_before_dep_audit_guards=observe_remaining
-def observe_remaining(record, fixture):
-    observation=_observe_remaining_before_dep_audit_guards(record,fixture)
+def observe_remaining(record, fixture, execution_context:dict[str,Any]|None=None):
+    observation=_observe_remaining_before_dep_audit_guards(record,fixture,execution_context=execution_context)
     if fixture.get("test_id") not in {"NCVES-RM-DEP-02","NCVES-RM-DEP-03"}: return observation
     payload=fixture["payload"]; decision=payload["explicit_owner_decision"]
     validate_dependency_edge_metadata(record["test_id"],payload,decision["decision_id"],decision["source_blob_sha"])

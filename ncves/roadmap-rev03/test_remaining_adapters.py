@@ -7,6 +7,7 @@ import functional_runner as runner
 from materialize_remaining_fixtures import build_fixtures
 from adapters.remaining import observe_remaining,validate_dep03_source_edge_provenance,evaluate_dep02_stage_sequence,validate_dependency_edge_metadata,validate_dep02_stage_scenarios,DEP02_STAGE_EXPECTED_DECISIONS
 from ncves.engine.phase_gate import evaluate_closure,evaluate_mission_closure,git_blob_sha
+from ncves.engine.lifecycle import replay_finding_events
 from ncves.engine.component_namespace import compare_versioned_component
 from ncves.engine.governance_controls import evaluate_owner_decision,affected_dependants,evaluate_dependency_permission
 class RemainingNCVESTemplateTests(unittest.TestCase):
@@ -19,15 +20,16 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
    self.assertEqual(owner_matrix["revision"],"0.4")
    self.assertEqual(owner_matrix["decision_status"].startswith("DEP-02 AND DEP-03 OWNER DECISIONS ACCEPTED"),True)
    self.assertEqual(owner_matrix["count"],34)
-   manifest=json.loads((ROADMAP/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v1.2.json").read_text())
-   self.assertEqual(manifest["revision"],"1.2")
+   manifest=json.loads((ROADMAP/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v1.5.json").read_text())
+   self.assertEqual(manifest["revision"],"1.5")
    self.assertEqual(manifest["execution_class_counts"],{"SUT_EXECUTED":250,"CONTROL_OBSERVED":0,"SOURCE_CAPTURE_ONLY":0})
    records={x["test_id"]:x for x in register["tests"]};bindings={x["test_id"]:x for x in manifest["bindings"]}
    self.assertEqual(sum(1 for x in register["tests"] if "{" in x["fixture"]),82)
    self.assertEqual(sum(1 for x in bindings if x in records and x!="NCVES-RM-DEP-01"),249)
    for path in paths:
     fixture=json.loads(path.read_text());tid=fixture["test_id"];record=records[tid];runner.validate_fixture(record,fixture)
-    observation=observe_remaining(record,fixture)
+    adapter_evidence_root=Path(directory)/"adapter-evidence"
+    observation=observe_remaining(record,fixture,execution_context={"evidence_root":str(adapter_evidence_root),"execution_id":tid})
     if tid=="NCVES-RM-DEP-02":
      self.assertEqual(observation["scc"],[])
      self.assertEqual(observation["stage_plan"]["stage_order"],["A0","B","A1"])
@@ -55,6 +57,26 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
      self.assertEqual(observation["functional_analysis"]["decision"],"OWNER_AUTHORITY_BLOCKED")
     if tid=="NCVES-RM-GOV-004": self.assertEqual(observation["governance_result"]["decision"],"OBSERVED_OWNER_DECISIONS_PENDING_INDEPENDENT_ORACLE")
     if tid=="NCVES-RM-COMP-001": self.assertIn("ODR-NCVES-001",observation["component_result"]["owner_decision_id"])
+    if tid.startswith("NCVES-RM-FINDING-"):
+     scenarios={x["variant"]:x for x in observation["lifecycle_scenarios"]}
+     self.assertEqual(set(scenarios),{"corrected","missing-evidence","false-closure"})
+     self.assertEqual(observation["closure"],"NOT_CLOSED_PENDING_INDEPENDENT_AUDITOR")
+     if observation["source_excerpt_status"]=="EXACT_ROADMAP_EXCERPT_FOUND":
+      self.assertEqual(scenarios["corrected"]["decision"],"PASS")
+      self.assertEqual(scenarios["corrected"]["current_state"],"TESTED")
+      self.assertEqual(scenarios["corrected"]["event_count"],3)
+      self.assertTrue(scenarios["corrected"]["readback_verified"])
+      self.assertEqual(scenarios["missing-evidence"]["decision"],"BLOCKED")
+      self.assertEqual(scenarios["false-closure"]["decision"],"BLOCKED")
+      store=adapter_evidence_root/scenarios["corrected"]["event_log_path"]
+      replay=replay_finding_events(store,tid,observation["source_blob_shas_verified"]["SRC-NCVES-REV03"],"CONFIRMED")
+      self.assertEqual(replay["decision"],"PASS")
+      self.assertEqual(replay["current_state"],"TESTED")
+      tampered=store.with_name("tampered-events.jsonl")
+      tampered.write_bytes(store.read_bytes().replace(b"PROPOSED_CORRECTION",b"PROPOSED_CORRECTIOX",1))
+      self.assertEqual(replay_finding_events(tampered,tid,observation["source_blob_shas_verified"]["SRC-NCVES-REV03"],"CONFIRMED")["decision"],"FAIL")
+     else:
+      self.assertTrue(all(x["decision"]=="BLOCKED" for x in scenarios.values()))
     self.assertEqual(observation["semantic_verdict"],"NOT_ISSUED")
     self.assertEqual(observation["independent_verification"],"PENDING_INDEPENDENT_AUDITOR")
     self.assertIsNone(observation["oracle_result"])
@@ -66,6 +88,12 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
     self.assertEqual(result["functional_execution"],expected_execution,msg=f"{tid}: {result}")
     self.assertEqual(result["disposition"],expected_disposition,msg=tid)
     evidence=json.loads(Path(result["evidence_path"]).read_text())
+    if tid.startswith("NCVES-RM-FINDING-") and evidence["observation"]["source_excerpt_status"]=="EXACT_ROADMAP_EXCERPT_FOUND":
+     corrected=next(x for x in evidence["observation"]["lifecycle_scenarios"] if x["variant"]=="corrected")
+     persisted=Path(result["evidence_path"]).parent/corrected["event_log_path"]
+     self.assertTrue(persisted.is_file())
+     replay=replay_finding_events(persisted,tid,evidence["observation"]["source_blob_shas_verified"]["SRC-NCVES-REV03"],"CONFIRMED")
+     self.assertEqual(replay["decision"],"PASS")
     self.assertIsNone(evidence["oracle_result"])
  def test_phase_gate_requires_exact_persisted_source_owner_and_auditor_evidence(self):
   with tempfile.TemporaryDirectory() as directory:
