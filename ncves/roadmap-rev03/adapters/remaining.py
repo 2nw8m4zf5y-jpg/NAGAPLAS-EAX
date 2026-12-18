@@ -1,6 +1,6 @@
 """Source-grounded adapters for previously templated NCVES test families."""
 from __future__ import annotations
-import hashlib,importlib.util,io,json,sys,tempfile,unittest
+import hashlib,importlib.util,io,json,re,sys,tempfile,unittest
 from pathlib import Path
 from typing import Any
 ROADMAP=Path(__file__).resolve().parents[1];REPO_ROOT=ROADMAP.parents[1];CACHE={}
