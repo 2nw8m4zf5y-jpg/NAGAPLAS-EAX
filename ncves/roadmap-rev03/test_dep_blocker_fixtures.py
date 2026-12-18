@@ -29,7 +29,8 @@ class DependencyOwnerBlockerFixtureTests(unittest.TestCase):
     self.assertFalse(fixture["payload"]["synthetic_edges_created"])
     self.assertNotIn(tid,bound)
     result=runner.execute_case(record,fixture_root,None,Path(directory)/"evidence")
-    self.assertEqual(result["functional_execution"],"BLOCKED")
+    self.assertEqual(result["functional_execution"],"NOT EXECUTED")
+    self.assertEqual(result["disposition"],"BLOCKED")
     self.assertIn("adapter",result["reason"])
 
 if __name__=="__main__":unittest.main()

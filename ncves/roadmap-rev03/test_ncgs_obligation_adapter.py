@@ -23,20 +23,24 @@ class NCGSObligationObservationTests(unittest.TestCase):
             paths = build_fixtures(ROOT, fixture_root)
             self.assertEqual(len(paths), 138)
             register = json.loads((ROADMAP / "NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json").read_text(encoding="utf-8"))
-            record = next(item for item in register["tests"] if item["test_id"] == "NCVES-RM-NCGS-OBL-0001")
-            fixture = json.loads((fixture_root / Path(record["fixture"])).read_text(encoding="utf-8"))
-            runner.validate_fixture(record, fixture)
-            observation = observe_ncgs_obligation(record, fixture)
-            self.assertTrue(observation["source_line_exact_match"])
-            self.assertEqual(observation["semantic_verdict"], "NOT_ISSUED")
-            self.assertEqual(observation["independent_verification"], "PENDING_INDEPENDENT_AUDITOR")
             binding = {"adapter": {"module": "adapters.ncgs_obligation", "callable": "observe_ncgs_obligation"}, "oracle": None}
-            result = runner.execute_case(record, fixture_root, binding, Path(directory) / "evidence")
-            self.assertEqual(result["functional_execution"], "EXECUTED")
-            self.assertEqual(result["disposition"], "EXECUTED_PENDING_INDEPENDENT_ORACLE")
-            evidence = json.loads(Path(result["evidence_path"]).read_text(encoding="utf-8"))
-            self.assertEqual(evidence["observation"]["semantic_verdict"], "NOT_ISSUED")
-            self.assertIsNone(evidence["oracle_result"])
+            for test_id in ("NCVES-RM-NCGS-OBL-0001", "NCVES-RM-NCGS-OBL-0138"):
+                record = next(item for item in register["tests"] if item["test_id"] == test_id)
+                fixture = json.loads((fixture_root / Path(record["fixture"])).read_text(encoding="utf-8"))
+                runner.validate_fixture(record, fixture)
+                observation = observe_ncgs_obligation(record, fixture)
+                self.assertTrue(observation["source_line_exact_match"])
+                self.assertEqual(observation["semantic_verdict"], "NOT_ISSUED")
+                self.assertEqual(observation["independent_verification"], "PENDING_INDEPENDENT_AUDITOR")
+                result = runner.execute_case(record, fixture_root, binding, Path(directory) / "evidence")
+                self.assertEqual(result["functional_execution"], "EXECUTED")
+                self.assertEqual(result["disposition"], "EXECUTED_PENDING_INDEPENDENT_ORACLE")
+                evidence = json.loads(Path(result["evidence_path"]).read_text(encoding="utf-8"))
+                self.assertEqual(evidence["observation"]["semantic_verdict"], "NOT_ISSUED")
+                self.assertIsNone(evidence["oracle_result"])
+                if test_id.endswith("0138"):
+                    self.assertEqual(fixture["payload"]["context_range"]["lines"][-1]["line"], 1068)
+                    self.assertEqual(fixture["payload"]["context_range"]["lines"][-1]["text"], "")
 
     def test_adapter_rejects_source_line_tampering_even_with_recomputed_fixture_hash(self):
         with tempfile.TemporaryDirectory() as directory:

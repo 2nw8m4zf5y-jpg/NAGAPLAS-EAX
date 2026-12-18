@@ -37,7 +37,7 @@ def observe_ncgs_obligation(record: dict[str, Any], fixture: dict[str, Any]) -> 
     atom_blob = git_blob_sha(atom_bytes)
     if atom_blob != EXPECTED_ATOMIZATION_BLOB or payload.get("atomization_blob_sha") != atom_blob:
         raise ValueError("engineering atomization Git blob SHA mismatch")
-    source_lines = source_bytes.decode("utf-8").splitlines()
+    source_lines = source_bytes.decode("utf-8").split("\n")
     line_number = payload.get("source_line")
     if not isinstance(line_number, int) or not 1 <= line_number <= len(source_lines):
         raise ValueError("source line is outside the pinned document")
