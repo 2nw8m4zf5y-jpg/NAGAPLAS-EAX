@@ -2631,7 +2631,7 @@
     "ncves/roadmap-rev03/materialize_dep_blocker_fixtures.py": "a2dc23e8a7349de58ef961e3a735185b623df86d"
   },
   "regression_test_source_pins": {
-    "ncves/roadmap-rev03/test_functional_runner.py": "52d6a1efb025b06dc8e4621b684008715b2f921f",
+    "ncves/roadmap-rev03/test_functional_runner.py": "9ae7be2622580bd1d0c9b7624a39fb57f228b45e",
     "ncves/roadmap-rev03/test_ncgs_obligation_adapter.py": "119ce491765a8a68bc667bb8706b667de402a056",
     "ncves/roadmap-rev03/test_ncgs_review_adapter.py": "9524db08d36458e05fdae2185c6be5b82e443659",
     "ncves/roadmap-rev03/test_remaining_adapters.py": "9285018d49657fa0f66811ac56ca7e9655a2fa8c",
