@@ -1,0 +1,12 @@
+{
+ "record_id":"NCVES-REV033-DOCUMENTS-SYNC-003",
+ "revision":"0.3",
+ "classification":"NON_NORMATIVE_CROSS_REPOSITORY_EVIDENCE_SYNC",
+ "status":"ENGINEERING_SNAPSHOT_SYNCED / INDEPENDENT_REVIEW_PENDING / OWNER_APPROVAL_PENDING",
+ "mission_id":"NCVES-REV033-POST-AUDIT-REMEDIATION-001",
+ "eax":{"repository":"2nw8m4zf5y-jpg/NAGAPLAS-EAX","branch":"research/ncves-roadmap-rev02-20261217","head_sha_at_sync":"a0d2636bc01d83b0adfa3bdd91171ddbeb261853","tested_implementation_sha":"1efd9b2f16b018897499b025e88eceeeb4c83be0","ci_run_id":"50256663272","ci_run_number":66,"ci_conclusion":"SUCCESS","artifact_id":"17207674085","artifact_sha256":"263e328c6354c5df020e88603373ada0a5d0978da19673c4ebb7acd06ad388d3"},
+ "documents":{"repository":"2nw8m4zf5y-jpg/Documents","branch":"roadmaps/contract-roadmaps-bootstrap-20261217","pull_request":8,"pull_request_state":"OPEN / DRAFT / NOT MERGED","commit_sha":"711e1eef7ba52b943d6f293cdc7aac9ec52975c8","path":"дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md","blob_sha":"2e35988e5a38b5519cf593f2404dcc3d35fe77f4","sections":["§22.11","§22.12","§22.13"]},
+ "source_anchor_review":{"canonical_ncgs_blob_sha":"2eab2b84e087d60aba96e736aa000d7ae119d95d","atomization_blob_sha":"102764477766662cbe225ba687754716d2af9c8d","candidate_lines":"138/138","context_lines":"1739/1739","atom_source_pins":"283/283","unspecified_normative_strength_atoms":103,"ambiguous_atoms":64,"list_marker_atom":"NCGS-REQ-0039"},
+ "authority":{"canonical_ncgs_changed":false,"frozen_master_test_register_rev0_3_2_changed":false,"main_branch_changed":false,"normative_mode":"OFF","general_phase_b":"CLOSED","owner_acceptance":"NOT GRANTED","independent_auditor_review":"PENDING"},
+ "non_claims":["250-case functional PASS is not claimed.","Independent verification remains 0/250.","Locator semantic support remains 0/17.","138-case NCGS semantic atomization remains pending Auditor review.","NCVES is not complete."]
+}
