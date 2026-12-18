@@ -178,6 +178,20 @@ class AuditorPacketStatusTests(unittest.TestCase):
 
 
 
+
+ def test_review_packet_preserves_missing_semantic_rationale_as_explicit_gap(self):
+  packet,locreg=preflight.review_packet({"items":{}},{"data":{"results":[],"test_count":250,"summary":{},"executed_count":0,"independently_verified_count":0}})
+  self.assertEqual(packet["test_count"],250)
+  self.assertEqual(packet["locator_semantic_crosswalk"]["missing_engineering_semantic_rationale_count"],16)
+  self.assertEqual(locreg["locator_count"],17)
+  self.assertEqual(locreg["engineering_semantic_rationale_missing_count"],16)
+  self.assertEqual(locreg["engineering_semantic_rationale_present_count"],1)
+  self.assertEqual(len(locreg["missing_semantic_rationale"]),16)
+  self.assertTrue(all(x["engineering_semantic_rationale_status"]=="MISSING" for x in locreg["locators"] if x["test_id"]!="NCVES-RM-ADV-01"))
+  self.assertEqual(next(x for x in locreg["locators"] if x["test_id"]=="NCVES-RM-ADV-01")["engineering_semantic_rationale_status"],"PRESENT")
+  self.assertFalse(any(x["independent_semantic_support_verified"] for x in locreg["locators"]))
+  self.assertEqual(packet["authority"],"NOT AN ORACLE, TEST RESULT OR NORMATIVE ARTIFACT")
+
 class EngineeringPreflightStatusTests(unittest.TestCase):
  def test_source_identity_preflight_is_independent_of_oracle_requirement(self):
   record={"source_bindings":[{"source_id":"SRC-A","commit_sha":"a"*40,"blob_sha":"b"*40}],"independent_oracle_required":False}
@@ -209,8 +223,8 @@ class GeneratedArtifactNamingTests(unittest.TestCase):
   self.assertEqual(sum(bool(x["independent_semantic_support_verified"]) for x in crosswalk["locators"]),0)
 
  def test_packet_locator_and_report_names_match_declared_revisions(self):
-  self.assertEqual(preflight.PACKET_FILENAME,"NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.6.json")
-  self.assertEqual(preflight.LOCATOR_FILENAME,"NCVES_REV03_LOCATOR_SEMANTIC_REVIEW_v0.3.json")
+  self.assertEqual(preflight.PACKET_FILENAME,"NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.7.json")
+  self.assertEqual(preflight.LOCATOR_FILENAME,"NCVES_REV03_LOCATOR_SEMANTIC_REVIEW_v0.4.json")
   self.assertEqual(preflight.REPORT_FILENAME,"NCVES_REV03_AUTOMATED_PREFLIGHT_REPORT_v0.5.json")
 
 if __name__=="__main__": unittest.main()
