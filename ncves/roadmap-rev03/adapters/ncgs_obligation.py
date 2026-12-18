@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[3]
 ROADMAP_ROOT = REPO_ROOT / "ncves" / "roadmap-rev03"
 SOURCE_PATH = ROADMAP_ROOT / "sources" / "SRC-NCGS-REV0.3.2.md"
 ATOMIZATION_PATH = ROADMAP_ROOT / "NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION.json"
