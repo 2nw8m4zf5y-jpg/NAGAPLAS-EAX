@@ -21,3 +21,7 @@ Independently decide whether the negative closure probe is correct and whether t
 The source recovery snapshot and baseline are point-in-time inputs. Verify their exact target identity and whether their captured branch/commit is valid for this run. Do not infer approval or activation from retrieval verification.
 
 Do not discuss other NCVES cases, DEP workstreams, locator claims, NCGS candidates or lifecycle cases. They are outside this PH-00 audit.
+
+## Audit trigger metadata
+
+This evidence bundle is restricted to PH-00 only. Issue #164 must resolve `branch: engineering/ncves-ph00-runner-fix-20261219`. Previous attempts #50404679546, #50404906278, #50405567694 and #50406006594 are not accepted as PH-00 verdicts; see the issue discussion for exact failure reasons. No SUT implementation was changed by this note.
