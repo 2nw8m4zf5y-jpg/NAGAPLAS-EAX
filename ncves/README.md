@@ -50,3 +50,11 @@ No production enforcement, rulesets, repository settings, canonical contract cha
 ### NCGS package validation
 
 Run `python -m ncves.engine.ncgs_cli package.json --spec C-1@1.0=contracts/C-1.md --artifact evidence/E-1=path/to/evidence.bin`. The CLI is fail-closed: it does not invent an authority verifier, signature trust root, or authenticated human identity. Packages requiring those checks return BLOCKED until a trusted verifier is supplied by the host integration.
+
+
+## Rev0.3 successor test specification
+
+- Source snapshot manifest v0.2 pins the supplemental Phase/Gate acceptance specification; that specification remains DRAFT / NOT APPROVED.
+- Frozen register v0.3.2 remains unchanged. Successor register v0.3.4 is a DRAFT candidate only.
+- Candidate readiness matrix v0.8 moves specified-but-unverified phase/Gate and governance cases to auditor review; this does not execute them or create PASS.
+- Auditor packet v0.4 distinguishes source-identity preflight from functional execution and independent semantic verification.
