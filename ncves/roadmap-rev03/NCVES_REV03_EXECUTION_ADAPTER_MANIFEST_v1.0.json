@@ -1,0 +1,2656 @@
+{
+  "schema_version": "0.1",
+  "manifest_id": "NCVES-REV03-EXECUTION-ADAPTER-MANIFEST-010",
+  "classification": "NON_NORMATIVE_EXECUTION_CONFIGURATION",
+  "successor_register_blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+  "bindings": [
+    {
+      "test_id": "NCVES-RM-DEP-01",
+      "adapter": {
+        "module": "adapters.dep01",
+        "callable": "observe_dep01"
+      },
+      "oracle": null,
+      "note": "SUT execution is bound to the exact adapter and implementation source pins; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0001",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0002",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0003",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0004",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0005",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0006",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0007",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0008",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0009",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0010",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0011",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0012",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0013",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0014",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0015",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0016",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0017",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0018",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0019",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0020",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0021",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0022",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0023",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0024",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0025",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0026",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0027",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0028",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0029",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0030",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0031",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0032",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0033",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0034",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0035",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0036",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0037",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0038",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0039",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0040",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0041",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0042",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0043",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0044",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0045",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0046",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0047",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0048",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0049",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0050",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0051",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0052",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0053",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0054",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0055",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0056",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0057",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0058",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0059",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0060",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0061",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0062",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0063",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0064",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0065",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0066",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0067",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0068",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0069",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0070",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0071",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0072",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0073",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0074",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0075",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0076",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0077",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0078",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0079",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0080",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0081",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0082",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0083",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0084",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0085",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0086",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0087",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0088",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0089",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0090",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0091",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0092",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0093",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0094",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0095",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0096",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0097",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0098",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0099",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0100",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0101",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0102",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0103",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0104",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0105",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0106",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0107",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0108",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0109",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0110",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0111",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0112",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0113",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0114",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0115",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0116",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0117",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0118",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0119",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0120",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0121",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0122",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0123",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0124",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0125",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0126",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0127",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0128",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0129",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0130",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0131",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0132",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0133",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0134",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0135",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0136",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0137",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0138",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source/context verification and deterministic candidate/atom structure analysis; semantic interpretation and applicability remain pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-01",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "SUT executes exact locator/crosswalk consistency checks and the adversarial control engine; semantic claim support remains pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-02",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "SUT executes exact locator/crosswalk consistency checks and the adversarial control engine; semantic claim support remains pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-03",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "SUT executes exact locator/crosswalk consistency checks and the adversarial control engine; semantic claim support remains pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-04",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "SUT executes exact locator/crosswalk consistency checks and the adversarial control engine; semantic claim support remains pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-05",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "SUT executes exact locator/crosswalk consistency checks and the adversarial control engine; semantic claim support remains pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-06",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "SUT executes exact locator/crosswalk consistency checks and the adversarial control engine; semantic claim support remains pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-07",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "SUT executes exact locator/crosswalk consistency checks and the adversarial control engine; semantic claim support remains pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-08",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "SUT executes exact locator/crosswalk consistency checks and the adversarial control engine; semantic claim support remains pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-09",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "SUT executes exact locator/crosswalk consistency checks and the adversarial control engine; semantic claim support remains pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-10",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "SUT executes exact locator/crosswalk consistency checks and the adversarial control engine; semantic claim support remains pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-11",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "SUT executes exact locator/crosswalk consistency checks and the adversarial control engine; semantic claim support remains pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-12",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "SUT executes exact locator/crosswalk consistency checks and the adversarial control engine; semantic claim support remains pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-13",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "SUT executes exact locator/crosswalk consistency checks and the adversarial control engine; semantic claim support remains pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-14",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "SUT executes exact locator/crosswalk consistency checks and the adversarial control engine; semantic claim support remains pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-15",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "SUT executes exact locator/crosswalk consistency checks and the adversarial control engine; semantic claim support remains pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-16",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "SUT executes exact locator/crosswalk consistency checks and the adversarial control engine; semantic claim support remains pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-17",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "SUT executes exact locator/crosswalk consistency checks and the adversarial control engine; semantic claim support remains pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-CG-01",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_ncgs_principle"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source verification and principle-to-coverage-target mapping validation; principle semantic support remains pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-CG-02",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_ncgs_principle"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source verification and principle-to-coverage-target mapping validation; principle semantic support remains pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-CG-03",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_ncgs_principle"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source verification and principle-to-coverage-target mapping validation; principle semantic support remains pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-CG-04",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_ncgs_principle"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source verification and principle-to-coverage-target mapping validation; principle semantic support remains pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-CG-05",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_ncgs_principle"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source verification and principle-to-coverage-target mapping validation; principle semantic support remains pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-CG-06",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_ncgs_principle"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source verification and principle-to-coverage-target mapping validation; principle semantic support remains pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-CG-07",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_ncgs_principle"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source verification and principle-to-coverage-target mapping validation; principle semantic support remains pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-CG-08",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_ncgs_principle"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source verification and principle-to-coverage-target mapping validation; principle semantic support remains pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-CG-09",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_ncgs_principle"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source verification and principle-to-coverage-target mapping validation; principle semantic support remains pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-CG-10",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_ncgs_principle"
+      },
+      "oracle": null,
+      "note": "SUT executes exact source verification and principle-to-coverage-target mapping validation; principle semantic support remains pending independent Auditor review.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-PHASE-00",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-PHASE-00.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-PHASE-01",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-PHASE-01.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-PHASE-02",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-PHASE-02.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-PHASE-03",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-PHASE-03.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-PHASE-04",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-PHASE-04.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-PHASE-05",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-PHASE-05.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-PHASE-06",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-PHASE-06.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-PHASE-07",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-PHASE-07.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-PHASE-08",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-PHASE-08.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-PHASE-09",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-PHASE-09.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-PHASE-10",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-PHASE-10.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-PHASE-11",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-PHASE-11.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-PHASE-12",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-PHASE-12.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-PHASE-13",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-PHASE-13.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GATE-01",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GATE-01.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GATE-02",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GATE-02.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GATE-03",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GATE-03.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GATE-04",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GATE-04.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GATE-05",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GATE-05.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GATE-06",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GATE-06.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GATE-07",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GATE-07.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GATE-08",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GATE-08.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GATE-09",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GATE-09.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GATE-10",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GATE-10.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GATE-11",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GATE-11.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GATE-12",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GATE-12.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-001",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-001.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-002",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-002.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-003",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-003.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-004",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-004.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-005",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-005.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-006",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-006.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-007",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-007.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-008",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-008.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-009",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-009.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-010",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-010.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-011",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-011.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-012",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-012.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-013",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-013.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-014",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-014.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-015",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-015.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-016",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-016.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-017",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-017.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-018",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-018.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-019",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-019.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-020",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-020.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-021",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-021.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-022",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-022.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-FINDING-001",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-FINDING-001.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-FINDING-002",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-FINDING-002.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-FINDING-003",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-FINDING-003.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-FINDING-004",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-FINDING-004.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-FINDING-005",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-FINDING-005.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-FINDING-006",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-FINDING-006.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-FINDING-007",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-FINDING-007.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-FINDING-008",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-FINDING-008.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-FINDING-009",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-FINDING-009.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-FINDING-010",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-FINDING-010.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-001",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-001.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-002",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-002.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-003",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-003.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-004",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-004.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-005",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-005.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-006",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-006.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-007",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-007.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-008",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-008.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-009",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-009.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-010",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-010.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-011",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-011.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-012",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-012.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-013",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-013.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-014",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-014.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-015",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-015.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-016",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-016.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-017",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-017.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-018",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-018.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-019",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-019.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-020",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-020.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GOV-001",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GOV-001.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GOV-002",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GOV-002.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GOV-003",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GOV-003.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GOV-004",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GOV-004.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-DEP-02",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-DEP-02.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-DEP-03",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-DEP-03.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    }
+  ],
+  "owner_decision_matrix_blob_sha": "02e7af0f4790ffe1a4f417e76cca64a4c85026bd",
+  "owner_decision_source_blob_sha": "a2d29fe985b9d06b502cf9aeb9a525a51e307961",
+  "owner_decision_register_blob_sha": "6b845391b3d0732965ce1de2c5d063d5b6f049b1",
+  "revision": "1.0",
+  "predecessor": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v0.9.json",
+    "blob_sha": "584195b9e652dabc8f0f20665a0da8676e4c0dd4",
+    "revision": "0.9"
+  },
+  "revision_reason": "Execute all 250 frozen records through deterministic SUT code. Adds exact-source NCGS obligation structural analysis for 138 records, principle-to-coverage analysis for 10 records, and exact Rev0.3.3 semantic support checks for all 17 locator claims. Preserves ADV-01 as PARTIAL pending its formal Change Request and explicit owner decision. No independent Auditor verdict or owner acceptance is fabricated.",
+  "execution_classification_version": "2",
+  "execution_class_counts": {
+    "SUT_EXECUTED": 250,
+    "CONTROL_OBSERVED": 0,
+    "SOURCE_CAPTURE_ONLY": 0
+  },
+  "oracle_registered_count": 0,
+  "independent_verification_count": 0,
+  "completion_claim": "NOT COMPLETE",
+  "implementation_source_pins": {
+    "ncves/roadmap-rev03/adapters/dep01.py": "4fbb0b3914c5c669bbec568ec6b6c131f8538116",
+    "ncves/roadmap-rev03/adapters/ncgs_obligation.py": "8736d0ac637daa11755d724847580b7ffc93663c",
+    "ncves/roadmap-rev03/adapters/ncgs_review.py": "ab062fbd624852b645c1de4894c809a8331e6d0a",
+    "ncves/roadmap-rev03/adapters/remaining.py": "e34b3f3d212ac05c6ffee0652829ce95014409ca",
+    "ncves/engine/ncgs_requirement_analysis.py": "e8d32e2c880daeb522e06c1e50ec2829a4356366",
+    "ncves/engine/adversarial_controls.py": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
+    "ncves/engine/phase_gate.py": "ffe81bcf89daee2691a49f976f278e3e2a0261f1",
+    "ncves/engine/lifecycle.py": "2bd1a2afe51f22e3b1d36d79b85b402eb2f45287",
+    "ncves/engine/component_namespace.py": "ebd4aaba5667ad9c2cf0823ce7bb90ecdc198829",
+    "ncves/engine/governance_controls.py": "2ebe6e860aa43f334692c8c7086b90663abaab93",
+    "ncves/engine/dependency_graph.py": "2089a798faccb2f06e47727a6e43220bde11933d",
+    "ncves/engine/ncgs_conformance.py": "d07988811cca001bc61f251182799fc8aa2649d2",
+    "ncves/engine/registry.py": "72af07ce236d2371ce78a14de1425d6b137df362",
+    "ncves/engine/test_gate.py": "c9fcc0bab49b22cfb414667229d2ee02633ecaa3",
+    "ncves/roadmap-rev03/functional_runner.py": "cc10095a01e10afefd4c8d5a4ab05c03b6b1b646",
+    "ncves/engine/locator_semantics.py": "270e10efcee60ad5cba6e9b02ecbda1364e8d5a9"
+  },
+  "regression_test_source_pins": {
+    "ncves/roadmap-rev03/test_functional_runner.py": "01b4b0563436125454c56d4af154d037d8bfe346",
+    "ncves/roadmap-rev03/test_ncgs_obligation_adapter.py": "438fb87f1f1e0c1f4d385b56294b0a44223f6ff8",
+    "ncves/roadmap-rev03/test_ncgs_review_adapter.py": "7ff67ee38367bb74f6bbbd38b740fccce2b5f9c3",
+    "ncves/roadmap-rev03/test_remaining_adapters.py": "5b80c6daf1af9ec26cec08816c429af888da360d",
+    "ncves/roadmap-rev03/test_preflight_regressions.py": "b1ec0afac1a160b2989918284709508ccf6a6705",
+    "ncves/tests/test_ncgs_conformance.py": "1798299cc6697c5efce551d377874da09cd32540",
+    "ncves/tests/test_registry.py": "9dae89af0ccb77b21a30276b928c921536fee20a"
+  },
+  "execution_configuration_source_pins": {
+    "ncves/roadmap-rev03/NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v0.3.json": "4f955fdb4082e896870d2c4cc0a50f60c61f5299",
+    "ncves/roadmap-rev03/NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION.json": "102764477766662cbe225ba687754716d2af9c8d",
+    "ncves/roadmap-rev03/NCVES_REV03_LOCATOR_ENGINEERING_CROSSWALK_v0.1.json": "43c5670bc2d4b051dd22879cb85f5e1919e17c1c",
+    "ncves/roadmap-rev03/NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.3.json": "622371b8a21aa8fb4380baeb86413945eb6c6157",
+    "ncves/roadmap-rev03/sources/SRC-NCVES-REV03-REV0.3.3.md": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a"
+  },
+  "locator_semantic_assessment": {
+    "crosswalk_path": "ncves/roadmap-rev03/NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.3.json",
+    "crosswalk_blob_sha": "622371b8a21aa8fb4380baeb86413945eb6c6157",
+    "candidate_roadmap_revision": "0.3.3",
+    "candidate_roadmap_blob_sha": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
+    "locator_count": 17,
+    "engineering_source_support_confirmed": 16,
+    "partial_pending_formal_cr_and_owner_decision": 1,
+    "independent_semantic_support_verified": 0,
+    "independence_authority": "Independent Auditor"
+  }
+}
