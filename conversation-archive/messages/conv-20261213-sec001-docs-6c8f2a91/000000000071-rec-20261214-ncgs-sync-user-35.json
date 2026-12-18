@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261214-ncgs-sync-user-35",
+  "conversation_id": "conv-20261213-sec001-docs-6c8f2a91",
+  "turn_id": "turn-20261214-ncgs-sync-35",
+  "sequence": 71,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-14T15:04:00.000Z",
+  "previous_record_id": "rec-20261214-ncgs-sync-assistant-34",
+  "previous_record_blob_sha": "4f13a75ca17582c83581a20b4a092ff628ef86b8",
+  "content_format": "text/markdown",
+  "content": "Почему синхронизацию не делаешь? Почему не создаёшь тесты, в github почему не работаешь? Подними архив и сделай полную синхронизацию всех достижении начиная с последней синхронизации!!!"
+}

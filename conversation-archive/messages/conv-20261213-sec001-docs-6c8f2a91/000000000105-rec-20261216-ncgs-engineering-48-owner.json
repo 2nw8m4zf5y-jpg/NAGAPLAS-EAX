@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261216-ncgs-engineering-48-owner",
+  "conversation_id": "conv-20261213-sec001-docs-6c8f2a91",
+  "turn_id": "turn-20261216-ncgs-continue-48",
+  "sequence": 105,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-16T06:59:41.561Z",
+  "previous_record_id": "rec-20261216-ncgs-engineering-47-engineer",
+  "previous_record_blob_sha": "17eb0f0b49fba34c7840c86d8877926f087e7d35",
+  "content_format": "text/markdown",
+  "content": "Не спать! Продолжай!"
+}

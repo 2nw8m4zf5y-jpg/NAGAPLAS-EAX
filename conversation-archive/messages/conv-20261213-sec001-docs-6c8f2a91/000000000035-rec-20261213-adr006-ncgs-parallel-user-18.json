@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261213-adr006-ncgs-parallel-user-18",
+  "conversation_id": "conv-20261213-sec001-docs-6c8f2a91",
+  "turn_id": "turn-20261213-adr006-ncgs-parallel-18",
+  "sequence": 35,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-13T16:10:00.000Z",
+  "previous_record_id": "rec-20261213-ncgs-first-research-assistant-17",
+  "previous_record_blob_sha": "1c1898561aa314d993cc2834473d9c2121aae861",
+  "content_format": "text/markdown",
+  "content": "А нельзя исследовать adr 006, и потом в конце перестроить под главный контракт? Я просто хочу в этом чате развивать adr, а в чате аудита развивать ncgs?"
+}

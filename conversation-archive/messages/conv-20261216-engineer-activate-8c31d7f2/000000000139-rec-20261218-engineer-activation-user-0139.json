@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261218-engineer-activation-user-0139",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261218-engineering-activation-0139",
+  "sequence": 139,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-18T08:58:20.713Z",
+  "previous_record_id": "rec-20261218-auditor-dep-audit-assistant-0138",
+  "previous_record_blob_sha": "c9e7a08ebabaee423fbbc0724cbbc8b6645f3a9f",
+  "content_format": "text/markdown",
+  "content": "[$nagaplas-engineering-assistant](app://plugins_6b11b626bd048191996b666340cee27c)"
+}

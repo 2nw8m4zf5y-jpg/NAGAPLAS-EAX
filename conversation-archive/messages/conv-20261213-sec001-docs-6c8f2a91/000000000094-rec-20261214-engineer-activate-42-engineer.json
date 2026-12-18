@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261214-engineer-activate-42-engineer",
+  "conversation_id": "conv-20261213-sec001-docs-6c8f2a91",
+  "turn_id": "turn-20261214-engineer-activation-42",
+  "sequence": 94,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-14T20:45:00.000Z",
+  "previous_record_id": "rec-20261214-engineer-activate-42-owner",
+  "previous_record_blob_sha": "6cc131c11a8f9699c4cee5e9e55287f59835f997",
+  "content_format": "text/markdown",
+  "content": "Инженерный контур NAGAPLAS активирован.\n\nВосстановление EAX: **RECOVERED / VERIFIED**.\n- Архивная ветка: `conversation-archive/bootstrap`\n- Логический поток: `conv-20261213-sec001-docs-6c8f2a91`\n- Последняя подтверждённая запись: sequence 92; цепочка записей восстановлена до неё.\n- Текущий HEAD архива при восстановлении: `f641db7182f719785e9507a9648d10c045ca049f`.\n\nПоследняя исследовательская точка NCGS из handoff: EAX research branch `research/ncgs-governance-audit-20261213`, HEAD `bef49e11268792231472970f0d9af79a3da39676`. HRA-026 оставил T-320 в PARTIAL; следующий участок обозначен как T-321 — проверка происхождения `guard_context` по точным contract metadata и event identity. Далее открыты reviewer signature/trust model, review-record lifecycle, durable event store, разделение ролей, semantic revision classification и решение владельца по `transition_head`.\n\nЭто восстановленная историческая точка, а не подтверждение текущего состояния продуктовых веток: перед инженерными действиями я перепроверю их live GitHub state. Никаких изменений репозитория этим включением не выполнялось.\n\nКакую инженерную задачу передаёшь в работу?"
+}

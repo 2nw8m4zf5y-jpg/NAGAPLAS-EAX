@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261212-pr14-merge-gigachat-run-user-34",
+  "conversation_id": "conv-20261211-engineer-start-5e8c1d42",
+  "turn_id": "turn-20261212-pr14-merge-gigachat-run-34",
+  "sequence": 75,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-12T05:10:30.000Z",
+  "previous_record_id": "rec-20261212-gigachat-run-request-assistant-33",
+  "previous_record_blob_sha": "e0e6f60d9b892ed18d37d55e0fdff1b98527e09a",
+  "content_format": "text/markdown",
+  "content": "Давай, разрешаю!"
+}

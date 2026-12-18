@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261211-nagaplas-raw-manifest-assistant-10",
+  "conversation_id": "conv-20261211-engineer-start-5e8c1d42",
+  "turn_id": "turn-20261211-nagaplas-raw-manifest-10",
+  "sequence": 29,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-11T14:41:02.433Z",
+  "previous_record_id": "rec-20261211-nagaplas-raw-manifest-user-10",
+  "previous_record_blob_sha": "6020522017ea32c7c664c80f4bfde3514df08311",
+  "content_format": "text/markdown",
+  "content": "Добавил прямые raw-ссылки на весь файловый снимок NAGAPLAS, который используется для ADR-006.\n\n**Готовый манифест:**\n- [Открыть raw-файл манифеста](https://raw.githubusercontent.com/2nw8m4zf5y-jpg/Bimob/ee357283575174d51dbdd779f110fe12bdfadaf6/docs/audits/gigachat/REPOSITORY_RAW_MANIFEST.md)\n- [Открыть его на GitHub](https://github.com/2nw8m4zf5y-jpg/Bimob/blob/ee357283575174d51dbdd779f110fe12bdfadaf6/docs/audits/gigachat/REPOSITORY_RAW_MANIFEST.md)\n- [Задача GigaChat №30](https://github.com/2nw8m4zf5y-jpg/Bimob/issues/30)\n\n**Что включено:**\n- 182 файла репозитория: исходный код, Native Core, Kotlin, тесты, архитектурные документы, контракты, CI и все 19 частей ADR-006.\n- Общий размер файлового снимка: 2 217 394 байта.\n- Для каждого файла указаны путь, размер и прямой raw.githubusercontent.com URL.\n- Все ссылки закреплены за конкретным commit SHA, а не за изменяемой веткой main.\n\n**Важное уточнение по версиям:** манифест описывает полный файловый снимок ветки audit/adr006-gigachat-full-contract-20261211 на commit d4ebfd6e6b1a2fcb9028bbdb91415344bb4b4f03. Это 182 файла. На текущем main зафиксировано только 11 файлов, поэтому я не стал выдавать снимок audit-ветки за содержимое main или за все возможные ветки репозитория.\n\nБинарный ci/bimob-debug.keystore указан для полноты инвентаря, но явно исключён из скачивания и анализа.\n\nМанифест добавлен в audit-ветку отдельным commit ee357283575174d51dbdd779f110fe12bdfadaf6, а ссылка внесена в Issue #30. main и продуктовый код не менялись.\n\n**Это пока каталог прямых ссылок, а не подтверждение, что GigaChat прочитал все 182 файла.** Их нужно извлекать и анализировать партиями, иначе лимит контекста снова превратится в дорогой способ получить короткий ответ. Текущий Runner всё ещё требует отдельного режима contract_review; повторный запуск GigaChat до исправления режима я не делал."
+}

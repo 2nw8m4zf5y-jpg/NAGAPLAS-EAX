@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261213-sec001-docs-assistant-06",
+  "conversation_id": "conv-20261213-sec001-docs-6c8f2a91",
+  "turn_id": "turn-20261213-sec001-docs-06",
+  "sequence": 12,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-13T08:45:00.000Z",
+  "previous_record_id": "rec-20261213-sec001-docs-user-06",
+  "previous_record_blob_sha": "d8d8c47cc9e338348047bc9a03d893b4c0d3da6c",
+  "content_format": "text/markdown",
+  "content": "Проверил репозиторий **Documents**. Сейчас у нас два самостоятельных контрактных направления:\n\n## 1. ADR-006 — геометрический контракт\n\nГлавный файл: [ADR-006_Main_Contract.md](https://github.com/2nw8m4zf5y-jpg/Documents/blob/docs/adr006-main-contract-20261213/contracts/ADR-006/ADR-006_Main_Contract.md)\n\nВ рабочей ветке также хранятся:\n- README с правилами ведения контракта;\n- исходная рабочая копия **ADR-006 Rev 2.1**;\n- кандидат предыдущей редакции **Rev 2.6**;\n- манифест исходных частей;\n- три исследовательских документа по R-10/R-27, bevel и exact-rational тестам.\n\n<badge color=\"warning\">OPEN / DRAFT</badge> PR [#3](https://github.com/2nw8m4zf5y-jpg/Documents/pull/3) ещё не слит. Ветка: `docs/adr006-main-contract-20261213`.\n\n## 2. SEC-001 SHIELD — защита NAGAPLAS и IP\n\n- **Rev 0.4** уже находится в `main`: [SEC-001_SHIELD_Rev0.4.md](https://github.com/2nw8m4zf5y-jpg/Documents/blob/main/contracts/SEC-001_SHIELD_Rev0.4.md).\n- **Rev 0.5** содержит принцип **IP ZERO VIOLATION**: [SEC-001_SHIELD_Rev0.5.md](https://github.com/2nw8m4zf5y-jpg/Documents/blob/docs/sec-001-shield-ip-zero-violation/contracts/SEC-001_SHIELD_Rev0.5.md).\n\n<badge color=\"warning\">Rev 0.5: OPEN / DRAFT</badge> PR [#2](https://github.com/2nw8m4zf5y-jpg/Documents/pull/2) ещё не слит. Ветка: `docs/sec-001-shield-ip-zero-violation`.\n\n## Что находится в основной ветке\n\nСейчас `main` содержит только **SEC-001 SHIELD Rev 0.4**. ADR-006 и SEC-001 Rev 0.5 уже сохранены в репозитории, но пока находятся в отдельных рабочих ветках и Draft PR.\n\nДругих самостоятельных контрактов в проверенных ветках репозитория сейчас не обнаружил. README, исходные редакции и исследовательские материалы перечислены отдельно, потому что это части доказательной и редакционной истории двух контрактов, а не новые контракты.\n\n**Итого: 2 контракта — ADR-006 и SEC-001 SHIELD.**"
+}

@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261211-stage1-validator-fix-user-25",
+  "conversation_id": "conv-20261211-engineer-start-5e8c1d42",
+  "turn_id": "turn-20261211-stage1-validator-fix-25",
+  "sequence": 57,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-11T18:08:30.000Z",
+  "previous_record_id": "rec-20261211-gigachat-stage1-result-assistant-24",
+  "previous_record_blob_sha": "5a3263ab324144bc08360080d7c3aa538e5d7eb8",
+  "content_format": "text/markdown",
+  "content": "Исправь все максимально по инженерному эффективно"
+}

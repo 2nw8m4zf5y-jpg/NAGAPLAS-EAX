@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261212-adr006-roadmap-user-09",
+  "conversation_id": "conv-20261210-adr006-cont-4f2c9a71",
+  "turn_id": "turn-20261212-adr006-roadmap-09",
+  "sequence": 49,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-12T20:04:30.200Z",
+  "previous_record_id": "rec-20261212-adr006-independent-work-assistant-08",
+  "previous_record_blob_sha": "fbc869b65ea18c65dea0f42b50917f1c6e90e799",
+  "content_format": "text/markdown",
+  "content": "Сохрани эту дорожную карту в репозитории, будем сверятся!"
+}

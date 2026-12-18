@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261212-adr006-research-final-06",
+  "conversation_id": "conv-20261210-adr006-cont-4f2c9a71",
+  "turn_id": "turn-20261212-adr006-research-06",
+  "sequence": 43,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-12T15:25:52.601Z",
+  "previous_record_id": "rec-20261212-adr006-research-progress-06",
+  "previous_record_blob_sha": "34ddc01913c21ec83b3c8c7771ae1c7409b5af23",
+  "content_format": "text/markdown",
+  "content": "Исследование продолжено, результаты сохранены в `main`.\n\n**Что добавлено**\n1. [Независимая проверка Stage 1: source map и математические доказательства](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/blob/main/docs/gigachat/reports/ADR006_STAGE1_INDEPENDENT_SOURCE_MAP_AND_MATH_CROSSCHECK_20261212.md). В ней зафиксированы точные рациональные контрпримеры C02-B01 и C02-B02, перекрытие классификаций C02-B03 и исправленная карта источников.\n2. [Независимая проверка требований R-09…R-29](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/blob/main/docs/gigachat/reports/ADR006_STAGE1_R09_R29_INDEPENDENT_REQUIREMENT_CROSSCHECK_20261212.md). Проверены R-09, R-10, R-16, R-24 и R-28; R-18 доказан при условии разрешённых внутренних attachment. Остальные требования классифицированы как недоопределённые, требующие решения владельца или дополнительных доказательств.\n3. Контрольные точки внесены в [Issue #9](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/9).\n\n**Слияния и состояние**\n- PR #69, #70 и #71 находятся в `main`.\n- Текущий HEAD: `3886f19830695c61e2328f134dc79a67b9acfb2b`.\n- Рабочий файл из Library, версия 7, совпадает с зеркалом в репозитории, кроме завершающего перевода строки. Его заголовок по-прежнему указывает `RECOVERY WORKING COPY / NON-NORMATIVE / NOT APPROVED`. Я сохраняю его как единственную рабочую базу и не подменяю другим документом.\n- Исходный рабочий файл и 19 PART-файлов не изменялись. Изменения касались Runner/prompt и независимой документации; продуктовый код не затрагивался.\n\n**GigaChat**\nПоследние запуски Stage 1 не приняты: #284, #48990362530 и #48990817093. После улучшения prompt модель всё ещё выдавала синтетические цитаты, неверные ссылки или некорректный формат диапазона. Кроме того, C02-Bxx меняли смысл между запусками; последний отчёт сформировал 33 нестабильных Finding. Этап synthesis был пропущен, кандидат контракта не создан.\n\nПоэтому новые запуски GigaChat пока приостановлены. Сначала нужно закрепить стабильный реестр R-ID и корректную карту источников. Иначе новые ответы будут только добавлять шум.\n\n**Статус:** ADR-006 остаётся `INCOMPLETE / NOT ACCEPTED`; Stage 1 не принят; C-02/R-08 остаётся `OPEN / BLOCKED`; Stage 2 и Implementation Gate не авторизованы.\n\nДальше продолжу независимую проверку оставшихся требований и стабилизацию реестра R-ID, затем повторно оценю пользу нового запуска GigaChat.\n\n<MemoryCite />"
+}

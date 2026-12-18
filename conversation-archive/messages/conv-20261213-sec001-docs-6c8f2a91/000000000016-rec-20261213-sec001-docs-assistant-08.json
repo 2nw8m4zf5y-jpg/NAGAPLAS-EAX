@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261213-sec001-docs-assistant-08",
+  "conversation_id": "conv-20261213-sec001-docs-6c8f2a91",
+  "turn_id": "turn-20261213-sec001-docs-08",
+  "sequence": 16,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-13T08:50:34.342Z",
+  "previous_record_id": "rec-20261213-sec001-docs-user-08",
+  "previous_record_blob_sha": "e81defadef947a96ae6b2333288aabf90507efdf",
+  "content_format": "text/markdown",
+  "content": "Нашёл важную вещь. **Основной продуктовый контракт NAGAPLAS на все 120 функций как отдельный утверждённый документ сейчас не подтверждён.** Но сам реестр 120 функций существует.\n\nВот где он находится:\n\n## `NAGAPLAS_Features_F001_F120.csv`\n\n- Репозиторий: `2nw8m4zf5y-jpg/Bimob`\n- Ветка: `feature/model-core-v1`\n- Зафиксированная версия: commit `d7bc5752015162b7674d4a92c52bb139fd0d5a7c`\n- Путь в репозитории: корень, `NAGAPLAS_Features_F001_F120.csv`\n\n[Открыть реестр всех 120 функций](https://github.com/2nw8m4zf5y-jpg/Bimob/blob/d7bc5752015162b7674d4a92c52bb139fd0d5a7c/NAGAPLAS_Features_F001_F120.csv)\n\nВ нём 120 записей F001–F120, с описаниями, приоритетами, зависимостями, архитектурными слоями и критериями приёмки. Структурная проверка подтвердила наличие всех 120 уникальных ID. Но это ещё не доказывает правильность и утверждение всех требований. <FileCite ref_id=\"turn152file2\" /> <FileCite ref_id=\"turn152file1\" />\n\n**Важно различать три вещи:**\n1. **Реестр F001–F120** — каталог функций, а не полный нормативный продуктовый контракт.\n2. **Master Prompt / Product-First Engineering** — правила управления и выполнения разработки, а не замена требований к каждой функции.\n3. **Master Roadmap** — последовательность этапов. В проверенном аудите указано, что в `main` репозитория Bimob не обнаружены ни файл дорожной карты, ни официальный реестр 120 функций; CSV обнаружен в рабочей ветке. <FileCite ref_id=\"turn152file11\" /> <FileCite ref_id=\"turn152file4\" />\n\nПоэтому точный ответ: **главный контракт на весь продукт из 120 функций ещё нужно найти или формально сформировать из утверждённых первоисточников.** Нельзя выдавать CSV или Master Prompt за него. И это отдельная задача от ADR-006 и SEC-001 SHIELD."
+}

@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261211-adr006-rev103-engineer-assistant-01",
+  "conversation_id": "conv-20261210-adr006-cont-4f2c9a71",
+  "turn_id": "turn-20261211-adr006-rev103-engineer-01",
+  "sequence": 28,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-11T18:00:00Z",
+  "previous_record_id": "rec-20261211-adr006-rev103-engineer-user-01",
+  "previous_record_blob_sha": "e94a7b1fb49634c9ce7a5cc354f09981cc0c6dcc",
+  "content_format": "text/markdown",
+  "content": "## Продолжение C-02 / R-08 — REV 10.3\n\n**F-C02-NUM-01 подтверждён как HIGH / OPEN.** Контрпример показывает незамкнутость локального входного домена, но не опровергает TwoSum и не доказывает переполнение одиночного вызова.\n\nПри M=2^1020 интервалы A=[M,M] и B=[M,M] дают точный конечный результат [2M,2M]=[2^1021,2^1021]. Выход не удовлетворяет прежнему ограничению |endpoint|≤M. Поэтому многозвенный DAG нельзя сертифицировать только локальным предусловием одного вызова.\n\nВ ADR §23.12 добавлено предложение REV 10.3:\n- для каждого узла фиксировать входные диапазоны, точный диапазон до округления, outward-rounded диапазон, конечность и совместимость с потребителями;\n- для сложения использовать консервативную оценку B_v=ceil64(B_i+B_j), вычисленную точной dyadic-арифметикой или доказанным округлением вверх;\n- отдельно определить transfer functions для умножения, квадратов, деления, sqrt, нормирования, проекций и SAT;\n- рассмотреть статический анализ полного DAG совместно с runtime guards;\n- при выходе из доказанного домена прекращать сертификацию контролируемым отказом.\n\nВарианты A/B/C и тестовые кандидаты C02-IA-COMP-01..04 внесены как PROPOSED / NOT FROZEN / NOT EXECUTED. Ни один вариант не выбран за владельца.\n\n**Синхронизация артефактов:**\n- ADR-006 `ADR-006_Rev2.1_working_copy.md`: REV 10.3 / §23.12 сохранён в Library, версия 5; поиск/read-back подтвердил текст.\n- `C02_REV10_1_second_pass_appendix.md`: добавлена REV 10.3 continuation note, Library version 2; read-back подтвердил cross-reference. Полный текст REV 10.3 находится в ADR §23.12.\n- `C02_REV10_2_TwoSum_theorem_provenance_and_proof_obligations.md`: не обновлён.\n- Handoff: обновлённая локальная копия подготовлена, но Library overwrite был отклонён пользователем. Статус `NOT PERSISTED`.\n- Master Test Register: канонический файл не установлен; не изменён. Новые тесты не объявлены зарегистрированными или замороженными.\n\n**Границы:** продуктовый репозиторий не изменялся; исходный код, CI и Android ABI не запускались; Implementation Gate остаётся `NOT AUTHORIZED`. C-02/R-08 остаётся `OPEN / BLOCKED`.\n\n**EAX:** эта пара сообщений будет сохранена как последовательности 27–28; более ранняя архивная неполнота не исправляется данным append."
+}

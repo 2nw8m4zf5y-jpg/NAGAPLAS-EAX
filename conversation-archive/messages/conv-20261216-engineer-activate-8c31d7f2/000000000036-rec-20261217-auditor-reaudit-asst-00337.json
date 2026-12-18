@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261217-auditor-reaudit-asst-0036",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261217-auditor-reaudit-33",
+  "sequence": 36,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-17T06:57:53.394Z",
+  "previous_record_id": "rec-20261217-auditor-reaudit-asst-0035",
+  "previous_record_blob_sha": "f8708266746411f9d07128684318e7809a6ac97d",
+  "content_format": "text/markdown",
+  "content": "## 3. Независимая проверка CI и артефактов\n\n<badge color=\"success\">Артефакты проверены</badge>\n\n<box border radius=\"lg\" padding={3} gap={2}>\n  **Run #103**\n  <title size=\"2xl\" color=\"success\" tabularNums>108 / 108</title>\n  <text color=\"secondary\" size=\"xs\">17 декабря 2026 · exact HEAD</text>\n  - Run ID: \\`49992144478\\`\n  - HEAD: \\`226357ec3cd4a53c260a920fdece92f929943a63\\`\n  - Python: 3.14.10\n  - Ubuntu: 26.04.1\n  - Job: SUCCESS\n  - Skipped: 0\n  - Test execution: 5.240 секунды\n  - [Открыть CI Run #103](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/49992144478)\n</box>\n\nЯ скачал ZIP непосредственно из GitHub, распаковал его и проверил все пять файлов.\n\n| Проверка | Результат |\n|---|---|\n| Размер ZIP | 3 874 байта |\n| SHA-256 GitHub | \\`7249b310...b0f67\\` |\n| Независимый SHA-256 | Полное совпадение |\n| Run ID в архиве | Совпадает |\n| Commit SHA в архиве | Совпадает |\n| Строки тестовых результатов | 108 |\n| Файлы доказательств | 5/5 |\n\nДополнительно скачан и проверен исходный артефакт Run #95. Его SHA-256 также совпал с GitHub: \\`e98696265ec37d1ae9a096db489a9b560817820a090f5bcb9d67b27155bad4e5\\`.\n\nТаким образом, прежнее ограничение по скачиванию артефакта #95 больше не действует.\n\n**Важное разграничение:** CI и артефакты подтверждены независимо, но полный локальный повтор 108 тестов ещё не выполнен."
+}

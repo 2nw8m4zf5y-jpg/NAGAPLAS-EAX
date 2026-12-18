@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261212-adr006-archive-status-07",
+  "conversation_id": "conv-20261210-adr006-cont-4f2c9a71",
+  "turn_id": "turn-20261212-adr006-continue-07",
+  "sequence": 46,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-12T15:37:24.925Z",
+  "previous_record_id": "rec-20261212-adr006-continue-assistant-07",
+  "previous_record_blob_sha": "f349ded15ae6121aaad26e41cf07ea2752ff3bd3",
+  "content_format": "text/markdown",
+  "content": "Архив: ARCHIVED / VERIFIED. Записи пользователя 44 и ответа ассистента 45 прочитаны обратно и полностью совпали на ветке conversation-archive/bootstrap. Commit: e19791a06575af3864a96a7cd7d036eec3e6d4ea."
+}
