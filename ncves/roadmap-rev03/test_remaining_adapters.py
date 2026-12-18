@@ -47,8 +47,12 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
      self.assertEqual(edge_map[("B","A")]["dependency_class"],"OPTIONAL_RELATIONSHIP")
      self.assertIn("NCVES-DEP03-OWNER-DECISION-001",observation["owner_decision_refs"])
      self.assertEqual(observation["dependency_result"]["decision"],"OWNER_DECISION_PRESENT_REQUIRES_INDEPENDENT_GRAPH_ORACLE")
-    if tid=="NCVES-RM-AC-018":\n     self.assertEqual(observation["owner_decision_id"],"ODR-NCVES-002")\n     self.assertEqual(observation["functional_analysis"]["decision"],"OWNER_AUTHORITY_BLOCKED")
-    if tid=="NCVES-RM-AC-022":\n     self.assertEqual(observation["owner_decision_id"],"ODR-NCVES-004")\n     self.assertEqual(observation["functional_analysis"]["decision"],"OWNER_AUTHORITY_BLOCKED")
+    if tid=="NCVES-RM-AC-018":
+     self.assertEqual(observation["owner_decision_id"],"ODR-NCVES-002")
+     self.assertEqual(observation["functional_analysis"]["decision"],"OWNER_AUTHORITY_BLOCKED")
+    if tid=="NCVES-RM-AC-022":
+     self.assertEqual(observation["owner_decision_id"],"ODR-NCVES-004")
+     self.assertEqual(observation["functional_analysis"]["decision"],"OWNER_AUTHORITY_BLOCKED")
     if tid=="NCVES-RM-GOV-004": self.assertEqual(observation["governance_result"]["decision"],"OBSERVED_OWNER_DECISIONS_PENDING_INDEPENDENT_ORACLE")
     if tid=="NCVES-RM-COMP-001": self.assertIn("ODR-NCVES-001",observation["component_result"]["owner_decision_id"])
     self.assertEqual(observation["semantic_verdict"],"NOT_ISSUED")
