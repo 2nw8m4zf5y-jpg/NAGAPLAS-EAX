@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1",
-  "manifest_id": "NCVES-REV03-EXECUTION-ADAPTER-MANIFEST-016",
+  "manifest_id": "NCVES-REV03-EXECUTION-ADAPTER-MANIFEST-017",
   "classification": "NON_NORMATIVE_EXECUTION_CONFIGURATION",
   "successor_register_blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
   "bindings": [
@@ -2598,7 +2598,7 @@
     "blob_sha": "0b927f402839f62fad663a2a21c303cc27277576",
     "revision": "1.6"
   },
-  "revision_reason": "Correct execution semantics based on adapter behavior: NCGS obligation and CG are source captures; ADV are bounded control observations; 85 cases remain SUT execution. Correct malformed source_pin_policy. Preserve v1.6.",
+  "revision_reason": "Correct execution semantics based on adapter behavior: NCGS obligation and CG are source captures; ADV are bounded control observations; 85 cases remain SUT execution. Correct malformed source_pin_policy. Preserve v1.6. Workflow now explicitly triggers on the remediation branch and executes v1.7; workflow blob pin updated to this successor workflow.",
   "execution_classification_version": "1.1",
   "execution_class_counts": {
     "SUT_EXECUTED": 85,
@@ -2644,7 +2644,7 @@
     "ncves/roadmap-rev03/NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v0.3.json": "4f955fdb4082e896870d2c4cc0a50f60c61f5299",
     "ncves/roadmap-rev03/NCVES_REV03_LOCATOR_ENGINEERING_CROSSWALK_v0.1.json": "43c5670bc2d4b051dd22879cb85f5e1919e17c1c",
     "ncves/roadmap-rev03/sources/SRC-NCVES-REV03-REV0.3.3.md": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
-    ".github/workflows/ncves-rev03-preflight.yml": "1d0c2c377e2dceadb3f2ec0286dd2f3224433ad7",
+    ".github/workflows/ncves-rev03-preflight.yml": "792a32ed29d93e89a0aae7cb8ad324d51df53526",
     "ncves/roadmap-rev03/NCVES_REV03_ADV01_CHANGE_REQUEST_001_ADDENDUM_v0.1.md": "80bbe748d65c37a66b3767bf7a11c7191256cd0c",
     "ncves/roadmap-rev03/NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.5.json": "cd824ac3a36d8e6f22b543590f0c4850c40c793d",
     "ncves/roadmap-rev03/NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.3.json": "418c4b42edc85e9ac9d38497041dd9c3bf74e93f",
