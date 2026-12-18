@@ -15,7 +15,7 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
  def test_ac018_ac022_bind_odr003_and_keep_technical_gate_blocked(self):
   raw=(ROADMAP/"NCVES-REV033-OWNER-DECISION-RECORD-003.md").read_bytes()
   owner_text=raw.decode("utf-8")
-  owner_sha=hashlib.sha1(b"blob "+str(len(raw)).encode("ascii")+b"\\0"+raw).hexdigest()
+  owner_sha=hashlib.sha1(b"blob "+str(len(raw)).encode("ascii")+b"\0"+raw).hexdigest()
   cases=[
    ("NCVES-RM-AC-018","NCGS-AC-018","NCVES-AC018-OWNER-INTERPRETATION-001","initial-approved-set baseline manifest is generated"),
    ("NCVES-RM-AC-022","NCGS-AC-022","NCVES-AC022-OWNER-PILOT-SELECTION-001","two representative pilot contract revisions selected for AC-022 research validation are")
