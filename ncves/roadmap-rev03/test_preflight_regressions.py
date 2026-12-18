@@ -3,7 +3,7 @@ import run_preflight as preflight
 
 class PreflightRegressionTests(unittest.TestCase):
  def test_manifest_blob_identity_is_pinned(self):
-  with self.assertRaises(AssertionError): preflight.validate_manifest_identity(b'{"manifest_id":"NCVES-REV03-SOURCE-SNAPSHOT-MANIFEST-001"}')
+  with self.assertRaises(AssertionError): preflight.validate_manifest_identity(b'{"manifest_id":"NCVES-REV03-SOURCE-SNAPSHOT-MANIFEST-002"}')
  def test_missing_independent_oracle_flag_is_rejected(self):
   with self.assertRaisesRegex(AssertionError,"missing independent_oracle_required"): preflight.validate_oracle_metadata({"test_id":"NCVES-RM-GOV-001"})
  def test_false_independent_oracle_flag_is_rejected(self):
@@ -168,5 +168,23 @@ class AuditorPacketStatusTests(unittest.TestCase):
   self.assertEqual(summary["independently_verified"],0)
   self.assertEqual(summary["execution_pass_pending_independent"],0)
 
+
+
+
+class EngineeringPreflightStatusTests(unittest.TestCase):
+ def test_source_identity_preflight_is_independent_of_oracle_requirement(self):
+  record={"source_bindings":[{"source_id":"SRC-A","commit_sha":"a"*40,"blob_sha":"b"*40}],"independent_oracle_required":False}
+  sources={"SRC-A":{"commit_sha":"a"*40,"blob_sha":"b"*40}}
+  first=preflight.engineering_preflight_status(record,sources)
+  record["independent_oracle_required"]=True
+  second=preflight.engineering_preflight_status(record,sources)
+  self.assertEqual(first,"SOURCE_BINDINGS_PRESENT")
+  self.assertEqual(second,first)
+
+ def test_source_identity_preflight_rejects_missing_or_mismatched_source(self):
+  record={"source_bindings":[{"source_id":"SRC-MISSING","commit_sha":"a"*40,"blob_sha":"b"*40}]}
+  self.assertEqual(preflight.engineering_preflight_status(record,{}),"UNRESOLVED_SOURCE_BINDING")
+  sources={"SRC-MISSING":{"commit_sha":"c"*40,"blob_sha":"b"*40}}
+  self.assertEqual(preflight.engineering_preflight_status(record,sources),"SOURCE_BINDING_MISMATCH")
 
 if __name__=="__main__": unittest.main()
