@@ -261,3 +261,10 @@ The first standard-runner preflight on v2.5 (run #185, exact SHA `efa9ce45cfae31
 - Updated the remaining-adapter regression to use execution manifest v2.6 and repaired the workflow-pin test to hash the workflow Path bytes.
 
 The frozen Master Test Register Rev0.3.2 and all 250 test definitions remain unchanged. The v2.6 preflight must rerun the full regression suite before any fixture or 250-case execution claim is made.
+
+
+## 2026-12-19 — Regression harness syntax and remaining-adapter import correction, manifest v2.7
+
+- v2.6 preflight run #186 on exact SHA `87c9e3c5b3ce55ea94e0a24f5accd81630e77409` completed Python setup and dependency installation on `ubuntu-latest`, then ran 51 regression tests. Two errors remained: an indentation error in the newly expanded workflow-pin test and a missing `re` import in the remaining-adapter implementation.
+- Corrected the test indentation and added the missing standard-library import. No test was removed, skipped or weakened; the 48-pin, workflow-blob, Boolean-schema, DEP-01 and fail-closed assertions remain active.
+- Manifest v2.7 refreshes the exact affected test, adapter and workflow pins. The frozen Rev0.3.2 register and all 250 definitions remain unchanged. A new exact-SHA regression run is required.
