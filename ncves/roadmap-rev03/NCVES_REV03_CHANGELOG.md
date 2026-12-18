@@ -245,3 +245,19 @@ The consolidated owner package now includes an explicit ACCEPT / REJECT / DEFER 
 - Regression coverage now asserts the selected runner label and SHA-scoped concurrency key, in addition to the 47 source-pin path and blob-identity checks.
 - Manifest v2.5 refreshes the exact regression-test and workflow pins. The Python runner remains the v2.4-corrected blob; both lowercase JSON booleans are converted to Python `False` / `True`.
 - Earlier attempts remain preserved. Only a terminal preflight run on the v2.5 exact head can verify this adjustment.
+
+
+## 2026-12-19 — NCVES regression suite remediation, manifest v2.6
+
+The first standard-runner preflight on v2.5 (run #185, exact SHA `efa9ce45cfae3121e31d0f44fb2a0dce4dbc2751`) executed 79 regression tests and reported 4 failures plus 5 errors. The defects were traced to concrete test/adapter issues and stale source metadata:
+
+- Fixed the DEP-01 fixture path root and aligned the test with the actual metadata-validation PASS while retaining the case-level BLOCKED result.
+- Updated DEP-01 authority-text verification to check the exact owner-delegated record title, owner instruction, decision ID and accepted edge semantics; the payload actor is still checked separately.
+- Corrected runner regression expectations to verify fail-closed structured results rather than expecting exceptions that `execute_case` intentionally catches and persists.
+- Made the adversarial-control result explicitly include `normative_activation_allowed=false` by default.
+- Aligned the ADV-01 successor test with the exact owner-authorized disposition `ACCEPT_FOR_SUCCESSOR_PREPARATION`, while retaining `NOT FROZEN` and the approved scope limited to ADV-01.
+- Updated the locator crosswalk assertion to the pinned Rev0.6 artifact.
+- Created AC engine/test crosswalk v0.5 as a successor to v0.4, refreshing only the changed lifecycle.py source blob pin; the v0.4 artifact remains preserved.
+- Updated the remaining-adapter regression to use execution manifest v2.6 and repaired the workflow-pin test to hash the workflow Path bytes.
+
+The frozen Master Test Register Rev0.3.2 and all 250 test definitions remain unchanged. The v2.6 preflight must rerun the full regression suite before any fixture or 250-case execution claim is made.

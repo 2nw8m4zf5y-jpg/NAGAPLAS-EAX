@@ -40,7 +40,7 @@ def observe_dep01(record: dict[str, Any], fixture: dict[str, Any]) -> dict[str, 
     if decision.get("decision_id") != "NCVES-DEP01-OWNER-DECISION-002" or decision.get("decision_actor") != "DELEGATED_ENGINEERING_AUTHORITY":
         raise ValueError("DEP-01 delegated decision identity/actor mismatch")
     owner_text = owner_record_bytes.decode("utf-8")
-    required_owner_text = ("NCVES-DEP01-OWNER-DECISION-002", "DELEGATED_ENGINEERING_AUTHORITY", "CONSTRAINS", "HARD_PREREQUISITE", "synthetic strict-cycle negative-control")
+    required_owner_text = ("Owner-Delegated Decision Record 003", "owner explicitly instructed the Engineering Assistant", "NCVES-DEP01-OWNER-DECISION-002", "CONSTRAINS", "HARD_PREREQUISITE", "synthetic strict-cycle negative-control")
     if not all(token in owner_text for token in required_owner_text):
         raise ValueError("DEP-01 delegated authority scope is not present in the pinned record")
 
