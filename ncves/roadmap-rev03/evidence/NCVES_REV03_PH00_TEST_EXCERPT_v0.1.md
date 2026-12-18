@@ -1,10 +1,7 @@
-# NCVES PH-00 Regression Test Excerpt v0.1
+# PH-00 Regression Test Excerpt v0.1
 
-**Status:** NON-NORMATIVE VERBATIM SOURCE EXCERPT / READ-ONLY.
-Source: `ncves/roadmap-rev03/test_remaining_adapters.py`
-Blob SHA: `2815fe87b525db2e38553f70fae1d182ccc2a5d5`
-Lines: 34-152
-
+**NON-NORMATIVE VERBATIM TEST EXCERPT / READ-ONLY.**
+Source: `ncves/roadmap-rev03/test_remaining_adapters.py`; blob `2815fe87b525db2e38553f70fae1d182ccc2a5d5`; lines 34-152.
 ```python
  def test_all_82_templates_expand_and_84_remaining_records_are_classified(self):
   with tempfile.TemporaryDirectory() as directory:

@@ -1,15 +1,31 @@
-# NCVES PH-00 Adapter Excerpts v0.1
+# PH-00 Implementation Excerpts v0.1
 
-**Status:** NON-NORMATIVE VERBATIM SOURCE EXCERPTS / READ-ONLY.
-Use original source paths and line numbers for findings. Excerpts are bound to exact source blob SHAs.
+**NON-NORMATIVE VERBATIM CODE EXCERPTS / READ-ONLY.** Findings must cite original source paths and original line ranges.
 
-## A. Imports and PH-00 helper dependencies
-
-Source: `ncves/roadmap-rev03/adapters/remaining.py`
-Blob SHA: `28215d5ed830784edf835cbf09985395160775b4`
-
+## Phase-gate implementation
+Source: `ncves/engine/phase_gate.py`; blob `ffe81bcf89daee2691a49f976f278e3e2a0261f1`; lines 244-260.
 ```python
-# Source lines 1-14
+def evaluate_closure(scenario: dict[str, Any], evidence_reader: Callable[[str], bytes] | None = None) -> dict[str, Any]:
+    """Evaluate closure only when exact source, output, owner and Auditor evidence read back."""
+    blockers: list[str] = []
+    failures: list[str] = []
+    source = _verify_source(scenario, evidence_reader, blockers)
+    outputs = _verify_outputs(scenario, evidence_reader, blockers)
+    _verify_mandatory_tests(scenario, outputs, blockers, failures)
+    owner_blob = _verify_owner_decision(scenario, source, evidence_reader, blockers)
+    review_hash = _verify_independent_review(scenario, source, owner_blob, evidence_reader, blockers)
+    if failures:
+        return {"decision": "FAIL", "failures": sorted(set(failures)), "blockers": sorted(set(blockers)), "gate_state": "FAIL"}
+    if blockers:
+        decision = "FAIL" if scenario.get("closure_recorded") is True else "BLOCKED"
+        return {"decision": decision, "blockers": sorted(set(blockers)), "gate_state": decision}
+    return {"decision": "PASS", "gate_state": "PASS", "verified_source_blob_sha": source["blob_sha"] if source else None, "verified_output_sha256": outputs, "verified_owner_decision_blob_sha": owner_blob, "verified_independent_review_sha256": review_hash, "closure_recorded": scenario.get("closure_recorded") is True}
+```
+
+## PH-00 helper dependencies
+Source: `ncves/roadmap-rev03/adapters/remaining.py`; blob `28215d5ed830784edf835cbf09985395160775b4`.
+```python
+# Original source lines 1-14
 """Source-grounded adapters for previously templated NCVES test families."""
 from __future__ import annotations
 import hashlib,importlib.util,io,json,re,sys,tempfile,unittest
@@ -25,19 +41,15 @@ from ncves.engine.ncgs_requirement_analysis import evaluate_blocked_acceptance_b
 def git_blob_sha(data:bytes)->str:return hashlib.sha1(b"blob "+str(len(data)).encode("ascii")+b"\0"+data).hexdigest()
 def canonical(value:Any)->bytes:return json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode("utf-8")
 
-# Source lines 17-17
+# Original source lines 17-17
     file=REPO_ROOT/path;name="ncves_remaining_probe_"+path.replace("/","_").replace(".py","")
 
-# Source lines 19-19
+# Original source lines 19-19
     if spec is None or spec.loader is None:raise ImportError(f"cannot load test module {path}")
 ```
 
-## B. PH-00 adapter implementation
-
-Source: `ncves/roadmap-rev03/adapters/remaining.py`
-Blob SHA: `28215d5ed830784edf835cbf09985395160775b4`
-Lines: 194-375
-
+## PH-00 adapter implementation
+Source: `ncves/roadmap-rev03/adapters/remaining.py`; blob `28215d5ed830784edf835cbf09985395160775b4`; lines 194-375.
 ```python
 def _observe_phase00_recovery(record:dict[str,Any],payload:dict[str,Any],pins:dict[str,str],execution_context:dict[str,Any]|None=None)->dict[str,Any]:
     snapshot=payload.get("phase_recovery_snapshot")
@@ -221,12 +233,8 @@ def _observe_phase00_recovery(record:dict[str,Any],payload:dict[str,Any],pins:di
     }
 ```
 
-## C. PH-00 dispatch excerpt
-
-Source: `ncves/roadmap-rev03/adapters/remaining.py`
-Blob SHA: `28215d5ed830784edf835cbf09985395160775b4`
-Lines: 385-405
-
+## PH-00 dispatch
+Source: `ncves/roadmap-rev03/adapters/remaining.py`; blob `28215d5ed830784edf835cbf09985395160775b4`; lines 385-401.
 ```python
         if record["test_id"]=="NCVES-RM-PHASE-00":
             observed=_observe_phase00_recovery(record,p,pins,execution_context)
@@ -244,9 +252,5 @@ Lines: 385-405
         if selectors:
             cross=json.loads((ROADMAP/"NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v0.5.json").read_text(encoding="utf-8"))
             mappings=[x for x in cross["mappings"] if x["test_id"]==record["test_id"]]
-            if len(mappings)!=1 or canonical(mappings[0]["method_selectors"])!=canonical(selectors):raise ValueError("AC crosswalk mapping mismatch")
-            for path,sha in {**cross["test_modules"],**cross["engine_modules"]}.items():
-                if git_blob_sha((REPO_ROOT/path).read_bytes())!=sha:raise ValueError(f"mapped engine/test source changed: {path}")
-            results=[run_method(x) for x in selectors]
-            if not all(x["assertions_passed"] and x["tests_run"]==1 for x in results):raise AssertionError(f"{record['te
+            if len(mappings)!=1 or canonical(mappings[0]["method_selectors"])!=canonical(selectors):raise ValueError("AC crosswalk mapping mismat
 ```
