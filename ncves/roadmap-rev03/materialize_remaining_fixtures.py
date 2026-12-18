@@ -132,8 +132,8 @@ def build_fixtures(repo_root:Path,fixture_root:Path):
     edge["source_revision"]={"source_id":source_node["source_id"],"source_blob_sha":source_node["source_blob_sha"]}
     edge["target_revision"]={"source_id":target_node["source_id"],"source_blob_sha":target_node["source_blob_sha"]}
    if tid.endswith("02"):
-    a0_output={"source_id":"SRC-NCGS-REV0.3.2","source_blob_sha":PINS["ngcs"],"minimum_interface_id":"NCVES-DEP02-A0-MINIMUM-INTERFACE","read_back_verified":True}
-    a0={"stage":"A0","source_blob_sha":PINS["ngcs"],"source_identity_verified":True,"minimum_interface_verified":True,"evidence_persisted":True,"canonical_source_mutation":False,"output_id":"A0-BASELINE-001","output":a0_output,"output_sha256":hashlib.sha256(canon(a0_output)).hexdigest()}
+    a0_output={"source_id":"SRC-NCGS-REV0.3.2","source_blob_sha":PINS["ngcs"],"minimum_interface_id":"NCVES-DEP02-A0-MINIMUM-INTERFACE"}
+    a0={"stage":"A0","source_id":"SRC-NCGS-REV0.3.2","source_blob_sha":PINS["ngcs"],"source_identity_verified":True,"minimum_interface_verified":True,"evidence_persisted":True,"canonical_source_mutation":False,"output_id":"A0-BASELINE-001","output":a0_output,"output_sha256":hashlib.sha256(canon(a0_output)).hexdigest()}
     b_output={"source_blob_sha":PINS["ngcs"],"a0_output_id":"A0-BASELINE-001","a0_output_sha256":a0["output_sha256"],"research_scope":"NON_NORMATIVE_SYNTHETIC","outputs_recorded":True}
     b={"stage":"B","consumes_source_blob_sha":PINS["ngcs"],"consumes_a0_output_id":"A0-BASELINE-001","consumes_a0_output_sha256":a0["output_sha256"],"completed":True,"outputs_persisted":True,"canonical_source_mutation":False,"output_id":"B-OUTPUT-001","output":b_output,"output_sha256":hashlib.sha256(canon(b_output)).hexdigest()}
     reconciliation={"source_blob_sha":PINS["ngcs"],"b_output_sha256":b["output_sha256"],"reconciled":True,"canonical_source_mutation":False}
@@ -154,7 +154,10 @@ def build_fixtures(repo_root:Path,fixture_root:Path):
      {"case_id":"a0-output-digest-mismatch","events":[{**a0,"output_sha256":"0"*64},b,a1],"expected_decision":"FAIL"},
      {"case_id":"b-output-digest-mismatch","events":[a0,{**b,"output_sha256":"0"*64},a1],"expected_decision":"FAIL"},
      {"case_id":"a1-reconciliation-digest-mismatch","events":[a0,b,{**a1,"reconciliation_sha256":"0"*64}],"expected_decision":"FAIL"},
-     {"case_id":"a1-reconciliation-evidence-missing","events":[a0,b,{**a1,"evidence_persisted":False}],"expected_decision":"BLOCKED"}
+     {"case_id":"a1-reconciliation-evidence-missing","events":[a0,b,{**a1,"evidence_persisted":False}],"expected_decision":"BLOCKED"},
+     {"case_id":"a0-readback-corruption","events":[{**a0,"simulate_readback_corruption":True},b,a1],"expected_decision":"FAIL"},
+     {"case_id":"b-readback-corruption","events":[a0,{**b,"simulate_readback_corruption":True},a1],"expected_decision":"FAIL"},
+     {"case_id":"a1-readback-corruption","events":[a0,b,{**a1,"simulate_readback_corruption":True}],"expected_decision":"FAIL"}
     ]
     p["stage_transition_scenarios"]=stage_transition_scenarios
    p.update(dependency_source={"ncgs_section_6":ng6,"roadmap_section_5":r5},node_bindings=node_bindings,edges=edges,source_edge_provenance=source_edge_provenance,stage_plan=stage_plan,owner_decision_status=(owners.get(tid) or {}).get("status"),owner_decision_refs=[decision_id,"ODR-NCVES-001","ODR-NCVES-004","ODR-NCVES-005"],explicit_owner_decision={"decision_id":decision_id,"actor":"OWNER","decision":"ACCEPT","scope":owner_decision_scope,"source_blob_sha":PINS["owner"],"rationale":decision_rationale},owner_decision_record_path=str(ROOT_REL/"NCVES-REV033-OWNER-DECISION-RECORD-002.md"),owner_decision_record_blob_sha=PINS["owner"])
