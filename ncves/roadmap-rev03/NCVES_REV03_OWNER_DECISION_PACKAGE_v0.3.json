@@ -113,11 +113,11 @@
       "preconditions": [
         "Relation types, source locators, strictness and owner authority are pinned"
       ],
-      "blocked_condition": "Owner decision is recorded. Functional execution and independent graph verification remain separate; no phase/Gate or normative activation PASS is implied.",
-      "expected_output": "Permit only if staged execution is feasible and authority/decision evidence is exact.",
-      "pass_oracle": "Independent graph algorithm and authority check agree with the required disposition.",
+      "blocked_condition": "Owner decision is recorded. Functional observation and independent graph verification remain separate; no phase/Gate or normative activation PASS is implied.",
+      "expected_output": "Stage-expanded graph A0→B→A1 with both strict HARD_PREREQUISITE edges; original conceptual edge directions preserved as provenance; strict SCC set empty.",
+      "pass_oracle": "Independent Auditor reproduces A0/B/A1 graph, verifies both stage-qualified strict edges and their original-edge provenance, and confirms no cycle or hidden edge deletion.",
       "owner_evidence_needed": [
-        "Verify addendum 002 and exact source pins.",
+        "Verify owner decision addendum 002 and exact source pins.",
         "Independently reproduce edge classification, stage mapping and SCC result.",
         "Confirm synthetic-only scope and ODR-NCVES-005 / Normative Mode OFF boundary."
       ],
@@ -129,7 +129,8 @@
         "ODR-NCVES-005"
       ],
       "owner_decision_record_id": "NCVES-REV033-OWNER-DECISION-RECORD-002",
-      "owner_decision_record_blob_sha": "a2d29fe985b9d06b502cf9aeb9a525a51e307961"
+      "owner_decision_record_blob_sha": "a2d29fe985b9d06b502cf9aeb9a525a51e307961",
+      "fail_oracle": "A0/B/A1 stage mapping loses an original edge, weakens a strict edge, permits B before A0, or omits the A1 reconciliation/ODR-005 gate."
     },
     {
       "test_id": "NCVES-RM-DEP-03",
@@ -158,11 +159,11 @@
       "preconditions": [
         "Relation types, source locators, strictness and owner authority are pinned"
       ],
-      "blocked_condition": "Owner decision is recorded. Functional execution and independent graph verification remain separate; no phase/Gate or normative activation PASS is implied.",
-      "expected_output": "Permit only if semantics, rationale, authority and decision are verified; preserve edge.",
-      "pass_oracle": "Independent graph algorithm and authority check agree with the required disposition.",
+      "blocked_condition": "Owner decision is recorded. Functional observation and independent graph verification remain separate; no phase/Gate or normative activation PASS is implied.",
+      "expected_output": "A→B strict HARD_PREREQUISITE; B→A non-strict INFORMS / OPTIONAL_RELATIONSHIP; strict SCC set empty.",
+      "pass_oracle": "Independent Auditor verifies exact direction and classification of both edges and reproduces the empty strict SCC set.",
       "owner_evidence_needed": [
-        "Verify addendum 002 and exact source pins.",
+        "Verify owner decision addendum 002 and exact source pins.",
         "Independently reproduce edge classification, stage mapping and SCC result.",
         "Confirm synthetic-only scope and ODR-NCVES-005 / Normative Mode OFF boundary."
       ],
@@ -173,7 +174,8 @@
         "ODR-NCVES-005"
       ],
       "owner_decision_record_id": "NCVES-REV033-OWNER-DECISION-RECORD-002",
-      "owner_decision_record_blob_sha": "a2d29fe985b9d06b502cf9aeb9a525a51e307961"
+      "owner_decision_record_blob_sha": "a2d29fe985b9d06b502cf9aeb9a525a51e307961",
+      "fail_oracle": "B→A is treated as strict or normative, A→B is weakened, an edge is reversed/deleted, or the strict graph contains an unexplained cycle."
     },
     {
       "test_id": "NCVES-RM-COMP-001",

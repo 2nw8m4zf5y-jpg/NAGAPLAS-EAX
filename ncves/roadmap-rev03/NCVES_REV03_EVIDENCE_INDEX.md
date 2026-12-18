@@ -214,3 +214,15 @@ The consolidated package explicitly requests an owner disposition for the four-r
 - Functional report SHA-256 `e7eddb18f61b9e30a38e69b09e58d795182a0730eb16cb922a7cf4d1dbe8df12`; preflight report SHA-256 `b8e856b7b7de90913098e325ac4fd4b5f36c90d7858d1f1b46cb74e9a3e419afd`.
 - Auditor handoff: `NCVES_REV03_ENGINEERING_TO_AUDITOR_HANDOFF_v0.3.md`. Derived execution inventory: `NCVES_REV03_FIXTURE_READINESS_REGISTER_v0.3.json` and `NCVES_REV03_TEST_DISPOSITION_REGISTER_v0.8.json`.
 - No frozen register, canonical NCGS, protected branch, owner decision, normative status, or PR merge state was changed.
+
+
+## DEP-02 / DEP-03 owner decisions and CI run #49 (2026-12-18)
+- Owner decision record: `NCVES-REV033-OWNER-DECISION-RECORD-002.md` (blob `a2d29fe985b9d06b502cf9aeb9a525a51e307961`).
+- Owner decision evidence matrix: `NCVES_REV03_OWNER_DECISION_EVIDENCE_MATRIX_v0.4.json` (blob `02e7af0f4790ffe1a4f417e76cca64a4c85026bd`).
+- CI evidence record: `NCVES_REV03_CI_EVIDENCE_RECORD_RUN49_v0.1.json`.
+- Human CI report: `NCVES_REV03_CI_EVIDENCE_RUN_49_v0.1.md`.
+- Auditor handoff: `NCVES_REV03_ENGINEERING_TO_AUDITOR_HANDOFF_v0.6.md`.
+- Artifact: run #49 / ID 17204441619 / SHA-256 `d0a0251de474bd7601c79db90e7210a1e18233a78ee52ee1172b02db6e02fc7f` / tested source SHA `035369036f7156b391dadbfdc930832d4f31dcdf`.
+- DEP-02 observation: `generated-preflight/functional-evidence/NCVES-RM-DEP-02.json`, SHA-256 `764d800015d419a185dfe3115690c2f8384bbd4eb262ac9446d5512d8498b8df`.
+- DEP-03 observation: `generated-preflight/functional-evidence/NCVES-RM-DEP-03.json`, SHA-256 `aa78a450f92c3defdc63b4276ace759382c8a04aa168cf8f8fe951e8443d28a3`.
+- All functional observations remain pending independent Auditor verification; no PASS/FAIL is issued.

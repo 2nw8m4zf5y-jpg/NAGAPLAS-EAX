@@ -179,3 +179,15 @@ The consolidated owner package now includes an explicit ACCEPT / REJECT / DEFER 
 - Preserved the failed run and log. Corrected the test source by replacing the escaped newline tokens with actual line breaks. No assertions were weakened or removed.
 - Updated the workflow step label to identify the new accepted owner-decision evidence fixtures rather than the superseded blocker-fixture description.
 - A new push-triggered run is required; run 48 remains a recorded FAILED attempt and is not overwritten.
+
+
+## 2026-12-18 — CI run 49 successful; DEP-02/03 observations persisted
+
+- Exact tested source SHA: `035369036f7156b391dadbfdc930832d4f31dcdf`; PR #163 remains OPEN / DRAFT / NOT MERGED.
+- Run #49 (50246632908) SUCCESS: regression 49/49, registry integration 80/80, frozen preflight 250/250.
+- Functional source-grounded observations: 250/250 EXECUTED_PENDING_INDEPENDENT_ORACLE; 0 functional PASS, 0 FAIL, 0 independently verified.
+- Fixture inventory: 250 materialized, 0 missing, 82/82 frozen templates resolved, 0 invalid.
+- Artifact 17204441619 SHA-256 `d0a0251de474bd7601c79db90e7210a1e18233a78ee52ee1172b02db6e02fc7f`; 507 files; downloaded bytes matched the reported artifact digest.
+- DEP-02 evidence SHA-256 `764d800015d419a185dfe3115690c2f8384bbd4eb262ac9446d5512d8498b8df`: stage order A0→B→A1; both strict stage edges preserved; SCC empty; original directions retained as provenance.
+- DEP-03 evidence SHA-256 `aa78a450f92c3defdc63b4276ace759382c8a04aa168cf8f8fe951e8443d28a3`: A→B strict HARD_PREREQUISITE; B→A non-strict INFORMS / OPTIONAL_RELATIONSHIP; SCC empty.
+- These are Engineering observations only. Independent Auditor verification remains required. Locator semantic support remains 0/17. Normative Mode OFF; general Phase B CLOSED.
