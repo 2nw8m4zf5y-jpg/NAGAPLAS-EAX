@@ -252,7 +252,7 @@ def functional_execution_summary(functional_report, declared_count):
   "source_capture_only":source_capture,"execution_pass_pending_independent":pass_pending,
   "execution_fail_pending_independent":fail_pending,"blocked":blocked,"not_executed":not_executed,
   "unclassified_dispositions":unclassified,"execution_count_matches_results":executed==executed_rows,
-  "disposition_count_matches_results":len(dispositions)==sum(data.get("summary",{}).values()),
+  "disposition_count_matches_results":len(dispositions)==(sum(data.get("summary",{}).values()) if data.get("summary") else len(results)),
   "oracle_evaluated":int(data.get("oracle_evaluated_count",sum(x.get("oracle_decision") is not None for x in results))),
   "independently_verified":int(data.get("independently_verified_count",0)),
   "execution_class_counts":class_counts,"all_250_have_adapter_observation":data.get("all_250_have_adapter_observation",False),

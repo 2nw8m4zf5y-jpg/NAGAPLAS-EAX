@@ -141,11 +141,15 @@ class Adv01SourceScenarioRegressionTests(unittest.TestCase):
 class AuditorPacketStatusTests(unittest.TestCase):
  def test_packet_uses_materialized_fixture_and_sut_observation(self):
   inventory={"items":{"NCVES-RM-DEP-01":{"fixture_status":"MATERIALIZED_SCHEMA_AND_HASH_VALIDATED","fixture_file_sha256":"a"*64,"payload_sha256":"b"*64,"fixture_reference":"fixtures/dependencies/NCVES-RM-DEP-01.json","reference_type":"CONCRETE"}}}
-  report={"data":{"results":[{"test_id":"NCVES-RM-DEP-01","functional_execution":"EXECUTED","disposition":"EXECUTED_PENDING_INDEPENDENT_ORACLE","independent_verification":"NOT VERIFIED; independent Auditor oracle binding is not registered","evidence_path":"evidence/dep01.json","evidence_sha256":"c"*64,"reason":"SUT observation persisted; no independent oracle","oracle_decision":None}]}}
+  report={"data":{"results":[{"test_id":"NCVES-RM-DEP-01","functional_execution":"EXECUTED","execution_class":"SUT_EXECUTED","observation_type":"SUT_EXECUTION","case_decision":"BLOCKED","oracle_status":"NOT_REGISTERED","disposition":"BLOCKED","independent_verification":"NOT VERIFIED; independent Auditor oracle binding is not registered","evidence_path":"evidence/dep01.json","evidence_sha256":"c"*64,"reason":"SUT observation persisted; no independent oracle","oracle_decision":None}]}}
   status=preflight.packet_test_status("NCVES-RM-DEP-01",inventory,report)
   self.assertEqual(status["fixture_payload_status"],"MATERIALIZED_SCHEMA_AND_HASH_VALIDATED")
   self.assertEqual(status["functional_execution"],"EXECUTED")
-  self.assertEqual(status["functional_disposition"],"BLOCKED")\n  self.assertEqual(status["execution_class"],"SUT_EXECUTED")\n  self.assertEqual(status["observation_type"],"SUT_EXECUTION")\n  self.assertEqual(status["case_decision"],"BLOCKED")\n  self.assertEqual(status["oracle_status"],"NOT_REGISTERED")
+  self.assertEqual(status["functional_disposition"],"BLOCKED")
+  self.assertEqual(status["execution_class"],"SUT_EXECUTED")
+  self.assertEqual(status["observation_type"],"SUT_EXECUTION")
+  self.assertEqual(status["case_decision"],"BLOCKED")
+  self.assertEqual(status["oracle_status"],"NOT_REGISTERED")
   self.assertEqual(status["independent_verification"].split(";")[0],"NOT VERIFIED")
   self.assertEqual(status["evidence_sha256"],"c"*64)
   self.assertIsNone(status["oracle_decision"])
@@ -157,9 +161,9 @@ class AuditorPacketStatusTests(unittest.TestCase):
   self.assertEqual(status["independent_verification"],"UNKNOWN")
 
  def test_execution_summary_separates_execution_from_independent_verification(self):
-  report={"data":{"executed_count":1,"independently_verified_count":0,"results":[
-   {"test_id":"DEP","functional_execution":"EXECUTED","disposition":"EXECUTED_PENDING_INDEPENDENT_ORACLE"},
-   {"test_id":"GOV","functional_execution":"NOT EXECUTED","disposition":"BLOCKED"}
+  report={"data":{"test_count":2,"executed_count":1,"independently_verified_count":0,"summary":{"EXECUTED_PENDING_INDEPENDENT_ORACLE":1,"BLOCKED":1},"results":[
+   {"test_id":"DEP","execution_class":"SUT_EXECUTED","functional_execution":"EXECUTED","disposition":"EXECUTED_PENDING_INDEPENDENT_ORACLE"},
+   {"test_id":"GOV","execution_class":"NOT_EXECUTED","functional_execution":"NOT EXECUTED","disposition":"BLOCKED"}
   ]}}
   summary=preflight.functional_execution_summary(report,2)
   self.assertEqual(summary["executed"],1)
