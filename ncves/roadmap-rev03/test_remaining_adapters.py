@@ -123,5 +123,7 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
    self.assertEqual(outcomes["b-before-a0"]["decision"],"BLOCKED")
    self.assertEqual(outcomes["a1-before-b"]["decision"],"BLOCKED")
    self.assertEqual(outcomes["a1-canonical-mutation"]["decision"],"FAIL")
+   self.assertEqual(outcomes["valid-a0-b-a1"]["temporary_store_readback"],"VERIFIED")
+   self.assertTrue(all(x.get("read_back_verified") is True for x in outcomes["valid-a0-b-a1"].get("stage_results",[])))
 
 if __name__=="__main__":unittest.main()
