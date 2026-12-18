@@ -65,7 +65,7 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
    (root/"source.md").write_bytes(source)
    (root/"output.json").write_bytes(output)
    source_sha=git_blob_sha(source);output_sha=hashlib.sha256(output).hexdigest()
-   owner_record={"test_id":"PH-01","decision_id":"ODR-PH-01","actor":"OWNER","decision":"ACCEPT","scope":"PH-01","source_blob_sha":source_sha,"test_ids":["T1"]}
+   owner_record={"test_id":"PH-01","decision_id":"ODR-PH-01","actor":"OWNER","decision":"ACCEPT","scope":"PH-01","source_blob_sha":source_sha,"test_ids":["PH-01"]}
    owner_bytes=json.dumps(owner_record,sort_keys=True,separators=(",",":")).encode()
    (root/"owner.json").write_bytes(owner_bytes);owner_blob=git_blob_sha(owner_bytes)
    review_record={"test_id":"PH-01","review_id":"AUDIT-PH-01","actor":"AUDITOR","decision":"PASS","reviewed_sha":"a"*40,"scope":"PH-01","source_blob_sha":source_sha,"owner_decision_blob_sha":owner_blob}
@@ -77,7 +77,7 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
     "outputs":[{"path":"output.json","sha256":output_sha}],
     "mandatory_tests":[{"test_id":"T1","status":"PASS","evidence_path":"output.json","evidence_sha256":output_sha}],
     "owner_decision_required":True,"expected_owner_decision":"ACCEPT",
-    "owner_decision_evidence":{"record_path":"owner.json","record_blob_sha":owner_blob,"test_id":"PH-01","decision_id":"ODR-PH-01","actor":"OWNER","decision":"ACCEPT","scope":"PH-01","source_blob_sha":source_sha,"test_ids":["T1"]},
+    "owner_decision_evidence":{"record_path":"owner.json","record_blob_sha":owner_blob,"test_id":"PH-01","decision_id":"ODR-PH-01","actor":"OWNER","decision":"ACCEPT","scope":"PH-01","source_blob_sha":source_sha,"test_ids":["PH-01"]},
     "independent_review_required":True,
     "independent_review_evidence":{"evidence_path":"review.json","evidence_sha256":review_sha,"test_id":"PH-01","review_id":"AUDIT-PH-01","actor":"AUDITOR","decision":"PASS","reviewed_sha":"a"*40,"scope":"PH-01","source_blob_sha":source_sha,"owner_decision_blob_sha":owner_blob},
     "closure_recorded":False
