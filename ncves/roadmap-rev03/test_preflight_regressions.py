@@ -81,4 +81,61 @@ class PreflightRegressionTests(unittest.TestCase):
   self.assertTrue(readiness["payload_exists"])
   self.assertEqual(readiness["payload_sha256"],"15e6a9fe20f93c1276f278b2f399335c553811c851ee58a8de7bac0d6220362c")
 
+
+class Adv01SourceScenarioRegressionTests(unittest.TestCase):
+    ROOT = __import__("pathlib").Path(__file__).resolve().parent
+    FROZEN_PATH = ROOT / "NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json"
+    CANDIDATE_PATH = ROOT / "NCVES_REV03_MASTER_TEST_REGISTER_v0.3.3_CANDIDATE.json"
+    SOURCE_PATH = ROOT / "sources" / "SRC-NCVES-REV02-AUDIT-LOCATOR.md"
+
+    @staticmethod
+    def _assert_semantic_alignment(record, source_trigger, testcase):
+        testcase.assertEqual(source_trigger, "NCGS changes during active NCVES research")
+        testcase.assertEqual(record["scenario"], source_trigger)
+        testcase.assertNotIn("NCVES changes", record["scenario"])
+        procedure = " ".join(record["procedure"])
+        for token in ("NCGS", "changes", "active research"):
+            testcase.assertIn(token, procedure)
+            testcase.assertIn(token, record["expected_output"])
+
+    def test_adv01_original_mismatch_is_rejected_and_candidate_is_aligned(self):
+        import json
+        import re
+        source_lines = self.SOURCE_PATH.read_text(encoding="utf-8").splitlines()
+        source_line = source_lines[552]
+        match = re.match(r"^\|\s*1\s*\|\s*(.*?)\s*\|", source_line)
+        self.assertIsNotNone(match, "Pinned ADV-01 source line 553 must remain parseable")
+        source_trigger = match.group(1)
+        self.assertEqual(source_trigger, "NCGS changes during active NCVES research")
+
+        frozen = json.loads(self.FROZEN_PATH.read_text(encoding="utf-8"))
+        candidate = json.loads(self.CANDIDATE_PATH.read_text(encoding="utf-8"))
+        frozen_row = next(x for x in frozen["tests"] if x["test_id"] == "NCVES-RM-ADV-01")
+        candidate_row = next(x for x in candidate["tests"] if x["test_id"] == "NCVES-RM-ADV-01")
+
+        with self.assertRaises(AssertionError):
+            self._assert_semantic_alignment(frozen_row, source_trigger, self)
+        self._assert_semantic_alignment(candidate_row, source_trigger, self)
+
+    def test_adv01_successor_changes_only_scenario_and_preserves_test_ids(self):
+        import json
+        frozen = json.loads(self.FROZEN_PATH.read_text(encoding="utf-8"))
+        candidate = json.loads(self.CANDIDATE_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(
+            [x["test_id"] for x in frozen["tests"]],
+            [x["test_id"] for x in candidate["tests"]]
+        )
+        self.assertEqual(len(candidate["tests"]), 250)
+        old = next(x for x in frozen["tests"] if x["test_id"] == "NCVES-RM-ADV-01")
+        new = next(x for x in candidate["tests"] if x["test_id"] == "NCVES-RM-ADV-01")
+        old_without_scenario = dict(old)
+        new_without_scenario = dict(new)
+        old_scenario = old_without_scenario.pop("scenario")
+        new_scenario = new_without_scenario.pop("scenario")
+        self.assertEqual(old_scenario, "NCVES changes during active NCVES research")
+        self.assertEqual(new_scenario, "NCGS changes during active NCVES research")
+        self.assertEqual(old_without_scenario, new_without_scenario)
+        self.assertEqual(candidate["freeze"]["state"], "NOT FROZEN")
+        self.assertEqual(candidate["change_control"]["authorized_decision"], "PENDING_OWNER_DECISION")
+
 if __name__=="__main__": unittest.main()
