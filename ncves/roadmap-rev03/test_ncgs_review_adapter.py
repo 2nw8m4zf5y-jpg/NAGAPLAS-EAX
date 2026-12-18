@@ -11,6 +11,7 @@ if str(ROADMAP) not in sys.path: sys.path.insert(0,str(ROADMAP))
 
 import functional_runner as runner
 from adapters.ncgs_review import observe_adversarial_locator, observe_ncgs_principle
+from ncves.engine.locator_semantics import analyze_locator_support
 from ncves.engine.adversarial_controls import evaluate_adversarial_control
 from ncves.engine.ncgs_conformance import compute_event_hash, project_lifecycle_state
 from materialize_ncgs_review_fixtures import build_fixtures
@@ -133,6 +134,20 @@ class NCGSSourceReviewFixtureTests(unittest.TestCase):
      self.assertEqual(evidence["observation"]["functional_analysis"]["validation_errors"],[])
     else:
      self.assertEqual(evidence["observation"]["adversarial_control_observation"]["safe_state"] not in (None,""),True)
+     semantic=evidence["observation"]["locator_semantic_analysis"]
+     self.assertEqual(semantic["decision"],"SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR",record["test_id"])
+     expected="PARTIAL_PENDING_FORMAL_CR_AND_OWNER_DECISION" if record["test_id"].endswith("ADV-01") else "ENGINEERING_SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR"
+     self.assertEqual(semantic["engineering_semantic_support"],expected,record["test_id"])
+     self.assertEqual(semantic["semantic_verdict"],"NOT_ISSUED")
+     self.assertEqual(semantic["independent_verification"],"PENDING_INDEPENDENT_AUDITOR")
+
+ def test_locator_semantics_refuses_to_promote_adv01_scenario_mismatch(self):
+  crosswalk=json.loads((ROADMAP/"NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.3.json").read_text(encoding="utf-8"))
+  roadmap_lines=(ROADMAP/"sources"/"SRC-NCVES-REV03-REV0.3.3.md").read_text(encoding="utf-8").splitlines()
+  crosswalk["locators"][0]["engineering_semantic_support"]="ENGINEERING_SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR"
+  result=analyze_locator_support("NCVES-RM-ADV-01",crosswalk,roadmap_lines,"8744b28b6f9d0a246e82a2b40c255fb685d7ab6a")
+  self.assertEqual(result["decision"],"STRUCTURE_REJECTED")
+  self.assertIn("MISMATCHED_FROZEN_SCENARIO_CANNOT_BE_FULLY_SUPPORTED",result["validation_errors"])
 
  def test_principle_adapter_rejects_modified_source_context(self):
   with tempfile.TemporaryDirectory() as directory:
