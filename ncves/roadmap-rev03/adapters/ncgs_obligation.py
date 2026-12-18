@@ -13,9 +13,9 @@ from ncves.engine.ncgs_requirement_analysis import analyze_obligation_candidate
 REPO_ROOT = Path(__file__).resolve().parents[3]
 ROADMAP_ROOT = REPO_ROOT / "ncves" / "roadmap-rev03"
 SOURCE_PATH = ROADMAP_ROOT / "sources" / "SRC-NCGS-REV0.3.2.md"
-ATOMIZATION_PATH = ROADMAP_ROOT / "NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION.json"
+ATOMIZATION_PATH = ROADMAP_ROOT / "NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.3.json"
 EXPECTED_SOURCE_BLOB = "2eab2b84e087d60aba96e736aa000d7ae119d95d"
-EXPECTED_ATOMIZATION_BLOB = "102764477766662cbe225ba687754716d2af9c8d"
+EXPECTED_ATOMIZATION_BLOB = "418c4b42edc85e9ac9d38497041dd9c3bf74e93f"
 
 def git_blob_sha(data: bytes) -> str:
     return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()

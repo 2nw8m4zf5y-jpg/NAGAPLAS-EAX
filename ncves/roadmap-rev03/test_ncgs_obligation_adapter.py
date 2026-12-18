@@ -53,7 +53,7 @@ class NCGSObligationObservationTests(unittest.TestCase):
     def test_obligation_analyzer_rejects_atom_index_mismatch(self):
         register = json.loads((ROADMAP / "NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json").read_text(encoding="utf-8"))
         record = next(item for item in register["tests"] if item["test_id"] == "NCVES-RM-NCGS-OBL-0001")
-        atomization = json.loads((ROADMAP / "NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION.json").read_text(encoding="utf-8"))
+        atomization = json.loads((ROADMAP / "NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.3.json").read_text(encoding="utf-8"))
         candidate = next(item for item in atomization["candidates"] if item["test_id"] == record["test_id"])
         source_lines = (ROADMAP / "sources" / "SRC-NCGS-REV0.3.2.md").read_text(encoding="utf-8").split("\n")
         corrupted = json.loads(json.dumps(candidate))
@@ -73,6 +73,23 @@ class NCGSObligationObservationTests(unittest.TestCase):
             fixture["payload_sha256"] = runner.sha256_bytes(runner.canonical_json_bytes(fixture["payload"]))
             with self.assertRaisesRegex(ValueError, "source line differs"):
                 observe_ncgs_obligation(record, fixture)
+
+
+    def test_obligation_0021_numbered_hierarchy_member_is_not_an_active_requirement(self):
+        atomization = json.loads((ROADMAP / "NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.3.json").read_text(encoding="utf-8"))
+        candidate = next(item for item in atomization["candidates"] if item["test_id"] == "NCVES-RM-NCGS-OBL-0021")
+        self.assertEqual(candidate["candidate_disposition"], "TABLE_OR_ENUMERATION_FRAGMENT")
+        self.assertEqual(candidate["status"], "CONTEXT_DISPOSITION_PENDING_AUDITOR_REVIEW")
+        self.assertEqual(candidate["atom_ids"], [])
+        self.assertEqual(candidate["atoms"], [])
+        self.assertEqual(candidate["enumerated_items"], [{"line": 186, "text": candidate["exact_source_line"]}])
+        retired = {item["atom_id"]: item for item in atomization["retired_atoms"]}
+        self.assertIn("NCGS-REQ-0039", retired)
+        self.assertIn("NCGS-REQ-0040", retired)
+        self.assertIn("list marker", retired["NCGS-REQ-0039"]["retirement_reason"])
+        self.assertIn("descriptive taxonomy", retired["NCGS-REQ-0040"]["retirement_reason"])
+        self.assertEqual(atomization["summary"]["requirement_atoms"], 281)
+        self.assertEqual(atomization["summary"]["unique_atom_ids"], 281)
 
 
 if __name__ == "__main__":
