@@ -1,0 +1,544 @@
+{
+  "ledger_id": "NCVES-REV033-ENGINEERING-COMPLETION-LEDGER-001",
+  "revision": "1.5",
+  "classification": "NON_NORMATIVE_APPEND_ONLY_ENGINEERING_EVIDENCE_SUCCESSOR",
+  "previous_revision": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_ENGINEERING_COMPLETION_LEDGER_v1.4.json",
+    "blob_sha": "fcfa6f739c2e66482baf3c02e10dee8a88b68ae0",
+    "revision": "1.4"
+  },
+  "mission_id": "NCVES-REV033-FULL-FUNCTIONAL-COMPLETION-001",
+  "tested_implementation_sha": null,
+  "ci": {
+    "current_attempt": {
+      "run_id": 50329338128,
+      "run_number": 160,
+      "attempt": 1,
+      "head_sha": "1ab26a75481a2edab67ea9c4128dbec98e8d7156",
+      "job_id": 155252550976,
+      "conclusion": "FAILURE_BEFORE_STEPS",
+      "logs_url": "https://api.github.com/repos/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50329338128/logs",
+      "steps": [],
+      "artifacts": [],
+      "tests_executed": false,
+      "diagnostic_status": "UNKNOWN_NO_STEPS_RUNNER_ID_ZERO",
+      "log_fetch_result": "NO_JOB_STEPS_OR_ARTIFACTS_REPORTED; ROOT CAUSE UNKNOWN",
+      "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50329338128"
+    },
+    "previous_attempts": [
+      {
+        "run_id": 50299020034,
+        "run_number": 156,
+        "head_sha": "45c21ff52f6f513dcc6d050020e302e33c5606c8",
+        "attempt": 2,
+        "conclusion": "FAILURE_BEFORE_STEPS",
+        "logs_url": null,
+        "steps": null,
+        "artifacts": [],
+        "tests_executed": false
+      },
+      {
+        "run_id": 50314590871,
+        "run_number": 157,
+        "head_sha": "879caff7ac601dfa2511e2bb6eb621348c04807d",
+        "attempt": 1,
+        "conclusion": "FAILURE_BEFORE_STEPS",
+        "logs_url": null,
+        "steps": null,
+        "artifacts": [],
+        "tests_executed": false
+      },
+      {
+        "run_id": 50315396155,
+        "run_number": 158,
+        "head_sha": "87f31ce5da5e1e4483e462ba490242ae0f274428",
+        "attempt": 2,
+        "conclusion": "FAILURE_BEFORE_STEPS",
+        "logs_url": null,
+        "steps": null,
+        "artifacts": [],
+        "tests_executed": false
+      },
+      {
+        "run_id": 50317996001,
+        "run_number": 159,
+        "head_sha": "03322b2a91942d44b6d6dfc914bf425486746b12",
+        "attempt": 1,
+        "conclusion": "FAILURE_BEFORE_STEPS",
+        "logs_url": null,
+        "steps": null,
+        "artifacts": [],
+        "tests_executed": false
+      }
+    ],
+    "last_completed_reference": {
+      "run_id": 50293441684,
+      "run_number": 94,
+      "head_sha": "f4745eb1cd30ee1b7dfb2d05aea31d1ab8d7d16a",
+      "conclusion": "SUCCESS",
+      "structural_preflight": "250/250 PASS",
+      "manifest_revision": "0.8",
+      "execution_class_counts": {
+        "SUT_EXECUTED": 23,
+        "CONTROL_OBSERVED": 62,
+        "SOURCE_CAPTURE_ONLY": 165
+      },
+      "scope": "HISTORICAL_ONLY_NOT_V1.0_VERIFICATION",
+      "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50293441684"
+    },
+    "current_sha_functional_execution": {
+      "status": "NOT EXECUTED",
+      "report_available": false,
+      "executed_count": 0,
+      "oracle_evaluated": 0,
+      "independently_verified": 0,
+      "reason": "Run #160 failed before job steps on exact current implementation SHA; no functional command executed."
+    },
+    "independent_verification": "0/250",
+    "functional_pass": "NOT CLAIMED",
+    "artifact_id": null,
+    "artifact_sha256": null
+  },
+  "work_packages": [
+    {
+      "id": "WP-07",
+      "name": "DEP-01 edge-level metadata and owner mapping",
+      "engineering_status": "OWNER DECISION ACCEPTED / DEP-01 ADAPTER PATCH IMPLEMENTED / CURRENT-SHA EXECUTION NOT VERIFIED",
+      "auditor_status": "PENDING",
+      "evidence": "Owner Decision 003 blob 73a920f... maps both synthetic edges to CONSTRAINS / HARD_PREREQUISITE / strict=true; adapter and fixture patched in commit 1ab26a7...; CI #160 failed before steps."
+    },
+    {
+      "id": "WP-08",
+      "name": "DEP-02/DEP-03 source and edge provenance",
+      "engineering_status": "IMPLEMENTED_NOT_VERIFIED_ON_CURRENT_SHA; historical 10/10 corruption variants rejected",
+      "auditor_status": "PENDING",
+      "evidence": "Prior regression evidence is historical; remaining adapter and lifecycle runner changed after it."
+    },
+    {
+      "id": "WP-09",
+      "name": "DEP-02 A0 -> B -> A1 stage execution",
+      "engineering_status": "IMPLEMENTED_NOT_VERIFIED_ON_CURRENT_SHA; historical 9 transition scenarios executed",
+      "auditor_status": "PENDING",
+      "evidence": "Current-SHA CI did not execute; exact stage outputs remain pending current rerun."
+    },
+    {
+      "id": "WP-10",
+      "name": "250 frozen test SUT bindings",
+      "engineering_status": "250/250 SUT bindings in manifest v1.6; current-SHA execution NOT EXECUTED; 0 oracle bindings",
+      "auditor_status": "PENDING",
+      "evidence": "Manifest v1.6 blob 0b927f...; 44 source pins exact, 0 mismatches, 0 workflow path gaps."
+    },
+    {
+      "id": "WP-11",
+      "name": "17 locator semantic claims",
+      "engineering_status": "16 preliminary supports; ADV-01 CR and owner decision ACCEPTED for successor-only preparation; semantic crosswalk remains PARTIAL",
+      "auditor_status": "0/17 independently verified",
+      "evidence": "Crosswalk v0.5 blob cd824ac...; Owner Decision 003 blob 73a920f...; independent semantic verdicts 0/17."
+    },
+    {
+      "id": "WP-12",
+      "name": "Current-SHA CI execution",
+      "engineering_status": "BLOCKED: run #160 failed before any job step; no test command executed",
+      "auditor_status": "PENDING",
+      "evidence": "Run 50329338128, job 155252550976, HEAD 1ab26a75481a2edab67ea9c4128dbec98e8d7156; steps empty, runner_id 0, artifacts empty."
+    },
+    {
+      "id": "WP-13",
+      "name": "Fail-closed adapter execution classification",
+      "engineering_status": "IMPLEMENTED_NOT_VERIFIED; explicit adapter class and observation-type consistency enforced",
+      "auditor_status": "PENDING",
+      "evidence": "Commit 879caff7ac601dfa2511e2bb6eb621348c04807d; runner v0.3.1 and regression tests."
+    },
+    {
+      "id": "WP-14",
+      "name": "NCGS-OBL-0021 derived atomization correction",
+      "engineering_status": "IMPLEMENTED_NOT_VERIFIED; 2 non-requirement fragments retired; 281 active atoms",
+      "auditor_status": "PENDING",
+      "evidence": "Commit 87f31ce5da5e1e4483e462ba490242ae0f274428; atomization v0.3 blob 418c4b42edc85e9ac9d38497041dd9c3bf74e93f."
+    },
+    {
+      "id": "WP-15",
+      "name": "Finding lifecycle persistence and read-back",
+      "engineering_status": "IMPLEMENTED_NOT_VERIFIED; synthetic harness only; no real finding closure",
+      "auditor_status": "PENDING",
+      "evidence": "Commit 03322b2a91942d44b6d6dfc914bf425486746b12; append-only JSONL, event hash chain, exact evidence-byte SHA-256 and read-back; 3 variants per 10 cases."
+    },
+    {
+      "id": "WP-16",
+      "name": "Execution source pin and workflow path completeness",
+      "engineering_status": "STATIC IDENTITY CHECK VERIFIED: 44/44 source pins match and 0 workflow path-filter gaps",
+      "auditor_status": "PENDING",
+      "evidence": "Manifest v1.6; 20 implementation, 8 regression-test, 16 execution-configuration pins."
+    },
+    {
+      "id": "WP-17",
+      "name": "Independent oracle for all 250 cases",
+      "engineering_status": "BLOCKED: 0/250 independent oracle bindings registered",
+      "auditor_status": "0/250",
+      "evidence": "Manifest v1.6 oracle_registered_count=0; independent_verification_count=0."
+    },
+    {
+      "id": "WP-18",
+      "name": "Independent semantic verification of 17 locators",
+      "engineering_status": "BLOCKED: Engineering crosswalk is not independent semantic verification",
+      "auditor_status": "0/17",
+      "evidence": "17 locator claims; independent verdicts 0/17."
+    },
+    {
+      "id": "WP-19",
+      "name": "Current-SHA test diagnostics",
+      "engineering_status": "BLOCKED: CI #160 failed before steps; logs/artifacts unavailable; cause UNKNOWN",
+      "auditor_status": "PENDING",
+      "evidence": "Run 50329338128; job 155252550976; no steps, runner_id 0, no artifacts."
+    },
+    {
+      "id": "WP-20",
+      "name": "Owner-authority boundaries",
+      "engineering_status": "SCOPED OWNER DECISIONS RECORDED; technical evidence gates remain open",
+      "auditor_status": "PENDING",
+      "evidence": "Decision Record 003: DEP-01 mapping accepted; ADV-01 CR accepted for successor-only preparation; AC-018 interpretation selected; AC-022 pilots NCGS Rev0.3.2 + SEC-001 Rev0.5 selected for non-normative research only."
+    },
+    {
+      "id": "WP-21",
+      "name": "Global 306-item A-Z operational ledger",
+      "engineering_status": "BLOCKED: baseline state file unavailable; no state transitions persisted",
+      "auditor_status": "PENDING",
+      "evidence": "A-Z program source read; package-root COMPLETION-STATUS.md and docs/engineering/assistant-completion-status.md unavailable."
+    },
+    {
+      "id": "WP-22",
+      "name": "EAX conversation archive continuity",
+      "engineering_status": "BLOCKED: required conversation-record schema missing from archive branch; no records written",
+      "auditor_status": "PENDING",
+      "evidence": "conversation-archive/bootstrap lacks conversation-archive/protocol/conversation-record.schema.json; recent record tree incomplete."
+    }
+  ],
+  "locator_current_state": {
+    "crosswalk_path": "ncves/roadmap-rev03/NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.5.json",
+    "crosswalk_blob_sha": "cd824ac3a36d8e6f22b543590f0c4850c40c793d",
+    "candidate_roadmap_blob_sha": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
+    "locator_count": 17,
+    "engineering_source_support_counts": {
+      "SUPPORTED_PENDING_INDEPENDENT_AUDITOR": 16,
+      "PARTIAL_PENDING_FORMAL_CR_AND_OWNER_DECISION": 1
+    },
+    "independent_semantic_support_verified": 0,
+    "status": "PENDING_INDEPENDENT_AUDITOR; 0/17 VERDICTS"
+  },
+  "governance": {
+    "pr163": "OPEN / DRAFT / NOT MERGED; current PR head 1ab26a75481a2edab67ea9c4128dbec98e8d7156; implementation SHA under review 1ab26a75481a2edab67ea9c4128dbec98e8d7156; base research/ncves-bootstrap",
+    "canonical_ncgs_modified": false,
+    "frozen_register_modified": false,
+    "main_modified": false,
+    "normative_mode": "OFF",
+    "general_phase_b": "CLOSED except exact non-normative pilot scope in Decision 003",
+    "ncves_completion": "NOT CLAIMED",
+    "documents_candidate_modified": false,
+    "owner_acceptance": "NCVES BOOTSTRAP ACCEPTANCE NOT GRANTED; scoped decisions recorded",
+    "independent_audit": "PENDING",
+    "pr163_head_sha": "1ab26a75481a2edab67ea9c4128dbec98e8d7156",
+    "owner_decision_record_003": "73a920f2729572bf9a59a829b7b83ae72703a522"
+  },
+  "independent_audit_handoff": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_ENGINEERING_TO_AUDITOR_HANDOFF_v1.8.md",
+    "revision": "1.8",
+    "blob_sha": "95d396877ffd6e1ddca02f4d390ad80fcad42ae6",
+    "status": "CREATED_NOT_YET_INDEPENDENTLY_REVIEWED"
+  },
+  "implementation_evidence": {
+    "current_head_sha": "1ab26a75481a2edab67ea9c4128dbec98e8d7156",
+    "commits": [
+      {
+        "sha": "879caff7ac601dfa2511e2bb6eb621348c04807d",
+        "scope": "strict adapter-declared execution class and observation type"
+      },
+      {
+        "sha": "87f31ce5da5e1e4483e462ba490242ae0f274428",
+        "scope": "NCGS-OBL-0021 derived atomization correction"
+      },
+      {
+        "sha": "03322b2a91942d44b6d6dfc914bf425486746b12",
+        "scope": "finding lifecycle persistence, runner context, complete runtime input pins"
+      },
+      {
+        "sha": "1ab26a75481a2edab67ea9c4128dbec98e8d7156",
+        "scope": "Owner Decision 003; exact FINDING-009/010 source restoration; DEP-01 NCGS edge mapping adapter/fixture/test; execution manifest v1.6 and workflow path updates."
+      }
+    ],
+    "manifest": {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v1.6.json",
+      "blob_sha": "0b927f402839f62fad663a2a21c303cc27277576",
+      "revision": "1.6",
+      "bindings": 250,
+      "execution_class_counts": {
+        "SUT_EXECUTED": 250,
+        "CONTROL_OBSERVED": 0,
+        "SOURCE_CAPTURE_ONLY": 0
+      },
+      "oracle_registered": 0,
+      "independent_verification": 0,
+      "source_pins": {
+        "implementation": 20,
+        "regression_tests": 8,
+        "execution_configuration": 16,
+        "total": 44,
+        "mismatches": 0,
+        "workflow_path_gaps": 0
+      }
+    },
+    "atomization": {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.3.json",
+      "blob_sha": "418c4b42edc85e9ac9d38497041dd9c3bf74e93f",
+      "revision": "0.3",
+      "active_requirement_atoms": 281,
+      "retired_atom_ids": [
+        "NCGS-REQ-0039",
+        "NCGS-REQ-0040"
+      ],
+      "independent_review": "PENDING"
+    },
+    "finding_lifecycle": {
+      "engine": "ncves/engine/lifecycle.py",
+      "event_store": "append-only JSONL",
+      "event_hash": "SHA-256",
+      "evidence_binding": "exact bytes plus test/finding/source/class/scenario identity",
+      "readback": "verified after each append",
+      "scenario_variants_per_case": 3,
+      "cases": 10,
+      "synthetic_harness_only": true,
+      "actual_finding_closure": false,
+      "source_excerpt_exact_cases": 8,
+      "source_excerpt_missing_cases": [
+        "NCVES-RM-FINDING-009",
+        "NCVES-RM-FINDING-010"
+      ],
+      "correction_register_mapping": "NOT ESTABLISHED",
+      "source_excerpt_restored_cases": 2,
+      "source_binding_successor_update_required": true
+    },
+    "protected_source_blobs": {
+      "ncgs": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
+      "frozen_master_test_register": "d741c5604ab8c32c03fa821eda8a22b6624bafe9"
+    },
+    "dep01": {
+      "decision_id": "NCVES-DEP01-OWNER-DECISION-002",
+      "owner_decision_blob_sha": "73a920f2729572bf9a59a829b7b83ae72703a522",
+      "adapter_blob_sha": "0350f1888794d642e9499dfc06aed58c70e89ecc",
+      "fixture_blob_sha": "9651d35b16be3f4846bb59cba72bdf9e73ad2279",
+      "test_blob_sha": "b88174f6042047941ac725e707d6f04cc9e0f226",
+      "metadata_mapping": "CONSTRAINS / HARD_PREREQUISITE / strict=true",
+      "case_expected_disposition": "BLOCKED",
+      "current_sha_execution": "NOT EXECUTED"
+    },
+    "owner_decisions": {
+      "path": "ncves/roadmap-rev03/NCVES-REV033-OWNER-DECISION-RECORD-003.md",
+      "blob_sha": "73a920f2729572bf9a59a829b7b83ae72703a522",
+      "dep01": "ACCEPT",
+      "adv01": "CR ACCEPTED FOR SUCCESSOR-ONLY PREPARATION",
+      "ac018": "OWNER INTERPRETATION ACCEPTED; IMPLEMENTATION NOT EXECUTED",
+      "ac022": "TWO NON-NORMATIVE PILOTS SELECTED; VALIDATION NOT EXECUTED"
+    },
+    "finding_source_restoration": {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_FINDING_SOURCE_RESTORATION_ADDENDUM_v0.1.md",
+      "blob_sha": "baf2c481eae7b55a75449cc095d2a36d7bab065b",
+      "source_blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+      "finding_009_lines": "697-710",
+      "finding_010_lines": "711-726",
+      "successor_traceability_update_required": true
+    }
+  },
+  "final_branch_head": "1ab26a75481a2edab67ea9c4128dbec98e8d7156",
+  "conversation_archive": {
+    "status": "BLOCKED_SCHEMA_AND_TREE_GAP",
+    "branch": "conversation-archive/bootstrap",
+    "schema_path": "conversation-archive/protocol/conversation-record.schema.json",
+    "schema_present": false,
+    "latest_archived_sequence": 152,
+    "records_written_this_turn": false,
+    "reason": "Required schema is absent from the archive branch and repository search. Records 151/152 exist; predecessor blob 150 is reachable by SHA but 149/150 are not present in the archive branch tree. Do not invent a schema or append unvalidated records."
+  },
+  "global_az_completion_ledger": {
+    "status": "BLOCKED",
+    "program_item_count": 306,
+    "program_source": "nagaplas-completion-control/references/a-z-program.md",
+    "baseline_state_file": "COMPLETION-STATUS.md",
+    "target_path": "docs/engineering/assistant-completion-status.md",
+    "baseline_available": false,
+    "states_reconstructed": false,
+    "state_transitions_persisted": false,
+    "reason": "Package-root COMPLETION-STATUS.md and docs/engineering/assistant-completion-status.md are unavailable; prior 306-item states cannot be safely reconstructed.",
+    "items_touched": [
+      "F07",
+      "F09",
+      "F12",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G12",
+      "G13",
+      "H11",
+      "I11",
+      "I12",
+      "O01",
+      "O03",
+      "O09",
+      "O10",
+      "P01",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "R07",
+      "R08",
+      "R09",
+      "R10",
+      "R11",
+      "R12",
+      "S01",
+      "S02",
+      "S03",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10",
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10",
+      "U01",
+      "U02",
+      "U09",
+      "V01",
+      "V03",
+      "V05",
+      "V06",
+      "V07",
+      "V08",
+      "V09",
+      "V10",
+      "W02",
+      "W04",
+      "W05",
+      "W08",
+      "W09",
+      "W10",
+      "X03",
+      "X04",
+      "X05",
+      "X06",
+      "X07",
+      "X10",
+      "X11",
+      "X12",
+      "X14",
+      "X15"
+    ],
+    "proposed_state_transitions": [
+      {
+        "items": [
+          "F07",
+          "F09",
+          "F12",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12",
+          "S01",
+          "S02",
+          "S03",
+          "S05",
+          "S06",
+          "S07",
+          "S08",
+          "S09",
+          "S10",
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05",
+          "T06",
+          "T07",
+          "T08",
+          "T09",
+          "T10",
+          "V01",
+          "V03",
+          "V05",
+          "V06",
+          "V07",
+          "V08",
+          "V09",
+          "V10",
+          "X03",
+          "X04",
+          "X05",
+          "X06",
+          "X07",
+          "X10",
+          "X11",
+          "X12",
+          "X14",
+          "X15"
+        ],
+        "proposed_state": "IMPLEMENTED_NOT_VERIFIED",
+        "persisted": false,
+        "previous_state": "NOT_RECONSTRUCTED"
+      },
+      {
+        "items": [
+          "G05",
+          "G06",
+          "G07",
+          "G12",
+          "G13",
+          "H11",
+          "I11"
+        ],
+        "proposed_state": "IMPLEMENTED_NOT_VERIFIED",
+        "persisted": false,
+        "previous_state": "NOT_RECONSTRUCTED"
+      },
+      {
+        "items": [
+          "G08",
+          "G09",
+          "I12",
+          "O09",
+          "O10",
+          "W02",
+          "W04",
+          "W05",
+          "W08",
+          "W09",
+          "W10"
+        ],
+        "proposed_state": "BLOCKED",
+        "persisted": false,
+        "previous_state": "NOT_RECONSTRUCTED"
+      }
+    ]
+  },
+  "final_branch_head_before_ledger_update": "1ab26a75481a2edab67ea9c4128dbec98e8d7156",
+  "implementation_sha_under_review": "1ab26a75481a2edab67ea9c4128dbec98e8d7156",
+  "documentation_commit_not_included_in_tested_implementation_sha": true,
+  "branch_head_at_snapshot": "1ab26a75481a2edab67ea9c4128dbec98e8d7156",
+  "pr163_head_sha": "1ab26a75481a2edab67ea9c4128dbec98e8d7156",
+  "snapshot_scope": "PR branch HEAD immediately before v1.8 handoff and v1.5 ledger documentation commit. Implementation SHA under review is 1ab26a75481a2edab67ea9c4128dbec98e8d7156; CI #160 failed before steps, so no tested implementation SHA exists. Documentation commits do not constitute test execution."
+}
