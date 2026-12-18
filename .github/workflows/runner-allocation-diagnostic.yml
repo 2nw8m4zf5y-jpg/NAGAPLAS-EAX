@@ -1,0 +1,34 @@
+name: Runner Allocation Diagnostic
+
+on:
+  push:
+    branches:
+      - diagnostics/runner-allocation-20261219
+
+permissions: {}
+
+jobs:
+  runner-probe:
+    name: Allocate ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner:
+          - ubuntu-latest
+          - ubuntu-24.04
+          - ubuntu-slim
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 3
+    steps:
+      - name: Confirm allocated hosted runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "RUNNER_ALLOCATION=SUCCESS"
+          echo "RUNNER_NAME=${RUNNER_NAME}"
+          echo "RUNNER_OS=${RUNNER_OS}"
+          echo "RUNNER_ARCH=${RUNNER_ARCH}"
+          echo "GITHUB_RUN_ID=${GITHUB_RUN_ID}"
+          echo "GITHUB_RUN_ATTEMPT=${GITHUB_RUN_ATTEMPT}"
+          uname -a
+          date -u
