@@ -211,7 +211,7 @@ def observe_remaining(record:dict[str,Any],fixture:dict[str,Any],execution_conte
         if not isinstance(line,str) or not line.startswith("| "+p["requirement_id"]+" |"):raise ValueError("exact NCGS AC source line missing")
         selectors=p.get("method_selectors",[])
         if selectors:
-            cross=json.loads((ROADMAP/"NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v0.3.json").read_text(encoding="utf-8"))
+            cross=json.loads((ROADMAP/"NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v0.4.json").read_text(encoding="utf-8"))
             mappings=[x for x in cross["mappings"] if x["test_id"]==record["test_id"]]
             if len(mappings)!=1 or canonical(mappings[0]["method_selectors"])!=canonical(selectors):raise ValueError("AC crosswalk mapping mismatch")
             for path,sha in {**cross["test_modules"],**cross["engine_modules"]}.items():
@@ -221,11 +221,14 @@ def observe_remaining(record:dict[str,Any],fixture:dict[str,Any],execution_conte
             return {**base,"execution_class":"SUT_EXECUTED","scope":"ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_NOT_FULL_AC_ACCEPTANCE","exact_ncgs_ac_line":line,"method_results":results,"mapping_review":"PENDING_INDEPENDENT_AUDITOR"}
         blocker=p.get("blocked_precondition",{})
         if not blocker.get("reason"):raise ValueError("AC fixture lacks source-grounded blocked precondition")
-        owner_text=(REPO_ROOT/"ncves/roadmap-rev02/NCVES_OWNER_DECISIONS_2026-12-17_v0.1.md").read_text(encoding="utf-8")
-        decision_id=blocker.get("owner_decision_id")
-        if decision_id=="ODR-NCVES-002" and "keep normative readiness blocked until the ordinary sequence is established" not in owner_text.lower():raise ValueError("AC-018 ODR-002 owner decision text missing")
-        if decision_id=="ODR-NCVES-004" and "No other contract is selected." not in owner_text:raise ValueError("AC-022 ODR-004 pilot boundary missing")
-        boundary=evaluate_blocked_acceptance_boundary(record["test_id"],p.get("requirement_id"),blocker,owner_text)
+        owner_pin=p.get("control_pins",{}).get("owner003",{})
+        owner_path=REPO_ROOT/owner_pin.get("path","")
+        owner_bytes=owner_path.read_bytes()
+        owner_blob=git_blob_sha(owner_bytes)
+        if owner_blob!=owner_pin.get("blob_sha") or blocker.get("owner_decision_record_blob_sha")!=owner_blob:
+            raise ValueError("AC-018/022 ODR003 exact owner decision blob mismatch")
+        owner_text=owner_bytes.decode("utf-8")
+        boundary=evaluate_blocked_acceptance_boundary(record["test_id"],p.get("requirement_id"),blocker,owner_text,owner_blob)
         if boundary["validation_errors"]:raise AssertionError("acceptance authority boundary failed: "+str(boundary["validation_errors"]))
         return {**base,"scope":"OWNER_DECISION_BOUNDARY_SUT_GUARD_NOT_ACCEPTANCE","exact_ncgs_ac_line":line,"current_decision":"BLOCKED","blocked_reason":blocker["reason"],"authority_required":blocker.get("authority_required"),"owner_decision_id":decision_id,"owner_decision_record_verified":True,"owner_decision_record_blob_sha":owner_blob,"functional_analysis":boundary}
     if family=="FINDING":

@@ -195,11 +195,20 @@ def evaluate_blocked_acceptance_boundary(
     requirement_id: str,
     blocker: dict[str, Any],
     owner_decision_text: str,
+    owner_decision_blob_sha: str,
 ) -> dict[str, Any]:
-    """Execute the fail-closed owner-authority boundary for AC-018 and AC-022."""
+    """Bind ODR003 decisions to AC-018/022 while keeping technical gates fail-closed."""
     expected = {
-        "NCVES-RM-AC-018": ("NCGS-AC-018", "ODR-NCVES-002", "keep normative readiness blocked"),
-        "NCVES-RM-AC-022": ("NCGS-AC-022", "ODR-NCVES-004", "No other contract is selected."),
+        "NCVES-RM-AC-018": (
+            "NCGS-AC-018",
+            "NCVES-AC018-OWNER-INTERPRETATION-001",
+            "initial-approved-set baseline manifest is generated",
+        ),
+        "NCVES-RM-AC-022": (
+            "NCGS-AC-022",
+            "NCVES-AC022-OWNER-PILOT-SELECTION-001",
+            "two representative pilot contract revisions selected for AC-022 research validation are",
+        ),
     }
     errors: list[str] = []
     binding = expected.get(test_id)
@@ -213,16 +222,26 @@ def evaluate_blocked_acceptance_boundary(
             errors.append("ACCEPTANCE_OWNER_DECISION_BINDING_MISMATCH")
         if anchor.lower() not in owner_decision_text.lower():
             errors.append("ACCEPTANCE_OWNER_DECISION_SOURCE_ANCHOR_MISSING")
+        if blocker.get("owner_decision_status") != "ACCEPTED":
+            errors.append("ACCEPTANCE_OWNER_DECISION_NOT_ACCEPTED")
+        if blocker.get("technical_gate_status") != "BLOCKED":
+            errors.append("ACCEPTANCE_TECHNICAL_GATE_NOT_FAIL_CLOSED")
+    if not isinstance(owner_decision_blob_sha, str) or len(owner_decision_blob_sha) != 40 or any(char not in "0123456789abcdef" for char in owner_decision_blob_sha):
+        errors.append("ACCEPTANCE_OWNER_DECISION_BLOB_SHA_INVALID")
+    if blocker.get("owner_decision_record_blob_sha") != owner_decision_blob_sha:
+        errors.append("ACCEPTANCE_OWNER_DECISION_BLOB_BINDING_MISMATCH")
     if not isinstance(blocker.get("reason"), str) or not blocker["reason"].strip():
         errors.append("ACCEPTANCE_BLOCKED_REASON_MISSING")
     if not isinstance(blocker.get("authority_required"), str) or not blocker["authority_required"].strip():
         errors.append("ACCEPTANCE_AUTHORITY_REFERENCE_MISSING")
     return {
         "analysis_id": "NCVES-ACCEPTANCE-AUTHORITY-BOUNDARY",
-        "decision": "STRUCTURE_REJECTED" if errors else "OWNER_AUTHORITY_BLOCKED",
+        "decision": "STRUCTURE_REJECTED" if errors else "OWNER_DECISION_ACCEPTED_TECHNICAL_VALIDATION_PENDING",
         "safe_state": "BLOCKED",
         "validation_errors": errors,
         "owner_decision_id": blocker.get("owner_decision_id"),
+        "owner_decision_record_blob_sha": owner_decision_blob_sha,
+        "technical_gate_status": "BLOCKED",
         "semantic_verdict": "NOT_ISSUED",
         "independent_verification": "PENDING_INDEPENDENT_AUDITOR",
     }
