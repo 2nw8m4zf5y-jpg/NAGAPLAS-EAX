@@ -7,7 +7,7 @@ from typing import Any
 from ncves.engine.dependency_graph import cyclic_edges, strongly_connected_components, validate_dependency_edge_metadata
 from ncves.engine.phase_gate import git_blob_sha
 
-_DEP01_OWNER_DECISION_BLOB_SHA = "a6771548737126a3d2919cd195610a3bb2870f7c"
+_DEP01_OWNER_DECISION_BLOB_SHA = "73a920f2729572bf9a59a829b7b83ae72703a522"
 _DEP01_SOURCE_ID = "SRC-NCVES-REV03"
 _DEP01_SOURCE_BLOB_SHA = "26466bc925c9cf2a4781671024bd00344413a4fe"
 
@@ -31,16 +31,16 @@ def observe_dep01(record: dict[str, Any], fixture: dict[str, Any]) -> dict[str, 
     original_ids = [edge["relation_id"] for edge in raw_edges]
     observed_ids = [edge["id"] for edge in cyclic]
 
-    owner_record_path = Path(__file__).resolve().parents[1] / "NCVES-REV033-OWNER-DECISION-RECORD-001.md"
+    owner_record_path = Path(__file__).resolve().parents[1] / "NCVES-REV033-OWNER-DECISION-RECORD-003.md"
     owner_record_bytes = owner_record_path.read_bytes()
     owner_record_blob_sha = git_blob_sha(owner_record_bytes)
     decision = payload.get("decision", {})
     if owner_record_blob_sha != _DEP01_OWNER_DECISION_BLOB_SHA:
         raise ValueError("DEP-01 delegated decision record blob pin mismatch")
-    if decision.get("decision_id") != "NCVES-DEP01-OWNER-DECISION-001" or decision.get("decision_actor") != "DELEGATED_ENGINEERING_AUTHORITY":
+    if decision.get("decision_id") != "NCVES-DEP01-OWNER-DECISION-002" or decision.get("decision_actor") != "DELEGATED_ENGINEERING_AUTHORITY":
         raise ValueError("DEP-01 delegated decision identity/actor mismatch")
     owner_text = owner_record_bytes.decode("utf-8")
-    required_owner_text = ("NCVES-DEP01-OWNER-DECISION-001", "DELEGATED_ENGINEERING_AUTHORITY", "strict prerequisites", "synthetic DEP-01 test fixture only")
+    required_owner_text = ("NCVES-DEP01-OWNER-DECISION-002", "DELEGATED_ENGINEERING_AUTHORITY", "CONSTRAINS", "HARD_PREREQUISITE", "synthetic strict-cycle negative-control")
     if not all(token in owner_text for token in required_owner_text):
         raise ValueError("DEP-01 delegated authority scope is not present in the pinned record")
 
@@ -77,13 +77,14 @@ def observe_dep01(record: dict[str, Any], fixture: dict[str, Any]) -> dict[str, 
         schema_status = "FAIL"
         schema_issues = [str(exc)]
     metadata_validation = {
-        "decision": "BLOCKED",
+        "decision": "PASS" if schema_status == "PASS" else "FAIL",
         "schema_status": schema_status,
         "issues": schema_issues,
-        "reason": "The delegated DEP-01 decision confirms strictness for this synthetic fixture only; it does not authorize a relation_type/dependency_class mapping.",
-        "owner_clarification_required": True,
-        "unresolved_relation_types": sorted({edge["relation_type"] for edge in normalized_edges}),
-        "unresolved_dependency_classes": sorted({edge["dependency_class"] for edge in normalized_edges}),
+        "reason": "Both synthetic edges are explicitly mapped to registered NCGS CONSTRAINS / HARD_PREREQUISITE semantics by the pinned owner-delegated decision; the strict cycle remains an intentional BLOCKED negative-control.",
+        "owner_clarification_required": False,
+        "unresolved_relation_types": [],
+        "unresolved_dependency_classes": [],
+        "authorized_mapping": "CONSTRAINS / HARD_PREREQUISITE / strict_prerequisite=true",
         "decision_actor": decision["decision_actor"],
         "decision_record_blob_sha": owner_record_blob_sha,
     }

@@ -48,11 +48,11 @@
       "authority_basis": "Explicit owner instruction in the current conversation granting the Engineering Assistant all authority in the NAGAPLAS-EAX repository and NCVES project."
     },
     "decision": {
-      "decision_id": "NCVES-DEP01-OWNER-DECISION-001",
+      "decision_id": "NCVES-DEP01-OWNER-DECISION-002",
       "decision_actor": "DELEGATED_ENGINEERING_AUTHORITY",
-      "decision": "CONFIRM_BOTH_EDGES_AS_STRICT_PREREQUISITES_FOR_THIS_SYNTHETIC_TEST_CASE",
-      "rationale": "The frozen DEP-01 procedure explicitly requires a synthetic strict cycle A→B and B→A. This decision preserves that test scenario solely to verify SCC detection and fail-closed authority handling; it does not assert that any real NAGAPLAS contract or product component depends on another.",
-      "exit_condition": "The fixture remains BLOCKED unless a separate, source-bound and authorized staged/bootstrap or edge-reclassification decision is recorded. No edge may be deleted or relabelled by the fixture, runner, or graph algorithm."
+      "decision": "ACCEPT_STRICT_CYCLE_NEGATIVE_CONTROL_WITH_EXPLICIT_NCGS_EDGE_CLASSIFICATION",
+      "rationale": "The frozen DEP-01 scenario is retained as a synthetic strict-cycle negative-control. Both edges use the registered NCGS mapping CONSTRAINS / HARD_PREREQUISITE / strict_prerequisite=true. The SCC {A,B} is intentional and the expected disposition remains BLOCKED; this is not a production dependency assertion.",
+      "exit_condition": "The SUT and independent oracle must preserve both original edges, independently compute SCC {A,B}, and report BLOCKED. No edge deletion, weakening, reversal, relabelling or production dependency inference is permitted."
     },
     "edges": [
       {
@@ -65,12 +65,12 @@
           "node_id": "B",
           "revision": "DEP-01-SYNTHETIC-v1"
         },
-        "relation_type": "HARD_PREREQUISITE",
-        "dependency_class": "STRICT_PREREQUISITE",
+        "relation_type": "CONSTRAINS",
+        "dependency_class": "HARD_PREREQUISITE",
         "strict_prerequisite": true,
         "owner": "repository-owner:2nw8m4zf5y-jpg",
-        "owner_authority": "Delegated to nagaplas-engineering-assistant by the explicit owner instruction scoped to NAGAPLAS-EAX and NCVES.",
-        "decision_record_id": "NCVES-DEP01-OWNER-DECISION-001",
+        "owner_authority": "Owner-delegated decision recorded in NCVES-REV033-OWNER-DECISION-RECORD-003, limited to this synthetic DEP-01 fixture.",
+        "decision_record_id": "NCVES-DEP01-OWNER-DECISION-002",
         "rationale": "Synthetic test edge: the scenario asserts A requires B. The assertion is fixture data used to create the reciprocal strict cycle, not a production dependency claim.",
         "source_locator": [
           {
@@ -88,7 +88,7 @@
             "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
           }
         ],
-        "exit_condition": "Remain BLOCKED until an authorized, source-bound staged/bootstrap strategy or edge reclassification with explicit rationale and evidence is recorded; retain this edge unchanged."
+        "exit_condition": "Preserve the strict edge unchanged; the synthetic reciprocal cycle remains BLOCKED and must be independently reproduced."
       },
       {
         "relation_id": "NCVES-DEP-01-EDGE-B-TO-A",
@@ -100,12 +100,12 @@
           "node_id": "A",
           "revision": "DEP-01-SYNTHETIC-v1"
         },
-        "relation_type": "HARD_PREREQUISITE",
-        "dependency_class": "STRICT_PREREQUISITE",
+        "relation_type": "CONSTRAINS",
+        "dependency_class": "HARD_PREREQUISITE",
         "strict_prerequisite": true,
         "owner": "repository-owner:2nw8m4zf5y-jpg",
-        "owner_authority": "Delegated to nagaplas-engineering-assistant by the explicit owner instruction scoped to NAGAPLAS-EAX and NCVES.",
-        "decision_record_id": "NCVES-DEP01-OWNER-DECISION-001",
+        "owner_authority": "Owner-delegated decision recorded in NCVES-REV033-OWNER-DECISION-RECORD-003, limited to this synthetic DEP-01 fixture.",
+        "decision_record_id": "NCVES-DEP01-OWNER-DECISION-002",
         "rationale": "Synthetic test edge: the scenario asserts B requires A. The assertion is fixture data used to create the reciprocal strict cycle, not a production dependency claim.",
         "source_locator": [
           {
@@ -123,7 +123,7 @@
             "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
           }
         ],
-        "exit_condition": "Remain BLOCKED until an authorized, source-bound staged/bootstrap strategy or edge reclassification with explicit rationale and evidence is recorded; retain this edge unchanged."
+        "exit_condition": "Preserve the strict edge unchanged; the synthetic reciprocal cycle remains BLOCKED and must be independently reproduced."
       }
     ],
     "expected_graph_result": {
@@ -138,5 +138,5 @@
       "disposition": "BLOCKED"
     }
   },
-  "payload_sha256": "15e6a9fe20f93c1276f278b2f399335c553811c851ee58a8de7bac0d6220362c"
+  "payload_sha256": "472119ee4aa9fd6f70cda25689ee4d9f0fab97027a4ca13d479b2b6cb289524f"
 }

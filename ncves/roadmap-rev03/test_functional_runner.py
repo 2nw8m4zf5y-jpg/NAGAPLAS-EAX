@@ -58,6 +58,8 @@ class FunctionalRunnerTests(unittest.TestCase):
   self.assertEqual([(x["source"]["node_id"],x["target"]["node_id"]) for x in edges],[("A","B"),("B","A")])
   self.assertTrue(all(x["strict_prerequisite"] is True for x in edges))
   self.assertTrue(all(x["owner"] and x["rationale"] and x["exit_condition"] for x in edges))
+  self.assertTrue(all(x["relation_type"]=="CONSTRAINS" and x["dependency_class"]=="HARD_PREREQUISITE" for x in edges))
+  self.assertEqual(fixture["payload"]["decision"]["decision_id"],"NCVES-DEP01-OWNER-DECISION-002")
   self.assertEqual(fixture["payload"]["scope_limit"],"TEST_FIXTURE_ONLY_NOT_A_PRODUCTION_DEPENDENCY_ASSERTION")
 
 
@@ -76,10 +78,11 @@ class FunctionalRunnerTests(unittest.TestCase):
   self.assertEqual(observation["observation_type"],"SUT_EXECUTION")
   self.assertEqual(observation["execution_class"],"SUT_EXECUTED")
   self.assertEqual(observation["case_decision"],"BLOCKED")
-  self.assertEqual(observation["metadata_validation"]["decision"],"BLOCKED")
-  self.assertTrue(observation["metadata_validation"]["owner_clarification_required"])
-  self.assertIn("HARD_PREREQUISITE",observation["metadata_validation"]["unresolved_relation_types"])
-  self.assertIn("STRICT_PREREQUISITE",observation["metadata_validation"]["unresolved_dependency_classes"])
+  self.assertEqual(observation["metadata_validation"]["decision"],"PASS")
+  self.assertFalse(observation["metadata_validation"]["owner_clarification_required"])
+  self.assertEqual(observation["metadata_validation"]["authorized_mapping"],"CONSTRAINS / HARD_PREREQUISITE / strict_prerequisite=true")
+  self.assertEqual(observation["metadata_validation"]["unresolved_relation_types"],[])
+  self.assertEqual(observation["metadata_validation"]["unresolved_dependency_classes"],[])
   self.assertNotIn("disposition",observation)
 
  def test_dep01_observation_is_persisted_without_claiming_an_oracle_verdict(self):
@@ -97,7 +100,7 @@ class FunctionalRunnerTests(unittest.TestCase):
    self.assertIn("NOT VERIFIED",evidence["independent_verification"])
    self.assertEqual(evidence["observation"]["strongly_connected_components"],[["A","B"]])
    self.assertEqual(evidence["observation"]["metadata_validation"]["decision"],"BLOCKED")
-   self.assertTrue(evidence["observation"]["metadata_validation"]["owner_clarification_required"])
+   self.assertFalse(evidence["observation"]["metadata_validation"]["owner_clarification_required"])
 
 
  def test_scc_acyclic_graph_has_no_cyclic_component(self):
