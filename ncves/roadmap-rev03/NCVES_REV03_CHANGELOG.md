@@ -161,3 +161,13 @@ The consolidated owner package now includes an explicit ACCEPT / REJECT / DEFER 
 - Artifact ZIP SHA-256 `642a4d71f2f014d9940f00622d2039ebf241fb03dcd99a7dfaf8cb37d108dc9d`; functional report SHA-256 `e7eddb18f61b9e30a38e69b09e58d795182a0730eb16cb922a7cf4d1dbe8df12`.
 - ADV-01 mismatch remains explicit: frozen scenario says NCVES changes, source locator says NCGS changes. Auditor disposition pending. DEP-02/03 remain owner-blocked; no edges or owner decisions invented. No normative source or frozen test register was changed.
 - Engineering-to-Auditor handoff v0.3 and derived fixture/disposition/completion ledgers were persisted. PR #163 remains OPEN / DRAFT / NOT MERGED.
+
+
+## 2026-12-18 — DEP-02 / DEP-03 owner decisions and graph fixture correction
+
+- Added immutable owner decision addendum `NCVES-REV033-OWNER-DECISION-RECORD-002.md` (blob `a2d29fe985b9d06b502cf9aeb9a525a51e307961`).
+- DEP-02 ACCEPT: stage-expanded strict graph `A0 → B → A1`; both original conceptual edge directions remain preserved as provenance; no canonical NCGS mutation; future Normative Mode remains blocked by ODR-NCVES-005.
+- DEP-03 ACCEPT: `A → B` remains strict `HARD_PREREQUISITE`; `B → A` is non-strict `INFORMS / OPTIONAL_RELATIONSHIP`.
+- Added owner decision evidence matrix v0.4 and package v0.3; added candidate register v0.3.5 and readiness/disposition candidates v0.9. Frozen register Rev0.3.1 and successor Rev0.3.2 remain unchanged.
+- Updated source-pinned fixture materializers, graph observer, regression tests, adapter manifest v0.7 and CI workflow to enforce the exact decisions.
+- Scope remains synthetic test fixtures only. Functional execution on the resulting SHA and independent Auditor graph verification remain separate gates; no PASS, phase/Gate closure, production dependency, Normative Mode activation, or NCVES completion is claimed.

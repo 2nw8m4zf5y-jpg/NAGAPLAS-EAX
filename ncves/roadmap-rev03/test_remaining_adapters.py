@@ -14,10 +14,10 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
   with tempfile.TemporaryDirectory() as directory:
    fixture_root=Path(directory)/"roadmap";paths=build_fixtures(REPO,fixture_root);self.assertEqual(len(paths),84)
    register=json.loads((ROADMAP/"NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json").read_text())
-   owner_matrix=json.loads((ROADMAP/"NCVES_REV03_OWNER_DECISION_EVIDENCE_MATRIX_v0.3.json").read_text())
-   self.assertEqual(owner_matrix["pending_owner_decision_count"],0)
+   owner_matrix=json.loads((ROADMAP/"NCVES_REV03_OWNER_DECISION_EVIDENCE_MATRIX_v0.4.json").read_text())
+   self.assertEqual(owner_matrix["pending_owner_decision_count"],0)\n   self.assertEqual(owner_matrix["revision"],"0.4")\n   self.assertEqual(owner_matrix["decision_status"].startswith("DEP-02 AND DEP-03 OWNER DECISIONS ACCEPTED"),True)
    self.assertEqual(owner_matrix["count"],34)
-   manifest=json.loads((ROADMAP/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v0.6.json").read_text())
+   manifest=json.loads((ROADMAP/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v0.7.json").read_text())
    records={x["test_id"]:x for x in register["tests"]};bindings={x["test_id"]:x for x in manifest["bindings"]}
    self.assertEqual(sum(1 for x in register["tests"] if "{" in x["fixture"]),82)
    self.assertEqual(sum(1 for x in bindings if x in records and x!="NCVES-RM-DEP-01"),249)
@@ -25,10 +25,23 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
     fixture=json.loads(path.read_text());tid=fixture["test_id"];record=records[tid];runner.validate_fixture(record,fixture)
     observation=observe_remaining(record,fixture)
     if tid=="NCVES-RM-DEP-02":
-     self.assertEqual(observation["scc"],[["A","B"]])
+     self.assertEqual(observation["scc"],[])
+     self.assertEqual(observation["stage_plan"]["stage_order"],["A0","B","A1"])
+     self.assertEqual(observation["graph_nodes"],["A0","A1","B"])
+     self.assertEqual(len(observation["edges_preserved"]),2)
+     self.assertTrue(all(x["strict_prerequisite"] for x in observation["edges_preserved"]))
+     self.assertEqual({(x["original_source_node"],x["original_target_node"]) for x in observation["source_edge_provenance"]},{("A","B"),("B","A")})
      self.assertEqual(observation["dependency_result"]["decision"],"OWNER_DECISION_PRESENT_REQUIRES_INDEPENDENT_GRAPH_ORACLE")
+     self.assertIn("NCVES-DEP02-OWNER-DECISION-001",observation["owner_decision_refs"])
     if tid=="NCVES-RM-DEP-03":
      self.assertEqual(observation["scc"],[])
+     edge_map={(x["source_node"],x["target_node"]):x for x in observation["edges_preserved"]}
+     self.assertTrue(edge_map[("A","B")]["strict_prerequisite"])
+     self.assertEqual(edge_map[("A","B")]["dependency_class"],"HARD_PREREQUISITE")
+     self.assertFalse(edge_map[("B","A")]["strict_prerequisite"])
+     self.assertEqual(edge_map[("B","A")]["relation_type"],"INFORMS")
+     self.assertEqual(edge_map[("B","A")]["dependency_class"],"OPTIONAL_RELATIONSHIP")
+     self.assertIn("NCVES-DEP03-OWNER-DECISION-001",observation["owner_decision_refs"])
      self.assertEqual(observation["dependency_result"]["decision"],"OWNER_DECISION_PRESENT_REQUIRES_INDEPENDENT_GRAPH_ORACLE")
     if tid=="NCVES-RM-AC-018": self.assertEqual(observation["owner_decision_id"],"ODR-NCVES-002")
     if tid=="NCVES-RM-AC-022": self.assertEqual(observation["owner_decision_id"],"ODR-NCVES-004")

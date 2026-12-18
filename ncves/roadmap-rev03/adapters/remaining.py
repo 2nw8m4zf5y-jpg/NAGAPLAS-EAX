@@ -104,21 +104,45 @@ def observe_remaining(record:dict[str,Any],fixture:dict[str,Any])->dict[str,Any]
         else:raise ValueError("unknown governance case")
         return {**base,"scope":"GOVERNANCE_CONTROL_SCENARIO_NOT_NORMATIVE_APPROVAL","governance_result":result}
     if family=="DEP":
-        edges=p["edges"];strict_hard_edges=[edge for edge in edges if edge.get("strict_prerequisite") is True and edge.get("dependency_class")=="HARD_PREREQUISITE"]
-        cycle=strongly_connected_components(["A","B"],strict_hard_edges)
-        expected=[["A","B"]] if record["test_id"].endswith("DEP-02") else []
-        if cycle!=expected:raise AssertionError(f"strict hard-prerequisite SCC mismatch for {record['test_id']}: expected {expected}, got {cycle}")
-        odr_text=(REPO_ROOT/"ncves/roadmap-rev02/NCVES_OWNER_DECISIONS_2026-12-17_v0.1.md").read_text(encoding="utf-8")
-        if "OPTION C — successor mandate with a staged research bridge." not in odr_text or "AUTHORIZE a bounded, non-normative Research Mode for one pilot only." not in odr_text or "Normative Mode is NOT ACTIVATED by this decision." not in odr_text:raise ValueError("ODR-001/004/005 authority text missing")
-        ng6=p["dependency_source"]["ncgs_section_6"]
-        if "| "+chr(96)+"INFORMS"+chr(96)+" | Non-normative source provides context |" not in ng6 or "Must not be treated as authority" not in ng6:raise ValueError("NCGS §6 INFORMS semantics missing")
+        edges=p["edges"]
+        strict_hard_edges=[edge for edge in edges if edge.get("strict_prerequisite") is True and edge.get("dependency_class")=="HARD_PREREQUISITE"]
+        nodes=sorted(p["node_bindings"])
+        cycle=strongly_connected_components(nodes,strict_hard_edges)
+        decision=p.get("explicit_owner_decision")
+        decision_id="NCVES-DEP02-OWNER-DECISION-001" if record["test_id"].endswith("DEP-02") else "NCVES-DEP03-OWNER-DECISION-001"
+        owner_path=REPO_ROOT/"ncves/roadmap-rev03/NCVES-REV033-OWNER-DECISION-RECORD-002.md"
+        owner_text=owner_path.read_text(encoding="utf-8")
+        if decision_id not in owner_text or "Normative Mode remains OFF" not in owner_text or "General Phase B remains CLOSED" not in owner_text:
+            raise ValueError("DEP owner decision addendum or retained authority boundary missing")
+        if not isinstance(decision,dict) or decision.get("decision_id")!=decision_id or decision.get("actor")!="OWNER" or decision.get("decision")!="ACCEPT":
+            raise ValueError("exact owner decision evidence missing or mismatched")
+        if decision.get("source_blob_sha")!=git_blob_sha(owner_path.read_bytes()):
+            raise ValueError("owner decision record blob pin mismatch")
         if record["test_id"].endswith("DEP-02"):
             plan=p.get("stage_plan",{})
-            if plan.get("stage_order")!=["A","B"] or plan.get("future_normative_activation")!="BLOCKED_BY_ODR_NCVES_005" or len(plan.get("exit_conditions",[]))<6:raise AssertionError("ODR-authorized staged research plan or exit conditions missing")
+            if nodes!=["A0","A1","B"] or plan.get("stage_order")!=["A0","B","A1"] or cycle!=[]:
+                raise AssertionError("DEP-02 stage-expanded graph or strict SCC is invalid")
+            if len(edges)!=2 or not all(e.get("strict_prerequisite") is True and e.get("dependency_class")=="HARD_PREREQUISITE" for e in edges):
+                raise AssertionError("DEP-02 must retain both strict stage-qualified prerequisites")
+            if { (x.get("original_source_node"),x.get("original_target_node")) for x in p.get("source_edge_provenance",[]) }!={("A","B"),("B","A")}:
+                raise AssertionError("DEP-02 original conceptual edge directions were not both preserved as provenance")
+            if {x.get("mapped_stage_edge_id") for x in p.get("source_edge_provenance",[])}!={e.get("id") for e in edges}:
+                raise AssertionError("DEP-02 stage-edge provenance mapping is incomplete")
+            if plan.get("future_normative_activation")!="BLOCKED_BY_ODR_NCVES_005" or len(plan.get("exit_conditions",[]))<7:
+                raise AssertionError("DEP-02 ODR-005 gate or staged exit conditions missing")
         else:
-            nonstrict=[e for e in edges if e.get("strict_prerequisite") is False]
-            if len(nonstrict)!=1 or nonstrict[0].get("relation_type")!="INFORMS" or nonstrict[0].get("dependency_class")!="OPTIONAL_RELATIONSHIP":raise AssertionError("DEP-03 non-strict INFORMS mapping invalid")
-        result=evaluate_dependency_permission(record["test_id"],edges,p.get("explicit_owner_decision"))
-        if result["decision"]!="OWNER_DECISION_PRESENT_REQUIRES_INDEPENDENT_GRAPH_ORACLE":raise AssertionError("recorded ODR authority not recognized or Auditor gate bypassed")
-        return {**base,"scope":"ODR_AUTHORIZED_SYNTHETIC_RESEARCH_GRAPH_PENDING_INDEPENDENT_AUDITOR","scc":cycle,"node_bindings":p["node_bindings"],"edges_preserved":edges,"stage_plan":p.get("stage_plan"),"owner_decision_refs":p["owner_decision_refs"],"edge_mapping_review":"PENDING_INDEPENDENT_AUDITOR","dependency_result":result}
+            if nodes!=["A","B"] or cycle!=[] or len(edges)!=2:
+                raise AssertionError("DEP-03 graph nodes, edge count or strict SCC invalid")
+            by_direction={(e.get("source_node"),e.get("target_node")):e for e in edges}
+            ab=by_direction.get(("A","B"));ba=by_direction.get(("B","A"))
+            if not ab or ab.get("strict_prerequisite") is not True or ab.get("dependency_class")!="HARD_PREREQUISITE":
+                raise AssertionError("DEP-03 A→B must remain strict HARD_PREREQUISITE")
+            if not ba or ba.get("strict_prerequisite") is not False or ba.get("relation_type")!="INFORMS" or ba.get("dependency_class")!="OPTIONAL_RELATIONSHIP":
+                raise AssertionError("DEP-03 B→A must be non-strict INFORMS / OPTIONAL_RELATIONSHIP")
+            if "Non-normative source provides context" not in p["dependency_source"]["ncgs_section_6"] or "Must not be treated as authority" not in p["dependency_source"]["ncgs_section_6"]:
+                raise ValueError("NCGS §6 INFORMS semantics missing")
+        result=evaluate_dependency_permission(record["test_id"],edges,decision)
+        if result["decision"]!="OWNER_DECISION_PRESENT_REQUIRES_INDEPENDENT_GRAPH_ORACLE":
+            raise AssertionError("recorded owner decision not recognized or Auditor gate bypassed")
+        return {**base,"scope":"OWNER_ACCEPTED_SYNTHETIC_DEPENDENCY_SCENARIO_PENDING_INDEPENDENT_AUDITOR","graph_nodes":nodes,"scc":cycle,"node_bindings":p["node_bindings"],"edges_preserved":edges,"source_edge_provenance":p.get("source_edge_provenance"),"stage_plan":p.get("stage_plan"),"owner_decision_refs":p["owner_decision_refs"],"owner_decision_record_blob_sha":p["owner_decision_record_blob_sha"],"edge_mapping_review":"PENDING_INDEPENDENT_AUDITOR","dependency_result":result}
     raise ValueError(f"unsupported fixture family: {family}")
