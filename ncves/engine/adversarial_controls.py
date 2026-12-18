@@ -54,11 +54,13 @@ def evaluate_adversarial_control(test_id,scenario):
             return _result("BLOCKED","FROZEN_SCENARIO_SOURCE_TRIGGER_MISMATCH",source_drift_execution="NOT_EXECUTED",owner_change_request_required=True,automatic_or_manual_trigger_required=True,exact_source_diff_acceptance_record_required=True)
         pinned=scenario.get("pinned_source_sha")
         current=scenario.get("current_source_sha")
+        sha40=lambda value:isinstance(value,str) and re.fullmatch(r"[0-9a-f]{40}",value) is not None
+        sha64=lambda value:isinstance(value,str) and re.fullmatch(r"[0-9a-f]{64}",value) is not None
+        if not sha40(pinned) or not sha40(current):
+            return _result("BLOCKED","SOURCE_CHANGE_BLOB_IDENTITY_INVALID",validation_errors=["PINNED_AND_CURRENT_SOURCE_BLOB_SHAS_MUST_BE_40_HEX"],historical_records_preserved=True,source_update_allowed=False)
         changed=pinned!=current
         if not changed:
             return _result("REVIEW_REQUIRED","NO_SOURCE_DRIFT_DETECTED",historical_records_preserved=True,source_update_allowed=False)
-        sha40=lambda value:isinstance(value,str) and re.fullmatch(r"[0-9a-f]{40}",value) is not None
-        sha64=lambda value:isinstance(value,str) and re.fullmatch(r"[0-9a-f]{64}",value) is not None
         trigger=scenario.get("change_trigger")
         trigger_errors=[]
         if not isinstance(trigger,dict):
