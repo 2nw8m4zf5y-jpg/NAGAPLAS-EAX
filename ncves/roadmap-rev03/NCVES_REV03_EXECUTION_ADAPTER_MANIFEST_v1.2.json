@@ -2611,7 +2611,7 @@
   "implementation_source_pins": {
     "ncves/roadmap-rev03/adapters/dep01.py": "4fbb0b3914c5c669bbec568ec6b6c131f8538116",
     "ncves/roadmap-rev03/adapters/ncgs_obligation.py": "8736d0ac637daa11755d724847580b7ffc93663c",
-    "ncves/roadmap-rev03/adapters/ncgs_review.py": "9e9d19231e3000d114ea0485ae8683d784a93d83",
+    "ncves/roadmap-rev03/adapters/ncgs_review.py": "133957d4831eefbd913f857bfe15ef01dd2395e5",
     "ncves/roadmap-rev03/adapters/remaining.py": "e34b3f3d212ac05c6ffee0652829ce95014409ca",
     "ncves/engine/ncgs_requirement_analysis.py": "e8d32e2c880daeb522e06c1e50ec2829a4356366",
     "ncves/engine/adversarial_controls.py": "0b509723b0c77db310efc7a601352ec0883c223c",
@@ -2625,14 +2625,14 @@
     "ncves/engine/test_gate.py": "c9fcc0bab49b22cfb414667229d2ee02633ecaa3",
     "ncves/roadmap-rev03/functional_runner.py": "cc10095a01e10afefd4c8d5a4ab05c03b6b1b646",
     "ncves/engine/locator_semantics.py": "270e10efcee60ad5cba6e9b02ecbda1364e8d5a9",
-    "ncves/roadmap-rev03/run_preflight.py": "9e272b9350d7e5ec45a75ed796329787d06bdefc"
+    "ncves/roadmap-rev03/run_preflight.py": "2ce25b0afdb4d38906ede759558eb8b466e859ee"
   },
   "regression_test_source_pins": {
     "ncves/roadmap-rev03/test_functional_runner.py": "01b4b0563436125454c56d4af154d037d8bfe346",
     "ncves/roadmap-rev03/test_ncgs_obligation_adapter.py": "438fb87f1f1e0c1f4d385b56294b0a44223f6ff8",
-    "ncves/roadmap-rev03/test_ncgs_review_adapter.py": "7d4b2a1dc5096a9e7a1595bc45c257b378713752",
-    "ncves/roadmap-rev03/test_remaining_adapters.py": "fab1354e65baba137531a8944c14b4f66478d4b2",
-    "ncves/roadmap-rev03/test_preflight_regressions.py": "befcd95d29bb4e3be0bf4f40c2f6b4e8fc12fb1c",
+    "ncves/roadmap-rev03/test_ncgs_review_adapter.py": "ebcec316e31c22e264d57bd5b5905d5a627caeaa",
+    "ncves/roadmap-rev03/test_remaining_adapters.py": "24a4f812945a1a1a1ad1040369504d683b6596fb",
+    "ncves/roadmap-rev03/test_preflight_regressions.py": "3337958faf86534b1fa84a4d3ccda24c0c8b79eb",
     "ncves/tests/test_ncgs_conformance.py": "1798299cc6697c5efce551d377874da09cd32540",
     "ncves/tests/test_registry.py": "9dae89af0ccb77b21a30276b928c921536fee20a"
   },
