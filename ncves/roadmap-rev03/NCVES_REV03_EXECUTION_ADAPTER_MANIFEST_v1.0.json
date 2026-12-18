@@ -2642,7 +2642,7 @@
     "ncves/roadmap-rev03/NCVES_REV03_LOCATOR_ENGINEERING_CROSSWALK_v0.1.json": "43c5670bc2d4b051dd22879cb85f5e1919e17c1c",
     "ncves/roadmap-rev03/NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.3.json": "622371b8a21aa8fb4380baeb86413945eb6c6157",
     "ncves/roadmap-rev03/sources/SRC-NCVES-REV03-REV0.3.3.md": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
-    ".github/workflows/ncves-rev03-preflight.yml": "32dbe38d00acbd99cfc109934e33c7ae3c997ab0"
+    ".github/workflows/ncves-rev03-preflight.yml": "eefa74ca02246c442025b34499fdeee70a4e315c"
   },
   "locator_semantic_assessment": {
     "crosswalk_path": "ncves/roadmap-rev03/NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.3.json",
