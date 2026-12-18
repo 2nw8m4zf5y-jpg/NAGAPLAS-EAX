@@ -5,17 +5,20 @@ import json
 from pathlib import Path
 from typing import Any
 from ncves.engine.adversarial_controls import evaluate_adversarial_control
+from ncves.engine.ncgs_requirement_analysis import analyze_principle_coverage
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 ROADMAP_ROOT = REPO_ROOT / "ncves" / "roadmap-rev03"
 NCGS_PATH = ROADMAP_ROOT / "sources" / "SRC-NCGS-REV0.3.2.md"
 ROADMAP_PATH = ROADMAP_ROOT / "sources" / "SRC-NCVES-REV03.md"
 LOCATOR_PATH = ROADMAP_ROOT / "sources" / "SRC-NCVES-REV02-AUDIT-LOCATOR.md"
+ATOMIZATION_PATH = ROADMAP_ROOT / "NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION.json"
 CROSSWALK_PATH = ROADMAP_ROOT / "NCVES_REV03_LOCATOR_ENGINEERING_CROSSWALK_v0.1.json"
 EXPECTED_NCGS = "2eab2b84e087d60aba96e736aa000d7ae119d95d"
 EXPECTED_ROADMAP = "26466bc925c9cf2a4781671024bd00344413a4fe"
 EXPECTED_LOCATOR = "dbd076dd15215aa0b0efd5c434ae1be32c0c7970"
 EXPECTED_CROSSWALK = "43c5670bc2d4b051dd22879cb85f5e1919e17c1c"
+EXPECTED_ATOMIZATION = "102764477766662cbe225ba687754716d2af9c8d"
 
 def git_blob_sha(data: bytes) -> str:
     return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
@@ -44,15 +47,27 @@ def observe_ncgs_principle(record: dict[str, Any], fixture: dict[str, Any]) -> d
         raise ValueError("NCGS principle source lines differ from pinned source")
     if not actual or actual[0]["text"] != payload.get("heading"):
         raise ValueError("NCGS principle heading mismatch")
+    atomization_bytes = ATOMIZATION_PATH.read_bytes()
+    if git_blob_sha(atomization_bytes) != EXPECTED_ATOMIZATION:
+        raise ValueError("pinned NCGS atomization/coverage artifact mismatch")
+    atomization = json.loads(atomization_bytes.decode("utf-8"))
+    analysis = analyze_principle_coverage(
+        test_id, principle_id, start, end, actual, atomization.get("coverage_targets", [])
+    )
+    if analysis["validation_errors"]:
+        raise AssertionError("NCGS principle coverage analysis failed: " + json.dumps(analysis["validation_errors"], ensure_ascii=False))
     return {
-        "observation_type": "PINNED_NCGS_PRINCIPLE_SOURCE_CAPTURE",
+        "observation_type": "SUT_EXECUTION",
+        "execution_class": "SUT_EXECUTED",
         "test_id": test_id,
         "principle_id": principle_id,
         "ncgs_blob_sha_verified": EXPECTED_NCGS,
         "roadmap_blob_sha_verified": EXPECTED_ROADMAP,
+        "atomization_blob_sha_verified": EXPECTED_ATOMIZATION,
         "source_line_start": start,
         "source_line_end": end,
         "source_lines": actual,
+        "functional_analysis": analysis,
         "semantic_verdict": "NOT_ISSUED",
         "independent_verification": "PENDING_INDEPENDENT_AUDITOR"
     }
@@ -85,7 +100,8 @@ def observe_adversarial_locator(record: dict[str, Any], fixture: dict[str, Any])
     if scenario_match != matches[0].get("scenario_exact_match"):
         raise ValueError("crosswalk scenario-match field is inconsistent with frozen test")
     return {
-        "observation_type": "PINNED_ADVERSARIAL_LOCATOR_AND_CROSSWALK_CAPTURE",
+        "observation_type": "SUT_EXECUTION",
+        "execution_class": "SUT_EXECUTED",
         "test_id": test_id,
         "locator_blob_sha_verified": EXPECTED_LOCATOR,
         "crosswalk_blob_sha_verified": EXPECTED_CROSSWALK,
