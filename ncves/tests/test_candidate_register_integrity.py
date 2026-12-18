@@ -43,7 +43,7 @@ class CandidateRegisterIntegrityTests(unittest.TestCase):
         self.assertEqual(self.predecessor["change_control"]["prior_register_immutability"],
                          "REQUIRED_AND_VERIFIED")
         traceability = self.predecessor["change_control"]["additional_accepted_change_requests"]
-        self.assertTrue(any(x["change_request_id"] == "NCVES-CR-REV03-PHASE-GATE-SPEC-BINDING-003"
+        self.assertTrue(any(x["change_request_id"] == "NCVES-CR-REV033-FINDING-SOURCE-BINDING-001"
                             and x["decision_record_id"] == "NCVES-REV033-OWNER-DECISION-RECORD-003"
                             and x["disposition"] == "ACCEPT_FOR_SUCCESSOR_TRACEABILITY_CORRECTION"
                             for x in traceability))

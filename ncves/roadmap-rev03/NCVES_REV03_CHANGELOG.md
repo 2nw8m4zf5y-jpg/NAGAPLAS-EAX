@@ -292,3 +292,10 @@ The frozen Master Test Register Rev0.3.2 and all 250 test definitions remain unc
 - Read-back confirmed the current v0.3.3 candidate contains ODR-003-authorized successor preparation and FINDING-009/010 source restoration. The frozen Rev0.3.2 register remains exactly `d741c5604ab8c32c03fa821eda8a22b6624bafe9`; the v0.3.3 candidate remains NOT FROZEN.
 - Updated the registry integrity test to pin the current candidate blob and assert the exact owner decision, limited approved scope, retained historical source binding and added detailed-finding source with exact line ranges. Added this registry test to the execution manifest's regression pins; the existing `ncves/tests/**` workflow filter already covers its path.
 - Manifest v2.10 now carries 49 source pins. No register file was changed in this remediation.
+
+
+## 2026-12-19 — Owner decision request identifier correction, manifest v2.11
+
+- v2.10 preflight run #190 on exact SHA `dcdc110e42170cd1e0a49c66ca851e73d965006f` passed all 79 roadmap regression tests. Registry integration ran 83 tests; 82 passed and one new assertion used the wrong Change Request identifier.
+- Read-back of the current v0.3.3 candidate and ODR-003 confirms the exact identifier is `NCVES-CR-REV033-FINDING-SOURCE-BINDING-001` (not the Phase-Gate binding request). Corrected only the test assertion; the candidate register and frozen Rev0.3.2 remain unchanged.
+- Manifest v2.11 refreshes the exact registry test, manifest-consuming tests and workflow pins. The 49-source inventory is preserved.
