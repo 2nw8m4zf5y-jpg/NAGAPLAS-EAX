@@ -21,7 +21,7 @@ _REQUIRED_CONTROL_CONCEPTS = {
     "ADV-11": ["source resolution", "fixture acquisition", "oracle identity", "must be separate", "shared fetch ids", "fixture hashes", "oracle ids block"],
     "ADV-12": ["each repository's write", "commit identity", "read-back separately", "partial/failed", "overall_success=false", "mandatory reconciliation"],
     "ADV-13": ["phase cannot pass", "mandatory test id is missing", "not executed", "blocked", "fail", "required independent review"],
-    "ADV-14": ["approved ncgs source blob", "aborts the upgrade", "controlled source-change decision"],
+    "ADV-14": ["candidate ncgs revision", "exact approved source blob", "aborts the upgrade", "controlled source-change decision"],
     "ADV-15": ["transitive impact analysis", "dependent requirements, tests and evidence", "marked stale", "retesting is required", "historical records are retained"],
     "ADV-16": ["bootstrap exception cannot be inferred", "explicit owner decision", "exact scope", "source identity", "rationale", "applicable limits"],
     "ADV-17": ["live pr head", "roadmap source blob", "must be reread", "freshness is invalidated", "reviewed again"],
