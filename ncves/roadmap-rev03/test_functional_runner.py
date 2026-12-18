@@ -59,6 +59,13 @@ class FunctionalRunnerTests(unittest.TestCase):
   self.assertEqual(observation["original_edges"],fixture["expected_observation"]["original_edges"])
   self.assertEqual(observation["cyclic_edge_ids"],["NCVES-DEP-01-EDGE-A-TO-B","NCVES-DEP-01-EDGE-B-TO-A"])
   self.assertTrue(observation["original_edges_preserved"])
+  self.assertEqual(observation["observation_type"],"SUT_EXECUTION")
+  self.assertEqual(observation["execution_class"],"SUT_EXECUTED")
+  self.assertEqual(observation["case_decision"],"BLOCKED")
+  self.assertEqual(observation["metadata_validation"]["decision"],"BLOCKED")
+  self.assertTrue(observation["metadata_validation"]["owner_clarification_required"])
+  self.assertIn("HARD_PREREQUISITE",observation["metadata_validation"]["unresolved_relation_types"])
+  self.assertIn("STRICT_PREREQUISITE",observation["metadata_validation"]["unresolved_dependency_classes"])
   self.assertNotIn("disposition",observation)
 
  def test_dep01_observation_is_persisted_without_claiming_an_oracle_verdict(self):

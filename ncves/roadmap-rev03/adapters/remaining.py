@@ -8,7 +8,7 @@ if str(REPO_ROOT) not in sys.path: sys.path.insert(0,str(REPO_ROOT))
 from ncves.engine.phase_gate import evaluate_closure,evaluate_mission_closure
 from ncves.engine.component_namespace import compare_versioned_component
 from ncves.engine.governance_controls import evaluate_owner_decision,affected_dependants,evaluate_dependency_permission
-from ncves.engine.dependency_graph import strongly_connected_components
+from ncves.engine.dependency_graph import strongly_connected_components,validate_dependency_edge_metadata as _validate_dependency_edge_metadata
 def git_blob_sha(data:bytes)->str:return hashlib.sha1(b"blob "+str(len(data)).encode("ascii")+b"\0"+data).hexdigest()
 def canonical(value:Any)->bytes:return json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode("utf-8")
 def load_test_module(path:str):
@@ -35,59 +35,8 @@ def _is_git_sha1(value):
     return isinstance(value,str) and len(value)==40 and all(character in "0123456789abcdef" for character in value)
 
 def validate_dependency_edge_metadata(test_id, payload, decision_id, decision_blob_sha):
-    nodes=payload.get("node_bindings"); edges=payload.get("edges")
-    if not isinstance(nodes,dict) or not nodes or not isinstance(edges,list) or not edges:
-        raise ValueError("dependency graph nodes/edges are missing")
-    if not isinstance(test_id,str) or not test_id.strip() or not isinstance(decision_id,str) or not decision_id.strip():
-        raise ValueError("dependency test/decision identity is invalid")
-    if not _is_git_sha1(decision_blob_sha):
-        raise ValueError("dependency decision-record blob SHA is invalid")
-    for node_id,node in nodes.items():
-        if not isinstance(node_id,str) or not node_id.strip() or not isinstance(node,dict):
-            raise ValueError("dependency node binding must have a non-empty string ID and object value")
-        if not isinstance(node.get("source_id"),str) or not node["source_id"].strip() or not _is_git_sha1(node.get("source_blob_sha")):
-            raise ValueError("dependency node source identity/revision is invalid")
-    required=("id","source_node","target_node","relation_type","dependency_class","strict_prerequisite","owner","version","rationale","source_locator","exit_condition","test_id","decision_record_ref","decision_record_blob_sha","source_revision","target_revision")
-    string_fields=("id","source_node","target_node","relation_type","dependency_class","owner","version","rationale","source_locator","exit_condition","test_id","decision_record_ref")
-    relation_types={"GOVERNS","DERIVES_FROM","REFINES","CONSTRAINS","IMPLEMENTS","VERIFIES","INTERFACES_WITH","SUPERSEDES","CONFLICTS_WITH","INFORMS"}
-    dependency_classes={"HARD_PREREQUISITE","API_OR_DATA_CONTRACT","RUNTIME_DEPENDENCY","INTEGRATION_DEPENDENCY","VERIFICATION_DEPENDENCY","OPTIONAL_RELATIONSHIP"}
-    ids=set()
-    for edge in edges:
-        if not isinstance(edge,dict):
-            raise ValueError("dependency edge must be an object")
-        missing=[field for field in required if field not in edge or edge[field] is None or edge[field]=="" or edge[field]=={}]
-        if missing:
-            raise ValueError("dependency edge missing edge-level metadata: "+", ".join(missing))
-        for field in string_fields:
-            if not isinstance(edge[field],str) or not edge[field].strip():
-                raise ValueError("dependency edge "+field+" must be a non-empty string")
-        if edge["id"] in ids:
-            raise ValueError("duplicate dependency edge ID")
-        ids.add(edge["id"])
-        if edge["test_id"]!=test_id:
-            raise ValueError("dependency edge test_id mismatch")
-        if edge["decision_record_ref"]!=decision_id or edge["decision_record_blob_sha"]!=decision_blob_sha:
-            raise ValueError("dependency edge decision-record binding mismatch")
-        if not _is_git_sha1(edge["decision_record_blob_sha"]):
-            raise ValueError("dependency edge decision-record blob SHA is invalid")
-        if edge["relation_type"] not in relation_types:
-            raise ValueError("dependency edge relation_type is not a registered NCGS relation")
-        if edge["dependency_class"] not in dependency_classes:
-            raise ValueError("dependency edge dependency_class is not a registered NCGS class")
-        if not isinstance(edge["strict_prerequisite"],bool):
-            raise ValueError("dependency edge strict_prerequisite must be boolean")
-        if edge["source_node"] not in nodes or edge["target_node"] not in nodes:
-            raise ValueError("dependency edge references an unknown endpoint")
-        for endpoint in ("source","target"):
-            node=nodes[edge[endpoint+"_node"]]
-            revision=edge[endpoint+"_revision"]
-            if not isinstance(revision,dict):
-                raise ValueError("dependency edge "+endpoint+" revision must be an object")
-            expected={"source_id":node["source_id"],"source_blob_sha":node["source_blob_sha"]}
-            if revision!=expected:
-                raise ValueError("dependency edge "+endpoint+" revision does not match its node binding")
-        if edge["owner"]!="repository-owner:2nw8m4zf5y-jpg":
-            raise ValueError("dependency edge owner identity is not source-authorized")
+    """Compatibility export; all dependency families use the engine-owned validator."""
+    return _validate_dependency_edge_metadata(test_id, payload, decision_id, decision_blob_sha)
 
 def validate_dep03_source_edge_provenance(edges, provenance, decision_id, decision_blob_sha):
     expected=[
