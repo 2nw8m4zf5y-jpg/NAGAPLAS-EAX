@@ -2625,14 +2625,14 @@
     "ncves/engine/test_gate.py": "c9fcc0bab49b22cfb414667229d2ee02633ecaa3",
     "ncves/roadmap-rev03/functional_runner.py": "cc10095a01e10afefd4c8d5a4ab05c03b6b1b646",
     "ncves/engine/locator_semantics.py": "270e10efcee60ad5cba6e9b02ecbda1364e8d5a9",
-    "ncves/roadmap-rev03/run_preflight.py": "9fd8b9723d816b79a4cb0832347275d717f1d943"
+    "ncves/roadmap-rev03/run_preflight.py": "843ce37229fd2f33335dc5846387ffef9d898c90"
   },
   "regression_test_source_pins": {
     "ncves/roadmap-rev03/test_functional_runner.py": "01b4b0563436125454c56d4af154d037d8bfe346",
     "ncves/roadmap-rev03/test_ncgs_obligation_adapter.py": "438fb87f1f1e0c1f4d385b56294b0a44223f6ff8",
     "ncves/roadmap-rev03/test_ncgs_review_adapter.py": "7ff67ee38367bb74f6bbbd38b740fccce2b5f9c3",
     "ncves/roadmap-rev03/test_remaining_adapters.py": "5f90aef28af2d46de3651246b4f280e4e1d6d1c8",
-    "ncves/roadmap-rev03/test_preflight_regressions.py": "a483069e48f4bed9837ed37130a9ca7b97ae0c05",
+    "ncves/roadmap-rev03/test_preflight_regressions.py": "cd884fc5bba7968ff9c21000faf71910af0b0980",
     "ncves/tests/test_ncgs_conformance.py": "1798299cc6697c5efce551d377874da09cd32540",
     "ncves/tests/test_registry.py": "9dae89af0ccb77b21a30276b928c921536fee20a"
   },
