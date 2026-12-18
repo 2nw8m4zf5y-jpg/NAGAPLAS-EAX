@@ -264,3 +264,16 @@ The consolidated package explicitly requests an owner disposition for the four-r
 - Roadmap candidate blob: 818831c785aa33a5d06652c48f1851a28b08ef0e.
 - EAX sync record: NCVES_REV03_DOCUMENTS_SYNC_RECORD_002.json.
 - Run #66 artifact integrity recalculation: 250/250 evidence hashes, 250/250 fixture identities and 250/250 payload hashes matched; this is not semantic verification.
+
+## Latest engineering snapshot — 2026-12-18
+
+- DEP remediation report v0.3: `NCVES_REV03_DEP_REMEDIATION_REPORT_v0.3.md`; blob `ab4291dfc32305bd420c5b9aef4871c042b94edc`.
+- Run #66 artifact integrity recheck v0.1: `NCVES_REV03_RUN66_ARTIFACT_RECHECK_v0.1.md`; blob `2a9d3619e1c2da08c9fd980b4f60e9c1d197a2c3`.
+- Engineering-to-Auditor handoff v1.4: `NCVES_REV03_ENGINEERING_TO_AUDITOR_HANDOFF_v1.4.md`; blob `eae3857c490a37a677397e40be3cb75f5564538d`.
+- Documents synchronization record 004: `NCVES_REV03_DOCUMENTS_SYNC_RECORD_004.json`.
+- Exact tested implementation SHA: `1efd9b2f16b018897499b025e88eceeeb4c83be0`.
+- CI Run #66: `50256663272`, SUCCESS; artifact `17207674085`; SHA-256 `263e328c6354c5df020e88603373ada0a5d0978da19673c4ebb7acd06ad388d3`.
+- Current Documents PR #8 roadmap evidence sections: §§22.11–22.14; commit `f0c25332fbb29bcbea381e39d7840e3740464ab7`; blob `8744b28b6f9d0a246e82a2b40c255fb685d7ab6a`.
+- Engineering artifact recheck: evidence hashes 250/250; fixture identities 250/250; fixture raw hashes 250/250; payload hashes 250/250; evidence/fixture source revisions 250/250; oracle results null 250/250.
+- Independent verification remains 0/250; locator semantic support remains 0/17; NCVES remains incomplete.
+

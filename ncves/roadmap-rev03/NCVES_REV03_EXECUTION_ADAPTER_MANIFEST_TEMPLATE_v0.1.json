@@ -1,8 +1,0 @@
-{
-  "schema_version": "0.1",
-  "manifest_id": "NCVES-REV03-EXECUTION-ADAPTER-MANIFEST-001",
-  "classification": "NON_NORMATIVE_EXECUTION_CONFIGURATION",
-  "frozen_register_blob_sha": "92368014d371a1a1ac90daca9be4af2d2c8762c6",
-  "bindings": [],
-  "note": "No SUT adapters or independent oracles are registered. Empty bindings intentionally keep every unmapped test BLOCKED."
-}
