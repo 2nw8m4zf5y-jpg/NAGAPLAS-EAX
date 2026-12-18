@@ -2,6 +2,7 @@ name: NCVES Rev0.3 Automated Source Preflight
 # Remediation branch is included for exact-SHA engineering verification.
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - research/ncves-roadmap-rev02-20261217
