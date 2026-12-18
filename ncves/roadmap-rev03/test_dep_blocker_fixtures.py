@@ -6,8 +6,36 @@ if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
 if str(ROADMAP) not in sys.path:sys.path.insert(0,str(ROADMAP))
 import functional_runner as runner
 from materialize_dep_blocker_fixtures import build_fixtures
+from adapters.dep01 import observe_dep01
+from dep01_independent_oracle import evaluate_dep01_graph, verify_dep01
 
 class DependencyOwnerDecisionFixtureTests(unittest.TestCase):
+ def test_dep01_pairwise_reachability_oracle_independently_verifies_sut_scc(self):
+  register=json.loads((ROADMAP/"NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json").read_text(encoding="utf-8"))
+  record=next(x for x in register["tests"] if x["test_id"]=="NCVES-RM-DEP-01")
+  fixture=json.loads((ROOT/Path(record["fixture"])).read_text(encoding="utf-8"))
+  graph=evaluate_dep01_graph(fixture["payload"])
+  sut=observe_dep01(record,fixture)
+  oracle=verify_dep01(record,fixture,sut)
+  self.assertEqual(graph["verdict"],"PASS")
+  self.assertEqual(oracle["decision"],"PASS")
+  self.assertEqual(graph["actual_scc"],[["A","B"]])
+  self.assertEqual(sut["strongly_connected_components"],oracle["independent_scc"])
+  self.assertEqual(sut["case_decision"],"BLOCKED")
+  optional=json.loads(json.dumps(fixture["payload"]))
+  optional["edges"].append({"relation_id":"OPTIONAL-C-D","source":{"node_id":"C"},"target":{"node_id":"D"},"relation_type":"INFORMS","dependency_class":"OPTIONAL_RELATIONSHIP","strict_prerequisite":False})
+  optional_result=evaluate_dep01_graph(optional)
+  self.assertEqual(optional_result["verdict"],"PASS")
+  self.assertEqual(optional_result["actual_scc"],[["A","B"]])
+  missing_reverse=json.loads(json.dumps(fixture["payload"]))
+  missing_reverse["edges"].pop()
+  self.assertEqual(evaluate_dep01_graph(missing_reverse)["verdict"],"FAIL")
+  weakened=json.loads(json.dumps(fixture["payload"]))
+  weakened["edges"][1]["strict_prerequisite"]=False
+  self.assertEqual(evaluate_dep01_graph(weakened)["verdict"],"FAIL")
+  relabelled=json.loads(json.dumps(fixture["payload"]))
+  relabelled["edges"][1]["relation_type"]="INFORMS"
+  self.assertEqual(evaluate_dep01_graph(relabelled)["verdict"],"FAIL")
  def test_materializes_exact_owner_decision_evidence_without_claiming_execution(self):
   with tempfile.TemporaryDirectory() as directory:
    fixture_root=Path(directory)/"fixtures"

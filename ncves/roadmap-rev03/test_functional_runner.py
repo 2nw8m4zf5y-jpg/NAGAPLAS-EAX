@@ -1,4 +1,5 @@
 import unittest, json, tempfile, sys, fnmatch, re
+from unittest.mock import patch
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 import functional_runner as runner
@@ -6,6 +7,22 @@ from adapters.dep01 import observe_dep01
 from ncves.engine.dependency_graph import cyclic_edges, strongly_connected_components
 
 class FunctionalRunnerTests(unittest.TestCase):
+ def test_oracle_can_confirm_expected_blocked_negative_control(self):
+  with tempfile.TemporaryDirectory() as directory:
+   fixture_root=Path(directory)/"fixtures";fixture_root.mkdir()
+   record={"test_id":"NCVES-RM-DEP-01","source_revision":"SRC-DEP01","fixture":"dep01.json","oracle_author":"ENGINEERING_REFERENCE"}
+   payload={"synthetic":True}
+   fixture={"fixture_id":"FIXTURE-DEP01","test_id":record["test_id"],"source_revision":record["source_revision"],"purpose":"runner regression","preconditions":["fixture precondition"],"expected_observation":{"disposition":"BLOCKED"},"oracle_id":"TEST-DEP01-REFERENCE","payload":payload,"payload_sha256":runner.sha256_bytes(runner.canonical_json_bytes(payload))}
+   (fixture_root/"dep01.json").write_text(json.dumps(fixture),encoding="utf-8")
+   adapter=lambda rec,fix:{"observation_type":"SUT_EXECUTION","execution_class":"SUT_EXECUTED","case_decision":"BLOCKED"}
+   oracle=lambda rec,fix,obs:{"decision":"PASS","rationale":"The independent reference oracle confirms the expected blocked negative-control."}
+   binding={"adapter":{"module":"adapters.dep01","callable":"observe_dep01"},"execution_class":"SUT_EXECUTED","oracle":{"module":"dep01_independent_oracle","callable":"verify_dep01"}}
+   with patch.object(runner,"load_callable",side_effect=[adapter,oracle]):
+    result=runner.execute_case(record,fixture_root,binding,Path(directory)/"evidence")
+   self.assertEqual(result["case_decision"],"BLOCKED")
+   self.assertEqual(result["oracle_decision"],"PASS")
+   self.assertEqual(result["disposition"],"EXECUTION_PASS_PENDING_INDEPENDENT_VERIFICATION")
+
  def test_execution_class_is_derived_from_test_family_not_manifest_label(self):
   self.assertEqual(runner.required_execution_class("NCVES-RM-NCGS-OBL-0001"),"SOURCE_CAPTURE_ONLY")
   self.assertEqual(runner.required_execution_class("NCVES-RM-CG-01"),"SOURCE_CAPTURE_ONLY")
@@ -16,9 +33,9 @@ class FunctionalRunnerTests(unittest.TestCase):
    runner.execute_case({"test_id":"NCVES-RM-ADV-01","fixture":"missing.json"},Path("/tmp"),{"execution_class":"SUT_EXECUTED","adapter":{"module":"adapters.ncgs_review","callable":"observe_adversarial_locator"}},Path("/tmp/evidence"))
   with self.assertRaisesRegex(ValueError,"adapter binding does not match"):
    runner.execute_case({"test_id":"NCVES-RM-ADV-01","fixture":"missing.json"},Path("/tmp"),{"execution_class":"CONTROL_OBSERVED","adapter":{"module":"adapters.remaining","callable":"observe_remaining"}},Path("/tmp/evidence"))
- def test_all_44_manifest_source_pins_are_covered_by_workflow_path_filters(self):
+ def test_all_45_manifest_source_pins_are_covered_by_workflow_path_filters(self):
   root=Path(__file__).resolve().parents[2]
-  manifest=json.loads((Path(__file__).resolve().parent/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v1.9.json").read_text(encoding="utf-8"))
+  manifest=json.loads((Path(__file__).resolve().parent/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.1.json").read_text(encoding="utf-8"))
   workflow=(root/".github/workflows/ncves-rev03-preflight.yml").read_text(encoding="utf-8")
   lines=workflow.splitlines()
   start=next(i for i,line in enumerate(lines) if line=="    paths:")+1
@@ -28,14 +45,14 @@ class FunctionalRunnerTests(unittest.TestCase):
    patterns.append(line[8:].strip().strip(chr(34)).strip(chr(39)))
   pinned=[]
   for group in ("implementation_source_pins","regression_test_source_pins","execution_configuration_source_pins"): pinned.extend(manifest[group].keys())
-  self.assertEqual(len(pinned),44
+  self.assertEqual(len(pinned),45)
   uncovered=sorted(path for path in pinned if not any(fnmatch.fnmatchcase(path,pattern) for pattern in patterns))
   self.assertEqual(uncovered,[])
-  self.assertIn("ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v1.9.json",patterns)
-  self.assertIn("--adapter-manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v1.7.json",workflow)
+  self.assertIn("ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.1.json",patterns)
+  self.assertIn("--adapter-manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.1.json",workflow)
 
  def test_execution_manifest_schema_rejects_malformed_source_pin_policy(self):
-  manifest=json.loads((Path(__file__).resolve().parent/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v1.7.json").read_text(encoding="utf-8"))
+  manifest=json.loads((Path(__file__).resolve().parent/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.1.json").read_text(encoding="utf-8"))
   runner.validate_manifest_schema(manifest)
   malformed=json.loads(json.dumps(manifest));malformed["source_pin_policy"]={"0":"E","1":"v"}
   with self.assertRaises(Exception): runner.validate_manifest_schema(malformed)

@@ -35,13 +35,13 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
   with tempfile.TemporaryDirectory() as directory:
    fixture_root=Path(directory)/"roadmap";paths=build_fixtures(REPO,fixture_root);self.assertEqual(len(paths),84)
    register=json.loads((ROADMAP/"NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json").read_text())
-   owner_matrix=json.loads((ROADMAP/"NCVES_REV03_OWNER_DECISION_EVIDENCE_MATRIX_v0.4.json").read_text())
+   owner_matrix=json.loads((ROADMAP/"NCVES_REV03_OWNER_DECISION_EVIDENCE_MATRIX_v0.5.json").read_text())
    self.assertEqual(owner_matrix["pending_owner_decision_count"],0)
-   self.assertEqual(owner_matrix["revision"],"0.4")
-   self.assertEqual(owner_matrix["decision_status"].startswith("DEP-02 AND DEP-03 OWNER DECISIONS ACCEPTED"),True)
-   self.assertEqual(owner_matrix["count"],34)
-   manifest=json.loads((ROADMAP/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v1.7.json").read_text())
-   self.assertEqual(manifest["revision"],"1.7")
+   self.assertEqual(owner_matrix["revision"],"0.5")
+   self.assertIn("DEP-02/03 ACCEPTED",owner_matrix["decision_status"])
+   self.assertEqual(owner_matrix["count"],36)
+   manifest=json.loads((ROADMAP/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.1.json").read_text())
+   self.assertEqual(manifest["revision"],"2.1")
    self.assertEqual(manifest["execution_class_counts"],{"SUT_EXECUTED":85,"CONTROL_OBSERVED":17,"SOURCE_CAPTURE_ONLY":148})
    records={x["test_id"]:x for x in register["tests"]};bindings={x["test_id"]:x for x in manifest["bindings"]}
    self.assertEqual(sum(x["execution_class"]=="SOURCE_CAPTURE_ONLY" for x in manifest["bindings"]),148)
@@ -73,11 +73,11 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
      self.assertIn("NCVES-DEP03-OWNER-DECISION-001",observation["owner_decision_refs"])
      self.assertEqual(observation["dependency_result"]["decision"],"OWNER_DECISION_PRESENT_REQUIRES_INDEPENDENT_GRAPH_ORACLE")
     if tid=="NCVES-RM-AC-018":
-     self.assertEqual(observation["owner_decision_id"],"ODR-NCVES-002")
-     self.assertEqual(observation["functional_analysis"]["decision"],"OWNER_AUTHORITY_BLOCKED")
+     self.assertEqual(observation["owner_decision_id"],"NCVES-AC018-OWNER-INTERPRETATION-001")
+     self.assertEqual(observation["functional_analysis"]["decision"],"OWNER_DECISION_ACCEPTED_TECHNICAL_VALIDATION_PENDING")
     if tid=="NCVES-RM-AC-022":
-     self.assertEqual(observation["owner_decision_id"],"ODR-NCVES-004")
-     self.assertEqual(observation["functional_analysis"]["decision"],"OWNER_AUTHORITY_BLOCKED")
+     self.assertEqual(observation["owner_decision_id"],"NCVES-AC022-OWNER-PILOT-SELECTION-001")
+     self.assertEqual(observation["functional_analysis"]["decision"],"OWNER_DECISION_ACCEPTED_TECHNICAL_VALIDATION_PENDING")
     if tid=="NCVES-RM-GOV-004": self.assertEqual(observation["governance_result"]["decision"],"OBSERVED_OWNER_DECISIONS_PENDING_INDEPENDENT_ORACLE")
     if tid=="NCVES-RM-COMP-001": self.assertIn("ODR-NCVES-001",observation["component_result"]["owner_decision_id"])
     if tid.startswith("NCVES-RM-FINDING-"):

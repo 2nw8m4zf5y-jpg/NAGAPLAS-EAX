@@ -192,10 +192,10 @@ def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|No
   functional_execution={"SUT_EXECUTED":"EXECUTED","CONTROL_OBSERVED":"CONTROL_OBSERVED","SOURCE_CAPTURE_ONLY":"SOURCE_CAPTURED"}[manifest_class]
   if case_decision=="FAIL":
    disposition="EXECUTION_FAIL"
-  elif case_decision=="BLOCKED":
-   disposition="BLOCKED"
   elif oracle_result is not None:
    disposition=disposition_from_decision(oracle_result["decision"],True)
+  elif case_decision=="BLOCKED":
+   disposition="BLOCKED"
   else:
    disposition={"SUT_EXECUTED":"EXECUTED_PENDING_INDEPENDENT_ORACLE","CONTROL_OBSERVED":"CONTROL_OBSERVED_PENDING_ORACLE","SOURCE_CAPTURE_ONLY":"SOURCE_CAPTURE_ONLY"}[manifest_class]
   evidence={
