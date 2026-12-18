@@ -256,3 +256,11 @@ The consolidated package explicitly requests an owner disposition for the four-r
 - Separate local recalculation: 250/250 evidence hashes, 250/250 fixture IDs and 250/250 canonical payload hashes matched.
 - This is artifact integrity only; independent semantic verification remains 0/250 and locator semantic support remains 0/17.
 - Locator engineering crosswalk v0.2 maps all 17 controls to Documents PR #8 §22.11.3 while retaining PENDING auditor disposition.
+
+
+## Documents PR #8 §22.12 synchronization
+
+- Documents commit: 0df1b4738cf404653144a2a3075e564f930f65d6.
+- Roadmap candidate blob: 818831c785aa33a5d06652c48f1851a28b08ef0e.
+- EAX sync record: NCVES_REV03_DOCUMENTS_SYNC_RECORD_002.json.
+- Run #66 artifact integrity recalculation: 250/250 evidence hashes, 250/250 fixture identities and 250/250 payload hashes matched; this is not semantic verification.

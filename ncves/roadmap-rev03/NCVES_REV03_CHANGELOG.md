@@ -206,3 +206,10 @@ The consolidated owner package now includes an explicit ACCEPT / REJECT / DEFER 
 - CI #66 passed on implementation SHA 1efd9b2f16b018897499b025e88eceeeb4c83be0: 57/57 regression, 80/80 registry integration and 250/250 structural preflight.
 - Independently recomputed the downloaded artifact ZIP SHA-256 and all 250 evidence, fixture identity and payload hashes; all matched.
 - Published locator engineering crosswalk v0.2 with 17 candidate clause references and 17 SUT safe-state observations. No semantic verdicts were issued.
+
+
+## 2026-12-18 — Documents PR #8 §22.12 and 250-case integrity sync
+
+- Appended §22.12 to Documents PR #8 with CI #66 and 250-case artifact integrity evidence.
+- Cross-repository sync record v0.2 and Auditor handoff v1.0 added.
+- No canonical NCGS or frozen Rev0.3.2 register changes; no NCVES completion claimed.
