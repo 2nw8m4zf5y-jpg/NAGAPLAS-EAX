@@ -145,7 +145,7 @@ class AuditorPacketStatusTests(unittest.TestCase):
   status=preflight.packet_test_status("NCVES-RM-DEP-01",inventory,report)
   self.assertEqual(status["fixture_payload_status"],"MATERIALIZED_SCHEMA_AND_HASH_VALIDATED")
   self.assertEqual(status["functional_execution"],"EXECUTED")
-  self.assertEqual(status["functional_disposition"],"EXECUTED_PENDING_INDEPENDENT_ORACLE")
+  self.assertEqual(status["functional_disposition"],"BLOCKED")\n  self.assertEqual(status["execution_class"],"SUT_EXECUTED")\n  self.assertEqual(status["observation_type"],"SUT_EXECUTION")\n  self.assertEqual(status["case_decision"],"BLOCKED")\n  self.assertEqual(status["oracle_status"],"NOT_REGISTERED")
   self.assertEqual(status["independent_verification"].split(";")[0],"NOT VERIFIED")
   self.assertEqual(status["evidence_sha256"],"c"*64)
   self.assertIsNone(status["oracle_decision"])
@@ -194,8 +194,8 @@ class EngineeringPreflightStatusTests(unittest.TestCase):
 
 class GeneratedArtifactNamingTests(unittest.TestCase):
  def test_packet_locator_and_report_names_match_declared_revisions(self):
-  self.assertEqual(preflight.PACKET_FILENAME,"NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.4.json")
+  self.assertEqual(preflight.PACKET_FILENAME,"NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.5.json")
   self.assertEqual(preflight.LOCATOR_FILENAME,"NCVES_REV03_LOCATOR_SEMANTIC_REVIEW_v0.2.json")
-  self.assertEqual(preflight.REPORT_FILENAME,"NCVES_REV03_AUTOMATED_PREFLIGHT_REPORT_v0.4.json")
+  self.assertEqual(preflight.REPORT_FILENAME,"NCVES_REV03_AUTOMATED_PREFLIGHT_REPORT_v0.5.json")
 
 if __name__=="__main__": unittest.main()

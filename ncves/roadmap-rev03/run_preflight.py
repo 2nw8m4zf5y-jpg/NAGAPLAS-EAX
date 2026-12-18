@@ -12,9 +12,9 @@ MANIFEST=ROOT/"sources"/"NCVES_REV03_SOURCE_SNAPSHOT_MANIFEST_v0.2.json"
 FROZEN_REGISTER_BLOB="92368014d371a1a1ac90daca9be4af2d2c8762c6"
 REGISTER_BLOB="d741c5604ab8c32c03fa821eda8a22b6624bafe9"
 MANIFEST_BLOB="caeb6f83adff153a13f049e79f8da8d08ccb73f8"
-PACKET_FILENAME="NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.4.json"
+PACKET_FILENAME="NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.5.json"
 LOCATOR_FILENAME="NCVES_REV03_LOCATOR_SEMANTIC_REVIEW_v0.2.json"
-REPORT_FILENAME="NCVES_REV03_AUTOMATED_PREFLIGHT_REPORT_v0.4.json"
+REPORT_FILENAME="NCVES_REV03_AUTOMATED_PREFLIGHT_REPORT_v0.5.json"
 COUNT=250
 LOCATOR_PIN={
  "source_id":"SRC-NCVES-REV02-AUDIT-LOCATOR",
@@ -179,7 +179,7 @@ def navigation_markers(record):
  return [m for m in markers if isinstance(m,str) and m]
 
 def load_functional_execution_report():
- path=ROOT/"generated-preflight"/"NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.2.json"
+ path=ROOT/"generated-preflight"/"NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json"
  if not path.is_file(): return None
  try:
   return {"path":str(path.relative_to(ROOT)),"sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"data":json.loads(path.read_text(encoding="utf-8"))}
@@ -199,57 +199,64 @@ def packet_test_status(test_id, fixture_inventory, functional_report):
  result=next((x for x in results if x.get("test_id")==test_id),None)
  if result is None:
   execution="UNKNOWN_REPORT_NOT_AVAILABLE" if functional_report is None else "NOT_REPRESENTED_IN_REPORT"
-  disposition="UNKNOWN"
-  independent="UNKNOWN"
+  disposition="UNKNOWN";independent="UNKNOWN";execution_class="UNKNOWN";observation_type="UNKNOWN";case_decision="UNKNOWN";oracle_status="UNKNOWN"
   evidence_path=evidence_sha=reason=oracle_decision=None
  else:
   execution=result.get("functional_execution","UNKNOWN")
   disposition=result.get("disposition","UNKNOWN")
   independent=result.get("independent_verification","UNKNOWN")
+  execution_class=result.get("execution_class","UNKNOWN")
+  observation_type=result.get("observation_type","UNKNOWN")
+  case_decision=result.get("case_decision")
+  oracle_status=result.get("oracle_status","UNKNOWN")
   evidence_path=result.get("evidence_path")
   evidence_sha=result.get("evidence_sha256")
   reason=result.get("reason")
   oracle_decision=result.get("oracle_decision")
  return {
-  "fixture_payload_status":fixture_status,
-  **fixture_fields,
-  "functional_execution":execution,
-  "functional_disposition":disposition,
-  "independent_verification":independent,
-  "evidence_path":evidence_path,
-  "evidence_sha256":evidence_sha,
-  "execution_reason":reason,
-  "oracle_decision":oracle_decision,
+  "fixture_payload_status":fixture_status,**fixture_fields,
+  "functional_execution":execution,"execution_class":execution_class,
+  "observation_type":observation_type,"case_decision":case_decision,
+  "functional_disposition":disposition,"oracle_status":oracle_status,
+  "independent_verification":independent,"evidence_path":evidence_path,
+  "evidence_sha256":evidence_sha,"execution_reason":reason,"oracle_decision":oracle_decision,
  }
 
 
 def functional_execution_summary(functional_report, declared_count):
  if functional_report is None:
-  return {"report_available":False,"executed":0,"execution_pending_independent_oracle":0,"execution_pass_pending_independent":0,"execution_fail_pending_independent":0,"blocked":0,"not_executed":declared_count,"unclassified_dispositions":0,"execution_count_matches_results":False,"disposition_count_matches_results":False,"independently_verified":0,"status":"UNKNOWN_REPORT_NOT_AVAILABLE"}
+  return {"report_available":False,"executed":0,"control_observed":0,"source_captured":0,"adapter_observations":0,"not_sut_executed":declared_count,"execution_pending_independent_oracle":0,"control_observed_pending_oracle":0,"source_capture_only":0,"execution_pass_pending_independent":0,"execution_fail_pending_independent":0,"blocked":0,"not_executed":declared_count,"unclassified_dispositions":0,"execution_count_matches_results":False,"disposition_count_matches_results":False,"oracle_evaluated":0,"independently_verified":0,"execution_class_counts":{},"status":"UNKNOWN_REPORT_NOT_AVAILABLE"}
  data=functional_report.get("data",{})
  results=data.get("results",[])
- executed=int(data.get("executed_count",sum(1 for x in results if x.get("functional_execution")=="EXECUTED")))
  dispositions=[x.get("disposition","UNKNOWN") for x in results]
- executed_rows=sum(x.get("functional_execution")=="EXECUTED" for x in results)
+ executed_rows=sum(x.get("execution_class")=="SUT_EXECUTED" for x in results)
+ control_rows=sum(x.get("execution_class")=="CONTROL_OBSERVED" for x in results)
+ source_rows=sum(x.get("execution_class")=="SOURCE_CAPTURE_ONLY" for x in results)
+ not_executed=sum(x.get("execution_class","NOT_EXECUTED")=="NOT_EXECUTED" for x in results)
  pending=sum(x=="EXECUTED_PENDING_INDEPENDENT_ORACLE" for x in dispositions)
+ control_pending=sum(x=="CONTROL_OBSERVED_PENDING_ORACLE" for x in dispositions)
+ source_capture=sum(x=="SOURCE_CAPTURE_ONLY" for x in dispositions)
  pass_pending=sum(x=="EXECUTION_PASS_PENDING_INDEPENDENT_VERIFICATION" for x in dispositions)
  fail_pending=sum(x=="EXECUTION_FAIL" for x in dispositions)
  blocked=sum(x=="BLOCKED" for x in dispositions)
- not_executed=sum(x.get("functional_execution")!="EXECUTED" for x in results)
- known={"EXECUTED_PENDING_INDEPENDENT_ORACLE","EXECUTION_PASS_PENDING_INDEPENDENT_VERIFICATION","EXECUTION_FAIL","BLOCKED","NOT_EXECUTED_EVIDENCE_NOT_PERSISTED","INVALID_ORACLE_DECISION"}
+ known={"EXECUTED_PENDING_INDEPENDENT_ORACLE","CONTROL_OBSERVED_PENDING_ORACLE","SOURCE_CAPTURE_ONLY","EXECUTION_PASS_PENDING_INDEPENDENT_VERIFICATION","EXECUTION_FAIL","BLOCKED","NOT_EXECUTED_EVIDENCE_NOT_PERSISTED"}
  unclassified=sum(x not in known for x in dispositions)
+ class_counts=data.get("execution_class_counts",{})
+ executed=int(data.get("executed_count",executed_rows))
+ adapter_observations=int(data.get("adapter_observation_count",executed_rows+control_rows+source_rows))
  return {
-  "report_available":True,
-  "executed":executed,
-  "execution_pending_independent_oracle":pending,
-  "execution_pass_pending_independent":pass_pending,
-  "execution_fail_pending_independent":fail_pending,
-  "blocked":blocked,
-  "not_executed":not_executed,
-  "unclassified_dispositions":unclassified,
-  "execution_count_matches_results":executed==executed_rows,
-  "disposition_count_matches_results":len(dispositions)==len(results),
+  "report_available":True,"executed":executed,"control_observed":int(data.get("control_observation_count",control_rows)),
+  "source_captured":int(data.get("source_capture_count",source_rows)),"adapter_observations":adapter_observations,
+  "not_sut_executed":int(data.get("test_count",declared_count))-executed,
+  "execution_pending_independent_oracle":pending,"control_observed_pending_oracle":control_pending,
+  "source_capture_only":source_capture,"execution_pass_pending_independent":pass_pending,
+  "execution_fail_pending_independent":fail_pending,"blocked":blocked,"not_executed":not_executed,
+  "unclassified_dispositions":unclassified,"execution_count_matches_results":executed==executed_rows,
+  "disposition_count_matches_results":len(dispositions)==sum(data.get("summary",{}).values()),
+  "oracle_evaluated":int(data.get("oracle_evaluated_count",sum(x.get("oracle_decision") is not None for x in results))),
   "independently_verified":int(data.get("independently_verified_count",0)),
+  "execution_class_counts":class_counts,"all_250_have_adapter_observation":data.get("all_250_have_adapter_observation",False),
+  "evidence_persisted_count":int(data.get("evidence_persisted_count",0)),
   "status":data.get("execution_mode","UNKNOWN"),
  }
 
@@ -291,7 +298,7 @@ def review_packet(fixture_inventory=None, functional_report=None):
   status=packet_test_status(tid,fixture_inventory,functional_report)
   entries.append({"test_id":tid,"requirement_id":record["requirement_id"],"phase_id":record["phase_id"],"gate_id":record["gate_id"],"frozen_fixture_reference":record["fixture"],**status,"expected_output":record["expected_output"],"pass_oracle":record["pass_oracle"],"fail_oracle":record["fail_oracle"],"blocked_condition":record["blocked_condition"],"source_bindings":record["source_bindings"],"source_locator":record.get("source_locator"),"navigation_excerpts":excerpts,"navigation_status":nav_status,"independent_oracle_required":record.get("independent_oracle_required"),"oracle_author":record["oracle_author"],"independence_boundary":record["independence_boundary"],"engineering_preflight":engineering_preflight_status(record,Preflight.sources),"engineering_preflight_scope":"SOURCE_IDENTITY_ONLY_NOT_FUNCTIONAL_OR_SEMANTIC","auditor_disposition":"PENDING"})
  report_identity=None if functional_report is None else {k:functional_report.get(k) for k in ("path","sha256")}
- packet={"packet_id":"NCVES-REV03-AUDITOR-REVIEW-PACKET-004","revision":"0.4","classification":"NON_NORMATIVE_NAVIGATION_AID","authority":"NOT AN ORACLE, TEST RESULT OR NORMATIVE ARTIFACT","register_blob_sha":REGISTER_BLOB,"source_manifest_blob_sha":MANIFEST_BLOB,"functional_execution_report":report_identity,"fixture_inventory_summary":{k:v for k,v in fixture_inventory.items() if k!="items"},"functional_execution_summary":functional_execution_summary(functional_report,len(Preflight.tests)),"test_count":len(entries),"navigation_excerpt_count":len(entries)-len(missing_navigation),"navigation_excerpt_missing_count":len(missing_navigation),"auditor_instruction":"Independently retrieve every exact pinned source, reproduce observations and challenge each oracle. Navigation excerpts and SUT observations do not establish independent semantic support or owner acceptance.","tests":entries}
+ packet={"packet_id":"NCVES-REV03-AUDITOR-REVIEW-PACKET-005","revision":"0.5","classification":"NON_NORMATIVE_NAVIGATION_AID","authority":"NOT AN ORACLE, TEST RESULT OR NORMATIVE ARTIFACT","register_blob_sha":REGISTER_BLOB,"source_manifest_blob_sha":MANIFEST_BLOB,"functional_execution_report":report_identity,"fixture_inventory_summary":{k:v for k,v in fixture_inventory.items() if k!="items"},"functional_execution_summary":functional_execution_summary(functional_report,len(Preflight.tests)),"test_count":len(entries),"navigation_excerpt_count":len(entries)-len(missing_navigation),"navigation_excerpt_missing_count":len(missing_navigation),"auditor_instruction":"Independently retrieve every exact pinned source, reproduce observations and challenge each oracle. Navigation excerpts and SUT observations do not establish independent semantic support or owner acceptance.","tests":entries}
  locreg={"register_id":"NCVES-REV03-LOCATOR-SEMANTIC-REVIEW-002","revision":"0.2","classification":"NON_NORMATIVE_AUDITOR_WORKPAPER","register_blob_sha":REGISTER_BLOB,"locator_source_manifest_blob_sha":MANIFEST_BLOB,"locator_count":len(locator_reviews),"content_integrity_verified":len(locator_reviews),"semantic_support_verified":0,"semantic_support_pending":len(locator_reviews),"locators":locator_reviews,"navigation_gaps":missing_navigation,"distinction":"A missing navigation excerpt does not imply a missing source_binding. Every listed gap preserves the exact source_bindings separately."}
  return packet,locreg
 
@@ -348,7 +355,7 @@ def main():
  failures.extend({"test":"fixture_inventory:"+item["test_id"],"message":item["error"]} for item in fixture_inventory["invalid"])
  try: packet,locreg=review_packet(fixture_inventory,functional_report)
  except Exception as exc: print(f"REVIEW_PACKET_GENERATION_ERROR: {exc}",file=sys.stderr)
- report={"report_id":"NCVES-REV03-AUTOMATED-PREFLIGHT-004","revision":"0.4","classification":"NON_NORMATIVE_STRUCTURAL_AND_SOURCE_IDENTITY_PREFLIGHT","source":{"register_path":str(REGISTER.relative_to(REPO)),"register_blob_sha":REGISTER_BLOB,"manifest_path":str(MANIFEST.relative_to(REPO)),"manifest_blob_sha":MANIFEST_BLOB},"summary":{"declared_register_tests":COUNT,"automated_preflight_cases_discovered":discovered,"automated_preflight_cases_executed":executed,"automated_preflight_passed":passed,"automated_preflight_failed":len(failures),"automated_preflight_skipped":0 if result is None else len(result.skipped),"functional_tests_executed":functional_summary["executed"],"functional_tests_passed":0,"functional_tests_failed":0,"functional_tests_not_executed":functional_summary["not_executed"],"functional_execution_pending_independent_oracle":functional_summary["execution_pending_independent_oracle"],"functional_execution_pass_pending_independent":functional_summary["execution_pass_pending_independent"],"functional_execution_fail_pending_independent":functional_summary["execution_fail_pending_independent"],"functional_execution_blocked":functional_summary["blocked"],"functional_execution_unclassified":functional_summary["unclassified_dispositions"],"independently_verified":functional_summary["independently_verified"],"functional_execution_report_available":functional_summary["report_available"],"functional_execution_report_sha256":None if functional_report is None else functional_report["sha256"],"locator_content_integrity_checked":0 if locreg is None else locreg["content_integrity_verified"],"locator_semantic_support_verified":0,"locator_semantic_support_pending":0 if locreg is None else locreg["semantic_support_pending"],"navigation_excerpt_missing":0 if packet is None else packet["navigation_excerpt_missing_count"],"fixture_payloads_materialized":fixture_inventory["materialized"],"fixture_payloads_missing_concrete":fixture_inventory["missing_concrete"],"fixture_template_references":fixture_inventory["template_references"],"frozen_template_references":fixture_inventory.get("frozen_template_references",0),"resolved_template_references":fixture_inventory.get("resolved_template_references",0),"fixture_payloads_invalid":len(fixture_inventory["invalid"])},"preflight_status":"PASS" if result is not None and result.wasSuccessful() and executed==COUNT and not fixture_inventory["invalid"] else "FAIL","failures":failures,"limitations":["Structural/source-identity preflight is distinct from functional execution and independent verification.","Functional execution fields are derived from the exact generated functional execution report when available; absence of that report is UNKNOWN, not NOT EXECUTED.","A SUT execution observation does not establish an independent oracle verdict or owner acceptance.","Fixture inventory counts only concrete payloads that pass source-revision and canonical payload-hash validation; materialization does not imply functional execution.","The Independent Auditor retains independent semantic and oracle authority.","The frozen register is immutable; missing mandatory metadata requires an approved Change Request and new revision.","AC-018 remains BLOCKED / AMBIGUOUS; ODR-NCVES-002 remains BLOCKED; Normative Mode remains OFF."]}
+ report={"report_id":"NCVES-REV03-AUTOMATED-PREFLIGHT-005","revision":"0.5","classification":"NON_NORMATIVE_STRUCTURAL_AND_SOURCE_IDENTITY_PREFLIGHT","source":{"register_path":str(REGISTER.relative_to(REPO)),"register_blob_sha":REGISTER_BLOB,"manifest_path":str(MANIFEST.relative_to(REPO)),"manifest_blob_sha":MANIFEST_BLOB},"summary":{"declared_register_tests":COUNT,"automated_preflight_cases_discovered":discovered,"automated_preflight_cases_executed":executed,"automated_preflight_passed":passed,"automated_preflight_failed":len(failures),"automated_preflight_skipped":0 if result is None else len(result.skipped),"functional_tests_executed":functional_summary["executed"],"functional_tests_passed":0,"functional_tests_failed":0,"functional_tests_not_executed":functional_summary["not_executed"],"functional_tests_not_sut_executed":functional_summary["not_sut_executed"],"functional_tests_control_observed":functional_summary["control_observed"],"functional_tests_source_captured":functional_summary["source_captured"],"functional_tests_adapter_observations":functional_summary["adapter_observations"],"functional_tests_oracle_evaluated":functional_summary["oracle_evaluated"],"functional_execution_class_counts":functional_summary["execution_class_counts"],"functional_execution_pending_independent_oracle":functional_summary["execution_pending_independent_oracle"],"functional_execution_control_observed_pending_oracle":functional_summary["control_observed_pending_oracle"],"functional_execution_source_capture_only":functional_summary["source_capture_only"],"functional_execution_pass_pending_independent":functional_summary["execution_pass_pending_independent"],"functional_execution_fail_pending_independent":functional_summary["execution_fail_pending_independent"],"functional_execution_blocked":functional_summary["blocked"],"functional_execution_unclassified":functional_summary["unclassified_dispositions"],"independently_verified":functional_summary["independently_verified"],"functional_execution_report_available":functional_summary["report_available"],"functional_execution_report_sha256":None if functional_report is None else functional_report["sha256"],"locator_content_integrity_checked":0 if locreg is None else locreg["content_integrity_verified"],"locator_semantic_support_verified":0,"locator_semantic_support_pending":0 if locreg is None else locreg["semantic_support_pending"],"navigation_excerpt_missing":0 if packet is None else packet["navigation_excerpt_missing_count"],"fixture_payloads_materialized":fixture_inventory["materialized"],"fixture_payloads_missing_concrete":fixture_inventory["missing_concrete"],"fixture_template_references":fixture_inventory["template_references"],"frozen_template_references":fixture_inventory.get("frozen_template_references",0),"resolved_template_references":fixture_inventory.get("resolved_template_references",0),"fixture_payloads_invalid":len(fixture_inventory["invalid"])},"preflight_status":"PASS" if result is not None and result.wasSuccessful() and executed==COUNT and not fixture_inventory["invalid"] else "FAIL","failures":failures,"limitations":["Structural/source-identity preflight is distinct from functional execution and independent verification.","Functional execution fields are derived from the exact generated functional execution report when available; absence of that report is UNKNOWN, not NOT EXECUTED.","SUT_EXECUTED, CONTROL_OBSERVED and SOURCE_CAPTURE_ONLY are separate classes; none establishes independent verification or owner acceptance.","Fixture inventory counts only concrete payloads that pass source-revision and canonical payload-hash validation; materialization does not imply functional execution.","The Independent Auditor retains independent semantic and oracle authority.","The frozen register is immutable; missing mandatory metadata requires an approved Change Request and new revision.","AC-018 remains BLOCKED / AMBIGUOUS; ODR-NCVES-002 remains BLOCKED; Normative Mode remains OFF."]}
  hashes={}
  if packet is not None: hashes[PACKET_FILENAME]=write_verified_json(output,PACKET_FILENAME,packet)
  if locreg is not None: hashes[LOCATOR_FILENAME]=write_verified_json(output,LOCATOR_FILENAME,locreg)
