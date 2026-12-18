@@ -104,6 +104,18 @@ class OwnerIssueEventTests(unittest.TestCase):
 
 
 
+class AllowedSourcePathTests(unittest.TestCase):
+    def test_allows_python_sources_required_for_ncves_audit(self):
+        self.assertTrue(runner.allowed("ncves/roadmap-rev03/functional_runner.py"))
+        self.assertTrue(runner.allowed("ncves/roadmap-rev03/test_remaining_adapters.py"))
+        self.assertTrue(runner.allowed(".github/scripts/gigachat_issue_runner.py"))
+
+    def test_still_rejects_unsafe_paths(self):
+        self.assertFalse(runner.allowed("../outside.py"))
+        self.assertFalse(runner.allowed("secrets/credentials.py"))
+        self.assertFalse(runner.allowed("ncves/roadmap-rev03/private_key.py"))
+
+
 class RunnerEventOverrideTests(unittest.TestCase):
     def test_explicit_event_name_overrides_push_event_without_mutating_github_variable(self):
         with patch.dict(os.environ, {

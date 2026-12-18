@@ -2619,7 +2619,7 @@ def allowed(path):
     if p.endswith((".pem", ".key", ".p12", ".jks", ".keystore", ".png", ".jpg", ".jpeg",
                    ".pdf", ".apk", ".aab", ".zip", ".jar", ".class", ".so", ".bin")):
         return False
-    return p.endswith((".md", ".txt", ".csv", ".json", ".kt", ".kts", ".java", ".cpp",
+    return p.endswith((".md", ".txt", ".csv", ".json", ".py", ".kt", ".kts", ".java", ".cpp",
                        ".hpp", ".h", ".c", ".cmake", ".xml", ".yml", ".yaml", ".gradle"))
 
 
