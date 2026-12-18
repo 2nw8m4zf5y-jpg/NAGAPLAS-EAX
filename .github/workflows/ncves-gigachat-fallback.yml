@@ -4,11 +4,14 @@ on:
   push:
     branches:
       - engineering/ncves-supreme-remediation-20261218
+      - engineering/ncves-ph00-runner-fix-20261219
     paths:
       - ".github/workflows/ncves-gigachat-fallback.yml"
       - ".github/scripts/gigachat_issue_event_adapter.py"
       - ".github/scripts/test_gigachat_issue_event_adapter.py"
       - ".github/scripts/gigachat_issue_runner.py"
+      - ".github/scripts/test_gigachat_issue_runner.py"
+      - ".github/scripts/test_gigachat_issue_event_adapter.py"
       - ".github/workflows/ncves-rev03-preflight.yml"
       - "ncves/**"
 

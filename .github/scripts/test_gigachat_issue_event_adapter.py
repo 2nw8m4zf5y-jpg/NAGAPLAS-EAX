@@ -11,12 +11,12 @@ from gigachat_issue_event_adapter import build_issue_event, issue_number_from_co
 
 OWNER = "2nw8m4zf5y-jpg"
 REPOSITORY = OWNER + "/NAGAPLAS-EAX"
-BRANCH = "engineering/ncves-supreme-remediation-20261218"
+BRANCH = "engineering/ncves-ph00-runner-fix-20261219"
 BODY = """GIGACHAT_MODE: implementation_review
 
 SOURCE_REPOSITORY: 2nw8m4zf5y-jpg/NAGAPLAS-EAX
 
-branch: engineering/ncves-supreme-remediation-20261218
+branch: engineering/ncves-ph00-runner-fix-20261219
 
 ## Files to analyze
 - ncves/roadmap-rev03/functional_runner.py
