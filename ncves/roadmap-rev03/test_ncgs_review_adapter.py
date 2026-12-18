@@ -39,8 +39,9 @@ class NCGSSourceReviewFixtureTests(unittest.TestCase):
 
    binding={"adapter":{"module":"adapters.ncgs_review","callable":"observe_adversarial_locator"},"oracle":None}
    result=runner.execute_case(adv,fixture_root,binding,Path(directory)/"evidence")
-   self.assertEqual(result["functional_execution"],"EXECUTED")
-   self.assertEqual(result["disposition"],"EXECUTED_PENDING_INDEPENDENT_ORACLE")
+   self.assertEqual(result["functional_execution"],"SOURCE_CAPTURED")
+   self.assertEqual(result["execution_class"],"SOURCE_CAPTURE_ONLY")
+   self.assertEqual(result["disposition"],"SOURCE_CAPTURE_ONLY")
 
 
  def test_all_17_adversarial_scenarios_execute_safe_control_observations(self):
