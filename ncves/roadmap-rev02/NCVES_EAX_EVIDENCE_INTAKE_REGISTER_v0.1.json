@@ -1,0 +1,152 @@
+{
+  "register_id": "NCVES_EAX_EVIDENCE_INTAKE_v0.1",
+  "status": "DRAFT / REPORTED EVIDENCE INVENTORY / NOT A NEW AUDIT",
+  "records": [
+    {
+      "evidence_id": "EAX-EV-001",
+      "source": {
+        "repo": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "ref": "research/ncves-bootstrap",
+        "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970"
+      },
+      "finding_ids": [
+        "NCVES-RM-AUD-001",
+        "NCVES-RM-AUD-002",
+        "NCVES-RM-AUD-003",
+        "NCVES-RM-AUD-004",
+        "NCVES-RM-AUD-005",
+        "NCVES-RM-AUD-006",
+        "NCVES-RM-AUD-007",
+        "NCVES-RM-AUD-008",
+        "NCVES-RM-AUD-009",
+        "NCVES-RM-AUD-010"
+      ],
+      "severity": "HIGH and MEDIUM as in finding register",
+      "source_status": "VERIFIED / AUDIT REPORT",
+      "affected_components": "All 20 components, mandate-version scoped",
+      "affected_phases": "PH-00…PH-13",
+      "affected_gates": "ROADMAP-GATE-01…12",
+      "required_disposition": "One-by-one correction, retest and independent re-audit",
+      "independent_verification_status": "NOT EXECUTED ON REV0.2"
+    },
+    {
+      "evidence_id": "EAX-EV-002",
+      "source": {
+        "repo": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "path": "ncves/отчет аудитора/NCVES_BOOTSTRAP_INDEPENDENT_AUDIT_REPORT_v0.1.md",
+        "ref": "research/ncves-bootstrap",
+        "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+        "blob_sha": "3f134dd8131e8274b8f2e716476b6ac654b519ed"
+      },
+      "finding_ids": [
+        "NCVES-AUD-001",
+        "NCVES-AUD-002",
+        "NCVES-AUD-003",
+        "NCVES-AUD-004",
+        "NCVES-AUD-005",
+        "NCVES-AUD-006",
+        "NCVES-AUD-007",
+        "NCVES-AUD-008"
+      ],
+      "severity": "HIGH/MEDIUM/LOW per historical report",
+      "source_status": "VERIFIED / HISTORICAL AUDIT",
+      "affected_components": "NCVES-003@mandate-v2.2; NCVES-006@mandate-v2.2; NCVES-007@mandate-v2.2; NCVES-013@mandate-v2.2; NCVES-014@mandate-v2.2; NCVES-015@mandate-v2.2",
+      "affected_phases": "v2.2 Phase A; roadmap PH-02, PH-05, PH-06, PH-07, PH-09",
+      "affected_gates": "GATE-03@v2.2; GATE-04@v2.2; GATE-09@v2.2; GATE-10@v2.2",
+      "required_disposition": "Re-evaluate against exact current implementation SHA; do not infer closure from roadmap correction",
+      "independent_verification_status": "REPORTED / NOT RE-EXECUTED"
+    },
+    {
+      "evidence_id": "EAX-EV-003",
+      "source": {
+        "repo": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "path": "ncves/отчет аудитора/NCVES_PERSISTENCE_RECOVERY_INDEPENDENT_AUDIT_v0.2.md",
+        "ref": "research/ncves-bootstrap",
+        "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+        "blob_sha": "79f15b00e1cc6d0a21b3eab32277961b1a59cb15"
+      },
+      "finding_ids": [
+        "F-NCVES-PERSIST-007",
+        "F-NCVES-PERSIST-008",
+        "AUD-TEST-001"
+      ],
+      "severity": "HIGH for F-007/F-008; test-quality issue for AUD-TEST-001",
+      "source_status": "VERIFIED / INDEPENDENT AUDIT REPORT",
+      "affected_components": "NCVES-007@mandate-v2.2; NCVES-008@mandate-v2.2; NCVES-013@mandate-v2.2; NCVES-016@mandate-v2.2",
+      "affected_phases": "PH-05, PH-06, PH-07, PH-09",
+      "affected_gates": "GATE-09@mandate-v2.2 BLOCKED / NOT PASSED; GATE-10@mandate-v2.2 impacted",
+      "required_disposition": "Independent re-execution of schema identity/triggers, lifecycle retry chain validation and T-103 fixtures",
+      "independent_verification_status": "REPORTED / NOT RE-EXECUTED; OPEN"
+    },
+    {
+      "evidence_id": "EAX-EV-004",
+      "source": {
+        "repo": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "path": "ncves/отчет аудитора/NCVES_PERSISTENCE_RECOVERY_INDEPENDENT_AUDIT_v0.1.md",
+        "ref": "research/ncves-bootstrap",
+        "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+        "blob_sha": "b31eb5d980f7105925d6c8f120053ebb6057f844"
+      },
+      "finding_ids": [
+        "NCVES-AUD-001",
+        "NCVES-AUD-002",
+        "NCVES-AUD-003",
+        "NCVES-AUD-004",
+        "NCVES-AUD-005",
+        "NCVES-AUD-006",
+        "NCVES-AUD-007",
+        "NCVES-AUD-008"
+      ],
+      "severity": "Historical report severities",
+      "source_status": "VERIFIED / HISTORICAL",
+      "affected_components": "v2.2 source registry, authority, evidence, verification, persistence",
+      "affected_phases": "PH-02, PH-05, PH-06, PH-07, PH-09",
+      "affected_gates": "GATE-09@v2.2 and GATE-10@v2.2",
+      "required_disposition": "Preserve as historical lineage; do not overwrite or use as current proof",
+      "independent_verification_status": "REPORTED / HISTORICAL"
+    },
+    {
+      "evidence_id": "EAX-EV-005",
+      "source": {
+        "repo": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "path": "ncves/architecture/NCVES_DELIVERABLE_TRACEABILITY_v0.1.md",
+        "ref": "research/ncves-bootstrap",
+        "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+        "blob_sha": "7d4baf5b17305e2aae8640d33c4f95ecf66e3e17"
+      },
+      "finding_ids": [
+        "NCVES-RM-AUD-007"
+      ],
+      "severity": "MEDIUM",
+      "source_status": "VERIFIED / HISTORICAL TRACEABILITY",
+      "affected_components": "All NCVES-001…020@mandate-v2.2",
+      "affected_phases": "v2.2 Phase A; roadmap PH-01…PH-13",
+      "affected_gates": "GATE-03…GATE-11@v2.2",
+      "required_disposition": "Keep v2.2 mapping separate from v1.0 component matrix",
+      "independent_verification_status": "NOT RE-AUDITED"
+    },
+    {
+      "evidence_id": "EAX-EV-006",
+      "source": {
+        "repo": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "path": "ncves/tests/TEST_CATALOG_v0.1.json",
+        "ref": "research/ncves-bootstrap",
+        "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+        "blob_sha": "0ee4a83b72d0264171e3ceab4a203afc3423ca7a"
+      },
+      "finding_ids": [
+        "NCVES-RM-AUD-008",
+        "AUD-TEST-001"
+      ],
+      "severity": "MEDIUM",
+      "source_status": "VERIFIED / 31 TEST SPECIFICATIONS",
+      "affected_components": "NCVES-015@mandate-v2.2 and associated verification components",
+      "affected_phases": "v2.2 Phase A; roadmap PH-07",
+      "affected_gates": "GATE-07@v2.2; GATE-10@v2.2",
+      "required_disposition": "Preserve existing IDs; do not count as Rev0.2 tests or infer execution",
+      "independent_verification_status": "HISTORICAL CI EVIDENCE ONLY"
+    }
+  ]
+}

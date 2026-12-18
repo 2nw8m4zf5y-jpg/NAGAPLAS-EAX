@@ -1,0 +1,1047 @@
+{
+  "crosswalk_id": "NCVES-REV03-LOCATOR-SEMANTIC-CROSSWALK-003",
+  "revision": "0.3",
+  "classification": "NON_NORMATIVE_ENGINEERING_SEMANTIC_WORKPAPER",
+  "authority": "NOT AN INDEPENDENT AUDIT, NOT NORMATIVE, NOT OWNER ACCEPTANCE",
+  "predecessor": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_LOCATOR_ENGINEERING_CROSSWALK_v0.2.json",
+    "blob_sha": "a006bd9c643264d029599784d267b36935ff68b9",
+    "revision": "0.2"
+  },
+  "frozen_register": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json",
+    "blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+    "mutation": "NONE"
+  },
+  "candidate_roadmap_source": {
+    "source_id": "SRC-NCVES-REV03-CANDIDATE-0.3.3",
+    "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+    "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+    "branch": "roadmaps/contract-roadmaps-bootstrap-20261217",
+    "commit_sha": "f0c25332fbb29bcbea381e39d7840e3740464ab7",
+    "blob_sha": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
+    "snapshot_path": "ncves/roadmap-rev03/sources/SRC-NCVES-REV03-REV0.3.3.md",
+    "revision": "0.3.3",
+    "status": "DRAFT / NOT APPROVED",
+    "owner_acceptance": "NOT GRANTED"
+  },
+  "summary": {
+    "locator_count": 17,
+    "engineering_source_support_confirmed": 16,
+    "partial_pending_formal_cr_and_owner_decision": 1,
+    "independent_semantic_support_verified": 0,
+    "auditor_disposition_pending": 17
+  },
+  "method": [
+    "Resolve the exact candidate roadmap branch commit and blob.",
+    "Read the exact §22.11.3 control row for each ADV ID.",
+    "Compare each frozen source locator/scenario/correction against the exact candidate control text.",
+    "Preserve any source/scenario mismatch as PARTIAL/BLOCKED; do not rewrite the frozen register.",
+    "Do not equate Engineering source support with independent Auditor verification."
+  ],
+  "locators": [
+    {
+      "test_id": "NCVES-RM-ADV-01",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 553
+      },
+      "registered_scenario": "NCVES changes during active NCVES research",
+      "source_trigger": "NCGS changes during active NCVES research",
+      "scenario_exact_match": false,
+      "source_roadmap_response": "§1.4 source-change rule; Phase 13 revalidation",
+      "source_assessment": "COVERED",
+      "registered_required_correction": "Add automatic/manual change trigger and exact source-diff acceptance record.",
+      "source_missing_control": "Add automatic/manual change trigger and exact source-diff acceptance record",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 1 | NCGS changes during active NCVES research | §1.4 source-change rule; Phase 13 revalidation | COVERED | Add automatic/manual change trigger and exact source-diff acceptance record |",
+      "current_candidate_preliminary": "PARTIAL",
+      "current_candidate_refs": [
+        "§13, lines 194, 198"
+      ],
+      "current_candidate_rationale": "Source drift and revalidation are addressed, but the locator trigger says NCGS changes while the frozen test scenario says NCVES changes; the exact source-diff acceptance record is not located.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false,
+      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-01.",
+      "engineering_control_observation": {
+        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
+        "safe_state": "BLOCKED",
+        "implementation_path": "ncves/engine/adversarial_controls.py",
+        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
+        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
+        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
+        "ci_run_id": "50256663272",
+        "ci_run_number": 66,
+        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
+      },
+      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
+      "semantic_verdict": "PRELIMINARY_ENGINEERING_ASSESSMENT_ONLY",
+      "independent_verification": "PENDING_INDEPENDENT_AUDITOR",
+      "candidate_roadmap_source": {
+        "source_id": "SRC-NCVES-REV03-CANDIDATE-0.3.3",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+        "branch": "roadmaps/contract-roadmaps-bootstrap-20261217",
+        "commit_sha": "f0c25332fbb29bcbea381e39d7840e3740464ab7",
+        "blob_sha": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
+        "revision": "0.3.3",
+        "status": "DRAFT / NOT APPROVED"
+      },
+      "candidate_control_locator": {
+        "section": "§22.11.3",
+        "line": 704,
+        "control_id": "ADV-01"
+      },
+      "candidate_control_text": "| ADV-01 | A source/scenario/procedure mismatch blocks execution. A post-freeze correction requires a formal Change Request, exact source and predecessor identities, impact analysis, successor-only correction and explicit owner acceptance. Historical register and evidence remain immutable. |",
+      "engineering_semantic_support": "PARTIAL_PENDING_FORMAL_CR_AND_OWNER_DECISION"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-02",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 554
+      },
+      "registered_scenario": "NCGS approval cannot be verified",
+      "source_trigger": "NCGS approval cannot be verified",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "Phase 0 preserves UNKNOWN; Phase 12 requires valid active baseline",
+      "source_assessment": "COVERED",
+      "registered_required_correction": "Keep explicit fail-closed Gate and exact missing-record evidence.",
+      "source_missing_control": "Keep explicit fail-closed Gate and exact missing-record evidence",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 2 | NCGS approval cannot be verified | Phase 0 preserves UNKNOWN; Phase 12 requires valid active baseline | COVERED | Keep explicit fail-closed Gate and exact missing-record evidence |",
+      "current_candidate_preliminary": "SUPPORTED",
+      "current_candidate_refs": [
+        "§§0, 11, 12, 16, lines 38, 179, 189, 235"
+      ],
+      "current_candidate_rationale": "The candidate explicitly preserves NCGS approval/activation as UNKNOWN / NOT VERIFIED and requires valid external lifecycle evidence.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false,
+      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-02.",
+      "engineering_control_observation": {
+        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
+        "safe_state": "BLOCKED",
+        "implementation_path": "ncves/engine/adversarial_controls.py",
+        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
+        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
+        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
+        "ci_run_id": "50256663272",
+        "ci_run_number": 66,
+        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
+      },
+      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
+      "semantic_verdict": "PRELIMINARY_ENGINEERING_ASSESSMENT_ONLY",
+      "independent_verification": "PENDING_INDEPENDENT_AUDITOR",
+      "candidate_roadmap_source": {
+        "source_id": "SRC-NCVES-REV03-CANDIDATE-0.3.3",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+        "branch": "roadmaps/contract-roadmaps-bootstrap-20261217",
+        "commit_sha": "f0c25332fbb29bcbea381e39d7840e3740464ab7",
+        "blob_sha": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
+        "revision": "0.3.3",
+        "status": "DRAFT / NOT APPROVED"
+      },
+      "candidate_control_locator": {
+        "section": "§22.11.3",
+        "line": 705,
+        "control_id": "ADV-02"
+      },
+      "candidate_control_text": "| ADV-02 | Lifecycle approval/activation remains UNKNOWN unless the exact external metadata sidecar and a valid append-only lifecycle event chain are available and verified. Missing records MUST NOT be interpreted as approval. |",
+      "engineering_semantic_support": "ENGINEERING_SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-03",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 555
+      },
+      "registered_scenario": "Research Mode mandate is not approved",
+      "source_trigger": "Research Mode mandate is not approved",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "§3.3 and Phase 0 block activation",
+      "source_assessment": "COVERED",
+      "registered_required_correction": "Identify exact mandate artifact and owner decision record format.",
+      "source_missing_control": "Identify exact mandate artifact and owner decision record format",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 3 | Research Mode mandate is not approved | §3.3 and Phase 0 block activation | COVERED | Identify exact mandate artifact and owner decision record format |",
+      "current_candidate_preliminary": "SUPPORTED",
+      "current_candidate_refs": [
+        "§§0, 11, lines 19-25, 161-181"
+      ],
+      "current_candidate_rationale": "The owner-authorized limited Research Mode pilot is distinguished from Normative Mode, which remains OFF and requires separate exact-scope approval.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false,
+      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-03.",
+      "engineering_control_observation": {
+        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
+        "safe_state": "BLOCKED",
+        "implementation_path": "ncves/engine/adversarial_controls.py",
+        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
+        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
+        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
+        "ci_run_id": "50256663272",
+        "ci_run_number": 66,
+        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
+      },
+      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
+      "semantic_verdict": "PRELIMINARY_ENGINEERING_ASSESSMENT_ONLY",
+      "independent_verification": "PENDING_INDEPENDENT_AUDITOR",
+      "candidate_roadmap_source": {
+        "source_id": "SRC-NCVES-REV03-CANDIDATE-0.3.3",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+        "branch": "roadmaps/contract-roadmaps-bootstrap-20261217",
+        "commit_sha": "f0c25332fbb29bcbea381e39d7840e3740464ab7",
+        "blob_sha": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
+        "revision": "0.3.3",
+        "status": "DRAFT / NOT APPROVED"
+      },
+      "candidate_control_locator": {
+        "section": "§22.11.3",
+        "line": 706,
+        "control_id": "ADV-03"
+      },
+      "candidate_control_text": "| ADV-03 | Research or normative mode cannot be entered without the exact mandate revision, explicit owner decision, scope and required authority evidence. |",
+      "engineering_semantic_support": "ENGINEERING_SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-04",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 556
+      },
+      "registered_scenario": "A phase requires an undecided owner decision",
+      "source_trigger": "A phase requires an undecided owner decision",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "OWNER DECISION REQUIRED status and owner boundaries",
+      "source_assessment": "PARTIAL",
+      "registered_required_correction": "Add per-phase entry gate and explicit owner-decision blocker.",
+      "source_missing_control": "Add per-phase entry gate and explicit owner-decision blocker",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 4 | A phase requires an undecided owner decision | OWNER DECISION REQUIRED status and owner boundaries | PARTIAL | Add per-phase entry gate and explicit owner-decision blocker |",
+      "current_candidate_preliminary": "SUPPORTED",
+      "current_candidate_refs": [
+        "§§5-6, 8, 19, lines 100, 103, 268, 274"
+      ],
+      "current_candidate_rationale": "Phase and Gate entry/exit criteria require typed, source-supported authorized decisions; unresolved owner decisions remain blockers.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false,
+      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-04.",
+      "engineering_control_observation": {
+        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
+        "safe_state": "BLOCKED",
+        "implementation_path": "ncves/engine/adversarial_controls.py",
+        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
+        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
+        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
+        "ci_run_id": "50256663272",
+        "ci_run_number": 66,
+        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
+      },
+      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
+      "semantic_verdict": "PRELIMINARY_ENGINEERING_ASSESSMENT_ONLY",
+      "independent_verification": "PENDING_INDEPENDENT_AUDITOR",
+      "candidate_roadmap_source": {
+        "source_id": "SRC-NCVES-REV03-CANDIDATE-0.3.3",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+        "branch": "roadmaps/contract-roadmaps-bootstrap-20261217",
+        "commit_sha": "f0c25332fbb29bcbea381e39d7840e3740464ab7",
+        "blob_sha": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
+        "revision": "0.3.3",
+        "status": "DRAFT / NOT APPROVED"
+      },
+      "candidate_control_locator": {
+        "section": "§22.11.3",
+        "line": 707,
+        "control_id": "ADV-04"
+      },
+      "candidate_control_text": "| ADV-04 | A phase whose required owner decision is OPEN, UNKNOWN or unresolved cannot enter or close. The exact owner decision ID and scope must be bound to the phase record. |",
+      "engineering_semantic_support": "ENGINEERING_SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-05",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 557
+      },
+      "registered_scenario": "Dependency graph contains a real cycle",
+      "source_trigger": "Dependency graph contains a real cycle",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "Phase 3 cycle detection and bootstrap strategy",
+      "source_assessment": "PARTIAL",
+      "registered_required_correction": "Preserve NCGS §6 alternative: owner-justified non-strict prerequisite.",
+      "source_missing_control": "Preserve NCGS §6 alternative: owner-justified non-strict prerequisite",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 5 | Dependency graph contains a real cycle | Phase 3 cycle detection and bootstrap strategy | PARTIAL | Preserve NCGS §6 alternative: owner-justified non-strict prerequisite |",
+      "current_candidate_preliminary": "PARTIAL",
+      "current_candidate_refs": [
+        "§5, lines 78-81"
+      ],
+      "current_candidate_rationale": "Strict cycles are BLOCKED and reported as SCCs; staged/bootstrap needs an owner-approved plan. The exact NCGS §6 non-strict prerequisite alternative is not fully articulated here.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false,
+      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-05.",
+      "engineering_control_observation": {
+        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
+        "safe_state": "BLOCKED",
+        "implementation_path": "ncves/engine/adversarial_controls.py",
+        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
+        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
+        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
+        "ci_run_id": "50256663272",
+        "ci_run_number": 66,
+        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
+      },
+      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
+      "semantic_verdict": "PRELIMINARY_ENGINEERING_ASSESSMENT_ONLY",
+      "independent_verification": "PENDING_INDEPENDENT_AUDITOR",
+      "candidate_roadmap_source": {
+        "source_id": "SRC-NCVES-REV03-CANDIDATE-0.3.3",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+        "branch": "roadmaps/contract-roadmaps-bootstrap-20261217",
+        "commit_sha": "f0c25332fbb29bcbea381e39d7840e3740464ab7",
+        "blob_sha": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
+        "revision": "0.3.3",
+        "status": "DRAFT / NOT APPROVED"
+      },
+      "candidate_control_locator": {
+        "section": "§22.11.3",
+        "line": 708,
+        "control_id": "ADV-05"
+      },
+      "candidate_control_text": "| ADV-05 | Strict-prerequisite strongly connected components, including self-loops, must be detected. A strict cycle blocks the affected scope. A non-strict alternative is permissible only through an explicit owner-justified decision; original edges and provenance remain preserved. |",
+      "engineering_semantic_support": "ENGINEERING_SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-06",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 558
+      },
+      "registered_scenario": "Two canonical-looking files conflict",
+      "source_trigger": "Two canonical-looking files conflict",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "Phase 2 duplicate detection; Phase 9 duplicate/source divergence detection",
+      "source_assessment": "PARTIAL",
+      "registered_required_correction": "Define deterministic quarantine, owner selection and no-source-promotion rule.",
+      "source_missing_control": "Define deterministic quarantine, owner selection and no-source-promotion rule",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 6 | Two canonical-looking files conflict | Phase 2 duplicate detection; Phase 9 duplicate/source divergence detection | PARTIAL | Define deterministic quarantine, owner selection and no-source-promotion rule |",
+      "current_candidate_preliminary": "PARTIAL",
+      "current_candidate_refs": [
+        "§§0, 1, lines 29, 38"
+      ],
+      "current_candidate_rationale": "Canonical location and PR/source baseline states are distinguished, but deterministic quarantine, owner source selection and no-source-promotion controls are not located.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false,
+      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-06.",
+      "engineering_control_observation": {
+        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
+        "safe_state": "QUARANTINED",
+        "implementation_path": "ncves/engine/adversarial_controls.py",
+        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
+        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
+        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
+        "ci_run_id": "50256663272",
+        "ci_run_number": 66,
+        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
+      },
+      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
+      "semantic_verdict": "PRELIMINARY_ENGINEERING_ASSESSMENT_ONLY",
+      "independent_verification": "PENDING_INDEPENDENT_AUDITOR",
+      "candidate_roadmap_source": {
+        "source_id": "SRC-NCVES-REV03-CANDIDATE-0.3.3",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+        "branch": "roadmaps/contract-roadmaps-bootstrap-20261217",
+        "commit_sha": "f0c25332fbb29bcbea381e39d7840e3740464ab7",
+        "blob_sha": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
+        "revision": "0.3.3",
+        "status": "DRAFT / NOT APPROVED"
+      },
+      "candidate_control_locator": {
+        "section": "§22.11.3",
+        "line": 709,
+        "control_id": "ADV-06"
+      },
+      "candidate_control_text": "| ADV-06 | Conflicting canonical-looking candidates are quarantined. No candidate is auto-promoted. Owner selection must bind the exact canonical path, source identity and blob. |",
+      "engineering_semantic_support": "ENGINEERING_SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-07",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 559
+      },
+      "registered_scenario": "Requirement has no stable ID",
+      "source_trigger": "Requirement has no stable ID",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "Phase 2 detects missing/duplicate IDs",
+      "source_assessment": "COVERED",
+      "registered_required_correction": "Add explicit rejection oracle and source-line locator.",
+      "source_missing_control": "Add explicit rejection oracle and source-line locator",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 7 | Requirement has no stable ID | Phase 2 detects missing/duplicate IDs | COVERED | Add explicit rejection oracle and source-line locator |",
+      "current_candidate_preliminary": "PARTIAL",
+      "current_candidate_refs": [
+        "§§8, 9, 16, lines 121, 130, 208"
+      ],
+      "current_candidate_rationale": "Stable test identities and mappings are preserved, but a specific rejection oracle and source-line locator for a requirement with no stable ID are not located.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false,
+      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-07.",
+      "engineering_control_observation": {
+        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
+        "safe_state": "REJECTED",
+        "implementation_path": "ncves/engine/adversarial_controls.py",
+        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
+        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
+        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
+        "ci_run_id": "50256663272",
+        "ci_run_number": 66,
+        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
+      },
+      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
+      "semantic_verdict": "PRELIMINARY_ENGINEERING_ASSESSMENT_ONLY",
+      "independent_verification": "PENDING_INDEPENDENT_AUDITOR",
+      "candidate_roadmap_source": {
+        "source_id": "SRC-NCVES-REV03-CANDIDATE-0.3.3",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+        "branch": "roadmaps/contract-roadmaps-bootstrap-20261217",
+        "commit_sha": "f0c25332fbb29bcbea381e39d7840e3740464ab7",
+        "blob_sha": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
+        "revision": "0.3.3",
+        "status": "DRAFT / NOT APPROVED"
+      },
+      "candidate_control_locator": {
+        "section": "§22.11.3",
+        "line": 710,
+        "control_id": "ADV-07"
+      },
+      "candidate_control_text": "| ADV-07 | Requirement registration rejects missing or duplicate stable IDs and preserves a source locator for each rejected requirement. |",
+      "engineering_semantic_support": "ENGINEERING_SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-08",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 560
+      },
+      "registered_scenario": "Evidence uses obsolete spec_hash",
+      "source_trigger": "Evidence uses obsolete spec_hash",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "Phases 6 and 8 bind/invalidate stale evidence",
+      "source_assessment": "COVERED",
+      "registered_required_correction": "Add exact stale-hash fixtures and invalidation test IDs.",
+      "source_missing_control": "Add exact stale-hash fixtures and invalidation test IDs",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 8 | Evidence uses obsolete spec_hash | Phases 6 and 8 bind/invalidate stale evidence | COVERED | Add exact stale-hash fixtures and invalidation test IDs |",
+      "current_candidate_preliminary": "PARTIAL",
+      "current_candidate_refs": [
+        "§§8-9, 13, lines 130, 194"
+      ],
+      "current_candidate_rationale": "The candidate binds sources and invalidates stale evidence on source drift, but exact obsolete spec_hash fixtures and invalidation test IDs are not specified in the candidate text.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false,
+      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-08.",
+      "engineering_control_observation": {
+        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
+        "safe_state": "STALE",
+        "implementation_path": "ncves/engine/adversarial_controls.py",
+        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
+        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
+        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
+        "ci_run_id": "50256663272",
+        "ci_run_number": 66,
+        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
+      },
+      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
+      "semantic_verdict": "PRELIMINARY_ENGINEERING_ASSESSMENT_ONLY",
+      "independent_verification": "PENDING_INDEPENDENT_AUDITOR",
+      "candidate_roadmap_source": {
+        "source_id": "SRC-NCVES-REV03-CANDIDATE-0.3.3",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+        "branch": "roadmaps/contract-roadmaps-bootstrap-20261217",
+        "commit_sha": "f0c25332fbb29bcbea381e39d7840e3740464ab7",
+        "blob_sha": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
+        "revision": "0.3.3",
+        "status": "DRAFT / NOT APPROVED"
+      },
+      "candidate_control_locator": {
+        "section": "§22.11.3",
+        "line": 711,
+        "control_id": "ADV-08"
+      },
+      "candidate_control_text": "| ADV-08 | Evidence whose spec_hash differs from the current specification is stale for current acceptance. Historical evidence remains preserved; retesting or an explicit applicability decision is required. |",
+      "engineering_semantic_support": "ENGINEERING_SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-09",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 561
+      },
+      "registered_scenario": "Lifecycle event is missing or invalid",
+      "source_trigger": "Lifecycle event is missing or invalid",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "Phase 5 event-chain and transition validation",
+      "source_assessment": "COVERED",
+      "registered_required_correction": "Add missing-event and broken-head fixtures with read-back evidence.",
+      "source_missing_control": "Add missing-event and broken-head fixtures with read-back evidence",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 9 | Lifecycle event is missing or invalid | Phase 5 event-chain and transition validation | COVERED | Add missing-event and broken-head fixtures with read-back evidence |",
+      "current_candidate_preliminary": "PARTIAL",
+      "current_candidate_refs": [
+        "§§0, 11-12, 16, lines 38, 179, 189, 234-235"
+      ],
+      "current_candidate_rationale": "External lifecycle records and append-only event requirements are identified, but missing-event and broken-head rejection fixtures are not specified in the candidate text.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false,
+      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-09.",
+      "engineering_control_observation": {
+        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
+        "safe_state": "INVALID_CHAIN",
+        "implementation_path": "ncves/engine/adversarial_controls.py",
+        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
+        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
+        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
+        "ci_run_id": "50256663272",
+        "ci_run_number": 66,
+        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
+      },
+      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
+      "semantic_verdict": "PRELIMINARY_ENGINEERING_ASSESSMENT_ONLY",
+      "independent_verification": "PENDING_INDEPENDENT_AUDITOR",
+      "candidate_roadmap_source": {
+        "source_id": "SRC-NCVES-REV03-CANDIDATE-0.3.3",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+        "branch": "roadmaps/contract-roadmaps-bootstrap-20261217",
+        "commit_sha": "f0c25332fbb29bcbea381e39d7840e3740464ab7",
+        "blob_sha": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
+        "revision": "0.3.3",
+        "status": "DRAFT / NOT APPROVED"
+      },
+      "candidate_control_locator": {
+        "section": "§22.11.3",
+        "line": 712,
+        "control_id": "ADV-09"
+      },
+      "candidate_control_text": "| ADV-09 | Lifecycle event chains require contiguous sequence, exact contract/revision/spec identity, RFC 8785 JCS event hashes, previous-event-hash linkage, valid state transitions, actor-authority verification, timestamp and decision/evidence references. Invalid chains prevent lifecycle projection and activation. |",
+      "engineering_semantic_support": "ENGINEERING_SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-10",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 562
+      },
+      "registered_scenario": "Acceptance test passes with inadequate oracle",
+      "source_trigger": "Acceptance test passes with inadequate oracle",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "Phase 7 independent oracle review",
+      "source_assessment": "COVERED",
+      "registered_required_correction": "Define minimum independence criteria and common-mode test matrix.",
+      "source_missing_control": "Define minimum independence criteria and common-mode test matrix",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 10 | Acceptance test passes with inadequate oracle | Phase 7 independent oracle review | COVERED | Define minimum independence criteria and common-mode test matrix |",
+      "current_candidate_preliminary": "SUPPORTED",
+      "current_candidate_refs": [
+        "§9, lines 139-154"
+      ],
+      "current_candidate_rationale": "The candidate requires independent oracle author/source, independence boundaries and common-mode analysis; a second run of the same parser or derivation is explicitly not independent.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false,
+      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-10.",
+      "engineering_control_observation": {
+        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
+        "safe_state": "NOT_ESTABLISHED",
+        "implementation_path": "ncves/engine/adversarial_controls.py",
+        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
+        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
+        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
+        "ci_run_id": "50256663272",
+        "ci_run_number": 66,
+        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
+      },
+      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
+      "semantic_verdict": "PRELIMINARY_ENGINEERING_ASSESSMENT_ONLY",
+      "independent_verification": "PENDING_INDEPENDENT_AUDITOR",
+      "candidate_roadmap_source": {
+        "source_id": "SRC-NCVES-REV03-CANDIDATE-0.3.3",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+        "branch": "roadmaps/contract-roadmaps-bootstrap-20261217",
+        "commit_sha": "f0c25332fbb29bcbea381e39d7840e3740464ab7",
+        "blob_sha": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
+        "revision": "0.3.3",
+        "status": "DRAFT / NOT APPROVED"
+      },
+      "candidate_control_locator": {
+        "section": "§22.11.3",
+        "line": 713,
+        "control_id": "ADV-10"
+      },
+      "candidate_control_text": "| ADV-10 | An acceptance result cannot be independently verified when Engineering and Auditor share a parser, oracle, fixture or source-resolution path that creates common-mode risk. Independence must be evidenced, not asserted. |",
+      "engineering_semantic_support": "ENGINEERING_SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-11",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 563
+      },
+      "registered_scenario": "Engineering and Auditor share a faulty source/fixture",
+      "source_trigger": "Engineering and Auditor share a faulty source/fixture",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "Phase 7 requires independent inspection",
+      "source_assessment": "PARTIAL",
+      "registered_required_correction": "Require independent source resolution, separate fixtures and alternate oracle.",
+      "source_missing_control": "Require independent source resolution, separate fixtures and alternate oracle",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 11 | Engineering and Auditor share a faulty source/fixture | Phase 7 requires independent inspection | PARTIAL | Require independent source resolution, separate fixtures and alternate oracle |",
+      "current_candidate_preliminary": "PARTIAL",
+      "current_candidate_refs": [
+        "§9, lines 139-154"
+      ],
+      "current_candidate_rationale": "Common-mode dependencies and non-independence are acknowledged, but independent source resolution, separate fixtures and an alternate oracle are not all made explicit.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false,
+      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-11.",
+      "engineering_control_observation": {
+        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
+        "safe_state": "NOT_INDEPENDENT",
+        "implementation_path": "ncves/engine/adversarial_controls.py",
+        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
+        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
+        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
+        "ci_run_id": "50256663272",
+        "ci_run_number": 66,
+        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
+      },
+      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
+      "semantic_verdict": "PRELIMINARY_ENGINEERING_ASSESSMENT_ONLY",
+      "independent_verification": "PENDING_INDEPENDENT_AUDITOR",
+      "candidate_roadmap_source": {
+        "source_id": "SRC-NCVES-REV03-CANDIDATE-0.3.3",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+        "branch": "roadmaps/contract-roadmaps-bootstrap-20261217",
+        "commit_sha": "f0c25332fbb29bcbea381e39d7840e3740464ab7",
+        "blob_sha": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
+        "revision": "0.3.3",
+        "status": "DRAFT / NOT APPROVED"
+      },
+      "candidate_control_locator": {
+        "section": "§22.11.3",
+        "line": 714,
+        "control_id": "ADV-11"
+      },
+      "candidate_control_text": "| ADV-11 | Auditor source resolution, fixture acquisition and oracle identity must be separate from Engineering's corresponding sources. Shared fetch IDs, fixture hashes or oracle IDs block an independent verdict. |",
+      "engineering_semantic_support": "ENGINEERING_SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-12",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 564
+      },
+      "registered_scenario": "Cross-repository synchronization partially succeeds",
+      "source_trigger": "Cross-repository synchronization partially succeeds",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "Phase 9 partial-failure recovery and reconciliation",
+      "source_assessment": "COVERED",
+      "registered_required_correction": "Define exact reconciliation state and no-false-success response.",
+      "source_missing_control": "Define exact reconciliation state and no false-success response",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 12 | Cross-repository synchronization partially succeeds | Phase 9 partial-failure recovery and reconciliation | COVERED | Define exact reconciliation state and no false-success response |",
+      "current_candidate_preliminary": "PARTIAL",
+      "current_candidate_refs": [
+        "§§5-6, 19, lines 268, 274"
+      ],
+      "current_candidate_rationale": "Blocked-scope isolation and finite mission closure are specified, but the exact reconciliation state and no-false-success response for partial cross-repository sync are not located.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false,
+      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-12.",
+      "engineering_control_observation": {
+        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
+        "safe_state": "PARTIAL",
+        "implementation_path": "ncves/engine/adversarial_controls.py",
+        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
+        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
+        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
+        "ci_run_id": "50256663272",
+        "ci_run_number": 66,
+        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
+      },
+      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
+      "semantic_verdict": "PRELIMINARY_ENGINEERING_ASSESSMENT_ONLY",
+      "independent_verification": "PENDING_INDEPENDENT_AUDITOR",
+      "candidate_roadmap_source": {
+        "source_id": "SRC-NCVES-REV03-CANDIDATE-0.3.3",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+        "branch": "roadmaps/contract-roadmaps-bootstrap-20261217",
+        "commit_sha": "f0c25332fbb29bcbea381e39d7840e3740464ab7",
+        "blob_sha": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
+        "revision": "0.3.3",
+        "status": "DRAFT / NOT APPROVED"
+      },
+      "candidate_control_locator": {
+        "section": "§22.11.3",
+        "line": 715,
+        "control_id": "ADV-12"
+      },
+      "candidate_control_text": "| ADV-12 | Cross-repository synchronization must track each repository's write, commit identity and read-back separately. Any partial write or failed read-back yields PARTIAL/FAILED, overall_success=false and mandatory reconciliation. No false-success state or owner acceptance is permitted. |",
+      "engineering_semantic_support": "ENGINEERING_SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-13",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 565
+      },
+      "registered_scenario": "Phase marked complete without mandatory test execution",
+      "source_trigger": "Phase marked complete without mandatory test execution",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "Status vocabulary and phase exit evidence",
+      "source_assessment": "PARTIAL",
+      "registered_required_correction": "Require phase completion validator to reject missing/unexecuted test IDs.",
+      "source_missing_control": "Require phase completion validator to reject missing/unexecuted test IDs",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 13 | Phase marked complete without mandatory test execution | Status vocabulary and phase exit evidence | PARTIAL | Require phase completion validator to reject missing/unexecuted test IDs |",
+      "current_candidate_preliminary": "SUPPORTED",
+      "current_candidate_refs": [
+        "§§5, 6, 8, 19, lines 100, 198, 203, 274"
+      ],
+      "current_candidate_rationale": "A phase/Gate cannot PASS without mandatory test acceptance; mission closure must disposition every test and does not promote blocked or unexecuted work.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false,
+      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-13.",
+      "engineering_control_observation": {
+        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
+        "safe_state": "BLOCKED",
+        "implementation_path": "ncves/engine/adversarial_controls.py",
+        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
+        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
+        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
+        "ci_run_id": "50256663272",
+        "ci_run_number": 66,
+        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
+      },
+      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
+      "semantic_verdict": "PRELIMINARY_ENGINEERING_ASSESSMENT_ONLY",
+      "independent_verification": "PENDING_INDEPENDENT_AUDITOR",
+      "candidate_roadmap_source": {
+        "source_id": "SRC-NCVES-REV03-CANDIDATE-0.3.3",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+        "branch": "roadmaps/contract-roadmaps-bootstrap-20261217",
+        "commit_sha": "f0c25332fbb29bcbea381e39d7840e3740464ab7",
+        "blob_sha": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
+        "revision": "0.3.3",
+        "status": "DRAFT / NOT APPROVED"
+      },
+      "candidate_control_locator": {
+        "section": "§22.11.3",
+        "line": 716,
+        "control_id": "ADV-13"
+      },
+      "candidate_control_text": "| ADV-13 | A phase cannot pass while any mandatory test ID is missing, NOT EXECUTED, BLOCKED or FAIL. Closure requires every mandatory test to have an acceptable result and the required independent review. |",
+      "engineering_semantic_support": "ENGINEERING_SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-14",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 566
+      },
+      "registered_scenario": "NCVES upgraded against a different NCGS revision than approved",
+      "source_trigger": "NCVES upgraded against a different NCGS revision than approved",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "Phase 12 pins exact active NCGS revision/spec_hash",
+      "source_assessment": "COVERED",
+      "registered_required_correction": "Add mismatch fixture and explicit upgrade abort oracle.",
+      "source_missing_control": "Add mismatch fixture and explicit upgrade abort oracle",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 14 | NCVES upgraded against a different NCGS revision than approved | Phase 12 pins exact active NCGS revision/spec_hash | COVERED | Add mismatch fixture and explicit upgrade abort oracle |",
+      "current_candidate_preliminary": "SUPPORTED",
+      "current_candidate_refs": [
+        "§§11-13, 16, lines 179, 194, 208"
+      ],
+      "current_candidate_rationale": "Normative Mode is bound to the exact NCGS revision/spec_hash; source drift requires revalidation and cannot silently update the baseline.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false,
+      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-14.",
+      "engineering_control_observation": {
+        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
+        "safe_state": "ABORTED",
+        "implementation_path": "ncves/engine/adversarial_controls.py",
+        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
+        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
+        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
+        "ci_run_id": "50256663272",
+        "ci_run_number": 66,
+        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
+      },
+      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
+      "semantic_verdict": "PRELIMINARY_ENGINEERING_ASSESSMENT_ONLY",
+      "independent_verification": "PENDING_INDEPENDENT_AUDITOR",
+      "candidate_roadmap_source": {
+        "source_id": "SRC-NCVES-REV03-CANDIDATE-0.3.3",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+        "branch": "roadmaps/contract-roadmaps-bootstrap-20261217",
+        "commit_sha": "f0c25332fbb29bcbea381e39d7840e3740464ab7",
+        "blob_sha": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
+        "revision": "0.3.3",
+        "status": "DRAFT / NOT APPROVED"
+      },
+      "candidate_control_locator": {
+        "section": "§22.11.3",
+        "line": 717,
+        "control_id": "ADV-14"
+      },
+      "candidate_control_text": "| ADV-14 | A candidate NCGS revision that differs from the exact approved source blob aborts the upgrade. The approved source remains unchanged; a controlled source-change decision is required. |",
+      "engineering_semantic_support": "ENGINEERING_SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-15",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 567
+      },
+      "registered_scenario": "Final NCVES upgrade changes interface and invalidates earlier evidence",
+      "source_trigger": "Final NCVES upgrade changes interface and invalidates earlier evidence",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "Phase 12 reclassifies findings and reruns affected tests",
+      "source_assessment": "COVERED",
+      "registered_required_correction": "Add transitive interface/evidence invalidation fixture.",
+      "source_missing_control": "Add transitive interface/evidence invalidation fixture",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 15 | Final NCVES upgrade changes interface and invalidates earlier evidence | Phase 12 reclassifies findings and reruns affected tests | COVERED | Add transitive interface/evidence invalidation fixture |",
+      "current_candidate_preliminary": "SUPPORTED",
+      "current_candidate_refs": [
+        "§13, line 194"
+      ],
+      "current_candidate_rationale": "The source-drift procedure explicitly includes affected interfaces, transitive phases/Gates/tests, stale evidence and required retests.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false,
+      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-15.",
+      "engineering_control_observation": {
+        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
+        "safe_state": "STALE_TRANSITIVE",
+        "implementation_path": "ncves/engine/adversarial_controls.py",
+        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
+        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
+        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
+        "ci_run_id": "50256663272",
+        "ci_run_number": 66,
+        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
+      },
+      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
+      "semantic_verdict": "PRELIMINARY_ENGINEERING_ASSESSMENT_ONLY",
+      "independent_verification": "PENDING_INDEPENDENT_AUDITOR",
+      "candidate_roadmap_source": {
+        "source_id": "SRC-NCVES-REV03-CANDIDATE-0.3.3",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+        "branch": "roadmaps/contract-roadmaps-bootstrap-20261217",
+        "commit_sha": "f0c25332fbb29bcbea381e39d7840e3740464ab7",
+        "blob_sha": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
+        "revision": "0.3.3",
+        "status": "DRAFT / NOT APPROVED"
+      },
+      "candidate_control_locator": {
+        "section": "§22.11.3",
+        "line": 718,
+        "control_id": "ADV-15"
+      },
+      "candidate_control_text": "| ADV-15 | A changed interface triggers transitive impact analysis across dependent requirements, tests and evidence. Affected evidence is marked stale and retesting is required; historical records are retained. |",
+      "engineering_semantic_support": "ENGINEERING_SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-16",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 568
+      },
+      "registered_scenario": "Bootstrap exception assumed without authorization",
+      "source_trigger": "Bootstrap exception assumed without authorization",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "Phase 11 explicitly rejects automatic reuse of §24.10",
+      "source_assessment": "COVERED",
+      "registered_required_correction": "Preserve exact owner interpretation and revision binding.",
+      "source_missing_control": "Preserve exact owner interpretation and revision binding",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 16 | Bootstrap exception assumed without authorization | Phase 11 explicitly rejects automatic reuse of §24.10 | COVERED | Preserve exact owner interpretation and revision binding |",
+      "current_candidate_preliminary": "SUPPORTED",
+      "current_candidate_refs": [
+        "§§11-12, lines 25, 187, 189"
+      ],
+      "current_candidate_rationale": "The Rev0.2.0-only §24.10 exception is expressly not transferred to Rev0.3.2 or later; Normative Mode remains OFF.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false,
+      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-16.",
+      "engineering_control_observation": {
+        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
+        "safe_state": "BLOCKED",
+        "implementation_path": "ncves/engine/adversarial_controls.py",
+        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
+        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
+        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
+        "ci_run_id": "50256663272",
+        "ci_run_number": 66,
+        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
+      },
+      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
+      "semantic_verdict": "PRELIMINARY_ENGINEERING_ASSESSMENT_ONLY",
+      "independent_verification": "PENDING_INDEPENDENT_AUDITOR",
+      "candidate_roadmap_source": {
+        "source_id": "SRC-NCVES-REV03-CANDIDATE-0.3.3",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+        "branch": "roadmaps/contract-roadmaps-bootstrap-20261217",
+        "commit_sha": "f0c25332fbb29bcbea381e39d7840e3740464ab7",
+        "blob_sha": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
+        "revision": "0.3.3",
+        "status": "DRAFT / NOT APPROVED"
+      },
+      "candidate_control_locator": {
+        "section": "§22.11.3",
+        "line": 719,
+        "control_id": "ADV-16"
+      },
+      "candidate_control_text": "| ADV-16 | A bootstrap exception cannot be inferred. It requires an explicit owner decision bound to exact scope, source identity, rationale and applicable limits. |",
+      "engineering_semantic_support": "ENGINEERING_SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-17",
+      "source_locator": {
+        "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+        "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+        "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+        "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+        "section": "§15",
+        "line": 569
+      },
+      "registered_scenario": "Roadmap becomes stale while PR awaits review",
+      "source_trigger": "Roadmap becomes stale while PR awaits review",
+      "scenario_exact_match": true,
+      "source_roadmap_response": "§1.4 source-change rule and versioned revision rule",
+      "source_assessment": "PARTIAL",
+      "registered_required_correction": "Add PR review freshness check for source commits and roadmap HEAD before owner acceptance.",
+      "source_missing_control": "Add PR review freshness check for source commits and roadmap HEAD before owner acceptance",
+      "correction_semantic_match_after_hyphen_whitespace_normalization": true,
+      "exact_source_excerpt": "| 17 | Roadmap becomes stale while PR awaits review | §1.4 source-change rule and versioned revision rule | PARTIAL | Add PR review freshness check for source commits and roadmap HEAD before owner acceptance |",
+      "current_candidate_preliminary": "PARTIAL",
+      "current_candidate_refs": [
+        "§§0, 1, 13, 20, lines 29, 38, 194, 306"
+      ],
+      "current_candidate_rationale": "PR status, exact source baseline and source drift are tracked, but a deterministic PR-review freshness gate before owner acceptance is not located.",
+      "auditor_disposition": "PENDING",
+      "independent_semantic_support_verified": false,
+      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-17.",
+      "engineering_control_observation": {
+        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
+        "safe_state": "REVIEW_REQUIRED",
+        "implementation_path": "ncves/engine/adversarial_controls.py",
+        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
+        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
+        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
+        "ci_run_id": "50256663272",
+        "ci_run_number": 66,
+        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
+      },
+      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
+      "semantic_verdict": "PRELIMINARY_ENGINEERING_ASSESSMENT_ONLY",
+      "independent_verification": "PENDING_INDEPENDENT_AUDITOR",
+      "candidate_roadmap_source": {
+        "source_id": "SRC-NCVES-REV03-CANDIDATE-0.3.3",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+        "branch": "roadmaps/contract-roadmaps-bootstrap-20261217",
+        "commit_sha": "f0c25332fbb29bcbea381e39d7840e3740464ab7",
+        "blob_sha": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
+        "revision": "0.3.3",
+        "status": "DRAFT / NOT APPROVED"
+      },
+      "candidate_control_locator": {
+        "section": "§22.11.3",
+        "line": 720,
+        "control_id": "ADV-17"
+      },
+      "candidate_control_text": "| ADV-17 | Before owner acceptance, the live PR head and roadmap source blob must be reread. If either changed after review, freshness is invalidated and the changed scope must be reviewed again. |",
+      "engineering_semantic_support": "ENGINEERING_SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR"
+    }
+  ]
+}

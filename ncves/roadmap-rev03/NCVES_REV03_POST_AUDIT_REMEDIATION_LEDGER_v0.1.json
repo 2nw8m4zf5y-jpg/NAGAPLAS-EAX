@@ -1,0 +1,99 @@
+{
+  "ledger_id": "NCVES-REV033-POST-AUDIT-REMEDIATION-LEDGER-001",
+  "revision": "0.1",
+  "classification": "NON_NORMATIVE_APPEND_ONLY_REMEDIATION_LEDGER",
+  "mission_id": "NCVES-REV033-POST-AUDIT-REMEDIATION-001",
+  "baseline": {
+    "audit_report": "NAGAPLAS_AUDIT_HANDOFF.md",
+    "audit_report_sha256": "863b85ed1304fa0f1391355fd4109f2da097407f9052b536ce1584711b3d9e53",
+    "audit_mission_id": "NCVES-REV033-INDEPENDENT-VERIFICATION-003",
+    "audit_verdict": "BLOCKED / NOT PASSED"
+  },
+  "scope": [
+    "ADV-01 post-freeze change-control package",
+    "Documents PR #8 §22.7 non-normative synchronization addendum"
+  ],
+  "entries": [
+    {
+      "id": "ADV-01",
+      "finding": "AUD-01 / AUD-ADV01-SOURCE-MISMATCH",
+      "status": "CR_AND_SUCCESSOR_CANDIDATE_PREPARED_PENDING_CI_AND_OWNER_DECISION",
+      "artifact_paths": [
+        "ncves/roadmap-rev03/NCVES_REV03_ADV01_CHANGE_REQUEST_001.md",
+        "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.3_CANDIDATE.json",
+        "ncves/roadmap-rev03/NCVES_REV03_ADV01_CHANGE_TRACEABILITY_v0.1.json"
+      ],
+      "owner_decision": "PENDING",
+      "independent_auditor_review": "REQUIRED"
+    },
+    {
+      "id": "AUD-07",
+      "finding": "Documents PR #8 §22.7 stale evidence",
+      "status": "SYNCHRONIZATION_ADDENDUM_PENDING",
+      "target_repository": "2nw8m4zf5y-jpg/Documents",
+      "target_pr": 8,
+      "owner_decision": "NON_NORMATIVE_FACTUAL_ADDENDUM; OWNER REVIEW REQUIRED"
+    },
+    {
+      "id": "AUD-03",
+      "finding": "Auditor review_packet() hardcodes NOT MATERIALIZED / NOT EXECUTED",
+      "status": "OPEN / PRESERVED / OUT OF SCOPE",
+      "root_cause": "Generator does not derive per-test fixture/execution fields from validated fixture inventory and functional execution report.",
+      "false_blocked_risk": "A materialized/executed DEP-01 case can be misrepresented as not materialized/not executed, causing false BLOCKED/readiness conclusions.",
+      "required_future_treatment": "Derive packet fields from validated live inventory/report or explicitly label packet as frozen-baseline-only. No generator correction is included in this mission."
+    }
+  ],
+  "preserved_audit_totals": {
+    "tests_total": 250,
+    "structural_preflight": "250/250 PASS",
+    "functional_execution": "1/250",
+    "not_executed": "249/250",
+    "functional_pass": 0,
+    "independent_verification_ci": "0/250",
+    "independent_verification_audit": "1/250",
+    "locator": {
+      "supported": 2,
+      "partially_supported": 13,
+      "not_supported": 1,
+      "source_mismatch": 1,
+      "unknown": 0
+    },
+    "fixtures": {
+      "materialized": 1,
+      "missing_concrete": 167,
+      "templates": 82,
+      "invalid": 0
+    },
+    "ci25": {
+      "runner_regression": "28/28",
+      "registry_integration": "31/31",
+      "strict_preflight": "250/250",
+      "functional_execution": "1/250",
+      "oracle_result": null
+    }
+  },
+  "open_findings": [
+    "AUD-02",
+    "AUD-03",
+    "AUD-04",
+    "AUD-05",
+    "AUD-06",
+    "AUD-07",
+    "ADV-12",
+    "13 partial locator claims",
+    "1 unsupported locator claim",
+    "21 phase/gate specifications requiring clarification",
+    "91 engineering-specified cases pending Auditor review",
+    "138 NCGS obligation cases pending semantic review"
+  ],
+  "governance": {
+    "canonical_ncgs_modified": false,
+    "frozen_rev032_modified": false,
+    "main_modified": false,
+    "pr163_merged": false,
+    "pr8_merged": false,
+    "normative_mode": "OFF",
+    "phase_gate_passes": 0,
+    "owner_acceptance": "NOT GRANTED"
+  }
+}

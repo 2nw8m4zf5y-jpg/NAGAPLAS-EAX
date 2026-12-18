@@ -1,0 +1,3648 @@
+{
+  "schema_version": "1.0",
+  "artifact_id": "NCGS_REV0.3.2_CANDIDATE_DISPOSITION_CROSSWALK",
+  "revision": "0.1",
+  "classification": "NON_NORMATIVE_RESEARCH / NOT_INDEPENDENTLY_REVIEWED",
+  "source_baseline": {
+    "repository": "2nw8m4zf5y-jpg/Documents",
+    "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+    "revision": "0.3.2",
+    "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+    "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
+  },
+  "frozen_test_register": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json",
+    "blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+    "test_count": 250
+  },
+  "atomization": {
+    "path": "ncves/research-mode/ncgs-rev0.3.2/NCGS_REV0.3.2_REQUIREMENT_ATOMIZATION_v0.3.json",
+    "predecessor_blob_sha": "102764477766662cbe225ba687754716d2af9c8d",
+    "revision": "0.3"
+  },
+  "summary": {
+    "candidate_count": 138,
+    "provisional_atom_records": 283,
+    "all_candidate_test_ids_resolve": true,
+    "all_atom_ids_resolve_to_related_requirement_ids": true,
+    "independent_review": "PENDING"
+  },
+  "candidates": [
+    {
+      "candidate_id": "NCGS-OBL-0001",
+      "test_id": "NCVES-RM-NCGS-OBL-0001",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0002",
+        "NCGS-REQ-0003",
+        "NCGS-REQ-0004"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0002",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0003",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        },
+        {
+          "atom_id": "NCGS-REQ-0004",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0002",
+      "test_id": "NCVES-RM-NCGS-OBL-0002",
+      "candidate_disposition": "AMBIGUOUS_REVIEW_REQUIRED",
+      "original_normative_strength": "UNSPECIFIED_LOWERCASE_MODAL",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0005",
+        "NCGS-REQ-0006"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0005",
+          "atom_role": "AMBIGUOUS_REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0006",
+          "atom_role": "AMBIGUOUS_REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED_LOWERCASE_MODAL"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0003",
+      "test_id": "NCVES-RM-NCGS-OBL-0003",
+      "candidate_disposition": "ATOMIC_REQUIREMENT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0007"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0007",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0004",
+      "test_id": "NCVES-RM-NCGS-OBL-0004",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0008",
+        "NCGS-REQ-0009"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0008",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0009",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0005",
+      "test_id": "NCVES-RM-NCGS-OBL-0005",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0010",
+        "NCGS-REQ-0011"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0010",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0011",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0006",
+      "test_id": "NCVES-RM-NCGS-OBL-0006",
+      "candidate_disposition": "ATOMIC_REQUIREMENT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0012"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0012",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0007",
+      "test_id": "NCVES-RM-NCGS-OBL-0007",
+      "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0013"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0013",
+          "atom_role": "TABLE_OR_ENUMERATION_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0008",
+      "test_id": "NCVES-RM-NCGS-OBL-0008",
+      "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
+      "original_normative_strength": "SHOULD",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0014"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0014",
+          "atom_role": "TABLE_OR_ENUMERATION_CANDIDATE",
+          "normative_strength": "SHOULD"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0009",
+      "test_id": "NCVES-RM-NCGS-OBL-0009",
+      "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
+      "original_normative_strength": "MAY",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0015"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0015",
+          "atom_role": "TABLE_OR_ENUMERATION_CANDIDATE",
+          "normative_strength": "MAY"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0010",
+      "test_id": "NCVES-RM-NCGS-OBL-0010",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0016",
+        "NCGS-REQ-0017"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0016",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0017",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0011",
+      "test_id": "NCVES-RM-NCGS-OBL-0011",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0018",
+        "NCGS-REQ-0019"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0018",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0019",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0012",
+      "test_id": "NCVES-RM-NCGS-OBL-0012",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0020",
+        "NCGS-REQ-0021",
+        "NCGS-REQ-0022"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0020",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0021",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MAY"
+        },
+        {
+          "atom_id": "NCGS-REQ-0022",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0013",
+      "test_id": "NCVES-RM-NCGS-OBL-0013",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0023",
+        "NCGS-REQ-0024"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0023",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0024",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0014",
+      "test_id": "NCVES-RM-NCGS-OBL-0014",
+      "candidate_disposition": "ATOMIC_REQUIREMENT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0025"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0025",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0015",
+      "test_id": "NCVES-RM-NCGS-OBL-0015",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0026",
+        "NCGS-REQ-0027",
+        "NCGS-REQ-0028",
+        "NCGS-REQ-0029"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0026",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0027",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0028",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0029",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0016",
+      "test_id": "NCVES-RM-NCGS-OBL-0016",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0030",
+        "NCGS-REQ-0031"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0030",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0031",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0017",
+      "test_id": "NCVES-RM-NCGS-OBL-0017",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0032",
+        "NCGS-REQ-0033"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0032",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0033",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0018",
+      "test_id": "NCVES-RM-NCGS-OBL-0018",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0034",
+        "NCGS-REQ-0035"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0034",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0035",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0019",
+      "test_id": "NCVES-RM-NCGS-OBL-0019",
+      "candidate_disposition": "ATOMIC_REQUIREMENT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0036"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0036",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0020",
+      "test_id": "NCVES-RM-NCGS-OBL-0020",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST NOT",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0037",
+        "NCGS-REQ-0038"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0037",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        },
+        {
+          "atom_id": "NCGS-REQ-0038",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0021",
+      "test_id": "NCVES-RM-NCGS-OBL-0021",
+      "candidate_disposition": "INFORMATIVE_OR_NONREQUIREMENT",
+      "original_normative_strength": "UNSPECIFIED",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0039",
+        "NCGS-REQ-0040"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0039",
+          "atom_role": "CONTEXT_ONLY",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0040",
+          "atom_role": "CONTEXT_ONLY",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0022",
+      "test_id": "NCVES-RM-NCGS-OBL-0022",
+      "candidate_disposition": "ATOMIC_REQUIREMENT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0041"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0041",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0023",
+      "test_id": "NCVES-RM-NCGS-OBL-0023",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0042",
+        "NCGS-REQ-0043"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0042",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0043",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0024",
+      "test_id": "NCVES-RM-NCGS-OBL-0024",
+      "candidate_disposition": "ATOMIC_REQUIREMENT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0044"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0044",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0025",
+      "test_id": "NCVES-RM-NCGS-OBL-0025",
+      "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
+      "original_normative_strength": "UNSPECIFIED",
+      "ambiguity_flag": true,
+      "atom_ids": [],
+      "atom_roles": [],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0026",
+      "test_id": "NCVES-RM-NCGS-OBL-0026",
+      "candidate_disposition": "AMBIGUOUS_REVIEW_REQUIRED",
+      "original_normative_strength": "UNSPECIFIED_LOWERCASE_MODAL",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0045"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0045",
+          "atom_role": "AMBIGUOUS_REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED_LOWERCASE_MODAL"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0027",
+      "test_id": "NCVES-RM-NCGS-OBL-0027",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST NOT",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0046",
+        "NCGS-REQ-0047"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0046",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        },
+        {
+          "atom_id": "NCGS-REQ-0047",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0028",
+      "test_id": "NCVES-RM-NCGS-OBL-0028",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0048",
+        "NCGS-REQ-0049",
+        "NCGS-REQ-0050",
+        "NCGS-REQ-0051"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0048",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0049",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0050",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        },
+        {
+          "atom_id": "NCGS-REQ-0051",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0029",
+      "test_id": "NCVES-RM-NCGS-OBL-0029",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0052",
+        "NCGS-REQ-0053"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0052",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0053",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0030",
+      "test_id": "NCVES-RM-NCGS-OBL-0030",
+      "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
+      "original_normative_strength": "UNSPECIFIED",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0054"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0054",
+          "atom_role": "TABLE_OR_ENUMERATION_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0031",
+      "test_id": "NCVES-RM-NCGS-OBL-0031",
+      "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
+      "original_normative_strength": "UNSPECIFIED",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0055"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0055",
+          "atom_role": "TABLE_OR_ENUMERATION_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0032",
+      "test_id": "NCVES-RM-NCGS-OBL-0032",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST NOT",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0056",
+        "NCGS-REQ-0057"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0056",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        },
+        {
+          "atom_id": "NCGS-REQ-0057",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MAY"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0033",
+      "test_id": "NCVES-RM-NCGS-OBL-0033",
+      "candidate_disposition": "ATOMIC_REQUIREMENT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0058"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0058",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0034",
+      "test_id": "NCVES-RM-NCGS-OBL-0034",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST NOT",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0059",
+        "NCGS-REQ-0060"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0059",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        },
+        {
+          "atom_id": "NCGS-REQ-0060",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0035",
+      "test_id": "NCVES-RM-NCGS-OBL-0035",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST NOT",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0061",
+        "NCGS-REQ-0062"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0061",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        },
+        {
+          "atom_id": "NCGS-REQ-0062",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0036",
+      "test_id": "NCVES-RM-NCGS-OBL-0036",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MAY",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0063",
+        "NCGS-REQ-0064"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0063",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MAY"
+        },
+        {
+          "atom_id": "NCGS-REQ-0064",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0037",
+      "test_id": "NCVES-RM-NCGS-OBL-0037",
+      "candidate_disposition": "CONTEXT_ONLY_LEAD_IN",
+      "original_normative_strength": "UNSPECIFIED",
+      "ambiguity_flag": true,
+      "atom_ids": [],
+      "atom_roles": [],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0038",
+      "test_id": "NCVES-RM-NCGS-OBL-0038",
+      "candidate_disposition": "ATOMIC_REQUIREMENT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0065"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0065",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0039",
+      "test_id": "NCVES-RM-NCGS-OBL-0039",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST NOT",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0066",
+        "NCGS-REQ-0067"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0066",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        },
+        {
+          "atom_id": "NCGS-REQ-0067",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MAY"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0040",
+      "test_id": "NCVES-RM-NCGS-OBL-0040",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0068",
+        "NCGS-REQ-0069"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0068",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0069",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0041",
+      "test_id": "NCVES-RM-NCGS-OBL-0041",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST NOT",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0070",
+        "NCGS-REQ-0071"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0070",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        },
+        {
+          "atom_id": "NCGS-REQ-0071",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0042",
+      "test_id": "NCVES-RM-NCGS-OBL-0042",
+      "candidate_disposition": "ATOMIC_REQUIREMENT",
+      "original_normative_strength": "SHOULD",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0072"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0072",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "SHOULD"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0043",
+      "test_id": "NCVES-RM-NCGS-OBL-0043",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0073",
+        "NCGS-REQ-0074"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0073",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0074",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0044",
+      "test_id": "NCVES-RM-NCGS-OBL-0044",
+      "candidate_disposition": "CONTEXT_ONLY_LEAD_IN",
+      "original_normative_strength": "UNSPECIFIED",
+      "ambiguity_flag": true,
+      "atom_ids": [],
+      "atom_roles": [],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0045",
+      "test_id": "NCVES-RM-NCGS-OBL-0045",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MAY",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0075",
+        "NCGS-REQ-0076",
+        "NCGS-REQ-0077"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0075",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0076",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MAY"
+        },
+        {
+          "atom_id": "NCGS-REQ-0077",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0046",
+      "test_id": "NCVES-RM-NCGS-OBL-0046",
+      "candidate_disposition": "ATOMIC_REQUIREMENT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0078"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0078",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0047",
+      "test_id": "NCVES-RM-NCGS-OBL-0047",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST NOT",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0079",
+        "NCGS-REQ-0080",
+        "NCGS-REQ-0081"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0079",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0080",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        },
+        {
+          "atom_id": "NCGS-REQ-0081",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0048",
+      "test_id": "NCVES-RM-NCGS-OBL-0048",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0082",
+        "NCGS-REQ-0083",
+        "NCGS-REQ-0084"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0082",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0083",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0084",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0049",
+      "test_id": "NCVES-RM-NCGS-OBL-0049",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0085",
+        "NCGS-REQ-0086"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0085",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0086",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0050",
+      "test_id": "NCVES-RM-NCGS-OBL-0050",
+      "candidate_disposition": "ATOMIC_REQUIREMENT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0087"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0087",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0051",
+      "test_id": "NCVES-RM-NCGS-OBL-0051",
+      "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
+      "original_normative_strength": "UNSPECIFIED",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0088"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0088",
+          "atom_role": "TABLE_OR_ENUMERATION_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0052",
+      "test_id": "NCVES-RM-NCGS-OBL-0052",
+      "candidate_disposition": "ATOMIC_REQUIREMENT",
+      "original_normative_strength": "MUST NOT",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0089"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0089",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0053",
+      "test_id": "NCVES-RM-NCGS-OBL-0053",
+      "candidate_disposition": "ATOMIC_REQUIREMENT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0090"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0090",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0054",
+      "test_id": "NCVES-RM-NCGS-OBL-0054",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0091",
+        "NCGS-REQ-0092"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0091",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0092",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0055",
+      "test_id": "NCVES-RM-NCGS-OBL-0055",
+      "candidate_disposition": "ATOMIC_REQUIREMENT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0093"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0093",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0056",
+      "test_id": "NCVES-RM-NCGS-OBL-0056",
+      "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
+      "original_normative_strength": "UNSPECIFIED",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0094"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0094",
+          "atom_role": "TABLE_OR_ENUMERATION_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0057",
+      "test_id": "NCVES-RM-NCGS-OBL-0057",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST NOT",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0095",
+        "NCGS-REQ-0096"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0095",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        },
+        {
+          "atom_id": "NCGS-REQ-0096",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0058",
+      "test_id": "NCVES-RM-NCGS-OBL-0058",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MAY",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0097",
+        "NCGS-REQ-0098",
+        "NCGS-REQ-0099"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0097",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MAY"
+        },
+        {
+          "atom_id": "NCGS-REQ-0098",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0099",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0059",
+      "test_id": "NCVES-RM-NCGS-OBL-0059",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST NOT",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0100",
+        "NCGS-REQ-0101"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0100",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0101",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0060",
+      "test_id": "NCVES-RM-NCGS-OBL-0060",
+      "candidate_disposition": "ATOMIC_REQUIREMENT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0102"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0102",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0061",
+      "test_id": "NCVES-RM-NCGS-OBL-0061",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0103",
+        "NCGS-REQ-0104"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0103",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0104",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0062",
+      "test_id": "NCVES-RM-NCGS-OBL-0062",
+      "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0105"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0105",
+          "atom_role": "TABLE_OR_ENUMERATION_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0063",
+      "test_id": "NCVES-RM-NCGS-OBL-0063",
+      "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0106"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0106",
+          "atom_role": "TABLE_OR_ENUMERATION_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0064",
+      "test_id": "NCVES-RM-NCGS-OBL-0064",
+      "candidate_disposition": "ATOMIC_REQUIREMENT",
+      "original_normative_strength": "MAY",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0107"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0107",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MAY"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0065",
+      "test_id": "NCVES-RM-NCGS-OBL-0065",
+      "candidate_disposition": "ATOMIC_REQUIREMENT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0108"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0108",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0066",
+      "test_id": "NCVES-RM-NCGS-OBL-0066",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0109",
+        "NCGS-REQ-0110"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0109",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0110",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0067",
+      "test_id": "NCVES-RM-NCGS-OBL-0067",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST NOT",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0111",
+        "NCGS-REQ-0112"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0111",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        },
+        {
+          "atom_id": "NCGS-REQ-0112",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0068",
+      "test_id": "NCVES-RM-NCGS-OBL-0068",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST NOT",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0113",
+        "NCGS-REQ-0114"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0113",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        },
+        {
+          "atom_id": "NCGS-REQ-0114",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0069",
+      "test_id": "NCVES-RM-NCGS-OBL-0069",
+      "candidate_disposition": "ATOMIC_REQUIREMENT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0115"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0115",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0070",
+      "test_id": "NCVES-RM-NCGS-OBL-0070",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0116",
+        "NCGS-REQ-0117",
+        "NCGS-REQ-0118"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0116",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0117",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        },
+        {
+          "atom_id": "NCGS-REQ-0118",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0071",
+      "test_id": "NCVES-RM-NCGS-OBL-0071",
+      "candidate_disposition": "AMBIGUOUS_REVIEW_REQUIRED",
+      "original_normative_strength": "UNSPECIFIED_LOWERCASE_MODAL",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0119"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0119",
+          "atom_role": "AMBIGUOUS_REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED_LOWERCASE_MODAL"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0072",
+      "test_id": "NCVES-RM-NCGS-OBL-0072",
+      "candidate_disposition": "ATOMIC_REQUIREMENT",
+      "original_normative_strength": "UNSPECIFIED",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0120"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0120",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0073",
+      "test_id": "NCVES-RM-NCGS-OBL-0073",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0121",
+        "NCGS-REQ-0122"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0121",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0122",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0074",
+      "test_id": "NCVES-RM-NCGS-OBL-0074",
+      "candidate_disposition": "AMBIGUOUS_REVIEW_REQUIRED",
+      "original_normative_strength": "UNSPECIFIED_LOWERCASE_MODAL",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0123"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0123",
+          "atom_role": "AMBIGUOUS_REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED_LOWERCASE_MODAL"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0075",
+      "test_id": "NCVES-RM-NCGS-OBL-0075",
+      "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
+      "original_normative_strength": "UNSPECIFIED",
+      "ambiguity_flag": true,
+      "atom_ids": [],
+      "atom_roles": [],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0076",
+      "test_id": "NCVES-RM-NCGS-OBL-0076",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0124",
+        "NCGS-REQ-0125",
+        "NCGS-REQ-0126"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0124",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0125",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0126",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0077",
+      "test_id": "NCVES-RM-NCGS-OBL-0077",
+      "candidate_disposition": "ATOMIC_REQUIREMENT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0127"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0127",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0078",
+      "test_id": "NCVES-RM-NCGS-OBL-0078",
+      "candidate_disposition": "AMBIGUOUS_REVIEW_REQUIRED",
+      "original_normative_strength": "UNSPECIFIED_LOWERCASE_MODAL",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0128"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0128",
+          "atom_role": "AMBIGUOUS_REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED_LOWERCASE_MODAL"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0079",
+      "test_id": "NCVES-RM-NCGS-OBL-0079",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0129",
+        "NCGS-REQ-0130"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0129",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0130",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0080",
+      "test_id": "NCVES-RM-NCGS-OBL-0080",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0131",
+        "NCGS-REQ-0132"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0131",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0132",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0081",
+      "test_id": "NCVES-RM-NCGS-OBL-0081",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MAY",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0133",
+        "NCGS-REQ-0134",
+        "NCGS-REQ-0135"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0133",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MAY"
+        },
+        {
+          "atom_id": "NCGS-REQ-0134",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0135",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0082",
+      "test_id": "NCVES-RM-NCGS-OBL-0082",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0136",
+        "NCGS-REQ-0137"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0136",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0137",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0083",
+      "test_id": "NCVES-RM-NCGS-OBL-0083",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0138",
+        "NCGS-REQ-0139",
+        "NCGS-REQ-0140"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0138",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0139",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0140",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0084",
+      "test_id": "NCVES-RM-NCGS-OBL-0084",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0141",
+        "NCGS-REQ-0142",
+        "NCGS-REQ-0143",
+        "NCGS-REQ-0144",
+        "NCGS-REQ-0145"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0141",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0142",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0143",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0144",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0145",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0085",
+      "test_id": "NCVES-RM-NCGS-OBL-0085",
+      "candidate_disposition": "ATOMIC_REQUIREMENT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0146"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0146",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0086",
+      "test_id": "NCVES-RM-NCGS-OBL-0086",
+      "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
+      "original_normative_strength": "UNSPECIFIED",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0147"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0147",
+          "atom_role": "TABLE_OR_ENUMERATION_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0087",
+      "test_id": "NCVES-RM-NCGS-OBL-0087",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST NOT",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0148",
+        "NCGS-REQ-0149",
+        "NCGS-REQ-0150"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0148",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        },
+        {
+          "atom_id": "NCGS-REQ-0149",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0150",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0088",
+      "test_id": "NCVES-RM-NCGS-OBL-0088",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0151",
+        "NCGS-REQ-0152",
+        "NCGS-REQ-0153"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0151",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0152",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MAY"
+        },
+        {
+          "atom_id": "NCGS-REQ-0153",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0089",
+      "test_id": "NCVES-RM-NCGS-OBL-0089",
+      "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
+      "original_normative_strength": "UNSPECIFIED",
+      "ambiguity_flag": true,
+      "atom_ids": [],
+      "atom_roles": [],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0090",
+      "test_id": "NCVES-RM-NCGS-OBL-0090",
+      "candidate_disposition": "ATOMIC_REQUIREMENT",
+      "original_normative_strength": "UNSPECIFIED",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0154"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0154",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0091",
+      "test_id": "NCVES-RM-NCGS-OBL-0091",
+      "candidate_disposition": "ATOMIC_REQUIREMENT",
+      "original_normative_strength": "UNSPECIFIED",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0155"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0155",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0092",
+      "test_id": "NCVES-RM-NCGS-OBL-0092",
+      "candidate_disposition": "ATOMIC_REQUIREMENT",
+      "original_normative_strength": "UNSPECIFIED",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0156"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0156",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0093",
+      "test_id": "NCVES-RM-NCGS-OBL-0093",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST NOT",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0157",
+        "NCGS-REQ-0158",
+        "NCGS-REQ-0159",
+        "NCGS-REQ-0160"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0157",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0158",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        },
+        {
+          "atom_id": "NCGS-REQ-0159",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0160",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0094",
+      "test_id": "NCVES-RM-NCGS-OBL-0094",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST NOT",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0161",
+        "NCGS-REQ-0162",
+        "NCGS-REQ-0163",
+        "NCGS-REQ-0164",
+        "NCGS-REQ-0165"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0161",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0162",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED_LOWERCASE_MODAL"
+        },
+        {
+          "atom_id": "NCGS-REQ-0163",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0164",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0165",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0095",
+      "test_id": "NCVES-RM-NCGS-OBL-0095",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0166",
+        "NCGS-REQ-0167",
+        "NCGS-REQ-0168",
+        "NCGS-REQ-0169"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0166",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0167",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0168",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0169",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0096",
+      "test_id": "NCVES-RM-NCGS-OBL-0096",
+      "candidate_disposition": "ATOMIC_REQUIREMENT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0170"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0170",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0097",
+      "test_id": "NCVES-RM-NCGS-OBL-0097",
+      "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
+      "original_normative_strength": "MUST NOT",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0171"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0171",
+          "atom_role": "TABLE_OR_ENUMERATION_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0098",
+      "test_id": "NCVES-RM-NCGS-OBL-0098",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST NOT",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0172",
+        "NCGS-REQ-0173",
+        "NCGS-REQ-0174",
+        "NCGS-REQ-0175"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0172",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        },
+        {
+          "atom_id": "NCGS-REQ-0173",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0174",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        },
+        {
+          "atom_id": "NCGS-REQ-0175",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0099",
+      "test_id": "NCVES-RM-NCGS-OBL-0099",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0176",
+        "NCGS-REQ-0177",
+        "NCGS-REQ-0178",
+        "NCGS-REQ-0179",
+        "NCGS-REQ-0180"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0176",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0177",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0178",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0179",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0180",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0100",
+      "test_id": "NCVES-RM-NCGS-OBL-0100",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST NOT",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0181",
+        "NCGS-REQ-0182",
+        "NCGS-REQ-0183"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0181",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0182",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        },
+        {
+          "atom_id": "NCGS-REQ-0183",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0101",
+      "test_id": "NCVES-RM-NCGS-OBL-0101",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0184",
+        "NCGS-REQ-0185"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0184",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0185",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0102",
+      "test_id": "NCVES-RM-NCGS-OBL-0102",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "REQUIRED",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0186",
+        "NCGS-REQ-0187",
+        "NCGS-REQ-0188",
+        "NCGS-REQ-0189"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0186",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "REQUIRED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0187",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0188",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0189",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0103",
+      "test_id": "NCVES-RM-NCGS-OBL-0103",
+      "candidate_disposition": "AMBIGUOUS_REVIEW_REQUIRED",
+      "original_normative_strength": "UNSPECIFIED_LOWERCASE_MODAL",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0190",
+        "NCGS-REQ-0191",
+        "NCGS-REQ-0192"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0190",
+          "atom_role": "AMBIGUOUS_REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0191",
+          "atom_role": "AMBIGUOUS_REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED_LOWERCASE_MODAL"
+        },
+        {
+          "atom_id": "NCGS-REQ-0192",
+          "atom_role": "AMBIGUOUS_REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0104",
+      "test_id": "NCVES-RM-NCGS-OBL-0104",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0193",
+        "NCGS-REQ-0194",
+        "NCGS-REQ-0195",
+        "NCGS-REQ-0196",
+        "NCGS-REQ-0197"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0193",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0194",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0195",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0196",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0197",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0105",
+      "test_id": "NCVES-RM-NCGS-OBL-0105",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST NOT",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0198",
+        "NCGS-REQ-0199",
+        "NCGS-REQ-0200",
+        "NCGS-REQ-0201",
+        "NCGS-REQ-0202"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0198",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0199",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        },
+        {
+          "atom_id": "NCGS-REQ-0200",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0201",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0202",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0106",
+      "test_id": "NCVES-RM-NCGS-OBL-0106",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0203",
+        "NCGS-REQ-0204",
+        "NCGS-REQ-0205",
+        "NCGS-REQ-0206"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0203",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0204",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0205",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0206",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0107",
+      "test_id": "NCVES-RM-NCGS-OBL-0107",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0207",
+        "NCGS-REQ-0208",
+        "NCGS-REQ-0209"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0207",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0208",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0209",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0108",
+      "test_id": "NCVES-RM-NCGS-OBL-0108",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0210",
+        "NCGS-REQ-0211"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0210",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0211",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0109",
+      "test_id": "NCVES-RM-NCGS-OBL-0109",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST NOT",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0212",
+        "NCGS-REQ-0213",
+        "NCGS-REQ-0214"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0212",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0213",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0214",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0110",
+      "test_id": "NCVES-RM-NCGS-OBL-0110",
+      "candidate_disposition": "ATOMIC_REQUIREMENT",
+      "original_normative_strength": "MAY",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0215"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0215",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MAY"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0111",
+      "test_id": "NCVES-RM-NCGS-OBL-0111",
+      "candidate_disposition": "ATOMIC_REQUIREMENT",
+      "original_normative_strength": "MUST NOT",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0216"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0216",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0112",
+      "test_id": "NCVES-RM-NCGS-OBL-0112",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0217",
+        "NCGS-REQ-0218",
+        "NCGS-REQ-0219"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0217",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0218",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0219",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0113",
+      "test_id": "NCVES-RM-NCGS-OBL-0113",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0220",
+        "NCGS-REQ-0221",
+        "NCGS-REQ-0222",
+        "NCGS-REQ-0223"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0220",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0221",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0222",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0223",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0114",
+      "test_id": "NCVES-RM-NCGS-OBL-0114",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0224",
+        "NCGS-REQ-0225",
+        "NCGS-REQ-0226",
+        "NCGS-REQ-0227"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0224",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0225",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0226",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0227",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED_LOWERCASE_MODAL"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0115",
+      "test_id": "NCVES-RM-NCGS-OBL-0115",
+      "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
+      "original_normative_strength": "UNSPECIFIED",
+      "ambiguity_flag": true,
+      "atom_ids": [],
+      "atom_roles": [],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0116",
+      "test_id": "NCVES-RM-NCGS-OBL-0116",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MAY",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0228",
+        "NCGS-REQ-0229",
+        "NCGS-REQ-0230"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0228",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MAY"
+        },
+        {
+          "atom_id": "NCGS-REQ-0229",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MAY"
+        },
+        {
+          "atom_id": "NCGS-REQ-0230",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0117",
+      "test_id": "NCVES-RM-NCGS-OBL-0117",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0231",
+        "NCGS-REQ-0232"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0231",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0232",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0118",
+      "test_id": "NCVES-RM-NCGS-OBL-0118",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0233",
+        "NCGS-REQ-0234"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0233",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0234",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0119",
+      "test_id": "NCVES-RM-NCGS-OBL-0119",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0235",
+        "NCGS-REQ-0236",
+        "NCGS-REQ-0237"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0235",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0236",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0237",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0120",
+      "test_id": "NCVES-RM-NCGS-OBL-0120",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0238",
+        "NCGS-REQ-0239"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0238",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0239",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0121",
+      "test_id": "NCVES-RM-NCGS-OBL-0121",
+      "candidate_disposition": "ATOMIC_REQUIREMENT",
+      "original_normative_strength": "MUST NOT",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0240"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0240",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0122",
+      "test_id": "NCVES-RM-NCGS-OBL-0122",
+      "candidate_disposition": "AMBIGUOUS_REVIEW_REQUIRED",
+      "original_normative_strength": "UNSPECIFIED_LOWERCASE_MODAL",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0241",
+        "NCGS-REQ-0242"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0241",
+          "atom_role": "AMBIGUOUS_REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED_LOWERCASE_MODAL"
+        },
+        {
+          "atom_id": "NCGS-REQ-0242",
+          "atom_role": "AMBIGUOUS_REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0123",
+      "test_id": "NCVES-RM-NCGS-OBL-0123",
+      "candidate_disposition": "INFORMATIVE_OR_NONREQUIREMENT",
+      "original_normative_strength": "UNSPECIFIED",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0243",
+        "NCGS-REQ-0244"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0243",
+          "atom_role": "CONTEXT_ONLY",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0244",
+          "atom_role": "CONTEXT_ONLY",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0124",
+      "test_id": "NCVES-RM-NCGS-OBL-0124",
+      "candidate_disposition": "CONTEXT_ONLY_LEAD_IN",
+      "original_normative_strength": "UNSPECIFIED",
+      "ambiguity_flag": true,
+      "atom_ids": [],
+      "atom_roles": [],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0125",
+      "test_id": "NCVES-RM-NCGS-OBL-0125",
+      "candidate_disposition": "ATOMIC_REQUIREMENT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0245"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0245",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0126",
+      "test_id": "NCVES-RM-NCGS-OBL-0126",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST NOT",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0246",
+        "NCGS-REQ-0247"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0246",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0247",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0127",
+      "test_id": "NCVES-RM-NCGS-OBL-0127",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0249",
+        "NCGS-REQ-0250",
+        "NCGS-REQ-0251"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0249",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0250",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        },
+        {
+          "atom_id": "NCGS-REQ-0251",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0128",
+      "test_id": "NCVES-RM-NCGS-OBL-0128",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0252",
+        "NCGS-REQ-0253",
+        "NCGS-REQ-0254"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0252",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0253",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0254",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0129",
+      "test_id": "NCVES-RM-NCGS-OBL-0129",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0255",
+        "NCGS-REQ-0256",
+        "NCGS-REQ-0257",
+        "NCGS-REQ-0258"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0255",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0256",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0257",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0258",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0130",
+      "test_id": "NCVES-RM-NCGS-OBL-0130",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0259",
+        "NCGS-REQ-0260",
+        "NCGS-REQ-0261"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0259",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0260",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0261",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0131",
+      "test_id": "NCVES-RM-NCGS-OBL-0131",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0262",
+        "NCGS-REQ-0263"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0262",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0263",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0132",
+      "test_id": "NCVES-RM-NCGS-OBL-0132",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST NOT",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0264",
+        "NCGS-REQ-0265"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0264",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        },
+        {
+          "atom_id": "NCGS-REQ-0265",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0133",
+      "test_id": "NCVES-RM-NCGS-OBL-0133",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST NOT",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0266",
+        "NCGS-REQ-0267",
+        "NCGS-REQ-0268"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0266",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        },
+        {
+          "atom_id": "NCGS-REQ-0267",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0268",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0134",
+      "test_id": "NCVES-RM-NCGS-OBL-0134",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0269",
+        "NCGS-REQ-0270",
+        "NCGS-REQ-0271"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0269",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0270",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0271",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0135",
+      "test_id": "NCVES-RM-NCGS-OBL-0135",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0272",
+        "NCGS-REQ-0273",
+        "NCGS-REQ-0274",
+        "NCGS-REQ-0275"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0272",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0273",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0274",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        },
+        {
+          "atom_id": "NCGS-REQ-0275",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0136",
+      "test_id": "NCVES-RM-NCGS-OBL-0136",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0276",
+        "NCGS-REQ-0277",
+        "NCGS-REQ-0278"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0276",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0277",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0278",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0137",
+      "test_id": "NCVES-RM-NCGS-OBL-0137",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST",
+      "ambiguity_flag": true,
+      "atom_ids": [
+        "NCGS-REQ-0281",
+        "NCGS-REQ-0282",
+        "NCGS-REQ-0283"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0281",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        },
+        {
+          "atom_id": "NCGS-REQ-0282",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MAY"
+        },
+        {
+          "atom_id": "NCGS-REQ-0283",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    },
+    {
+      "candidate_id": "NCGS-OBL-0138",
+      "test_id": "NCVES-RM-NCGS-OBL-0138",
+      "candidate_disposition": "COMPOUND_REQUIREMENT_SPLIT",
+      "original_normative_strength": "MUST NOT",
+      "ambiguity_flag": false,
+      "atom_ids": [
+        "NCGS-REQ-0284",
+        "NCGS-REQ-0285",
+        "NCGS-REQ-0286",
+        "NCGS-REQ-0287"
+      ],
+      "atom_roles": [
+        {
+          "atom_id": "NCGS-REQ-0284",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        },
+        {
+          "atom_id": "NCGS-REQ-0285",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        },
+        {
+          "atom_id": "NCGS-REQ-0286",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "MUST NOT"
+        },
+        {
+          "atom_id": "NCGS-REQ-0287",
+          "atom_role": "REQUIREMENT_CANDIDATE",
+          "normative_strength": "UNSPECIFIED"
+        }
+      ],
+      "test_role": "SOURCE_CANDIDATE_CLASSIFICATION_AND_TRACEABILITY_REVIEW",
+      "execution_status": "NOT EXECUTED",
+      "independent_review_status": "PENDING"
+    }
+  ]
+}

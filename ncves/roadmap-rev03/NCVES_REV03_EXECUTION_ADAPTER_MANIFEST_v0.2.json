@@ -1,0 +1,17 @@
+{
+  "schema_version": "0.1",
+  "manifest_id": "NCVES-REV03-EXECUTION-ADAPTER-MANIFEST-002",
+  "classification": "NON_NORMATIVE_EXECUTION_CONFIGURATION",
+  "successor_register_blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+  "bindings": [
+    {
+      "test_id": "NCVES-RM-DEP-01",
+      "adapter": {
+        "module": "adapters.dep01",
+        "callable": "observe_dep01"
+      },
+      "oracle": null,
+      "note": "SUT observation only. Independent Auditor oracle intentionally unregistered; runner must persist observation without issuing PASS/FAIL."
+    }
+  ]
+}

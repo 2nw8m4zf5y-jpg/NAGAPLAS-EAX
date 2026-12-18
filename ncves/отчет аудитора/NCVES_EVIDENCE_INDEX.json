@@ -1,0 +1,74 @@
+{
+  "audited_sut": {
+    "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+    "branch": "research/ncves-roadmap-rev02-20261217",
+    "commit_sha": "5ba6648a430c9b7909d5b8752aacbb352e1af378"
+  },
+  "key_sources": [
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json",
+      "blob": "d741c5604ab8c32c03fa821eda8a22b6624bafe9"
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v1.6.json",
+      "blob": "0b927f402839f62fad663a2a21c303cc27277576"
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.3.json",
+      "blob": "418c4b42edc85e9ac9d38497041dd9c3bf74e93f"
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.5.json",
+      "blob": "cd824ac3a36d8e6f22b543590f0c4850c40c793d"
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES-REV033-OWNER-DECISION-RECORD-003.md",
+      "blob": "73a920f2729572bf9a59a829b7b83ae72703a522"
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v0.3.json",
+      "blob": "4f955fdb4082e896870d2c4cc0a50f60c61f5299"
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_OWNER_DECISION_EVIDENCE_MATRIX_v0.4.json",
+      "blob": "02e7af0f4790ffe1a4f417e76cca64a4c85026bd"
+    },
+    {
+      "path": "ncves/engine/adversarial_controls.py",
+      "blob": "0b509723b0c77db310efc7a601352ec0883c223c"
+    },
+    {
+      "path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
+      "blob": "ebcec316e31c22e264d57bd5b5905d5a627caeaa"
+    }
+  ],
+  "historical_ci": [
+    {
+      "run_id": 50256663272,
+      "sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0",
+      "artifact_id": 17207674085,
+      "artifact_sha256": "263e328c6354c5df020e88603373ada0a5d0978da19673c4ebb7acd06ad388d3"
+    },
+    {
+      "run_id": 50261139968,
+      "sha": "9c42c163a00f3846e9a6125cdd18810c27e01a61",
+      "artifact_id": 17210792787,
+      "artifact_sha256": "a8762173381b46a3fbebcba04a053d928bcf2245f055147bd0842fc8c9eb90df",
+      "evidence_records": 250,
+      "fixtures": 250,
+      "hash_mismatches": 0,
+      "oracle_null": 250
+    },
+    {
+      "run_id": 50329338128,
+      "sha": "1ab26a75481a2edab67ea9c4128dbec98e8d7156",
+      "conclusion": "FAILURE_BEFORE_STEPS",
+      "steps": 0,
+      "artifacts": 0
+    }
+  ],
+  "current_head_ci": {
+    "sha": "5ba6648a430c9b7909d5b8752aacbb352e1af378",
+    "ncves_run": "NOT FOUND"
+  }
+}

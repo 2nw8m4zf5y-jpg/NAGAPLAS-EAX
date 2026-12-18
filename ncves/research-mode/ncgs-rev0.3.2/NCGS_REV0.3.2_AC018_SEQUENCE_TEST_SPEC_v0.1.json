@@ -1,0 +1,81 @@
+{
+  "test_suite_id": "NCGS-AC018-SEQ-REV032-001",
+  "version": "0.1",
+  "classification": "RESEARCH_TEST_SPECIFICATION_NON_NORMATIVE",
+  "source_commit": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+  "source_blob": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
+  "status": "NOT_EXECUTED",
+  "oracle": "Exact clause interpretation in §§19, 24.3, 24.6, 24.9, 24.10, 24.11 and §27; any adopted amendment must replace the unresolved ordering semantics.",
+  "tests": [
+    {
+      "id": "AC018-SEQ-001",
+      "name": "Manifest schema includes APPROVED-but-not-ACTIVE",
+      "input": "Registry contains NCGS in APPROVED state and other contracts in mixed actual states.",
+      "expected": "Manifest retains NCGS as APPROVED-but-not-ACTIVE and excludes it from active_normative_set.",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "AC018-SEQ-002",
+      "name": "No unverified contract promoted",
+      "input": "Inventory contains contract with missing or unverifiable metadata/event chain.",
+      "expected": "Manifest must not classify that contract ACTIVE or include it in active_normative_set; missing data is explicit.",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "AC018-SEQ-003",
+      "name": "Deterministic contract ordering",
+      "input": "Same registry projection supplied in multiple input orders.",
+      "expected": "contracts sorted by contract_id then revision using Unicode code-point order; output identical.",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "AC018-SEQ-004",
+      "name": "Deterministic JCS digests",
+      "input": "Same valid manifest projection across supported environments.",
+      "expected": "registry_snapshot_sha256 and manifest_sha256 match exactly per §24.6.",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "AC018-SEQ-005",
+      "name": "Manifest input freshness",
+      "input": "Change a contract state, metadata hash, conflict, dependency graph or event-chain head after manifest validation but before activation.",
+      "expected": "Candidate manifest rejected as stale and regenerated.",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "AC018-SEQ-006",
+      "name": "Activation requires AC-018 evidence",
+      "input": "Attempt APPROVED→ACTIVE without validated manifest evidence.",
+      "expected": "Transition rejected; lifecycle state remains APPROVED.",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "AC018-SEQ-007",
+      "name": "Failed AC-018 preserves state",
+      "input": "Manifest validator reports failure.",
+      "expected": "NCGS remains APPROVED but NOT ACTIVE; failure evidence retained; no auto activation.",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "AC018-SEQ-008",
+      "name": "Activation event does not rewrite manifest",
+      "input": "Valid pre-activation manifest followed by authorized activation event.",
+      "expected": "Original manifest remains immutable; a separate post-activation snapshot is generated.",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "AC018-SEQ-009",
+      "name": "Rev0.2.0 exception not implicitly inherited",
+      "input": "Attempt to apply §24.10's 24-hour rule to Rev0.3.2 or later without an approved amendment.",
+      "expected": "Reject as unsupported by source; require a new explicit rule or owner interpretation.",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "AC018-SEQ-010",
+      "name": "Missing external lifecycle records block status claims",
+      "input": "Pinned source tree contains no verifiable NCGS metadata sidecar or lifecycle events.",
+      "expected": "Do not claim APPROVED, ACTIVE or AC-018 PASS.",
+      "status": "NOT_EXECUTED"
+    }
+  ]
+}

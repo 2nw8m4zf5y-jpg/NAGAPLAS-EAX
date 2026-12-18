@@ -1,0 +1,287 @@
+from __future__ import annotations
+import argparse, hashlib, importlib, inspect, json, os, re, sys, uuid
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Callable
+
+# Direct script execution sets sys.path[0] to this nested directory, not the
+# repository root. Add the root before importing the ncves namespace package.
+REPOSITORY_ROOT=Path(__file__).resolve().parents[2]
+if str(REPOSITORY_ROOT) not in sys.path: sys.path.insert(0,str(REPOSITORY_ROOT))
+
+from ncves.engine.phase_gate import git_blob_sha
+
+RUNNER_VERSION="0.3.2"
+REQUIRED_FIXTURE_FIELDS={"fixture_id","test_id","source_revision","purpose","preconditions","expected_observation","oracle_id","payload","payload_sha256"}
+
+EXECUTION_OBSERVATION_TYPES={
+ "SUT_EXECUTED":"SUT_EXECUTION",
+ "CONTROL_OBSERVED":"CONTROL_OBSERVATION",
+ "SOURCE_CAPTURE_ONLY":"SOURCE_CAPTURE",
+}
+
+def validate_execution_classification(expected_class:str, observation:dict[str,Any])->None:
+ """Fail closed unless the adapter independently declares the class and matching observation type."""
+ expected_type=EXECUTION_OBSERVATION_TYPES.get(expected_class)
+ if expected_type is None:
+  raise ValueError("adapter manifest execution_class is invalid")
+ if not isinstance(observation,dict) or not observation:
+  raise ValueError("adapter must return a non-empty structured observation")
+ if observation.get("execution_class")!=expected_class:
+  raise ValueError("adapter must explicitly declare the execution_class pinned by the manifest")
+ if observation.get("observation_type")!=expected_type:
+  raise ValueError("adapter observation_type is inconsistent with its execution_class")
+
+
+def canonical_json_bytes(value:Any)->bytes:
+ return json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode("utf-8")
+def sha256_bytes(data:bytes)->str: return hashlib.sha256(data).hexdigest()
+def is_fixture_template(reference:str)->bool: return "{" in reference or "}" in reference
+def disposition_from_decision(decision:str,evidence_readback_verified:bool)->str:
+ if not evidence_readback_verified: return "NOT_EXECUTED_EVIDENCE_NOT_PERSISTED"
+ if decision=="PASS": return "EXECUTION_PASS_PENDING_INDEPENDENT_VERIFICATION"
+ if decision=="FAIL": return "EXECUTION_FAIL"
+ if decision=="BLOCKED": return "BLOCKED"
+ return "INVALID_ORACLE_DECISION"
+def resolve_fixture_path(root:Path,reference:str)->Path:
+ if is_fixture_template(reference): raise ValueError("fixture reference is a template pattern, not a concrete payload path")
+ relative=Path(reference)
+ if relative.is_absolute() or ".." in relative.parts: raise ValueError("unsafe fixture path")
+ path=(root/relative).resolve()
+ if not path.is_relative_to(root.resolve()): raise ValueError("fixture path escapes fixture root")
+ if not path.is_file(): raise FileNotFoundError(f"fixture payload missing: {reference}")
+ return path
+def validate_fixture(record:dict[str,Any],fixture:dict[str,Any])->None:
+ missing=sorted(REQUIRED_FIXTURE_FIELDS-set(fixture))
+ if missing: raise ValueError("fixture missing fields: "+", ".join(missing))
+ if fixture["test_id"]!=record["test_id"]: raise ValueError("fixture test_id does not match frozen test record")
+ if fixture["source_revision"]!=record["source_revision"]: raise ValueError("fixture source_revision does not match frozen source revision")
+ if not isinstance(fixture["preconditions"],list) or not fixture["preconditions"]: raise ValueError("fixture preconditions must be a non-empty list")
+ if not isinstance(fixture["expected_observation"],dict): raise ValueError("expected_observation must be an explicit object")
+ actual=sha256_bytes(canonical_json_bytes(fixture["payload"]))
+ if fixture["payload_sha256"]!=actual: raise ValueError("fixture payload SHA-256 mismatch")
+def load_callable(spec:dict[str,str])->Callable[...,Any]:
+ module_name=spec.get("module"); callable_name=spec.get("callable")
+ if not module_name or not callable_name: raise ValueError("adapter/oracle binding requires module and callable")
+ module=importlib.import_module(module_name); function=getattr(module,callable_name,None)
+ if not callable(function): raise ValueError(f"configured callable not found: {module_name}:{callable_name}")
+ return function
+def persist_evidence(root:Path,test_id:str,evidence:dict[str,Any])->tuple[str,str]:
+ safe_id=re.sub(r"[^A-Za-z0-9_.-]","_",test_id); root.mkdir(parents=True,exist_ok=True)
+ path=root/f"{safe_id}.json"; data=(json.dumps(evidence,ensure_ascii=False,indent=2)+"\n").encode("utf-8")
+ temp=path.with_suffix(".json.tmp"); temp.write_bytes(data); temp.replace(path)
+ readback=path.read_bytes()
+ if readback!=data: raise IOError("evidence read-back mismatch")
+ return str(path),sha256_bytes(readback)
+def _execution_context(context:dict[str,Any]|None)->dict[str,Any]:
+ return dict(context or {})
+
+
+def _persist_failure(record:dict[str,Any],evidence_root:Path,base:dict[str,Any],reason:str,error_code:str,context:dict[str,Any]|None,manifest_blob_sha:str|None,register_blob_sha:str|None)->dict[str,Any]:
+ evidence={
+  "evidence_version":"0.3","test_id":record["test_id"],"runner_version":RUNNER_VERSION,
+  "executed_at":datetime.now(timezone.utc).isoformat(),"source_revision":record.get("source_revision"),
+  "execution_class":"NOT_EXECUTED","functional_execution":"NOT EXECUTED","disposition":"BLOCKED",
+  "error_code":error_code,"reason":reason,"observation":None,"oracle_result":None,
+  "adapter_manifest_blob_sha":manifest_blob_sha,"register_blob_sha":register_blob_sha,
+  "execution_context":_execution_context(context),
+  "independent_verification":"NOT VERIFIED; independent Auditor execution is separate."
+ }
+ try:
+  path,digest=persist_evidence(evidence_root,record["test_id"],evidence)
+  return {**base,"execution_class":"NOT_EXECUTED","functional_execution":"NOT EXECUTED","disposition":"BLOCKED","reason":reason,"error_code":error_code,"evidence_path":path,"evidence_sha256":digest,"oracle_status":"NOT_REGISTERED"}
+ except Exception as exc:
+  return {**base,"execution_class":"NOT_EXECUTED","functional_execution":"NOT EXECUTED","disposition":"NOT_EXECUTED_EVIDENCE_NOT_PERSISTED","reason":reason+"; evidence persistence failed: "+str(exc),"error_code":"EVIDENCE_PERSISTENCE_FAILED","oracle_status":"NOT_REGISTERED"}
+
+
+def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|None,evidence_root:Path,manifest_blob_sha:str|None=None,register_blob_sha:str|None=None,execution_context:dict[str,Any]|None=None)->dict[str,Any]:
+ tid=record["test_id"]
+ base={"test_id":tid,"functional_execution":"NOT EXECUTED","execution_class":"NOT_EXECUTED","independent_verification":"NOT VERIFIED","evidence_path":None,"evidence_sha256":None,"fixture_reference":record.get("fixture"),"fixture_path_used":None,"oracle_status":"NOT_REGISTERED"}
+ adapter_context=_execution_context(execution_context)
+ adapter_context["evidence_root"]=str(Path(evidence_root).resolve())
+ adapter_context.setdefault("execution_id",f"{adapter_context.get('run_id','local')}-{adapter_context.get('run_attempt','0')}-{uuid.uuid4().hex}")
+ if binding is None:
+  return _persist_failure(record,evidence_root,base,"no SUT adapter binding registered","ADAPTER_BINDING_MISSING",adapter_context,manifest_blob_sha,register_blob_sha)
+ fixture_reference=record.get("fixture")
+ fixture_path_reference=None
+ try:
+  manifest_class=binding.get("execution_class")
+  if manifest_class is not None and manifest_class not in {"SUT_EXECUTED","CONTROL_OBSERVED","SOURCE_CAPTURE_ONLY"}:
+   raise ValueError("adapter manifest execution_class is invalid")
+  fixture_path_reference=binding.get("fixture_path_override",fixture_reference)
+  fixture_path=resolve_fixture_path(fixture_root,fixture_path_reference)
+  fixture=json.loads(fixture_path.read_text(encoding="utf-8"))
+  validate_fixture(record,fixture)
+  adapter=load_callable(binding.get("adapter",{}))
+  try:
+   accepts_context="execution_context" in inspect.signature(adapter).parameters
+  except (TypeError,ValueError):
+   accepts_context=False
+  observation=adapter(record,fixture,execution_context=adapter_context) if accepts_context else adapter(record,fixture)
+  if not isinstance(observation,dict) or not observation:
+   raise ValueError("adapter must return a non-empty structured observation")
+  if manifest_class is None:
+   manifest_class=observation.get("execution_class")
+  validate_execution_classification(manifest_class,observation)
+  case_decision=observation.get("case_decision")
+  if case_decision not in {None,"PASS","FAIL","BLOCKED"}:
+   raise ValueError("adapter case_decision is invalid")
+  oracle_spec=binding.get("oracle")
+  oracle_result=None
+  oracle_status="NOT_REGISTERED" if oracle_spec is None else "PENDING"
+  if oracle_spec is not None and record.get("oracle_author") in {"INDEPENDENT_AUDITOR","AUDITOR"}:
+   oracle_status="DEFERRED_INDEPENDENT_AUDITOR"
+  elif oracle_spec is not None:
+   oracle=load_callable(oracle_spec)
+   oracle_result=oracle(record,fixture,observation)
+   if not isinstance(oracle_result,dict) or oracle_result.get("decision") not in {"PASS","FAIL","BLOCKED"}:
+    raise ValueError("engineering oracle must return PASS, FAIL or BLOCKED")
+   if not isinstance(oracle_result.get("rationale"),str) or not oracle_result["rationale"].strip():
+    raise ValueError("oracle rationale is mandatory")
+   oracle_status="ENGINEERING_REFERENCE_EXECUTED"
+  functional_execution={"SUT_EXECUTED":"EXECUTED","CONTROL_OBSERVED":"CONTROL_OBSERVED","SOURCE_CAPTURE_ONLY":"SOURCE_CAPTURED"}[manifest_class]
+  if case_decision=="FAIL":
+   disposition="EXECUTION_FAIL"
+  elif case_decision=="BLOCKED":
+   disposition="BLOCKED"
+  elif oracle_result is not None:
+   disposition=disposition_from_decision(oracle_result["decision"],True)
+  else:
+   disposition={"SUT_EXECUTED":"EXECUTED_PENDING_INDEPENDENT_ORACLE","CONTROL_OBSERVED":"CONTROL_OBSERVED_PENDING_ORACLE","SOURCE_CAPTURE_ONLY":"SOURCE_CAPTURE_ONLY"}[manifest_class]
+  evidence={
+   "evidence_version":"0.3","test_id":tid,"runner_version":RUNNER_VERSION,
+   "executed_at":datetime.now(timezone.utc).isoformat(),"source_revision":record.get("source_revision"),
+   "fixture_reference":fixture_reference,"fixture_path_used":fixture_path_reference,
+   "fixture_file_sha256":sha256_bytes(fixture_path.read_bytes()),
+   "execution_class":manifest_class,"functional_execution":functional_execution,
+   "observation_type":observation.get("observation_type"),"case_decision":case_decision,
+   "observation":observation,"oracle_result":oracle_result,"oracle_status":oracle_status,
+   "adapter_binding":binding.get("adapter"),"oracle_binding":oracle_spec,
+   "adapter_manifest_blob_sha":manifest_blob_sha,"register_blob_sha":register_blob_sha,
+   "execution_context":_execution_context(adapter_context),
+   "independent_verification":"NOT VERIFIED; separate independent Auditor execution and evidence are required."
+  }
+  evidence_path,evidence_sha=persist_evidence(evidence_root,tid,evidence)
+  return {
+   **base,"functional_execution":functional_execution,"execution_class":manifest_class,
+   "observation_type":observation.get("observation_type"),"case_decision":case_decision,
+   "disposition":disposition,"oracle_status":oracle_status,
+   "oracle_decision":oracle_result.get("decision") if oracle_result else None,
+   "reason":oracle_result.get("rationale") if oracle_result else observation.get("reason"),
+   "fixture_path_used":fixture_path_reference,"fixture_file_sha256":evidence["fixture_file_sha256"],
+   "evidence_path":evidence_path,"evidence_sha256":evidence_sha,
+   "independent_verification":"NOT VERIFIED; separate independent Auditor execution and evidence are required."
+  }
+ except Exception as exc:
+  base={**base,"fixture_path_used":fixture_path_reference}
+  return _persist_failure(record,evidence_root,base,str(exc),"ADAPTER_EXECUTION_ERROR",adapter_context,manifest_blob_sha,register_blob_sha)
+
+
+def verify_manifest_source_pins(manifest:dict[str,Any],repo_root:Path=REPOSITORY_ROOT)->dict[str,Any]:
+    """Verify every implementation and regression-test source pin before execution."""
+    verified={}
+    for group in ("implementation_source_pins","regression_test_source_pins","execution_configuration_source_pins"):
+        pins=manifest.get(group,{})
+        if not isinstance(pins,dict) or not pins:
+            raise ValueError(f"adapter manifest requires non-empty {group}")
+        for relative,expected in sorted(pins.items()):
+            path=Path(relative)
+            if path.is_absolute() or ".." in path.parts:
+                raise ValueError(f"unsafe source pin path: {relative}")
+            resolved=(repo_root/path).resolve()
+            if not resolved.is_relative_to(repo_root.resolve()):
+                raise ValueError(f"source pin escapes repository root: {relative}")
+            actual=git_blob_sha(resolved.read_bytes())
+            if actual!=expected:
+                raise ValueError(f"source pin mismatch for {relative}: expected {expected}, got {actual}")
+            verified[relative]=actual
+    return {
+        "implementation_source_pin_count":len(manifest["implementation_source_pins"]),
+        "regression_test_source_pin_count":len(manifest["regression_test_source_pins"]),
+        "execution_configuration_source_pin_count":len(manifest["execution_configuration_source_pins"]),
+        "verified_source_pins":verified,
+    }
+
+
+def run_register(register:dict[str,Any],fixture_root:Path,adapter_manifest:dict[str,Any]|None,evidence_root:Path,register_blob_sha:str|None=None,manifest_blob_sha:str|None=None,execution_context:dict[str,Any]|None=None)->dict[str,Any]:
+ records=register.get("tests")
+ if not isinstance(records,list) or len(records)!=250: raise ValueError("runner requires exactly 250 frozen test records")
+ source_pin_verification=verify_manifest_source_pins(adapter_manifest) if adapter_manifest is not None else None
+ record_ids=[record.get("test_id") for record in records]
+ if len(set(record_ids))!=250 or any(not isinstance(x,str) or not x for x in record_ids): raise ValueError("test IDs are missing or duplicated")
+ bindings={}
+ if adapter_manifest is not None:
+  items=adapter_manifest.get("bindings")
+  if not isinstance(items,list) or len(items)!=250: raise ValueError("adapter manifest must bind exactly 250 test records")
+  for item in items:
+   test_id=item.get("test_id")
+   if not test_id or test_id in bindings: raise ValueError("adapter manifest has missing or duplicate test_id")
+   if item.get("execution_class") not in {"SUT_EXECUTED","CONTROL_OBSERVED","SOURCE_CAPTURE_ONLY"}: raise ValueError("adapter manifest has an unclassified test")
+   bindings[test_id]=item
+  if set(bindings)!=set(record_ids): raise ValueError("adapter manifest test ID set does not exactly match the frozen register")
+  if register_blob_sha and adapter_manifest.get("successor_register_blob_sha")!=register_blob_sha: raise ValueError("adapter manifest successor register blob SHA mismatch")
+  actual_classes={}
+  for item in bindings.values(): actual_classes[item["execution_class"]]=actual_classes.get(item["execution_class"],0)+1
+  if adapter_manifest.get("execution_class_counts")!=actual_classes: raise ValueError("adapter manifest execution class counts mismatch")
+ results=[execute_case(record,fixture_root,bindings.get(record["test_id"]),evidence_root,manifest_blob_sha,register_blob_sha,execution_context) for record in records]
+ counts={}
+ class_counts={}
+ for result in results:
+  counts[result["disposition"]]=counts.get(result["disposition"],0)+1
+  cls=result.get("execution_class","NOT_EXECUTED")
+  class_counts[cls]=class_counts.get(cls,0)+1
+ sut=sum(x.get("execution_class")=="SUT_EXECUTED" for x in results)
+ controls=sum(x.get("execution_class")=="CONTROL_OBSERVED" for x in results)
+ captures=sum(x.get("execution_class")=="SOURCE_CAPTURE_ONLY" for x in results)
+ oracle_count=sum(x.get("oracle_decision") is not None for x in results)
+ evidence_count=sum(bool(x.get("evidence_path")) for x in results)
+ adapter_count=sut+controls+captures
+ failures=sum(x.get("disposition")=="EXECUTION_FAIL" for x in results)
+ return {
+  "report_id":"NCVES-REV03-FUNCTIONAL-EXECUTION-REPORT-002","runner_version":RUNNER_VERSION,
+  "execution_mode":"READINESS_ONLY_NO_ADAPTER_MANIFEST" if adapter_manifest is None else "EXECUTION_CLASSIFIED",
+  "classification":"NON_NORMATIVE_EXECUTION_EVIDENCE","completion_status":"NOT COMPLETE",
+  "register_id":register.get("register_id"),"register_revision":register.get("revision"),
+  "test_count":len(records),"summary":counts,"execution_class_counts":class_counts,
+  "executed_count":sut,"control_observation_count":controls,"source_capture_count":captures,
+  "adapter_observation_count":adapter_count,"all_250_have_adapter_observation":adapter_count==250,
+  "evidence_persisted_count":evidence_count,"all_250_have_persisted_evidence":evidence_count==250,
+  "oracle_evaluated_count":oracle_count,"oracle_registered_count":sum(x.get("oracle_status") not in {"NOT_REGISTERED","DEFERRED_INDEPENDENT_AUDITOR"} for x in results),
+  "independently_verified_count":0,"functional_pass_count":sum(x.get("oracle_decision")=="PASS" for x in results),
+  "functional_fail_count":failures,"adapter_manifest_revision":adapter_manifest.get("revision") if adapter_manifest else None,
+  "adapter_manifest_blob_sha":manifest_blob_sha,"register_blob_sha":register_blob_sha,
+  "source_pin_verification":source_pin_verification,
+  "execution_context":_execution_context(execution_context),"results":results,
+  "non_claims":[
+   "SOURCE_CAPTURE_ONLY is not functional execution.",
+   "CONTROL_OBSERVED is not SUT functional execution.",
+   "SUT_EXECUTED is not a functional PASS without an authorized oracle.",
+   "An engineering reference oracle is not independent Auditor verification.",
+   "No independent verification is claimed by this report.",
+   "The runner never changes the frozen register."
+  ]
+ }
+
+
+def main()->int:
+ parser=argparse.ArgumentParser()
+ parser.add_argument("--register",required=True); parser.add_argument("--fixture-root",required=True); parser.add_argument("--evidence-root",required=True); parser.add_argument("--adapter-manifest"); parser.add_argument("--readiness-only",action="store_true"); parser.add_argument("--allow-partial",action="store_true"); parser.add_argument("--output",required=True)
+ args=parser.parse_args()
+ register_path=Path(args.register);register_raw=register_path.read_bytes();register=json.loads(register_raw.decode("utf-8"))
+ manifest_raw=None
+ manifest=None if args.readiness_only else (json.loads((manifest_raw:=Path(args.adapter_manifest).read_bytes()).decode("utf-8")) if args.adapter_manifest else None)
+ context={"repository":os.environ.get("GITHUB_REPOSITORY"),"ref":os.environ.get("GITHUB_REF"),"ref_name":os.environ.get("GITHUB_REF_NAME"),"commit_sha":os.environ.get("GITHUB_SHA"),"run_id":os.environ.get("GITHUB_RUN_ID"),"run_attempt":os.environ.get("GITHUB_RUN_ATTEMPT")}
+ report=run_register(register,Path(args.fixture_root),manifest,Path(args.evidence_root),git_blob_sha(register_raw),git_blob_sha(manifest_raw) if manifest_raw else None,context)
+ output=Path(args.output);output.parent.mkdir(parents=True,exist_ok=True)
+ data=(json.dumps(report,ensure_ascii=False,indent=2)+"\n").encode("utf-8")
+ temp=output.with_suffix(output.suffix+".tmp");temp.write_bytes(data);temp.replace(output)
+ if output.read_bytes()!=data:raise IOError("execution report read-back mismatch")
+ print(json.dumps({"summary":report["summary"],"execution_class_counts":report["execution_class_counts"],"executed_count":report["executed_count"],"adapter_observation_count":report["adapter_observation_count"],"oracle_evaluated_count":report["oracle_evaluated_count"],"independently_verified_count":report["independently_verified_count"]},ensure_ascii=False,indent=2))
+ if args.readiness_only:
+  return 0 if report["test_count"]==250 and report["summary"]=={"BLOCKED":250} and report["adapter_observation_count"]==0 else 2
+ if args.allow_partial:
+  return 0 if report["all_250_have_adapter_observation"] and report["all_250_have_persisted_evidence"] and report["functional_fail_count"]==0 else 2
+ return 0 if report["executed_count"]==250 and report["oracle_evaluated_count"]==250 and report["functional_fail_count"]==0 else 2
+
+
+if __name__=="__main__": raise SystemExit(main())

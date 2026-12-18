@@ -1,0 +1,136 @@
+{
+  "register_id": "NCVES-RM-REV02-SOURCE-BASELINE-v0.2",
+  "status": "DRAFT / SOURCE RETRIEVAL VERIFIED AT CAPTURE TIME",
+  "captured_at_utc": "2026-12-17T08:27:25.134Z",
+  "documents_main_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+  "documents_pr8": {
+    "state": "OPEN",
+    "draft": true,
+    "merged": false,
+    "head_sha": "aa915f3e06d5e9f9c147552d1f2e8dc532e86eb0",
+    "base_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+    "head_ref": "roadmaps/contract-roadmaps-bootstrap-20261217",
+    "rev0_2_blob_sha": "9a030b392ca0f47ff60dfba0f0b7a6d7f588ccb3"
+  },
+  "eax_research_head": "aa98dde2e23dda5b1445743da411542540d57934",
+  "eax_pr162": {
+    "state": "OPEN",
+    "draft": true,
+    "merged": false,
+    "head_sha": "226357ec3cd4a53c260a920fdece92f929943a63",
+    "pr_base_sha": "ef9ae7f8a6e13702394ac4b6df86fe68ac70457d",
+    "live_base_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+    "base_mismatch": "CONFIRMED"
+  },
+  "eax_pr163": {
+    "state": "OPEN",
+    "draft": true,
+    "merged": false,
+    "head_sha": "e16f07f4dd4ab0ee1be95a7eca0aa936d6093292",
+    "base_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+    "head_ref": "research/ncves-roadmap-rev02-20261217"
+  },
+  "sources": {
+    "NCGS": {
+      "path": "Documents/contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+      "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+      "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
+      "revision": "0.3.2",
+      "approval": "UNKNOWN / NOT VERIFIED",
+      "activation": "UNKNOWN / NOT VERIFIED"
+    },
+    "Mandate_v1": {
+      "path": "Documents/Prompts/002_NCVES.md",
+      "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+      "blob_sha": "cdd575404e3501025fb6ebb32f206177e1c6e140",
+      "revision": "v1.0",
+      "status": "PROPOSED / NOT APPROVED"
+    },
+    "Mandate_v2_2": {
+      "path": "NAGAPLAS-EAX/ncves/NCVES_Architecture_Mandate_v2.2.md",
+      "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+      "blob_sha": "ca403eef0038da3d074d17f020893925d98ba2b2",
+      "revision": "v2.2",
+      "status": "PROPOSED / NOT APPROVED"
+    },
+    "Roadmap_v0_1": {
+      "path": "Documents/дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.1.md",
+      "commit_sha": "4b31f6ac68ace5670d7766883849a557c64b19f3",
+      "blob_sha": "57ac3a1b873e8aff555ae500aa503398c8b1dc51",
+      "status": "DRAFT / NOT APPROVED"
+    },
+    "Roadmap_audit_v1": {
+      "path": "NAGAPLAS-EAX/ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+      "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+      "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+      "status": "INDEPENDENT AUDIT / CORRECTIONS REQUIRED"
+    },
+    "Bootstrap_Audit_v0_1": {
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "path": "ncves/отчет аудитора/NCVES_BOOTSTRAP_INDEPENDENT_AUDIT_REPORT_v0.1.md",
+      "ref": "research/ncves-bootstrap",
+      "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+      "blob_sha": "3f134dd8131e8274b8f2e716476b6ac654b519ed",
+      "revision": "0.1",
+      "approval_status": "HISTORICAL AUDIT",
+      "lifecycle_status": "FAIL AT HISTORICAL TARGET SHA",
+      "retrieved_at_utc": "UNKNOWN / NOT EXPOSED",
+      "verification_status": "VERIFIED"
+    },
+    "Persistence_Audit_v0_1": {
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "path": "ncves/отчет аудитора/NCVES_PERSISTENCE_RECOVERY_INDEPENDENT_AUDIT_v0.1.md",
+      "ref": "research/ncves-bootstrap",
+      "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+      "blob_sha": "b31eb5d980f7105925d6c8f120053ebb6057f844",
+      "revision": "0.1",
+      "approval_status": "HISTORICAL AUDIT",
+      "lifecycle_status": "HISTORICAL / RETAINED",
+      "retrieved_at_utc": "UNKNOWN / NOT EXPOSED",
+      "verification_status": "VERIFIED"
+    },
+    "Persistence_Audit_v0_2": {
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "path": "ncves/отчет аудитора/NCVES_PERSISTENCE_RECOVERY_INDEPENDENT_AUDIT_v0.2.md",
+      "ref": "research/ncves-bootstrap",
+      "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+      "blob_sha": "79f15b00e1cc6d0a21b3eab32277961b1a59cb15",
+      "revision": "0.2",
+      "approval_status": "INDEPENDENT AUDIT",
+      "lifecycle_status": "F-007/F-008 HIGH OPEN; GATE 9 BLOCKED",
+      "retrieved_at_utc": "UNKNOWN / NOT EXPOSED",
+      "verification_status": "VERIFIED"
+    },
+    "Deliverable_Traceability_v0_1": {
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "path": "ncves/architecture/NCVES_DELIVERABLE_TRACEABILITY_v0.1.md",
+      "ref": "research/ncves-bootstrap",
+      "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+      "blob_sha": "7d4baf5b17305e2aae8640d33c4f95ecf66e3e17",
+      "revision": "0.1",
+      "approval_status": "RESEARCH INVENTORY / NOT APPROVED",
+      "lifecycle_status": "V2.2 PHASE A",
+      "retrieved_at_utc": "UNKNOWN / NOT EXPOSED",
+      "verification_status": "VERIFIED"
+    },
+    "Test_Catalog_v0_1": {
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "path": "ncves/tests/TEST_CATALOG_v0.1.json",
+      "ref": "research/ncves-bootstrap",
+      "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+      "blob_sha": "0ee4a83b72d0264171e3ceab4a203afc3423ca7a",
+      "revision": "0.1",
+      "approval_status": "TEST SPECIFICATION",
+      "lifecycle_status": "31 PHASE-A TESTS",
+      "retrieved_at_utc": "UNKNOWN / NOT EXPOSED",
+      "verification_status": "VERIFIED"
+    }
+  },
+  "notes": [
+    "PR #8 head and Rev0.2 blob are captured from live PR metadata at this baseline capture time.",
+    "PR #162 recorded base SHA differs from live base branch HEAD; no rebase or retarget was performed.",
+    "PR #163 head is captured as a point-in-time observation before this baseline commit; it will advance when this commit is added.",
+    "NCGS approval and activation remain UNKNOWN because external metadata and append-only event records were not found on Documents main.",
+    "Exact connector retrieval timestamps are not exposed; captured_at_utc is the authoring-session timestamp."
+  ]
+}

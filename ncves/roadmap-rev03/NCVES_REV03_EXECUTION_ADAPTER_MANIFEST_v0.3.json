@@ -1,0 +1,1259 @@
+{
+  "schema_version": "0.1",
+  "manifest_id": "NCVES-REV03-EXECUTION-ADAPTER-MANIFEST-003",
+  "classification": "NON_NORMATIVE_EXECUTION_CONFIGURATION",
+  "successor_register_blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+  "bindings": [
+    {
+      "test_id": "NCVES-RM-DEP-01",
+      "adapter": {
+        "module": "adapters.dep01",
+        "callable": "observe_dep01"
+      },
+      "oracle": null,
+      "note": "SUT observation only. Independent Auditor oracle intentionally unregistered; runner must persist observation without issuing PASS/FAIL."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0001",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0002",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0003",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0004",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0005",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0006",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0007",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0008",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0009",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0010",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0011",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0012",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0013",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0014",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0015",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0016",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0017",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0018",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0019",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0020",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0021",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0022",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0023",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0024",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0025",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0026",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0027",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0028",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0029",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0030",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0031",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0032",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0033",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0034",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0035",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0036",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0037",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0038",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0039",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0040",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0041",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0042",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0043",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0044",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0045",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0046",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0047",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0048",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0049",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0050",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0051",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0052",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0053",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0054",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0055",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0056",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0057",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0058",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0059",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0060",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0061",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0062",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0063",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0064",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0065",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0066",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0067",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0068",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0069",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0070",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0071",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0072",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0073",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0074",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0075",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0076",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0077",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0078",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0079",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0080",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0081",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0082",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0083",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0084",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0085",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0086",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0087",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0088",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0089",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0090",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0091",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0092",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0093",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0094",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0095",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0096",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0097",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0098",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0099",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0100",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0101",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0102",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0103",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0104",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0105",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0106",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0107",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0108",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0109",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0110",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0111",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0112",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0113",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0114",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0115",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0116",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0117",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0118",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0119",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0120",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0121",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0122",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0123",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0124",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0125",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0126",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0127",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0128",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0129",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0130",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0131",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0132",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0133",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0134",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0135",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0136",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0137",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0138",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Exact pinned source/context and engineering atomization observation only. No semantic PASS/FAIL is issued; independent Auditor oracle remains required."
+    }
+  ]
+}

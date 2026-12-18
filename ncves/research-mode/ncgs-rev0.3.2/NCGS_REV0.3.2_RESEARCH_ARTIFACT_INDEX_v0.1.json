@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "artifact_id": "NCGS_REV0.3.2_RESEARCH_ARTIFACT_INDEX",
+  "revision": "0.1",
+  "classification": "NON_NORMATIVE_RESEARCH_INDEX / NOT_APPROVAL",
+  "authority": {
+    "owner_decision": "ODR-NCVES-004",
+    "authorized_source": "NCGS Rev0.3.2 only",
+    "authorized_root": "ncves/research-mode/ncgs-rev0.3.2/",
+    "normative_mode": "OFF",
+    "owner_approval_of_NCGS": "NOT ESTABLISHED"
+  },
+  "source_baseline": {
+    "repository": "2nw8m4zf5y-jpg/Documents",
+    "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+    "revision": "0.3.2",
+    "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+    "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
+  },
+  "source_state": {
+    "header_repository_location": "contracts/NCGS/",
+    "observed_canonical_path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+    "metadata_sidecar_expected": "contracts/NCGS/NAGAPLAS-CGF-001.meta.json",
+    "metadata_sidecar_observed": "NOT FOUND",
+    "lifecycle_events_expected": "contracts/NCGS/events/",
+    "lifecycle_events_observed": "NOT FOUND",
+    "current_lifecycle_state": "UNKNOWN / NOT VERIFIED",
+    "reason": "NCGS §0 and §27 prohibit inferring approval or activation without validated metadata sidecar and append-only lifecycle-event records."
+  },
+  "current_artifacts": [
+    {
+      "path": "ncves/research-mode/ncgs-rev0.3.2/NCGS_REV0.3.2_REQUIREMENT_ATOMIZATION_v0.3.json",
+      "blob_sha": "e3b73cfdde4e296641ccc201e0fc002f1296e833",
+      "bytes": 1392044
+    },
+    {
+      "path": "ncves/research-mode/ncgs-rev0.3.2/NCGS_REV0.3.2_CLAUSE_TRACEABILITY_v0.2.json",
+      "blob_sha": "8ac75b29c3a5db6d422f57ed23a8e605be92c4cb",
+      "bytes": 242982
+    },
+    {
+      "path": "ncves/research-mode/ncgs-rev0.3.2/NCGS_REV0.3.2_CANDIDATE_DISPOSITION_CROSSWALK_v0.1.json",
+      "blob_sha": "9c491bce6647203d78485b3873eb86275a711c26",
+      "bytes": 113629
+    },
+    {
+      "path": "ncves/research-mode/ncgs-rev0.3.2/NCGS_REV0.3.2_REQ0004_ATOMIZATION_REVIEW_v0.2.md",
+      "blob_sha": "c0c5271eabae993534f7e5c672cf87abba4bd095",
+      "bytes": 1621
+    },
+    {
+      "path": "ncves/research-mode/ncgs-rev0.3.2/NCGS_REV0.3.2_CONFORMANCE_GAP_MATRIX_v0.1.json",
+      "blob_sha": "c7ce412531710343261874402fa7a7c35cf0c6be",
+      "bytes": 16110
+    }
+  ],
+  "historical_artifacts_preserved": [
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION.json",
+      "blob_sha": "102764477766662cbe225ba687754716d2af9c8d",
+      "status": "HISTORICAL_PREDECESSOR_NOT_CURRENT"
+    },
+    {
+      "path": "ncves/roadmap-rev02/NCVES_NCGS_CLAUSE_TRACEABILITY_v0.1.json",
+      "blob_sha": "2015f550dda244f2ede5b57f9fcfe4abf3e475ad",
+      "status": "HISTORICAL_PREDECESSOR_NOT_CURRENT"
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_NCGS_REQ0004_ATOMIZATION_REVIEW_v0.1.md",
+      "blob_sha": "b7cc844b16f3e5b785e498461cce28d23261cf04",
+      "status": "HISTORICAL_REVIEW_SUPERSEDED_BY_V0.2"
+    }
+  ],
+  "test_register_binding": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json",
+    "blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+    "test_count": 250,
+    "ncgs_candidate_test_count": 138,
+    "provisional_atom_records": 283,
+    "atom_ids_preserved": true,
+    "test_ids_preserved": true,
+    "all_atom_test_links_match": true
+  },
+  "review_status": "PENDING_INDEPENDENT_AUDITOR",
+  "note": "This index establishes current research-artifact locations under the ODR-NCVES-004 authorized root. It does not change canonical NCGS, the frozen test register, or NCGS lifecycle status."
+}
