@@ -187,4 +187,12 @@ class EngineeringPreflightStatusTests(unittest.TestCase):
   sources={"SRC-MISSING":{"commit_sha":"c"*40,"blob_sha":"b"*40}}
   self.assertEqual(preflight.engineering_preflight_status(record,sources),"SOURCE_BINDING_MISMATCH")
 
+
+
+class GeneratedArtifactNamingTests(unittest.TestCase):
+ def test_packet_locator_and_report_names_match_declared_revisions(self):
+  self.assertEqual(preflight.PACKET_FILENAME,"NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.4.json")
+  self.assertEqual(preflight.LOCATOR_FILENAME,"NCVES_REV03_LOCATOR_SEMANTIC_REVIEW_v0.2.json")
+  self.assertEqual(preflight.REPORT_FILENAME,"NCVES_REV03_AUTOMATED_PREFLIGHT_REPORT_v0.4.json")
+
 if __name__=="__main__": unittest.main()

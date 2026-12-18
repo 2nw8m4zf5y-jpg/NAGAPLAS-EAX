@@ -12,6 +12,9 @@ MANIFEST=ROOT/"sources"/"NCVES_REV03_SOURCE_SNAPSHOT_MANIFEST_v0.2.json"
 FROZEN_REGISTER_BLOB="92368014d371a1a1ac90daca9be4af2d2c8762c6"
 REGISTER_BLOB="d741c5604ab8c32c03fa821eda8a22b6624bafe9"
 MANIFEST_BLOB="caeb6f83adff153a13f049e79f8da8d08ccb73f8"
+PACKET_FILENAME="NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.4.json"
+LOCATOR_FILENAME="NCVES_REV03_LOCATOR_SEMANTIC_REVIEW_v0.2.json"
+REPORT_FILENAME="NCVES_REV03_AUTOMATED_PREFLIGHT_REPORT_v0.4.json"
 COUNT=250
 LOCATOR_PIN={
  "source_id":"SRC-NCVES-REV02-AUDIT-LOCATOR",
@@ -335,10 +338,10 @@ def main():
  except Exception as exc: print(f"REVIEW_PACKET_GENERATION_ERROR: {exc}",file=sys.stderr)
  report={"report_id":"NCVES-REV03-AUTOMATED-PREFLIGHT-004","revision":"0.4","classification":"NON_NORMATIVE_STRUCTURAL_AND_SOURCE_IDENTITY_PREFLIGHT","source":{"register_path":str(REGISTER.relative_to(REPO)),"register_blob_sha":REGISTER_BLOB,"manifest_path":str(MANIFEST.relative_to(REPO)),"manifest_blob_sha":MANIFEST_BLOB},"summary":{"declared_register_tests":COUNT,"automated_preflight_cases_discovered":discovered,"automated_preflight_cases_executed":executed,"automated_preflight_passed":passed,"automated_preflight_failed":len(failures),"automated_preflight_skipped":0 if result is None else len(result.skipped),"functional_tests_executed":functional_summary["executed"],"functional_tests_passed":0,"functional_tests_failed":0,"functional_tests_not_executed":functional_summary["not_executed"],"functional_execution_pass_pending_independent":functional_summary["execution_pass_pending_independent"],"functional_execution_fail_pending_independent":functional_summary["execution_fail_pending_independent"],"functional_execution_blocked":functional_summary["blocked"],"independently_verified":functional_summary["independently_verified"],"functional_execution_report_available":functional_summary["report_available"],"functional_execution_report_sha256":None if functional_report is None else functional_report["sha256"],"locator_content_integrity_checked":0 if locreg is None else locreg["content_integrity_verified"],"locator_semantic_support_verified":0,"locator_semantic_support_pending":0 if locreg is None else locreg["semantic_support_pending"],"navigation_excerpt_missing":0 if packet is None else packet["navigation_excerpt_missing_count"],"fixture_payloads_materialized":fixture_inventory["materialized"],"fixture_payloads_missing_concrete":fixture_inventory["missing_concrete"],"fixture_template_references":fixture_inventory["template_references"],"fixture_payloads_invalid":len(fixture_inventory["invalid"])},"preflight_status":"PASS" if result is not None and result.wasSuccessful() and executed==COUNT and not fixture_inventory["invalid"] else "FAIL","failures":failures,"limitations":["Structural/source-identity preflight is distinct from functional execution and independent verification.","Functional execution fields are derived from the exact generated functional execution report when available; absence of that report is UNKNOWN, not NOT EXECUTED.","A SUT execution observation does not establish an independent oracle verdict or owner acceptance.","Fixture inventory counts only concrete payloads that pass source-revision and canonical payload-hash validation; materialization does not imply functional execution.","The Independent Auditor retains independent semantic and oracle authority.","The frozen register is immutable; missing mandatory metadata requires an approved Change Request and new revision.","AC-018 remains BLOCKED / AMBIGUOUS; ODR-NCVES-002 remains BLOCKED; Normative Mode remains OFF."]}
  hashes={}
- if packet is not None: hashes["NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.4.json"]=write_verified_json(output,"NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.3.json",packet)
- if locreg is not None: hashes["NCVES_REV03_LOCATOR_SEMANTIC_REVIEW_v0.1.json"]=write_verified_json(output,"NCVES_REV03_LOCATOR_SEMANTIC_REVIEW_v0.1.json",locreg)
+ if packet is not None: hashes[PACKET_FILENAME]=write_verified_json(output,PACKET_FILENAME,packet)
+ if locreg is not None: hashes[LOCATOR_FILENAME]=write_verified_json(output,LOCATOR_FILENAME,locreg)
  report["generated_artifact_sha256"]=hashes
- report_sha=write_verified_json(output,"NCVES_REV03_AUTOMATED_PREFLIGHT_REPORT_v0.4.json",report)
+ report_sha=write_verified_json(output,REPORT_FILENAME,report)
  print(json.dumps(report,ensure_ascii=False,indent=2))
  print(f"NCVES_REV03_PREFLIGHT_{report['preflight_status']} discovered={discovered} executed={executed} failed={len(failures)} report_sha256={report_sha}")
  return 0 if report["preflight_status"]=="PASS" else 1
