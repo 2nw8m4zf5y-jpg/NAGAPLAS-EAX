@@ -467,8 +467,12 @@ def build_contract_index(
             events,
             authority_verifier,
             record.get("initial_lifecycle_state", "DRAFT"),
-            record.get("revision"),
+            None,
         )
+        if events:
+            latest_event = sorted(events, key=lambda e: e.get("sequence", 0))[-1]
+            if latest_event.get("revision") != record.get("revision"):
+                errors = list(errors) + ["CURRENT_REVISION_EVENT_MISMATCH"]
         if errors:
             state = "UNKNOWN"
         entries.append({
@@ -532,6 +536,7 @@ def build_baseline_manifest(
         for x in contracts
     ]
     manifest: dict[str, Any] = {
+        "record_type": "BASELINE_MANIFEST",
         "manifest_id": manifest_id,
         "generated_at": generated_at,
         "contracts": contracts,
@@ -707,9 +712,9 @@ def validate_ai_artifact(
         errors.append("HUMAN_REVIEW_ATTESTATION_MISSING")
         return sorted(set(errors))
     for field in (
-        "reviewer_id", "reviewer_type", "contract_id", "revision", "spec_hash",
-        "artifact_hash", "reviewed_diff_hash", "review_scope",
-        "checklist_results", "findings", "decision", "timestamp",
+        "reviewer_id", "reviewer_type", "reviewer_identity_ref", "authentication_ref",
+        "contract_id", "revision", "spec_hash", "artifact_hash", "reviewed_diff_hash",
+        "review_scope", "checklist_results", "findings", "decision", "timestamp",
     ):
         if not _has(attestation.get(field)):
             errors.append(f"HUMAN_ATTESTATION_FIELD_MISSING:{field}")
@@ -724,4 +729,457 @@ def validate_ai_artifact(
         errors.append("HUMAN_ATTESTATION_ARTIFACT_HASH_MISMATCH")
     if not _is_sha256(attestation.get("reviewed_diff_hash")):
         errors.append("HUMAN_ATTESTATION_DIFF_HASH_INVALID")
+    return sorted(set(errors))
+
+
+def _parse_iso_datetime(value: Any) -> datetime:
+    parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    if parsed.tzinfo is None:
+        raise ValueError("timezone_required")
+    return parsed
+
+
+def validate_contract_index(records: Iterable[Mapping[str, Any]]) -> list[str]:
+    """Validate stable contract/revision identity without collapsing revisions."""
+    records = [dict(x) for x in records]
+    seen_pairs: set[tuple[str, str]] = set()
+    current_by_contract: dict[str, int] = defaultdict(int)
+    errors: list[str] = []
+    for record in records:
+        cid, revision = record.get("contract_id"), record.get("revision")
+        if not cid or not revision:
+            errors.append("CONTRACT_ID_OR_REVISION_MISSING")
+            continue
+        pair = (str(cid), str(revision))
+        if pair in seen_pairs:
+            errors.append(f"DUPLICATE_CONTRACT_REVISION:{cid}:{revision}")
+        seen_pairs.add(pair)
+        if record.get("is_current_revision") is True:
+            current_by_contract[str(cid)] += 1
+    for cid, count in current_by_contract.items():
+        if count > 1:
+            errors.append(f"MULTIPLE_CURRENT_REVISIONS:{cid}")
+    return sorted(set(errors))
+
+
+def validate_no_retroactive_approval(
+    events: Iterable[Mapping[str, Any]],
+    revision: str,
+    revision_created_at: str,
+) -> list[str]:
+    """Reject current-revision lifecycle events dated before that revision existed."""
+    errors: list[str] = []
+    try:
+        created = _parse_iso_datetime(revision_created_at)
+    except (ValueError, TypeError):
+        return ["REVISION_CREATED_AT_INVALID"]
+    selected = sorted(
+        [dict(e) for e in events if e.get("revision") == revision],
+        key=lambda e: e.get("sequence", 0),
+    )
+    previous_time: datetime | None = None
+    for event in selected:
+        try:
+            event_time = _parse_iso_datetime(event.get("timestamp"))
+        except (ValueError, TypeError):
+            errors.append(f"EVENT_TIMESTAMP_INVALID:{event.get('event_id')}")
+            continue
+        if event_time < created:
+            errors.append(f"RETROACTIVE_EVENT_BEFORE_REVISION:{event.get('event_id')}")
+        if previous_time is not None and event_time < previous_time:
+            errors.append(f"EVENT_TIME_NOT_MONOTONIC:{event.get('event_id')}")
+        previous_time = event_time
+    return sorted(set(errors))
+
+
+def validate_contract_record(
+    record: Mapping[str, Any],
+    spec_bytes: bytes | None,
+    events: Iterable[Mapping[str, Any]],
+    authority_verifier: Callable[[Mapping[str, Any]], bool] | None,
+) -> list[str]:
+    """Bind the metadata sidecar to exact specification bytes and event projection."""
+    record = dict(record)
+    events = list(events)
+    errors: list[str] = []
+    if spec_bytes is None:
+        errors.append("SPEC_BYTES_UNAVAILABLE")
+    else:
+        try:
+            actual_spec_hash = compute_spec_hash(spec_bytes)
+            if actual_spec_hash != record.get("spec_hash"):
+                errors.append("SPEC_HASH_MISMATCH")
+        except NCGSValidationError as exc:
+            errors.append(str(exc))
+    try:
+        if compute_meta_hash(record) != record.get("meta_hash"):
+            errors.append("META_HASH_MISMATCH")
+    except NCGSValidationError as exc:
+        errors.append(str(exc))
+    state, projection_errors = project_lifecycle_state(
+        events,
+        authority_verifier,
+        record.get("initial_lifecycle_state", "DRAFT"),
+        None,
+    )
+    errors.extend(projection_errors)
+    if state != record.get("lifecycle_state"):
+        errors.append("LIFECYCLE_STATE_PROJECTION_MISMATCH")
+    ordered = sorted(events, key=lambda e: e.get("sequence", 0))
+    expected_head = ordered[-1].get("event_hash") if ordered else None
+    if record.get("transition_head") != expected_head:
+        errors.append("TRANSITION_HEAD_MISMATCH")
+    if ordered and ordered[-1].get("revision") != record.get("revision"):
+        errors.append("CURRENT_REVISION_EVENT_MISMATCH")
+    if record.get("revision_created_at"):
+        errors.extend(validate_no_retroactive_approval(
+            ordered, str(record.get("revision")), str(record["revision_created_at"])
+        ))
+    return sorted(set(errors))
+
+
+def validate_conflict_record(
+    conflict: Mapping[str, Any],
+    owner_authority_verifier: Callable[[Mapping[str, Any]], bool] | None = None,
+) -> list[str]:
+    conflict = dict(conflict)
+    errors: list[str] = []
+    for field in (
+        "conflict_id", "conflict_type", "severity", "affected_requirement_refs",
+        "affected_contract_ids", "affected_scope", "material_impact", "status",
+        "decision_owner", "detected_at", "required_evidence_refs",
+    ):
+        if field not in conflict or conflict.get(field) is None:
+            errors.append(f"CONFLICT_FIELD_MISSING:{field}")
+    status = conflict.get("status")
+    open_status = status in {"OPEN", "IN_REVIEW"}
+    if open_status and conflict.get("material_impact") is True and conflict.get("scope_blocked") is not True:
+        errors.append("MATERIAL_CONFLICT_SCOPE_NOT_BLOCKED")
+    if open_status and conflict.get("severity") == "BLOCKING" and conflict.get("scope_blocked") is not True:
+        errors.append("BLOCKING_CONFLICT_SCOPE_NOT_BLOCKED")
+    if conflict.get("scope_blocked") is True and not _has(conflict.get("blocking_scope")):
+        errors.append("BLOCKING_SCOPE_NOT_IDENTIFIED")
+    if conflict.get("lower_level_unilateral_resolution") is True:
+        errors.append("LOWER_LEVEL_UNILATERAL_RESOLUTION_FORBIDDEN")
+    if status == "RESOLVED":
+        for field in (
+            "resolution", "resolution_rationale", "resolution_decision_ref",
+            "resolved_by_role", "resolved_at", "affected_revisions",
+            "traceability_update_refs",
+        ):
+            if not _has(conflict.get(field)):
+                errors.append(f"CONFLICT_RESOLUTION_FIELD_MISSING:{field}")
+        if conflict.get("resolved_by_role") != "OWNER":
+            errors.append("OWNER_CONTROLLED_CONFLICT_REQUIRES_OWNER_RESOLUTION")
+        if owner_authority_verifier is None:
+            errors.append("CONFLICT_OWNER_AUTHORITY_VERIFIER_UNAVAILABLE")
+        else:
+            try:
+                if not owner_authority_verifier(conflict):
+                    errors.append("CONFLICT_OWNER_RESOLUTION_UNVERIFIED")
+            except Exception:
+                errors.append("CONFLICT_OWNER_RESOLUTION_UNVERIFIED")
+    elif status == "WAIVED":
+        if not _has(conflict.get("deviation_ref")):
+            errors.append("WAIVED_CONFLICT_REQUIRES_DEVIATION_REF")
+        if conflict.get("resolved_by_role") != "OWNER":
+            errors.append("WAIVER_REQUIRES_OWNER_AUTHORITY")
+        if owner_authority_verifier is None:
+            errors.append("CONFLICT_OWNER_AUTHORITY_VERIFIER_UNAVAILABLE")
+        else:
+            try:
+                if not owner_authority_verifier(conflict):
+                    errors.append("CONFLICT_OWNER_RESOLUTION_UNVERIFIED")
+            except Exception:
+                errors.append("CONFLICT_OWNER_RESOLUTION_UNVERIFIED")
+    elif status not in {"OPEN", "IN_REVIEW"}:
+        errors.append("UNKNOWN_CONFLICT_STATUS")
+    return sorted(set(errors))
+
+
+def validate_conflict_records(
+    conflicts: Iterable[Mapping[str, Any]],
+    owner_authority_verifier: Callable[[Mapping[str, Any]], bool] | None = None,
+) -> list[str]:
+    conflicts = [dict(x) for x in conflicts]
+    ids = [str(x.get("conflict_id", "")) for x in conflicts]
+    errors: list[str] = []
+    if len(ids) != len(set(ids)) or any(not x for x in ids):
+        errors.append("CONFLICT_ID_NOT_UNIQUE_OR_MISSING")
+    for conflict in conflicts:
+        errors.extend(validate_conflict_record(conflict, owner_authority_verifier))
+    return sorted(set(errors))
+
+
+def compute_transitive_impact_set(
+    seed_refs: Iterable[str],
+    relationships: Iterable[Mapping[str, Any]],
+    dependencies: Iterable[Mapping[str, Any]],
+) -> list[str]:
+    """Conservative undirected closure over declared typed graph edges."""
+    adjacency: dict[str, set[str]] = defaultdict(set)
+    for edge in list(relationships) + list(dependencies):
+        source, target = edge.get("source_ref"), edge.get("target_ref")
+        if source and target:
+            adjacency[str(source)].add(str(target))
+            adjacency[str(target)].add(str(source))
+    visited = {str(x) for x in seed_refs if x}
+    pending = list(visited)
+    while pending:
+        current = pending.pop()
+        for neighbor in adjacency.get(current, set()):
+            if neighbor not in visited:
+                visited.add(neighbor)
+                pending.append(neighbor)
+    return sorted(visited)
+
+
+def validate_change_record(
+    change: Mapping[str, Any],
+    relationships: Iterable[Mapping[str, Any]],
+    dependencies: Iterable[Mapping[str, Any]],
+    owner_authority_verifier: Callable[[Mapping[str, Any]], bool] | None = None,
+) -> list[str]:
+    change = dict(change)
+    errors: list[str] = []
+    required_fields = (
+        "change_id", "requester", "affected_contract_ids", "affected_requirement_ids",
+        "reason", "source_evidence_refs", "before_semantics", "after_semantics",
+        "compatibility_impact", "migration_impact", "parent_child_impact",
+        "interface_impact", "implementation_impact", "test_impact", "proof_impact",
+        "dataset_impact", "release_impact", "required_reviewers",
+        "approval_decision", "approval_revision", "decision_owner", "decision_ref",
+        "verification_rollout_requirements", "transitive_impact_set", "impact_dispositions",
+        "status",
+    )
+    for field in required_fields:
+        if field not in change or change.get(field) is None:
+            errors.append(f"CHANGE_FIELD_MISSING:{field}")
+    seeds = list(change.get("affected_contract_ids", [])) + list(change.get("affected_requirement_ids", []))
+    expected_impact = set(compute_transitive_impact_set(seeds, relationships, dependencies))
+    declared_impact = set(str(x) for x in change.get("transitive_impact_set", []))
+    for missing in sorted(expected_impact - declared_impact):
+        errors.append(f"CHANGE_TRANSITIVE_IMPACT_MISSING:{missing}")
+    dispositions = {
+        str(x.get("target_ref")): x for x in change.get("impact_dispositions", [])
+        if x.get("target_ref")
+    }
+    for target in sorted(expected_impact):
+        item = dispositions.get(target)
+        if item is None:
+            errors.append(f"CHANGE_IMPACT_DISPOSITION_MISSING:{target}")
+            continue
+        if item.get("status") not in {"UPDATED", "AT_RISK", "BLOCKED", "NOT_AFFECTED"}:
+            errors.append(f"CHANGE_IMPACT_STATUS_INVALID:{target}")
+        if item.get("status") == "NOT_AFFECTED" and not _has(item.get("rationale")):
+            errors.append(f"CHANGE_NOT_AFFECTED_REQUIRES_RATIONALE:{target}")
+    if change.get("status") == "COMPLETED":
+        if any(x.get("status") in {"AT_RISK", "BLOCKED"} for x in dispositions.values()):
+            errors.append("CHANGE_COMPLETED_WITH_AT_RISK_OR_BLOCKED_IMPACT")
+    if change.get("approval_decision") == "APPROVED":
+        if change.get("decision_owner_role") != "OWNER":
+            errors.append("APPROVED_CHANGE_REQUIRES_OWNER_DECISION")
+        if owner_authority_verifier is None:
+            errors.append("CHANGE_OWNER_AUTHORITY_VERIFIER_UNAVAILABLE")
+        else:
+            try:
+                if not owner_authority_verifier(change):
+                    errors.append("CHANGE_OWNER_DECISION_UNVERIFIED")
+            except Exception:
+                errors.append("CHANGE_OWNER_DECISION_UNVERIFIED")
+    if change.get("breaking_change") is True:
+        for field in ("new_major_revision", "migration_strategy", "consumer_inventory"):
+            if not _has(change.get(field)):
+                errors.append(f"BREAKING_CHANGE_FIELD_MISSING:{field}")
+    return sorted(set(errors))
+
+
+_NON_WAIVABLE_CONSTRAINTS = {
+    "IP_INFRINGEMENT", "PROVENANCE_CONCEALMENT", "CREDENTIAL_EXPOSURE",
+    "APPLICABLE_LAW_VIOLATION",
+}
+_EMERGENCY_RISK_TYPES = {
+    "IMMEDIATE_SAFETY_RISK", "IMMEDIATE_SECURITY_RISK",
+    "IMMEDIATE_DATA_INTEGRITY_RISK", "RELEASE_BLOCKING_RISK",
+}
+
+
+def validate_deviation_record(
+    deviation: Mapping[str, Any],
+    owner_authority_verifier: Callable[[Mapping[str, Any]], bool] | None = None,
+    now: datetime | None = None,
+) -> list[str]:
+    deviation = dict(deviation)
+    errors: list[str] = []
+    required_fields = (
+        "deviation_id", "requirement_refs", "scope", "reason",
+        "supporting_evidence_refs", "risk_impact", "compensating_controls",
+        "owner", "approver", "start_date", "expires_at", "review_date",
+        "affected_implementation_refs", "affected_test_refs",
+        "affected_release_refs", "closure_condition", "status",
+    )
+    for field in required_fields:
+        if field not in deviation or deviation.get(field) is None:
+            errors.append(f"DEVIATION_FIELD_MISSING:{field}")
+    prohibited = set(deviation.get("waived_constraints", [])) & _NON_WAIVABLE_CONSTRAINTS
+    for item in sorted(prohibited):
+        errors.append(f"NON_WAIVABLE_CONSTRAINT:{item}")
+    try:
+        start = _parse_iso_datetime(deviation.get("start_date"))
+        expiry = _parse_iso_datetime(deviation.get("expires_at"))
+        review = _parse_iso_datetime(deviation.get("review_date"))
+        if expiry <= start:
+            errors.append("DEVIATION_EXPIRY_MUST_FOLLOW_START")
+        if review > expiry:
+            errors.append("DEVIATION_REVIEW_AFTER_EXPIRY")
+    except (ValueError, TypeError):
+        errors.append("DEVIATION_INVALID_TIME_WINDOW")
+        start = expiry = None
+    now = now or datetime.now(timezone.utc)
+    if expiry is not None and deviation.get("status") in {"ACTIVE", "APPROVED"} and expiry <= now:
+        errors.append("EXPIRED_DEVIATION_STILL_ACTIVE")
+    if deviation.get("status") in {"ACTIVE", "APPROVED"}:
+        if not _has(deviation.get("owner_decision_ref")):
+            errors.append("APPROVED_DEVIATION_REQUIRES_OWNER_DECISION_REF")
+        if owner_authority_verifier is None:
+            errors.append("DEVIATION_OWNER_AUTHORITY_VERIFIER_UNAVAILABLE")
+        else:
+            try:
+                if not owner_authority_verifier(deviation):
+                    errors.append("DEVIATION_OWNER_APPROVAL_UNVERIFIED")
+            except Exception:
+                errors.append("DEVIATION_OWNER_APPROVAL_UNVERIFIED")
+    if deviation.get("emergency") is True:
+        if deviation.get("immediate_risk_type") not in _EMERGENCY_RISK_TYPES:
+            errors.append("EMERGENCY_DEVIATION_RISK_TYPE_INVALID")
+        if not _has(deviation.get("retrospective_review_due")):
+            errors.append("EMERGENCY_DEVIATION_REQUIRES_RETROSPECTIVE_REVIEW")
+    return sorted(set(errors))
+
+
+def build_traceability_chain(
+    requirements: Iterable[Mapping[str, Any]],
+    implementations: Iterable[Mapping[str, Any]],
+    tests: Iterable[Mapping[str, Any]],
+    evidence: Iterable[Mapping[str, Any]],
+    deliveries: Iterable[Mapping[str, Any]],
+    owner_acceptances: Iterable[Mapping[str, Any]],
+) -> list[dict[str, Any]]:
+    """Build explicit source-to-owner-acceptance chains; never infer missing links."""
+    requirements = [dict(x) for x in requirements]
+    implementations = [dict(x) for x in implementations]
+    tests = [dict(x) for x in tests]
+    evidence = [dict(x) for x in evidence]
+    deliveries = [dict(x) for x in deliveries]
+    owner_acceptances = [dict(x) for x in owner_acceptances]
+    chains: list[dict[str, Any]] = []
+    for requirement in requirements:
+        rid = str(requirement.get("requirement_id", ""))
+        impl = [x for x in implementations if rid in x.get("requirement_ids", [])]
+        test_items = [x for x in tests if rid in x.get("requirement_ids", [])]
+        evidence_items = [x for x in evidence if x.get("requirement_id") == rid]
+        delivery_items = [x for x in deliveries if rid in x.get("requirement_ids", [])]
+        acceptance_items = [x for x in owner_acceptances if rid in x.get("requirement_ids", [])]
+        missing: list[str] = []
+        if not _has(requirement.get("source_ref")):
+            missing.append("SOURCE")
+        if not _has(requirement.get("owning_contract_id")):
+            missing.append("OWNING_CONTRACT")
+        if requirement.get("requirement_status") in {"APPROVED", "ACTIVE"} and not _has(
+            requirement.get("owner_decision_ref")
+        ):
+            missing.append("OWNER_DECISION")
+        method = requirement.get("verification_method")
+        if requirement.get("verifiable", True) and not test_items and method != "NOT_APPLICABLE":
+            missing.append("TEST")
+        if test_items and not evidence_items:
+            missing.append("EVIDENCE")
+        if delivery_items and not acceptance_items:
+            missing.append("OWNER_ACCEPTANCE")
+        chains.append({
+            "requirement_id": rid,
+            "source_ref": requirement.get("source_ref"),
+            "source_revision": requirement.get("source_revision"),
+            "owning_contract_id": requirement.get("owning_contract_id"),
+            "owner_decision_ref": requirement.get("owner_decision_ref"),
+            "implementation_refs": sorted(str(x.get("implementation_id")) for x in impl),
+            "test_refs": sorted(str(x.get("test_id")) for x in test_items),
+            "evidence_refs": sorted(str(x.get("evidence_id")) for x in evidence_items),
+            "delivery_refs": sorted(str(x.get("delivery_id")) for x in delivery_items),
+            "owner_acceptance_refs": sorted(str(x.get("acceptance_id")) for x in acceptance_items),
+            "missing_links": missing,
+            "status": "COMPLETE" if not missing else "INCOMPLETE",
+        })
+    return sorted(chains, key=lambda x: x["requirement_id"])
+
+
+def validate_traceability_chain(
+    requirements: Iterable[Mapping[str, Any]],
+    implementations: Iterable[Mapping[str, Any]],
+    tests: Iterable[Mapping[str, Any]],
+    evidence: Iterable[Mapping[str, Any]],
+    deliveries: Iterable[Mapping[str, Any]],
+    owner_acceptances: Iterable[Mapping[str, Any]],
+    owner_authority_verifier: Callable[[Mapping[str, Any]], bool] | None = None,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    requirements = [dict(x) for x in requirements]
+    tests = [dict(x) for x in tests]
+    evidence = [dict(x) for x in evidence]
+    owner_acceptances = [dict(x) for x in owner_acceptances]
+    ids = [str(x.get("requirement_id", "")) for x in requirements]
+    errors: list[str] = []
+    if len(ids) != len(set(ids)) or any(not x for x in ids):
+        errors.append("REQUIREMENT_ID_NOT_UNIQUE_OR_MISSING")
+    known = set(ids)
+    chains = build_traceability_chain(
+        requirements, implementations, tests, evidence, deliveries, owner_acceptances
+    )
+    for chain in chains:
+        for missing in chain["missing_links"]:
+            errors.append(f"TRACEABILITY_LINK_MISSING:{chain['requirement_id']}:{missing}")
+    for test in tests:
+        linked = set(test.get("requirement_ids", []))
+        if not linked or not linked <= known:
+            errors.append(f"ORPHAN_OR_UNMAPPED_TEST:{test.get('test_id')}")
+    for item in evidence:
+        if item.get("requirement_id") not in known:
+            errors.append(f"ORPHAN_EVIDENCE:{item.get('evidence_id')}")
+    for acceptance in owner_acceptances:
+        if acceptance.get("actor") != "OWNER":
+            errors.append(f"OWNER_ACCEPTANCE_ACTOR_INVALID:{acceptance.get('acceptance_id')}")
+        if not _has(acceptance.get("decision_ref")):
+            errors.append(f"OWNER_ACCEPTANCE_DECISION_REF_MISSING:{acceptance.get('acceptance_id')}")
+        if owner_authority_verifier is None:
+            errors.append(f"OWNER_ACCEPTANCE_AUTHORITY_UNVERIFIED:{acceptance.get('acceptance_id')}")
+        else:
+            try:
+                if not owner_authority_verifier(acceptance):
+                    errors.append(f"OWNER_ACCEPTANCE_AUTHORITY_UNVERIFIED:{acceptance.get('acceptance_id')}")
+            except Exception:
+                errors.append(f"OWNER_ACCEPTANCE_AUTHORITY_UNVERIFIED:{acceptance.get('acceptance_id')}")
+    return chains, sorted(set(errors))
+
+
+def validate_baseline_manifest(
+    manifest: Mapping[str, Any],
+    contract_index: Mapping[str, Any],
+) -> list[str]:
+    manifest = dict(manifest)
+    try:
+        expected = build_baseline_manifest(
+            str(manifest["manifest_id"]),
+            contract_index,
+            manifest.get("unresolved_conflicts", []),
+            str(manifest["dependency_graph_status"]),
+            str(manifest["generated_at"]),
+        )
+    except (KeyError, NCGSValidationError) as exc:
+        return [f"BASELINE_MANIFEST_INVALID:{exc}"]
+    errors: list[str] = []
+    for field in (
+        "registry_snapshot_sha256", "manifest_sha256",
+        "active_normative_set", "unresolved_conflicts",
+    ):
+        if manifest.get(field) != expected.get(field):
+            errors.append(f"BASELINE_MANIFEST_MISMATCH:{field}")
     return sorted(set(errors))

@@ -22,6 +22,17 @@ from ncves.engine.ncgs_conformance import (
     validate_delegation,
     validate_evidence_bundle,
     validate_event_chain,
+    validate_contract_index,
+    validate_contract_record,
+    validate_no_retroactive_approval,
+    validate_conflict_record,
+    validate_change_record,
+    validate_deviation_record,
+    build_traceability_chain,
+    validate_traceability_chain,
+    validate_baseline_manifest,
+    compute_spec_hash,
+    compute_meta_hash,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -313,6 +324,196 @@ class NCGSSchemaTests(unittest.TestCase):
         }
         errors = list(Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(dependency))
         self.assertTrue(errors)
+
+
+class NCGSConflictChangeDeviationTests(unittest.TestCase):
+    def test_material_conflict_blocks_scope_and_requires_owner_resolution(self):
+        conflict = {
+            "conflict_id": "CF-1", "conflict_type": "REQUIREMENT_CONTRADICTION",
+            "severity": "BLOCKING", "affected_requirement_refs": ["REQ-1", "REQ-2"],
+            "affected_contract_ids": ["C-1"], "affected_scope": "subsystem-A",
+            "material_impact": True, "scope_blocked": False, "status": "OPEN",
+            "decision_owner": "owner", "detected_at": "2026-12-18T00:00:00Z",
+            "required_evidence_refs": [],
+        }
+        errors = validate_conflict_record(conflict)
+        self.assertIn("MATERIAL_CONFLICT_SCOPE_NOT_BLOCKED", errors)
+        self.assertIn("BLOCKING_CONFLICT_SCOPE_NOT_BLOCKED", errors)
+        conflict.update(scope_blocked=True, blocking_scope="subsystem-A")
+        self.assertEqual(validate_conflict_record(conflict), [])
+        conflict.update(
+            status="RESOLVED", resolution="choose contract A",
+            resolution_rationale="owner decision", resolution_decision_ref="DEC-1",
+            resolved_by_role="ENGINEERING", resolved_at="2026-12-18T01:00:00Z",
+            affected_revisions=["1.0"], traceability_update_refs=["TRACE-1"],
+        )
+        errors = validate_conflict_record(conflict, lambda item: True)
+        self.assertIn("OWNER_CONTROLLED_CONFLICT_REQUIRES_OWNER_RESOLUTION", errors)
+
+    def test_change_record_requires_transitive_impact_and_disposition(self):
+        dependencies = [{
+            "source_ref": "C-1", "target_ref": "REQ-1",
+        }, {
+            "source_ref": "REQ-1", "target_ref": "TEST-1",
+        }]
+        change = {
+            "change_id": "CH-1", "requester": "owner", "affected_contract_ids": ["C-1"],
+            "affected_requirement_ids": [], "reason": "clarify invariant",
+            "source_evidence_refs": ["SRC-1"], "before_semantics": "old",
+            "after_semantics": "new", "compatibility_impact": "none",
+            "migration_impact": "none", "parent_child_impact": "none",
+            "interface_impact": "none", "implementation_impact": "review",
+            "test_impact": "update", "proof_impact": "review", "dataset_impact": "none",
+            "release_impact": "next", "required_reviewers": ["auditor"],
+            "approval_decision": "APPROVED", "approval_revision": "1.1",
+            "decision_owner": "owner", "decision_owner_role": "OWNER", "decision_ref": "DEC-1",
+            "verification_rollout_requirements": "rerun tests",
+            "transitive_impact_set": ["C-1"],
+            "impact_dispositions": [{"target_ref": "C-1", "status": "UPDATED"}],
+            "status": "COMPLETED",
+        }
+        errors = validate_change_record(change, [], dependencies, lambda item: True)
+        self.assertTrue(any("CHANGE_TRANSITIVE_IMPACT_MISSING" in x for x in errors))
+        change["transitive_impact_set"] = ["C-1", "REQ-1", "TEST-1"]
+        change["impact_dispositions"].extend([
+            {"target_ref": "REQ-1", "status": "UPDATED"},
+            {"target_ref": "TEST-1", "status": "AT_RISK"},
+        ])
+        errors = validate_change_record(change, [], dependencies, lambda item: True)
+        self.assertIn("CHANGE_COMPLETED_WITH_AT_RISK_OR_BLOCKED_IMPACT", errors)
+        change["impact_dispositions"][-1]["status"] = "UPDATED"
+        self.assertEqual(validate_change_record(change, [], dependencies, lambda item: True), [])
+
+    def test_deviation_rejects_nonwaivable_scope_and_expired_active_state(self):
+        deviation = {
+            "deviation_id": "DEV-1", "requirement_refs": ["REQ-1"], "scope": "one module",
+            "reason": "temporary constraint", "supporting_evidence_refs": ["E-1"],
+            "risk_impact": "low", "compensating_controls": ["manual review"],
+            "owner": "owner", "approver": "owner",
+            "start_date": "2026-12-01T00:00:00Z", "expires_at": "2026-12-10T00:00:00Z",
+            "review_date": "2026-12-09T00:00:00Z", "affected_implementation_refs": ["I-1"],
+            "affected_test_refs": ["T-1"], "affected_release_refs": ["R-1"],
+            "closure_condition": "fix merged", "status": "ACTIVE",
+            "waived_constraints": ["IP_INFRINGEMENT"], "owner_decision_ref": "DEC-1",
+        }
+        errors = validate_deviation_record(
+            deviation, lambda item: True, datetime(2026, 12, 18, tzinfo=timezone.utc)
+        )
+        self.assertIn("NON_WAIVABLE_CONSTRAINT:IP_INFRINGEMENT", errors)
+        self.assertIn("EXPIRED_DEVIATION_STILL_ACTIVE", errors)
+        deviation["waived_constraints"] = []
+        deviation["status"] = "PROPOSED"
+        self.assertEqual(
+            validate_deviation_record(
+                deviation, None, datetime(2026, 12, 5, tzinfo=timezone.utc)
+            ), []
+        )
+
+    def test_emergency_deviation_requires_narrow_risk_and_retrospective_review(self):
+        deviation = {
+            "deviation_id": "DEV-2", "requirement_refs": ["REQ-1"], "scope": "one release",
+            "reason": "contain immediate risk", "supporting_evidence_refs": ["E-2"],
+            "risk_impact": "security", "compensating_controls": ["isolation"],
+            "owner": "owner", "approver": "owner",
+            "start_date": "2026-12-18T00:00:00Z", "expires_at": "2026-12-19T00:00:00Z",
+            "review_date": "2026-12-18T12:00:00Z", "affected_implementation_refs": ["I-1"],
+            "affected_test_refs": ["T-1"], "affected_release_refs": ["R-1"],
+            "closure_condition": "risk contained", "status": "PROPOSED",
+            "emergency": True, "immediate_risk_type": "UNSPECIFIED",
+        }
+        errors = validate_deviation_record(deviation, None, datetime(2026, 12, 18, tzinfo=timezone.utc))
+        self.assertIn("EMERGENCY_DEVIATION_RISK_TYPE_INVALID", errors)
+        self.assertIn("EMERGENCY_DEVIATION_REQUIRES_RETROSPECTIVE_REVIEW", errors)
+
+
+class NCGSTraceabilityAndIdentityTests(unittest.TestCase):
+    def test_traceability_chain_reaches_owner_acceptance_without_invented_links(self):
+        requirements = [{
+            "requirement_id": "REQ-1", "source_ref": "SRC-1", "source_revision": "0.3.2",
+            "owning_contract_id": "C-1", "owner_decision_ref": "DEC-1",
+            "requirement_status": "APPROVED", "verification_method": "TEST",
+        }]
+        implementations = [{"implementation_id": "IMP-1", "requirement_ids": ["REQ-1"]}]
+        tests = [{"test_id": "TEST-1", "requirement_ids": ["REQ-1"]}]
+        evidence = [{"evidence_id": "E-1", "requirement_id": "REQ-1"}]
+        deliveries = [{"delivery_id": "DEL-1", "requirement_ids": ["REQ-1"]}]
+        acceptances = [{
+            "acceptance_id": "ACC-1", "requirement_ids": ["REQ-1"],
+            "actor": "OWNER", "decision_ref": "OWNER-DEC-1",
+        }]
+        chains, errors = validate_traceability_chain(
+            requirements, implementations, tests, evidence, deliveries, acceptances,
+            lambda item: True,
+        )
+        self.assertEqual(errors, [])
+        self.assertEqual(chains[0]["status"], "COMPLETE")
+        self.assertEqual(chains[0]["owner_acceptance_refs"], ["ACC-1"])
+
+    def test_traceability_does_not_invent_missing_evidence_or_acceptance(self):
+        requirements = [{
+            "requirement_id": "REQ-1", "source_ref": "SRC-1",
+            "owning_contract_id": "C-1", "requirement_status": "PROPOSED",
+            "verification_method": "TEST",
+        }]
+        tests = [{"test_id": "TEST-1", "requirement_ids": ["REQ-1"]}]
+        chains, errors = validate_traceability_chain(
+            requirements, [], tests, [], [], [], None
+        )
+        self.assertIn("TRACEABILITY_LINK_MISSING:REQ-1:EVIDENCE", errors)
+        self.assertEqual(chains[0]["status"], "INCOMPLETE")
+
+    def test_contract_index_rejects_duplicate_revision_and_multiple_current(self):
+        records = [
+            {"contract_id": "C-1", "revision": "1.0", "is_current_revision": True},
+            {"contract_id": "C-1", "revision": "1.0", "is_current_revision": True},
+            {"contract_id": "C-1", "revision": "2.0", "is_current_revision": True},
+        ]
+        errors = validate_contract_index(records)
+        self.assertIn("DUPLICATE_CONTRACT_REVISION:C-1:1.0", errors)
+        self.assertIn("MULTIPLE_CURRENT_REVISIONS:C-1", errors)
+
+    def test_contract_record_binds_spec_and_metadata_hashes(self):
+        spec = b"# Contract\\n"
+        record = {
+            "record_type": "CONTRACT", "contract_id": "C-1", "title": "Contract",
+            "subject_family": "governance", "refinement_level": "L0", "revision": "1.0",
+            "initial_lifecycle_state": "DRAFT", "lifecycle_state": "DRAFT",
+            "spec_hash": compute_spec_hash(spec), "meta_hash": "0" * 64,
+            "owner": "owner", "approver": None, "canonical_repository": "repo",
+            "canonical_path": "contracts/C-1.md", "parent_contract_ids": [],
+            "child_contract_ids": [], "implementation_authorization_state": "NOT_AUTHORIZED",
+            "verification_state": "NOT_EXECUTED", "integration_state": "NOT_STARTED",
+            "delivery_state": "NOT_STARTED", "owner_acceptance_state": "NOT_REQUESTED",
+            "open_conflicts": [], "deviations": [], "blockers": [], "transition_head": None,
+        }
+        record["meta_hash"] = compute_meta_hash(record)
+        self.assertEqual(validate_contract_record(record, spec, [], None), [])
+        record["spec_hash"] = "f" * 64
+        self.assertIn("SPEC_HASH_MISMATCH", validate_contract_record(record, spec, [], None))
+
+    def test_retroactive_current_revision_event_is_rejected(self):
+        events = [{
+            "event_id": "EVT-1", "revision": "2.0",
+            "timestamp": "2026-12-01T00:00:00Z", "event_type": "approve",
+        }]
+        errors = validate_no_retroactive_approval(
+            events, "2.0", "2026-12-10T00:00:00Z"
+        )
+        self.assertIn("RETROACTIVE_EVENT_BEFORE_REVISION:EVT-1", errors)
+
+    def test_baseline_manifest_is_deterministic_and_validated(self):
+        index = {"contracts": [{
+            "contract_id": "C-1", "revision": "1.0", "lifecycle_state": "DRAFT",
+            "spec_hash": "a" * 64, "meta_hash": "b" * 64, "transition_head": None,
+        }]}
+        first = build_baseline_manifest("BASE-1", index, [], "VALID", "2026-12-18T00:00:00Z")
+        second = build_baseline_manifest("BASE-1", index, [], "VALID", "2026-12-19T00:00:00Z")
+        self.assertEqual(first["manifest_sha256"], second["manifest_sha256"])
+        self.assertEqual(validate_baseline_manifest(first, index), [])
+        corrupted = dict(first)
+        corrupted["manifest_sha256"] = "f" * 64
+        self.assertIn("BASELINE_MANIFEST_MISMATCH:manifest_sha256", validate_baseline_manifest(corrupted, index))
+
 
 
 if __name__ == "__main__":

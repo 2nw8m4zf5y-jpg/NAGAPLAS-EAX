@@ -30,6 +30,24 @@
     },
     {
       "$ref": "#/$defs/baselineManifest"
+    },
+    {
+      "$ref": "#/$defs/requirementRecord"
+    },
+    {
+      "$ref": "#/$defs/conflictRecord"
+    },
+    {
+      "$ref": "#/$defs/changeRecord"
+    },
+    {
+      "$ref": "#/$defs/deviationRecord"
+    },
+    {
+      "$ref": "#/$defs/traceabilityChain"
+    },
+    {
+      "$ref": "#/$defs/aiArtifact"
     }
   ],
   "$defs": {
@@ -227,6 +245,13 @@
               "type": "null"
             }
           ]
+        },
+        "revision_created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "is_current_revision": {
+          "type": "boolean"
         }
       }
     },
@@ -868,7 +893,9 @@
         "checklist_results",
         "findings",
         "decision",
-        "timestamp"
+        "timestamp",
+        "reviewer_identity_ref",
+        "authentication_ref"
       ],
       "properties": {
         "record_type": {
@@ -926,6 +953,14 @@
         "timestamp": {
           "type": "string",
           "format": "date-time"
+        },
+        "reviewer_identity_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authentication_ref": {
+          "type": "string",
+          "minLength": 1
         }
       }
     },
@@ -986,6 +1021,718 @@
           "$ref": "#/$defs/sha256"
         }
       }
+    },
+    "requirementRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_type",
+        "requirement_id",
+        "source_ref",
+        "source_revision",
+        "owning_contract_id",
+        "owner_id",
+        "normative_strength",
+        "requirement_status",
+        "acceptance_condition",
+        "verification_method",
+        "requirement_text_hash"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "REQUIREMENT"
+        },
+        "requirement_id": {
+          "type": "string",
+          "minLength": 3
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owning_contract_id": {
+          "type": "string",
+          "minLength": 3
+        },
+        "owner_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner_decision_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "normative_strength": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requirement_status": {
+          "enum": [
+            "PROPOSED",
+            "APPROVED",
+            "ACTIVE",
+            "CONFLICTED",
+            "REJECTED",
+            "WITHDRAWN",
+            "UNKNOWN"
+          ]
+        },
+        "acceptance_condition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verification_method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requirement_text_hash": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "conflictRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_type",
+        "conflict_id",
+        "conflict_type",
+        "severity",
+        "affected_requirement_refs",
+        "affected_contract_ids",
+        "affected_scope",
+        "material_impact",
+        "status",
+        "decision_owner",
+        "detected_at",
+        "required_evidence_refs"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "CONFLICT"
+        },
+        "conflict_id": {
+          "type": "string",
+          "minLength": 3
+        },
+        "conflict_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "enum": [
+            "BLOCKING",
+            "HIGH",
+            "MEDIUM",
+            "LOW"
+          ]
+        },
+        "affected_requirement_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "affected_contract_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "affected_scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "material_impact": {
+          "type": "boolean"
+        },
+        "scope_blocked": {
+          "type": "boolean"
+        },
+        "blocking_scope": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "OPEN",
+            "IN_REVIEW",
+            "RESOLVED",
+            "WAIVED"
+          ]
+        },
+        "decision_owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "detected_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "required_evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "resolution": {
+          "type": "string"
+        },
+        "resolution_rationale": {
+          "type": "string"
+        },
+        "resolution_decision_ref": {
+          "type": "string"
+        },
+        "resolved_by_role": {
+          "enum": [
+            "OWNER",
+            "SYSTEM_ARCHITECT",
+            "AUDITOR",
+            "ENGINEERING"
+          ]
+        },
+        "resolved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "affected_revisions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "traceability_update_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "deviation_ref": {
+          "type": "string"
+        },
+        "lower_level_unilateral_resolution": {
+          "type": "boolean"
+        }
+      }
+    },
+    "changeRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_type",
+        "change_id",
+        "requester",
+        "affected_contract_ids",
+        "affected_requirement_ids",
+        "reason",
+        "source_evidence_refs",
+        "before_semantics",
+        "after_semantics",
+        "compatibility_impact",
+        "migration_impact",
+        "parent_child_impact",
+        "interface_impact",
+        "implementation_impact",
+        "test_impact",
+        "proof_impact",
+        "dataset_impact",
+        "release_impact",
+        "required_reviewers",
+        "approval_decision",
+        "approval_revision",
+        "decision_owner",
+        "decision_ref",
+        "verification_rollout_requirements",
+        "transitive_impact_set",
+        "impact_dispositions",
+        "status"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "CHANGE"
+        },
+        "change_id": {
+          "type": "string",
+          "minLength": 3
+        },
+        "requester": {
+          "type": "string",
+          "minLength": 1
+        },
+        "affected_contract_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "affected_requirement_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "before_semantics": {
+          "type": "string",
+          "minLength": 1
+        },
+        "after_semantics": {
+          "type": "string",
+          "minLength": 1
+        },
+        "compatibility_impact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "migration_impact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parent_child_impact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interface_impact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "implementation_impact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "test_impact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "proof_impact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dataset_impact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "release_impact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required_reviewers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "approval_decision": {
+          "enum": [
+            "PENDING",
+            "APPROVED",
+            "REJECTED"
+          ]
+        },
+        "approval_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision_owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verification_rollout_requirements": {
+          "type": "string",
+          "minLength": 1
+        },
+        "transitive_impact_set": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "impact_dispositions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "target_ref",
+              "status"
+            ],
+            "properties": {
+              "target_ref": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "UPDATED",
+                  "AT_RISK",
+                  "BLOCKED",
+                  "NOT_AFFECTED"
+                ]
+              },
+              "rationale": {
+                "type": "string"
+              },
+              "artifact_ref": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "status": {
+          "enum": [
+            "DRAFT",
+            "IN_REVIEW",
+            "APPROVED",
+            "IN_PROGRESS",
+            "COMPLETED",
+            "REJECTED"
+          ]
+        },
+        "decision_owner_role": {
+          "type": "string"
+        },
+        "breaking_change": {
+          "type": "boolean"
+        },
+        "new_major_revision": {
+          "type": "string"
+        },
+        "migration_strategy": {
+          "type": "string"
+        },
+        "consumer_inventory": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "deviationRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_type",
+        "deviation_id",
+        "requirement_refs",
+        "scope",
+        "reason",
+        "supporting_evidence_refs",
+        "risk_impact",
+        "compensating_controls",
+        "owner",
+        "approver",
+        "start_date",
+        "expires_at",
+        "review_date",
+        "affected_implementation_refs",
+        "affected_test_refs",
+        "affected_release_refs",
+        "closure_condition",
+        "status"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "DEVIATION"
+        },
+        "deviation_id": {
+          "type": "string",
+          "minLength": 3
+        },
+        "requirement_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supporting_evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "risk_impact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "compensating_controls": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approver": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start_date": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "review_date": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "affected_implementation_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "affected_test_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "affected_release_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "closure_condition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "PROPOSED",
+            "APPROVED",
+            "ACTIVE",
+            "EXPIRED",
+            "CLOSED",
+            "REJECTED"
+          ]
+        },
+        "waived_constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "emergency": {
+          "type": "boolean"
+        },
+        "immediate_risk_type": {
+          "type": "string"
+        },
+        "retrospective_review_due": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "owner_decision_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "traceabilityChain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_type",
+        "requirement_id",
+        "source_ref",
+        "owning_contract_id",
+        "implementation_refs",
+        "test_refs",
+        "evidence_refs",
+        "delivery_refs",
+        "owner_acceptance_refs",
+        "missing_links",
+        "status"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "TRACEABILITY_CHAIN"
+        },
+        "requirement_id": {
+          "type": "string",
+          "minLength": 3
+        },
+        "source_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "owning_contract_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "owner_decision_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "implementation_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "test_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "delivery_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "owner_acceptance_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "missing_links": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "enum": [
+            "COMPLETE",
+            "INCOMPLETE"
+          ]
+        }
+      }
+    },
+    "aiArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_type",
+        "artifact_id",
+        "provenance",
+        "human_review_attestation_ref"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "AI_ARTIFACT"
+        },
+        "artifact_id": {
+          "type": "string",
+          "minLength": 3
+        },
+        "provenance": {
+          "type": "object",
+          "required": [
+            "actor_id",
+            "author_type",
+            "provider",
+            "model",
+            "model_version",
+            "prompt_hash",
+            "tool_calls",
+            "source_identities",
+            "generated_artifact_hash"
+          ],
+          "properties": {
+            "actor_id": {
+              "type": "string"
+            },
+            "author_type": {
+              "enum": [
+                "AI",
+                "MIXED"
+              ]
+            },
+            "provider": {
+              "type": "string"
+            },
+            "model": {
+              "type": "string"
+            },
+            "model_version": {
+              "type": "string"
+            },
+            "prompt_hash": {
+              "$ref": "#/$defs/sha256"
+            },
+            "tool_calls": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "source_identities": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "generated_artifact_hash": {
+              "$ref": "#/$defs/sha256"
+            }
+          }
+        },
+        "human_review_attestation_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     }
-  }
+  },
+  "$comment": "Derived EAX schema revision 0.2; non-normative implementation of selected NCGS Rev0.3.2 controls."
 }
