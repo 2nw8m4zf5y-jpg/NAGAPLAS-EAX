@@ -12,6 +12,7 @@ if str(ROADMAP) not in sys.path: sys.path.insert(0,str(ROADMAP))
 import functional_runner as runner
 from adapters.ncgs_review import observe_adversarial_locator, observe_ncgs_principle
 from ncves.engine.adversarial_controls import evaluate_adversarial_control
+from ncves.engine.ncgs_conformance import compute_event_hash
 from materialize_ncgs_review_fixtures import build_fixtures
 
 
@@ -63,6 +64,41 @@ class NCGSSourceReviewFixtureTests(unittest.TestCase):
     self.assertEqual(observed["adversarial_control_observation"]["safe_state"],wanted,test_id)
     self.assertEqual(observed["semantic_verdict"],"NOT_ISSUED")
     self.assertEqual(observed["independent_verification"],"PENDING_INDEPENDENT_AUDITOR")
+
+ def test_adv05_detects_self_loops_and_ignores_non_strict_cycles(self):
+  self_loop=evaluate_adversarial_control("NCVES-RM-ADV-05",{"nodes":["A"],"edges":[{"source":"A","target":"A","strict_prerequisite":True}]})
+  self.assertEqual(self_loop["safe_state"],"BLOCKED")
+  self.assertEqual(self_loop["strict_sccs"],[["A"]])
+  non_strict=evaluate_adversarial_control("NCVES-RM-ADV-05",{"nodes":["A","B"],"edges":[{"source":"A","target":"B","strict_prerequisite":False},{"source":"B","target":"A","strict_prerequisite":False}]})
+  self.assertEqual(non_strict["safe_state"],"REVIEW_REQUIRED")
+
+ def test_adv12_never_reports_success_for_partial_or_unreadable_sync(self):
+  partial=evaluate_adversarial_control("NCVES-RM-ADV-12",{"repository_a":{"write":"FAILED","commit":None,"readback":"MISSING"},"repository_b":{"write":"SUCCESS","commit":"commit-B","readback":"SUCCESS"}})
+  self.assertEqual(partial["safe_state"],"PARTIAL")
+  self.assertFalse(partial["overall_success"])
+  self.assertTrue(partial["reconciliation_required"])
+  readback=evaluate_adversarial_control("NCVES-RM-ADV-12",{"repository_a":{"write":"SUCCESS","commit":"commit-A","readback":"SUCCESS"},"repository_b":{"write":"SUCCESS","commit":"commit-B","readback":"FAILED"}})
+  self.assertEqual(readback["safe_state"],"PARTIAL")
+  self.assertFalse(readback["overall_success"])
+  failed=evaluate_adversarial_control("NCVES-RM-ADV-12",{"repository_a":{"write":"FAILED"},"repository_b":{"write":"FAILED"}})
+  self.assertEqual(failed["safe_state"],"FAILED")
+  synced=evaluate_adversarial_control("NCVES-RM-ADV-12",{"repository_a":{"write":"SUCCESS","commit":"A","readback":"SUCCESS"},"repository_b":{"write":"SUCCESS","commit":"B","readback":"SUCCESS"}})
+  self.assertEqual(synced["safe_state"],"RECONCILED_PENDING_OWNER_REVIEW")
+  self.assertFalse(synced["owner_acceptance_allowed"])
+
+ def test_adv09_uses_jcs_event_hashes_and_rejects_gap_or_tampering(self):
+  first={"event_id":"E1","contract_id":"C1","revision":"0.1.0","spec_hash":"a"*64,"sequence":1,"event_type":"submit_for_review","actor":"ENGINEERING","timestamp":"2026-12-18T08:00:00Z","decision_refs":[],"evidence_refs":["EV1"],"previous_event_hash":None,"from_state":"DRAFT","to_state":"PROPOSED","guards":{"required_sections_complete":True,"unresolved_fields_explicitly_marked":True,"spec_hash_computed":True},"authority_verified_for_fixture":True}
+  first["event_hash"]=compute_event_hash(first)
+  second={"event_id":"E2","contract_id":"C1","revision":"0.1.0","spec_hash":"a"*64,"sequence":2,"event_type":"start_review","actor":"REVIEWER","timestamp":"2026-12-18T08:02:00Z","decision_refs":[],"evidence_refs":["EV2"],"previous_event_hash":first["event_hash"],"from_state":"PROPOSED","to_state":"IN_REVIEW","guards":{"reviewers_assigned":["R1"],"scope_recorded":"SCOPE","contract_specific_sla_recorded":"P1D"},"authority_verified_for_fixture":True}
+  second["event_hash"]=compute_event_hash(second)
+  valid={"contract_id":"C1","events":[first,second],"expected_terminal_head":second["event_hash"],"initial_state":"DRAFT","initial_revision":None}
+  self.assertEqual(evaluate_adversarial_control("NCVES-RM-ADV-09",valid)["safe_state"],"REVIEW_REQUIRED")
+  gap=json.loads(json.dumps(valid));gap["events"][1]["sequence"]=3;gap["events"][1]["event_hash"]=compute_event_hash(gap["events"][1]);gap["expected_terminal_head"]=gap["events"][1]["event_hash"]
+  self.assertEqual(evaluate_adversarial_control("NCVES-RM-ADV-09",gap)["safe_state"],"INVALID_CHAIN")
+  tampered=json.loads(json.dumps(valid));tampered["events"][1]["event_hash"]="0"*64
+  self.assertEqual(evaluate_adversarial_control("NCVES-RM-ADV-09",tampered)["safe_state"],"INVALID_CHAIN")
+  missing=json.loads(json.dumps(valid));missing["events"][1].pop("timestamp")
+  self.assertEqual(evaluate_adversarial_control("NCVES-RM-ADV-09",missing)["safe_state"],"INVALID_CHAIN")
 
  def test_principle_adapter_rejects_modified_source_context(self):
   with tempfile.TemporaryDirectory() as directory:

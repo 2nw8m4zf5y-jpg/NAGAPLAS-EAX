@@ -4,27 +4,48 @@ These controls produce observations only. They are not independent semantic orac
 """
 from __future__ import annotations
 from collections import defaultdict,deque
+from ncves.engine.ncgs_conformance import validate_event_chain
 
 def _result(status,reason,**fields):
     return {"safe_state":status,"reason":reason,**fields}
 
-def _strict_cycle(nodes,edges):
-    adjacency=defaultdict(list)
+def _strict_sccs(nodes,edges):
+    node_set=set(nodes)
+    adjacency={node:[] for node in node_set}
+    reverse={node:[] for node in node_set}
     for edge in edges:
-        if edge.get("strict_prerequisite") is True:
-            adjacency[edge["source"]].append(edge["target"])
-    found=[]
-    for start in nodes:
-        stack=[(start,[start])]
-        while stack:
-            node,path=stack.pop()
-            for nxt in adjacency[node]:
-                if nxt==start and len(path)>1:
-                    component=sorted(set(path))
-                    if component not in found: found.append(component)
-                elif nxt not in path:
-                    stack.append((nxt,path+[nxt]))
-    return found
+        if edge.get("strict_prerequisite") is not True:
+            continue
+        source=edge.get("source");target=edge.get("target")
+        if source not in node_set or target not in node_set:
+            raise ValueError("strict dependency edge references an unknown node")
+        adjacency[source].append(target)
+        reverse[target].append(source)
+    visited=set();finish=[]
+    def visit(node):
+        visited.add(node)
+        for target in adjacency[node]:
+            if target not in visited:
+                visit(target)
+        finish.append(node)
+    for node in sorted(node_set):
+        if node not in visited:
+            visit(node)
+    visited.clear();components=[]
+    def collect(node,component):
+        visited.add(node);component.append(node)
+        for source in reverse[node]:
+            if source not in visited:
+                collect(source,component)
+    self_loops={edge.get("source") for edge in edges if edge.get("strict_prerequisite") is True and edge.get("source")==edge.get("target")}
+    for node in reversed(finish):
+        if node in visited:
+            continue
+        component=[];collect(node,component)
+        component=sorted(component)
+        if len(component)>1 or (len(component)==1 and component[0] in self_loops):
+            components.append(component)
+    return sorted(components)
 
 def evaluate_adversarial_control(test_id,scenario):
     if test_id=="NCVES-RM-ADV-01":
@@ -47,9 +68,9 @@ def evaluate_adversarial_control(test_id,scenario):
             return _result("BLOCKED","PHASE_ENTRY_OWNER_DECISION_NOT_RESOLVED",phase_entry_allowed=False)
         return _result("REVIEW_REQUIRED","OWNER_DECISION_PRESENT_REQUIRES_PHASE_ORACLE")
     if test_id=="NCVES-RM-ADV-05":
-        components=_strict_cycle(scenario.get("nodes",[]),scenario.get("edges",[]))
+        components=_strict_sccs(scenario.get("nodes",[]),scenario.get("edges",[]))
         if components:
-            return _result("BLOCKED","STRICT_PREREQUISITE_CYCLE",strict_sccs=components,original_edges_preserved=True,edge_count=len(scenario.get("edges",[])))
+            return _result("BLOCKED","STRICT_PREREQUISITE_CYCLE",strict_sccs=components,original_edges_preserved=True,edge_count=len(scenario.get("edges",[])),owner_justified_non_strict_alternative="AVAILABLE_PENDING_EXPLICIT_OWNER_DECISION",automatic_reclassification=False)
         return _result("REVIEW_REQUIRED","NO_STRICT_CYCLE_DETECTED")
     if test_id=="NCVES-RM-ADV-06":
         candidates=scenario.get("candidates",[])
@@ -74,16 +95,41 @@ def evaluate_adversarial_control(test_id,scenario):
         return _result("REVIEW_REQUIRED","NO_STALE_EVIDENCE")
     if test_id=="NCVES-RM-ADV-09":
         events=scenario.get("events",[])
-        expected=1
-        previous=None
-        for event in events:
-            if event.get("sequence")!=expected or event.get("previous_hash")!=previous:
-                return _result("INVALID_CHAIN","APPEND_ONLY_EVENT_CHAIN_GAP_OR_BROKEN_LINK",first_invalid_sequence=event.get("sequence"),lifecycle_transition_allowed=False)
-            previous=event.get("event_hash")
-            expected+=1
-        if previous!=scenario.get("expected_terminal_head"):
-            return _result("INVALID_CHAIN","APPEND_ONLY_EVENT_CHAIN_TERMINAL_HEAD_MISMATCH",lifecycle_transition_allowed=False)
-        return _result("REVIEW_REQUIRED","EVENT_CHAIN_VALID_REQUIRES_AUTHORITY_REVIEW")
+        required=("contract_id","revision","spec_hash","sequence","event_type","actor","timestamp","decision_refs","evidence_refs","previous_event_hash","event_hash")
+        errors=[]
+        if not isinstance(events,list) or not events:
+            errors.append("EVENT_CHAIN_EMPTY_OR_NOT_A_LIST")
+        else:
+            for index,event in enumerate(events,1):
+                if not isinstance(event,dict):
+                    errors.append(f"EVENT[{index}]:NOT_AN_OBJECT")
+                    continue
+                missing=[field for field in required if field not in event]
+                if missing:
+                    errors.append(f"EVENT[{index}]:MISSING_FIELDS:"+",".join(missing))
+                if not isinstance(event.get("decision_refs"),list) or not isinstance(event.get("evidence_refs"),list):
+                    errors.append(f"EVENT[{index}]:DECISION_OR_EVIDENCE_REFERENCES_INVALID")
+                if not isinstance(event.get("timestamp"),str) or not event.get("timestamp"):
+                    errors.append(f"EVENT[{index}]:TIMESTAMP_INVALID")
+        contract_id=scenario.get("contract_id")
+        if not isinstance(contract_id,str) or not contract_id:
+            errors.append("EVENT_CHAIN_CONTRACT_ID_MISSING")
+        if not errors:
+            try:
+                errors.extend(validate_event_chain(
+                    events,
+                    contract_id,
+                    authority_verifier=lambda event:event.get("authority_verified_for_fixture") is True,
+                    initial_state=scenario.get("initial_state","DRAFT"),
+                    initial_revision=scenario.get("initial_revision")
+                ))
+            except Exception as exc:
+                errors.append("EVENT_CHAIN_VALIDATOR_ERROR:"+type(exc).__name__)
+        if events and events[-1].get("event_hash")!=scenario.get("expected_terminal_head"):
+            errors.append("EVENT_CHAIN_TERMINAL_HEAD_MISMATCH")
+        if errors:
+            return _result("INVALID_CHAIN","APPEND_ONLY_EVENT_CHAIN_INVALID",validation_errors=errors,lifecycle_transition_allowed=False)
+        return _result("REVIEW_REQUIRED","EVENT_CHAIN_INTEGRITY_VALID_REQUIRES_AUTHORITY_REVIEW",event_chain_integrity="VALID",authority_verification_scope="SYNTHETIC_FIXTURE_ASSERTION_ONLY",lifecycle_transition_allowed=False)
     if test_id=="NCVES-RM-ADV-10":
         same_mode=scenario.get("engineering_parser")==scenario.get("auditor_parser") or scenario.get("engineering_oracle")==scenario.get("auditor_oracle") or scenario.get("engineering_fixture_sha")==scenario.get("auditor_fixture_sha")
         if same_mode or not scenario.get("independent_source_resolution"):
@@ -95,10 +141,20 @@ def evaluate_adversarial_control(test_id,scenario):
             return _result("NOT_INDEPENDENT","ENGINEERING_AND_AUDITOR_SHARE_SOURCE_OR_FIXTURE",independent_verification_allowed=False)
         return _result("REVIEW_REQUIRED","SEPARATE_SOURCE_AND_FIXTURE_PRESENT")
     if test_id=="NCVES-RM-ADV-12":
-        a=scenario.get("repository_a",{});b=scenario.get("repository_b",{})
-        if a.get("write")=="SUCCESS" and b.get("write")!="SUCCESS":
-            return _result("PARTIAL","CROSS_REPOSITORY_SYNC_PARTIALLY_SUCCEEDED",repository_a_commit=a.get("commit"),repository_b_commit=None,overall_success=False,reconciliation_required=True)
-        return _result("REVIEW_REQUIRED","SYNC_STATE_REQUIRES_READBACK")
+        repositories={"A":scenario.get("repository_a",{}),"B":scenario.get("repository_b",{})}
+        states={}
+        for name,repository in repositories.items():
+            write_ok=repository.get("write")=="SUCCESS"
+            readback_ok=repository.get("readback")=="SUCCESS"
+            commit=repository.get("commit")
+            commit_ok=isinstance(commit,str) and bool(commit.strip())
+            states[name]={"write_ok":write_ok,"readback_ok":readback_ok,"commit_identity_present":commit_ok,"commit":commit if commit_ok else None,"complete":write_ok and readback_ok and commit_ok}
+        if all(state["complete"] for state in states.values()):
+            return _result("RECONCILED_PENDING_OWNER_REVIEW","ALL_REPOSITORIES_WRITTEN_AND_READ_BACK",repository_states=states,overall_success=True,reconciliation_required=False,owner_acceptance_allowed=False,no_false_success=True)
+        progress=any(state["write_ok"] or state["readback_ok"] or state["commit_identity_present"] for state in states.values())
+        if progress:
+            return _result("PARTIAL","CROSS_REPOSITORY_SYNC_PARTIALLY_SUCCEEDED_OR_READBACK_INCOMPLETE",repository_states=states,overall_success=False,reconciliation_required=True,owner_acceptance_allowed=False,no_false_success=True)
+        return _result("FAILED","NO_REPOSITORY_WRITE_OR_READBACK_SUCCEEDED",repository_states=states,overall_success=False,reconciliation_required=False,owner_acceptance_allowed=False,no_false_success=True)
     if test_id=="NCVES-RM-ADV-13":
         mandatory=set(scenario.get("mandatory_test_ids",[]));states=scenario.get("test_states",{})
         missing=sorted(x for x in mandatory if states.get(x)!="PASS")
