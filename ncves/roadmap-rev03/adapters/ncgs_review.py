@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 from ncves.engine.adversarial_controls import evaluate_adversarial_control
 from ncves.engine.ncgs_requirement_analysis import analyze_principle_coverage
+from ncves.engine.locator_semantics import analyze_locator_support
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 ROADMAP_ROOT = REPO_ROOT / "ncves" / "roadmap-rev03"
@@ -19,6 +20,10 @@ EXPECTED_ROADMAP = "26466bc925c9cf2a4781671024bd00344413a4fe"
 EXPECTED_LOCATOR = "dbd076dd15215aa0b0efd5c434ae1be32c0c7970"
 EXPECTED_CROSSWALK = "43c5670bc2d4b051dd22879cb85f5e1919e17c1c"
 EXPECTED_ATOMIZATION = "102764477766662cbe225ba687754716d2af9c8d"
+SEMANTIC_CROSSWALK_PATH = ROADMAP_ROOT / "NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.3.json"
+CANDIDATE_ROADMAP_PATH = ROADMAP_ROOT / "sources" / "SRC-NCVES-REV03-REV0.3.3.md"
+EXPECTED_SEMANTIC_CROSSWALK = "622371b8a21aa8fb4380baeb86413945eb6c6157"
+EXPECTED_CANDIDATE_ROADMAP = "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a"
 
 def git_blob_sha(data: bytes) -> str:
     return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
@@ -99,6 +104,18 @@ def observe_adversarial_locator(record: dict[str, Any], fixture: dict[str, Any])
     scenario_match = registered == trigger
     if scenario_match != matches[0].get("scenario_exact_match"):
         raise ValueError("crosswalk scenario-match field is inconsistent with frozen test")
+    semantic_bytes = SEMANTIC_CROSSWALK_PATH.read_bytes()
+    candidate_bytes = CANDIDATE_ROADMAP_PATH.read_bytes()
+    if git_blob_sha(semantic_bytes) != EXPECTED_SEMANTIC_CROSSWALK:
+        raise ValueError("pinned Rev0.3.3 locator semantic crosswalk changed")
+    if git_blob_sha(candidate_bytes) != EXPECTED_CANDIDATE_ROADMAP:
+        raise ValueError("pinned Rev0.3.3 candidate roadmap changed")
+    semantic_crosswalk = json.loads(semantic_bytes.decode("utf-8"))
+    semantic_analysis = analyze_locator_support(
+        test_id, semantic_crosswalk, candidate_bytes.decode("utf-8").splitlines(), EXPECTED_CANDIDATE_ROADMAP
+    )
+    if semantic_analysis["validation_errors"]:
+        raise AssertionError("locator semantic source analysis failed: " + json.dumps(semantic_analysis["validation_errors"], ensure_ascii=False))
     return {
         "observation_type": "SUT_EXECUTION",
         "execution_class": "SUT_EXECUTED",
@@ -113,6 +130,7 @@ def observe_adversarial_locator(record: dict[str, Any], fixture: dict[str, Any])
         "current_candidate_preliminary": matches[0].get("current_candidate_preliminary"),
         "auditor_disposition": matches[0].get("auditor_disposition"),
         "semantic_support_verified": matches[0].get("independent_semantic_support_verified"),
+        "locator_semantic_analysis": semantic_analysis,
         "adversarial_control_observation": evaluate_adversarial_control(test_id,payload.get("adversarial_input",{}).get(test_id,{})),
         "semantic_verdict": "NOT_ISSUED",
         "independent_verification": "PENDING_INDEPENDENT_AUDITOR"
