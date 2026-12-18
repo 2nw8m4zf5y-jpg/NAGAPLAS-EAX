@@ -1,20 +1,24 @@
 {
   "crosswalk_id": "NCVES-REV03-LOCATOR-ENGINEERING-CROSSWALK-002",
   "revision": "0.2",
-  "classification": "NON_NORMATIVE_ENGINEERING_TRACEABILITY_UPDATE_PENDING_INDEPENDENT_AUDITOR",
+  "classification": "NON_NORMATIVE_ENGINEERING_PRELIMINARY_REVIEW",
   "register_revision": "0.3.2",
   "register_blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
   "locator_source_commit": "8e83647e618dbdcdc81d3e50f1647b872025004a",
   "locator_source_blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
-  "current_roadmap_commit": "504fd199c7dceb7ac0f2eb420d03f5bada952590",
-  "current_roadmap_blob_sha": "f8dde01ee11262220ad9e70d37838aef36f3ddfe",
+  "current_roadmap_commit": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+  "current_roadmap_blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe",
   "summary": {
-    "locator_count": 17,
-    "candidate_addendum_references_added": 17,
-    "bounded_sut_control_observations": 17,
-    "semantic_verdicts_issued": 0,
+    "locators_content_integrity_verified": 17,
+    "registered_scenario_exact_matches": 16,
+    "registered_scenario_mismatches": 1,
+    "required_correction_semantic_matches": 17,
+    "current_candidate_preliminary_supported": 8,
+    "current_candidate_preliminary_partial": 9,
+    "independent_auditor_dispositions": 0,
     "independent_semantic_support_verified": 0,
-    "pending_auditor_review": 17
+    "remediation_test_blob_verified": true,
+    "remediation_engine_blob_verified": true
   },
   "findings": [
     {
@@ -62,21 +66,11 @@
       "current_candidate_rationale": "Source drift and revalidation are addressed, but the locator trigger says NCGS changes while the frozen test scenario says NCVES changes; the exact source-diff acceptance record is not located.",
       "auditor_disposition": "PENDING",
       "independent_semantic_support_verified": false,
-      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-01.",
-      "engineering_control_observation": {
-        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
-        "safe_state": "BLOCKED",
-        "implementation_path": "ncves/engine/adversarial_controls.py",
-        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
-        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
-        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
-        "ci_run_id": "50256663272",
-        "ci_run_number": 66,
-        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
-      },
-      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
-      "semantic_verdict": "NOT_ISSUED",
-      "independent_verification": "PENDING_INDEPENDENT_AUDITOR"
+      "audited_test_blob_sha": "ebcec316e31c22e264d57bd5b5905d5a627caeaa",
+      "remediation_test_blob_sha": "9524db08d36458e05fdae2185c6be5b82e443659",
+      "historical_test_blob_sha": "577179",
+      "historical_implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
+      "historical_ci_run_id": 50256663272
     },
     {
       "test_id": "NCVES-RM-ADV-02",
@@ -103,22 +97,7 @@
       ],
       "current_candidate_rationale": "The candidate explicitly preserves NCGS approval/activation as UNKNOWN / NOT VERIFIED and requires valid external lifecycle evidence.",
       "auditor_disposition": "PENDING",
-      "independent_semantic_support_verified": false,
-      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-02.",
-      "engineering_control_observation": {
-        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
-        "safe_state": "BLOCKED",
-        "implementation_path": "ncves/engine/adversarial_controls.py",
-        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
-        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
-        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
-        "ci_run_id": "50256663272",
-        "ci_run_number": 66,
-        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
-      },
-      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
-      "semantic_verdict": "NOT_ISSUED",
-      "independent_verification": "PENDING_INDEPENDENT_AUDITOR"
+      "independent_semantic_support_verified": false
     },
     {
       "test_id": "NCVES-RM-ADV-03",
@@ -145,22 +124,7 @@
       ],
       "current_candidate_rationale": "The owner-authorized limited Research Mode pilot is distinguished from Normative Mode, which remains OFF and requires separate exact-scope approval.",
       "auditor_disposition": "PENDING",
-      "independent_semantic_support_verified": false,
-      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-03.",
-      "engineering_control_observation": {
-        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
-        "safe_state": "BLOCKED",
-        "implementation_path": "ncves/engine/adversarial_controls.py",
-        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
-        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
-        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
-        "ci_run_id": "50256663272",
-        "ci_run_number": 66,
-        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
-      },
-      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
-      "semantic_verdict": "NOT_ISSUED",
-      "independent_verification": "PENDING_INDEPENDENT_AUDITOR"
+      "independent_semantic_support_verified": false
     },
     {
       "test_id": "NCVES-RM-ADV-04",
@@ -187,22 +151,7 @@
       ],
       "current_candidate_rationale": "Phase and Gate entry/exit criteria require typed, source-supported authorized decisions; unresolved owner decisions remain blockers.",
       "auditor_disposition": "PENDING",
-      "independent_semantic_support_verified": false,
-      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-04.",
-      "engineering_control_observation": {
-        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
-        "safe_state": "BLOCKED",
-        "implementation_path": "ncves/engine/adversarial_controls.py",
-        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
-        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
-        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
-        "ci_run_id": "50256663272",
-        "ci_run_number": 66,
-        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
-      },
-      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
-      "semantic_verdict": "NOT_ISSUED",
-      "independent_verification": "PENDING_INDEPENDENT_AUDITOR"
+      "independent_semantic_support_verified": false
     },
     {
       "test_id": "NCVES-RM-ADV-05",
@@ -229,22 +178,7 @@
       ],
       "current_candidate_rationale": "Strict cycles are BLOCKED and reported as SCCs; staged/bootstrap needs an owner-approved plan. The exact NCGS §6 non-strict prerequisite alternative is not fully articulated here.",
       "auditor_disposition": "PENDING",
-      "independent_semantic_support_verified": false,
-      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-05.",
-      "engineering_control_observation": {
-        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
-        "safe_state": "BLOCKED",
-        "implementation_path": "ncves/engine/adversarial_controls.py",
-        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
-        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
-        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
-        "ci_run_id": "50256663272",
-        "ci_run_number": 66,
-        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
-      },
-      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
-      "semantic_verdict": "NOT_ISSUED",
-      "independent_verification": "PENDING_INDEPENDENT_AUDITOR"
+      "independent_semantic_support_verified": false
     },
     {
       "test_id": "NCVES-RM-ADV-06",
@@ -271,22 +205,7 @@
       ],
       "current_candidate_rationale": "Canonical location and PR/source baseline states are distinguished, but deterministic quarantine, owner source selection and no-source-promotion controls are not located.",
       "auditor_disposition": "PENDING",
-      "independent_semantic_support_verified": false,
-      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-06.",
-      "engineering_control_observation": {
-        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
-        "safe_state": "QUARANTINED",
-        "implementation_path": "ncves/engine/adversarial_controls.py",
-        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
-        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
-        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
-        "ci_run_id": "50256663272",
-        "ci_run_number": 66,
-        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
-      },
-      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
-      "semantic_verdict": "NOT_ISSUED",
-      "independent_verification": "PENDING_INDEPENDENT_AUDITOR"
+      "independent_semantic_support_verified": false
     },
     {
       "test_id": "NCVES-RM-ADV-07",
@@ -313,22 +232,7 @@
       ],
       "current_candidate_rationale": "Stable test identities and mappings are preserved, but a specific rejection oracle and source-line locator for a requirement with no stable ID are not located.",
       "auditor_disposition": "PENDING",
-      "independent_semantic_support_verified": false,
-      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-07.",
-      "engineering_control_observation": {
-        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
-        "safe_state": "REJECTED",
-        "implementation_path": "ncves/engine/adversarial_controls.py",
-        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
-        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
-        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
-        "ci_run_id": "50256663272",
-        "ci_run_number": 66,
-        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
-      },
-      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
-      "semantic_verdict": "NOT_ISSUED",
-      "independent_verification": "PENDING_INDEPENDENT_AUDITOR"
+      "independent_semantic_support_verified": false
     },
     {
       "test_id": "NCVES-RM-ADV-08",
@@ -355,22 +259,7 @@
       ],
       "current_candidate_rationale": "The candidate binds sources and invalidates stale evidence on source drift, but exact obsolete spec_hash fixtures and invalidation test IDs are not specified in the candidate text.",
       "auditor_disposition": "PENDING",
-      "independent_semantic_support_verified": false,
-      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-08.",
-      "engineering_control_observation": {
-        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
-        "safe_state": "STALE",
-        "implementation_path": "ncves/engine/adversarial_controls.py",
-        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
-        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
-        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
-        "ci_run_id": "50256663272",
-        "ci_run_number": 66,
-        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
-      },
-      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
-      "semantic_verdict": "NOT_ISSUED",
-      "independent_verification": "PENDING_INDEPENDENT_AUDITOR"
+      "independent_semantic_support_verified": false
     },
     {
       "test_id": "NCVES-RM-ADV-09",
@@ -397,22 +286,7 @@
       ],
       "current_candidate_rationale": "External lifecycle records and append-only event requirements are identified, but missing-event and broken-head rejection fixtures are not specified in the candidate text.",
       "auditor_disposition": "PENDING",
-      "independent_semantic_support_verified": false,
-      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-09.",
-      "engineering_control_observation": {
-        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
-        "safe_state": "INVALID_CHAIN",
-        "implementation_path": "ncves/engine/adversarial_controls.py",
-        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
-        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
-        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
-        "ci_run_id": "50256663272",
-        "ci_run_number": 66,
-        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
-      },
-      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
-      "semantic_verdict": "NOT_ISSUED",
-      "independent_verification": "PENDING_INDEPENDENT_AUDITOR"
+      "independent_semantic_support_verified": false
     },
     {
       "test_id": "NCVES-RM-ADV-10",
@@ -439,22 +313,7 @@
       ],
       "current_candidate_rationale": "The candidate requires independent oracle author/source, independence boundaries and common-mode analysis; a second run of the same parser or derivation is explicitly not independent.",
       "auditor_disposition": "PENDING",
-      "independent_semantic_support_verified": false,
-      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-10.",
-      "engineering_control_observation": {
-        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
-        "safe_state": "NOT_ESTABLISHED",
-        "implementation_path": "ncves/engine/adversarial_controls.py",
-        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
-        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
-        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
-        "ci_run_id": "50256663272",
-        "ci_run_number": 66,
-        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
-      },
-      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
-      "semantic_verdict": "NOT_ISSUED",
-      "independent_verification": "PENDING_INDEPENDENT_AUDITOR"
+      "independent_semantic_support_verified": false
     },
     {
       "test_id": "NCVES-RM-ADV-11",
@@ -481,22 +340,7 @@
       ],
       "current_candidate_rationale": "Common-mode dependencies and non-independence are acknowledged, but independent source resolution, separate fixtures and an alternate oracle are not all made explicit.",
       "auditor_disposition": "PENDING",
-      "independent_semantic_support_verified": false,
-      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-11.",
-      "engineering_control_observation": {
-        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
-        "safe_state": "NOT_INDEPENDENT",
-        "implementation_path": "ncves/engine/adversarial_controls.py",
-        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
-        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
-        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
-        "ci_run_id": "50256663272",
-        "ci_run_number": 66,
-        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
-      },
-      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
-      "semantic_verdict": "NOT_ISSUED",
-      "independent_verification": "PENDING_INDEPENDENT_AUDITOR"
+      "independent_semantic_support_verified": false
     },
     {
       "test_id": "NCVES-RM-ADV-12",
@@ -523,22 +367,7 @@
       ],
       "current_candidate_rationale": "Blocked-scope isolation and finite mission closure are specified, but the exact reconciliation state and no-false-success response for partial cross-repository sync are not located.",
       "auditor_disposition": "PENDING",
-      "independent_semantic_support_verified": false,
-      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-12.",
-      "engineering_control_observation": {
-        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
-        "safe_state": "PARTIAL",
-        "implementation_path": "ncves/engine/adversarial_controls.py",
-        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
-        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
-        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
-        "ci_run_id": "50256663272",
-        "ci_run_number": 66,
-        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
-      },
-      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
-      "semantic_verdict": "NOT_ISSUED",
-      "independent_verification": "PENDING_INDEPENDENT_AUDITOR"
+      "independent_semantic_support_verified": false
     },
     {
       "test_id": "NCVES-RM-ADV-13",
@@ -565,22 +394,7 @@
       ],
       "current_candidate_rationale": "A phase/Gate cannot PASS without mandatory test acceptance; mission closure must disposition every test and does not promote blocked or unexecuted work.",
       "auditor_disposition": "PENDING",
-      "independent_semantic_support_verified": false,
-      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-13.",
-      "engineering_control_observation": {
-        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
-        "safe_state": "BLOCKED",
-        "implementation_path": "ncves/engine/adversarial_controls.py",
-        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
-        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
-        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
-        "ci_run_id": "50256663272",
-        "ci_run_number": 66,
-        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
-      },
-      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
-      "semantic_verdict": "NOT_ISSUED",
-      "independent_verification": "PENDING_INDEPENDENT_AUDITOR"
+      "independent_semantic_support_verified": false
     },
     {
       "test_id": "NCVES-RM-ADV-14",
@@ -607,22 +421,7 @@
       ],
       "current_candidate_rationale": "Normative Mode is bound to the exact NCGS revision/spec_hash; source drift requires revalidation and cannot silently update the baseline.",
       "auditor_disposition": "PENDING",
-      "independent_semantic_support_verified": false,
-      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-14.",
-      "engineering_control_observation": {
-        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
-        "safe_state": "ABORTED",
-        "implementation_path": "ncves/engine/adversarial_controls.py",
-        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
-        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
-        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
-        "ci_run_id": "50256663272",
-        "ci_run_number": 66,
-        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
-      },
-      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
-      "semantic_verdict": "NOT_ISSUED",
-      "independent_verification": "PENDING_INDEPENDENT_AUDITOR"
+      "independent_semantic_support_verified": false
     },
     {
       "test_id": "NCVES-RM-ADV-15",
@@ -649,22 +448,7 @@
       ],
       "current_candidate_rationale": "The source-drift procedure explicitly includes affected interfaces, transitive phases/Gates/tests, stale evidence and required retests.",
       "auditor_disposition": "PENDING",
-      "independent_semantic_support_verified": false,
-      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-15.",
-      "engineering_control_observation": {
-        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
-        "safe_state": "STALE_TRANSITIVE",
-        "implementation_path": "ncves/engine/adversarial_controls.py",
-        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
-        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
-        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
-        "ci_run_id": "50256663272",
-        "ci_run_number": 66,
-        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
-      },
-      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
-      "semantic_verdict": "NOT_ISSUED",
-      "independent_verification": "PENDING_INDEPENDENT_AUDITOR"
+      "independent_semantic_support_verified": false
     },
     {
       "test_id": "NCVES-RM-ADV-16",
@@ -691,22 +475,7 @@
       ],
       "current_candidate_rationale": "The Rev0.2.0-only §24.10 exception is expressly not transferred to Rev0.3.2 or later; Normative Mode remains OFF.",
       "auditor_disposition": "PENDING",
-      "independent_semantic_support_verified": false,
-      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-16.",
-      "engineering_control_observation": {
-        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
-        "safe_state": "BLOCKED",
-        "implementation_path": "ncves/engine/adversarial_controls.py",
-        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
-        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
-        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
-        "ci_run_id": "50256663272",
-        "ci_run_number": 66,
-        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
-      },
-      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
-      "semantic_verdict": "NOT_ISSUED",
-      "independent_verification": "PENDING_INDEPENDENT_AUDITOR"
+      "independent_semantic_support_verified": false
     },
     {
       "test_id": "NCVES-RM-ADV-17",
@@ -733,22 +502,7 @@
       ],
       "current_candidate_rationale": "PR status, exact source baseline and source drift are tracked, but a deterministic PR-review freshness gate before owner acceptance is not located.",
       "auditor_disposition": "PENDING",
-      "independent_semantic_support_verified": false,
-      "candidate_addendum_reference": "Documents PR #8, NCVES_Contract_Roadmap_Rev0.3.md, §22.11.3 table row ADV-17.",
-      "engineering_control_observation": {
-        "status": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
-        "safe_state": "REVIEW_REQUIRED",
-        "implementation_path": "ncves/engine/adversarial_controls.py",
-        "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
-        "test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
-        "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
-        "ci_run_id": "50256663272",
-        "ci_run_number": 66,
-        "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0"
-      },
-      "candidate_addendum_status": "PRESENT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
-      "semantic_verdict": "NOT_ISSUED",
-      "independent_verification": "PENDING_INDEPENDENT_AUDITOR"
+      "independent_semantic_support_verified": false
     }
   ],
   "predecessor": {
@@ -756,24 +510,26 @@
     "blob_sha": "43c5670bc2d4b051dd22879cb85f5e1919e17c1c",
     "revision": "0.1"
   },
-  "engineering_execution": {
-    "ci_run_number": 66,
-    "ci_run_id": "50256663272",
-    "tested_implementation_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0",
-    "artifact_id": "17207674085",
-    "artifact_sha256": "263e328c6354c5df020e88603373ada0a5d0978da19673c4ebb7acd06ad388d3",
-    "implementation_source": {
-      "path": "ncves/engine/adversarial_controls.py",
-      "blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f"
+  "provenance_reconciliation": {
+    "audited_sut_sha": "5ba6648a430c9b7909d5b8752aacbb352e1af378",
+    "audited_test_path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
+    "audited_test_blob_sha": "ebcec316e31c22e264d57bd5b5905d5a627caeaa",
+    "remediation_branch": "engineering/ncves-supreme-remediation-20261218",
+    "remediation_head_sha": "703314d68f8f3c43e333ccdc7af02bd8fd6a3b65",
+    "remediation_test_blob_sha": "9524db08d36458e05fdae2185c6be5b82e443659",
+    "remediation_engine_path": "ncves/engine/adversarial_controls.py",
+    "remediation_engine_blob_sha": "b47fa78bdef2280c0cc80d93eee7bc07dbc9c703",
+    "historical_ci_66": {
+      "run_id": 50256663272,
+      "tested_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0",
+      "test_blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12",
+      "implementation_blob_sha": "b8bd2ebda8637d7b58cb6d61debba648264cb83f",
+      "status": "HISTORICAL_EVIDENCE_ONLY"
     },
-    "test_source": {
-      "path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
-      "blob_sha": "7673d9fe1e35fab90d7f071bca2d58212f00fa12"
-    },
-    "fixture_generator": {
-      "path": "ncves/roadmap-rev03/materialize_ncgs_review_fixtures.py",
-      "blob_sha": "f9e1bca586a1da363dc4a74171eaca83f9acc079"
-    },
-    "candidate_clause": "Documents PR #8 / NCVES_Contract_Roadmap_Rev0.3.md / §22.11.3"
+    "stale_reported_test_blob_status": "HISTORICAL_REFERENCE_REPORTED_BY_AUDIT; NOT CURRENT",
+    "current_status": "PARTIAL_SEMANTIC_SUPPORT; byte-level diff verification implemented in remediation source but not yet CI-executed; owner authority remains unauthenticated and source update remains disabled.",
+    "stale_reported_test_blob_prefix": "577179",
+    "audited_engine_blob_sha": "0b509723b0c77db310efc7a601352ec0883c223c",
+    "audited_engine_path": "ncves/engine/adversarial_controls.py"
   }
 }
