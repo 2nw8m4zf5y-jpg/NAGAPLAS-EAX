@@ -26,15 +26,15 @@ def git_blob_sha(data: bytes) -> str:
 def canonical(value: Any) -> bytes:
  return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
 
-def write_fixture(output_root: Path, record: dict[str, Any], payload: dict[str, Any], purpose: str) -> Path:
+def write_fixture(output_root: Path, record: dict[str, Any], payload: dict[str, Any], purpose: str, observation_scope: str = "EXACT_SOURCE_CAPTURE_ONLY") -> Path:
  fixture = {
   "fixture_id": f"FIXTURE-{record['test_id']}-SOURCE-CAPTURE-001",
   "test_id": record["test_id"],
   "source_revision": record["source_revision"],
   "purpose": purpose,
   "preconditions": ["All included source artifacts match their exact pinned Git blob identities", "Fixture content is a source capture, not a semantic oracle result"],
-  "expected_observation": {"observation_scope":"EXACT_SOURCE_CAPTURE_ONLY","semantic_verdict":"NOT_ISSUED","independent_oracle":"INDEPENDENT_AUDITOR_REQUIRED"},
-  "oracle_id": "NCVES-INDEPENDENT-AUDITOR-SOURCE-REVIEW",
+  "expected_observation": {"observation_scope":observation_scope,"semantic_verdict":"NOT_ISSUED","independent_oracle":"INDEPENDENT_AUDITOR_REQUIRED"},
+  "oracle_id": "INDEPENDENT_AUDITOR_REVIEW_REQUIRED_NOT_REGISTERED",
   "payload": payload,
   "payload_sha256": hashlib.sha256(canonical(payload)).hexdigest()
  }
@@ -110,7 +110,7 @@ def build_fixtures(repo_root: Path, fixture_root: Path) -> list[Path]:
     "crosswalk_blob_sha": actual["crosswalk"],
     "crosswalk_entry": entry
    }
-   materialized.append(write_fixture(output_root,record,payload,"Capture the exact adversarial source locator and engineering crosswalk for independent semantic-support review; no test verdict is created."))
+   materialized.append(write_fixture(output_root,record,payload,"Capture the exact adversarial source locator/crosswalk and execute the bounded synthetic control observation; no semantic or independent verdict is created.","SOURCE_CAPTURE_PLUS_SYNTHETIC_CONTROL_OBSERVATION"))
  if len(materialized) != 27:
   raise ValueError(f"expected 27 CG/ADV fixtures, materialized {len(materialized)}")
  return materialized

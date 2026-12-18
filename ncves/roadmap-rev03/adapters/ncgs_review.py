@@ -3,7 +3,8 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
-from typing import Any\nfrom ncves.engine.adversarial_controls import evaluate_adversarial_control
+from typing import Any
+from ncves.engine.adversarial_controls import evaluate_adversarial_control
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 ROADMAP_ROOT = REPO_ROOT / "ncves" / "roadmap-rev03"
@@ -96,7 +97,7 @@ def observe_adversarial_locator(record: dict[str, Any], fixture: dict[str, Any])
         "current_candidate_preliminary": matches[0].get("current_candidate_preliminary"),
         "auditor_disposition": matches[0].get("auditor_disposition"),
         "semantic_support_verified": matches[0].get("independent_semantic_support_verified"),
-        "adversarial_control_observation": evaluate_adversarial_control(test_id,payload.get("adversarial_input",{})),
+        "adversarial_control_observation": evaluate_adversarial_control(test_id,payload.get("adversarial_input",{}).get(test_id,{})),
         "semantic_verdict": "NOT_ISSUED",
         "independent_verification": "PENDING_INDEPENDENT_AUDITOR"
     }
