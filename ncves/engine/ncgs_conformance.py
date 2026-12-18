@@ -1107,6 +1107,7 @@ def build_traceability_chain(
         if delivery_items and not acceptance_items:
             missing.append("OWNER_ACCEPTANCE")
         chains.append({
+            "record_type": "TRACEABILITY_CHAIN",
             "requirement_id": rid,
             "source_ref": requirement.get("source_ref"),
             "source_revision": requirement.get("source_revision"),
@@ -1266,7 +1267,12 @@ def validate_ncgs_package(
             contract, spec_bytes, event_chains.get(cid, []), authority_verifier
         )
         for item in contract_errors:
-            if "UNAVAILABLE" in item or "UNVERIFIED" in item or "BYTES_UNAVAILABLE" in item:
+            authority_projection_block = (
+                item == "LIFECYCLE_STATE_PROJECTION_MISMATCH"
+                and authority_verifier is None
+                and bool(event_chains.get(cid))
+            )
+            if "UNAVAILABLE" in item or "UNVERIFIED" in item or "BYTES_UNAVAILABLE" in item or authority_projection_block:
                 blockers.append(f"CONTRACT:{cid}:{item}")
             else:
                 failures.append(f"CONTRACT:{cid}:{item}")

@@ -31,8 +31,7 @@ from ncves.engine.ncgs_conformance import (
     build_traceability_chain,
     validate_traceability_chain,
     validate_baseline_manifest,
-    compute_spec_hash,
-    compute_meta_hash,
+    validate_ncgs_package,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
