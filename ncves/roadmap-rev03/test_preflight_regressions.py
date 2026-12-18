@@ -136,7 +136,7 @@ class Adv01SourceScenarioRegressionTests(unittest.TestCase):
         self.assertEqual(new_scenario, "NCGS changes during active NCVES research")
         self.assertEqual(old_without_scenario, new_without_scenario)
         self.assertEqual(candidate["freeze"]["state"], "NOT FROZEN")
-        self.assertEqual(candidate["change_control"]["authorized_decision"], "ACCEPT_FOR_SUCCESSOR_PREPARATION")
+        self.assertEqual(candidate["change_control"]["authorized_decision"], "PENDING_OWNER_DECISION")
 
 class AuditorPacketStatusTests(unittest.TestCase):
  def test_packet_uses_materialized_fixture_and_sut_observation(self):
