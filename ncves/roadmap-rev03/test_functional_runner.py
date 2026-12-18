@@ -16,9 +16,9 @@ class FunctionalRunnerTests(unittest.TestCase):
    runner.execute_case({"test_id":"NCVES-RM-ADV-01","fixture":"missing.json"},Path("/tmp"),{"execution_class":"SUT_EXECUTED","adapter":{"module":"adapters.ncgs_review","callable":"observe_adversarial_locator"}},Path("/tmp/evidence"))
   with self.assertRaisesRegex(ValueError,"adapter binding does not match"):
    runner.execute_case({"test_id":"NCVES-RM-ADV-01","fixture":"missing.json"},Path("/tmp"),{"execution_class":"CONTROL_OBSERVED","adapter":{"module":"adapters.remaining","callable":"observe_remaining"}},Path("/tmp/evidence"))
- def test_all_47_manifest_source_pins_are_covered_by_workflow_path_filters(self):
+ def test_all_48_manifest_source_pins_are_covered_by_workflow_path_filters(self):
   root=Path(__file__).resolve().parents[2]
-  manifest=json.loads((Path(__file__).resolve().parent/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v1.8.json").read_text(encoding="utf-8"))
+  manifest=json.loads((Path(__file__).resolve().parent/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v1.9.json").read_text(encoding="utf-8"))
   workflow=(root/".github/workflows/ncves-rev03-preflight.yml").read_text(encoding="utf-8")
   lines=workflow.splitlines()
   start=next(i for i,line in enumerate(lines) if line=="    paths:")+1
@@ -28,10 +28,10 @@ class FunctionalRunnerTests(unittest.TestCase):
    patterns.append(line[8:].strip().strip(chr(34)).strip(chr(39)))
   pinned=[]
   for group in ("implementation_source_pins","regression_test_source_pins","execution_configuration_source_pins"): pinned.extend(manifest[group].keys())
-  self.assertEqual(len(pinned),47)
+  self.assertEqual(len(pinned),48)
   uncovered=sorted(path for path in pinned if not any(fnmatch.fnmatchcase(path,pattern) for pattern in patterns))
   self.assertEqual(uncovered,[])
-  self.assertIn("ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v1.8.json",patterns)
+  self.assertIn("ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v1.9.json",patterns)
   self.assertIn("--adapter-manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v1.7.json",workflow)
 
  def test_execution_manifest_schema_rejects_malformed_source_pin_policy(self):
