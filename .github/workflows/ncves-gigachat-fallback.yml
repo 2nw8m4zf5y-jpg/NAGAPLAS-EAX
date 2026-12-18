@@ -79,10 +79,8 @@ jobs:
         id: event
         shell: bash
         env:
-          GITHUB_REPOSITORY: ${{ github.repository }}
-          GITHUB_ACTOR: ${{ github.actor }}
           GITHUB_REF_NAME: ${{ github.ref }}_NAME
-          GITHUB_EVENT_HEAD_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+          NAGAPLAS_GIGACHAT_HEAD_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 .github/scripts/gigachat_issue_event_adapter.py
 
@@ -90,10 +88,8 @@ jobs:
         id: command
         shell: bash
         env:
-          GITHUB_EVENT_NAME: issues
-          GITHUB_EVENT_PATH: ${{ steps.event.outputs.event_path }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-          GITHUB_ACTOR: ${{ github.actor }}
+          NAGAPLAS_GIGACHAT_EVENT_NAME: issues
+          NAGAPLAS_GIGACHAT_EVENT_PATH: ${{ steps.event.outputs.event_path }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 .github/scripts/gigachat_issue_runner.py --check-trigger
 
@@ -101,10 +97,8 @@ jobs:
         if: steps.command.outputs.triggered == 'true'
         shell: bash
         env:
-          GITHUB_EVENT_NAME: issues
-          GITHUB_EVENT_PATH: ${{ steps.event.outputs.event_path }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-          GITHUB_ACTOR: ${{ github.actor }}
+          NAGAPLAS_GIGACHAT_EVENT_NAME: issues
+          NAGAPLAS_GIGACHAT_EVENT_PATH: ${{ steps.event.outputs.event_path }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GIGACHAT_AUTH_KEY: ${{ secrets.GIGACHAT_AUTH_KEY }}
           GIGACHAT_CA_BUNDLE: ${{ runner.temp }}/russian_trusted_root_ca_pem.crt

@@ -94,7 +94,7 @@ def main() -> None:
     repository = os.environ["GITHUB_REPOSITORY"]
     actor = os.environ["GITHUB_ACTOR"]
     branch = os.environ["GITHUB_REF_NAME"]
-    message = os.environ["GITHUB_EVENT_HEAD_COMMIT_MESSAGE"]
+    message = os.environ["NAGAPLAS_GIGACHAT_HEAD_COMMIT_MESSAGE"]
     token = os.environ["GITHUB_TOKEN"]
     issue_number = issue_number_from_commit_message(message)
     issue = fetch_issue(repository, issue_number, token)

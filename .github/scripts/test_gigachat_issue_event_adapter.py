@@ -1,5 +1,11 @@
+import json
+import os
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
+import gigachat_issue_runner as runner
 from gigachat_issue_event_adapter import build_issue_event, issue_number_from_commit_message
 
 
@@ -95,6 +101,40 @@ class OwnerIssueEventTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_issue_event(issue, REPOSITORY, OWNER, BRANCH)
 
+
+
+
+class RunnerEventOverrideTests(unittest.TestCase):
+    def test_explicit_event_name_overrides_push_event_without_mutating_github_variable(self):
+        with patch.dict(os.environ, {
+            "GITHUB_EVENT_NAME": "push",
+            "NAGAPLAS_GIGACHAT_EVENT_NAME": "issues",
+        }, clear=True):
+            self.assertEqual("issues", runner.effective_event_name())
+            self.assertEqual("push", os.environ["GITHUB_EVENT_NAME"])
+
+    def test_event_name_falls_back_to_github_default(self):
+        with patch.dict(os.environ, {"GITHUB_EVENT_NAME": "push"}, clear=True):
+            self.assertEqual("push", runner.effective_event_name())
+
+    def test_event_data_prefers_validated_issue_envelope_path(self):
+        with tempfile.TemporaryDirectory() as directory:
+            push_path = Path(directory) / "push.json"
+            issue_path = Path(directory) / "issue.json"
+            push_path.write_text(json.dumps({"kind": "push"}), encoding="utf-8")
+            issue_path.write_text(json.dumps({"kind": "issues"}), encoding="utf-8")
+            with patch.dict(os.environ, {
+                "GITHUB_EVENT_PATH": str(push_path),
+                "NAGAPLAS_GIGACHAT_EVENT_PATH": str(issue_path),
+            }, clear=True):
+                self.assertEqual({"kind": "issues"}, runner.event_data())
+
+    def test_event_data_falls_back_to_github_default_path(self):
+        with tempfile.TemporaryDirectory() as directory:
+            push_path = Path(directory) / "push.json"
+            push_path.write_text(json.dumps({"kind": "push"}), encoding="utf-8")
+            with patch.dict(os.environ, {"GITHUB_EVENT_PATH": str(push_path)}, clear=True):
+                self.assertEqual({"kind": "push"}, runner.event_data())
 
 if __name__ == "__main__":
     unittest.main()

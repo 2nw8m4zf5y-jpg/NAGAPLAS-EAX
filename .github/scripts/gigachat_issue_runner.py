@@ -111,8 +111,14 @@ def comment(repo, number, token, body):
     return gh(repo, f"issues/{number}/comments", token, "POST", {"body": body})
 
 
+def effective_event_name():
+    """Allow a validated owner-issue envelope without overwriting GitHub's reserved event variables."""
+    return os.environ.get("NAGAPLAS_GIGACHAT_EVENT_NAME") or os.environ.get("GITHUB_EVENT_NAME", "")
+
+
 def event_data():
-    with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as f:
+    path = os.environ.get("NAGAPLAS_GIGACHAT_EVENT_PATH") or os.environ["GITHUB_EVENT_PATH"]
+    with open(path, encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -2691,7 +2697,7 @@ def count_tokens(token, model, text, tls):
 
 def main():
     event = event_data()
-    event_name = os.environ.get("GITHUB_EVENT_NAME", "")
+    event_name = effective_event_name()
     repo = os.environ["GITHUB_REPOSITORY"]
     token = os.environ.get("GITHUB_TOKEN", "")
     dispatch_context = None
@@ -3310,7 +3316,7 @@ if __name__ == "__main__":
     try:
         if sys.argv[1:] == ["--check-trigger"]:
             event = event_data()
-            event_name = os.environ.get("GITHUB_EVENT_NAME", "")
+            event_name = effective_event_name()
             repository = os.environ.get("GITHUB_REPOSITORY", "")
             if event_name == "workflow_dispatch":
                 token = os.environ.get("GITHUB_TOKEN", "")
