@@ -55,8 +55,12 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
     self.assertEqual(observation["independent_verification"],"PENDING_INDEPENDENT_AUDITOR")
     self.assertIsNone(observation["oracle_result"])
     result=runner.execute_case(record,fixture_root,bindings[tid],Path(directory)/"evidence")
-    self.assertEqual(result["functional_execution"],"EXECUTED",msg=f"{tid}: {result}")
-    self.assertEqual(result["disposition"],"EXECUTED_PENDING_INDEPENDENT_ORACLE",msg=tid)
+    expected_class=bindings[tid]["execution_class"]
+    expected_execution={"SUT_EXECUTED":"EXECUTED","CONTROL_OBSERVED":"CONTROL_OBSERVED","SOURCE_CAPTURE_ONLY":"SOURCE_CAPTURED"}[expected_class]
+    expected_disposition={"SUT_EXECUTED":"EXECUTED_PENDING_INDEPENDENT_ORACLE","CONTROL_OBSERVED":"CONTROL_OBSERVED_PENDING_ORACLE","SOURCE_CAPTURE_ONLY":"SOURCE_CAPTURE_ONLY"}[expected_class]
+    self.assertEqual(result["execution_class"],expected_class,msg=f"{tid}: {result}")
+    self.assertEqual(result["functional_execution"],expected_execution,msg=f"{tid}: {result}")
+    self.assertEqual(result["disposition"],expected_disposition,msg=tid)
     evidence=json.loads(Path(result["evidence_path"]).read_text())
     self.assertIsNone(evidence["oracle_result"])
  def test_phase_gate_requires_exact_persisted_source_owner_and_auditor_evidence(self):
