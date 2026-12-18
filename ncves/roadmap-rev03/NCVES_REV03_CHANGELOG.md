@@ -199,3 +199,10 @@ The consolidated owner package now includes an explicit ACCEPT / REJECT / DEFER 
 - Added/strengthened 17 bounded adversarial SUT control observations, including SCC self-loop handling, JCS lifecycle event-chain validation and bidirectional partial cross-repository synchronization failure handling.
 - CI Run #64 passed on exact SHA 912e090eecbb541343820d626b380c62d18a1c3c.
 - No independent semantic verdict or NCVES completion is claimed.
+
+
+## 2026-12-18 — CI #66 artifact integrity and locator crosswalk v0.2
+
+- CI #66 passed on implementation SHA 1efd9b2f16b018897499b025e88eceeeb4c83be0: 57/57 regression, 80/80 registry integration and 250/250 structural preflight.
+- Independently recomputed the downloaded artifact ZIP SHA-256 and all 250 evidence, fixture identity and payload hashes; all matched.
+- Published locator engineering crosswalk v0.2 with 17 candidate clause references and 17 SUT safe-state observations. No semantic verdicts were issued.

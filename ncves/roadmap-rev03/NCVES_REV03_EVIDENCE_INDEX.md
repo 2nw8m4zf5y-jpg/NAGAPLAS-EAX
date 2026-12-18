@@ -247,3 +247,12 @@ The consolidated package explicitly requests an owner disposition for the four-r
 - 57/57 regression tests, 80/80 registry integration tests, 250/250 structural preflight PASS.
 - 250 source-grounded observations remain EXECUTED_PENDING_INDEPENDENT_ORACLE; independent verification 0/250; locator semantic support 0/17.
 - See NCVES_REV03_CI_EVIDENCE_RUN_64_v0.1.md, NCVES_REV03_DEP_REMEDIATION_REPORT_v0.2.md, NCVES_REV03_LOCATOR_CONTROL_EXECUTION_REPORT_v0.1.md and Engineering-to-Auditor Handoff v0.8.
+
+
+## CI Run #66 — 250-case artifact integrity recalculation
+
+- Exact tested implementation SHA: 1efd9b2f16b018897499b025e88eceeeb4c83be0.
+- Artifact ID 17207674085; ZIP SHA-256 263e328c6354c5df020e88603373ada0a5d0978da19673c4ebb7acd06ad388d3.
+- Separate local recalculation: 250/250 evidence hashes, 250/250 fixture IDs and 250/250 canonical payload hashes matched.
+- This is artifact integrity only; independent semantic verification remains 0/250 and locator semantic support remains 0/17.
+- Locator engineering crosswalk v0.2 maps all 17 controls to Documents PR #8 §22.11.3 while retaining PENDING auditor disposition.
