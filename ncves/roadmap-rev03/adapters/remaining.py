@@ -195,7 +195,7 @@ def observe_remaining(record:dict[str,Any],fixture:dict[str,Any])->dict[str,Any]
     if fixture.get("test_id")!=record.get("test_id"):raise ValueError("fixture/test ID mismatch")
     if p.get("register_blob_sha")!="d741c5604ab8c32c03fa821eda8a22b6624bafe9":raise ValueError("register blob mismatch")
     pins=verify_source_pins(p)
-    base={"observation_type":"SOURCE_GROUNDED_CONTROL_OR_ENGINE_OBSERVATION","test_id":record["test_id"],"family":family,"source_blob_shas_verified":pins,"semantic_verdict":"NOT_ISSUED","independent_verification":"PENDING_INDEPENDENT_AUDITOR","oracle_result":None}
+    base={"execution_class":"CONTROL_OBSERVED","observation_type":"SOURCE_GROUNDED_CONTROL_OR_ENGINE_OBSERVATION","test_id":record["test_id"],"family":family,"source_blob_shas_verified":pins,"semantic_verdict":"NOT_ISSUED","independent_verification":"PENDING_INDEPENDENT_AUDITOR","oracle_result":None}
     if family in {"PHASE","GATE"}:
         spec=p["spec_section"]
         if not spec.get("text") or spec.get("source_blob_sha")!=pins["SRC-NCVES-PHASE-GATE-SPEC-v0.2"]:raise ValueError("phase/Gate specification pin mismatch")
@@ -217,7 +217,7 @@ def observe_remaining(record:dict[str,Any],fixture:dict[str,Any])->dict[str,Any]
                 if git_blob_sha((REPO_ROOT/path).read_bytes())!=sha:raise ValueError(f"mapped engine/test source changed: {path}")
             results=[run_method(x) for x in selectors]
             if not all(x["assertions_passed"] and x["tests_run"]==1 for x in results):raise AssertionError(f"{record['test_id']} mapped engine method failed")
-            return {**base,"scope":"ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_NOT_FULL_AC_ACCEPTANCE","exact_ncgs_ac_line":line,"method_results":results,"mapping_review":"PENDING_INDEPENDENT_AUDITOR"}
+            return {**base,"execution_class":"SUT_EXECUTED","scope":"ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_NOT_FULL_AC_ACCEPTANCE","exact_ncgs_ac_line":line,"method_results":results,"mapping_review":"PENDING_INDEPENDENT_AUDITOR"}
         blocker=p.get("blocked_precondition",{})
         if not blocker.get("reason"):raise ValueError("AC fixture lacks source-grounded blocked precondition")
         owner_text=(REPO_ROOT/"ncves/roadmap-rev02/NCVES_OWNER_DECISIONS_2026-12-17_v0.1.md").read_text(encoding="utf-8")
@@ -332,7 +332,7 @@ def observe_remaining(record:dict[str,Any],fixture:dict[str,Any])->dict[str,Any]
         result=evaluate_dependency_permission(record["test_id"],edges,decision)
         if result["decision"]!="OWNER_DECISION_PRESENT_REQUIRES_INDEPENDENT_GRAPH_ORACLE":
             raise AssertionError("recorded owner decision not recognized or Auditor gate bypassed")
-        return {**base,"scope":"OWNER_ACCEPTED_SYNTHETIC_DEPENDENCY_SCENARIO_PENDING_INDEPENDENT_AUDITOR","graph_nodes":nodes,"scc":cycle,"node_bindings":p["node_bindings"],"edges_preserved":edges,"source_edge_provenance":p.get("source_edge_provenance"),"stage_plan":p.get("stage_plan"),"owner_decision_refs":p["owner_decision_refs"],"owner_decision_record_blob_sha":p["owner_decision_record_blob_sha"],"edge_mapping_review":"PENDING_INDEPENDENT_AUDITOR","dependency_result":result}
+        return {**base,"execution_class":"SUT_EXECUTED","scope":"OWNER_ACCEPTED_SYNTHETIC_DEPENDENCY_SCENARIO_PENDING_INDEPENDENT_AUDITOR","graph_nodes":nodes,"scc":cycle,"node_bindings":p["node_bindings"],"edges_preserved":edges,"source_edge_provenance":p.get("source_edge_provenance"),"stage_plan":p.get("stage_plan"),"owner_decision_refs":p["owner_decision_refs"],"owner_decision_record_blob_sha":p["owner_decision_record_blob_sha"],"edge_mapping_review":"PENDING_INDEPENDENT_AUDITOR","dependency_result":result}
     raise ValueError(f"unsupported fixture family: {family}")
 
 _observe_remaining_before_dep_audit_guards=observe_remaining
