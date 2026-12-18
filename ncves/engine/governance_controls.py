@@ -1,6 +1,7 @@
 """Owner-authority and blocked-work controls; no inferred approvals."""
 from __future__ import annotations
-from collections import deque\nfrom ncves.engine.phase_gate import git_blob_sha
+from collections import deque
+from ncves.engine.phase_gate import git_blob_sha
 from typing import Any
 def evaluate_owner_decision(test_id:str,matrix_item:dict[str,Any]|None,explicit_record:dict[str,Any]|None,record_bytes:bytes|None=None)->dict[str,Any]:
     """Verify exact test, authority, scope, source and persisted record identity."""
