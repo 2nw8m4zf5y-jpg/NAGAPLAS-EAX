@@ -718,7 +718,11 @@ def validate_ai_artifact(
         "contract_id", "revision", "spec_hash", "artifact_hash", "reviewed_diff_hash",
         "review_scope", "checklist_results", "findings", "decision", "timestamp",
     ):
-        if not _has(attestation.get(field)):
+        value = attestation.get(field)
+        # An empty findings array is a valid, explicit "no findings" attestation.
+        # Presence must not be conflated with truthiness for this collection field.
+        missing = ("findings" not in attestation or not isinstance(value, list)) if field == "findings" else not _has(value)
+        if missing:
             errors.append(f"HUMAN_ATTESTATION_FIELD_MISSING:{field}")
     if attestation.get("reviewer_type") != "HUMAN":
         errors.append("AI_CANNOT_SELF_ATTEST")
