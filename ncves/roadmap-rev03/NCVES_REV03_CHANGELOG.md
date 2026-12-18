@@ -276,3 +276,11 @@ The frozen Master Test Register Rev0.3.2 and all 250 test definitions remain unc
 - Corrected the test body indentation to match the class method block exactly.
 - Added a dedicated `compileall` syntax gate for `ncves/roadmap-rev03` and `ncves/engine` before the regression suite, and added a regression assertion that the gate remains in the workflow.
 - Manifest v2.8 refreshes the exact regression-test and workflow pins. The 48 source-pin inventory, frozen register v0.3.2 and all 250 test definitions remain unchanged. A new exact-SHA run is required.
+
+
+## 2026-12-19 — Complete source-pin path-filter coverage, manifest v2.9
+
+- v2.8 preflight run #188 on exact SHA `44989c17f39b11d3c7a31b0e345c959b03daa8a7` ran all 79 regression tests. Seventy-eight passed; the sole failure identified one pinned source path missing from the workflow push filter: `ncves/roadmap-rev02/NCVES_RM_SOURCE_BASELINE_v0.3.json`.
+- Added the exact Rev02 baseline path to the workflow filters. The source pin itself was already present and remains unchanged; no source validation was removed or weakened.
+- Updated both manifest-consuming regression modules to load v2.9 and refreshed their exact pins. Manifest v2.9 refreshes the workflow pin and preserves the 48-source inventory.
+- The next exact-SHA run must re-execute all 79 regression tests before proceeding to registry integration, readiness, fixture materialization and the 250-case pass.
