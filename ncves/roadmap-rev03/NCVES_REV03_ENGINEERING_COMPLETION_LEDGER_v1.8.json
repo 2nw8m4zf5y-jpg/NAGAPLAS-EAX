@@ -1,0 +1,856 @@
+{
+  "ledger_id": "NCVES-REV033-ENGINEERING-COMPLETION-LEDGER-001",
+  "revision": "1.8",
+  "classification": "NON_NORMATIVE_APPEND_ONLY_ENGINEERING_EVIDENCE_SUCCESSOR",
+  "previous_revision": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_ENGINEERING_COMPLETION_LEDGER_v1.7.json",
+    "blob_sha": "14fec712a0520e7499b1c22f5493b24fd3c7f1bc",
+    "revision": "1.7"
+  },
+  "mission_id": "NCVES-REV033-FULL-FUNCTIONAL-COMPLETION-001",
+  "tested_implementation_sha": "9a79a8c71dd9a5cb368c633c1d00e13ab30b3dee",
+  "ci": {
+    "current_attempt": {
+      "run_id": 50399015943,
+      "run_number": 193,
+      "attempt": 1,
+      "head_sha": "9a79a8c71dd9a5cb368c633c1d00e13ab30b3dee",
+      "job_id": 155496312112,
+      "job_name": "Structural, identity and regression preflight",
+      "job_conclusion": "success",
+      "runner_id": 1000003625,
+      "runner_name": "GitHub Actions 1000003625",
+      "runner_labels": [
+        "ubuntu-latest"
+      ],
+      "conclusion": "SUCCESS",
+      "diagnostic_status": "RUNNER_ALLOCATED / 80+83 TESTS PASS / 250 STRUCTURAL PREFLIGHT PASS / AUDITOR ARTIFACTS GENERATED",
+      "logs_url": "https://api.github.com/repos/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50399015943/logs",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Checkout exact source revision",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Set up Python 3.14",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install NCVES registry validation dependencies",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate NCVES Python syntax",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Execute preflight regression tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Execute NCVES registry integration tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate fail-closed functional readiness baseline before fixture materialization",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Materialize 138 source-grounded NCGS obligation fixtures",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Materialize 10 NCGS principle and 17 adversarial locator fixtures",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Materialize accepted DEP-02/03 owner-decision evidence fixtures",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Materialize 82 frozen template references as concrete source-pinned scenario bundles",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Record available SUT observations without independent verdicts",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Execute all 250 frozen-record preflight cases",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Upload machine-readable report and Auditor review packet",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Set up Python 3.14",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Checkout exact source revision",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 17271551880,
+          "name": "ncves-rev03-preflight-9a79a8c71dd9a5cb368c633c1d00e13ab30b3dee",
+          "size_bytes": 1408708,
+          "sha256": "5b11a2cff688cd92ff70e851ba588b664923caf15cdab193fcc65aacbdb69f05",
+          "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50399015943/artifacts/17271551880"
+        }
+      ],
+      "tests_executed": true,
+      "log_fetch_result": "All workflow steps read back as success. 80/80 roadmap regression tests, 83/83 registry integration tests, 250/250 structural preflight cases. Auditor packet and locator review generated; artifact downloaded and hashes verified.",
+      "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50399015943"
+    },
+    "previous_attempts": [
+      {
+        "run_id": 50299020034,
+        "run_number": 156,
+        "head_sha": "45c21ff52f6f513dcc6d050020e302e33c5606c8",
+        "attempt": 2,
+        "conclusion": "FAILURE_BEFORE_STEPS",
+        "logs_url": null,
+        "steps": null,
+        "artifacts": [],
+        "tests_executed": false
+      },
+      {
+        "run_id": 50314590871,
+        "run_number": 157,
+        "head_sha": "879caff7ac601dfa2511e2bb6eb621348c04807d",
+        "attempt": 1,
+        "conclusion": "FAILURE_BEFORE_STEPS",
+        "logs_url": null,
+        "steps": null,
+        "artifacts": [],
+        "tests_executed": false
+      },
+      {
+        "run_id": 50315396155,
+        "run_number": 158,
+        "head_sha": "87f31ce5da5e1e4483e462ba490242ae0f274428",
+        "attempt": 2,
+        "conclusion": "FAILURE_BEFORE_STEPS",
+        "logs_url": null,
+        "steps": null,
+        "artifacts": [],
+        "tests_executed": false
+      },
+      {
+        "run_id": 50317996001,
+        "run_number": 159,
+        "head_sha": "03322b2a91942d44b6d6dfc914bf425486746b12",
+        "attempt": 1,
+        "conclusion": "FAILURE_BEFORE_STEPS",
+        "logs_url": null,
+        "steps": null,
+        "artifacts": [],
+        "tests_executed": false
+      },
+      {
+        "run_id": 50395447552,
+        "run_number": 185,
+        "head_sha": "efa9ce45cfae3121e31d0f44fb2a0dce4dbc2751",
+        "conclusion": "FAILURE",
+        "tests_executed": true,
+        "diagnostic_note": "Regression failures remained; superseded by subsequent exact-SHA fixes."
+      },
+      {
+        "run_id": 50396306395,
+        "run_number": 186,
+        "head_sha": "87c9e3c5b3ce55ea94e0a24f5accd81630e77409",
+        "conclusion": "FAILURE",
+        "tests_executed": true,
+        "diagnostic_note": "51 regression tests; two import/runtime errors remained."
+      },
+      {
+        "run_id": 50396481327,
+        "run_number": 187,
+        "head_sha": "c65bb2180f03415fc071f0924b45f2e9fc7aef71",
+        "conclusion": "FAILURE",
+        "tests_executed": true,
+        "diagnostic_note": "51 regression tests; one remaining test indentation error."
+      },
+      {
+        "run_id": 50396718651,
+        "run_number": 188,
+        "head_sha": "44989c17f39b11d3c7a31b0e345c959b03daa8a7",
+        "conclusion": "FAILURE",
+        "tests_executed": true,
+        "diagnostic_note": "79 regression tests; one source-pin workflow path-filter gap."
+      },
+      {
+        "run_id": 50396927408,
+        "run_number": 189,
+        "head_sha": "853f884c5f2071bbd7066a22463e95652bb76ab4",
+        "conclusion": "FAILURE",
+        "tests_executed": true,
+        "diagnostic_note": "79/79 roadmap regression passed; registry integration found stale v0.3.3 candidate blob pin."
+      },
+      {
+        "run_id": 50397500770,
+        "run_number": 190,
+        "head_sha": "dcdc110e42170cd1e0a49c66ca851e73d965006f",
+        "conclusion": "FAILURE",
+        "tests_executed": true,
+        "diagnostic_note": "79/79 roadmap regression passed; registry integration found an incorrect Change Request identifier in the new assertion."
+      },
+      {
+        "run_id": 50397781846,
+        "run_number": 191,
+        "head_sha": "e47ae13f20e47483dd9a022eca15a09d46b75f20",
+        "conclusion": "SUCCESS_WITH_AUDITOR_ARTIFACT_GENERATION_DEFECT",
+        "tests_executed": true,
+        "diagnostic_note": "79/79 and 83/83 suites plus 250 structural preflight passed, but packet generation failed on missing engineering_semantic_rationale; v2.12 made packet/locator generation mandatory and fail-closed."
+      }
+    ],
+    "last_completed_reference": {
+      "run_id": 50399015943,
+      "run_number": 193,
+      "head_sha": "9a79a8c71dd9a5cb368c633c1d00e13ab30b3dee",
+      "conclusion": "SUCCESS",
+      "structural_preflight": "250/250 PASS",
+      "manifest_revision": "2.12",
+      "regression_tests": {
+        "passed": 80,
+        "failed": 0,
+        "skipped": 0
+      },
+      "registry_integration_tests": {
+        "passed": 83,
+        "failed": 0,
+        "skipped": 0
+      },
+      "execution_class_counts": {
+        "SUT_EXECUTED": 85,
+        "CONTROL_OBSERVED": 17,
+        "SOURCE_CAPTURE_ONLY": 148
+      },
+      "source_pin_verification": {
+        "matched": 49,
+        "total": 49,
+        "mismatches": 0,
+        "workflow_path_gaps": 0
+      },
+      "auditor_packet": {
+        "generated": true,
+        "records": 250,
+        "navigation_excerpts": 250,
+        "missing": 0
+      },
+      "locator_review": {
+        "content_integrity_verified": 17,
+        "semantic_support_verified": 0,
+        "semantic_support_pending": 17,
+        "navigation_excerpt_missing": 0
+      },
+      "functional_execution": "PARTIAL: 85 SUT_EXECUTED / 17 CONTROL_OBSERVED / 148 SOURCE_CAPTURE_ONLY; independently verified 0/250",
+      "artifact_id": 17271551880,
+      "artifact_sha256": "5b11a2cff688cd92ff70e851ba588b664923caf15cdab193fcc65aacbdb69f05",
+      "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50399015943"
+    },
+    "current_sha_functional_execution": {
+      "status": "PARTIAL / INDEPENDENT VERIFICATION PENDING",
+      "report_available": true,
+      "executed_count": 85,
+      "control_observed_count": 17,
+      "source_capture_only_count": 148,
+      "adapter_observations": 250,
+      "oracle_registered": 1,
+      "oracle_evaluated": 1,
+      "oracle_type": "ENGINEERING_REFERENCE",
+      "independently_verified": 0,
+      "functional_pass": 0,
+      "functional_fail": 0,
+      "functional_blocked": 0,
+      "pending_independent_oracle": 84,
+      "execution_pass_pending_independent": 1,
+      "control_semantic_pending": 17,
+      "reason": "85 SUT observations exist; 17 are control observations; 148 are intentionally source-capture-only under their frozen fixtures (138 source-plus-engineering-candidate reviews and 10 exact-source reviews), all requiring independent auditor verdicts. The sole evaluated oracle is Engineering-authored DEP-01 reference logic, not independent. No case is independently verified."
+    },
+    "independent_verification": "0/250",
+    "functional_pass": "NOT CLAIMED",
+    "artifact_id": 17271551880,
+    "artifact_sha256": "5b11a2cff688cd92ff70e851ba588b664923caf15cdab193fcc65aacbdb69f05"
+  },
+  "work_packages": [
+    {
+      "id": "WP-07",
+      "name": "DEP-01 edge-level metadata and owner mapping",
+      "engineering_status": "CURRENT-SHA SUT EXECUTED; EXPECTED BLOCKED CASE DECISION; ENGINEERING REFERENCE ORACLE PASS; INDEPENDENT VERIFICATION PENDING",
+      "auditor_status": "PENDING",
+      "evidence": "Run #193, DEP-01 evidence SHA 960dff96...; fixture SHA c74828b0...; disposition EXECUTION_PASS_PENDING_INDEPENDENT_VERIFICATION; engineering oracle is not independent."
+    },
+    {
+      "id": "WP-08",
+      "name": "DEP-02/DEP-03 source and edge provenance",
+      "engineering_status": "DEP-02/DEP-03 SUT EXECUTED ON EXACT SHA; NO ORACLE REGISTERED; INDEPENDENT REVIEW PENDING",
+      "auditor_status": "PENDING",
+      "evidence": "Run #193 functional report v0.3; DEP-02 evidence SHA 37bcaf01..., DEP-03 evidence SHA 8f2732c5...; both remain EXECUTED_PENDING_INDEPENDENT_ORACLE."
+    },
+    {
+      "id": "WP-09",
+      "name": "DEP-02 A0 -> B -> A1 stage execution",
+      "engineering_status": "DEP-02/DEP-03 STAGE OBSERVATIONS EXECUTED ON EXACT SHA; INDEPENDENT ORACLE PENDING",
+      "auditor_status": "PENDING",
+      "evidence": "Run #193 exact SHA 9a79a8c...; stage outputs are in functional report and case evidence; no independent verdict."
+    },
+    {
+      "id": "WP-10",
+      "name": "250 frozen test SUT bindings",
+      "engineering_status": "250/250 CASE RECORDS STRUCTURALLY PREFLIGHTED AND CLASSIFIED; 85 SUT_EXECUTED / 17 CONTROL_OBSERVED / 148 SOURCE_CAPTURE_ONLY; 0 INDEPENDENTLY VERIFIED",
+      "auditor_status": "PENDING",
+      "evidence": "Manifest v2.12 blob 2bc5c2eb...; frozen register v0.3.2 blob d741c560...; run #193; 49 source pins exact. Do not describe 250 records as 250 SUT executions."
+    },
+    {
+      "id": "WP-11",
+      "name": "17 locator semantic claims",
+      "engineering_status": "17/17 LOCATOR SOURCE-CONTENT INTEGRITY CHECKED; 0/17 INDEPENDENT SEMANTIC VERDICTS; 17 PENDING",
+      "auditor_status": "PENDING",
+      "evidence": "Locator crosswalk v0.6 blob 57ac30b...; generated Locator Review v0.3 SHA 3a467fe...; Auditor Packet v0.6 SHA 98621b8...; ADV-01 preliminary support PARTIAL and scenario exact-match false."
+    },
+    {
+      "id": "WP-12",
+      "name": "Current-SHA CI execution",
+      "engineering_status": "CI RUN #193 SUCCESS ON EXACT SHA; 80/80 REGRESSION; 83/83 REGISTRY; 250/250 STRUCTURAL PREFLIGHT; ARTIFACT VERIFIED",
+      "auditor_status": "PENDING",
+      "evidence": "Run 50399015943; job 155496312112; runner 1000003625 ubuntu-latest; artifact 17271551880 SHA-256 5b11a2cff688cd92ff70e851ba588b664923caf15cdab193fcc65aacbdb69f05."
+    },
+    {
+      "id": "WP-13",
+      "name": "Fail-closed adapter execution classification",
+      "engineering_status": "FAIL-CLOSED EXECUTION CLASSIFICATION REGRESSION VERIFIED; AUDITOR PACKET AND LOCATOR REGISTER GENERATION NOW REQUIRED GATES",
+      "auditor_status": "PENDING",
+      "evidence": "80/80 roadmap regression tests and 83/83 registry integration tests pass on run #193; manifest v2.12; packet-generation failure from run #191 is preserved as prior failure evidence."
+    },
+    {
+      "id": "WP-14",
+      "name": "NCGS-OBL-0021 derived atomization correction",
+      "engineering_status": "IMPLEMENTED_NOT_VERIFIED; 2 non-requirement fragments retired; 281 active atoms",
+      "auditor_status": "PENDING",
+      "evidence": "Commit 87f31ce5da5e1e4483e462ba490242ae0f274428; atomization v0.3 blob 418c4b42edc85e9ac9d38497041dd9c3bf74e93f."
+    },
+    {
+      "id": "WP-15",
+      "name": "Finding lifecycle persistence and read-back",
+      "engineering_status": "FINDING-009/010 EXACT SOURCE RESTORED; SUCCESSOR SOURCE BINDINGS ADDED; 10 FINDING SUT OBSERVATIONS EXECUTED; NO FINDING CLOSED",
+      "auditor_status": "PENDING",
+      "evidence": "Addendum blob baf2c481...; detailed source blob dbd076dd15215aa0b0efd5c434ae1be32c0c7970 lines 697-710 and 711-726; candidate register v0.3.3 blob 5cb356aa...; current SUT observations pending independent review."
+    },
+    {
+      "id": "WP-16",
+      "name": "Execution source pin and workflow path completeness",
+      "engineering_status": "STATIC SOURCE IDENTITY VERIFIED: 49/49 PINS MATCH; 0 MISMATCHES; 0 WORKFLOW PATH GAPS",
+      "auditor_status": "PENDING",
+      "evidence": "Manifest v2.12 blob 2bc5c2eb...; 20 implementation, 10 regression-test, 19 execution-configuration pins compared against exact Git tree at 9a79a8c... ."
+    },
+    {
+      "id": "WP-17",
+      "name": "Independent oracle for all 250 cases",
+      "engineering_status": "1 ENGINEERING REFERENCE ORACLE REGISTERED AND EVALUATED; 0 INDEPENDENT ORACLE VERDICTS; 84 SUT OBSERVATIONS PENDING INDEPENDENT ORACLE",
+      "auditor_status": "0/250",
+      "evidence": "Functional report v0.3 SHA 4859c5d...; DEP-01 only engineering reference oracle; no independent verdict."
+    },
+    {
+      "id": "WP-18",
+      "name": "Independent semantic verification of 17 locators",
+      "engineering_status": "17/17 LOCATOR CONTENT INTEGRITY VERIFIED; 0/17 INDEPENDENT SEMANTIC SUPPORT; 17 PENDING",
+      "auditor_status": "0/17",
+      "evidence": "Generated Locator Review v0.3 SHA 3a467fe...; packet v0.6 SHA 98621b8...; 16 rationale fields explicitly NOT_PROVIDED_SEPARATELY."
+    },
+    {
+      "id": "WP-19",
+      "name": "Current-SHA test diagnostics",
+      "engineering_status": "CURRENT-SHA TEST DIAGNOSTICS VERIFIED; 80/80 + 83/83 TESTS; REPORT AND ARTIFACT READ BACK",
+      "auditor_status": "PENDING",
+      "evidence": "Run #193 logs, preflight report v0.5, functional report v0.3, Auditor Packet v0.6, Locator Review v0.3; artifact 17271551880."
+    },
+    {
+      "id": "WP-20",
+      "name": "Owner-authority boundaries",
+      "engineering_status": "SCOPED OWNER DECISIONS PRESERVED; AC-018 AND ODR-NCVES-002 REMAIN BLOCKED; NORMATIVE MODE OFF",
+      "auditor_status": "PENDING",
+      "evidence": "Owner Decision Record 003 blob 73a920f...; no new owner decision or acceptance in run #193."
+    },
+    {
+      "id": "WP-21",
+      "name": "Global 306-item A-Z operational ledger",
+      "engineering_status": "BLOCKED: GLOBAL 306-ITEM BASELINE STATE FILE UNAVAILABLE; NO STATE TRANSITIONS PERSISTED",
+      "auditor_status": "PENDING",
+      "evidence": "A-Z program source read; published package-root COMPLETION-STATUS.md unavailable; do not reconstruct prior item states."
+    },
+    {
+      "id": "WP-22",
+      "name": "EAX conversation archive continuity",
+      "engineering_status": "ARCHIVE CONTINUITY RESTORED AND VERIFIED THROUGH SEQUENCE 181; SCHEMA PRESENT; NO GAPS",
+      "auditor_status": "PENDING",
+      "evidence": "conversation-archive/bootstrap head 296121c35b586eff47842c79892b7a980fcd43c9; schema blob c1a10d5216925c97e435e72671c7f6d31a9f1630; sequence 1-181 contiguous; records 176-181 schema-validated."
+    },
+    {
+      "id": "WP-23",
+      "name": "Auditor Review Packet and locator-review artifact generation",
+      "engineering_status": "GENERATED AND HASH-VERIFIED; INDEPENDENT REVIEW PENDING",
+      "auditor_status": "PENDING",
+      "evidence": "Packet v0.6 SHA 98621b8... (250 records); Locator Review v0.3 SHA 3a467fe... (17 locator records); run #193 artifact 17271551880."
+    },
+    {
+      "id": "WP-24",
+      "name": "Independent semantic review of 148 source-capture-only records",
+      "engineering_status": "148/148 FIXTURES EXPLICITLY REQUIRE INDEPENDENT AUDITOR; SEMANTIC VERDICT NOT ISSUED; CLASSIFICATION IS SOURCE-ONLY BY DESIGN",
+      "auditor_status": "PENDING / 0 OF 148",
+      "evidence": "All 148 fixture payloads declare INDEPENDENT_AUDITOR_REQUIRED and semantic_verdict NOT_ISSUED: 138 SOURCE_AND_ENGINEERING_CANDIDATE_CAPTURE_ONLY, 10 EXACT_SOURCE_CAPTURE_ONLY. Do not invent SUT execution. Example NCGS-OBL-0001 fixture SHA 0339c9e06a9ee4a1f3e4c37dd3ab35db3f13eb42416b184f5a6488718b3a103f; evidence SHA 48bacbf823e14f646e3a2c08d0319a37d6dde812aa5c871ea19b1bd9d5352c44; source blob 2eab2b84e087d60aba96e736aa000d7ae119d95d; atomization blob 418c4b42edc85e9ac9d38497041dd9c3bf74e93f."
+    }
+  ],
+  "locator_current_state": {
+    "crosswalk_path": "ncves/roadmap-rev03/NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.6.json",
+    "crosswalk_blob_sha": "57ac30b84186660f2d47f8d3dbc636edb520a420",
+    "candidate_roadmap_blob_sha": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
+    "locator_count": 17,
+    "engineering_source_support_counts": {
+      "SUPPORTED_PENDING_INDEPENDENT_AUDITOR": 16,
+      "PARTIAL_PENDING_FORMAL_CR_AND_OWNER_DECISION": 1
+    },
+    "content_integrity_verified": 17,
+    "independent_semantic_support_verified": 0,
+    "semantic_support_pending": 17,
+    "rationale_provided": 1,
+    "rationale_not_provided_separately": 16,
+    "status": "17/17 CONTENT INTEGRITY CHECKED; 0/17 INDEPENDENT SEMANTIC VERDICTS; 17 PENDING"
+  },
+  "governance": {
+    "pr163": "OPEN / DRAFT / NOT MERGED; current PR head 1ab26a75481a2edab67ea9c4128dbec98e8d7156; implementation SHA under review 1ab26a75481a2edab67ea9c4128dbec98e8d7156; base research/ncves-bootstrap",
+    "canonical_ncgs_modified": false,
+    "frozen_register_modified": false,
+    "main_modified": false,
+    "normative_mode": "OFF",
+    "general_phase_b": "CLOSED except exact non-normative pilot scope in Decision 003",
+    "ncves_completion": "NOT CLAIMED",
+    "documents_candidate_modified": false,
+    "owner_acceptance": "NCVES BOOTSTRAP ACCEPTANCE NOT GRANTED; scoped decisions only",
+    "independent_audit": "PENDING",
+    "pr163_head_sha": "1ab26a75481a2edab67ea9c4128dbec98e8d7156",
+    "owner_decision_record_003": "73a920f2729572bf9a59a829b7b83ae72703a522",
+    "pr165": "OPEN / DRAFT / NOT MERGED; base engineering/ncves-supreme-remediation-20261218; branch engineering/ncves-ph00-runner-fix-20261219; exact tested implementation SHA 9a79a8c71dd9a5cb368c633c1d00e13ab30b3dee; run #193 SUCCESS",
+    "pr165_head_sha": "9a79a8c71dd9a5cb368c633c1d00e13ab30b3dee",
+    "main_head_sha": "65627f204275f984e2b133f7a7e912062b7a4a4c",
+    "documents_main_modified": false,
+    "phase_or_gate_pass_claimed": false
+  },
+  "independent_audit_handoff": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_ENGINEERING_TO_AUDITOR_HANDOFF_v2.1.md",
+    "revision": "2.1",
+    "blob_sha": "b07165f79f3ccc6ee6e09c97a773318d1464fc84",
+    "status": "CREATED_NOT_YET_INDEPENDENTLY_REVIEWED"
+  },
+  "implementation_evidence": {
+    "current_head_sha": "9a79a8c71dd9a5cb368c633c1d00e13ab30b3dee",
+    "commits": [
+      {
+        "sha": "879caff7ac601dfa2511e2bb6eb621348c04807d",
+        "scope": "strict adapter-declared execution class and observation type"
+      },
+      {
+        "sha": "87f31ce5da5e1e4483e462ba490242ae0f274428",
+        "scope": "NCGS-OBL-0021 derived atomization correction"
+      },
+      {
+        "sha": "03322b2a91942d44b6d6dfc914bf425486746b12",
+        "scope": "finding lifecycle persistence, runner context, complete runtime input pins"
+      },
+      {
+        "sha": "1ab26a75481a2edab67ea9c4128dbec98e8d7156",
+        "scope": "Owner Decision 003; exact FINDING-009/010 source restoration; DEP-01 NCGS edge mapping adapter/fixture/test; execution manifest v1.6 and workflow path updates."
+      },
+      {
+        "sha": "87c9e3c5b3ce55ea94e0a24f5accd81630e77409",
+        "scope": "Execution manifest v2.6; JSON Schema booleans and source pin repair."
+      },
+      {
+        "sha": "c65bb2180f03415fc071f0924b45f2e9fc7aef71",
+        "scope": "Manifest v2.7; remaining-adapter import correction."
+      },
+      {
+        "sha": "44989c17f39b11d3c7a31b0e345c959b03daa8a7",
+        "scope": "Manifest v2.8; syntax gate and regression test indentation correction."
+      },
+      {
+        "sha": "853f884c5f2071bbd7066a22463e95652bb76ab4",
+        "scope": "Manifest v2.9; complete source-pin workflow path filter."
+      },
+      {
+        "sha": "dcdc110e42170cd1e0a49c66ca851e73d965006f",
+        "scope": "Manifest v2.10; ODR-003-authorized candidate identity regression."
+      },
+      {
+        "sha": "e47ae13f20e47483dd9a022eca15a09d46b75f20",
+        "scope": "Manifest v2.11; exact accepted finding-source Change Request identifier."
+      },
+      {
+        "sha": "9a79a8c71dd9a5cb368c633c1d00e13ab30b3dee",
+        "scope": "Manifest v2.12; Auditor Packet and Locator Review generation, accurate 17-locator pending metrics, fail-closed report status."
+      }
+    ],
+    "manifest": {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.12.json",
+      "blob_sha": "2bc5c2ebbe81dd1ef1741752c85be60ca1f97e60",
+      "revision": "2.12",
+      "bindings": 250,
+      "execution_class_counts": {
+        "SUT_EXECUTED": 85,
+        "CONTROL_OBSERVED": 17,
+        "SOURCE_CAPTURE_ONLY": 148
+      },
+      "oracle_registered": 1,
+      "oracle_evaluated": 1,
+      "independent_verification": 0,
+      "source_pins": {
+        "implementation": 20,
+        "regression_tests": 10,
+        "execution_configuration": 19,
+        "total": 49,
+        "mismatches": 0,
+        "workflow_path_gaps": 0
+      }
+    },
+    "atomization": {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.3.json",
+      "blob_sha": "418c4b42edc85e9ac9d38497041dd9c3bf74e93f",
+      "revision": "0.3",
+      "active_requirement_atoms": 281,
+      "retired_atom_ids": [
+        "NCGS-REQ-0039",
+        "NCGS-REQ-0040"
+      ],
+      "independent_review": "PENDING"
+    },
+    "finding_lifecycle": {
+      "engine": "ncves/engine/lifecycle.py",
+      "event_store": "append-only JSONL",
+      "event_hash": "SHA-256",
+      "evidence_binding": "exact bytes plus test/finding/source/class/scenario identity",
+      "readback": "verified after each append",
+      "scenario_variants_per_case": 3,
+      "cases": 10,
+      "synthetic_harness_only": true,
+      "actual_finding_closure": false,
+      "source_excerpt_exact_cases": 10,
+      "source_excerpt_missing_cases": [],
+      "correction_register_mapping": "NOT ESTABLISHED",
+      "source_excerpt_restored_cases": 2,
+      "source_binding_successor_update_required": false,
+      "source_binding_successor_update_status": "IMPLEMENTED IN UNFROZEN v0.3.3 CANDIDATE / REGRESSION VERIFIED / INDEPENDENT REVIEW PENDING"
+    },
+    "protected_source_blobs": {
+      "ncgs": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
+      "frozen_master_test_register": "d741c5604ab8c32c03fa821eda8a22b6624bafe9"
+    },
+    "dep01": {
+      "decision_id": "NCVES-DEP01-OWNER-DECISION-002",
+      "owner_decision_blob_sha": "73a920f2729572bf9a59a829b7b83ae72703a522",
+      "adapter_blob_sha": "0350f1888794d642e9499dfc06aed58c70e89ecc",
+      "fixture_blob_sha": "9651d35b16be3f4846bb59cba72bdf9e73ad2279",
+      "test_blob_sha": "b88174f6042047941ac725e707d6f04cc9e0f226",
+      "metadata_mapping": "CONSTRAINS / HARD_PREREQUISITE / strict=true",
+      "case_expected_disposition": "BLOCKED",
+      "current_sha_execution": "SUT_EXECUTED; EXPECTED CASE DECISION BLOCKED; ENGINEERING_REFERENCE_ORACLE_PASS; INDEPENDENT VERIFICATION PENDING",
+      "evidence_sha256": "960dff96eb630955fe9e5af9a14175bf4d554b65a1ce0e4db4020c42443b44d1"
+    },
+    "owner_decisions": {
+      "path": "ncves/roadmap-rev03/NCVES-REV033-OWNER-DECISION-RECORD-003.md",
+      "blob_sha": "73a920f2729572bf9a59a829b7b83ae72703a522",
+      "dep01": "ACCEPT",
+      "adv01": "CR ACCEPTED FOR SUCCESSOR-ONLY PREPARATION",
+      "ac018": "OWNER INTERPRETATION ACCEPTED; IMPLEMENTATION NOT EXECUTED",
+      "ac022": "TWO NON-NORMATIVE PILOTS SELECTED; VALIDATION NOT EXECUTED"
+    },
+    "finding_source_restoration": {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_FINDING_SOURCE_RESTORATION_ADDENDUM_v0.1.md",
+      "blob_sha": "baf2c481eae7b55a75449cc095d2a36d7bab065b",
+      "source_blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+      "finding_009_lines": "697-710",
+      "finding_010_lines": "711-726",
+      "successor_traceability_update_required": false,
+      "successor_traceability_update_status": "IMPLEMENTED IN UNFROZEN CANDIDATE; INDEPENDENT REVIEW PENDING"
+    },
+    "successor_register_candidate": {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.3_CANDIDATE.json",
+      "blob_sha": "5cb356aa93939894d829425c95def3b34e366053",
+      "revision": "0.3.3",
+      "predecessor_blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+      "test_count": 250,
+      "unique_test_ids": 250,
+      "state": "DRAFT / NOT APPROVED / NOT FROZEN",
+      "execution_status": "0 EXECUTED / 250 NOT EXECUTED",
+      "changes": {
+        "adv01_scenario": "NCVES changes during active NCVES research -> NCGS changes during active NCVES research",
+        "finding_009_010_source_binding": "appended exact detailed-finding source without removing historical binding"
+      }
+    },
+    "finding_source_binding_cr": {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_FINDING_SOURCE_BINDING_CHANGE_REQUEST_001.md",
+      "blob_sha": "76017cd8228608843ea939756128c878e0dc77f2",
+      "decision_record_id": "NCVES-REV033-OWNER-DECISION-RECORD-003",
+      "status": "ACCEPTED FOR SUCCESSOR PREPARATION"
+    },
+    "source_capture_only_classification": {
+      "count": 148,
+      "source_and_engineering_candidate_capture_only": 138,
+      "exact_source_capture_only": 10,
+      "independent_oracle": "INDEPENDENT_AUDITOR_REQUIRED",
+      "semantic_verdict": "NOT_ISSUED",
+      "sut_execution_required_by_frozen_fixture": false,
+      "review_requirement": "INDEPENDENT SOURCE / SEMANTIC REVIEW",
+      "classification_note": "These 148 cases are intentionally source-capture-only. Do not create artificial SUT calls or reclassify without a justified successor proposal and owner approval."
+    }
+  },
+  "final_branch_head": "60d4b5d6ef4a2e5cfc53cc9b1d54d4451c0ca72d",
+  "conversation_archive": {
+    "status": "ARCHIVED / SCHEMA-VALIDATED / SEQUENCE-CONTIGUOUS",
+    "branch": "conversation-archive/bootstrap",
+    "branch_head": "296121c35b586eff47842c79892b7a980fcd43c9",
+    "schema_path": "conversation-archive/protocol/conversation-record.schema.json",
+    "schema_blob_sha": "c1a10d5216925c97e435e72671c7f6d31a9f1630",
+    "schema_present": true,
+    "latest_archived_sequence": 181,
+    "sequence_range": "1-181 contiguous",
+    "records_written_this_turn": true,
+    "records_written": [
+      176,
+      177,
+      178,
+      179,
+      180,
+      181
+    ],
+    "commit_sha": "296121c35b586eff47842c79892b7a980fcd43c9",
+    "validation": "6/6 exact read-back, schema-valid, predecessor chain verified."
+  },
+  "global_az_completion_ledger": {
+    "status": "BLOCKED",
+    "program_item_count": 306,
+    "program_source": "nagaplas-completion-control/references/a-z-program.md",
+    "baseline_state_file": "COMPLETION-STATUS.md",
+    "target_path": "docs/engineering/assistant-completion-status.md",
+    "baseline_available": false,
+    "states_reconstructed": false,
+    "state_transitions_persisted": false,
+    "reason": "Published package-root COMPLETION-STATUS.md and docs/engineering/assistant-completion-status.md remain unavailable. The 306-item program was read; touched item IDs are recorded, but no prior states or transitions are reconstructed or persisted.",
+    "items_touched": [
+      "F07",
+      "F09",
+      "F12",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G12",
+      "G13",
+      "H11",
+      "I11",
+      "I12",
+      "O01",
+      "O03",
+      "O09",
+      "O10",
+      "P01",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "R07",
+      "R08",
+      "R09",
+      "R10",
+      "R11",
+      "R12",
+      "S01",
+      "S02",
+      "S03",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10",
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10",
+      "U01",
+      "U02",
+      "U09",
+      "V01",
+      "V03",
+      "V05",
+      "V06",
+      "V07",
+      "V08",
+      "V09",
+      "V10",
+      "W02",
+      "W04",
+      "W05",
+      "W08",
+      "W09",
+      "W10",
+      "X03",
+      "X04",
+      "X05",
+      "X06",
+      "X07",
+      "X10",
+      "X11",
+      "X12",
+      "X14",
+      "X15",
+      "F05",
+      "F06",
+      "F08",
+      "G01",
+      "G02",
+      "G03",
+      "G04",
+      "G14",
+      "G15",
+      "H08",
+      "H09",
+      "H10",
+      "O02"
+    ],
+    "proposed_state_transitions": [
+      {
+        "items": [
+          "F07",
+          "F09",
+          "F12",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12",
+          "S01",
+          "S02",
+          "S03",
+          "S05",
+          "S06",
+          "S07",
+          "S08",
+          "S09",
+          "S10",
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05",
+          "T06",
+          "T07",
+          "T08",
+          "T09",
+          "T10",
+          "V01",
+          "V03",
+          "V05",
+          "V06",
+          "V07",
+          "V08",
+          "V09",
+          "V10",
+          "X03",
+          "X04",
+          "X05",
+          "X06",
+          "X07",
+          "X10",
+          "X11",
+          "X12",
+          "X14",
+          "X15"
+        ],
+        "proposed_state": "IMPLEMENTED_NOT_VERIFIED",
+        "persisted": false,
+        "previous_state": "NOT_RECONSTRUCTED"
+      },
+      {
+        "items": [
+          "G05",
+          "G06",
+          "G07",
+          "G12",
+          "G13",
+          "H11",
+          "I11"
+        ],
+        "proposed_state": "IMPLEMENTED_NOT_VERIFIED",
+        "persisted": false,
+        "previous_state": "NOT_RECONSTRUCTED"
+      },
+      {
+        "items": [
+          "G08",
+          "G09",
+          "I12",
+          "O09",
+          "O10",
+          "W02",
+          "W04",
+          "W05",
+          "W08",
+          "W09",
+          "W10"
+        ],
+        "proposed_state": "BLOCKED",
+        "persisted": false,
+        "previous_state": "NOT_RECONSTRUCTED"
+      }
+    ],
+    "state_counts_status": "NOT_COMPUTABLE_BASELINE_MISSING"
+  },
+  "final_branch_head_before_ledger_update": "60d4b5d6ef4a2e5cfc53cc9b1d54d4451c0ca72d",
+  "implementation_sha_under_review": "9a79a8c71dd9a5cb368c633c1d00e13ab30b3dee",
+  "documentation_commit_not_included_in_tested_implementation_sha": true,
+  "branch_head_at_snapshot": "60d4b5d6ef4a2e5cfc53cc9b1d54d4451c0ca72d",
+  "pr163_head_sha": "506f6dd2fa2667063d3fe65e866146f32cd3d479",
+  "snapshot_scope": "Current branch snapshot before v1.8/v0.9 documentation correction: 60d4b5d6ef4a2e5cfc53cc9b1d54d4451c0ca72d. Tested implementation SHA remains 9a79a8c71dd9a5cb368c633c1d00e13ab30b3dee (CI #193). This revision clarifies that 148 SOURCE_CAPTURE_ONLY fixtures are intentionally semantic/source review cases, not missing SUT adapters. Documentation-only commits are not included in the tested implementation SHA.",
+  "pr165_head_sha": "60d4b5d6ef4a2e5cfc53cc9b1d54d4451c0ca72d"
+}

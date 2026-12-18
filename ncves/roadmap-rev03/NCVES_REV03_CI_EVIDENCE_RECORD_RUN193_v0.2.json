@@ -1,0 +1,207 @@
+{
+  "record_id": "NCVES-REV03-CI-EVIDENCE-RECORD-193-v0.2",
+  "revision": "0.2",
+  "classification": "NON_NORMATIVE_CI_AND_FUNCTIONAL_OBSERVATION_EVIDENCE",
+  "created_at": "2026-12-18T22:24:43.346Z",
+  "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+  "branch": "engineering/ncves-ph00-runner-fix-20261219",
+  "pull_request": {
+    "number": 165,
+    "state": "OPEN",
+    "draft": true,
+    "merged": false,
+    "head_sha": "9a79a8c71dd9a5cb368c633c1d00e13ab30b3dee",
+    "base": "engineering/ncves-supreme-remediation-20261218"
+  },
+  "workflow": {
+    "name": "NCVES Rev0.3 Automated Source Preflight",
+    "path": ".github/workflows/ncves-rev03-preflight.yml",
+    "run_id": 50399015943,
+    "run_number": 193,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50399015943",
+    "head_sha": "9a79a8c71dd9a5cb368c633c1d00e13ab30b3dee",
+    "job_id": 155496312112,
+    "job_name": "NCVES Rev0.3 Automated Source Preflight",
+    "job_conclusion": "success",
+    "runner_id": 1000003625,
+    "runner_name": "GitHub Actions 1000003625",
+    "runner_labels": [
+      "ubuntu-latest"
+    ]
+  },
+  "tests": {
+    "regression_suite": {
+      "passed": 80,
+      "failed": 0,
+      "skipped": 0
+    },
+    "registry_integration_suite": {
+      "passed": 83,
+      "failed": 0,
+      "skipped": 0
+    },
+    "frozen_register_preflight": {
+      "declared": 250,
+      "discovered": 250,
+      "executed": 250,
+      "passed": 250,
+      "failed": 0,
+      "skipped": 0
+    },
+    "functional_observations": {
+      "declared": 250,
+      "adapter_observations": 250,
+      "SUT_EXECUTED": 85,
+      "CONTROL_OBSERVED": 17,
+      "SOURCE_CAPTURE_ONLY": 148,
+      "executed_pending_independent_oracle": 84,
+      "execution_pass_pending_independent": 1,
+      "control_observed_pending_semantic_review": 17,
+      "engineering_reference_oracles_registered": 1,
+      "engineering_reference_oracles_evaluated": 1,
+      "independent_oracle_verdicts": 0,
+      "pass": 0,
+      "fail": 0,
+      "blocked": 0,
+      "unclassified": 0,
+      "independently_verified": 0
+    },
+    "fixtures": {
+      "materialized": 250,
+      "missing_concrete": 0,
+      "template_references_remaining": 0,
+      "frozen_template_references": 82,
+      "resolved_template_references": 82,
+      "invalid": 0,
+      "case_fixture_hashes_verified": 250,
+      "case_fixture_hash_mismatches": 0,
+      "additional_decision_evidence_fixtures": 2
+    },
+    "auditor_packet": {
+      "status": "GENERATED",
+      "revision": "0.6",
+      "record_count": 250,
+      "navigation_excerpt_count": 250,
+      "navigation_excerpt_missing": 0,
+      "sha256": "98621b8fbbf7f8c7618f4d5345c26523956d2e550ada06b27c0cd66d78df0c44"
+    },
+    "locator_review": {
+      "status": "GENERATED",
+      "revision": "0.3",
+      "locator_count": 17,
+      "content_integrity_checked": 17,
+      "semantic_support_verified": 0,
+      "semantic_support_pending": 17,
+      "navigation_excerpt_missing": 0,
+      "engineering_rationale_provided": 1,
+      "engineering_rationale_not_provided_separately": 16,
+      "sha256": "3a467fe4141a93e1063151b421aaa4a0caa9a93134da86a2e11d6bab254c7671"
+    },
+    "source_pin_check": {
+      "total": 49,
+      "matched": 49,
+      "mismatches": 0,
+      "workflow_path_gaps": 0,
+      "manifest_revision": "2.12",
+      "manifest_blob_sha": "2bc5c2ebbe81dd1ef1741752c85be60ca1f97e60"
+    },
+    "source_capture_only_review": {
+      "count": 148,
+      "classes": {
+        "SOURCE_AND_ENGINEERING_CANDIDATE_CAPTURE_ONLY": 138,
+        "EXACT_SOURCE_CAPTURE_ONLY": 10
+      },
+      "independent_oracle": "INDEPENDENT_AUDITOR_REQUIRED",
+      "semantic_verdict": "NOT_ISSUED",
+      "sut_execution_required_by_frozen_fixture": false,
+      "required_review": "INDEPENDENT_SOURCE_AND_SEMANTIC_REVIEW",
+      "classification_note": "These 148 fixtures are intentionally source-capture-only. Do not create artificial SUT calls or reclassify without a justified successor proposal and owner approval."
+    }
+  },
+  "artifact": {
+    "id": 17271551880,
+    "name": "ncves-rev03-preflight-9a79a8c71dd9a5cb368c633c1d00e13ab30b3dee",
+    "size_bytes": 1408708,
+    "downloaded_zip_bytes": 1408708,
+    "sha256": "5b11a2cff688cd92ff70e851ba588b664923caf15cdab193fcc65aacbdb69f05",
+    "sha256_verified_from_download": true,
+    "members": 544,
+    "uncompressed_size_bytes": 5663676,
+    "functional_evidence_json_files": 278,
+    "case_evidence_files": 250,
+    "supplementary_evidence_files": 28,
+    "fixture_json_files": 252,
+    "case_fixture_files": 250,
+    "additional_decision_evidence_fixtures": 2,
+    "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50399015943/artifacts/17271551880"
+  },
+  "reports": {
+    "preflight": {
+      "path": "generated-preflight/NCVES_REV03_AUTOMATED_PREFLIGHT_REPORT_v0.5.json",
+      "sha256": "dfd824204929f1b1068b6e4b78aaa2f587d86f6092de25f7abbb027b7db4c35e"
+    },
+    "functional_execution": {
+      "path": "generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json",
+      "sha256": "4859c5d9e43e767dcb069d7beea640aa0f991a801b9a27b4457361f18c6cf976"
+    },
+    "auditor_review_packet": {
+      "path": "generated-preflight/NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.6.json",
+      "sha256": "98621b8fbbf7f8c7618f4d5345c26523956d2e550ada06b27c0cd66d78df0c44"
+    },
+    "locator_semantic_review": {
+      "path": "generated-preflight/NCVES_REV03_LOCATOR_SEMANTIC_REVIEW_v0.3.json",
+      "sha256": "3a467fe4141a93e1063151b421aaa4a0caa9a93134da86a2e11d6bab254c7671"
+    }
+  },
+  "dependency_observations": {
+    "NCVES-RM-DEP-01": {
+      "execution_class": "SUT_EXECUTED",
+      "case_decision": "BLOCKED",
+      "disposition": "EXECUTION_PASS_PENDING_INDEPENDENT_VERIFICATION",
+      "oracle_status": "ENGINEERING_REFERENCE_EXECUTED",
+      "oracle_decision": "PASS",
+      "evidence_sha256": "960dff96eb630955fe9e5af9a14175bf4d554b65a1ce0e4db4020c42443b44d1",
+      "fixture_sha256": "c74828b0ea2b9717899272793915a7e4dca6cb1bd0fca896c7c6049d08c17392"
+    },
+    "NCVES-RM-DEP-02": {
+      "execution_class": "SUT_EXECUTED",
+      "disposition": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
+      "oracle_status": "NOT_REGISTERED",
+      "evidence_sha256": "37bcaf015baf8afbd87ca2ce9c36f9ee213f06f3b954027bc5c5256bd6789e06",
+      "fixture_sha256": "e87c5105f0920cf81f637abb4dd3efd9c7ffb0cb8e2fd9c98f706957b419be31"
+    },
+    "NCVES-RM-DEP-03": {
+      "execution_class": "SUT_EXECUTED",
+      "disposition": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
+      "oracle_status": "NOT_REGISTERED",
+      "evidence_sha256": "8f2732c50a0fdfa349afb1daea40f526f26adc78d76c8a9281d1c89ca95433b4",
+      "fixture_sha256": "4ab042349e0e85f90cce207d4dcf83b41a8f07501b59213e9ee65649da2d16c0"
+    }
+  },
+  "source_pins": {
+    "execution_manifest_path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.12.json",
+    "execution_manifest_blob_sha": "2bc5c2ebbe81dd1ef1741752c85be60ca1f97e60",
+    "frozen_master_test_register_blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+    "source_snapshot_manifest_blob_sha": "caeb6f83adff153a13f049e79f8da8d08ccb73f8",
+    "locator_crosswalk_blob_sha": "57ac30b84186660f2d47f8d3dbc636edb520a420",
+    "all_49_match": true
+  },
+  "non_claims": [
+    "250/250 is structural/source-identity/fixture preflight, not 250 SUT PASS results.",
+    "148 records are SOURCE_CAPTURE_ONLY and have no SUT execution.",
+    "17 records are CONTROL_OBSERVED, not SUT_EXECUTED, and remain pending independent semantic review.",
+    "85 SUT executions are observations; 0/250 cases are independently verified.",
+    "The single evaluated oracle is an Engineering-authored reference oracle for DEP-01, not an independent oracle.",
+    "Functional PASS count is 0; the DEP-01 execution PASS is pending independent verification and its expected case decision is BLOCKED.",
+    "No PH-00 acceptance, phase/gate PASS, Normative Mode activation, production dependency assertion, NCVES completion, merge or release is claimed.",
+    "The 148 SOURCE_CAPTURE_ONLY records are intentionally source/semantic review cases under their frozen fixtures; they are not presumed to be missing SUT adapters."
+  ],
+  "predecessor": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_CI_EVIDENCE_RECORD_RUN193_v0.1.json",
+    "blob_sha": "d1c23e24386244c57fb3cd9f69c1034d456a825a",
+    "revision": "0.1"
+  }
+}
