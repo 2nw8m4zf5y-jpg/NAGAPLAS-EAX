@@ -96,6 +96,25 @@ class NCGSLifecycleTests(unittest.TestCase):
         self.assertTrue(owner, owner_errors)
         self.assertEqual(target, "APPROVED")
 
+    def test_reopen_requires_a_new_revision_and_retains_rejection_history(self):
+        guards = {
+            "authorized_decision": True,
+            "new_revision": True,
+            "rejection_history_retained": True,
+        }
+        allowed, target, errors = check_contract_transition(
+            "REJECTED", "reopen_for_revision", "OWNER", True, guards,
+            current_revision="1.0", target_revision="1.1",
+        )
+        self.assertTrue(allowed, errors)
+        self.assertEqual(target, "DRAFT")
+        denied, _, errors = check_contract_transition(
+            "REJECTED", "reopen_for_revision", "OWNER", True, guards,
+            current_revision="1.0", target_revision="1.0",
+        )
+        self.assertFalse(denied)
+        self.assertIn("REOPEN_REQUIRES_NEW_REVISION", errors)
+
     def test_timeout_escalation_is_not_a_state_transition_or_sla_extension(self):
         guards = {
             "contract_specific_sla_exceeded": True,

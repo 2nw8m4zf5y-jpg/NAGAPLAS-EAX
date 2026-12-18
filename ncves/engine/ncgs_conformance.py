@@ -219,12 +219,14 @@ def validate_event_chain(
             errors.append(f"{prefix}:INVALID_SPEC_HASH")
         if revision is None:
             revision = event.get("revision")
+        prior_revision = revision
+        if prior_revision is None:
+            prior_revision = event.get("revision")
+            revision = prior_revision
         if event.get("event_type") == "reopen_for_revision":
-            if event.get("revision") == revision:
+            if event.get("revision") == prior_revision:
                 errors.append(f"{prefix}:REOPEN_REVISION_NOT_ADVANCED")
-            else:
-                revision = event.get("revision")
-        elif event.get("revision") != revision:
+        elif event.get("revision") != prior_revision:
             errors.append(f"{prefix}:UNCONTROLLED_REVISION_CHANGE")
         if authority_verifier is None:
             errors.append(f"{prefix}:AUTHORITY_VERIFIER_UNAVAILABLE")
@@ -244,7 +246,7 @@ def validate_event_chain(
             event.get("actor", ""),
             authority_ok,
             event.get("guards", {}),
-            revision,
+            prior_revision,
             event.get("revision"),
         )
         if from_state != state:
@@ -255,6 +257,8 @@ def validate_event_chain(
             errors.append(f"{prefix}:TO_STATE_DOES_NOT_MATCH_TRANSITION_TABLE")
         else:
             state = expected_state
+            if event.get("event_type") == "reopen_for_revision":
+                revision = event.get("revision")
         previous_hash = claimed_hash
     return errors
 
@@ -384,6 +388,9 @@ def validate_contract_graph(
             errors.append(f"DANGLING_RELATION_SOURCE:{rid}:{source}")
         if target not in nodes:
             errors.append(f"DANGLING_RELATION_TARGET:{rid}:{target}")
+        for field in ("source_revision", "target_revision", "owner", "rationale", "exit_condition"):
+            if not _has(relation.get(field)):
+                errors.append(f"RELATION_GUARD_MISSING:{rid}:{field}")
         required_by_type = {
             "GOVERNS": ("scope", "applicable_clauses"),
             "DERIVES_FROM": ("source_revision", "rationale"),
@@ -597,9 +604,11 @@ def apply_evidence_revocations(
         if target not in records:
             errors.append(f"REVOCATION_TARGET_NOT_FOUND:{target}")
             continue
-        for field in ("reason", "issuer", "effective_from", "authority_ref", "evidence_refs"):
+        for field in ("reason", "issuer", "effective_from", "authority_ref"):
             if not _has(item.get(field)):
                 errors.append(f"REVOCATION_FIELD_MISSING:{rid}:{field}")
+        if "evidence_refs" not in item or not isinstance(item.get("evidence_refs"), list):
+            errors.append(f"REVOCATION_FIELD_MISSING:{rid}:evidence_refs")
         try:
             effective = datetime.fromisoformat(str(item.get("effective_from")).replace("Z", "+00:00"))
         except ValueError:
@@ -632,11 +641,13 @@ def validate_delegation(
     errors: list[str] = []
     for field in (
         "delegation_id", "principal_id", "delegate_id", "scope",
-        "allowed_capabilities", "constraints", "valid_from", "valid_until",
+        "allowed_capabilities", "valid_from", "valid_until",
         "issuer_id", "approval_record_ref", "key_id", "signature",
     ):
         if not _has(delegation.get(field)):
             errors.append(f"DELEGATION_FIELD_MISSING:{field}")
+    if "constraints" not in delegation or not isinstance(delegation.get("constraints"), list):
+        errors.append("DELEGATION_FIELD_MISSING:constraints")
     if requested_scope not in delegation.get("scope", []):
         errors.append("DELEGATION_SCOPE_MISMATCH")
     if requested_capability not in delegation.get("allowed_capabilities", []):
@@ -671,10 +682,12 @@ def validate_ai_artifact(
     errors: list[str] = []
     for field in (
         "actor_id", "author_type", "provider", "model", "model_version",
-        "prompt_hash", "tool_calls", "source_identities", "generated_artifact_hash",
+        "prompt_hash", "source_identities", "generated_artifact_hash",
     ):
         if not _has(provenance.get(field)):
             errors.append(f"AI_PROVENANCE_FIELD_MISSING:{field}")
+    if "tool_calls" not in provenance or not isinstance(provenance.get("tool_calls"), list):
+        errors.append("AI_PROVENANCE_FIELD_MISSING:tool_calls")
     if provenance.get("author_type") not in {"AI", "MIXED"}:
         errors.append("AI_AUTHOR_TYPE_INVALID")
     if not _is_sha256(provenance.get("prompt_hash")):
