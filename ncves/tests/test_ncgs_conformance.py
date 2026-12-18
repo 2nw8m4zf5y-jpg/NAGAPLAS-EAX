@@ -213,7 +213,7 @@ class NCGSGraphTests(unittest.TestCase):
         }
         errors = validate_contract_graph(self.contracts, [relation], [])
         self.assertTrue(any("RELATION_GUARD_MISSING" in x for x in errors))
-        relation.update(owner="owner", rationale="context only", exit_condition="informational")
+        relation.update(owner="owner", rationale="context only", exit_condition="informational", source_revision="1.0", target_revision="1.0")
         errors = validate_contract_graph(self.contracts, [relation], [])
         self.assertEqual(errors, [])
 
