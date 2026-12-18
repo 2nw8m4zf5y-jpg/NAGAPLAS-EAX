@@ -284,3 +284,11 @@ The frozen Master Test Register Rev0.3.2 and all 250 test definitions remain unc
 - Added the exact Rev02 baseline path to the workflow filters. The source pin itself was already present and remains unchanged; no source validation was removed or weakened.
 - Updated both manifest-consuming regression modules to load v2.9 and refreshed their exact pins. Manifest v2.9 refreshes the workflow pin and preserves the 48-source inventory.
 - The next exact-SHA run must re-execute all 79 regression tests before proceeding to registry integration, readiness, fixture materialization and the 250-case pass.
+
+
+## 2026-12-19 — Authorized predecessor candidate identity update, manifest v2.10
+
+- v2.9 preflight run #189 on exact SHA `853f884c5f2071bbd7066a22463e95652bb76ab4` passed all 79 roadmap regression tests. Registry integration ran 82 tests and had one failure: the integrity test still pinned the v0.3.3 candidate register to the prior blob `74460ed6246e738b0dc15fcc8320343a95ca989e`, while the current candidate blob is `5cb356aa93939894d829425c95def3b34e366053`.
+- Read-back confirmed the current v0.3.3 candidate contains ODR-003-authorized successor preparation and FINDING-009/010 source restoration. The frozen Rev0.3.2 register remains exactly `d741c5604ab8c32c03fa821eda8a22b6624bafe9`; the v0.3.3 candidate remains NOT FROZEN.
+- Updated the registry integrity test to pin the current candidate blob and assert the exact owner decision, limited approved scope, retained historical source binding and added detailed-finding source with exact line ranges. Added this registry test to the execution manifest's regression pins; the existing `ncves/tests/**` workflow filter already covers its path.
+- Manifest v2.10 now carries 49 source pins. No register file was changed in this remediation.
