@@ -101,24 +101,6 @@ def evaluate_dep02_stage_sequence(events, node_bindings):
     if "A1" not in state: return {"decision":"BLOCKED","failed_stage":"A1","reason":"complete A0 -> B -> A1 sequence is required"}
     return {"decision":"PASS","stage_results":results,"completed_order":["A0","B","A1"]}
 
-_observe_remaining_before_dep_audit_guards=observe_remaining
-def observe_remaining(record, fixture):
-    observation=_observe_remaining_before_dep_audit_guards(record,fixture)
-    if fixture.get("test_id") not in {"NCVES-RM-DEP-02","NCVES-RM-DEP-03"}: return observation
-    payload=fixture["payload"]; decision=payload["explicit_owner_decision"]
-    validate_dependency_edge_metadata(record["test_id"],payload,decision["decision_id"],decision["source_blob_sha"])
-    stage_results=[]
-    if record["test_id"]=="NCVES-RM-DEP-03": validate_dep03_source_edge_provenance(payload["edges"],payload.get("source_edge_provenance"))
-    else:
-        scenarios=payload.get("stage_transition_scenarios")
-        if not isinstance(scenarios,list) or len(scenarios)<8: raise ValueError("DEP-02 stage transition scenarios are missing or incomplete")
-        for scenario in scenarios:
-            actual=evaluate_dep02_stage_sequence(scenario.get("events",[]),payload["node_bindings"])
-            if actual.get("decision")!=scenario.get("expected_decision"): raise AssertionError("DEP-02 stage guard "+scenario.get("case_id","<unknown>")+" expected "+str(scenario.get("expected_decision"))+", got "+str(actual))
-            stage_results.append({"case_id":scenario["case_id"],"expected_decision":scenario["expected_decision"],"actual":actual})
-    return {**observation,"stage_execution_results":stage_results,"edge_metadata_validation":"PASS","dep03_provenance_validation":"PASS" if record["test_id"]=="NCVES-RM-DEP-03" else "NOT_APPLICABLE"}
-
-
 def observe_remaining(record:dict[str,Any],fixture:dict[str,Any])->dict[str,Any]:
     p=fixture.get("payload",{});family=p.get("family")
     if fixture.get("test_id")!=record.get("test_id"):raise ValueError("fixture/test ID mismatch")
@@ -235,3 +217,20 @@ def observe_remaining(record:dict[str,Any],fixture:dict[str,Any])->dict[str,Any]
             raise AssertionError("recorded owner decision not recognized or Auditor gate bypassed")
         return {**base,"scope":"OWNER_ACCEPTED_SYNTHETIC_DEPENDENCY_SCENARIO_PENDING_INDEPENDENT_AUDITOR","graph_nodes":nodes,"scc":cycle,"node_bindings":p["node_bindings"],"edges_preserved":edges,"source_edge_provenance":p.get("source_edge_provenance"),"stage_plan":p.get("stage_plan"),"owner_decision_refs":p["owner_decision_refs"],"owner_decision_record_blob_sha":p["owner_decision_record_blob_sha"],"edge_mapping_review":"PENDING_INDEPENDENT_AUDITOR","dependency_result":result}
     raise ValueError(f"unsupported fixture family: {family}")
+
+_observe_remaining_before_dep_audit_guards=observe_remaining
+def observe_remaining(record, fixture):
+    observation=_observe_remaining_before_dep_audit_guards(record,fixture)
+    if fixture.get("test_id") not in {"NCVES-RM-DEP-02","NCVES-RM-DEP-03"}: return observation
+    payload=fixture["payload"]; decision=payload["explicit_owner_decision"]
+    validate_dependency_edge_metadata(record["test_id"],payload,decision["decision_id"],decision["source_blob_sha"])
+    stage_results=[]
+    if record["test_id"]=="NCVES-RM-DEP-03": validate_dep03_source_edge_provenance(payload["edges"],payload.get("source_edge_provenance"))
+    else:
+        scenarios=payload.get("stage_transition_scenarios")
+        if not isinstance(scenarios,list) or len(scenarios)<8: raise ValueError("DEP-02 stage transition scenarios are missing or incomplete")
+        for scenario in scenarios:
+            actual=evaluate_dep02_stage_sequence(scenario.get("events",[]),payload["node_bindings"])
+            if actual.get("decision")!=scenario.get("expected_decision"): raise AssertionError("DEP-02 stage guard "+scenario.get("case_id","<unknown>")+" expected "+str(scenario.get("expected_decision"))+", got "+str(actual))
+            stage_results.append({"case_id":scenario["case_id"],"expected_decision":scenario["expected_decision"],"actual":actual})
+    return {**observation,"stage_execution_results":stage_results,"edge_metadata_validation":"PASS","dep03_provenance_validation":"PASS" if record["test_id"]=="NCVES-RM-DEP-03" else "NOT_APPLICABLE"}
