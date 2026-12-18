@@ -158,9 +158,35 @@ def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|No
   return _persist_failure(record,evidence_root,base,str(exc),"ADAPTER_EXECUTION_ERROR",execution_context,manifest_blob_sha,register_blob_sha)
 
 
+def verify_manifest_source_pins(manifest:dict[str,Any],repo_root:Path=REPOSITORY_ROOT)->dict[str,Any]:
+    """Verify every implementation and regression-test source pin before execution."""
+    verified={}
+    for group in ("implementation_source_pins","regression_test_source_pins"):
+        pins=manifest.get(group,{})
+        if not isinstance(pins,dict) or not pins:
+            raise ValueError(f"adapter manifest requires non-empty {group}")
+        for relative,expected in sorted(pins.items()):
+            path=Path(relative)
+            if path.is_absolute() or ".." in path.parts:
+                raise ValueError(f"unsafe source pin path: {relative}")
+            resolved=(repo_root/path).resolve()
+            if not resolved.is_relative_to(repo_root.resolve()):
+                raise ValueError(f"source pin escapes repository root: {relative}")
+            actual=git_blob_sha(resolved.read_bytes())
+            if actual!=expected:
+                raise ValueError(f"source pin mismatch for {relative}: expected {expected}, got {actual}")
+            verified[relative]=actual
+    return {
+        "implementation_source_pin_count":len(manifest["implementation_source_pins"]),
+        "regression_test_source_pin_count":len(manifest["regression_test_source_pins"]),
+        "verified_source_pins":verified,
+    }
+
+
 def run_register(register:dict[str,Any],fixture_root:Path,adapter_manifest:dict[str,Any]|None,evidence_root:Path,register_blob_sha:str|None=None,manifest_blob_sha:str|None=None,execution_context:dict[str,Any]|None=None)->dict[str,Any]:
  records=register.get("tests")
  if not isinstance(records,list) or len(records)!=250: raise ValueError("runner requires exactly 250 frozen test records")
+ source_pin_verification=verify_manifest_source_pins(adapter_manifest) if adapter_manifest is not None else None
  record_ids=[record.get("test_id") for record in records]
  if len(set(record_ids))!=250 or any(not isinstance(x,str) or not x for x in record_ids): raise ValueError("test IDs are missing or duplicated")
  bindings={}
@@ -204,6 +230,7 @@ def run_register(register:dict[str,Any],fixture_root:Path,adapter_manifest:dict[
   "independently_verified_count":0,"functional_pass_count":sum(x.get("oracle_decision")=="PASS" for x in results),
   "functional_fail_count":failures,"adapter_manifest_revision":adapter_manifest.get("revision") if adapter_manifest else None,
   "adapter_manifest_blob_sha":manifest_blob_sha,"register_blob_sha":register_blob_sha,
+  "source_pin_verification":source_pin_verification,
   "execution_context":_execution_context(execution_context),"results":results,
   "non_claims":[
    "SOURCE_CAPTURE_ONLY is not functional execution.",
