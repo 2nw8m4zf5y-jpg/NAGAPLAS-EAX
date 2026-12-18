@@ -1,0 +1,18 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261219-ncves-source-only-classification-correction-assistant-0182",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261219-ncves-preflight-continuation-0176",
+  "sequence": 182,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-18T22:29:19.864Z",
+  "previous_record_id": "rec-20261219-ncves-preflight-run193-success-assistant-0181",
+  "previous_record_blob_sha": "59d15b83480cfae66cd612d76bf81bcc43af1a9e",
+  "content_format": "text/markdown",
+  "content": "Нашёл важное уточнение по оставшимся 148 записям. **Их нельзя автоматически превращать в SUT-тесты.** Например, fixture `NCVES-RM-NCGS-OBL-0001` прямо требует `SOURCE_CAPTURE_ONLY`, `semantic_verdict: NOT_ISSUED` и независимого аудитора.\n\nЗначит, правильная цель для всех 250 записей такая:\n\n- 85 SUT-записей: независимая проверка фактического исполнения.\n- 17 контрольных: независимая проверка контрольной семантики.\n- 148 source-only: независимая проверка источников, атомизации и смысла требований.\n\nЯ не буду искусственно менять классификацию ради красивых 250 зелёных галочек. Исправляю handoff, чтобы аудитор проверял каждый случай по его настоящему типу.",
+  "attachment_refs": [],
+  "redactions": []
+}
