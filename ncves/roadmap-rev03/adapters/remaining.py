@@ -153,6 +153,40 @@ def evaluate_dep02_stage_sequence(events, node_bindings):
         if len(events)<3 or len(events)!=3 or len(results)!=3: return {"decision":"BLOCKED","failed_stage":"A1","reason":"complete A0 -> B -> A1 sequence is required"}
         return {"decision":"PASS","stage_results":results,"completed_order":order,"temporary_store_readback":"VERIFIED"}
 
+DEP02_STAGE_EXPECTED_DECISIONS={
+    "valid-a0-b-a1":"PASS",
+    "b-before-a0":"BLOCKED",
+    "a1-before-b":"BLOCKED",
+    "a0-identity-missing":"BLOCKED",
+    "b-wrong-a0-revision":"FAIL",
+    "b-output-not-persisted":"BLOCKED",
+    "a1-output-missing":"BLOCKED",
+    "a1-wrong-b-output":"FAIL",
+    "a1-canonical-mutation":"FAIL",
+    "b-canonical-mutation":"FAIL",
+    "repeated-b-stage":"FAIL",
+    "repeated-a1-stage":"FAIL",
+    "a0-output-digest-mismatch":"FAIL",
+    "b-output-digest-mismatch":"FAIL",
+    "a1-reconciliation-digest-mismatch":"FAIL",
+    "a1-reconciliation-evidence-missing":"BLOCKED",
+    "a0-readback-corruption":"FAIL",
+    "b-readback-corruption":"FAIL",
+    "a1-readback-corruption":"FAIL"
+}
+
+def validate_dep02_stage_scenarios(scenarios):
+    if not isinstance(scenarios,list) or len(scenarios)!=len(DEP02_STAGE_EXPECTED_DECISIONS):
+        raise ValueError("DEP-02 must contain the complete frozen 19-case stage-transition set")
+    by_id={item.get("case_id"):item for item in scenarios if isinstance(item,dict)}
+    if len(by_id)!=len(scenarios) or set(by_id)!=set(DEP02_STAGE_EXPECTED_DECISIONS):
+        raise ValueError("DEP-02 stage-transition case IDs are missing, duplicated or unexpected")
+    for case_id,expected in DEP02_STAGE_EXPECTED_DECISIONS.items():
+        item=by_id[case_id]
+        if item.get("expected_decision")!=expected or not isinstance(item.get("events"),list):
+            raise ValueError("DEP-02 stage-transition expected decision/events mismatch: "+case_id)
+    return True
+
 def observe_remaining(record:dict[str,Any],fixture:dict[str,Any])->dict[str,Any]:
     p=fixture.get("payload",{});family=p.get("family")
     if fixture.get("test_id")!=record.get("test_id"):raise ValueError("fixture/test ID mismatch")
@@ -280,7 +314,7 @@ def observe_remaining(record, fixture):
     if record["test_id"]=="NCVES-RM-DEP-03": validate_dep03_source_edge_provenance(payload["edges"],payload.get("source_edge_provenance"))
     else:
         scenarios=payload.get("stage_transition_scenarios")
-        if not isinstance(scenarios,list) or len(scenarios)<8: raise ValueError("DEP-02 stage transition scenarios are missing or incomplete")
+        validate_dep02_stage_scenarios(scenarios)
         for scenario in scenarios:
             actual=evaluate_dep02_stage_sequence(scenario.get("events",[]),payload["node_bindings"])
             if actual.get("decision")!=scenario.get("expected_decision"): raise AssertionError("DEP-02 stage guard "+scenario.get("case_id","<unknown>")+" expected "+str(scenario.get("expected_decision"))+", got "+str(actual))

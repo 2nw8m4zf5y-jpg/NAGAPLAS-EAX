@@ -5,7 +5,7 @@ if str(REPO) not in sys.path:sys.path.insert(0,str(REPO))
 if str(ROADMAP) not in sys.path:sys.path.insert(0,str(ROADMAP))
 import functional_runner as runner
 from materialize_remaining_fixtures import build_fixtures
-from adapters.remaining import observe_remaining,validate_dep03_source_edge_provenance,evaluate_dep02_stage_sequence,validate_dependency_edge_metadata
+from adapters.remaining import observe_remaining,validate_dep03_source_edge_provenance,evaluate_dep02_stage_sequence,validate_dependency_edge_metadata,validate_dep02_stage_scenarios,DEP02_STAGE_EXPECTED_DECISIONS
 from ncves.engine.phase_gate import evaluate_closure,evaluate_mission_closure
 from ncves.engine.component_namespace import compare_versioned_component
 from ncves.engine.governance_controls import evaluate_owner_decision,affected_dependants,evaluate_dependency_permission
@@ -115,7 +115,11 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
   with tempfile.TemporaryDirectory() as directory:
    paths=build_fixtures(REPO,Path(directory)/"roadmap")
    path=next(x for x in paths if x.name=="NCVES-RM-DEP-02.json")
-   payload=json.loads(path.read_text(encoding="utf-8"))["payload"];outcomes={}
+   payload=json.loads(path.read_text(encoding="utf-8"))["payload"]
+   validate_dep02_stage_scenarios(payload["stage_transition_scenarios"])
+   self.assertEqual({x["case_id"]:x["expected_decision"] for x in payload["stage_transition_scenarios"]},DEP02_STAGE_EXPECTED_DECISIONS)
+   with self.assertRaises(ValueError): validate_dep02_stage_scenarios(payload["stage_transition_scenarios"][:-1])
+   outcomes={}
    for scenario in payload["stage_transition_scenarios"]:
     outcomes[scenario["case_id"]]=evaluate_dep02_stage_sequence(scenario["events"],payload["node_bindings"])
     self.assertEqual(outcomes[scenario["case_id"]]["decision"],scenario["expected_decision"],scenario["case_id"])
