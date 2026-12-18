@@ -6,6 +6,8 @@ from adapters.dep01 import observe_dep01
 from ncves.engine.dependency_graph import cyclic_edges, strongly_connected_components
 
 class FunctionalRunnerTests(unittest.TestCase):
+ def test_git_blob_sha_uses_git_object_header(self):
+  self.assertEqual(runner.git_blob_sha(b"test"),"30d74d258442c7c65512eafab474568dd706c430")
  def test_template_fixture_reference_is_not_executable_path(self):
   self.assertTrue(runner.is_fixture_template("fixtures/phases/PH-00/{entry,valid}.json"))
  def test_concrete_fixture_reference_is_not_template(self):
