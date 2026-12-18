@@ -236,3 +236,12 @@ The consolidated owner package now includes an explicit ACCEPT / REJECT / DEFER 
 - Corrected both literals and expanded the regression to assert both boolean identities. The negative schema test still verifies that an unexpected execution-class count property is rejected.
 - Manifest v2.4 is the successor to v2.3 and refreshes the exact runner, test and workflow Git blob pins. The workflow now selects v2.4. No frozen register or test definition is changed.
 - Earlier queued/in-progress runs on intermediate commits remain historical attempts; only a terminal run on the final v2.4 head can verify this correction.
+
+
+## 2026-12-19 — Preflight runner isolation and ubuntu-latest fallback, manifest v2.5
+
+- Intermediate push run #182 (SHA `193dd545a311817da122f4383545eb7288dbf22e`) allocated an `ubuntu-slim` Runner but remained in `Set up Python 3.14` for more than ten minutes without a step completion or updated run record. The final v2.4 run remained queued behind that same-branch concurrency group.
+- To avoid allowing one stalled setup step to block the current source revision, v2.5 moves the NCVES preflight job to the already-probed standard `ubuntu-latest` hosted runner and scopes the concurrency key by exact `github.sha`. The job remains read-only against the repository and keeps the existing bounded job timeout.
+- Regression coverage now asserts the selected runner label and SHA-scoped concurrency key, in addition to the 47 source-pin path and blob-identity checks.
+- Manifest v2.5 refreshes the exact regression-test and workflow pins. The Python runner remains the v2.4-corrected blob; both lowercase JSON booleans are converted to Python `False` / `True`.
+- Earlier attempts remain preserved. Only a terminal preflight run on the v2.5 exact head can verify this adjustment.
