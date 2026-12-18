@@ -180,6 +180,7 @@ class AuditorPacketStatusTests(unittest.TestCase):
 
 
  def test_review_packet_preserves_missing_semantic_rationale_as_explicit_gap(self):
+  preflight.Preflight.setUpClass()
   packet,locreg=preflight.review_packet({"items":{}},{"data":{"results":[],"test_count":250,"summary":{},"executed_count":0,"independently_verified_count":0}})
   self.assertEqual(packet["test_count"],250)
   self.assertEqual(packet["locator_semantic_crosswalk"]["missing_engineering_semantic_rationale_count"],16)
