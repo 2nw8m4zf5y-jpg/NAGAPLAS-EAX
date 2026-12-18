@@ -9,6 +9,10 @@ on:
       - "ncves/roadmap-rev03/test_preflight_regressions.py"
       - "ncves/roadmap-rev03/functional_runner.py"
       - "ncves/roadmap-rev03/test_functional_runner.py"
+      - "ncves/roadmap-rev03/test_ncgs_obligation_adapter.py"
+      - "ncves/roadmap-rev03/materialize_ncgs_obligation_fixtures.py"
+      - "ncves/roadmap-rev03/adapters/**"
+      - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v0.3.json"
       - "ncves/roadmap-rev03/fixtures/**"
       - "ncves/roadmap-rev03/sources/**"
       - "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER.json"
@@ -56,13 +60,15 @@ jobs:
           --evidence-root ncves/roadmap-rev03/generated-preflight/functional-evidence
           --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.1.json
           --readiness-only
+      - name: Materialize 138 source-grounded NCGS obligation fixtures
+        run: python ncves/roadmap-rev03/materialize_ncgs_obligation_fixtures.py --repo-root . --fixture-root ncves/roadmap-rev03
       - name: Record available SUT observations without independent verdicts
         run: >-
           python ncves/roadmap-rev03/functional_runner.py
           --register ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json
           --fixture-root ncves/roadmap-rev03
           --evidence-root ncves/roadmap-rev03/generated-preflight/functional-evidence
-          --adapter-manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v0.2.json
+          --adapter-manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v0.3.json
           --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.2.json
           --allow-partial
       - name: Execute all 250 frozen-record preflight cases
@@ -72,6 +78,8 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: ncves-rev03-preflight-${{ github.sha }}
-          path: ncves/roadmap-rev03/generated-preflight/
+          path: |
+            ncves/roadmap-rev03/generated-preflight/
+            ncves/roadmap-rev03/fixtures/ncgs-obligations/
           if-no-files-found: error
           retention-days: 30
