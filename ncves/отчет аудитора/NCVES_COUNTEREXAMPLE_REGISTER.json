@@ -1,0 +1,37 @@
+{
+  "mission_id": "NCVES-SUPREME-INDEPENDENT-AUDIT-20261218-001",
+  "counterexamples": [
+    {
+      "id": "CE-ADV01-001",
+      "finding_id": "NCVES-AUD-004",
+      "input": "pinned_source_sha='a'*40; current_source_sha='b'*40; diff_sha256='c'*64 repeated identically in trigger and owner acceptance; owner_authority_verified=true.",
+      "observed": "Current unit test expects REVIEW_REQUIRED and source_diff_acceptance_record_verified=true.",
+      "expected": "Reject unless digest is recomputed from actual diff bytes and source blob identities are independently resolved.",
+      "status": "REPRODUCIBLE FROM TEST INPUT / SOURCE LOGIC"
+    },
+    {
+      "id": "CE-CLASS-001",
+      "finding_id": "NCVES-AUD-003",
+      "input": "NCGS obligation adapter returns source/context and STRUCTURE_VALIDATED_PENDING_SEMANTIC_REVIEW.",
+      "observed": "Adapter and manifest label SUT_EXECUTED / SUT_EXECUTION.",
+      "expected": "SOURCE_CAPTURE_ONLY; semantic conformance not executed.",
+      "status": "PROVEN SOURCE/CLASSIFICATION MISMATCH"
+    },
+    {
+      "id": "CE-AC022-001",
+      "finding_id": "NCVES-AUD-005",
+      "input": "ODR003 accepts NCGS Rev0.3.2 and SEC-001 Rev0.5 as AC-022 pilots.",
+      "observed": "AC crosswalk v0.3 and owner matrix v0.4 still state no second pilot selected.",
+      "expected": "Successor derived records reflect selection but keep validation BLOCKED.",
+      "status": "PROVEN DOCUMENT CONFLICT"
+    },
+    {
+      "id": "CE-PHASE-AUTH-001",
+      "finding_id": "NCVES-AUD-007",
+      "input": "Phase-gate helper checks OWNER/AUDITOR actor labels and byte hashes but does not call identity/signature verifier.",
+      "observed": "Core NCGS conformance has external verifier callbacks and fails closed when absent; phase-gate adapter scope is policy-engine-only.",
+      "expected": "Never treat phase-gate helper output alone as authenticated authority.",
+      "status": "BOUNDARY / NOT A PROVEN PRODUCTION BYPASS"
+    }
+  ]
+}

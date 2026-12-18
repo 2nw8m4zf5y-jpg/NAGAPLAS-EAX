@@ -1,0 +1,105 @@
+{
+  "mission_id": "NCVES-SUPREME-INDEPENDENT-AUDIT-20261218-001",
+  "sources": [
+    {
+      "id": "NCGS",
+      "repo": "2nw8m4zf5y-jpg/Documents",
+      "branch": "main",
+      "commit": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+      "blob": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
+      "revision": "0.3.2",
+      "status": "canonical source baseline; lifecycle approval/activation UNKNOWN without external records"
+    },
+    {
+      "id": "NCVES roadmap",
+      "repo": "2nw8m4zf5y-jpg/Documents",
+      "branch": "roadmaps/contract-roadmaps-bootstrap-20261217",
+      "commit": "f0c25332fbb29bcbea381e39d7840e3740464ab7",
+      "blob": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
+      "revision": "0.3.3",
+      "status": "DRAFT / NOT APPROVED / NON-NORMATIVE"
+    },
+    {
+      "id": "ADR-006",
+      "blob": "9c8b842ff9e9335c4973ceee867eb83ca0f3bfb5",
+      "revision": "3.1 Candidate",
+      "status": "NON-NORMATIVE / NOT OWNER-APPROVED"
+    },
+    {
+      "id": "AI Copilot C++20",
+      "blob": "0be8213fca3199f8e8efb743a64565b49f851e68",
+      "revision": "1.2.0",
+      "status": "NEEDS REVISION / NOT VERIFIED AS IMPLEMENTED"
+    },
+    {
+      "id": "120 Functions",
+      "blob": "c504d649af99aed094ec24cf3153dc9f4869e57a",
+      "revision": "0.1.0",
+      "status": "PROPOSED / NOT OWNER-APPROVED"
+    },
+    {
+      "id": "SEC-001",
+      "blob": "78f3e9fa431518e325eee61635ffa729f47b60b5",
+      "revision": "0.5",
+      "status": "PROPOSED / DRAFT FOR REVIEW"
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "XDOC-001",
+      "sources": [
+        "ODR003 §5",
+        "NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v0.3.json",
+        "NCVES_REV03_OWNER_DECISION_EVIDENCE_MATRIX_v0.4.json"
+      ],
+      "conflict": "ODR003 accepts AC-018 interpretation and selects two AC-022 pilots; derived crosswalk/matrix still say owner decision unresolved and no second pilot selected.",
+      "resolution": "Successor-only crosswalk/matrix update; preserve old versions."
+    },
+    {
+      "id": "XDOC-002",
+      "sources": [
+        "ODR003 §4",
+        "NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.5.json"
+      ],
+      "conflict": "ADV-01 CR/owner decision is accepted, but crosswalk status still says pending formal CR/owner decision and current implementation block carries stale regression test blob 577179... instead of actual current blob ebcec316....",
+      "resolution": "Successor crosswalk marks ODR003 accepted, preserves historical CI observation separately, updates exact test blob."
+    },
+    {
+      "id": "XDOC-003",
+      "sources": [
+        "EAX branch HEAD 5ba6648...",
+        "PR #163 body",
+        "Handoff v1.9"
+      ],
+      "conflict": "PR #163 body cites 9c42...; handoff v1.9 cites 1ab26...; actual audited HEAD is 5ba6648....",
+      "resolution": "Update current status surfaces with exact current HEAD; preserve old handoffs as historical."
+    },
+    {
+      "id": "XDOC-004",
+      "sources": [
+        "EAX HEAD 5ba6648...",
+        "Documents PR #8 body"
+      ],
+      "conflict": "Documents PR #8 body repeats old EAX HEAD 9c42..., old handoff v1.4 and one-pilot AC-022 status.",
+      "resolution": "Append successor synchronization note; do not change canonical NCGS or freeze roadmap."
+    },
+    {
+      "id": "XDOC-005",
+      "sources": [
+        "NCGS §0 / §24.8",
+        "Documents main tree"
+      ],
+      "conflict": "NCGS requires metadata sidecars, lifecycle events, authenticated human review, signed delegation and trusted key verification; required sidecars/schemas/trust records are absent from Documents main.",
+      "resolution": "Separate owner-authorized Documents implementation and independent lifecycle/authentication validation."
+    }
+  ],
+  "protected_states": {
+    "canonical_ncgs_unchanged": true,
+    "frozen_register_unchanged": true,
+    "normative_mode": "OFF",
+    "general_phase_b": "CLOSED except exact non-normative pilot scope in ODR003",
+    "documents_main_modified": false,
+    "pr163_merged": false,
+    "pr8_merged": false
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "mission_id": "NCVES-SUPREME-INDEPENDENT-AUDIT-20261218-001",
+  "overall_verdict": "NOT_VERIFIED",
+  "findings": [
+    {
+      "id": "NCVES-AUD-001",
+      "severity": "HIGH",
+      "status": "PROVEN",
+      "category": "CURRENT-SHA EXECUTION",
+      "title": "No NCVES workflow execution for audited HEAD 5ba6648",
+      "evidence": "No run for NCVES workflow ID 457814898 on exact SHA; manifest says NOT EXECUTED.",
+      "correction": "Run existing tests on exact SHA without changing assertions.",
+      "acceptance": "Completed NCVES workflow run with head_sha equal to audited SUT SHA and inspectable logs/artifacts."
+    },
+    {
+      "id": "NCVES-AUD-002",
+      "severity": "CRITICAL",
+      "status": "PROVEN",
+      "category": "ORACLE DEFICIENCY",
+      "title": "Zero independent oracle bindings and verdicts for 250 cases",
+      "evidence": "Manifest v1.6 oracle_registered_count=0; independent_verification_count=0.",
+      "correction": "Derive and register independent oracle for every frozen case.",
+      "acceptance": "250 evidence-backed independent verdicts or source-supported BLOCKED/UNDERSPECIFIED outcomes."
+    },
+    {
+      "id": "NCVES-AUD-003",
+      "severity": "HIGH",
+      "status": "PROVEN",
+      "category": "EXECUTION CLASSIFICATION",
+      "title": "165 source/control observations classified SUT_EXECUTED",
+      "evidence": "138 obligation source/structural checks +10 CG coverage checks +17 synthetic ADV controls; manifest reports 250/0/0.",
+      "correction": "Reclassify as 85 SUT_EXECUTED, 17 CONTROL_OBSERVED, 148 SOURCE_CAPTURE_ONLY.",
+      "acceptance": "Manifest, adapters, runner, reports and tests reconcile."
+    },
+    {
+      "id": "NCVES-AUD-004",
+      "severity": "HIGH",
+      "status": "PROVEN",
+      "category": "ADV-01",
+      "title": "Diff hash not computed from actual diff bytes",
+      "evidence": "64-hex digest format/equality check only; test uses repeated c*64.",
+      "correction": "Hash exact diff bytes and resolve source blobs from bytes.",
+      "acceptance": "Fabricated hashes fail; actual exact diff reaches REVIEW_REQUIRED only."
+    },
+    {
+      "id": "NCVES-AUD-005",
+      "severity": "HIGH",
+      "status": "PROVEN",
+      "category": "GOVERNANCE SYNC",
+      "title": "AC-018/AC-022 derived records stale after ODR003",
+      "evidence": "ODR003 accepts AC-018 interpretation and selects NCGS+SEC-001 pilots; crosswalk/matrix still say unresolved/not selected.",
+      "correction": "Create successor crosswalk/matrix referencing ODR003; preserve prior versions.",
+      "acceptance": "AC-018 owner interpretation accepted but technical gate pending; AC-022 two pilots selected but validation pending."
+    },
+    {
+      "id": "NCVES-AUD-006",
+      "severity": "MEDIUM",
+      "status": "PROVEN",
+      "category": "SOURCE PROVENANCE",
+      "title": "ADV-01 locator crosswalk has stale current regression-test blob",
+      "evidence": "Crosswalk 577179...; actual current test blob ebcec316....",
+      "correction": "Successor crosswalk updates exact test blob and labels CI #66 historical.",
+      "acceptance": "All current source/test pins match exact branch blobs."
+    },
+    {
+      "id": "NCVES-AUD-007",
+      "severity": "CRITICAL",
+      "status": "PROVEN",
+      "category": "NORMATIVE READINESS",
+      "title": "Documents-side NCGS lifecycle/trust artifacts absent",
+      "evidence": "No metadata sidecar, event chain, human-review schema, delegation schema or trusted key registry in Documents main tree.",
+      "correction": "Only after separate owner authorization, create schema-valid records and trust infrastructure.",
+      "acceptance": "Signed events, trusted key validation, lifecycle chain and read-back independently verified."
+    },
+    {
+      "id": "NCVES-AUD-008",
+      "severity": "HIGH",
+      "status": "PROVEN",
+      "category": "NCGS SEMANTICS",
+      "title": "138 candidate semantics and 281 active atoms remain unverified",
+      "evidence": "Source identity/context verified, but ambiguity and actor/applicability/normative review remain pending.",
+      "correction": "Complete independent semantic matrix for every candidate and atom.",
+      "acceptance": "138 candidate and 281 atom verdicts with full clause context."
+    },
+    {
+      "id": "NCVES-AUD-009",
+      "severity": "MEDIUM",
+      "status": "PROVEN",
+      "category": "MANIFEST",
+      "title": "source_pin_policy malformed numeric-key character object",
+      "evidence": "Manifest parses field as object indexed by character positions.",
+      "correction": "Correct field type and validate against manifest schema.",
+      "acceptance": "Schema-valid documented field."
+    },
+    {
+      "id": "NCVES-AUD-010",
+      "severity": "MEDIUM",
+      "status": "OBSERVED",
+      "category": "FINDING LIFECYCLE",
+      "title": "Synthetic lifecycle harness and incomplete test-to-finding mapping",
+      "evidence": "10 lifecycle cases; mapping to 8 correction findings NOT ESTABLISHED; no actual closure.",
+      "correction": "Map all cases and test real append/read-back/replay.",
+      "acceptance": "All cases mapped, independently retested, no simulated closure."
+    },
+    {
+      "id": "NCVES-AUD-011",
+      "severity": "MEDIUM",
+      "status": "PROVEN",
+      "category": "BASELINE SYNC",
+      "title": "PR/handoff descriptions do not identify audited HEAD",
+      "evidence": "PR #163 body cites 9c42; handoff v1.9 cites 1ab26; actual SUT 5ba.",
+      "correction": "Append current baseline synchronization; preserve historical records.",
+      "acceptance": "All current status surfaces identify exact source SHA and owner decisions."
+    },
+    {
+      "id": "NCVES-AUD-012",
+      "severity": "HIGH",
+      "status": "NOT EXECUTED",
+      "category": "DEPENDENCIES",
+      "title": "DEP-01/02/03 current-head execution and independent retests outstanding",
+      "evidence": "DEP-01 expected SCC independently derived; no current SUT run. DEP-02 19 scenarios and DEP-03 14 variants not run on 5ba.",
+      "correction": "Execute all current adapters and compare with independent oracles.",
+      "acceptance": "Case-level raw evidence for DEP-01, all 19 DEP-02 and all 14 DEP-03 scenarios."
+    }
+  ]
+}
