@@ -13,7 +13,7 @@ FROZEN_REGISTER_BLOB="92368014d371a1a1ac90daca9be4af2d2c8762c6"
 REGISTER_BLOB="d741c5604ab8c32c03fa821eda8a22b6624bafe9"
 MANIFEST_BLOB="caeb6f83adff153a13f049e79f8da8d08ccb73f8"
 PACKET_FILENAME="NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.5.json"
-LOCATOR_FILENAME="NCVES_REV03_LOCATOR_SEMANTIC_REVIEW_v0.2.json"
+LOCATOR_FILENAME="NCVES_REV03_LOCATOR_SEMANTIC_REVIEW_v0.3.json"
 REPORT_FILENAME="NCVES_REV03_AUTOMATED_PREFLIGHT_REPORT_v0.5.json"
 COUNT=250
 LOCATOR_PIN={
@@ -33,6 +33,30 @@ def blob_sha(data:bytes)->str:
 
 def need(ok:bool,message:str)->None:
  if not ok: raise AssertionError(message)
+
+LOCATOR_SEMANTIC_CROSSWALK_BLOB="622371b8a21aa8fb4380baeb86413945eb6c6157"
+CANDIDATE_ROADMAP_BLOB="8744b28b6f9d0a246e82a2b40c255fb685d7ab6a"
+
+def load_locator_semantic_crosswalk()->tuple[dict[str,Any],dict[str,Any]]:
+ cross_path=ROOT/"NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.3.json"
+ cross_raw=cross_path.read_bytes()
+ need(blob_sha(cross_raw)==LOCATOR_SEMANTIC_CROSSWALK_BLOB,"Rev0.3 locator semantic crosswalk blob changed.")
+ cross=json.loads(cross_raw.decode("utf-8"))
+ source=cross.get("candidate_roadmap_source",{})
+ candidate_path=ROOT/"sources"/"SRC-NCVES-REV03-REV0.3.3.md"
+ candidate_raw=candidate_path.read_bytes()
+ need(blob_sha(candidate_raw)==CANDIDATE_ROADMAP_BLOB,"Rev0.3.3 candidate roadmap snapshot blob changed.")
+ need(source.get("blob_sha")==CANDIDATE_ROADMAP_BLOB and source.get("revision")=="0.3.3","Locator crosswalk candidate roadmap identity mismatch.")
+ lines=candidate_raw.decode("utf-8").splitlines()
+ locators=cross.get("locators",[])
+ expected={f"NCVES-RM-ADV-{i:02d}" for i in range(1,18)}
+ need(len(locators)==17 and {x.get("test_id") for x in locators}==expected,"Locator semantic crosswalk must bind exactly ADV-01..ADV-17.")
+ for item in locators:
+  loc=item.get("candidate_control_locator",{})
+  line=loc.get("line")
+  need(isinstance(line,int) and 1<=line<=len(lines),f"{item.get('test_id')}: candidate control line is invalid.")
+  need(lines[line-1]==item.get("candidate_control_text"),f"{item.get('test_id')}: candidate control text differs from pinned roadmap.")
+ return cross,source
 
 def validate_oracle_metadata(record:dict[str,Any])->None:
  tid=record.get("test_id","<unknown>")
@@ -274,6 +298,8 @@ def engineering_preflight_status(record:dict[str,Any],sources:dict[str,Any])->st
 def review_packet(fixture_inventory=None, functional_report=None):
  if fixture_inventory is None: fixture_inventory=fixture_payload_inventory()
  if functional_report is None: functional_report=load_functional_execution_report()
+ locator_crosswalk,locator_source=load_locator_semantic_crosswalk()
+ semantic_by_id={x["test_id"]:x for x in locator_crosswalk["locators"]}
  entries=[]; locator_reviews=[]; missing_navigation=[]
  for record in Preflight.tests:
   tid=record["test_id"]; excerpts=[]
@@ -285,7 +311,9 @@ def review_packet(fixture_inventory=None, functional_report=None):
   elif record.get("source_locator"):
    loc=validate_locator(record["source_locator"],Preflight.locators)
    excerpts.append({"source_id":loc["source_id"],"line_start":loc["line_start"],"line_end":loc["line_end"],"text":loc["excerpt"],"excerpt_role":"LOCATOR_ONLY_NAVIGATION","semantic_support":loc["semantic_support"]})
-   locator_reviews.append({"test_id":tid,"scenario":record.get("scenario"),"required_correction":record.get("required_correction"),"source_binding_count":len(record["source_bindings"]),"locator":{k:v for k,v in loc.items() if k!="excerpt"},"exact_excerpt":loc["excerpt"],"claim_support_disposition":"PENDING_INDEPENDENT_AUDITOR"})
+   semantic=semantic_by_id.get(tid)
+   need(semantic is not None,f"{tid}: missing Rev0.3.3 semantic support assessment.")
+   locator_reviews.append({"test_id":tid,"scenario":record.get("scenario"),"required_correction":record.get("required_correction"),"source_binding_count":len(record["source_bindings"]),"locator":{k:v for k,v in loc.items() if k!="excerpt"},"exact_excerpt":loc["excerpt"],"candidate_control_locator":semantic["candidate_control_locator"],"candidate_control_text":semantic["candidate_control_text"],"candidate_roadmap_source":semantic["candidate_roadmap_source"],"engineering_semantic_support":semantic["engineering_semantic_support"],"engineering_semantic_rationale":semantic["engineering_semantic_rationale"],"semantic_verdict":"PRELIMINARY_ENGINEERING_ASSESSMENT_ONLY","independent_semantic_support_verified":False,"claim_support_disposition":"PENDING_INDEPENDENT_AUDITOR"})
   else:
    for binding in record["source_bindings"]:
     source=Preflight.sources[binding["source_id"]]; lines=source["lines"]
@@ -298,8 +326,8 @@ def review_packet(fixture_inventory=None, functional_report=None):
   status=packet_test_status(tid,fixture_inventory,functional_report)
   entries.append({"test_id":tid,"requirement_id":record["requirement_id"],"phase_id":record["phase_id"],"gate_id":record["gate_id"],"frozen_fixture_reference":record["fixture"],**status,"expected_output":record["expected_output"],"pass_oracle":record["pass_oracle"],"fail_oracle":record["fail_oracle"],"blocked_condition":record["blocked_condition"],"source_bindings":record["source_bindings"],"source_locator":record.get("source_locator"),"navigation_excerpts":excerpts,"navigation_status":nav_status,"independent_oracle_required":record.get("independent_oracle_required"),"oracle_author":record["oracle_author"],"independence_boundary":record["independence_boundary"],"engineering_preflight":engineering_preflight_status(record,Preflight.sources),"engineering_preflight_scope":"SOURCE_IDENTITY_ONLY_NOT_FUNCTIONAL_OR_SEMANTIC","auditor_disposition":"PENDING"})
  report_identity=None if functional_report is None else {k:functional_report.get(k) for k in ("path","sha256")}
- packet={"packet_id":"NCVES-REV03-AUDITOR-REVIEW-PACKET-005","revision":"0.5","classification":"NON_NORMATIVE_NAVIGATION_AID","authority":"NOT AN ORACLE, TEST RESULT OR NORMATIVE ARTIFACT","register_blob_sha":REGISTER_BLOB,"source_manifest_blob_sha":MANIFEST_BLOB,"functional_execution_report":report_identity,"fixture_inventory_summary":{k:v for k,v in fixture_inventory.items() if k!="items"},"functional_execution_summary":functional_execution_summary(functional_report,len(Preflight.tests)),"test_count":len(entries),"navigation_excerpt_count":len(entries)-len(missing_navigation),"navigation_excerpt_missing_count":len(missing_navigation),"auditor_instruction":"Independently retrieve every exact pinned source, reproduce observations and challenge each oracle. Navigation excerpts and SUT observations do not establish independent semantic support or owner acceptance.","tests":entries}
- locreg={"register_id":"NCVES-REV03-LOCATOR-SEMANTIC-REVIEW-002","revision":"0.2","classification":"NON_NORMATIVE_AUDITOR_WORKPAPER","register_blob_sha":REGISTER_BLOB,"locator_source_manifest_blob_sha":MANIFEST_BLOB,"locator_count":len(locator_reviews),"content_integrity_verified":len(locator_reviews),"semantic_support_verified":0,"semantic_support_pending":len(locator_reviews),"locators":locator_reviews,"navigation_gaps":missing_navigation,"distinction":"A missing navigation excerpt does not imply a missing source_binding. Every listed gap preserves the exact source_bindings separately."}
+ packet={"packet_id":"NCVES-REV03-AUDITOR-REVIEW-PACKET-006","revision":"0.6","classification":"NON_NORMATIVE_NAVIGATION_AID","authority":"NOT AN ORACLE, TEST RESULT OR NORMATIVE ARTIFACT","register_blob_sha":REGISTER_BLOB,"source_manifest_blob_sha":MANIFEST_BLOB,"locator_semantic_crosswalk":{"path":"NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.3.json","blob_sha":LOCATOR_SEMANTIC_CROSSWALK_BLOB,"candidate_roadmap_revision":"0.3.3","candidate_roadmap_blob_sha":CANDIDATE_ROADMAP_BLOB,"engineering_source_support_confirmed":16,"partial_pending_formal_cr_and_owner_decision":1,"independent_semantic_support_verified":0},"functional_execution_report":report_identity,"fixture_inventory_summary":{k:v for k,v in fixture_inventory.items() if k!="items"},"functional_execution_summary":functional_execution_summary(functional_report,len(Preflight.tests)),"test_count":len(entries),"navigation_excerpt_count":len(entries)-len(missing_navigation),"navigation_excerpt_missing_count":len(missing_navigation),"auditor_instruction":"Independently retrieve every exact pinned source, reproduce observations and challenge each oracle. Navigation excerpts and SUT observations do not establish independent semantic support or owner acceptance.","tests":entries}
+ locreg={"register_id":"NCVES-REV03-LOCATOR-SEMANTIC-REVIEW-003","revision":"0.3","classification":"NON_NORMATIVE_AUDITOR_WORKPAPER","register_blob_sha":REGISTER_BLOB,"locator_source_manifest_blob_sha":MANIFEST_BLOB,"candidate_roadmap_source":locator_source,"engineering_source_support_counts":{"SUPPORTED_PENDING_INDEPENDENT_AUDITOR":16,"PARTIAL_PENDING_FORMAL_CR_AND_OWNER_DECISION":1},"locator_count":len(locator_reviews),"content_integrity_verified":len(locator_reviews),"engineering_semantic_assessments":len(locator_reviews),"independent_semantic_support_verified":0,"semantic_support_pending":len(locator_reviews),"locators":locator_reviews,"navigation_gaps":missing_navigation,"distinction":"Engineering source-support assessment is not independent semantic verification. A missing navigation excerpt does not imply a missing source_binding. Every listed gap preserves the exact source_bindings separately."}
  return packet,locreg
 
 
