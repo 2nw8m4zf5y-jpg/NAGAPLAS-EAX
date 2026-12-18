@@ -268,3 +268,11 @@ The frozen Master Test Register Rev0.3.2 and all 250 test definitions remain unc
 - v2.6 preflight run #186 on exact SHA `87c9e3c5b3ce55ea94e0a24f5accd81630e77409` completed Python setup and dependency installation on `ubuntu-latest`, then ran 51 regression tests. Two errors remained: an indentation error in the newly expanded workflow-pin test and a missing `re` import in the remaining-adapter implementation.
 - Corrected the test indentation and added the missing standard-library import. No test was removed, skipped or weakened; the 48-pin, workflow-blob, Boolean-schema, DEP-01 and fail-closed assertions remain active.
 - Manifest v2.7 refreshes the exact affected test, adapter and workflow pins. The frozen Rev0.3.2 register and all 250 definitions remain unchanged. A new exact-SHA regression run is required.
+
+
+## 2026-12-19 — Syntax gate and final indentation correction, manifest v2.8
+
+- v2.7 preflight run #187 on exact SHA `c65bb2180f03415fc071f0924b45f2e9fc7aef71` ran 51 regression tests; the only remaining error was one extra leading space in the workflow source-pin test. The missing `re` import was corrected and the remaining-adapter suite passed.
+- Corrected the test body indentation to match the class method block exactly.
+- Added a dedicated `compileall` syntax gate for `ncves/roadmap-rev03` and `ncves/engine` before the regression suite, and added a regression assertion that the gate remains in the workflow.
+- Manifest v2.8 refreshes the exact regression-test and workflow pins. The 48 source-pin inventory, frozen register v0.3.2 and all 250 test definitions remain unchanged. A new exact-SHA run is required.
