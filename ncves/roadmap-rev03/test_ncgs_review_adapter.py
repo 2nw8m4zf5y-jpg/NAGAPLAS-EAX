@@ -13,6 +13,7 @@ import functional_runner as runner
 from adapters.ncgs_review import observe_adversarial_locator, observe_ncgs_principle
 from ncves.engine.locator_semantics import analyze_locator_support
 from ncves.engine.adversarial_controls import evaluate_adversarial_control
+from ncves.engine.adversarial_controls import evaluate_adversarial_control
 from ncves.engine.ncgs_conformance import compute_event_hash, project_lifecycle_state
 from materialize_ncgs_review_fixtures import build_fixtures
 
@@ -140,6 +141,29 @@ class NCGSSourceReviewFixtureTests(unittest.TestCase):
      self.assertEqual(semantic["engineering_semantic_support"],expected,record["test_id"])
      self.assertEqual(semantic["semantic_verdict"],"NOT_ISSUED")
      self.assertEqual(semantic["independent_verification"],"PENDING_INDEPENDENT_AUDITOR")
+
+ def test_adv01_requires_automatic_or_manual_trigger_and_exact_owner_diff_record(self):
+  pinned="a"*40
+  current="b"*40
+  diff="c"*64
+  mismatch=evaluate_adversarial_control("NCVES-RM-ADV-01",{"scenario_exact_match":False,"pinned_source_sha":pinned,"current_source_sha":current})
+  self.assertEqual(mismatch["safe_state"],"BLOCKED")
+  self.assertTrue(mismatch["automatic_or_manual_trigger_required"])
+  self.assertTrue(mismatch["exact_source_diff_acceptance_record_required"])
+  missing_trigger=evaluate_adversarial_control("NCVES-RM-ADV-01",{"scenario_exact_match":True,"pinned_source_sha":pinned,"current_source_sha":current})
+  self.assertEqual(missing_trigger["safe_state"],"BLOCKED")
+  self.assertIn("CHANGE_TRIGGER_MISSING",missing_trigger["validation_errors"])
+  trigger={"mode":"MANUAL","trigger_id":"TRG-ADV01-001","source_id":"SRC-NCGS-REV03.2","previous_source_blob_sha":pinned,"current_source_blob_sha":current,"diff_sha256":diff,"triggered_at":"2026-12-18T12:00:00Z","actor_or_detector_id":"OWNER-TEST-01"}
+  missing_acceptance=evaluate_adversarial_control("NCVES-RM-ADV-01",{"scenario_exact_match":True,"pinned_source_sha":pinned,"current_source_sha":current,"change_trigger":trigger})
+  self.assertEqual(missing_acceptance["safe_state"],"BLOCKED")
+  self.assertIn("OWNER_ACCEPTED_DIFF_RECORD_MISSING",missing_acceptance["validation_errors"])
+  acceptance={"acceptance_status":"ACCEPTED","owner_authority_verified":True,"decision_id":"ODR-ADV01-TEST-01","owner_id":"OWNER-TEST-01","source_id":"SRC-NCGS-REV03.2","previous_source_blob_sha":pinned,"current_source_blob_sha":current,"diff_sha256":diff,"change_trigger_id":"TRG-ADV01-001","impact_analysis_ref":"EVIDENCE/ADV01/IMPACT-001","accepted_at":"2026-12-18T12:05:00Z"}
+  accepted=evaluate_adversarial_control("NCVES-RM-ADV-01",{"scenario_exact_match":True,"pinned_source_sha":pinned,"current_source_sha":current,"change_trigger":trigger,"owner_accepted_diff_record":acceptance})
+  self.assertEqual(accepted["safe_state"],"REVIEW_REQUIRED")
+  self.assertTrue(accepted["automatic_or_manual_trigger_verified"])
+  self.assertTrue(accepted["source_diff_acceptance_record_verified"])
+  self.assertFalse(accepted["source_update_allowed"])
+  self.assertFalse(accepted["normative_activation_allowed"])
 
  def test_locator_semantics_refuses_to_promote_adv01_scenario_mismatch(self):
   crosswalk=json.loads((ROADMAP/"NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.3.json").read_text(encoding="utf-8"))
