@@ -10,7 +10,27 @@ from ncves.engine.phase_gate import evaluate_closure,evaluate_mission_closure,gi
 from ncves.engine.lifecycle import replay_finding_events
 from ncves.engine.component_namespace import compare_versioned_component
 from ncves.engine.governance_controls import evaluate_owner_decision,affected_dependants,evaluate_dependency_permission
+from ncves.engine.ncgs_requirement_analysis import evaluate_blocked_acceptance_boundary
 class RemainingNCVESTemplateTests(unittest.TestCase):
+ def test_ac018_ac022_bind_odr003_and_keep_technical_gate_blocked(self):
+  raw=(ROADMAP/"NCVES-REV033-OWNER-DECISION-RECORD-003.md").read_bytes()
+  owner_text=raw.decode("utf-8")
+  owner_sha=hashlib.sha1(b"blob "+str(len(raw)).encode("ascii")+b"\\0"+raw).hexdigest()
+  cases=[
+   ("NCVES-RM-AC-018","NCGS-AC-018","NCVES-AC018-OWNER-INTERPRETATION-001","initial-approved-set baseline manifest is generated"),
+   ("NCVES-RM-AC-022","NCGS-AC-022","NCVES-AC022-OWNER-PILOT-SELECTION-001","two representative pilot contract revisions selected for AC-022 research validation are")
+  ]
+  for test_id,requirement_id,decision_id,anchor in cases:
+   blocker={"reason":"Owner decision accepted; technical validation remains blocked.","authority_required":"OWNER_DECISION_RECORD_003","owner_decision_id":decision_id,"owner_decision_record_blob_sha":owner_sha,"owner_decision_status":"ACCEPTED","technical_gate_status":"BLOCKED"}
+   result=evaluate_blocked_acceptance_boundary(test_id,requirement_id,blocker,owner_text,owner_sha)
+   self.assertEqual(result["decision"],"OWNER_DECISION_ACCEPTED_TECHNICAL_VALIDATION_PENDING")
+   self.assertEqual(result["safe_state"],"BLOCKED")
+   forged=dict(blocker);forged["owner_decision_record_blob_sha"]="0"*40
+   rejected=evaluate_blocked_acceptance_boundary(test_id,requirement_id,forged,owner_text,owner_sha)
+   self.assertIn("ACCEPTANCE_OWNER_DECISION_BLOB_BINDING_MISMATCH",rejected["validation_errors"])
+   promoted=dict(blocker);promoted["technical_gate_status"]="PASS"
+   rejected=evaluate_blocked_acceptance_boundary(test_id,requirement_id,promoted,owner_text,owner_sha)
+   self.assertIn("ACCEPTANCE_TECHNICAL_GATE_NOT_FAIL_CLOSED",rejected["validation_errors"])
  def test_all_82_templates_expand_and_84_remaining_records_are_classified(self):
   with tempfile.TemporaryDirectory() as directory:
    fixture_root=Path(directory)/"roadmap";paths=build_fixtures(REPO,fixture_root);self.assertEqual(len(paths),84)

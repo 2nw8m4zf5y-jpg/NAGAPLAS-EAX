@@ -227,7 +227,7 @@ def observe_remaining(record:dict[str,Any],fixture:dict[str,Any],execution_conte
         if decision_id=="ODR-NCVES-004" and "No other contract is selected." not in owner_text:raise ValueError("AC-022 ODR-004 pilot boundary missing")
         boundary=evaluate_blocked_acceptance_boundary(record["test_id"],p.get("requirement_id"),blocker,owner_text)
         if boundary["validation_errors"]:raise AssertionError("acceptance authority boundary failed: "+str(boundary["validation_errors"]))
-        return {**base,"scope":"OWNER_DECISION_BOUNDARY_SUT_GUARD_NOT_ACCEPTANCE","exact_ncgs_ac_line":line,"current_decision":"BLOCKED","blocked_reason":blocker["reason"],"authority_required":blocker.get("authority_required"),"owner_decision_id":decision_id,"owner_decision_record_verified":True,"functional_analysis":boundary}
+        return {**base,"scope":"OWNER_DECISION_BOUNDARY_SUT_GUARD_NOT_ACCEPTANCE","exact_ncgs_ac_line":line,"current_decision":"BLOCKED","blocked_reason":blocker["reason"],"authority_required":blocker.get("authority_required"),"owner_decision_id":decision_id,"owner_decision_record_verified":True,"owner_decision_record_blob_sha":owner_blob,"functional_analysis":boundary}
     if family=="FINDING":
         from ncves.engine.lifecycle import append_finding_event,replay_finding_events
         excerpt=p.get("roadmap_finding_excerpt")

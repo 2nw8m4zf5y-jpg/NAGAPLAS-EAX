@@ -204,7 +204,7 @@ class GeneratedArtifactNamingTests(unittest.TestCase):
   self.assertEqual(source["revision"],"0.3.3")
   self.assertEqual(source["blob_sha"],preflight.CANDIDATE_ROADMAP_BLOB)
   supported=sum(x["engineering_semantic_support"]=="ENGINEERING_SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR" for x in crosswalk["locators"])
-  partial=sum(x["engineering_semantic_support"]=="PARTIAL_PENDING_FORMAL_CR_AND_OWNER_DECISION" for x in crosswalk["locators"])
+  partial=sum(x["engineering_semantic_support"]=="PARTIAL_PENDING_ROADMAP_ROW_AND_INDEPENDENT_REVIEW" for x in crosswalk["locators"])
   self.assertEqual((supported,partial),(16,1))
   self.assertEqual(sum(bool(x["independent_semantic_support_verified"]) for x in crosswalk["locators"]),0)
 

@@ -17,13 +17,13 @@ REGISTER = ROOT / "NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json"
 NCGS = ROOT / "sources/SRC-NCGS-REV0.3.2.md"
 ROADMAP = ROOT / "sources/SRC-NCVES-REV03.md"
 LOCATOR = ROOT / "sources/SRC-NCVES-REV02-AUDIT-LOCATOR.md"
-CROSSWALK = ROOT / "NCVES_REV03_LOCATOR_ENGINEERING_CROSSWALK_v0.1.json"
+CROSSWALK = ROOT / "NCVES_REV03_LOCATOR_ENGINEERING_CROSSWALK_v0.2.json"
 PINS = {
  "register": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
  "ncgs": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
  "roadmap": "26466bc925c9cf2a4781671024bd00344413a4fe",
  "locator": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
- "crosswalk": "43c5670bc2d4b051dd22879cb85f5e1919e17c1c"
+ "crosswalk": "1183654fc6a2bf8aba8f886a20b8e4daa5c2803e"
 }
 
 def git_blob_sha(data: bytes) -> str:

@@ -140,7 +140,7 @@ class NCGSSourceReviewFixtureTests(unittest.TestCase):
      self.assertEqual(evidence["observation"]["adversarial_control_observation"]["safe_state"] not in (None,""),True)
      semantic=evidence["observation"]["locator_semantic_analysis"]
      self.assertEqual(semantic["decision"],"SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR",record["test_id"])
-     expected="PARTIAL_PENDING_FORMAL_CR_AND_OWNER_DECISION" if record["test_id"].endswith("ADV-01") else "ENGINEERING_SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR"
+     expected="PARTIAL_PENDING_ROADMAP_ROW_AND_INDEPENDENT_REVIEW" if record["test_id"].endswith("ADV-01") else "ENGINEERING_SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR"
      self.assertEqual(semantic["engineering_semantic_support"],expected,record["test_id"])
      self.assertEqual(semantic["semantic_verdict"],"NOT_ISSUED")
      self.assertEqual(semantic["independent_verification"],"PENDING_INDEPENDENT_AUDITOR")
@@ -171,7 +171,7 @@ class NCGSSourceReviewFixtureTests(unittest.TestCase):
   self.assertFalse(accepted["normative_activation_allowed"])
 
  def test_locator_semantics_refuses_to_promote_adv01_scenario_mismatch(self):
-  crosswalk=json.loads((ROADMAP/"NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.5.json").read_text(encoding="utf-8"))
+  crosswalk=json.loads((ROADMAP/"NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.6.json").read_text(encoding="utf-8"))
   roadmap_lines=(ROADMAP/"sources"/"SRC-NCVES-REV03-REV0.3.3.md").read_text(encoding="utf-8").splitlines()
   crosswalk["locators"][0]["engineering_semantic_support"]="ENGINEERING_SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR"
   result=analyze_locator_support("NCVES-RM-ADV-01",crosswalk,roadmap_lines,"8744b28b6f9d0a246e82a2b40c255fb685d7ab6a")
