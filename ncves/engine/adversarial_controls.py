@@ -154,7 +154,7 @@ def evaluate_adversarial_control(test_id,scenario,repo_root=None):
             return _result("BLOCKED","EXACT_SOURCE_DIFF_ACCEPTANCE_RECORD_INVALID",validation_errors=acceptance_errors,historical_records_preserved=True,source_update_allowed=False)
         diff_evidence,diff_errors=_git_source_diff_evidence(scenario,repo_root)
         if diff_errors:
-            return _result("BLOCKED","SOURCE_DIFF_BYTE_VERIFICATION_FAILED",validation_errors=diff_errors,historical_records_preserved=True,source_update_allowed=False)
+            return _result("BLOCKED","SOURCE_DIFF_BYTE_VERIFICATION_FAILED",validation_errors=diff_errors,historical_records_preserved=True,source_update_allowed=False,normative_activation_allowed=False)
         if trigger.get("diff_sha256")!=diff_evidence["diff_sha256"]:
             return _result("BLOCKED","SOURCE_DIFF_BYTE_VERIFICATION_FAILED",validation_errors=["CHANGE_TRIGGER_DIFF_HASH_MISMATCH"],actual_diff_sha256=diff_evidence["diff_sha256"],historical_records_preserved=True,source_update_allowed=False)
         if trigger.get("base_commit")!=diff_evidence["base_commit"] or trigger.get("head_commit")!=diff_evidence["head_commit"] or trigger.get("source_path")!=diff_evidence["source_path"] or trigger.get("source_id")!=acceptance.get("source_id"):

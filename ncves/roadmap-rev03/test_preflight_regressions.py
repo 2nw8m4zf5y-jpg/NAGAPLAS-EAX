@@ -136,7 +136,7 @@ class Adv01SourceScenarioRegressionTests(unittest.TestCase):
         self.assertEqual(new_scenario, "NCGS changes during active NCVES research")
         self.assertEqual(old_without_scenario, new_without_scenario)
         self.assertEqual(candidate["freeze"]["state"], "NOT FROZEN")
-        self.assertEqual(candidate["change_control"]["authorized_decision"], "PENDING_OWNER_DECISION")
+        self.assertEqual(candidate["change_control"]["authorized_decision"], "ACCEPT_FOR_SUCCESSOR_PREPARATION")
 
 class AuditorPacketStatusTests(unittest.TestCase):
  def test_packet_uses_materialized_fixture_and_sut_observation(self):
@@ -200,7 +200,7 @@ class GeneratedArtifactNamingTests(unittest.TestCase):
  def test_locator_semantic_crosswalk_binds_all_17_rev033_controls(self):
   crosswalk,source=preflight.load_locator_semantic_crosswalk()
   self.assertEqual(len(crosswalk["locators"]),17)
-  self.assertEqual(crosswalk["revision"],"0.5")
+  self.assertEqual(crosswalk["revision"],"0.6")
   self.assertEqual(source["revision"],"0.3.3")
   self.assertEqual(source["blob_sha"],preflight.CANDIDATE_ROADMAP_BLOB)
   supported=sum(x["engineering_semantic_support"]=="ENGINEERING_SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR" for x in crosswalk["locators"])

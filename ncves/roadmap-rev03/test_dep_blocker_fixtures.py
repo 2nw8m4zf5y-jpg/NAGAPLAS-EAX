@@ -13,7 +13,7 @@ class DependencyOwnerDecisionFixtureTests(unittest.TestCase):
  def test_dep01_pairwise_reachability_oracle_independently_verifies_sut_scc(self):
   register=json.loads((ROADMAP/"NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json").read_text(encoding="utf-8"))
   record=next(x for x in register["tests"] if x["test_id"]=="NCVES-RM-DEP-01")
-  fixture=json.loads((ROOT/Path(record["fixture"])).read_text(encoding="utf-8"))
+  fixture=json.loads((ROADMAP/Path(record["fixture"])).read_text(encoding="utf-8"))
   graph=evaluate_dep01_graph(fixture["payload"])
   sut=observe_dep01(record,fixture)
   oracle=verify_dep01(record,fixture,sut)
