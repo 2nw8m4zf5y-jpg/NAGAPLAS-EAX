@@ -1,12 +1,7 @@
 """Owner-authority and blocked-work controls; no inferred approvals."""
 from __future__ import annotations
-import hashlib\nimport re\nfrom collections import deque
+from collections import deque\nfrom ncves.engine.phase_gate import git_blob_sha
 from typing import Any
-def _git_blob_sha(data: bytes) -> str:
-    import hashlib
-    return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\\0" + data).hexdigest()
-
-
 def evaluate_owner_decision(test_id:str,matrix_item:dict[str,Any]|None,explicit_record:dict[str,Any]|None,record_bytes:bytes|None=None)->dict[str,Any]:
     """Verify exact test, authority, scope, source and persisted record identity."""
     if not isinstance(matrix_item,dict):
@@ -42,7 +37,7 @@ def evaluate_owner_decision(test_id:str,matrix_item:dict[str,Any]|None,explicit_
         return {"decision":"FAIL","reason":"source or record blob SHA is malformed"}
     if not isinstance(record_bytes,bytes):
         return {"decision":"BLOCKED","reason":"exact owner decision record bytes unavailable"}
-    actual=_git_blob_sha(record_bytes)
+    actual=git_blob_sha(record_bytes)
     if actual!=matrix_item["record_blob_sha"]:
         return {"decision":"FAIL","reason":"owner decision record blob SHA mismatch","expected":matrix_item["record_blob_sha"],"actual":actual}
     try:
