@@ -297,6 +297,7 @@ def engineering_preflight_status(record:dict[str,Any],sources:dict[str,Any])->st
  return "SOURCE_BINDINGS_PRESENT"
 
 def review_packet(fixture_inventory=None, functional_report=None):
+ if not all(hasattr(Preflight,name) for name in ("tests","sources","locators")): Preflight.setUpClass()
  if fixture_inventory is None: fixture_inventory=fixture_payload_inventory()
  if functional_report is None: functional_report=load_functional_execution_report()
  locator_crosswalk,locator_source=load_locator_semantic_crosswalk()
