@@ -33,6 +33,37 @@ def validate_execution_classification(expected_class:str, observation:dict[str,A
   raise ValueError("adapter observation_type is inconsistent with its execution_class")
 
 
+def required_execution_class(test_id:str)->str:
+ if test_id.startswith(("NCVES-RM-NCGS-OBL-","NCVES-RM-CG-")):
+  return "SOURCE_CAPTURE_ONLY"
+ if test_id.startswith("NCVES-RM-ADV-"):
+  return "CONTROL_OBSERVED"
+ return "SUT_EXECUTED"
+
+
+
+EXECUTION_MANIFEST_SCHEMA={
+ "type":"object",
+ "required":["schema_version","manifest_id","revision","bindings","execution_class_counts","source_pin_policy","implementation_source_pins","regression_test_source_pins","execution_configuration_source_pins"],
+ "properties":{
+  "schema_version":{"type":"string","minLength":1},
+  "manifest_id":{"type":"string","minLength":1},
+  "revision":{"type":"string","minLength":1},
+  "source_pin_policy":{"type":"string","minLength":1},
+  "bindings":{"type":"array","minItems":250,"maxItems":250,"items":{"type":"object","required":["test_id","adapter","execution_class"],"properties":{"test_id":{"type":"string","minLength":1},"adapter":{"type":"object","required":["module","callable"],"properties":{"module":{"type":"string","minLength":1},"callable":{"type":"string","minLength":1}}},"execution_class":{"enum":["SUT_EXECUTED","CONTROL_OBSERVED","SOURCE_CAPTURE_ONLY"]},"oracle":{"type":["object","null"]}}}},
+  "execution_class_counts":{"type":"object","required":["SUT_EXECUTED","CONTROL_OBSERVED","SOURCE_CAPTURE_ONLY"],"properties":{"SUT_EXECUTED":{"type":"integer","minimum":0},"CONTROL_OBSERVED":{"type":"integer","minimum":0},"SOURCE_CAPTURE_ONLY":{"type":"integer","minimum":0}},"additionalProperties":false},
+  "implementation_source_pins":{"type":"object","minProperties":1,"additionalProperties":{"type":"string","pattern":"^[0-9a-f]{40}$"}},
+  "regression_test_source_pins":{"type":"object","minProperties":1,"additionalProperties":{"type":"string","pattern":"^[0-9a-f]{40}$"}},
+  "execution_configuration_source_pins":{"type":"object","minProperties":1,"additionalProperties":{"type":"string","pattern":"^[0-9a-f]{40}$"}}
+ },
+ "additionalProperties":true
+}
+
+def validate_manifest_schema(manifest:dict[str,Any])->None:
+ import jsonschema
+ jsonschema.validate(instance=manifest,schema=EXECUTION_MANIFEST_SCHEMA)
+
+
 def canonical_json_bytes(value:Any)->bytes:
  return json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode("utf-8")
 def sha256_bytes(data:bytes)->str: return hashlib.sha256(data).hexdigest()
@@ -108,6 +139,9 @@ def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|No
   manifest_class=binding.get("execution_class")
   if manifest_class is not None and manifest_class not in {"SUT_EXECUTED","CONTROL_OBSERVED","SOURCE_CAPTURE_ONLY"}:
    raise ValueError("adapter manifest execution_class is invalid")
+  required_class=required_execution_class(tid)
+  if manifest_class is not None and manifest_class!=required_class:
+   raise ValueError(f"test-family execution classification mismatch: {tid} requires {required_class}")
   fixture_path_reference=binding.get("fixture_path_override",fixture_reference)
   fixture_path=resolve_fixture_path(fixture_root,fixture_path_reference)
   fixture=json.loads(fixture_path.read_text(encoding="utf-8"))
@@ -211,12 +245,15 @@ def run_register(register:dict[str,Any],fixture_root:Path,adapter_manifest:dict[
  if len(set(record_ids))!=250 or any(not isinstance(x,str) or not x for x in record_ids): raise ValueError("test IDs are missing or duplicated")
  bindings={}
  if adapter_manifest is not None:
+  validate_manifest_schema(adapter_manifest)
   items=adapter_manifest.get("bindings")
   if not isinstance(items,list) or len(items)!=250: raise ValueError("adapter manifest must bind exactly 250 test records")
   for item in items:
    test_id=item.get("test_id")
    if not test_id or test_id in bindings: raise ValueError("adapter manifest has missing or duplicate test_id")
    if item.get("execution_class") not in {"SUT_EXECUTED","CONTROL_OBSERVED","SOURCE_CAPTURE_ONLY"}: raise ValueError("adapter manifest has an unclassified test")
+   required_class=required_execution_class(test_id)
+   if item.get("execution_class")!=required_class: raise ValueError(f"manifest classification mismatch for {test_id}: expected {required_class}")
    bindings[test_id]=item
   if set(bindings)!=set(record_ids): raise ValueError("adapter manifest test ID set does not exactly match the frozen register")
   if register_blob_sha and adapter_manifest.get("successor_register_blob_sha")!=register_blob_sha: raise ValueError("adapter manifest successor register blob SHA mismatch")

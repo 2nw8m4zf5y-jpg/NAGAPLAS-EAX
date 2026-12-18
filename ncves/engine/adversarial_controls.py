@@ -4,7 +4,10 @@ These controls produce observations only. They are not independent semantic orac
 """
 from __future__ import annotations
 from collections import defaultdict,deque
+import hashlib
 import re
+import subprocess
+from pathlib import Path, PurePosixPath
 from ncves.engine.ncgs_conformance import validate_event_chain
 
 def _result(status,reason,**fields):
@@ -48,7 +51,56 @@ def _strict_sccs(nodes,edges):
             components.append(component)
     return sorted(components)
 
-def evaluate_adversarial_control(test_id,scenario):
+
+def _git_source_diff_evidence(scenario, repo_root):
+    """Resolve source blobs and the exact binary diff from Git objects, never metadata claims."""
+    source_diff = scenario.get("source_diff")
+    if not isinstance(source_diff, dict) or repo_root is None:
+        return None, ["SOURCE_DIFF_BYTES_OR_REVISIONS_MISSING"]
+    base, head, source_path = source_diff.get("base_commit"), source_diff.get("head_commit"), source_diff.get("source_path")
+    sha40 = lambda value: isinstance(value, str) and re.fullmatch(r"[0-9a-f]{40}", value) is not None
+    if not sha40(base) or not sha40(head) or base == head:
+        return None, ["SOURCE_DIFF_COMMIT_IDENTITIES_INVALID"]
+    if not isinstance(source_path, str) or not source_path:
+        return None, ["SOURCE_DIFF_PATH_MISSING"]
+    relative = PurePosixPath(source_path)
+    if relative.is_absolute() or ".." in relative.parts or str(relative) in {"", "."}:
+        return None, ["SOURCE_DIFF_PATH_UNSAFE"]
+    root = Path(repo_root).resolve()
+    def git_bytes(*args):
+        result = subprocess.run(["git", "-C", str(root), *args], stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
+        if result.returncode:
+            raise ValueError("git command failed: " + result.stderr.decode("utf-8", "replace").strip())
+        return result.stdout
+    try:
+        git_bytes("cat-file", "-e", base + "^{commit}")
+        git_bytes("cat-file", "-e", head + "^{commit}")
+        base_blob = git_bytes("rev-parse", "--verify", base + ":" + str(relative)).decode("ascii").strip()
+        head_blob = git_bytes("rev-parse", "--verify", head + ":" + str(relative)).decode("ascii").strip()
+        base_bytes = git_bytes("show", base + ":" + str(relative))
+        head_bytes = git_bytes("show", head + ":" + str(relative))
+        blob_sha = lambda raw: hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
+        actual_base, actual_head = blob_sha(base_bytes), blob_sha(head_bytes)
+        if base_blob != actual_base or head_blob != actual_head:
+            return None, ["GIT_BLOB_BYTES_DO_NOT_MATCH_OBJECT_IDENTITIES"]
+        if actual_base != scenario.get("pinned_source_sha"):
+            return None, ["PINNED_SOURCE_BLOB_DOES_NOT_MATCH_GIT_BASE"]
+        if actual_head != scenario.get("current_source_sha"):
+            return None, ["CURRENT_SOURCE_BLOB_DOES_NOT_MATCH_GIT_HEAD"]
+        if source_diff.get("base_blob_sha") != actual_base or source_diff.get("head_blob_sha") != actual_head:
+            return None, ["SOURCE_DIFF_BLOB_METADATA_MISMATCH"]
+        diff_bytes = git_bytes("diff", "--binary", "--no-ext-diff", "--no-renames", base, head, "--", str(relative))
+        if not diff_bytes:
+            return None, ["SOURCE_DIFF_EMPTY"]
+        digest = hashlib.sha256(diff_bytes).hexdigest()
+        if source_diff.get("diff_sha256") != digest:
+            return None, ["SOURCE_DIFF_DIGEST_DOES_NOT_MATCH_ACTUAL_BYTES"]
+        return {"base_commit":base,"head_commit":head,"source_path":str(relative),"base_blob_sha":actual_base,"head_blob_sha":actual_head,"diff_sha256":digest,"diff_byte_count":len(diff_bytes)}, []
+    except (OSError, ValueError, UnicodeError) as exc:
+        return None, ["SOURCE_DIFF_GIT_RESOLUTION_FAILED:" + str(exc)]
+
+
+def evaluate_adversarial_control(test_id,scenario,repo_root=None):
     if test_id=="NCVES-RM-ADV-01":
         if scenario.get("scenario_exact_match") is not True:
             return _result("BLOCKED","FROZEN_SCENARIO_SOURCE_TRIGGER_MISMATCH",source_drift_execution="NOT_EXECUTED",owner_change_request_required=True,automatic_or_manual_trigger_required=True,exact_source_diff_acceptance_record_required=True)
@@ -94,7 +146,16 @@ def evaluate_adversarial_control(test_id,scenario):
             if not isinstance(acceptance.get("accepted_at"),str) or not acceptance.get("accepted_at"):acceptance_errors.append("OWNER_DIFF_ACCEPTANCE_TIMESTAMP_MISSING")
         if acceptance_errors:
             return _result("BLOCKED","EXACT_SOURCE_DIFF_ACCEPTANCE_RECORD_INVALID",validation_errors=acceptance_errors,historical_records_preserved=True,source_update_allowed=False)
-        return _result("REVIEW_REQUIRED","SOURCE_DIFF_ACCEPTED_REQUIRES_REBASELINE_REVIEW",historical_records_preserved=True,automatic_or_manual_trigger_verified=True,source_diff_acceptance_record_verified=True,authority_verification_scope="SYNTHETIC_FIXTURE_ASSERTION_ONLY",source_update_allowed=False,normative_activation_allowed=False)
+        diff_evidence,diff_errors=_git_source_diff_evidence(scenario,repo_root)
+        if diff_errors:
+            return _result("BLOCKED","SOURCE_DIFF_BYTE_VERIFICATION_FAILED",validation_errors=diff_errors,historical_records_preserved=True,source_update_allowed=False)
+        if trigger.get("diff_sha256")!=diff_evidence["diff_sha256"]:
+            return _result("BLOCKED","SOURCE_DIFF_BYTE_VERIFICATION_FAILED",validation_errors=["CHANGE_TRIGGER_DIFF_HASH_MISMATCH"],actual_diff_sha256=diff_evidence["diff_sha256"],historical_records_preserved=True,source_update_allowed=False)
+        if trigger.get("base_commit")!=diff_evidence["base_commit"] or trigger.get("head_commit")!=diff_evidence["head_commit"] or trigger.get("source_path")!=diff_evidence["source_path"] or trigger.get("source_id")!=acceptance.get("source_id"):
+            return _result("BLOCKED","SOURCE_DIFF_BYTE_VERIFICATION_FAILED",validation_errors=["CHANGE_TRIGGER_GIT_REVISION_PATH_OR_SOURCE_MISMATCH"],actual_diff_sha256=diff_evidence["diff_sha256"],historical_records_preserved=True,source_update_allowed=False)
+        if acceptance.get("base_commit")!=diff_evidence["base_commit"] or acceptance.get("head_commit")!=diff_evidence["head_commit"] or acceptance.get("source_path")!=diff_evidence["source_path"]:
+            return _result("BLOCKED","SOURCE_DIFF_BYTE_VERIFICATION_FAILED",validation_errors=["OWNER_DIFF_GIT_REVISION_OR_PATH_MISMATCH"],actual_diff_sha256=diff_evidence["diff_sha256"],historical_records_preserved=True,source_update_allowed=False)
+        return _result("REVIEW_REQUIRED","SOURCE_DIFF_ACCEPTED_REQUIRES_REBASELINE_REVIEW",historical_records_preserved=True,automatic_or_manual_trigger_verified=True,source_diff_acceptance_record_verified=True,source_diff_bytes_verified=True,source_diff_evidence=diff_evidence,owner_authority_verification="NOT_AUTHENTICATED",authority_verification_scope="FIXTURE_CLAIM_ONLY",source_update_allowed=False,normative_activation_allowed=False)
     if test_id=="NCVES-RM-ADV-02":
         if not scenario.get("external_lifecycle_metadata") or not scenario.get("validated_event_chain"):
             return _result("BLOCKED","EXTERNAL_LIFECYCLE_STATE_UNVERIFIABLE",lifecycle_state="UNKNOWN",approval_or_activation_allowed=False)

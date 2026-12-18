@@ -6,6 +6,19 @@ from adapters.dep01 import observe_dep01
 from ncves.engine.dependency_graph import cyclic_edges, strongly_connected_components
 
 class FunctionalRunnerTests(unittest.TestCase):
+ def test_execution_class_is_derived_from_test_family_not_manifest_label(self):
+  self.assertEqual(runner.required_execution_class("NCVES-RM-NCGS-OBL-0001"),"SOURCE_CAPTURE_ONLY")
+  self.assertEqual(runner.required_execution_class("NCVES-RM-CG-01"),"SOURCE_CAPTURE_ONLY")
+  self.assertEqual(runner.required_execution_class("NCVES-RM-ADV-01"),"CONTROL_OBSERVED")
+  self.assertEqual(runner.required_execution_class("NCVES-RM-DEP-01"),"SUT_EXECUTED")
+  with self.assertRaisesRegex(ValueError,"classification mismatch"):
+   runner.execute_case({"test_id":"NCVES-RM-ADV-01","fixture":"missing.json"},Path("/tmp"),{"execution_class":"SUT_EXECUTED","adapter":{"module":"missing","callable":"missing"}},Path("/tmp/evidence"))
+ def test_execution_manifest_schema_rejects_malformed_source_pin_policy(self):
+  manifest=json.loads((Path(__file__).resolve().parent/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v1.7.json").read_text(encoding="utf-8"))
+  runner.validate_manifest_schema(manifest)
+  malformed=json.loads(json.dumps(manifest));malformed["source_pin_policy"]={"0":"E","1":"v"}
+  with self.assertRaises(Exception): runner.validate_manifest_schema(malformed)
+
  def test_git_blob_sha_uses_git_object_header(self):
   self.assertEqual(runner.git_blob_sha(b"test"),"30d74d258442c7c65512eafab474568dd706c430")
  def test_manifest_source_pins_are_verified_before_execution(self):

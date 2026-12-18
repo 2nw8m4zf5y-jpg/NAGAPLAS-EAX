@@ -62,8 +62,8 @@ def observe_ncgs_principle(record: dict[str, Any], fixture: dict[str, Any]) -> d
     if analysis["validation_errors"]:
         raise AssertionError("NCGS principle coverage analysis failed: " + json.dumps(analysis["validation_errors"], ensure_ascii=False))
     return {
-        "observation_type": "SUT_EXECUTION",
-        "execution_class": "SUT_EXECUTED",
+        "observation_type": "SOURCE_CAPTURE",
+        "execution_class": "SOURCE_CAPTURE_ONLY",
         "test_id": test_id,
         "principle_id": principle_id,
         "ncgs_blob_sha_verified": EXPECTED_NCGS,
@@ -117,8 +117,8 @@ def observe_adversarial_locator(record: dict[str, Any], fixture: dict[str, Any])
     if semantic_analysis["validation_errors"]:
         raise AssertionError("locator semantic source analysis failed: " + json.dumps(semantic_analysis["validation_errors"], ensure_ascii=False))
     return {
-        "observation_type": "SUT_EXECUTION",
-        "execution_class": "SUT_EXECUTED",
+        "observation_type": "CONTROL_OBSERVATION",
+        "execution_class": "CONTROL_OBSERVED",
         "test_id": test_id,
         "locator_blob_sha_verified": EXPECTED_LOCATOR,
         "crosswalk_blob_sha_verified": EXPECTED_CROSSWALK,
@@ -131,7 +131,7 @@ def observe_adversarial_locator(record: dict[str, Any], fixture: dict[str, Any])
         "auditor_disposition": matches[0].get("auditor_disposition"),
         "semantic_support_verified": matches[0].get("independent_semantic_support_verified"),
         "locator_semantic_analysis": semantic_analysis,
-        "adversarial_control_observation": evaluate_adversarial_control(test_id,payload.get("adversarial_input",{}).get(test_id,{})),
+        "adversarial_control_observation": evaluate_adversarial_control(test_id,payload.get("adversarial_input",{}).get(test_id,{}),repo_root=REPO_ROOT),
         "semantic_verdict": "NOT_ISSUED",
         "independent_verification": "PENDING_INDEPENDENT_AUDITOR"
     }

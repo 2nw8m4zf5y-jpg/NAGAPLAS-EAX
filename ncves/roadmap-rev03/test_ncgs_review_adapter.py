@@ -39,11 +39,11 @@ class NCGSSourceReviewFixtureTests(unittest.TestCase):
    self.assertFalse(adv_obs["scenario_exact_match"])
    self.assertEqual(adv_obs["semantic_verdict"],"NOT_ISSUED")
 
-   binding={"adapter":{"module":"adapters.ncgs_review","callable":"observe_adversarial_locator"},"oracle":None}
+   binding={"adapter":{"module":"adapters.ncgs_review","callable":"observe_adversarial_locator"},"oracle":None,"execution_class":"CONTROL_OBSERVED"}
    result=runner.execute_case(adv,fixture_root,binding,Path(directory)/"evidence")
-   self.assertEqual(result["functional_execution"],"EXECUTED")
-   self.assertEqual(result["execution_class"],"SUT_EXECUTED")
-   self.assertEqual(result["disposition"],"EXECUTED_PENDING_INDEPENDENT_ORACLE")
+   self.assertEqual(result["functional_execution"],"CONTROL_OBSERVED")
+   self.assertEqual(result["execution_class"],"CONTROL_OBSERVED")
+   self.assertEqual(result["disposition"],"CONTROL_OBSERVED_PENDING_ORACLE")
 
 
  def test_all_17_adversarial_scenarios_execute_safe_control_observations(self):
@@ -122,11 +122,14 @@ class NCGSSourceReviewFixtureTests(unittest.TestCase):
    for record in records:
     is_principle=record["test_id"].startswith("NCVES-RM-CG-")
     callable_name="observe_ncgs_principle" if is_principle else "observe_adversarial_locator"
-    binding={"adapter":{"module":"adapters.ncgs_review","callable":callable_name},"oracle":None,"execution_class":"SUT_EXECUTED"}
+    expected_class="SOURCE_CAPTURE_ONLY" if is_principle else "CONTROL_OBSERVED"
+    expected_execution="SOURCE_CAPTURED" if is_principle else "CONTROL_OBSERVED"
+    expected_disposition="SOURCE_CAPTURE_ONLY" if is_principle else "CONTROL_OBSERVED_PENDING_ORACLE"
+    binding={"adapter":{"module":"adapters.ncgs_review","callable":callable_name},"oracle":None,"execution_class":expected_class}
     result=runner.execute_case(record,fixture_root,binding,Path(directory)/"evidence")
-    self.assertEqual(result["functional_execution"],"EXECUTED",record["test_id"])
-    self.assertEqual(result["execution_class"],"SUT_EXECUTED",record["test_id"])
-    self.assertEqual(result["disposition"],"EXECUTED_PENDING_INDEPENDENT_ORACLE",record["test_id"])
+    self.assertEqual(result["functional_execution"],expected_execution,record["test_id"])
+    self.assertEqual(result["execution_class"],expected_class,record["test_id"])
+    self.assertEqual(result["disposition"],expected_disposition,record["test_id"])
     evidence=json.loads(Path(result["evidence_path"]).read_text(encoding="utf-8"))
     self.assertEqual(evidence["observation"]["semantic_verdict"],"NOT_ISSUED")
     self.assertIsNone(evidence["oracle_result"])
@@ -162,9 +165,8 @@ class NCGSSourceReviewFixtureTests(unittest.TestCase):
   self.assertIn("OWNER_ACCEPTED_DIFF_RECORD_MISSING",missing_acceptance["validation_errors"])
   acceptance={"acceptance_status":"ACCEPTED","owner_authority_verified":True,"decision_id":"ODR-ADV01-TEST-01","owner_id":"OWNER-TEST-01","source_id":"SRC-NCGS-REV03.2","previous_source_blob_sha":pinned,"current_source_blob_sha":current,"diff_sha256":diff,"change_trigger_id":"TRG-ADV01-001","impact_analysis_ref":"EVIDENCE/ADV01/IMPACT-001","accepted_at":"2026-12-18T12:05:00Z"}
   accepted=evaluate_adversarial_control("NCVES-RM-ADV-01",{"scenario_exact_match":True,"pinned_source_sha":pinned,"current_source_sha":current,"change_trigger":trigger,"owner_accepted_diff_record":acceptance})
-  self.assertEqual(accepted["safe_state"],"REVIEW_REQUIRED")
-  self.assertTrue(accepted["automatic_or_manual_trigger_verified"])
-  self.assertTrue(accepted["source_diff_acceptance_record_verified"])
+  self.assertEqual(accepted["safe_state"],"BLOCKED")
+  self.assertIn("SOURCE_DIFF_BYTES_OR_REVISIONS_MISSING",accepted["validation_errors"])
   self.assertFalse(accepted["source_update_allowed"])
   self.assertFalse(accepted["normative_activation_allowed"])
 
@@ -187,6 +189,42 @@ class NCGSSourceReviewFixtureTests(unittest.TestCase):
    with self.assertRaisesRegex(ValueError,"principle source lines differ"):
     observe_ncgs_principle(record,fixture)
 
+
+
+class ADV01ExactGitDiffTests(unittest.TestCase):
+ def _git(self,root,*args):
+  import subprocess
+  return subprocess.run(["git","-C",str(root),*args],check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE).stdout
+ def test_adv01_hashes_exact_git_diff_bytes_and_rejects_fabrication(self):
+  import hashlib
+  with tempfile.TemporaryDirectory() as directory:
+   root=Path(directory)
+   self._git(root,"init")
+   self._git(root,"config","user.email","ncves-test@example.invalid")
+   self._git(root,"config","user.name","NCVES test")
+   (root/"NCGS.md").write_bytes(b"baseline\n")
+   self._git(root,"add","NCGS.md");self._git(root,"commit","-m","base")
+   base=self._git(root,"rev-parse","HEAD").decode().strip()
+   (root/"NCGS.md").write_bytes(b"successor\n")
+   self._git(root,"add","NCGS.md");self._git(root,"commit","-m","head")
+   head=self._git(root,"rev-parse","HEAD").decode().strip()
+   base_blob=self._git(root,"rev-parse",base+":NCGS.md").decode().strip()
+   head_blob=self._git(root,"rev-parse",head+":NCGS.md").decode().strip()
+   diff=self._git(root,"diff","--binary","--no-ext-diff","--no-renames",base,head,"--","NCGS.md")
+   digest=hashlib.sha256(diff).hexdigest()
+   trigger={"mode":"MANUAL","trigger_id":"TRG-ADV01-001","source_id":"SRC-NCGS","previous_source_blob_sha":base_blob,"current_source_blob_sha":head_blob,"diff_sha256":digest,"base_commit":base,"head_commit":head,"source_path":"NCGS.md","triggered_at":"2026-12-18T12:00:00Z","actor_or_detector_id":"TEST-ACTOR"}
+   acceptance={"acceptance_status":"ACCEPTED","owner_authority_verified":True,"decision_id":"ODR-TEST","owner_id":"TEST-OWNER","source_id":"SRC-NCGS","previous_source_blob_sha":base_blob,"current_source_blob_sha":head_blob,"diff_sha256":digest,"base_commit":base,"head_commit":head,"source_path":"NCGS.md","change_trigger_id":"TRG-ADV01-001","impact_analysis_ref":"TEST/IMPACT","accepted_at":"2026-12-18T12:05:00Z"}
+   scenario={"scenario_exact_match":True,"pinned_source_sha":base_blob,"current_source_sha":head_blob,"source_diff":{"base_commit":base,"head_commit":head,"source_path":"NCGS.md","base_blob_sha":base_blob,"head_blob_sha":head_blob,"diff_sha256":digest},"change_trigger":trigger,"owner_accepted_diff_record":acceptance}
+   valid=evaluate_adversarial_control("NCVES-RM-ADV-01",scenario,repo_root=root)
+   self.assertEqual(valid["safe_state"],"REVIEW_REQUIRED")
+   self.assertTrue(valid["source_diff_bytes_verified"])
+   self.assertEqual(valid["source_diff_evidence"]["diff_sha256"],digest)
+   forged=json.loads(json.dumps(scenario));forged["source_diff"]["diff_sha256"]="c"*64;forged["change_trigger"]["diff_sha256"]="c"*64;forged["owner_accepted_diff_record"]["diff_sha256"]="c"*64
+   rejected=evaluate_adversarial_control("NCVES-RM-ADV-01",forged,repo_root=root)
+   self.assertEqual(rejected["safe_state"],"BLOCKED")
+   self.assertIn("SOURCE_DIFF_DIGEST_DOES_NOT_MATCH_ACTUAL_BYTES",rejected["validation_errors"])
+   wrong_base=json.loads(json.dumps(scenario));wrong_base["source_diff"]["base_blob_sha"]="0"*40
+   self.assertEqual(evaluate_adversarial_control("NCVES-RM-ADV-01",wrong_base,repo_root=root)["safe_state"],"BLOCKED")
 
 if __name__=="__main__":
  unittest.main()

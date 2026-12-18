@@ -63,8 +63,8 @@ def observe_ncgs_obligation(record: dict[str, Any], fixture: dict[str, Any]) -> 
     if analysis["validation_errors"]:
         raise AssertionError("NCGS obligation structural analysis failed: " + json.dumps(analysis["validation_errors"], ensure_ascii=False))
     return {
-        "observation_type": "SUT_EXECUTION",
-        "execution_class": "SUT_EXECUTED",
+        "observation_type": "SOURCE_CAPTURE",
+        "execution_class": "SOURCE_CAPTURE_ONLY",
         "test_id": test_id,
         "source_blob_sha_verified": source_blob,
         "atomization_blob_sha_verified": atom_blob,
