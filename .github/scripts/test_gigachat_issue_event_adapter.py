@@ -136,5 +136,66 @@ class RunnerEventOverrideTests(unittest.TestCase):
             with patch.dict(os.environ, {"GITHUB_EVENT_PATH": str(push_path)}, clear=True):
                 self.assertEqual({"kind": "push"}, runner.event_data())
 
+
+class ImplementationReviewQualityGateTests(unittest.TestCase):
+    def setUp(self):
+        self.files = [(
+            "ncves/roadmap-rev03/functional_runner.py",
+            "0001 | def run():\n0002 |     return True\n0003 | # final line\n",
+        )]
+
+    def test_valid_exact_source_citation_is_accepted(self):
+        answer = "Finding F-01. Evidence: ncves/roadmap-rev03/functional_runner.py:1-2"
+        self.assertEqual([], runner.implementation_review_quality_issues(answer, "stop", self.files))
+
+    def test_truncated_generation_is_rejected_even_with_valid_citation(self):
+        answer = "Finding F-01. Evidence: ncves/roadmap-rev03/functional_runner.py:1-2"
+        issues = runner.implementation_review_quality_issues(answer, "length", self.files)
+        self.assertTrue(any("GENERATION_INCOMPLETE" in issue for issue in issues))
+
+    def test_missing_citations_are_rejected(self):
+        self.assertIn(
+            "NO_EXACT_SOURCE_CITATIONS",
+            runner.implementation_review_quality_issues("A defect exists.", "stop", self.files),
+        )
+
+    def test_explicit_no_findings_marker_is_accepted(self):
+        self.assertEqual(
+            [],
+            runner.implementation_review_quality_issues("NO FINDINGS", "stop", self.files),
+        )
+
+    def test_citation_to_untransmitted_file_is_rejected(self):
+        issues = runner.implementation_review_quality_issues("Evidence: other.py:1-1", "stop", self.files)
+        self.assertTrue(any("CITATION_FILE_NOT_TRANSMITTED" in issue for issue in issues))
+
+    def test_citation_beyond_transmitted_range_is_rejected(self):
+        issues = runner.implementation_review_quality_issues(
+            "Evidence: ncves/roadmap-rev03/functional_runner.py:1-4", "stop", self.files
+        )
+        self.assertTrue(any("CITATION_RANGE_OUTSIDE_TRANSMITTED_LINES" in issue for issue in issues))
+
+    def test_reversed_and_overwide_ranges_are_rejected(self):
+        reversed_issues = runner.implementation_review_quality_issues(
+            "Evidence: ncves/roadmap-rev03/functional_runner.py:3-1", "stop", self.files
+        )
+        broad_issues = runner.implementation_review_quality_issues(
+            "Evidence: ncves/roadmap-rev03/functional_runner.py:1-41", "stop",
+            [("ncves/roadmap-rev03/functional_runner.py", "\n".join(f"{i:04d} | line" for i in range(1, 42)))]
+        )
+        self.assertTrue(any("CITATION_RANGE_INVALID" in issue for issue in reversed_issues))
+        self.assertTrue(any("CITATION_RANGE_TOO_BROAD" in issue for issue in broad_issues))
+
+    def test_truncated_partial_last_line_is_not_citable(self):
+        files = [(
+            "ncves/roadmap-rev03/functional_runner.py",
+            "0001 | complete line\n0002 | partial line\n[FILE TRUNCATED: per-file limit]",
+        )]
+        issues = runner.implementation_review_quality_issues(
+            "Evidence: ncves/roadmap-rev03/functional_runner.py:2-2", "stop", files
+        )
+        self.assertTrue(any("CITATION_RANGE_OUTSIDE_TRANSMITTED_LINES" in issue for issue in issues))
+
+
 if __name__ == "__main__":
     unittest.main()

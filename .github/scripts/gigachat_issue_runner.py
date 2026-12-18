@@ -12,6 +12,7 @@ COMMAND = "/gigachat analyze"
 MAX_FILES, MAX_FILE_CHARS, MAX_CONTEXT_CHARS = 100, 16000, 80000
 MAX_RAW_FILE_BYTES = 1_000_000
 MAX_PROMPT_TOKENS, MAX_OUTPUT_TOKENS = 28000, 3000
+MAX_IMPLEMENTATION_OUTPUT_TOKENS = 6000
 MAX_CONTRACT_OUTPUT_TOKENS = 8000
 
 CONTRACT_BATCH_NEXT = {3: 5, 5: 6, 6: 7, 7: 8, 8: 9}
@@ -21,7 +22,7 @@ CONTRACT_WORKFLOW_PATH = ".github/workflows/gigachat-issue-runner.yml"
 SYSTEM = (
     "Ты независимый read-only инженерный аналитик NAGAPLAS. Анализируй фактическое состояние переданных исходников относительно задания Issue, "
     "а не пересказывай Issue и не повторяй общие рекомендации. Сначала сформулируй конкретный инженерный вопрос, затем сопоставь требования Issue "
-    "с реальным кодом и документами. Каждое существенное замечание подтверждай точным путём и диапазоном строк из переданных файлов. "
+    "с реальным кодом и документами. Каждое существенное замечание подтверждай точным путём и диапазоном строк из переданных файлов в формате path:line-line. Если замечаний нет, выведи отдельную строку NO FINDINGS. "
     "Если доказательства нет, помечай вывод UNKNOWN или UNDERSPECIFIED. Разделяй VERIFIED, REPORTED, INFERRED, HYPOTHESIS, UNDERSPECIFIED и UNKNOWN. "
     "Не выдумывай файлы, символы, строки, требования, тесты или результаты CI. Не заявляй о внесении изменений и не подменяй анализ общими советами. "
     "Если контекст не относится к заданию или недостаточен, прямо скажи это и перечисли недостающие файлы. Отвечай по-русски."
@@ -2446,7 +2447,7 @@ def write_contract_failure_diagnostics(
     issue_number, token, marker, source_repo, source_sha, ref, model, files,
     prompt_tokens, initial_answer, initial_finish_reason, initial_usage,
     validation_issues, repair_answer=None, repair_finish_reason=None, repair_usage=None,
-    repair_metadata=None
+    repair_metadata=None, mode="contract_review"
 ):
     """Persist non-accepted model output and safe metadata for the Actions artifact."""
     def safe_text(value):
@@ -2457,6 +2458,7 @@ def write_contract_failure_diagnostics(
 
     diagnostics = {
         "status": "REJECTED_NOT_ACCEPTED",
+        "mode": mode,
         "issue": issue_number,
         "source_repository": source_repo,
         "source_ref": ref,
@@ -2474,7 +2476,12 @@ def write_contract_failure_diagnostics(
         "validation_issues": validation_issues,
     }
     runner_temp = os.environ.get("RUNNER_TEMP", ".")
-    diagnostic_path = os.path.join(runner_temp, "gigachat-contract-review-diagnostics.json")
+    diagnostic_filename = (
+        "gigachat-review-diagnostics.json"
+        if mode == "implementation_review"
+        else "gigachat-contract-review-diagnostics.json"
+    )
+    diagnostic_path = os.path.join(runner_temp, diagnostic_filename)
     with open(diagnostic_path, "w", encoding="utf-8") as diagnostic_file:
         json.dump(diagnostics, diagnostic_file, ensure_ascii=False, indent=2)
         diagnostic_file.write("\n")
@@ -2483,9 +2490,10 @@ def write_contract_failure_diagnostics(
     server = os.environ.get("GITHUB_SERVER_URL", "https://github.com").rstrip("/")
     repository = os.environ.get("GITHUB_REPOSITORY", "")
     run_url = f"{server}/{repository}/actions/runs/{run_id}" if run_id else ""
+    gate_name = "IMPLEMENTATION_REVIEW" if mode == "implementation_review" else "CONTRACT_REVIEW"
     summary = (
-        marker + "\n**GigaChat: CONTRACT_REVIEW_QUALITY_GATE = FAIL / NOT ACCEPTED**\n\n"
-        "Отчёт не прошёл строгую проверку. Текст отклонённых ответов и метаданные генерации сохранены "
+        marker + "\n**GigaChat: " + gate_name + "_QUALITY_GATE = FAIL / NOT ACCEPTED**\n\n"
+        "Ответ не прошёл строгую проверку. Отклонённый текст и безопасные метаданные сохранены "
         "в диагностическом артефакте этого запуска; они не считаются принятым аудитом.\n\n"
         "**Ошибки проверки:**\n" + "\n".join("- " + item for item in validation_issues)
     )
@@ -2496,6 +2504,55 @@ def write_contract_failure_diagnostics(
     except Exception as exc:
         print("DIAGNOSTIC_COMMENT=FAILED; error=" + error_name(exc))
     print("DIAGNOSTIC_ARTIFACT=" + diagnostic_path)
+
+def implementation_review_output_issues(answer_text, files):
+    """Validate every implementation-review citation against the exact transmitted file lines."""
+    source_lines = {}
+    for path, numbered_text in files:
+        numbers = {
+            int(match.group(1))
+            for line in numbered_text.splitlines()
+            if (match := re.match(r"^(\d{4})\s*\|", line))
+        }
+        if "[FILE TRUNCATED:" in numbered_text and numbers:
+            numbers.discard(max(numbers))
+        source_lines[path] = numbers
+
+    citation_pattern = re.compile(
+        r"(?<![A-Za-z0-9_./-])([A-Za-z0-9_./-]+\.[A-Za-z0-9]+):([0-9]+)-([0-9]+)(?![0-9])"
+    )
+    citations = list(citation_pattern.finditer(answer_text or ""))
+    if not citations:
+        if re.search(r"(?im)^\s*NO FINDINGS\s*$", answer_text or ""):
+            return []
+        return ["NO_EXACT_SOURCE_CITATIONS"]
+
+    issues = []
+    for citation in citations:
+        path, start_text, end_text = citation.groups()
+        start, end = int(start_text), int(end_text)
+        if path not in source_lines:
+            issues.append("CITATION_FILE_NOT_TRANSMITTED:" + path)
+            continue
+        if start <= 0 or end < start:
+            issues.append("CITATION_RANGE_INVALID:" + path + ":" + start_text + "-" + end_text)
+            continue
+        if end - start + 1 > 40:
+            issues.append("CITATION_RANGE_TOO_BROAD:" + path + ":" + start_text + "-" + end_text)
+            continue
+        available = source_lines[path]
+        if start not in available or end not in available or any(line not in available for line in range(start, end + 1)):
+            issues.append("CITATION_RANGE_OUTSIDE_TRANSMITTED_LINES:" + path + ":" + start_text + "-" + end_text)
+
+    return list(dict.fromkeys(issues))
+
+
+def implementation_review_quality_issues(answer_text, finish_reason, files):
+    """Reject truncated generation before accepting an implementation-review report."""
+    if finish_reason != "stop":
+        return ["IMPLEMENTATION_REVIEW_GENERATION_INCOMPLETE: finish_reason=" + str(finish_reason or "UNKNOWN")]
+    return implementation_review_output_issues(answer_text, files)
+
 
 def requested_mode(body):
     """Select one allow-listed runner mode from an explicit issue field."""
@@ -2807,7 +2864,7 @@ def main():
         f"{GIGA}/v1/chat/completions", "POST",
         {"model": model, "messages": [{"role": "system", "content": system_prompt},
                                       {"role": "user", "content": user_text}],
-         "stream": False, "temperature": 0.1, "max_tokens": MAX_CONTRACT_OUTPUT_TOKENS if mode == "contract_review" else MAX_OUTPUT_TOKENS, "repetition_penalty": 1},
+         "stream": False, "temperature": 0.1, "max_tokens": MAX_CONTRACT_OUTPUT_TOKENS if mode == "contract_review" else MAX_IMPLEMENTATION_OUTPUT_TOKENS, "repetition_penalty": 1},
         {"Authorization": f"Bearer {access}"}, tls, timeout=180
     )
     choices = answer.get("choices") or []
@@ -2816,6 +2873,15 @@ def main():
     if not answer_text:
         raise ValueError("GigaChat вернул пустой ответ.")
     usage_first = answer.get("usage") or {}
+    if mode == "implementation_review":
+        review_issues = implementation_review_quality_issues(answer_text, initial_finish_reason, files)
+        if review_issues:
+            write_contract_failure_diagnostics(
+                number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
+                answer_text, initial_finish_reason, usage_first, review_issues,
+                mode="implementation_review"
+            )
+            raise ValueError("IMPLEMENTATION_REVIEW_QUALITY_GATE: " + "; ".join(review_issues))
     finding_id_normalizations = []
     scope_coverage_normalized = False
     if mode == "contract_review":
@@ -3262,9 +3328,14 @@ def main():
         usage = usage_first
     missing_list = "\n".join("- " + p for p in missing) or "- Нет"
     excluded_list = "\n".join("- " + p for p in excluded) or "- Нет"
+    review_status = (
+        "**Статус:** READ_ONLY_REVIEW_GENERATED; **Runtime tests:** NOT EXECUTED; **Per-case oracle verdicts:** NOT ISSUED by this runner.\n\n"
+        if mode == "implementation_review"
+        else "**Статус:** CONTRACT_REVIEW_GENERATED; **Normative acceptance:** NOT ISSUED.\n\n"
+    )
     report = (
         marker + "\n## GigaChat: результат инженерного анализа\n\n"
-        f"**Режим:** {mode}  \n**Исходный репозиторий:** {source_repo}  \n**Ветка:** {ref}  \n**Commit:** {sha}  \n"
+        f"**Режим:** {mode}  \n{review_status}**Исходный репозиторий:** {source_repo}  \n**Ветка:** {ref}  \n**Commit:** {sha}  \n"
         f"**Файлов передано:** {len(files)}  \n**Входные токены:** {prompt_tokens} (API /tokens/count)  \n"
         f"**Фактический usage:** prompt {usage.get('prompt_tokens', 'UNKNOWN')}, "
         f"completion {usage.get('completion_tokens', 'UNKNOWN')}, total {usage.get('total_tokens', 'UNKNOWN')}\n\n"
@@ -3300,7 +3371,8 @@ def main():
             )
         else:
             raise ValueError("CONTRACT_CONTINUATION_SEQUENCE_INVALID: batch stage has no configured successor.")
-    print(f"GIGACHAT=PASS; issue={number}; model={model}; source_sha={sha}; files={len(files)}")
+    print(f"GIGACHAT=REVIEW_GENERATED; issue={number}; mode={mode}; model={model}; source_sha={sha}; files={len(files)}")
+    print("RUNTIME_TESTS=NOT_EXECUTED; PER_CASE_ORACLE_VERDICTS=NOT_ISSUED")
     print("TOKEN_USAGE=" + json.dumps(usage, ensure_ascii=False, sort_keys=True))
 
 
