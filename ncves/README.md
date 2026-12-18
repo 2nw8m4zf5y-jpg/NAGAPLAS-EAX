@@ -24,7 +24,8 @@
 
 ## Current implementation
 
-- JSON Schema Draft 2020-12 typed registry for source, requirement, dependency, finding, test, evidence, audit, and decision records.
+- JSON Schema Draft 2020-12 bootstrap registry for source, requirement, dependency, finding, test, evidence, audit, and decision records.
+- NCGS-aligned conformance engine for exact spec/meta/event hashes, append-only lifecycle transitions, separate typed relationships and dependency classes, contract index and baseline projections, evidence revocation, delegation verification, and AI/human review controls. These are derived research implementations, not approval or activation of NCGS.
 - Deterministic cross-record ID and reference checks.
 - Dependency cycle-policy validation.
 - Pure finding-lifecycle and actor/evidence guard.
