@@ -119,8 +119,8 @@ def build_fixtures(repo_root:Path,fixture_root:Path):
      {"id":"DEP-03-B-TO-A-INFORMS-OPTIONAL","source_node":"B","target_node":"A","strict_prerequisite":False,"relation_type":"INFORMS","dependency_class":"OPTIONAL_RELATIONSHIP","rationale":"B provides non-normative context to A but is not required for A to exist or proceed; NCGS §6 explicitly denies INFORMS normative authority.","exit_condition":"Context may be ignored or withdrawn without blocking A; record source drift/revocation",**common}
     ]
     source_edge_provenance=[
-     {"original_source_node":"A","original_target_node":"B","mapped_relation":"CONSTRAINS / HARD_PREREQUISITE","strict_prerequisite":True,"mapped_edge_id":"DEP-03-A-TO-B-STRICT"},
-     {"original_source_node":"B","original_target_node":"A","mapped_relation":"INFORMS / OPTIONAL_RELATIONSHIP","strict_prerequisite":False,"mapped_edge_id":"DEP-03-B-TO-A-INFORMS-OPTIONAL"}
+     {"original_source_node":"A","original_target_node":"B","original_relation_type":"CONSTRAINS","original_dependency_class":"HARD_PREREQUISITE","original_strict_prerequisite":True,"mapped_relation":"CONSTRAINS / HARD_PREREQUISITE","strict_prerequisite":True,"mapped_edge_id":"DEP-03-A-TO-B-STRICT","decision_record_ref":decision_id,"decision_record_blob_sha":PINS["owner"]},
+     {"original_source_node":"B","original_target_node":"A","original_relation_type":"INFORMS","original_dependency_class":"OPTIONAL_RELATIONSHIP","original_strict_prerequisite":False,"mapped_relation":"INFORMS / OPTIONAL_RELATIONSHIP","strict_prerequisite":False,"mapped_edge_id":"DEP-03-B-TO-A-INFORMS-OPTIONAL","decision_record_ref":decision_id,"decision_record_blob_sha":PINS["owner"]}
     ]
     stage_plan={"stage_order":["A","B"],"execution_prerequisite":"A→B","informational_edge":"B→A","future_normative_activation":"BLOCKED_BY_ODR_NCVES_005"}
     decision_id="NCVES-DEP03-OWNER-DECISION-001"

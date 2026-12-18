@@ -84,32 +84,75 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
   edges=[{"id":"A-B","source_node":"A","target_node":"B","strict_prerequisite":True},{"id":"B-A","source_node":"B","target_node":"A","strict_prerequisite":True}]
   self.assertEqual(evaluate_dependency_permission("DEP-02",edges,None)["decision"],"BLOCKED")
 
- def test_dep03_provenance_rejects_ten_independent_corruptions(self):
+ def test_dep03_provenance_rejects_all_registered_corruptions(self):
   with tempfile.TemporaryDirectory() as directory:
    paths=build_fixtures(REPO,Path(directory)/"roadmap")
    path=next(x for x in paths if x.name=="NCVES-RM-DEP-03.json")
    payload=json.loads(path.read_text(encoding="utf-8"))["payload"];edges=payload["edges"];valid=payload["source_edge_provenance"]
-   validate_dep03_source_edge_provenance(edges,valid)
-   mutations=[[],[valid[0]],[valid[0],valid[0]],[{**valid[0],"original_source_node":"B"},valid[1]],[{**valid[0],"original_target_node":"A"},valid[1]],[{**valid[0],"mapped_relation":"INFORMS / OPTIONAL_RELATIONSHIP"},valid[1]],[{**valid[0],"strict_prerequisite":False},valid[1]],[{**valid[0],"mapped_edge_id":"UNKNOWN-EDGE"},valid[1]],[{**valid[0],"mapped_edge_id":valid[1]["mapped_edge_id"]},{**valid[1],"mapped_edge_id":valid[0]["mapped_edge_id"]}],[valid[0],valid[1],{**valid[0],"original_source_node":"C","original_target_node":"D"}]]
+   decision=payload["explicit_owner_decision"]
+   validate_dep03_source_edge_provenance(edges,valid,decision["decision_id"],decision["source_blob_sha"])
+   mutations=[
+    [],
+    [valid[0]],
+    [valid[0],valid[0]],
+    [{**valid[0],"original_source_node":"B"},valid[1]],
+    [{**valid[0],"original_target_node":"A"},valid[1]],
+    [{**valid[0],"original_relation_type":"INFORMS"},valid[1]],
+    [{**valid[0],"original_dependency_class":"OPTIONAL_RELATIONSHIP"},valid[1]],
+    [{**valid[0],"mapped_relation":"INFORMS / OPTIONAL_RELATIONSHIP"},valid[1]],
+    [{**valid[0],"strict_prerequisite":False},valid[1]],
+    [{**valid[0],"mapped_edge_id":"UNKNOWN-EDGE"},valid[1]],
+    [{**valid[0],"decision_record_ref":"OTHER-DECISION"},valid[1]],
+    [{**valid[0],"decision_record_blob_sha":"0"*40},valid[1]],
+    [{**valid[0],"mapped_edge_id":valid[1]["mapped_edge_id"]},{**valid[1],"mapped_edge_id":valid[0]["mapped_edge_id"]}],
+    [valid[0],valid[1],{**valid[0],"original_source_node":"C","original_target_node":"D"}]
+   ]
    for index,corrupt in enumerate(mutations,1):
     with self.subTest(corruption=index):
-     with self.assertRaises((ValueError,AssertionError)): validate_dep03_source_edge_provenance(edges,corrupt)
+     with self.assertRaises((ValueError,AssertionError)): validate_dep03_source_edge_provenance(edges,corrupt,decision["decision_id"],decision["source_blob_sha"])
 
- def test_dependency_edges_are_self_describing_and_reject_missing_metadata(self):
+ def test_dependency_edges_are_self_describing_and_reject_invalid_metadata(self):
   with tempfile.TemporaryDirectory() as directory:
    paths=build_fixtures(REPO,Path(directory)/"roadmap")
    for path in paths:
     if path.name not in {"NCVES-RM-DEP-02.json","NCVES-RM-DEP-03.json"}: continue
     fixture=json.loads(path.read_text(encoding="utf-8"));payload=fixture["payload"];decision=payload["explicit_owner_decision"]
     validate_dependency_edge_metadata(fixture["test_id"],payload,decision["decision_id"],decision["source_blob_sha"])
-    for field in ("decision_record_ref","decision_record_blob_sha","test_id","source_revision","target_revision","source_locator","exit_condition"):
+    fields=("id","source_node","target_node","relation_type","dependency_class","strict_prerequisite","owner","version","rationale","source_locator","exit_condition","test_id","decision_record_ref","decision_record_blob_sha","source_revision","target_revision")
+    for field in fields:
      damaged=json.loads(json.dumps(payload));damaged["edges"][0].pop(field,None)
-     with self.subTest(test=fixture["test_id"],field=field):
+     with self.subTest(test=fixture["test_id"],missing=field):
       with self.assertRaises(ValueError): validate_dependency_edge_metadata(fixture["test_id"],damaged,decision["decision_id"],decision["source_blob_sha"])
+    mutations=[
+     {"relation_type":"DEPENDS_ON"},{"dependency_class":"SOFT_PREREQUISITE"},
+     {"source_node":["A"]},{"target_node":{}},{"strict_prerequisite":"true"},
+     {"decision_record_ref":"OTHER-DECISION"},{"decision_record_blob_sha":"not-a-sha"},
+     {"source_revision":[]},{"owner":"OWNER"},{"version":7},{"rationale":{}},
+     {"source_locator":1},{"exit_condition":[]},{"test_id":"OTHER-TEST"}
+    ]
+    for index,mutation in enumerate(mutations,1):
+     damaged=json.loads(json.dumps(payload));damaged["edges"][0].update(mutation)
+     with self.subTest(test=fixture["test_id"],mutation=index):
+      with self.assertRaises(ValueError): validate_dependency_edge_metadata(fixture["test_id"],damaged,decision["decision_id"],decision["source_blob_sha"])
+    damaged=json.loads(json.dumps(payload));damaged["edges"][1]["id"]=damaged["edges"][0]["id"]
+    with self.assertRaises(ValueError): validate_dependency_edge_metadata(fixture["test_id"],damaged,decision["decision_id"],decision["source_blob_sha"])
+    damaged=json.loads(json.dumps(payload));damaged["edges"][0]["source_node"]="UNKNOWN-NODE"
+    with self.assertRaises(ValueError): validate_dependency_edge_metadata(fixture["test_id"],damaged,decision["decision_id"],decision["source_blob_sha"])
     damaged=json.loads(json.dumps(payload));damaged["edges"][0]["source_revision"]["source_blob_sha"]="0"*40
     with self.assertRaises(ValueError): validate_dependency_edge_metadata(fixture["test_id"],damaged,decision["decision_id"],decision["source_blob_sha"])
-    damaged=json.loads(json.dumps(payload));damaged["edges"][0]["owner"]="OWNER"
-    with self.assertRaises(ValueError): validate_dependency_edge_metadata(fixture["test_id"],damaged,decision["decision_id"],decision["source_blob_sha"])
+
+ def test_dep02_and_dep03_reject_semantically_wrong_edge_classifications(self):
+  with tempfile.TemporaryDirectory() as directory:
+   paths=build_fixtures(REPO,Path(directory)/"roadmap")
+   for path in paths:
+    if path.name not in {"NCVES-RM-DEP-02.json","NCVES-RM-DEP-03.json"}: continue
+    fixture=json.loads(path.read_text(encoding="utf-8"));record={"test_id":fixture["test_id"]}
+    for index,mutation in enumerate([
+     {"relation_type":"INFORMS"},{"dependency_class":"OPTIONAL_RELATIONSHIP"}
+    ],1):
+     damaged=json.loads(json.dumps(fixture));damaged["payload"]["edges"][0].update(mutation)
+     with self.subTest(test=fixture["test_id"],mutation=index):
+      with self.assertRaises((ValueError,AssertionError)): observe_remaining(record,damaged)
 
  def test_dep02_stage_guards_accept_valid_sequence_and_reject_invalid_transitions(self):
   with tempfile.TemporaryDirectory() as directory:

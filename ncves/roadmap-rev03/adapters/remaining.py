@@ -31,49 +31,103 @@ def verify_source_pins(payload:dict[str,Any])->dict[str,str]:
             verified[key]=actual
     return verified
 
+def _is_git_sha1(value):
+    return isinstance(value,str) and len(value)==40 and all(character in "0123456789abcdef" for character in value)
+
 def validate_dependency_edge_metadata(test_id, payload, decision_id, decision_blob_sha):
     nodes=payload.get("node_bindings"); edges=payload.get("edges")
-    if not isinstance(nodes,dict) or not isinstance(edges,list) or not edges: raise ValueError("dependency graph nodes/edges are missing")
+    if not isinstance(nodes,dict) or not nodes or not isinstance(edges,list) or not edges:
+        raise ValueError("dependency graph nodes/edges are missing")
+    if not isinstance(test_id,str) or not test_id.strip() or not isinstance(decision_id,str) or not decision_id.strip():
+        raise ValueError("dependency test/decision identity is invalid")
+    if not _is_git_sha1(decision_blob_sha):
+        raise ValueError("dependency decision-record blob SHA is invalid")
+    for node_id,node in nodes.items():
+        if not isinstance(node_id,str) or not node_id.strip() or not isinstance(node,dict):
+            raise ValueError("dependency node binding must have a non-empty string ID and object value")
+        if not isinstance(node.get("source_id"),str) or not node["source_id"].strip() or not _is_git_sha1(node.get("source_blob_sha")):
+            raise ValueError("dependency node source identity/revision is invalid")
     required=("id","source_node","target_node","relation_type","dependency_class","strict_prerequisite","owner","version","rationale","source_locator","exit_condition","test_id","decision_record_ref","decision_record_blob_sha","source_revision","target_revision")
+    string_fields=("id","source_node","target_node","relation_type","dependency_class","owner","version","rationale","source_locator","exit_condition","test_id","decision_record_ref")
+    relation_types={"GOVERNS","DERIVES_FROM","REFINES","CONSTRAINS","IMPLEMENTS","VERIFIES","INTERFACES_WITH","SUPERSEDES","CONFLICTS_WITH","INFORMS"}
+    dependency_classes={"HARD_PREREQUISITE","API_OR_DATA_CONTRACT","RUNTIME_DEPENDENCY","INTEGRATION_DEPENDENCY","VERIFICATION_DEPENDENCY","OPTIONAL_RELATIONSHIP"}
     ids=set()
     for edge in edges:
-        if not isinstance(edge,dict): raise ValueError("dependency edge must be an object")
-        missing=[field for field in required if field not in edge or edge[field] in (None,"",{})]
-        if missing: raise ValueError("dependency edge missing edge-level metadata: "+", ".join(missing))
-        if edge["id"] in ids: raise ValueError("duplicate dependency edge ID")
+        if not isinstance(edge,dict):
+            raise ValueError("dependency edge must be an object")
+        missing=[field for field in required if field not in edge or edge[field] is None or edge[field]=="" or edge[field]=={}]
+        if missing:
+            raise ValueError("dependency edge missing edge-level metadata: "+", ".join(missing))
+        for field in string_fields:
+            if not isinstance(edge[field],str) or not edge[field].strip():
+                raise ValueError("dependency edge "+field+" must be a non-empty string")
+        if edge["id"] in ids:
+            raise ValueError("duplicate dependency edge ID")
         ids.add(edge["id"])
-        if edge["test_id"]!=test_id: raise ValueError("dependency edge test_id mismatch")
-        if edge["decision_record_ref"]!=decision_id or edge["decision_record_blob_sha"]!=decision_blob_sha: raise ValueError("dependency edge decision-record binding mismatch")
-        if edge["source_node"] not in nodes or edge["target_node"] not in nodes: raise ValueError("dependency edge references an unknown endpoint")
+        if edge["test_id"]!=test_id:
+            raise ValueError("dependency edge test_id mismatch")
+        if edge["decision_record_ref"]!=decision_id or edge["decision_record_blob_sha"]!=decision_blob_sha:
+            raise ValueError("dependency edge decision-record binding mismatch")
+        if not _is_git_sha1(edge["decision_record_blob_sha"]):
+            raise ValueError("dependency edge decision-record blob SHA is invalid")
+        if edge["relation_type"] not in relation_types:
+            raise ValueError("dependency edge relation_type is not a registered NCGS relation")
+        if edge["dependency_class"] not in dependency_classes:
+            raise ValueError("dependency edge dependency_class is not a registered NCGS class")
+        if not isinstance(edge["strict_prerequisite"],bool):
+            raise ValueError("dependency edge strict_prerequisite must be boolean")
+        if edge["source_node"] not in nodes or edge["target_node"] not in nodes:
+            raise ValueError("dependency edge references an unknown endpoint")
         for endpoint in ("source","target"):
-            node=nodes[edge[endpoint+"_node"]]; revision=edge[endpoint+"_revision"]
-            expected={"source_id":node.get("source_id"),"source_blob_sha":node.get("source_blob_sha")}
-            if not all(expected.values()) or revision!=expected: raise ValueError("dependency edge "+endpoint+" revision does not match its node binding")
-        if not isinstance(edge["strict_prerequisite"],bool): raise ValueError("dependency edge strict_prerequisite must be boolean")
-        if edge["owner"]!="repository-owner:2nw8m4zf5y-jpg": raise ValueError("dependency edge owner identity is not source-authorized")
-        if not all(isinstance(edge[field],str) and edge[field].strip() for field in ("id","relation_type","dependency_class","owner","version","rationale","source_locator","exit_condition")): raise ValueError("dependency edge metadata contains an empty/non-string required value")
+            node=nodes[edge[endpoint+"_node"]]
+            revision=edge[endpoint+"_revision"]
+            if not isinstance(revision,dict):
+                raise ValueError("dependency edge "+endpoint+" revision must be an object")
+            expected={"source_id":node["source_id"],"source_blob_sha":node["source_blob_sha"]}
+            if revision!=expected:
+                raise ValueError("dependency edge "+endpoint+" revision does not match its node binding")
+        if edge["owner"]!="repository-owner:2nw8m4zf5y-jpg":
+            raise ValueError("dependency edge owner identity is not source-authorized")
 
-def validate_dep03_source_edge_provenance(edges, provenance):
+def validate_dep03_source_edge_provenance(edges, provenance, decision_id, decision_blob_sha):
     expected=[
-        {"original_source_node":"A","original_target_node":"B","mapped_relation":"CONSTRAINS / HARD_PREREQUISITE","strict_prerequisite":True,"mapped_edge_id":"DEP-03-A-TO-B-STRICT"},
-        {"original_source_node":"B","original_target_node":"A","mapped_relation":"INFORMS / OPTIONAL_RELATIONSHIP","strict_prerequisite":False,"mapped_edge_id":"DEP-03-B-TO-A-INFORMS-OPTIONAL"}
+        {"original_source_node":"A","original_target_node":"B","original_relation_type":"CONSTRAINS","original_dependency_class":"HARD_PREREQUISITE","original_strict_prerequisite":True,"mapped_relation":"CONSTRAINS / HARD_PREREQUISITE","strict_prerequisite":True,"mapped_edge_id":"DEP-03-A-TO-B-STRICT","decision_record_ref":decision_id,"decision_record_blob_sha":decision_blob_sha},
+        {"original_source_node":"B","original_target_node":"A","original_relation_type":"INFORMS","original_dependency_class":"OPTIONAL_RELATIONSHIP","original_strict_prerequisite":False,"mapped_relation":"INFORMS / OPTIONAL_RELATIONSHIP","strict_prerequisite":False,"mapped_edge_id":"DEP-03-B-TO-A-INFORMS-OPTIONAL","decision_record_ref":decision_id,"decision_record_blob_sha":decision_blob_sha}
     ]
-    if not isinstance(provenance,list) or len(provenance)!=2: raise ValueError("DEP-03 provenance must contain exactly both original directed edges")
-    if not isinstance(edges,list) or len(edges)!=2: raise ValueError("DEP-03 executable graph must contain exactly two edges")
-    by_id={edge.get("id"):edge for edge in edges}
-    if len(by_id)!=2: raise ValueError("DEP-03 edge IDs must be unique")
-    by_original={(item.get("original_source_node"),item.get("original_target_node")):item for item in provenance if isinstance(item,dict)}
-    if len(by_original)!=2: raise ValueError("DEP-03 provenance directions are missing or duplicated")
+    if not isinstance(provenance,list) or len(provenance)!=2:
+        raise ValueError("DEP-03 provenance must contain exactly both original directed edges")
+    if not isinstance(edges,list) or len(edges)!=2 or not all(isinstance(edge,dict) for edge in edges):
+        raise ValueError("DEP-03 executable graph must contain exactly two edge objects")
+    edge_ids=[edge.get("id") for edge in edges]
+    if not all(isinstance(edge_id,str) and edge_id for edge_id in edge_ids) or len(set(edge_ids))!=2:
+        raise ValueError("DEP-03 edge IDs must be unique non-empty strings")
+    if not all(isinstance(item,dict) for item in provenance):
+        raise ValueError("DEP-03 provenance records must be objects")
+    directions=[(item.get("original_source_node"),item.get("original_target_node")) for item in provenance]
+    if len(set(directions))!=2:
+        raise ValueError("DEP-03 provenance directions are missing or duplicated")
+    by_original={direction:item for direction,item in zip(directions,provenance)}
+    by_id={edge["id"]:edge for edge in edges}
     for wanted in expected:
-        actual=by_original.get((wanted["original_source_node"],wanted["original_target_node"]))
-        if actual is None: raise ValueError("DEP-03 original source direction is not preserved")
+        direction=(wanted["original_source_node"],wanted["original_target_node"])
+        actual=by_original.get(direction)
+        if actual is None:
+            raise ValueError("DEP-03 original source direction is not preserved")
+        if set(actual)!=set(wanted):
+            raise ValueError("DEP-03 provenance record has missing or unexpected fields")
         for field,value in wanted.items():
-            if actual.get(field)!=value: raise ValueError("DEP-03 provenance mismatch for "+field)
+            if actual.get(field)!=value:
+                raise ValueError("DEP-03 provenance mismatch for "+field)
         edge=by_id.get(actual["mapped_edge_id"])
-        if edge is None: raise ValueError("DEP-03 provenance maps to an unknown executable edge")
-        if (edge.get("source_node"),edge.get("target_node"))!=(wanted["original_source_node"],wanted["original_target_node"]): raise ValueError("DEP-03 provenance mapping points to the wrong edge direction")
+        if edge is None:
+            raise ValueError("DEP-03 provenance maps to an unknown executable edge")
+        if (edge.get("source_node"),edge.get("target_node"))!=direction:
+            raise ValueError("DEP-03 provenance mapping points to the wrong edge direction")
         relation=edge.get("relation_type")+" / "+edge.get("dependency_class")
-        if relation!=wanted["mapped_relation"] or edge.get("strict_prerequisite") is not wanted["strict_prerequisite"]: raise ValueError("DEP-03 provenance semantics disagree with the mapped executable edge")
+        if relation!=wanted["mapped_relation"] or edge.get("strict_prerequisite") is not wanted["strict_prerequisite"]:
+            raise ValueError("DEP-03 provenance semantics disagree with the mapped executable edge")
+        if edge.get("decision_record_ref")!=decision_id or edge.get("decision_record_blob_sha")!=decision_blob_sha:
+            raise ValueError("DEP-03 mapped edge decision-record binding mismatch")
 
 def _persist_and_readback_stage_output(store, stage_name, content, expected_sha256, corrupt_readback=False):
     path=store/(stage_name+".json")
@@ -279,7 +333,7 @@ def observe_remaining(record:dict[str,Any],fixture:dict[str,Any])->dict[str,Any]
             plan=p.get("stage_plan",{})
             if nodes!=["A0","A1","B"] or plan.get("stage_order")!=["A0","B","A1"] or cycle!=[]:
                 raise AssertionError("DEP-02 stage-expanded graph or strict SCC is invalid")
-            if len(edges)!=2 or not all(e.get("strict_prerequisite") is True and e.get("dependency_class")=="HARD_PREREQUISITE" for e in edges):
+            if len(edges)!=2 or not all(e.get("strict_prerequisite") is True and e.get("relation_type")=="CONSTRAINS" and e.get("dependency_class")=="HARD_PREREQUISITE" for e in edges):
                 raise AssertionError("DEP-02 must retain both strict stage-qualified prerequisites")
             if { (x.get("original_source_node"),x.get("original_target_node")) for x in p.get("source_edge_provenance",[]) }!={("A","B"),("B","A")}:
                 raise AssertionError("DEP-02 original conceptual edge directions were not both preserved as provenance")
@@ -292,7 +346,7 @@ def observe_remaining(record:dict[str,Any],fixture:dict[str,Any])->dict[str,Any]
                 raise AssertionError("DEP-03 graph nodes, edge count or strict SCC invalid")
             by_direction={(e.get("source_node"),e.get("target_node")):e for e in edges}
             ab=by_direction.get(("A","B"));ba=by_direction.get(("B","A"))
-            if not ab or ab.get("strict_prerequisite") is not True or ab.get("dependency_class")!="HARD_PREREQUISITE":
+            if not ab or ab.get("strict_prerequisite") is not True or ab.get("relation_type")!="CONSTRAINS" or ab.get("dependency_class")!="HARD_PREREQUISITE":
                 raise AssertionError("DEP-03 A→B must remain strict HARD_PREREQUISITE")
             if not ba or ba.get("strict_prerequisite") is not False or ba.get("relation_type")!="INFORMS" or ba.get("dependency_class")!="OPTIONAL_RELATIONSHIP":
                 raise AssertionError("DEP-03 B→A must be non-strict INFORMS / OPTIONAL_RELATIONSHIP")
@@ -311,7 +365,7 @@ def observe_remaining(record, fixture):
     payload=fixture["payload"]; decision=payload["explicit_owner_decision"]
     validate_dependency_edge_metadata(record["test_id"],payload,decision["decision_id"],decision["source_blob_sha"])
     stage_results=[]
-    if record["test_id"]=="NCVES-RM-DEP-03": validate_dep03_source_edge_provenance(payload["edges"],payload.get("source_edge_provenance"))
+    if record["test_id"]=="NCVES-RM-DEP-03": validate_dep03_source_edge_provenance(payload["edges"],payload.get("source_edge_provenance"),decision["decision_id"],decision["source_blob_sha"])
     else:
         scenarios=payload.get("stage_transition_scenarios")
         validate_dep02_stage_scenarios(scenarios)
