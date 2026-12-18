@@ -169,7 +169,7 @@ class NCGSSourceReviewFixtureTests(unittest.TestCase):
   self.assertFalse(accepted["normative_activation_allowed"])
 
  def test_locator_semantics_refuses_to_promote_adv01_scenario_mismatch(self):
-  crosswalk=json.loads((ROADMAP/"NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.4.json").read_text(encoding="utf-8"))
+  crosswalk=json.loads((ROADMAP/"NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.5.json").read_text(encoding="utf-8"))
   roadmap_lines=(ROADMAP/"sources"/"SRC-NCVES-REV03-REV0.3.3.md").read_text(encoding="utf-8").splitlines()
   crosswalk["locators"][0]["engineering_semantic_support"]="ENGINEERING_SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR"
   result=analyze_locator_support("NCVES-RM-ADV-01",crosswalk,roadmap_lines,"8744b28b6f9d0a246e82a2b40c255fb685d7ab6a")
