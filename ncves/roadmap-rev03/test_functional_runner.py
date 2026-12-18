@@ -212,4 +212,10 @@ class FunctionalRunnerTests(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,"execution_class is invalid"):
    runner.validate_execution_classification("UNKNOWN",{"execution_class":"UNKNOWN","observation_type":"SUT_EXECUTION"})
 
+
+ def test_execution_manifest_schema_uses_python_boolean_literals(self):
+  schema=runner.EXECUTION_MANIFEST_SCHEMA
+  self.assertIs(schema["properties"]["execution_class_counts"]["additionalProperties"],False)
+  self.assertIs(schema["additionalProperties"],True)
+
 if __name__=="__main__": unittest.main()
