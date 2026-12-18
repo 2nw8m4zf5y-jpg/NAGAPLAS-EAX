@@ -8,6 +8,7 @@ import hashlib
 import json
 from pathlib import Path
 from typing import Any
+from ncves.engine.ncgs_requirement_analysis import analyze_obligation_candidate
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 ROADMAP_ROOT = REPO_ROOT / "ncves" / "roadmap-rev03"
@@ -58,8 +59,12 @@ def observe_ncgs_obligation(record: dict[str, Any], fixture: dict[str, Any]) -> 
         n = item.get("line")
         if not isinstance(n, int) or not 1 <= n <= len(source_lines) or source_lines[n - 1] != item.get("text"):
             raise ValueError(f"source context mismatch at line {n}")
+    analysis = analyze_obligation_candidate(record, candidate, source_lines)
+    if analysis["validation_errors"]:
+        raise AssertionError("NCGS obligation structural analysis failed: " + json.dumps(analysis["validation_errors"], ensure_ascii=False))
     return {
-        "observation_type": "PINNED_NCGS_SOURCE_AND_ATOMIZATION_CAPTURE",
+        "observation_type": "SUT_EXECUTION",
+        "execution_class": "SUT_EXECUTED",
         "test_id": test_id,
         "source_blob_sha_verified": source_blob,
         "atomization_blob_sha_verified": atom_blob,
@@ -74,6 +79,7 @@ def observe_ncgs_obligation(record: dict[str, Any], fixture: dict[str, Any]) -> 
         "actor_status_observed": [item.get("actor_status") for item in candidate.get("atoms", [])],
         "applicability_status_observed": [item.get("applicability_status") for item in candidate.get("atoms", [])],
         "review_questions_observed": [q for item in candidate.get("atoms", []) for q in item.get("atom_review_questions", [])],
+        "functional_analysis": analysis,
         "semantic_verdict": "NOT_ISSUED",
         "independent_verification": "PENDING_INDEPENDENT_AUDITOR"
     }
