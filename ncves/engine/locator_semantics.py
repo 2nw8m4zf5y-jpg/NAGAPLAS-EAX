@@ -77,7 +77,7 @@ def analyze_locator_support(
         errors.append("REQUIRED_CONTROL_CONCEPTS_MISSING:" + "|".join(missing_concepts))
     scenario_match = item.get("scenario_exact_match")
     support = item.get("engineering_semantic_support")
-    if scenario_match is False and support != "PARTIAL_PENDING_FORMAL_CR_AND_OWNER_DECISION":
+    if scenario_match is False and support != "PARTIAL_PENDING_ROADMAP_ROW_AND_INDEPENDENT_REVIEW":
         errors.append("MISMATCHED_FROZEN_SCENARIO_CANNOT_BE_FULLY_SUPPORTED")
     if scenario_match is True and support != "ENGINEERING_SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR":
         errors.append("MATCHED_SCENARIO_SUPPORT_STATUS_INVALID")
