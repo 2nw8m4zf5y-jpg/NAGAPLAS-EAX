@@ -11,8 +11,8 @@ class FunctionalRunnerTests(unittest.TestCase):
  def test_manifest_source_pins_are_verified_before_execution(self):
   with tempfile.TemporaryDirectory() as directory:
    root=Path(directory);(root/"engine.py").write_bytes(b"engine")
-   (root/"test_engine.py").write_bytes(b"test")
-   manifest={"implementation_source_pins":{"engine.py":runner.git_blob_sha(b"engine")},"regression_test_source_pins":{"test_engine.py":runner.git_blob_sha(b"test")}}
+   (root/"test_engine.py").write_bytes(b"test");(root/"config.json").write_bytes(b"config")
+   manifest={"implementation_source_pins":{"engine.py":runner.git_blob_sha(b"engine")},"regression_test_source_pins":{"test_engine.py":runner.git_blob_sha(b"test")},"execution_configuration_source_pins":{"config.json":runner.git_blob_sha(b"config")}}
    result=runner.verify_manifest_source_pins(manifest,root)
    self.assertEqual(result["implementation_source_pin_count"],1)
    self.assertEqual(result["regression_test_source_pin_count"],1)
