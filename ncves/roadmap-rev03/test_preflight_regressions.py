@@ -163,8 +163,11 @@ class AuditorPacketStatusTests(unittest.TestCase):
   ]}}
   summary=preflight.functional_execution_summary(report,2)
   self.assertEqual(summary["executed"],1)
+  self.assertEqual(summary["execution_pending_independent_oracle"],1)
   self.assertEqual(summary["blocked"],1)
   self.assertEqual(summary["not_executed"],1)
+  self.assertEqual(summary["unclassified_dispositions"],0)
+  self.assertTrue(summary["execution_count_matches_results"])
   self.assertEqual(summary["independently_verified"],0)
   self.assertEqual(summary["execution_pass_pending_independent"],0)
 

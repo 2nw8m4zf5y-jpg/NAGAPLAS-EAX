@@ -96,8 +96,10 @@ def observe_remaining(record:dict[str,Any],fixture:dict[str,Any])->dict[str,Any]
         else:raise ValueError("unknown governance case")
         return {**base,"scope":"GOVERNANCE_CONTROL_SCENARIO_NOT_NORMATIVE_APPROVAL","governance_result":result}
     if family=="DEP":
-        cycle=strongly_connected_components(["A","B"],p["edges"])
-        if cycle!=[["A","B"]]:raise AssertionError(f"dependency SCC changed: {cycle}")
+        strict_hard_edges=[edge for edge in p["edges"] if edge.get("strict_prerequisite") is True and edge.get("dependency_class")=="HARD_PREREQUISITE"]
+        cycle=strongly_connected_components(["A","B"],strict_hard_edges)
+        expected_cycle=[["A","B"]] if record["test_id"].endswith("DEP-02") else []
+        if cycle!=expected_cycle:raise AssertionError(f"strict hard-prerequisite SCC mismatch for {record['test_id']}: expected {expected_cycle}, got {cycle}")
         result=evaluate_dependency_permission(record["test_id"],p["edges"],p.get("explicit_owner_decision"))
         if result["decision"]!="BLOCKED":raise AssertionError("dependency permission guard did not remain blocked")
         return {**base,"scope":"OWNER_DECISION_BLOCKER_GUARD_ONLY_NOT_STAGED_PLAN_OR_EDGE_RECLASSIFICATION","scc":cycle,"dependency_result":result}

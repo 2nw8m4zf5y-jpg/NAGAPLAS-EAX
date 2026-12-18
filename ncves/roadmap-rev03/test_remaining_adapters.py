@@ -21,6 +21,8 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
    for path in paths:
     fixture=json.loads(path.read_text());tid=fixture["test_id"];record=records[tid];runner.validate_fixture(record,fixture)
     observation=observe_remaining(record,fixture)
+    if tid=="NCVES-RM-DEP-02": self.assertEqual(observation["scc"],[["A","B"]])
+    if tid=="NCVES-RM-DEP-03": self.assertEqual(observation["scc"],[])
     self.assertEqual(observation["semantic_verdict"],"NOT_ISSUED")
     self.assertEqual(observation["independent_verification"],"PENDING_INDEPENDENT_AUDITOR")
     self.assertIsNone(observation["oracle_result"])
