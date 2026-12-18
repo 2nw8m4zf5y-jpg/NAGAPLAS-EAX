@@ -191,3 +191,11 @@ The consolidated owner package now includes an explicit ACCEPT / REJECT / DEFER 
 - DEP-02 evidence SHA-256 `764d800015d419a185dfe3115690c2f8384bbd4eb262ac9446d5512d8498b8df`: stage order A0→B→A1; both strict stage edges preserved; SCC empty; original directions retained as provenance.
 - DEP-03 evidence SHA-256 `aa78a450f92c3defdc63b4276ace759382c8a04aa168cf8f8fe951e8443d28a3`: A→B strict HARD_PREREQUISITE; B→A non-strict INFORMS / OPTIONAL_RELATIONSHIP; SCC empty.
 - These are Engineering observations only. Independent Auditor verification remains required. Locator semantic support remains 0/17. Normative Mode OFF; general Phase B CLOSED.
+
+
+## 2026-12-18 — DEP metadata/provenance and adversarial controls
+
+- Hardened AUD-DEP-01 and AUD-DEP-02 validators; expanded DEP-02 A0->B->A1 stage execution to 19 scenarios with persisted read-back.
+- Added/strengthened 17 bounded adversarial SUT control observations, including SCC self-loop handling, JCS lifecycle event-chain validation and bidirectional partial cross-repository synchronization failure handling.
+- CI Run #64 passed on exact SHA 912e090eecbb541343820d626b380c62d18a1c3c.
+- No independent semantic verdict or NCVES completion is claimed.

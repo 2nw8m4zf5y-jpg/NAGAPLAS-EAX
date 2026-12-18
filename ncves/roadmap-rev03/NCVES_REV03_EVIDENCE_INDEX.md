@@ -238,3 +238,12 @@ The consolidated package explicitly requests an owner disposition for the four-r
 - AUD-DEP-01/02/03 engineering regression evidence is recorded. Independent Auditor verification remains pending.
 - 250-case independent verification remains 0/250. Locator content integrity is 17/17; independent semantic support remains 0/17.
 - Canonical Documents, NCGS, frozen register and `main` remain unchanged; PR #163 remains OPEN / DRAFT / NOT MERGED.
+
+
+## 2026-12-18 — CI Run #64 and post-audit remediation
+
+- CI Run #64 / 50255823856, tested SHA 912e090eecbb541343820d626b380c62d18a1c3c: SUCCESS.
+- Artifact ID 17208361874; ZIP SHA-256 bcb97f1535ce80f124f5315e1f0fab78d386da69a26080b4a154a02133eee840.
+- 57/57 regression tests, 80/80 registry integration tests, 250/250 structural preflight PASS.
+- 250 source-grounded observations remain EXECUTED_PENDING_INDEPENDENT_ORACLE; independent verification 0/250; locator semantic support 0/17.
+- See NCVES_REV03_CI_EVIDENCE_RUN_64_v0.1.md, NCVES_REV03_DEP_REMEDIATION_REPORT_v0.2.md, NCVES_REV03_LOCATOR_CONTROL_EXECUTION_REPORT_v0.1.md and Engineering-to-Auditor Handoff v0.8.
