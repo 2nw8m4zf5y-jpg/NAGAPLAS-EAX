@@ -11,8 +11,27 @@ if str(REPOSITORY_ROOT) not in sys.path: sys.path.insert(0,str(REPOSITORY_ROOT))
 
 from ncves.engine.phase_gate import git_blob_sha
 
-RUNNER_VERSION="0.3.0"
+RUNNER_VERSION="0.3.1"
 REQUIRED_FIXTURE_FIELDS={"fixture_id","test_id","source_revision","purpose","preconditions","expected_observation","oracle_id","payload","payload_sha256"}
+
+EXECUTION_OBSERVATION_TYPES={
+ "SUT_EXECUTED":"SUT_EXECUTION",
+ "CONTROL_OBSERVED":"CONTROL_OBSERVATION",
+ "SOURCE_CAPTURE_ONLY":"SOURCE_CAPTURE",
+}
+
+def validate_execution_classification(expected_class:str, observation:dict[str,Any])->None:
+ """Fail closed unless the adapter independently declares the class and matching observation type."""
+ expected_type=EXECUTION_OBSERVATION_TYPES.get(expected_class)
+ if expected_type is None:
+  raise ValueError("adapter manifest execution_class is invalid")
+ if not isinstance(observation,dict) or not observation:
+  raise ValueError("adapter must return a non-empty structured observation")
+ if observation.get("execution_class")!=expected_class:
+  raise ValueError("adapter must explicitly declare the execution_class pinned by the manifest")
+ if observation.get("observation_type")!=expected_type:
+  raise ValueError("adapter observation_type is inconsistent with its execution_class")
+
 
 def canonical_json_bytes(value:Any)->bytes:
  return json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode("utf-8")
@@ -94,16 +113,9 @@ def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|No
   observation=adapter(record,fixture)
   if not isinstance(observation,dict) or not observation:
    raise ValueError("adapter must return a non-empty structured observation")
-  observation_class=observation.get("execution_class")
   if manifest_class is None:
-   manifest_class=observation_class
-  if manifest_class is None:
-   kind=observation.get("observation_type","")
-   manifest_class="SUT_EXECUTED" if kind=="SUT_EXECUTION" else ("SOURCE_CAPTURE_ONLY" if "CAPTURE" in str(kind) else "CONTROL_OBSERVED")
-  if manifest_class not in {"SUT_EXECUTED","CONTROL_OBSERVED","SOURCE_CAPTURE_ONLY"}:
-   raise ValueError("adapter execution class could not be resolved")
-  if observation_class is not None and observation_class!=manifest_class:
-   raise ValueError("adapter execution_class disagrees with pinned manifest classification")
+   manifest_class=observation.get("execution_class")
+  validate_execution_classification(manifest_class,observation)
   case_decision=observation.get("case_decision")
   if case_decision not in {None,"PASS","FAIL","BLOCKED"}:
    raise ValueError("adapter case_decision is invalid")

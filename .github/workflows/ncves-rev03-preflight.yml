@@ -21,7 +21,7 @@ on:
       - "ncves/engine/**"
       - "ncves/roadmap-rev03/NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.5.json"
       - "ncves/roadmap-rev03/sources/SRC-NCVES-REV03-REV0.3.3.md"
-      - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v1.2.json"
+      - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v1.3.json"
       - "ncves/roadmap-rev03/NCVES_REV03_OWNER_DECISION_EVIDENCE_MATRIX_v0.3.json"
       - "ncves/roadmap-rev02/NCVES_OWNER_DECISIONS_2026-12-17_v0.1.md"
       - "ncves/roadmap-rev02/NCVES_OWNER_DECISION_REGISTER_v0.3.md"
@@ -93,7 +93,7 @@ jobs:
           --register ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json
           --fixture-root ncves/roadmap-rev03
           --evidence-root ncves/roadmap-rev03/generated-preflight/functional-evidence
-          --adapter-manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v1.2.json
+          --adapter-manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v1.3.json
           --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json
           --allow-partial
       - name: Execute all 250 frozen-record preflight cases

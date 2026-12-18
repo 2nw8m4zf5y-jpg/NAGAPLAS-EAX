@@ -132,4 +132,30 @@ class FunctionalRunnerTests(unittest.TestCase):
   self.assertEqual(strongly_connected_components(["A","B","C","D"],edges),[["A","B","C","D"]])
   self.assertEqual([x["id"] for x in cyclic_edges(edges)],["ab","ad","bc","ca","da"])
 
+ def test_sut_classification_requires_explicit_adapter_declaration(self):
+  observation={"execution_class":"SUT_EXECUTED","observation_type":"SUT_EXECUTION"}
+  runner.validate_execution_classification("SUT_EXECUTED",observation)
+  with self.assertRaisesRegex(ValueError,"explicitly declare"):
+   runner.validate_execution_classification("SUT_EXECUTED",{"observation_type":"SUT_EXECUTION"})
+
+ def test_manifest_cannot_promote_source_capture_to_sut_execution(self):
+  observation={"execution_class":"SUT_EXECUTED","observation_type":"SOURCE_CAPTURE"}
+  with self.assertRaisesRegex(ValueError,"observation_type is inconsistent"):
+   runner.validate_execution_classification("SUT_EXECUTED",observation)
+
+ def test_adapter_cannot_relabel_sut_as_control_observation(self):
+  observation={"execution_class":"SUT_EXECUTED","observation_type":"CONTROL_OBSERVATION"}
+  with self.assertRaisesRegex(ValueError,"observation_type is inconsistent"):
+   runner.validate_execution_classification("SUT_EXECUTED",observation)
+
+ def test_control_observation_requires_its_exact_type(self):
+  runner.validate_execution_classification("CONTROL_OBSERVED",{"execution_class":"CONTROL_OBSERVED","observation_type":"CONTROL_OBSERVATION"})
+
+ def test_source_capture_requires_its_exact_type(self):
+  runner.validate_execution_classification("SOURCE_CAPTURE_ONLY",{"execution_class":"SOURCE_CAPTURE_ONLY","observation_type":"SOURCE_CAPTURE"})
+
+ def test_unknown_execution_class_is_rejected(self):
+  with self.assertRaisesRegex(ValueError,"execution_class is invalid"):
+   runner.validate_execution_classification("UNKNOWN",{"execution_class":"UNKNOWN","observation_type":"SUT_EXECUTION"})
+
 if __name__=="__main__": unittest.main()
