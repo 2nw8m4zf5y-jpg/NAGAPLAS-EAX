@@ -729,8 +729,16 @@ def validate_ai_artifact(
             errors.append(f"HUMAN_ATTESTATION_BINDING_MISMATCH:{field}")
     if attestation.get("artifact_hash") != provenance.get("generated_artifact_hash"):
         errors.append("HUMAN_ATTESTATION_ARTIFACT_HASH_MISMATCH")
+    for field in ("reviewed_diff_hash", "review_scope"):
+        expected = expected_binding.get(field)
+        if not _has(expected):
+            errors.append(f"EXPECTED_HUMAN_REVIEW_BINDING_MISSING:{field}")
+        elif attestation.get(field) != expected:
+            errors.append(f"HUMAN_ATTESTATION_BINDING_MISMATCH:{field}")
     if not _is_sha256(attestation.get("reviewed_diff_hash")):
         errors.append("HUMAN_ATTESTATION_DIFF_HASH_INVALID")
+    if attestation.get("decision") not in {"ACCEPT", "REJECT", "DEFER", "REQUEST_CHANGES"}:
+        errors.append("HUMAN_ATTESTATION_DECISION_INVALID")
     if human_identity_verifier is None:
         errors.append("HUMAN_IDENTITY_VERIFIER_UNAVAILABLE")
     else:

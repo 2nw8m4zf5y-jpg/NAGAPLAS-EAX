@@ -306,6 +306,81 @@ class NCGSEvidenceAndAuthorityTests(unittest.TestCase):
             {"contract_id": "C-1", "revision": "1.0", "spec_hash": "c" * 64},
         )
         self.assertIn("HUMAN_REVIEW_ATTESTATION_MISSING", errors)
+    def test_ai_artifact_cannot_self_approve_or_bypass_change_gate(self):
+        provenance = {
+            "actor_id": "assistant", "author_type": "AI", "provider": "OpenAI",
+            "model": "GPT-6", "model_version": "GPT-6", "prompt_hash": "a" * 64,
+            "tool_calls": [], "source_identities": ["commit:abc"],
+            "generated_artifact_hash": "b" * 64,
+        }
+        binding = {
+            "contract_id": "C-1", "revision": "1.0", "spec_hash": "c" * 64,
+            "reviewed_diff_hash": "d" * 64, "review_scope": "NCGS change CH-013 only",
+        }
+        self_attestation = {
+            "reviewer_id": "assistant", "reviewer_type": "AI",
+            "reviewer_identity_ref": "idp://assistant", "authentication_ref": "auth://assistant",
+            "contract_id": "C-1", "revision": "1.0", "spec_hash": "c" * 64,
+            "artifact_hash": "b" * 64, "reviewed_diff_hash": "d" * 64,
+            "review_scope": "NCGS change CH-013 only", "checklist_results": {"scope": "PASS"},
+            "findings": [], "decision": "ACCEPT", "timestamp": "2026-12-18T00:00:00Z",
+        }
+        errors = validate_ai_artifact(provenance, self_attestation, binding, human_identity_verifier=lambda item: True)
+        self.assertIn("AI_CANNOT_SELF_ATTEST", errors)
+        self.assertIn("SELF_REVIEW_NOT_INDEPENDENT", errors)
+        change = {
+            "change_id": "CH-013", "requester": "assistant",
+            "affected_contract_ids": [], "affected_requirement_ids": [],
+            "reason": "AI-generated proposal", "source_evidence_refs": [],
+            "before_semantics": "old", "after_semantics": "new",
+            "compatibility_impact": "none", "migration_impact": "none",
+            "parent_child_impact": "none", "interface_impact": "none",
+            "implementation_impact": "review", "test_impact": "review",
+            "proof_impact": "review", "dataset_impact": "none", "release_impact": "none",
+            "required_reviewers": ["human"], "approval_decision": "APPROVED",
+            "approval_revision": "1.0", "decision_owner": "assistant",
+            "decision_owner_role": "ENGINEERING", "decision_ref": "DEC-CH-013",
+            "verification_rollout_requirements": "independent review",
+            "transitive_impact_set": [], "impact_dispositions": [], "status": "PROPOSED",
+        }
+        change_errors = validate_change_record(change, [], [], None)
+        self.assertIn("APPROVED_CHANGE_REQUIRES_OWNER_DECISION", change_errors)
+        self.assertIn("CHANGE_OWNER_AUTHORITY_VERIFIER_UNAVAILABLE", change_errors)
+
+    def test_ai_artifact_provenance_and_human_review_binding_are_exact(self):
+        provenance = {
+            "actor_id": "assistant", "author_type": "AI", "provider": "OpenAI",
+            "model": "GPT-6", "model_version": "GPT-6", "prompt_hash": "a" * 64,
+            "tool_calls": [], "source_identities": ["commit:abc"],
+            "generated_artifact_hash": "b" * 64,
+        }
+        binding = {
+            "contract_id": "C-1", "revision": "1.0", "spec_hash": "c" * 64,
+            "reviewed_diff_hash": "d" * 64, "review_scope": "NCGS change CH-021 only",
+        }
+        attestation = {
+            "reviewer_id": "human:reviewer-1", "reviewer_type": "HUMAN",
+            "reviewer_identity_ref": "idp://reviewer-1", "authentication_ref": "auth://session-1",
+            "contract_id": "C-1", "revision": "1.0", "spec_hash": "c" * 64,
+            "artifact_hash": "b" * 64, "reviewed_diff_hash": "d" * 64,
+            "review_scope": "NCGS change CH-021 only", "checklist_results": {"provenance": "PASS", "scope": "PASS"},
+            "findings": [], "decision": "ACCEPT", "timestamp": "2026-12-18T00:00:00Z",
+        }
+        verifier = lambda item: item["reviewer_identity_ref"] == "idp://reviewer-1" and item["authentication_ref"] == "auth://session-1"
+        self.assertEqual(validate_ai_artifact(provenance, attestation, binding, human_identity_verifier=verifier), [])
+        for field, value, expected_error in (
+            ("contract_id", "C-2", "HUMAN_ATTESTATION_BINDING_MISMATCH:contract_id"),
+            ("reviewed_diff_hash", "e" * 64, "HUMAN_ATTESTATION_BINDING_MISMATCH:reviewed_diff_hash"),
+            ("review_scope", "other scope", "HUMAN_ATTESTATION_BINDING_MISMATCH:review_scope"),
+            ("artifact_hash", "f" * 64, "HUMAN_ATTESTATION_ARTIFACT_HASH_MISMATCH"),
+        ):
+            mutated = {**attestation, field: value}
+            self.assertIn(expected_error, validate_ai_artifact(provenance, mutated, binding, human_identity_verifier=verifier))
+        self_review = {**attestation, "reviewer_id": "assistant"}
+        self.assertIn("SELF_REVIEW_NOT_INDEPENDENT", validate_ai_artifact(provenance, self_review, binding, human_identity_verifier=verifier))
+        unauthenticated = {**attestation, "authentication_ref": "auth://unverified"}
+        self.assertIn("HUMAN_IDENTITY_UNVERIFIED", validate_ai_artifact(provenance, unauthenticated, binding, human_identity_verifier=verifier))
+
 
 
 class NCGSSchemaTests(unittest.TestCase):
