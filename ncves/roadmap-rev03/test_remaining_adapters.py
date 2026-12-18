@@ -10,7 +10,7 @@ from ncves.engine.phase_gate import evaluate_closure,evaluate_mission_closure,gi
 from ncves.engine.component_namespace import compare_versioned_component
 from ncves.engine.governance_controls import evaluate_owner_decision,affected_dependants,evaluate_dependency_permission
 class RemainingNCVESTemplateTests(unittest.TestCase):
- def test_all_82_templates_expand_and_84_remaining_records_execute(self):
+ def test_all_82_templates_expand_and_84_remaining_records_are_classified(self):
   with tempfile.TemporaryDirectory() as directory:
    fixture_root=Path(directory)/"roadmap";paths=build_fixtures(REPO,fixture_root);self.assertEqual(len(paths),84)
    register=json.loads((ROADMAP/"NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json").read_text())

@@ -120,22 +120,28 @@ def validate_dependency_edge_metadata(test_id: str, payload: Mapping[str, Any], 
         for field in string_fields:
             if not isinstance(edge[field], str) or not edge[field].strip():
                 errors.append("dependency edge " + field + " must be a non-empty string")
-        if edge["id"] in ids:
-            errors.append("duplicate dependency edge ID")
-        ids.add(edge["id"])
+        edge_id=edge.get("id")
+        if isinstance(edge_id,str) and edge_id:
+            if edge_id in ids:
+                errors.append("duplicate dependency edge ID")
+            ids.add(edge_id)
         if edge["test_id"] != test_id:
             errors.append("dependency edge test_id mismatch")
         if edge["decision_record_ref"] != decision_id or edge["decision_record_blob_sha"] != decision_blob_sha:
             errors.append("dependency edge decision-record binding mismatch")
         if not _is_git_sha1(edge["decision_record_blob_sha"]):
             errors.append("dependency edge decision-record blob SHA is invalid")
-        if edge["relation_type"] not in relation_types:
-            errors.append("dependency edge relation_type is not a registered NCGS relation: " + str(edge["relation_type"]))
-        if edge["dependency_class"] not in dependency_classes:
-            errors.append("dependency edge dependency_class is not a registered NCGS class: " + str(edge["dependency_class"]))
+        relation_type=edge.get("relation_type")
+        dependency_class=edge.get("dependency_class")
+        if not isinstance(relation_type,str) or relation_type not in relation_types:
+            errors.append("dependency edge relation_type is not a registered NCGS relation: " + str(relation_type))
+        if not isinstance(dependency_class,str) or dependency_class not in dependency_classes:
+            errors.append("dependency edge dependency_class is not a registered NCGS class: " + str(dependency_class))
         if not isinstance(edge["strict_prerequisite"], bool):
             errors.append("dependency edge strict_prerequisite must be boolean")
-        if edge["source_node"] not in nodes or edge["target_node"] not in nodes:
+        source_node=edge.get("source_node")
+        target_node=edge.get("target_node")
+        if not isinstance(source_node,str) or not isinstance(target_node,str) or source_node not in nodes or target_node not in nodes:
             errors.append("dependency edge references an unknown endpoint")
             continue
         for endpoint in ("source", "target"):
