@@ -1,7 +1,0 @@
-{
-  "agent": "auditor",
-  "last_processed_sequence": 0,
-  "last_processed_message_id": null,
-  "seen_message_ids": [],
-  "status": "UNINITIALIZED"
-}
