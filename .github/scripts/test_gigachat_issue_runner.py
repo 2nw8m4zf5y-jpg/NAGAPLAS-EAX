@@ -2900,6 +2900,10 @@ class SecretScannerTests(unittest.TestCase):
         sample = "api_key = " + '"' + "AbCdEf" + "0123456789_XYZ" + '"'
         self.assertIn("credential_assignment", runner.secret_findings(sample))
 
+    def test_markdown_heading_underline_is_not_a_credential_assignment(self):
+        sample = "## 18. IMPLEMENTATION BOUNDARIES AND AUTHORIZATION\\n==========================================\\n\\nThis mandate authorizes controlled work."
+        self.assertEqual([], runner.secret_findings(sample))
+
     def test_private_key_marker_is_detected(self):
         self.assertIn("private_key", runner.secret_findings("-" * 5 + "BEGIN RSA PRIVATE KEY" + "-" * 5))
 
