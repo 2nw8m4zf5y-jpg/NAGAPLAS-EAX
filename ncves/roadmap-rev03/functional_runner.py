@@ -51,16 +51,18 @@ def persist_evidence(root:Path,test_id:str,evidence:dict[str,Any])->tuple[str,st
  if readback!=data: raise IOError("evidence read-back mismatch")
  return str(path),sha256_bytes(readback)
 def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|None,evidence_root:Path)->dict[str,Any]:
- tid=record["test_id"]; base={"test_id":tid,"functional_execution":"NOT EXECUTED","independent_verification":"NOT VERIFIED","evidence_path":None,"evidence_sha256":None}
+ tid=record["test_id"]; base={"test_id":tid,"functional_execution":"NOT EXECUTED","independent_verification":"NOT VERIFIED","evidence_path":None,"evidence_sha256":None,"fixture_reference":record.get("fixture"),"fixture_path_used":None}
  if binding is None: return {**base,"disposition":"BLOCKED","reason":"no SUT adapter binding registered"}
  try:
-  fixture_path=resolve_fixture_path(fixture_root,record["fixture"]); fixture=json.loads(fixture_path.read_text(encoding="utf-8")); validate_fixture(record,fixture)
+  fixture_reference=record["fixture"]; fixture_path_reference=binding.get("fixture_path_override",fixture_reference)
+  fixture_path=resolve_fixture_path(fixture_root,fixture_path_reference); fixture=json.loads(fixture_path.read_text(encoding="utf-8")); validate_fixture(record,fixture)
+  base={**base,"fixture_path_used":fixture_path_reference}
   adapter=load_callable(binding.get("adapter",{}))
   observation=adapter(record,fixture)
   if not isinstance(observation,dict) or not observation: raise ValueError("SUT adapter must return a non-empty observation object")
   oracle_spec=binding.get("oracle")
   if oracle_spec is None:
-   evidence={"test_id":tid,"runner_version":RUNNER_VERSION,"executed_at":datetime.now(timezone.utc).isoformat(),"source_revision":record["source_revision"],"fixture_reference":record["fixture"],"fixture_file_sha256":sha256_bytes(fixture_path.read_bytes()),"observation":observation,"oracle_result":None,"independent_verification":"NOT VERIFIED; independent Auditor oracle binding is not registered"}
+   evidence={"test_id":tid,"runner_version":RUNNER_VERSION,"executed_at":datetime.now(timezone.utc).isoformat(),"source_revision":record["source_revision"],"fixture_reference":fixture_reference,"fixture_path_used":fixture_path_reference,"fixture_file_sha256":sha256_bytes(fixture_path.read_bytes()),"observation":observation,"oracle_result":None,"independent_verification":"NOT VERIFIED; independent Auditor oracle binding is not registered"}
    evidence_path,evidence_sha=persist_evidence(evidence_root,tid,evidence)
    return {**base,"functional_execution":"EXECUTED","disposition":"EXECUTED_PENDING_INDEPENDENT_ORACLE","reason":"SUT observation persisted; no verdict issued because the independent Auditor oracle is not registered","evidence_path":evidence_path,"evidence_sha256":evidence_sha}
   oracle=load_callable(oracle_spec)

@@ -1,0 +1,103 @@
+"""Source-grounded adapters for previously templated NCVES test families."""
+from __future__ import annotations
+import hashlib,importlib.util,io,json,sys,unittest
+from pathlib import Path
+from typing import Any
+from ncves.engine.phase_gate import evaluate_closure,evaluate_mission_closure
+from ncves.engine.component_namespace import compare_versioned_component
+from ncves.engine.governance_controls import evaluate_owner_decision,affected_dependants,evaluate_dependency_permission
+from ncves.engine.dependency_graph import strongly_connected_components
+ROADMAP=Path(__file__).resolve().parents[1];REPO_ROOT=ROADMAP.parents[1];CACHE={}
+def git_blob_sha(data:bytes)->str:return hashlib.sha1(b"blob "+str(len(data)).encode("ascii")+b"\0"+data).hexdigest()
+def canonical(value:Any)->bytes:return json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode("utf-8")
+def load_test_module(path:str):
+    if path in CACHE:return CACHE[path]
+    file=REPO_ROOT/path;name="ncves_remaining_probe_"+path.replace("/","_").replace(".py","")
+    spec=importlib.util.spec_from_file_location(name,file)
+    if spec is None or spec.loader is None:raise ImportError(f"cannot load test module {path}")
+    module=importlib.util.module_from_spec(spec);sys.modules[name]=module;spec.loader.exec_module(module);CACHE[path]=module;return module
+def run_method(selector:dict[str,Any])->dict[str,Any]:
+    module=load_test_module(selector["module_path"]);cls=getattr(module,selector["class_name"],None)
+    if cls is None or not callable(getattr(cls,selector["method_name"],None)):raise ValueError(f"missing mapped test method {selector}")
+    stream=io.StringIO();result=unittest.TextTestRunner(stream=stream,verbosity=0).run(unittest.TestSuite([cls(selector["method_name"])]))
+    return {"module_path":selector["module_path"],"class_name":selector["class_name"],"method_name":selector["method_name"],"tests_run":result.testsRun,"failures":len(result.failures),"errors":len(result.errors),"skipped":len(result.skipped),"assertions_passed":result.wasSuccessful(),"output":stream.getvalue()}
+def verify_source_pins(payload:dict[str,Any])->dict[str,str]:
+    verified={}
+    for group in ("source_pins","control_pins"):
+        for key,item in payload.get(group,{}).items():
+            raw=(REPO_ROOT/item["path"]).read_bytes();actual=git_blob_sha(raw)
+            if actual!=item["blob_sha"]:raise ValueError(f"pinned artifact changed: {key}")
+            verified[key]=actual
+    return verified
+def observe_remaining(record:dict[str,Any],fixture:dict[str,Any])->dict[str,Any]:
+    p=fixture.get("payload",{});family=p.get("family")
+    if fixture.get("test_id")!=record.get("test_id"):raise ValueError("fixture/test ID mismatch")
+    if p.get("register_blob_sha")!="d741c5604ab8c32c03fa821eda8a22b6624bafe9":raise ValueError("register blob mismatch")
+    pins=verify_source_pins(p)
+    base={"observation_type":"SOURCE_GROUNDED_CONTROL_OR_ENGINE_OBSERVATION","test_id":record["test_id"],"family":family,"source_blob_shas_verified":pins,"semantic_verdict":"NOT_ISSUED","independent_verification":"PENDING_INDEPENDENT_AUDITOR","oracle_result":None}
+    if family in {"PHASE","GATE"}:
+        spec=p["spec_section"]
+        if not spec.get("text") or spec.get("source_blob_sha")!=pins["SRC-NCVES-PHASE-GATE-SPEC-v0.2"]:raise ValueError("phase/Gate specification pin mismatch")
+        results=[]
+        for case in p["scenario_cases"]:
+            actual=evaluate_closure(case["input"])
+            if actual["decision"]!=case["expected_decision"]:raise AssertionError(f"{record['test_id']} {case['case_id']}: {actual}")
+            results.append({"case_id":case["case_id"],"expected_decision":case["expected_decision"],"actual":actual})
+        return {**base,"scope":"PHASE_GATE_POLICY_ENGINE_ONLY_NOT_PHASE_GATE_ACCEPTANCE","supplemental_spec_status":"DRAFT_NOT_APPROVED","scenario_count":len(results),"scenario_results":results}
+    if family=="AC":
+        line=p.get("exact_ncgs_ac_line")
+        if not isinstance(line,str) or not line.startswith("| "+p["requirement_id"]+" |"):raise ValueError("exact NCGS AC source line missing")
+        selectors=p.get("method_selectors",[])
+        if selectors:
+            cross=json.loads((ROADMAP/"NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v0.1.json").read_text(encoding="utf-8"))
+            mappings=[x for x in cross["mappings"] if x["test_id"]==record["test_id"]]
+            if len(mappings)!=1 or canonical(mappings[0]["method_selectors"])!=canonical(selectors):raise ValueError("AC crosswalk mapping mismatch")
+            for path,sha in {**cross["test_modules"],**cross["engine_modules"]}.items():
+                if git_blob_sha((REPO_ROOT/path).read_bytes())!=sha:raise ValueError(f"mapped engine/test source changed: {path}")
+            results=[run_method(x) for x in selectors]
+            if not all(x["assertions_passed"] and x["tests_run"]==1 for x in results):raise AssertionError(f"{record['test_id']} mapped engine method failed")
+            return {**base,"scope":"ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_NOT_FULL_AC_ACCEPTANCE","exact_ncgs_ac_line":line,"method_results":results,"mapping_review":"PENDING_INDEPENDENT_AUDITOR"}
+        blocker=p.get("blocked_precondition",{})
+        if not blocker.get("reason"):raise ValueError("AC fixture lacks source-grounded blocked precondition")
+        return {**base,"scope":"SOURCE_GROUNDED_ACCEPTANCE_PRECONDITION_OBSERVATION","exact_ncgs_ac_line":line,"current_decision":"BLOCKED","blocked_reason":blocker["reason"],"authority_required":blocker.get("authority_required")}
+    if family=="FINDING":
+        excerpt=p.get("roadmap_finding_excerpt")
+        if excerpt and excerpt not in (REPO_ROOT/"ncves/roadmap-rev03/sources/SRC-NCVES-REV03.md").read_text(encoding="utf-8"):raise ValueError("finding source excerpt mismatch")
+        from ncves.engine.lifecycle import check_finding_transition
+        eng_aud=check_finding_transition("TESTED","INDEPENDENTLY_VERIFIED","ENGINEERING",["synthetic-evidence"])
+        eng_owner=check_finding_transition("OWNER_DECISION_REQUIRED","OWNER_ACCEPTED","ENGINEERING",["synthetic-evidence"])
+        auditor=check_finding_transition("TESTED","INDEPENDENTLY_VERIFIED","AUDITOR",["synthetic-evidence"])
+        if eng_aud[0] or eng_owner[0] or not auditor[0]:raise AssertionError("finding authority guard regression")
+        return {**base,"scope":"FINDING_SOURCE_AND_LIFECYCLE_GUARD_ONLY_NOT_AUDITOR_DISPOSITION","roadmap_finding_excerpt":excerpt,"source_excerpt_status":p["source_excerpt_status"],"engineering_cannot_independently_verify":not eng_aud[0],"engineering_cannot_accept_for_owner":not eng_owner[0],"auditor_evidence_transition_guard":auditor[0],"closure":"NOT_CLOSED_PENDING_AUDITOR"}
+    if family=="COMP":
+        result=compare_versioned_component(p["component_id"],p["component_definitions"]["mandate-v1.0"],p["component_definitions"]["mandate-v2.2"])
+        if result["unqualified_cross_version_merge"]!="REJECTED" or result["active_namespace_selection"]!="OWNER_DECISION_REQUIRED":raise AssertionError("component namespace isolation failed")
+        return {**base,"scope":"VERSIONED_COMPONENT_SOURCE_COMPARISON_ONLY","component_result":result,"owner_decision_status":p["owner_decision_status"]}
+    if family=="GOV":
+        c=p["governance_case"]
+        if c["kind"]=="POST_FREEZE_CR":
+            frozen=REPO_ROOT/"ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER.json";successor=REPO_ROOT/"ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json"
+            owner=(REPO_ROOT/"ncves/roadmap-rev03/NCVES-REV033-OWNER-DECISION-RECORD-001.md").read_text(encoding="utf-8")
+            if git_blob_sha(frozen.read_bytes())!="92368014d371a1a1ac90daca9be4af2d2c8762c6":raise AssertionError("frozen register changed")
+            if git_blob_sha(successor.read_bytes())!="d741c5604ab8c32c03fa821eda8a22b6624bafe9":raise AssertionError("successor register changed")
+            if "NCVES-CR-REV03-TEST-REGISTER-QUALITY-001" not in owner or "Decision:** **ACCEPT**" not in owner:raise AssertionError("GOV Change Request owner acceptance missing")
+            result={"decision":"OBSERVATION_PASS_PENDING_INDEPENDENT_ORACLE","frozen_register_immutable":True,"successor_register_pinned":True,"owner_cr_acceptance_present":True}
+        elif c["kind"]=="FINITE_CLOSURE":
+            result=evaluate_mission_closure(c["gate_state"],c["blockers"],c["test_states_preserved"])
+            if result["decision"]!=c["expected_decision"]:raise AssertionError("finite mission closure guard mismatch")
+        elif c["kind"]=="BLOCKED_WORK_ISOLATION":
+            affected=affected_dependants(c["blocked_nodes"],c["edges"])
+            if affected!=c["expected_affected_scope"]:raise AssertionError("blocked work scope mismatch")
+            result={"decision":"OBSERVATION_PASS_PENDING_INDEPENDENT_ORACLE","affected_scope":affected,"unrelated_nodes_remain_executable":c["unrelated_nodes"]}
+        elif c["kind"]=="OWNER_DECISION_BOUNDARY":
+            result=evaluate_owner_decision(record["test_id"],p.get("owner_matrix_item"),p.get("explicit_owner_decision"))
+            if result["decision"]!="BLOCKED":raise AssertionError("owner decision boundary did not fail closed")
+        else:raise ValueError("unknown governance case")
+        return {**base,"scope":"GOVERNANCE_CONTROL_SCENARIO_NOT_NORMATIVE_APPROVAL","governance_result":result}
+    if family=="DEP":
+        cycle=strongly_connected_components(["A","B"],p["edges"])
+        if cycle!=[["A","B"]]:raise AssertionError(f"dependency SCC changed: {cycle}")
+        result=evaluate_dependency_permission(record["test_id"],p["edges"],p.get("explicit_owner_decision"))
+        if result["decision"]!="BLOCKED":raise AssertionError("dependency permission guard did not remain blocked")
+        return {**base,"scope":"OWNER_DECISION_BLOCKER_GUARD_ONLY_NOT_STAGED_PLAN_OR_EDGE_RECLASSIFICATION","scc":cycle,"dependency_result":result}
+    raise ValueError(f"unsupported fixture family: {family}")

@@ -1,0 +1,57 @@
+import json,sys,tempfile,unittest
+from pathlib import Path
+ROADMAP=Path(__file__).resolve().parent;REPO=ROADMAP.parents[1]
+if str(REPO) not in sys.path:sys.path.insert(0,str(REPO))
+if str(ROADMAP) not in sys.path:sys.path.insert(0,str(ROADMAP))
+import functional_runner as runner
+from materialize_remaining_fixtures import build_fixtures
+from adapters.remaining import observe_remaining
+from ncves.engine.phase_gate import evaluate_closure,evaluate_mission_closure
+from ncves.engine.component_namespace import compare_versioned_component
+from ncves.engine.governance_controls import evaluate_owner_decision,affected_dependants,evaluate_dependency_permission
+class RemainingNCVESTemplateTests(unittest.TestCase):
+ def test_all_82_templates_expand_and_84_remaining_records_execute(self):
+  with tempfile.TemporaryDirectory() as directory:
+   fixture_root=Path(directory)/"roadmap";paths=build_fixtures(REPO,fixture_root);self.assertEqual(len(paths),84)
+   register=json.loads((ROADMAP/"NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json").read_text())
+   manifest=json.loads((ROADMAP/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v0.5.json").read_text())
+   records={x["test_id"]:x for x in register["tests"]};bindings={x["test_id"]:x for x in manifest["bindings"]}
+   self.assertEqual(sum(1 for x in register["tests"] if "{" in x["fixture"]),82)
+   self.assertEqual(sum(1 for x in bindings if x in records and x!="NCVES-RM-DEP-01"),249)
+   for path in paths:
+    fixture=json.loads(path.read_text());tid=fixture["test_id"];record=records[tid];runner.validate_fixture(record,fixture)
+    observation=observe_remaining(record,fixture)
+    self.assertEqual(observation["semantic_verdict"],"NOT_ISSUED")
+    self.assertEqual(observation["independent_verification"],"PENDING_INDEPENDENT_AUDITOR")
+    self.assertIsNone(observation["oracle_result"])
+    result=runner.execute_case(record,fixture_root,bindings[tid],Path(directory)/"evidence")
+    self.assertEqual(result["functional_execution"],"EXECUTED",msg=f"{tid}: {result}")
+    self.assertEqual(result["disposition"],"EXECUTED_PENDING_INDEPENDENT_ORACLE",msg=tid)
+    evidence=json.loads(Path(result["evidence_path"]).read_text())
+    self.assertIsNone(evidence["oracle_result"])
+ def test_phase_gate_evaluator_pass_fail_blocked(self):
+  good={"source_current":True,"outputs_verified":True,"mandatory_tests":[{"test_id":"T1","status":"PASS"}],"independent_review_required":True,"independent_review_evidence":{"actor":"AUDITOR","review_id":"R1","reviewed_sha":"abc"},"evidence_readback_verified":True}
+  self.assertEqual(evaluate_closure(good)["decision"],"PASS")
+  self.assertEqual(evaluate_closure({**good,"mandatory_tests":[{"test_id":"T1","status":"FAIL"}],"closure_recorded":True})["decision"],"FAIL")
+  self.assertEqual(evaluate_closure({**good,"mandatory_tests":[{"test_id":"T1","status":"NOT_EXECUTED"}]})["decision"],"BLOCKED")
+ def test_phase_gate_rejects_false_closure_with_missing_output(self):
+  scenario={"source_current":True,"outputs_verified":False,"mandatory_tests":[{"test_id":"T1","status":"PASS"}],"independent_review_required":True,"independent_review_evidence":{"actor":"AUDITOR","review_id":"R1","reviewed_sha":"abc"},"evidence_readback_verified":True,"closure_recorded":True}
+  self.assertEqual(evaluate_closure(scenario)["decision"],"FAIL")
+ def test_mission_closure_does_not_promote_blocked_gate(self):
+  self.assertEqual(evaluate_mission_closure("BLOCKED",["missing owner decision"],True)["decision"],"PASS")
+  self.assertEqual(evaluate_mission_closure("PASS",["missing owner decision"],True)["decision"],"FAIL")
+ def test_component_namespaces_never_merge_without_owner_selection(self):
+  result=compare_versioned_component("NCVES-001","v1 definition","v2 definition")
+  self.assertEqual(result["unqualified_cross_version_merge"],"REJECTED")
+  self.assertEqual(result["active_namespace_selection"],"OWNER_DECISION_REQUIRED")
+ def test_owner_decision_guard_rejects_missing_and_non_owner_decisions(self):
+  self.assertEqual(evaluate_owner_decision("T",{"status":"OWNER DECISION REQUIRED"},None)["decision"],"BLOCKED")
+  bad={"decision_id":"D","actor":"ENGINEERING","decision":"ACCEPT","scope":"x","source_blob_sha":"a","rationale":"x"}
+  self.assertEqual(evaluate_owner_decision("T",{},bad)["decision"],"FAIL")
+ def test_blocked_work_scope_follows_only_explicit_strict_edges(self):
+  edges=[{"source_node":"A","target_node":"B","strict_prerequisite":True},{"source_node":"B","target_node":"C","strict_prerequisite":True},{"source_node":"A","target_node":"D","strict_prerequisite":False}]
+  self.assertEqual(affected_dependants(["A"],edges),["A","B","C"])
+ def test_dep_permission_remains_blocked_without_owner_decision(self):
+  edges=[{"id":"A-B","source_node":"A","target_node":"B","strict_prerequisite":True},{"id":"B-A","source_node":"B","target_node":"A","strict_prerequisite":True}]
+  self.assertEqual(evaluate_dependency_permission("DEP-02",edges,None)["decision"],"BLOCKED")
+if __name__=="__main__":unittest.main()
