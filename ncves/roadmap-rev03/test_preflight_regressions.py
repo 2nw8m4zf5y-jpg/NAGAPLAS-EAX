@@ -208,7 +208,7 @@ class GeneratedArtifactNamingTests(unittest.TestCase):
   self.assertEqual(sum(bool(x["independent_semantic_support_verified"]) for x in crosswalk["locators"]),0)
 
  def test_packet_locator_and_report_names_match_declared_revisions(self):
-  self.assertEqual(preflight.PACKET_FILENAME,"NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.5.json")
+  self.assertEqual(preflight.PACKET_FILENAME,"NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.6.json")
   self.assertEqual(preflight.LOCATOR_FILENAME,"NCVES_REV03_LOCATOR_SEMANTIC_REVIEW_v0.3.json")
   self.assertEqual(preflight.REPORT_FILENAME,"NCVES_REV03_AUTOMATED_PREFLIGHT_REPORT_v0.5.json")
 
