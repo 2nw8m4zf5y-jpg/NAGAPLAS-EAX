@@ -5,23 +5,23 @@ on:
     branches:
       - research/ncves-roadmap-rev02-20261217
     paths:
-      - "ncves/roadmap-rev03/run_preflight.py"
+      - "ncves/roadmap-rev03/run_preflight.py"\n      - "ncves/roadmap-rev03/**"
       - "ncves/roadmap-rev03/test_preflight_regressions.py"
       - "ncves/roadmap-rev03/functional_runner.py"
       - "ncves/engine/phase_gate.py"
       - "ncves/engine/component_namespace.py"
       - "ncves/engine/governance_controls.py"
-      - "ncves/roadmap-rev03/test_functional_runner.py"
+      - "ncves/roadmap-rev03/test_functional_runner.py"\n      - "ncves/roadmap-rev03/test_*.py"
       - "ncves/roadmap-rev03/test_ncgs_obligation_adapter.py"
       - "ncves/roadmap-rev03/test_ncgs_review_adapter.py"
       - "ncves/roadmap-rev03/materialize_ncgs_review_fixtures.py"
       - "ncves/roadmap-rev03/materialize_dep_blocker_fixtures.py"
       - "ncves/roadmap-rev03/test_dep_blocker_fixtures.py"
-      - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v0.6.json"
+      - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v0.8.json"
       - "ncves/roadmap-rev03/NCVES_REV03_OWNER_DECISION_EVIDENCE_MATRIX_v0.3.json"
       - "ncves/roadmap-rev02/NCVES_OWNER_DECISIONS_2026-12-17_v0.1.md"
       - "ncves/roadmap-rev02/NCVES_OWNER_DECISION_REGISTER_v0.3.md"
-      - "ncves/roadmap-rev03/NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v0.1.json"
+      - "ncves/roadmap-rev03/NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v0.1.json"\n      - "ncves/roadmap-rev03/NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v0.3.json"
       - "ncves/roadmap-rev03/materialize_remaining_fixtures.py"
       - "ncves/roadmap-rev03/test_remaining_adapters.py"
       - "ncves/roadmap-rev03/materialize_ncgs_obligation_fixtures.py"
@@ -88,8 +88,8 @@ jobs:
           --register ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json
           --fixture-root ncves/roadmap-rev03
           --evidence-root ncves/roadmap-rev03/generated-preflight/functional-evidence
-          --adapter-manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v0.6.json
-          --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.2.json
+          --adapter-manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v0.8.json
+          --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json
           --allow-partial
       - name: Execute all 250 frozen-record preflight cases
         run: python ncves/roadmap-rev03/run_preflight.py
