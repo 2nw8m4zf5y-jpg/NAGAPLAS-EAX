@@ -42,6 +42,23 @@ class PreflightRegressionTests(unittest.TestCase):
   self.assertEqual(inventory["invalid"],[])
   self.assertGreaterEqual(inventory["missing_concrete"],1)
 
+ def test_auditor_packet_generates_all_locator_records_without_inventing_missing_rationale(self):
+  preflight.Preflight.setUpClass()
+  packet,locreg=preflight.review_packet()
+  self.assertEqual(packet["test_count"],preflight.COUNT)
+  self.assertEqual(len(packet["tests"]),preflight.COUNT)
+  self.assertEqual(locreg["locator_count"],17)
+  self.assertEqual(locreg["content_integrity_verified"],17)
+  self.assertEqual(locreg["semantic_support_pending"],17)
+  self.assertEqual(locreg["independent_semantic_support_verified"],0)
+  self.assertEqual(packet["navigation_excerpt_missing_count"],0)
+  adv1=next(x for x in locreg["locators"] if x["test_id"]=="NCVES-RM-ADV-01")
+  adv2=next(x for x in locreg["locators"] if x["test_id"]=="NCVES-RM-ADV-02")
+  self.assertEqual(adv1["engineering_semantic_rationale_status"],"PROVIDED")
+  self.assertEqual(adv2["engineering_semantic_rationale_status"],"NOT_PROVIDED_SEPARATELY")
+  self.assertIsNone(adv2["engineering_semantic_rationale"])
+  self.assertTrue(adv2["current_candidate_rationale"])
+
 
  def test_owner_authorized_derived_matrices_match_successor_register(self):
   import json

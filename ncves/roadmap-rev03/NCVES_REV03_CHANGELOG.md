@@ -299,3 +299,12 @@ The frozen Master Test Register Rev0.3.2 and all 250 test definitions remain unc
 - v2.10 preflight run #190 on exact SHA `dcdc110e42170cd1e0a49c66ca851e73d965006f` passed all 79 roadmap regression tests. Registry integration ran 83 tests; 82 passed and one new assertion used the wrong Change Request identifier.
 - Read-back of the current v0.3.3 candidate and ODR-003 confirms the exact identifier is `NCVES-CR-REV033-FINDING-SOURCE-BINDING-001` (not the Phase-Gate binding request). Corrected only the test assertion; the candidate register and frozen Rev0.3.2 remain unchanged.
 - Manifest v2.11 refreshes the exact registry test, manifest-consuming tests and workflow pins. The 49-source inventory is preserved.
+
+
+## 2026-12-19 — Auditor packet generation and locator-review reporting, manifest v2.12
+
+- v2.11 preflight run #191 on exact SHA `e47ae13f20e47483dd9a022eca15a09d46b75f20` completed all 79 regression tests, all 83 registry integration tests, readiness, fixture materialization and the 250-case preflight step. The functional report recorded 85 SUT_EXECUTED, 17 CONTROL_OBSERVED and 148 SOURCE_CAPTURE_ONLY; independently verified remained 0.
+- Artifact inspection found that Auditor Review Packet v0.6 and Locator Semantic Review v0.3 were absent. Logs showed packet generation failed because 16 of 17 pinned locator crosswalk rows do not provide a separate `engineering_semantic_rationale` field. The previous report still said PASS and recorded zero locator counts, masking the failure.
+- Updated packet generation to preserve a missing rationale as `NOT_PROVIDED_SEPARATELY`, include the existing `current_candidate_rationale` separately, and never infer or fabricate semantic rationale. Removed the redundant pre-fixture packet-generation attempt.
+- Preflight now records packet/locator artifact statuses and generation errors, counts all 17 locator content-integrity checks and 17 pending independent semantic reviews, and fails closed if either review artifact or the functional report is missing. Independent semantic verification remains 0 until the Auditor completes it.
+- Added regression coverage for all 250 packet entries, 17 locator records, 17 pending semantic reviews, zero independent verdicts and explicit handling of the 16 missing rationale fields. Manifest v2.12 refreshes the exact runner, test and workflow pins; the 49-source inventory and frozen Rev0.3.2 register remain unchanged.
