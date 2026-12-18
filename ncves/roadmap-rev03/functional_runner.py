@@ -64,7 +64,7 @@ EXECUTION_MANIFEST_SCHEMA={
   "revision":{"type":"string","minLength":1},
   "source_pin_policy":{"type":"string","minLength":1},
   "bindings":{"type":"array","minItems":250,"maxItems":250,"items":{"type":"object","required":["test_id","adapter","execution_class"],"properties":{"test_id":{"type":"string","minLength":1},"adapter":{"type":"object","required":["module","callable"],"properties":{"module":{"type":"string","minLength":1},"callable":{"type":"string","minLength":1}}},"execution_class":{"enum":["SUT_EXECUTED","CONTROL_OBSERVED","SOURCE_CAPTURE_ONLY"]},"oracle":{"type":["object","null"]}}}},
-  "execution_class_counts":{"type":"object","required":["SUT_EXECUTED","CONTROL_OBSERVED","SOURCE_CAPTURE_ONLY"],"properties":{"SUT_EXECUTED":{"type":"integer","minimum":0},"CONTROL_OBSERVED":{"type":"integer","minimum":0},"SOURCE_CAPTURE_ONLY":{"type":"integer","minimum":0}},"additionalProperties":false},
+  "execution_class_counts":{"type":"object","required":["SUT_EXECUTED","CONTROL_OBSERVED","SOURCE_CAPTURE_ONLY"],"properties":{"SUT_EXECUTED":{"type":"integer","minimum":0},"CONTROL_OBSERVED":{"type":"integer","minimum":0},"SOURCE_CAPTURE_ONLY":{"type":"integer","minimum":0}},"additionalProperties":False},
   "implementation_source_pins":{"type":"object","minProperties":1,"additionalProperties":{"type":"string","pattern":"^[0-9a-f]{40}$"}},
   "regression_test_source_pins":{"type":"object","minProperties":1,"additionalProperties":{"type":"string","pattern":"^[0-9a-f]{40}$"}},
   "execution_configuration_source_pins":{"type":"object","minProperties":1,"additionalProperties":{"type":"string","pattern":"^[0-9a-f]{40}$"}}

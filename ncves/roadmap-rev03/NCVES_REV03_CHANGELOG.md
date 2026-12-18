@@ -213,3 +213,11 @@ The consolidated owner package now includes an explicit ACCEPT / REJECT / DEFER 
 - Appended §22.12 to Documents PR #8 with CI #66 and 250-case artifact integrity evidence.
 - Cross-repository sync record v0.2 and Auditor handoff v1.0 added.
 - No canonical NCGS or frozen Rev0.3.2 register changes; no NCVES completion claimed.
+
+
+## 2026-12-19 — NCVES preflight runner import and source-pin correction
+
+- Preserved failed preflight run #180 / attempt 2 on exact source SHA `b7ce3246da167a7032efc2deffc4f9a1bee64d1d`. The hosted Runner was allocated and checkout/dependency setup completed; six regression modules then failed to import because `functional_runner.py` used the JSON token `false` as a Python literal in the in-memory JSON Schema definition.
+- Corrected the Python boolean to `False` and added a regression that asserts the schema retains the boolean value and rejects an unexpected execution-class count property.
+- Source-pin audit found 46/47 existing manifest v2.1 pins matched; the workflow pin was stale. The regression also exposed a stale hard-coded pin count (45 rather than the actual 47). Successor manifest v2.2 refreshes the exact runner, test and workflow pins and the regression expects all 47 pins. The frozen Master Test Register Rev0.3.2 remains unchanged.
+- A fresh exact-SHA CI run is required. No functional-case execution or independent Auditor verdict is claimed by this correction record.
