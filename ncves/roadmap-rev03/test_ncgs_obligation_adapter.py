@@ -55,7 +55,7 @@ class NCGSObligationObservationTests(unittest.TestCase):
         record = next(item for item in register["tests"] if item["test_id"] == "NCVES-RM-NCGS-OBL-0001")
         atomization = json.loads((ROADMAP / "NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION.json").read_text(encoding="utf-8"))
         candidate = next(item for item in atomization["candidates"] if item["test_id"] == record["test_id"])
-        source_lines = (ROADMAP / "sources" / "SRC-NCGS-REV0.3.2.md").read_text(encoding="utf-8").split("\\n")
+        source_lines = (ROADMAP / "sources" / "SRC-NCGS-REV0.3.2.md").read_text(encoding="utf-8").split("\n")
         corrupted = json.loads(json.dumps(candidate))
         corrupted["atom_ids"] = []
         result = analyze_obligation_candidate(record, corrupted, source_lines)
