@@ -216,7 +216,7 @@ def observe_remaining(record:dict[str,Any],fixture:dict[str,Any])->dict[str,Any]
             for path,sha in {**cross["test_modules"],**cross["engine_modules"]}.items():
                 if git_blob_sha((REPO_ROOT/path).read_bytes())!=sha:raise ValueError(f"mapped engine/test source changed: {path}")
             results=[run_method(x) for x in selectors]
-            if not all(x["assertions_passed"] and x["tests_run"]==1 for x in results):raise AssertionError(f"{record['test_id']} mapped engine method failed")
+            if not all(x["assertions_passed"] and x["tests_run"]==1 for x in results):raise AssertionError(f"{record['test_id']} mapped engine method failed: {json.dumps(results,ensure_ascii=False,sort_keys=True)}")
             return {**base,"execution_class":"SUT_EXECUTED","scope":"ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_NOT_FULL_AC_ACCEPTANCE","exact_ncgs_ac_line":line,"method_results":results,"mapping_review":"PENDING_INDEPENDENT_AUDITOR"}
         blocker=p.get("blocked_precondition",{})
         if not blocker.get("reason"):raise ValueError("AC fixture lacks source-grounded blocked precondition")
