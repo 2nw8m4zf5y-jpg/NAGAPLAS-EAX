@@ -1,0 +1,18 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261218-engineer-gigachat-user-0155",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261218-ncves-gigachat-0155",
+  "sequence": 155,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-18T20:11:45.114Z",
+  "previous_record_id": "rec-20261218-engineer-followup-assistant-0154",
+  "previous_record_blob_sha": "8adb0a38cb78a9d97d192fa92cfe90009f9ce00b",
+  "content_format": "text/markdown",
+  "content": "[$nagaplas-engineering-assistant](app://plugins_6b11b626bd048191996b666340cee27c) ИСправь все это используя gigachat как независимого аудитора\n\n- 250/250 текущих функциональных исполнений: не подтверждены.\n- Независимые oracle verdicts: **0/250**. Есть одна регистрация oracle для DEP-01, но это ещё не выполненная независимая проверка.\n- 17 locator claims: 16 имеют source-semantic support, 1 остаётся PARTIAL; функциональных verdicts — 0.\n- NCGS: 138/138 candidate source anchors и 281 уникальный active atom подтверждены как исходные записи, но семантическая верификация не закрыта: 0/138 candidate verdicts и 0/281 atom verdicts.\n- DEP-01: oracle подготовлен и зарегистрирован, SUT-vs-oracle execution не подтверждён.\n- DEP-02: 0/19 сценариев подтверждены как исполненные на remediation SHA.\n- DEP-03: 0/14 corruption variants подтверждены как исполненные на remediation SHA.\n- Lifecycle: 10/10 текущих случаев ещё не имеют подтверждённого полного execution evidence.\n- Начинай!",
+  "attachment_refs": [],
+  "redactions": []
+}
