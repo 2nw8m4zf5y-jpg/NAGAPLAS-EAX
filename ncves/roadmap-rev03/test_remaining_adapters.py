@@ -91,6 +91,8 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
    payload=json.loads(path.read_text(encoding="utf-8"))["payload"];edges=payload["edges"];valid=payload["source_edge_provenance"]
    decision=payload["explicit_owner_decision"]
    validate_dep03_source_edge_provenance(edges,valid,decision["decision_id"],decision["source_blob_sha"])
+   self.assertTrue(all(x["decision_record_ref"]==decision["decision_id"] for x in valid))
+   self.assertTrue(all(x["decision_record_blob_sha"]==decision["source_blob_sha"] for x in valid))
    mutations=[
     [],
     [valid[0]],
