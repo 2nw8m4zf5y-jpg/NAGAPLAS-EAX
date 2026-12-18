@@ -4,7 +4,7 @@ import argparse,hashlib,json,re
 from pathlib import Path
 from typing import Any
 ROOT_REL=Path("ncves/roadmap-rev03")
-PINS={"register":"d741c5604ab8c32c03fa821eda8a22b6624bafe9","frozen":"92368014d371a1a1ac90daca9be4af2d2c8762c6","roadmap":"26466bc925c9cf2a4781671024bd00344413a4fe","ngcs":"2eab2b84e087d60aba96e736aa000d7ae119d95d","phase":"9c203d4d1f5612e6d57e73712152ca579c88affd","v1":"cdd575404e3501025fb6ebb32f206177e1c6e140","v2":"ca403eef0038da3d074d17f020893925d98ba2b2","audit":"4e90855f1923f4f8ba47f6d3d836f3400c7a62c3","owner":"a2d29fe985b9d06b502cf9aeb9a525a51e307961","owner003":"73a920f2729572bf9a59a829b7b83ae72703a522","owner001":"a6771548737126a3d2919cd195610a3bb2870f7c","matrix":"2bd004333110e6945f70b1e60fd5f8975dcc58ee","odr_decisions":"42ef98df0eb228afe94e894b15cede3f156f41af","odr_register":"6b845391b3d0732965ce1de2c5d063d5b6f049b1","findings":"3fd1f9e7d2e037b327539fccc1e95f2e1b421b9a","crosswalk":"c59d39a4e08cc5e335241169eabc03492d0f0576"}
+PINS={"register":"d741c5604ab8c32c03fa821eda8a22b6624bafe9","frozen":"92368014d371a1a1ac90daca9be4af2d2c8762c6","roadmap":"26466bc925c9cf2a4781671024bd00344413a4fe","ngcs":"2eab2b84e087d60aba96e736aa000d7ae119d95d","phase":"9c203d4d1f5612e6d57e73712152ca579c88affd","baseline":"d6afa98f967a3fe2fa60ba14df8ce8f62b092217","phase00_snapshot":"2d62690f9e06d86066db275ee783c681de45a3d2","v1":"cdd575404e3501025fb6ebb32f206177e1c6e140","v2":"ca403eef0038da3d074d17f020893925d98ba2b2","audit":"4e90855f1923f4f8ba47f6d3d836f3400c7a62c3","owner":"a2d29fe985b9d06b502cf9aeb9a525a51e307961","owner003":"73a920f2729572bf9a59a829b7b83ae72703a522","owner001":"a6771548737126a3d2919cd195610a3bb2870f7c","matrix":"2bd004333110e6945f70b1e60fd5f8975dcc58ee","odr_decisions":"42ef98df0eb228afe94e894b15cede3f156f41af","odr_register":"6b845391b3d0732965ce1de2c5d063d5b6f049b1","findings":"3fd1f9e7d2e037b327539fccc1e95f2e1b421b9a","crosswalk":"c59d39a4e08cc5e335241169eabc03492d0f0576"}
 def blob(data:bytes)->str:return hashlib.sha1(b"blob "+str(len(data)).encode("ascii")+b"\0"+data).hexdigest()
 def canon(v:Any)->bytes:return json.dumps(v,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode("utf-8")
 def checked(root:Path,path:str,sha:str)->str:
@@ -43,7 +43,7 @@ def gate_cases(owner:bool):
  return [{"case_id":"pass","input":good,"expected_decision":"BLOCKED"},{"case_id":"fail","input":fail,"expected_decision":"FAIL"},{"case_id":"blocked","input":blocked,"expected_decision":"BLOCKED"}]
 def build_fixtures(repo_root:Path,fixture_root:Path):
  repo_root=repo_root.resolve();fixture_root=fixture_root.resolve();base=repo_root/ROOT_REL
- paths={"register":"NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json","frozen":"NCVES_REV03_MASTER_TEST_REGISTER.json","roadmap":"sources/SRC-NCVES-REV03.md","ngcs":"sources/SRC-NCGS-REV0.3.2.md","phase":"sources/SRC-NCVES-PHASE-GATE-SPEC-v0.2.md","v1":"sources/SRC-NCVES-MANDATE-V1.0.md","v2":"sources/SRC-NCVES-MANDATE-V2.2.md","audit":"sources/SRC-NCVES-REV02-AUDIT.md","owner":"NCVES-REV033-OWNER-DECISION-RECORD-002.md","owner003":"NCVES-REV033-OWNER-DECISION-RECORD-003.md","owner001":"NCVES-REV033-OWNER-DECISION-RECORD-001.md","matrix":"NCVES_REV03_OWNER_DECISION_EVIDENCE_MATRIX_v0.5.json","odr_decisions":"../roadmap-rev02/NCVES_OWNER_DECISIONS_2026-12-17_v0.1.md","odr_register":"../roadmap-rev02/NCVES_OWNER_DECISION_REGISTER_v0.3.md","findings":"NCVES_REV03_FINDINGS_CORRECTION_REGISTER_v0.1.json","crosswalk":"NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v0.4.json"}
+ paths={"register":"NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json","frozen":"NCVES_REV03_MASTER_TEST_REGISTER.json","roadmap":"sources/SRC-NCVES-REV03.md","ngcs":"sources/SRC-NCGS-REV0.3.2.md","phase":"sources/SRC-NCVES-PHASE-GATE-SPEC-v0.2.md","baseline":"../roadmap-rev02/NCVES_RM_SOURCE_BASELINE_v0.3.json","phase00_snapshot":"sources/NCVES_RM_PHASE00_SOURCE_RECOVERY_SNAPSHOT_v0.1.json","v1":"sources/SRC-NCVES-MANDATE-V1.0.md","v2":"sources/SRC-NCVES-MANDATE-V2.2.md","audit":"sources/SRC-NCVES-REV02-AUDIT.md","owner":"NCVES-REV033-OWNER-DECISION-RECORD-002.md","owner003":"NCVES-REV033-OWNER-DECISION-RECORD-003.md","owner001":"NCVES-REV033-OWNER-DECISION-RECORD-001.md","matrix":"NCVES_REV03_OWNER_DECISION_EVIDENCE_MATRIX_v0.5.json","odr_decisions":"../roadmap-rev02/NCVES_OWNER_DECISIONS_2026-12-17_v0.1.md","odr_register":"../roadmap-rev02/NCVES_OWNER_DECISION_REGISTER_v0.3.md","findings":"NCVES_REV03_FINDINGS_CORRECTION_REGISTER_v0.1.json","crosswalk":"NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v0.4.json"}
  texts={k:checked(repo_root,str(ROOT_REL/v),PINS[k]) for k,v in paths.items()}
  reg=json.loads(texts["register"]);matrix=json.loads(texts["matrix"]);cross=json.loads(texts["crosswalk"])
  if len(reg["tests"])!=250 or cross["register_blob_sha"]!=PINS["register"]:raise ValueError("frozen register/crosswalk identity mismatch")
@@ -51,7 +51,7 @@ def build_fixtures(repo_root:Path,fixture_root:Path):
  road_lines=texts["roadmap"].splitlines();ng_lines=texts["ngcs"].splitlines()
  source_paths={"SRC-NCVES-REV03":"sources/SRC-NCVES-REV03.md","SRC-NCGS-REV0.3.2":"sources/SRC-NCGS-REV0.3.2.md","SRC-NCVES-PHASE-GATE-SPEC-v0.2":"sources/SRC-NCVES-PHASE-GATE-SPEC-v0.2.md","SRC-NCVES-MANDATE-V1.0":"sources/SRC-NCVES-MANDATE-V1.0.md","SRC-NCVES-MANDATE-V2.2":"sources/SRC-NCVES-MANDATE-V2.2.md","SRC-NCVES-REV02-AUDIT":"sources/SRC-NCVES-REV02-AUDIT.md"}
  source_pins={sid:{"path":str(ROOT_REL/path),"blob_sha":sha} for sid,path,sha in [("SRC-NCVES-REV03",source_paths["SRC-NCVES-REV03"],PINS["roadmap"]),("SRC-NCGS-REV0.3.2",source_paths["SRC-NCGS-REV0.3.2"],PINS["ngcs"]),("SRC-NCVES-PHASE-GATE-SPEC-v0.2",source_paths["SRC-NCVES-PHASE-GATE-SPEC-v0.2"],PINS["phase"]),("SRC-NCVES-MANDATE-V1.0",source_paths["SRC-NCVES-MANDATE-V1.0"],PINS["v1"]),("SRC-NCVES-MANDATE-V2.2",source_paths["SRC-NCVES-MANDATE-V2.2"],PINS["v2"]),("SRC-NCVES-REV02-AUDIT",source_paths["SRC-NCVES-REV02-AUDIT"],PINS["audit"])]}
- controls={k:{"path":str(ROOT_REL/paths[k]),"blob_sha":PINS[k]} for k in ("owner","owner003","owner001","matrix","findings","crosswalk","odr_decisions","odr_register")}
+ controls={k:{"path":str(ROOT_REL/paths[k]),"blob_sha":PINS[k]} for k in ("owner","owner003","owner001","matrix","findings","crosswalk","odr_decisions","odr_register","baseline","phase00_snapshot")}
  targets=[x for x in reg["tests"] if "{" in x.get("fixture","") or x["test_id"] in {"NCVES-RM-DEP-02","NCVES-RM-DEP-03"}]
  if len(targets)!=84:raise ValueError(f"expected 82 templates + DEP-02/03; got {len(targets)}")
  out=[]
@@ -61,7 +61,11 @@ def build_fixtures(repo_root:Path,fixture_root:Path):
    n=tid.rsplit("-",1)[1]
    if fam=="PHASE":
     sec=section(texts["phase"],rf"^###\s+PH-{n}\s+—")
-    p.update(phase_id=f"PH-{n}",spec_section={"source_blob_sha":PINS["phase"],"status":"DRAFT / NOT APPROVED","text":sec},scenario_cases=phase_cases("owner decision" in sec.lower()))
+    p.update(phase_id=f"PH-{n}",spec_section={"source_blob_sha":PINS["phase"],"status":"DRAFT / NOT APPROVED","text":sec})
+    if n=="00":
+     p.update(phase_recovery_snapshot=json.loads(texts["phase00_snapshot"]),phase_recovery_snapshot_blob_sha=PINS["phase00_snapshot"],phase_recovery_snapshot_path=str(ROOT_REL/paths["phase00_snapshot"]))
+    else:
+     p["scenario_cases"]=phase_cases("owner decision" in sec.lower())
    else:
     gid=f"ROADMAP-GATE-{n}";sec=section(texts["phase"],rf"^###\s+{gid}\s+—")
     p.update(gate_id=gid,spec_section={"source_blob_sha":PINS["phase"],"status":"DRAFT / NOT APPROVED","text":sec},scenario_cases=gate_cases("owner decision" in sec.lower()))

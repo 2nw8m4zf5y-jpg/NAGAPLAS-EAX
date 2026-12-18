@@ -2622,7 +2622,7 @@
     "ncves/roadmap-rev03/adapters/dep01.py": "0350f1888794d642e9499dfc06aed58c70e89ecc",
     "ncves/roadmap-rev03/adapters/ncgs_obligation.py": "66937984314c9497536c120012d65d95b8f4fa33",
     "ncves/roadmap-rev03/adapters/ncgs_review.py": "049d04403502b82a1ac5c04dc4307a4527e705f9",
-    "ncves/roadmap-rev03/adapters/remaining.py": "2719e36561880c82a5b389a9c82731861c405e80",
+    "ncves/roadmap-rev03/adapters/remaining.py": "c2ae327388fc201c65727731446ff2b08c0ac280",
     "ncves/engine/ncgs_requirement_analysis.py": "69bdafb05cbc3ad4630a99aceb08e1b88fff7d04",
     "ncves/engine/adversarial_controls.py": "b47fa78bdef2280c0cc80d93eee7bc07dbc9c703",
     "ncves/engine/phase_gate.py": "ffe81bcf89daee2691a49f976f278e3e2a0261f1",
@@ -2636,7 +2636,7 @@
     "ncves/roadmap-rev03/functional_runner.py": "48e935d0ac057ba20ab7c383409ad5cc6dad1839",
     "ncves/engine/locator_semantics.py": "c46d97c7e34006bfcd8d55c878fd95917484b185",
     "ncves/roadmap-rev03/run_preflight.py": "16f85d368c5d56f46f8d08b693c9fe7afa93715f",
-    "ncves/roadmap-rev03/materialize_remaining_fixtures.py": "efc68568d806fbb8769583e839840c379c7aab75",
+    "ncves/roadmap-rev03/materialize_remaining_fixtures.py": "ae081964988661371b030d8759b6328db2418047",
     "ncves/roadmap-rev03/materialize_ncgs_review_fixtures.py": "c3b8f7eae499717585617c1f93a310de0994a0aa",
     "ncves/roadmap-rev03/materialize_dep_blocker_fixtures.py": "a2dc23e8a7349de58ef961e3a735185b623df86d"
   },
@@ -2644,7 +2644,7 @@
     "ncves/roadmap-rev03/test_functional_runner.py": "19e065627c995236633225fc542cc4557953e32f",
     "ncves/roadmap-rev03/test_ncgs_obligation_adapter.py": "119ce491765a8a68bc667bb8706b667de402a056",
     "ncves/roadmap-rev03/test_ncgs_review_adapter.py": "331314905ecc200bd3f3c4546c040887a91c96e7",
-    "ncves/roadmap-rev03/test_remaining_adapters.py": "e6720685451c743cd5faeefdbe76aa64cbdf7ab9",
+    "ncves/roadmap-rev03/test_remaining_adapters.py": "ad2c46a79b492e223b9dda2c80fb923e87651abb",
     "ncves/roadmap-rev03/test_preflight_regressions.py": "fcdbf060179bccbe0bfe785f30d337482d2e92ad",
     "ncves/tests/test_ncgs_conformance.py": "1798299cc6697c5efce551d377874da09cd32540",
     "ncves/tests/test_registry.py": "9dae89af0ccb77b21a30276b928c921536fee20a",
@@ -2667,7 +2667,9 @@
     "ncves/roadmap-rev03/NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v0.4.json": "c59d39a4e08cc5e335241169eabc03492d0f0576",
     "ncves/roadmap-rev03/NCVES_REV03_OWNER_DECISION_EVIDENCE_MATRIX_v0.5.json": "2bd004333110e6945f70b1e60fd5f8975dcc58ee",
     "ncves/roadmap-rev03/NCVES_REV03_LOCATOR_ENGINEERING_CROSSWALK_v0.2.json": "1183654fc6a2bf8aba8f886a20b8e4daa5c2803e",
-    "ncves/roadmap-rev03/NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.6.json": "57ac30b84186660f2d47f8d3dbc636edb520a420"
+    "ncves/roadmap-rev03/NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.6.json": "57ac30b84186660f2d47f8d3dbc636edb520a420",
+    "ncves/roadmap-rev02/NCVES_RM_SOURCE_BASELINE_v0.3.json": "d6afa98f967a3fe2fa60ba14df8ce8f62b092217",
+    "ncves/roadmap-rev03/sources/NCVES_RM_PHASE00_SOURCE_RECOVERY_SNAPSHOT_v0.1.json": "2d62690f9e06d86066db275ee783c681de45a3d2"
   },
   "locator_semantic_assessment": {
     "crosswalk_path": "ncves/roadmap-rev03/NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.5.json",

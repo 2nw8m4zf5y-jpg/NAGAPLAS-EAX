@@ -53,6 +53,26 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
     fixture=json.loads(path.read_text());tid=fixture["test_id"];record=records[tid];runner.validate_fixture(record,fixture)
     adapter_evidence_root=Path(directory)/"adapter-evidence"
     observation=observe_remaining(record,fixture,execution_context={"evidence_root":str(adapter_evidence_root),"execution_id":tid})
+    if tid=="NCVES-RM-PHASE-00":
+     self.assertEqual(observation["scope"],"PH-00_SOURCE_RECOVERY_AND_FAIL_CLOSED_CLOSURE_PROBE")
+     self.assertEqual(observation["case_decision"],"PASS")
+     self.assertEqual(observation["phase_acceptance"],"BLOCKED")
+     self.assertEqual(observation["source_baseline"]["source_record_count"],10)
+     self.assertEqual(observation["source_baseline"]["retrieval_verified_count"],10)
+     self.assertEqual(observation["evidence_intake"]["lifecycle_records"]["status"],"UNKNOWN / NOT VERIFIED")
+     self.assertEqual(observation["drift_report"]["source_set_reconciliation"]["status"],"UNDERSPECIFIED")
+     self.assertEqual(observation["phase_gate_closure_attempt"]["actual"]["decision"],"BLOCKED")
+     self.assertTrue(observation["phase_gate_closure_attempt"]["assertion_passed"])
+     self.assertIn("PR162_BASE_SHA_DRIFT",observation["blockers"])
+     self.assertIn("LIFECYCLE_RECORDS_UNKNOWN",observation["blockers"])
+     self.assertEqual({x["number"] for x in observation["evidence_intake"]["pull_requests"]},{8,162,163})
+     self.assertTrue(next(x for x in observation["evidence_intake"]["pull_requests"] if x["number"]==8)["base_matches"])
+     self.assertFalse(next(x for x in observation["evidence_intake"]["pull_requests"] if x["number"]==162)["base_matches"])
+     self.assertTrue(next(x for x in observation["evidence_intake"]["pull_requests"] if x["number"]==163)["base_matches"])
+     corrupted=json.loads(json.dumps(fixture))
+     corrupted["payload"]["phase_recovery_snapshot"]["source_records"][0]["observed_blob_sha"]="0"*40
+     with self.assertRaisesRegex(ValueError,"fixture snapshot differs from its pinned source artifact"):
+      observe_remaining(record,corrupted,execution_context={"evidence_root":str(adapter_evidence_root),"execution_id":"PH00-TAMPERED-SNAPSHOT"})
     if tid=="NCVES-RM-DEP-02":
      self.assertEqual(observation["scc"],[])
      self.assertEqual(observation["stage_plan"]["stage_order"],["A0","B","A1"])
@@ -110,6 +130,9 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
     self.assertEqual(result["execution_class"],expected_class,msg=f"{tid}: {result}")
     self.assertEqual(result["functional_execution"],expected_execution,msg=f"{tid}: {result}")
     self.assertEqual(result["disposition"],expected_disposition,msg=tid)
+    if tid=="NCVES-RM-PHASE-00":
+     self.assertEqual(result["functional_execution"],"EXECUTED")
+     self.assertEqual(result["disposition"],"EXECUTED_PENDING_INDEPENDENT_ORACLE")
     evidence=json.loads(Path(result["evidence_path"]).read_text())
     if tid.startswith("NCVES-RM-FINDING-") and evidence["observation"]["source_excerpt_status"]=="EXACT_ROADMAP_EXCERPT_FOUND":
      corrected=next(x for x in evidence["observation"]["lifecycle_scenarios"] if x["variant"]=="corrected")
