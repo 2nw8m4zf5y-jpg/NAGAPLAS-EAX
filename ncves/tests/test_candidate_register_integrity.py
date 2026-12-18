@@ -94,12 +94,18 @@ class CandidateRegisterIntegrityTests(unittest.TestCase):
         self.assertEqual(self.candidate["change_control"]["authorized_decision"], "PENDING_OWNER_DECISION")
 
     def test_reclassification_does_not_claim_execution_or_independent_verification(self):
-        affected = {x["test_id"] for x in self.matrix["tests"]
-                    if x["candidate_readiness_category"] == "F_AUDITOR_VERIFICATION_REQUIRED"}
-        for row in self.matrix["tests"]:
-            if row["test_id"] in affected:
-                self.assertEqual(row["execution_status"], "NOT EXECUTED")
-                self.assertEqual(row["independent_verification_status"], "NOT VERIFIED")
+        affected = ({f"NCVES-RM-PHASE-{i:02}" for i in range(14)}
+                    | {f"NCVES-RM-GATE-{i:02}" for i in range(1, 8)}
+                    | {"NCVES-RM-GOV-001", "NCVES-RM-GOV-002", "NCVES-RM-GOV-003"})
+        rows = {x["test_id"]: x for x in self.matrix["tests"]}
+        for test_id in affected:
+            row = rows[test_id]
+            self.assertEqual(row["candidate_readiness_category"], "F_AUDITOR_VERIFICATION_REQUIRED")
+            self.assertEqual(row["execution_status"], "NOT EXECUTED")
+            self.assertEqual(row["independent_verification_status"], "NOT VERIFIED")
+        for i in range(8, 13):
+            self.assertEqual(rows[f"NCVES-RM-GATE-{i:02}"]["candidate_readiness_category"],
+                             "D_EXTERNAL_CAPABILITY_BLOCKED")
         self.assertEqual(self.candidate["execution_summary"]["functional_execution_status"],
                          "UNCHANGED; this change does not execute tests")
 
