@@ -226,3 +226,15 @@ The consolidated package explicitly requests an owner disposition for the four-r
 - DEP-02 observation: `generated-preflight/functional-evidence/NCVES-RM-DEP-02.json`, SHA-256 `764d800015d419a185dfe3115690c2f8384bbd4eb262ac9446d5512d8498b8df`.
 - DEP-03 observation: `generated-preflight/functional-evidence/NCVES-RM-DEP-03.json`, SHA-256 `aa78a450f92c3defdc63b4276ace759382c8a04aa168cf8f8fe951e8443d28a3`.
 - All functional observations remain pending independent Auditor verification; no PASS/FAIL is issued.
+
+
+## CI Run #51 — DEP edge metadata, provenance and staged execution guards
+
+- Engineering remediation report: `ncves/roadmap-rev03/NCVES_REV033_DEP_REMEDIATION_REPORT_v0.1.md`.
+- Auditor handoff: `ncves/roadmap-rev03/NCVES_REV03_ENGINEERING_TO_AUDITOR_HANDOFF_v0.7.md`.
+- CI evidence: `ncves/roadmap-rev03/NCVES_REV03_CI_EVIDENCE_RUN_51_v0.1.md`.
+- Tested implementation SHA: `116970806a89b029f398b2fc3bba032c068bbc42`; CI #51 SUCCESS, 52/52 regressions, 80/80 registry integration, 250/250 structural preflight, 250/250 SUT observations EXECUTED_PENDING_INDEPENDENT_ORACLE.
+- Artifact ID 17206956743; ZIP SHA-256 `327b1857c06480efec06a4ed4143139c86d2a253e6d5e2fa8f73e796d3085700`; downloaded ZIP digest independently matched.
+- AUD-DEP-01/02/03 engineering regression evidence is recorded. Independent Auditor verification remains pending.
+- 250-case independent verification remains 0/250. Locator content integrity is 17/17; independent semantic support remains 0/17.
+- Canonical Documents, NCGS, frozen register and `main` remain unchanged; PR #163 remains OPEN / DRAFT / NOT MERGED.
