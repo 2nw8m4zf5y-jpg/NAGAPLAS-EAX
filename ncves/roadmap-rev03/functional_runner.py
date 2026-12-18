@@ -2,11 +2,14 @@ from __future__ import annotations
 import argparse, hashlib, importlib, json, os, re, sys
 from datetime import datetime, timezone
 from pathlib import Path
-from ncves.engine.phase_gate import git_blob_sha
 from typing import Any, Callable
 
+# Direct script execution sets sys.path[0] to this nested directory, not the
+# repository root. Add the root before importing the ncves namespace package.
 REPOSITORY_ROOT=Path(__file__).resolve().parents[2]
 if str(REPOSITORY_ROOT) not in sys.path: sys.path.insert(0,str(REPOSITORY_ROOT))
+
+from ncves.engine.phase_gate import git_blob_sha
 
 RUNNER_VERSION="0.3.0"
 REQUIRED_FIXTURE_FIELDS={"fixture_id","test_id","source_revision","purpose","preconditions","expected_observation","oracle_id","payload","payload_sha256"}
