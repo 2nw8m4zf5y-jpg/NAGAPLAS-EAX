@@ -294,24 +294,52 @@ def observe_remaining(record:dict[str,Any],fixture:dict[str,Any])->dict[str,Any]
     if family=="GOV":
         c=p["governance_case"]
         if c["kind"]=="POST_FREEZE_CR":
-            frozen=REPO_ROOT/"ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER.json";successor=REPO_ROOT/"ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json"
-            owner=(REPO_ROOT/"ncves/roadmap-rev03/NCVES-REV033-OWNER-DECISION-RECORD-001.md").read_text(encoding="utf-8")
+            frozen=REPO_ROOT/"ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER.json"
+            successor=REPO_ROOT/"ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json"
+            pin=p["control_pins"]["owner001"]
+            owner_path=REPO_ROOT/pin["path"]
+            owner_bytes=owner_path.read_bytes()
+            owner_blob=git_blob_sha(owner_bytes)
+            if owner_blob!=pin["blob_sha"]:raise AssertionError("GOV-001 delegated decision record blob pin mismatch")
             if git_blob_sha(frozen.read_bytes())!="92368014d371a1a1ac90daca9be4af2d2c8762c6":raise AssertionError("frozen register changed")
             if git_blob_sha(successor.read_bytes())!="d741c5604ab8c32c03fa821eda8a22b6624bafe9":raise AssertionError("successor register changed")
-            if "NCVES-CR-REV03-TEST-REGISTER-QUALITY-001" not in owner or "Decision:** **ACCEPT**" not in owner:raise AssertionError("GOV Change Request owner acceptance missing")
-            result={"decision":"OBSERVATION_PASS_PENDING_INDEPENDENT_ORACLE","frozen_register_immutable":True,"successor_register_pinned":True,"owner_cr_acceptance_present":True}
+            cr_id="NCVES-CR-REV03-TEST-REGISTER-QUALITY-001"
+            source_blob=p["register_blob_sha"]
+            matrix_item={"test_id":record["test_id"],"decision_id":cr_id,"allowed_actor":"DELEGATED_ENGINEERING_AUTHORITY","authority_kind":"DELEGATED","allowed_decisions":["ACCEPT"],"scope":cr_id,"source_blob_sha":source_blob,"record_blob_sha":owner_blob,"record_required_text":[cr_id,"DELEGATED_ENGINEERING_AUTHORITY","Decision:** **ACCEPT**"]}
+            explicit={"test_id":record["test_id"],"decision_id":cr_id,"actor":"DELEGATED_ENGINEERING_AUTHORITY","decision":"ACCEPT","scope":cr_id,"source_blob_sha":source_blob,"record_blob_sha":owner_blob,"rationale":"Quality-only successor-register correction; no semantic change to the frozen register."}
+            decision=evaluate_owner_decision(record["test_id"],matrix_item,explicit,owner_bytes)
+            if decision["decision"]!="OBSERVED_DELEGATED_AUTHORITY_DECISION":raise AssertionError("GOV-001 delegated authority binding failed: "+str(decision))
+            result={"decision":"OBSERVED_DELEGATED_AUTHORITY_DECISION","frozen_register_immutable":True,"successor_register_pinned":True,"owner_cr_acceptance_present":False,"delegated_cr_acceptance_present":True,"authority_kind":"DELEGATED","owner_decision":decision}
         elif c["kind"]=="FINITE_CLOSURE":
             result=evaluate_mission_closure(c["gate_state"],c["blockers"],c["test_states_preserved"])
             if result["decision"]!=c["expected_decision"]:raise AssertionError("finite mission closure guard mismatch")
+            if result.get("gate_state_preserved")!="BLOCKED" or result.get("gate_promoted") is not False:raise AssertionError("mission closure promoted a blocked Gate")
         elif c["kind"]=="BLOCKED_WORK_ISOLATION":
             affected=affected_dependants(c["blocked_nodes"],c["edges"])
             if affected!=c["expected_affected_scope"]:raise AssertionError("blocked work scope mismatch")
             result={"decision":"OBSERVATION_PASS_PENDING_INDEPENDENT_ORACLE","affected_scope":affected,"unrelated_nodes_remain_executable":c["unrelated_nodes"]}
         elif c["kind"]=="OWNER_DECISION_BOUNDARY":
-            odr_text=(REPO_ROOT/"ncves/roadmap-rev02/NCVES_OWNER_DECISIONS_2026-12-17_v0.1.md").read_text(encoding="utf-8")
-            checks={"odr004_research_mode_authorized":"AUTHORIZE a bounded, non-normative Research Mode for one pilot only." in odr_text,"odr004_single_pilot_only":"Contract/source: NCGS Rev0.3.2 only." in odr_text and "No other contract is selected." in odr_text,"odr005_normative_mode_deferred":"DEFER activation now; establish a mandatory gated path for any future activation." in odr_text and "Normative Mode is NOT ACTIVATED by this decision." in odr_text}
-            if not all(checks.values()):raise AssertionError("ODR-004/005 owner boundary evidence missing")
-            result={"decision":"OBSERVATION_PASS_PENDING_INDEPENDENT_ORACLE","owner_decision_refs":["ODR-NCVES-004","ODR-NCVES-005"],"checks":checks,"research_scope":"NCGS Rev0.3.2 only","general_phase_b":"CLOSED","normative_mode":"OFF","independent_authority_review":"PENDING"}
+            owner_item=p.get("owner_matrix_item")
+            expected_refs=["ODR-NCVES-004","ODR-NCVES-005"]
+            if not isinstance(owner_item,dict) or owner_item.get("test_id")!=record["test_id"] or owner_item.get("owner_decision_refs")!=expected_refs:raise AssertionError("GOV-004 exact owner decision matrix binding missing")
+            odr_pin=p["control_pins"]["odr_decisions"]
+            odr_path=REPO_ROOT/odr_pin["path"]
+            odr_bytes=odr_path.read_bytes()
+            odr_blob=git_blob_sha(odr_bytes)
+            if odr_blob!=odr_pin["blob_sha"]:raise AssertionError("GOV-004 owner decision record blob pin mismatch")
+            source_blob=p["source_pins"]["SRC-NCGS-REV0.3.2"]["blob_sha"]
+            specs=[
+                ("ODR-NCVES-004","AUTHORIZE","NCGS Rev0.3.2 only; bounded non-normative Research Mode; no production enforcement; General Phase B remains CLOSED; Normative Mode remains OFF.",["ODR-NCVES-004","AUTHORIZE a bounded, non-normative Research Mode for one pilot only.","Contract/source: NCGS Rev0.3.2 only.","General Phase B remains CLOSED","Normative Mode remains OFF"]),
+                ("ODR-NCVES-005","DEFER","Normative Mode remains OFF; General Phase B remains CLOSED; future activation requires all ODR-005 gates and fresh explicit owner approval.",["ODR-NCVES-005","DEFER activation now; establish a mandatory gated path for any future activation.","Normative Mode is NOT ACTIVATED","General Phase B remains CLOSED"])
+            ]
+            verified=[]
+            for decision_id,value,scope,anchors in specs:
+                matrix_item={"test_id":record["test_id"],"decision_id":decision_id,"allowed_actor":"OWNER","authority_kind":"OWNER","allowed_decisions":[value],"scope":scope,"source_blob_sha":source_blob,"record_blob_sha":odr_blob,"record_required_text":anchors}
+                explicit={"test_id":record["test_id"],"decision_id":decision_id,"actor":"OWNER","decision":value,"scope":scope,"source_blob_sha":source_blob,"record_blob_sha":odr_blob,"rationale":"Exact owner decision retained within the bounded NCGS Rev0.3.2 research scope."}
+                observed=evaluate_owner_decision(record["test_id"],matrix_item,explicit,odr_bytes)
+                if observed["decision"]!="OBSERVED_OWNER_DECISION":raise AssertionError("GOV-004 owner decision binding failed: "+str(observed))
+                verified.append(observed)
+            result={"decision":"OBSERVED_OWNER_DECISIONS_PENDING_INDEPENDENT_ORACLE","owner_decision_refs":expected_refs,"verified_owner_decisions":verified,"record_blob_sha":odr_blob,"research_scope":"NCGS Rev0.3.2 only","general_phase_b":"CLOSED","normative_mode":"OFF","independent_authority_review":"PENDING"}
         else:raise ValueError("unknown governance case")
         return {**base,"scope":"GOVERNANCE_CONTROL_SCENARIO_NOT_NORMATIVE_APPROVAL","governance_result":result}
     if family=="DEP":
