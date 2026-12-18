@@ -14,15 +14,26 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
   with tempfile.TemporaryDirectory() as directory:
    fixture_root=Path(directory)/"roadmap";paths=build_fixtures(REPO,fixture_root);self.assertEqual(len(paths),84)
    register=json.loads((ROADMAP/"NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json").read_text())
-   manifest=json.loads((ROADMAP/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v0.5.json").read_text())
+   owner_matrix=json.loads((ROADMAP/"NCVES_REV03_OWNER_DECISION_EVIDENCE_MATRIX_v0.3.json").read_text())
+   self.assertEqual(owner_matrix["pending_owner_decision_count"],0)
+   self.assertEqual(owner_matrix["count"],34)
+   manifest=json.loads((ROADMAP/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v0.6.json").read_text())
    records={x["test_id"]:x for x in register["tests"]};bindings={x["test_id"]:x for x in manifest["bindings"]}
    self.assertEqual(sum(1 for x in register["tests"] if "{" in x["fixture"]),82)
    self.assertEqual(sum(1 for x in bindings if x in records and x!="NCVES-RM-DEP-01"),249)
    for path in paths:
     fixture=json.loads(path.read_text());tid=fixture["test_id"];record=records[tid];runner.validate_fixture(record,fixture)
     observation=observe_remaining(record,fixture)
-    if tid=="NCVES-RM-DEP-02": self.assertEqual(observation["scc"],[["A","B"]])
-    if tid=="NCVES-RM-DEP-03": self.assertEqual(observation["scc"],[])
+    if tid=="NCVES-RM-DEP-02":
+     self.assertEqual(observation["scc"],[["A","B"]])
+     self.assertEqual(observation["dependency_result"]["decision"],"OWNER_DECISION_PRESENT_REQUIRES_INDEPENDENT_GRAPH_ORACLE")
+    if tid=="NCVES-RM-DEP-03":
+     self.assertEqual(observation["scc"],[])
+     self.assertEqual(observation["dependency_result"]["decision"],"OWNER_DECISION_PRESENT_REQUIRES_INDEPENDENT_GRAPH_ORACLE")
+    if tid=="NCVES-RM-AC-018": self.assertEqual(observation["owner_decision_id"],"ODR-NCVES-002")
+    if tid=="NCVES-RM-AC-022": self.assertEqual(observation["owner_decision_id"],"ODR-NCVES-004")
+    if tid=="NCVES-RM-GOV-004": self.assertEqual(observation["governance_result"]["decision"],"OBSERVATION_PASS_PENDING_INDEPENDENT_ORACLE")
+    if tid=="NCVES-RM-COMP-001": self.assertIn("ODR-NCVES-001",observation["component_result"]["owner_decision_id"])
     self.assertEqual(observation["semantic_verdict"],"NOT_ISSUED")
     self.assertEqual(observation["independent_verification"],"PENDING_INDEPENDENT_AUDITOR")
     self.assertIsNone(observation["oracle_result"])
@@ -43,9 +54,10 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
   self.assertEqual(evaluate_mission_closure("BLOCKED",["missing owner decision"],True)["decision"],"PASS")
   self.assertEqual(evaluate_mission_closure("PASS",["missing owner decision"],True)["decision"],"FAIL")
  def test_component_namespaces_never_merge_without_owner_selection(self):
-  result=compare_versioned_component("NCVES-001","v1 definition","v2 definition")
+  result=compare_versioned_component("NCVES-001","v1 definition","v2 definition","ODR-NCVES-001")
   self.assertEqual(result["unqualified_cross_version_merge"],"REJECTED")
-  self.assertEqual(result["active_namespace_selection"],"OWNER_DECISION_REQUIRED")
+  self.assertEqual(result["active_namespace_selection"],"NO_SINGLE_SUCCESSOR_SELECTED_BY_ODR001")
+  self.assertEqual(result["owner_decision_status"],"RECORDED_OPTION_C")
  def test_owner_decision_guard_rejects_missing_and_non_owner_decisions(self):
   self.assertEqual(evaluate_owner_decision("T",{"status":"OWNER DECISION REQUIRED"},None)["decision"],"BLOCKED")
   bad={"decision_id":"D","actor":"ENGINEERING","decision":"ACCEPT","scope":"x","source_blob_sha":"a","rationale":"x"}

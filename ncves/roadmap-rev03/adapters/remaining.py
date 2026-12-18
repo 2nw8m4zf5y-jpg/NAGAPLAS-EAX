@@ -60,7 +60,11 @@ def observe_remaining(record:dict[str,Any],fixture:dict[str,Any])->dict[str,Any]
             return {**base,"scope":"ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_NOT_FULL_AC_ACCEPTANCE","exact_ncgs_ac_line":line,"method_results":results,"mapping_review":"PENDING_INDEPENDENT_AUDITOR"}
         blocker=p.get("blocked_precondition",{})
         if not blocker.get("reason"):raise ValueError("AC fixture lacks source-grounded blocked precondition")
-        return {**base,"scope":"SOURCE_GROUNDED_ACCEPTANCE_PRECONDITION_OBSERVATION","exact_ncgs_ac_line":line,"current_decision":"BLOCKED","blocked_reason":blocker["reason"],"authority_required":blocker.get("authority_required")}
+        owner_text=(REPO_ROOT/"ncves/roadmap-rev02/NCVES_OWNER_DECISIONS_2026-12-17_v0.1.md").read_text(encoding="utf-8")
+        decision_id=blocker.get("owner_decision_id")
+        if decision_id=="ODR-NCVES-002" and "keep normative readiness blocked until the ordinary sequence is established" not in owner_text.lower():raise ValueError("AC-018 ODR-002 owner decision text missing")
+        if decision_id=="ODR-NCVES-004" and "No other contract is selected." not in owner_text:raise ValueError("AC-022 ODR-004 pilot boundary missing")
+        return {**base,"scope":"OWNER_DECISION_BOUNDARY_OBSERVATION_NOT_ACCEPTANCE","exact_ncgs_ac_line":line,"current_decision":"BLOCKED","blocked_reason":blocker["reason"],"authority_required":blocker.get("authority_required"),"owner_decision_id":decision_id,"owner_decision_record_verified":True}
     if family=="FINDING":
         excerpt=p.get("roadmap_finding_excerpt")
         if excerpt and excerpt not in (REPO_ROOT/"ncves/roadmap-rev03/sources/SRC-NCVES-REV03.md").read_text(encoding="utf-8"):raise ValueError("finding source excerpt mismatch")
@@ -71,9 +75,11 @@ def observe_remaining(record:dict[str,Any],fixture:dict[str,Any])->dict[str,Any]
         if eng_aud[0] or eng_owner[0] or not auditor[0]:raise AssertionError("finding authority guard regression")
         return {**base,"scope":"FINDING_SOURCE_AND_LIFECYCLE_GUARD_ONLY_NOT_AUDITOR_DISPOSITION","roadmap_finding_excerpt":excerpt,"source_excerpt_status":p["source_excerpt_status"],"engineering_cannot_independently_verify":not eng_aud[0],"engineering_cannot_accept_for_owner":not eng_owner[0],"auditor_evidence_transition_guard":auditor[0],"closure":"NOT_CLOSED_PENDING_AUDITOR"}
     if family=="COMP":
-        result=compare_versioned_component(p["component_id"],p["component_definitions"]["mandate-v1.0"],p["component_definitions"]["mandate-v2.2"])
-        if result["unqualified_cross_version_merge"]!="REJECTED" or result["active_namespace_selection"]!="OWNER_DECISION_REQUIRED":raise AssertionError("component namespace isolation failed")
-        return {**base,"scope":"VERSIONED_COMPONENT_SOURCE_COMPARISON_ONLY","component_result":result,"owner_decision_status":p["owner_decision_status"]}
+        odr_text=(REPO_ROOT/"ncves/roadmap-rev02/NCVES_OWNER_DECISIONS_2026-12-17_v0.1.md").read_text(encoding="utf-8")
+        if "OPTION C — successor mandate with a staged research bridge." not in odr_text:raise ValueError("ODR-001 Option C decision missing")
+        result=compare_versioned_component(p["component_id"],p["component_definitions"]["mandate-v1.0"],p["component_definitions"]["mandate-v2.2"],"ODR-NCVES-001")
+        if result["unqualified_cross_version_merge"]!="REJECTED" or result["active_namespace_selection"]!="NO_SINGLE_SUCCESSOR_SELECTED_BY_ODR001":raise AssertionError("component namespace/owner decision boundary failed")
+        return {**base,"scope":"VERSIONED_COMPONENT_SOURCE_COMPARISON_WITH_RECORDED_ODR001_BOUNDARY","component_result":result,"owner_decision_status":p["owner_decision_status"]}
     if family=="GOV":
         c=p["governance_case"]
         if c["kind"]=="POST_FREEZE_CR":
@@ -91,16 +97,28 @@ def observe_remaining(record:dict[str,Any],fixture:dict[str,Any])->dict[str,Any]
             if affected!=c["expected_affected_scope"]:raise AssertionError("blocked work scope mismatch")
             result={"decision":"OBSERVATION_PASS_PENDING_INDEPENDENT_ORACLE","affected_scope":affected,"unrelated_nodes_remain_executable":c["unrelated_nodes"]}
         elif c["kind"]=="OWNER_DECISION_BOUNDARY":
-            result=evaluate_owner_decision(record["test_id"],p.get("owner_matrix_item"),p.get("explicit_owner_decision"))
-            if result["decision"]!="BLOCKED":raise AssertionError("owner decision boundary did not fail closed")
+            odr_text=(REPO_ROOT/"ncves/roadmap-rev02/NCVES_OWNER_DECISIONS_2026-12-17_v0.1.md").read_text(encoding="utf-8")
+            checks={"odr004_research_mode_authorized":"AUTHORIZE a bounded, non-normative Research Mode for one pilot only." in odr_text,"odr004_single_pilot_only":"Contract/source: NCGS Rev0.3.2 only." in odr_text and "No other contract is selected." in odr_text,"odr005_normative_mode_deferred":"DEFER activation now; establish a mandatory gated path for any future activation." in odr_text and "Normative Mode is NOT ACTIVATED by this decision." in odr_text}
+            if not all(checks.values()):raise AssertionError("ODR-004/005 owner boundary evidence missing")
+            result={"decision":"OBSERVATION_PASS_PENDING_INDEPENDENT_ORACLE","owner_decision_refs":["ODR-NCVES-004","ODR-NCVES-005"],"checks":checks,"research_scope":"NCGS Rev0.3.2 only","general_phase_b":"CLOSED","normative_mode":"OFF","independent_authority_review":"PENDING"}
         else:raise ValueError("unknown governance case")
         return {**base,"scope":"GOVERNANCE_CONTROL_SCENARIO_NOT_NORMATIVE_APPROVAL","governance_result":result}
     if family=="DEP":
-        strict_hard_edges=[edge for edge in p["edges"] if edge.get("strict_prerequisite") is True and edge.get("dependency_class")=="HARD_PREREQUISITE"]
+        edges=p["edges"];strict_hard_edges=[edge for edge in edges if edge.get("strict_prerequisite") is True and edge.get("dependency_class")=="HARD_PREREQUISITE"]
         cycle=strongly_connected_components(["A","B"],strict_hard_edges)
-        expected_cycle=[["A","B"]] if record["test_id"].endswith("DEP-02") else []
-        if cycle!=expected_cycle:raise AssertionError(f"strict hard-prerequisite SCC mismatch for {record['test_id']}: expected {expected_cycle}, got {cycle}")
-        result=evaluate_dependency_permission(record["test_id"],p["edges"],p.get("explicit_owner_decision"))
-        if result["decision"]!="BLOCKED":raise AssertionError("dependency permission guard did not remain blocked")
-        return {**base,"scope":"OWNER_DECISION_BLOCKER_GUARD_ONLY_NOT_STAGED_PLAN_OR_EDGE_RECLASSIFICATION","scc":cycle,"dependency_result":result}
+        expected=[["A","B"]] if record["test_id"].endswith("DEP-02") else []
+        if cycle!=expected:raise AssertionError(f"strict hard-prerequisite SCC mismatch for {record['test_id']}: expected {expected}, got {cycle}")
+        odr_text=(REPO_ROOT/"ncves/roadmap-rev02/NCVES_OWNER_DECISIONS_2026-12-17_v0.1.md").read_text(encoding="utf-8")
+        if "OPTION C — successor mandate with a staged research bridge." not in odr_text or "AUTHORIZE a bounded, non-normative Research Mode for one pilot only." not in odr_text or "Normative Mode is NOT ACTIVATED by this decision." not in odr_text:raise ValueError("ODR-001/004/005 authority text missing")
+        ng6=p["dependency_source"]["ncgs_section_6"]
+        if "| "+chr(96)+"INFORMS"+chr(96)+" | Non-normative source provides context |" not in ng6 or "Must not be treated as authority" not in ng6:raise ValueError("NCGS §6 INFORMS semantics missing")
+        if record["test_id"].endswith("DEP-02"):
+            plan=p.get("stage_plan",{})
+            if plan.get("stage_order")!=["A","B"] or plan.get("future_normative_activation")!="BLOCKED_BY_ODR_NCVES_005" or len(plan.get("exit_conditions",[]))<6:raise AssertionError("ODR-authorized staged research plan or exit conditions missing")
+        else:
+            nonstrict=[e for e in edges if e.get("strict_prerequisite") is False]
+            if len(nonstrict)!=1 or nonstrict[0].get("relation_type")!="INFORMS" or nonstrict[0].get("dependency_class")!="OPTIONAL_RELATIONSHIP":raise AssertionError("DEP-03 non-strict INFORMS mapping invalid")
+        result=evaluate_dependency_permission(record["test_id"],edges,p.get("explicit_owner_decision"))
+        if result["decision"]!="OWNER_DECISION_PRESENT_REQUIRES_INDEPENDENT_GRAPH_ORACLE":raise AssertionError("recorded ODR authority not recognized or Auditor gate bypassed")
+        return {**base,"scope":"ODR_AUTHORIZED_SYNTHETIC_RESEARCH_GRAPH_PENDING_INDEPENDENT_AUDITOR","scc":cycle,"node_bindings":p["node_bindings"],"edges_preserved":edges,"stage_plan":p.get("stage_plan"),"owner_decision_refs":p["owner_decision_refs"],"edge_mapping_review":"PENDING_INDEPENDENT_AUDITOR","dependency_result":result}
     raise ValueError(f"unsupported fixture family: {family}")

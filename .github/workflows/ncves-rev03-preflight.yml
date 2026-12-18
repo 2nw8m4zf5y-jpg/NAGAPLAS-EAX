@@ -17,7 +17,10 @@ on:
       - "ncves/roadmap-rev03/materialize_ncgs_review_fixtures.py"
       - "ncves/roadmap-rev03/materialize_dep_blocker_fixtures.py"
       - "ncves/roadmap-rev03/test_dep_blocker_fixtures.py"
-      - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v0.5.json"
+      - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v0.6.json"
+      - "ncves/roadmap-rev03/NCVES_REV03_OWNER_DECISION_EVIDENCE_MATRIX_v0.3.json"
+      - "ncves/roadmap-rev02/NCVES_OWNER_DECISIONS_2026-12-17_v0.1.md"
+      - "ncves/roadmap-rev02/NCVES_OWNER_DECISION_REGISTER_v0.3.md"
       - "ncves/roadmap-rev03/NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v0.1.json"
       - "ncves/roadmap-rev03/materialize_remaining_fixtures.py"
       - "ncves/roadmap-rev03/test_remaining_adapters.py"
@@ -63,7 +66,7 @@ jobs:
         run: python -m unittest discover -s ncves/roadmap-rev03 -p "test_*.py" -v
       - name: Execute NCVES registry integration tests
         run: PYTHONPATH=. python -m unittest discover -s ncves/tests -p "test_*.py" -v
-      - name: Generate fail-closed functional readiness report (no adapters registered)
+      - name: Generate fail-closed functional readiness baseline before fixture materialization
         run: >-
           python ncves/roadmap-rev03/functional_runner.py
           --register ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json
@@ -75,7 +78,7 @@ jobs:
         run: python ncves/roadmap-rev03/materialize_ncgs_obligation_fixtures.py --repo-root . --fixture-root ncves/roadmap-rev03
       - name: Materialize 10 NCGS principle and 17 adversarial locator fixtures
         run: python ncves/roadmap-rev03/materialize_ncgs_review_fixtures.py --repo-root . --fixture-root ncves/roadmap-rev03
-      - name: Materialize DEP-02/03 source-proven owner-decision blockers
+      - name: Materialize DEP-02/03 baseline fail-closed fixtures before ODR-bound bridge scenarios
         run: python ncves/roadmap-rev03/materialize_dep_blocker_fixtures.py --repo-root . --fixture-root ncves/roadmap-rev03
       - name: Materialize 82 frozen template references as concrete source-pinned scenario bundles
         run: python ncves/roadmap-rev03/materialize_remaining_fixtures.py --repo-root . --fixture-root ncves/roadmap-rev03
@@ -85,7 +88,7 @@ jobs:
           --register ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json
           --fixture-root ncves/roadmap-rev03
           --evidence-root ncves/roadmap-rev03/generated-preflight/functional-evidence
-          --adapter-manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v0.5.json
+          --adapter-manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v0.6.json
           --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.2.json
           --allow-partial
       - name: Execute all 250 frozen-record preflight cases

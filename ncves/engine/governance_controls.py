@@ -24,6 +24,6 @@ def evaluate_dependency_permission(test_id:str,edges:list[dict[str,Any]],owner_d
     if not edges: return {"decision":"BLOCKED","reason":"dependency edges absent"}
     ids=[x.get("id") for x in edges]
     if any(not isinstance(x,str) or not x for x in ids) or len(set(ids))!=len(ids): return {"decision":"FAIL","reason":"dependency edge identity missing or duplicated"}
-    if owner_decision is None or owner_decision.get("actor")!="OWNER" or owner_decision.get("decision") not in {"ACCEPT","REJECT","DEFER"}:
+    if owner_decision is None or owner_decision.get("actor")!="OWNER" or owner_decision.get("decision") not in {"ACCEPT","REJECT","DEFER","AUTHORIZE"}:
         return {"decision":"BLOCKED","reason":"explicit owner decision for staged/bootstrap or edge reclassification is absent","original_edges_preserved":True,"edge_ids":ids}
     return {"decision":"OWNER_DECISION_PRESENT_REQUIRES_INDEPENDENT_GRAPH_ORACLE","edge_ids":ids,"original_edges_preserved":True}
