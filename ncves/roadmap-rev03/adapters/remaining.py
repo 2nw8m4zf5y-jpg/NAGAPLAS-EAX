@@ -1,6 +1,6 @@
 """Source-grounded adapters for previously templated NCVES test families."""
 from __future__ import annotations
-import hashlib,importlib.util,io,json,sys,tempfile,unittest
+import hashlib,importlib.util,io,json,re,sys,tempfile,unittest
 from pathlib import Path
 from typing import Any
 ROADMAP=Path(__file__).resolve().parents[1];REPO_ROOT=ROADMAP.parents[1];CACHE={}
@@ -396,7 +396,7 @@ def observe_remaining(record:dict[str,Any],fixture:dict[str,Any],execution_conte
         if not isinstance(line,str) or not line.startswith("| "+p["requirement_id"]+" |"):raise ValueError("exact NCGS AC source line missing")
         selectors=p.get("method_selectors",[])
         if selectors:
-            cross=json.loads((ROADMAP/"NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v0.4.json").read_text(encoding="utf-8"))
+            cross=json.loads((ROADMAP/"NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v0.5.json").read_text(encoding="utf-8"))
             mappings=[x for x in cross["mappings"] if x["test_id"]==record["test_id"]]
             if len(mappings)!=1 or canonical(mappings[0]["method_selectors"])!=canonical(selectors):raise ValueError("AC crosswalk mapping mismatch")
             for path,sha in {**cross["test_modules"],**cross["engine_modules"]}.items():

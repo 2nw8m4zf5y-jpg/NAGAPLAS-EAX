@@ -33,10 +33,41 @@ class CandidateRegisterIntegrityTests(unittest.TestCase):
         self.assertEqual(git_blob_sha((ROADMAP / "NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json").read_bytes()),
                          "d741c5604ab8c32c03fa821eda8a22b6624bafe9")
         self.assertEqual(git_blob_sha((ROADMAP / "NCVES_REV03_MASTER_TEST_REGISTER_v0.3.3_CANDIDATE.json").read_bytes()),
-                         "74460ed6246e738b0dc15fcc8320343a95ca989e")
+                         "5cb356aa93939894d829425c95def3b34e366053")
+        self.assertEqual(self.predecessor["freeze"]["state"], "NOT FROZEN")
+        self.assertEqual(self.predecessor["change_control"]["authorized_decision"],
+                         "ACCEPT_FOR_SUCCESSOR_PREPARATION")
+        self.assertEqual(self.predecessor["change_control"]["decision_record_id"],
+                         "NCVES-REV033-OWNER-DECISION-RECORD-003")
+        self.assertEqual(self.predecessor["change_control"]["approved_scope"], ["NCVES-RM-ADV-01"])
+        self.assertEqual(self.predecessor["change_control"]["prior_register_immutability"],
+                         "REQUIRED_AND_VERIFIED")
+        traceability = self.predecessor["change_control"]["additional_accepted_change_requests"]
+        self.assertTrue(any(x["change_request_id"] == "NCVES-CR-REV033-FINDING-SOURCE-BINDING-001"
+                            and x["decision_record_id"] == "NCVES-REV033-OWNER-DECISION-RECORD-003"
+                            and x["disposition"] == "ACCEPT_FOR_SUCCESSOR_TRACEABILITY_CORRECTION"
+                            for x in traceability))
         self.assertEqual(len(self.frozen["tests"]), 250)
         self.assertEqual([x["test_id"] for x in self.frozen["tests"]],
                          [x["test_id"] for x in self.candidate["tests"]])
+
+
+    def test_finding_009_010_keep_historical_binding_and_add_exact_restored_source(self):
+        expected = {
+            "NCVES-RM-FINDING-009": (697, 710),
+            "NCVES-RM-FINDING-010": (711, 726),
+        }
+        for test_id, line_range in expected.items():
+            row = next(x for x in self.predecessor["tests"] if x["test_id"] == test_id)
+            bindings = {x["source_id"]: x for x in row["source_bindings"]}
+            self.assertIn("SRC-NCVES-REV02-AUDIT", bindings)
+            self.assertIn("SRC-NCVES-REV02-AUDIT-FINDINGS", bindings)
+            exact = bindings["SRC-NCVES-REV02-AUDIT-FINDINGS"]
+            self.assertEqual(exact["commit_sha"], "8e83647e618dbdcdc81d3e50f1647b872025004a")
+            self.assertEqual(exact["blob_sha"], "dbd076dd15215aa0b0efd5c434ae1be32c0c7970")
+            self.assertEqual((exact["line_start"], exact["line_end"]), line_range)
+            self.assertEqual(row["source_restoration_addendum_blob_sha"],
+                             "baf2c481eae7b55a75449cc095d2a36d7bab065b")
 
     def test_source_manifest_pins_supplemental_phase_gate_spec(self):
         source = next(x for x in self.manifest["sources"]

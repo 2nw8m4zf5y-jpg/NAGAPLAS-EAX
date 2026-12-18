@@ -213,3 +213,89 @@ The consolidated owner package now includes an explicit ACCEPT / REJECT / DEFER 
 - Appended §22.12 to Documents PR #8 with CI #66 and 250-case artifact integrity evidence.
 - Cross-repository sync record v0.2 and Auditor handoff v1.0 added.
 - No canonical NCGS or frozen Rev0.3.2 register changes; no NCVES completion claimed.
+
+
+## 2026-12-19 — NCVES preflight runner import and source-pin correction
+
+- Preserved failed preflight run #180 / attempt 2 on exact source SHA `b7ce3246da167a7032efc2deffc4f9a1bee64d1d`. The hosted Runner was allocated and checkout/dependency setup completed; six regression modules then failed to import because `functional_runner.py` used the JSON token `false` as a Python literal in the in-memory JSON Schema definition.
+- Corrected the Python boolean to `False` and added a regression that asserts the schema retains the boolean value and rejects an unexpected execution-class count property.
+- Source-pin audit found 46/47 existing manifest v2.1 pins matched; the workflow pin was stale. The regression also exposed a stale hard-coded pin count (45 rather than the actual 47). Successor manifest v2.2 refreshes the exact runner, test and workflow pins and the regression expects all 47 pins. The frozen Master Test Register Rev0.3.2 remains unchanged.
+- A fresh exact-SHA CI run is required. No functional-case execution or independent Auditor verdict is claimed by this correction record.
+
+
+## 2026-12-19 — Execution manifest v2.3 pin closure
+
+- Follow-up source review found that the first v2.2 draft did not carry the newly added schema regression into the committed test blob. The follow-up preserves v2.2 as historical evidence and introduces v2.3 as its successor rather than rewriting the prior revision.
+- v2.3 binds the complete 47 source-pin set, including the corrected runner, the regression module with the schema and live-workflow-pin assertions, and the active preflight workflow. The workflow now selects v2.3 and includes its path in push filters.
+- The frozen Rev0.3.2 Master Test Register and all 250 test definitions remain unchanged. The push-triggered CI run on the prior intermediate commit is retained as a historical attempt; only the new exact-SHA run can verify v2.3.
+
+
+## 2026-12-19 — Python boolean literal closure, manifest v2.4
+
+- A complete scan of the in-memory Python JSON Schema found both JSON-style lowercase literals: `additionalProperties:false` and `additionalProperties:true`. Python requires `False` and `True`; correcting only the first would still leave module import failing on the second.
+- Corrected both literals and expanded the regression to assert both boolean identities. The negative schema test still verifies that an unexpected execution-class count property is rejected.
+- Manifest v2.4 is the successor to v2.3 and refreshes the exact runner, test and workflow Git blob pins. The workflow now selects v2.4. No frozen register or test definition is changed.
+- Earlier queued/in-progress runs on intermediate commits remain historical attempts; only a terminal run on the final v2.4 head can verify this correction.
+
+
+## 2026-12-19 — Preflight runner isolation and ubuntu-latest fallback, manifest v2.5
+
+- Intermediate push run #182 (SHA `193dd545a311817da122f4383545eb7288dbf22e`) allocated an `ubuntu-slim` Runner but remained in `Set up Python 3.14` for more than ten minutes without a step completion or updated run record. The final v2.4 run remained queued behind that same-branch concurrency group.
+- To avoid allowing one stalled setup step to block the current source revision, v2.5 moves the NCVES preflight job to the already-probed standard `ubuntu-latest` hosted runner and scopes the concurrency key by exact `github.sha`. The job remains read-only against the repository and keeps the existing bounded job timeout.
+- Regression coverage now asserts the selected runner label and SHA-scoped concurrency key, in addition to the 47 source-pin path and blob-identity checks.
+- Manifest v2.5 refreshes the exact regression-test and workflow pins. The Python runner remains the v2.4-corrected blob; both lowercase JSON booleans are converted to Python `False` / `True`.
+- Earlier attempts remain preserved. Only a terminal preflight run on the v2.5 exact head can verify this adjustment.
+
+
+## 2026-12-19 — NCVES regression suite remediation, manifest v2.6
+
+The first standard-runner preflight on v2.5 (run #185, exact SHA `efa9ce45cfae3121e31d0f44fb2a0dce4dbc2751`) executed 79 regression tests and reported 4 failures plus 5 errors. The defects were traced to concrete test/adapter issues and stale source metadata:
+
+- Fixed the DEP-01 fixture path root and aligned the test with the actual metadata-validation PASS while retaining the case-level BLOCKED result.
+- Updated DEP-01 authority-text verification to check the exact owner-delegated record title, owner instruction, decision ID and accepted edge semantics; the payload actor is still checked separately.
+- Corrected runner regression expectations to verify fail-closed structured results rather than expecting exceptions that `execute_case` intentionally catches and persists.
+- Made the adversarial-control result explicitly include `normative_activation_allowed=false` by default.
+- Aligned the ADV-01 successor test with the exact owner-authorized disposition `ACCEPT_FOR_SUCCESSOR_PREPARATION`, while retaining `NOT FROZEN` and the approved scope limited to ADV-01.
+- Updated the locator crosswalk assertion to the pinned Rev0.6 artifact.
+- Created AC engine/test crosswalk v0.5 as a successor to v0.4, refreshing only the changed lifecycle.py source blob pin; the v0.4 artifact remains preserved.
+- Updated the remaining-adapter regression to use execution manifest v2.6 and repaired the workflow-pin test to hash the workflow Path bytes.
+
+The frozen Master Test Register Rev0.3.2 and all 250 test definitions remain unchanged. The v2.6 preflight must rerun the full regression suite before any fixture or 250-case execution claim is made.
+
+
+## 2026-12-19 — Regression harness syntax and remaining-adapter import correction, manifest v2.7
+
+- v2.6 preflight run #186 on exact SHA `87c9e3c5b3ce55ea94e0a24f5accd81630e77409` completed Python setup and dependency installation on `ubuntu-latest`, then ran 51 regression tests. Two errors remained: an indentation error in the newly expanded workflow-pin test and a missing `re` import in the remaining-adapter implementation.
+- Corrected the test indentation and added the missing standard-library import. No test was removed, skipped or weakened; the 48-pin, workflow-blob, Boolean-schema, DEP-01 and fail-closed assertions remain active.
+- Manifest v2.7 refreshes the exact affected test, adapter and workflow pins. The frozen Rev0.3.2 register and all 250 definitions remain unchanged. A new exact-SHA regression run is required.
+
+
+## 2026-12-19 — Syntax gate and final indentation correction, manifest v2.8
+
+- v2.7 preflight run #187 on exact SHA `c65bb2180f03415fc071f0924b45f2e9fc7aef71` ran 51 regression tests; the only remaining error was one extra leading space in the workflow source-pin test. The missing `re` import was corrected and the remaining-adapter suite passed.
+- Corrected the test body indentation to match the class method block exactly.
+- Added a dedicated `compileall` syntax gate for `ncves/roadmap-rev03` and `ncves/engine` before the regression suite, and added a regression assertion that the gate remains in the workflow.
+- Manifest v2.8 refreshes the exact regression-test and workflow pins. The 48 source-pin inventory, frozen register v0.3.2 and all 250 test definitions remain unchanged. A new exact-SHA run is required.
+
+
+## 2026-12-19 — Complete source-pin path-filter coverage, manifest v2.9
+
+- v2.8 preflight run #188 on exact SHA `44989c17f39b11d3c7a31b0e345c959b03daa8a7` ran all 79 regression tests. Seventy-eight passed; the sole failure identified one pinned source path missing from the workflow push filter: `ncves/roadmap-rev02/NCVES_RM_SOURCE_BASELINE_v0.3.json`.
+- Added the exact Rev02 baseline path to the workflow filters. The source pin itself was already present and remains unchanged; no source validation was removed or weakened.
+- Updated both manifest-consuming regression modules to load v2.9 and refreshed their exact pins. Manifest v2.9 refreshes the workflow pin and preserves the 48-source inventory.
+- The next exact-SHA run must re-execute all 79 regression tests before proceeding to registry integration, readiness, fixture materialization and the 250-case pass.
+
+
+## 2026-12-19 — Authorized predecessor candidate identity update, manifest v2.10
+
+- v2.9 preflight run #189 on exact SHA `853f884c5f2071bbd7066a22463e95652bb76ab4` passed all 79 roadmap regression tests. Registry integration ran 82 tests and had one failure: the integrity test still pinned the v0.3.3 candidate register to the prior blob `74460ed6246e738b0dc15fcc8320343a95ca989e`, while the current candidate blob is `5cb356aa93939894d829425c95def3b34e366053`.
+- Read-back confirmed the current v0.3.3 candidate contains ODR-003-authorized successor preparation and FINDING-009/010 source restoration. The frozen Rev0.3.2 register remains exactly `d741c5604ab8c32c03fa821eda8a22b6624bafe9`; the v0.3.3 candidate remains NOT FROZEN.
+- Updated the registry integrity test to pin the current candidate blob and assert the exact owner decision, limited approved scope, retained historical source binding and added detailed-finding source with exact line ranges. Added this registry test to the execution manifest's regression pins; the existing `ncves/tests/**` workflow filter already covers its path.
+- Manifest v2.10 now carries 49 source pins. No register file was changed in this remediation.
+
+
+## 2026-12-19 — Owner decision request identifier correction, manifest v2.11
+
+- v2.10 preflight run #190 on exact SHA `dcdc110e42170cd1e0a49c66ca851e73d965006f` passed all 79 roadmap regression tests. Registry integration ran 83 tests; 82 passed and one new assertion used the wrong Change Request identifier.
+- Read-back of the current v0.3.3 candidate and ODR-003 confirms the exact identifier is `NCVES-CR-REV033-FINDING-SOURCE-BINDING-001` (not the Phase-Gate binding request). Corrected only the test assertion; the candidate register and frozen Rev0.3.2 remain unchanged.
+- Manifest v2.11 refreshes the exact registry test, manifest-consuming tests and workflow pins. The 49-source inventory is preserved.

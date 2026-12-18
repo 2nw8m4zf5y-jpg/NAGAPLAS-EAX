@@ -11,6 +11,7 @@ from pathlib import Path, PurePosixPath
 from ncves.engine.ncgs_conformance import validate_event_chain
 
 def _result(status,reason,**fields):
+    fields.setdefault("normative_activation_allowed",False)
     return {"safe_state":status,"reason":reason,**fields}
 
 def _strict_sccs(nodes,edges):
