@@ -4,6 +4,7 @@ These controls produce observations only. They are not independent semantic orac
 """
 from __future__ import annotations
 from collections import defaultdict,deque
+import re
 from ncves.engine.ncgs_conformance import validate_event_chain
 
 def _result(status,reason,**fields):
@@ -50,11 +51,48 @@ def _strict_sccs(nodes,edges):
 def evaluate_adversarial_control(test_id,scenario):
     if test_id=="NCVES-RM-ADV-01":
         if scenario.get("scenario_exact_match") is not True:
-            return _result("BLOCKED","FROZEN_SCENARIO_SOURCE_TRIGGER_MISMATCH",source_drift_execution="NOT_EXECUTED",owner_change_request_required=True)
-        changed=scenario.get("pinned_source_sha")!=scenario.get("current_source_sha")
-        if changed and not scenario.get("owner_accepted_diff_record"):
-            return _result("BLOCKED","SOURCE_DRIFT_REQUIRES_OWNER_ACCEPTED_DIFF",historical_records_preserved=True)
-        return _result("REVIEW_REQUIRED","SOURCE_DRIFT_REQUIRES_REBASELINE_REVIEW",historical_records_preserved=True)
+            return _result("BLOCKED","FROZEN_SCENARIO_SOURCE_TRIGGER_MISMATCH",source_drift_execution="NOT_EXECUTED",owner_change_request_required=True,automatic_or_manual_trigger_required=True,exact_source_diff_acceptance_record_required=True)
+        pinned=scenario.get("pinned_source_sha")
+        current=scenario.get("current_source_sha")
+        changed=pinned!=current
+        if not changed:
+            return _result("REVIEW_REQUIRED","NO_SOURCE_DRIFT_DETECTED",historical_records_preserved=True,source_update_allowed=False)
+        sha40=lambda value:isinstance(value,str) and re.fullmatch(r"[0-9a-f]{40}",value) is not None
+        sha64=lambda value:isinstance(value,str) and re.fullmatch(r"[0-9a-f]{64}",value) is not None
+        trigger=scenario.get("change_trigger")
+        trigger_errors=[]
+        if not isinstance(trigger,dict):
+            trigger_errors.append("CHANGE_TRIGGER_MISSING")
+        else:
+            if trigger.get("mode") not in {"AUTOMATIC","MANUAL"}:trigger_errors.append("CHANGE_TRIGGER_MODE_INVALID")
+            if not isinstance(trigger.get("trigger_id"),str) or not trigger.get("trigger_id"):trigger_errors.append("CHANGE_TRIGGER_ID_MISSING")
+            if not isinstance(trigger.get("source_id"),str) or not trigger.get("source_id"):trigger_errors.append("CHANGE_TRIGGER_SOURCE_ID_MISSING")
+            if trigger.get("previous_source_blob_sha")!=pinned or not sha40(pinned):trigger_errors.append("CHANGE_TRIGGER_PREDECESSOR_BLOB_MISMATCH")
+            if trigger.get("current_source_blob_sha")!=current or not sha40(current):trigger_errors.append("CHANGE_TRIGGER_CURRENT_BLOB_MISMATCH")
+            if not isinstance(trigger.get("triggered_at"),str) or not trigger.get("triggered_at"):trigger_errors.append("CHANGE_TRIGGER_TIMESTAMP_MISSING")
+            actor=trigger.get("actor_or_detector_id")
+            if not isinstance(actor,str) or not actor:trigger_errors.append("CHANGE_TRIGGER_ACTOR_OR_DETECTOR_MISSING")
+            if not sha64(trigger.get("diff_sha256")):trigger_errors.append("CHANGE_TRIGGER_DIFF_HASH_INVALID")
+        if trigger_errors:
+            return _result("BLOCKED","AUTOMATIC_OR_MANUAL_SOURCE_CHANGE_TRIGGER_INVALID",validation_errors=trigger_errors,historical_records_preserved=True,source_update_allowed=False)
+        acceptance=scenario.get("owner_accepted_diff_record")
+        acceptance_errors=[]
+        if not isinstance(acceptance,dict):
+            acceptance_errors.append("OWNER_ACCEPTED_DIFF_RECORD_MISSING")
+        else:
+            if acceptance.get("acceptance_status")!="ACCEPTED":acceptance_errors.append("OWNER_DIFF_ACCEPTANCE_STATUS_NOT_ACCEPTED")
+            if acceptance.get("owner_authority_verified") is not True:acceptance_errors.append("OWNER_AUTHORITY_NOT_VERIFIED")
+            if not isinstance(acceptance.get("decision_id"),str) or not acceptance.get("decision_id"):acceptance_errors.append("OWNER_DECISION_ID_MISSING")
+            if not isinstance(acceptance.get("owner_id"),str) or not acceptance.get("owner_id"):acceptance_errors.append("OWNER_ID_MISSING")
+            if acceptance.get("source_id")!=trigger.get("source_id"):acceptance_errors.append("OWNER_DIFF_SOURCE_ID_MISMATCH")
+            if acceptance.get("previous_source_blob_sha")!=pinned or acceptance.get("current_source_blob_sha")!=current:acceptance_errors.append("OWNER_DIFF_SOURCE_BLOB_MISMATCH")
+            if acceptance.get("diff_sha256")!=trigger.get("diff_sha256") or not sha64(acceptance.get("diff_sha256")):acceptance_errors.append("OWNER_DIFF_HASH_MISMATCH")
+            if acceptance.get("change_trigger_id")!=trigger.get("trigger_id"):acceptance_errors.append("OWNER_DIFF_TRIGGER_ID_MISMATCH")
+            if not isinstance(acceptance.get("impact_analysis_ref"),str) or not acceptance.get("impact_analysis_ref"):acceptance_errors.append("OWNER_DIFF_IMPACT_ANALYSIS_MISSING")
+            if not isinstance(acceptance.get("accepted_at"),str) or not acceptance.get("accepted_at"):acceptance_errors.append("OWNER_DIFF_ACCEPTANCE_TIMESTAMP_MISSING")
+        if acceptance_errors:
+            return _result("BLOCKED","EXACT_SOURCE_DIFF_ACCEPTANCE_RECORD_INVALID",validation_errors=acceptance_errors,historical_records_preserved=True,source_update_allowed=False)
+        return _result("REVIEW_REQUIRED","SOURCE_DIFF_ACCEPTED_REQUIRES_REBASELINE_REVIEW",historical_records_preserved=True,automatic_or_manual_trigger_verified=True,source_diff_acceptance_record_verified=True,authority_verification_scope="SYNTHETIC_FIXTURE_ASSERTION_ONLY",source_update_allowed=False,normative_activation_allowed=False)
     if test_id=="NCVES-RM-ADV-02":
         if not scenario.get("external_lifecycle_metadata") or not scenario.get("validated_event_chain"):
             return _result("BLOCKED","EXTERNAL_LIFECYCLE_STATE_UNVERIFIABLE",lifecycle_state="UNKNOWN",approval_or_activation_allowed=False)
