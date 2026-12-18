@@ -23,8 +23,8 @@ jobs:
     if: >-
       github.actor == github.repository_owner &&
       contains(github.event.head_commit.message, '[GIGACHAT-AUDIT #')
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
     permissions:
       contents: read
       issues: write

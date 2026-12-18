@@ -4,7 +4,7 @@
 **Captured:** 2026-12-18  
 **Case:** CASE 001 / 250 — PH-00  
 **Documents main commit:** `ecbdbd8784aa63882b3ae900c39596fce8a330b3`  
-**EAX branch at capture:** `17581ea73d88d20011ba402ed1281ff85efabe42`
+**EAX branch at capture:** `c3d152210105163dc56f289ac87e1b17ce3b65ab`
 
 ## 1. Physical canonical Documents read-back
 
@@ -49,3 +49,17 @@ The GitHub job records report `runner_id=0`, empty runner name and zero steps fo
 ## 5. Non-claims
 
 This checkpoint does not claim successful CI, successful GigaChat analysis, PH-00 acceptance, normative approval, lifecycle activation, or completion of any of the 250 cases.
+
+
+## 6. Additional runner-allocation attempts and lower-cost runner fallback
+
+The previous retries were inspected at the raw job endpoint:
+
+- Preflight run `50386085980`, attempt 4, job `155456182229`: `runner_id=0`, empty runner name, `steps=[]`; completed FAILURE before execution.
+- GigaChat run `50386377834`, attempt 4, job `155456296027`: `runner_id=0`, empty runner name, `steps=[]`; completed FAILURE before execution.
+
+The job-log endpoint returned no log object for either attempt. The GitHub public status history reports no incident on 2026-12-18; this does not establish the account-level cause. The GitHub connector in this session does not expose billing usage or budget settings, so quota/billing status remains UNKNOWN.
+
+To test a supported lower-cost hosted execution pool, both bounded workflows now use the documented `ubuntu-slim` label. The preflight timeout is 15 minutes, matching the documented maximum for this runner class. The GigaChat job timeout is also 15 minutes. This is a runner-pool fallback, not a claim that allocation or execution has succeeded.
+
+The next push-triggered runs must be inspected for a nonzero runner ID and nonempty steps. If allocation still fails, inspect the account's Actions included-usage/budget controls before spending further retries. Do not alter billing settings or authorize paid overage on the owner's behalf.
