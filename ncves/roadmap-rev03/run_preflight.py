@@ -173,7 +173,73 @@ def navigation_markers(record):
  markers.extend(record.get("related_requirement_ids",[]))
  return [m for m in markers if isinstance(m,str) and m]
 
-def review_packet():
+def load_functional_execution_report():
+ path=ROOT/"generated-preflight"/"NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.2.json"
+ if not path.is_file(): return None
+ try:
+  return {"path":str(path.relative_to(ROOT)),"sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"data":json.loads(path.read_text(encoding="utf-8"))}
+ except (OSError,json.JSONDecodeError):
+  return None
+
+
+def packet_test_status(test_id, fixture_inventory, functional_report):
+ fixture=(fixture_inventory or {}).get("items",{}).get(test_id)
+ if fixture is None:
+  fixture_status="UNKNOWN_FIXTURE_INVENTORY"
+  fixture_fields={}
+ else:
+  fixture_status=fixture.get("fixture_status","UNKNOWN")
+  fixture_fields={k:fixture.get(k) for k in ("fixture_file_sha256","payload_sha256","fixture_reference","reference_type") if k in fixture}
+ results=(functional_report or {}).get("data",{}).get("results",[])
+ result=next((x for x in results if x.get("test_id")==test_id),None)
+ if result is None:
+  execution="UNKNOWN_REPORT_NOT_AVAILABLE" if functional_report is None else "NOT_REPRESENTED_IN_REPORT"
+  disposition="UNKNOWN"
+  independent="UNKNOWN"
+  evidence_path=evidence_sha=reason=oracle_decision=None
+ else:
+  execution=result.get("functional_execution","UNKNOWN")
+  disposition=result.get("disposition","UNKNOWN")
+  independent=result.get("independent_verification","UNKNOWN")
+  evidence_path=result.get("evidence_path")
+  evidence_sha=result.get("evidence_sha256")
+  reason=result.get("reason")
+  oracle_decision=result.get("oracle_decision")
+ return {
+  "fixture_payload_status":fixture_status,
+  **fixture_fields,
+  "functional_execution":execution,
+  "functional_disposition":disposition,
+  "independent_verification":independent,
+  "evidence_path":evidence_path,
+  "evidence_sha256":evidence_sha,
+  "execution_reason":reason,
+  "oracle_decision":oracle_decision,
+ }
+
+
+def functional_execution_summary(functional_report, declared_count):
+ if functional_report is None:
+  return {"report_available":False,"executed":0,"execution_pass_pending_independent":0,"execution_fail_pending_independent":0,"blocked":0,"not_executed":declared_count,"independently_verified":0,"status":"UNKNOWN_REPORT_NOT_AVAILABLE"}
+ data=functional_report.get("data",{})
+ results=data.get("results",[])
+ executed=int(data.get("executed_count",sum(1 for x in results if x.get("functional_execution")=="EXECUTED")))
+ dispositions=[x.get("disposition","UNKNOWN") for x in results]
+ return {
+  "report_available":True,
+  "executed":executed,
+  "execution_pass_pending_independent":sum(x=="EXECUTION_PASS_PENDING_INDEPENDENT_VERIFICATION" for x in dispositions),
+  "execution_fail_pending_independent":sum(x=="EXECUTION_FAIL" for x in dispositions),
+  "blocked":sum(x=="BLOCKED" for x in dispositions),
+  "not_executed":max(0,declared_count-executed),
+  "independently_verified":int(data.get("independently_verified_count",0)),
+  "status":data.get("execution_mode","UNKNOWN"),
+ }
+
+
+def review_packet(fixture_inventory=None, functional_report=None):
+ if fixture_inventory is None: fixture_inventory=fixture_payload_inventory()
+ if functional_report is None: functional_report=load_functional_execution_report()
  entries=[]; locator_reviews=[]; missing_navigation=[]
  for record in Preflight.tests:
   tid=record["test_id"]; excerpts=[]
@@ -195,39 +261,44 @@ def review_packet():
      excerpts.append({"source_id":binding["source_id"],"line_start":start+1,"line_end":end,"text":"\n".join(lines[start:end]),"excerpt_role":"SOURCE_NAVIGATION_ONLY","semantic_support":"PENDING_INDEPENDENT_AUDITOR"})
   nav_status="EXCERPT_AVAILABLE" if excerpts else "NO_NAVIGATION_EXCERPT_SOURCE_BINDINGS_PRESERVED"
   if not excerpts: missing_navigation.append({"test_id":tid,"source_bindings_present":bool(record["source_bindings"]),"source_binding_count":len(record["source_bindings"]),"source_locator_present":bool(record.get("source_locator")),"navigation_status":nav_status})
-  entries.append({"test_id":tid,"requirement_id":record["requirement_id"],"phase_id":record["phase_id"],"gate_id":record["gate_id"],"frozen_fixture_reference":record["fixture"],"fixture_payload_status":"NOT MATERIALIZED; no synthetic inputs invented","expected_output":record["expected_output"],"pass_oracle":record["pass_oracle"],"fail_oracle":record["fail_oracle"],"blocked_condition":record["blocked_condition"],"source_bindings":record["source_bindings"],"source_locator":record.get("source_locator"),"navigation_excerpts":excerpts,"navigation_status":nav_status,"independent_oracle_required":record.get("independent_oracle_required"),"oracle_author":record["oracle_author"],"independence_boundary":record["independence_boundary"],"engineering_preflight":"PASS" if "independent_oracle_required" in record else "FAIL","functional_execution":"NOT EXECUTED","auditor_disposition":"PENDING"})
- packet={"packet_id":"NCVES-REV03-AUDITOR-REVIEW-PACKET-002","revision":"0.2","classification":"NON_NORMATIVE_NAVIGATION_AID","authority":"NOT AN ORACLE, TEST RESULT OR NORMATIVE ARTIFACT","register_blob_sha":REGISTER_BLOB,"source_manifest_blob_sha":MANIFEST_BLOB,"test_count":len(entries),"navigation_excerpt_count":len(entries)-len(missing_navigation),"navigation_excerpt_missing_count":len(missing_navigation),"auditor_instruction":"Independently retrieve every exact pinned source, reproduce observations and challenge each oracle. Navigation excerpts do not establish semantic support.","tests":entries}
+  status=packet_test_status(tid,fixture_inventory,functional_report)
+  entries.append({"test_id":tid,"requirement_id":record["requirement_id"],"phase_id":record["phase_id"],"gate_id":record["gate_id"],"frozen_fixture_reference":record["fixture"],**status,"expected_output":record["expected_output"],"pass_oracle":record["pass_oracle"],"fail_oracle":record["fail_oracle"],"blocked_condition":record["blocked_condition"],"source_bindings":record["source_bindings"],"source_locator":record.get("source_locator"),"navigation_excerpts":excerpts,"navigation_status":nav_status,"independent_oracle_required":record.get("independent_oracle_required"),"oracle_author":record["oracle_author"],"independence_boundary":record["independence_boundary"],"engineering_preflight":"PASS" if record.get("independent_oracle_required") is True else "FAIL","auditor_disposition":"PENDING"})
+ report_identity=None if functional_report is None else {k:functional_report.get(k) for k in ("path","sha256")}
+ packet={"packet_id":"NCVES-REV03-AUDITOR-REVIEW-PACKET-003","revision":"0.3","classification":"NON_NORMATIVE_NAVIGATION_AID","authority":"NOT AN ORACLE, TEST RESULT OR NORMATIVE ARTIFACT","register_blob_sha":REGISTER_BLOB,"source_manifest_blob_sha":MANIFEST_BLOB,"functional_execution_report":report_identity,"fixture_inventory_summary":{k:v for k,v in fixture_inventory.items() if k!="items"},"functional_execution_summary":functional_execution_summary(functional_report,len(Preflight.tests)),"test_count":len(entries),"navigation_excerpt_count":len(entries)-len(missing_navigation),"navigation_excerpt_missing_count":len(missing_navigation),"auditor_instruction":"Independently retrieve every exact pinned source, reproduce observations and challenge each oracle. Navigation excerpts and SUT observations do not establish independent semantic support or owner acceptance.","tests":entries}
  locreg={"register_id":"NCVES-REV03-LOCATOR-SEMANTIC-REVIEW-001","revision":"0.1","classification":"NON_NORMATIVE_AUDITOR_WORKPAPER","register_blob_sha":REGISTER_BLOB,"locator_source_manifest_blob_sha":MANIFEST_BLOB,"locator_count":len(locator_reviews),"content_integrity_verified":len(locator_reviews),"semantic_support_verified":0,"semantic_support_pending":len(locator_reviews),"locators":locator_reviews,"navigation_gaps":missing_navigation,"distinction":"A missing navigation excerpt does not imply a missing source_binding. Every listed gap preserves the exact source_bindings separately."}
  return packet,locreg
 
 
 def fixture_payload_inventory()->dict[str,Any]:
- materialized=0; missing=0; templates=0; invalid=[]
+ materialized=0; missing=0; templates=0; invalid=[]; items={}
  root=ROOT.resolve()
  for record in Preflight.tests:
-  reference=record.get("fixture","")
+  tid=record.get("test_id"); reference=record.get("fixture","")
+  item={"test_id":tid,"fixture_reference":reference,"payload_exists":False,"fixture_status":"UNKNOWN"}
   if not isinstance(reference,str) or "{" in reference or "}" in reference:
-   templates+=1
-   continue
+   templates+=1; item.update(reference_type="TEMPLATE",fixture_status="TEMPLATE_REFERENCE")
+   items[tid]=item; continue
+  item["reference_type"]="CONCRETE"
   relative=Path(reference)
   if relative.is_absolute() or ".." in relative.parts:
-   invalid.append({"test_id":record.get("test_id"),"fixture":reference,"error":"unsafe fixture path"})
-   continue
+   error="unsafe fixture path"; invalid.append({"test_id":tid,"fixture":reference,"error":error})
+   item.update(fixture_status="INVALID_PATH",error=error); items[tid]=item; continue
   path=(ROOT/relative).resolve()
   if not path.is_relative_to(root):
-   invalid.append({"test_id":record.get("test_id"),"fixture":reference,"error":"fixture path escapes root"})
-   continue
+   error="fixture path escapes root"; invalid.append({"test_id":tid,"fixture":reference,"error":error})
+   item.update(fixture_status="INVALID_PATH",error=error); items[tid]=item; continue
   if not path.is_file():
-   missing+=1
-   continue
+   missing+=1; item["fixture_status"]="CONCRETE_PAYLOAD_MISSING"; items[tid]=item; continue
   try:
-   fixture=json.loads(path.read_text(encoding="utf-8"))
-   validate_fixture(record,fixture)
-  except (ValueError,FileNotFoundError,KeyError,json.JSONDecodeError) as exc:
-   invalid.append({"test_id":record.get("test_id"),"fixture":reference,"error":str(exc)})
+   raw=path.read_bytes(); fixture=json.loads(raw.decode("utf-8")); validate_fixture(record,fixture)
+  except (ValueError,FileNotFoundError,KeyError,json.JSONDecodeError,UnicodeDecodeError) as exc:
+   error=str(exc); invalid.append({"test_id":tid,"fixture":reference,"error":error})
+   item.update(fixture_status="INVALID_PAYLOAD",error=error); items[tid]=item
   else:
    materialized+=1
- return {"materialized":materialized,"missing_concrete":missing,"template_references":templates,"invalid":invalid}
+   item.update(payload_exists=True,fixture_status="MATERIALIZED_SCHEMA_AND_HASH_VALIDATED",fixture_file_sha256=hashlib.sha256(raw).hexdigest(),payload_sha256=fixture.get("payload_sha256"))
+   items[tid]=item
+ return {"materialized":materialized,"missing_concrete":missing,"template_references":templates,"invalid":invalid,"items":items}
 
 def write_verified_json(directory,name,value):
  path=directory/name; data=(json.dumps(value,ensure_ascii=False,indent=2)+"\n").encode("utf-8")
@@ -244,14 +315,18 @@ def main():
  try: packet,locreg=review_packet()
  except Exception as exc: print(f"REVIEW_PACKET_GENERATION_ERROR: {exc}",file=sys.stderr)
  executed=0 if result is None else result.testsRun; passed=0 if result is None else executed-len(failures)
- fixture_inventory=fixture_payload_inventory() if result is not None else {"materialized":0,"missing_concrete":0,"template_references":0,"invalid":[]}
+ fixture_inventory=fixture_payload_inventory() if result is not None else {"materialized":0,"missing_concrete":0,"template_references":0,"invalid":[],"items":{}}
+ functional_report=load_functional_execution_report()
+ functional_summary=functional_execution_summary(functional_report,COUNT)
  failures.extend({"test":"fixture_inventory:"+item["test_id"],"message":item["error"]} for item in fixture_inventory["invalid"])
- report={"report_id":"NCVES-REV03-AUTOMATED-PREFLIGHT-002","revision":"0.2","classification":"NON_NORMATIVE_STRUCTURAL_AND_SOURCE_IDENTITY_PREFLIGHT","source":{"register_path":str(REGISTER.relative_to(REPO)),"register_blob_sha":REGISTER_BLOB,"manifest_path":str(MANIFEST.relative_to(REPO)),"manifest_blob_sha":MANIFEST_BLOB},"summary":{"declared_register_tests":COUNT,"automated_preflight_cases_discovered":discovered,"automated_preflight_cases_executed":executed,"automated_preflight_passed":passed,"automated_preflight_failed":len(failures),"automated_preflight_skipped":0 if result is None else len(result.skipped),"functional_tests_executed":0,"functional_tests_passed":0,"functional_tests_failed":0,"functional_tests_not_executed":COUNT,"locator_content_integrity_checked":0 if locreg is None else locreg["content_integrity_verified"],"locator_semantic_support_verified":0,"locator_semantic_support_pending":0 if locreg is None else locreg["semantic_support_pending"],"navigation_excerpt_missing":0 if packet is None else packet["navigation_excerpt_missing_count"],"fixture_payloads_materialized":fixture_inventory["materialized"],"fixture_payloads_missing_concrete":fixture_inventory["missing_concrete"],"fixture_template_references":fixture_inventory["template_references"],"fixture_payloads_invalid":len(fixture_inventory["invalid"])},"preflight_status":"PASS" if result is not None and result.wasSuccessful() and executed==COUNT and not fixture_inventory["invalid"] else "FAIL","failures":failures,"limitations":["TEST SPECIFICATION COMPLETE is a frozen author-declared field, not proof of semantic completeness or executability.","Preflight validates source identity, structure, metadata and locator integrity; it does not establish semantic support for claims.","All functional procedures remain NOT EXECUTED.","Fixture inventory counts only concrete payloads that pass source-revision and canonical payload-hash validation; materialization does not imply functional execution.","The Independent Auditor retains independent semantic and oracle authority.","The frozen register is immutable; missing mandatory metadata requires an approved Change Request and new revision.","AC-018 remains BLOCKED / AMBIGUOUS; ODR-NCVES-002 remains BLOCKED; Normative Mode remains OFF."]}
+ try: packet,locreg=review_packet(fixture_inventory,functional_report)
+ except Exception as exc: print(f"REVIEW_PACKET_GENERATION_ERROR: {exc}",file=sys.stderr)
+ report={"report_id":"NCVES-REV03-AUTOMATED-PREFLIGHT-003","revision":"0.3","classification":"NON_NORMATIVE_STRUCTURAL_AND_SOURCE_IDENTITY_PREFLIGHT","source":{"register_path":str(REGISTER.relative_to(REPO)),"register_blob_sha":REGISTER_BLOB,"manifest_path":str(MANIFEST.relative_to(REPO)),"manifest_blob_sha":MANIFEST_BLOB},"summary":{"declared_register_tests":COUNT,"automated_preflight_cases_discovered":discovered,"automated_preflight_cases_executed":executed,"automated_preflight_passed":passed,"automated_preflight_failed":len(failures),"automated_preflight_skipped":0 if result is None else len(result.skipped),"functional_tests_executed":functional_summary["executed"],"functional_tests_passed":0,"functional_tests_failed":0,"functional_tests_not_executed":functional_summary["not_executed"],"functional_execution_pass_pending_independent":functional_summary["execution_pass_pending_independent"],"functional_execution_fail_pending_independent":functional_summary["execution_fail_pending_independent"],"functional_execution_blocked":functional_summary["blocked"],"independently_verified":functional_summary["independently_verified"],"functional_execution_report_available":functional_summary["report_available"],"functional_execution_report_sha256":None if functional_report is None else functional_report["sha256"],"locator_content_integrity_checked":0 if locreg is None else locreg["content_integrity_verified"],"locator_semantic_support_verified":0,"locator_semantic_support_pending":0 if locreg is None else locreg["semantic_support_pending"],"navigation_excerpt_missing":0 if packet is None else packet["navigation_excerpt_missing_count"],"fixture_payloads_materialized":fixture_inventory["materialized"],"fixture_payloads_missing_concrete":fixture_inventory["missing_concrete"],"fixture_template_references":fixture_inventory["template_references"],"fixture_payloads_invalid":len(fixture_inventory["invalid"])},"preflight_status":"PASS" if result is not None and result.wasSuccessful() and executed==COUNT and not fixture_inventory["invalid"] else "FAIL","failures":failures,"limitations":["Structural/source-identity preflight is distinct from functional execution and independent verification.","Functional execution fields are derived from the exact generated functional execution report when available; absence of that report is UNKNOWN, not NOT EXECUTED.","A SUT execution observation does not establish an independent oracle verdict or owner acceptance.","Fixture inventory counts only concrete payloads that pass source-revision and canonical payload-hash validation; materialization does not imply functional execution.","The Independent Auditor retains independent semantic and oracle authority.","The frozen register is immutable; missing mandatory metadata requires an approved Change Request and new revision.","AC-018 remains BLOCKED / AMBIGUOUS; ODR-NCVES-002 remains BLOCKED; Normative Mode remains OFF."]}
  hashes={}
- if packet is not None: hashes["NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.2.json"]=write_verified_json(output,"NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.2.json",packet)
+ if packet is not None: hashes["NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.3.json"]=write_verified_json(output,"NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.3.json",packet)
  if locreg is not None: hashes["NCVES_REV03_LOCATOR_SEMANTIC_REVIEW_v0.1.json"]=write_verified_json(output,"NCVES_REV03_LOCATOR_SEMANTIC_REVIEW_v0.1.json",locreg)
  report["generated_artifact_sha256"]=hashes
- report_sha=write_verified_json(output,"NCVES_REV03_AUTOMATED_PREFLIGHT_REPORT_v0.2.json",report)
+ report_sha=write_verified_json(output,"NCVES_REV03_AUTOMATED_PREFLIGHT_REPORT_v0.3.json",report)
  print(json.dumps(report,ensure_ascii=False,indent=2))
  print(f"NCVES_REV03_PREFLIGHT_{report['preflight_status']} discovered={discovered} executed={executed} failed={len(failures)} report_sha256={report_sha}")
  return 0 if report["preflight_status"]=="PASS" else 1

@@ -8,14 +8,19 @@
 - **Working mandate:** [NCVES v2.2 Architecture Mandate](NCVES_Architecture_Mandate_v2.2.md)
 - **Bootstrap architecture:** [NCVES Bootstrap Architecture v0.1](architecture/NCVES_BOOTSTRAP_ARCHITECTURE_v0.1.md)
 - **Bootstrap requirements:** [NCVES internal requirements](architecture/NCVES_BOOTSTRAP_REQUIREMENTS_v0.1.json)
-- **Test catalog:** [29 stable test specifications](tests/TEST_CATALOG_v0.1.json)
+- **Test catalog:** [31 stable test specifications](tests/TEST_CATALOG_v0.1.json)
 - **Architecture decisions:** [Proposed decisions](architecture/NCVES_ARCHITECTURE_DECISIONS_v0.1.md)
 - **Deliverable traceability:** [NCVES-001–020 status](architecture/NCVES_DELIVERABLE_TRACEABILITY_v0.1.md)
 - **Independent audit handoff:** [Audit request](audit/NCVES_BOOTSTRAP_AUDIT_REQUEST_v0.1.md)
 
-## Phase A boundary
+## Research and authority boundary
 
-This phase builds and verifies NCVES itself. The implementation and fixtures use synthetic NCVES-owned data only. No individual contract is selected, enumerated, fetched, or analyzed. Phase B remains disabled until the owner explicitly accepts the bootstrap and selects a contract scope.
+- General Phase B remains CLOSED.
+- ODR-NCVES-004 authorizes one bounded, non-normative research pilot for **NCGS Rev0.3.2 only**, pinned to Documents commit `ecbdbd8784aa63882b3ae900c39596fce8a330b3` and blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`.
+- No other individual contract is selected. The NCGS source remains read-only; NCVES research does not approve or activate NCGS.
+- The pinned NCGS lifecycle state remains UNKNOWN / NOT VERIFIED because its required metadata sidecar and append-only lifecycle-event records are not present in the pinned source tree.
+- Research outputs for this pilot are restricted to `ncves/research-mode/ncgs-rev0.3.2/`. The roadmap and test-register artifacts remain non-normative engineering records and do not replace the NCGS source.
+- Normative Mode remains OFF. No production enforcement, merge, release or owner acceptance is implied.
 
 ## Current implementation
 

@@ -138,4 +138,35 @@ class Adv01SourceScenarioRegressionTests(unittest.TestCase):
         self.assertEqual(candidate["freeze"]["state"], "NOT FROZEN")
         self.assertEqual(candidate["change_control"]["authorized_decision"], "PENDING_OWNER_DECISION")
 
+class AuditorPacketStatusTests(unittest.TestCase):
+ def test_packet_uses_materialized_fixture_and_sut_observation(self):
+  inventory={"items":{"NCVES-RM-DEP-01":{"fixture_status":"MATERIALIZED_SCHEMA_AND_HASH_VALIDATED","fixture_file_sha256":"a"*64,"payload_sha256":"b"*64,"fixture_reference":"fixtures/dependencies/NCVES-RM-DEP-01.json","reference_type":"CONCRETE"}}}
+  report={"data":{"results":[{"test_id":"NCVES-RM-DEP-01","functional_execution":"EXECUTED","disposition":"EXECUTED_PENDING_INDEPENDENT_ORACLE","independent_verification":"NOT VERIFIED; independent Auditor oracle binding is not registered","evidence_path":"evidence/dep01.json","evidence_sha256":"c"*64,"reason":"SUT observation persisted; no independent oracle","oracle_decision":None}]}}
+  status=preflight.packet_test_status("NCVES-RM-DEP-01",inventory,report)
+  self.assertEqual(status["fixture_payload_status"],"MATERIALIZED_SCHEMA_AND_HASH_VALIDATED")
+  self.assertEqual(status["functional_execution"],"EXECUTED")
+  self.assertEqual(status["functional_disposition"],"EXECUTED_PENDING_INDEPENDENT_ORACLE")
+  self.assertEqual(status["independent_verification"].split(";")[0],"NOT VERIFIED")
+  self.assertEqual(status["evidence_sha256"],"c"*64)
+  self.assertIsNone(status["oracle_decision"])
+
+ def test_missing_execution_report_is_unknown_not_false_not_executed(self):
+  status=preflight.packet_test_status("NCVES-RM-DEP-01",{"items":{}},None)
+  self.assertEqual(status["functional_execution"],"UNKNOWN_REPORT_NOT_AVAILABLE")
+  self.assertEqual(status["functional_disposition"],"UNKNOWN")
+  self.assertEqual(status["independent_verification"],"UNKNOWN")
+
+ def test_execution_summary_separates_execution_from_independent_verification(self):
+  report={"data":{"executed_count":1,"independently_verified_count":0,"results":[
+   {"test_id":"DEP","functional_execution":"EXECUTED","disposition":"EXECUTED_PENDING_INDEPENDENT_ORACLE"},
+   {"test_id":"GOV","functional_execution":"NOT EXECUTED","disposition":"BLOCKED"}
+  ]}}
+  summary=preflight.functional_execution_summary(report,2)
+  self.assertEqual(summary["executed"],1)
+  self.assertEqual(summary["blocked"],1)
+  self.assertEqual(summary["not_executed"],1)
+  self.assertEqual(summary["independently_verified"],0)
+  self.assertEqual(summary["execution_pass_pending_independent"],0)
+
+
 if __name__=="__main__": unittest.main()
