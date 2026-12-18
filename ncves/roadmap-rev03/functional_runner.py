@@ -161,7 +161,7 @@ def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|No
 def verify_manifest_source_pins(manifest:dict[str,Any],repo_root:Path=REPOSITORY_ROOT)->dict[str,Any]:
     """Verify every implementation and regression-test source pin before execution."""
     verified={}
-    for group in ("implementation_source_pins","regression_test_source_pins"):
+    for group in ("implementation_source_pins","regression_test_source_pins","execution_configuration_source_pins"):
         pins=manifest.get(group,{})
         if not isinstance(pins,dict) or not pins:
             raise ValueError(f"adapter manifest requires non-empty {group}")
