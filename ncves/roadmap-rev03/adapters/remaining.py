@@ -30,6 +30,95 @@ def verify_source_pins(payload:dict[str,Any])->dict[str,str]:
             if actual!=item["blob_sha"]:raise ValueError(f"pinned artifact changed: {key}")
             verified[key]=actual
     return verified
+
+def validate_dependency_edge_metadata(test_id, payload, decision_id, decision_blob_sha):
+    nodes=payload.get("node_bindings"); edges=payload.get("edges")
+    if not isinstance(nodes,dict) or not isinstance(edges,list) or not edges: raise ValueError("dependency graph nodes/edges are missing")
+    required=("id","source_node","target_node","relation_type","dependency_class","strict_prerequisite","owner","version","rationale","source_locator","exit_condition","test_id","decision_record_ref","decision_record_blob_sha","source_revision","target_revision")
+    ids=set()
+    for edge in edges:
+        if not isinstance(edge,dict): raise ValueError("dependency edge must be an object")
+        missing=[field for field in required if field not in edge or edge[field] in (None,"",{})]
+        if missing: raise ValueError("dependency edge missing edge-level metadata: "+", ".join(missing))
+        if edge["id"] in ids: raise ValueError("duplicate dependency edge ID")
+        ids.add(edge["id"])
+        if edge["test_id"]!=test_id: raise ValueError("dependency edge test_id mismatch")
+        if edge["decision_record_ref"]!=decision_id or edge["decision_record_blob_sha"]!=decision_blob_sha: raise ValueError("dependency edge decision-record binding mismatch")
+        if edge["source_node"] not in nodes or edge["target_node"] not in nodes: raise ValueError("dependency edge references an unknown endpoint")
+        for endpoint in ("source","target"):
+            node=nodes[edge[endpoint+"_node"]]; revision=edge[endpoint+"_revision"]
+            expected={"source_id":node.get("source_id"),"source_blob_sha":node.get("source_blob_sha")}
+            if not all(expected.values()) or revision!=expected: raise ValueError("dependency edge "+endpoint+" revision does not match its node binding")
+        if not isinstance(edge["strict_prerequisite"],bool): raise ValueError("dependency edge strict_prerequisite must be boolean")
+        if not all(isinstance(edge[field],str) and edge[field].strip() for field in ("id","relation_type","dependency_class","owner","version","rationale","source_locator","exit_condition")): raise ValueError("dependency edge metadata contains an empty/non-string required value")
+
+def validate_dep03_source_edge_provenance(edges, provenance):
+    expected=[
+        {"original_source_node":"A","original_target_node":"B","mapped_relation":"CONSTRAINS / HARD_PREREQUISITE","strict_prerequisite":True,"mapped_edge_id":"DEP-03-A-TO-B-STRICT"},
+        {"original_source_node":"B","original_target_node":"A","mapped_relation":"INFORMS / OPTIONAL_RELATIONSHIP","strict_prerequisite":False,"mapped_edge_id":"DEP-03-B-TO-A-INFORMS-OPTIONAL"}
+    ]
+    if not isinstance(provenance,list) or len(provenance)!=2: raise ValueError("DEP-03 provenance must contain exactly both original directed edges")
+    if not isinstance(edges,list) or len(edges)!=2: raise ValueError("DEP-03 executable graph must contain exactly two edges")
+    by_id={edge.get("id"):edge for edge in edges}
+    if len(by_id)!=2: raise ValueError("DEP-03 edge IDs must be unique")
+    by_original={(item.get("original_source_node"),item.get("original_target_node")):item for item in provenance if isinstance(item,dict)}
+    if len(by_original)!=2: raise ValueError("DEP-03 provenance directions are missing or duplicated")
+    for wanted in expected:
+        actual=by_original.get((wanted["original_source_node"],wanted["original_target_node"]))
+        if actual is None: raise ValueError("DEP-03 original source direction is not preserved")
+        for field,value in wanted.items():
+            if actual.get(field)!=value: raise ValueError("DEP-03 provenance mismatch for "+field)
+        edge=by_id.get(actual["mapped_edge_id"])
+        if edge is None: raise ValueError("DEP-03 provenance maps to an unknown executable edge")
+        if (edge.get("source_node"),edge.get("target_node"))!=(wanted["original_source_node"],wanted["original_target_node"]): raise ValueError("DEP-03 provenance mapping points to the wrong edge direction")
+        relation=edge.get("relation_type")+" / "+edge.get("dependency_class")
+        if relation!=wanted["mapped_relation"] or edge.get("strict_prerequisite") is not wanted["strict_prerequisite"]: raise ValueError("DEP-03 provenance semantics disagree with the mapped executable edge")
+
+def evaluate_dep02_stage_sequence(events, node_bindings):
+    state={}; results=[]
+    for event in events:
+        stage=event.get("stage")
+        if stage=="A0":
+            if "A0" in state: return {"decision":"FAIL","failed_stage":stage,"reason":"A0 cannot be executed twice"}
+            expected_blob=node_bindings.get("A0",{}).get("source_blob_sha")
+            if event.get("source_blob_sha")!=expected_blob: return {"decision":"FAIL","failed_stage":stage,"reason":"A0 source revision does not match the pinned node binding"}
+            if not event.get("source_identity_verified") or not event.get("minimum_interface_verified") or not event.get("evidence_persisted"): return {"decision":"BLOCKED","failed_stage":stage,"reason":"A0 identity, minimum interface and persisted evidence are all required"}
+            if event.get("canonical_source_mutation") is not False: return {"decision":"FAIL","failed_stage":stage,"reason":"A0 must not mutate canonical source"}
+            if not event.get("output_id") or not event.get("output_sha256"): return {"decision":"BLOCKED","failed_stage":stage,"reason":"A0 baseline output identity and digest are required"}
+            state["A0"]={"source_blob_sha":expected_blob,"output_id":event["output_id"],"output_sha256":event["output_sha256"]}; results.append({"stage":"A0","decision":"PASS"})
+        elif stage=="B":
+            if "A0" not in state: return {"decision":"BLOCKED","failed_stage":stage,"reason":"B cannot start before verified A0"}
+            if event.get("consumes_source_blob_sha")!=state["A0"]["source_blob_sha"] or event.get("consumes_a0_output_id")!=state["A0"]["output_id"]: return {"decision":"FAIL","failed_stage":stage,"reason":"B must consume the exact A0 source revision and baseline output"}
+            if not event.get("completed") or not event.get("outputs_persisted") or not event.get("output_id") or not event.get("output_sha256"): return {"decision":"BLOCKED","failed_stage":stage,"reason":"B completion and persisted, identifiable outputs are required"}
+            state["B"]={"output_id":event["output_id"],"output_sha256":event["output_sha256"]}; results.append({"stage":"B","decision":"PASS"})
+        elif stage=="A1":
+            if "B" not in state: return {"decision":"BLOCKED","failed_stage":stage,"reason":"A1 cannot start before B has completed and persisted outputs"}
+            if event.get("consumes_b_output_id")!=state["B"]["output_id"] or event.get("consumes_b_output_sha256")!=state["B"]["output_sha256"]: return {"decision":"FAIL","failed_stage":stage,"reason":"A1 must consume the exact persisted B output"}
+            if event.get("canonical_source_mutation") is not False: return {"decision":"FAIL","failed_stage":stage,"reason":"A1 must not mutate canonical NCGS"}
+            if not event.get("reconciled") or not event.get("evidence_persisted"): return {"decision":"BLOCKED","failed_stage":stage,"reason":"A1 reconciliation and evidence read-back are required"}
+            state["A1"]={"completed":True}; results.append({"stage":"A1","decision":"PASS"})
+        else: return {"decision":"FAIL","failed_stage":stage,"reason":"unknown DEP-02 stage"}
+    if "A1" not in state: return {"decision":"BLOCKED","failed_stage":"A1","reason":"complete A0 -> B -> A1 sequence is required"}
+    return {"decision":"PASS","stage_results":results,"completed_order":["A0","B","A1"]}
+
+_observe_remaining_before_dep_audit_guards=observe_remaining
+def observe_remaining(record, fixture):
+    observation=_observe_remaining_before_dep_audit_guards(record,fixture)
+    if fixture.get("test_id") not in {"NCVES-RM-DEP-02","NCVES-RM-DEP-03"}: return observation
+    payload=fixture["payload"]; decision=payload["explicit_owner_decision"]
+    validate_dependency_edge_metadata(record["test_id"],payload,decision["decision_id"],decision["source_blob_sha"])
+    stage_results=[]
+    if record["test_id"]=="NCVES-RM-DEP-03": validate_dep03_source_edge_provenance(payload["edges"],payload.get("source_edge_provenance"))
+    else:
+        scenarios=payload.get("stage_transition_scenarios")
+        if not isinstance(scenarios,list) or len(scenarios)<8: raise ValueError("DEP-02 stage transition scenarios are missing or incomplete")
+        for scenario in scenarios:
+            actual=evaluate_dep02_stage_sequence(scenario.get("events",[]),payload["node_bindings"])
+            if actual.get("decision")!=scenario.get("expected_decision"): raise AssertionError("DEP-02 stage guard "+scenario.get("case_id","<unknown>")+" expected "+str(scenario.get("expected_decision"))+", got "+str(actual))
+            stage_results.append({"case_id":scenario["case_id"],"expected_decision":scenario["expected_decision"],"actual":actual})
+    return {**observation,"stage_execution_results":stage_results,"edge_metadata_validation":"PASS","dep03_provenance_validation":"PASS" if record["test_id"]=="NCVES-RM-DEP-03" else "NOT_APPLICABLE"}
+
+
 def observe_remaining(record:dict[str,Any],fixture:dict[str,Any])->dict[str,Any]:
     p=fixture.get("payload",{});family=p.get("family")
     if fixture.get("test_id")!=record.get("test_id"):raise ValueError("fixture/test ID mismatch")

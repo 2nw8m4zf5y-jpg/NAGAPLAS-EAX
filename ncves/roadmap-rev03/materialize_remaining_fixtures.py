@@ -119,13 +119,33 @@ def build_fixtures(repo_root:Path,fixture_root:Path):
      {"id":"DEP-03-B-TO-A-INFORMS-OPTIONAL","source_node":"B","target_node":"A","strict_prerequisite":False,"relation_type":"INFORMS","dependency_class":"OPTIONAL_RELATIONSHIP","rationale":"B provides non-normative context to A but is not required for A to exist or proceed; NCGS §6 explicitly denies INFORMS normative authority.","exit_condition":"Context may be ignored or withdrawn without blocking A; record source drift/revocation",**common}
     ]
     source_edge_provenance=[
-     {"original_source_node":"A","original_target_node":"B","mapped_relation":"CONSTRAINS / HARD_PREREQUISITE","strict_prerequisite":True},
-     {"original_source_node":"B","original_target_node":"A","mapped_relation":"INFORMS / OPTIONAL_RELATIONSHIP","strict_prerequisite":False}
+     {"original_source_node":"A","original_target_node":"B","mapped_relation":"CONSTRAINS / HARD_PREREQUISITE","strict_prerequisite":True,"mapped_edge_id":"DEP-03-A-TO-B-STRICT"},
+     {"original_source_node":"B","original_target_node":"A","mapped_relation":"INFORMS / OPTIONAL_RELATIONSHIP","strict_prerequisite":False,"mapped_edge_id":"DEP-03-B-TO-A-INFORMS-OPTIONAL"}
     ]
     stage_plan={"stage_order":["A","B"],"execution_prerequisite":"A→B","informational_edge":"B→A","future_normative_activation":"BLOCKED_BY_ODR_NCVES_005"}
     decision_id="NCVES-DEP03-OWNER-DECISION-001"
     decision_rationale="Owner ACCEPTED B→A as non-strict INFORMS / OPTIONAL_RELATIONSHIP; A→B remains strict HARD_PREREQUISITE."
     owner_decision_scope="DEP-03 synthetic A/B fixture only; not a production dependency assertion"
+   for edge in edges:
+    edge.update(test_id=tid,decision_record_ref=decision_id,decision_record_blob_sha=PINS["owner"])
+    source_node=node_bindings[edge["source_node"]];target_node=node_bindings[edge["target_node"]]
+    edge["source_revision"]={"source_id":source_node["source_id"],"source_blob_sha":source_node["source_blob_sha"]}
+    edge["target_revision"]={"source_id":target_node["source_id"],"source_blob_sha":target_node["source_blob_sha"]}
+   if tid.endswith("02"):
+    a0={"stage":"A0","source_blob_sha":PINS["ngcs"],"source_identity_verified":True,"minimum_interface_verified":True,"evidence_persisted":True,"canonical_source_mutation":False,"output_id":"A0-BASELINE-001","output_sha256":"a"*64}
+    b={"stage":"B","consumes_source_blob_sha":PINS["ngcs"],"consumes_a0_output_id":"A0-BASELINE-001","completed":True,"outputs_persisted":True,"output_id":"B-OUTPUT-001","output_sha256":"b"*64}
+    a1={"stage":"A1","consumes_b_output_id":"B-OUTPUT-001","consumes_b_output_sha256":"b"*64,"reconciled":True,"evidence_persisted":True,"canonical_source_mutation":False}
+    p["stage_transition_scenarios"]=[
+     {"case_id":"valid-a0-b-a1","events":[a0,b,a1],"expected_decision":"PASS"},
+     {"case_id":"b-before-a0","events":[b,a0,a1],"expected_decision":"BLOCKED"},
+     {"case_id":"a1-before-b","events":[a0,a1],"expected_decision":"BLOCKED"},
+     {"case_id":"a0-identity-missing","events":[{**a0,"source_identity_verified":False},b,a1],"expected_decision":"BLOCKED"},
+     {"case_id":"b-wrong-a0-revision","events":[a0,{**b,"consumes_source_blob_sha":"f"*40},a1],"expected_decision":"FAIL"},
+     {"case_id":"b-output-not-persisted","events":[a0,{**b,"outputs_persisted":False},a1],"expected_decision":"BLOCKED"},
+     {"case_id":"a1-output-missing","events":[a0,{**b,"output_sha256":None},a1],"expected_decision":"BLOCKED"},
+     {"case_id":"a1-wrong-b-output","events":[a0,b,{**a1,"consumes_b_output_sha256":"c"*64}],"expected_decision":"FAIL"},
+     {"case_id":"a1-canonical-mutation","events":[a0,b,{**a1,"canonical_source_mutation":True}],"expected_decision":"FAIL"}
+    ]
    p.update(dependency_source={"ncgs_section_6":ng6,"roadmap_section_5":r5},node_bindings=node_bindings,edges=edges,source_edge_provenance=source_edge_provenance,stage_plan=stage_plan,owner_decision_status=(owners.get(tid) or {}).get("status"),owner_decision_refs=[decision_id,"ODR-NCVES-001","ODR-NCVES-004","ODR-NCVES-005"],explicit_owner_decision={"decision_id":decision_id,"actor":"OWNER","decision":"ACCEPT","scope":owner_decision_scope,"source_blob_sha":PINS["owner"],"rationale":decision_rationale},owner_decision_record_path=str(ROOT_REL/"NCVES-REV033-OWNER-DECISION-RECORD-002.md"),owner_decision_record_blob_sha=PINS["owner"])
   else:raise ValueError(f"unsupported family {fam}")
   fixture={"fixture_id":f"FIXTURE-{tid}-SOURCE-GROUNDED-001","test_id":tid,"source_revision":rec["source_revision"],"purpose":"Concrete source-pinned control/engine scenario. Synthetic cases are test-only; no normative, owner or Auditor verdict is inferred.","preconditions":["Frozen register identity verified","Pinned source/control Git blobs verified","Independent Auditor oracle remains pending"],"expected_observation":{"semantic_verdict":"NOT_ISSUED","independent_verification":"PENDING_INDEPENDENT_AUDITOR"},"oracle_id":"NCVES-INDEPENDENT-AUDITOR-PENDING","payload":p,"payload_sha256":hashlib.sha256(canon(p)).hexdigest()}

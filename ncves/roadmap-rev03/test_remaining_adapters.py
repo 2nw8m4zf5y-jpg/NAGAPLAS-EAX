@@ -5,7 +5,7 @@ if str(REPO) not in sys.path:sys.path.insert(0,str(REPO))
 if str(ROADMAP) not in sys.path:sys.path.insert(0,str(ROADMAP))
 import functional_runner as runner
 from materialize_remaining_fixtures import build_fixtures
-from adapters.remaining import observe_remaining
+from adapters.remaining import observe_remaining,validate_dep03_source_edge_provenance,evaluate_dep02_stage_sequence,validate_dependency_edge_metadata
 from ncves.engine.phase_gate import evaluate_closure,evaluate_mission_closure
 from ncves.engine.component_namespace import compare_versioned_component
 from ncves.engine.governance_controls import evaluate_owner_decision,affected_dependants,evaluate_dependency_permission
@@ -83,4 +83,43 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
  def test_dep_permission_remains_blocked_without_owner_decision(self):
   edges=[{"id":"A-B","source_node":"A","target_node":"B","strict_prerequisite":True},{"id":"B-A","source_node":"B","target_node":"A","strict_prerequisite":True}]
   self.assertEqual(evaluate_dependency_permission("DEP-02",edges,None)["decision"],"BLOCKED")
+
+ def test_dep03_provenance_rejects_ten_independent_corruptions(self):
+  with tempfile.TemporaryDirectory() as directory:
+   paths=build_fixtures(REPO,Path(directory)/"roadmap")
+   path=next(x for x in paths if x.name=="NCVES-RM-DEP-03.json")
+   payload=json.loads(path.read_text(encoding="utf-8"))["payload"];edges=payload["edges"];valid=payload["source_edge_provenance"]
+   validate_dep03_source_edge_provenance(edges,valid)
+   mutations=[[],[valid[0]],[valid[0],valid[0]],[{**valid[0],"original_source_node":"B"},valid[1]],[{**valid[0],"original_target_node":"A"},valid[1]],[{**valid[0],"mapped_relation":"INFORMS / OPTIONAL_RELATIONSHIP"},valid[1]],[{**valid[0],"strict_prerequisite":False},valid[1]],[{**valid[0],"mapped_edge_id":"UNKNOWN-EDGE"},valid[1]],[{**valid[0],"mapped_edge_id":valid[1]["mapped_edge_id"]},{**valid[1],"mapped_edge_id":valid[0]["mapped_edge_id"]}],[valid[0],valid[1],{**valid[0],"original_source_node":"C","original_target_node":"D"}]]
+   for index,corrupt in enumerate(mutations,1):
+    with self.subTest(corruption=index):
+     with self.assertRaises((ValueError,AssertionError)): validate_dep03_source_edge_provenance(edges,corrupt)
+
+ def test_dependency_edges_are_self_describing_and_reject_missing_metadata(self):
+  with tempfile.TemporaryDirectory() as directory:
+   paths=build_fixtures(REPO,Path(directory)/"roadmap")
+   for path in paths:
+    if path.name not in {"NCVES-RM-DEP-02.json","NCVES-RM-DEP-03.json"}: continue
+    fixture=json.loads(path.read_text(encoding="utf-8"));payload=fixture["payload"];decision=payload["explicit_owner_decision"]
+    validate_dependency_edge_metadata(fixture["test_id"],payload,decision["decision_id"],decision["source_blob_sha"])
+    for field in ("decision_record_ref","decision_record_blob_sha","test_id","source_revision","target_revision","source_locator","exit_condition"):
+     damaged=json.loads(json.dumps(payload));damaged["edges"][0].pop(field,None)
+     with self.subTest(test=fixture["test_id"],field=field):
+      with self.assertRaises(ValueError): validate_dependency_edge_metadata(fixture["test_id"],damaged,decision["decision_id"],decision["source_blob_sha"])
+    damaged=json.loads(json.dumps(payload));damaged["edges"][0]["source_revision"]["source_blob_sha"]="0"*40
+    with self.assertRaises(ValueError): validate_dependency_edge_metadata(fixture["test_id"],damaged,decision["decision_id"],decision["source_blob_sha"])
+
+ def test_dep02_stage_guards_accept_valid_sequence_and_reject_invalid_transitions(self):
+  with tempfile.TemporaryDirectory() as directory:
+   paths=build_fixtures(REPO,Path(directory)/"roadmap")
+   path=next(x for x in paths if x.name=="NCVES-RM-DEP-02.json")
+   payload=json.loads(path.read_text(encoding="utf-8"))["payload"];outcomes={}
+   for scenario in payload["stage_transition_scenarios"]:
+    outcomes[scenario["case_id"]]=evaluate_dep02_stage_sequence(scenario["events"],payload["node_bindings"])
+    self.assertEqual(outcomes[scenario["case_id"]]["decision"],scenario["expected_decision"],scenario["case_id"])
+   self.assertEqual(outcomes["valid-a0-b-a1"]["completed_order"],["A0","B","A1"])
+   self.assertEqual(outcomes["b-before-a0"]["decision"],"BLOCKED")
+   self.assertEqual(outcomes["a1-before-b"]["decision"],"BLOCKED")
+   self.assertEqual(outcomes["a1-canonical-mutation"]["decision"],"FAIL")
+
 if __name__=="__main__":unittest.main()
