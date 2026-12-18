@@ -86,7 +86,7 @@ def build_fixtures(repo_root:Path,fixture_root:Path):
    p.update(governance_case=c,owner_matrix_item=owners.get(tid),owner_decision_refs=c.get("owner_decision_refs",[]))
   elif fam=="DEP":
    ng6=section(texts["ngcs"],r"^##\s*6\.\s+Contract relationships");r5=section(texts["roadmap"],r"^##\s*5\.\s+Dependency semantics")
-   common={"owner":"OWNER","version":"NCGS Rev0.3.2 / NCVES Rev0.3 research scope","source_locator":"NCGS Rev0.3.2 §6; NCVES Rev0.3 §5; owner decision addendum 002"}
+   common={"owner":"repository-owner:2nw8m4zf5y-jpg","version":"NCGS Rev0.3.2 / NCVES Rev0.3 research scope","source_locator":"NCGS Rev0.3.2 §6; NCVES Rev0.3 §5; owner decision addendum 002"}
    if tid.endswith("02"):
     node_bindings={
      "A0":{"name":"A bootstrap stage","role":"MINIMUM_SOURCE_IDENTITY_AND_INTERFACE_BASELINE","source_id":"SRC-NCGS-REV0.3.2","source_blob_sha":PINS["ngcs"]},
@@ -132,20 +132,31 @@ def build_fixtures(repo_root:Path,fixture_root:Path):
     edge["source_revision"]={"source_id":source_node["source_id"],"source_blob_sha":source_node["source_blob_sha"]}
     edge["target_revision"]={"source_id":target_node["source_id"],"source_blob_sha":target_node["source_blob_sha"]}
    if tid.endswith("02"):
-    a0={"stage":"A0","source_blob_sha":PINS["ngcs"],"source_identity_verified":True,"minimum_interface_verified":True,"evidence_persisted":True,"canonical_source_mutation":False,"output_id":"A0-BASELINE-001","output_sha256":"a"*64}
-    b={"stage":"B","consumes_source_blob_sha":PINS["ngcs"],"consumes_a0_output_id":"A0-BASELINE-001","completed":True,"outputs_persisted":True,"output_id":"B-OUTPUT-001","output_sha256":"b"*64}
-    a1={"stage":"A1","consumes_b_output_id":"B-OUTPUT-001","consumes_b_output_sha256":"b"*64,"reconciled":True,"evidence_persisted":True,"canonical_source_mutation":False}
-    p["stage_transition_scenarios"]=[
+    a0_output={"source_id":"SRC-NCGS-REV0.3.2","source_blob_sha":PINS["ngcs"],"minimum_interface_id":"NCVES-DEP02-A0-MINIMUM-INTERFACE","read_back_verified":True}
+    a0={"stage":"A0","source_blob_sha":PINS["ngcs"],"source_identity_verified":True,"minimum_interface_verified":True,"evidence_persisted":True,"canonical_source_mutation":False,"output_id":"A0-BASELINE-001","output":a0_output,"output_sha256":hashlib.sha256(canon(a0_output)).hexdigest()}
+    b_output={"source_blob_sha":PINS["ngcs"],"a0_output_id":"A0-BASELINE-001","a0_output_sha256":a0["output_sha256"],"research_scope":"NON_NORMATIVE_SYNTHETIC","outputs_recorded":True}
+    b={"stage":"B","consumes_source_blob_sha":PINS["ngcs"],"consumes_a0_output_id":"A0-BASELINE-001","consumes_a0_output_sha256":a0["output_sha256"],"completed":True,"outputs_persisted":True,"canonical_source_mutation":False,"output_id":"B-OUTPUT-001","output":b_output,"output_sha256":hashlib.sha256(canon(b_output)).hexdigest()}
+    reconciliation={"source_blob_sha":PINS["ngcs"],"b_output_sha256":b["output_sha256"],"reconciled":True,"canonical_source_mutation":False}
+    a1={"stage":"A1","consumes_b_output_id":"B-OUTPUT-001","consumes_b_output_sha256":b["output_sha256"],"reconciled":True,"evidence_persisted":True,"canonical_source_mutation":False,"reconciliation":reconciliation,"reconciliation_sha256":hashlib.sha256(canon(reconciliation)).hexdigest()}
+    stage_transition_scenarios=[
      {"case_id":"valid-a0-b-a1","events":[a0,b,a1],"expected_decision":"PASS"},
      {"case_id":"b-before-a0","events":[b,a0,a1],"expected_decision":"BLOCKED"},
      {"case_id":"a1-before-b","events":[a0,a1],"expected_decision":"BLOCKED"},
      {"case_id":"a0-identity-missing","events":[{**a0,"source_identity_verified":False},b,a1],"expected_decision":"BLOCKED"},
      {"case_id":"b-wrong-a0-revision","events":[a0,{**b,"consumes_source_blob_sha":"f"*40},a1],"expected_decision":"FAIL"},
      {"case_id":"b-output-not-persisted","events":[a0,{**b,"outputs_persisted":False},a1],"expected_decision":"BLOCKED"},
-     {"case_id":"a1-output-missing","events":[a0,{**b,"output_sha256":None},a1],"expected_decision":"BLOCKED"},
+     {"case_id":"a1-output-missing","events":[a0,{**b,"output":None},a1],"expected_decision":"BLOCKED"},
      {"case_id":"a1-wrong-b-output","events":[a0,b,{**a1,"consumes_b_output_sha256":"c"*64}],"expected_decision":"FAIL"},
-     {"case_id":"a1-canonical-mutation","events":[a0,b,{**a1,"canonical_source_mutation":True}],"expected_decision":"FAIL"}
+     {"case_id":"a1-canonical-mutation","events":[a0,b,{**a1,"canonical_source_mutation":True}],"expected_decision":"FAIL"},
+     {"case_id":"b-canonical-mutation","events":[a0,{**b,"canonical_source_mutation":True},a1],"expected_decision":"FAIL"},
+     {"case_id":"repeated-b-stage","events":[a0,b,b,a1],"expected_decision":"FAIL"},
+     {"case_id":"repeated-a1-stage","events":[a0,b,a1,a1],"expected_decision":"FAIL"},
+     {"case_id":"a0-output-digest-mismatch","events":[{**a0,"output_sha256":"0"*64},b,a1],"expected_decision":"FAIL"},
+     {"case_id":"b-output-digest-mismatch","events":[a0,{**b,"output_sha256":"0"*64},a1],"expected_decision":"FAIL"},
+     {"case_id":"a1-reconciliation-digest-mismatch","events":[a0,b,{**a1,"reconciliation_sha256":"0"*64}],"expected_decision":"FAIL"},
+     {"case_id":"a1-reconciliation-evidence-missing","events":[a0,b,{**a1,"evidence_persisted":False}],"expected_decision":"BLOCKED"}
     ]
+    p["stage_transition_scenarios"]=stage_transition_scenarios
    p.update(dependency_source={"ncgs_section_6":ng6,"roadmap_section_5":r5},node_bindings=node_bindings,edges=edges,source_edge_provenance=source_edge_provenance,stage_plan=stage_plan,owner_decision_status=(owners.get(tid) or {}).get("status"),owner_decision_refs=[decision_id,"ODR-NCVES-001","ODR-NCVES-004","ODR-NCVES-005"],explicit_owner_decision={"decision_id":decision_id,"actor":"OWNER","decision":"ACCEPT","scope":owner_decision_scope,"source_blob_sha":PINS["owner"],"rationale":decision_rationale},owner_decision_record_path=str(ROOT_REL/"NCVES-REV033-OWNER-DECISION-RECORD-002.md"),owner_decision_record_blob_sha=PINS["owner"])
   else:raise ValueError(f"unsupported family {fam}")
   fixture={"fixture_id":f"FIXTURE-{tid}-SOURCE-GROUNDED-001","test_id":tid,"source_revision":rec["source_revision"],"purpose":"Concrete source-pinned control/engine scenario. Synthetic cases are test-only; no normative, owner or Auditor verdict is inferred.","preconditions":["Frozen register identity verified","Pinned source/control Git blobs verified","Independent Auditor oracle remains pending"],"expected_observation":{"semantic_verdict":"NOT_ISSUED","independent_verification":"PENDING_INDEPENDENT_AUDITOR"},"oracle_id":"NCVES-INDEPENDENT-AUDITOR-PENDING","payload":p,"payload_sha256":hashlib.sha256(canon(p)).hexdigest()}

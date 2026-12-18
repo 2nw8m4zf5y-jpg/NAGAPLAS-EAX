@@ -108,6 +108,8 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
       with self.assertRaises(ValueError): validate_dependency_edge_metadata(fixture["test_id"],damaged,decision["decision_id"],decision["source_blob_sha"])
     damaged=json.loads(json.dumps(payload));damaged["edges"][0]["source_revision"]["source_blob_sha"]="0"*40
     with self.assertRaises(ValueError): validate_dependency_edge_metadata(fixture["test_id"],damaged,decision["decision_id"],decision["source_blob_sha"])
+    damaged=json.loads(json.dumps(payload));damaged["edges"][0]["owner"]="OWNER"
+    with self.assertRaises(ValueError): validate_dependency_edge_metadata(fixture["test_id"],damaged,decision["decision_id"],decision["source_blob_sha"])
 
  def test_dep02_stage_guards_accept_valid_sequence_and_reject_invalid_transitions(self):
   with tempfile.TemporaryDirectory() as directory:

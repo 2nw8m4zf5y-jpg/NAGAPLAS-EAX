@@ -50,6 +50,7 @@ def validate_dependency_edge_metadata(test_id, payload, decision_id, decision_bl
             expected={"source_id":node.get("source_id"),"source_blob_sha":node.get("source_blob_sha")}
             if not all(expected.values()) or revision!=expected: raise ValueError("dependency edge "+endpoint+" revision does not match its node binding")
         if not isinstance(edge["strict_prerequisite"],bool): raise ValueError("dependency edge strict_prerequisite must be boolean")
+        if edge["owner"]!="repository-owner:2nw8m4zf5y-jpg": raise ValueError("dependency edge owner identity is not source-authorized")
         if not all(isinstance(edge[field],str) and edge[field].strip() for field in ("id","relation_type","dependency_class","owner","version","rationale","source_locator","exit_condition")): raise ValueError("dependency edge metadata contains an empty/non-string required value")
 
 def validate_dep03_source_edge_provenance(edges, provenance):
@@ -75,31 +76,50 @@ def validate_dep03_source_edge_provenance(edges, provenance):
         if relation!=wanted["mapped_relation"] or edge.get("strict_prerequisite") is not wanted["strict_prerequisite"]: raise ValueError("DEP-03 provenance semantics disagree with the mapped executable edge")
 
 def evaluate_dep02_stage_sequence(events, node_bindings):
+    """Enforce one exact A0 -> B -> A1 pass with content-bound outputs and no canonical mutation."""
+    order=["A0","B","A1"]
     state={}; results=[]
-    for event in events:
+    for index,event in enumerate(events):
         stage=event.get("stage")
+        expected=order[index] if index<len(order) else None
+        if stage!=expected:
+            if stage in order[index+1:]: return {"decision":"BLOCKED","failed_stage":stage,"reason":"stage prerequisite has not completed"}
+            if stage in order[:index] or expected is None: return {"decision":"FAIL","failed_stage":stage,"reason":"duplicate or out-of-order stage execution"}
+            return {"decision":"FAIL","failed_stage":stage,"reason":"unknown DEP-02 stage"}
         if stage=="A0":
-            if "A0" in state: return {"decision":"FAIL","failed_stage":stage,"reason":"A0 cannot be executed twice"}
             expected_blob=node_bindings.get("A0",{}).get("source_blob_sha")
             if event.get("source_blob_sha")!=expected_blob: return {"decision":"FAIL","failed_stage":stage,"reason":"A0 source revision does not match the pinned node binding"}
-            if not event.get("source_identity_verified") or not event.get("minimum_interface_verified") or not event.get("evidence_persisted"): return {"decision":"BLOCKED","failed_stage":stage,"reason":"A0 identity, minimum interface and persisted evidence are all required"}
+            if event.get("source_identity_verified") is not True or event.get("minimum_interface_verified") is not True or event.get("evidence_persisted") is not True: return {"decision":"BLOCKED","failed_stage":stage,"reason":"A0 identity, minimum interface and persisted evidence are all required"}
             if event.get("canonical_source_mutation") is not False: return {"decision":"FAIL","failed_stage":stage,"reason":"A0 must not mutate canonical source"}
-            if not event.get("output_id") or not event.get("output_sha256"): return {"decision":"BLOCKED","failed_stage":stage,"reason":"A0 baseline output identity and digest are required"}
-            state["A0"]={"source_blob_sha":expected_blob,"output_id":event["output_id"],"output_sha256":event["output_sha256"]}; results.append({"stage":"A0","decision":"PASS"})
+            output=event.get("output")
+            if not isinstance(output,dict) or not event.get("output_id"): return {"decision":"BLOCKED","failed_stage":stage,"reason":"A0 baseline output identity and content are required"}
+            digest=hashlib.sha256(canonical(output)).hexdigest()
+            if event.get("output_sha256")!=digest: return {"decision":"FAIL","failed_stage":stage,"reason":"A0 output digest does not match its content"}
+            if output.get("source_blob_sha")!=expected_blob or output.get("read_back_verified") is not True: return {"decision":"FAIL","failed_stage":stage,"reason":"A0 output does not bind the exact source or read-back"}
+            state["A0"]={"source_blob_sha":expected_blob,"output_id":event["output_id"],"output_sha256":digest}
+            results.append({"stage":"A0","decision":"PASS","output_sha256":digest})
         elif stage=="B":
-            if "A0" not in state: return {"decision":"BLOCKED","failed_stage":stage,"reason":"B cannot start before verified A0"}
-            if event.get("consumes_source_blob_sha")!=state["A0"]["source_blob_sha"] or event.get("consumes_a0_output_id")!=state["A0"]["output_id"]: return {"decision":"FAIL","failed_stage":stage,"reason":"B must consume the exact A0 source revision and baseline output"}
-            if not event.get("completed") or not event.get("outputs_persisted") or not event.get("output_id") or not event.get("output_sha256"): return {"decision":"BLOCKED","failed_stage":stage,"reason":"B completion and persisted, identifiable outputs are required"}
-            state["B"]={"output_id":event["output_id"],"output_sha256":event["output_sha256"]}; results.append({"stage":"B","decision":"PASS"})
+            if event.get("consumes_source_blob_sha")!=state["A0"]["source_blob_sha"] or event.get("consumes_a0_output_id")!=state["A0"]["output_id"] or event.get("consumes_a0_output_sha256")!=state["A0"]["output_sha256"]: return {"decision":"FAIL","failed_stage":stage,"reason":"B must consume the exact A0 source revision, output identity and output digest"}
+            if event.get("canonical_source_mutation") is not False: return {"decision":"FAIL","failed_stage":stage,"reason":"B must not mutate canonical NCGS"}
+            if event.get("completed") is not True or event.get("outputs_persisted") is not True: return {"decision":"BLOCKED","failed_stage":stage,"reason":"B completion and persisted outputs are required"}
+            output=event.get("output")
+            if not isinstance(output,dict) or not event.get("output_id"): return {"decision":"BLOCKED","failed_stage":stage,"reason":"B output identity and content are required"}
+            digest=hashlib.sha256(canonical(output)).hexdigest()
+            if event.get("output_sha256")!=digest: return {"decision":"FAIL","failed_stage":stage,"reason":"B output digest does not match its content"}
+            if output.get("a0_output_sha256")!=state["A0"]["output_sha256"] or output.get("source_blob_sha")!=state["A0"]["source_blob_sha"]: return {"decision":"FAIL","failed_stage":stage,"reason":"B output does not retain exact A0 provenance"}
+            state["B"]={"output_id":event["output_id"],"output_sha256":digest}
+            results.append({"stage":"B","decision":"PASS","output_sha256":digest})
         elif stage=="A1":
-            if "B" not in state: return {"decision":"BLOCKED","failed_stage":stage,"reason":"A1 cannot start before B has completed and persisted outputs"}
             if event.get("consumes_b_output_id")!=state["B"]["output_id"] or event.get("consumes_b_output_sha256")!=state["B"]["output_sha256"]: return {"decision":"FAIL","failed_stage":stage,"reason":"A1 must consume the exact persisted B output"}
             if event.get("canonical_source_mutation") is not False: return {"decision":"FAIL","failed_stage":stage,"reason":"A1 must not mutate canonical NCGS"}
-            if not event.get("reconciled") or not event.get("evidence_persisted"): return {"decision":"BLOCKED","failed_stage":stage,"reason":"A1 reconciliation and evidence read-back are required"}
-            state["A1"]={"completed":True}; results.append({"stage":"A1","decision":"PASS"})
-        else: return {"decision":"FAIL","failed_stage":stage,"reason":"unknown DEP-02 stage"}
-    if "A1" not in state: return {"decision":"BLOCKED","failed_stage":"A1","reason":"complete A0 -> B -> A1 sequence is required"}
-    return {"decision":"PASS","stage_results":results,"completed_order":["A0","B","A1"]}
+            if event.get("reconciled") is not True or event.get("evidence_persisted") is not True: return {"decision":"BLOCKED","failed_stage":stage,"reason":"A1 reconciliation and evidence read-back are required"}
+            reconciliation=event.get("reconciliation")
+            if not isinstance(reconciliation,dict) or reconciliation.get("b_output_sha256")!=state["B"]["output_sha256"] or reconciliation.get("source_blob_sha")!=state["A0"]["source_blob_sha"]: return {"decision":"FAIL","failed_stage":stage,"reason":"A1 reconciliation does not bind exact B output and A0 baseline"}
+            digest=hashlib.sha256(canonical(reconciliation)).hexdigest()
+            if event.get("reconciliation_sha256")!=digest: return {"decision":"FAIL","failed_stage":stage,"reason":"A1 reconciliation digest does not match its content"}
+            state["A1"]={"completed":True}; results.append({"stage":"A1","decision":"PASS","reconciliation_sha256":digest})
+    if len(events)<3 or "A1" not in state: return {"decision":"BLOCKED","failed_stage":"A1","reason":"complete A0 -> B -> A1 sequence is required"}
+    return {"decision":"PASS","stage_results":results,"completed_order":order}
 
 def observe_remaining(record:dict[str,Any],fixture:dict[str,Any])->dict[str,Any]:
     p=fixture.get("payload",{});family=p.get("family")
