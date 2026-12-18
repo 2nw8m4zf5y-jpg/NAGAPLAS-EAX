@@ -68,3 +68,8 @@ The NCVES remediation branch includes an owner-triggered fallback workflow for t
 Before invoking GigaChat, the fallback fetches the real GitHub issue and validates the repository owner, issue author, open state, standalone `/gigachat analyze` command, exact source repository, exact branch, analysis mode, and explicit file list. It does not synthesize audit content or modify source files. The fallback is available only on the NCVES remediation branch until separately accepted into a default-branch workflow.
 
 This fallback performs read-only source analysis; it does not execute NCVES tests. The NCVES preflight workflow remains the separate test-execution gate. Neither a queued run nor a runner-allocation failure is an audit result.
+
+
+### Preflight runner-pool experiment record
+
+A one-time attempt moved the NCVES preflight from `ubuntu-latest` to `ubuntu-24.04`. The resulting job also failed before its first step with `runner_id=0`, no runner name, no steps, and no logs. The NCVES preflight workflow has therefore been restored to its original byte-identical definition so the v2.1 manifest's exact workflow source pin remains valid. The GigaChat fallback remains on `ubuntu-24.04`; its execution is still unverified because the same runner-allocation failure persists.
