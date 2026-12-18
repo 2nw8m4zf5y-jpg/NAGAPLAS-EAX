@@ -14,7 +14,7 @@ The runner supports:
 - Product implementation remains in `2nw8m4zf5y-jpg/Bimob`.
 - Set `SOURCE_REPOSITORY: 2nw8m4zf5y-jpg/Bimob` for implementation review.
 - Set `SOURCE_REPOSITORY: 2nw8m4zf5y-jpg/NAGAPLAS-EAX` for documents stored in EAX.
-- `SOURCE_REPOSITORY` must identify a public GitHub repository accessible to the hosted runner. Private-source authentication is not configured in this migration.
+- For the EAX repository itself, the runner uses the authenticated `origin` checkout and can read this private repository. A different source repository must be public; cross-repository private-source authentication is not configured.
 
 ## One-time owner setup
 
@@ -59,3 +59,12 @@ The command must be a standalone line outside Markdown code fences and HTML comm
 ## OAuth smoke check
 
 Run the manually dispatched workflow `GigaChat OAuth smoke check` to validate the EAX repository secret and model catalog without consuming generation tokens.
+
+
+## NCVES runner recovery
+
+The NCVES remediation branch includes an owner-triggered fallback workflow for the case where the default issue workflow fails before allocating a runner (for example, a completed job with `runner_id=0` and no steps). An owner-authored commit containing `[GIGACHAT-AUDIT #<issue-number>]` runs the same read-only GigaChat issue runner on `ubuntu-24.04`.
+
+Before invoking GigaChat, the fallback fetches the real GitHub issue and validates the repository owner, issue author, open state, standalone `/gigachat analyze` command, exact source repository, exact branch, analysis mode, and explicit file list. It does not synthesize audit content or modify source files. The fallback is available only on the NCVES remediation branch until separately accepted into a default-branch workflow.
+
+This fallback performs read-only source analysis; it does not execute NCVES tests. The NCVES preflight workflow remains the separate test-execution gate. Neither a queued run nor a runner-allocation failure is an audit result.

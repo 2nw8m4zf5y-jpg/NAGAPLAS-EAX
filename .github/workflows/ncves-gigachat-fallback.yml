@@ -1,0 +1,121 @@
+name: NCVES GigaChat Read-Only Audit Fallback
+
+on:
+  push:
+    branches:
+      - engineering/ncves-supreme-remediation-20261218
+    paths:
+      - ".github/workflows/ncves-gigachat-fallback.yml"
+      - ".github/scripts/gigachat_issue_event_adapter.py"
+      - ".github/scripts/test_gigachat_issue_event_adapter.py"
+      - ".github/scripts/gigachat_issue_runner.py"
+      - ".github/workflows/ncves-rev03-preflight.yml"
+      - "ncves/**"
+
+permissions: {}
+
+concurrency:
+  group: ncves-gigachat-fallback-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: >-
+      github.actor == github.repository_owner &&
+      contains(github.event.head_commit.message, '[GIGACHAT-AUDIT #')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout the exact NCVES remediation branch
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.ref }}_NAME
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+
+      - name: Validate GigaChat bridge syntax and regression tests
+        run: |
+          set -euo pipefail
+          python3 -m py_compile \
+            .github/scripts/gigachat_issue_runner.py \
+            .github/scripts/gigachat_issue_event_adapter.py
+          python3 -m unittest discover -s .github/scripts -p 'test_*.py' -v
+
+      - name: Install and verify official Russian Trusted Root CA
+        shell: bash
+        run: |
+          set -euo pipefail
+          CA_BUNDLE="$RUNNER_TEMP/russian_trusted_root_ca_pem.crt"
+          curl --fail --silent --show-error --location \
+            --proto '=https' --tlsv1.2 --max-time 30 \
+            --output "$CA_BUNDLE" \
+            "https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt"
+          test "$(grep -c -- '-----BEGIN CERTIFICATE-----' "$CA_BUNDLE")" -eq 1
+          openssl x509 -in "$CA_BUNDLE" -noout -subject -checkend 0 | grep -F "Russian Trusted Root CA" >/dev/null
+          openssl x509 -in "$CA_BUNDLE" -noout -text | grep -q "CA:TRUE"
+          echo "RUSSIAN_ROOT_CA=VERIFIED; TLS_VERIFICATION_REMAINS_ENABLED"
+
+      - name: Require GigaChat repository secret without exposing its value
+        shell: bash
+        env:
+          GIGACHAT_AUTH_KEY: ${{ secrets.GIGACHAT_AUTH_KEY }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$GIGACHAT_AUTH_KEY" ]]; then
+            echo "::error::Repository secret GIGACHAT_AUTH_KEY is unavailable to this workflow."
+            exit 1
+          fi
+          echo "GIGACHAT_AUTH_KEY_PRESENT=true"
+
+      - name: Fetch and validate the actual owner-authored audit Issue
+        id: event
+        shell: bash
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_REF_NAME: ${{ github.ref }}_NAME
+          GITHUB_EVENT_HEAD_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/scripts/gigachat_issue_event_adapter.py
+
+      - name: Revalidate the owner-only standalone command
+        id: command
+        shell: bash
+        env:
+          GITHUB_EVENT_NAME: issues
+          GITHUB_EVENT_PATH: ${{ steps.event.outputs.event_path }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/scripts/gigachat_issue_runner.py --check-trigger
+
+      - name: Run the existing read-only GigaChat issue runner
+        if: steps.command.outputs.triggered == 'true'
+        shell: bash
+        env:
+          GITHUB_EVENT_NAME: issues
+          GITHUB_EVENT_PATH: ${{ steps.event.outputs.event_path }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GIGACHAT_AUTH_KEY: ${{ secrets.GIGACHAT_AUTH_KEY }}
+          GIGACHAT_CA_BUNDLE: ${{ runner.temp }}/russian_trusted_root_ca_pem.crt
+          GIGACHAT_SCOPE: GIGACHAT_API_PERS
+        run: python3 .github/scripts/gigachat_issue_runner.py
+
+      - name: Upload GigaChat diagnostics when present
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ncves-gigachat-fallback-${{ github.sha }}
+          path: ${{ runner.temp }}/gigachat-contract-review-diagnostics.json
+          if-no-files-found: ignore
+          retention-days: 7
