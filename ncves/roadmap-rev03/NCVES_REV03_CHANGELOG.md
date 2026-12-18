@@ -221,3 +221,10 @@ The consolidated owner package now includes an explicit ACCEPT / REJECT / DEFER 
 - Corrected the Python boolean to `False` and added a regression that asserts the schema retains the boolean value and rejects an unexpected execution-class count property.
 - Source-pin audit found 46/47 existing manifest v2.1 pins matched; the workflow pin was stale. The regression also exposed a stale hard-coded pin count (45 rather than the actual 47). Successor manifest v2.2 refreshes the exact runner, test and workflow pins and the regression expects all 47 pins. The frozen Master Test Register Rev0.3.2 remains unchanged.
 - A fresh exact-SHA CI run is required. No functional-case execution or independent Auditor verdict is claimed by this correction record.
+
+
+## 2026-12-19 — Execution manifest v2.3 pin closure
+
+- Follow-up source review found that the first v2.2 draft did not carry the newly added schema regression into the committed test blob. The follow-up preserves v2.2 as historical evidence and introduces v2.3 as its successor rather than rewriting the prior revision.
+- v2.3 binds the complete 47 source-pin set, including the corrected runner, the regression module with the schema and live-workflow-pin assertions, and the active preflight workflow. The workflow now selects v2.3 and includes its path in push filters.
+- The frozen Rev0.3.2 Master Test Register and all 250 test definitions remain unchanged. The push-triggered CI run on the prior intermediate commit is retained as a historical attempt; only the new exact-SHA run can verify v2.3.
