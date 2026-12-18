@@ -221,6 +221,7 @@ def observe_remaining(record:dict[str,Any],fixture:dict[str,Any],execution_conte
             return {**base,"execution_class":"SUT_EXECUTED","scope":"ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_NOT_FULL_AC_ACCEPTANCE","exact_ncgs_ac_line":line,"method_results":results,"mapping_review":"PENDING_INDEPENDENT_AUDITOR"}
         blocker=p.get("blocked_precondition",{})
         if not blocker.get("reason"):raise ValueError("AC fixture lacks source-grounded blocked precondition")
+        decision_id=blocker.get("owner_decision_id")
         owner_pin=p.get("control_pins",{}).get("owner003",{})
         owner_path=REPO_ROOT/owner_pin.get("path","")
         owner_bytes=owner_path.read_bytes()

@@ -2622,7 +2622,7 @@
     "ncves/roadmap-rev03/adapters/dep01.py": "0350f1888794d642e9499dfc06aed58c70e89ecc",
     "ncves/roadmap-rev03/adapters/ncgs_obligation.py": "66937984314c9497536c120012d65d95b8f4fa33",
     "ncves/roadmap-rev03/adapters/ncgs_review.py": "049d04403502b82a1ac5c04dc4307a4527e705f9",
-    "ncves/roadmap-rev03/adapters/remaining.py": "9940cb2033ec8fcbd7f966c1480ea4e6ff0c4394",
+    "ncves/roadmap-rev03/adapters/remaining.py": "2719e36561880c82a5b389a9c82731861c405e80",
     "ncves/engine/ncgs_requirement_analysis.py": "69bdafb05cbc3ad4630a99aceb08e1b88fff7d04",
     "ncves/engine/adversarial_controls.py": "b47fa78bdef2280c0cc80d93eee7bc07dbc9c703",
     "ncves/engine/phase_gate.py": "ffe81bcf89daee2691a49f976f278e3e2a0261f1",
