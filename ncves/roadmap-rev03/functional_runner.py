@@ -179,6 +179,7 @@ def verify_manifest_source_pins(manifest:dict[str,Any],repo_root:Path=REPOSITORY
     return {
         "implementation_source_pin_count":len(manifest["implementation_source_pins"]),
         "regression_test_source_pin_count":len(manifest["regression_test_source_pins"]),
+        "execution_configuration_source_pin_count":len(manifest["execution_configuration_source_pins"]),
         "verified_source_pins":verified,
     }
 
