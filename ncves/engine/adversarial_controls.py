@@ -75,6 +75,12 @@ def _git_source_diff_evidence(scenario, repo_root):
     try:
         git_bytes("cat-file", "-e", base + "^{commit}")
         git_bytes("cat-file", "-e", head + "^{commit}")
+        checked_out_head = git_bytes("rev-parse", "--verify", "HEAD").decode("ascii").strip()
+        if checked_out_head != head:
+            return None, ["SOURCE_DIFF_HEAD_COMMIT_IS_NOT_CHECKED_OUT_SUT_SHA"]
+        ancestry = subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor", base, head], stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
+        if ancestry.returncode != 0:
+            return None, ["SOURCE_DIFF_BASE_IS_NOT_ANCESTOR_OF_HEAD"]
         base_blob = git_bytes("rev-parse", "--verify", base + ":" + str(relative)).decode("ascii").strip()
         head_blob = git_bytes("rev-parse", "--verify", head + ":" + str(relative)).decode("ascii").strip()
         base_bytes = git_bytes("show", base + ":" + str(relative))
@@ -89,7 +95,7 @@ def _git_source_diff_evidence(scenario, repo_root):
             return None, ["CURRENT_SOURCE_BLOB_DOES_NOT_MATCH_GIT_HEAD"]
         if source_diff.get("base_blob_sha") != actual_base or source_diff.get("head_blob_sha") != actual_head:
             return None, ["SOURCE_DIFF_BLOB_METADATA_MISMATCH"]
-        diff_bytes = git_bytes("diff", "--binary", "--no-ext-diff", "--no-renames", base, head, "--", str(relative))
+        diff_bytes = git_bytes("diff", "--binary", "--no-ext-diff", "--no-textconv", "--no-renames", "--no-color", base, head, "--", str(relative))
         if not diff_bytes:
             return None, ["SOURCE_DIFF_EMPTY"]
         digest = hashlib.sha256(diff_bytes).hexdigest()

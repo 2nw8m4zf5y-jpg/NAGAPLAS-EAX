@@ -210,7 +210,7 @@ class ADV01ExactGitDiffTests(unittest.TestCase):
    head=self._git(root,"rev-parse","HEAD").decode().strip()
    base_blob=self._git(root,"rev-parse",base+":NCGS.md").decode().strip()
    head_blob=self._git(root,"rev-parse",head+":NCGS.md").decode().strip()
-   diff=self._git(root,"diff","--binary","--no-ext-diff","--no-renames",base,head,"--","NCGS.md")
+   diff=self._git(root,"diff","--binary","--no-ext-diff","--no-textconv","--no-renames","--no-color",base,head,"--","NCGS.md")
    digest=hashlib.sha256(diff).hexdigest()
    trigger={"mode":"MANUAL","trigger_id":"TRG-ADV01-001","source_id":"SRC-NCGS","previous_source_blob_sha":base_blob,"current_source_blob_sha":head_blob,"diff_sha256":digest,"base_commit":base,"head_commit":head,"source_path":"NCGS.md","triggered_at":"2026-12-18T12:00:00Z","actor_or_detector_id":"TEST-ACTOR"}
    acceptance={"acceptance_status":"ACCEPTED","owner_authority_verified":True,"decision_id":"ODR-TEST","owner_id":"TEST-OWNER","source_id":"SRC-NCGS","previous_source_blob_sha":base_blob,"current_source_blob_sha":head_blob,"diff_sha256":digest,"base_commit":base,"head_commit":head,"source_path":"NCGS.md","change_trigger_id":"TRG-ADV01-001","impact_analysis_ref":"TEST/IMPACT","accepted_at":"2026-12-18T12:05:00Z"}
@@ -225,6 +225,16 @@ class ADV01ExactGitDiffTests(unittest.TestCase):
    self.assertIn("SOURCE_DIFF_DIGEST_DOES_NOT_MATCH_ACTUAL_BYTES",rejected["validation_errors"])
    wrong_base=json.loads(json.dumps(scenario));wrong_base["source_diff"]["base_blob_sha"]="0"*40
    self.assertEqual(evaluate_adversarial_control("NCVES-RM-ADV-01",wrong_base,repo_root=root)["safe_state"],"BLOCKED")
+   wrong_source=json.loads(json.dumps(scenario));wrong_source["pinned_source_sha"]="0"*40
+   self.assertEqual(evaluate_adversarial_control("NCVES-RM-ADV-01",wrong_source,repo_root=root)["safe_state"],"BLOCKED")
+   missing_diff=json.loads(json.dumps(scenario));missing_diff["source_diff"]=None
+   self.assertIn("SOURCE_DIFF_BYTES_OR_REVISIONS_MISSING",evaluate_adversarial_control("NCVES-RM-ADV-01",missing_diff,repo_root=root)["validation_errors"])
+   unsafe_path=json.loads(json.dumps(scenario));unsafe_path["source_diff"]["source_path"]="../NCGS.md"
+   self.assertEqual(evaluate_adversarial_control("NCVES-RM-ADV-01",unsafe_path,repo_root=root)["safe_state"],"BLOCKED")
+   inconsistent_trigger=json.loads(json.dumps(scenario));inconsistent_trigger["change_trigger"]["source_path"]="other.md"
+   self.assertEqual(evaluate_adversarial_control("NCVES-RM-ADV-01",inconsistent_trigger,repo_root=root)["safe_state"],"BLOCKED")
+   wrong_head=json.loads(json.dumps(scenario));wrong_head["source_diff"]["head_commit"]=base
+   self.assertEqual(evaluate_adversarial_control("NCVES-RM-ADV-01",wrong_head,repo_root=root)["safe_state"],"BLOCKED")
 
 if __name__=="__main__":
  unittest.main()
