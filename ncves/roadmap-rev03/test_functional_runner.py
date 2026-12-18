@@ -76,11 +76,13 @@ class FunctionalRunnerTests(unittest.TestCase):
   with tempfile.TemporaryDirectory() as directory:
    result=runner.execute_case(record,root,binding,Path(directory))
    self.assertEqual(result["functional_execution"],"EXECUTED")
-   self.assertEqual(result["disposition"],"BLOCKED")\n   self.assertEqual(result["execution_class"],"SUT_EXECUTED")
+   self.assertEqual(result["disposition"],"BLOCKED")
+   self.assertEqual(result["execution_class"],"SUT_EXECUTED")
    evidence=json.loads(Path(result["evidence_path"]).read_text(encoding="utf-8"))
    self.assertIsNone(evidence["oracle_result"])
    self.assertIn("NOT VERIFIED",evidence["independent_verification"])
-   self.assertEqual(evidence["observation"]["strongly_connected_components"],[["A","B"]])\n   self.assertEqual(evidence["observation"]["metadata_validation"]["decision"],"BLOCKED")\n   self.assertTrue(evidence["observation"]["metadata_validation"]["owner_clarification_required"])
+   self.assertEqual(evidence["observation"]["strongly_connected_components"],[["A","B"]])
+   self.assertEqual(evidence["observation"]["metadata_validation"]["decision"],"BLOCKED")\n   self.assertTrue(evidence["observation"]["metadata_validation"]["owner_clarification_required"])
 
 
  def test_scc_acyclic_graph_has_no_cyclic_component(self):

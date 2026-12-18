@@ -2,6 +2,7 @@ from __future__ import annotations
 import argparse, hashlib, importlib, json, os, re, sys
 from datetime import datetime, timezone
 from pathlib import Path
+from ncves.engine.phase_gate import git_blob_sha
 from typing import Any, Callable
 
 REPOSITORY_ROOT=Path(__file__).resolve().parents[2]
@@ -50,10 +51,6 @@ def persist_evidence(root:Path,test_id:str,evidence:dict[str,Any])->tuple[str,st
  readback=path.read_bytes()
  if readback!=data: raise IOError("evidence read-back mismatch")
  return str(path),sha256_bytes(readback)
-def git_blob_sha(data:bytes)->str:
- return hashlib.sha1(b"blob "+str(len(data)).encode("ascii")+b"\\0"+data).hexdigest()
-
-
 def _execution_context(context:dict[str,Any]|None)->dict[str,Any]:
  return dict(context or {})
 
@@ -153,7 +150,7 @@ def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|No
    "evidence_path":evidence_path,"evidence_sha256":evidence_sha,
    "independent_verification":"NOT VERIFIED; separate independent Auditor execution and evidence are required."
   }
- except (ValueError,FileNotFoundError,KeyError,ImportError,AttributeError,json.JSONDecodeError,IOError,TypeError) as exc:
+ except Exception as exc:
   base={**base,"fixture_path_used":fixture_path_reference}
   return _persist_failure(record,evidence_root,base,str(exc),"ADAPTER_EXECUTION_ERROR",execution_context,manifest_blob_sha,register_blob_sha)
 
