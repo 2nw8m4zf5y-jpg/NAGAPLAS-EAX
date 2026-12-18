@@ -12,6 +12,8 @@ on:
       - "ncves/roadmap-rev03/test_ncgs_obligation_adapter.py"
       - "ncves/roadmap-rev03/test_ncgs_review_adapter.py"
       - "ncves/roadmap-rev03/materialize_ncgs_review_fixtures.py"
+      - "ncves/roadmap-rev03/materialize_dep_blocker_fixtures.py"
+      - "ncves/roadmap-rev03/test_dep_blocker_fixtures.py"
       - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v0.4.json"
       - "ncves/roadmap-rev03/materialize_ncgs_obligation_fixtures.py"
       - "ncves/roadmap-rev03/adapters/**"
@@ -67,6 +69,8 @@ jobs:
         run: python ncves/roadmap-rev03/materialize_ncgs_obligation_fixtures.py --repo-root . --fixture-root ncves/roadmap-rev03
       - name: Materialize 10 NCGS principle and 17 adversarial locator fixtures
         run: python ncves/roadmap-rev03/materialize_ncgs_review_fixtures.py --repo-root . --fixture-root ncves/roadmap-rev03
+      - name: Materialize DEP-02/03 source-proven owner-decision blockers
+        run: python ncves/roadmap-rev03/materialize_dep_blocker_fixtures.py --repo-root . --fixture-root ncves/roadmap-rev03
       - name: Record available SUT observations without independent verdicts
         run: >-
           python ncves/roadmap-rev03/functional_runner.py
@@ -88,5 +92,6 @@ jobs:
             ncves/roadmap-rev03/fixtures/ncgs-obligations/
             ncves/roadmap-rev03/fixtures/adversarial/
             ncves/roadmap-rev03/fixtures/ncgs/
+            ncves/roadmap-rev03/fixtures/dependencies/
           if-no-files-found: error
           retention-days: 30
