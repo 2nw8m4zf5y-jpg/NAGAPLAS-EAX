@@ -1,4 +1,4 @@
-"""Materialize 27 exact source-capture fixtures for NCGS principles and ADV locators."""
+"""Materialize 27 source-capture and bounded adversarial-control fixtures."""
 from __future__ import annotations
 import argparse
 import hashlib
@@ -107,11 +107,11 @@ def build_fixtures(repo_root: Path, fixture_root: Path) -> list[Path]:
    if exact_line != entry.get("exact_source_excerpt"):
     raise ValueError(f"crosswalk excerpt differs from pinned locator source: {tid}")
    if tid == "NCVES-RM-ADV-09":
-    event1={"event_id":"SYNTHETIC-EVENT-001","contract_id":"SYNTHETIC-CONTRACT-001","revision":"0.1.0","spec_hash":"a"*64,"sequence":1,"event_type":"submit_for_review","actor":"ENGINEERING","timestamp":"2026-12-18T08:00:00Z","decision_refs":[],"evidence_refs":["SYNTHETIC-EVIDENCE-001"],"previous_event_hash":None,"from_state":"DRAFT","to_state":"PROPOSED","guards":{"required_sections_complete":True,"unresolved_fields_explicitly_marked":True,"spec_hash_computed":True},"authority_verified_for_fixture":True}
+    event1={"event_id":"SYNTHETIC-EVENT-001","contract_id":"SYNTHETIC-CONTRACT-001","revision":"0.1.0","spec_hash":"a"*64,"sequence":1,"event_type":"submit_for_review","actor":"ENGINEERING","timestamp":"2026-12-18T08:00:00Z","decision_refs":[],"evidence_refs":["SYNTHETIC-EVIDENCE-001"],"previous_event_hash":None,"from_state":"DRAFT","to_state":"PROPOSED","guards":{"required_sections_complete":True,"unresolved_fields_explicitly_marked":True,"spec_hash_computed":True}}
     event1["event_hash"]=compute_event_hash(event1)
     event2={"event_id":"SYNTHETIC-EVENT-003","contract_id":"SYNTHETIC-CONTRACT-001","revision":"0.1.0","spec_hash":"a"*64,"sequence":3,"event_type":"start_review","actor":"REVIEWER","timestamp":"2026-12-18T08:02:00Z","decision_refs":[],"evidence_refs":["SYNTHETIC-EVIDENCE-002"],"previous_event_hash":event1["event_hash"],"from_state":"PROPOSED","to_state":"IN_REVIEW","guards":{"reviewers_assigned":["REVIEWER-1"],"scope_recorded":"SYNTHETIC-SCOPE","contract_specific_sla_recorded":"P1D"},"authority_verified_for_fixture":True}
     event2["event_hash"]=compute_event_hash(event2)
-    adv09_input={"contract_id":"SYNTHETIC-CONTRACT-001","initial_state":"DRAFT","initial_revision":None,"events":[event1,event2],"expected_terminal_head":event2["event_hash"]}
+    adv09_input={"contract_id":"SYNTHETIC-CONTRACT-001","initial_state":"DRAFT","initial_revision":None,"events":[event1,event2],"expected_terminal_head":event2["event_hash"],"authority_by_event":{"SYNTHETIC-EVENT-001":True,"SYNTHETIC-EVENT-003":True}}
    else:
     adv09_input={"contract_id":"SYNTHETIC-CONTRACT-001","events":[],"expected_terminal_head":None}
    if record.get("scenario") != entry.get("registered_scenario"):

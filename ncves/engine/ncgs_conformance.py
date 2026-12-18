@@ -195,7 +195,7 @@ def validate_event_chain(
     initial_revision: str | None = None,
 ) -> list[str]:
     """Validate immutable event order, JCS hashes, state transitions and authority."""
-    ordered = sorted((dict(e) for e in events), key=lambda e: e.get("sequence", 0))
+    ordered = [dict(e) for e in events]  # Preserve append order; never normalize reordered history.
     errors: list[str] = []
     previous_hash = None
     state = initial_state
@@ -281,7 +281,7 @@ def project_lifecycle_state(
     )
     if errors:
         return "UNKNOWN", errors
-    ordered = sorted(events, key=lambda e: e["sequence"])
+    ordered = [dict(e) for e in events]  # Projection follows the validated append-only input order.
     return str(ordered[-1]["to_state"]), []
 
 

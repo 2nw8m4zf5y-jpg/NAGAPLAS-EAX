@@ -95,7 +95,7 @@ def evaluate_adversarial_control(test_id,scenario):
         return _result("REVIEW_REQUIRED","NO_STALE_EVIDENCE")
     if test_id=="NCVES-RM-ADV-09":
         events=scenario.get("events",[])
-        required=("contract_id","revision","spec_hash","sequence","event_type","actor","timestamp","decision_refs","evidence_refs","previous_event_hash","event_hash")
+        required=("event_id","contract_id","revision","spec_hash","sequence","event_type","actor","timestamp","decision_refs","evidence_refs","previous_event_hash","event_hash","from_state","to_state","guards")
         errors=[]
         if not isinstance(events,list) or not events:
             errors.append("EVENT_CHAIN_EMPTY_OR_NOT_A_LIST")
@@ -119,7 +119,7 @@ def evaluate_adversarial_control(test_id,scenario):
                 errors.extend(validate_event_chain(
                     events,
                     contract_id,
-                    authority_verifier=lambda event:event.get("authority_verified_for_fixture") is True,
+                    authority_verifier=lambda event:scenario.get("authority_by_event",{}).get(event.get("event_id")) is True,
                     initial_state=scenario.get("initial_state","DRAFT"),
                     initial_revision=scenario.get("initial_revision")
                 ))

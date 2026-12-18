@@ -12,7 +12,7 @@ if str(ROADMAP) not in sys.path: sys.path.insert(0,str(ROADMAP))
 import functional_runner as runner
 from adapters.ncgs_review import observe_adversarial_locator, observe_ncgs_principle
 from ncves.engine.adversarial_controls import evaluate_adversarial_control
-from ncves.engine.ncgs_conformance import compute_event_hash
+from ncves.engine.ncgs_conformance import compute_event_hash, project_lifecycle_state
 from materialize_ncgs_review_fixtures import build_fixtures
 
 
@@ -87,11 +87,11 @@ class NCGSSourceReviewFixtureTests(unittest.TestCase):
   self.assertFalse(synced["owner_acceptance_allowed"])
 
  def test_adv09_uses_jcs_event_hashes_and_rejects_gap_or_tampering(self):
-  first={"event_id":"E1","contract_id":"C1","revision":"0.1.0","spec_hash":"a"*64,"sequence":1,"event_type":"submit_for_review","actor":"ENGINEERING","timestamp":"2026-12-18T08:00:00Z","decision_refs":[],"evidence_refs":["EV1"],"previous_event_hash":None,"from_state":"DRAFT","to_state":"PROPOSED","guards":{"required_sections_complete":True,"unresolved_fields_explicitly_marked":True,"spec_hash_computed":True},"authority_verified_for_fixture":True}
+  first={"event_id":"E1","contract_id":"C1","revision":"0.1.0","spec_hash":"a"*64,"sequence":1,"event_type":"submit_for_review","actor":"ENGINEERING","timestamp":"2026-12-18T08:00:00Z","decision_refs":[],"evidence_refs":["EV1"],"previous_event_hash":None,"from_state":"DRAFT","to_state":"PROPOSED","guards":{"required_sections_complete":True,"unresolved_fields_explicitly_marked":True,"spec_hash_computed":True}}
   first["event_hash"]=compute_event_hash(first)
   second={"event_id":"E2","contract_id":"C1","revision":"0.1.0","spec_hash":"a"*64,"sequence":2,"event_type":"start_review","actor":"REVIEWER","timestamp":"2026-12-18T08:02:00Z","decision_refs":[],"evidence_refs":["EV2"],"previous_event_hash":first["event_hash"],"from_state":"PROPOSED","to_state":"IN_REVIEW","guards":{"reviewers_assigned":["R1"],"scope_recorded":"SCOPE","contract_specific_sla_recorded":"P1D"},"authority_verified_for_fixture":True}
   second["event_hash"]=compute_event_hash(second)
-  valid={"contract_id":"C1","events":[first,second],"expected_terminal_head":second["event_hash"],"initial_state":"DRAFT","initial_revision":None}
+  valid={"contract_id":"C1","events":[first,second],"expected_terminal_head":second["event_hash"],"initial_state":"DRAFT","initial_revision":None,"authority_by_event":{"E1":True,"E2":True}}
   self.assertEqual(evaluate_adversarial_control("NCVES-RM-ADV-09",valid)["safe_state"],"REVIEW_REQUIRED")
   gap=json.loads(json.dumps(valid));gap["events"][1]["sequence"]=3;gap["events"][1]["event_hash"]=compute_event_hash(gap["events"][1]);gap["expected_terminal_head"]=gap["events"][1]["event_hash"]
   self.assertEqual(evaluate_adversarial_control("NCVES-RM-ADV-09",gap)["safe_state"],"INVALID_CHAIN")
@@ -99,6 +99,15 @@ class NCGSSourceReviewFixtureTests(unittest.TestCase):
   self.assertEqual(evaluate_adversarial_control("NCVES-RM-ADV-09",tampered)["safe_state"],"INVALID_CHAIN")
   missing=json.loads(json.dumps(valid));missing["events"][1].pop("timestamp")
   self.assertEqual(evaluate_adversarial_control("NCVES-RM-ADV-09",missing)["safe_state"],"INVALID_CHAIN")
+  reordered=json.loads(json.dumps(valid));reordered["events"]=[second,first];reordered["expected_terminal_head"]=first["event_hash"]
+  self.assertEqual(evaluate_adversarial_control("NCVES-RM-ADV-09",reordered)["safe_state"],"INVALID_CHAIN")
+  broken_head=json.loads(json.dumps(valid));broken_head["expected_terminal_head"]="0"*64
+  self.assertEqual(evaluate_adversarial_control("NCVES-RM-ADV-09",broken_head)["safe_state"],"INVALID_CHAIN")
+  no_authority=json.loads(json.dumps(valid));no_authority["authority_by_event"]["E2"]=False
+  self.assertEqual(evaluate_adversarial_control("NCVES-RM-ADV-09",no_authority)["safe_state"],"INVALID_CHAIN")
+  state,projection_errors=project_lifecycle_state([second,first],authority_verifier=lambda event:True,initial_state="DRAFT")
+  self.assertEqual(state,"UNKNOWN")
+  self.assertTrue(projection_errors)
 
  def test_principle_adapter_rejects_modified_source_context(self):
   with tempfile.TemporaryDirectory() as directory:
