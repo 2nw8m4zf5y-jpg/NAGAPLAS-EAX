@@ -15,7 +15,9 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
    fixture_root=Path(directory)/"roadmap";paths=build_fixtures(REPO,fixture_root);self.assertEqual(len(paths),84)
    register=json.loads((ROADMAP/"NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json").read_text())
    owner_matrix=json.loads((ROADMAP/"NCVES_REV03_OWNER_DECISION_EVIDENCE_MATRIX_v0.4.json").read_text())
-   self.assertEqual(owner_matrix["pending_owner_decision_count"],0)\n   self.assertEqual(owner_matrix["revision"],"0.4")\n   self.assertEqual(owner_matrix["decision_status"].startswith("DEP-02 AND DEP-03 OWNER DECISIONS ACCEPTED"),True)
+   self.assertEqual(owner_matrix["pending_owner_decision_count"],0)
+   self.assertEqual(owner_matrix["revision"],"0.4")
+   self.assertEqual(owner_matrix["decision_status"].startswith("DEP-02 AND DEP-03 OWNER DECISIONS ACCEPTED"),True)
    self.assertEqual(owner_matrix["count"],34)
    manifest=json.loads((ROADMAP/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v0.7.json").read_text())
    records={x["test_id"]:x for x in register["tests"]};bindings={x["test_id"]:x for x in manifest["bindings"]}

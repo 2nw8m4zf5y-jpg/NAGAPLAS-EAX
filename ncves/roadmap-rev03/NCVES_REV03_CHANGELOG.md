@@ -171,3 +171,11 @@ The consolidated owner package now includes an explicit ACCEPT / REJECT / DEFER 
 - Added owner decision evidence matrix v0.4 and package v0.3; added candidate register v0.3.5 and readiness/disposition candidates v0.9. Frozen register Rev0.3.1 and successor Rev0.3.2 remain unchanged.
 - Updated source-pinned fixture materializers, graph observer, regression tests, adapter manifest v0.7 and CI workflow to enforce the exact decisions.
 - Scope remains synthetic test fixtures only. Functional execution on the resulting SHA and independent Auditor graph verification remain separate gates; no PASS, phase/Gate closure, production dependency, Normative Mode activation, or NCVES completion is claimed.
+
+
+## 2026-12-18 — CI run 48 failure and correction
+
+- Run #48 / 50246478933 on implementation SHA `76073a485783d5da4dd21b1fb12d863fb4034d4a` failed at the Python test-discovery stage because a literal escaped newline remained in `test_remaining_adapters.py`; the module could not import. 42 tests completed successfully before discovery stopped; no fixture materialization, functional execution, or registry integration ran in that attempt.
+- Preserved the failed run and log. Corrected the test source by replacing the escaped newline tokens with actual line breaks. No assertions were weakened or removed.
+- Updated the workflow step label to identify the new accepted owner-decision evidence fixtures rather than the superseded blocker-fixture description.
+- A new push-triggered run is required; run 48 remains a recorded FAILED attempt and is not overwritten.

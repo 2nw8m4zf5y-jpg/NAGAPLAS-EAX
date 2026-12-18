@@ -78,7 +78,7 @@ jobs:
         run: python ncves/roadmap-rev03/materialize_ncgs_obligation_fixtures.py --repo-root . --fixture-root ncves/roadmap-rev03
       - name: Materialize 10 NCGS principle and 17 adversarial locator fixtures
         run: python ncves/roadmap-rev03/materialize_ncgs_review_fixtures.py --repo-root . --fixture-root ncves/roadmap-rev03
-      - name: Materialize DEP-02/03 baseline fail-closed fixtures before ODR-bound bridge scenarios
+      - name: Materialize accepted DEP-02/03 owner-decision evidence fixtures
         run: python ncves/roadmap-rev03/materialize_dep_blocker_fixtures.py --repo-root . --fixture-root ncves/roadmap-rev03
       - name: Materialize 82 frozen template references as concrete source-pinned scenario bundles
         run: python ncves/roadmap-rev03/materialize_remaining_fixtures.py --repo-root . --fixture-root ncves/roadmap-rev03
