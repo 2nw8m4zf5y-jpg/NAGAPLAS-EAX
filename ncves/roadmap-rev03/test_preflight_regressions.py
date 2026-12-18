@@ -197,9 +197,19 @@ class EngineeringPreflightStatusTests(unittest.TestCase):
 
 
 class GeneratedArtifactNamingTests(unittest.TestCase):
+ def test_locator_semantic_crosswalk_binds_all_17_rev033_controls(self):
+  crosswalk,source=preflight.load_locator_semantic_crosswalk()
+  self.assertEqual(len(crosswalk["locators"]),17)
+  self.assertEqual(source["revision"],"0.3.3")
+  self.assertEqual(source["blob_sha"],preflight.CANDIDATE_ROADMAP_BLOB)
+  supported=sum(x["engineering_semantic_support"]=="ENGINEERING_SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR" for x in crosswalk["locators"])
+  partial=sum(x["engineering_semantic_support"]=="PARTIAL_PENDING_FORMAL_CR_AND_OWNER_DECISION" for x in crosswalk["locators"])
+  self.assertEqual((supported,partial),(16,1))
+  self.assertEqual(sum(bool(x["independent_semantic_support_verified"]) for x in crosswalk["locators"]),0)
+
  def test_packet_locator_and_report_names_match_declared_revisions(self):
   self.assertEqual(preflight.PACKET_FILENAME,"NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.5.json")
-  self.assertEqual(preflight.LOCATOR_FILENAME,"NCVES_REV03_LOCATOR_SEMANTIC_REVIEW_v0.2.json")
+  self.assertEqual(preflight.LOCATOR_FILENAME,"NCVES_REV03_LOCATOR_SEMANTIC_REVIEW_v0.3.json")
   self.assertEqual(preflight.REPORT_FILENAME,"NCVES_REV03_AUTOMATED_PREFLIGHT_REPORT_v0.5.json")
 
 if __name__=="__main__": unittest.main()
