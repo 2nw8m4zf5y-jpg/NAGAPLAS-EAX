@@ -8,6 +8,18 @@ from ncves.engine.dependency_graph import cyclic_edges, strongly_connected_compo
 class FunctionalRunnerTests(unittest.TestCase):
  def test_git_blob_sha_uses_git_object_header(self):
   self.assertEqual(runner.git_blob_sha(b"test"),"30d74d258442c7c65512eafab474568dd706c430")
+ def test_manifest_source_pins_are_verified_before_execution(self):
+  with tempfile.TemporaryDirectory() as directory:
+   root=Path(directory);(root/"engine.py").write_bytes(b"engine")
+   (root/"test_engine.py").write_bytes(b"test")
+   manifest={"implementation_source_pins":{"engine.py":runner.git_blob_sha(b"engine")},"regression_test_source_pins":{"test_engine.py":runner.git_blob_sha(b"test")}}
+   result=runner.verify_manifest_source_pins(manifest,root)
+   self.assertEqual(result["implementation_source_pin_count"],1)
+   self.assertEqual(result["regression_test_source_pin_count"],1)
+   manifest["implementation_source_pins"]["engine.py"]="0"*40
+   with self.assertRaisesRegex(ValueError,"source pin mismatch"):
+    runner.verify_manifest_source_pins(manifest,root)
+
  def test_template_fixture_reference_is_not_executable_path(self):
   self.assertTrue(runner.is_fixture_template("fixtures/phases/PH-00/{entry,valid}.json"))
  def test_concrete_fixture_reference_is_not_template(self):
