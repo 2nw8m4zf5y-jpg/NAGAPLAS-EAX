@@ -15,7 +15,7 @@ _REQUIRED_CONTROL_CONCEPTS = {
     "ADV-05": ["strongly connected components", "strict cycle blocks", "non-strict alternative", "explicit owner-justified decision", "original edges and provenance"],
     "ADV-06": ["quarantined", "no candidate is auto-promoted", "owner selection", "canonical path", "source identity and blob"],
     "ADV-07": ["rejects missing or duplicate stable ids", "source locator", "rejected requirement"],
-    "ADV-08": ["spechash differs", "stale for current acceptance", "historical evidence remains preserved", "retesting", "applicability decision"],
+    "ADV-08": ["spec_hash differs", "stale for current acceptance", "historical evidence remains preserved", "retesting", "applicability decision"],
     "ADV-09": ["contiguous sequence", "exact contract/revision/spec identity", "rfc 8785 jcs event hashes", "previous-event-hash linkage", "valid state transitions", "actor-authority verification", "timestamp", "decision/evidence references"],
     "ADV-10": ["common-mode risk", "independence must be evidenced"],
     "ADV-11": ["source resolution", "fixture acquisition", "oracle identity", "must be separate", "shared fetch ids", "fixture hashes", "oracle ids block"],
