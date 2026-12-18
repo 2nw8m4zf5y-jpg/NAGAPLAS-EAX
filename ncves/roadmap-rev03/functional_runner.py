@@ -69,7 +69,7 @@ EXECUTION_MANIFEST_SCHEMA={
   "regression_test_source_pins":{"type":"object","minProperties":1,"additionalProperties":{"type":"string","pattern":"^[0-9a-f]{40}$"}},
   "execution_configuration_source_pins":{"type":"object","minProperties":1,"additionalProperties":{"type":"string","pattern":"^[0-9a-f]{40}$"}}
  },
- "additionalProperties":true
+ "additionalProperties":True
 }
 
 def validate_manifest_schema(manifest:dict[str,Any])->None:

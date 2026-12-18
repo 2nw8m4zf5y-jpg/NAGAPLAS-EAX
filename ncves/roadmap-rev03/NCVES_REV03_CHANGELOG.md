@@ -228,3 +228,11 @@ The consolidated owner package now includes an explicit ACCEPT / REJECT / DEFER 
 - Follow-up source review found that the first v2.2 draft did not carry the newly added schema regression into the committed test blob. The follow-up preserves v2.2 as historical evidence and introduces v2.3 as its successor rather than rewriting the prior revision.
 - v2.3 binds the complete 47 source-pin set, including the corrected runner, the regression module with the schema and live-workflow-pin assertions, and the active preflight workflow. The workflow now selects v2.3 and includes its path in push filters.
 - The frozen Rev0.3.2 Master Test Register and all 250 test definitions remain unchanged. The push-triggered CI run on the prior intermediate commit is retained as a historical attempt; only the new exact-SHA run can verify v2.3.
+
+
+## 2026-12-19 — Python boolean literal closure, manifest v2.4
+
+- A complete scan of the in-memory Python JSON Schema found both JSON-style lowercase literals: `additionalProperties:false` and `additionalProperties:true`. Python requires `False` and `True`; correcting only the first would still leave module import failing on the second.
+- Corrected both literals and expanded the regression to assert both boolean identities. The negative schema test still verifies that an unexpected execution-class count property is rejected.
+- Manifest v2.4 is the successor to v2.3 and refreshes the exact runner, test and workflow Git blob pins. The workflow now selects v2.4. No frozen register or test definition is changed.
+- Earlier queued/in-progress runs on intermediate commits remain historical attempts; only a terminal run on the final v2.4 head can verify this correction.
