@@ -191,7 +191,7 @@ def validate_dep02_stage_scenarios(scenarios):
             raise ValueError("DEP-02 stage-transition expected decision/events mismatch: "+case_id)
     return True
 
-def _observe_phase00_recovery(record:dict[str,Any],payload:dict[str,Any],pins:dict[str,str])->dict[str,Any]:
+def _observe_phase00_recovery(record:dict[str,Any],payload:dict[str,Any],pins:dict[str,str],execution_context:dict[str,Any]|None=None)->dict[str,Any]:
     snapshot=payload.get("phase_recovery_snapshot")
     if not isinstance(snapshot,dict) or snapshot.get("artifact_id")!="NCVES-RM-PHASE-00-SOURCE-RECOVERY-SNAPSHOT":
         raise ValueError("PH-00 source-recovery snapshot is missing or has the wrong identity")
@@ -266,43 +266,80 @@ def _observe_phase00_recovery(record:dict[str,Any],payload:dict[str,Any],pins:di
         "recovery-log.json":recovery_log,
         "drift-report.json":drift_report
     }
-    with tempfile.TemporaryDirectory(prefix="ncves-ph00-") as directory:
-        root=Path(directory)
-        spec_raw=(ROADMAP/"sources"/"SRC-NCVES-PHASE-GATE-SPEC-v0.2.md").read_bytes()
-        (root/"phase-spec.md").write_bytes(spec_raw)
-        output_bindings=[]
-        output_hashes={}
-        for name,value in outputs.items():
-            raw=canonical(value)+b"\n"
-            relative="outputs/"+name
-            target=root/relative
-            target.parent.mkdir(parents=True,exist_ok=True)
-            target.write_bytes(raw)
-            if target.read_bytes()!=raw:
-                raise IOError("PH-00 output read-back mismatch: "+name)
-            digest=hashlib.sha256(raw).hexdigest()
-            output_hashes[name]=digest
-            output_bindings.append({"path":relative,"sha256":digest})
-        def reader(relative:str)->bytes:
-            return (root/relative).read_bytes()
-        closure_input={
-            "scope":"PH-00",
-            "source_binding":{
-                "source_id":"SRC-NCVES-PHASE-GATE-SPEC-v0.2",
-                "repository":"2nw8m4zf5y-jpg/NAGAPLAS-EAX",
-                "path":"phase-spec.md",
-                "commit_sha":"c8e2655b1bdcfde2eec54f4d8671d011a280a33c",
-                "blob_sha":pins["SRC-NCVES-PHASE-GATE-SPEC-v0.2"],
-                "scope":"PH-00"
-            },
-            "source_current":True,
-            "outputs":output_bindings,
-            "mandatory_tests":[{"test_id":record["test_id"],"status":"NOT_EXECUTED"}],
-            "owner_decision_required":False,
-            "independent_review_required":True,
-            "closure_recorded":False
+    if not isinstance(execution_context,dict) or not execution_context.get("evidence_root") or not execution_context.get("execution_id"):
+        raise ValueError("PH-00 requires runner-provided persistent evidence_root and execution_id")
+    evidence_root=Path(execution_context["evidence_root"]).resolve()
+    evidence_root.mkdir(parents=True,exist_ok=True)
+    execution_key=hashlib.sha256(str(execution_context["execution_id"]).encode("utf-8")).hexdigest()[:16]
+    artifact_root=evidence_root/"PH00"/execution_key
+    if artifact_root.exists():
+        raise FileExistsError("PH-00 execution evidence directory already exists; refusing to overwrite immutable evidence")
+    artifact_root.mkdir(parents=True,exist_ok=False)
+
+    def persist_artifact(relative:str,raw:bytes,kind:str)->dict[str,Any]:
+        relative_path=Path(relative)
+        if relative_path.is_absolute() or ".." in relative_path.parts:
+            raise ValueError("PH-00 evidence artifact path is unsafe")
+        target=(artifact_root/relative_path).resolve()
+        if not target.is_relative_to(artifact_root.resolve()):
+            raise ValueError("PH-00 evidence artifact path escapes its execution directory")
+        target.parent.mkdir(parents=True,exist_ok=True)
+        temporary=target.with_name(target.name+".tmp")
+        temporary.write_bytes(raw)
+        temporary.replace(target)
+        readback=target.read_bytes()
+        if readback!=raw:
+            raise IOError("PH-00 persisted artifact read-back mismatch: "+relative)
+        return {
+            "kind":kind,
+            "path":target.relative_to(evidence_root).as_posix(),
+            "sha256":hashlib.sha256(readback).hexdigest(),
+            "git_blob_sha":git_blob_sha(readback),
+            "byte_count":len(readback)
         }
-        closure=evaluate_closure(closure_input,evidence_reader=reader)
+
+    spec_raw=(ROADMAP/"sources"/"SRC-NCVES-PHASE-GATE-SPEC-v0.2.md").read_bytes()
+    if git_blob_sha(spec_raw)!=pins["SRC-NCVES-PHASE-GATE-SPEC-v0.2"]:
+        raise ValueError("PH-00 phase specification changed after source-pin verification")
+    spec_artifact=persist_artifact("phase-spec.md",spec_raw,"PINNED_PHASE_SPECIFICATION")
+    output_bindings=[]
+    output_hashes={}
+    output_artifacts=[]
+    for name,value in outputs.items():
+        raw=canonical(value)+b"\n"
+        relative="outputs/"+name
+        artifact=persist_artifact(relative,raw,"PHASE_OUTPUT")
+        output_hashes[name]=artifact["sha256"]
+        output_bindings.append({"path":relative,"sha256":artifact["sha256"]})
+        output_artifacts.append(artifact)
+
+    def reader(relative:str)->bytes:
+        relative_path=Path(relative)
+        if relative_path.is_absolute() or ".." in relative_path.parts:
+            raise ValueError("PH-00 closure evidence path is unsafe")
+        target=(artifact_root/relative_path).resolve()
+        if not target.is_relative_to(artifact_root.resolve()) or not target.is_file():
+            raise FileNotFoundError("PH-00 closure evidence artifact is unavailable: "+relative)
+        return target.read_bytes()
+
+    closure_input={
+        "scope":"PH-00",
+        "source_binding":{
+            "source_id":"SRC-NCVES-PHASE-GATE-SPEC-v0.2",
+            "repository":"2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+            "path":"phase-spec.md",
+            "commit_sha":"c8e2655b1bdcfde2eec54f4d8671d011a280a33c",
+            "blob_sha":pins["SRC-NCVES-PHASE-GATE-SPEC-v0.2"],
+            "scope":"PH-00"
+        },
+        "source_current":True,
+        "outputs":output_bindings,
+        "mandatory_tests":[{"test_id":record["test_id"],"status":"NOT_EXECUTED"}],
+        "owner_decision_required":False,
+        "independent_review_required":True,
+        "closure_recorded":False
+    }
+    closure=evaluate_closure(closure_input,evidence_reader=reader)
     if closure.get("decision")!="BLOCKED":
         raise AssertionError("PH-00 must remain BLOCKED while its mandatory test is NOT EXECUTED and independent review is absent")
     pr162=next((x for x in snapshot["pull_requests"] if x.get("number")==162),None)
@@ -325,6 +362,8 @@ def _observe_phase00_recovery(record:dict[str,Any],payload:dict[str,Any],pins:di
         "recovery_log":recovery_log,
         "drift_report":drift_report,
         "output_sha256":output_hashes,
+        "output_artifacts":[spec_artifact,*output_artifacts],
+        "evidence_persistence":"READ_BACK_VERIFIED",
         "phase_gate_closure_attempt":{"expected_decision":"BLOCKED","actual":closure,"assertion_passed":True},
         "blockers":sorted(set(blockers)),
         "semantic_verdict":"NOT_ISSUED",
@@ -344,7 +383,7 @@ def observe_remaining(record:dict[str,Any],fixture:dict[str,Any],execution_conte
         spec=p["spec_section"]
         if not spec.get("text") or spec.get("source_blob_sha")!=pins["SRC-NCVES-PHASE-GATE-SPEC-v0.2"]:raise ValueError("phase/Gate specification pin mismatch")
         if record["test_id"]=="NCVES-RM-PHASE-00":
-            observed=_observe_phase00_recovery(record,p,pins)
+            observed=_observe_phase00_recovery(record,p,pins,execution_context)
             return {**base,**observed,"supplemental_spec_status":"DRAFT_NOT_APPROVED"}
         results=[]
         for case in p["scenario_cases"]:

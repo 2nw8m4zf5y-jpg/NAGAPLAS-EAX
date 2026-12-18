@@ -63,6 +63,15 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
      self.assertEqual(observation["drift_report"]["source_set_reconciliation"]["status"],"UNDERSPECIFIED")
      self.assertEqual(observation["phase_gate_closure_attempt"]["actual"]["decision"],"BLOCKED")
      self.assertTrue(observation["phase_gate_closure_attempt"]["assertion_passed"])
+     self.assertEqual(observation["evidence_persistence"],"READ_BACK_VERIFIED")
+     self.assertEqual(len(observation["output_artifacts"]),5)
+     for artifact in observation["output_artifacts"]:
+      artifact_path=adapter_evidence_root/artifact["path"]
+      self.assertTrue(artifact_path.is_file(),msg=artifact["path"])
+      artifact_bytes=artifact_path.read_bytes()
+      self.assertEqual(hashlib.sha256(artifact_bytes).hexdigest(),artifact["sha256"])
+      self.assertEqual(git_blob_sha(artifact_bytes),artifact["git_blob_sha"])
+     self.assertEqual(observation["output_sha256"],{x["path"].split("/")[-1]:x["sha256"] for x in observation["output_artifacts"] if x["kind"]=="PHASE_OUTPUT"})
      self.assertIn("PR162_BASE_SHA_DRIFT",observation["blockers"])
      self.assertIn("LIFECYCLE_RECORDS_UNKNOWN",observation["blockers"])
      self.assertEqual({x["number"] for x in observation["evidence_intake"]["pull_requests"]},{8,162,163})
