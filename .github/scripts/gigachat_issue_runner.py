@@ -79,8 +79,11 @@ SECRET_PATTERNS = (
     ("api_key_header", re.compile(r"(?im)^\s*x-api-key\s*:\s*[A-Za-z0-9._~+/=-]{12,}")),
     ("url_credentials", re.compile(r"\b[a-z][a-z0-9+.-]*://[^/\s:@]+:[^/\s@]{8,}@")),
     ("jwt", re.compile(r"\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b")),
+    ("authorization_json_bearer", re.compile(
+        r"""(?im)^[ \t]*["']authorization["'][ \t]*:[ \t]*["']?(?:bearer|basic)[ \t]+([A-Za-z0-9._~+/=-]{12,})"""
+    )),
     ("credential_assignment", re.compile(
-        r"""(?im)\b(?:api[_-]?key|access[_-]?token|refresh[_-]?token|client[_-]?secret|secret[_-]?key|aws[_-]?secret[_-]?access[_-]?key|password|passwd|authorization|auth[_-]?key|secret|token)\b\s*[:=]\s*["']?([A-Za-z0-9_./+=-]{12,})"""
+        r"""(?im)\b(?:api[_-]?key|access[_-]?token|refresh[_-]?token|client[_-]?secret|secret[_-]?key|aws[_-]?secret[_-]?access[_-]?key|password|passwd|auth[_-]?key|secret|token)\b[ \t]*[:=][ \t]*["']?([A-Za-z0-9_./+=-]{12,})"""
     )),
 )
 PLACEHOLDER_VALUES = {

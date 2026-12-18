@@ -2900,6 +2900,18 @@ class SecretScannerTests(unittest.TestCase):
         sample = "api_key = " + '"' + "AbCdEf" + "0123456789_XYZ" + '"'
         self.assertIn("credential_assignment", runner.secret_findings(sample))
 
+    def test_markdown_heading_underline_is_not_credential_assignment(self):
+        sample = "## 18. IMPLEMENTATION BOUNDARIES AND AUTHORIZATION\n" + "=" * 42 + "\n"
+        self.assertEqual([], runner.secret_findings(sample))
+
+    def test_authorization_policy_value_is_not_credential(self):
+        sample = '"authorization": "OWNER DECISION REQUIRED"'
+        self.assertEqual([], runner.secret_findings(sample))
+
+    def test_json_authorization_bearer_token_is_detected(self):
+        sample = '"authorization": "Bearer ' + ("a" * 32) + '"'
+        self.assertIn("authorization_json_bearer", runner.secret_findings(sample))
+
     def test_private_key_marker_is_detected(self):
         self.assertIn("private_key", runner.secret_findings("-" * 5 + "BEGIN RSA PRIVATE KEY" + "-" * 5))
 
