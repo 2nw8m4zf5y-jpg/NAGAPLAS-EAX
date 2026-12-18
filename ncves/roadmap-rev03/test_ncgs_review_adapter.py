@@ -39,9 +39,9 @@ class NCGSSourceReviewFixtureTests(unittest.TestCase):
 
    binding={"adapter":{"module":"adapters.ncgs_review","callable":"observe_adversarial_locator"},"oracle":None}
    result=runner.execute_case(adv,fixture_root,binding,Path(directory)/"evidence")
-   self.assertEqual(result["functional_execution"],"SOURCE_CAPTURED")
-   self.assertEqual(result["execution_class"],"SOURCE_CAPTURE_ONLY")
-   self.assertEqual(result["disposition"],"SOURCE_CAPTURE_ONLY")
+   self.assertEqual(result["functional_execution"],"EXECUTED")
+   self.assertEqual(result["execution_class"],"SUT_EXECUTED")
+   self.assertEqual(result["disposition"],"EXECUTED_PENDING_INDEPENDENT_ORACLE")
 
 
  def test_all_17_adversarial_scenarios_execute_safe_control_observations(self):
@@ -109,6 +109,30 @@ class NCGSSourceReviewFixtureTests(unittest.TestCase):
   state,projection_errors=project_lifecycle_state([second,first],authority_verifier=lambda event:True,initial_state="DRAFT")
   self.assertEqual(state,"UNKNOWN")
   self.assertTrue(projection_errors)
+
+ def test_all_27_review_records_execute_sut_analysis_and_persist_evidence(self):
+  with tempfile.TemporaryDirectory() as directory:
+   fixture_root=Path(directory)/"fixtures"
+   build_fixtures(ROOT,fixture_root)
+   register=json.loads((ROADMAP/"NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json").read_text(encoding="utf-8"))
+   records=[x for x in register["tests"] if x["test_id"].startswith(("NCVES-RM-CG-","NCVES-RM-ADV-"))]
+   self.assertEqual(len(records),27)
+   for record in records:
+    is_principle=record["test_id"].startswith("NCVES-RM-CG-")
+    callable_name="observe_ncgs_principle" if is_principle else "observe_adversarial_locator"
+    binding={"adapter":{"module":"adapters.ncgs_review","callable":callable_name},"oracle":None,"execution_class":"SUT_EXECUTED"}
+    result=runner.execute_case(record,fixture_root,binding,Path(directory)/"evidence")
+    self.assertEqual(result["functional_execution"],"EXECUTED",record["test_id"])
+    self.assertEqual(result["execution_class"],"SUT_EXECUTED",record["test_id"])
+    self.assertEqual(result["disposition"],"EXECUTED_PENDING_INDEPENDENT_ORACLE",record["test_id"])
+    evidence=json.loads(Path(result["evidence_path"]).read_text(encoding="utf-8"))
+    self.assertEqual(evidence["observation"]["semantic_verdict"],"NOT_ISSUED")
+    self.assertIsNone(evidence["oracle_result"])
+    if is_principle:
+     self.assertEqual(evidence["observation"]["functional_analysis"]["decision"],"STRUCTURE_VALIDATED_PENDING_SEMANTIC_REVIEW")
+     self.assertEqual(evidence["observation"]["functional_analysis"]["validation_errors"],[])
+    else:
+     self.assertEqual(evidence["observation"]["adversarial_control_observation"]["safe_state"] not in (None,""),True)
 
  def test_principle_adapter_rejects_modified_source_context(self):
   with tempfile.TemporaryDirectory() as directory:
