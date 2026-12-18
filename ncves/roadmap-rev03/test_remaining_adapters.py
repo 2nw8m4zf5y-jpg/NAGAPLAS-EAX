@@ -49,7 +49,7 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
      self.assertEqual(observation["dependency_result"]["decision"],"OWNER_DECISION_PRESENT_REQUIRES_INDEPENDENT_GRAPH_ORACLE")
     if tid=="NCVES-RM-AC-018": self.assertEqual(observation["owner_decision_id"],"ODR-NCVES-002")
     if tid=="NCVES-RM-AC-022": self.assertEqual(observation["owner_decision_id"],"ODR-NCVES-004")
-    if tid=="NCVES-RM-GOV-004": self.assertEqual(observation["governance_result"]["decision"],"OBSERVATION_PASS_PENDING_INDEPENDENT_ORACLE")
+    if tid=="NCVES-RM-GOV-004": self.assertEqual(observation["governance_result"]["decision"],"OBSERVED_OWNER_DECISIONS_PENDING_INDEPENDENT_ORACLE")
     if tid=="NCVES-RM-COMP-001": self.assertIn("ODR-NCVES-001",observation["component_result"]["owner_decision_id"])
     self.assertEqual(observation["semantic_verdict"],"NOT_ISSUED")
     self.assertEqual(observation["independent_verification"],"PENDING_INDEPENDENT_AUDITOR")
