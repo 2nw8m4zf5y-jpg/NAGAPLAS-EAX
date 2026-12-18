@@ -57,10 +57,10 @@ jobs:
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: "3.14"
-      - name: Execute preflight regression tests
-        run: python -m unittest discover -s ncves/roadmap-rev03 -p "test_*.py" -v
       - name: Install NCVES registry validation dependencies
         run: python -m pip install -r ncves/requirements-dev.txt
+      - name: Execute preflight regression tests
+        run: python -m unittest discover -s ncves/roadmap-rev03 -p "test_*.py" -v
       - name: Execute NCVES registry integration tests
         run: PYTHONPATH=. python -m unittest discover -s ncves/tests -p "test_*.py" -v
       - name: Generate fail-closed functional readiness report (no adapters registered)

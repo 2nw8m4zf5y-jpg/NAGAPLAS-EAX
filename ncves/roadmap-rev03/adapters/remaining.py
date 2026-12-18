@@ -3,11 +3,12 @@ from __future__ import annotations
 import hashlib,importlib.util,io,json,sys,unittest
 from pathlib import Path
 from typing import Any
+ROADMAP=Path(__file__).resolve().parents[1];REPO_ROOT=ROADMAP.parents[1];CACHE={}
+if str(REPO_ROOT) not in sys.path: sys.path.insert(0,str(REPO_ROOT))
 from ncves.engine.phase_gate import evaluate_closure,evaluate_mission_closure
 from ncves.engine.component_namespace import compare_versioned_component
 from ncves.engine.governance_controls import evaluate_owner_decision,affected_dependants,evaluate_dependency_permission
 from ncves.engine.dependency_graph import strongly_connected_components
-ROADMAP=Path(__file__).resolve().parents[1];REPO_ROOT=ROADMAP.parents[1];CACHE={}
 def git_blob_sha(data:bytes)->str:return hashlib.sha1(b"blob "+str(len(data)).encode("ascii")+b"\0"+data).hexdigest()
 def canonical(value:Any)->bytes:return json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode("utf-8")
 def load_test_module(path:str):
