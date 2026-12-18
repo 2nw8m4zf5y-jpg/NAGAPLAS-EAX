@@ -1664,6 +1664,9 @@
       "required": [
         "record_type",
         "artifact_id",
+        "contract_id",
+        "revision",
+        "spec_hash",
         "provenance",
         "human_review_attestation_ref"
       ],
@@ -1730,6 +1733,17 @@
         "human_review_attestation_ref": {
           "type": "string",
           "minLength": 1
+        },
+        "contract_id": {
+          "type": "string",
+          "minLength": 3
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "spec_hash": {
+          "$ref": "#/$defs/sha256"
         }
       }
     }

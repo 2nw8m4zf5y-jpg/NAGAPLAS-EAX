@@ -45,3 +45,8 @@ python3 -m ncves.engine.cli validate ncves/fixtures/valid/registry.json
 A schema-valid fixture is not a live source record. A test pass is not independent audit or owner approval. CI must be checked against its exact head SHA. Git commit SHA, Git blob SHA, workflow run ID, and artifact SHA-256 are distinct identities.
 
 No production enforcement, rulesets, repository settings, canonical contract changes, merges, or releases are authorized by this bootstrap.
+
+
+### NCGS package validation
+
+Run `python -m ncves.engine.ncgs_cli package.json --spec C-1@1.0=contracts/C-1.md --artifact evidence/E-1=path/to/evidence.bin`. The CLI is fail-closed: it does not invent an authority verifier, signature trust root, or authenticated human identity. Packages requiring those checks return BLOCKED until a trusted verifier is supplied by the host integration.

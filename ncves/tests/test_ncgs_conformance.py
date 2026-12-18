@@ -516,5 +516,76 @@ class NCGSTraceabilityAndIdentityTests(unittest.TestCase):
 
 
 
+class NCGSPackageValidationTests(unittest.TestCase):
+    def _package(self):
+        spec = b"# Contract\n"
+        contract = {
+            "record_type": "CONTRACT", "contract_id": "C-1", "title": "Contract",
+            "subject_family": "governance", "refinement_level": "L0", "revision": "1.0",
+            "initial_lifecycle_state": "DRAFT", "lifecycle_state": "DRAFT",
+            "spec_hash": compute_spec_hash(spec), "meta_hash": "0" * 64,
+            "owner": "owner", "approver": None, "canonical_repository": "repo",
+            "canonical_path": "contracts/C-1.md", "parent_contract_ids": [],
+            "child_contract_ids": [], "implementation_authorization_state": "NOT_AUTHORIZED",
+            "verification_state": "NOT_EXECUTED", "integration_state": "NOT_STARTED",
+            "delivery_state": "NOT_STARTED", "owner_acceptance_state": "NOT_REQUESTED",
+            "open_conflicts": [], "deviations": [], "blockers": [], "transition_head": None,
+        }
+        contract["meta_hash"] = compute_meta_hash(contract)
+        requirement = {
+            "record_type": "REQUIREMENT", "requirement_id": "REQ-1",
+            "source_ref": "SRC-1", "source_revision": "0.3.2",
+            "owning_contract_id": "C-1", "owner_id": "owner",
+            "owner_decision_ref": None, "normative_strength": "UNSPECIFIED",
+            "requirement_status": "PROPOSED", "acceptance_condition": "not applicable",
+            "verification_method": "NOT_APPLICABLE", "requirement_text_hash": "c" * 64,
+        }
+        return {"contracts": [contract], "requirements": [requirement],
+                "lifecycle_events": [], "relationships": [], "dependencies": [],
+                "conflicts": [], "changes": [], "deviations": [], "evidence_bundles": [],
+                "revocations": [], "delegations": [], "human_review_attestations": [],
+                "ai_artifacts": [], "implementations": [], "tests": [], "deliveries": [],
+                "owner_acceptances": [], "baseline_manifest": None}, spec
+
+    def test_valid_draft_package_passes_without_invented_authority(self):
+        package, spec = self._package()
+        schema = __import__("json").loads(
+            (ROOT / "schemas" / "ncgs-contract-governance.schema.json").read_text(encoding="utf-8")
+        )
+        result = validate_ncgs_package(
+            package, schema, {"C-1@1.0": spec}
+        )
+        self.assertEqual(result["status"], "PASS")
+        self.assertEqual(result["failures"], [])
+        self.assertEqual(result["blockers"], [])
+
+    def test_package_with_transition_without_authority_verifier_is_blocked(self):
+        package, spec = self._package()
+        event = {
+            "record_type": "LIFECYCLE_EVENT", "event_id": "EVT-1", "contract_id": "C-1",
+            "revision": "1.0", "spec_hash": package["contracts"][0]["spec_hash"],
+            "sequence": 1, "event_type": "submit_for_review", "actor": "ENGINEERING",
+            "actor_id": "agent", "timestamp": "2026-12-18T00:00:00Z",
+            "authority_ref": "DEL-1", "decision_refs": [], "evidence_refs": [],
+            "from_state": "DRAFT", "to_state": "PROPOSED",
+            "guards": {"required_sections_complete": True,
+                       "unresolved_fields_explicitly_marked": True,
+                       "spec_hash_computed": True},
+            "previous_event_hash": None,
+        }
+        event["event_hash"] = compute_event_hash(event)
+        package["lifecycle_events"] = [event]
+        package["contracts"][0]["lifecycle_state"] = "PROPOSED"
+        package["contracts"][0]["transition_head"] = event["event_hash"]
+        package["contracts"][0]["meta_hash"] = compute_meta_hash(package["contracts"][0])
+        schema = __import__("json").loads(
+            (ROOT / "schemas" / "ncgs-contract-governance.schema.json").read_text(encoding="utf-8")
+        )
+        result = validate_ncgs_package(package, schema, {"C-1@1.0": spec})
+        self.assertEqual(result["status"], "BLOCKED")
+        self.assertTrue(any("AUTHORITY_VERIFIER_UNAVAILABLE" in x for x in result["blockers"]))
+
+
+
 if __name__ == "__main__":
     unittest.main()

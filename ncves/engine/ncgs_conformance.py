@@ -508,6 +508,7 @@ def build_contract_index(
         "index_id": "NCGS-GENERATED-CONTRACT-INDEX",
         "classification": "GENERATED_NON_NORMATIVE_PROJECTION",
         "generation_method": "ncves.engine.ncgs_conformance.build_contract_index",
+        "index_validation_errors": validate_contract_index(contracts),
         "contracts": entries,
     }
 
@@ -683,6 +684,7 @@ def validate_ai_artifact(
     attestation: Mapping[str, Any] | None,
     expected_binding: Mapping[str, str],
     require_independent_human_review: bool = True,
+    human_identity_verifier: Callable[[Mapping[str, Any]], bool] | None = None,
 ) -> list[str]:
     errors: list[str] = []
     for field in (
@@ -729,6 +731,14 @@ def validate_ai_artifact(
         errors.append("HUMAN_ATTESTATION_ARTIFACT_HASH_MISMATCH")
     if not _is_sha256(attestation.get("reviewed_diff_hash")):
         errors.append("HUMAN_ATTESTATION_DIFF_HASH_INVALID")
+    if human_identity_verifier is None:
+        errors.append("HUMAN_IDENTITY_VERIFIER_UNAVAILABLE")
+    else:
+        try:
+            if not human_identity_verifier(attestation):
+                errors.append("HUMAN_IDENTITY_UNVERIFIED")
+        except Exception:
+            errors.append("HUMAN_IDENTITY_UNVERIFIED")
     return sorted(set(errors))
 
 
@@ -1183,3 +1193,217 @@ def validate_baseline_manifest(
         if manifest.get(field) != expected.get(field):
             errors.append(f"BASELINE_MANIFEST_MISMATCH:{field}")
     return sorted(set(errors))
+
+
+def validate_ncgs_package(
+    package: Mapping[str, Any],
+    schema: Mapping[str, Any],
+    spec_bytes_by_contract: Mapping[str, bytes] | None = None,
+    artifact_bytes_by_ref: Mapping[str, bytes] | None = None,
+    authority_verifier: Callable[[Mapping[str, Any]], bool] | None = None,
+    signature_verifier: Callable[[Mapping[str, Any]], bool] | None = None,
+    human_identity_verifier: Callable[[Mapping[str, Any]], bool] | None = None,
+    owner_authority_verifier: Callable[[Mapping[str, Any]], bool] | None = None,
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    """Run the derived NCGS controls over one package; absent trust roots fail closed."""
+    from jsonschema import Draft202012Validator, FormatChecker
+
+    package = dict(package)
+    spec_bytes_by_contract = spec_bytes_by_contract or {}
+    artifact_bytes_by_ref = artifact_bytes_by_ref or {}
+    validator = Draft202012Validator(schema, format_checker=FormatChecker())
+    failures: list[str] = []
+    blockers: list[str] = []
+
+    collections = {
+        "contracts": "CONTRACT",
+        "requirements": "REQUIREMENT",
+        "lifecycle_events": "LIFECYCLE_EVENT",
+        "relationships": "RELATIONSHIP",
+        "dependencies": "DEPENDENCY",
+        "conflicts": "CONFLICT",
+        "changes": "CHANGE",
+        "deviations": "DEVIATION",
+        "evidence_bundles": "EVIDENCE_BUNDLE",
+        "revocations": "REVOCATION",
+        "delegations": "DELEGATION",
+        "human_review_attestations": "HUMAN_REVIEW_ATTESTATION",
+        "ai_artifacts": "AI_ARTIFACT",
+        "traceability_records": "TRACEABILITY_CHAIN",
+    }
+    for collection, record_type in collections.items():
+        for index, record in enumerate(package.get(collection, [])):
+            for error in validator.iter_errors(record):
+                failures.append(
+                    f"SCHEMA:{collection}[{index}]:{record_type}:{error.message}"
+                )
+    if package.get("baseline_manifest") is not None:
+        for error in validator.iter_errors(package["baseline_manifest"]):
+            failures.append(f"SCHEMA:baseline_manifest:{error.message}")
+
+    contracts = [dict(x) for x in package.get("contracts", [])]
+    requirements = [dict(x) for x in package.get("requirements", [])]
+    events = [dict(x) for x in package.get("lifecycle_events", [])]
+    relationships = [dict(x) for x in package.get("relationships", [])]
+    dependencies = [dict(x) for x in package.get("dependencies", [])]
+    event_chains: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for event in events:
+        event_chains[str(event.get("contract_id"))].append(event)
+
+    failures.extend(validate_contract_index(contracts))
+    failures.extend(validate_contract_graph(
+        contracts, relationships, dependencies,
+        [str(x.get("requirement_id")) for x in requirements],
+    ))
+    for contract in contracts:
+        cid = str(contract.get("contract_id"))
+        revision = str(contract.get("revision"))
+        spec_bytes = spec_bytes_by_contract.get(f"{cid}@{revision}")
+        if spec_bytes is None:
+            spec_bytes = spec_bytes_by_contract.get(cid)
+        contract_errors = validate_contract_record(
+            contract, spec_bytes, event_chains.get(cid, []), authority_verifier
+        )
+        for item in contract_errors:
+            if "UNAVAILABLE" in item or "UNVERIFIED" in item or "BYTES_UNAVAILABLE" in item:
+                blockers.append(f"CONTRACT:{cid}:{item}")
+            else:
+                failures.append(f"CONTRACT:{cid}:{item}")
+
+    conflict_errors = validate_conflict_records(
+        package.get("conflicts", []), owner_authority_verifier
+    )
+    for item in conflict_errors:
+        if "VERIFIER_UNAVAILABLE" in item or "UNVERIFIED" in item:
+            blockers.append("CONFLICT:" + item)
+        else:
+            failures.append("CONFLICT:" + item)
+
+    for change in package.get("changes", []):
+        change_errors = validate_change_record(
+            change, relationships, dependencies, owner_authority_verifier
+        )
+        for item in change_errors:
+            if "VERIFIER_UNAVAILABLE" in item or "UNVERIFIED" in item:
+                blockers.append("CHANGE:" + item)
+            else:
+                failures.append("CHANGE:" + item)
+
+    for deviation in package.get("deviations", []):
+        deviation_errors = validate_deviation_record(
+            deviation, owner_authority_verifier, now
+        )
+        for item in deviation_errors:
+            if "VERIFIER_UNAVAILABLE" in item or "UNVERIFIED" in item:
+                blockers.append("DEVIATION:" + item)
+            else:
+                failures.append("DEVIATION:" + item)
+
+    requirement_by_id = {str(x.get("requirement_id")): x for x in requirements}
+    contract_by_id_revision = {
+        (str(x.get("contract_id")), str(x.get("revision"))): x for x in contracts
+    }
+    evidence_records = [dict(x) for x in package.get("evidence_bundles", [])]
+    for evidence in evidence_records:
+        rid = str(evidence.get("requirement_id"))
+        requirement = requirement_by_id.get(rid)
+        cid = str(evidence.get("contract_id"))
+        revision = str(evidence.get("contract_revision"))
+        contract = contract_by_id_revision.get((cid, revision))
+        if requirement is None:
+            failures.append(f"EVIDENCE_REQUIREMENT_NOT_FOUND:{evidence.get('evidence_id')}")
+            continue
+        if contract is None:
+            failures.append(f"EVIDENCE_CONTRACT_REVISION_NOT_FOUND:{evidence.get('evidence_id')}")
+            continue
+        if requirement.get("owning_contract_id") != cid:
+            failures.append(f"EVIDENCE_OWNING_CONTRACT_MISMATCH:{evidence.get('evidence_id')}")
+        binding = {
+            "contract_id": cid,
+            "contract_revision": revision,
+            "spec_hash": contract.get("spec_hash"),
+            "requirement_id": rid,
+        }
+        for item in validate_evidence_bundle(evidence, binding, artifact_bytes_by_ref):
+            if "BYTES_UNAVAILABLE" in item:
+                blockers.append("EVIDENCE:" + item)
+            else:
+                failures.append("EVIDENCE:" + item)
+
+    revocation_projection = apply_evidence_revocations(
+        evidence_records, package.get("revocations", []), now
+    )
+    for item in revocation_projection["errors"]:
+        failures.append("REVOCATION:" + item)
+
+    for delegation in package.get("delegations", []):
+        scopes = delegation.get("scope", [])
+        capabilities = delegation.get("allowed_capabilities", [])
+        if not scopes or not capabilities:
+            failures.append(f"DELEGATION_SCOPE_OR_CAPABILITY_EMPTY:{delegation.get('delegation_id')}")
+            continue
+        delegation_errors = validate_delegation(
+            delegation, scopes[0], capabilities[0], signature_verifier, now
+        )
+        for item in delegation_errors:
+            if "VERIFIER_UNAVAILABLE" in item or "UNVERIFIED" in item:
+                blockers.append("DELEGATION:" + item)
+            else:
+                failures.append("DELEGATION:" + item)
+
+    attestations = {
+        str(x.get("attestation_id", x.get("reviewer_id", index))): dict(x)
+        for index, x in enumerate(package.get("human_review_attestations", []))
+    }
+    for ai in package.get("ai_artifacts", []):
+        attestation = attestations.get(str(ai.get("human_review_attestation_ref")))
+        binding = {
+            "contract_id": ai.get("contract_id"),
+            "revision": ai.get("revision"),
+            "spec_hash": ai.get("spec_hash"),
+        }
+        ai_errors = validate_ai_artifact(
+            ai.get("provenance", {}), attestation, binding, True, human_identity_verifier
+        )
+        for item in ai_errors:
+            if "VERIFIER_UNAVAILABLE" in item or "UNVERIFIED" in item or "MISSING" in item:
+                blockers.append("AI_ARTIFACT:" + item)
+            else:
+                failures.append("AI_ARTIFACT:" + item)
+
+    chains, traceability_errors = validate_traceability_chain(
+        requirements,
+        package.get("implementations", []),
+        package.get("tests", []),
+        evidence_records,
+        package.get("deliveries", []),
+        package.get("owner_acceptances", []),
+        owner_authority_verifier,
+    )
+    for item in traceability_errors:
+        if "AUTHORITY_UNVERIFIED" in item or "VERIFIER_UNAVAILABLE" in item:
+            blockers.append("TRACEABILITY:" + item)
+        else:
+            failures.append("TRACEABILITY:" + item)
+
+    contract_index = build_contract_index(contracts, event_chains, authority_verifier)
+    if package.get("baseline_manifest") is not None:
+        for item in validate_baseline_manifest(package["baseline_manifest"], contract_index):
+            failures.append("BASELINE:" + item)
+
+    failures = sorted(set(failures))
+    blockers = sorted(set(blockers))
+    status = "FAIL" if failures else "BLOCKED" if blockers else "PASS"
+    return {
+        "status": status,
+        "failures": failures,
+        "blockers": blockers,
+        "contract_index": contract_index,
+        "traceability_chains": chains,
+        "evidence_revocation_projection": revocation_projection,
+        "authority_verification_available": authority_verifier is not None,
+        "signature_verification_available": signature_verifier is not None,
+        "human_identity_verification_available": human_identity_verifier is not None,
+        "owner_authority_verification_available": owner_authority_verifier is not None,
+    }
