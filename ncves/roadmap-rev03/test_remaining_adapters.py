@@ -1,4 +1,4 @@
-import json,sys,tempfile,unittest
+import hashlib, json,sys,tempfile,unittest
 from pathlib import Path
 ROADMAP=Path(__file__).resolve().parent;REPO=ROADMAP.parents[1]
 if str(REPO) not in sys.path:sys.path.insert(0,str(REPO))
@@ -6,7 +6,7 @@ if str(ROADMAP) not in sys.path:sys.path.insert(0,str(ROADMAP))
 import functional_runner as runner
 from materialize_remaining_fixtures import build_fixtures
 from adapters.remaining import observe_remaining,validate_dep03_source_edge_provenance,evaluate_dep02_stage_sequence,validate_dependency_edge_metadata,validate_dep02_stage_scenarios,DEP02_STAGE_EXPECTED_DECISIONS
-from ncves.engine.phase_gate import evaluate_closure,evaluate_mission_closure
+from ncves.engine.phase_gate import evaluate_closure,evaluate_mission_closure,git_blob_sha
 from ncves.engine.component_namespace import compare_versioned_component
 from ncves.engine.governance_controls import evaluate_owner_decision,affected_dependants,evaluate_dependency_permission
 class RemainingNCVESTemplateTests(unittest.TestCase):
@@ -57,16 +57,53 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
     self.assertEqual(result["disposition"],"EXECUTED_PENDING_INDEPENDENT_ORACLE",msg=tid)
     evidence=json.loads(Path(result["evidence_path"]).read_text())
     self.assertIsNone(evidence["oracle_result"])
- def test_phase_gate_evaluator_pass_fail_blocked(self):
-  good={"source_current":True,"outputs_verified":True,"mandatory_tests":[{"test_id":"T1","status":"PASS"}],"independent_review_required":True,"independent_review_evidence":{"actor":"AUDITOR","review_id":"R1","reviewed_sha":"abc"},"evidence_readback_verified":True}
-  self.assertEqual(evaluate_closure(good)["decision"],"PASS")
-  self.assertEqual(evaluate_closure({**good,"mandatory_tests":[{"test_id":"T1","status":"FAIL"}],"closure_recorded":True})["decision"],"FAIL")
-  self.assertEqual(evaluate_closure({**good,"mandatory_tests":[{"test_id":"T1","status":"NOT_EXECUTED"}]})["decision"],"BLOCKED")
+ def test_phase_gate_requires_exact_persisted_source_owner_and_auditor_evidence(self):
+  with tempfile.TemporaryDirectory() as directory:
+   root=Path(directory)
+   source=b"# exact phase source\\n"
+   output=b'{"test_id":"T1","result":"PASS"}'
+   (root/"source.md").write_bytes(source)
+   (root/"output.json").write_bytes(output)
+   source_sha=git_blob_sha(source);output_sha=hashlib.sha256(output).hexdigest()
+   owner_record={"test_id":"PH-01","decision_id":"ODR-PH-01","actor":"OWNER","decision":"ACCEPT","scope":"PH-01","source_blob_sha":source_sha,"test_ids":["T1"]}
+   owner_bytes=json.dumps(owner_record,sort_keys=True,separators=(",",":")).encode()
+   (root/"owner.json").write_bytes(owner_bytes);owner_blob=git_blob_sha(owner_bytes)
+   review_record={"test_id":"PH-01","review_id":"AUDIT-PH-01","actor":"AUDITOR","decision":"PASS","reviewed_sha":"a"*40,"scope":"PH-01","source_blob_sha":source_sha,"owner_decision_blob_sha":owner_blob}
+   review_bytes=json.dumps(review_record,sort_keys=True,separators=(",",":")).encode()
+   (root/"review.json").write_bytes(review_bytes);review_sha=hashlib.sha256(review_bytes).hexdigest()
+   scenario={
+    "test_id":"PH-01","scope":"PH-01","implementation_sha":"a"*40,"source_current":True,
+    "source_binding":{"source_id":"SRC-PHASE","repository":"2nw8m4zf5y-jpg/NAGAPLAS-EAX","path":"source.md","commit_sha":"b"*40,"blob_sha":source_sha,"scope":"PH-01"},
+    "outputs":[{"path":"output.json","sha256":output_sha}],
+    "mandatory_tests":[{"test_id":"T1","status":"PASS","evidence_path":"output.json","evidence_sha256":output_sha}],
+    "owner_decision_required":True,"expected_owner_decision":"ACCEPT",
+    "owner_decision_evidence":{"record_path":"owner.json","record_blob_sha":owner_blob,"test_id":"PH-01","decision_id":"ODR-PH-01","actor":"OWNER","decision":"ACCEPT","scope":"PH-01","source_blob_sha":source_sha,"test_ids":["T1"]},
+    "independent_review_required":True,
+    "independent_review_evidence":{"evidence_path":"review.json","evidence_sha256":review_sha,"test_id":"PH-01","review_id":"AUDIT-PH-01","actor":"AUDITOR","decision":"PASS","reviewed_sha":"a"*40,"scope":"PH-01","source_blob_sha":source_sha,"owner_decision_blob_sha":owner_blob},
+    "closure_recorded":False
+   }
+   reader=lambda path:(root/path).read_bytes()
+   self.assertEqual(evaluate_closure(scenario,reader)["decision"],"PASS")
+   self.assertEqual(evaluate_closure(scenario)["decision"],"BLOCKED")
+   stale={**scenario,"source_binding":{**scenario["source_binding"],"blob_sha":"0"*40}}
+   self.assertEqual(evaluate_closure(stale,reader)["decision"],"BLOCKED")
+   wrong_review={**scenario,"independent_review_evidence":{**scenario["independent_review_evidence"],"reviewed_sha":"c"*40}}
+   self.assertEqual(evaluate_closure(wrong_review,reader)["decision"],"BLOCKED")
+   synthetic={"source_current":True,"outputs_verified":True,"mandatory_tests":[{"test_id":"SYNTHETIC-ONLY","status":"PASS"}],"independent_review_required":True,"independent_review_evidence":{"actor":"AUDITOR","review_id":"SYNTHETIC-ONLY","reviewed_sha":"abc"},"evidence_readback_verified":True}
+   self.assertEqual(evaluate_closure(synthetic)["decision"],"BLOCKED")
+   false_closure={**synthetic,"closure_recorded":True}
+   self.assertEqual(evaluate_closure(false_closure)["decision"],"FAIL")
+  good={"source_current":True,"outputs_verified":True,"mandatory_tests":[{"test_id":"T1","status":"FAIL"}],"closure_recorded":True}
+  self.assertEqual(evaluate_closure(good)["decision"],"FAIL")
  def test_phase_gate_rejects_false_closure_with_missing_output(self):
   scenario={"source_current":True,"outputs_verified":False,"mandatory_tests":[{"test_id":"T1","status":"PASS"}],"independent_review_required":True,"independent_review_evidence":{"actor":"AUDITOR","review_id":"R1","reviewed_sha":"abc"},"evidence_readback_verified":True,"closure_recorded":True}
   self.assertEqual(evaluate_closure(scenario)["decision"],"FAIL")
  def test_mission_closure_does_not_promote_blocked_gate(self):
-  self.assertEqual(evaluate_mission_closure("BLOCKED",["missing owner decision"],True)["decision"],"PASS")
+  result=evaluate_mission_closure("BLOCKED",["missing owner decision"],True)
+  self.assertEqual(result["decision"],"PASS")
+  self.assertTrue(result["mission_closed"])
+  self.assertEqual(result["gate_state_preserved"],"BLOCKED")
+  self.assertFalse(result["gate_promoted"])
   self.assertEqual(evaluate_mission_closure("PASS",["missing owner decision"],True)["decision"],"FAIL")
  def test_component_namespaces_never_merge_without_owner_selection(self):
   result=compare_versioned_component("NCVES-001","v1 definition","v2 definition","ODR-NCVES-001")
