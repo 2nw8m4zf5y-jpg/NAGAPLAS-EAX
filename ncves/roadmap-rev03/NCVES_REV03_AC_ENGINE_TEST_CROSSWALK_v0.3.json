@@ -9,7 +9,7 @@
     "ncves/tests/test_registry.py": "9dae89af0ccb77b21a30276b928c921536fee20a"
   },
   "engine_modules": {
-    "ncves/engine/ncgs_conformance.py": "7164ee293effb72e096911facefa619e005544c7",
+    "ncves/engine/ncgs_conformance.py": "d07988811cca001bc61f251182799fc8aa2649d2",
     "ncves/engine/registry.py": "72af07ce236d2371ce78a14de1425d6b137df362",
     "ncves/engine/lifecycle.py": "2bd1a2afe51f22e3b1d36d79b85b402eb2f45287",
     "ncves/engine/dependency_graph.py": "2089a798faccb2f06e47727a6e43220bde11933d",
@@ -282,6 +282,12 @@
       "previous_blob_sha": "261b82b4bca4ecbb77922d0bca7fbf94180a6f8b",
       "current_blob_sha": "2089a798faccb2f06e47727a6e43220bde11933d",
       "reason": "Re-pin the exact current dependency graph implementation after adding fail-closed validation for malformed edge metadata; runtime source pin verification remains enabled."
+    },
+    {
+      "path": "ncves/engine/ncgs_conformance.py",
+      "previous_blob_sha": "7164ee293effb72e096911facefa619e005544c7",
+      "current_blob_sha": "d07988811cca001bc61f251182799fc8aa2649d2",
+      "reason": "Allow an explicitly present empty findings array in a human attestation; empty means no findings, not missing evidence."
     }
   ],
   "revision": "0.3"
