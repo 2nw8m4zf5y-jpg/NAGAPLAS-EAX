@@ -149,3 +149,15 @@ The consolidated owner package now includes an explicit ACCEPT / REJECT / DEFER 
 - CI run `50116468525` on exact SHA `a94d918d19ce97ffde166c8d00a5a1db000ca747`: runner suite **28/28 PASS**, registry integration suite **31/31 PASS**, structural/source-identity preflight **250/250 PASS**.
 - Functional runner: **1/250 executed pending independent oracle**, **249 BLOCKED**; independent verification **0/250**.
 - Artifact `17146300466`, ZIP SHA-256 `9dd315fd8a3e4787781331b7f0d8f6d9ae333a78980663765703efd22203fdf2`; DEP-01 evidence SHA-256 `9765412d60467ddc6b394cc2de78aa32b1d855a056ae6bea09efe00e76d5cf86`.
+
+
+## CI run #43 — source-observation adapters, concrete fixtures and Auditor handoff
+
+- Added source-observation adapters for all 138 NCGS obligation candidates, 17 adversarial locator/crosswalk entries, and 10 NCGS principles. DEP-01's existing SCC observation remains bound. Manifest v0.4 contains 166 bindings; every oracle remains null.
+- Added reproducible materializers for 138 NCGS obligation fixtures, 17 ADV locator fixtures, 10 CG principle fixtures, and 2 DEP-02/03 owner-blocker fixtures. Together with the existing DEP-01 fixture, CI artifact #17199839054 contains 168 concrete payloads; all 168 payload hashes were verified. No concrete payload is missing; 82 template references remain unexpanded.
+- Fixed the NCGS-OBL-0138 source-context bug by preserving the terminal empty line with `split("\\n")`; added a regression that exercises OBL-0138. Fixed the DEP blocker regression to assert `functional_execution=NOT EXECUTED` and `disposition=BLOCKED`, matching the runner contract.
+- CI #39 failed on adapter repository-root resolution; corrected in SHA `1f4a896a7fe907f9082d9b785c7ad62d1f05cec7`. CI #42 failed on the test assertion vocabulary; both that assertion and the OBL-0138 context handling were corrected in SHA `c779f4c066f656b74d050a66fe67aaf3679c4bde`. Failed runs remain preserved.
+- CI #43 `50238623687` on exact SHA `c779f4c066f656b74d050a66fe67aaf3679c4bde`: 41/41 regression tests PASS; 80/80 registry integration tests PASS; 250/250 structural/source preflight PASS; 166 source observations persisted pending independent oracle; 84 remain BLOCKED; 0 functional PASS/FAIL; 0 independent verification.
+- Artifact ZIP SHA-256 `642a4d71f2f014d9940f00622d2039ebf241fb03dcd99a7dfaf8cb37d108dc9d`; functional report SHA-256 `e7eddb18f61b9e30a38e69b09e58d795182a0730eb16cb922a7cf4d1dbe8df12`.
+- ADV-01 mismatch remains explicit: frozen scenario says NCVES changes, source locator says NCGS changes. Auditor disposition pending. DEP-02/03 remain owner-blocked; no edges or owner decisions invented. No normative source or frozen test register was changed.
+- Engineering-to-Auditor handoff v0.3 and derived fixture/disposition/completion ledgers were persisted. PR #163 remains OPEN / DRAFT / NOT MERGED.

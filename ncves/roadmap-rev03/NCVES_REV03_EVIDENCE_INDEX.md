@@ -199,3 +199,18 @@ The consolidated package explicitly requests an owner disposition for the four-r
 - DEP-01 evidence SHA-256 `9765412d60467ddc6b394cc2de78aa32b1d855a056ae6bea09efe00e76d5cf86`.
 - Locator integrity remains 17/17; semantic support remains 0/17; ADV-01 mismatch remains open for Auditor/Change Request disposition.
 - Auditor handoff: `NCVES_REV03_AUDITOR_HANDOFF_CI25_v0.1.md`; execution addendum: `NCVES_REV033_DEP01_EXECUTION_ADDENDUM_v0.2.md`.
+
+
+## CI run #43 — 166 source observations and complete concrete-fixture materialization
+
+- Workflow run: 50238623687, run #43, SUCCESS, exact code/test SHA `c779f4c066f656b74d050a66fe67aaf3679c4bde`.
+- URL: https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50238623687
+- Regression tests: 41/41 PASS; NCVES registry integration: 80/80 PASS; structural/source-identity preflight: 250/250 PASS.
+- Functional runner: 166 `EXECUTED_PENDING_INDEPENDENT_ORACLE`; 84 `BLOCKED`; 0 PASS; 0 FAIL; 0 independently verified.
+- Executed source-observation groups: 138 NCGS obligations, 17 adversarial locators, 10 NCGS principles, DEP-01.
+- Fixture inventory: 168 materialized; 0 concrete missing; 82 template references not expanded; 0 invalid. All 168 payload hashes were checked from the downloaded artifact.
+- Locator integrity: 17/17; semantic support: 0/17; all 17 remain Auditor-owned.
+- Artifact ID 17199839054; ZIP SHA-256 `642a4d71f2f014d9940f00622d2039ebf241fb03dcd99a7dfaf8cb37d108dc9d` (GitHub digest and downloaded ZIP digest match).
+- Functional report SHA-256 `e7eddb18f61b9e30a38e69b09e58d795182a0730eb16cb922a7cf4d1dbe8df12`; preflight report SHA-256 `b8e856b7b7de90913098e325ac4fd4b5f36c90d7858d1f1b46cb74e9a3e419afd`.
+- Auditor handoff: `NCVES_REV03_ENGINEERING_TO_AUDITOR_HANDOFF_v0.3.md`. Derived execution inventory: `NCVES_REV03_FIXTURE_READINESS_REGISTER_v0.3.json` and `NCVES_REV03_TEST_DISPOSITION_REGISTER_v0.8.json`.
+- No frozen register, canonical NCGS, protected branch, owner decision, normative status, or PR merge state was changed.
