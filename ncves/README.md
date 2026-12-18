@@ -4,7 +4,7 @@
 
 - **Status:** Research bootstrap / not approved
 - **System root:** `NAGAPLAS-EAX/ncves/`
-- **Canonical source root:** `Documents/contracts/canonical/` (generic adapter boundary only during Phase A)
+- **Canonical source root:** `Documents/contracts/canonical/` (read-only NCGS Rev0.3.2 research pilot)
 - **Working mandate:** [NCVES v2.2 Architecture Mandate](NCVES_Architecture_Mandate_v2.2.md)
 - **Bootstrap architecture:** [NCVES Bootstrap Architecture v0.1](architecture/NCVES_BOOTSTRAP_ARCHITECTURE_v0.1.md)
 - **Bootstrap requirements:** [NCVES internal requirements](architecture/NCVES_BOOTSTRAP_REQUIREMENTS_v0.1.json)
@@ -19,7 +19,7 @@
 - ODR-NCVES-004 authorizes one bounded, non-normative research pilot for **NCGS Rev0.3.2 only**, pinned to Documents commit `ecbdbd8784aa63882b3ae900c39596fce8a330b3` and blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`.
 - No other individual contract is selected. The NCGS source remains read-only; NCVES research does not approve or activate NCGS.
 - The pinned NCGS lifecycle state remains UNKNOWN / NOT VERIFIED because its required metadata sidecar and append-only lifecycle-event records are not present in the pinned source tree.
-- Research outputs for this pilot are restricted to `ncves/research-mode/ncgs-rev0.3.2/`. The roadmap and test-register artifacts remain non-normative engineering records and do not replace the NCGS source.
+- Research outputs for this pilot are restricted to `ncves/research-mode/ncgs-rev0.3.2/`; see [the research artifact index](research-mode/ncgs-rev0.3.2/NCGS_REV0.3.2_RESEARCH_ARTIFACT_INDEX_v0.1.json). Evidence paths marked `PLANNED_NOT_MATERIALIZED` are not evidence. The roadmap and test-register artifacts remain non-normative engineering records and do not replace the NCGS source.
 - Normative Mode remains OFF. No production enforcement, merge, release or owner acceptance is implied.
 
 ## Current implementation

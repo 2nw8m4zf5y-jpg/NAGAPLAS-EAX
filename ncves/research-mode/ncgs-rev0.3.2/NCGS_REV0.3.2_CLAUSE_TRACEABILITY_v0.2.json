@@ -9,7 +9,7 @@
     "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
     "revision": "0.3.2"
   },
-  "method": "Revision 0.2 retains the original 138 line candidates and their stable test IDs, but mechanically reconciles modal-strength metadata against exact NCGS §2 keywords, flags lowercase-only modal-like wording, and distinguishes informative context candidates. This register is not an independent normative interpretation.",
+  "method": "Revision 0.2 retains the original 138 line candidates and their stable test IDs, but mechanically reconciles modal-strength metadata against exact NCGS §2 keywords, flags lowercase-only modal-like wording, and distinguishes informative context candidates. This register is not an independent normative interpretation. Evidence paths in this register are planned destinations only; no evidence payload is implied unless an explicit materialized artifact and hash are recorded.",
   "candidate_count": 138,
   "obligations": [
     {
@@ -38,7 +38,8 @@
         "NCGS-REQ-0002",
         "NCGS-REQ-0003",
         "NCGS-REQ-0004"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0002",
@@ -65,7 +66,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0005",
         "NCGS-REQ-0006"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0003",
@@ -91,7 +93,8 @@
       "ambiguity_flag": false,
       "related_requirement_ids": [
         "NCGS-REQ-0007"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0004",
@@ -118,7 +121,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0008",
         "NCGS-REQ-0009"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0005",
@@ -145,7 +149,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0010",
         "NCGS-REQ-0011"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0006",
@@ -171,7 +176,8 @@
       "ambiguity_flag": false,
       "related_requirement_ids": [
         "NCGS-REQ-0012"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0007",
@@ -197,7 +203,8 @@
       "ambiguity_flag": false,
       "related_requirement_ids": [
         "NCGS-REQ-0013"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0008",
@@ -223,7 +230,8 @@
       "ambiguity_flag": false,
       "related_requirement_ids": [
         "NCGS-REQ-0014"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0009",
@@ -249,7 +257,8 @@
       "ambiguity_flag": true,
       "related_requirement_ids": [
         "NCGS-REQ-0015"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0010",
@@ -276,7 +285,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0016",
         "NCGS-REQ-0017"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0011",
@@ -303,7 +313,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0018",
         "NCGS-REQ-0019"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0012",
@@ -331,7 +342,8 @@
         "NCGS-REQ-0020",
         "NCGS-REQ-0021",
         "NCGS-REQ-0022"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0013",
@@ -358,7 +370,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0023",
         "NCGS-REQ-0024"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0014",
@@ -384,7 +397,8 @@
       "ambiguity_flag": false,
       "related_requirement_ids": [
         "NCGS-REQ-0025"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0015",
@@ -413,7 +427,8 @@
         "NCGS-REQ-0027",
         "NCGS-REQ-0028",
         "NCGS-REQ-0029"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0016",
@@ -440,7 +455,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0030",
         "NCGS-REQ-0031"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0017",
@@ -467,7 +483,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0032",
         "NCGS-REQ-0033"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0018",
@@ -494,7 +511,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0034",
         "NCGS-REQ-0035"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0019",
@@ -520,7 +538,8 @@
       "ambiguity_flag": false,
       "related_requirement_ids": [
         "NCGS-REQ-0036"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0020",
@@ -547,7 +566,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0037",
         "NCGS-REQ-0038"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0021",
@@ -574,7 +594,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0039",
         "NCGS-REQ-0040"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0022",
@@ -600,7 +621,8 @@
       "ambiguity_flag": false,
       "related_requirement_ids": [
         "NCGS-REQ-0041"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0023",
@@ -627,7 +649,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0042",
         "NCGS-REQ-0043"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0024",
@@ -653,7 +676,8 @@
       "ambiguity_flag": false,
       "related_requirement_ids": [
         "NCGS-REQ-0044"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0025",
@@ -677,7 +701,8 @@
       "mapping_status": "PROPOSED / NOT INDEPENDENTLY REVIEWED",
       "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
       "ambiguity_flag": true,
-      "related_requirement_ids": []
+      "related_requirement_ids": [],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0026",
@@ -703,7 +728,8 @@
       "ambiguity_flag": true,
       "related_requirement_ids": [
         "NCGS-REQ-0045"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0027",
@@ -730,7 +756,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0046",
         "NCGS-REQ-0047"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0028",
@@ -759,7 +786,8 @@
         "NCGS-REQ-0049",
         "NCGS-REQ-0050",
         "NCGS-REQ-0051"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0029",
@@ -786,7 +814,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0052",
         "NCGS-REQ-0053"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0030",
@@ -812,7 +841,8 @@
       "ambiguity_flag": true,
       "related_requirement_ids": [
         "NCGS-REQ-0054"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0031",
@@ -838,7 +868,8 @@
       "ambiguity_flag": false,
       "related_requirement_ids": [
         "NCGS-REQ-0055"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0032",
@@ -865,7 +896,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0056",
         "NCGS-REQ-0057"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0033",
@@ -891,7 +923,8 @@
       "ambiguity_flag": false,
       "related_requirement_ids": [
         "NCGS-REQ-0058"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0034",
@@ -918,7 +951,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0059",
         "NCGS-REQ-0060"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0035",
@@ -945,7 +979,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0061",
         "NCGS-REQ-0062"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0036",
@@ -972,7 +1007,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0063",
         "NCGS-REQ-0064"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0037",
@@ -996,7 +1032,8 @@
       "mapping_status": "PROPOSED / NOT INDEPENDENTLY REVIEWED",
       "candidate_disposition": "CONTEXT_ONLY_LEAD_IN",
       "ambiguity_flag": true,
-      "related_requirement_ids": []
+      "related_requirement_ids": [],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0038",
@@ -1022,7 +1059,8 @@
       "ambiguity_flag": false,
       "related_requirement_ids": [
         "NCGS-REQ-0065"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0039",
@@ -1049,7 +1087,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0066",
         "NCGS-REQ-0067"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0040",
@@ -1076,7 +1115,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0068",
         "NCGS-REQ-0069"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0041",
@@ -1103,7 +1143,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0070",
         "NCGS-REQ-0071"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0042",
@@ -1129,7 +1170,8 @@
       "ambiguity_flag": false,
       "related_requirement_ids": [
         "NCGS-REQ-0072"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0043",
@@ -1156,7 +1198,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0073",
         "NCGS-REQ-0074"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0044",
@@ -1180,7 +1223,8 @@
       "mapping_status": "PROPOSED / NOT INDEPENDENTLY REVIEWED",
       "candidate_disposition": "CONTEXT_ONLY_LEAD_IN",
       "ambiguity_flag": true,
-      "related_requirement_ids": []
+      "related_requirement_ids": [],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0045",
@@ -1208,7 +1252,8 @@
         "NCGS-REQ-0075",
         "NCGS-REQ-0076",
         "NCGS-REQ-0077"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0046",
@@ -1234,7 +1279,8 @@
       "ambiguity_flag": false,
       "related_requirement_ids": [
         "NCGS-REQ-0078"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0047",
@@ -1262,7 +1308,8 @@
         "NCGS-REQ-0079",
         "NCGS-REQ-0080",
         "NCGS-REQ-0081"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0048",
@@ -1290,7 +1337,8 @@
         "NCGS-REQ-0082",
         "NCGS-REQ-0083",
         "NCGS-REQ-0084"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0049",
@@ -1317,7 +1365,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0085",
         "NCGS-REQ-0086"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0050",
@@ -1343,7 +1392,8 @@
       "ambiguity_flag": false,
       "related_requirement_ids": [
         "NCGS-REQ-0087"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0051",
@@ -1369,7 +1419,8 @@
       "ambiguity_flag": false,
       "related_requirement_ids": [
         "NCGS-REQ-0088"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0052",
@@ -1395,7 +1446,8 @@
       "ambiguity_flag": false,
       "related_requirement_ids": [
         "NCGS-REQ-0089"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0053",
@@ -1421,7 +1473,8 @@
       "ambiguity_flag": true,
       "related_requirement_ids": [
         "NCGS-REQ-0090"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0054",
@@ -1448,7 +1501,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0091",
         "NCGS-REQ-0092"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0055",
@@ -1474,7 +1528,8 @@
       "ambiguity_flag": false,
       "related_requirement_ids": [
         "NCGS-REQ-0093"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0056",
@@ -1500,7 +1555,8 @@
       "ambiguity_flag": false,
       "related_requirement_ids": [
         "NCGS-REQ-0094"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0057",
@@ -1527,7 +1583,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0095",
         "NCGS-REQ-0096"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0058",
@@ -1555,7 +1612,8 @@
         "NCGS-REQ-0097",
         "NCGS-REQ-0098",
         "NCGS-REQ-0099"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0059",
@@ -1582,7 +1640,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0100",
         "NCGS-REQ-0101"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0060",
@@ -1608,7 +1667,8 @@
       "ambiguity_flag": false,
       "related_requirement_ids": [
         "NCGS-REQ-0102"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0061",
@@ -1635,7 +1695,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0103",
         "NCGS-REQ-0104"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0062",
@@ -1661,7 +1722,8 @@
       "ambiguity_flag": false,
       "related_requirement_ids": [
         "NCGS-REQ-0105"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0063",
@@ -1687,7 +1749,8 @@
       "ambiguity_flag": false,
       "related_requirement_ids": [
         "NCGS-REQ-0106"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0064",
@@ -1713,7 +1776,8 @@
       "ambiguity_flag": true,
       "related_requirement_ids": [
         "NCGS-REQ-0107"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0065",
@@ -1739,7 +1803,8 @@
       "ambiguity_flag": true,
       "related_requirement_ids": [
         "NCGS-REQ-0108"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0066",
@@ -1766,7 +1831,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0109",
         "NCGS-REQ-0110"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0067",
@@ -1793,7 +1859,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0111",
         "NCGS-REQ-0112"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0068",
@@ -1820,7 +1887,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0113",
         "NCGS-REQ-0114"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0069",
@@ -1846,7 +1914,8 @@
       "ambiguity_flag": false,
       "related_requirement_ids": [
         "NCGS-REQ-0115"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0070",
@@ -1874,7 +1943,8 @@
         "NCGS-REQ-0116",
         "NCGS-REQ-0117",
         "NCGS-REQ-0118"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0071",
@@ -1900,7 +1970,8 @@
       "ambiguity_flag": true,
       "related_requirement_ids": [
         "NCGS-REQ-0119"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0072",
@@ -1926,7 +1997,8 @@
       "ambiguity_flag": true,
       "related_requirement_ids": [
         "NCGS-REQ-0120"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0073",
@@ -1953,7 +2025,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0121",
         "NCGS-REQ-0122"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0074",
@@ -1979,7 +2052,8 @@
       "ambiguity_flag": true,
       "related_requirement_ids": [
         "NCGS-REQ-0123"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0075",
@@ -2003,7 +2077,8 @@
       "mapping_status": "PROPOSED / NOT INDEPENDENTLY REVIEWED",
       "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
       "ambiguity_flag": true,
-      "related_requirement_ids": []
+      "related_requirement_ids": [],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0076",
@@ -2031,7 +2106,8 @@
         "NCGS-REQ-0124",
         "NCGS-REQ-0125",
         "NCGS-REQ-0126"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0077",
@@ -2057,7 +2133,8 @@
       "ambiguity_flag": false,
       "related_requirement_ids": [
         "NCGS-REQ-0127"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0078",
@@ -2083,7 +2160,8 @@
       "ambiguity_flag": true,
       "related_requirement_ids": [
         "NCGS-REQ-0128"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0079",
@@ -2110,7 +2188,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0129",
         "NCGS-REQ-0130"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0080",
@@ -2137,7 +2216,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0131",
         "NCGS-REQ-0132"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0081",
@@ -2165,7 +2245,8 @@
         "NCGS-REQ-0133",
         "NCGS-REQ-0134",
         "NCGS-REQ-0135"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0082",
@@ -2192,7 +2273,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0136",
         "NCGS-REQ-0137"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0083",
@@ -2220,7 +2302,8 @@
         "NCGS-REQ-0138",
         "NCGS-REQ-0139",
         "NCGS-REQ-0140"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0084",
@@ -2250,7 +2333,8 @@
         "NCGS-REQ-0143",
         "NCGS-REQ-0144",
         "NCGS-REQ-0145"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0085",
@@ -2276,7 +2360,8 @@
       "ambiguity_flag": false,
       "related_requirement_ids": [
         "NCGS-REQ-0146"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0086",
@@ -2302,7 +2387,8 @@
       "ambiguity_flag": true,
       "related_requirement_ids": [
         "NCGS-REQ-0147"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0087",
@@ -2330,7 +2416,8 @@
         "NCGS-REQ-0148",
         "NCGS-REQ-0149",
         "NCGS-REQ-0150"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0088",
@@ -2358,7 +2445,8 @@
         "NCGS-REQ-0151",
         "NCGS-REQ-0152",
         "NCGS-REQ-0153"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0089",
@@ -2382,7 +2470,8 @@
       "mapping_status": "PROPOSED / NOT INDEPENDENTLY REVIEWED",
       "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
       "ambiguity_flag": true,
-      "related_requirement_ids": []
+      "related_requirement_ids": [],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0090",
@@ -2408,7 +2497,8 @@
       "ambiguity_flag": false,
       "related_requirement_ids": [
         "NCGS-REQ-0154"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0091",
@@ -2434,7 +2524,8 @@
       "ambiguity_flag": true,
       "related_requirement_ids": [
         "NCGS-REQ-0155"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0092",
@@ -2460,7 +2551,8 @@
       "ambiguity_flag": false,
       "related_requirement_ids": [
         "NCGS-REQ-0156"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0093",
@@ -2489,7 +2581,8 @@
         "NCGS-REQ-0158",
         "NCGS-REQ-0159",
         "NCGS-REQ-0160"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0094",
@@ -2519,7 +2612,8 @@
         "NCGS-REQ-0163",
         "NCGS-REQ-0164",
         "NCGS-REQ-0165"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0095",
@@ -2548,7 +2642,8 @@
         "NCGS-REQ-0167",
         "NCGS-REQ-0168",
         "NCGS-REQ-0169"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0096",
@@ -2574,7 +2669,8 @@
       "ambiguity_flag": false,
       "related_requirement_ids": [
         "NCGS-REQ-0170"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0097",
@@ -2600,7 +2696,8 @@
       "ambiguity_flag": false,
       "related_requirement_ids": [
         "NCGS-REQ-0171"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0098",
@@ -2629,7 +2726,8 @@
         "NCGS-REQ-0173",
         "NCGS-REQ-0174",
         "NCGS-REQ-0175"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0099",
@@ -2659,7 +2757,8 @@
         "NCGS-REQ-0178",
         "NCGS-REQ-0179",
         "NCGS-REQ-0180"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0100",
@@ -2687,7 +2786,8 @@
         "NCGS-REQ-0181",
         "NCGS-REQ-0182",
         "NCGS-REQ-0183"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0101",
@@ -2714,7 +2814,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0184",
         "NCGS-REQ-0185"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0102",
@@ -2743,7 +2844,8 @@
         "NCGS-REQ-0187",
         "NCGS-REQ-0188",
         "NCGS-REQ-0189"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0103",
@@ -2771,7 +2873,8 @@
         "NCGS-REQ-0190",
         "NCGS-REQ-0191",
         "NCGS-REQ-0192"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0104",
@@ -2801,7 +2904,8 @@
         "NCGS-REQ-0195",
         "NCGS-REQ-0196",
         "NCGS-REQ-0197"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0105",
@@ -2831,7 +2935,8 @@
         "NCGS-REQ-0200",
         "NCGS-REQ-0201",
         "NCGS-REQ-0202"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0106",
@@ -2860,7 +2965,8 @@
         "NCGS-REQ-0204",
         "NCGS-REQ-0205",
         "NCGS-REQ-0206"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0107",
@@ -2888,7 +2994,8 @@
         "NCGS-REQ-0207",
         "NCGS-REQ-0208",
         "NCGS-REQ-0209"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0108",
@@ -2915,7 +3022,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0210",
         "NCGS-REQ-0211"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0109",
@@ -2943,7 +3051,8 @@
         "NCGS-REQ-0212",
         "NCGS-REQ-0213",
         "NCGS-REQ-0214"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0110",
@@ -2969,7 +3078,8 @@
       "ambiguity_flag": true,
       "related_requirement_ids": [
         "NCGS-REQ-0215"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0111",
@@ -2995,7 +3105,8 @@
       "ambiguity_flag": false,
       "related_requirement_ids": [
         "NCGS-REQ-0216"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0112",
@@ -3023,7 +3134,8 @@
         "NCGS-REQ-0217",
         "NCGS-REQ-0218",
         "NCGS-REQ-0219"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0113",
@@ -3052,7 +3164,8 @@
         "NCGS-REQ-0221",
         "NCGS-REQ-0222",
         "NCGS-REQ-0223"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0114",
@@ -3081,7 +3194,8 @@
         "NCGS-REQ-0225",
         "NCGS-REQ-0226",
         "NCGS-REQ-0227"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0115",
@@ -3105,7 +3219,8 @@
       "mapping_status": "PROPOSED / NOT INDEPENDENTLY REVIEWED",
       "candidate_disposition": "TABLE_OR_ENUMERATION_FRAGMENT",
       "ambiguity_flag": true,
-      "related_requirement_ids": []
+      "related_requirement_ids": [],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0116",
@@ -3133,7 +3248,8 @@
         "NCGS-REQ-0228",
         "NCGS-REQ-0229",
         "NCGS-REQ-0230"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0117",
@@ -3160,7 +3276,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0231",
         "NCGS-REQ-0232"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0118",
@@ -3187,7 +3304,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0233",
         "NCGS-REQ-0234"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0119",
@@ -3215,7 +3333,8 @@
         "NCGS-REQ-0235",
         "NCGS-REQ-0236",
         "NCGS-REQ-0237"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0120",
@@ -3242,7 +3361,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0238",
         "NCGS-REQ-0239"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0121",
@@ -3268,7 +3388,8 @@
       "ambiguity_flag": true,
       "related_requirement_ids": [
         "NCGS-REQ-0240"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0122",
@@ -3295,7 +3416,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0241",
         "NCGS-REQ-0242"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0123",
@@ -3322,7 +3444,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0243",
         "NCGS-REQ-0244"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0124",
@@ -3346,7 +3469,8 @@
       "mapping_status": "PROPOSED / NOT INDEPENDENTLY REVIEWED",
       "candidate_disposition": "CONTEXT_ONLY_LEAD_IN",
       "ambiguity_flag": true,
-      "related_requirement_ids": []
+      "related_requirement_ids": [],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0125",
@@ -3372,7 +3496,8 @@
       "ambiguity_flag": true,
       "related_requirement_ids": [
         "NCGS-REQ-0245"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0126",
@@ -3399,7 +3524,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0246",
         "NCGS-REQ-0247"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0127",
@@ -3427,7 +3553,8 @@
         "NCGS-REQ-0249",
         "NCGS-REQ-0250",
         "NCGS-REQ-0251"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0128",
@@ -3455,7 +3582,8 @@
         "NCGS-REQ-0252",
         "NCGS-REQ-0253",
         "NCGS-REQ-0254"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0129",
@@ -3484,7 +3612,8 @@
         "NCGS-REQ-0256",
         "NCGS-REQ-0257",
         "NCGS-REQ-0258"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0130",
@@ -3512,7 +3641,8 @@
         "NCGS-REQ-0259",
         "NCGS-REQ-0260",
         "NCGS-REQ-0261"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0131",
@@ -3539,7 +3669,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0262",
         "NCGS-REQ-0263"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0132",
@@ -3566,7 +3697,8 @@
       "related_requirement_ids": [
         "NCGS-REQ-0264",
         "NCGS-REQ-0265"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0133",
@@ -3594,7 +3726,8 @@
         "NCGS-REQ-0266",
         "NCGS-REQ-0267",
         "NCGS-REQ-0268"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0134",
@@ -3622,7 +3755,8 @@
         "NCGS-REQ-0269",
         "NCGS-REQ-0270",
         "NCGS-REQ-0271"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0135",
@@ -3651,7 +3785,8 @@
         "NCGS-REQ-0273",
         "NCGS-REQ-0274",
         "NCGS-REQ-0275"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0136",
@@ -3679,7 +3814,8 @@
         "NCGS-REQ-0276",
         "NCGS-REQ-0277",
         "NCGS-REQ-0278"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0137",
@@ -3707,7 +3843,8 @@
         "NCGS-REQ-0281",
         "NCGS-REQ-0282",
         "NCGS-REQ-0283"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     },
     {
       "obligation_id": "NCGS-OBL-0138",
@@ -3736,7 +3873,8 @@
         "NCGS-REQ-0285",
         "NCGS-REQ-0286",
         "NCGS-REQ-0287"
-      ]
+      ],
+      "evidence_path_status": "PLANNED_NOT_MATERIALIZED"
     }
   ],
   "coverage_targets": [

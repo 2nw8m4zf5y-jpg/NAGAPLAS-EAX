@@ -13,6 +13,7 @@ on:
       - "ncves/roadmap-rev03/sources/**"
       - "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER.json"
       - "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json"
+      - "ncves/research-mode/ncgs-rev0.3.2/**"
       - "ncves/engine/**"
       - "ncves/tests/**"
       - "ncves/requirements-dev.txt"
