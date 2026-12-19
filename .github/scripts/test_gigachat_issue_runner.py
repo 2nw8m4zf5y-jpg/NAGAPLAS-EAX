@@ -3131,6 +3131,59 @@ Normative/owner acceptance NOT ISSUED
         ])
         self.assertEqual([], runner.semantic_case_output_issues(report, [("PART-005.md", source)]))
 
+    def test_enforces_issue_exact_citation_range_and_full_quote(self):
+        report = """## CASE IDENTITY
+NCVES-RM-NCGS-OBL-0003
+## SOURCE COVERAGE
+PART-005.md
+## ATOM-BY-ATOM REVIEW
+### NCGS-REQ-0007
+Status: SUPPORTED
+Citation: PART-005.md:0009-0015
+ЦИТАТА: «Every normative NAGAPLAS requirement MUST have: 1. one stable requirement identifier; 2. one authoritative source or an explicitly recorded owner decision; 3. a defined scope and applicability; 4. an identified owning contract; 5. traceability to dependent requirements and, where verifiable, tests or other evidence; 6. a known lifecycle and approval state.»
+Rationale: All six required elements are retained in the parent obligation.
+## SEMANTIC ANALYSIS
+Normative strength MUST.
+## MAPPING AND APPLICABILITY
+No additional mapping is inferred.
+## FINAL VERDICT
+Overall verdict: SUPPORTED
+## LIMITATIONS
+Runtime tests NOT EXECUTED
+Normative/owner acceptance NOT ISSUED
+"""
+        source = "\n".join([
+            "0001 | header", "0002 | case", "0003 | candidate", "0004 | repo",
+            "0005 | path", "0006 | revision", "0007 | provenance", "0008 | locator",
+            "0009 | CANONICAL_SOURCE | Every normative NAGAPLAS requirement MUST have:",
+            "0010 | CANONICAL_SOURCE | 1. one stable requirement identifier;",
+            "0011 | CANONICAL_SOURCE | 2. one authoritative source or an explicitly recorded owner decision;",
+            "0012 | CANONICAL_SOURCE | 3. a defined scope and applicability;",
+            "0013 | CANONICAL_SOURCE | 4. an identified owning contract;",
+            "0014 | CANONICAL_SOURCE | 5. traceability to dependent requirements and, where verifiable, tests or other evidence;",
+            "0015 | CANONICAL_SOURCE | 6. a known lifecycle and approval state.",
+            "0016 | CANONICAL_SOURCE | Additional canonical context.",
+            "0017 | DERIVED_ATOMIZATION | Derived metadata."
+        ])
+        issue_body = (
+            "REQUIRED_EXACT_CITATION: PART-005.md:0009-0015\n"
+            "REQUIRE_FULL_RANGE_QUOTE: true"
+        )
+        self.assertEqual(
+            [],
+            runner.semantic_case_output_issues(report, [("PART-005.md", source)], issue_body)
+        )
+        broad_report = report.replace(
+            "PART-005.md:0009-0015", "PART-005.md:0009-0018"
+        ).replace(
+            "state.»", "state. Additional canonical context. Derived metadata.»"
+        )
+        issues = runner.semantic_case_output_issues(
+            broad_report, [("PART-005.md", source)], issue_body
+        )
+        self.assertIn("SEMANTIC_CASE_CITATION_INCLUDES_NONCANONICAL_SOURCE:NCGS-REQ-0007", issues)
+        self.assertIn("SEMANTIC_CASE_CITATION_DOES_NOT_MATCH_ISSUE_REQUIREMENT:NCGS-REQ-0007", issues)
+
     def test_rejects_missing_atom_quote(self):
         report = self.valid_report().replace(
             "ЦИТАТА: «NCGS governs the contract system, not the detailed behavior of every product feature.»\n",

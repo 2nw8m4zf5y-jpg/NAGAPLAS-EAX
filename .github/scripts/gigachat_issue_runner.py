@@ -2667,8 +2667,8 @@ def normalize_semantic_case_report(answer_text, files=None):
     return text
 
 
-def semantic_case_output_issues(answer_text, files):
-    """Validate a one-case, atom-by-atom semantic report against exact PART local lines."""
+def semantic_case_output_issues(answer_text, files, issue_body=""):
+    """Validate a one-case semantic report against exact canonical PART lines and explicit issue citation constraints."""
     text = answer_text or ""
     expected_h2 = [
         "CASE IDENTITY",
@@ -2767,6 +2767,18 @@ def semantic_case_output_issues(answer_text, files):
         if not any(line_no in canonical_source_lines for line_no in range(first, last + 1)):
             issues.append("SEMANTIC_CASE_CITATION_NOT_CANONICAL_SOURCE:" + atom_id)
             continue
+        if any(line_no not in canonical_source_lines for line_no in range(first, last + 1)):
+            issues.append("SEMANTIC_CASE_CITATION_INCLUDES_NONCANONICAL_SOURCE:" + atom_id)
+            continue
+        required_citation = re.search(
+            r"(?im)^REQUIRED_EXACT_CITATION:\\s*(PART-\\d{3}\\.md):(\\d+)-(\\d+)\\s*$",
+            issue_body or ""
+        )
+        if required_citation:
+            expected_part, expected_first, expected_last = required_citation.groups()
+            if (part, first, last) != (expected_part, int(expected_first), int(expected_last)):
+                issues.append("SEMANTIC_CASE_CITATION_DOES_NOT_MATCH_ISSUE_REQUIREMENT:" + atom_id)
+                continue
         cited_text = " ".join(source_lines[line_no] for line_no in range(first, last + 1))
         quote = re.sub(r"\s+", " ", quotes[0].group(1)).strip()
         cited_text = re.sub(r"\s+", " ", cited_text).strip()
@@ -2778,6 +2790,12 @@ def semantic_case_output_issues(answer_text, files):
         canonical_key = " ".join(re.sub(r"[^\w]+", " ", canonical_text, flags=re.UNICODE).split())
         if not quote_key or (quote_key not in cited_key and quote_key not in canonical_key):
             issues.append("SEMANTIC_CASE_QUOTE_NOT_IN_CITED_RANGE:" + atom_id)
+        require_full_range_quote = re.search(
+            r"(?im)^REQUIRE_FULL_RANGE_QUOTE:\\s*true\\s*$",
+            issue_body or ""
+        ) is not None
+        if require_full_range_quote and quote_key != cited_key:
+            issues.append("SEMANTIC_CASE_QUOTE_DOES_NOT_COVER_FULL_REQUIRED_RANGE:" + atom_id)
 
     final_section = sections.get("FINAL VERDICT", "")
     verdicts = re.findall(
@@ -3204,7 +3222,7 @@ def main():
         raise ValueError(gate + "_QUALITY_GATE: первичная генерация не завершена.")
     if mode == "semantic_case_review":
         answer_text = normalize_semantic_case_report(answer_text, files)
-        review_issues = semantic_case_output_issues(answer_text, files)
+        review_issues = semantic_case_output_issues(answer_text, files, issue_body)
         if review_issues:
             write_contract_failure_diagnostics(
                 number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
