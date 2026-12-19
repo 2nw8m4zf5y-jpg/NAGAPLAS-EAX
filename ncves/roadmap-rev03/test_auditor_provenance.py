@@ -193,6 +193,29 @@ class AuditorLifecycleTests(unittest.TestCase):
         with self.assertRaisesRegex(TrustValidationError,"not canonical"):
             load_trust_root(json.dumps(root),sha256_hex(canonical_json_bytes(root)))
 
+    def test_34_key_material_cannot_be_reused_in_later_trust_root_revision(self):
+        root=json.loads(json.dumps(self.root))
+        root["revision"]=2
+        root["accepted_revisions"]=[1,2]
+        root["keys"].append(key_entry(self.auditor,"auditor-key-reused-after-rotation",
+            "auditor-principal-1","INDEPENDENT_AUDITOR",introduced_revision=2))
+        with self.assertRaisesRegex(TrustValidationError,"duplicate public-key material"):
+            load_trust_root(json.dumps(root),sha256_hex(canonical_json_bytes(root)))
+
+    def test_35_unknown_role_missing_key_and_malformed_trust_record_fail_closed(self):
+        unknown_role=json.loads(json.dumps(self.root))
+        unknown_role["keys"][0]["role"]="UNRECOGNIZED_ROLE"
+        with self.assertRaisesRegex(TrustValidationError,"role unsupported"):
+            load_trust_root(json.dumps(unknown_role),sha256_hex(canonical_json_bytes(unknown_role)))
+        missing_key=json.loads(json.dumps(self.root))
+        missing_key["keys"][0].pop("public_key_b64")
+        with self.assertRaisesRegex(TrustValidationError,"invalid fields"):
+            load_trust_root(json.dumps(missing_key),sha256_hex(canonical_json_bytes(missing_key)))
+        malformed_key=json.loads(json.dumps(self.root))
+        malformed_key["keys"][0]["public_key_b64"]="not-base64!"
+        with self.assertRaisesRegex(TrustValidationError,"invalid base64"):
+            load_trust_root(json.dumps(malformed_key),sha256_hex(canonical_json_bytes(malformed_key)))
+
     def test_33_rotated_key_cannot_sign_before_its_introduction_revision(self):
         rotated=KeyPair(13)
         try:
