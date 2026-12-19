@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261219-ncves-audit013-reconnect-user-0297",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261219-ncves-audit013-reconnect-002",
+  "sequence": 297,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-19T18:20:00Z",
+  "previous_record_id": "rec-20261219-ncves-audit013-assistant-0296",
+  "previous_record_blob_sha": "a8ba896dda690b59e64c163bb147073fcf980f5d",
+  "content_format": "text/markdown",
+  "content": "?"
+}
