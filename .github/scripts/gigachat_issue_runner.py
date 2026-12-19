@@ -70,21 +70,18 @@ CONTRACT_SYSTEM = (
 
 
 SEMANTIC_CASE_SYSTEM = (
-    "Ты независимый read-only семантический аудитор NAGAPLAS. Режим SEMANTIC_CASE_REVIEW предназначен для одного source-only NCVES case, а не для ADR-006 contract review и не для проверки реализации. "
-    "Анализируй только один case ID и только фактически переданные файлы. Не переносить выводы на другие cases. "
-    "Для каждого atom отдельно оцени точность извлечения, нормативную силу, субъект, actor, action, scope, applicability, conditions и exceptions. "
-    "Разделяй буквальные факты источника и инженерную интерпретацию. Если источник использует lowercase формулировку, а нормативные keywords определены uppercase, не выдумывай case-sensitive или case-insensitive правило: укажи UNDERSPECIFIED, если источник прямо не определяет equivalence. "
+    "Ты независимый read-only семантический аудитор NAGAPLAS. Режим SEMANTIC_CASE_REVIEW предназначен для одного source-only NCVES case, а не для ADR-006 contract review и не для проверки реализации. Анализируй только один case ID и только фактически переданные файлы. "
+    "Для каждого atom отдельно оцени точность извлечения, нормативную силу, субъект, actor, action, scope, applicability, conditions и exceptions. Разделяй буквальные факты источника и инженерную интерпретацию. "
+    "Если источник использует lowercase формулировку, а нормативные keywords определены uppercase, не выдумывай case-sensitive или case-insensitive правило: укажи UNDERSPECIFIED, если источник прямо не определяет equivalence. "
     "Отсутствие названного human/role actor не является дефектом само по себе, если переданный источник не требует такого actor. Различай грамматический subject и accountable role. "
-    "Разделение двух разных предложений на derived engineering atoms может быть defensible segmentation; не требуй, чтобы источник сам предписывал atomization. Не выдавай engineering roadmap mapping за canonical mandate. "
+    "Два разных предложения могут быть defensibly разделены на derived engineering atoms; не требуй, чтобы источник сам предписывал atomization. Не выдавай engineering roadmap mapping за canonical mandate. "
     "Не выдумывай требования, source text, approval, owner decisions, phase/gate activation, implementation status или test results. Не заявляй о выполненных тестах. "
-    "Формат отчёта: используй ровно девять заголовков H2 в указанном порядке: ## CASE IDENTITY; ## SOURCE COVERAGE; ## ATOM-BY-ATOM REVIEW; ## NORMATIVE STRENGTH; ## SUBJECT / ACTOR / APPLICABILITY; ## MAPPING; ## FINDINGS; ## FINAL VERDICT; ## LIMITATIONS. "
-    "В ## ATOM-BY-ATOM REVIEW перечисли каждый atom отдельной строкой вида ATOM-ID: SUPPORTED, ATOM-ID: CONTRADICTED или ATOM-ID: INSUFFICIENT; используй эти английские status tokens буквально, даже если остальной отчёт на русском. Пример: NCGS-REQ-0005: SUPPORTED — краткое обоснование; NCGS-REQ-0006: INSUFFICIENT — краткое обоснование. "
-    "В ## FINDINGS используй ровно четыре H3 заголовка в этом порядке: ### BLOCKER; ### MAJOR; ### MINOR; ### OBSERVATION. Если в severity нет findings, напиши ровно No findings. "
-    "Каждый Finding оформляй одной нумерованной строкой: 1. **ID: CASE-F01** — Severity: MAJOR — краткий заголовок. Внутри Finding укажи Status, Description, Citation, Consequence и Candidate correction. "
-    "Каждый Finding ID уникален и находится ровно в одном severity. Для каждого Finding используй ровно одну citation вида PART-NNN.md:NNNN-NNNN и ровно одну отдельную строку ЦИТАТА: «дословный непрерывный фрагмент из указанного диапазона». Диапазон должен содержать не более десяти соседних local lines, а quote должен буквально находиться внутри него. "
-    "Цитируй только четырёхзначные префиксы локальных строк переданного PART, не физические номера строк файла и не номера строк канонического полного документа. "
+    "Используй ровно семь заголовков H2 в таком порядке: ## CASE IDENTITY; ## SOURCE COVERAGE; ## ATOM-BY-ATOM REVIEW; ## SEMANTIC ANALYSIS; ## MAPPING AND APPLICABILITY; ## FINAL VERDICT; ## LIMITATIONS. "
+    "В ## ATOM-BY-ATOM REVIEW используй ровно один H3 заголовок для каждого atom, например ### NCGS-REQ-0005. Не создавай severity headings, findings IDs или общий FINDINGS раздел. "
+    "Под каждым atom heading выведи ровно одну строку Status: SUPPORTED или Status: CONTRADICTED или Status: INSUFFICIENT; затем ровно одну Citation: PART-NNN.md:NNNN-NNNN; затем ровно одну отдельную строку ЦИТАТА: «дословный непрерывный фрагмент из указанного диапазона»; затем краткий Rationale. "
+    "Цитируй четырёхзначные префиксы local lines переданного PART, а не физические номера строк файла и не номера строк полного canonical document. Citation range не более десяти соседних local lines, quote должен буквально находиться внутри диапазона. "
+    "В ## SEMANTIC ANALYSIS отдельно ответь о normative strength, subject, actor, conditions и exceptions. В ## MAPPING AND APPLICABILITY отдели canonical source scope от engineering mapping. "
     "В ## FINAL VERDICT выведи ровно одну строку Overall verdict: SUPPORTED или Overall verdict: CONTRADICTED или Overall verdict: INSUFFICIENT. "
-    "Не добавляй отдельные unsupported findings. Если предыдущая гипотеза не подтверждается источником, объясни это в соответствующем разделе без создания finding. "
     "В ## LIMITATIONS выведи две отдельные строки буквально: Runtime tests NOT EXECUTED; Normative/owner acceptance NOT ISSUED. Отвечай по-русски, кратко и предметно."
 )
 
@@ -2662,67 +2659,34 @@ def normalize_semantic_case_report(answer_text):
 
 
 def semantic_case_output_issues(answer_text, files):
-    """Validate a bounded one-case semantic review against exact PART local lines."""
+    """Validate a one-case, atom-by-atom semantic report against exact PART local lines."""
     text = answer_text or ""
     expected_h2 = [
         "CASE IDENTITY",
         "SOURCE COVERAGE",
         "ATOM-BY-ATOM REVIEW",
-        "NORMATIVE STRENGTH",
-        "SUBJECT / ACTOR / APPLICABILITY",
-        "MAPPING",
-        "FINDINGS",
+        "SEMANTIC ANALYSIS",
+        "MAPPING AND APPLICABILITY",
         "FINAL VERDICT",
         "LIMITATIONS",
     ]
-    headings = re.findall(r"(?m)^##\s+(.+?)\s*$", text)
+    headings = re.findall(r"(?m)^##[ \t]+(.+?)[ \t]*$", text)
     issues = []
     if headings != expected_h2:
         issues.append("SEMANTIC_CASE_H2_ORDER_OR_COUNT_INVALID")
     sections = {}
-    h2_matches = list(re.finditer(r"(?m)^##\s+(.+?)\s*$", text))
+    h2_matches = list(re.finditer(r"(?m)^##[ \t]+(.+?)[ \t]*$", text))
     for index, match in enumerate(h2_matches):
         end = h2_matches[index + 1].start() if index + 1 < len(h2_matches) else len(text)
         sections[match.group(1).strip()] = text[match.end():end]
-    case_ids = set(re.findall(r"\bNCVES-RM-[A-Z0-9-]+\b", sections.get("CASE IDENTITY", "")))
-    if len(case_ids) != 1:
-        issues.append("SEMANTIC_CASE_IDENTITY_MISSING_OR_MULTIPLE")
-    atom_section = sections.get("ATOM-BY-ATOM REVIEW", "")
-    atom_ids = list(dict.fromkeys(re.findall(r"\b[A-Z][A-Z0-9]+-REQ-\d+\b", atom_section)))
-    if not atom_ids:
-        issues.append("SEMANTIC_CASE_ATOM_STATUS_MISSING")
-    for atom_index, atom_id in enumerate(atom_ids):
-        next_start = atom_section.find(atom_ids[atom_index + 1], atom_section.find(atom_id) + len(atom_id)) if atom_index + 1 < len(atom_ids) else len(atom_section)
-        atom_text = atom_section[atom_section.find(atom_id):next_start]
-        if not re.search(
-            r"\b(SUPPORTED|CONTRADICTED|INSUFFICIENT|UNDERSPECIFIED|ПОДДЕРЖАНО|ПОДТВЕРЖДЕНО|ПРОТИВОРЕЧИТ|НЕДОСТАТОЧНО|НЕОПРЕДЕЛЕНО|НЕУСТАНОВЛЕНО)\b",
-            atom_text,
-            re.IGNORECASE
-        ):
-            issues.append("SEMANTIC_CASE_ATOM_STATUS_MISSING:" + atom_id)
-    source_coverage = sections.get("SOURCE COVERAGE", "")
-    for path, _ in files:
-        if os.path.basename(path) not in source_coverage:
-            issues.append("SEMANTIC_CASE_SOURCE_COVERAGE_MISSING:" + os.path.basename(path))
-    limitations = sections.get("LIMITATIONS", "").lower()
-    test_limit_present = any(term in limitations for term in (
-        "not executed", "not run", "не выполнял", "не проводил", "не запускал",
-        "не выполнялись", "не проводились", "тесты не проводились", "тесты не запускались"
+
+    identity = sections.get("CASE IDENTITY", "")
+    case_ids = set(re.findall(
+        r"\b(?:NCVES-RM-[A-Z0-9-]+|[A-Z][A-Z0-9]+-OBL-\d+)\b",
+        identity
     ))
-    acceptance_limit_present = any(term in limitations for term in (
-        "not issued", "not accepted", "not owner acceptance", "не выдан",
-        "не вынесен", "не принято", "не является приёмкой", "приёмка не проводилась",
-        "нормативное принятие не выдаётся", "owner acceptance отсутствует"
-    ))
-    if not test_limit_present or not acceptance_limit_present:
-        issues.append("SEMANTIC_CASE_LIMITATIONS_MISSING")
-    final_section = sections.get("FINAL VERDICT", "")
-    verdicts = re.findall(
-        r"(?im)^\s*Overall verdict:\s*(SUPPORTED|CONTRADICTED|INSUFFICIENT)\.?\s*$",
-        final_section
-    )
-    if len(verdicts) != 1:
-        issues.append("SEMANTIC_CASE_OVERALL_VERDICT_MISSING_OR_AMBIGUOUS")
+    if not case_ids:
+        issues.append("SEMANTIC_CASE_IDENTITY_MISSING")
 
     source_by_name = {}
     for path, numbered_text in files:
@@ -2733,69 +2697,66 @@ def semantic_case_output_issues(answer_text, files):
             if prefix:
                 numbered[int(prefix.group(1))] = prefix.group(2)
         source_by_name[basename] = numbered
-    findings_text = sections.get("FINDINGS", "")
-    severity_names = ["BLOCKER", "MAJOR", "MINOR", "OBSERVATION"]
-    severity_matches = list(re.finditer(r"(?m)^###\s+(BLOCKER|MAJOR|MINOR|OBSERVATION)[ \t]*$", findings_text))
-    if [m.group(1) for m in severity_matches] != severity_names:
-        issues.append("SEMANTIC_CASE_SEVERITY_HEADINGS_INVALID")
-    finding_ids = set()
-    citation_count = 0
-    quote_count = 0
-    item_pattern = re.compile(
-        r"(?m)^\s*\d+\.\s+\*\*ID:\s*([A-Za-z0-9][A-Za-z0-9_-]*)\*\*"
-        r"\s+—\s+Severity:\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)\s+—\s*(.+?)\s*$"
-    )
-    citation_pattern = re.compile(r"\b(PART-\d{3}\.md):(\d{4})-(\d{4})\b")
+    source_coverage = sections.get("SOURCE COVERAGE", "")
+    for path, _ in files:
+        if os.path.basename(path) not in source_coverage:
+            issues.append("SEMANTIC_CASE_SOURCE_COVERAGE_MISSING:" + os.path.basename(path))
+
+    atom_section = sections.get("ATOM-BY-ATOM REVIEW", "")
+    atom_matches = list(re.finditer(r"(?m)^###\s+([A-Z][A-Z0-9]+-REQ-\d+)\s*$", atom_section))
+    atom_ids = [match.group(1) for match in atom_matches]
+    if not atom_ids:
+        issues.append("SEMANTIC_CASE_ATOM_REVIEW_MISSING")
+    if len(atom_ids) != len(set(atom_ids)):
+        issues.append("SEMANTIC_CASE_DUPLICATE_ATOM_REVIEW")
+    citation_pattern = re.compile(r"\b(PART-\d{3}\.md):(\d{1,4})-(\d{1,4})\b")
     quote_pattern = re.compile(r"(?m)^\s*ЦИТАТА:\s*«([^»]+)»\s*$")
-    for index, severity_match in enumerate(severity_matches):
-        section_start = severity_match.end()
-        section_end = severity_matches[index + 1].start() if index + 1 < len(severity_matches) else len(findings_text)
-        body = findings_text[section_start:section_end].strip()
-        items = list(item_pattern.finditer(body))
-        if not items:
-            if body != "No findings.":
-                issues.append("SEMANTIC_CASE_EMPTY_SEVERITY_NOT_EXPLICIT:" + severity_match.group(1))
+    for index, atom_match in enumerate(atom_matches):
+        atom_id = atom_match.group(1)
+        block_end = atom_matches[index + 1].start() if index + 1 < len(atom_matches) else len(atom_section)
+        block = atom_section[atom_match.end():block_end]
+        statuses = re.findall(
+            r"(?im)^\s*Status:\s*(SUPPORTED|CONTRADICTED|INSUFFICIENT)\s*$",
+            block
+        )
+        citations = list(citation_pattern.finditer(block))
+        quotes = list(quote_pattern.finditer(block))
+        if len(statuses) != 1:
+            issues.append("SEMANTIC_CASE_ATOM_STATUS_COUNT:" + atom_id)
+        if len(citations) != 1:
+            issues.append("SEMANTIC_CASE_ATOM_CITATION_COUNT:" + atom_id)
             continue
-        if "No findings." in body:
-            issues.append("SEMANTIC_CASE_EMPTY_MARKER_WITH_FINDING:" + severity_match.group(1))
-        for item_index, item in enumerate(items):
-            finding_id, declared_severity = item.group(1), item.group(2)
-            if declared_severity != severity_match.group(1):
-                issues.append("SEMANTIC_CASE_FINDING_SEVERITY_MISMATCH:" + finding_id)
-            if finding_id in finding_ids:
-                issues.append("SEMANTIC_CASE_DUPLICATE_FINDING_ID:" + finding_id)
-            finding_ids.add(finding_id)
-            block_end = items[item_index + 1].start() if item_index + 1 < len(items) else len(body)
-            block = body[item.start():block_end]
-            citations = list(citation_pattern.finditer(block))
-            quotes = list(quote_pattern.finditer(block))
-            citation_count += len(citations)
-            quote_count += len(quotes)
-            if len(citations) != 1:
-                issues.append("SEMANTIC_CASE_FINDING_CITATION_COUNT:" + finding_id)
-                continue
-            if len(quotes) != 1:
-                issues.append("SEMANTIC_CASE_FINDING_QUOTE_COUNT:" + finding_id)
-                continue
-            citation = citations[0]
-            part, first, last = citation.group(1), int(citation.group(2)), int(citation.group(3))
-            if part not in source_by_name:
-                issues.append("SEMANTIC_CASE_CITATION_FILE_NOT_TRANSMITTED:" + part)
-                continue
-            if last < first or last - first + 1 > 10:
-                issues.append("SEMANTIC_CASE_CITATION_RANGE_INVALID:" + finding_id)
-                continue
-            source_lines = source_by_name[part]
-            if any(line_no not in source_lines for line_no in range(first, last + 1)):
-                issues.append("SEMANTIC_CASE_CITATION_OUTSIDE_LOCAL_MANIFEST:" + finding_id)
-                continue
-            cited_text = " ".join(source_lines[line_no] for line_no in range(first, last + 1))
-            quote = re.sub(r"\s+", " ", quotes[0].group(1)).strip()
-            cited_text = re.sub(r"\s+", " ", cited_text).strip()
-            if not quote or quote not in cited_text:
-                issues.append("SEMANTIC_CASE_QUOTE_NOT_IN_CITED_RANGE:" + finding_id)
-    if citation_count != quote_count:
-        issues.append("SEMANTIC_CASE_CITATION_QUOTE_CARDINALITY_MISMATCH")
+        if len(quotes) != 1:
+            issues.append("SEMANTIC_CASE_ATOM_QUOTE_COUNT:" + atom_id)
+            continue
+        citation = citations[0]
+        part, first, last = citation.group(1), int(citation.group(2)), int(citation.group(3))
+        if part not in source_by_name:
+            issues.append("SEMANTIC_CASE_CITATION_FILE_NOT_TRANSMITTED:" + part)
+            continue
+        if last < first or last - first + 1 > 10:
+            issues.append("SEMANTIC_CASE_CITATION_RANGE_INVALID:" + atom_id)
+            continue
+        source_lines = source_by_name[part]
+        if any(line_no not in source_lines for line_no in range(first, last + 1)):
+            issues.append("SEMANTIC_CASE_CITATION_OUTSIDE_LOCAL_MANIFEST:" + atom_id)
+            continue
+        cited_text = " ".join(source_lines[line_no] for line_no in range(first, last + 1))
+        quote = re.sub(r"\s+", " ", quotes[0].group(1)).strip()
+        cited_text = re.sub(r"\s+", " ", cited_text).strip()
+        if not quote or quote not in cited_text:
+            issues.append("SEMANTIC_CASE_QUOTE_NOT_IN_CITED_RANGE:" + atom_id)
+
+    final_section = sections.get("FINAL VERDICT", "")
+    verdicts = re.findall(
+        r"(?im)^\s*Overall verdict:\s*(SUPPORTED|CONTRADICTED|INSUFFICIENT)\b.*$",
+        final_section
+    )
+    if len(verdicts) != 1:
+        issues.append("SEMANTIC_CASE_OVERALL_VERDICT_MISSING_OR_AMBIGUOUS")
+    limitations = sections.get("LIMITATIONS", "").lower()
+    if "runtime tests not executed" not in limitations or "normative/owner acceptance not issued" not in limitations:
+        issues.append("SEMANTIC_CASE_LIMITATIONS_MISSING")
     return list(dict.fromkeys(issues))
 
 

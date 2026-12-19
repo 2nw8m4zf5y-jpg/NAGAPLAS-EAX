@@ -2974,112 +2974,78 @@ class ModeSelectionTests(unittest.TestCase):
 class SemanticCaseReviewOutputTests(unittest.TestCase):
     def valid_report(self):
         return """## CASE IDENTITY
-Case: NCVES-RM-NCGS-OBL-0002
+NCGS-OBL-0002
 
 ## SOURCE COVERAGE
 PART-004.md
 
 ## ATOM-BY-ATOM REVIEW
-NCGS-REQ-0005: SUPPORTED
-NCGS-REQ-0006: INSUFFICIENT
+### NCGS-REQ-0005
+Status: SUPPORTED
+Citation: PART-004.md:0014-0014
+ЦИТАТА: «NCGS governs the contract system, not the detailed behavior of every product feature.»
+Rationale: The first sentence is preserved.
 
-## NORMATIVE STRENGTH
+### NCGS-REQ-0006
+Status: INSUFFICIENT
+Citation: PART-004.md:0014-0014
+ЦИТАТА: «It must not duplicate or silently replace the requirements of product, architecture, subsystem, function, geometry, interface, data, security or verification contracts.»
+Rationale: The lowercase normative force is not defined.
+
+## SEMANTIC ANALYSIS
 The lowercase wording is UNDERSPECIFIED.
 
-## SUBJECT / ACTOR / APPLICABILITY
-The pronoun subject is NCGS; accountable role is not named.
-
-## MAPPING
-ROADMAP_LOCAL is engineering metadata.
-
-## FINDINGS
-### BLOCKER
-No findings.
-### MAJOR
-1. **ID: NCGS-OBL-0002-F01** — Severity: MAJOR — Normative strength is underspecified.
-Status: UNDERSPECIFIED
-Description: Lowercase wording is not defined by the uppercase keyword convention.
-Citation: PART-004.md:0014-0016
-ЦИТАТА: «The terms MUST and MUST NOT are requirement-strength keywords. MUST / MUST NOT: mandatory for conformance.»
-Consequence: The atom's normative force cannot be assigned conclusively.
-Candidate correction: Owner clarification is required.
-### MINOR
-No findings.
-### OBSERVATION
-No findings.
+## MAPPING AND APPLICABILITY
+ROADMAP_LOCAL is engineering metadata, not a canonical mandate.
 
 ## FINAL VERDICT
-Overall verdict: INSUFFICIENT
+Overall verdict: INSUFFICIENT — normative strength is not fully defined.
 
 ## LIMITATIONS
-Runtime tests NOT EXECUTED. Normative and owner acceptance NOT ISSUED.
+Runtime tests NOT EXECUTED
+Normative/owner acceptance NOT ISSUED
 """
 
-    def test_normalizes_empty_severity_sections(self):
-        report = self.valid_report().replace("### BLOCKER\nNo findings.", "### BLOCKER\n")
-        normalized = runner.normalize_semantic_case_report(report)
-        self.assertIn("### BLOCKER\nNo findings.", normalized)
-
-    def test_accepts_russian_atom_statuses_and_limitations(self):
-        report = self.valid_report().replace(
-            "NCGS-REQ-0005: SUPPORTED\nNCGS-REQ-0006: INSUFFICIENT",
-            "NCGS-REQ-0005: ПОДДЕРЖАНО\nNCGS-REQ-0006: НЕДОСТАТОЧНО"
-        ).replace(
-            "Runtime tests NOT EXECUTED. Normative and owner acceptance NOT ISSUED.",
-            "Тесты не выполнялись. Нормативное принятие не выдаётся."
-        )
-        files = [("PART-004.md", "\n".join([
-            "0001 | header", "0002 | case", "0003 | source", "0004 | source",
-            "0005 | source", "0006 | source", "0007 | source", "0008 | source",
-            "0009 | atom", "0010 | atom", "0011 | metadata", "0012 | mapping",
-            "0013 | status", "0014 | The terms MUST and MUST NOT are requirement-strength keywords.",
-            "0015 | MUST / MUST NOT: mandatory for conformance.", "0016 | source context"
-        ]))]
-        normalized = runner.normalize_semantic_case_report(report)
-        self.assertEqual([], runner.semantic_case_output_issues(normalized, files))
-
-    def test_accepts_valid_single_case_semantic_report(self):
+    def test_accepts_valid_atom_by_atom_semantic_report(self):
         files = [("ncves/roadmap-rev03/sources/PART-004.md", "\n".join([
             "0001 | header", "0002 | case", "0003 | source", "0004 | source",
             "0005 | source", "0006 | source", "0007 | source", "0008 | source",
             "0009 | atom", "0010 | atom", "0011 | metadata", "0012 | mapping",
-            "0013 | status", "0014 | The terms MUST and MUST NOT are requirement-strength keywords.",
-            "0015 | MUST / MUST NOT: mandatory for conformance.", "0016 | source context"
+            "0013 | status", "0014 | NCGS governs the contract system, not the detailed behavior of every product feature. It must not duplicate or silently replace the requirements of product, architecture, subsystem, function, geometry, interface, data, security or verification contracts.",
+            "0015 | The terms MUST and MUST NOT are requirement-strength keywords.",
+            "0016 | MUST / MUST NOT: mandatory for conformance."
         ]))]
-        report = self.valid_report()
-        self.assertEqual([], runner.semantic_case_output_issues(report, files))
+        self.assertEqual([], runner.semantic_case_output_issues(self.valid_report(), files))
 
-    def test_rejects_quote_not_present_in_cited_local_range(self):
-        files = [("PART-004.md", "0001 | source line")]
+    def test_rejects_missing_atom_quote(self):
         report = self.valid_report().replace(
-            "PART-004.md:0014-0016", "PART-004.md:0001-0001"
-        ).replace(
-            "The terms MUST and MUST NOT are requirement-strength keywords. MUST / MUST NOT: mandatory for conformance.",
-            "not present in the file"
+            "ЦИТАТА: «NCGS governs the contract system, not the detailed behavior of every product feature.»\n",
+            ""
         )
+        files = [("PART-004.md", "0014 | NCGS governs the contract system, not the detailed behavior of every product feature.")]
+        issues = runner.semantic_case_output_issues(report, files)
+        self.assertTrue(any("ATOM_QUOTE_COUNT" in item for item in issues))
+
+    def test_rejects_quote_not_present_in_cited_range(self):
+        report = self.valid_report().replace(
+            "ЦИТАТА: «NCGS governs the contract system, not the detailed behavior of every product feature.»",
+            "ЦИТАТА: «not present in the source»"
+        )
+        files = [("PART-004.md", "0014 | NCGS governs the contract system, not the detailed behavior of every product feature.")]
         issues = runner.semantic_case_output_issues(report, files)
         self.assertTrue(any("QUOTE_NOT_IN_CITED_RANGE" in item for item in issues))
 
-    def test_rejects_duplicate_finding_id(self):
-        report = self.valid_report().replace(
-            "### MINOR\nNo findings.",
-            "### MINOR\n1. **ID: NCGS-OBL-0002-F01** — Severity: MINOR — duplicate.\nStatus: OBSERVED\nDescription: duplicate\nCitation: PART-004.md:0014-0014\nЦИТАТА: «The terms MUST and MUST NOT are requirement-strength keywords.»\nConsequence: duplicate\nCandidate correction: none."
-        )
-        files = [("PART-004.md", "0014 | The terms MUST and MUST NOT are requirement-strength keywords.")]
-        issues = runner.semantic_case_output_issues(report, files)
-        self.assertTrue(any("DUPLICATE_FINDING_ID" in item for item in issues))
-
-    def test_rejects_missing_severity_section(self):
-        report = self.valid_report().replace("### OBSERVATION\nNo findings.\n", "")
-        files = [("PART-004.md", "0014 | The terms MUST and MUST NOT are requirement-strength keywords.\n0015 | MUST / MUST NOT: mandatory for conformance.")]
-        issues = runner.semantic_case_output_issues(report, files)
-        self.assertIn("SEMANTIC_CASE_SEVERITY_HEADINGS_INVALID", issues)
-
-    def test_rejects_physical_line_not_in_local_manifest(self):
-        report = self.valid_report().replace("PART-004.md:0014-0016", "PART-004.md:0013-0015")
-        files = [("PART-004.md", "0014 | The terms MUST and MUST NOT are requirement-strength keywords.\n0015 | MUST / MUST NOT: mandatory for conformance.\n0016 | source context")]
+    def test_rejects_nonexistent_local_line_range(self):
+        report = self.valid_report().replace("PART-004.md:0014-0014", "PART-004.md:0013-0014")
+        files = [("PART-004.md", "0014 | source excerpt")]
         issues = runner.semantic_case_output_issues(report, files)
         self.assertTrue(any("CITATION_OUTSIDE_LOCAL_MANIFEST" in item for item in issues))
+
+    def test_rejects_missing_final_verdict(self):
+        report = self.valid_report().replace("Overall verdict: INSUFFICIENT — normative strength is not fully defined.", "No final verdict.")
+        files = [("PART-004.md", "0014 | source excerpt")]
+        issues = runner.semantic_case_output_issues(report, files)
+        self.assertIn("SEMANTIC_CASE_OVERALL_VERDICT_MISSING_OR_AMBIGUOUS", issues)
 
 
 class TriggerTests(unittest.TestCase):
