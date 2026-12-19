@@ -91,7 +91,7 @@ def load_trust_root(raw: str | bytes, expected_sha256: str) -> dict[str, Any]:
             raise TrustValidationError("registry_heads contains a malformed case ID or event hash")
     keys = root.get("keys")
     if not isinstance(keys, list) or not keys: raise TrustValidationError("trust root has no keys")
-    seen_key_ids, seen_public_keys = set(), set()
+    seen_key_ids, seen_public_keys, principal_roles = set(), set(), {}
     allowed = {"key_id", "principal_id", "role", "algorithm", "public_key_b64", "introduced_revision",
                "valid_from", "valid_until", "revoked_at", "allowed_case_ids"}
     for i, key in enumerate(keys):
@@ -105,6 +105,11 @@ def load_trust_root(raw: str | bytes, expected_sha256: str) -> dict[str, Any]:
             raise TrustValidationError(f"{label}: algorithm or role unsupported")
         if not isinstance(key.get("principal_id"), str) or not key["principal_id"]:
             raise TrustValidationError(f"{label}: principal missing")
+        principal_id = key["principal_id"]
+        prior_role = principal_roles.get(principal_id)
+        if prior_role is not None and prior_role != key["role"]:
+            raise TrustValidationError(f"{label}: principal_id cannot span trust roles")
+        principal_roles[principal_id] = key["role"]
         encoded = key.get("public_key_b64")
         if not isinstance(encoded, str) or not encoded:
             raise TrustValidationError(f"{label}: public key missing")
