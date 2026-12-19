@@ -3816,3 +3816,9 @@ class ImplementationReviewSystemPromptTests(unittest.TestCase):
     def test_expected_observation_subset_semantics_are_explicit(self):
         self.assertIn("subset-контракт", runner.IMPLEMENTATION_REVIEW_SYSTEM)
         self.assertIn("дополнительные поля фактического наблюдения разрешены", runner.IMPLEMENTATION_REVIEW_SYSTEM)
+
+
+class ImplementationReviewCitationWidthPromptTests(unittest.TestCase):
+    def test_implementation_review_limits_each_citation_to_40_local_lines(self):
+        self.assertIn("не более 40 локальных строк", runner.IMPLEMENTATION_REVIEW_SYSTEM)
+        self.assertIn("не длиннее 40 локальных строк", runner.IMPLEMENTATION_REVIEW_SYSTEM)
