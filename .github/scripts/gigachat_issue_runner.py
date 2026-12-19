@@ -2652,7 +2652,7 @@ def implementation_review_quality_issues(answer_text, finish_reason, files):
 def normalize_semantic_case_report(answer_text):
     """Fill truly empty severity sections without inventing findings."""
     text = answer_text or ""
-    matches = list(re.finditer(r"(?m)^###\s+(BLOCKER|MAJOR|MINOR|OBSERVATION)\s*$", text))
+    matches = list(re.finditer(r"(?m)^###\s+(BLOCKER|MAJOR|MINOR|OBSERVATION)[ \t]*$", text))
     for index in range(len(matches) - 1, -1, -1):
         match = matches[index]
         end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
@@ -2735,7 +2735,7 @@ def semantic_case_output_issues(answer_text, files):
         source_by_name[basename] = numbered
     findings_text = sections.get("FINDINGS", "")
     severity_names = ["BLOCKER", "MAJOR", "MINOR", "OBSERVATION"]
-    severity_matches = list(re.finditer(r"(?m)^###\s+(BLOCKER|MAJOR|MINOR|OBSERVATION)\s*$", findings_text))
+    severity_matches = list(re.finditer(r"(?m)^###\s+(BLOCKER|MAJOR|MINOR|OBSERVATION)[ \t]*$", findings_text))
     if [m.group(1) for m in severity_matches] != severity_names:
         issues.append("SEMANTIC_CASE_SEVERITY_HEADINGS_INVALID")
     finding_ids = set()
