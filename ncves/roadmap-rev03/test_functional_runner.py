@@ -154,6 +154,31 @@ class FunctionalRunnerTests(unittest.TestCase):
    self.assertEqual(sum(x=="COLLISION" for x in results),1)
    self.assertEqual(sum(isinstance(x,tuple) for x in results),1)
 
+ def test_evidence_corruption_and_digest_mismatch_are_detected(self):
+  with tempfile.TemporaryDirectory() as directory:
+   root=Path(directory)
+   path,digest=runner.persist_evidence(root,"CASE-001",{"run_id":"integrity-run-0001","value":"original"})
+   self.assertTrue(runner.verify_evidence_integrity(Path(path),digest))
+   Path(path).write_bytes(b'{"truncated":')
+   self.assertFalse(runner.verify_evidence_integrity(Path(path),digest))
+   self.assertFalse(runner.verify_evidence_integrity(Path(path),"0"*64))
+
+ def test_interrupted_publication_can_be_retried_without_accepting_partial_temp(self):
+  with tempfile.TemporaryDirectory() as directory:
+   root=Path(directory); run_id="interrupted-run-0001"; run_root=root/run_id
+   run_root.mkdir(parents=True)
+   orphan=run_root/".CASE-001.crash.tmp"; orphan.write_bytes(b'{"partial":')
+   with patch.object(runner.os,"link",side_effect=OSError("simulated interrupted publication")):
+    with self.assertRaisesRegex(OSError,"simulated interrupted publication"):
+     runner.persist_evidence(root,"CASE-001",{"run_id":run_id,"value":"complete"},run_id)
+   final=run_root/"CASE-001.json"
+   self.assertFalse(final.exists())
+   path,digest=runner.persist_evidence(root,"CASE-001",{"run_id":run_id,"value":"complete"},run_id)
+   self.assertTrue(Path(path).is_file())
+   self.assertTrue(runner.verify_evidence_integrity(Path(path),digest))
+   self.assertEqual(json.loads(Path(path).read_text()),{"run_id":run_id,"value":"complete"})
+   self.assertEqual(orphan.read_bytes(),b'{"partial":')
+
  def test_all_60_manifest_source_pins_are_covered_by_workflow_path_filters(self):
   root=Path(__file__).resolve().parents[2]
   manifest=json.loads((Path(__file__).resolve().parent/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.30.json").read_text(encoding="utf-8"))

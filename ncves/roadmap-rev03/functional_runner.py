@@ -91,6 +91,15 @@ def validate_manifest_schema(manifest:dict[str,Any])->None:
 def canonical_json_bytes(value:Any)->bytes:
  return json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode("utf-8")
 def sha256_bytes(data:bytes)->str: return hashlib.sha256(data).hexdigest()
+def verify_evidence_integrity(path:Path,expected_sha256:str)->bool:
+ """Return true only when the persisted evidence bytes match the recorded SHA-256."""
+ if not isinstance(expected_sha256,str) or not re.fullmatch(r"[0-9a-f]{64}",expected_sha256):
+  return False
+ try:
+  actual=sha256_bytes(Path(path).read_bytes())
+ except OSError:
+  return False
+ return actual==expected_sha256
 def is_fixture_template(reference:str)->bool: return "{" in reference or "}" in reference
 def disposition_from_decision(decision:str,evidence_readback_verified:bool)->str:
  if not evidence_readback_verified: return "NOT_EXECUTED_EVIDENCE_NOT_PERSISTED"
@@ -198,13 +207,15 @@ def persist_evidence(root:Path,test_id:str,evidence:dict[str,Any],run_id:str|Non
   except FileNotFoundError: pass
  readback=path.read_bytes()
  if readback!=data: raise IOError("evidence read-back mismatch")
+ digest=sha256_bytes(readback)
+ if not verify_evidence_integrity(path,digest): raise IOError("evidence SHA-256 verification failed after publication")
  try:
   directory_fd=os.open(run_root,os.O_RDONLY)
   try: os.fsync(directory_fd)
   finally: os.close(directory_fd)
  except OSError:
   pass
- return str(path),sha256_bytes(readback)
+ return str(path),digest
 def _execution_context(context:dict[str,Any]|None)->dict[str,Any]:
  return dict(context or {})
 
