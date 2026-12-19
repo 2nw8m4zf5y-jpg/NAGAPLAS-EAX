@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nagaplas.invalid/ncves/auditor-oracle-attestation/0.1",
+  "title": "NCVES Independent Auditor Oracle Attestation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_id",
+    "test_id",
+    "register_blob_sha",
+    "source_commit_sha",
+    "manifest_revision",
+    "manifest_blob_sha",
+    "schema_revision",
+    "artifact_locator",
+    "artifact_sha256",
+    "signer_key_id",
+    "signature",
+    "payload"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "test_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "register_blob_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "source_commit_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "manifest_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "manifest_blob_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "schema_revision": {
+      "const": "NCVES-AUDITOR-ORACLE-ATTESTATION-0.1"
+    },
+    "artifact_locator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifact_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "signer_key_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signature": {
+      "type": "string",
+      "minLength": 1
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "test_id",
+        "lifecycle"
+      ],
+      "properties": {
+        "test_id": {
+          "type": "string"
+        },
+        "lifecycle": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "authored",
+            "executed",
+            "verified",
+            "verdict_issued",
+            "independently_accepted"
+          ],
+          "properties": {
+            "authored": {
+              "type": "boolean"
+            },
+            "executed": {
+              "type": "boolean"
+            },
+            "verified": {
+              "type": "boolean"
+            },
+            "verdict_issued": {
+              "type": "boolean"
+            },
+            "independently_accepted": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}
