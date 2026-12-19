@@ -2708,7 +2708,7 @@ def locator_review_output_issues(answer_text, files, issue_body=""):
         matches = re.findall(pattern, text)
         if len(matches) != 1:
             issues.append("LOCATOR_REVIEW_REQUIRED_FIELD_MISSING_OR_INVALID:" + field)
-    if re.search(r"(?im)^NCVES_CASE_ACCEPTANCE:\s*(?!NOT_ISSUED\s*$).+", text):
+    if re.search(r"(?im)^NCVES_CASE_ACCEPTANCE:[ \t]*(?!NOT_ISSUED[ \t]*$).+", text):
         issues.append("LOCATOR_REVIEW_CANNOT_GRANT_NCVES_ACCEPTANCE")
     return list(dict.fromkeys(issues))
 
