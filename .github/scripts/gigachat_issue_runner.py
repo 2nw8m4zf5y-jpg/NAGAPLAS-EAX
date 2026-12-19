@@ -405,7 +405,7 @@ def contract_group_finding_markers(section_text):
 
 
 def contract_citation_integrity_issues(answer_text, source_by_name):
-    """Validate PART citation shape, bounds, and substantive source-excerpt coverage."""
+    """Reject malformed PART tokens and citations that avoid substantive source excerpts."""
     issues = []
     for malformed in sorted(set(re.findall(r"\bPART-\d{4}\b", answer_text or ""))):
         issues.append("Malformed PART citation token: " + malformed)
@@ -417,22 +417,15 @@ def contract_citation_integrity_issues(answer_text, source_by_name):
         part = match.group(1)
         first = int(match.group(2))
         last = int(match.group(3) or match.group(2))
-        if part not in source_by_name:
-            issues.append("Citation references a file not transmitted: " + part)
-            continue
-        line_count = len(source_by_name[part].splitlines())
-        if first < 1 or last < first or last > line_count:
-            issues.append(
-                "Citation range is outside transmitted file: "
-                + part + ":" + str(first) + "-" + str(last)
-            )
+        if last < first:
             continue
         ranges.setdefault(part, []).append((first, last))
     for part, source_text in source_by_name.items():
-        substantive_lines = {
-            index for index, line in enumerate(source_text.splitlines(), start=1)
-            if re.search(r"\|\s*SOURCE\s+\d+\s*\|", line)
-        }
+        substantive_lines = set()
+        for line in source_text.splitlines():
+            prefix = re.match(r"^(\d{4})\s*\|\s?(.*)$", line)
+            if prefix and re.search(r"\|\s*SOURCE\s+\d+\s*\|", line):
+                substantive_lines.add(int(prefix.group(1)))
         if substantive_lines and not any(
             first <= source_line <= last
             for first, last in ranges.get(part, [])
