@@ -126,6 +126,10 @@ jobs:
         run: python -m pip install -r ncves/requirements-dev.txt
       - name: Validate NCVES Python syntax
         run: python -m compileall -q -x 'review/' ncves/roadmap-rev03 ncves/engine
+      - name: Validate Independent Auditor attestation schema
+        run: >-
+          python -c "import json; from jsonschema import Draft202012Validator;
+          Draft202012Validator.check_schema(json.load(open('ncves/roadmap-rev03/NCVES_REV03_AUDITOR_ORACLE_ATTESTATION_SCHEMA_v0.1.json', encoding='utf-8')))"
       - name: Execute preflight regression tests
         run: python -m unittest discover -s ncves/roadmap-rev03 -p "test_*.py" -v
       - name: Execute NCVES registry integration tests
