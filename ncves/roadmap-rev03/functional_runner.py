@@ -11,6 +11,7 @@ if str(REPOSITORY_ROOT) not in sys.path: sys.path.insert(0,str(REPOSITORY_ROOT))
 
 from ncves.engine.phase_gate import git_blob_sha
 from auditor_provenance import lifecycle_from_environment
+from fixture_authority import validate_fixture_authority_manifest
 
 RUNNER_VERSION="0.3.4"
 RUNNER_ID="NCVES-FUNCTIONAL-RUNNER-0.3.4"
@@ -230,7 +231,9 @@ def _persist_failure(record:dict[str,Any],evidence_root:Path,base:dict[str,Any],
   "execution_class":"NOT_EXECUTED","functional_execution":"NOT EXECUTED","disposition":"BLOCKED",
   "error_code":error_code,"reason":reason,"observation":None,"oracle_result":None,
   "adapter_manifest_blob_sha":manifest_blob_sha,"register_blob_sha":register_blob_sha,
+  "fixture_authority_manifest_sha256":fixture_authority_digest,
   "execution_context":_execution_context(context),
+  "fixture_authority_manifest_sha256":_execution_context(context).get("fixture_authority_manifest_sha256"),
   "independent_verification":"NOT VERIFIED; independent Auditor execution is separate."
  }
  try:
@@ -240,7 +243,7 @@ def _persist_failure(record:dict[str,Any],evidence_root:Path,base:dict[str,Any],
   return {**base,"execution_class":"NOT_EXECUTED","functional_execution":"NOT EXECUTED","disposition":"NOT_EXECUTED_EVIDENCE_NOT_PERSISTED","reason":reason+"; evidence persistence failed: "+str(exc),"error_code":"EVIDENCE_PERSISTENCE_FAILED","oracle_status":"NOT_REGISTERED"}
 
 
-def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|None,evidence_root:Path,manifest_blob_sha:str|None=None,register_blob_sha:str|None=None,execution_context:dict[str,Any]|None=None)->dict[str,Any]:
+def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|None,evidence_root:Path,manifest_blob_sha:str|None=None,register_blob_sha:str|None=None,execution_context:dict[str,Any]|None=None,fixture_authority_entry:dict[str,Any]|None=None)->dict[str,Any]:
  tid=record["test_id"]
  base={"test_id":tid,"functional_execution":"NOT EXECUTED","execution_class":"NOT_EXECUTED","independent_verification":"NOT VERIFIED","evidence_path":None,"evidence_sha256":None,"fixture_reference":record.get("fixture"),"fixture_path_used":None,"oracle_status":"NOT_REGISTERED"}
  adapter_context=_execution_context(execution_context)
@@ -268,8 +271,14 @@ def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|No
   if manifest_class!=required_class:
    raise ValueError(f"test-family execution classification mismatch: {tid} requires {required_class}")
   fixture_path_reference=binding.get("fixture_path_override",fixture_reference)
+  if fixture_authority_entry is not None:
+   if fixture_authority_entry.get("fixture_reference")!=fixture_reference or fixture_authority_entry.get("fixture_path")!=fixture_path_reference:
+    raise ValueError("fixture selection differs from pre-execution fixture authority")
   fixture_path=resolve_fixture_path(fixture_root,fixture_path_reference)
-  fixture=json.loads(fixture_path.read_text(encoding="utf-8"))
+  fixture_bytes=fixture_path.read_bytes()
+  if fixture_authority_entry is not None and sha256_bytes(fixture_bytes)!=fixture_authority_entry.get("fixture_file_sha256"):
+   raise ValueError("fixture bytes differ from pre-execution fixture authority")
+  fixture=json.loads(fixture_bytes.decode("utf-8"))
   validate_fixture(record,fixture)
   adapter=load_callable(binding.get("adapter",{}))
   try:
@@ -319,6 +328,7 @@ def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|No
    "observation":observation,"oracle_result":oracle_result,"oracle_status":oracle_status,
    "adapter_binding":binding.get("adapter"),"oracle_binding":oracle_spec,
    "adapter_manifest_blob_sha":manifest_blob_sha,"register_blob_sha":register_blob_sha,
+   "fixture_authority_manifest_sha256":adapter_context.get("fixture_authority_manifest_sha256"),
    "execution_context":_execution_context(adapter_context),
    "independent_verification":"NOT VERIFIED; separate independent Auditor execution and evidence are required."
   }
@@ -364,7 +374,7 @@ def verify_manifest_source_pins(manifest:dict[str,Any],repo_root:Path=REPOSITORY
     }
 
 
-def run_register(register:dict[str,Any],fixture_root:Path,adapter_manifest:dict[str,Any]|None,evidence_root:Path,register_blob_sha:str|None=None,manifest_blob_sha:str|None=None,execution_context:dict[str,Any]|None=None)->dict[str,Any]:
+def run_register(register:dict[str,Any],fixture_root:Path,adapter_manifest:dict[str,Any]|None,evidence_root:Path,register_blob_sha:str|None=None,manifest_blob_sha:str|None=None,execution_context:dict[str,Any]|None=None,fixture_authority_manifest:dict[str,Any]|None=None,fixture_authority_manifest_sha256:str|None=None)->dict[str,Any]:
  records=register.get("tests")
  if not isinstance(records,list) or len(records)!=250: raise ValueError("runner requires exactly 250 frozen test records")
  source_pin_verification=verify_manifest_source_pins(adapter_manifest) if adapter_manifest is not None else None
@@ -387,10 +397,20 @@ def run_register(register:dict[str,Any],fixture_root:Path,adapter_manifest:dict[
   if adapter_manifest.get("execution_class_counts")!=actual_classes: raise ValueError("adapter manifest execution class counts mismatch")
  run_context=_execution_context(execution_context)
  host_run_id=run_context.get("run_id")
+ fixture_authority_by_id={}
+ fixture_authority_digest=None
+ if adapter_manifest is not None:
+  if not isinstance(fixture_authority_manifest,dict) or not isinstance(fixture_authority_manifest_sha256,str) or not re.fullmatch(r"[0-9a-f]{64}",fixture_authority_manifest_sha256):
+   raise ValueError("a verified pre-execution fixture authority manifest and SHA-256 are required")
+  fixture_authority_by_id=validate_fixture_authority_manifest(
+   fixture_authority_manifest,register,adapter_manifest,register_blob_sha or "",manifest_blob_sha or "",run_context
+  )
+  fixture_authority_digest=fixture_authority_manifest_sha256
  run_context["host_run_id"]=host_run_id
  run_context["run_id"]=f"ncves-{uuid.uuid4().hex}"
  run_context["runner_id"]=RUNNER_ID
- results=[execute_case(record,fixture_root,bindings.get(record["test_id"]),evidence_root,manifest_blob_sha,register_blob_sha,run_context) for record in records]
+ run_context["fixture_authority_manifest_sha256"]=fixture_authority_digest
+ results=[execute_case(record,fixture_root,bindings.get(record["test_id"]),evidence_root,manifest_blob_sha,register_blob_sha,run_context,fixture_authority_by_id.get(record["test_id"])) for record in records]
  counts={}
  class_counts={}
  for result in results:
@@ -449,13 +469,15 @@ def run_register(register:dict[str,Any],fixture_root:Path,adapter_manifest:dict[
 
 def main()->int:
  parser=argparse.ArgumentParser()
- parser.add_argument("--register",required=True); parser.add_argument("--fixture-root",required=True); parser.add_argument("--evidence-root",required=True); parser.add_argument("--adapter-manifest"); parser.add_argument("--readiness-only",action="store_true"); parser.add_argument("--allow-partial",action="store_true"); parser.add_argument("--output",required=True)
+ parser.add_argument("--register",required=True); parser.add_argument("--fixture-root",required=True); parser.add_argument("--evidence-root",required=True); parser.add_argument("--adapter-manifest"); parser.add_argument("--fixture-authority-manifest"); parser.add_argument("--readiness-only",action="store_true"); parser.add_argument("--allow-partial",action="store_true"); parser.add_argument("--output",required=True)
  args=parser.parse_args()
  register_path=Path(args.register);register_raw=register_path.read_bytes();register=json.loads(register_raw.decode("utf-8"))
  manifest_raw=None
  manifest=None if args.readiness_only else (json.loads((manifest_raw:=Path(args.adapter_manifest).read_bytes()).decode("utf-8")) if args.adapter_manifest else None)
+ fixture_authority_raw=None
+ fixture_authority=None if args.readiness_only else (json.loads((fixture_authority_raw:=Path(args.fixture_authority_manifest).read_bytes()).decode("utf-8")) if args.fixture_authority_manifest else None)
  context={"repository":os.environ.get("GITHUB_REPOSITORY"),"ref":os.environ.get("GITHUB_REF"),"ref_name":os.environ.get("GITHUB_REF_NAME"),"commit_sha":os.environ.get("GITHUB_SHA"),"run_id":os.environ.get("GITHUB_RUN_ID"),"run_attempt":os.environ.get("GITHUB_RUN_ATTEMPT")}
- report=run_register(register,Path(args.fixture_root),manifest,Path(args.evidence_root),git_blob_sha(register_raw),git_blob_sha(manifest_raw) if manifest_raw else None,context)
+ report=run_register(register,Path(args.fixture_root),manifest,Path(args.evidence_root),git_blob_sha(register_raw),git_blob_sha(manifest_raw) if manifest_raw else None,context,fixture_authority,sha256_bytes(fixture_authority_raw) if fixture_authority_raw else None)
  output=Path(args.output);output.parent.mkdir(parents=True,exist_ok=True)
  data=(json.dumps(report,ensure_ascii=False,indent=2)+"\n").encode("utf-8")
  temp=output.with_suffix(output.suffix+".tmp");temp.write_bytes(data);temp.replace(output)
