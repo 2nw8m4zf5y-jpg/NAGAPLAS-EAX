@@ -1,0 +1,108 @@
+{
+  "registry_id": "NCVES-REV03-INDEPENDENT-ORACLE-REGISTRY",
+  "revision": "0.2",
+  "classification": "NON_NORMATIVE_ENGINEERING_EVIDENCE",
+  "status": "ONE ORACLE CANDIDATE / CI PASS / GIGACHAT REVIEW GENERATED / SOURCE MAPPING INSUFFICIENT / ACCEPTANCE NOT ISSUED",
+  "frozen_register_unchanged": true,
+  "records": [
+    {
+      "case_id": "NCVES-RM-AC-001",
+      "requirement_id": "NCGS-AC-001",
+      "oracle_id": "NCVES-ORACLE-AC-001-REF-001",
+      "sut_target": "ncves.engine.ncgs_conformance.validate_contract_index",
+      "sut_source": {
+        "path": "ncves/engine/ncgs_conformance.py",
+        "blob_sha": "d07988811cca001bc61f251182799fc8aa2649d2",
+        "lines": "764-784"
+      },
+      "original_test": {
+        "path": "ncves/tests/test_ncgs_conformance.py",
+        "blob_sha": "1798299cc6697c5efce551d377874da09cd32540",
+        "lines": "539-547",
+        "method": "test_contract_index_rejects_duplicate_revision_and_multiple_current"
+      },
+      "oracle_implementation": {
+        "path": "ncves/independent_oracles/ac001_contract_index.py",
+        "callable": "independent_contract_index_errors"
+      },
+      "differential_tests": {
+        "path": "ncves/tests/test_ac001_independent_oracle.py",
+        "test_count": 6
+      },
+      "independence_basis": "Separate module with no production imports; sorted groupby and Counter aggregation instead of the SUT's seen-pair set and defaultdict increment loop.",
+      "source_pins": [
+        {
+          "path": "ncves/roadmap-rev03/sources/SRC-NCGS-REV0.3.2.md",
+          "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
+          "references": [
+            {
+              "section": "8.1",
+              "line": 266,
+              "statement": "Each contract MUST have exactly one current lifecycle state."
+            },
+            {
+              "section": "11.2",
+              "lines": "383-386",
+              "statement": "The contract index must include current revision and lifecycle state."
+            },
+            {
+              "section": "Acceptance criteria",
+              "lines": "588-589",
+              "statement": "NCGS-AC-001 requires a unique stable ID and revision; NCGS-AC-002 separately requires one current lifecycle state."
+            }
+          ]
+        }
+      ],
+      "computational_status": "PASS",
+      "semantic_mapping_status": "INSUFFICIENT_PENDING_OWNER_OR_SEPARATE_CRITERION",
+      "known_scope_issue": "The GigaChat read-only review confirms the code and test behavior for MULTIPLE_CURRENT_REVISIONS but leaves its source mapping to AC-001 versus AC-002 underspecified. NCGS-AC-001 states unique stable ID and revision; NCGS-AC-002 states one current lifecycle state. A current revision and a current lifecycle state are distinct. No owner clarification or separate acceptance criterion is yet recorded.",
+      "acceptance": "NOT_ISSUED",
+      "independent_auditor_verdict": "NOT_ISSUED",
+      "computational_result": "MATCH",
+      "ci_evidence": {
+        "run_id": 50462909102,
+        "run_number": 214,
+        "tested_code_sha": "b424aec80a7252de3115739cfa2b88c14ea44f1f",
+        "preflight_regression_tests": {
+          "passed": 81,
+          "total": 81
+        },
+        "registry_integration_tests": {
+          "passed": 89,
+          "total": 89
+        },
+        "differential_oracle_tests": {
+          "passed": 6,
+          "total": 6
+        },
+        "ncves_structural_cases": {
+          "passed": 250,
+          "total": 250
+        },
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50462909102"
+      },
+      "status": "GIGACHAT_REVIEW_GENERATED_SEMANTIC_MAPPING_INSUFFICIENT",
+      "independent_review": {
+        "mode": "implementation_review",
+        "issue": 185,
+        "run_id": 50463734753,
+        "run_number": 161,
+        "reviewed_commit": "60806b1cec002ff764fd7c6e0d4e368270887dec",
+        "report_comment_id": 7863668052,
+        "status": "READ_ONLY_REVIEW_GENERATED",
+        "quality_gate": "PASS",
+        "oracle_algorithmic_independence": "INFERRED / NOT CONCLUSIVELY VERIFIED",
+        "source_semantic_mapping": "INSUFFICIENT",
+        "per_case_oracle_verdict": "NOT_ISSUED",
+        "ncves_acceptance": "NOT_ISSUED",
+        "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/issues/185#issuecomment-7863668052"
+      }
+    }
+  ],
+  "supersedes": {
+    "revision": "0.1",
+    "path": "ncves/roadmap-rev03/NCVES_REV03_INDEPENDENT_ORACLE_REGISTRY_v0.1.json",
+    "blob_sha": "d713d4271ee349dc066d5e66560a60a7283de84e"
+  }
+}
