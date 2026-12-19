@@ -2705,8 +2705,14 @@ def semantic_case_output_issues(answer_text, files):
         for line in numbered_text.splitlines():
             prefix = re.match(r"^(\d{4})\s*\|\s*(.*)$", line)
             if prefix:
-                local_number = int(prefix.group(1))
+                outer_number = int(prefix.group(1))
                 line_text = prefix.group(2)
+                nested_prefix = re.match(r"^(\d{4})\s*\|\s*(.*)$", line_text)
+                if nested_prefix:
+                    local_number = int(nested_prefix.group(1))
+                    line_text = nested_prefix.group(2)
+                else:
+                    local_number = outer_number
                 is_canonical_source = "CANONICAL_SOURCE" in line_text
                 if is_canonical_source:
                     line_text = re.sub(r"^CANONICAL_SOURCE\s*\|\s*", "", line_text)

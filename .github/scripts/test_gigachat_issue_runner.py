@@ -3121,13 +3121,13 @@ Runtime tests NOT EXECUTED
 Normative/owner acceptance NOT ISSUED
 """
         source = "\n".join([
-            "0009 | CANONICAL_SOURCE | Canonical NCGS line 22: Every normative NAGAPLAS requirement MUST have:",
-            "0010 | CANONICAL_SOURCE | Canonical NCGS line 23: 1. one stable requirement identifier;",
-            "0011 | CANONICAL_SOURCE | Canonical NCGS line 24: 2. one authoritative source or an explicitly recorded owner decision;",
-            "0012 | CANONICAL_SOURCE | Canonical NCGS line 25: 3. a defined scope and applicability;",
-            "0013 | CANONICAL_SOURCE | Canonical NCGS line 26: 4. an identified owning contract;",
-            "0014 | CANONICAL_SOURCE | Canonical NCGS line 27: 5. traceability to dependent requirements and, where verifiable, tests or other evidence;",
-            "0015 | CANONICAL_SOURCE | Canonical NCGS line 28: 6. a known lifecycle and approval state."
+            "0001 | 0009 | CANONICAL_SOURCE | Canonical NCGS line 22: Every normative NAGAPLAS requirement MUST have:",
+            "0002 | 0010 | CANONICAL_SOURCE | Canonical NCGS line 23: 1. one stable requirement identifier;",
+            "0003 | 0011 | CANONICAL_SOURCE | Canonical NCGS line 24: 2. one authoritative source or an explicitly recorded owner decision;",
+            "0004 | 0012 | CANONICAL_SOURCE | Canonical NCGS line 25: 3. a defined scope and applicability;",
+            "0005 | 0013 | CANONICAL_SOURCE | Canonical NCGS line 26: 4. an identified owning contract;",
+            "0006 | 0014 | CANONICAL_SOURCE | Canonical NCGS line 27: 5. traceability to dependent requirements and, where verifiable, tests or other evidence;",
+            "0007 | 0015 | CANONICAL_SOURCE | Canonical NCGS line 28: 6. a known lifecycle and approval state."
         ])
         self.assertEqual([], runner.semantic_case_output_issues(report, [("PART-005.md", source)]))
 
