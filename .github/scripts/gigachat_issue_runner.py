@@ -2743,6 +2743,7 @@ def locator_review_repair_prompt(initial_report, issues, user_text):
         "CROSSWALK_PROVENANCE: STALE\n"
         "DOCUMENT_STATUS_SYNCHRONIZATION: STALE\n"
         "NCVES_CASE_ACCEPTANCE: NOT_ISSUED\n"
+        "NCVES_CASE_ACCEPTANCE must be exactly NOT_ISSUED; never imply formal case acceptance. "
         "Do not repeat CROSSWALK_PROVENANCE or DOCUMENT_STATUS_SYNCHRONIZATION in the earlier provenance section; "
         "describe those facts there without using the literal field labels. Do not put any extra explanation on these field lines. "
         "Use these values only if consistent with the supplied evidence; otherwise preserve the more conservative value, "
