@@ -1849,7 +1849,7 @@ class SourceDerivedClauseRegisterTests(unittest.TestCase):
 
 class ContractOutputGateTests(unittest.TestCase):
     def test_explicitly_empty_severity_sections_are_valid(self):
-        answer = "\\n".join([
+        answer = "\n".join([
             "## FINDINGS",
             "### BLOCKER FINDINGS",
             "Найдено не было.",
@@ -1868,7 +1868,7 @@ class ContractOutputGateTests(unittest.TestCase):
         ))
 
     def test_empty_severity_section_without_explicit_marker_is_rejected(self):
-        answer = "\\n".join([
+        answer = "\n".join([
             "## FINDINGS",
             "### BLOCKER FINDINGS",
             "No blocker finding.",
