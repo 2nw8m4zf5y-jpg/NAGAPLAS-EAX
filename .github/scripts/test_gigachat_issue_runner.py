@@ -2973,6 +2973,34 @@ Independent semantic acceptance has not been issued.
         )
         self.assertTrue(any(x.startswith("LOCATOR_REVIEW_GENERATION_INCOMPLETE") for x in issues))
 
+    def test_control_observation_requires_exact_blocked_reason(self):
+        report = self.valid_report().replace(
+            "CONTROL_OBSERVATION: BLOCKED — FROZEN_SCENARIO_SOURCE_TRIGGER_MISMATCH",
+            "CONTROL_OBSERVATION: REVIEW_REQUIRED",
+        )
+        issues = runner.locator_review_output_issues(report, self.files, self.issue_body)
+        self.assertIn("LOCATOR_REVIEW_CONTROL_OBSERVATION_MISMATCH", issues)
+
+    def test_owner_scope_requires_cr_acceptance_and_candidate_not_approved(self):
+        report = self.valid_report().replace(
+            "OWNER_DECISION_SCOPE: CR_ACCEPTED / SUCCESSOR_CANDIDATE_NOT_APPROVED",
+            "OWNER_DECISION_SCOPE: SUCCESSOR_PREPARATION_ONLY",
+        )
+        issues = runner.locator_review_output_issues(report, self.files, self.issue_body)
+        self.assertIn("LOCATOR_REVIEW_OWNER_DECISION_SCOPE_INCOMPLETE", issues)
+
+    def test_repair_prompt_preserves_report_and_exact_issue_context(self):
+        initial = self.valid_report()
+        prompt = runner.locator_review_repair_prompt(
+            initial,
+            ["LOCATOR_REVIEW_REQUIRED_FIELD_MISSING_OR_INVALID:NCVES_CASE_ACCEPTANCE"],
+            "Case: NCVES-RM-ADV-01",
+        )
+        self.assertIn(initial, prompt)
+        self.assertIn("LOCATOR_REVIEW_REQUIRED_FIELD_MISSING_OR_INVALID:NCVES_CASE_ACCEPTANCE", prompt)
+        self.assertIn("NCVES_CASE_ACCEPTANCE must be exactly NOT_ISSUED", prompt)
+        self.assertIn("Case: NCVES-RM-ADV-01", prompt)
+
     def test_locator_review_system_requires_explicit_verdicts(self):
         self.assertIn("LOCATOR_SEMANTIC_VERDICT", runner.LOCATOR_REVIEW_SYSTEM)
         self.assertIn("CONTROL_IMPLEMENTATION_VERDICT", runner.LOCATOR_REVIEW_SYSTEM)
