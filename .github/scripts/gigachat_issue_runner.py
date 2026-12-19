@@ -2557,7 +2557,7 @@ def allowed(path):
                    ".pdf", ".apk", ".aab", ".zip", ".jar", ".class", ".so", ".bin")):
         return False
     return p.endswith((".md", ".txt", ".csv", ".json", ".kt", ".kts", ".java", ".cpp",
-                       ".hpp", ".h", ".c", ".cmake", ".xml", ".yml", ".yaml", ".gradle"))
+                       ".hpp", ".h", ".c", ".cmake", ".xml", ".yml", ".yaml", ".gradle", ".py"))
 
 
 def secret_findings(text):

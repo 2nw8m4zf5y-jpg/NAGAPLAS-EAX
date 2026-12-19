@@ -2985,6 +2985,9 @@ class PathSafetyTests(unittest.TestCase):
     def test_normal_document_is_allowed(self):
         self.assertTrue(runner.allowed("docs/ADR-006.md"))
 
+    def test_python_source_is_allowed_for_implementation_review(self):
+        self.assertTrue(runner.allowed(".github/scripts/gigachat_issue_runner.py"))
+
 
 class ContractContinuationTests(unittest.TestCase):
     @patch.object(runner, "gh")
