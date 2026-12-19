@@ -12,6 +12,7 @@ on:
       - engineering/ncves-ac-skip-guard-20261219
       - engineering/ncves-recursive-array-subset-20261219
       - engineering/ncves-f006-source-repository-correction-20261219
+      - engineering/ncves-level2-replay-20261219
     paths:
       - "ncves/roadmap-rev03/run_preflight.py"
       - "ncves/roadmap-rev03/test_preflight_regressions.py"
@@ -52,6 +53,8 @@ on:
       - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.21.json"
       - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.22.json"
       - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.23.json"
+      - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.24.json"
+      - "ncves/roadmap-rev03/verify_level2_artifact_replay.py"
       - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.17.json"
       - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.18.json"
       - "ncves/roadmap-rev03/dep01_independent_oracle.py"
@@ -143,11 +146,19 @@ jobs:
           --register ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json
           --fixture-root ncves/roadmap-rev03
           --evidence-root ncves/roadmap-rev03/generated-preflight/functional-evidence
-          --adapter-manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.23.json
+          --adapter-manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.24.json
           --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json
           --allow-partial
       - name: Execute all 250 frozen-record preflight cases
         run: python ncves/roadmap-rev03/run_preflight.py
+      - name: Independently replay all 250 observations, fixtures and evidence (Level 2)
+        run: >-
+          python ncves/roadmap-rev03/verify_level2_artifact_replay.py
+          --repo-root .
+          --report ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json
+          --fixture-root ncves/roadmap-rev03
+          --manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.24.json
+          --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_LEVEL2_REPLAY_REPORT_v0.1.json
       - name: Upload machine-readable report and Auditor review packet
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
