@@ -176,10 +176,12 @@ class ImplementationReviewQualityGateTests(unittest.TestCase):
             runner.implementation_review_quality_issues("A defect exists.", "stop", self.files),
         )
 
-    def test_explicit_no_findings_marker_is_accepted(self):
-        self.assertEqual(
-            [],
-            runner.implementation_review_quality_issues("NO FINDINGS", "stop", self.files),
+    def test_explicit_no_findings_marker_without_per_file_citations_is_rejected(self):
+        issues = runner.implementation_review_quality_issues("NO FINDINGS", "stop", self.files)
+        self.assertIn("NO_EXACT_SOURCE_CITATIONS", issues)
+        self.assertIn(
+            "IMPLEMENTATION_REVIEW_FILE_COVERAGE_MISSING:ncves/roadmap-rev03/functional_runner.py",
+            issues,
         )
 
     def test_citation_to_untransmitted_file_is_rejected(self):
