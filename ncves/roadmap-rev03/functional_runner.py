@@ -208,9 +208,9 @@ def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|No
  tid=record["test_id"]
  base={"test_id":tid,"functional_execution":"NOT EXECUTED","execution_class":"NOT_EXECUTED","independent_verification":"NOT VERIFIED","evidence_path":None,"evidence_sha256":None,"fixture_reference":record.get("fixture"),"fixture_path_used":None,"oracle_status":"NOT_REGISTERED"}
  adapter_context=_execution_context(execution_context)
- adapter_context["evidence_root"]=str(Path(evidence_root).resolve())
  adapter_context.setdefault("run_id",uuid.uuid4().hex)
  adapter_context.setdefault("runner_id",f"NCVES-FUNCTIONAL-RUNNER/{RUNNER_VERSION}")
+ adapter_context["evidence_root"]=str((Path(evidence_root)/adapter_context["run_id"]).resolve())
  adapter_context.setdefault("source_commit_sha",os.environ.get("GITHUB_SHA") or "UNKNOWN")
  adapter_context.setdefault("execution_id",f"{adapter_context['run_id']}-{adapter_context.get('run_attempt','0')}-{uuid.uuid4().hex}")
  if binding is None:

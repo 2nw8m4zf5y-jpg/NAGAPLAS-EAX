@@ -2633,7 +2633,7 @@
     "ncves/engine/ncgs_conformance.py": "d07988811cca001bc61f251182799fc8aa2649d2",
     "ncves/engine/registry.py": "72af07ce236d2371ce78a14de1425d6b137df362",
     "ncves/engine/test_gate.py": "c9fcc0bab49b22cfb414667229d2ee02633ecaa3",
-    "ncves/roadmap-rev03/functional_runner.py": "ceb9a9bcacc0b95fe075b9bd3e86f091ca2da6cf",
+    "ncves/roadmap-rev03/functional_runner.py": "511fa0f5bfd776bd165d63811628ab06fb6a0c49",
     "ncves/engine/locator_semantics.py": "c46d97c7e34006bfcd8d55c878fd95917484b185",
     "ncves/roadmap-rev03/run_preflight.py": "d73ebe6dcf706a835d943bb20e506fd704a44fc8",
     "ncves/roadmap-rev03/materialize_remaining_fixtures.py": "ae081964988661371b030d8759b6328db2418047",
