@@ -3070,6 +3070,45 @@ Normative/owner acceptance NOT ISSUED
         files = [("PART-006.md", "0009 | CANONICAL_SOURCE | " + source_text)]
         self.assertEqual([], runner.semantic_case_output_issues(report, files))
 
+    def test_normalizes_atom_heading_title_for_principle_and_control_ids(self):
+        report = self.valid_report().replace(
+            "### NCGS-REQ-0005",
+            "### NCGS-REQ-0005 — Example title",
+            1
+        )
+        normalized = runner.normalize_semantic_case_report(report)
+        self.assertIn("### NCGS-REQ-0005", normalized)
+        self.assertNotIn("### NCGS-REQ-0005 — Example title", normalized)
+
+    def test_rejects_exception_scope_leak_from_second_sentence(self):
+        report = """## CASE IDENTITY
+NCVES-RM-CG-01
+## SOURCE COVERAGE
+PART-006.md
+## ATOM-BY-ATOM REVIEW
+### CG-01
+Status: SUPPORTED
+Citation: PART-006.md:0009-0009
+ЦИТАТА: «Each contract MUST have one bounded subject, one accountable owner role and explicit interfaces to neighboring contracts. Separate folders do not imply separate authority domains unless the contract index says so.»
+Rationale: Exact source statement.
+## SEMANTIC ANALYSIS
+Normative strength: MUST. Exception: only if the contract index says so.
+## MAPPING AND APPLICABILITY
+CG-01 applies to all contracts.
+## FINAL VERDICT
+Overall verdict: SUPPORTED
+## LIMITATIONS
+Runtime tests NOT EXECUTED
+Normative/owner acceptance NOT ISSUED
+"""
+        source = "0009 | CANONICAL_SOURCE | Each contract MUST have one bounded subject, one accountable owner role and explicit interfaces to neighboring contracts. Separate folders do not imply separate authority domains unless the contract index says so."
+        issues = runner.semantic_case_output_issues(
+            report,
+            [("PART-006.md", source)],
+            "REQUIRE_SECOND_SENTENCE_SCOPE: true"
+        )
+        self.assertIn("SEMANTIC_CASE_SECOND_SENTENCE_SCOPE_NOT_ISOLATED", issues)
+
     def test_normalizes_translated_semantic_labels(self):
         report = self.valid_report()
         report = report.replace("Status: SUPPORTED", "**Статус:** SUPPORTED", 1)
