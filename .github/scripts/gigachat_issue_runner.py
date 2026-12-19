@@ -2764,12 +2764,6 @@ def semantic_case_output_issues(answer_text, files, issue_body=""):
         if any(line_no not in source_lines for line_no in range(first, last + 1)):
             issues.append("SEMANTIC_CASE_CITATION_OUTSIDE_LOCAL_MANIFEST:" + atom_id)
             continue
-        if not any(line_no in canonical_source_lines for line_no in range(first, last + 1)):
-            issues.append("SEMANTIC_CASE_CITATION_NOT_CANONICAL_SOURCE:" + atom_id)
-            continue
-        if any(line_no not in canonical_source_lines for line_no in range(first, last + 1)):
-            issues.append("SEMANTIC_CASE_CITATION_INCLUDES_NONCANONICAL_SOURCE:" + atom_id)
-            continue
         required_citation = re.search(
             r"(?im)^REQUIRED_EXACT_CITATION:\s*(PART-\d{3}\.md):(\d+)-(\d+)\s*$",
             issue_body or ""
@@ -2779,6 +2773,12 @@ def semantic_case_output_issues(answer_text, files, issue_body=""):
             if (part, first, last) != (expected_part, int(expected_first), int(expected_last)):
                 issues.append("SEMANTIC_CASE_CITATION_DOES_NOT_MATCH_ISSUE_REQUIREMENT:" + atom_id)
                 continue
+        if not any(line_no in canonical_source_lines for line_no in range(first, last + 1)):
+            issues.append("SEMANTIC_CASE_CITATION_NOT_CANONICAL_SOURCE:" + atom_id)
+            continue
+        if any(line_no not in canonical_source_lines for line_no in range(first, last + 1)):
+            issues.append("SEMANTIC_CASE_CITATION_INCLUDES_NONCANONICAL_SOURCE:" + atom_id)
+            continue
         cited_text = " ".join(source_lines[line_no] for line_no in range(first, last + 1))
         quote = re.sub(r"\s+", " ", quotes[0].group(1)).strip()
         cited_text = re.sub(r"\s+", " ", cited_text).strip()

@@ -3175,7 +3175,7 @@ Normative/owner acceptance NOT ISSUED
             runner.semantic_case_output_issues(report, [("PART-005.md", source)], issue_body)
         )
         broad_report = report.replace(
-            "PART-005.md:0009-0015", "PART-005.md:0009-0018"
+            "PART-005.md:0009-0015", "PART-005.md:0009-0017"
         ).replace(
             "state.»", "state. Additional canonical context. Derived metadata.»"
         )
