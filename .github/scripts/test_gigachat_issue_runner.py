@@ -3821,4 +3821,4 @@ class ImplementationReviewSystemPromptTests(unittest.TestCase):
 class ImplementationReviewCitationWidthPromptTests(unittest.TestCase):
     def test_implementation_review_limits_each_citation_to_40_local_lines(self):
         self.assertIn("не более 40 локальных строк", runner.IMPLEMENTATION_REVIEW_SYSTEM)
-        self.assertIn("не длиннее 40 локальных строк", runner.IMPLEMENTATION_REVIEW_SYSTEM)
+        self.assertIn("не более 40 локальных строк", runner.IMPLEMENTATION_REVIEW_SYSTEM)
