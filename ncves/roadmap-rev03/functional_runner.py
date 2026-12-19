@@ -210,9 +210,9 @@ def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|No
  adapter_context=_execution_context(execution_context)
  adapter_context["evidence_root"]=str(Path(evidence_root).resolve())
  adapter_context.setdefault("run_id",uuid.uuid4().hex)
-  adapter_context.setdefault("runner_id",f"NCVES-FUNCTIONAL-RUNNER/{RUNNER_VERSION}")
-  adapter_context.setdefault("source_commit_sha",os.environ.get("GITHUB_SHA") or "UNKNOWN")
-  adapter_context.setdefault("execution_id",f"{adapter_context['run_id']}-{adapter_context.get('run_attempt','0')}-{uuid.uuid4().hex}")
+ adapter_context.setdefault("runner_id",f"NCVES-FUNCTIONAL-RUNNER/{RUNNER_VERSION}")
+ adapter_context.setdefault("source_commit_sha",os.environ.get("GITHUB_SHA") or "UNKNOWN")
+ adapter_context.setdefault("execution_id",f"{adapter_context['run_id']}-{adapter_context.get('run_attempt','0')}-{uuid.uuid4().hex}")
  if binding is None:
   return _persist_failure(record,evidence_root,base,"no SUT adapter binding registered","ADAPTER_BINDING_MISSING",adapter_context,manifest_blob_sha,register_blob_sha)
  fixture_reference=record.get("fixture")
