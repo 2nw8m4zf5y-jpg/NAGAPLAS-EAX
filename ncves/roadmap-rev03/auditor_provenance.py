@@ -72,7 +72,7 @@ def load_trust_root(raw: str | bytes, expected_sha256: str) -> dict[str, Any]:
     if not isinstance(heads, dict):
         raise TrustValidationError("registry_heads must be a case-to-event-hash object")
     for case_id, digest in heads.items():
-        if not isinstance(case_id, str) or not case_id.isascii() or not case_id or not isinstance(digest, str) or not HEX64.fullmatch(digest):
+        if not isinstance(case_id, str) or not KEY_ID.fullmatch(case_id) or not isinstance(digest, str) or not HEX64.fullmatch(digest):
             raise TrustValidationError("registry_heads contains a malformed case ID or event hash")
     keys = root.get("keys")
     if not isinstance(keys, list) or not keys: raise TrustValidationError("trust root has no keys")
