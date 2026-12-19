@@ -15,6 +15,7 @@ on:
       - engineering/ncves-level2-replay-20261219
       - engineering/ncves-f010-remediation-20261219
       - engineering/ncves-level4-auditor-lifecycle-20261219
+      - engineering/ncves-audit013-remediation-20261219
       - engineering/ncves-f011-f014-remediation-20261219
     paths:
       - "ncves/roadmap-rev03/run_preflight.py"
@@ -26,10 +27,12 @@ on:
       - "ncves/roadmap-rev03/test_functional_runner.py"
       - "ncves/roadmap-rev03/test_*.py"
       - "ncves/roadmap-rev03/auditor_provenance.py"
+      - "ncves/roadmap-rev03/fixture_authority.py"
+      - "ncves/roadmap-rev03/test_fixture_authority.py"
       - "ncves/roadmap-rev03/test_auditor_provenance.py"
       - "ncves/roadmap-rev03/NCVES_REV03_AUDITOR_LIFECYCLE_SCHEMA_v0.1.json"
       - "ncves/roadmap-rev03/NCVES_REV03_AUDITOR_LIFECYCLE_SCHEMA_v0.2.json"
-      - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.34.json"
+      - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.35.json"
       - "ncves/roadmap-rev03/NCVES_REV03_LEVEL4_AUDITOR_TRUST_PROVISIONING_v0.1.md"
       - "ncves/roadmap-rev03/test_ncgs_obligation_adapter.py"
       - "ncves/roadmap-rev03/test_ncgs_review_adapter.py"
@@ -64,7 +67,7 @@ on:
       - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.23.json"
       - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.24.json"
       - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.25.json"
-      - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.34.json"
+      - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.35.json"
       - "ncves/roadmap-rev03/verify_level3_oracle_boundary.py"
       - "ncves/roadmap-rev03/NCVES_REV03_ORACLE_TRUST_MODEL_F010_v1.0.md"
       - "ncves/roadmap-rev03/verify_level2_artifact_replay.py"
@@ -153,13 +156,21 @@ jobs:
         run: python ncves/roadmap-rev03/materialize_dep_blocker_fixtures.py --repo-root . --fixture-root ncves/roadmap-rev03
       - name: Materialize 82 frozen template references as concrete source-pinned scenario bundles
         run: python ncves/roadmap-rev03/materialize_remaining_fixtures.py --repo-root . --fixture-root ncves/roadmap-rev03
+      - name: Freeze canonical fixture selection and bytes before SUT execution
+        run: >-
+          python ncves/roadmap-rev03/fixture_authority.py
+          --register ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json
+          --manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.35.json
+          --fixture-root ncves/roadmap-rev03
+          --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FIXTURE_AUTHORITY_MANIFEST_v0.1.json
       - name: Record available SUT observations without independent verdicts
         run: >-
           python ncves/roadmap-rev03/functional_runner.py
           --register ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json
           --fixture-root ncves/roadmap-rev03
           --evidence-root ncves/roadmap-rev03/generated-preflight/functional-evidence
-          --adapter-manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.34.json
+          --adapter-manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.35.json
+          --fixture-authority-manifest ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FIXTURE_AUTHORITY_MANIFEST_v0.1.json
           --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json
           --allow-partial
       - name: Assert Auditor lifecycle runtime integration and fail-closed production defaults
@@ -192,14 +203,16 @@ jobs:
           --repo-root .
           --report ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json
           --fixture-root ncves/roadmap-rev03
-          --manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.34.json
+          --manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.35.json
+          --register ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json
+          --fixture-authority-manifest ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FIXTURE_AUTHORITY_MANIFEST_v0.1.json
           --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_LEVEL2_REPLAY_REPORT_v0.1.json
       - name: Verify Level-3 fail-closed and oracle boundaries across all 250 cases
         run: >-
           python ncves/roadmap-rev03/verify_level3_oracle_boundary.py
           --repo-root .
           --report ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json
-          --manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.34.json
+          --manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.35.json
           --register ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json
           --level2-report ncves/roadmap-rev03/generated-preflight/NCVES_REV03_LEVEL2_REPLAY_REPORT_v0.1.json
           --locator-crosswalk ncves/roadmap-rev03/NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.9.json
