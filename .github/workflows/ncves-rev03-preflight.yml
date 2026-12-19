@@ -16,6 +16,7 @@ on:
       - engineering/ncves-f010-remediation-20261219
       - engineering/ncves-level4-auditor-lifecycle-20261219
       - engineering/ncves-audit013-remediation-20261219
+      - engineering/ncves-level4-f018-schema-hardening-20261219
       - engineering/ncves-f011-f014-remediation-20261219
     paths:
       - "ncves/roadmap-rev03/run_preflight.py"
