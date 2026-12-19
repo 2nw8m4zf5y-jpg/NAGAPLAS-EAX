@@ -3763,3 +3763,45 @@ class ContractSystemPromptTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ImplementationReviewCitationCoverageTests(unittest.TestCase):
+    def setUp(self):
+        self.files = [
+            ("src/runner.py", "0001 | def run():\n0002 |     return True"),
+            ("src/adapter.py", "0001 | def observe():\n0002 |     return {'status': 'PASS'}"),
+        ]
+
+    def test_no_findings_without_citations_is_rejected(self):
+        issues = runner.implementation_review_output_issues("NO FINDINGS", self.files)
+        self.assertIn("NO_EXACT_SOURCE_CITATIONS", issues)
+        self.assertIn("IMPLEMENTATION_REVIEW_FILE_COVERAGE_MISSING:src/runner.py", issues)
+        self.assertIn("IMPLEMENTATION_REVIEW_FILE_COVERAGE_MISSING:src/adapter.py", issues)
+
+    def test_no_findings_must_cite_every_transmitted_source_file(self):
+        answer = "NO FINDINGS\nReviewed: src/runner.py:1-2"
+        issues = runner.implementation_review_output_issues(answer, self.files)
+        self.assertIn("IMPLEMENTATION_REVIEW_FILE_COVERAGE_MISSING:src/adapter.py", issues)
+
+    def test_no_findings_with_exact_coverage_for_all_files_is_accepted(self):
+        answer = "NO FINDINGS\nReviewed: src/runner.py:1-2; src/adapter.py:1-2"
+        self.assertEqual([], runner.implementation_review_output_issues(answer, self.files))
+
+    def test_citation_to_untransmitted_file_is_rejected(self):
+        answer = "NO FINDINGS\nReviewed: src/runner.py:1-2; src/missing.py:1-1"
+        issues = runner.implementation_review_output_issues(answer, self.files)
+        self.assertIn("CITATION_FILE_NOT_TRANSMITTED:src/missing.py", issues)
+        self.assertIn("IMPLEMENTATION_REVIEW_FILE_COVERAGE_MISSING:src/adapter.py", issues)
+
+    def test_out_of_range_citation_is_rejected(self):
+        answer = "NO FINDINGS\nReviewed: src/runner.py:1-3; src/adapter.py:1-2"
+        issues = runner.implementation_review_output_issues(answer, self.files)
+        self.assertIn("CITATION_RANGE_OUTSIDE_TRANSMITTED_LINES:src/runner.py:1-3", issues)
+
+    def test_implementation_review_generation_must_stop_normally(self):
+        issues = runner.implementation_review_quality_issues(
+            "NO FINDINGS\nReviewed: src/runner.py:1-2; src/adapter.py:1-2",
+            "length",
+            self.files,
+        )
+        self.assertTrue(any(x.startswith("IMPLEMENTATION_REVIEW_GENERATION_INCOMPLETE") for x in issues))

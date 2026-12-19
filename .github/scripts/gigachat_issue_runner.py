@@ -2614,17 +2614,20 @@ def implementation_review_output_issues(answer_text, files):
     )
     citations = list(citation_pattern.finditer(answer_text or ""))
     if not citations:
-        if re.search(r"(?im)^\s*NO FINDINGS\s*$", answer_text or ""):
-            return []
-        return ["NO_EXACT_SOURCE_CITATIONS"]
+        return ["NO_EXACT_SOURCE_CITATIONS"] + [
+            "IMPLEMENTATION_REVIEW_FILE_COVERAGE_MISSING:" + path
+            for path in source_lines
+        ]
 
     issues = []
+    cited_files = set()
     for citation in citations:
         path, start_text, end_text = citation.groups()
         start, end = int(start_text), int(end_text)
         if path not in source_lines:
             issues.append("CITATION_FILE_NOT_TRANSMITTED:" + path)
             continue
+        cited_files.add(path)
         if start <= 0 or end < start:
             issues.append("CITATION_RANGE_INVALID:" + path + ":" + start_text + "-" + end_text)
             continue
@@ -2635,6 +2638,9 @@ def implementation_review_output_issues(answer_text, files):
         if start not in available or end not in available or any(line not in available for line in range(start, end + 1)):
             issues.append("CITATION_RANGE_OUTSIDE_TRANSMITTED_LINES:" + path + ":" + start_text + "-" + end_text)
 
+    for path in source_lines:
+        if path not in cited_files:
+            issues.append("IMPLEMENTATION_REVIEW_FILE_COVERAGE_MISSING:" + path)
     return list(dict.fromkeys(issues))
 
 
