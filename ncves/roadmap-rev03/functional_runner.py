@@ -118,7 +118,7 @@ def validate_expected_observation(expected:dict[str,Any],actual:dict[str,Any])->
      raise ValueError(f"expected observation field missing: {path}.{key}")
     compare(value,observed[key],f"{path}.{key}")
   elif isinstance(wanted,list):
-   if not isinstance(observed,list) or len(wanted)!=len(observed):
+   if not isinstance(observed,list) or len(wanted)!=len(observed) or wanted!=observed:
     raise ValueError(f"expected observation list mismatch at {path}")
    for index,(expected_item,actual_item) in enumerate(zip(wanted,observed)):
     compare(expected_item,actual_item,f"{path}[{index}]")
