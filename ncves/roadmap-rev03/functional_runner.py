@@ -109,6 +109,26 @@ def validate_expected_observation(expected:dict[str,Any],actual:dict[str,Any])->
  """Require every fixture-declared expected field to be present and equal in the adapter observation."""
  if not isinstance(expected,dict) or not isinstance(actual,dict):
   raise ValueError("expected_observation and adapter observation must both be objects")
+ def subset_matches(wanted_value:Any,observed_value:Any)->bool:
+  if isinstance(wanted_value,dict):
+   return isinstance(observed_value,dict) and all(key in observed_value and subset_matches(value,observed_value[key]) for key,value in wanted_value.items())
+  if isinstance(wanted_value,list):
+   return isinstance(observed_value,list) and len(wanted_value)==len(observed_value) and all(subset_matches(left,right) for left,right in zip(wanted_value,observed_value))
+  if isinstance(wanted_value,bool):
+   return isinstance(observed_value,bool) and wanted_value is observed_value
+  if isinstance(wanted_value,(int,float)):
+   return not isinstance(observed_value,bool) and isinstance(observed_value,(int,float)) and wanted_value==observed_value
+  return type(wanted_value) is type(observed_value) and wanted_value==observed_value
+ def has_bool_number_type_confusion(wanted_value:Any,observed_value:Any)->bool:
+  if isinstance(wanted_value,dict) and isinstance(observed_value,dict):
+   return any(key in observed_value and has_bool_number_type_confusion(value,observed_value[key]) for key,value in wanted_value.items())
+  if isinstance(wanted_value,list) and isinstance(observed_value,list):
+   return len(wanted_value)==len(observed_value) and any(has_bool_number_type_confusion(left,right) for left,right in zip(wanted_value,observed_value))
+  if isinstance(wanted_value,bool):
+   return isinstance(observed_value,(int,float)) and not isinstance(observed_value,bool)
+  if isinstance(wanted_value,(int,float)) and not isinstance(wanted_value,bool):
+   return isinstance(observed_value,bool)
+  return False
  def compare(wanted:Any,observed:Any,path:str)->None:
   if isinstance(wanted,dict):
    if not isinstance(observed,dict):
@@ -118,7 +138,12 @@ def validate_expected_observation(expected:dict[str,Any],actual:dict[str,Any])->
      raise ValueError(f"expected observation field missing: {path}.{key}")
     compare(value,observed[key],f"{path}.{key}")
   elif isinstance(wanted,list):
-   if not isinstance(observed,list) or len(wanted)!=len(observed) or wanted!=observed:
+   if not isinstance(observed,list) or len(wanted)!=len(observed):
+    raise ValueError(f"expected observation list mismatch at {path}")
+   if not subset_matches(wanted,observed):
+    if has_bool_number_type_confusion(wanted,observed):
+     for index,(expected_item,actual_item) in enumerate(zip(wanted,observed)):
+      compare(expected_item,actual_item,f"{path}[{index}]")
     raise ValueError(f"expected observation list mismatch at {path}")
    for index,(expected_item,actual_item) in enumerate(zip(wanted,observed)):
     compare(expected_item,actual_item,f"{path}[{index}]")
