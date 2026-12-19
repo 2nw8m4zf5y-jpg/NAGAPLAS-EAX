@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261219-ncves-runner-user-0200",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261219-ncves-runner-remediation-0200",
+  "sequence": 200,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-19T07:09:00Z",
+  "previous_record_id": "rec-20261219-plugin-activate-assistant-0199",
+  "previous_record_blob_sha": "591d9d435220351eaa4155a18d898a05703fb5b1",
+  "content_format": "text/markdown",
+  "content": "1. Исправь фактические функциональности NCVES runner.\n2. Проверь все семейства адаптеров: DEP, AC, FINDING, GOV, PHASE, GATE.\n\n&#x20;Реальное исполнение всех 250 случаев на одном зафиксированном commit.\n\n3. Сохранение индивидуальных результатов и SHA доказательств.\n4. Независимая проверка через GigaChat.\n5. Устранение обнаруженных дефектов с повторным тестированием.\n6. Начинай!!!"
+}
