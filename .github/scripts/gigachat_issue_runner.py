@@ -393,6 +393,20 @@ def target_ref(body):
     return ref
 
 
+def target_commit(body):
+    """Read one explicit immutable source commit from an owner-authored Issue body."""
+    values = [
+        line.split(":", 1)[1].strip()
+        for line in (body or "").splitlines()
+        if line.strip().lower().startswith(("audit_commit:", "source_commit:"))
+    ]
+    if not values:
+        return None
+    if len(values) != 1 or not re.fullmatch(r"[0-9a-f]{40}", values[0]):
+        raise ValueError("Укажи ровно одно корректное поле AUDIT_COMMIT: полный 40-символьный Git SHA.")
+    return values[0]
+
+
 def target_repository(body):
     """Select the public source repository independently from the EAX issue-control repository."""
     values = [
@@ -3144,29 +3158,30 @@ def source_remote(repository, control_repository):
     return "https://github.com/" + repository + ".git"
 
 
-def resolve_source_sha(repository, ref, control_repository, event_sha=None):
-    """Pin same-repository reviews to the exact workflow event commit, never a moving branch head."""
+def resolve_source_sha(repository, ref, control_repository, source_commit=None):
+    """Resolve the owner-requested immutable source commit, never the issue-event control-plane SHA."""
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository or ""):
         raise ValueError("SOURCE_REPOSITORY должен иметь формат owner/repository.")
     subprocess.run(["git", "check-ref-format", "--branch", ref], check=True,
                    capture_output=True, text=True, timeout=10)
-    if repository == control_repository:
-        if not re.fullmatch(r"[0-9a-f]{40}", event_sha or ""):
-            raise ValueError("GITHUB_SHA must be a full immutable commit SHA for same-repository review.")
-        subprocess.run(["git", "cat-file", "-e", event_sha + "^{commit}"], check=True,
-                       capture_output=True, text=True, timeout=10)
-        return event_sha
     source_url = source_remote(repository, control_repository)
+    if source_commit:
+        if not re.fullmatch(r"[0-9a-f]{40}", source_commit):
+            raise ValueError("AUDIT_COMMIT должен быть полным неизменяемым 40-символьным Git commit SHA.")
+        subprocess.run(["git", "fetch", "--no-tags", source_url, source_commit], check=True,
+                       capture_output=True, text=True, timeout=90)
+        subprocess.run(["git", "cat-file", "-e", source_commit + "^{commit}"], check=True,
+                       capture_output=True, text=True, timeout=10)
+        return source_commit
     subprocess.run(["git", "fetch", "--no-tags", "--depth=1", source_url, ref], check=True,
                    capture_output=True, text=True, timeout=90)
     return subprocess.run(["git", "rev-parse", "FETCH_HEAD"], check=True,
                           capture_output=True, text=True, timeout=10).stdout.strip()
 
 
-def read_files(repository, ref, wanted):
+def read_files(repository, ref, wanted, source_commit=None):
     control_repository = os.environ.get("GITHUB_REPOSITORY", "")
-    event_sha = os.environ.get("GITHUB_SHA", "")
-    sha = resolve_source_sha(repository, ref, control_repository, event_sha)
+    sha = resolve_source_sha(repository, ref, control_repository, source_commit)
     names = subprocess.run(["git", "ls-tree", "-r", "--name-only", sha], check=True,
                            capture_output=True, text=True, timeout=30).stdout.splitlines()
     known = set(names)
@@ -3293,6 +3308,7 @@ def main():
     source_repo = target_repository(issue_body)
     mode = requested_mode(issue_body)
     files_wanted = contract_scope_paths(mode, issue_body)
+    source_commit = target_commit(issue_body)
     system_prompt = (
         CONTRACT_SYSTEM if mode == "contract_review"
         else SEMANTIC_CASE_SYSTEM if mode == "semantic_case_review"
@@ -3309,7 +3325,7 @@ def main():
         return
     comment(repo, number, token,
             marker + "\n**GigaChat:** команда принята. Выполняю READ-ONLY анализ ветки " + ref + ".")
-    sha, files, missing, excluded = read_files(source_repo, ref, files_wanted)
+    sha, files, missing, excluded = read_files(source_repo, ref, files_wanted, source_commit)
     if not files:
         raise ValueError("Не найдено доступных текстовых файлов. Проверь ветку и раздел «Файлы для анализа».")
     auth_key = os.environ.get("GIGACHAT_AUTH_KEY", "")

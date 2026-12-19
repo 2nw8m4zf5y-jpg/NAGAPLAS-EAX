@@ -2,7 +2,7 @@ name: NAGAPLAS EAX GigaChat Issue Runner
 
 on:
   push:
-    branches: [integration/gigachat-runner-migration, main]
+    branches: [integration/gigachat-runner-migration, engineering/ncves-gigachat-source-pin-fix-20261219, main]
   pull_request:
     types: [opened, synchronize, reopened]
   issues:

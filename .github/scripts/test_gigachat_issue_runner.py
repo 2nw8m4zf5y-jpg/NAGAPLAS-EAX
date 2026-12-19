@@ -3008,36 +3008,56 @@ Independent semantic acceptance has not been issued.
 
 
 class SourceRevisionPinTests(unittest.TestCase):
-    def test_same_repository_uses_exact_workflow_event_sha_without_fetching_branch(self):
-        event_sha = "a" * 40
+    REPOSITORY = "2nw8m4zf5y-jpg/NAGAPLAS-EAX"
+    REF = "engineering/ncves-ph00-runner-fix-20261219"
+
+    def test_same_repository_uses_explicit_audit_commit_not_issue_event_sha(self):
+        source_sha = "b" * 40
         with patch.object(runner.subprocess, "run") as run:
-            resolved = runner.resolve_source_sha("2nw8m4zf5y-jpg/NAGAPLAS-EAX", "engineering/ncves-ph00-runner-fix-20261219", "2nw8m4zf5y-jpg/NAGAPLAS-EAX", event_sha)
-        self.assertEqual(event_sha, resolved)
+            resolved = runner.resolve_source_sha(self.REPOSITORY, self.REF, self.REPOSITORY, source_sha)
+        self.assertEqual(source_sha, resolved)
         commands = [call.args[0] for call in run.call_args_list]
-        self.assertIn(["git", "check-ref-format", "--branch", "engineering/ncves-ph00-runner-fix-20261219"], commands)
-        self.assertIn(["git", "cat-file", "-e", event_sha + "^{commit}"], commands)
-        self.assertFalse(any(command[:2] == ["git", "fetch"] for command in commands))
+        self.assertIn(["git", "check-ref-format", "--branch", self.REF], commands)
+        self.assertIn(["git", "fetch", "--no-tags", "origin", source_sha], commands)
+        self.assertIn(["git", "cat-file", "-e", source_sha + "^{commit}"], commands)
+        self.assertFalse(any("GITHUB_SHA" in str(command) for command in commands))
 
-    def test_same_repository_rejects_missing_or_malformed_event_sha(self):
-        for event_sha in ("", "deadbeef", "g" * 40):
-            with self.subTest(event_sha=event_sha):
+    def test_same_repository_without_explicit_commit_fetches_requested_branch(self):
+        branch_sha = "c" * 40
+        with patch.object(runner.subprocess, "run") as run:
+            run.side_effect = [None, None, type("Completed", (), {"stdout": branch_sha})()]
+            resolved = runner.resolve_source_sha(self.REPOSITORY, self.REF, self.REPOSITORY)
+        self.assertEqual(branch_sha, resolved)
+        commands = [call.args[0] for call in run.call_args_list]
+        self.assertIn(["git", "fetch", "--no-tags", "--depth=1", "origin", self.REF], commands)
+        self.assertIn(["git", "rev-parse", "FETCH_HEAD"], commands)
+
+    def test_same_repository_rejects_malformed_explicit_commit(self):
+        for source_sha in ("deadbeef", "g" * 40):
+            with self.subTest(source_sha=source_sha):
                 with patch.object(runner.subprocess, "run"):
-                    with self.assertRaisesRegex(ValueError, "GITHUB_SHA"):
-                        runner.resolve_source_sha("2nw8m4zf5y-jpg/NAGAPLAS-EAX", "engineering/ncves-ph00-runner-fix-20261219", "2nw8m4zf5y-jpg/NAGAPLAS-EAX", event_sha)
+                    with self.assertRaisesRegex(ValueError, "AUDIT_COMMIT"):
+                        runner.resolve_source_sha(self.REPOSITORY, self.REF, self.REPOSITORY, source_sha)
 
-    def test_external_repository_still_fetches_the_explicit_ref(self):
+    def test_external_repository_uses_explicit_source_commit(self):
+        external = "2nw8m4zf5y-jpg/Bimob"
+        source_sha = "d" * 40
+        with patch.object(runner.subprocess, "run") as run:
+            resolved = runner.resolve_source_sha(external, self.REF, self.REPOSITORY, source_sha)
+        self.assertEqual(source_sha, resolved)
+        commands = [call.args[0] for call in run.call_args_list]
+        self.assertIn(["git", "fetch", "--no-tags", "https://github.com/" + external + ".git", source_sha], commands)
+        self.assertIn(["git", "cat-file", "-e", source_sha + "^{commit}"], commands)
+
+    def test_external_repository_still_fetches_explicit_ref_without_source_commit(self):
         external = "2nw8m4zf5y-jpg/Bimob"
         with patch.object(runner.subprocess, "run") as run:
-            run.side_effect = [
-                None,
-                None,
-                type("Completed", (), {"stdout": "b" * 40})()
-            ]
-            resolved = runner.resolve_source_sha(external, "engineering/ncves-ph00-runner-fix-20261219", "2nw8m4zf5y-jpg/NAGAPLAS-EAX", "a" * 40)
+            run.side_effect = [None, type("Completed", (), {"stdout": "b" * 40})()]
+            resolved = runner.resolve_source_sha(external, self.REF, self.REPOSITORY)
         self.assertEqual("b" * 40, resolved)
         commands = [call.args[0] for call in run.call_args_list]
         self.assertIn(["git", "fetch", "--no-tags", "--depth=1",
-                       "https://github.com/" + external + ".git", "engineering/ncves-ph00-runner-fix-20261219"], commands)
+                       "https://github.com/" + external + ".git", self.REF], commands)
 
 
 class ModeSelectionTests(unittest.TestCase):
@@ -3073,6 +3093,37 @@ class ModeSelectionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             runner.target_repository("SOURCE_REPOSITORY: https://example.com/repo")
     
+    def test_audit_commit_field_is_parsed_as_exact_sha(self):
+        source_sha = "f" * 40
+        self.assertEqual(source_sha, runner.target_commit("AUDIT_COMMIT: " + source_sha))
+        self.assertEqual(source_sha, runner.target_commit("SOURCE_COMMIT: " + source_sha))
+        self.assertIsNone(runner.target_commit("ordinary issue"))
+
+    def test_duplicate_or_malformed_audit_commit_fields_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "AUDIT_COMMIT"):
+            runner.target_commit("AUDIT_COMMIT: " + "a" * 40 + "\nSOURCE_COMMIT: " + "b" * 40)
+        with self.assertRaisesRegex(ValueError, "AUDIT_COMMIT"):
+            runner.target_commit("AUDIT_COMMIT: deadbeef")
+
+    def test_issue_181_explicit_file_scope_contains_all_five_python_adapters(self):
+        body = "\n".join([
+            "GIGACHAT_MODE: implementation_review",
+            "SOURCE_REPOSITORY: 2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+            "branch: engineering/ncves-ph00-runner-fix-20261219",
+            "AUDIT_COMMIT: " + "f9fd883f70aaed50998d93e44d3c20d7d2971d83",
+            "## FILES TO ANALYZE",
+            "- ncves/roadmap-rev03/functional_runner.py",
+            "- ncves/roadmap-rev03/adapters/dep01.py",
+            "- ncves/roadmap-rev03/adapters/ncgs_obligation.py",
+            "- ncves/roadmap-rev03/adapters/ncgs_review.py",
+            "- ncves/roadmap-rev03/adapters/remaining.py",
+            "/gigachat analyze"
+        ])
+        wanted = runner.contract_scope_paths("implementation_review", body)
+        self.assertEqual(5, len(wanted))
+        self.assertTrue(all(runner.allowed(path) for path in wanted))
+        self.assertEqual("f9fd883f70aaed50998d93e44d3c20d7d2971d83", runner.target_commit(body))
+
     def test_default_mode_preserves_implementation_review(self):
         self.assertEqual("implementation_review", runner.requested_mode("ordinary issue"))
 
