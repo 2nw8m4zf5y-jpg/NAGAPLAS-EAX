@@ -60,3 +60,24 @@ This record does not claim GigaChat has independently verified NCVES.
 - Bridge syntax and full `.github/scripts` regression suite passed in the fallback workflow before the GigaChat call.
 - GigaChat received `functional_runner.py` in full (local numbered lines 0001–0341) and the artifact-integrity review document. It returned NO FINDINGS for the core runner review.
 - Runtime tests were NOT EXECUTED by GigaChat; no per-case oracle verdicts were issued. This is a bounded source review only, not functional acceptance or 250-case independent verification.
+
+
+## 6. Correction: branch allowlist versus default-branch control plane
+
+The earlier statement in §2 that commit 8406292 added Python support to the working-branch allowlist was inaccurate. Exact source comparison establishes:
+
+- At prior branch HEAD `502717e81e6a0cfa12d8956cc74e5b66924ecce6`, the feature-branch `allowed()` already included `.py`.
+- The default-branch `main` runner at control-plane SHA `65627f204275f984e2b133f7a7e912062b7a4a4c` did not include `.py`.
+- Normal Issue workflows execute the runner from `main`; the fallback workflow checks out the selected NCVES working branch. The default workflow therefore excluded Python files even though the feature-branch runner allowed them.
+- Commit `8406292e8f1cdd4ca3408a87d1d52ea93af455ab` added a redundant duplicate `.py` suffix and regression coverage, while the meaningful input-capacity change was raising `MAX_FILE_CHARS` from 16,000 to 30,000.
+- Commit `a89ca2cd276c8201b7d04c0387c5cfc72e6322d7` raised the per-file cap to 60,000, sufficient for the 56,790-character numbered source of `adapters/remaining.py`.
+
+The redundant trailing `.py` entry is removed in this successor commit. The original source-transport issue is attributed to the default-main versus feature-branch runner difference, not absence of `.py` in the feature branch.
+
+## 7. GigaChat remaining-adapter attempt
+
+- Fallback Run #39 / ID `50446319870` executed on branch commit `a89ca2cd276c8201b7d04c0387c5cfc72e6322d7`.
+- The workflow transmitted both `adapters/remaining.py` and the artifact-integrity review document. The numbered Python source fit under the 60,000-character per-file cap.
+- GigaChat-2 returned a generic 317-token response without any exact source citation. The quality gate rejected it with `NO_EXACT_SOURCE_CITATIONS`; no report was accepted.
+- Diagnostic artifact ID `17292752151`, ZIP SHA-256 `e199cd990731bf47c12bcd4b4d7764bc19e9d3e1e7035c49ccda6d3d43c74d55`.
+- No findings or no-findings verdict from this attempt are accepted. Runtime tests and independent per-case verdicts remain NOT ISSUED by GigaChat.
