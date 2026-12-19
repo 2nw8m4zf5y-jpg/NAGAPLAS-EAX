@@ -53,8 +53,9 @@ def build_issue_event(issue: dict, repository: str, actor: str, expected_branch:
         raise ValueError("issue SOURCE_REPOSITORY must equal the authenticated EAX repository")
     if target_ref(body) != expected_branch:
         raise ValueError("issue branch must equal the exact branch that triggered this fallback")
-    if requested_mode(body) != "implementation_review":
-        raise ValueError("NCVES fallback accepts implementation_review only")
+    # requested_mode validates the explicit allowlist (implementation_review or contract_review).
+    # Contract reviews remain read-only and require the same owner, branch and explicit file-list checks.
+    requested_mode(body)
 
     paths = requested_paths(body)
     if not paths or len(paths) > MAX_FILES:

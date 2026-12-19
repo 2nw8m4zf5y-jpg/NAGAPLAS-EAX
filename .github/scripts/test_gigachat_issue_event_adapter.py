@@ -91,8 +91,13 @@ class OwnerIssueEventTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_issue_event(issue, REPOSITORY, OWNER, BRANCH)
 
-    def test_rejects_wrong_analysis_mode(self):
+    def test_accepts_contract_review_mode_for_owner_issue(self):
         issue = issue_payload(body=BODY.replace("implementation_review", "contract_review"))
+        event = build_issue_event(issue, REPOSITORY, OWNER, BRANCH)
+        self.assertEqual("contract_review", runner.requested_mode(event["issue"]["body"]))
+
+    def test_rejects_unsupported_analysis_mode(self):
+        issue = issue_payload(body=BODY.replace("implementation_review", "unsupported_review"))
         with self.assertRaises(ValueError):
             build_issue_event(issue, REPOSITORY, OWNER, BRANCH)
 
