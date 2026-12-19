@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 from typing import Any
@@ -41,6 +42,24 @@ def validate_fixture_authority_binding(record: dict[str, Any], binding: dict[str
     return errors
 
 
+def validate_report_execution_context(report: dict[str, Any], expected_host_context: dict[str, Any] | None) -> list[str]:
+    """Bind the report to the actual GitHub Actions run, not only to self-consistent evidence."""
+    if expected_host_context is None:
+        return []
+    report_context = report.get("execution_context")
+    if not isinstance(report_context, dict):
+        return ["functional report execution_context is missing or malformed"]
+    errors: list[str] = []
+    fields = ("repository", "ref", "ref_name", "commit_sha", "host_run_id", "run_attempt")
+    for field in fields:
+        expected = expected_host_context.get(field)
+        if not isinstance(expected, str) or not expected.strip():
+            errors.append(f"expected host execution context.{field} is missing")
+        elif report_context.get(field) != expected:
+            errors.append(f"report execution_context.{field} differs from actual host workflow run")
+    return errors
+
+
 def validate_evidence_execution_context(row: dict[str, Any], evidence: dict[str, Any],
                                         report: dict[str, Any]) -> list[str]:
     errors: list[str] = []
@@ -72,6 +91,11 @@ def validate_evidence_execution_context(row: dict[str, Any], evidence: dict[str,
     execution_id = evidence_context.get("execution_id")
     if not isinstance(execution_id, str) or not execution_id.strip():
         errors.append("evidence execution_context.execution_id is missing")
+    row_execution_id = row.get("execution_id")
+    if not isinstance(row_execution_id, str) or not row_execution_id.strip():
+        errors.append("result row execution_id is missing")
+    elif execution_id != row_execution_id:
+        errors.append("evidence execution_id differs from its functional report result row")
     return errors
 
 
@@ -142,8 +166,11 @@ def safe_file(root: Path, relative: str, label: str) -> Path:
         raise ValueError(f"{label}: file missing or outside root: {relative}")
     return resolved
 
-def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path: Path, register_path: Path, fixture_authority_path: Path, expected_count: int = EXPECTED_COUNT) -> dict[str, Any]:
+def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path: Path, register_path: Path, fixture_authority_path: Path, expected_count: int = EXPECTED_COUNT, expected_host_context: dict[str, Any] | None = None) -> dict[str, Any]:
     report = json.loads(report_path.read_text(encoding="utf-8"))
+    host_context_errors = validate_report_execution_context(report, expected_host_context)
+    if host_context_errors:
+        raise ValueError("; ".join(host_context_errors))
     manifest_bytes = manifest_path.read_bytes()
     manifest = json.loads(manifest_bytes.decode("utf-8"))
     manifest_identity_errors = validate_manifest_identity(report, manifest_bytes, manifest)
@@ -341,7 +368,16 @@ def main() -> int:
     manifest_path = safe_file(root, args.manifest, "active manifest")
     register_path = safe_file(root, args.register, "frozen register")
     fixture_authority_path = safe_file(root, args.fixture_authority_manifest, "fixture authority manifest")
-    result = verify(root, report_path, fixture_root, manifest_path, register_path, fixture_authority_path)
+    expected_host_context = {
+        "repository": os.environ.get("GITHUB_REPOSITORY"),
+        "ref": os.environ.get("GITHUB_REF"),
+        "ref_name": os.environ.get("GITHUB_REF_NAME"),
+        "commit_sha": os.environ.get("GITHUB_SHA"),
+        "host_run_id": os.environ.get("GITHUB_RUN_ID"),
+        "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+    }
+    result = verify(root, report_path, fixture_root, manifest_path, register_path, fixture_authority_path,
+                    expected_host_context=expected_host_context)
     output = safe_file(root, args.output, "output") if (root / args.output).exists() else (root / args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     data = (json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
