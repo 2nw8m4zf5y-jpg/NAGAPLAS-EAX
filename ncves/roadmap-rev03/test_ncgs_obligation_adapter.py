@@ -24,7 +24,7 @@ class NCGSObligationObservationTests(unittest.TestCase):
             paths = build_fixtures(ROOT, fixture_root)
             self.assertEqual(len(paths), 138)
             register = json.loads((ROADMAP / "NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json").read_text(encoding="utf-8"))
-            binding = {"adapter": {"module": "adapters.ncgs_obligation", "callable": "observe_ncgs_obligation"}, "oracle": None}
+            binding = {"adapter": {"module": "adapters.ncgs_obligation", "callable": "observe_ncgs_obligation"}, "execution_class": "SOURCE_CAPTURE_ONLY", "oracle": None}
             records = [item for item in register["tests"] if item["test_id"].startswith("NCVES-RM-NCGS-OBL-")]
             self.assertEqual(len(records), 138)
             for record in records:

@@ -3,6 +3,8 @@ from verify_level2_artifact_replay import (
     compare_expected_subset,
     git_blob_sha,
     validate_manifest_identity,
+    validate_fixture_authority_binding,
+    validate_evidence_execution_context,
 )
 
 class Level2ExpectedObservationReplayTests(unittest.TestCase):
@@ -56,6 +58,64 @@ class Level2ExpectedObservationReplayTests(unittest.TestCase):
         expected = {"items": [{"id": "A", "value": True}, {"id": "B", "value": 2}]}
         actual = {"items": [{"id": "A", "value": True, "extra": 1}, {"id": "B", "value": 2.0}]}
         self.assertEqual(compare_expected_subset(expected, actual), [])
+
+
+    def _fixture_case(self):
+        record = {"test_id": "CASE-001", "fixture": "fixtures/register-reference.json"}
+        binding = {"test_id": "CASE-001", "fixture_path_override": "fixtures/canonical.json"}
+        authority = {"test_id": "CASE-001", "fixture_reference": record["fixture"],
+                     "fixture_path": binding["fixture_path_override"], "fixture_file_sha256": "a" * 64}
+        evidence = {"fixture_reference": record["fixture"], "fixture_path_used": binding["fixture_path_override"],
+                    "fixture_file_sha256": "a" * 64, "fixture_authority_manifest_sha256": "b" * 64}
+        return record, binding, authority, evidence
+
+    def test_f017_rejects_alternate_fixture_path_even_with_self_consistent_evidence(self):
+        record, binding, authority, evidence = self._fixture_case()
+        evidence["fixture_path_used"] = "fixtures/alternate-same-case.json"
+        errors = validate_fixture_authority_binding(record, binding, authority, evidence, "c" * 64, "b" * 64)
+        self.assertTrue(any("canonical register/manifest selection" in item for item in errors))
+
+    def test_f017_rejects_fixture_byte_substitution_after_evidence_digest_recalculation(self):
+        record, binding, authority, evidence = self._fixture_case()
+        evidence["fixture_file_sha256"] = "c" * 64
+        errors = validate_fixture_authority_binding(record, binding, authority, evidence, "c" * 64, "b" * 64)
+        self.assertTrue(any("trusted fixture authority" in item for item in errors))
+
+    def _execution_case(self):
+        context = {"repository": "owner/repo", "ref": "refs/heads/branch", "ref_name": "branch",
+                   "commit_sha": "1" * 40, "run_attempt": "1", "host_run_id": "123", "run_id": "ncves-run-001"}
+        report = {"run_id": "ncves-run-001", "execution_context": context}
+        row = {"run_id": "ncves-run-001"}
+        evidence = {"run_id": "ncves-run-001", "baseline_commit_sha": "1" * 40,
+                    "execution_context": {**context, "execution_id": "ncves-run-001-1-case"}}
+        return row, evidence, report
+
+    def test_f018_rejects_evidence_from_another_commit(self):
+        row, evidence, report = self._execution_case()
+        evidence["baseline_commit_sha"] = "2" * 40
+        errors = validate_evidence_execution_context(row, evidence, report)
+        self.assertTrue(any("baseline_commit_sha" in item for item in errors))
+
+    def test_f018_rejects_stale_execution_context_commit_and_run(self):
+        row, evidence, report = self._execution_case()
+        evidence["execution_context"]["commit_sha"] = "2" * 40
+        evidence["execution_context"]["host_run_id"] = "999"
+        errors = validate_evidence_execution_context(row, evidence, report)
+        self.assertTrue(any("commit_sha" in item for item in errors))
+        self.assertTrue(any("host_run_id" in item for item in errors))
+
+    def test_f018_rejects_evidence_from_a_different_functional_run(self):
+        row, evidence, report = self._execution_case()
+        evidence["run_id"] = "ncves-old-run"
+        evidence["execution_context"]["run_id"] = "ncves-old-run"
+        errors = validate_evidence_execution_context(row, evidence, report)
+        self.assertTrue(any("run_id differs" in item for item in errors))
+
+    def test_f018_rejects_missing_report_source_or_run_identity(self):
+        row, evidence, report = self._execution_case()
+        del report["execution_context"]["repository"]
+        errors = validate_evidence_execution_context(row, evidence, report)
+        self.assertTrue(any("repository is missing" in item for item in errors))
 
 if __name__ == "__main__":
     unittest.main()
