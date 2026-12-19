@@ -76,7 +76,7 @@ class FunctionalRunnerTests(unittest.TestCase):
    self.assertEqual(adapter["disposition"],"BLOCKED")
    self.assertEqual(adapter["error_code"],"ADAPTER_EXECUTION_ERROR")
    self.assertIn("adapter binding does not match",adapter["reason"])
- def test_all_60_manifest_source_pins_are_covered_by_workflow_path_filters(self):
+ def test_all_59_manifest_source_pins_are_covered_by_workflow_path_filters(self):
   root=Path(__file__).resolve().parents[2]
   manifest=json.loads((Path(__file__).resolve().parent/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.29.json").read_text(encoding="utf-8"))
   workflow_path=root/".github/workflows/ncves-rev03-preflight.yml"
@@ -89,7 +89,7 @@ class FunctionalRunnerTests(unittest.TestCase):
    patterns.append(line[8:].strip().strip(chr(34)).strip(chr(39)))
   pinned=[]
   for group in ("implementation_source_pins","regression_test_source_pins","execution_configuration_source_pins"): pinned.extend(manifest[group].keys())
-  self.assertEqual(len(pinned),60)
+  self.assertEqual(len(pinned),59)
   self.assertEqual(manifest["execution_configuration_source_pins"][".github/workflows/ncves-rev03-preflight.yml"],runner.git_blob_sha(workflow_path.read_bytes()))
   self.assertIn("runs-on: ubuntu-latest",workflow)
   self.assertIn("Validate NCVES Python syntax",workflow)
