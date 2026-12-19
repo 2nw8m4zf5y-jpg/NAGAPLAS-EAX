@@ -2709,8 +2709,8 @@ def semantic_case_output_issues(answer_text, files):
                 line_text = prefix.group(2)
                 is_canonical_source = "CANONICAL_SOURCE" in line_text
                 if is_canonical_source:
-                    line_text = re.sub(r"^CANONICAL_SOURCE\\s*\\|\\s*", "", line_text)
-                    line_text = re.sub(r"^Canonical NCGS(?: source)? line \\d+:\\s*", "", line_text)
+                    line_text = re.sub(r"^CANONICAL_SOURCE\s*\|\s*", "", line_text)
+                    line_text = re.sub(r"^Canonical NCGS(?: source)? line \d+:\s*", "", line_text)
                     canonical_source_lines.add(local_number)
                 numbered[local_number] = line_text
         source_by_name[basename] = (numbered, canonical_source_lines)
