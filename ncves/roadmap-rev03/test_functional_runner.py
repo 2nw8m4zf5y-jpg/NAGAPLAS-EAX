@@ -271,7 +271,7 @@ class FunctionalRunnerTests(unittest.TestCase):
   root=Path(__file__).resolve().parent
   register=json.loads((root/"NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json").read_text(encoding="utf-8"))
   record=next(x for x in register["tests"] if x["test_id"]=="NCVES-RM-DEP-01")
-  binding={"adapter":{"module":"adapters.dep01","callable":"observe_dep01"}}
+  binding={"adapter":{"module":"adapters.dep01","callable":"observe_dep01"},"execution_class":"SUT_EXECUTED"}
   with tempfile.TemporaryDirectory() as directory:
    result=runner.execute_case(record,root,binding,Path(directory))
    self.assertEqual(result["functional_execution"],"EXECUTED")
