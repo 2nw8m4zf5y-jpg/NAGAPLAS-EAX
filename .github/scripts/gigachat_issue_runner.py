@@ -2772,7 +2772,6 @@ def semantic_case_output_issues(answer_text, files, issue_body=""):
             expected_part, expected_first, expected_last = required_citation.groups()
             if (part, first, last) != (expected_part, int(expected_first), int(expected_last)):
                 issues.append("SEMANTIC_CASE_CITATION_DOES_NOT_MATCH_ISSUE_REQUIREMENT:" + atom_id)
-                continue
         if not any(line_no in canonical_source_lines for line_no in range(first, last + 1)):
             issues.append("SEMANTIC_CASE_CITATION_NOT_CANONICAL_SOURCE:" + atom_id)
             continue
