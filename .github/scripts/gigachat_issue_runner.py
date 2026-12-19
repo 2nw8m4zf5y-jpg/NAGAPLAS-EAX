@@ -72,14 +72,14 @@ CONTRACT_SYSTEM = (
 SEMANTIC_CASE_SYSTEM = (
     "Ты независимый read-only семантический аудитор NAGAPLAS. Режим SEMANTIC_CASE_REVIEW предназначен для одного source-only NCVES case, а не для ADR-006 contract review и не для проверки реализации. Анализируй только один case ID и только фактически переданные файлы. "
     "Для каждого atom отдельно оцени точность извлечения, нормативную силу, субъект, actor, action, scope, applicability, conditions и exceptions. Разделяй буквальные факты источника и инженерную интерпретацию. "
-    "Если источник использует lowercase формулировку, а нормативные keywords определены uppercase, не выдумывай case-sensitive или case-insensitive правило: укажи UNDERSPECIFIED, если источник прямо не определяет equivalence. "
+    "Если источник использует lowercase формулировку, а нормативные keywords определены uppercase, не выдумывай case-sensitive или case-insensitive правило: укажи UNDERSPECIFIED, если источник прямо не определяет equivalence. Не утверждай, что lowercase и uppercase эквивалентны, без прямого правила в переданном источнике. "
     "Отсутствие названного human/role actor не является дефектом само по себе, если переданный источник не требует такого actor. Различай грамматический subject и accountable role. "
     "Два разных предложения могут быть defensibly разделены на derived engineering atoms; не требуй, чтобы источник сам предписывал atomization. Не выдавай engineering roadmap mapping за canonical mandate. "
     "Не выдумывай требования, source text, approval, owner decisions, phase/gate activation, implementation status или test results. Не заявляй о выполненных тестах. "
     "Используй ровно семь заголовков H2 в таком порядке: ## CASE IDENTITY; ## SOURCE COVERAGE; ## ATOM-BY-ATOM REVIEW; ## SEMANTIC ANALYSIS; ## MAPPING AND APPLICABILITY; ## FINAL VERDICT; ## LIMITATIONS. "
     "В ## ATOM-BY-ATOM REVIEW используй ровно один H3 заголовок для каждого atom, например ### NCGS-REQ-0005. Не создавай severity headings, findings IDs или общий FINDINGS раздел. "
     "Под каждым atom heading выведи ровно одну строку Status: SUPPORTED или Status: CONTRADICTED или Status: INSUFFICIENT; затем ровно одну Citation: PART-NNN.md:NNNN-NNNN; затем ровно одну отдельную строку ЦИТАТА: «дословный непрерывный фрагмент из указанного диапазона»; затем краткий Rationale. "
-    "Цитируй четырёхзначные префиксы local lines переданного PART, а не физические номера строк файла и не номера строк полного canonical document. Citation range не более десяти соседних local lines, quote должен буквально находиться внутри диапазона. "
+    "Цитируй только строки, помеченные CANONICAL_SOURCE в переданном PART; не цитируй derived atom text, metadata или roadmap mapping. Используй четырёхзначные префиксы local lines, а не физические номера строк файла и не номера строк полного canonical document. Citation range не более десяти соседних local lines, quote должен буквально находиться внутри диапазона. "
     "В ## SEMANTIC ANALYSIS отдельно ответь о normative strength, subject, actor, conditions и exceptions. В ## MAPPING AND APPLICABILITY отдели canonical source scope от engineering mapping. "
     "В ## FINAL VERDICT выведи ровно одну строку Overall verdict: SUPPORTED или Overall verdict: CONTRADICTED или Overall verdict: INSUFFICIENT. "
     "В ## LIMITATIONS выведи две отдельные строки буквально: Runtime tests NOT EXECUTED; Normative/owner acceptance NOT ISSUED. Отвечай по-русски, кратко и предметно."
@@ -2648,7 +2648,7 @@ def implementation_review_quality_issues(answer_text, finish_reason, files):
 
 def normalize_semantic_case_report(answer_text):
     """Fill truly empty severity sections without inventing findings."""
-    text = answer_text or ""
+    text = re.sub(r"(?m)^###\s+###\s+", "### ", answer_text or "")
     matches = list(re.finditer(r"(?m)^###\s+(BLOCKER|MAJOR|MINOR|OBSERVATION)[ \t]*$", text))
     for index in range(len(matches) - 1, -1, -1):
         match = matches[index]
@@ -2692,11 +2692,15 @@ def semantic_case_output_issues(answer_text, files):
     for path, numbered_text in files:
         basename = os.path.basename(path)
         numbered = {}
+        canonical_source_lines = set()
         for line in numbered_text.splitlines():
             prefix = re.match(r"^(\d{4})\s*\|\s*(.*)$", line)
             if prefix:
-                numbered[int(prefix.group(1))] = prefix.group(2)
-        source_by_name[basename] = numbered
+                local_number = int(prefix.group(1))
+                numbered[local_number] = prefix.group(2)
+                if "CANONICAL_SOURCE" in prefix.group(2):
+                    canonical_source_lines.add(local_number)
+        source_by_name[basename] = (numbered, canonical_source_lines)
     source_coverage = sections.get("SOURCE COVERAGE", "")
     for path, _ in files:
         if os.path.basename(path) not in source_coverage:
@@ -2737,9 +2741,12 @@ def semantic_case_output_issues(answer_text, files):
         if last < first or last - first + 1 > 10:
             issues.append("SEMANTIC_CASE_CITATION_RANGE_INVALID:" + atom_id)
             continue
-        source_lines = source_by_name[part]
+        source_lines, canonical_source_lines = source_by_name[part]
         if any(line_no not in source_lines for line_no in range(first, last + 1)):
             issues.append("SEMANTIC_CASE_CITATION_OUTSIDE_LOCAL_MANIFEST:" + atom_id)
+            continue
+        if not any(line_no in canonical_source_lines for line_no in range(first, last + 1)):
+            issues.append("SEMANTIC_CASE_CITATION_NOT_CANONICAL_SOURCE:" + atom_id)
             continue
         cited_text = " ".join(source_lines[line_no] for line_no in range(first, last + 1))
         quote = re.sub(r"\s+", " ", quotes[0].group(1)).strip()
@@ -2757,6 +2764,37 @@ def semantic_case_output_issues(answer_text, files):
     limitations = sections.get("LIMITATIONS", "").lower()
     if "runtime tests not executed" not in limitations or "normative/owner acceptance not issued" not in limitations:
         issues.append("SEMANTIC_CASE_LIMITATIONS_MISSING")
+    all_source_text = " ".join(
+        line for numbered, _canonical in source_by_name.values()
+        for line in numbered.values()
+    )
+    has_lowercase_must_not = re.search(r"(?<![A-Z])must not(?![A-Z])", all_source_text) is not None
+    has_uppercase_must_not = re.search(r"\bMUST NOT\b", all_source_text) is not None
+    explicit_case_rule = re.search(
+        r"case[- ](?:in)?sensitive|case equivalence|regardless of case|case does not matter|"
+        r"независимо от регистра|регистронезависим|регистр\w* не влияет",
+        all_source_text,
+        re.IGNORECASE
+    ) is not None
+    semantic_analysis = sections.get("SEMANTIC ANALYSIS", "")
+    positive_equivalence = re.search(
+        r"(?:lowercase|строчн\w*).{0,100}(?:эквивалент|equivalent)",
+        semantic_analysis,
+        re.IGNORECASE
+    ) is not None
+    if has_lowercase_must_not and has_uppercase_must_not and not explicit_case_rule:
+        if positive_equivalence:
+            issues.append("SEMANTIC_CASE_UNSUPPORTED_CASE_EQUIVALENCE")
+        for atom_match in atom_matches:
+            atom_id = atom_match.group(1)
+            block_end = atom_matches[atom_matches.index(atom_match) + 1].start() if atom_matches.index(atom_match) + 1 < len(atom_matches) else len(atom_section)
+            block = atom_section[atom_match.end():block_end]
+            quote_match = quote_pattern.search(block)
+            status_match = re.search(r"(?im)^\s*Status:\s*(SUPPORTED|CONTRADICTED|INSUFFICIENT)\s*$", block)
+            if quote_match and re.search(r"(?<![A-Z])must not(?![A-Z])", quote_match.group(1)) and status_match and status_match.group(1) != "INSUFFICIENT":
+                issues.append("SEMANTIC_CASE_LOWERCASE_MUST_NOT_ATOM_NOT_INSUFFICIENT:" + atom_id)
+        if len(verdicts) == 1 and verdicts[0] != "INSUFFICIENT":
+            issues.append("SEMANTIC_CASE_VERDICT_OVERRIDES_UNSPECIFIED_CASE_RULE")
     return list(dict.fromkeys(issues))
 
 
