@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 from typing import Any
 
 EXPECTED_COUNT = 250
@@ -13,6 +14,66 @@ CLASS_TO_OBSERVATION = {
     "CONTROL_OBSERVED": "CONTROL_OBSERVATION",
     "SOURCE_CAPTURE_ONLY": "SOURCE_CAPTURE",
 }
+
+def validate_fixture_authority_binding(record: dict[str, Any], binding: dict[str, Any],
+                                       authority: dict[str, Any], evidence: dict[str, Any],
+                                       actual_fixture_sha256: str,
+                                       authority_manifest_sha256: str) -> list[str]:
+    errors: list[str] = []
+    expected_reference = record.get("fixture")
+    expected_path = binding.get("fixture_path_override", expected_reference)
+    if authority.get("fixture_reference") != expected_reference:
+        errors.append("fixture authority reference differs from frozen register")
+    if authority.get("fixture_path") != expected_path:
+        errors.append("fixture authority path differs from frozen register/manifest selection")
+    if evidence.get("fixture_reference") != expected_reference:
+        errors.append("evidence fixture_reference differs from frozen register")
+    if evidence.get("fixture_path_used") != expected_path:
+        errors.append("evidence fixture_path_used differs from canonical register/manifest selection")
+    if evidence.get("fixture_path_used") != authority.get("fixture_path"):
+        errors.append("evidence fixture path differs from trusted fixture authority")
+    if evidence.get("fixture_file_sha256") != authority.get("fixture_file_sha256"):
+        errors.append("evidence fixture digest differs from trusted fixture authority")
+    if actual_fixture_sha256 != authority.get("fixture_file_sha256"):
+        errors.append("fixture bytes differ from trusted fixture authority")
+    if evidence.get("fixture_authority_manifest_sha256") != authority_manifest_sha256:
+        errors.append("evidence fixture-authority manifest SHA-256 differs from report")
+    return errors
+
+
+def validate_evidence_execution_context(row: dict[str, Any], evidence: dict[str, Any],
+                                        report: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    report_context = report.get("execution_context")
+    if not isinstance(report_context, dict):
+        return ["functional report execution_context is missing or malformed"]
+    required = ("repository", "ref", "ref_name", "commit_sha", "run_attempt", "host_run_id", "run_id")
+    for field in required:
+        value = report_context.get(field)
+        if not isinstance(value, str) or not value.strip():
+            errors.append(f"report execution_context.{field} is missing")
+    if not isinstance(report_context.get("commit_sha"), str) or not re.fullmatch(r"[0-9a-f]{40}", report_context.get("commit_sha", "")):
+        errors.append("report execution_context.commit_sha is malformed")
+    report_run_id = report.get("run_id")
+    if not isinstance(report_run_id, str) or not report_run_id or report_context.get("run_id") != report_run_id:
+        errors.append("report run_id differs from report execution_context.run_id")
+    if row.get("run_id") != report_run_id:
+        errors.append("result row run_id differs from functional report run_id")
+    if evidence.get("run_id") != report_run_id:
+        errors.append("evidence run_id differs from functional report run_id")
+    if evidence.get("baseline_commit_sha") != report_context.get("commit_sha"):
+        errors.append("evidence baseline_commit_sha differs from exact report source commit")
+    evidence_context = evidence.get("execution_context")
+    if not isinstance(evidence_context, dict):
+        return errors + ["evidence execution_context is missing or malformed"]
+    for field in ("repository", "ref", "ref_name", "commit_sha", "run_attempt", "host_run_id", "run_id"):
+        if evidence_context.get(field) != report_context.get(field):
+            errors.append(f"evidence execution_context.{field} differs from functional report")
+    execution_id = evidence_context.get("execution_id")
+    if not isinstance(execution_id, str) or not execution_id.strip():
+        errors.append("evidence execution_context.execution_id is missing")
+    return errors
+
 
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
@@ -81,7 +142,7 @@ def safe_file(root: Path, relative: str, label: str) -> Path:
         raise ValueError(f"{label}: file missing or outside root: {relative}")
     return resolved
 
-def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path: Path) -> dict[str, Any]:
+def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path: Path, register_path: Path, fixture_authority_path: Path, expected_count: int = EXPECTED_COUNT) -> dict[str, Any]:
     report = json.loads(report_path.read_text(encoding="utf-8"))
     manifest_bytes = manifest_path.read_bytes()
     manifest = json.loads(manifest_bytes.decode("utf-8"))
@@ -91,18 +152,57 @@ def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path
     actual_manifest_blob_sha = git_blob_sha(manifest_bytes)
     rows = report.get("results")
     bindings = manifest.get("bindings")
-    if not isinstance(rows, list) or len(rows) != EXPECTED_COUNT:
-        raise ValueError(f"functional report must contain exactly {EXPECTED_COUNT} result rows")
-    if not isinstance(bindings, list) or len(bindings) != EXPECTED_COUNT:
-        raise ValueError(f"active manifest must contain exactly {EXPECTED_COUNT} bindings")
+    if not isinstance(rows, list) or len(rows) != expected_count:
+        raise ValueError(f"functional report must contain exactly {expected_count} result rows")
+    if not isinstance(bindings, list) or len(bindings) != expected_count:
+        raise ValueError(f"active manifest must contain exactly {expected_count} bindings")
     row_ids = [row.get("test_id") for row in rows]
     binding_ids = [item.get("test_id") for item in bindings]
-    if len(set(row_ids)) != EXPECTED_COUNT or len(set(binding_ids)) != EXPECTED_COUNT:
+    if len(set(row_ids)) != expected_count or len(set(binding_ids)) != expected_count:
         raise ValueError("duplicate or missing case IDs in report/manifest")
     if set(row_ids) != set(binding_ids):
         raise ValueError("functional report and active manifest case ID sets differ")
     if report.get("register_blob_sha") != manifest.get("successor_register_blob_sha"):
         raise ValueError("functional report register blob differs from active manifest")
+    register_bytes = register_path.read_bytes()
+    register = json.loads(register_bytes.decode("utf-8"))
+    register_blob_sha = git_blob_sha(register_bytes)
+    if register_blob_sha != report.get("register_blob_sha") or register_blob_sha != manifest.get("successor_register_blob_sha"):
+        raise ValueError("frozen register bytes do not match report and manifest register blob identity")
+    records = register.get("tests")
+    if not isinstance(records, list) or len(records) != expected_count:
+        raise ValueError(f"frozen register must contain exactly {expected_count} records")
+    record_ids = [item.get("test_id") for item in records]
+    if len(set(record_ids)) != expected_count or set(record_ids) != set(row_ids):
+        raise ValueError("frozen register and report case ID sets differ")
+    authority_bytes = fixture_authority_path.read_bytes()
+    authority_sha256 = sha256(authority_bytes)
+    if report.get("fixture_authority_manifest_sha256") != authority_sha256:
+        raise ValueError("fixture authority manifest SHA-256 differs from functional report")
+    authority_manifest = json.loads(authority_bytes.decode("utf-8"))
+    if authority_manifest.get("schema_revision") != "NCVES-FIXTURE-AUTHORITY-0.1":
+        raise ValueError("fixture authority schema revision is unsupported")
+    if authority_manifest.get("register_blob_sha") != register_blob_sha:
+        raise ValueError("fixture authority register blob differs from frozen register")
+    if authority_manifest.get("adapter_manifest_revision") != manifest.get("revision"):
+        raise ValueError("fixture authority manifest revision differs from active manifest")
+    if authority_manifest.get("adapter_manifest_blob_sha") != actual_manifest_blob_sha:
+        raise ValueError("fixture authority adapter manifest blob differs from active manifest")
+    report_context = report.get("execution_context")
+    authority_context = authority_manifest.get("execution_context")
+    if not isinstance(report_context, dict) or not isinstance(authority_context, dict):
+        raise ValueError("report/fixture authority execution context is missing")
+    for field in ("repository", "ref", "ref_name", "commit_sha", "host_run_id", "run_attempt"):
+        if authority_context.get(field) != report_context.get(field):
+            raise ValueError(f"fixture authority execution context {field} differs from report")
+    authority_entries = authority_manifest.get("fixtures")
+    if not isinstance(authority_entries, list) or len(authority_entries) != expected_count or authority_manifest.get("fixture_count") != expected_count:
+        raise ValueError(f"fixture authority manifest must contain exactly {expected_count} entries")
+    authority_ids = [item.get("test_id") for item in authority_entries if isinstance(item, dict)]
+    if len(authority_ids) != expected_count or len(set(authority_ids)) != expected_count or set(authority_ids) != set(record_ids):
+        raise ValueError("fixture authority case IDs differ from frozen register")
+    authority_by_id = {item["test_id"]: item for item in authority_entries}
+    record_by_id = {item["test_id"]: item for item in records}
     binding_by_id = {item["test_id"]: item for item in bindings}
     class_counts: dict[str, int] = {}
     per_case: list[dict[str, Any]] = []
@@ -112,6 +212,8 @@ def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path
     for row in rows:
         test_id = row["test_id"]
         binding = binding_by_id[test_id]
+        record = record_by_id[test_id]
+        authority = authority_by_id[test_id]
         case_errors: list[str] = []
         case_class = binding.get("execution_class")
         class_counts[case_class] = class_counts.get(case_class, 0) + 1
@@ -121,6 +223,7 @@ def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path
         evidence_bytes = evidence_path.read_bytes()
         evidence = json.loads(evidence_bytes.decode("utf-8"))
         evidence_hash = sha256(evidence_bytes)
+        case_errors.extend(validate_evidence_execution_context(row, evidence, report))
         if evidence_hash != row.get("evidence_sha256"):
             case_errors.append("evidence SHA-256 differs from report")
         if evidence.get("test_id") != test_id:
@@ -135,6 +238,7 @@ def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path
         fixture_bytes = fixture_path.read_bytes()
         fixture = json.loads(fixture_bytes.decode("utf-8"))
         fixture_hash = sha256(fixture_bytes)
+        case_errors.extend(validate_fixture_authority_binding(record, binding, authority, evidence, fixture_hash, authority_sha256))
         if fixture_hash != evidence.get("fixture_file_sha256"):
             case_errors.append("fixture SHA-256 differs from evidence")
         if fixture.get("test_id") != test_id:
@@ -186,7 +290,7 @@ def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path
     }
     if any(class_counts.get(key, 0) != value for key, value in expected_counts.items()):
         failures.append({"test_id": "REPORT_SUMMARY", "level2_replay": "FAIL", "errors": ["execution class summary differs"]})
-    if report.get("adapter_observation_count") != EXPECTED_COUNT or evidence_count != EXPECTED_COUNT:
+    if report.get("adapter_observation_count") != expected_count or evidence_count != expected_count:
         failures.append({"test_id": "REPORT_SUMMARY", "level2_replay": "FAIL", "errors": ["adapter/evidence count is not 250"]})
     if report.get("oracle_evaluated_count") != oracle_evaluations or report.get("functional_pass_count") != oracle_passes:
         failures.append({"test_id": "ORACLE_SUMMARY", "level2_replay": "FAIL", "errors": ["oracle summary differs from case rows"]})
@@ -225,13 +329,17 @@ def main() -> int:
     parser.add_argument("--report", required=True)
     parser.add_argument("--fixture-root", required=True)
     parser.add_argument("--manifest", required=True)
+    parser.add_argument("--register", required=True)
+    parser.add_argument("--fixture-authority-manifest", required=True)
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
     root = Path(args.repo_root).resolve()
     report_path = safe_file(root, args.report, "functional report")
     fixture_root = Path(args.fixture_root).resolve()
     manifest_path = safe_file(root, args.manifest, "active manifest")
-    result = verify(root, report_path, fixture_root, manifest_path)
+    register_path = safe_file(root, args.register, "frozen register")
+    fixture_authority_path = safe_file(root, args.fixture_authority_manifest, "fixture authority manifest")
+    result = verify(root, report_path, fixture_root, manifest_path, register_path, fixture_authority_path)
     output = safe_file(root, args.output, "output") if (root / args.output).exists() else (root / args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     data = (json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
