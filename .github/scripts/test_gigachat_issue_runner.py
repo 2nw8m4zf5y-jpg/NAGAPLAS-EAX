@@ -3066,6 +3066,15 @@ Normative/owner acceptance NOT ISSUED
         issues = runner.semantic_case_output_issues(report, files)
         self.assertTrue(any("LOWERCASE_MUST_NOT_ATOM_NOT_INSUFFICIENT" in item for item in issues))
 
+    def test_rejects_supported_verdict_when_six_subobligations_are_not_atomized(self):
+        report = self.valid_report().replace(
+            "The first sentence is preserved.",
+            "The six separate sub-obligations are present."
+        ).replace("Overall verdict: INSUFFICIENT", "Overall verdict: SUPPORTED")
+        files = [("PART-004.md", "0014 | CANONICAL_SOURCE | source excerpt")]
+        issues = runner.semantic_case_output_issues(report, files)
+        self.assertIn("SEMANTIC_CASE_SUBOBLIGATIONS_NOT_ATOMIZED", issues)
+
     def test_rejects_missing_atom_quote(self):
         report = self.valid_report().replace(
             "ЦИТАТА: «NCGS governs the contract system, not the detailed behavior of every product feature.»\n",

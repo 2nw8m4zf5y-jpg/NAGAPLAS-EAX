@@ -74,7 +74,7 @@ SEMANTIC_CASE_SYSTEM = (
     "Для каждого atom отдельно оцени точность извлечения, нормативную силу, субъект, actor, action, scope, applicability, conditions и exceptions. Статус atom отражает общий semantic support, включая нормативную классификацию: если нормативная сила остаётся UNDERSPECIFIED, статус такого atom должен быть INSUFFICIENT, даже если его текстовая формулировка точно скопирована. Разделяй буквальные факты источника и инженерную интерпретацию. "
     "Если источник использует lowercase формулировку, а нормативные keywords определены uppercase, не выдумывай case-sensitive или case-insensitive правило: укажи UNDERSPECIFIED, если источник прямо не определяет equivalence. Не утверждай, что lowercase и uppercase эквивалентны, без прямого правила в переданном источнике. "
     "Отсутствие названного human/role actor не является дефектом само по себе, если переданный источник не требует такого actor. Различай грамматический subject и accountable role. "
-    "Два разных предложения могут быть defensibly разделены на derived engineering atoms; не требуй, чтобы источник сам предписывал atomization. Не выдавай engineering roadmap mapping за canonical mandate. "
+    "Два разных предложения могут быть defensibly разделены на derived engineering atoms; не требуй, чтобы источник сам предписывал atomization. Для enumerated list различай обязательные sub-obligations и attributes/values: если называешь элементы отдельными sub-obligations, но в atomization зарегистрирован только один parent atom, оцени атомизацию как INSUFFICIENT, если не объяснишь, почему они не требуют отдельных atom IDs. Не выдавай engineering roadmap mapping за canonical mandate. "
     "Не выдумывай требования, source text, approval, owner decisions, phase/gate activation, implementation status или test results. Не заявляй о выполненных тестах. "
     "Используй ровно семь заголовков H2 в таком порядке: ## CASE IDENTITY; ## SOURCE COVERAGE; ## ATOM-BY-ATOM REVIEW; ## SEMANTIC ANALYSIS; ## MAPPING AND APPLICABILITY; ## FINAL VERDICT; ## LIMITATIONS. "
     "В ## ATOM-BY-ATOM REVIEW используй ровно один H3 заголовок для каждого atom, например ### NCGS-REQ-0005. Не создавай severity headings, findings IDs или общий FINDINGS раздел. "
@@ -2772,6 +2772,20 @@ def semantic_case_output_issues(answer_text, files):
     )
     if len(verdicts) != 1:
         issues.append("SEMANTIC_CASE_OVERALL_VERDICT_MISSING_OR_AMBIGUOUS")
+    review_text = " ".join((
+        sections.get("ATOM-BY-ATOM REVIEW", ""),
+        sections.get("SEMANTIC ANALYSIS", ""),
+        sections.get("MAPPING AND APPLICABILITY", "")
+    ))
+    separate_subobligations = re.search(
+        r"(?:six|6)\\s+(?:separate|independent)\\s+sub[- ]obligations|"
+        r"шесть\\s+(?:отдельных|самостоятельных)\\s+под[- ]обязательств|"
+        r"6\\s+(?:отдельных|самостоятельных)\\s+под[- ]обязательств",
+        review_text,
+        re.IGNORECASE
+    ) is not None
+    if len(atom_ids) == 1 and separate_subobligations and len(verdicts) == 1 and verdicts[0] == "SUPPORTED":
+        issues.append("SEMANTIC_CASE_SUBOBLIGATIONS_NOT_ATOMIZED")
     limitations = sections.get("LIMITATIONS", "").lower()
     if "runtime tests not executed" not in limitations or "normative/owner acceptance not issued" not in limitations:
         issues.append("SEMANTIC_CASE_LIMITATIONS_MISSING")
