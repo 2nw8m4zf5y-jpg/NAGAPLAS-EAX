@@ -91,7 +91,7 @@ SEMANTIC_CASE_SYSTEM = (
     "Если issue содержит REQUIRE_INSUFFICIENT_WHEN_APPLICABILITY_UNRESOLVED: true, а applicability остаётся UNRESOLVED_FROM_ISOLATED_CANDIDATE и canonical context не разрешает её, atom status и overall verdict должны быть INSUFFICIENT. Если canonical context разрешает applicability, явно укажи RESOLVED_FROM_CANONICAL_CONTEXT и приведи основание. "
     "Не выдумывай требования, source text, approval, owner decisions, phase/gate activation, implementation status или test results. Не заявляй о выполненных тестах. "
     "Используй ровно семь заголовков H2 в таком порядке: ## CASE IDENTITY; ## SOURCE COVERAGE; ## ATOM-BY-ATOM REVIEW; ## SEMANTIC ANALYSIS; ## MAPPING AND APPLICABILITY; ## FINAL VERDICT; ## LIMITATIONS. "
-    "В ## ATOM-BY-ATOM REVIEW используй ровно один H3 заголовок для каждого atom. Для NCGS requirements используй точный ID NCGS-REQ-0005; для NCGS principle exact-source cases используй точный principle ID, например ### CG-01, не выдумывай NCGS-REQ ID. Не создавай severity headings, findings IDs или общий FINDINGS раздел. "
+    "В ## ATOM-BY-ATOM REVIEW используй ровно один H3 заголовок для каждого atom. Для NCGS requirements используй точный ID NCGS-REQ-0005; для NCGS acceptance criteria используй точный ID NCGS-AC-001; для NCGS principle exact-source cases используй точный principle ID, например ### CG-01, не выдумывай NCGS-REQ ID. Не создавай severity headings, findings IDs или общий FINDINGS раздел. "
     "Не переводи и не выделяй жирным обязательные поля. Под каждым atom heading выведи ровно одну строку с точной меткой Status: и одним из SUPPORTED, CONTRADICTED, INSUFFICIENT; затем ровно одну строку Citation: PART-NNN.md:NNNN-NNNN; затем ровно одну строку ЦИТАТА: «дословный непрерывный фрагмент из указанного диапазона»; затем краткий Rationale. Метки должны быть именно Status:, Citation: и ЦИТАТА:, не 'Статус', не 'Цитата'. "
     "Цитируй только строки, помеченные CANONICAL_SOURCE в переданном PART; не цитируй derived atom text, metadata или roadmap mapping. Определи canonical source evidence по явным CANONICAL_SOURCE markers в переданном PART; не предполагай фиксированные номера строк или имена файлов для других cases. Используй четырёхзначные префиксы local lines, а не физические номера строк файла и не номера строк полного canonical document. Citation range не более десяти соседних local lines, quote должен буквально находиться внутри диапазона. "
     "В ## SEMANTIC ANALYSIS отдельно ответь о normative strength, subject, actor, conditions и exceptions. В ## MAPPING AND APPLICABILITY отдели canonical source scope от engineering mapping. "
@@ -2772,7 +2772,7 @@ def semantic_case_output_issues(answer_text, files, issue_body=""):
             issues.append("SEMANTIC_CASE_SOURCE_COVERAGE_MISSING:" + os.path.basename(path))
 
     atom_section = sections.get("ATOM-BY-ATOM REVIEW", "")
-    atom_matches = list(re.finditer(r"(?m)^###\s+((?:[A-Z][A-Z0-9]+-REQ-\d+|NCGS-CG-\d{2}|CG-\d{2}|ADV-\d{2}))\s*$", atom_section))
+    atom_matches = list(re.finditer(r"(?m)^###\s+((?:[A-Z][A-Z0-9]+-REQ-\d+|NCGS-AC-\d{3}|NCGS-CG-\d{2}|CG-\d{2}|ADV-\d{2}))\s*$", atom_section))
     atom_ids = [match.group(1) for match in atom_matches]
     if not atom_ids:
         issues.append("SEMANTIC_CASE_ATOM_REVIEW_MISSING")
