@@ -68,6 +68,27 @@ CONTRACT_SYSTEM = (
     "Отвечай по-русски, предметно и без общих советов."
 )
 
+
+SEMANTIC_CASE_SYSTEM = (
+    "Ты независимый read-only семантический аудитор NAGAPLAS. Режим SEMANTIC_CASE_REVIEW предназначен для одного source-only NCVES case, а не для ADR-006 contract review и не для проверки реализации. "
+    "Анализируй только один case ID и только фактически переданные файлы. Не переносить выводы на другие cases. "
+    "Для каждого atom отдельно оцени точность извлечения, нормативную силу, субъект, actor, action, scope, applicability, conditions и exceptions. "
+    "Разделяй буквальные факты источника и инженерную интерпретацию. Если источник использует lowercase формулировку, а нормативные keywords определены uppercase, не выдумывай case-sensitive или case-insensitive правило: укажи UNDERSPECIFIED, если источник прямо не определяет equivalence. "
+    "Отсутствие названного human/role actor не является дефектом само по себе, если переданный источник не требует такого actor. Различай грамматический subject и accountable role. "
+    "Разделение двух разных предложений на derived engineering atoms может быть defensible segmentation; не требуй, чтобы источник сам предписывал atomization. Не выдавай engineering roadmap mapping за canonical mandate. "
+    "Не выдумывай требования, source text, approval, owner decisions, phase/gate activation, implementation status или test results. Не заявляй о выполненных тестах. "
+    "Формат отчёта: используй ровно девять заголовков H2 в указанном порядке: ## CASE IDENTITY; ## SOURCE COVERAGE; ## ATOM-BY-ATOM REVIEW; ## NORMATIVE STRENGTH; ## SUBJECT / ACTOR / APPLICABILITY; ## MAPPING; ## FINDINGS; ## FINAL VERDICT; ## LIMITATIONS. "
+    "В ## ATOM-BY-ATOM REVIEW перечисли каждый atom из Issue и присвой ему ровно один статус SUPPORTED, CONTRADICTED или INSUFFICIENT. "
+    "В ## FINDINGS используй ровно четыре H3 заголовка в этом порядке: ### BLOCKER; ### MAJOR; ### MINOR; ### OBSERVATION. Если в severity нет findings, напиши ровно No findings. "
+    "Каждый Finding оформляй одной нумерованной строкой: 1. **ID: CASE-F01** — Severity: MAJOR — краткий заголовок. Внутри Finding укажи Status, Description, Citation, Consequence и Candidate correction. "
+    "Каждый Finding ID уникален и находится ровно в одном severity. Для каждого Finding используй ровно одну citation вида PART-NNN.md:NNNN-NNNN и ровно одну отдельную строку ЦИТАТА: «дословный непрерывный фрагмент из указанного диапазона». Диапазон должен содержать не более десяти соседних local lines, а quote должен буквально находиться внутри него. "
+    "Цитируй только четырёхзначные префиксы локальных строк переданного PART, не физические номера строк файла и не номера строк канонического полного документа. "
+    "В ## FINAL VERDICT выведи ровно одну строку Overall verdict: SUPPORTED или Overall verdict: CONTRADICTED или Overall verdict: INSUFFICIENT. "
+    "Не добавляй отдельные unsupported findings. Если предыдущая гипотеза не подтверждается источником, объясни это в соответствующем разделе без создания finding. "
+    "В ## LIMITATIONS явно укажи, что runtime tests не выполнялись и normative/owner acceptance не выдаётся. Отвечай по-русски, кратко и предметно."
+)
+
+
 SECRET_PATTERNS = (
     ("private_key", re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----")),
     ("github_token", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}\b")),
@@ -2546,6 +2567,8 @@ def write_contract_failure_diagnostics(
     diagnostic_filename = (
         "gigachat-review-diagnostics.json"
         if mode == "implementation_review"
+        else "gigachat-semantic-case-review-diagnostics.json"
+        if mode == "semantic_case_review"
         else "gigachat-contract-review-diagnostics.json"
     )
     diagnostic_path = os.path.join(runner_temp, diagnostic_filename)
@@ -2557,7 +2580,11 @@ def write_contract_failure_diagnostics(
     server = os.environ.get("GITHUB_SERVER_URL", "https://github.com").rstrip("/")
     repository = os.environ.get("GITHUB_REPOSITORY", "")
     run_url = f"{server}/{repository}/actions/runs/{run_id}" if run_id else ""
-    gate_name = "IMPLEMENTATION_REVIEW" if mode == "implementation_review" else "CONTRACT_REVIEW"
+    gate_name = (
+        "IMPLEMENTATION_REVIEW" if mode == "implementation_review"
+        else "SEMANTIC_CASE_REVIEW" if mode == "semantic_case_review"
+        else "CONTRACT_REVIEW"
+    )
     summary = (
         marker + "\n**GigaChat: " + gate_name + "_QUALITY_GATE = FAIL / NOT ACCEPTED**\n\n"
         "Ответ не прошёл строгую проверку. Отклонённый текст и безопасные метаданные сохранены "
@@ -2621,6 +2648,122 @@ def implementation_review_quality_issues(answer_text, finish_reason, files):
     return implementation_review_output_issues(answer_text, files)
 
 
+
+def semantic_case_output_issues(answer_text, files):
+    """Validate a bounded one-case semantic review against exact PART local lines."""
+    text = answer_text or ""
+    expected_h2 = [
+        "CASE IDENTITY",
+        "SOURCE COVERAGE",
+        "ATOM-BY-ATOM REVIEW",
+        "NORMATIVE STRENGTH",
+        "SUBJECT / ACTOR / APPLICABILITY",
+        "MAPPING",
+        "FINDINGS",
+        "FINAL VERDICT",
+        "LIMITATIONS",
+    ]
+    headings = re.findall(r"(?m)^##\s+(.+?)\s*$", text)
+    issues = []
+    if headings != expected_h2:
+        issues.append("SEMANTIC_CASE_H2_ORDER_OR_COUNT_INVALID")
+    sections = {}
+    h2_matches = list(re.finditer(r"(?m)^##\s+(.+?)\s*$", text))
+    for index, match in enumerate(h2_matches):
+        end = h2_matches[index + 1].start() if index + 1 < len(h2_matches) else len(text)
+        sections[match.group(1).strip()] = text[match.end():end]
+    atom_section = sections.get("ATOM-BY-ATOM REVIEW", "")
+    for atom_id in ("NCGS-REQ-0005", "NCGS-REQ-0006"):
+        atom_match = re.search(
+            r"(?im)^\s*(?:[-*+]|\d+\.)?\s*\*{0,2}" + re.escape(atom_id)
+            + r"\*{0,2}\s*[:—-].*?\b(SUPPORTED|CONTRADICTED|INSUFFICIENT)\b",
+            atom_section
+        )
+        if not atom_match:
+            issues.append("SEMANTIC_CASE_ATOM_STATUS_MISSING:" + atom_id)
+    final_section = sections.get("FINAL VERDICT", "")
+    verdicts = re.findall(
+        r"(?im)^\s*Overall verdict:\s*(SUPPORTED|CONTRADICTED|INSUFFICIENT)\s*$",
+        final_section
+    )
+    if len(verdicts) != 1:
+        issues.append("SEMANTIC_CASE_OVERALL_VERDICT_MISSING_OR_AMBIGUOUS")
+
+    source_by_name = {}
+    for path, numbered_text in files:
+        basename = os.path.basename(path)
+        numbered = {}
+        for line in numbered_text.splitlines():
+            prefix = re.match(r"^(\d{4})\s*\|\s*(.*)$", line)
+            if prefix:
+                numbered[int(prefix.group(1))] = prefix.group(2)
+        source_by_name[basename] = numbered
+    findings_text = sections.get("FINDINGS", "")
+    severity_names = ["BLOCKER", "MAJOR", "MINOR", "OBSERVATION"]
+    severity_matches = list(re.finditer(r"(?m)^###\s+(BLOCKER|MAJOR|MINOR|OBSERVATION)\s*$", findings_text))
+    if [m.group(1) for m in severity_matches] != severity_names:
+        issues.append("SEMANTIC_CASE_SEVERITY_HEADINGS_INVALID")
+    finding_ids = set()
+    citation_count = 0
+    quote_count = 0
+    item_pattern = re.compile(
+        r"(?m)^\s*\d+\.\s+\*\*ID:\s*([A-Za-z0-9][A-Za-z0-9_-]*)\*\*"
+        r"\s+—\s+Severity:\s*(BLOCKER|MAJOR|MINOR|OBSERVATION)\s+—\s*(.+?)\s*$"
+    )
+    citation_pattern = re.compile(r"\b(PART-\d{3}\.md):(\d{4})-(\d{4})\b")
+    quote_pattern = re.compile(r"(?m)^\s*ЦИТАТА:\s*«([^»]+)»\s*$")
+    for index, severity_match in enumerate(severity_matches):
+        section_start = severity_match.end()
+        section_end = severity_matches[index + 1].start() if index + 1 < len(severity_matches) else len(findings_text)
+        body = findings_text[section_start:section_end].strip()
+        items = list(item_pattern.finditer(body))
+        if not items:
+            if body != "No findings.":
+                issues.append("SEMANTIC_CASE_EMPTY_SEVERITY_NOT_EXPLICIT:" + severity_match.group(1))
+            continue
+        if "No findings." in body:
+            issues.append("SEMANTIC_CASE_EMPTY_MARKER_WITH_FINDING:" + severity_match.group(1))
+        for item_index, item in enumerate(items):
+            finding_id, declared_severity = item.group(1), item.group(2)
+            if declared_severity != severity_match.group(1):
+                issues.append("SEMANTIC_CASE_FINDING_SEVERITY_MISMATCH:" + finding_id)
+            if finding_id in finding_ids:
+                issues.append("SEMANTIC_CASE_DUPLICATE_FINDING_ID:" + finding_id)
+            finding_ids.add(finding_id)
+            block_end = items[item_index + 1].start() if item_index + 1 < len(items) else len(body)
+            block = body[item.start():block_end]
+            citations = list(citation_pattern.finditer(block))
+            quotes = list(quote_pattern.finditer(block))
+            citation_count += len(citations)
+            quote_count += len(quotes)
+            if len(citations) != 1:
+                issues.append("SEMANTIC_CASE_FINDING_CITATION_COUNT:" + finding_id)
+                continue
+            if len(quotes) != 1:
+                issues.append("SEMANTIC_CASE_FINDING_QUOTE_COUNT:" + finding_id)
+                continue
+            citation = citations[0]
+            part, first, last = citation.group(1), int(citation.group(2)), int(citation.group(3))
+            if part not in source_by_name:
+                issues.append("SEMANTIC_CASE_CITATION_FILE_NOT_TRANSMITTED:" + part)
+                continue
+            if last < first or last - first + 1 > 10:
+                issues.append("SEMANTIC_CASE_CITATION_RANGE_INVALID:" + finding_id)
+                continue
+            source_lines = source_by_name[part]
+            if any(line_no not in source_lines for line_no in range(first, last + 1)):
+                issues.append("SEMANTIC_CASE_CITATION_OUTSIDE_LOCAL_MANIFEST:" + finding_id)
+                continue
+            cited_text = " ".join(source_lines[line_no] for line_no in range(first, last + 1))
+            quote = re.sub(r"\s+", " ", quotes[0].group(1)).strip()
+            cited_text = re.sub(r"\s+", " ", cited_text).strip()
+            if not quote or quote not in cited_text:
+                issues.append("SEMANTIC_CASE_QUOTE_NOT_IN_CITED_RANGE:" + finding_id)
+    if citation_count != quote_count:
+        issues.append("SEMANTIC_CASE_CITATION_QUOTE_CARDINALITY_MISMATCH")
+    return list(dict.fromkeys(issues))
+
+
 def requested_mode(body):
     """Select one allow-listed runner mode from an explicit issue field."""
     values = [
@@ -2632,8 +2775,8 @@ def requested_mode(body):
         return "implementation_review"
     if len(values) != 1:
         raise ValueError("Укажи ровно одно поле GIGACHAT_MODE.")
-    if values[0] not in ("implementation_review", "contract_review"):
-        raise ValueError("GIGACHAT_MODE должен быть implementation_review или contract_review.")
+    if values[0] not in ("implementation_review", "contract_review", "semantic_case_review"):
+        raise ValueError("GIGACHAT_MODE должен быть implementation_review, contract_review или semantic_case_review.")
     return values[0]
 
 
@@ -2661,9 +2804,9 @@ def requested_paths(body):
 def contract_scope_paths(mode, body):
     """Fail closed for contract reviews when the issue has no explicit analysis scope."""
     wanted = requested_paths(body)
-    if mode == "contract_review" and not wanted:
+    if mode in ("contract_review", "semantic_case_review") and not wanted:
         raise ValueError(
-            "CONTRACT_REVIEW_SCOPE_MISSING: явный список Files to analyze не найден; "
+            mode.upper() + "_SCOPE_MISSING: явный список Files to analyze не найден; "
             "отказ от автоматического сканирования произвольных файлов репозитория."
         )
     return wanted
@@ -2874,7 +3017,11 @@ def main():
     source_repo = target_repository(issue_body)
     mode = requested_mode(issue_body)
     files_wanted = contract_scope_paths(mode, issue_body)
-    system_prompt = CONTRACT_SYSTEM if mode == "contract_review" else SYSTEM
+    system_prompt = (
+        CONTRACT_SYSTEM if mode == "contract_review"
+        else SEMANTIC_CASE_SYSTEM if mode == "semantic_case_review"
+        else SYSTEM
+    )
     if mode != "contract_review":
         auto_continue = False
     marker = f"<!-- nagaplas-gigachat-run:{trigger} -->"
@@ -2917,6 +3064,9 @@ def main():
         "Проведи аудит нормативного контракта как частичной партии. Оцени внутреннюю полноту, непротиворечивость, математику, "
         "предпосылки и доказательства самого текста. Не требуй код для аудита контракта. Не делай вывод о реализации, если код не передан."
         if mode == "contract_review" else
+        "Проведи read-only semantic review ровно одного source-only NCVES case. Используй специальную схему SEMANTIC_CASE_SYSTEM, оцени каждый atom отдельно, "
+        "не применяй ADR-006-specific clause-register правила и не переносись на другие cases."
+        if mode == "semantic_case_review" else
         "Проведи анализ текущей реализации относительно задания Issue. Для каждого дефекта укажи path:line-line, ожидаемое и фактическое "
         "поведение, влияние, воспроизводимый сценарий и минимальную корректировку. Если файлы не содержат реализации, укажи, что аудит "
         "реализации невозможен."
@@ -2944,7 +3094,7 @@ def main():
         f"{GIGA}/v1/chat/completions", "POST",
         {"model": model, "messages": [{"role": "system", "content": system_prompt},
                                       {"role": "user", "content": user_text}],
-         "stream": False, "temperature": 0.1, "max_tokens": MAX_CONTRACT_OUTPUT_TOKENS if mode == "contract_review" else MAX_IMPLEMENTATION_OUTPUT_TOKENS, "repetition_penalty": 1},
+         "stream": False, "temperature": 0.1, "max_tokens": MAX_CONTRACT_OUTPUT_TOKENS if mode in ("contract_review", "semantic_case_review") else MAX_IMPLEMENTATION_OUTPUT_TOKENS, "repetition_penalty": 1},
         {"Authorization": f"Bearer {access}"}, tls, timeout=180
     )
     choices = answer.get("choices") or []
@@ -2968,13 +3118,22 @@ def main():
         answer_text, finding_id_normalizations = contract_normalize_duplicate_finding_ids(answer_text)
         answer_text, scope_coverage_normalized = contract_normalize_scope_coverage(answer_text, files)
         answer_text, clause_register_normalized = contract_apply_clause_register(answer_text, files)
-    if mode == "contract_review" and initial_finish_reason != "stop":
+    if mode in ("contract_review", "semantic_case_review") and initial_finish_reason != "stop":
         incomplete_issue = ["Первичная генерация не завершена (finish_reason=" + str(initial_finish_reason or "UNKNOWN") + ")."]
         write_contract_failure_diagnostics(
             number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
             answer_text, initial_finish_reason, usage_first, incomplete_issue
         )
         raise ValueError("CONTRACT_REVIEW_QUALITY_GATE: первичная генерация не завершена.")
+    if mode == "semantic_case_review":
+        review_issues = semantic_case_output_issues(answer_text, files)
+        if review_issues:
+            write_contract_failure_diagnostics(
+                number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
+                answer_text, initial_finish_reason, usage_first, review_issues,
+                mode="semantic_case_review"
+            )
+            raise ValueError("SEMANTIC_CASE_REVIEW_QUALITY_GATE: " + "; ".join(review_issues))
     if mode == "contract_review":
         output_issues = contract_output_issues(answer_text, files)
         if output_issues:
@@ -3411,6 +3570,8 @@ def main():
     review_status = (
         "**Статус:** READ_ONLY_REVIEW_GENERATED; **Runtime tests:** NOT EXECUTED; **Per-case oracle verdicts:** NOT ISSUED by this runner.\n\n"
         if mode == "implementation_review"
+        else "**Статус:** SEMANTIC_CASE_REVIEW_GENERATED; **Normative/owner acceptance:** NOT ISSUED.\n\n"
+        if mode == "semantic_case_review"
         else "**Статус:** CONTRACT_REVIEW_GENERATED; **Normative acceptance:** NOT ISSUED.\n\n"
     )
     report = (
