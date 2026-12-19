@@ -3252,7 +3252,8 @@ def main():
     system_prompt = (
         CONTRACT_SYSTEM if mode == "contract_review"
         else SEMANTIC_CASE_SYSTEM if mode == "semantic_case_review"
-        else LOCATOR_REVIEW_SYSTEM if mode == "locator_semantic_review"\n        else IMPLEMENTATION_REVIEW_SYSTEM if mode == "implementation_review"
+        else LOCATOR_REVIEW_SYSTEM if mode == "locator_semantic_review"
+        else IMPLEMENTATION_REVIEW_SYSTEM if mode == "implementation_review"
         else SYSTEM
     )
     if mode != "contract_review":
