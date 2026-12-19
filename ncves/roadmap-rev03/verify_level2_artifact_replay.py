@@ -304,7 +304,8 @@ def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path
         "manifest_revision": manifest.get("revision"),
         "manifest_blob_sha": actual_manifest_blob_sha,
         "register_blob_sha": report.get("register_blob_sha"),
-        "case_count": EXPECTED_COUNT,
+        "fixture_authority_manifest_sha256": authority_sha256,
+        "case_count": expected_count,
         "case_pass_count": sum(item["level2_replay"] == "PASS" for item in per_case),
         "case_fail_count": sum(item["level2_replay"] == "FAIL" for item in per_case),
         "execution_class_counts": class_counts,
@@ -316,10 +317,11 @@ def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path
         "failures": failures,
         "results": per_case,
         "non_claims": [
-            "This replay independently rechecks artifact integrity and fixture-to-observation conformance only.",
+            "This replay independently rechecks artifact integrity, canonical fixture selection, fixture bytes and exact source/run provenance only.",
             "It does not establish semantic correctness of all NCVES cases.",
             "It does not create independent Auditor verdicts or owner acceptance.",
-            "SUT_EXECUTED, CONTROL_OBSERVED and SOURCE_CAPTURE_ONLY retain their registered meanings."
+            "SUT_EXECUTED, CONTROL_OBSERVED and SOURCE_CAPTURE_ONLY retain their registered meanings.",
+            "Fixture authority is a pre-execution artifact bound to the exact register, adapter manifest, source commit and CI run context."
         ]
     }
 
