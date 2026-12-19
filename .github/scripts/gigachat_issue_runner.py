@@ -2663,16 +2663,29 @@ def source_remote(repository, control_repository):
     return "https://github.com/" + repository + ".git"
 
 
-def read_files(repository, ref, wanted):
+def resolve_source_sha(repository, ref, control_repository, event_sha=None):
+    """Pin same-repository reviews to the exact workflow event commit, never a moving branch head."""
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository or ""):
         raise ValueError("SOURCE_REPOSITORY должен иметь формат owner/repository.")
     subprocess.run(["git", "check-ref-format", "--branch", ref], check=True,
                    capture_output=True, text=True, timeout=10)
-    source_url = source_remote(repository, os.environ.get("GITHUB_REPOSITORY", ""))
+    if repository == control_repository:
+        if not re.fullmatch(r"[0-9a-f]{40}", event_sha or ""):
+            raise ValueError("GITHUB_SHA must be a full immutable commit SHA for same-repository review.")
+        subprocess.run(["git", "cat-file", "-e", event_sha + "^{commit}"], check=True,
+                       capture_output=True, text=True, timeout=10)
+        return event_sha
+    source_url = source_remote(repository, control_repository)
     subprocess.run(["git", "fetch", "--no-tags", "--depth=1", source_url, ref], check=True,
                    capture_output=True, text=True, timeout=90)
-    sha = subprocess.run(["git", "rev-parse", "FETCH_HEAD"], check=True,
-                         capture_output=True, text=True, timeout=10).stdout.strip()
+    return subprocess.run(["git", "rev-parse", "FETCH_HEAD"], check=True,
+                          capture_output=True, text=True, timeout=10).stdout.strip()
+
+
+def read_files(repository, ref, wanted):
+    control_repository = os.environ.get("GITHUB_REPOSITORY", "")
+    event_sha = os.environ.get("GITHUB_SHA", "")
+    sha = resolve_source_sha(repository, ref, control_repository, event_sha)
     names = subprocess.run(["git", "ls-tree", "-r", "--name-only", sha], check=True,
                            capture_output=True, text=True, timeout=30).stdout.splitlines()
     known = set(names)

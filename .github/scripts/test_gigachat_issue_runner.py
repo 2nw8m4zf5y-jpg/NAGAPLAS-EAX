@@ -2804,6 +2804,39 @@ class ContractOutputGateTests(unittest.TestCase):
         self.assertTrue(any("не содержит точную ссылку" in issue for issue in issues))
 
 
+class SourceRevisionPinTests(unittest.TestCase):
+    def test_same_repository_uses_exact_workflow_event_sha_without_fetching_branch(self):
+        event_sha = "a" * 40
+        with patch.object(runner.subprocess, "run") as run:
+            resolved = runner.resolve_source_sha(REPOSITORY, BRANCH, REPOSITORY, event_sha)
+        self.assertEqual(event_sha, resolved)
+        commands = [call.args[0] for call in run.call_args_list]
+        self.assertIn(["git", "check-ref-format", "--branch", BRANCH], commands)
+        self.assertIn(["git", "cat-file", "-e", event_sha + "^{commit}"], commands)
+        self.assertFalse(any(command[:2] == ["git", "fetch"] for command in commands))
+
+    def test_same_repository_rejects_missing_or_malformed_event_sha(self):
+        for event_sha in ("", "deadbeef", "g" * 40):
+            with self.subTest(event_sha=event_sha):
+                with patch.object(runner.subprocess, "run"):
+                    with self.assertRaisesRegex(ValueError, "GITHUB_SHA"):
+                        runner.resolve_source_sha(REPOSITORY, BRANCH, REPOSITORY, event_sha)
+
+    def test_external_repository_still_fetches_the_explicit_ref(self):
+        external = "2nw8m4zf5y-jpg/Bimob"
+        with patch.object(runner.subprocess, "run") as run:
+            run.side_effect = [
+                None,
+                None,
+                type("Completed", (), {"stdout": "b" * 40})()
+            ]
+            resolved = runner.resolve_source_sha(external, BRANCH, REPOSITORY, "a" * 40)
+        self.assertEqual("b" * 40, resolved)
+        commands = [call.args[0] for call in run.call_args_list]
+        self.assertIn(["git", "fetch", "--no-tags", "--depth=1",
+                       "https://github.com/" + external + ".git", BRANCH], commands)
+
+
 class ModeSelectionTests(unittest.TestCase):
     def test_private_control_repository_uses_authenticated_checkout_remote(self):
         self.assertEqual("origin", runner.source_remote(
