@@ -39,7 +39,7 @@ on:
       - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.9.json"
       - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.10.json"
       - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.11.json"
-      - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.14.json"
+      - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.15.json"
       - "ncves/roadmap-rev03/dep01_independent_oracle.py"
       - "ncves/roadmap-rev03/NCVES-REV033-OWNER-DECISION-RECORD-003.md"
       - "ncves/roadmap-rev03/NCVES_REV03_FINDING_SOURCE_RESTORATION_ADDENDUM_v0.1.md"
@@ -129,7 +129,7 @@ jobs:
           --register ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json
           --fixture-root ncves/roadmap-rev03
           --evidence-root ncves/roadmap-rev03/generated-preflight/functional-evidence
-          --adapter-manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.14.json
+          --adapter-manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.15.json
           --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json
           --allow-partial
       - name: Execute all 250 frozen-record preflight cases
