@@ -234,7 +234,9 @@ def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|No
  adapter_context=_execution_context(execution_context)
  adapter_context.setdefault("run_id",f"ncves-{uuid.uuid4().hex}")
  adapter_context.setdefault("runner_id",RUNNER_ID)
- adapter_context["evidence_root"]=str(Path(evidence_root).resolve())
+ run_evidence_root=Path(evidence_root)/adapter_context["run_id"]
+ run_evidence_root.mkdir(parents=True,exist_ok=True)
+ adapter_context["evidence_root"]=str(run_evidence_root.resolve())
  adapter_context.setdefault("execution_id",f"{adapter_context.get('run_id')}-{adapter_context.get('run_attempt','0')}-{uuid.uuid4().hex}")
  try:
   expected_adapter=required_adapter_binding(tid)
