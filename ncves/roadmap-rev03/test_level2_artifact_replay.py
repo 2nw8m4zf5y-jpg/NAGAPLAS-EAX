@@ -1,7 +1,35 @@
 import unittest
-from verify_level2_artifact_replay import compare_expected_subset
+from verify_level2_artifact_replay import (
+    compare_expected_subset,
+    git_blob_sha,
+    validate_manifest_identity,
+)
 
 class Level2ExpectedObservationReplayTests(unittest.TestCase):
+    def test_git_blob_sha_uses_exact_git_blob_framing(self):
+        data = b'{"revision":"2.25"}\\n'
+        self.assertEqual(len(git_blob_sha(data)), 40)
+
+    def test_wrong_manifest_path_content_is_rejected(self):
+        manifest_bytes = b'{"revision":"2.24"}'
+        manifest = {"revision": "2.24"}
+        report = {"adapter_manifest_revision": "2.25", "adapter_manifest_blob_sha": "expected-v2.25"}
+        errors = validate_manifest_identity(report, manifest_bytes, manifest)
+        self.assertTrue(any("Git blob SHA" in error for error in errors))
+        self.assertTrue(any("revision" in error for error in errors))
+
+    def test_wrong_manifest_revision_is_rejected(self):
+        manifest_bytes = b'{"revision":"2.25"}'
+        manifest = {"revision": "2.25"}
+        report = {"adapter_manifest_revision": "2.24", "adapter_manifest_blob_sha": git_blob_sha(manifest_bytes)}
+        self.assertTrue(any("revision" in error for error in validate_manifest_identity(report, manifest_bytes, manifest)))
+
+    def test_forged_manifest_blob_hash_is_rejected(self):
+        manifest_bytes = b'{"revision":"2.25"}'
+        manifest = {"revision": "2.25"}
+        report = {"adapter_manifest_revision": "2.25", "adapter_manifest_blob_sha": "forged-hash"}
+        self.assertTrue(any("Git blob SHA" in error for error in validate_manifest_identity(report, manifest_bytes, manifest)))
+
     def test_recursive_subset_allows_additional_actual_object_fields(self):
         self.assertEqual(
             compare_expected_subset({"outer": {"required": 1}}, {"outer": {"required": 1, "extra": True}}),

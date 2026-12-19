@@ -159,7 +159,7 @@ jobs:
           --repo-root .
           --report ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json
           --fixture-root ncves/roadmap-rev03
-          --manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.24.json
+          --manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.25.json
           --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_LEVEL2_REPLAY_REPORT_v0.1.json
       - name: Verify Level-3 fail-closed and oracle boundaries across all 250 cases
         run: >-

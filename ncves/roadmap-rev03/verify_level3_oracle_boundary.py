@@ -20,6 +20,27 @@ def git_blob_sha(data: bytes) -> str:
     header = f"blob {len(data)}\0".encode("ascii")
     return hashlib.sha1(header + data).hexdigest()
 
+def summarize_oracle_coverage(tests: list[dict[str, Any]], oracle_results: list[dict[str, Any]],
+                              independent_case_verdicts: int) -> dict[str, int]:
+    """Separate authority assignment from evidenced authorship, execution and verdicts."""
+    assigned = sum(x.get("oracle_author") == EXPECTED_ORACLE_AUTHOR for x in tests)
+    authored_cases = {
+        x.get("test_id") for x in oracle_results
+        if x.get("author_role") == "Independent Auditor" and x.get("authored") is True
+        and isinstance(x.get("test_id"), str)
+    }
+    executed_cases = {
+        x.get("test_id") for x in oracle_results
+        if x.get("author_role") == "Independent Auditor" and x.get("authored") is True
+        and x.get("executed") is True and isinstance(x.get("test_id"), str)
+    }
+    return {
+        "cases_assigned_to_auditor_oracle_authority_count": assigned,
+        "independent_oracle_authored_count": len(authored_cases),
+        "independent_oracle_executed_count": len(executed_cases),
+        "independent_case_verdicts": independent_case_verdicts,
+    }
+
 def safe_file(root: Path, relative: str, label: str) -> Path:
     if not isinstance(relative, str) or not relative:
         raise ValueError(f"{label}: missing path")
@@ -141,6 +162,11 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
         raise ValueError("Level-2 classification does not preserve independent-acceptance boundary")
     if level2.get("source_commit") != report.get("execution_context", {}).get("commit_sha"):
         raise ValueError("Level-2 and functional report commit identities differ")
+    active_manifest_blob_sha = git_blob_sha(manifest_bytes)
+    if level2.get("manifest_revision") != manifest.get("revision"):
+        raise ValueError("Level-2 manifest revision differs from active manifest revision")
+    if level2.get("manifest_blob_sha") != active_manifest_blob_sha:
+        raise ValueError("Level-2 manifest Git blob SHA differs from active manifest bytes")
 
     by_binding = {x["test_id"]: x for x in bindings}
     by_register = {x["test_id"]: x for x in tests}
@@ -150,6 +176,7 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
     control_safe_state_count = 0
     source_structural_count = 0
     engineering_reference_count = 0
+    oracle_results: list[dict[str, Any]] = []
     case_results = []
     failures = []
 
@@ -175,6 +202,9 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
 
         evidence_path = safe_file(repo_root, row.get("evidence_path"), f"{test_id} evidence")
         evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
+        oracle_result = evidence.get("oracle_result")
+        if isinstance(oracle_result, dict):
+            oracle_results.append({"test_id": test_id, **oracle_result})
         observation = evidence.get("observation")
         if not isinstance(observation, dict):
             case_errors.append("evidence observation is not an object")
@@ -272,6 +302,10 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
     if engineering_reference_count != 1 or method_result_count != 20 or control_safe_state_count != 17 or source_structural_count != 148:
         failures.append({"test_id": "CLASS_SPECIFIC_SUMMARY", "level3_boundary": "FAIL", "errors": ["class-specific observation totals differ from expected evidence"]})
 
+    oracle_coverage = summarize_oracle_coverage(
+        tests, oracle_results, report.get("independently_verified_count", 0)
+    )
+
     return {
         "report_id": "NCVES-REV03-LEVEL3-ORACLE-BOUNDARY-VERIFICATION-001",
         "classification": "ENGINEERING_FAIL_CLOSED_AND_ORACLE_BOUNDARY_VERIFICATION_ONLY",
@@ -286,7 +320,7 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
         "execution_class_counts": counts,
         "oracle_status_counts": oracle_status_counts,
         "independent_oracle_required_count": sum(x.get("independent_oracle_required") is True for x in tests),
-        "independent_oracle_authored_by_auditor_count": sum(x.get("oracle_author") == EXPECTED_ORACLE_AUTHOR for x in tests),
+        **oracle_coverage,
         "source_pin_count": len(source_pin_results),
         "source_pin_verified_count": len(source_pin_results) - len(source_pin_failures),
         "source_pin_failures": source_pin_failures,
@@ -343,7 +377,8 @@ def main() -> int:
         "execution_class_counts", "oracle_status_counts", "source_pin_count",
         "source_pin_verified_count", "mapped_regression_method_results",
         "control_safe_state_observations", "source_structural_analyses",
-        "engineering_reference_oracle_count", "independent_case_verdicts",
+        "engineering_reference_oracle_count", "cases_assigned_to_auditor_oracle_authority_count",
+        "independent_oracle_authored_count", "independent_oracle_executed_count", "independent_case_verdicts",
         "locator_claims", "locator_independent_semantic_verdicts", "status"
     )}, ensure_ascii=False, indent=2))
     return 0 if result["status"] == "PASS" else 2

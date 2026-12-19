@@ -17,6 +17,22 @@ CLASS_TO_OBSERVATION = {
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
+def git_blob_sha(data: bytes) -> str:
+    """Return the Git blob object ID for the exact loaded file bytes."""
+    header = f"blob {len(data)}\\0".encode("ascii")
+    return hashlib.sha1(header + data).hexdigest()
+
+def validate_manifest_identity(report: dict[str, Any], manifest_bytes: bytes,
+                                manifest: dict[str, Any]) -> list[str]:
+    """Require the report to identify the exact manifest bytes and revision loaded."""
+    errors: list[str] = []
+    actual_blob_sha = git_blob_sha(manifest_bytes)
+    if report.get("adapter_manifest_blob_sha") != actual_blob_sha:
+        errors.append("functional report manifest Git blob SHA differs from exact loaded manifest bytes")
+    if report.get("adapter_manifest_revision") != manifest.get("revision"):
+        errors.append("functional report manifest revision differs from exact loaded manifest revision")
+    return errors
+
 def canonical_json(value: Any) -> bytes:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
 
@@ -67,7 +83,12 @@ def safe_file(root: Path, relative: str, label: str) -> Path:
 
 def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path: Path) -> dict[str, Any]:
     report = json.loads(report_path.read_text(encoding="utf-8"))
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest_bytes = manifest_path.read_bytes()
+    manifest = json.loads(manifest_bytes.decode("utf-8"))
+    manifest_identity_errors = validate_manifest_identity(report, manifest_bytes, manifest)
+    if manifest_identity_errors:
+        raise ValueError("; ".join(manifest_identity_errors))
+    actual_manifest_blob_sha = git_blob_sha(manifest_bytes)
     rows = report.get("results")
     bindings = manifest.get("bindings")
     if not isinstance(rows, list) or len(rows) != EXPECTED_COUNT:
@@ -177,7 +198,7 @@ def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path
         "level": 2,
         "source_commit": report.get("execution_context", {}).get("commit_sha"),
         "manifest_revision": manifest.get("revision"),
-        "manifest_blob_sha": report.get("adapter_manifest_blob_sha"),
+        "manifest_blob_sha": actual_manifest_blob_sha,
         "register_blob_sha": report.get("register_blob_sha"),
         "case_count": EXPECTED_COUNT,
         "case_pass_count": sum(item["level2_replay"] == "PASS" for item in per_case),

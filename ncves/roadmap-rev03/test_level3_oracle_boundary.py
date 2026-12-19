@@ -4,9 +4,40 @@ from verify_level3_oracle_boundary import (
     validate_control_observation,
     validate_method_results,
     validate_source_capture,
+    summarize_oracle_coverage,
 )
 
 class Level3OracleBoundaryTests(unittest.TestCase):
+    def test_authority_assignment_does_not_count_as_authorship_or_execution_or_verdict(self):
+        summary = summarize_oracle_coverage(
+            [{"test_id": "CASE-001", "oracle_author": EXPECTED_ORACLE_AUTHOR}],
+            [],
+            0,
+        )
+        self.assertEqual(summary["cases_assigned_to_auditor_oracle_authority_count"], 1)
+        self.assertEqual(summary["independent_oracle_authored_count"], 0)
+        self.assertEqual(summary["independent_oracle_executed_count"], 0)
+        self.assertEqual(summary["independent_case_verdicts"], 0)
+
+    def test_authorship_does_not_count_as_execution_or_verdict(self):
+        summary = summarize_oracle_coverage(
+            [{"test_id": "CASE-001", "oracle_author": EXPECTED_ORACLE_AUTHOR}],
+            [{"test_id": "CASE-001", "author_role": "Independent Auditor", "authored": True}],
+            0,
+        )
+        self.assertEqual(summary["independent_oracle_authored_count"], 1)
+        self.assertEqual(summary["independent_oracle_executed_count"], 0)
+        self.assertEqual(summary["independent_case_verdicts"], 0)
+
+    def test_execution_requires_auditor_authorship_and_explicit_execution(self):
+        summary = summarize_oracle_coverage(
+            [{"test_id": "CASE-001", "oracle_author": EXPECTED_ORACLE_AUTHOR}],
+            [{"test_id": "CASE-001", "author_role": "Independent Auditor", "authored": True, "executed": True}],
+            0,
+        )
+        self.assertEqual(summary["independent_oracle_executed_count"], 1)
+        self.assertEqual(summary["independent_case_verdicts"], 0)
+
     def test_method_replay_requires_real_assertion_pass_and_zero_failure_counters(self):
         good = {"method_results": [{
             "assertions_passed": True, "tests_run": 1, "failures": 0, "errors": 0,
