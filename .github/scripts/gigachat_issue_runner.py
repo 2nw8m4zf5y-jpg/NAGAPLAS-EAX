@@ -2706,9 +2706,13 @@ def semantic_case_output_issues(answer_text, files):
             prefix = re.match(r"^(\d{4})\s*\|\s*(.*)$", line)
             if prefix:
                 local_number = int(prefix.group(1))
-                numbered[local_number] = prefix.group(2)
-                if "CANONICAL_SOURCE" in prefix.group(2):
+                line_text = prefix.group(2)
+                is_canonical_source = "CANONICAL_SOURCE" in line_text
+                if is_canonical_source:
+                    line_text = re.sub(r"^CANONICAL_SOURCE\\s*\\|\\s*", "", line_text)
+                    line_text = re.sub(r"^Canonical NCGS(?: source)? line \\d+:\\s*", "", line_text)
                     canonical_source_lines.add(local_number)
+                numbered[local_number] = line_text
         source_by_name[basename] = (numbered, canonical_source_lines)
     source_coverage = sections.get("SOURCE COVERAGE", "")
     for path, _ in files:

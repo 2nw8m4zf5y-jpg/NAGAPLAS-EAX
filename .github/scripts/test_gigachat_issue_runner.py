@@ -3099,6 +3099,38 @@ Normative/owner acceptance NOT ISSUED
         issues = runner.semantic_case_output_issues(report, [("PART-005.md", source)])
         self.assertIn("SEMANTIC_CASE_SUBOBLIGATIONS_NOT_ATOMIZED", issues)
 
+    def test_strips_canonical_source_labels_for_multiline_quote(self):
+        report = """## CASE IDENTITY
+NCGS-OBL-0003
+## SOURCE COVERAGE
+PART-005.md
+## ATOM-BY-ATOM REVIEW
+### NCGS-REQ-0007
+Status: SUPPORTED
+Citation: PART-005.md:0009-0015
+ЦИТАТА: «Every normative NAGAPLAS requirement MUST have: 1. one stable requirement identifier; 2. one authoritative source or an explicitly recorded owner decision; 3. a defined scope and applicability; 4. an identified owning contract; 5. traceability to dependent requirements and, where verifiable, tests or other evidence; 6. a known lifecycle and approval state.»
+Rationale: All six elements are preserved.
+## SEMANTIC ANALYSIS
+Normative strength MUST.
+## MAPPING AND APPLICABILITY
+No additional mapping.
+## FINAL VERDICT
+Overall verdict: SUPPORTED
+## LIMITATIONS
+Runtime tests NOT EXECUTED
+Normative/owner acceptance NOT ISSUED
+"""
+        source = "\n".join([
+            "0009 | CANONICAL_SOURCE | Canonical NCGS line 22: Every normative NAGAPLAS requirement MUST have:",
+            "0010 | CANONICAL_SOURCE | Canonical NCGS line 23: 1. one stable requirement identifier;",
+            "0011 | CANONICAL_SOURCE | Canonical NCGS line 24: 2. one authoritative source or an explicitly recorded owner decision;",
+            "0012 | CANONICAL_SOURCE | Canonical NCGS line 25: 3. a defined scope and applicability;",
+            "0013 | CANONICAL_SOURCE | Canonical NCGS line 26: 4. an identified owning contract;",
+            "0014 | CANONICAL_SOURCE | Canonical NCGS line 27: 5. traceability to dependent requirements and, where verifiable, tests or other evidence;",
+            "0015 | CANONICAL_SOURCE | Canonical NCGS line 28: 6. a known lifecycle and approval state."
+        ])
+        self.assertEqual([], runner.semantic_case_output_issues(report, [("PART-005.md", source)]))
+
     def test_rejects_missing_atom_quote(self):
         report = self.valid_report().replace(
             "ЦИТАТА: «NCGS governs the contract system, not the detailed behavior of every product feature.»\n",
