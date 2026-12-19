@@ -3041,6 +3041,77 @@ Normative/owner acceptance NOT ISSUED
         files = [("PART-004.md", source_line)]
         self.assertEqual([], runner.semantic_case_output_issues(report, files))
 
+    def test_normalizes_translated_semantic_labels(self):
+        report = self.valid_report()
+        report = report.replace("Status: SUPPORTED", "**Статус:** SUPPORTED", 1)
+        report = report.replace(
+            "Citation: PART-004.md:0014-0014",
+            "**Цитата:** PART-004.md:0014-0014",
+            1
+        )
+        report = report.replace(
+            "ЦИТАТА: «NCGS governs the contract system, not the detailed behavior of every product feature.»",
+            "**Цитата:** «NCGS governs the contract system, not the detailed behavior of every product feature.»",
+            1
+        )
+        normalized = runner.normalize_semantic_case_report(report)
+        self.assertIn("Status: SUPPORTED", normalized)
+        self.assertIn("Citation: PART-004.md:0014-0014", normalized)
+        self.assertIn(
+            "ЦИТАТА: «NCGS governs the contract system, not the detailed behavior of every product feature.»",
+            normalized
+        )
+        self.assertNotIn("**Цитата:**", normalized)
+
+    def test_rejects_ambiguous_enumerated_atomization_classification(self):
+        report = """## CASE IDENTITY
+NCGS-OBL-0003
+## SOURCE COVERAGE
+PART-005.md
+## ATOM-BY-ATOM REVIEW
+### NCGS-REQ-0007
+Status: SUPPORTED
+Citation: PART-005.md:0009-0015
+ЦИТАТА: «Every normative NAGAPLAS requirement MUST have: 1. one stable requirement identifier; 2. one authoritative source or an explicitly recorded owner decision; 3. a defined scope and applicability; 4. an identified owning contract; 5. traceability to dependent requirements and, where verifiable, tests or other evidence; 6. a known lifecycle and approval state.»
+Rationale: The six items are attributes or sub-obligations.
+## SEMANTIC ANALYSIS
+The six items are attributes or sub-obligations.
+## MAPPING AND APPLICABILITY
+No other mapping.
+## FINAL VERDICT
+Overall verdict: SUPPORTED
+## LIMITATIONS
+Runtime tests NOT EXECUTED
+Normative/owner acceptance NOT ISSUED
+"""
+        source = "\n".join([
+            "0009 | CANONICAL_SOURCE | Every normative NAGAPLAS requirement MUST have:",
+            "0010 | CANONICAL_SOURCE | 1. one stable requirement identifier;",
+            "0011 | CANONICAL_SOURCE | 2. one authoritative source or an explicitly recorded owner decision;",
+            "0012 | CANONICAL_SOURCE | 3. a defined scope and applicability;",
+            "0013 | CANONICAL_SOURCE | 4. an identified owning contract;",
+            "0014 | CANONICAL_SOURCE | 5. traceability to dependent requirements and, where verifiable, tests or other evidence;",
+            "0015 | CANONICAL_SOURCE | 6. a known lifecycle and approval state."
+        ])
+        issues = runner.semantic_case_output_issues(report, [("PART-005.md", source)])
+        self.assertIn("SEMANTIC_CASE_ATOMIZATION_CLASSIFICATION_AMBIGUOUS", issues)
+
+    def test_rejects_supported_when_issue_requires_unresolved_applicability_insufficient(self):
+        report = self.valid_report().replace(
+            "The lowercase wording is UNDERSPECIFIED.",
+            "Applicability: UNRESOLVED_FROM_ISOLATED_CANDIDATE"
+        ).replace(
+            "Overall verdict: INSUFFICIENT — normative strength is not fully defined.",
+            "Overall verdict: SUPPORTED"
+        )
+        source = "0014 | CANONICAL_SOURCE | It must not duplicate or silently replace the requirements of other contracts."
+        issues = runner.semantic_case_output_issues(
+            report,
+            [("PART-004.md", source)],
+            "REQUIRE_INSUFFICIENT_WHEN_APPLICABILITY_UNRESOLVED: true"
+        )
+        self.assertIn("SEMANTIC_CASE_UNRESOLVED_APPLICABILITY_NOT_INSUFFICIENT", issues)
+
     def test_rejects_derived_atom_text_as_canonical_source_citation(self):
         report = self.valid_report().replace("PART-004.md:0014-0014", "PART-004.md:0008-0009")
         files = [("PART-004.md", "0008 | Proposed atom text.\n0009 | Proposed atom text.\n0014 | CANONICAL_SOURCE | Source text.")]
