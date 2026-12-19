@@ -39,3 +39,30 @@ The private signing key must remain under the Auditor's control. It must never b
 The deterministic test key used by unit tests proves the software's cryptographic and lifecycle behavior only. It does **not** prove production Auditor identity, private-key custody, protected environment configuration, repository ACL isolation, WORM storage, or owner acceptance.
 
 Until all owner-provisioning checks are independently verified, production status remains **BLOCKED / FAIL-CLOSED**, and counters remain zero. A GigaChat report may challenge the implementation, but it does not become an authenticated Auditor event unless separately signed by a provisioned Auditor key.
+
+
+## Trust-root schema v0.2 — cryptographic identity and rotation
+
+The current implementation uses `NCVES-AUDITOR-TRUST-ROOT-0.2` and schema
+`NCVES_REV03_AUDITOR_LIFECYCLE_SCHEMA_v0.2.json`. Every key record MUST include
+`introduced_revision`, identifying the accepted trust-root revision in which
+that cryptographic identity first appeared.
+
+The `keys` array is an append-only key-identity history, not merely a list of
+currently active keys. Retain retired and revoked public-key records with their
+original key IDs, principals, roles, introduction revisions, validity windows
+and revocation timestamps. Do not delete an old public key when rotating it.
+A new rotation MUST generate new Ed25519 key material and a new key ID. The
+validator rejects duplicate raw public-key bytes even when encoded differently,
+renamed, or assigned another principal/role. Public-key Base64 must be canonical.
+
+An event may be signed only by a key whose `introduced_revision` is no later
+than the event's `trust_root_revision`. Retired keys remain in history for
+verification of events created while they were valid; revocation and validity
+windows are evaluated against the signed event timestamp. A reused key after
+rotation is rejected because its raw public-key identity already exists in the
+append-only history.
+
+This software validation does not itself provision a production trust root,
+prove key custody, or verify external repository ACLs. The exact v0.2 trust-root
+bytes and their SHA-256 digest still require protected, independent provisioning.
