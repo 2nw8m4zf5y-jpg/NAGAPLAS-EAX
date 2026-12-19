@@ -3015,6 +3015,29 @@ Overall verdict: INSUFFICIENT
 Runtime tests NOT EXECUTED. Normative and owner acceptance NOT ISSUED.
 """
 
+    def test_normalizes_empty_severity_sections(self):
+        report = self.valid_report().replace("### BLOCKER\nNo findings.", "### BLOCKER\n")
+        normalized = runner.normalize_semantic_case_report(report)
+        self.assertIn("### BLOCKER\nNo findings.", normalized)
+
+    def test_accepts_russian_atom_statuses_and_limitations(self):
+        report = self.valid_report().replace(
+            "NCGS-REQ-0005: SUPPORTED\nNCGS-REQ-0006: INSUFFICIENT",
+            "NCGS-REQ-0005: ПОДДЕРЖАНО\nNCGS-REQ-0006: НЕДОСТАТОЧНО"
+        ).replace(
+            "Runtime tests NOT EXECUTED. Normative and owner acceptance NOT ISSUED.",
+            "Тесты не выполнялись. Нормативное принятие не выдаётся."
+        )
+        files = [("PART-004.md", "\n".join([
+            "0001 | header", "0002 | case", "0003 | source", "0004 | source",
+            "0005 | source", "0006 | source", "0007 | source", "0008 | source",
+            "0009 | atom", "0010 | atom", "0011 | metadata", "0012 | mapping",
+            "0013 | status", "0014 | The terms MUST and MUST NOT are requirement-strength keywords.",
+            "0015 | MUST / MUST NOT: mandatory for conformance.", "0016 | source context"
+        ]))]
+        normalized = runner.normalize_semantic_case_report(report)
+        self.assertEqual([], runner.semantic_case_output_issues(normalized, files))
+
     def test_accepts_valid_single_case_semantic_report(self):
         files = [("ncves/roadmap-rev03/sources/PART-004.md", "\n".join([
             "0001 | header", "0002 | case", "0003 | source", "0004 | source",

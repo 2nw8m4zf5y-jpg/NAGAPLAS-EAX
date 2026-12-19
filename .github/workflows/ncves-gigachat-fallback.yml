@@ -115,6 +115,7 @@ jobs:
           name: ncves-gigachat-fallback-${{ github.sha }}
           path: |
             ${{ runner.temp }}/gigachat-contract-review-diagnostics.json
+            ${{ runner.temp }}/gigachat-semantic-case-review-diagnostics.json
             ${{ runner.temp }}/gigachat-review-diagnostics.json
           if-no-files-found: ignore
           retention-days: 7

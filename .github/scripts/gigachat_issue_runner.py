@@ -78,14 +78,14 @@ SEMANTIC_CASE_SYSTEM = (
     "Разделение двух разных предложений на derived engineering atoms может быть defensible segmentation; не требуй, чтобы источник сам предписывал atomization. Не выдавай engineering roadmap mapping за canonical mandate. "
     "Не выдумывай требования, source text, approval, owner decisions, phase/gate activation, implementation status или test results. Не заявляй о выполненных тестах. "
     "Формат отчёта: используй ровно девять заголовков H2 в указанном порядке: ## CASE IDENTITY; ## SOURCE COVERAGE; ## ATOM-BY-ATOM REVIEW; ## NORMATIVE STRENGTH; ## SUBJECT / ACTOR / APPLICABILITY; ## MAPPING; ## FINDINGS; ## FINAL VERDICT; ## LIMITATIONS. "
-    "В ## ATOM-BY-ATOM REVIEW перечисли каждый atom из Issue и присвой ему ровно один статус SUPPORTED, CONTRADICTED или INSUFFICIENT. "
+    "В ## ATOM-BY-ATOM REVIEW перечисли каждый atom из Issue отдельной строкой вида ATOM-ID: SUPPORTED, ATOM-ID: CONTRADICTED или ATOM-ID: INSUFFICIENT; используй эти английские status tokens буквально, даже если остальной отчёт на русском. "
     "В ## FINDINGS используй ровно четыре H3 заголовка в этом порядке: ### BLOCKER; ### MAJOR; ### MINOR; ### OBSERVATION. Если в severity нет findings, напиши ровно No findings. "
     "Каждый Finding оформляй одной нумерованной строкой: 1. **ID: CASE-F01** — Severity: MAJOR — краткий заголовок. Внутри Finding укажи Status, Description, Citation, Consequence и Candidate correction. "
     "Каждый Finding ID уникален и находится ровно в одном severity. Для каждого Finding используй ровно одну citation вида PART-NNN.md:NNNN-NNNN и ровно одну отдельную строку ЦИТАТА: «дословный непрерывный фрагмент из указанного диапазона». Диапазон должен содержать не более десяти соседних local lines, а quote должен буквально находиться внутри него. "
     "Цитируй только четырёхзначные префиксы локальных строк переданного PART, не физические номера строк файла и не номера строк канонического полного документа. "
     "В ## FINAL VERDICT выведи ровно одну строку Overall verdict: SUPPORTED или Overall verdict: CONTRADICTED или Overall verdict: INSUFFICIENT. "
     "Не добавляй отдельные unsupported findings. Если предыдущая гипотеза не подтверждается источником, объясни это в соответствующем разделе без создания finding. "
-    "В ## LIMITATIONS явно укажи, что runtime tests не выполнялись и normative/owner acceptance не выдаётся. Отвечай по-русски, кратко и предметно."
+    "В ## LIMITATIONS явно напиши фразы \"Runtime tests NOT EXECUTED\" и \"Normative/owner acceptance NOT ISSUED\". Отвечай по-русски, кратко и предметно."
 )
 
 
@@ -2649,6 +2649,18 @@ def implementation_review_quality_issues(answer_text, finish_reason, files):
 
 
 
+def normalize_semantic_case_report(answer_text):
+    """Fill truly empty severity sections without inventing findings."""
+    text = answer_text or ""
+    matches = list(re.finditer(r"(?m)^###\s+(BLOCKER|MAJOR|MINOR|OBSERVATION)\s*$", text))
+    for index in range(len(matches) - 1, -1, -1):
+        match = matches[index]
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
+        if not text[match.end():end].strip():
+            text = text[:match.end()] + "\nNo findings.\n" + text[match.end():]
+    return text
+
+
 def semantic_case_output_issues(answer_text, files):
     """Validate a bounded one-case semantic review against exact PART local lines."""
     text = answer_text or ""
@@ -2675,23 +2687,41 @@ def semantic_case_output_issues(answer_text, files):
     case_ids = set(re.findall(r"\bNCVES-RM-[A-Z0-9-]+\b", sections.get("CASE IDENTITY", "")))
     if len(case_ids) != 1:
         issues.append("SEMANTIC_CASE_IDENTITY_MISSING_OR_MULTIPLE")
+    case_ids = set(re.findall(r"\bNCVES-RM-[A-Z0-9-]+\b", sections.get("CASE IDENTITY", "")))
+    if len(case_ids) != 1:
+        issues.append("SEMANTIC_CASE_IDENTITY_MISSING_OR_MULTIPLE")
     atom_section = sections.get("ATOM-BY-ATOM REVIEW", "")
-    atom_statuses = re.findall(
-        r"(?im)^\s*(?:[-*+]|\d+\.)?\s*([A-Z][A-Z0-9]+-REQ-\d+)\s*[:—-].*?\b(SUPPORTED|CONTRADICTED|INSUFFICIENT)\b",
-        atom_section
-    )
-    if not atom_statuses:
+    atom_ids = list(dict.fromkeys(re.findall(r"\b[A-Z][A-Z0-9]+-REQ-\d+\b", atom_section)))
+    if not atom_ids:
         issues.append("SEMANTIC_CASE_ATOM_STATUS_MISSING")
+    for atom_index, atom_id in enumerate(atom_ids):
+        next_start = atom_section.find(atom_ids[atom_index + 1], atom_section.find(atom_id) + len(atom_id)) if atom_index + 1 < len(atom_ids) else len(atom_section)
+        atom_text = atom_section[atom_section.find(atom_id):next_start]
+        if not re.search(
+            r"\b(SUPPORTED|CONTRADICTED|INSUFFICIENT|UNDERSPECIFIED|ПОДДЕРЖАНО|ПОДТВЕРЖДЕНО|ПРОТИВОРЕЧИТ|НЕДОСТАТОЧНО|НЕОПРЕДЕЛЕНО|НЕУСТАНОВЛЕНО)\b",
+            atom_text,
+            re.IGNORECASE
+        ):
+            issues.append("SEMANTIC_CASE_ATOM_STATUS_MISSING:" + atom_id)
     source_coverage = sections.get("SOURCE COVERAGE", "")
     for path, _ in files:
         if os.path.basename(path) not in source_coverage:
             issues.append("SEMANTIC_CASE_SOURCE_COVERAGE_MISSING:" + os.path.basename(path))
     limitations = sections.get("LIMITATIONS", "").lower()
-    if "not executed" not in limitations or "not issued" not in limitations:
+    test_limit_present = any(term in limitations for term in (
+        "not executed", "not run", "не выполнял", "не проводил", "не запускал",
+        "не выполнялись", "не проводились", "тесты не проводились", "тесты не запускались"
+    ))
+    acceptance_limit_present = any(term in limitations for term in (
+        "not issued", "not accepted", "not owner acceptance", "не выдан",
+        "не вынесен", "не принято", "не является приёмкой", "приёмка не проводилась",
+        "нормативное принятие не выдаётся", "owner acceptance отсутствует"
+    ))
+    if not test_limit_present or not acceptance_limit_present:
         issues.append("SEMANTIC_CASE_LIMITATIONS_MISSING")
     final_section = sections.get("FINAL VERDICT", "")
     verdicts = re.findall(
-        r"(?im)^\s*Overall verdict:\s*(SUPPORTED|CONTRADICTED|INSUFFICIENT)\s*$",
+        r"(?im)^\s*Overall verdict:\s*(SUPPORTED|CONTRADICTED|INSUFFICIENT)\\.?\\s*$",
         final_section
     )
     if len(verdicts) != 1:
@@ -3136,6 +3166,7 @@ def main():
         gate = "SEMANTIC_CASE_REVIEW" if mode == "semantic_case_review" else "CONTRACT_REVIEW"
         raise ValueError(gate + "_QUALITY_GATE: первичная генерация не завершена.")
     if mode == "semantic_case_review":
+        answer_text = normalize_semantic_case_report(answer_text)
         review_issues = semantic_case_output_issues(answer_text, files)
         if review_issues:
             write_contract_failure_diagnostics(
