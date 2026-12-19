@@ -3007,11 +3007,12 @@ Normative/owner acceptance NOT ISSUED
 """
 
     def test_accepts_valid_atom_by_atom_semantic_report(self):
+        source_line = "0014 | CANONICAL_SOURCE | NCGS governs the contract system, not the detailed behavior of every product feature. It must not duplicate or silently replace the requirements of product, architecture, subsystem, function, geometry, interface, data, security or verification contracts."
         files = [("ncves/roadmap-rev03/sources/PART-004.md", "\n".join([
             "0001 | header", "0002 | case", "0003 | source", "0004 | source",
             "0005 | source", "0006 | source", "0007 | source", "0008 | atom",
             "0009 | atom", "0010 | metadata", "0011 | mapping", "0012 | status",
-            "0013 | context", "0014 | CANONICAL_SOURCE | NCGS governs the contract system, not the detailed behavior of every product feature. It must not duplicate or silently replace the requirements of product, architecture, subsystem, function, geometry, interface, data, security or verification contracts.",
+            "0013 | context", source_line,
             "0015 | CANONICAL_SOURCE | The terms MUST and MUST NOT are requirement-strength keywords.",
             "0016 | CANONICAL_SOURCE | MUST / MUST NOT: mandatory for conformance."
         ]))]
@@ -3019,26 +3020,9 @@ Normative/owner acceptance NOT ISSUED
 
     def test_normalizes_double_h3_marker(self):
         report = self.valid_report().replace("### NCGS-REQ-0005", "### ### NCGS-REQ-0005")
-        normalized = runner.normalize_semantic_case_report(report, files)
+        normalized = runner.normalize_semantic_case_report(report)
         self.assertIn("### NCGS-REQ-0005", normalized)
-        files = [("PART-004.md", "0014 | CANONICAL_SOURCE | NCGS governs the contract system, not the detailed behavior of every product feature. It must not duplicate or silently replace the requirements of product, architecture, subsystem, function, geometry, interface, data, security or verification contracts.")]
-        self.assertEqual([], runner.semantic_case_output_issues(normalized, files))
-
-    def test_rejects_derived_atom_text_as_canonical_source_citation(self):
-        report = self.valid_report().replace("PART-004.md:0014-0014", "PART-004.md:0008-0009")
-        files = [("PART-004.md", "0008 | Proposed atom text.\n0009 | Proposed atom text.\n0014 | CANONICAL_SOURCE | Source text.")]
-        issues = runner.semantic_case_output_issues(report, files)
-        self.assertTrue(any("CITATION_NOT_CANONICAL_SOURCE" in item for item in issues))
-
-    def test_rejects_unsupported_case_equivalence_claim(self):
-        report = self.valid_report().replace(
-            "The lowercase wording is UNDERSPECIFIED.",
-            "Lowercase 'must not' is equivalent to uppercase MUST NOT."
-        ).replace("Overall verdict: INSUFFICIENT", "Overall verdict: SUPPORTED")
-        files = [("PART-004.md", "0014 | CANONICAL_SOURCE | It must not duplicate.\\n0015 | CANONICAL_SOURCE | MUST NOT is a mandatory keyword.")]
-        issues = runner.semantic_case_output_issues(report, files)
-        self.assertIn("SEMANTIC_CASE_UNSUPPORTED_CASE_EQUIVALENCE", issues)
-        self.assertIn("SEMANTIC_CASE_VERDICT_OVERRIDES_UNSPECIFIED_CASE_RULE", issues)
+        self.assertNotIn("### ### NCGS-REQ-0005", normalized)
 
     def test_normalizes_missing_source_coverage_manifest(self):
         report = self.valid_report().replace("PART-004.md\n", "")
@@ -3053,8 +3037,25 @@ Normative/owner acceptance NOT ISSUED
             "ЦИТАТА: «NCGS governs the contract system, not the detailed behavior of every product feature.»",
             "- **ЦИТАТА:** «NCGS governs the contract system, not the detailed behavior of every product feature.»"
         )
-        files = [("PART-004.md", "0014 | CANONICAL_SOURCE | NCGS governs the contract system, not the detailed behavior of every product feature.")]
+        source_line = "0014 | CANONICAL_SOURCE | NCGS governs the contract system, not the detailed behavior of every product feature. It must not duplicate or silently replace the requirements of product, architecture, subsystem, function, geometry, interface, data, security or verification contracts."
+        files = [("PART-004.md", source_line)]
         self.assertEqual([], runner.semantic_case_output_issues(report, files))
+
+    def test_rejects_derived_atom_text_as_canonical_source_citation(self):
+        report = self.valid_report().replace("PART-004.md:0014-0014", "PART-004.md:0008-0009")
+        files = [("PART-004.md", "0008 | Proposed atom text.\n0009 | Proposed atom text.\n0014 | CANONICAL_SOURCE | Source text.")]
+        issues = runner.semantic_case_output_issues(report, files)
+        self.assertTrue(any("CITATION_NOT_CANONICAL_SOURCE" in item for item in issues))
+
+    def test_rejects_unsupported_case_equivalence_claim(self):
+        report = self.valid_report().replace(
+            "The lowercase wording is UNDERSPECIFIED.",
+            "Lowercase 'must not' is equivalent to uppercase MUST NOT."
+        ).replace("Overall verdict: INSUFFICIENT", "Overall verdict: SUPPORTED")
+        files = [("PART-004.md", "0014 | CANONICAL_SOURCE | It must not duplicate.\n0015 | CANONICAL_SOURCE | MUST NOT is a mandatory keyword.")]
+        issues = runner.semantic_case_output_issues(report, files)
+        self.assertIn("SEMANTIC_CASE_UNSUPPORTED_CASE_EQUIVALENCE", issues)
+        self.assertIn("SEMANTIC_CASE_VERDICT_OVERRIDES_UNSPECIFIED_CASE_RULE", issues)
 
     def test_rejects_missing_atom_quote(self):
         report = self.valid_report().replace(
