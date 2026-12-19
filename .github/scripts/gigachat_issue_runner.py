@@ -405,7 +405,7 @@ def contract_group_finding_markers(section_text):
 
 
 def contract_citation_integrity_issues(answer_text, source_by_name):
-    """Reject malformed PART tokens and citations that avoid substantive source excerpts."""
+    """Validate PART citation shape, bounds, and substantive source-excerpt coverage."""
     issues = []
     for malformed in sorted(set(re.findall(r"\bPART-\d{4}\b", answer_text or ""))):
         issues.append("Malformed PART citation token: " + malformed)
@@ -417,15 +417,34 @@ def contract_citation_integrity_issues(answer_text, source_by_name):
         part = match.group(1)
         first = int(match.group(2))
         last = int(match.group(3) or match.group(2))
-        if last < first:
+        if part not in source_by_name:
+            issues.append("Citation references a file not transmitted: " + part)
+            continue
+        local_lines = {
+            int(prefix.group(1))
+            for line in source_by_name[part].splitlines()
+            if (prefix := re.match(r"^(\d{4})\s*\|", line))
+        }
+        if (
+            first < 1
+            or last < first
+            or first not in local_lines
+            or last not in local_lines
+            or any(number not in local_lines for number in range(first, last + 1))
+        ):
+            issues.append(
+                "Citation range is outside transmitted local line manifest: "
+                + part + ":" + str(first) + "-" + str(last)
+            )
             continue
         ranges.setdefault(part, []).append((first, last))
     for part, source_text in source_by_name.items():
-        substantive_lines = set()
-        for line in source_text.splitlines():
-            prefix = re.match(r"^(\d{4})\s*\|\s?(.*)$", line)
-            if prefix and re.search(r"\|\s*SOURCE\s+\d+\s*\|", line):
-                substantive_lines.add(int(prefix.group(1)))
+        substantive_lines = {
+            int(prefix.group(1))
+            for line in source_text.splitlines()
+            if (prefix := re.match(r"^(\d{4})\s*\|", line))
+            and re.search(r"\|\s*SOURCE\s+\d+\s*\|", line)
+        }
         if substantive_lines and not any(
             first <= source_line <= last
             for first, last in ranges.get(part, [])

@@ -1862,6 +1862,17 @@ class ContractCitationIntegrityTests(unittest.TestCase):
         self.assertTrue(any("PART-0074" in issue for issue in issues))
         self.assertTrue(any("PART-002.md do not reach" in issue for issue in issues))
 
+    def test_accepts_sparse_local_line_number_citation_not_physical_line_index(self):
+        answer = "Finding C02-M01 cites PART-003.md:0026-0026."
+        files = {"PART-003.md": "0026 | Exact source evidence."}
+        self.assertEqual([], runner.contract_citation_integrity_issues(answer, files))
+
+    def test_rejects_missing_local_line_number_even_when_within_physical_file_length(self):
+        answer = "Finding C02-M01 cites PART-003.md:0002-0002."
+        files = {"PART-003.md": "0026 | Exact source evidence."}
+        issues = runner.contract_citation_integrity_issues(answer, files)
+        self.assertTrue(any("local line manifest" in issue for issue in issues))
+
     def test_accepts_valid_numbered_canonical_source_excerpt_citation(self):
         answer = "Finding C02-M01 cites PART-002.md:0003-0003."
         files = {
