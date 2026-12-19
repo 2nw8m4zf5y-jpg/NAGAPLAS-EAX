@@ -2851,7 +2851,7 @@ class SourceRevisionPinTests(unittest.TestCase):
             resolved = runner.resolve_source_sha("2nw8m4zf5y-jpg/NAGAPLAS-EAX", "engineering/ncves-ph00-runner-fix-20261219", "2nw8m4zf5y-jpg/NAGAPLAS-EAX", event_sha)
         self.assertEqual(event_sha, resolved)
         commands = [call.args[0] for call in run.call_args_list]
-        self.assertIn(["git", "check-ref-format", "--branch", BRANCH], commands)
+        self.assertIn(["git", "check-ref-format", "--branch", "engineering/ncves-ph00-runner-fix-20261219"], commands)
         self.assertIn(["git", "cat-file", "-e", event_sha + "^{commit}"], commands)
         self.assertFalse(any(command[:2] == ["git", "fetch"] for command in commands))
 
@@ -2870,11 +2870,11 @@ class SourceRevisionPinTests(unittest.TestCase):
                 None,
                 type("Completed", (), {"stdout": "b" * 40})()
             ]
-            resolved = runner.resolve_source_sha(external, BRANCH, REPOSITORY, "a" * 40)
+            resolved = runner.resolve_source_sha(external, "engineering/ncves-ph00-runner-fix-20261219", "2nw8m4zf5y-jpg/NAGAPLAS-EAX", "a" * 40)
         self.assertEqual("b" * 40, resolved)
         commands = [call.args[0] for call in run.call_args_list]
         self.assertIn(["git", "fetch", "--no-tags", "--depth=1",
-                       "https://github.com/" + external + ".git", BRANCH], commands)
+                       "https://github.com/" + external + ".git", "engineering/ncves-ph00-runner-fix-20261219"], commands)
 
 
 class ModeSelectionTests(unittest.TestCase):
