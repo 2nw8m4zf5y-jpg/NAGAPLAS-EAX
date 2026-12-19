@@ -20,40 +20,85 @@ def git_blob_sha(data: bytes) -> str:
     header = f"blob {len(data)}\0".encode("ascii")
     return hashlib.sha1(header + data).hexdigest()
 
-def summarize_oracle_coverage(tests: list[dict[str, Any]], oracle_results: list[dict[str, Any]]) -> dict[str, int]:
-    """Separate assignment from explicitly evidenced independent oracle lifecycle events."""
+AUDITOR_CLAIM_FIELDS = frozenset({
+    "author_role", "actor", "source_plugin", "authored", "executed", "verified",
+    "verdict_issued", "accepted", "owner_accepted", "owner_acceptance",
+    "test_id", "auditor_record_ref", "evidence_digest", "source_commit_sha",
+    "manifest_revision", "manifest_blob_sha", "register_blob_sha", "schema_revision",
+    "lifecycle_stage", "verdict", "signature", "trust_root_id", "supersedes",
+})
+
+def is_auditor_lifecycle_claim(payload: dict[str, Any]) -> bool:
+    return bool(AUDITOR_CLAIM_FIELDS.intersection(payload))
+
+def validate_auditor_evidence_records(
+    records: list[dict[str, Any]],
+    tests: list[dict[str, Any]],
+    source_commit: str | None,
+    manifest_revision: str | None,
+    manifest_blob_sha: str,
+    register_blob_sha: str,
+) -> list[str]:
+    """Fail closed: no Auditor trust root or independently controlled registry is configured."""
+    errors: list[str] = []
+    by_id = {item.get("test_id"): item for item in tests if isinstance(item.get("test_id"), str)}
+    seen: dict[str, dict[str, Any]] = {}
+    for record in records:
+        envelope_id = record.get("envelope_test_id")
+        payload = record.get("payload")
+        if not isinstance(envelope_id, str) or envelope_id not in by_id:
+            errors.append(f"{envelope_id!r}: unknown or unregistered envelope test_id")
+            continue
+        if by_id[envelope_id].get("oracle_author") != EXPECTED_ORACLE_AUTHOR:
+            errors.append(f"{envelope_id}: case is not assigned to Independent Auditor")
+        if envelope_id in seen:
+            errors.append(f"{envelope_id}: duplicate or conflicting Auditor evidence records are forbidden")
+        else:
+            seen[envelope_id] = record
+        if not isinstance(payload, dict):
+            errors.append(f"{envelope_id}: Auditor evidence payload must be an object")
+            continue
+        if "test_id" in payload:
+            if payload.get("test_id") != envelope_id:
+                errors.append(f"{envelope_id}: nested test_id override or disagreement")
+            else:
+                errors.append(f"{envelope_id}: nested test_id is forbidden; envelope owns case identity")
+        if not payload.get("auditor_record_ref"):
+            errors.append(f"{envelope_id}: missing immutable Auditor-origin record reference")
+        digest = payload.get("evidence_digest")
+        if not isinstance(digest, str) or len(digest) != 64 or any(ch not in "0123456789abcdef" for ch in digest):
+            errors.append(f"{envelope_id}: missing or malformed evidence SHA-256 digest")
+        if payload.get("source_commit_sha") != source_commit:
+            errors.append(f"{envelope_id}: source commit binding mismatch")
+        if payload.get("manifest_revision") != manifest_revision or payload.get("manifest_blob_sha") != manifest_blob_sha:
+            errors.append(f"{envelope_id}: active manifest binding mismatch")
+        if payload.get("register_blob_sha") != register_blob_sha:
+            errors.append(f"{envelope_id}: frozen-register binding mismatch")
+        if not payload.get("schema_revision"):
+            errors.append(f"{envelope_id}: missing oracle evidence schema revision")
+        if payload.get("owner_accepted") is True or payload.get("owner_acceptance") is True:
+            errors.append(f"{envelope_id}: owner acceptance cannot be asserted by Engineering or Auditor evidence")
+        if payload.get("accepted") is True and payload.get("verdict_issued") is not True:
+            errors.append(f"{envelope_id}: independent acceptance requires an issued case verdict")
+        if payload.get("supersedes"):
+            errors.append(f"{envelope_id}: supersession is unsupported by the active evidence schema")
+        errors.append(
+            f"{envelope_id}: BLOCKED; no independently verified Auditor trust root or technically separated evidence registry is available"
+        )
+    return errors
+
+def summarize_oracle_coverage(tests: list[dict[str, Any]], oracle_results: list[dict[str, Any]]) -> dict[str, Any]:
+    """Count assignment only; Engineering-controlled claims never establish Auditor lifecycle events."""
     assigned = sum(x.get("oracle_author") == EXPECTED_ORACLE_AUTHOR for x in tests)
-    auditor_results = [
-        x for x in oracle_results
-        if x.get("author_role") == "Independent Auditor" and isinstance(x.get("test_id"), str)
-    ]
-    authored_cases = {x["test_id"] for x in auditor_results if x.get("authored") is True}
-    executed_cases = {
-        x["test_id"] for x in auditor_results
-        if x.get("authored") is True and x.get("executed") is True
-    }
-    verified_cases = {
-        x["test_id"] for x in auditor_results
-        if x.get("authored") is True and x.get("executed") is True and x.get("verified") is True
-    }
-    verdict_cases = {
-        x["test_id"] for x in auditor_results
-        if x.get("authored") is True and x.get("executed") is True
-        and x.get("verified") is True and x.get("verdict_issued") is True
-    }
-    accepted_cases = {
-        x["test_id"] for x in auditor_results
-        if x.get("authored") is True and x.get("executed") is True
-        and x.get("verified") is True and x.get("verdict_issued") is True
-        and x.get("accepted") is True
-    }
     return {
         "cases_assigned_to_auditor_oracle_authority_count": assigned,
-        "independent_oracle_authored_count": len(authored_cases),
-        "independent_oracle_executed_count": len(executed_cases),
-        "independent_oracle_verified_count": len(verified_cases),
-        "independent_verdicts_issued_count": len(verdict_cases),
-        "independently_accepted_count": len(accepted_cases),
+        "independent_oracle_authored_count": 0,
+        "independent_oracle_executed_count": 0,
+        "independent_oracle_verified_count": 0,
+        "independent_verdicts_issued_count": 0,
+        "independently_accepted_count": 0,
+        "auditor_trust_model_status": "BLOCKED_NO_VERIFIABLE_TRUST_ROOT",
+        "untrusted_auditor_claim_count": len(oracle_results),
     }
 
 def safe_file(root: Path, relative: str, label: str) -> Path:
@@ -218,8 +263,9 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
         evidence_path = safe_file(repo_root, row.get("evidence_path"), f"{test_id} evidence")
         evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
         oracle_result = evidence.get("oracle_result")
-        if isinstance(oracle_result, dict):
-            oracle_results.append({"test_id": test_id, **oracle_result})
+        if isinstance(oracle_result, dict) and is_auditor_lifecycle_claim(oracle_result):
+            # Preserve the registered row ID as the envelope; never merge nested payload keys over it.
+            oracle_results.append({"envelope_test_id": test_id, "payload": oracle_result})
         observation = evidence.get("observation")
         if not isinstance(observation, dict):
             case_errors.append("evidence observation is not an object")
@@ -286,6 +332,21 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
         case_results.append(result)
         if case_errors:
             failures.append(result)
+
+    auditor_claim_errors = validate_auditor_evidence_records(
+        oracle_results,
+        tests,
+        report.get("execution_context", {}).get("commit_sha"),
+        manifest.get("revision"),
+        git_blob_sha(manifest_bytes),
+        git_blob_sha(register_bytes),
+    )
+    if auditor_claim_errors:
+        failures.append({
+            "test_id": "AUDITOR_EVIDENCE_TRUST_BOUNDARY",
+            "level3_boundary": "FAIL",
+            "errors": auditor_claim_errors,
+        })
 
     locator_rows = locator.get("locators", [])
     locator_summary = locator.get("summary", {})
@@ -359,7 +420,8 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
             "It does not independently reproduce the 250 semantic oracles.",
             "It does not grant Independent Auditor verdicts, owner acceptance, normative approval or release readiness.",
             "All 250 cases still require the Independent Auditor role assigned by the frozen register.",
-            "Oracle lifecycle counters use explicit per-case Auditor evidence in this run artifact; authority assignment is counted separately."
+            "No Auditor trust root or technically separated evidence registry is verified in this environment; all Auditor lifecycle counters therefore remain zero.",
+            "Engineering-generated identity, lifecycle, verdict and owner-acceptance claims are rejected and cannot increment independent counters."
         ]
     }
 
@@ -399,7 +461,8 @@ def main() -> int:
         "engineering_reference_oracle_count", "cases_assigned_to_auditor_oracle_authority_count",
         "independent_oracle_authored_count", "independent_oracle_executed_count",
         "independent_oracle_verified_count", "independent_verdicts_issued_count",
-        "independently_accepted_count",
+        "independently_accepted_count", "auditor_trust_model_status",
+        "untrusted_auditor_claim_count",
         "locator_claims", "locator_independent_semantic_verdicts", "status"
     )}, ensure_ascii=False, indent=2))
     return 0 if result["status"] == "PASS" else 2
