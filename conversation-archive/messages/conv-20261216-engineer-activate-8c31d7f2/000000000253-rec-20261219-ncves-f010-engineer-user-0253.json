@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261219-ncves-f010-engineer-user-0253",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261219-ncves-f010-remediation-0253",
+  "sequence": 253,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-19T13:42:35.208Z",
+  "previous_record_id": "rec-20261219-f010-start-final-0252",
+  "previous_record_blob_sha": "66ac2c50842de7557361ef35a452a22ce91bea5c",
+  "content_format": "text/markdown",
+  "content": "[$nagaplas-engineering-assistant](app://plugins_6b11b626bd048191996b666340cee27c) проверь отчет ncves"
+}
