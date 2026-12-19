@@ -303,4 +303,31 @@ class AuditorLifecycleTests(unittest.TestCase):
     def test_29_canonicalization_rejects_float(self):
         with self.assertRaises(TrustValidationError): canonical_json_bytes({"float":1.5})
 
+
+    def test_36_duplicate_trust_root_json_keys_are_rejected_at_every_depth(self):
+        serialized = json.dumps(self.root, separators=(",", ":"))
+        malformed = [
+            serialized.replace('"revision":1', '"revision":1,"revision":1', 1),
+            serialized.replace('"role":"INDEPENDENT_AUDITOR"', '"role":"INDEPENDENT_AUDITOR","role":"OWNER"', 1),
+        ]
+        expected = sha256_hex(canonical_json_bytes(self.root))
+        for raw in malformed:
+            with self.subTest(raw=raw):
+                with self.assertRaisesRegex(TrustValidationError, "duplicate JSON object key"):
+                    load_trust_root(raw, expected)
+
+    def test_37_non_array_event_inputs_fail_closed_without_crashing(self):
+        root = load_trust_root(json.dumps(self.root), sha256_hex(canonical_json_bytes(self.root)))
+        for malformed in (None, {}, "not-an-event-array"):
+            with self.subTest(value=malformed):
+                result = validate_auditor_events(TESTS, malformed,
+                    expected_source_commit_sha=SOURCE, expected_manifest_revision="2.29",
+                    expected_manifest_blob_sha=MANIFEST, expected_register_blob_sha=REGISTER,
+                    trust_root=root, artifact_bytes_by_locator={})
+                self.assertEqual(result["auditor_trust_model_status"], "REJECTED_FAIL_CLOSED")
+                self.assertTrue(result["auditor_evidence_errors"])
+                for key in COUNTER_KEYS:
+                    self.assertEqual(result[key], 0, key)
+                self.assertEqual(result["owner_acceptance_count"], 0)
+
 if __name__=="__main__": unittest.main()

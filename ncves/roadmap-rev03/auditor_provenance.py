@@ -50,11 +50,24 @@ def _time(value, label):
     if result.tzinfo is None or result.utcoffset() is None: raise TrustValidationError(f"{label}: timezone required")
     return result.astimezone(timezone.utc)
 
+def _unique_json_object(pairs):
+    """Reject duplicate JSON object keys at every nesting level."""
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise TrustValidationError(f"duplicate JSON object key: {key}")
+        result[key] = value
+    return result
+
 def load_trust_root(raw: str | bytes, expected_sha256: str) -> dict[str, Any]:
     if not isinstance(expected_sha256, str) or not HEX64.fullmatch(expected_sha256):
         raise TrustValidationError("externally pinned trust-root SHA-256 missing or malformed")
-    try: root = json.loads(raw)
-    except (TypeError, json.JSONDecodeError) as exc: raise TrustValidationError("trust-root JSON malformed") from exc
+    try:
+        root = json.loads(raw, object_pairs_hook=_unique_json_object)
+    except TrustValidationError:
+        raise
+    except (TypeError, json.JSONDecodeError, UnicodeDecodeError) as exc:
+        raise TrustValidationError("trust-root JSON malformed") from exc
     if not isinstance(root, dict) or set(root) != {"schema_revision", "trust_root_id", "revision", "accepted_revisions", "registry_heads", "keys"}:
         raise TrustValidationError("trust root has missing or unexpected fields")
     if sha256_hex(canonical_json_bytes(root)) != expected_sha256:
@@ -148,7 +161,9 @@ def validate_auditor_events(tests, events, *, expected_source_commit_sha, expect
     assigned = {x.get("test_id") for x in tests if x.get("independent_oracle_required") is True
                 and x.get("oracle_author") == EXPECTED_ORACLE_AUTHOR}
     if trust_root is None: return empty_lifecycle(len(assigned), "UNAVAILABLE_FAIL_CLOSED", ["trust root not configured"], len(events))
-    if not isinstance(events, list): return empty_lifecycle(len(assigned), "REJECTED_FAIL_CLOSED", ["events must be an array"])
+    if not isinstance(events, list):
+        record_count = len(events) if isinstance(events, (tuple, dict, str, bytes)) else 0
+        return empty_lifecycle(len(assigned), "REJECTED_FAIL_CLOSED", ["events must be an array"], record_count)
     if not HEX40.fullmatch(expected_source_commit_sha or "") or not HEX40.fullmatch(expected_manifest_blob_sha or "") or not HEX40.fullmatch(expected_register_blob_sha or ""):
         return empty_lifecycle(len(assigned), "REJECTED_FAIL_CLOSED", ["expected source/manifest/register SHA malformed"], len(events))
     keys = {x["key_id"]: x for x in trust_root["keys"]}
