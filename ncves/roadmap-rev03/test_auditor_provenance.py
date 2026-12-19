@@ -30,9 +30,10 @@ class KeyPair:
         return base64.b64encode(sig).decode("ascii")
     def close(self): self.temp.cleanup()
 
-def key_entry(pair,key_id,principal,role,revoked_at=None,valid_until="2027-12-31T23:59:59Z"):
+def key_entry(pair,key_id,principal,role,revoked_at=None,valid_until="2027-12-31T23:59:59Z",
+              introduced_revision=1,valid_from="2026-01-01T00:00:00Z"):
     return {"key_id":key_id,"principal_id":principal,"role":role,"algorithm":"Ed25519",
-        "public_key_b64":pair.public_b64,"valid_from":"2026-01-01T00:00:00Z",
+        "public_key_b64":pair.public_b64,"introduced_revision":introduced_revision,"valid_from":valid_from,
         "valid_until":valid_until,"revoked_at":revoked_at,"allowed_case_ids":["CASE-001"]}
 
 def trust_root(auditor,owner=None,revoked_at=None,valid_until="2027-12-31T23:59:59Z"):
@@ -147,10 +148,66 @@ class AuditorLifecycleTests(unittest.TestCase):
         events.append(event); artifacts[loc]=payload; self.assert_rejected(events,artifacts)
     def test_15_acceptance_requires_pass_verdict(self):
         events,artifacts=lifecycle_chain(self.auditor,verdict="FAIL"); self.assert_rejected(events,artifacts)
-    def test_16_key_rotation_keeps_only_explicitly_accepted_history(self):
-        events,artifacts=lifecycle_chain(self.auditor,stages=("AUTHORED","EXECUTED"))
-        root=dict(self.root); root["revision"]=2; root["accepted_revisions"]=[1,2]
-        self.assertEqual(validate(events,artifacts,root)["independent_oracle_executed_count"],1)
+    def test_16_key_rotation_uses_new_cryptographic_identity_and_preserves_old_history(self):
+        rotated=KeyPair(11)
+        try:
+            events,artifacts=lifecycle_chain(self.auditor,stages=("AUTHORED","EXECUTED"))
+            root=json.loads(json.dumps(self.root))
+            root["revision"]=2
+            root["accepted_revisions"]=[1,2]
+            root["keys"][0]["revoked_at"]="2026-12-19T15:00:00Z"
+            root["keys"].append(key_entry(rotated,"auditor-key-2","auditor-principal-1",
+                "INDEPENDENT_AUDITOR",introduced_revision=2,valid_from="2026-12-19T15:00:01Z"))
+            event,locator,payload=signed_event(rotated,key_id="auditor-key-2",
+                principal="auditor-principal-1",role="INDEPENDENT_AUDITOR",stage="VERIFIED",
+                sequence=3,previous=event_hash(events[-1]),timestamp="2026-12-19T15:01:00Z",
+                trust_revision=2)
+            events.append(event); artifacts[locator]=payload
+            result=validate(events,artifacts,root)
+            self.assertEqual(result["independent_oracle_authored_count"],1)
+            self.assertEqual(result["independent_oracle_executed_count"],1)
+            self.assertEqual(result["independent_oracle_verified_count"],1)
+            self.assertEqual(result["independently_accepted_count"],0)
+        finally:
+            rotated.close()
+
+    def test_30_duplicate_public_key_under_another_key_id_is_rejected(self):
+        root=json.loads(json.dumps(self.root))
+        root["keys"].append(key_entry(self.auditor,"auditor-key-alias","auditor-principal-2",
+            "INDEPENDENT_AUDITOR"))
+        with self.assertRaisesRegex(TrustValidationError,"duplicate public-key material"):
+            load_trust_root(json.dumps(root),sha256_hex(canonical_json_bytes(root)))
+
+    def test_31_same_public_key_cannot_cross_auditor_and_owner_roles(self):
+        root=json.loads(json.dumps(self.root))
+        root["keys"].append(key_entry(self.auditor,"owner-key-alias","owner-principal-2","OWNER"))
+        with self.assertRaisesRegex(TrustValidationError,"duplicate public-key material"):
+            load_trust_root(json.dumps(root),sha256_hex(canonical_json_bytes(root)))
+
+    def test_32_noncanonical_base64_key_encoding_is_rejected(self):
+        root=json.loads(json.dumps(self.root))
+        encoded=root["keys"][0]["public_key_b64"]
+        alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+        index=alphabet.index(encoded[-2])
+        root["keys"][0]["public_key_b64"]=encoded[:-2]+alphabet[index | 1]+encoded[-1]
+        with self.assertRaisesRegex(TrustValidationError,"not canonical"):
+            load_trust_root(json.dumps(root),sha256_hex(canonical_json_bytes(root)))
+
+    def test_33_rotated_key_cannot_sign_before_its_introduction_revision(self):
+        rotated=KeyPair(13)
+        try:
+            root=json.loads(json.dumps(self.root))
+            root["revision"]=2
+            root["accepted_revisions"]=[1,2]
+            root["keys"].append(key_entry(rotated,"auditor-key-2","auditor-principal-1",
+                "INDEPENDENT_AUDITOR",introduced_revision=2,valid_from="2026-12-19T15:00:01Z"))
+            events,artifacts=lifecycle_chain(rotated,stages=("AUTHORED",))
+            events[0]["key_id"]="auditor-key-2"
+            events[0]["trust_root_revision"]=1
+            events[0]["signature"]=rotated.sign(canonical_json_bytes({k:v for k,v in events[0].items() if k!="signature"}))
+            self.assert_rejected(events,artifacts,root)
+        finally:
+            rotated.close()
     def test_17_unaccepted_root_revision(self):
         events,artifacts=lifecycle_chain(self.auditor,stages=("AUTHORED",)); events[0]["trust_root_revision"]=2
         self.assert_rejected(events,artifacts)
