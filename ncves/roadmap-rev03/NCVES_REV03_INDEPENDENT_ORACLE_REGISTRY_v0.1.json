@@ -2,7 +2,7 @@
   "registry_id": "NCVES-REV03-INDEPENDENT-ORACLE-REGISTRY",
   "revision": "0.1",
   "classification": "NON_NORMATIVE_ENGINEERING_EVIDENCE",
-  "status": "ONE_ORACLE_IMPLEMENTED_PENDING_CI_AND_INDEPENDENT_REVIEW",
+  "status": "ONE_ORACLE_IMPLEMENTED / CI PASS / GIGACHAT REVIEW PENDING",
   "frozen_register_unchanged": true,
   "records": [
     {
@@ -53,11 +53,36 @@
           ]
         }
       ],
-      "computational_status": "IMPLEMENTED_PENDING_CI",
+      "computational_status": "PASS",
       "semantic_mapping_status": "INSUFFICIENT_PENDING_INDEPENDENT_REVIEW",
       "known_scope_issue": "The replayed test asserts MULTIPLE_CURRENT_REVISIONS in addition to duplicate ID+revision. The cited NCGS-AC-001 text says unique stable ID and revision; §8.1 says exactly one current lifecycle state, not one current revision; NCGS-AC-002 separately covers one current lifecycle state. Independent review must decide whether MULTIPLE_CURRENT_REVISIONS is a justified derived invariant, belongs to AC-002, or is an unsupported overreach.",
       "acceptance": "NOT_ISSUED",
-      "independent_auditor_verdict": "NOT_ISSUED"
+      "independent_auditor_verdict": "NOT_ISSUED",
+      "computational_result": "MATCH",
+      "ci_evidence": {
+        "run_id": 50462909102,
+        "run_number": 214,
+        "tested_code_sha": "b424aec80a7252de3115739cfa2b88c14ea44f1f",
+        "preflight_regression_tests": {
+          "passed": 81,
+          "total": 81
+        },
+        "registry_integration_tests": {
+          "passed": 89,
+          "total": 89
+        },
+        "ncves_structural_cases": {
+          "passed": 250,
+          "total": 250
+        },
+        "differential_oracle_tests": {
+          "passed": 6,
+          "total": 6
+        },
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50462909102"
+      },
+      "status": "CI_PASS_PENDING_GIGACHAT_REVIEW"
     }
   ]
 }

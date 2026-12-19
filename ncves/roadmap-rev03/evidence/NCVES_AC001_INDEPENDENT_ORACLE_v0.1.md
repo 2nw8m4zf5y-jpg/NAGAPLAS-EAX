@@ -1,7 +1,7 @@
 # NCVES AC-001 — Independent oracle candidate v0.1
 
 Classification: NON-NORMATIVE ENGINEERING EVIDENCE
-Status: IMPLEMENTED / CI AND INDEPENDENT REVIEW PENDING
+Status: IMPLEMENTED / CI PASS / GIGACHAT INDEPENDENT REVIEW PENDING
 NCVES acceptance: NOT ISSUED
 
 ## Scope
@@ -32,6 +32,13 @@ Expected error set:
 - `MULTIPLE_CURRENT_REVISIONS:C-1`
 
 The oracle also checks non-current duplicates, distinct current revisions, literal-boolean semantics, missing identity fields and input-order invariance.
+
+## CI evidence
+
+- NCVES preflight Run #214: `50462909102`, SUCCESS on code SHA `b424aec80a7252de3115739cfa2b88c14ea44f1f`.
+- Preflight regression tests: 81/81 PASS.
+- Registry integration tests: 89/89 PASS, including all six AC-001 differential-oracle tests.
+- Frozen structural preflight: 250/250 PASS. This is not 250 SUT executions.
 
 ## Source-mapping issue requiring independent review
 
