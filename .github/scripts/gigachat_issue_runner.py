@@ -526,6 +526,12 @@ def contract_output_issues(answer_text, files):
             if not section_ids:
                 section_ids = list(id_line_pattern.finditer(section))
             if not section_ids:
+                explicitly_empty = re.search(
+                    r"(?im)^\\s*(?:Найдено не было|Не выявлено|Нет(?:\\s+finding(?:s)?)?|No findings|None)\\.?\\s*$",
+                    section
+                )
+                if explicitly_empty:
+                    continue
                 issues.append(f"Раздел {header.group(1)} не имеет уникального ID finding")
                 continue
             for match in section_ids:

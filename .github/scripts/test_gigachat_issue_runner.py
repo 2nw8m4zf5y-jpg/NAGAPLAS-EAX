@@ -1848,6 +1848,46 @@ class SourceDerivedClauseRegisterTests(unittest.TestCase):
 
 
 class ContractOutputGateTests(unittest.TestCase):
+    def test_explicitly_empty_severity_sections_are_valid(self):
+        answer = "\\n".join([
+            "## FINDINGS",
+            "### BLOCKER FINDINGS",
+            "Найдено не было.",
+            "### MAJOR FINDINGS",
+            "1. **ID: C02-M01**",
+            "Описание: Проверяемое замечание.",
+            "Ссылка: PART-001.md:0001-0001",
+            "ЦИТАТА: «Source evidence.»",
+            "### MINOR FINDINGS",
+            "Найдено не было.",
+            "### OBSERVATION FINDINGS",
+            "Найдено не было."
+        ])
+        self.assertEqual([], runner.contract_output_issues(
+            answer, [("PART-001.md", "0001 | Source evidence.")]
+        ))
+
+    def test_empty_severity_section_without_explicit_marker_is_rejected(self):
+        answer = "\\n".join([
+            "## FINDINGS",
+            "### BLOCKER FINDINGS",
+            "No blocker finding.",
+            "### MAJOR FINDINGS",
+            "1. **ID: C02-M01**",
+            "Описание: Проверяемое замечание.",
+            "Ссылка: PART-001.md:0001-0001",
+            "ЦИТАТА: «Source evidence.»",
+            "### MINOR FINDINGS",
+            "Найдено не было.",
+            "### OBSERVATION FINDINGS",
+            "Найдено не было."
+        ])
+        issues = runner.contract_output_issues(
+            answer, [("PART-001.md", "0001 | Source evidence.")]
+        )
+        self.assertTrue(any("Раздел BLOCKER" in issue for issue in issues))
+
+
     def test_rejects_findings_without_line_citations(self):
         issues = runner.contract_output_issues(
             "## FINDINGS\n**ID: B01**\nProblem and consequence.",
@@ -2808,7 +2848,7 @@ class SourceRevisionPinTests(unittest.TestCase):
     def test_same_repository_uses_exact_workflow_event_sha_without_fetching_branch(self):
         event_sha = "a" * 40
         with patch.object(runner.subprocess, "run") as run:
-            resolved = runner.resolve_source_sha(REPOSITORY, BRANCH, REPOSITORY, event_sha)
+            resolved = runner.resolve_source_sha("2nw8m4zf5y-jpg/NAGAPLAS-EAX", "engineering/ncves-ph00-runner-fix-20261219", "2nw8m4zf5y-jpg/NAGAPLAS-EAX", event_sha)
         self.assertEqual(event_sha, resolved)
         commands = [call.args[0] for call in run.call_args_list]
         self.assertIn(["git", "check-ref-format", "--branch", BRANCH], commands)
@@ -2820,7 +2860,7 @@ class SourceRevisionPinTests(unittest.TestCase):
             with self.subTest(event_sha=event_sha):
                 with patch.object(runner.subprocess, "run"):
                     with self.assertRaisesRegex(ValueError, "GITHUB_SHA"):
-                        runner.resolve_source_sha(REPOSITORY, BRANCH, REPOSITORY, event_sha)
+                        runner.resolve_source_sha("2nw8m4zf5y-jpg/NAGAPLAS-EAX", "engineering/ncves-ph00-runner-fix-20261219", "2nw8m4zf5y-jpg/NAGAPLAS-EAX", event_sha)
 
     def test_external_repository_still_fetches_the_explicit_ref(self):
         external = "2nw8m4zf5y-jpg/Bimob"
