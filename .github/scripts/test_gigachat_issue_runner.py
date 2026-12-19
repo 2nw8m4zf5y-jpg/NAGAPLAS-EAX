@@ -2997,6 +2997,12 @@ class PathSafetyTests(unittest.TestCase):
     def test_normal_document_is_allowed(self):
         self.assertTrue(runner.allowed("docs/ADR-006.md"))
 
+    def test_python_source_is_allowed_for_implementation_review(self):
+        self.assertTrue(runner.allowed("ncves/roadmap-rev03/functional_runner.py"))
+
+    def test_per_file_context_limit_covers_functional_runner_source(self):
+        self.assertGreaterEqual(runner.MAX_FILE_CHARS, 28000)
+
 
 class ContractContinuationTests(unittest.TestCase):
     @patch.object(runner, "gh")

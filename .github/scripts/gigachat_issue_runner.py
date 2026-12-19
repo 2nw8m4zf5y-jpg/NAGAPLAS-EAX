@@ -9,7 +9,7 @@ API = "https://api.github.com"
 GIGA = "https://api.giga.chat"
 DEFAULT_REF = "feature/nagaplas-foundation-001"
 COMMAND = "/gigachat analyze"
-MAX_FILES, MAX_FILE_CHARS, MAX_CONTEXT_CHARS = 100, 16000, 80000
+MAX_FILES, MAX_FILE_CHARS, MAX_CONTEXT_CHARS = 100, 30000, 80000
 MAX_RAW_FILE_BYTES = 1_000_000
 MAX_PROMPT_TOKENS, MAX_OUTPUT_TOKENS = 28000, 3000
 MAX_IMPLEMENTATION_OUTPUT_TOKENS = 6000
@@ -2623,7 +2623,7 @@ def allowed(path):
                    ".pdf", ".apk", ".aab", ".zip", ".jar", ".class", ".so", ".bin")):
         return False
     return p.endswith((".md", ".txt", ".csv", ".json", ".py", ".kt", ".kts", ".java", ".cpp",
-                       ".hpp", ".h", ".c", ".cmake", ".xml", ".yml", ".yaml", ".gradle"))
+                       ".hpp", ".h", ".c", ".cmake", ".xml", ".yml", ".yaml", ".gradle", ".py"))
 
 
 def secret_findings(text):
