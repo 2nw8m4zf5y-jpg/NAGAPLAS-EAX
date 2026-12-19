@@ -53,3 +53,11 @@ The existing AC-001 test method additionally asserts that multiple current revis
 ## Current boundary
 
 This oracle candidate does not change the frozen register, normative source, production SUT, or runner. It is not counted as an independent oracle result until CI evidence and a read-only independent review are complete. No NCVES acceptance or owner approval is inferred.
+
+
+## GigaChat implementation review attempt 1
+
+- Issue #185, fallback Run #156 (`50463329459`), exact commit `83e7cd16161313d42f123f4b74f8b264c7730c38`.
+- Bridge regression suite passed before the read-only GigaChat call.
+- The independent review was NOT ACCEPTED because one citation range covered 45 lines in `AC001_TESTS_PART1_v0.1.py`, exceeding the 40-line quality limit. No oracle verdict was issued.
+- Retry packet compacts that test excerpt to 40 lines; no test logic is changed.
