@@ -11,7 +11,7 @@ if str(REPOSITORY_ROOT) not in sys.path: sys.path.insert(0,str(REPOSITORY_ROOT))
 
 from ncves.engine.phase_gate import git_blob_sha
 
-RUNNER_VERSION="0.3.2"
+RUNNER_VERSION="0.3.3"
 REQUIRED_FIXTURE_FIELDS={"fixture_id","test_id","source_revision","purpose","preconditions","expected_observation","oracle_id","payload","payload_sha256"}
 
 EXECUTION_OBSERVATION_TYPES={
@@ -104,6 +104,28 @@ def validate_fixture(record:dict[str,Any],fixture:dict[str,Any])->None:
  if not isinstance(fixture["expected_observation"],dict): raise ValueError("expected_observation must be an explicit object")
  actual=sha256_bytes(canonical_json_bytes(fixture["payload"]))
  if fixture["payload_sha256"]!=actual: raise ValueError("fixture payload SHA-256 mismatch")
+
+def validate_expected_observation(expected:dict[str,Any],actual:dict[str,Any])->None:
+ """Require every fixture-declared expected field to be present and equal in the adapter observation."""
+ if not isinstance(expected,dict) or not isinstance(actual,dict):
+  raise ValueError("expected_observation and adapter observation must both be objects")
+ def compare(wanted:Any,observed:Any,path:str)->None:
+  if isinstance(wanted,dict):
+   if not isinstance(observed,dict):
+    raise ValueError(f"expected observation type mismatch at {path}: expected object")
+   for key,value in wanted.items():
+    if key not in observed:
+     raise ValueError(f"expected observation field missing: {path}.{key}")
+    compare(value,observed[key],f"{path}.{key}")
+  elif isinstance(wanted,list):
+   if not isinstance(observed,list) or wanted!=observed:
+    raise ValueError(f"expected observation list mismatch at {path}")
+  elif wanted!=observed:
+   raise ValueError(f"expected observation value mismatch at {path}: expected {wanted!r}, got {observed!r}")
+ for key,value in expected.items():
+  if key not in actual:
+   raise ValueError(f"expected observation field missing: $.{key}")
+  compare(value,actual[key],f"$.{key}")
 def load_callable(spec:dict[str,str])->Callable[...,Any]:
  module_name=spec.get("module"); callable_name=spec.get("callable")
  if not module_name or not callable_name: raise ValueError("adapter/oracle binding requires module and callable")
@@ -173,6 +195,7 @@ def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|No
   if manifest_class is None:
    manifest_class=observation.get("execution_class")
   validate_execution_classification(manifest_class,observation)
+  validate_expected_observation(fixture["expected_observation"],observation)
   case_decision=observation.get("case_decision")
   if case_decision not in {None,"PASS","FAIL","BLOCKED"}:
    raise ValueError("adapter case_decision is invalid")

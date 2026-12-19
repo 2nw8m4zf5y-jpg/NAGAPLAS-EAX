@@ -62,6 +62,8 @@ def observe_ncgs_principle(record: dict[str, Any], fixture: dict[str, Any]) -> d
     if analysis["validation_errors"]:
         raise AssertionError("NCGS principle coverage analysis failed: " + json.dumps(analysis["validation_errors"], ensure_ascii=False))
     return {
+        "observation_scope": "EXACT_SOURCE_CAPTURE_ONLY",
+        "independent_oracle": "INDEPENDENT_AUDITOR_REQUIRED",
         "observation_type": "SOURCE_CAPTURE",
         "execution_class": "SOURCE_CAPTURE_ONLY",
         "test_id": test_id,
@@ -117,6 +119,8 @@ def observe_adversarial_locator(record: dict[str, Any], fixture: dict[str, Any])
     if semantic_analysis["validation_errors"]:
         raise AssertionError("locator semantic source analysis failed: " + json.dumps(semantic_analysis["validation_errors"], ensure_ascii=False))
     return {
+        "observation_scope": "SOURCE_CAPTURE_PLUS_SYNTHETIC_CONTROL_OBSERVATION",
+        "independent_oracle": "INDEPENDENT_AUDITOR_REQUIRED",
         "observation_type": "CONTROL_OBSERVATION",
         "execution_class": "CONTROL_OBSERVED",
         "test_id": test_id,
