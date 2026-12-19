@@ -19,7 +19,7 @@ def sha256(data: bytes) -> str:
 
 def git_blob_sha(data: bytes) -> str:
     """Return the Git blob object ID for the exact loaded file bytes."""
-    header = f"blob {len(data)}\\0".encode("ascii")
+    header = f"blob {len(data)}\0".encode("ascii")
     return hashlib.sha1(header + data).hexdigest()
 
 def validate_manifest_identity(report: dict[str, Any], manifest_bytes: bytes,

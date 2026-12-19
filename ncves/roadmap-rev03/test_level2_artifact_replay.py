@@ -7,8 +7,8 @@ from verify_level2_artifact_replay import (
 
 class Level2ExpectedObservationReplayTests(unittest.TestCase):
     def test_git_blob_sha_uses_exact_git_blob_framing(self):
-        data = b'{"revision":"2.25"}\\n'
-        self.assertEqual(len(git_blob_sha(data)), 40)
+        data = b"test\n"
+        self.assertEqual(git_blob_sha(data), "9daeafb9864cf43055ae93beb0afd6c7d144bfa4")
 
     def test_wrong_manifest_path_content_is_rejected(self):
         manifest_bytes = b'{"revision":"2.24"}'

@@ -328,7 +328,6 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
         "control_safe_state_observations": control_safe_state_count,
         "source_structural_analyses": source_structural_count,
         "engineering_reference_oracle_count": engineering_reference_count,
-        "independent_case_verdicts": report.get("independently_verified_count"),
         "locator_claims": len(locator_rows),
         "locator_independent_semantic_verdicts": locator_summary.get("independent_semantic_support_verified"),
         "locator_auditor_dispositions_pending": locator_summary.get("auditor_disposition_pending"),
