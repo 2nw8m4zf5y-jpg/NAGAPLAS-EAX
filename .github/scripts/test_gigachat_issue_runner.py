@@ -3019,7 +3019,7 @@ Normative/owner acceptance NOT ISSUED
 
     def test_normalizes_double_h3_marker(self):
         report = self.valid_report().replace("### NCGS-REQ-0005", "### ### NCGS-REQ-0005")
-        normalized = runner.normalize_semantic_case_report(report)
+        normalized = runner.normalize_semantic_case_report(report, files)
         self.assertIn("### NCGS-REQ-0005", normalized)
         files = [("PART-004.md", "0014 | CANONICAL_SOURCE | NCGS governs the contract system, not the detailed behavior of every product feature. It must not duplicate or silently replace the requirements of product, architecture, subsystem, function, geometry, interface, data, security or verification contracts.")]
         self.assertEqual([], runner.semantic_case_output_issues(normalized, files))
@@ -3039,6 +3039,22 @@ Normative/owner acceptance NOT ISSUED
         issues = runner.semantic_case_output_issues(report, files)
         self.assertIn("SEMANTIC_CASE_UNSUPPORTED_CASE_EQUIVALENCE", issues)
         self.assertIn("SEMANTIC_CASE_VERDICT_OVERRIDES_UNSPECIFIED_CASE_RULE", issues)
+
+    def test_normalizes_missing_source_coverage_manifest(self):
+        report = self.valid_report().replace("PART-004.md\n", "")
+        files = [("ncves/roadmap-rev03/sources/PART-004.md", "0014 | CANONICAL_SOURCE | source")]
+        normalized = runner.normalize_semantic_case_report(report, files)
+        self.assertIn("PART-004.md (transmitted source file)", normalized)
+
+    def test_accepts_bullet_status_and_quote_lines(self):
+        report = self.valid_report().replace(
+            "Status: SUPPORTED", "- **Status:** SUPPORTED"
+        ).replace(
+            "ЦИТАТА: «NCGS governs the contract system, not the detailed behavior of every product feature.»",
+            "- **ЦИТАТА:** «NCGS governs the contract system, not the detailed behavior of every product feature.»"
+        )
+        files = [("PART-004.md", "0014 | CANONICAL_SOURCE | NCGS governs the contract system, not the detailed behavior of every product feature.")]
+        self.assertEqual([], runner.semantic_case_output_issues(report, files))
 
     def test_rejects_missing_atom_quote(self):
         report = self.valid_report().replace(

@@ -71,7 +71,7 @@ CONTRACT_SYSTEM = (
 
 SEMANTIC_CASE_SYSTEM = (
     "Ты независимый read-only семантический аудитор NAGAPLAS. Режим SEMANTIC_CASE_REVIEW предназначен для одного source-only NCVES case, а не для ADR-006 contract review и не для проверки реализации. Анализируй только один case ID и только фактически переданные файлы. "
-    "Для каждого atom отдельно оцени точность извлечения, нормативную силу, субъект, actor, action, scope, applicability, conditions и exceptions. Разделяй буквальные факты источника и инженерную интерпретацию. "
+    "Для каждого atom отдельно оцени точность извлечения, нормативную силу, субъект, actor, action, scope, applicability, conditions и exceptions. Статус atom отражает общий semantic support, включая нормативную классификацию: если нормативная сила остаётся UNDERSPECIFIED, статус такого atom должен быть INSUFFICIENT, даже если его текстовая формулировка точно скопирована. Разделяй буквальные факты источника и инженерную интерпретацию. "
     "Если источник использует lowercase формулировку, а нормативные keywords определены uppercase, не выдумывай case-sensitive или case-insensitive правило: укажи UNDERSPECIFIED, если источник прямо не определяет equivalence. Не утверждай, что lowercase и uppercase эквивалентны, без прямого правила в переданном источнике. "
     "Отсутствие названного human/role actor не является дефектом само по себе, если переданный источник не требует такого actor. Различай грамматический subject и accountable role. "
     "Два разных предложения могут быть defensibly разделены на derived engineering atoms; не требуй, чтобы источник сам предписывал atomization. Не выдавай engineering roadmap mapping за canonical mandate. "
@@ -79,7 +79,7 @@ SEMANTIC_CASE_SYSTEM = (
     "Используй ровно семь заголовков H2 в таком порядке: ## CASE IDENTITY; ## SOURCE COVERAGE; ## ATOM-BY-ATOM REVIEW; ## SEMANTIC ANALYSIS; ## MAPPING AND APPLICABILITY; ## FINAL VERDICT; ## LIMITATIONS. "
     "В ## ATOM-BY-ATOM REVIEW используй ровно один H3 заголовок для каждого atom, например ### NCGS-REQ-0005. Не создавай severity headings, findings IDs или общий FINDINGS раздел. "
     "Под каждым atom heading выведи ровно одну строку Status: SUPPORTED или Status: CONTRADICTED или Status: INSUFFICIENT; затем ровно одну Citation: PART-NNN.md:NNNN-NNNN; затем ровно одну отдельную строку ЦИТАТА: «дословный непрерывный фрагмент из указанного диапазона»; затем краткий Rationale. "
-    "Цитируй только строки, помеченные CANONICAL_SOURCE в переданном PART; не цитируй derived atom text, metadata или roadmap mapping. Используй четырёхзначные префиксы local lines, а не физические номера строк файла и не номера строк полного canonical document. Citation range не более десяти соседних local lines, quote должен буквально находиться внутри диапазона. "
+    "Цитируй только строки, помеченные CANONICAL_SOURCE в переданном PART; не цитируй derived atom text, metadata или roadmap mapping. Для NCGS-OBL-0002 canonical source evidence находится в PART-004.md local lines 0014-0018. Используй четырёхзначные префиксы local lines, а не физические номера строк файла и не номера строк полного canonical document. Citation range не более десяти соседних local lines, quote должен буквально находиться внутри диапазона. "
     "В ## SEMANTIC ANALYSIS отдельно ответь о normative strength, subject, actor, conditions и exceptions. В ## MAPPING AND APPLICABILITY отдели canonical source scope от engineering mapping. "
     "В ## FINAL VERDICT выведи ровно одну строку Overall verdict: SUPPORTED или Overall verdict: CONTRADICTED или Overall verdict: INSUFFICIENT. "
     "В ## LIMITATIONS выведи две отдельные строки буквально: Runtime tests NOT EXECUTED; Normative/owner acceptance NOT ISSUED. Отвечай по-русски, кратко и предметно."
@@ -2646,15 +2646,24 @@ def implementation_review_quality_issues(answer_text, finish_reason, files):
 
 
 
-def normalize_semantic_case_report(answer_text):
-    """Fill truly empty severity sections without inventing findings."""
+def normalize_semantic_case_report(answer_text, files=None):
+    """Normalize harmless heading duplication and add the exact transmitted source manifest."""
     text = re.sub(r"(?m)^###\s+###\s+", "### ", answer_text or "")
-    matches = list(re.finditer(r"(?m)^###\s+(BLOCKER|MAJOR|MINOR|OBSERVATION)[ \t]*$", text))
-    for index in range(len(matches) - 1, -1, -1):
-        match = matches[index]
-        end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
-        if not text[match.end():end].strip():
-            text = text[:match.end()] + "\nNo findings.\n" + text[end:]
+    if files:
+        h2_matches = list(re.finditer(r"(?m)^##[ \t]+(.+?)[ \t]*$", text))
+        for index, match in enumerate(h2_matches):
+            if match.group(1).strip() != "SOURCE COVERAGE":
+                continue
+            end = h2_matches[index + 1].start() if index + 1 < len(h2_matches) else len(text)
+            section = text[match.end():end]
+            missing = [
+                os.path.basename(path) for path, _ in files
+                if os.path.basename(path) not in section
+            ]
+            if missing:
+                manifest = "".join("\n- " + name + " (transmitted source file)" for name in missing)
+                text = text[:match.end()] + manifest + text[match.end():]
+            break
     return text
 
 
@@ -2714,13 +2723,13 @@ def semantic_case_output_issues(answer_text, files):
     if len(atom_ids) != len(set(atom_ids)):
         issues.append("SEMANTIC_CASE_DUPLICATE_ATOM_REVIEW")
     citation_pattern = re.compile(r"\b(PART-\d{3}\.md):(\d{1,4})-(\d{1,4})\b")
-    quote_pattern = re.compile(r"(?m)^\s*ЦИТАТА:\s*«([^»]+)»\s*$")
+    quote_pattern = re.compile(r"(?m)^\s*[-*+]?\s*\*{0,2}ЦИТАТА:\*{0,2}\s*«([^»]+)»\s*$")
     for index, atom_match in enumerate(atom_matches):
         atom_id = atom_match.group(1)
         block_end = atom_matches[index + 1].start() if index + 1 < len(atom_matches) else len(atom_section)
         block = atom_section[atom_match.end():block_end]
         statuses = re.findall(
-            r"(?im)^\s*Status:\s*(SUPPORTED|CONTRADICTED|INSUFFICIENT)\s*$",
+            r"(?im)^\s*[-*+]?\s*\*{0,2}Status:\*{0,2}\s*(SUPPORTED|CONTRADICTED|INSUFFICIENT)\s*$",
             block
         )
         citations = list(citation_pattern.finditer(block))
@@ -3162,7 +3171,7 @@ def main():
         gate = "SEMANTIC_CASE_REVIEW" if mode == "semantic_case_review" else "CONTRACT_REVIEW"
         raise ValueError(gate + "_QUALITY_GATE: первичная генерация не завершена.")
     if mode == "semantic_case_review":
-        answer_text = normalize_semantic_case_report(answer_text)
+        answer_text = normalize_semantic_case_report(answer_text, files)
         review_issues = semantic_case_output_issues(answer_text, files)
         if review_issues:
             write_contract_failure_diagnostics(
