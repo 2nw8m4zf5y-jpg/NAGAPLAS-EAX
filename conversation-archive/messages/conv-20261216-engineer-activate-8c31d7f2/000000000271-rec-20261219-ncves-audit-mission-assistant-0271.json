@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261219-ncves-audit-mission-assistant-0271",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261219-ncves-audit-mission-0001",
+  "sequence": 271,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-19T15:47:46.032Z",
+  "previous_record_id": "rec-20261219-ncves-audit-mission-assistant-0270",
+  "previous_record_blob_sha": "1978cbe9bb5074823cf4fbe4752199af26b1a39c",
+  "content_format": "text/markdown",
+  "content": "## Уровень 4. Криптографическая независимость Auditor\n\n<badge color=\"warning\">DEFECT CONFIRMED BY SOURCE REVIEW</badge>\n\nОбнаружено более серьёзное замечание.\n\n**AUDITOR-F-001: возможное объединение полномочий Auditor и OWNER через повторное использование одного открытого ключа.**\n\nИсходники:\n\n- `auditor_provenance.py:53-100`\n- `auditor_provenance.py:176-192`\n- `NCVES_REV03_AUDITOR_LIFECYCLE_SCHEMA_v0.1.json:1-110`\n- `test_auditor_provenance.py:95-105, 130-150`\n\nПроверка обнаружила следующее:\n\n1. `load_trust_root()` контролирует уникальность `key_id`.\n2. Уникальность самих открытых ключей между ролями не проверяется.\n3. Проверка подписи использует публичный ключ найденной записи.\n4. Проверка `OWNER_ACCEPTED` контролирует роль записи, но не независимость её ключа от Auditor.\n\nЯ провёл отдельную криптографическую проверку: один тестовый Ed25519-ключ успешно подписывает два различных сообщения, одно с ролью Auditor, другое с ролью OWNER.\n\nЭто подтверждает возможность обхода разделения полномочий при соответствующей конфигурации trust root. Полный runtime-тест исходного модуля пока не выполнен, поэтому не выдаю его за исполненный.\n\n**Обязательное исправление:**\n- запретить повторное использование одного публичного ключа между разными principal/ролями;\n- проверять уникальность отпечатков публичных ключей;\n- добавить отрицательный тест с одинаковым ключом под двумя `key_id`;\n- доказать, что такой trust root отклоняется до обработки событий.\n\nДо исправления нельзя считать криптографическое разделение Auditor и OWNER полностью доказанным."
+}
