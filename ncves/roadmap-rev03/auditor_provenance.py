@@ -167,8 +167,12 @@ def validate_auditor_events(tests, events, *, expected_source_commit_sha, expect
         artifact = artifacts.get(locator) if isinstance(locator, str) else None
         if artifact is None: errors.append(f"{p}: evidence artifact unavailable for read-back")
         elif sha256_hex(artifact) != digest: errors.append(f"{p}: evidence artifact digest mismatch")
-        try: timestamp = _time(event.get("timestamp"), p)
-        except TrustValidationError as exc: errors.append(str(exc)); timestamp = None
+        try:
+            timestamp = _time(event.get("timestamp"), p)
+            if timestamp > datetime.now(timezone.utc) + timedelta(minutes=5):
+                errors.append(f"{p}: event timestamp is more than five minutes in the future")
+        except TrustValidationError as exc:
+            errors.append(str(exc)); timestamp = None
         key_id = event.get("key_id"); key = keys.get(key_id) if isinstance(key_id, str) else None
         if key is None: errors.append(f"{p}: signer key not trusted")
         else:
