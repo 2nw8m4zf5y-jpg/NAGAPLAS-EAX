@@ -2643,7 +2643,7 @@
     "ncves/roadmap-rev03/verify_level3_oracle_boundary.py": "fe1739fb430143183f18080f71a7b2358697b39c"
   },
   "regression_test_source_pins": {
-    "ncves/roadmap-rev03/test_functional_runner.py": "1885641c805cf30a3f5d208ba08dc9c4faf15ae4",
+    "ncves/roadmap-rev03/test_functional_runner.py": "db5f7d8841b0d55507a8a33125820a0d7e68b214",
     "ncves/roadmap-rev03/test_ncgs_obligation_adapter.py": "119ce491765a8a68bc667bb8706b667de402a056",
     "ncves/roadmap-rev03/test_ncgs_review_adapter.py": "331314905ecc200bd3f3c4546c040887a91c96e7",
     "ncves/roadmap-rev03/test_remaining_adapters.py": "b3f6d6e2df9af0b11a45dea15cf85f05f7426f8f",
