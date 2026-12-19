@@ -3109,6 +3109,39 @@ Normative/owner acceptance NOT ISSUED
         )
         self.assertIn("SEMANTIC_CASE_SECOND_SENTENCE_SCOPE_NOT_ISOLATED", issues)
 
+    def test_normalizes_citation_embedded_in_duplicate_quote_line(self):
+        quote = "A document's authority comes from its approved status, scope and recorded approval, not its filename, length, commit date, author confidence or presence in Git."
+        report = f"""## CASE IDENTITY
+NCVES-RM-CG-04
+## SOURCE COVERAGE
+PART-007.md
+## ATOM-BY-ATOM REVIEW
+### CG-04
+Status: SUPPORTED
+ЦИТАТА: «{quote}»
+**ЦИТАТА:** «{quote}» (PART-007.md:0009)
+Rationale: Exact source statement.
+## SEMANTIC ANALYSIS
+Normative force: declarative governance principle.
+## MAPPING AND APPLICABILITY
+The principle is distinct from the actual approval state of any document.
+## FINAL VERDICT
+Overall verdict: SUPPORTED
+## LIMITATIONS
+Runtime tests NOT EXECUTED
+Normative/owner acceptance NOT ISSUED
+"""
+        normalized = runner.normalize_semantic_case_report(report)
+        source = "0009 | CANONICAL_SOURCE | " + quote
+        issues = runner.semantic_case_output_issues(
+            normalized,
+            [("PART-007.md", source)],
+            "REQUIRED_EXACT_CITATION: PART-007.md:0009-0009"
+        )
+        self.assertEqual([], issues)
+        self.assertEqual(1, normalized.count("ЦИТАТА:"))
+        self.assertIn("Citation: PART-007.md:0009-0009", normalized)
+
     def test_normalizes_translated_semantic_labels(self):
         report = self.valid_report()
         report = report.replace("Status: SUPPORTED", "**Статус:** SUPPORTED", 1)
