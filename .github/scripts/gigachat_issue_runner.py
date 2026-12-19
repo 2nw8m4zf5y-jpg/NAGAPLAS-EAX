@@ -41,6 +41,18 @@ IMPLEMENTATION_REVIEW_SYSTEM = SYSTEM + (
     "не требуй равенства полного набора ключей и не объявляй дополнительные поля дефектом. "
 )
 
+
+LOCATOR_REVIEW_SYSTEM = SYSTEM + (
+    " Режим LOCATOR_SEMANTIC_REVIEW предназначен для одного frozen NCVES locator/control case. Разделяй: исходный audit locator, frozen scenario, candidate roadmap coverage, owner decision scope, control implementation, exact-SHA CI evidence и formal NCVES acceptance. "
+    "Не считай engineering implementation или CI pass доказательством semantic locator support. Не считай acceptance CR одобрением successor candidate. Не считай synthetic owner-authority flag реальной аутентификацией владельца. "
+    "Используй ровно девять заголовков H2 в таком порядке: ## CASE IDENTITY; ## SOURCE COVERAGE; ## SOURCE AND FROZEN SCENARIO; ## CANDIDATE ROADMAP COVERAGE; ## CONTROL IMPLEMENTATION; ## OWNER DECISION SCOPE; ## PROVENANCE AND DOCUMENT SYNCHRONIZATION; ## LOCATOR VERDICT; ## LIMITATIONS. "
+    "В SOURCE COVERAGE перечисли каждый переданный файл с точным path:line-line; каждый диапазон не более 40 локальных строк. Каждое существенное утверждение сопровождай точной ссылкой. "
+    "В LOCATOR VERDICT выведи ровно по одной отдельной строке для каждого поля: LOCATOR_SEMANTIC_VERDICT: SUPPORTED|PARTIAL|CONTRADICTED|INSUFFICIENT; CONTROL_IMPLEMENTATION_VERDICT: PASS|PASS_WITH_LIMITATIONS|FAIL|NOT_EXECUTED; CONTROL_OBSERVATION: exact safe state and reason; OWNER_DECISION_SCOPE: concise explicit scope; CROSSWALK_PROVENANCE: CURRENT|STALE|PARTIAL; DOCUMENT_STATUS_SYNCHRONIZATION: CURRENT|STALE|CONTRADICTORY; NCVES_CASE_ACCEPTANCE: NOT_ISSUED. "
+    "NCVES_CASE_ACCEPTANCE must remain NOT_ISSUED; this review cannot grant owner acceptance or freeze a candidate. "
+    "If the candidate roadmap omits a required control even though implementation code contains it, locator verdict cannot be SUPPORTED. If exact-SHA execution is absent, do not claim control implementation PASS. If source, candidate, owner decision or provenance are incomplete, use PARTIAL or INSUFFICIENT. "
+    "Do not invent test results, owner approval, source text, normative requirements or semantic verdicts. Отвечай по-русски, предметно."
+)
+
 CONTRACT_SYSTEM = (
     "Ты независимый аудитор инженерных контрактов NAGAPLAS. Режим CONTRACT_REVIEW: анализируй нормативный текст, определения, "
     "предпосылки, математические утверждения, алгоритмические предложения, численные гарантии, доказательства и тестовые оракулы. "
@@ -2664,6 +2676,46 @@ def implementation_review_quality_issues(answer_text, finish_reason, files):
         return ["IMPLEMENTATION_REVIEW_GENERATION_INCOMPLETE: finish_reason=" + str(finish_reason or "UNKNOWN")]
     return implementation_review_output_issues(answer_text, files)
 
+def locator_review_output_issues(answer_text, files, issue_body=""):
+    """Require explicit locator/control verdict fields and complete bounded source coverage."""
+    text = answer_text or ""
+    issues = implementation_review_output_issues(text, files)
+    expected_headings = [
+        "CASE IDENTITY", "SOURCE COVERAGE", "SOURCE AND FROZEN SCENARIO",
+        "CANDIDATE ROADMAP COVERAGE", "CONTROL IMPLEMENTATION",
+        "OWNER DECISION SCOPE", "PROVENANCE AND DOCUMENT SYNCHRONIZATION",
+        "LOCATOR VERDICT", "LIMITATIONS",
+    ]
+    headings = re.findall(r"(?m)^##[ \t]+(.+?)[ \t]*$", text)
+    if headings != expected_headings:
+        issues.append("LOCATOR_REVIEW_H2_ORDER_OR_COUNT_INVALID")
+    case_match = re.search(r"(?im)^\s*Case:\s*(NCVES-RM-[A-Z0-9-]+)\s*$", issue_body or "")
+    if case_match and case_match.group(1) not in text:
+        issues.append("LOCATOR_REVIEW_CASE_ID_MISMATCH:" + case_match.group(1))
+    fields = {
+        "LOCATOR_SEMANTIC_VERDICT": r"(?im)^LOCATOR_SEMANTIC_VERDICT:\s*(SUPPORTED|PARTIAL|CONTRADICTED|INSUFFICIENT)\s*$",
+        "CONTROL_IMPLEMENTATION_VERDICT": r"(?im)^CONTROL_IMPLEMENTATION_VERDICT:\s*(PASS|PASS_WITH_LIMITATIONS|FAIL|NOT_EXECUTED)\s*$",
+        "CONTROL_OBSERVATION": r"(?im)^CONTROL_OBSERVATION:\s*.+$",
+        "OWNER_DECISION_SCOPE": r"(?im)^OWNER_DECISION_SCOPE:\s*.+$",
+        "CROSSWALK_PROVENANCE": r"(?im)^CROSSWALK_PROVENANCE:\s*(CURRENT|STALE|PARTIAL)\s*$",
+        "DOCUMENT_STATUS_SYNCHRONIZATION": r"(?im)^DOCUMENT_STATUS_SYNCHRONIZATION:\s*(CURRENT|STALE|CONTRADICTORY)\s*$",
+        "NCVES_CASE_ACCEPTANCE": r"(?im)^NCVES_CASE_ACCEPTANCE:\s*NOT_ISSUED\s*$",
+    }
+    for field, pattern in fields.items():
+        matches = re.findall(pattern, text)
+        if len(matches) != 1:
+            issues.append("LOCATOR_REVIEW_REQUIRED_FIELD_MISSING_OR_INVALID:" + field)
+    if re.search(r"(?im)^NCVES_CASE_ACCEPTANCE:\s*(?!NOT_ISSUED\s*$).+", text):
+        issues.append("LOCATOR_REVIEW_CANNOT_GRANT_NCVES_ACCEPTANCE")
+    return list(dict.fromkeys(issues))
+
+
+def locator_review_quality_issues(answer_text, finish_reason, files, issue_body=""):
+    """Reject incomplete locator reviews, including reports without explicit verdict fields."""
+    if finish_reason != "stop":
+        return ["LOCATOR_REVIEW_GENERATION_INCOMPLETE: finish_reason=" + str(finish_reason or "UNKNOWN")]
+    return locator_review_output_issues(answer_text, files, issue_body)
+
 
 
 def normalize_semantic_case_report(answer_text, files=None):
@@ -2955,8 +3007,8 @@ def requested_mode(body):
         return "implementation_review"
     if len(values) != 1:
         raise ValueError("Укажи ровно одно поле GIGACHAT_MODE.")
-    if values[0] not in ("implementation_review", "contract_review", "semantic_case_review"):
-        raise ValueError("GIGACHAT_MODE должен быть implementation_review, contract_review или semantic_case_review.")
+    if values[0] not in ("implementation_review", "contract_review", "semantic_case_review", "locator_semantic_review"):
+        raise ValueError("GIGACHAT_MODE должен быть implementation_review, contract_review, semantic_case_review или locator_semantic_review.")
     return values[0]
 
 
@@ -2984,7 +3036,7 @@ def requested_paths(body):
 def contract_scope_paths(mode, body):
     """Fail closed for contract reviews when the issue has no explicit analysis scope."""
     wanted = requested_paths(body)
-    if mode in ("contract_review", "semantic_case_review") and not wanted:
+    if mode in ("contract_review", "semantic_case_review", "locator_semantic_review") and not wanted:
         raise ValueError(
             mode.upper() + "_SCOPE_MISSING: явный список Files to analyze не найден; "
             "отказ от автоматического сканирования произвольных файлов репозитория."
@@ -3200,7 +3252,7 @@ def main():
     system_prompt = (
         CONTRACT_SYSTEM if mode == "contract_review"
         else SEMANTIC_CASE_SYSTEM if mode == "semantic_case_review"
-        else IMPLEMENTATION_REVIEW_SYSTEM if mode == "implementation_review"
+        else LOCATOR_REVIEW_SYSTEM if mode == "locator_semantic_review"\n        else IMPLEMENTATION_REVIEW_SYSTEM if mode == "implementation_review"
         else SYSTEM
     )
     if mode != "contract_review":
@@ -3241,23 +3293,35 @@ def main():
         raise ValueError("Каталог GigaChat не содержит моделей.")
     context = "\n\n".join("===== FILE: " + p + " =====\n" + t for p, t in files)
     file_manifest = format_local_file_manifest(files)
-    task_instruction = (
-        "Проведи аудит нормативного контракта как частичной партии. Оцени внутреннюю полноту, непротиворечивость, математику, "
-        "предпосылки и доказательства самого текста. Не требуй код для аудита контракта. Не делай вывод о реализации, если код не передан."
-        if mode == "contract_review" else
-        "Проведи read-only semantic review ровно одного source-only NCVES case. Используй специальную схему SEMANTIC_CASE_SYSTEM, оцени каждый atom отдельно, "
-        "не применяй ADR-006-specific clause-register правила и не переносись на другие cases."
-        if mode == "semantic_case_review" else
-        "Проведи анализ текущей реализации относительно задания Issue. Сначала создай раздел SOURCE COVERAGE и отдельную строку для КАЖДОГО переданного файла: "
-        "полный/путь/файла.ext:line-line — что именно проверено и результат (NO FINDINGS либо краткий Finding). "
-        "Используй только точный формат path:line-line; не разрывай путь и диапазон на отдельные поля. "
-        "Каждый диапазон должен быть не длиннее 40 локальных строк; не используй диапазон всего файла. "
-        "Для каждой функции или группы функций приводи отдельные точные диапазоны не более 40 строк. "
-        "Для каждого дефекта укажи ожидаемое и фактическое поведение, влияние, воспроизводимый сценарий и минимальную корректировку. "
-        "Если дефектов нет, напиши точную отдельную строку NO FINDINGS после полного SOURCE COVERAGE всех файлов. "
-        "Для expected_observation соблюдай subset-семантику: ожидаемые поля обязательны, дополнительные фактические поля допустимы. "
-        "Если файлы не содержат реализации, укажи, что аудит реализации невозможен."
-    )
+    if mode == "contract_review":
+        task_instruction = (
+            "Проведи аудит нормативного контракта как частичной партии. Оцени внутреннюю полноту, непротиворечивость, математику, "
+            "предпосылки и доказательства самого текста. Не требуй код для аудита контракта. Не делай вывод о реализации, если код не передан."
+        )
+    elif mode == "semantic_case_review":
+        task_instruction = (
+            "Проведи read-only semantic review ровно одного source-only NCVES case. Используй специальную схему SEMANTIC_CASE_SYSTEM, оцени каждый atom отдельно, "
+            "не применяй ADR-006-specific clause-register правила и не переносись на другие cases."
+        )
+    elif mode == "locator_semantic_review":
+        task_instruction = (
+            "Проведи read-only независимую проверку ровно одного NCVES locator/control case по специальной схеме LOCATOR_REVIEW_SYSTEM. "
+            "Обязательно выведи все семь обязательных verdict fields ровно по одному разу, не подменяй LOCATOR_SEMANTIC_VERDICT общим выводом. "
+            "Сопоставь frozen scenario, source locator, candidate roadmap, owner decision, implementation, current CI and crosswalk provenance. "
+            "Если candidate coverage is partial, do not report locator as SUPPORTED merely because code tests pass."
+        )
+    else:
+        task_instruction = (
+            "Проведи анализ текущей реализации относительно задания Issue. Сначала создай раздел SOURCE COVERAGE и отдельную строку для КАЖДОГО переданного файла: "
+            "полный/путь/файла.ext:line-line — что именно проверено и результат (NO FINDINGS либо краткий Finding). "
+            "Используй только точный формат path:line-line; не разрывай путь и диапазон на отдельные поля. "
+            "Каждый диапазон должен быть не длиннее 40 локальных строк; не используй диапазон всего файла. "
+            "Для каждой функции или группы функций приводи отдельные точные диапазоны не более 40 строк. "
+            "Для каждого дефекта укажи ожидаемое и фактическое поведение, влияние, воспроизводимый сценарий и минимальную корректировку. "
+            "Если дефектов нет, напиши точную отдельную строку NO FINDINGS после полного SOURCE COVERAGE всех файлов. "
+            "Для expected_observation соблюдай subset-семантику: ожидаемые поля обязательны, дополнительные фактические поля допустимы. "
+            "Если файлы не содержат реализации, укажи, что аудит реализации невозможен."
+        )
     user_text = (
         f"GitHub Issue #{number}: {issue_data.get('title', '')}\n\n"
         f"MODE: {mode}\n"
@@ -3281,7 +3345,7 @@ def main():
         f"{GIGA}/v1/chat/completions", "POST",
         {"model": model, "messages": [{"role": "system", "content": system_prompt},
                                       {"role": "user", "content": user_text}],
-         "stream": False, "temperature": 0.1, "max_tokens": MAX_CONTRACT_OUTPUT_TOKENS if mode in ("contract_review", "semantic_case_review") else MAX_IMPLEMENTATION_OUTPUT_TOKENS, "repetition_penalty": 1},
+         "stream": False, "temperature": 0.1, "max_tokens": MAX_CONTRACT_OUTPUT_TOKENS if mode in ("contract_review", "semantic_case_review", "locator_semantic_review") else MAX_IMPLEMENTATION_OUTPUT_TOKENS, "repetition_penalty": 1},
         {"Authorization": f"Bearer {access}"}, tls, timeout=180
     )
     choices = answer.get("choices") or []
@@ -3299,6 +3363,15 @@ def main():
                 mode="implementation_review"
             )
             raise ValueError("IMPLEMENTATION_REVIEW_QUALITY_GATE: " + "; ".join(review_issues))
+    if mode == "locator_semantic_review":
+        review_issues = locator_review_quality_issues(answer_text, initial_finish_reason, files, issue_body)
+        if review_issues:
+            write_contract_failure_diagnostics(
+                number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
+                answer_text, initial_finish_reason, usage_first, review_issues,
+                mode="locator_semantic_review"
+            )
+            raise ValueError("LOCATOR_REVIEW_QUALITY_GATE: " + "; ".join(review_issues))
     finding_id_normalizations = []
     scope_coverage_normalized = False
     if mode == "contract_review":
