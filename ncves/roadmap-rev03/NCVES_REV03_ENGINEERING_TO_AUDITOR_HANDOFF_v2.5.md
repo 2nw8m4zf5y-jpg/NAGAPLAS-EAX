@@ -1,13 +1,13 @@
-# NAGAPLAS NCVES Rev0.3 — Engineering-to-Independent-Auditor Handoff v2.5
+# NAGAPLAS NCVES Rev0.3 — Engineering-to-Independent-Auditor Handoff v2.4
 
 **Status:** READY FOR READ-ONLY INDEPENDENT REVIEW / NOT AUDITOR ACCEPTANCE  
-**Supersedes:** v2.4 for current branch-head, GigaChat OBL-0001/0002 review status and completion-ledger alignment; all frozen-baseline and execution-class rules are preserved  
+**Supersedes:** v2.3 for GigaChat NCGS-OBL-0002 semantic review and bridge citation validation; all frozen-baseline and execution-class rules are preserved  
 **Mission:** NCVES Rev0.3, CASE 001 / PH-00 continuation  
 **Repository:** `2nw8m4zf5y-jpg/NAGAPLAS-EAX`  
 **Engineering branch:** `engineering/ncves-ph00-runner-fix-20261219`  
 **Exact implementation SHA tested by CI:** `9a79a8c71dd9a5cb368c633c1d00e13ab30b3dee`  
-**Current engineering branch HEAD at this handoff:** `bbbb0f680d1126f9390263533c1deb1337197157`  
-**PR:** #165, OPEN / DRAFT / NOT MERGED; current head `bbbb0f680d1126f9390263533c1deb1337197157`  
+**Current engineering branch HEAD at this handoff:** `7e02692bcb29d4ca53362e0998ee8f82989f9b63`  
+**PR:** #165, OPEN / DRAFT / NOT MERGED; current head `6e533d1bec6d11aab8d2f157f5cdc9e872d416f7`  
 **CI:** [Run #193, SUCCESS](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50399015943)  
 **Artifact:** [ID 17271551880](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50399015943/artifacts/17271551880)
 
@@ -290,27 +290,52 @@ Fallback Run #77 (`50450816765`) and Run #79 (`50451118127`) each passed **284/2
 - GigaChat report status: **GENERATED / SOURCE-INCONSISTENT / NOT ACCEPTED**.
 - No canonical NCGS text, frozen register v0.3.2, or NCVES runtime code was modified.
 - No case is counted toward the independent 250-case verdicts.
-- Independent case verdicts remain 0/250; locator semantic verdicts remain 0/17.
+- At the v2.4 snapshot, independent case verdicts were 0/250; see v2.5 for the NCGS-OBL-0001 verdict. Locator semantic verdicts remain 0/17.
 - PH-00 remains OPEN / BLOCKED / NOT ACCEPTED.
-- PR #165 remains OPEN / DRAFT / NOT MERGED.
+- PR #165 remains OPEN / DRAFT / NOT MERGED; current head `7e02692bcb29d4ca53362e0998ee8f82989f9b63`.
 
 
-## 3.7 GigaChat NCGS-OBL-0001 cross-check — conflicting reports
+## 5. GigaChat independent case verdict — NCGS-OBL-0001
 
-A later GigaChat review was generated for the preceding source-only case NCGS-OBL-0001:
-- Issue #175, fallback Run #80 / `50451136902`.
-- Exact source commit: `6e533d1bec6d11aab8d2f157f5cdc9e872d416f7`.
+### 5.1 Exact run and provenance
+
+- Audit issue: #175.
+- GigaChat fallback Run #80: `50451136902`.
+- Exact source commit: `6e533d1bec6d11aab8d2f157f5cdc9e872d416f7`; this equals the workflow run's `head_sha`.
 - Report comment: `7861904872`.
-- GigaChat returned an overall `SUPPORTED` conclusion, but the report's Finding C02-B01 was first marked SUPPORTED and then marked UNSUPPORTED in its own evidence addendum.
-- The earlier report for the same case (Run #66 / `50450030631`, commit `438594004b64a1f7db1776af9c9876cc4629f1fe`) returned an overall INSUFFICIENT conclusion and different findings.
+- Files transmitted: `PART-001.md` and `PART-002.md`.
+- Both source packets are pinned to the same canonical NCGS Rev0.3.2 source revision. PART-001 contains the candidate clause and exact local context; PART-002 contains further exact canonical excerpts from NCGS §§0, 5, 24, 26, 27, 28 and 29.
+- Bridge regression tests: 284/284 passed in the corresponding validated bridge run sequence. Run #80 completed SUCCESS.
 
-The two GigaChat reports conflict. Neither is accepted as an independent case verdict. This confirms that mechanical report generation and quality-gate success do not establish semantic consistency.
+### 5.2 GigaChat verdict
 
-## 3.8 Current branch and acceptance snapshot
+**NCVES-RM-NCGS-OBL-0001: SUPPORTED (with limitations).**
 
-- Current PR #165 head at this handoff: `bbbb0f680d1126f9390263533c1deb1337197157`.
-- Handoff v2.5 and sync register v1.3 are documentation/evidence updates only.
-- Latest GigaChat bridge suite: 284/284 PASS on Run #79 at commit `1dfe360de92d81b79757dfbdaacc7f6389436c43`.
-- Latest NCVES runtime test remains Run #193 at implementation SHA `9a79a8c71dd9a5cb368c633c1d00e13ab30b3dee`.
-- Independent case verdicts remain 0/250; locator semantic verdicts remain 0/17.
+GigaChat marked all five challenged findings SUPPORTED:
+- C02-B01: the three-atom decomposition does not contradict the source's three distinct normative clauses.
+- C02-M02: `UNSPECIFIED_IN_SOURCE` faithfully records that the clause does not name a responsible actor.
+- C02-M03: applicability is to the NCGS Meta-Contract; the NCVES case ID and source-candidate ID are not separate contracts.
+- C02-M04: the conditional phrase is explicitly present in the normative-effect notice.
+- C02-M05: ROADMAP_LOCAL / PH-01 / ROADMAP-GATE-02 are engineering mapping metadata, not canonical normative mandates.
+
+The report states `Normative acceptance: NOT ISSUED`. This is not an NCVES-wide acceptance and does not claim that the source-only case was executed by the SUT. It is one GigaChat independent semantic verdict about source fidelity and atomization.
+
+### 5.3 Evidence limitation
+
+The report's individual finding citations point to the relevant PART-001 source/context lines (including 0036, 0042-0044, 0059-0060 and 0068). Its PART-002 source-coverage addendum cites only PART-002 local lines 0001-0010, which are header/provenance lines rather than the substantive canonical excerpts. Therefore no claim is made that GigaChat independently analyzed the additional PART-002 excerpt ranges. The SUPPORTED verdict is accepted only to the extent of the specific PART-001 quotations cited by each finding.
+
+### 5.4 Updated completion counts
+
+- GigaChat independent case verdicts: **1/250** (`NCVES-RM-NCGS-OBL-0001 = SUPPORTED`).
+- NCVES case acceptance: **0/250**; no normative acceptance or PH-00 acceptance has been issued.
+- Locator semantic verdicts: **0/17**.
+- 148 SOURCE_CAPTURE_ONLY cases remain pending independent semantic review, including the separate NCGS-OBL-0002 case.
+- The NCGS-OBL-0002 GigaChat reports in Issues #176-#178 remain NOT ACCEPTED; the engineering assessment records a potential lowercase `must not` versus uppercase `MUST NOT` normative-strength ambiguity for owner review. No canonical change has been made.
+
+### 5.5 Runtime and governance boundaries
+
+- Run #193 remains the only NCVES functional preflight evidence for implementation SHA `9a79a8c71dd9a5cb368c633c1d00e13ab30b3dee`.
+- No NCVES runtime test was run by GigaChat Run #80.
+- No changes were made to `main`, frozen register v0.3.2, canonical Documents contracts, or the NCGS atomization register.
 - PH-00 remains OPEN / BLOCKED / NOT ACCEPTED.
+- PR #165 remains OPEN / DRAFT / NOT MERGED; current head at this handoff is `7e02692bcb29d4ca53362e0998ee8f82989f9b63`.

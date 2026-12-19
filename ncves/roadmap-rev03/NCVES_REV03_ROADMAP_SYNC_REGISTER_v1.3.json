@@ -1,10 +1,10 @@
 {
-  "record_id": "NCVES-REV03-ROADMAP-SYNC-012",
+  "record_id": "NCVES-REV03-ROADMAP-SYNC-013",
   "revision": "1.3",
   "classification": "NON_NORMATIVE_CROSS_REPOSITORY_ROADMAP_AND_CI_EVIDENCE_SYNC",
-  "status": "STRUCTURAL PREFLIGHT PASS / PARTIAL FUNCTIONAL EXECUTION / GIGACHAT SOURCE-ONLY REPORTS INCONSISTENT AND NOT ACCEPTED / INDEPENDENT REVIEW PENDING",
+  "status": "STRUCTURAL PREFLIGHT PASS / PARTIAL FUNCTIONAL EXECUTION / GIGACHAT NCGS-OBL-0001 SUPPORTED / NCGS-OBL-0002 REVIEW PENDING / 1 OF 250 INDEPENDENT VERDICTS / 0 OF 250 NCVES ACCEPTANCES / 0 OF 17 LOCATOR VERDICTS",
   "created_date": "2026-12-19",
-  "previous_sync": "NCVES-REV03-ROADMAP-SYNC-011",
+  "previous_sync": "NCVES-REV03-ROADMAP-SYNC-010",
   "documents": {
     "repository": "2nw8m4zf5y-jpg/Documents",
     "branch": "roadmaps/contract-roadmaps-bootstrap-20261217",
@@ -31,11 +31,11 @@
     "merged": false,
     "base_branch": "engineering/ncves-supreme-remediation-20261218",
     "branch_head_after_evidence_commit": "e7524f5f6362a2010059dd96e9e5b7e57073874e",
-    "pr165_head_sha_at_snapshot": "bbbb0f680d1126f9390263533c1deb1337197157",
+    "pr165_head_sha_at_snapshot": "7e02692bcb29d4ca53362e0998ee8f82989f9b63",
     "tested_implementation_sha": "9a79a8c71dd9a5cb368c633c1d00e13ab30b3dee",
-    "branch_head_at_sync": "bbbb0f680d1126f9390263533c1deb1337197157",
+    "branch_head_at_sync": "7e02692bcb29d4ca53362e0998ee8f82989f9b63",
     "current_head_runtime_source_delta": "NCVES runtime implementation and NCVES tests remain unchanged after implementation SHA 9a79a8c71dd9a5cb368c633c1d00e13ab30b3dee; later commits are GigaChat bridge citation validation, source-only audit packets and evidence/handoff documentation.",
-    "current_head_validation_status": "GigaChat bridge regression suite passed 284/284 on Run #79 at commit 1dfe360de92d81b79757dfbdaacc7f6389436c43. No NCVES runtime preflight was run on current branch head bbbb0f680d1126f9390263533c1deb1337197157."
+    "current_head_validation_status": "GigaChat bridge regression tests passed 284/284 on Run #79 at commit 1dfe360de92d81b79757dfbdaacc7f6389436c43. This does not re-run NCVES runtime and does not change Run #193's tested implementation SHA."
   },
   "frozen_baseline": {
     "register_blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
@@ -126,9 +126,9 @@
     "machine_record_path": "ncves/roadmap-rev03/NCVES_REV03_CI_EVIDENCE_RECORD_RUN193_v0.2.json"
   },
   "auditor_handoff": {
-    "path": "ncves/roadmap-rev03/NCVES_REV03_ENGINEERING_TO_AUDITOR_HANDOFF_v2.3.md",
-    "revision": "2.3",
-    "status": "GIGACHAT PRELIMINARY REVIEW GENERATED BUT NOT ACCEPTED; INDEPENDENT VERDICTS PENDING"
+    "path": "ncves/roadmap-rev03/NCVES_REV03_ENGINEERING_TO_AUDITOR_HANDOFF_v2.5.md",
+    "revision": "2.5",
+    "status": "NCGS-OBL-0001 SUPPORTED WITH LIMITATIONS; NCGS-OBL-0002 NOT ACCEPTED; NCVES ACCEPTANCE 0/250"
   },
   "governance": {
     "AC_018": "BLOCKED / AMBIGUOUS",
@@ -349,55 +349,38 @@
     "bridge_regression_tests": {
       "passed": 284,
       "total": 284,
-      "run_ids": [
-        50450816765,
-        50451118127
-      ],
-      "latest_run": 50451118127,
+      "latest_run_id": 50451118127,
+      "latest_run_number": 79,
       "latest_sha": "1dfe360de92d81b79757dfbdaacc7f6389436c43"
     },
     "ncgs_obl_0001": {
-      "earlier_report": {
-        "run_id": 50450030631,
-        "sha": "438594004b64a1f7db1776af9c9876cc4629f1fe",
-        "overall": "INSUFFICIENT",
-        "status": "GENERATED / NOT ACCEPTED"
-      },
-      "later_report": {
-        "run_id": 50451136902,
-        "sha": "6e533d1bec6d11aab8d2f157f5cdc9e872d416f7",
-        "overall": "SUPPORTED",
-        "status": "GENERATED / NOT ACCEPTED",
-        "comment_id": 7861904872
-      },
-      "inconsistency": "The later report marks C02-B01 SUPPORTED in the body and UNSUPPORTED in its evidence addendum; overall verdict conflicts with the earlier INSUFFICIENT report.",
-      "accepted_independent_verdict": "NOT ISSUED"
+      "issue": 175,
+      "run_id": 50451136902,
+      "run_number": 80,
+      "source_sha": "6e533d1bec6d11aab8d2f157f5cdc9e872d416f7",
+      "report_comment_id": 7861904872,
+      "verdict": "SUPPORTED_WITH_LIMITATIONS",
+      "findings": "C02-B01/C02-M02/C02-M03/C02-M04/C02-M05 all SUPPORTED",
+      "normative_acceptance": "NOT_ISSUED",
+      "evidence_limitation": "PART-002 addendum cites only header/provenance lines; individual finding support is from PART-001."
     },
     "ncgs_obl_0002": {
-      "issue176": {
-        "run_id": 50450312611,
-        "sha": "b3202ef3330a4df363c6f46a0c950663f79b2d3b",
-        "status": "GENERATED / NOT ACCEPTED"
-      },
-      "issue177": {
-        "run_id": 50450938041,
-        "sha": "0e2c35b11c98c4837b796f1a055ad3e199e7eb2a",
-        "status": "GENERATED / NOT ACCEPTED"
-      },
-      "issue178": {
-        "run_id": 50451118127,
-        "sha": "1dfe360de92d81b79757dfbdaacc7f6389436c43",
-        "status": "GENERATED / NOT ACCEPTED"
-      },
+      "issues": [
+        176,
+        177,
+        178
+      ],
+      "runs": [
+        50450312611,
+        50450938041,
+        50451118127
+      ],
+      "status": "GENERATED / SOURCE-INCONSISTENT / NOT ACCEPTED",
       "engineering_assessment": "INSUFFICIENT / NORMATIVE STRENGTH UNDERSPECIFIED",
-      "accepted_independent_verdict": "NOT ISSUED"
+      "potential_issue": "Lowercase must not versus uppercase MUST NOT keyword strength requires owner clarification."
     },
-    "latest_handoff": {
-      "path": "ncves/roadmap-rev03/NCVES_REV03_ENGINEERING_TO_AUDITOR_HANDOFF_v2.5.md",
-      "revision": "2.5",
-      "status": "GIGACHAT SOURCE-ONLY REPORTS GENERATED BUT NOT ACCEPTED; CASE VERDICTS NOT ISSUED"
-    },
-    "independent_case_verdicts": "0/250",
+    "independent_case_verdicts": "1/250",
+    "ncves_case_acceptances": "0/250",
     "locator_semantic_verdicts": "0/17"
   }
 }

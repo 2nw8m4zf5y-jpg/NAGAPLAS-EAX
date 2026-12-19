@@ -459,8 +459,8 @@
     "independent_audit": "PENDING",
     "pr163_head_sha": "1ab26a75481a2edab67ea9c4128dbec98e8d7156",
     "owner_decision_record_003": "73a920f2729572bf9a59a829b7b83ae72703a522",
-    "pr165": "OPEN / DRAFT / NOT MERGED; base engineering/ncves-supreme-remediation-20261218; branch engineering/ncves-ph00-runner-fix-20261219; head bbbb0f680d1126f9390263533c1deb1337197157; NCVES implementation SHA tested by Run #193 remains 9a79a8c71dd9a5cb368c633c1d00e13ab30b3dee",
-    "pr165_head_sha": "bbbb0f680d1126f9390263533c1deb1337197157",
+    "pr165": "OPEN / DRAFT / NOT MERGED; base engineering/ncves-supreme-remediation-20261218; branch engineering/ncves-ph00-runner-fix-20261219; current head 7e02692bcb29d4ca53362e0998ee8f82989f9b63; no merge or closure.",
+    "pr165_head_sha": "7e02692bcb29d4ca53362e0998ee8f82989f9b63",
     "main_head_sha": "65627f204275f984e2b133f7a7e912062b7a4a4c",
     "documents_main_modified": false,
     "phase_or_gate_pass_claimed": false
@@ -468,7 +468,7 @@
   "independent_audit_handoff": {
     "path": "ncves/roadmap-rev03/NCVES_REV03_ENGINEERING_TO_AUDITOR_HANDOFF_v2.5.md",
     "revision": "2.5",
-    "status": "GIGACHAT SOURCE-ONLY REPORTS GENERATED BUT NOT ACCEPTED; CASE VERDICTS 0/250; LOCATOR 0/17"
+    "status": "NCGS-OBL-0001 GIGACHAT SUPPORTED (1/250 independent verdicts); NCVES ACCEPTANCE 0/250; LOCATOR 0/17; PH-00 OPEN / BLOCKED / NOT ACCEPTED"
   },
   "implementation_evidence": {
     "current_head_sha": "9a79a8c71dd9a5cb368c633c1d00e13ab30b3dee",
@@ -631,19 +631,16 @@
       "classification_note": "These 148 cases are intentionally source-capture-only. Do not create artificial SUT calls or reclassify without a justified successor proposal and owner approval."
     },
     "gigachat_bridge": {
-      "citation_manifest_fix_commits": [
-        "fbd28da54d13ae9a8133cf32b4044125f7cfc439",
-        "15d18c22417fa8fcda6a7cc8509a25f251b8e3ef"
-      ],
-      "latest_regression_run": {
-        "run_id": 50451118127,
-        "run_number": 79,
-        "head_sha": "1dfe360de92d81b79757dfbdaacc7f6389436c43",
-        "passed": 284,
-        "total": 284,
-        "conclusion": "SUCCESS"
-      },
-      "scope": "Bridge syntax and regression tests only; not NCVES runtime."
+      "runner_blob_sha": "f0f37bf9ee085d2586d945fdaeb1c53abd051509",
+      "test_blob_sha": "bac43c46665444abe8f8a085df2681503dc5aa90",
+      "latest_validated_run_id": 50451118127,
+      "latest_validated_run_number": 79,
+      "latest_validated_head_sha": "1dfe360de92d81b79757dfbdaacc7f6389436c43",
+      "regression_tests": "284/284 PASS",
+      "exact_source_sha_pinning": "Same-repository source reads use the exact workflow event commit SHA, not a moving branch head.",
+      "citation_integrity": "Packet-local line manifest validation and substantive PART source-excerpt coverage are implemented; append-only evidence addendum reconciliation remains supported.",
+      "latest_case_0001_review_run_id": 50451136902,
+      "latest_case_0001_review_sha": "6e533d1bec6d11aab8d2f157f5cdc9e872d416f7"
     },
     "artifact_integrity_recheck": {
       "artifact_id": 17271551880,
@@ -655,8 +652,10 @@
       "case_fixture_hashes_matched": 250,
       "unique_report_test_ids": 250,
       "independent_verification": "0/250; all 250 evidence records remain NOT VERIFIED",
-      "locator_semantic_verification": "0/17; all 17 remain pending",
-      "recheck_scope": "Artifact and report integrity only; no semantic case acceptance"
+      "locator_semantic_verification": "0/17",
+      "recheck_scope": "Artifact and report integrity only; no semantic case acceptance",
+      "independent_case_verdicts": "1/250; NCGS-OBL-0001 SUPPORTED by GigaChat Run #80, source-fidelity only.",
+      "ncves_case_acceptances": "0/250"
     },
     "runner_decision_semantics_review": {
       "functional_runner_blob_sha": "13fc00efcc3234db1792d2c1ab9a7f0d87e8cdcf",
@@ -667,18 +666,9 @@
         "case_decision_pass_oracle_fail": "Final disposition EXECUTION_FAIL",
         "normative_gap": "Meaning of functional_pass_count (oracle PASS counter versus final functional disposition counter) is not defined by the supplied artifact-integrity review"
       }
-    },
-    "ncves_runtime_unchanged_after_tested_sha": true,
-    "ncves_runtime_tested_sha": "9a79a8c71dd9a5cb368c633c1d00e13ab30b3dee",
-    "current_head_ncves_runtime_preflight": "NOT RUN",
-    "gigachat_case_reviews": {
-      "ncgs_obl_0001": "Two GigaChat reports conflict (INSUFFICIENT vs SUPPORTED) and one report contradicts its own addendum; NOT ACCEPTED.",
-      "ncgs_obl_0002": "Three GigaChat reports generated, each containing unsupported or internally inconsistent findings; NOT ACCEPTED.",
-      "independent_case_verdicts": "0/250",
-      "locator_semantic_verdicts": "0/17"
     }
   },
-  "final_branch_head": "bbbb0f680d1126f9390263533c1deb1337197157",
+  "final_branch_head": "abb4a264acb3233a913edc15cfb458d851e42de1",
   "conversation_archive": {
     "status": "ARCHIVED / VERIFIED",
     "branch": "conversation-archive/bootstrap",
@@ -686,15 +676,15 @@
     "schema_path": "conversation-archive/protocol/conversation-record.schema.json",
     "schema_blob_sha": "c1a10d5216925c97e435e72671c7f6d31a9f1630",
     "schema_present": true,
-    "latest_archived_sequence": 189,
+    "latest_archived_sequence": 190,
     "sequence_range": "1-189 contiguous",
-    "records_written_this_turn": true,
+    "records_written_this_turn": false,
     "records_written": [
       188,
       189
     ],
     "commit_sha": "61153b98922067bd2caa532648508f7c3e2ae506",
-    "validation": "2/2 exact read-back; predecessor chain verified."
+    "validation": "Prior through sequence 190; current turn archive pending."
   },
   "global_az_completion_ledger": {
     "status": "BLOCKED",
@@ -888,74 +878,83 @@
     ],
     "state_counts_status": "NOT_COMPUTABLE_BASELINE_MISSING"
   },
-  "final_branch_head_before_ledger_update": "bbbb0f680d1126f9390263533c1deb1337197157",
+  "final_branch_head_before_ledger_update": "7e02692bcb29d4ca53362e0998ee8f82989f9b63",
   "implementation_sha_under_review": "9a79a8c71dd9a5cb368c633c1d00e13ab30b3dee",
   "documentation_commit_not_included_in_tested_implementation_sha": true,
-  "branch_head_at_snapshot": "abb4a264acb3233a913edc15cfb458d851e42de1",
+  "branch_head_at_snapshot": "7e02692bcb29d4ca53362e0998ee8f82989f9b63",
   "pr163_head_sha": "506f6dd2fa2667063d3fe65e866146f32cd3d479",
   "snapshot_scope": "Current branch snapshot before v1.8/v0.9 documentation correction: 60d4b5d6ef4a2e5cfc53cc9b1d54d4451c0ca72d. Tested implementation SHA remains 9a79a8c71dd9a5cb368c633c1d00e13ab30b3dee (CI #193). This revision clarifies that 148 SOURCE_CAPTURE_ONLY fixtures are intentionally semantic/source review cases, not missing SUT adapters. Documentation-only commits are not included in the tested implementation SHA.",
-  "pr165_head_sha": "bbbb0f680d1126f9390263533c1deb1337197157",
+  "pr165_head_sha": "7e02692bcb29d4ca53362e0998ee8f82989f9b63",
   "created_date": "2026-12-19",
   "gigachat_review": {
+    "status": "PARTIAL / NCGS-OBL-0001 SUPPORTED / NCGS-OBL-0002 NOT ACCEPTED / OVERALL NCVES ACCEPTANCE PENDING",
     "bridge_regression_tests": {
       "passed": 284,
       "total": 284,
-      "run_ids": [
-        50450816765,
-        50451118127
-      ],
-      "latest_run": 50451118127,
-      "latest_sha": "1dfe360de92d81b79757dfbdaacc7f6389436c43"
+      "latest_validated_run_id": 50451118127,
+      "latest_validated_run_number": 79,
+      "latest_validated_sha": "1dfe360de92d81b79757dfbdaacc7f6389436c43"
     },
-    "ncgs_obl_0001": {
-      "earlier_report": {
-        "run_id": 50450030631,
-        "sha": "438594004b64a1f7db1776af9c9876cc4629f1fe",
-        "overall": "INSUFFICIENT",
-        "status": "GENERATED / NOT ACCEPTED"
-      },
-      "later_report": {
+    "cases": [
+      {
+        "case_id": "NCVES-RM-NCGS-OBL-0001",
+        "source_candidate_id": "NCGS-OBL-0001",
+        "issue": 175,
         "run_id": 50451136902,
-        "sha": "6e533d1bec6d11aab8d2f157f5cdc9e872d416f7",
-        "overall": "SUPPORTED",
-        "status": "GENERATED / NOT ACCEPTED",
-        "comment_id": 7861904872
+        "run_number": 80,
+        "exact_source_commit": "6e533d1bec6d11aab8d2f157f5cdc9e872d416f7",
+        "run_head_sha": "6e533d1bec6d11aab8d2f157f5cdc9e872d416f7",
+        "report_comment_id": 7861904872,
+        "report_status": "CONTRACT_REVIEW_GENERATED",
+        "gigachat_verdict": "SUPPORTED_WITH_LIMITATIONS",
+        "findings": {
+          "C02_B01": "SUPPORTED",
+          "C02_M02": "SUPPORTED",
+          "C02_M03": "SUPPORTED",
+          "C02_M04": "SUPPORTED",
+          "C02_M05": "SUPPORTED"
+        },
+        "normative_acceptance": "NOT_ISSUED",
+        "case_acceptance": "NOT_ISSUED",
+        "scope": "Source-fidelity and atomization review only; not SUT execution.",
+        "evidence_limitation": "PART-002 source-coverage addendum cites header/provenance lines 0001-0010 only. Individual findings cite the relevant PART-001 source/context lines. No reliance is placed on PART-002 for the SUPPORTED verdict."
       },
-      "inconsistency": "The later report marks C02-B01 SUPPORTED in the body and UNSUPPORTED in its evidence addendum; overall verdict conflicts with the earlier INSUFFICIENT report.",
-      "accepted_independent_verdict": "NOT ISSUED"
+      {
+        "case_id": "NCVES-RM-NCGS-OBL-0002",
+        "source_candidate_id": "NCGS-OBL-0002",
+        "issues": [
+          176,
+          177,
+          178
+        ],
+        "runs": [
+          50450312611,
+          50450938041,
+          50451118127
+        ],
+        "report_status": "GENERATED / SOURCE-INCONSISTENT / NOT ACCEPTED",
+        "gigachat_verdict": "NOT_ISSUED",
+        "engineering_assessment": "INSUFFICIENT / NORMATIVE STRENGTH UNDERSPECIFIED",
+        "potential_issue": "Lowercase 'must not' in canonical source line 18 is not explicitly covered by NCGS §2's uppercase MUST/MUST NOT requirement-strength keyword definitions.",
+        "normative_acceptance": "NOT_ISSUED"
+      }
+    ],
+    "prior_failed_attempts": {
+      "case_0001_run_43": {
+        "run_id": 50447030174,
+        "reason": "NO_EXACT_SOURCE_CITATIONS"
+      },
+      "case_0001_run_44": {
+        "run_id": 50447195440,
+        "reason": "SOURCE-INCONSISTENT CONTROL-FLOW AND AGGREGATION CLAIMS"
+      },
+      "case_0001_run_45": {
+        "run_id": 50447303841,
+        "reason": "SOURCE-INCONSISTENT CONTROL-FLOW AND AGGREGATION CLAIMS"
+      }
     },
-    "ncgs_obl_0002": {
-      "issue176": {
-        "run_id": 50450312611,
-        "sha": "b3202ef3330a4df363c6f46a0c950663f79b2d3b",
-        "status": "GENERATED / NOT ACCEPTED"
-      },
-      "issue177": {
-        "run_id": 50450938041,
-        "sha": "0e2c35b11c98c4837b796f1a055ad3e199e7eb2a",
-        "status": "GENERATED / NOT ACCEPTED"
-      },
-      "issue178": {
-        "run_id": 50451118127,
-        "sha": "1dfe360de92d81b79757dfbdaacc7f6389436c43",
-        "status": "GENERATED / NOT ACCEPTED"
-      },
-      "engineering_assessment": "INSUFFICIENT / NORMATIVE STRENGTH UNDERSPECIFIED",
-      "accepted_independent_verdict": "NOT ISSUED"
-    },
-    "latest_handoff": {
-      "path": "ncves/roadmap-rev03/NCVES_REV03_ENGINEERING_TO_AUDITOR_HANDOFF_v2.5.md",
-      "revision": "2.5",
-      "status": "GIGACHAT SOURCE-ONLY REPORTS GENERATED BUT NOT ACCEPTED; CASE VERDICTS NOT ISSUED"
-    },
-    "independent_case_verdicts": "0/250",
+    "independent_case_verdicts": "1/250",
+    "ncves_case_acceptances": "0/250",
     "locator_semantic_verdicts": "0/17"
-  },
-  "engineering_review": {
-    "path": "ncves/roadmap-rev03/evidence/NCVES_REV03_NCGS_OBL_0002_ENGINEERING_REVIEW_v0.1.md",
-    "blob_sha": "dc3dfb0ff826fc9c199c05286e7e888662c228ae",
-    "status": "ENGINEERING ASSESSMENT / NON-NORMATIVE / NOT OWNER ACCEPTANCE",
-    "case": "NCVES-RM-NCGS-OBL-0002",
-    "assessment": "INSUFFICIENT / normative strength UNDERSPECIFIED; two-sentence split defensible; pronoun antecedent NCGS; roadmap identifiers are non-normative mapping metadata"
   }
 }
