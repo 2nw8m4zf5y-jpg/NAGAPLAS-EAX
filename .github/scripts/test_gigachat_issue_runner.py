@@ -3805,3 +3805,14 @@ class ImplementationReviewCitationCoverageTests(unittest.TestCase):
             self.files,
         )
         self.assertTrue(any(x.startswith("IMPLEMENTATION_REVIEW_GENERATION_INCOMPLETE") for x in issues))
+
+
+class ImplementationReviewSystemPromptTests(unittest.TestCase):
+    def test_implementation_review_requires_exact_path_range_for_every_file(self):
+        self.assertIn("SOURCE COVERAGE", runner.IMPLEMENTATION_REVIEW_SYSTEM)
+        self.assertIn("path:line-line", runner.IMPLEMENTATION_REVIEW_SYSTEM)
+        self.assertIn("каждого переданного файла", runner.IMPLEMENTATION_REVIEW_SYSTEM)
+
+    def test_expected_observation_subset_semantics_are_explicit(self):
+        self.assertIn("subset-контракт", runner.IMPLEMENTATION_REVIEW_SYSTEM)
+        self.assertIn("дополнительные поля фактического наблюдения разрешены", runner.IMPLEMENTATION_REVIEW_SYSTEM)
