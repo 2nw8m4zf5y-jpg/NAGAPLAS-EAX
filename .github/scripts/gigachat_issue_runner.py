@@ -87,11 +87,12 @@ SEMANTIC_CASE_SYSTEM = (
     "Для каждого atom отдельно оцени точность извлечения, нормативную силу, субъект, actor, action, scope, applicability, conditions и exceptions. Статус atom отражает общий semantic support, включая нормативную классификацию: если нормативная сила остаётся UNDERSPECIFIED, статус такого atom должен быть INSUFFICIENT, даже если его текстовая формулировка точно скопирована. Разделяй буквальные факты источника и инженерную интерпретацию. "
     "Если источник использует lowercase формулировку, а нормативные keywords определены uppercase, не выдумывай case-sensitive или case-insensitive правило: укажи UNDERSPECIFIED, если источник прямо не определяет equivalence. Не утверждай, что lowercase и uppercase эквивалентны, без прямого правила в переданном источнике. "
     "Отсутствие названного human/role actor не является дефектом само по себе, если переданный источник не требует такого actor. Различай грамматический subject и accountable role. "
-    "Два разных предложения могут быть defensibly разделены на derived engineering atoms; не требуй, чтобы источник сам предписывал atomization. Для enumerated list различай обязательные sub-obligations и attributes/values: если называешь элементы отдельными sub-obligations, но в atomization зарегистрирован только один parent atom, оцени атомизацию как INSUFFICIENT, если не объяснишь, почему они не требуют отдельных atom IDs. Не выдавай engineering roadmap mapping за canonical mandate. "
+    "Два разных предложения могут быть defensibly разделены на derived engineering atoms; не требуй, чтобы источник сам предписывал atomization. Для enumerated list обязательно выбери одну классификацию: независимо тестируемые sub-obligations или атрибуты/значения одного требования. Не используй формулировку 'attributes or sub-obligations' и аналоги, скрывающие отсутствие решения. Если классификация не может быть обоснованно определена из переданного контекста, статус atom и overall verdict должны быть INSUFFICIENT. Если это отдельные sub-obligations, но зарегистрирован только один parent atom, оцени атомизацию как INSUFFICIENT. Не выдавай engineering roadmap mapping за canonical mandate. "
+    "Если issue содержит REQUIRE_INSUFFICIENT_WHEN_APPLICABILITY_UNRESOLVED: true, а applicability остаётся UNRESOLVED_FROM_ISOLATED_CANDIDATE и canonical context не разрешает её, atom status и overall verdict должны быть INSUFFICIENT. Если canonical context разрешает applicability, явно укажи RESOLVED_FROM_CANONICAL_CONTEXT и приведи основание. "
     "Не выдумывай требования, source text, approval, owner decisions, phase/gate activation, implementation status или test results. Не заявляй о выполненных тестах. "
     "Используй ровно семь заголовков H2 в таком порядке: ## CASE IDENTITY; ## SOURCE COVERAGE; ## ATOM-BY-ATOM REVIEW; ## SEMANTIC ANALYSIS; ## MAPPING AND APPLICABILITY; ## FINAL VERDICT; ## LIMITATIONS. "
     "В ## ATOM-BY-ATOM REVIEW используй ровно один H3 заголовок для каждого atom, например ### NCGS-REQ-0005. Не создавай severity headings, findings IDs или общий FINDINGS раздел. "
-    "Под каждым atom heading выведи ровно одну строку Status: SUPPORTED или Status: CONTRADICTED или Status: INSUFFICIENT; затем ровно одну Citation: PART-NNN.md:NNNN-NNNN; затем ровно одну отдельную строку ЦИТАТА: «дословный непрерывный фрагмент из указанного диапазона»; затем краткий Rationale. "
+    "Не переводи и не выделяй жирным обязательные поля. Под каждым atom heading выведи ровно одну строку с точной меткой Status: и одним из SUPPORTED, CONTRADICTED, INSUFFICIENT; затем ровно одну строку Citation: PART-NNN.md:NNNN-NNNN; затем ровно одну строку ЦИТАТА: «дословный непрерывный фрагмент из указанного диапазона»; затем краткий Rationale. Метки должны быть именно Status:, Citation: и ЦИТАТА:, не 'Статус', не 'Цитата'. "
     "Цитируй только строки, помеченные CANONICAL_SOURCE в переданном PART; не цитируй derived atom text, metadata или roadmap mapping. Определи canonical source evidence по явным CANONICAL_SOURCE markers в переданном PART; не предполагай фиксированные номера строк или имена файлов для других cases. Используй четырёхзначные префиксы local lines, а не физические номера строк файла и не номера строк полного canonical document. Citation range не более десяти соседних local lines, quote должен буквально находиться внутри диапазона. "
     "В ## SEMANTIC ANALYSIS отдельно ответь о normative strength, subject, actor, conditions и exceptions. В ## MAPPING AND APPLICABILITY отдели canonical source scope от engineering mapping. "
     "В ## FINAL VERDICT выведи ровно одну строку Overall verdict: SUPPORTED или Overall verdict: CONTRADICTED или Overall verdict: INSUFFICIENT. "
@@ -2666,8 +2667,24 @@ def implementation_review_quality_issues(answer_text, finish_reason, files):
 
 
 def normalize_semantic_case_report(answer_text, files=None):
-    """Normalize harmless heading duplication and add the exact transmitted source manifest."""
+    """Normalize harmless heading duplication, translated fixed labels and source manifest."""
     text = re.sub(r"(?m)^###\s+###\s+", "### ", answer_text or "")
+    # GigaChat sometimes localizes fixed field labels; normalize labels only, never values.
+    text = re.sub(
+        r"(?im)^\s*[-*+]?\s*(?:\*\*)?Статус:(?:\*\*)?\s*(SUPPORTED|CONTRADICTED|INSUFFICIENT)\s*(?:\*\*)?\s*$",
+        r"Status: \1",
+        text
+    )
+    text = re.sub(
+        r"(?im)^\s*[-*+]?\s*(?:\*\*)?Цитата:(?:\*\*)?\s*(PART-\d{3}\.md:\d{1,4}-\d{1,4})\s*(?:\*\*)?\s*$",
+        r"Citation: \1",
+        text
+    )
+    text = re.sub(
+        r"(?im)^\s*[-*+]?\s*(?:\*\*)?Цитата:(?:\*\*)?\s*(«[^»]+»)\s*(?:\*\*)?\s*$",
+        r"ЦИТАТА: \1",
+        text
+    )
     if files:
         h2_matches = list(re.finditer(r"(?m)^##[ \t]+(.+?)[ \t]*$", text))
         for index, match in enumerate(h2_matches):
@@ -2684,8 +2701,6 @@ def normalize_semantic_case_report(answer_text, files=None):
                 text = text[:match.end()] + manifest + text[match.end():]
             break
     return text
-
-
 def semantic_case_output_issues(answer_text, files, issue_body=""):
     """Validate a one-case semantic report against exact canonical PART lines and explicit issue citation constraints."""
     text = answer_text or ""
@@ -2835,6 +2850,14 @@ def semantic_case_output_issues(answer_text, files, issue_body=""):
         re.IGNORECASE
     ) is not None
     if len(atom_ids) == 1 and separate_subobligations and len(verdicts) == 1 and verdicts[0] == "SUPPORTED":
+    ambiguous_atomization = re.search(
+        r"(?:attributes?|атрибут\w*)\s+(?:or|или)\s+(?:sub[- ]?obligations?|под[- ]?обязательств\w*)|"
+        r"(?:sub[- ]?obligations?|под[- ]?обязательств\w*)\s+(?:or|или)\s+(?:attributes?|атрибут\w*)",
+        review_text,
+        re.IGNORECASE
+    ) is not None
+    if len(atom_ids) == 1 and ambiguous_atomization and len(verdicts) == 1 and verdicts[0] == "SUPPORTED":
+        issues.append("SEMANTIC_CASE_ATOMIZATION_CLASSIFICATION_AMBIGUOUS")
         issues.append("SEMANTIC_CASE_SUBOBLIGATIONS_NOT_ATOMIZED")
     limitations = sections.get("LIMITATIONS", "").lower()
     if "runtime tests not executed" not in limitations or "normative/owner acceptance not issued" not in limitations:
@@ -2852,6 +2875,24 @@ def semantic_case_output_issues(answer_text, files, issue_body=""):
         re.IGNORECASE
     ) is not None
     semantic_analysis = sections.get("SEMANTIC ANALYSIS", "")
+    require_insufficient_for_unresolved_applicability = re.search(
+        r"(?im)^REQUIRE_INSUFFICIENT_WHEN_APPLICABILITY_UNRESOLVED:\s*true\s*$",
+        issue_body or ""
+    ) is not None
+    unresolved_applicability = re.search(
+        r"UNRESOLVED_FROM_ISOLATED_CANDIDATE|(?:applicability|применимость).{0,80}(?:unresolved|не определен|не установ)",
+        semantic_analysis,
+        re.IGNORECASE
+    ) is not None
+    if require_insufficient_for_unresolved_applicability and unresolved_applicability:
+        atom_statuses = re.findall(
+            r"(?im)^\s*[-*+]?\s*(?:\*\*)?Status:(?:\*\*)?\s*(SUPPORTED|CONTRADICTED|INSUFFICIENT)\s*(?:\*\*)?\s*$",
+            atom_section
+        )
+        if (len(verdicts) == 1 and verdicts[0] != "INSUFFICIENT") or any(
+            status != "INSUFFICIENT" for status in atom_statuses
+        ):
+            issues.append("SEMANTIC_CASE_UNRESOLVED_APPLICABILITY_NOT_INSUFFICIENT")
     positive_equivalence = re.search(
         r"(?:lowercase|строчн\w*).{0,100}(?:эквивалент|equivalent)",
         semantic_analysis,
