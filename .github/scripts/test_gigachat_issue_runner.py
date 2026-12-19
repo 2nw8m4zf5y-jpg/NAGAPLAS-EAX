@@ -3008,6 +3008,59 @@ Independent semantic acceptance has not been issued.
 
 
 class SourceRevisionPinTests(unittest.TestCase):
+    def test_read_files_transmits_exact_owner_pinned_commit_file_set(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            bare = root / "source.git"
+            work = root / "work"
+            runner.subprocess.run(["git", "init", "--bare", str(bare)], check=True,
+                                  capture_output=True, text=True, timeout=30)
+            runner.subprocess.run(["git", "clone", str(bare), str(work)], check=True,
+                                  capture_output=True, text=True, timeout=30)
+            old_cwd = os.getcwd()
+            paths = [
+                "ncves/roadmap-rev03/functional_runner.py",
+                "ncves/roadmap-rev03/adapters/dep01.py",
+                "ncves/roadmap-rev03/adapters/ncgs_obligation.py",
+                "ncves/roadmap-rev03/adapters/ncgs_review.py",
+                "ncves/roadmap-rev03/adapters/remaining.py",
+            ]
+            try:
+                os.chdir(work)
+                runner.subprocess.run(["git", "config", "user.name", "NCVES Source Pin Test"], check=True)
+                runner.subprocess.run(["git", "config", "user.email", "ncves-source-pin@example.invalid"], check=True)
+                for path in paths:
+                    target = work / path
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_text("first-commit:" + path + "\n", encoding="utf-8")
+                runner.subprocess.run(["git", "add", *paths], check=True)
+                runner.subprocess.run(["git", "commit", "-m", "source snapshot"], check=True,
+                                      capture_output=True, text=True, timeout=30)
+                source_sha = runner.subprocess.run(["git", "rev-parse", "HEAD"], check=True,
+                                                   capture_output=True, text=True).stdout.strip()
+                runner.subprocess.run(["git", "push", "origin", "HEAD:refs/heads/audit-ref"], check=True,
+                                      capture_output=True, text=True, timeout=30)
+                changed = work / paths[0]
+                changed.write_text("later-branch-head:" + paths[0] + "\n", encoding="utf-8")
+                runner.subprocess.run(["git", "add", paths[0]], check=True)
+                runner.subprocess.run(["git", "commit", "-m", "advance branch after audit SHA"], check=True,
+                                      capture_output=True, text=True, timeout=30)
+                runner.subprocess.run(["git", "push", "origin", "HEAD:refs/heads/audit-ref"], check=True,
+                                      capture_output=True, text=True, timeout=30)
+                with patch.object(runner, "source_remote", return_value=str(bare)):
+                    resolved_sha, files, missing, excluded = runner.read_files(
+                        "owner/source", "audit-ref", paths, source_sha
+                    )
+                self.assertEqual(source_sha, resolved_sha)
+                self.assertEqual(paths, [path for path, _ in files])
+                self.assertEqual([], missing)
+                self.assertEqual([], excluded)
+                for path, content in files:
+                    self.assertIn("first-commit:" + path, content)
+                    self.assertNotIn("later-branch-head:", content)
+            finally:
+                os.chdir(old_cwd)
+
     REPOSITORY = "2nw8m4zf5y-jpg/NAGAPLAS-EAX"
     REF = "engineering/ncves-ph00-runner-fix-20261219"
 
