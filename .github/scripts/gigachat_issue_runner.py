@@ -2778,9 +2778,9 @@ def semantic_case_output_issues(answer_text, files):
         sections.get("MAPPING AND APPLICABILITY", "")
     ))
     separate_subobligations = re.search(
-        r"(?:six|6)\\s+(?:separate|independent)\\s+sub[- ]obligations|"
-        r"шесть\\s+(?:отдельных|самостоятельных)\\s+под[- ]обязательств|"
-        r"6\\s+(?:отдельных|самостоятельных)\\s+под[- ]обязательств",
+        r"(?:six|6)\s+(?:separate|independent)\s+sub[- ]obligations|"
+        r"шесть\s+(?:отдельных|самостоятельных)\s+под[- ]обязательств|"
+        r"6\s+(?:отдельных|самостоятельных)\s+под[- ]обязательств",
         review_text,
         re.IGNORECASE
     ) is not None

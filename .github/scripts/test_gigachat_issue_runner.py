@@ -3067,12 +3067,36 @@ Normative/owner acceptance NOT ISSUED
         self.assertTrue(any("LOWERCASE_MUST_NOT_ATOM_NOT_INSUFFICIENT" in item for item in issues))
 
     def test_rejects_supported_verdict_when_six_subobligations_are_not_atomized(self):
-        report = self.valid_report().replace(
-            "The first sentence is preserved.",
-            "The six separate sub-obligations are present."
-        ).replace("Overall verdict: INSUFFICIENT", "Overall verdict: SUPPORTED")
-        files = [("PART-004.md", "0014 | CANONICAL_SOURCE | source excerpt")]
-        issues = runner.semantic_case_output_issues(report, files)
+        report = """## CASE IDENTITY
+NCGS-OBL-0003
+## SOURCE COVERAGE
+PART-005.md
+## ATOM-BY-ATOM REVIEW
+### NCGS-REQ-0007
+Status: SUPPORTED
+Citation: PART-005.md:0009-0015
+ЦИТАТА: «Every normative NAGAPLAS requirement MUST have: 1. one stable requirement identifier; 2. one authoritative source or an explicitly recorded owner decision; 3. a defined scope and applicability; 4. an identified owning contract; 5. traceability to dependent requirements and, where verifiable, tests or other evidence; 6. a known lifecycle and approval state.»
+Rationale: The six separate sub-obligations are present.
+## SEMANTIC ANALYSIS
+The six separate sub-obligations are complete.
+## MAPPING AND APPLICABILITY
+No other mapping.
+## FINAL VERDICT
+Overall verdict: SUPPORTED
+## LIMITATIONS
+Runtime tests NOT EXECUTED
+Normative/owner acceptance NOT ISSUED
+"""
+        source = "\n".join([
+            "0009 | CANONICAL_SOURCE | Every normative NAGAPLAS requirement MUST have:",
+            "0010 | CANONICAL_SOURCE | 1. one stable requirement identifier;",
+            "0011 | CANONICAL_SOURCE | 2. one authoritative source or an explicitly recorded owner decision;",
+            "0012 | CANONICAL_SOURCE | 3. a defined scope and applicability;",
+            "0013 | CANONICAL_SOURCE | 4. an identified owning contract;",
+            "0014 | CANONICAL_SOURCE | 5. traceability to dependent requirements and, where verifiable, tests or other evidence;",
+            "0015 | CANONICAL_SOURCE | 6. a known lifecycle and approval state."
+        ])
+        issues = runner.semantic_case_output_issues(report, [("PART-005.md", source)])
         self.assertIn("SEMANTIC_CASE_SUBOBLIGATIONS_NOT_ATOMIZED", issues)
 
     def test_rejects_missing_atom_quote(self):
