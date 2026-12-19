@@ -2690,6 +2690,13 @@ def normalize_semantic_case_report(answer_text, files=None):
         r"ЦИТАТА: \1",
         text
     )
+    # If GigaChat repeats the quote and appends its citation to the duplicate quote line,
+    # split that citation into the required standalone field without changing the quote.
+    text = re.sub(
+        r"(?im)^\s*[-*+]?\s*(?:\*\*)?ЦИТАТА:(?:\*\*)?\s*«[^»]+»\s*\((PART-\d{3}\.md):(\d{1,4})(?:-(\d{1,4}))?\)\s*(?:\*\*)?\s*$",
+        lambda match: "Citation: " + match.group(1) + ":" + match.group(2).zfill(4) + "-" + (match.group(3) or match.group(2)).zfill(4),
+        text
+    )
     if files:
         h2_matches = list(re.finditer(r"(?m)^##[ \t]+(.+?)[ \t]*$", text))
         for index, match in enumerate(h2_matches):
