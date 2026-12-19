@@ -2766,8 +2766,8 @@ def semantic_case_output_issues(answer_text, files):
         cited_text = re.sub(r"\s+", " ", cited_text).strip()
         quote = quote.replace("**", "").replace("__", "")
         cited_text = cited_text.replace("**", "").replace("__", "")
-        quote_key = " ".join(re.sub(r"[^\\w]+", " ", quote, flags=re.UNICODE).split())
-        cited_key = " ".join(re.sub(r"[^\\w]+", " ", cited_text, flags=re.UNICODE).split())
+        quote_key = " ".join(re.sub(r"[^\w]+", " ", quote, flags=re.UNICODE).split())
+        cited_key = " ".join(re.sub(r"[^\w]+", " ", cited_text, flags=re.UNICODE).split())
         if not quote_key or quote_key not in cited_key:
             issues.append("SEMANTIC_CASE_QUOTE_NOT_IN_CITED_RANGE:" + atom_id)
 
