@@ -832,7 +832,9 @@ def contract_build_clause_register(files):
         None
     )
     if heading_index is None:
-        raise ValueError("PART-001.md does not contain the source requirement register.")
+        # Non-ADR contract packets may not contain the fixed R-07..R-29 register.
+        # Only synthesize a register when PART-001 explicitly supplies that source section.
+        return ""
     note_lines, table_lines, in_table = [], [], False
     for line in lines[heading_index + 1:]:
         content = re.sub(r"^\d{4}\s*\|\s?", "", line)

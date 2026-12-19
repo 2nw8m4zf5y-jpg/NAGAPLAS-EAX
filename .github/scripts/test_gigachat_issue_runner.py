@@ -1838,6 +1838,14 @@ class SourceDerivedClauseRegisterTests(unittest.TestCase):
         self.assertIn("| R-29 | Requirement 29 | UNKNOWN |", updated)
         self.assertNotIn("| R-07 | incomplete |", updated)
 
+    def test_non_adr_part_without_source_register_does_not_require_r07_r29(self):
+        packet = "0001 | # NCGS semantic review packet\n0002 | ## 3. Proposed atoms\n0003 | NCGS-REQ-0002"
+        self.assertEqual("", runner.contract_build_clause_register([("PART-001.md", packet)]))
+        answer = "## CLAUSE REGISTER\nNo source register supplied.\n\n## FINDINGS\n"
+        updated, changed = runner.contract_apply_clause_register(answer, [("PART-001.md", packet)])
+        self.assertFalse(changed)
+        self.assertEqual(answer, updated)
+
 
 class ContractOutputGateTests(unittest.TestCase):
     def test_rejects_findings_without_line_citations(self):
