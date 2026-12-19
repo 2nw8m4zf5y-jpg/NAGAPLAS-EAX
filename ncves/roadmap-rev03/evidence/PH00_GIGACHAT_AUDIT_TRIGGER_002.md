@@ -52,3 +52,11 @@ The normal issue workflow on default branch `main` still uses the old allowlist.
 - PR #165: OPEN / DRAFT / NOT MERGED.
 
 This record does not claim GigaChat has independently verified NCVES.
+
+## 5. GigaChat core-runner source review
+
+- Issue #171 was re-scoped to explicit `functional_runner.py` and the small artifact-integrity review document.
+- NCVES fallback Run #38 / ID `50446188070` completed SUCCESS on branch commit `31999d326e33b11faa0eac276e2c9a81c07e1491`.
+- Bridge syntax and full `.github/scripts` regression suite passed in the fallback workflow before the GigaChat call.
+- GigaChat received `functional_runner.py` in full (local numbered lines 0001–0341) and the artifact-integrity review document. It returned NO FINDINGS for the core runner review.
+- Runtime tests were NOT EXECUTED by GigaChat; no per-case oracle verdicts were issued. This is a bounded source review only, not functional acceptance or 250-case independent verification.

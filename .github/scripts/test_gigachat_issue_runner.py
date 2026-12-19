@@ -3001,7 +3001,7 @@ class PathSafetyTests(unittest.TestCase):
         self.assertTrue(runner.allowed("ncves/roadmap-rev03/functional_runner.py"))
 
     def test_per_file_context_limit_covers_functional_runner_source(self):
-        self.assertGreaterEqual(runner.MAX_FILE_CHARS, 28000)
+        self.assertGreaterEqual(runner.MAX_FILE_CHARS, 58000)
 
 
 class ContractContinuationTests(unittest.TestCase):
