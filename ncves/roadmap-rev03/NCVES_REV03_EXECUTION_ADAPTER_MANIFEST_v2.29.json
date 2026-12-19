@@ -2639,7 +2639,7 @@
     "ncves/roadmap-rev03/materialize_remaining_fixtures.py": "ae081964988661371b030d8759b6328db2418047",
     "ncves/roadmap-rev03/materialize_ncgs_review_fixtures.py": "c3b8f7eae499717585617c1f93a310de0994a0aa",
     "ncves/roadmap-rev03/materialize_dep_blocker_fixtures.py": "a2dc23e8a7349de58ef961e3a735185b623df86d",
-    "ncves/roadmap-rev03/auditor_provenance.py": "b9c1b959fa49dc02ff4ba6ae4e8308c800e05a55",
+    "ncves/roadmap-rev03/auditor_provenance.py": "32349998740aaa4d6765d9b137b7dac6993d6be1",
     "ncves/roadmap-rev03/NCVES_REV03_AUDITOR_LIFECYCLE_SCHEMA_v0.1.json": "c041a1bc8e3e6f03555834e4725fc3cbaed1dd7e"
   },
   "regression_test_source_pins": {

@@ -221,11 +221,11 @@ def validate_auditor_events(tests, events, *, expected_source_commit_sha, expect
             seq += 1
         case_stages[case], heads[case] = stages, prev
     pinned_heads = trust_root["registry_heads"]
-    for case, actual_head in case_heads.items():
+    for case, actual_head in heads.items():
         if pinned_heads.get(case) != actual_head:
             errors.append(f"case {case}: final event hash differs from externally pinned registry head (tail truncation or rollback)")
     for case in pinned_heads:
-        if case not in case_heads:
+        if case not in heads:
             errors.append(f"case {case}: externally pinned registry head has no event chain (complete-chain deletion)")
     if errors: return empty_lifecycle(len(assigned), "REJECTED_FAIL_CLOSED", errors, len(events))
     counts = {key:0 for key in COUNTER_KEYS}
