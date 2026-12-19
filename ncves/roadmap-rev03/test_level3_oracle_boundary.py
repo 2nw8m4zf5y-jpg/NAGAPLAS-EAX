@@ -8,35 +8,56 @@ from verify_level3_oracle_boundary import (
 )
 
 class Level3OracleBoundaryTests(unittest.TestCase):
-    def test_authority_assignment_does_not_count_as_authorship_or_execution_or_verdict(self):
+    def test_assignment_alone_does_not_increment_authored_executed_verified_or_accepted(self):
         summary = summarize_oracle_coverage(
             [{"test_id": "CASE-001", "oracle_author": EXPECTED_ORACLE_AUTHOR}],
             [],
-            0,
         )
         self.assertEqual(summary["cases_assigned_to_auditor_oracle_authority_count"], 1)
-        self.assertEqual(summary["independent_oracle_authored_count"], 0)
-        self.assertEqual(summary["independent_oracle_executed_count"], 0)
-        self.assertEqual(summary["independent_case_verdicts"], 0)
+        for key in (
+            "independent_oracle_authored_count",
+            "independent_oracle_executed_count",
+            "independent_oracle_verified_count",
+            "independent_verdicts_issued_count",
+            "independently_accepted_count",
+        ):
+            self.assertEqual(summary[key], 0)
 
-    def test_authorship_does_not_count_as_execution_or_verdict(self):
+    def test_authorship_does_not_count_as_execution_verification_or_acceptance(self):
         summary = summarize_oracle_coverage(
             [{"test_id": "CASE-001", "oracle_author": EXPECTED_ORACLE_AUTHOR}],
             [{"test_id": "CASE-001", "author_role": "Independent Auditor", "authored": True}],
-            0,
         )
         self.assertEqual(summary["independent_oracle_authored_count"], 1)
         self.assertEqual(summary["independent_oracle_executed_count"], 0)
-        self.assertEqual(summary["independent_case_verdicts"], 0)
+        self.assertEqual(summary["independent_oracle_verified_count"], 0)
+        self.assertEqual(summary["independent_verdicts_issued_count"], 0)
+        self.assertEqual(summary["independently_accepted_count"], 0)
 
-    def test_execution_requires_auditor_authorship_and_explicit_execution(self):
+    def test_execution_does_not_count_as_verified_until_explicitly_verified(self):
         summary = summarize_oracle_coverage(
             [{"test_id": "CASE-001", "oracle_author": EXPECTED_ORACLE_AUTHOR}],
             [{"test_id": "CASE-001", "author_role": "Independent Auditor", "authored": True, "executed": True}],
-            0,
         )
         self.assertEqual(summary["independent_oracle_executed_count"], 1)
-        self.assertEqual(summary["independent_case_verdicts"], 0)
+        self.assertEqual(summary["independent_oracle_verified_count"], 0)
+        self.assertEqual(summary["independent_verdicts_issued_count"], 0)
+
+    def test_accepted_requires_verified_oracle_and_issued_verdict(self):
+        result = {
+            "test_id": "CASE-001", "author_role": "Independent Auditor",
+            "authored": True, "executed": True, "verified": True,
+            "verdict_issued": True, "accepted": True,
+        }
+        summary = summarize_oracle_coverage(
+            [{"test_id": "CASE-001", "oracle_author": EXPECTED_ORACLE_AUTHOR}],
+            [result],
+        )
+        self.assertEqual(summary["independent_oracle_authored_count"], 1)
+        self.assertEqual(summary["independent_oracle_executed_count"], 1)
+        self.assertEqual(summary["independent_oracle_verified_count"], 1)
+        self.assertEqual(summary["independent_verdicts_issued_count"], 1)
+        self.assertEqual(summary["independently_accepted_count"], 1)
 
     def test_method_replay_requires_real_assertion_pass_and_zero_failure_counters(self):
         good = {"method_results": [{

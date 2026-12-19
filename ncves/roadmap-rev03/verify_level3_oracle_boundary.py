@@ -20,25 +20,40 @@ def git_blob_sha(data: bytes) -> str:
     header = f"blob {len(data)}\0".encode("ascii")
     return hashlib.sha1(header + data).hexdigest()
 
-def summarize_oracle_coverage(tests: list[dict[str, Any]], oracle_results: list[dict[str, Any]],
-                              independent_case_verdicts: int) -> dict[str, int]:
-    """Separate authority assignment from evidenced authorship, execution and verdicts."""
+def summarize_oracle_coverage(tests: list[dict[str, Any]], oracle_results: list[dict[str, Any]]) -> dict[str, int]:
+    """Separate assignment from explicitly evidenced independent oracle lifecycle events."""
     assigned = sum(x.get("oracle_author") == EXPECTED_ORACLE_AUTHOR for x in tests)
-    authored_cases = {
-        x.get("test_id") for x in oracle_results
-        if x.get("author_role") == "Independent Auditor" and x.get("authored") is True
-        and isinstance(x.get("test_id"), str)
-    }
+    auditor_results = [
+        x for x in oracle_results
+        if x.get("author_role") == "Independent Auditor" and isinstance(x.get("test_id"), str)
+    ]
+    authored_cases = {x["test_id"] for x in auditor_results if x.get("authored") is True}
     executed_cases = {
-        x.get("test_id") for x in oracle_results
-        if x.get("author_role") == "Independent Auditor" and x.get("authored") is True
-        and x.get("executed") is True and isinstance(x.get("test_id"), str)
+        x["test_id"] for x in auditor_results
+        if x.get("authored") is True and x.get("executed") is True
+    }
+    verified_cases = {
+        x["test_id"] for x in auditor_results
+        if x.get("authored") is True and x.get("executed") is True and x.get("verified") is True
+    }
+    verdict_cases = {
+        x["test_id"] for x in auditor_results
+        if x.get("authored") is True and x.get("executed") is True
+        and x.get("verified") is True and x.get("verdict_issued") is True
+    }
+    accepted_cases = {
+        x["test_id"] for x in auditor_results
+        if x.get("authored") is True and x.get("executed") is True
+        and x.get("verified") is True and x.get("verdict_issued") is True
+        and x.get("accepted") is True
     }
     return {
         "cases_assigned_to_auditor_oracle_authority_count": assigned,
         "independent_oracle_authored_count": len(authored_cases),
         "independent_oracle_executed_count": len(executed_cases),
-        "independent_case_verdicts": independent_case_verdicts,
+        "independent_oracle_verified_count": len(verified_cases),
+        "independent_verdicts_issued_count": len(verdict_cases),
+        "independently_accepted_count": len(accepted_cases),
     }
 
 def safe_file(root: Path, relative: str, label: str) -> Path:
@@ -302,9 +317,13 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
     if engineering_reference_count != 1 or method_result_count != 20 or control_safe_state_count != 17 or source_structural_count != 148:
         failures.append({"test_id": "CLASS_SPECIFIC_SUMMARY", "level3_boundary": "FAIL", "errors": ["class-specific observation totals differ from expected evidence"]})
 
-    oracle_coverage = summarize_oracle_coverage(
-        tests, oracle_results, report.get("independently_verified_count", 0)
-    )
+    oracle_coverage = summarize_oracle_coverage(tests, oracle_results)
+    if oracle_coverage["independent_verdicts_issued_count"] != report.get("independently_verified_count", 0):
+        failures.append({
+            "test_id": "INDEPENDENT_VERDICT_COUNT",
+            "level3_boundary": "FAIL",
+            "errors": ["functional report independent-verdict count differs from explicit Auditor evidence records"],
+        })
 
     return {
         "report_id": "NCVES-REV03-LEVEL3-ORACLE-BOUNDARY-VERIFICATION-001",
@@ -339,7 +358,8 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
             "Level 3 checks fail-closed classification, source pins, oracle-authority boundaries and safe-state reporting only.",
             "It does not independently reproduce the 250 semantic oracles.",
             "It does not grant Independent Auditor verdicts, owner acceptance, normative approval or release readiness.",
-            "All 250 cases still require the Independent Auditor role assigned by the frozen register."
+            "All 250 cases still require the Independent Auditor role assigned by the frozen register.",
+            "Oracle lifecycle counters use explicit per-case Auditor evidence in this run artifact; authority assignment is counted separately."
         ]
     }
 
@@ -377,7 +397,9 @@ def main() -> int:
         "source_pin_verified_count", "mapped_regression_method_results",
         "control_safe_state_observations", "source_structural_analyses",
         "engineering_reference_oracle_count", "cases_assigned_to_auditor_oracle_authority_count",
-        "independent_oracle_authored_count", "independent_oracle_executed_count", "independent_case_verdicts",
+        "independent_oracle_authored_count", "independent_oracle_executed_count",
+        "independent_oracle_verified_count", "independent_verdicts_issued_count",
+        "independently_accepted_count",
         "locator_claims", "locator_independent_semantic_verdicts", "status"
     )}, ensure_ascii=False, indent=2))
     return 0 if result["status"] == "PASS" else 2
