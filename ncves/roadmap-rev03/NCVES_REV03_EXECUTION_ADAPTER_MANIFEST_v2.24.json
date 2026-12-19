@@ -2608,7 +2608,7 @@
     "blob_sha": "2115b7d0808708504663205fe7bfcb1733b0a2e1",
     "revision": "2.23"
   },
-  "revision_reason": "Add a separately implemented Level-2 artifact replay verifier and regression tests. Verify all 250 fixture-to-observation comparisons, evidence and fixture SHA-256 values, source classifications and summary reconciliation after the existing all-case execution. Preserve frozen register, all case bindings, classification counts and independent-verification count.",
+  "revision_reason": "Add a separately implemented Level-2 artifact replay verifier and regression tests. Verify all 250 fixture-to-observation comparisons, evidence and fixture SHA-256 values, source classifications and summary reconciliation after the existing all-case execution. Preserve frozen register, all case bindings, classification counts and independent-verification count. Update regression tests to select manifest v2.24 and verify the expanded 52 source-pin set; preserve the failed Run #228 as historical evidence.",
   "execution_classification_version": "1.1",
   "execution_class_counts": {
     "SUT_EXECUTED": 85,
@@ -2641,10 +2641,10 @@
     "ncves/roadmap-rev03/materialize_dep_blocker_fixtures.py": "a2dc23e8a7349de58ef961e3a735185b623df86d"
   },
   "regression_test_source_pins": {
-    "ncves/roadmap-rev03/test_functional_runner.py": "1ae5ccf6b8d8eec5a1691101c56303e0b803d783",
+    "ncves/roadmap-rev03/test_functional_runner.py": "be7e03ab8a7b5867b615f73809cf68fb1c6aed24",
     "ncves/roadmap-rev03/test_ncgs_obligation_adapter.py": "119ce491765a8a68bc667bb8706b667de402a056",
     "ncves/roadmap-rev03/test_ncgs_review_adapter.py": "331314905ecc200bd3f3c4546c040887a91c96e7",
-    "ncves/roadmap-rev03/test_remaining_adapters.py": "a47a92916a0294beddcead09a8e0202dbd6ddc9e",
+    "ncves/roadmap-rev03/test_remaining_adapters.py": "71a3ff5685f8b899104fc69831f9c10a7c5231b2",
     "ncves/roadmap-rev03/test_preflight_regressions.py": "544098df0e62cc3860e1520fac1c6e47079dda87",
     "ncves/tests/test_ncgs_conformance.py": "1798299cc6697c5efce551d377874da09cd32540",
     "ncves/tests/test_registry.py": "9dae89af0ccb77b21a30276b928c921536fee20a",

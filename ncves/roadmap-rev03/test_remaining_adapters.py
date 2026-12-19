@@ -70,8 +70,8 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
    self.assertEqual(owner_matrix["revision"],"0.5")
    self.assertIn("DEP-02/03 ACCEPTED",owner_matrix["decision_status"])
    self.assertEqual(owner_matrix["count"],36)
-   manifest=json.loads((ROADMAP/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.23.json").read_text())
-   self.assertEqual(manifest["revision"],"2.23")
+   manifest=json.loads((ROADMAP/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.24.json").read_text())
+   self.assertEqual(manifest["revision"],"2.24")
    self.assertEqual(manifest["execution_class_counts"],{"SUT_EXECUTED":85,"CONTROL_OBSERVED":17,"SOURCE_CAPTURE_ONLY":148})
    records={x["test_id"]:x for x in register["tests"]};bindings={x["test_id"]:x for x in manifest["bindings"]}
    self.assertEqual(sum(x["execution_class"]=="SOURCE_CAPTURE_ONLY" for x in manifest["bindings"]),148)
