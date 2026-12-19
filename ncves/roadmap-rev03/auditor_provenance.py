@@ -77,6 +77,7 @@ def load_trust_root(raw: str | bytes, expected_sha256: str) -> dict[str, Any]:
     keys = root.get("keys")
     if not isinstance(keys, list) or not keys: raise TrustValidationError("trust root has no keys")
     seen = set()
+    seen_public_key_material = set()
     allowed = {"key_id", "principal_id", "role", "algorithm", "public_key_b64", "valid_from",
                "valid_until", "revoked_at", "allowed_case_ids"}
     for i, key in enumerate(keys):
@@ -88,9 +89,15 @@ def load_trust_root(raw: str | bytes, expected_sha256: str) -> dict[str, Any]:
         if key.get("algorithm") != "Ed25519" or key.get("role") not in ("INDEPENDENT_AUDITOR", "OWNER"):
             raise TrustValidationError(f"{label}: algorithm or role unsupported")
         if not isinstance(key.get("principal_id"), str) or not key["principal_id"]: raise TrustValidationError(f"{label}: principal missing")
-        try: pub = base64.b64decode(key.get("public_key_b64", ""), validate=True)
+        encoded_public_key = key.get("public_key_b64", "")
+        try: pub = base64.b64decode(encoded_public_key, validate=True)
         except (ValueError, TypeError) as exc: raise TrustValidationError(f"{label}: public key invalid base64") from exc
         if len(pub) != 32: raise TrustValidationError(f"{label}: Ed25519 public key must be 32 bytes")
+        if base64.b64encode(pub).decode("ascii") != encoded_public_key:
+            raise TrustValidationError(f"{label}: public key encoding is not canonical base64")
+        if pub in seen_public_key_material:
+            raise TrustValidationError(f"{label}: duplicate cryptographic public-key material across key identities/roles")
+        seen_public_key_material.add(pub)
         cases = key.get("allowed_case_ids")
         if not isinstance(cases, list) or not cases or any(not isinstance(x, str) or not x.isascii() or not x for x in cases):
             raise TrustValidationError(f"{label}: allowed_case_ids invalid")

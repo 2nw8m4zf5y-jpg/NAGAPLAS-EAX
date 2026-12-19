@@ -11,7 +11,7 @@ if str(REPOSITORY_ROOT) not in sys.path: sys.path.insert(0,str(REPOSITORY_ROOT))
 
 from ncves.engine.phase_gate import git_blob_sha
 
-RUNNER_VERSION="0.3.3"
+RUNNER_VERSION="0.3.4"
 REQUIRED_FIXTURE_FIELDS={"fixture_id","test_id","source_revision","purpose","preconditions","expected_observation","oracle_id","payload","payload_sha256"}
 
 EXECUTION_OBSERVATION_TYPES={
@@ -34,15 +34,15 @@ def validate_execution_classification(expected_class:str, observation:dict[str,A
 
 
 def required_adapter_binding(test_id:str)->dict[str,str]:
- if test_id.startswith("NCVES-RM-NCGS-OBL-"):
-  return {"module":"adapters.ncgs_obligation","callable":"observe_ncgs_obligation"}
- if test_id.startswith("NCVES-RM-CG-"):
-  return {"module":"adapters.ncgs_review","callable":"observe_ncgs_principle"}
- if test_id.startswith("NCVES-RM-ADV-"):
-  return {"module":"adapters.ncgs_review","callable":"observe_adversarial_locator"}
- if test_id=="NCVES-RM-DEP-01":
-  return {"module":"adapters.dep01","callable":"observe_dep01"}
- return {"module":"adapters.remaining","callable":"observe_remaining"}
+ """Return only an explicitly registered adapter family; unknown IDs fail closed."""
+ if not isinstance(test_id,str) or not test_id: raise ValueError("unknown or malformed CASE family")
+ if re.fullmatch(r"NCVES-RM-NCGS-OBL-\d{4}",test_id): return {"module":"adapters.ncgs_obligation","callable":"observe_ncgs_obligation"}
+ if re.fullmatch(r"NCVES-RM-CG-\d{2}",test_id): return {"module":"adapters.ncgs_review","callable":"observe_ncgs_principle"}
+ if re.fullmatch(r"NCVES-RM-ADV-\d{2}",test_id): return {"module":"adapters.ncgs_review","callable":"observe_adversarial_locator"}
+ if test_id=="NCVES-RM-DEP-01": return {"module":"adapters.dep01","callable":"observe_dep01"}
+ if re.fullmatch(r"NCVES-RM-(?:PHASE-\d{2}|GATE-\d{2}|AC-\d{3}|FINDING-\d{3}|COMP-\d{3}|GOV-\d{3}|DEP-0[23])",test_id):
+  return {"module":"adapters.remaining","callable":"observe_remaining"}
+ raise ValueError(f"unknown or unsupported CASE family: {test_id}")
 
 
 def required_execution_class(test_id:str)->str:
@@ -166,20 +166,30 @@ def load_callable(spec:dict[str,str])->Callable[...,Any]:
  module=importlib.import_module(module_name); function=getattr(module,callable_name,None)
  if not callable(function): raise ValueError(f"configured callable not found: {module_name}:{callable_name}")
  return function
-def persist_evidence(root:Path,test_id:str,evidence:dict[str,Any])->tuple[str,str]:
- safe_id=re.sub(r"[^A-Za-z0-9_.-]","_",test_id); root.mkdir(parents=True,exist_ok=True)
- path=root/f"{safe_id}.json"; data=(json.dumps(evidence,ensure_ascii=False,indent=2)+"\n").encode("utf-8")
- temp=path.with_suffix(".json.tmp"); temp.write_bytes(data); temp.replace(path)
+def persist_evidence(root:Path,test_id:str,evidence:dict[str,Any],run_id:str)->tuple[str,str]:
+ """Write immutable run-scoped evidence; atomic hard-link publication refuses overwrite."""
+ if not isinstance(run_id,str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{7,127}",run_id): raise ValueError("RUN_ID is missing or malformed")
+ safe_id=re.sub(r"[^A-Za-z0-9_.-]","_",test_id); run_root=root/run_id; run_root.mkdir(parents=True,exist_ok=True)
+ path=run_root/f"{safe_id}.json"; data=(json.dumps(evidence,ensure_ascii=False,indent=2)+"\n").encode("utf-8")
+ temp=run_root/f".{safe_id}.{uuid.uuid4().hex}.tmp"; fd=os.open(temp,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+ try:
+  with os.fdopen(fd,"wb") as stream: stream.write(data); stream.flush(); os.fsync(stream.fileno())
+  os.link(temp,path)
+ finally:
+  try: temp.unlink()
+  except FileNotFoundError: pass
  readback=path.read_bytes()
  if readback!=data: raise IOError("evidence read-back mismatch")
- return str(path),sha256_bytes(readback)
+ digest=sha256_bytes(readback)
+ if sha256_bytes(path.read_bytes())!=digest: raise IOError("evidence digest verification failed")
+ return str(path),digest
 def _execution_context(context:dict[str,Any]|None)->dict[str,Any]:
  return dict(context or {})
 
 
 def _persist_failure(record:dict[str,Any],evidence_root:Path,base:dict[str,Any],reason:str,error_code:str,context:dict[str,Any]|None,manifest_blob_sha:str|None,register_blob_sha:str|None)->dict[str,Any]:
  evidence={
-  "evidence_version":"0.3","test_id":record["test_id"],"runner_version":RUNNER_VERSION,
+  "evidence_version":"0.4","test_id":record["test_id"],"run_id":_execution_context(context).get("run_id"),"runner_id":_execution_context(context).get("runner_id"),"source_commit_sha":_execution_context(context).get("source_commit_sha"),"runner_version":RUNNER_VERSION,
   "executed_at":datetime.now(timezone.utc).isoformat(),"source_revision":record.get("source_revision"),
   "execution_class":"NOT_EXECUTED","functional_execution":"NOT EXECUTED","disposition":"BLOCKED",
   "error_code":error_code,"reason":reason,"observation":None,"oracle_result":None,
@@ -188,7 +198,7 @@ def _persist_failure(record:dict[str,Any],evidence_root:Path,base:dict[str,Any],
   "independent_verification":"NOT VERIFIED; independent Auditor execution is separate."
  }
  try:
-  path,digest=persist_evidence(evidence_root,record["test_id"],evidence)
+  path,digest=persist_evidence(evidence_root,record["test_id"],evidence,_execution_context(context).get("run_id"))
   return {**base,"execution_class":"NOT_EXECUTED","functional_execution":"NOT EXECUTED","disposition":"BLOCKED","reason":reason,"error_code":error_code,"evidence_path":path,"evidence_sha256":digest,"oracle_status":"NOT_REGISTERED"}
  except Exception as exc:
   return {**base,"execution_class":"NOT_EXECUTED","functional_execution":"NOT EXECUTED","disposition":"NOT_EXECUTED_EVIDENCE_NOT_PERSISTED","reason":reason+"; evidence persistence failed: "+str(exc),"error_code":"EVIDENCE_PERSISTENCE_FAILED","oracle_status":"NOT_REGISTERED"}
@@ -199,7 +209,10 @@ def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|No
  base={"test_id":tid,"functional_execution":"NOT EXECUTED","execution_class":"NOT_EXECUTED","independent_verification":"NOT VERIFIED","evidence_path":None,"evidence_sha256":None,"fixture_reference":record.get("fixture"),"fixture_path_used":None,"oracle_status":"NOT_REGISTERED"}
  adapter_context=_execution_context(execution_context)
  adapter_context["evidence_root"]=str(Path(evidence_root).resolve())
- adapter_context.setdefault("execution_id",f"{adapter_context.get('run_id','local')}-{adapter_context.get('run_attempt','0')}-{uuid.uuid4().hex}")
+ adapter_context.setdefault("run_id",uuid.uuid4().hex)
+  adapter_context.setdefault("runner_id",f"NCVES-FUNCTIONAL-RUNNER/{RUNNER_VERSION}")
+  adapter_context.setdefault("source_commit_sha",os.environ.get("GITHUB_SHA") or "UNKNOWN")
+  adapter_context.setdefault("execution_id",f"{adapter_context['run_id']}-{adapter_context.get('run_attempt','0')}-{uuid.uuid4().hex}")
  if binding is None:
   return _persist_failure(record,evidence_root,base,"no SUT adapter binding registered","ADAPTER_BINDING_MISSING",adapter_context,manifest_blob_sha,register_blob_sha)
  fixture_reference=record.get("fixture")
@@ -256,7 +269,7 @@ def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|No
   else:
    disposition={"SUT_EXECUTED":"EXECUTED_PENDING_INDEPENDENT_ORACLE","CONTROL_OBSERVED":"CONTROL_OBSERVED_PENDING_ORACLE","SOURCE_CAPTURE_ONLY":"SOURCE_CAPTURE_ONLY"}[manifest_class]
   evidence={
-   "evidence_version":"0.3","test_id":tid,"runner_version":RUNNER_VERSION,
+   "evidence_version":"0.4","test_id":tid,"run_id":adapter_context.get("run_id"),"runner_id":adapter_context.get("runner_id"),"source_commit_sha":adapter_context.get("source_commit_sha"),"runner_version":RUNNER_VERSION,
    "executed_at":datetime.now(timezone.utc).isoformat(),"source_revision":record.get("source_revision"),
    "fixture_reference":fixture_reference,"fixture_path_used":fixture_path_reference,
    "fixture_file_sha256":sha256_bytes(fixture_path.read_bytes()),
@@ -268,7 +281,7 @@ def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|No
    "execution_context":_execution_context(adapter_context),
    "independent_verification":"NOT VERIFIED; separate independent Auditor execution and evidence are required."
   }
-  evidence_path,evidence_sha=persist_evidence(evidence_root,tid,evidence)
+  evidence_path,evidence_sha=persist_evidence(evidence_root,tid,evidence,adapter_context["run_id"])
   return {
    **base,"functional_execution":functional_execution,"execution_class":manifest_class,
    "observation_type":observation.get("observation_type"),"case_decision":case_decision,
@@ -312,6 +325,10 @@ def verify_manifest_source_pins(manifest:dict[str,Any],repo_root:Path=REPOSITORY
 
 def run_register(register:dict[str,Any],fixture_root:Path,adapter_manifest:dict[str,Any]|None,evidence_root:Path,register_blob_sha:str|None=None,manifest_blob_sha:str|None=None,execution_context:dict[str,Any]|None=None)->dict[str,Any]:
  records=register.get("tests")
+ execution_context=_execution_context(execution_context)
+ execution_context.setdefault("run_id",uuid.uuid4().hex)
+ execution_context.setdefault("runner_id",f"NCVES-FUNCTIONAL-RUNNER/{RUNNER_VERSION}")
+ execution_context.setdefault("source_commit_sha",os.environ.get("GITHUB_SHA") or "UNKNOWN")
  if not isinstance(records,list) or len(records)!=250: raise ValueError("runner requires exactly 250 frozen test records")
  source_pin_verification=verify_manifest_source_pins(adapter_manifest) if adapter_manifest is not None else None
  record_ids=[record.get("test_id") for record in records]
@@ -349,7 +366,7 @@ def run_register(register:dict[str,Any],fixture_root:Path,adapter_manifest:dict[
  adapter_count=sut+controls+captures
  failures=sum(x.get("disposition")=="EXECUTION_FAIL" for x in results)
  return {
-  "report_id":"NCVES-REV03-FUNCTIONAL-EXECUTION-REPORT-002","runner_version":RUNNER_VERSION,
+  "report_id":"NCVES-REV03-FUNCTIONAL-EXECUTION-REPORT-003","run_id":execution_context["run_id"],"runner_id":execution_context["runner_id"],"source_commit_sha":execution_context["source_commit_sha"],"runner_version":RUNNER_VERSION,
   "execution_mode":"READINESS_ONLY_NO_ADAPTER_MANIFEST" if adapter_manifest is None else "EXECUTION_CLASSIFIED",
   "classification":"NON_NORMATIVE_EXECUTION_EVIDENCE","completion_status":"NOT COMPLETE",
   "register_id":register.get("register_id"),"register_revision":register.get("revision"),
@@ -381,7 +398,7 @@ def main()->int:
  register_path=Path(args.register);register_raw=register_path.read_bytes();register=json.loads(register_raw.decode("utf-8"))
  manifest_raw=None
  manifest=None if args.readiness_only else (json.loads((manifest_raw:=Path(args.adapter_manifest).read_bytes()).decode("utf-8")) if args.adapter_manifest else None)
- context={"repository":os.environ.get("GITHUB_REPOSITORY"),"ref":os.environ.get("GITHUB_REF"),"ref_name":os.environ.get("GITHUB_REF_NAME"),"commit_sha":os.environ.get("GITHUB_SHA"),"run_id":os.environ.get("GITHUB_RUN_ID"),"run_attempt":os.environ.get("GITHUB_RUN_ATTEMPT")}
+ context={"repository":os.environ.get("GITHUB_REPOSITORY"),"ref":os.environ.get("GITHUB_REF"),"ref_name":os.environ.get("GITHUB_REF_NAME"),"commit_sha":os.environ.get("GITHUB_SHA"),"run_id":f"{os.environ.get('GITHUB_RUN_ID','local')}-{os.environ.get('GITHUB_RUN_ATTEMPT','0')}-{uuid.uuid4().hex}","run_attempt":os.environ.get("GITHUB_RUN_ATTEMPT")}
  report=run_register(register,Path(args.fixture_root),manifest,Path(args.evidence_root),git_blob_sha(register_raw),git_blob_sha(manifest_raw) if manifest_raw else None,context)
  output=Path(args.output);output.parent.mkdir(parents=True,exist_ok=True)
  data=(json.dumps(report,ensure_ascii=False,indent=2)+"\n").encode("utf-8")

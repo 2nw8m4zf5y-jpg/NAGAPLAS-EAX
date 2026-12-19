@@ -58,6 +58,27 @@ class FunctionalRunnerTests(unittest.TestCase):
   runner.validate_expected_observation({"enabled":1},{"enabled":1.0})
   runner.validate_expected_observation({"items":[0,1]},{"items":[0.0,1.0]})
 
+ def test_unknown_case_family_fails_closed_instead_of_falling_back(self):
+  with self.assertRaisesRegex(ValueError,"unknown or unsupported CASE family"):
+   runner.required_adapter_binding("NCVES-RM-UNKNOWN-001")
+  with tempfile.TemporaryDirectory() as directory:
+   root=Path(directory)
+   result=runner.execute_case({"test_id":"NCVES-RM-UNKNOWN-001","fixture":"missing.json"},root,
+    {"adapter":{"module":"adapters.remaining","callable":"observe_remaining"},"execution_class":"SUT_EXECUTED"},root/"evidence")
+   self.assertEqual(result["functional_execution"],"NOT EXECUTED")
+   self.assertEqual(result["disposition"],"BLOCKED")
+   self.assertIn("unknown or unsupported CASE family",result["reason"])
+
+ def test_evidence_is_run_scoped_and_no_clobber(self):
+  with tempfile.TemporaryDirectory() as directory:
+   root=Path(directory)
+   p1,h1=runner.persist_evidence(root,"CASE-1",{"value":1},"run-00000001")
+   p2,h2=runner.persist_evidence(root,"CASE-1",{"value":2},"run-00000002")
+   self.assertNotEqual(p1,p2); self.assertNotEqual(h1,h2)
+   with self.assertRaises(FileExistsError): runner.persist_evidence(root,"CASE-1",{"value":3},"run-00000001")
+   self.assertEqual(json.loads(Path(p1).read_text()),{"value":1})
+   self.assertEqual(json.loads(Path(p2).read_text()),{"value":2})
+
  def test_execution_class_is_derived_from_test_family_not_manifest_label(self):
   self.assertEqual(runner.required_execution_class("NCVES-RM-NCGS-OBL-0001"),"SOURCE_CAPTURE_ONLY")
   self.assertEqual(runner.required_execution_class("NCVES-RM-CG-01"),"SOURCE_CAPTURE_ONLY")

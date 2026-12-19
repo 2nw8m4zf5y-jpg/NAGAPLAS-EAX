@@ -147,10 +147,24 @@ class AuditorLifecycleTests(unittest.TestCase):
         events.append(event); artifacts[loc]=payload; self.assert_rejected(events,artifacts)
     def test_15_acceptance_requires_pass_verdict(self):
         events,artifacts=lifecycle_chain(self.auditor,verdict="FAIL"); self.assert_rejected(events,artifacts)
-    def test_16_key_rotation_keeps_only_explicitly_accepted_history(self):
+    def test_16_key_rotation_keeps_history_but_uses_new_key_and_revokes_old(self):
         events,artifacts=lifecycle_chain(self.auditor,stages=("AUTHORED","EXECUTED"))
-        root=dict(self.root); root["revision"]=2; root["accepted_revisions"]=[1,2]
-        self.assertEqual(validate(events,artifacts,root)["independent_oracle_executed_count"],1)
+        new_auditor=KeyPair(11)
+        try:
+            root=dict(self.root); root["revision"]=2; root["accepted_revisions"]=[1,2]
+            root["keys"]=[key_entry(self.auditor,"auditor-key-1","auditor-principal-1","INDEPENDENT_AUDITOR",
+                revoked_at="2026-12-19T15:00:00Z"),key_entry(new_auditor,"auditor-key-2","auditor-principal-2","INDEPENDENT_AUDITOR")]
+            historical=validate(events,artifacts,root)
+            self.assertEqual(historical["independent_oracle_executed_count"],1)
+            self.assertNotEqual(self.auditor.public_b64,new_auditor.public_b64)
+            rotated,loc,payload=signed_event(new_auditor,key_id="auditor-key-2",principal="auditor-principal-2",
+                timestamp="2026-12-19T15:10:00Z",trust_revision=2,stage="AUTHORED")
+            rotated_root=dict(root); rotated_root["registry_heads"]={"CASE-001":event_hash(rotated)}
+            self.assertEqual(validate([rotated],{loc:payload},rotated_root)["auditor_trust_model_status"],"PARTIAL_EXTERNAL_ATTESTATION")
+            old,old_loc,old_payload=signed_event(self.auditor,timestamp="2026-12-19T15:10:00Z",trust_revision=2)
+            old_root=dict(root); old_root["registry_heads"]={"CASE-001":event_hash(old)}
+            self.assert_rejected([old],{old_loc:old_payload},old_root,pin_heads=False)
+        finally: new_auditor.close()
     def test_17_unaccepted_root_revision(self):
         events,artifacts=lifecycle_chain(self.auditor,stages=("AUTHORED",)); events[0]["trust_root_revision"]=2
         self.assert_rejected(events,artifacts)
@@ -222,5 +236,25 @@ class AuditorLifecycleTests(unittest.TestCase):
         self.assert_rejected([],{},pinned,pin_heads=False)
     def test_29_canonicalization_rejects_float(self):
         with self.assertRaises(TrustValidationError): canonical_json_bytes({"float":1.5})
+
+    def test_30_duplicate_public_key_material_with_different_key_ids_is_rejected(self):
+        root=dict(self.root); root["keys"]=[key_entry(self.auditor,"auditor-key-1","auditor-principal-1","INDEPENDENT_AUDITOR"),
+            key_entry(self.auditor,"auditor-key-2","auditor-principal-2","INDEPENDENT_AUDITOR")]
+        with self.assertRaisesRegex(TrustValidationError,"duplicate cryptographic public-key material"):
+            load_trust_root(json.dumps(root),sha256_hex(canonical_json_bytes(root)))
+
+    def test_31_same_public_key_cannot_be_owner_and_auditor(self):
+        root=dict(self.root); root["keys"]=[key_entry(self.auditor,"auditor-key-1","auditor-principal-1","INDEPENDENT_AUDITOR"),
+            key_entry(self.auditor,"owner-key-1","owner-principal-1","OWNER")]
+        with self.assertRaisesRegex(TrustValidationError,"duplicate cryptographic public-key material"):
+            load_trust_root(json.dumps(root),sha256_hex(canonical_json_bytes(root)))
+
+    def test_32_noncanonical_base64_public_key_is_rejected(self):
+        root=dict(self.root); encoded=self.auditor.public_b64
+        alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+        last=alphabet.index(encoded[-2]); alternate=alphabet[(last & 0b111100) | ((last+1) & 0b11)]
+        root["keys"][0]["public_key_b64"]=encoded[:-2]+alternate+"="
+        with self.assertRaisesRegex(TrustValidationError,"canonical base64"):
+            load_trust_root(json.dumps(root),sha256_hex(canonical_json_bytes(root)))
 
 if __name__=="__main__": unittest.main()
