@@ -10,6 +10,7 @@ REPOSITORY_ROOT=Path(__file__).resolve().parents[2]
 if str(REPOSITORY_ROOT) not in sys.path: sys.path.insert(0,str(REPOSITORY_ROOT))
 
 from ncves.engine.phase_gate import git_blob_sha
+from auditor_provenance import lifecycle_from_environment
 
 RUNNER_VERSION="0.3.4"
 RUNNER_ID="NCVES-FUNCTIONAL-RUNNER-0.3.4"
@@ -403,6 +404,13 @@ def run_register(register:dict[str,Any],fixture_root:Path,adapter_manifest:dict[
  evidence_count=sum(bool(x.get("evidence_path")) for x in results)
  adapter_count=sut+controls+captures
  failures=sum(x.get("disposition")=="EXECUTION_FAIL" for x in results)
+ auditor_lifecycle=lifecycle_from_environment(
+  records,REPOSITORY_ROOT,
+  source_commit_sha=run_context.get("commit_sha") or "",
+  manifest_revision=adapter_manifest.get("revision") if adapter_manifest else "",
+  manifest_blob_sha=manifest_blob_sha or "",
+  register_blob_sha=register_blob_sha or "",
+ )
  return {
   "report_id":"NCVES-REV03-FUNCTIONAL-EXECUTION-REPORT-003","runner_id":RUNNER_ID,
   "run_id":run_context["run_id"],"runner_version":RUNNER_VERSION,
@@ -418,6 +426,14 @@ def run_register(register:dict[str,Any],fixture_root:Path,adapter_manifest:dict[
   "functional_fail_count":failures,"adapter_manifest_revision":adapter_manifest.get("revision") if adapter_manifest else None,
   "adapter_manifest_blob_sha":manifest_blob_sha,"register_blob_sha":register_blob_sha,
   "source_pin_verification":source_pin_verification,
+  "auditor_lifecycle":auditor_lifecycle,
+  "auditor_trust_model_status":auditor_lifecycle["auditor_trust_model_status"],
+  "independent_oracle_authored_count":auditor_lifecycle["independent_oracle_authored_count"],
+  "independent_oracle_executed_count":auditor_lifecycle["independent_oracle_executed_count"],
+  "independent_oracle_verified_count":auditor_lifecycle["independent_oracle_verified_count"],
+  "independent_verdicts_issued_count":auditor_lifecycle["independent_verdicts_issued_count"],
+  "independently_accepted_count":auditor_lifecycle["independently_accepted_count"],
+  "owner_acceptance_count":auditor_lifecycle["owner_acceptance_count"],
   "execution_context":run_context,"results":results,
   "non_claims":[
    "SOURCE_CAPTURE_ONLY is not functional execution.",
@@ -425,7 +441,8 @@ def run_register(register:dict[str,Any],fixture_root:Path,adapter_manifest:dict[
    "SUT_EXECUTED is not a functional PASS without an authorized oracle.",
    "An engineering reference oracle is not independent Auditor verification.",
    "No independent verification is claimed by this report.",
-   "The runner never changes the frozen register."
+   "The runner never changes the frozen register.",
+   "Auditor lifecycle counters come only from the signed external registry and independently pinned trust root; absent or invalid production inputs fail closed to zero."
   ]
  }
 
@@ -443,7 +460,7 @@ def main()->int:
  data=(json.dumps(report,ensure_ascii=False,indent=2)+"\n").encode("utf-8")
  temp=output.with_suffix(output.suffix+".tmp");temp.write_bytes(data);temp.replace(output)
  if output.read_bytes()!=data:raise IOError("execution report read-back mismatch")
- print(json.dumps({"summary":report["summary"],"execution_class_counts":report["execution_class_counts"],"executed_count":report["executed_count"],"adapter_observation_count":report["adapter_observation_count"],"oracle_evaluated_count":report["oracle_evaluated_count"],"independently_verified_count":report["independently_verified_count"]},ensure_ascii=False,indent=2))
+ print(json.dumps({"summary":report["summary"],"execution_class_counts":report["execution_class_counts"],"executed_count":report["executed_count"],"adapter_observation_count":report["adapter_observation_count"],"oracle_evaluated_count":report["oracle_evaluated_count"],"independently_verified_count":report["independently_verified_count"],"auditor_trust_model_status":report["auditor_trust_model_status"],"independent_oracle_authored_count":report["independent_oracle_authored_count"],"independent_oracle_executed_count":report["independent_oracle_executed_count"],"independent_oracle_verified_count":report["independent_oracle_verified_count"],"independent_verdicts_issued_count":report["independent_verdicts_issued_count"],"independently_accepted_count":report["independently_accepted_count"],"owner_acceptance_count":report["owner_acceptance_count"]},ensure_ascii=False,indent=2))
  if args.readiness_only:
   return 0 if report["test_count"]==250 and report["summary"]=={"BLOCKED":250} and report["adapter_observation_count"]==0 else 2
  if args.allow_partial:

@@ -94,7 +94,7 @@ class FunctionalRunnerTests(unittest.TestCase):
  def test_exact_case_registry_matches_all_250_frozen_manifest_bindings(self):
   root=Path(__file__).resolve().parent
   register=json.loads((root/"NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json").read_text(encoding="utf-8"))
-  manifest=json.loads((root/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.31.json").read_text(encoding="utf-8"))
+  manifest=json.loads((root/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.32.json").read_text(encoding="utf-8"))
   self.assertEqual(len(register["tests"]),250)
   self.assertEqual(len(manifest["bindings"]),250)
   by_id={x["test_id"]:x for x in manifest["bindings"]}
@@ -181,7 +181,7 @@ class FunctionalRunnerTests(unittest.TestCase):
 
  def test_all_60_manifest_source_pins_are_covered_by_workflow_path_filters(self):
   root=Path(__file__).resolve().parents[2]
-  manifest=json.loads((Path(__file__).resolve().parent/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.31.json").read_text(encoding="utf-8"))
+  manifest=json.loads((Path(__file__).resolve().parent/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.32.json").read_text(encoding="utf-8"))
   workflow_path=root/".github/workflows/ncves-rev03-preflight.yml"
   workflow=workflow_path.read_text(encoding="utf-8")
   lines=workflow.splitlines()
@@ -204,11 +204,11 @@ class FunctionalRunnerTests(unittest.TestCase):
   self.assertIn("ncves/roadmap-rev03/NCVES_REV03_AUDITOR_LIFECYCLE_SCHEMA_v0.1.json",patterns)
   self.assertIn("ncves/roadmap-rev03/NCVES_REV03_AUDITOR_LIFECYCLE_SCHEMA_v0.2.json",patterns)
   self.assertIn("ncves/roadmap-rev03/NCVES_REV03_LEVEL4_AUDITOR_TRUST_PROVISIONING_v0.1.md",patterns)
-  self.assertIn("ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.31.json",patterns)
-  self.assertIn("--adapter-manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.31.json",workflow)
+  self.assertIn("ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.32.json",patterns)
+  self.assertIn("--adapter-manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.32.json",workflow)
 
  def test_execution_manifest_schema_rejects_malformed_source_pin_policy(self):
-  manifest=json.loads((Path(__file__).resolve().parent/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.31.json").read_text(encoding="utf-8"))
+  manifest=json.loads((Path(__file__).resolve().parent/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.32.json").read_text(encoding="utf-8"))
   runner.validate_manifest_schema(manifest)
   malformed=json.loads(json.dumps(manifest));malformed["source_pin_policy"]={"0":"E","1":"v"}
   with self.assertRaises(Exception): runner.validate_manifest_schema(malformed)
@@ -373,8 +373,42 @@ class FunctionalRunnerTests(unittest.TestCase):
   schema=runner.EXECUTION_MANIFEST_SCHEMA["properties"]["execution_class_counts"]
   self.assertIs(schema["additionalProperties"],False)
   self.assertIs(runner.EXECUTION_MANIFEST_SCHEMA["additionalProperties"],True)
-  manifest=json.loads((Path(__file__).resolve().parent/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.31.json").read_text(encoding="utf-8"))
+  manifest=json.loads((Path(__file__).resolve().parent/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.32.json").read_text(encoding="utf-8"))
   manifest["execution_class_counts"]["UNEXPECTED"]=0
   with self.assertRaises(Exception): runner.validate_manifest_schema(manifest)
+
+
+ def test_run_register_integrates_signed_external_auditor_lifecycle(self):
+  records=[{"test_id":f"NCVES-RM-DEP-{i:03d}"} for i in range(250)]
+  lifecycle={
+   "auditor_trust_model_status":"PARTIAL_EXTERNAL_ATTESTATION",
+   "independent_oracle_authored_count":1,
+   "independent_oracle_executed_count":1,
+   "independent_oracle_verified_count":0,
+   "independent_verdicts_issued_count":0,
+   "independently_accepted_count":0,
+   "owner_acceptance_count":0,
+  }
+  execution={"disposition":"BLOCKED","execution_class":"NOT_EXECUTED","oracle_decision":None,"evidence_path":None}
+  with tempfile.TemporaryDirectory() as directory:
+   with patch.object(runner,"execute_case",return_value=execution), \\
+        patch.object(runner,"lifecycle_from_environment",return_value=lifecycle) as lifecycle_call:
+    report=runner.run_register({"tests":records},Path(directory),None,Path(directory)/"evidence",
+      register_blob_sha="c"*40,manifest_blob_sha="b"*40,
+      execution_context={"commit_sha":"a"*40})
+  lifecycle_call.assert_called_once()
+  args,kwargs=lifecycle_call.call_args
+  self.assertEqual(args[0],records)
+  self.assertEqual(args[1],runner.REPOSITORY_ROOT)
+  self.assertEqual(kwargs["source_commit_sha"],"a"*40)
+  self.assertEqual(kwargs["manifest_revision"],"")
+  self.assertEqual(kwargs["manifest_blob_sha"],"b"*40)
+  self.assertEqual(kwargs["register_blob_sha"],"c"*40)
+  self.assertEqual(report["auditor_lifecycle"],lifecycle)
+  self.assertEqual(report["auditor_trust_model_status"],"PARTIAL_EXTERNAL_ATTESTATION")
+  self.assertEqual(report["independent_oracle_authored_count"],1)
+  self.assertEqual(report["independent_oracle_executed_count"],1)
+  self.assertEqual(report["independently_accepted_count"],0)
+  self.assertEqual(report["owner_acceptance_count"],0)
 
 if __name__=="__main__": unittest.main()
