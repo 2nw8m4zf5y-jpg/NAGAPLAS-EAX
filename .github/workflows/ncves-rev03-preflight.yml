@@ -13,6 +13,7 @@ on:
       - engineering/ncves-recursive-array-subset-20261219
       - engineering/ncves-f006-source-repository-correction-20261219
       - engineering/ncves-level2-replay-20261219
+      - engineering/ncves-f010-auditor-provenance-20261219
     paths:
       - "ncves/roadmap-rev03/run_preflight.py"
       - "ncves/roadmap-rev03/test_preflight_regressions.py"
