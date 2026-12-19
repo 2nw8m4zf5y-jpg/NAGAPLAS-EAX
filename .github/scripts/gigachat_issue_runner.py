@@ -2672,15 +2672,23 @@ def semantic_case_output_issues(answer_text, files):
     for index, match in enumerate(h2_matches):
         end = h2_matches[index + 1].start() if index + 1 < len(h2_matches) else len(text)
         sections[match.group(1).strip()] = text[match.end():end]
+    case_ids = set(re.findall(r"\bNCVES-RM-[A-Z0-9-]+\b", sections.get("CASE IDENTITY", "")))
+    if len(case_ids) != 1:
+        issues.append("SEMANTIC_CASE_IDENTITY_MISSING_OR_MULTIPLE")
     atom_section = sections.get("ATOM-BY-ATOM REVIEW", "")
-    for atom_id in ("NCGS-REQ-0005", "NCGS-REQ-0006"):
-        atom_match = re.search(
-            r"(?im)^\s*(?:[-*+]|\d+\.)?\s*\*{0,2}" + re.escape(atom_id)
-            + r"\*{0,2}\s*[:—-].*?\b(SUPPORTED|CONTRADICTED|INSUFFICIENT)\b",
-            atom_section
-        )
-        if not atom_match:
-            issues.append("SEMANTIC_CASE_ATOM_STATUS_MISSING:" + atom_id)
+    atom_statuses = re.findall(
+        r"(?im)^\s*(?:[-*+]|\d+\.)?\s*([A-Z][A-Z0-9]+-REQ-\d+)\s*[:—-].*?\b(SUPPORTED|CONTRADICTED|INSUFFICIENT)\b",
+        atom_section
+    )
+    if not atom_statuses:
+        issues.append("SEMANTIC_CASE_ATOM_STATUS_MISSING")
+    source_coverage = sections.get("SOURCE COVERAGE", "")
+    for path, _ in files:
+        if os.path.basename(path) not in source_coverage:
+            issues.append("SEMANTIC_CASE_SOURCE_COVERAGE_MISSING:" + os.path.basename(path))
+    limitations = sections.get("LIMITATIONS", "").lower()
+    if "not executed" not in limitations or "not issued" not in limitations:
+        issues.append("SEMANTIC_CASE_LIMITATIONS_MISSING")
     final_section = sections.get("FINAL VERDICT", "")
     verdicts = re.findall(
         r"(?im)^\s*Overall verdict:\s*(SUPPORTED|CONTRADICTED|INSUFFICIENT)\s*$",
@@ -3122,9 +3130,11 @@ def main():
         incomplete_issue = ["Первичная генерация не завершена (finish_reason=" + str(initial_finish_reason or "UNKNOWN") + ")."]
         write_contract_failure_diagnostics(
             number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
-            answer_text, initial_finish_reason, usage_first, incomplete_issue
+            answer_text, initial_finish_reason, usage_first, incomplete_issue,
+            mode=mode
         )
-        raise ValueError("CONTRACT_REVIEW_QUALITY_GATE: первичная генерация не завершена.")
+        gate = "SEMANTIC_CASE_REVIEW" if mode == "semantic_case_review" else "CONTRACT_REVIEW"
+        raise ValueError(gate + "_QUALITY_GATE: первичная генерация не завершена.")
     if mode == "semantic_case_review":
         review_issues = semantic_case_output_issues(answer_text, files)
         if review_issues:

@@ -3016,7 +3016,7 @@ Runtime tests NOT EXECUTED. Normative and owner acceptance NOT ISSUED.
 """
 
     def test_accepts_valid_single_case_semantic_report(self):
-        files = [("ncves/roadmap-rev03/sources/PART-004.md", "\\n".join([
+        files = [("ncves/roadmap-rev03/sources/PART-004.md", "\n".join([
             "0001 | header", "0002 | case", "0003 | source", "0004 | source",
             "0005 | source", "0006 | source", "0007 | source", "0008 | source",
             "0009 | atom", "0010 | atom", "0011 | metadata", "0012 | mapping",
@@ -3039,22 +3039,22 @@ Runtime tests NOT EXECUTED. Normative and owner acceptance NOT ISSUED.
 
     def test_rejects_duplicate_finding_id(self):
         report = self.valid_report().replace(
-            "### MINOR\\nNo findings.",
-            "### MINOR\\n1. **ID: NCGS-OBL-0002-F01** — Severity: MINOR — duplicate.\\nStatus: OBSERVED\\nDescription: duplicate\\nCitation: PART-004.md:0014-0014\\nЦИТАТА: «The terms MUST and MUST NOT are requirement-strength keywords.»\\nConsequence: duplicate\\nCandidate correction: none."
+            "### MINOR\nNo findings.",
+            "### MINOR\n1. **ID: NCGS-OBL-0002-F01** — Severity: MINOR — duplicate.\nStatus: OBSERVED\nDescription: duplicate\nCitation: PART-004.md:0014-0014\nЦИТАТА: «The terms MUST and MUST NOT are requirement-strength keywords.»\nConsequence: duplicate\nCandidate correction: none."
         )
         files = [("PART-004.md", "0014 | The terms MUST and MUST NOT are requirement-strength keywords.")]
         issues = runner.semantic_case_output_issues(report, files)
         self.assertTrue(any("DUPLICATE_FINDING_ID" in item for item in issues))
 
     def test_rejects_missing_severity_section(self):
-        report = self.valid_report().replace("### OBSERVATION\\nNo findings.\\n", "")
-        files = [("PART-004.md", "0014 | The terms MUST and MUST NOT are requirement-strength keywords.\\n0015 | MUST / MUST NOT: mandatory for conformance.")]
+        report = self.valid_report().replace("### OBSERVATION\nNo findings.\n", "")
+        files = [("PART-004.md", "0014 | The terms MUST and MUST NOT are requirement-strength keywords.\n0015 | MUST / MUST NOT: mandatory for conformance.")]
         issues = runner.semantic_case_output_issues(report, files)
         self.assertIn("SEMANTIC_CASE_SEVERITY_HEADINGS_INVALID", issues)
 
     def test_rejects_physical_line_not_in_local_manifest(self):
         report = self.valid_report().replace("PART-004.md:0014-0016", "PART-004.md:0013-0015")
-        files = [("PART-004.md", "0014 | The terms MUST and MUST NOT are requirement-strength keywords.\\n0015 | MUST / MUST NOT: mandatory for conformance.\\n0016 | source context")]
+        files = [("PART-004.md", "0014 | The terms MUST and MUST NOT are requirement-strength keywords.\n0015 | MUST / MUST NOT: mandatory for conformance.\n0016 | source context")]
         issues = runner.semantic_case_output_issues(report, files)
         self.assertTrue(any("CITATION_OUTSIDE_LOCAL_MANIFEST" in item for item in issues))
 
