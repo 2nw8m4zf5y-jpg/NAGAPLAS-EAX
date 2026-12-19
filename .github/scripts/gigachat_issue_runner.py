@@ -404,7 +404,7 @@ def contract_group_finding_markers(section_text):
     return sorted(markers, key=lambda item: item[0])
 
 
-def contract_citation_integrity_issues(answer_text, source_by_name):
+def contract_citation_integrity_issues(answer_text, source_by_name, validate_bounds=True):
     """Validate PART citation shape, bounds, and substantive source-excerpt coverage."""
     issues = []
     for malformed in sorted(set(re.findall(r"\bPART-\d{4}\b", answer_text or ""))):
@@ -419,6 +419,8 @@ def contract_citation_integrity_issues(answer_text, source_by_name):
         last = int(match.group(3) or match.group(2))
         if part not in source_by_name:
             issues.append("Citation references a file not transmitted: " + part)
+            continue
+        if not validate_bounds:
             continue
         local_lines = {
             int(prefix.group(1))
@@ -438,22 +440,23 @@ def contract_citation_integrity_issues(answer_text, source_by_name):
             )
             continue
         ranges.setdefault(part, []).append((first, last))
-    for part, source_text in source_by_name.items():
-        substantive_lines = {
-            int(prefix.group(1))
-            for line in source_text.splitlines()
-            if (prefix := re.match(r"^(\d{4})\s*\|", line))
-            and re.search(r"\|\s*SOURCE\s+\d+\s*\|", line)
-        }
-        if substantive_lines and not any(
-            first <= source_line <= last
-            for first, last in ranges.get(part, [])
-            for source_line in substantive_lines
-        ):
-            issues.append(
-                "Citations to " + part
-                + " do not reach any numbered canonical source excerpt line."
-            )
+    if validate_bounds:
+        for part, source_text in source_by_name.items():
+            substantive_lines = {
+                int(prefix.group(1))
+                for line in source_text.splitlines()
+                if (prefix := re.match(r"^(\d{4})\s*\|", line))
+                and re.search(r"\|\s*SOURCE\s+\d+\s*\|", line)
+            }
+            if substantive_lines and not any(
+                first <= source_line <= last
+                for first, last in ranges.get(part, [])
+                for source_line in substantive_lines
+            ):
+                issues.append(
+                    "Citations to " + part
+                    + " do not reach any numbered canonical source excerpt line."
+                )
     return issues
 
 
@@ -478,7 +481,7 @@ def contract_output_issues(answer_text, files):
         match.start() for match in (finding_addendum_heading, coverage_heading) if match
     ]
     report_text = answer_text[:min(boundaries)] if boundaries else answer_text
-    issues = contract_citation_integrity_issues(answer_text, source_by_name)
+    issues = contract_citation_integrity_issues(answer_text, source_by_name, validate_bounds=False)
 
     numbered_sources = {}
     for part, source_text in source_by_name.items():

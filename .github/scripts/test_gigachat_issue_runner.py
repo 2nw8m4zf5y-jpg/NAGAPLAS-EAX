@@ -1862,6 +1862,14 @@ class ContractCitationIntegrityTests(unittest.TestCase):
         self.assertTrue(any("PART-0074" in issue for issue in issues))
         self.assertTrue(any("PART-002.md do not reach" in issue for issue in issues))
 
+    def test_integrated_integrity_scan_leaves_bad_legacy_range_for_addendum_reconciliation(self):
+        answer = "Finding C02-M01 cites PART-001.md:9-1."
+        files = {"PART-001.md": "0001 | Source excerpt."}
+        self.assertEqual(
+            [],
+            runner.contract_citation_integrity_issues(answer, files, validate_bounds=False)
+        )
+
     def test_accepts_sparse_local_line_number_citation_not_physical_line_index(self):
         answer = "Finding C02-M01 cites PART-003.md:0026-0026."
         files = {"PART-003.md": "0026 | Exact source evidence."}
