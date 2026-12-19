@@ -2,7 +2,7 @@ import base64, hashlib, json, os, shutil, subprocess, tempfile, unittest
 from pathlib import Path
 from unittest.mock import patch
 from auditor_provenance import (
-    AUDITOR_STAGES, GENESIS_HASH, SCHEMA_REVISION, TRUST_ROOT_SCHEMA_REVISION,
+    AUDITOR_STAGES, COUNTER_KEYS, GENESIS_HASH, SCHEMA_REVISION, TRUST_ROOT_SCHEMA_REVISION,
     TrustValidationError, canonical_json_bytes, event_hash, load_trust_root,
     sha256_hex, validate_auditor_events, lifecycle_from_environment,
 )
