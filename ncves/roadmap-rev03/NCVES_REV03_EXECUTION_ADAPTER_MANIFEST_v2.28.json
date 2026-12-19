@@ -2643,7 +2643,7 @@
     "ncves/roadmap-rev03/verify_level3_oracle_boundary.py": "fe1739fb430143183f18080f71a7b2358697b39c"
   },
   "regression_test_source_pins": {
-    "ncves/roadmap-rev03/test_functional_runner.py": "fad65b7f47dd8a8914479e7783919bde59bcce9d",
+    "ncves/roadmap-rev03/test_functional_runner.py": "1885641c805cf30a3f5d208ba08dc9c4faf15ae4",
     "ncves/roadmap-rev03/test_ncgs_obligation_adapter.py": "119ce491765a8a68bc667bb8706b667de402a056",
     "ncves/roadmap-rev03/test_ncgs_review_adapter.py": "331314905ecc200bd3f3c4546c040887a91c96e7",
     "ncves/roadmap-rev03/test_remaining_adapters.py": "b3f6d6e2df9af0b11a45dea15cf85f05f7426f8f",
@@ -2655,11 +2655,11 @@
     "ncves/tests/test_candidate_register_integrity.py": "577d9b5e883d87dfb7feade73d98ce439c9a05e2",
     "ncves/roadmap-rev03/test_level2_artifact_replay.py": "adab0ac6edf75d53f3a68942288f952d59cd16e9",
     "ncves/roadmap-rev03/test_level3_oracle_boundary.py": "f5943f94dff460e36be697ea32ae6313485073b5",
-    "ncves/roadmap-rev03/test_auditor_provenance.py": "85efa9f60fb8e068e89ae6514e1084bce575fbe5"
+    "ncves/roadmap-rev03/test_auditor_provenance.py": "4a8c196e9f587c46bfff09f99d2e7eafa85f2d6f"
   },
   "execution_configuration_source_pins": {
     "ncves/roadmap-rev03/sources/SRC-NCVES-REV03-REV0.3.3.md": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
-    ".github/workflows/ncves-rev03-preflight.yml": "ac8ad71ed2902d6db9cdf8723808c80290fd83a4",
+    ".github/workflows/ncves-rev03-preflight.yml": "90cc727795898232e7a7e2179360499d9a6f347b",
     "ncves/roadmap-rev03/NCVES_REV03_ADV01_CHANGE_REQUEST_001_ADDENDUM_v0.1.md": "80bbe748d65c37a66b3767bf7a11c7191256cd0c",
     "ncves/roadmap-rev03/NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.3.json": "418c4b42edc85e9ac9d38497041dd9c3bf74e93f",
     "ncves/roadmap-rev03/materialize_ncgs_obligation_fixtures.py": "179f95815263fed29d0c4981b0380ed421bc3dca",

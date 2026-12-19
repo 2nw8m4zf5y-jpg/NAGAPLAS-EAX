@@ -41,7 +41,7 @@ def verify_signature(_record):
 def run_validation(records, verifier=verify_signature, artifacts=None):
     return validate_auditor_records(
         TESTS, records, **CONTEXT,
-        artifact_bytes_by_locator=artifacts or {"auditor://AUD-REC-001": ARTIFACT},
+        artifact_bytes_by_locator=({"auditor://AUD-REC-001": ARTIFACT} if artifacts is None else artifacts),
         trust_verifier=verifier,
     )
 

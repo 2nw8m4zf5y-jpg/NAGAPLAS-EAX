@@ -57,6 +57,8 @@ on:
       - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.24.json"
       - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.25.json"
       - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.28.json"
+      - "ncves/roadmap-rev03/auditor_provenance.py"
+      - "ncves/roadmap-rev03/NCVES_REV03_AUDITOR_ORACLE_ATTESTATION_SCHEMA_v0.1.json"
       - "ncves/roadmap-rev03/verify_level3_oracle_boundary.py"
       - "ncves/roadmap-rev03/verify_level2_artifact_replay.py"
       - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.17.json"
