@@ -2850,6 +2850,7 @@ def semantic_case_output_issues(answer_text, files, issue_body=""):
         re.IGNORECASE
     ) is not None
     if len(atom_ids) == 1 and separate_subobligations and len(verdicts) == 1 and verdicts[0] == "SUPPORTED":
+        issues.append("SEMANTIC_CASE_SUBOBLIGATIONS_NOT_ATOMIZED")
     ambiguous_atomization = re.search(
         r"(?:attributes?|атрибут\w*)\s+(?:or|или)\s+(?:sub[- ]?obligations?|под[- ]?обязательств\w*)|"
         r"(?:sub[- ]?obligations?|под[- ]?обязательств\w*)\s+(?:or|или)\s+(?:attributes?|атрибут\w*)",
@@ -2858,7 +2859,6 @@ def semantic_case_output_issues(answer_text, files, issue_body=""):
     ) is not None
     if len(atom_ids) == 1 and ambiguous_atomization and len(verdicts) == 1 and verdicts[0] == "SUPPORTED":
         issues.append("SEMANTIC_CASE_ATOMIZATION_CLASSIFICATION_AMBIGUOUS")
-        issues.append("SEMANTIC_CASE_SUBOBLIGATIONS_NOT_ATOMIZED")
     limitations = sections.get("LIMITATIONS", "").lower()
     if "runtime tests not executed" not in limitations or "normative/owner acceptance not issued" not in limitations:
         issues.append("SEMANTIC_CASE_LIMITATIONS_MISSING")
