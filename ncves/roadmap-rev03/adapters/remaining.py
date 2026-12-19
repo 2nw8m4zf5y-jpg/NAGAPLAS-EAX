@@ -22,7 +22,11 @@ def run_method(selector:dict[str,Any])->dict[str,Any]:
     module=load_test_module(selector["module_path"]);cls=getattr(module,selector["class_name"],None)
     if cls is None or not callable(getattr(cls,selector["method_name"],None)):raise ValueError(f"missing mapped test method {selector}")
     stream=io.StringIO();result=unittest.TextTestRunner(stream=stream,verbosity=0).run(unittest.TestSuite([cls(selector["method_name"])]))
-    return {"module_path":selector["module_path"],"class_name":selector["class_name"],"method_name":selector["method_name"],"tests_run":result.testsRun,"failures":len(result.failures),"errors":len(result.errors),"skipped":len(result.skipped),"assertions_passed":result.wasSuccessful(),"output":stream.getvalue()}
+    skipped=getattr(result,"skipped",[])
+    expected_failures=getattr(result,"expectedFailures",[])
+    unexpected_successes=getattr(result,"unexpectedSuccesses",[])
+    strict_success=(result.testsRun==1 and result.wasSuccessful() and not skipped and not expected_failures and not unexpected_successes)
+    return {"module_path":selector["module_path"],"class_name":selector["class_name"],"method_name":selector["method_name"],"tests_run":result.testsRun,"failures":len(result.failures),"errors":len(result.errors),"skipped":len(skipped),"expected_failures":len(expected_failures),"unexpected_successes":len(unexpected_successes),"assertions_passed":strict_success,"output":stream.getvalue()}
 def verify_source_pins(payload:dict[str,Any])->dict[str,str]:
     verified={}
     for group in ("source_pins","control_pins"):

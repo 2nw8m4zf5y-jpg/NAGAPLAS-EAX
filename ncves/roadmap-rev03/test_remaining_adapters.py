@@ -1,17 +1,47 @@
-import hashlib, json,sys,tempfile,unittest
+import hashlib, json,sys,tempfile,unittest,types
+from unittest.mock import patch
 from pathlib import Path
 ROADMAP=Path(__file__).resolve().parent;REPO=ROADMAP.parents[1]
 if str(REPO) not in sys.path:sys.path.insert(0,str(REPO))
 if str(ROADMAP) not in sys.path:sys.path.insert(0,str(ROADMAP))
 import functional_runner as runner
 from materialize_remaining_fixtures import build_fixtures
-from adapters.remaining import observe_remaining,validate_dep03_source_edge_provenance,evaluate_dep02_stage_sequence,validate_dependency_edge_metadata,validate_dep02_stage_scenarios,DEP02_STAGE_EXPECTED_DECISIONS
+from adapters.remaining import observe_remaining,validate_dep03_source_edge_provenance,evaluate_dep02_stage_sequence,validate_dependency_edge_metadata,validate_dep02_stage_scenarios,DEP02_STAGE_EXPECTED_DECISIONS,run_method
 from ncves.engine.phase_gate import evaluate_closure,evaluate_mission_closure,git_blob_sha
 from ncves.engine.lifecycle import replay_finding_events
 from ncves.engine.component_namespace import compare_versioned_component
 from ncves.engine.governance_controls import evaluate_owner_decision,affected_dependants,evaluate_dependency_permission
 from ncves.engine.ncgs_requirement_analysis import evaluate_blocked_acceptance_boundary
 class RemainingNCVESTemplateTests(unittest.TestCase):
+
+ def test_run_method_fails_closed_for_skipped_and_expected_failure_methods(self):
+  class PassingCase(unittest.TestCase):
+   def test_probe(self): self.assertTrue(True)
+  class SkippedCase(unittest.TestCase):
+   @unittest.skip("deliberately skipped regression probe")
+   def test_probe(self): self.fail("skipped method must not execute")
+  class ExpectedFailureCase(unittest.TestCase):
+   @unittest.expectedFailure
+   def test_probe(self): self.fail("expected failure must not count as a successful execution")
+  class UnexpectedSuccessCase(unittest.TestCase):
+   @unittest.expectedFailure
+   def test_probe(self): self.assertTrue(True)
+  cases=[
+   (PassingCase,True,0,0,0),
+   (SkippedCase,False,1,0,0),
+   (ExpectedFailureCase,False,0,1,0),
+   (UnexpectedSuccessCase,False,0,0,1)
+  ]
+  for case,passed,skipped,expected_failures,unexpected_successes in cases:
+   with self.subTest(case=case.__name__):
+    module=types.SimpleNamespace(Probe=case)
+    with patch("adapters.remaining.load_test_module",return_value=module):
+     result=run_method({"module_path":"synthetic_probe.py","class_name":"Probe","method_name":"test_probe"})
+    self.assertEqual(result["tests_run"],1)
+    self.assertEqual(result["skipped"],skipped)
+    self.assertEqual(result["expected_failures"],expected_failures)
+    self.assertEqual(result["unexpected_successes"],unexpected_successes)
+    self.assertEqual(result["assertions_passed"],passed)
  def test_ac018_ac022_bind_odr003_and_keep_technical_gate_blocked(self):
   raw=(ROADMAP/"NCVES-REV033-OWNER-DECISION-RECORD-003.md").read_bytes()
   owner_text=raw.decode("utf-8")
@@ -40,8 +70,8 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
    self.assertEqual(owner_matrix["revision"],"0.5")
    self.assertIn("DEP-02/03 ACCEPTED",owner_matrix["decision_status"])
    self.assertEqual(owner_matrix["count"],36)
-   manifest=json.loads((ROADMAP/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.12.json").read_text())
-   self.assertEqual(manifest["revision"],"2.12")
+   manifest=json.loads((ROADMAP/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.21.json").read_text())
+   self.assertEqual(manifest["revision"],"2.21")
    self.assertEqual(manifest["execution_class_counts"],{"SUT_EXECUTED":85,"CONTROL_OBSERVED":17,"SOURCE_CAPTURE_ONLY":148})
    records={x["test_id"]:x for x in register["tests"]};bindings={x["test_id"]:x for x in manifest["bindings"]}
    self.assertEqual(sum(x["execution_class"]=="SOURCE_CAPTURE_ONLY" for x in manifest["bindings"]),148)

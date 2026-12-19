@@ -9,6 +9,7 @@ on:
       - engineering/ncves-supreme-remediation-20261218
       - engineering/ncves-ph00-runner-fix-20261219
       - engineering/ncves-locator-crosswalk-refresh-20261219
+      - engineering/ncves-ac-skip-guard-20261219
     paths:
       - "ncves/roadmap-rev03/run_preflight.py"
       - "ncves/roadmap-rev03/test_preflight_regressions.py"
@@ -44,6 +45,7 @@ on:
       - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.18.json"
       - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.19.json"
       - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.20.json"
+      - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.21.json"
       - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.17.json"
       - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.18.json"
       - "ncves/roadmap-rev03/dep01_independent_oracle.py"
@@ -135,7 +137,7 @@ jobs:
           --register ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json
           --fixture-root ncves/roadmap-rev03
           --evidence-root ncves/roadmap-rev03/generated-preflight/functional-evidence
-          --adapter-manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.20.json
+          --adapter-manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.21.json
           --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json
           --allow-partial
       - name: Execute all 250 frozen-record preflight cases
