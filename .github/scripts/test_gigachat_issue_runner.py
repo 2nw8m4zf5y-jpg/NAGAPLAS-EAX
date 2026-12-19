@@ -3041,6 +3041,38 @@ Normative/owner acceptance NOT ISSUED
         files = [("PART-004.md", source_line)]
         self.assertEqual([], runner.semantic_case_output_issues(report, files))
 
+    def test_accepts_exact_ncgs_acceptance_criterion_id(self):
+        report = """## CASE IDENTITY
+NCVES-RM-AC-001
+## SOURCE COVERAGE
+PART-009.md
+## ATOM-BY-ATOM REVIEW
+### NCGS-AC-001
+Status: INSUFFICIENT
+Citation: PART-009.md:0007-0013
+ЦИТАТА: «Each contract MUST have exactly one current lifecycle state: The repository MUST maintain a contract index with, at minimum: contract ID and title; subject family and refinement level; current revision and lifecycle state; owner and approver; canonical repository/path and exact revision identity; NCGS-AC-001 | Every contract has a unique stable ID and revision | Contract index/schema validation | NOT EXECUTED | NCGS-AC-002 | Every contract has one current lifecycle state and separate execution/evidence states | Metadata validation | NOT EXECUTED |»
+Rationale: The exact source distinguishes unique ID/revision from current lifecycle state; the current-revision invariant remains underspecified.
+## SEMANTIC ANALYSIS
+The source does not explicitly state that only one current revision may exist.
+## MAPPING AND APPLICABILITY
+The current-revision rule may be a derived invariant or require a separate criterion.
+## FINAL VERDICT
+Overall verdict: INSUFFICIENT
+## LIMITATIONS
+Runtime tests NOT EXECUTED
+Normative/owner acceptance NOT ISSUED
+"""
+        source = "\n".join([
+            "0007 | CANONICAL_SOURCE | Each contract MUST have exactly one current lifecycle state:",
+            "0008 | CANONICAL_SOURCE | The repository MUST maintain a contract index with, at minimum:",
+            "0009 | CANONICAL_SOURCE | contract ID and title;",
+            "0010 | CANONICAL_SOURCE | subject family and refinement level; current revision and lifecycle state;",
+            "0011 | CANONICAL_SOURCE | owner and approver; canonical repository/path and exact revision identity;",
+            "0012 | CANONICAL_SOURCE | NCGS-AC-001 | Every contract has a unique stable ID and revision | Contract index/schema validation | NOT EXECUTED |",
+            "0013 | CANONICAL_SOURCE | NCGS-AC-002 | Every contract has one current lifecycle state and separate execution/evidence states | Metadata validation | NOT EXECUTED |"
+        ])
+        self.assertEqual([], runner.semantic_case_output_issues(report, [("PART-009.md", source)]))
+
     def test_accepts_exact_cg_principle_id_without_inventing_requirement_id(self):
         source_text = (
             "Each contract MUST have one bounded subject, one accountable owner role "
