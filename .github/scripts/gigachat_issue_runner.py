@@ -404,6 +404,47 @@ def contract_group_finding_markers(section_text):
     return sorted(markers, key=lambda item: item[0])
 
 
+def contract_citation_integrity_issues(answer_text, source_by_name):
+    """Validate PART citation shape, bounds, and substantive source-excerpt coverage."""
+    issues = []
+    for malformed in sorted(set(re.findall(r"\bPART-\d{4}\b", answer_text or ""))):
+        issues.append("Malformed PART citation token: " + malformed)
+    citation_pattern = re.compile(
+        r"\b(PART-\d{3}\.md)\s*:\s*(\d+)(?:\s*[-–]\s*(\d+))?\b"
+    )
+    ranges = {}
+    for match in citation_pattern.finditer(answer_text or ""):
+        part = match.group(1)
+        first = int(match.group(2))
+        last = int(match.group(3) or match.group(2))
+        if part not in source_by_name:
+            issues.append("Citation references a file not transmitted: " + part)
+            continue
+        line_count = len(source_by_name[part].splitlines())
+        if first < 1 or last < first or last > line_count:
+            issues.append(
+                "Citation range is outside transmitted file: "
+                + part + ":" + str(first) + "-" + str(last)
+            )
+            continue
+        ranges.setdefault(part, []).append((first, last))
+    for part, source_text in source_by_name.items():
+        substantive_lines = {
+            index for index, line in enumerate(source_text.splitlines(), start=1)
+            if re.search(r"\|\s*SOURCE\s+\d+\s*\|", line)
+        }
+        if substantive_lines and not any(
+            first <= source_line <= last
+            for first, last in ranges.get(part, [])
+            for source_line in substantive_lines
+        ):
+            issues.append(
+                "Citations to " + part
+                + " do not reach any numbered canonical source excerpt line."
+            )
+    return issues
+
+
 def contract_output_issues(answer_text, files):
     """Validate finding evidence, append-only evidence addenda, and source coverage."""
     answer_text = answer_text or ""
@@ -425,7 +466,7 @@ def contract_output_issues(answer_text, files):
         match.start() for match in (finding_addendum_heading, coverage_heading) if match
     ]
     report_text = answer_text[:min(boundaries)] if boundaries else answer_text
-    issues = []
+    issues = contract_citation_integrity_issues(answer_text, source_by_name)
 
     numbered_sources = {}
     for part, source_text in source_by_name.items():

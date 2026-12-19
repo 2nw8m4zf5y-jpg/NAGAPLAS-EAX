@@ -1847,6 +1847,29 @@ class SourceDerivedClauseRegisterTests(unittest.TestCase):
         self.assertEqual(answer, updated)
 
 
+class ContractCitationIntegrityTests(unittest.TestCase):
+    def test_rejects_malformed_and_header_only_part_citations(self):
+        answer = (
+            "Finding C02-M01 cites PART-001.md:0001-0001 and PART-002.md:0001-0010. "
+            "It also contains malformed references PART-0084 and PART-0074."
+        )
+        files = {
+            "PART-001.md": "0001 | Source excerpt.",
+            "PART-002.md": "0001 | Header.\n0002 | Provenance.\n0003 | SOURCE 7 | Applies to all contracts."
+        }
+        issues = runner.contract_citation_integrity_issues(answer, files)
+        self.assertTrue(any("PART-0084" in issue for issue in issues))
+        self.assertTrue(any("PART-0074" in issue for issue in issues))
+        self.assertTrue(any("PART-002.md do not reach" in issue for issue in issues))
+
+    def test_accepts_valid_numbered_canonical_source_excerpt_citation(self):
+        answer = "Finding C02-M01 cites PART-002.md:0003-0003."
+        files = {
+            "PART-002.md": "0001 | Header.\n0002 | Provenance.\n0003 | SOURCE 7 | Applies to all contracts."
+        }
+        self.assertEqual([], runner.contract_citation_integrity_issues(answer, files))
+
+
 class ContractOutputGateTests(unittest.TestCase):
     def test_explicitly_empty_severity_sections_are_valid(self):
         answer = "\n".join([
