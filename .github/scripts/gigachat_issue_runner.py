@@ -50,7 +50,10 @@ LOCATOR_REVIEW_SYSTEM = SYSTEM + (
     "В LOCATOR VERDICT выведи ровно по одной отдельной строке для каждого поля: LOCATOR_SEMANTIC_VERDICT: SUPPORTED|PARTIAL|CONTRADICTED|INSUFFICIENT; CONTROL_IMPLEMENTATION_VERDICT: PASS|PASS_WITH_LIMITATIONS|FAIL|NOT_EXECUTED; CONTROL_OBSERVATION: exact safe state and reason; OWNER_DECISION_SCOPE: concise explicit scope; CROSSWALK_PROVENANCE: CURRENT|STALE|PARTIAL; DOCUMENT_STATUS_SYNCHRONIZATION: CURRENT|STALE|CONTRADICTORY; NCVES_CASE_ACCEPTANCE: NOT_ISSUED. "
     "NCVES_CASE_ACCEPTANCE must remain NOT_ISSUED; this review cannot grant owner acceptance or freeze a candidate. "
     "If the candidate roadmap omits a required control even though implementation code contains it, locator verdict cannot be SUPPORTED. If exact-SHA execution is absent, do not claim control implementation PASS. If source, candidate, owner decision or provenance are incomplete, use PARTIAL or INSUFFICIENT. "
-    "Do not invent test results, owner approval, source text, normative requirements or semantic verdicts. Отвечай по-русски, предметно."
+    "Do not invent test results, owner approval, source text, normative requirements or semantic verdicts. "
+    "Keep the complete report under 1,200 words. SOURCE COVERAGE: exactly one short line per file. Each remaining section: no more than three concise bullets. "
+    "Do not copy source code, repeat the issue text, restate the same finding in multiple sections or add generic recommendations. "
+    "Use only the minimum citations needed to support each verdict. Отвечай по-русски, предметно."
 )
 
 CONTRACT_SYSTEM = (
@@ -3309,7 +3312,8 @@ def main():
             "Проведи read-only независимую проверку ровно одного NCVES locator/control case по специальной схеме LOCATOR_REVIEW_SYSTEM. "
             "Обязательно выведи все семь обязательных verdict fields ровно по одному разу, не подменяй LOCATOR_SEMANTIC_VERDICT общим выводом. "
             "Сопоставь frozen scenario, source locator, candidate roadmap, owner decision, implementation, current CI and crosswalk provenance. "
-            "Если candidate coverage is partial, do not report locator as SUPPORTED merely because code tests pass."
+            "Если candidate coverage is partial, do not report locator as SUPPORTED merely because code tests pass. "
+            "Ограничь полный отчёт 1,200 словами; SOURCE COVERAGE — одна короткая строка на файл; каждый другой раздел — не более трёх кратких пунктов; не копируй исходный код."
         )
     else:
         task_instruction = (
