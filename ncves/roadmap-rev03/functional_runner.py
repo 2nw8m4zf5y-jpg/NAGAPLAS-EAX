@@ -118,9 +118,18 @@ def validate_expected_observation(expected:dict[str,Any],actual:dict[str,Any])->
      raise ValueError(f"expected observation field missing: {path}.{key}")
     compare(value,observed[key],f"{path}.{key}")
   elif isinstance(wanted,list):
-   if not isinstance(observed,list) or wanted!=observed:
+   if not isinstance(observed,list) or len(wanted)!=len(observed):
     raise ValueError(f"expected observation list mismatch at {path}")
-  elif wanted!=observed:
+   for index,(expected_item,actual_item) in enumerate(zip(wanted,observed)):
+    compare(expected_item,actual_item,f"{path}[{index}]")
+  elif isinstance(wanted,bool):
+   if not isinstance(observed,bool) or wanted is not observed:
+    raise ValueError(f"expected observation value mismatch at {path}: expected {wanted!r}, got {observed!r}")
+  elif isinstance(wanted,(int,float)):
+   # JSON has one number type; Python bool must not be accepted as a number.
+   if isinstance(observed,bool) or not isinstance(observed,(int,float)) or wanted!=observed:
+    raise ValueError(f"expected observation value mismatch at {path}: expected {wanted!r}, got {observed!r}")
+  elif type(wanted) is not type(observed) or wanted!=observed:
    raise ValueError(f"expected observation value mismatch at {path}: expected {wanted!r}, got {observed!r}")
  for key,value in expected.items():
   if key not in actual:

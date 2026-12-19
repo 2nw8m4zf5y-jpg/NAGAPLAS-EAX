@@ -34,6 +34,25 @@ class FunctionalRunnerTests(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,"expected observation list mismatch"):
    runner.validate_expected_observation(expected,{"status":"PASS","nested":{"source_sha":"a"*40},"items":["B","A"]})
 
+ def test_expected_observation_rejects_boolean_numeric_type_confusion(self):
+  mismatches=[
+   ({"enabled":1},{"enabled":True}),
+   ({"enabled":0},{"enabled":False}),
+   ({"enabled":True},{"enabled":1}),
+   ({"enabled":False},{"enabled":0}),
+   ({"nested":{"value":1}},{"nested":{"value":True}}),
+   ({"nested":{"value":0}},{"nested":{"value":False}}),
+   ({"items":[1]},{"items":[True]}),
+   ({"items":[0]},{"items":[False]}),
+  ]
+  for expected,actual in mismatches:
+   with self.subTest(expected=expected,actual=actual):
+    with self.assertRaisesRegex(ValueError,"expected observation value mismatch"):
+     runner.validate_expected_observation(expected,actual)
+  runner.validate_expected_observation({"enabled":True},{"enabled":True})
+  runner.validate_expected_observation({"enabled":1},{"enabled":1.0})
+  runner.validate_expected_observation({"items":[0,1]},{"items":[0.0,1.0]})
+
  def test_execution_class_is_derived_from_test_family_not_manifest_label(self):
   self.assertEqual(runner.required_execution_class("NCVES-RM-NCGS-OBL-0001"),"SOURCE_CAPTURE_ONLY")
   self.assertEqual(runner.required_execution_class("NCVES-RM-CG-01"),"SOURCE_CAPTURE_ONLY")
