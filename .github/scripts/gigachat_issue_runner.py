@@ -2657,7 +2657,7 @@ def normalize_semantic_case_report(answer_text):
         match = matches[index]
         end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
         if not text[match.end():end].strip():
-            text = text[:match.end()] + "\nNo findings.\n" + text[match.end():]
+            text = text[:match.end()] + "\nNo findings.\n" + text[end:]
     return text
 
 
