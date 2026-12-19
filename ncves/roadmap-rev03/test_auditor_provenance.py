@@ -330,4 +330,25 @@ class AuditorLifecycleTests(unittest.TestCase):
                     self.assertEqual(result[key], 0, key)
                 self.assertEqual(result["owner_acceptance_count"], 0)
 
+
+    def test_37_same_principal_id_cannot_span_auditor_and_owner_roles(self):
+        root=json.loads(json.dumps(self.root))
+        root["keys"].append(key_entry(self.owner,"owner-key-same-principal",
+            "auditor-principal-1","OWNER"))
+        with self.assertRaisesRegex(TrustValidationError,"principal_id cannot span trust roles"):
+            load_trust_root(json.dumps(root),sha256_hex(canonical_json_bytes(root)))
+
+    def test_38_same_principal_multiple_keys_within_same_role_are_allowed(self):
+        rotated=KeyPair(17)
+        try:
+            root=json.loads(json.dumps(self.root))
+            root["revision"]=2
+            root["accepted_revisions"]=[1,2]
+            root["keys"].append(key_entry(rotated,"auditor-key-rotation",
+                "auditor-principal-1","INDEPENDENT_AUDITOR",introduced_revision=2))
+            loaded=load_trust_root(json.dumps(root),sha256_hex(canonical_json_bytes(root)))
+            self.assertEqual(len(loaded["keys"]),2)
+        finally:
+            rotated.close()
+
 if __name__=="__main__": unittest.main()
