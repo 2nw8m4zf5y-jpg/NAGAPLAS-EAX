@@ -78,14 +78,14 @@ SEMANTIC_CASE_SYSTEM = (
     "Разделение двух разных предложений на derived engineering atoms может быть defensible segmentation; не требуй, чтобы источник сам предписывал atomization. Не выдавай engineering roadmap mapping за canonical mandate. "
     "Не выдумывай требования, source text, approval, owner decisions, phase/gate activation, implementation status или test results. Не заявляй о выполненных тестах. "
     "Формат отчёта: используй ровно девять заголовков H2 в указанном порядке: ## CASE IDENTITY; ## SOURCE COVERAGE; ## ATOM-BY-ATOM REVIEW; ## NORMATIVE STRENGTH; ## SUBJECT / ACTOR / APPLICABILITY; ## MAPPING; ## FINDINGS; ## FINAL VERDICT; ## LIMITATIONS. "
-    "В ## ATOM-BY-ATOM REVIEW перечисли каждый atom из Issue отдельной строкой вида ATOM-ID: SUPPORTED, ATOM-ID: CONTRADICTED или ATOM-ID: INSUFFICIENT; используй эти английские status tokens буквально, даже если остальной отчёт на русском. "
+    "В ## ATOM-BY-ATOM REVIEW перечисли каждый atom отдельной строкой вида ATOM-ID: SUPPORTED, ATOM-ID: CONTRADICTED или ATOM-ID: INSUFFICIENT; используй эти английские status tokens буквально, даже если остальной отчёт на русском. Пример: NCGS-REQ-0005: SUPPORTED — краткое обоснование; NCGS-REQ-0006: INSUFFICIENT — краткое обоснование. "
     "В ## FINDINGS используй ровно четыре H3 заголовка в этом порядке: ### BLOCKER; ### MAJOR; ### MINOR; ### OBSERVATION. Если в severity нет findings, напиши ровно No findings. "
     "Каждый Finding оформляй одной нумерованной строкой: 1. **ID: CASE-F01** — Severity: MAJOR — краткий заголовок. Внутри Finding укажи Status, Description, Citation, Consequence и Candidate correction. "
     "Каждый Finding ID уникален и находится ровно в одном severity. Для каждого Finding используй ровно одну citation вида PART-NNN.md:NNNN-NNNN и ровно одну отдельную строку ЦИТАТА: «дословный непрерывный фрагмент из указанного диапазона». Диапазон должен содержать не более десяти соседних local lines, а quote должен буквально находиться внутри него. "
     "Цитируй только четырёхзначные префиксы локальных строк переданного PART, не физические номера строк файла и не номера строк канонического полного документа. "
     "В ## FINAL VERDICT выведи ровно одну строку Overall verdict: SUPPORTED или Overall verdict: CONTRADICTED или Overall verdict: INSUFFICIENT. "
     "Не добавляй отдельные unsupported findings. Если предыдущая гипотеза не подтверждается источником, объясни это в соответствующем разделе без создания finding. "
-    "В ## LIMITATIONS явно напиши фразы \"Runtime tests NOT EXECUTED\" и \"Normative/owner acceptance NOT ISSUED\". Отвечай по-русски, кратко и предметно."
+    "В ## LIMITATIONS выведи две отдельные строки буквально: Runtime tests NOT EXECUTED; Normative/owner acceptance NOT ISSUED. Отвечай по-русски, кратко и предметно."
 )
 
 
@@ -2687,9 +2687,6 @@ def semantic_case_output_issues(answer_text, files):
     case_ids = set(re.findall(r"\bNCVES-RM-[A-Z0-9-]+\b", sections.get("CASE IDENTITY", "")))
     if len(case_ids) != 1:
         issues.append("SEMANTIC_CASE_IDENTITY_MISSING_OR_MULTIPLE")
-    case_ids = set(re.findall(r"\bNCVES-RM-[A-Z0-9-]+\b", sections.get("CASE IDENTITY", "")))
-    if len(case_ids) != 1:
-        issues.append("SEMANTIC_CASE_IDENTITY_MISSING_OR_MULTIPLE")
     atom_section = sections.get("ATOM-BY-ATOM REVIEW", "")
     atom_ids = list(dict.fromkeys(re.findall(r"\b[A-Z][A-Z0-9]+-REQ-\d+\b", atom_section)))
     if not atom_ids:
@@ -2721,7 +2718,7 @@ def semantic_case_output_issues(answer_text, files):
         issues.append("SEMANTIC_CASE_LIMITATIONS_MISSING")
     final_section = sections.get("FINAL VERDICT", "")
     verdicts = re.findall(
-        r"(?im)^\s*Overall verdict:\s*(SUPPORTED|CONTRADICTED|INSUFFICIENT)\\.?\\s*$",
+        r"(?im)^\s*Overall verdict:\s*(SUPPORTED|CONTRADICTED|INSUFFICIENT)\.?\s*$",
         final_section
     )
     if len(verdicts) != 1:
