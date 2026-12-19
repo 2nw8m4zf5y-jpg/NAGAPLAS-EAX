@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261219-auditor-activate-assistant-0210",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261219-auditor-activate-0209",
+  "sequence": 210,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-19T10:12:00Z",
+  "previous_record_id": "rec-20261219-auditor-activate-user-0209",
+  "previous_record_blob_sha": "d209d5fe527147de38db6ff7a0f610a6e00b6779",
+  "content_format": "text/markdown",
+  "content": "Режим независимого аудитора активирован.\n\nВосстановление EAX: **RECOVERED / VERIFIED**. Продолжаю существующий поток `conv-20261216-engineer-activate-8c31d7f2`; последний проверенный номер записи — 208. Последний контекст: инженер передал **NCVES-REPORT-002** в Documents со статусом `READY_FOR_INDEPENDENT_AUDIT`.\n\nЧтобы запустить проверку этого отчёта, напиши: **«проверь отчет ncves»**."
+}
