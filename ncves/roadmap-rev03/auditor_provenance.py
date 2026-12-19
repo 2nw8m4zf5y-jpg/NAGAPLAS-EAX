@@ -128,8 +128,9 @@ def load_trust_root(raw: str | bytes, expected_sha256: str) -> dict[str, Any]:
         if introduced not in revisions:
             raise TrustValidationError(f"{label}: introduced_revision is not an accepted trust-root revision")
         cases = key.get("allowed_case_ids")
-        if (not isinstance(cases, list) or not cases or len(set(cases)) != len(cases)
-                or any(not isinstance(x, str) or not PRINCIPAL_ID.fullmatch(x) for x in cases)):
+        if (not isinstance(cases, list) or not cases
+                or any(not isinstance(x, str) or not PRINCIPAL_ID.fullmatch(x) for x in cases)
+                or len(set(cases)) != len(cases)):
             raise TrustValidationError(f"{label}: allowed_case_ids invalid or non-canonical")
         start, end = _time(key.get("valid_from"), label), _time(key.get("valid_until"), label)
         if start > end: raise TrustValidationError(f"{label}: reversed key validity interval")

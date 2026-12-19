@@ -361,7 +361,7 @@ class AuditorLifecycleTests(unittest.TestCase):
                     load_trust_root(json.dumps(root),sha256_hex(canonical_json_bytes(root)))
 
     def test_40_allowed_case_ids_must_be_unique_and_canonical(self):
-        for invalid in (["CASE-001","CASE-001"], ["bad case"], ["A"]):
+        for invalid in (["CASE-001","CASE-001"], ["bad case"], ["A"], ["CASE-001", {"malformed": True}]):
             with self.subTest(allowed_case_ids=invalid):
                 root=json.loads(json.dumps(self.root))
                 root["keys"][0]["allowed_case_ids"]=invalid
