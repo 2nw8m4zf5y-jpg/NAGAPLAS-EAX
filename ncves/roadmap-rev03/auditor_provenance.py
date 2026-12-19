@@ -1,7 +1,7 @@
 """Cryptographically verify append-only NCVES Auditor lifecycle events."""
 from __future__ import annotations
 import base64, hashlib, json, os, re, subprocess, tempfile
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
