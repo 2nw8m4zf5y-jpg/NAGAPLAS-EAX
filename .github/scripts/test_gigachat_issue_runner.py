@@ -3007,7 +3007,7 @@ Normative/owner acceptance NOT ISSUED
 """
 
     def test_accepts_valid_atom_by_atom_semantic_report(self):
-        source_line = "0014 | CANONICAL_SOURCE | NCGS governs the contract system, not the detailed behavior of every product feature. It must not duplicate or silently replace the requirements of product, architecture, subsystem, function, geometry, interface, data, security or verification contracts."
+        source_line = "0014 | CANONICAL_SOURCE | NCGS governs the **contract system**, not the detailed behavior of every product feature. It must not duplicate or silently replace the requirements of product, architecture, subsystem, function, geometry, interface, data, security or verification contracts."
         files = [("ncves/roadmap-rev03/sources/PART-004.md", "\n".join([
             "0001 | header", "0002 | case", "0003 | source", "0004 | source",
             "0005 | source", "0006 | source", "0007 | source", "0008 | atom",
@@ -3037,7 +3037,7 @@ Normative/owner acceptance NOT ISSUED
             "ЦИТАТА: «NCGS governs the contract system, not the detailed behavior of every product feature.»",
             "- **ЦИТАТА:** «NCGS governs the contract system, not the detailed behavior of every product feature.»"
         )
-        source_line = "0014 | CANONICAL_SOURCE | NCGS governs the contract system, not the detailed behavior of every product feature. It must not duplicate or silently replace the requirements of product, architecture, subsystem, function, geometry, interface, data, security or verification contracts."
+        source_line = "0014 | CANONICAL_SOURCE | NCGS governs the **contract system**, not the detailed behavior of every product feature. It must not duplicate or silently replace the requirements of product, architecture, subsystem, function, geometry, interface, data, security or verification contracts."
         files = [("PART-004.md", source_line)]
         self.assertEqual([], runner.semantic_case_output_issues(report, files))
 
@@ -3056,6 +3056,15 @@ Normative/owner acceptance NOT ISSUED
         issues = runner.semantic_case_output_issues(report, files)
         self.assertIn("SEMANTIC_CASE_UNSUPPORTED_CASE_EQUIVALENCE", issues)
         self.assertIn("SEMANTIC_CASE_VERDICT_OVERRIDES_UNSPECIFIED_CASE_RULE", issues)
+
+    def test_requires_insufficient_for_lowercase_must_not_atom(self):
+        report = self.valid_report().replace(
+            "Status: INSUFFICIENT\nCitation: PART-004.md:0014-0014",
+            "Status: SUPPORTED\nCitation: PART-004.md:0014-0014"
+        )
+        files = [("PART-004.md", "0014 | CANONICAL_SOURCE | It must not duplicate.\\n0015 | CANONICAL_SOURCE | MUST NOT is a mandatory keyword.")]
+        issues = runner.semantic_case_output_issues(report, files)
+        self.assertTrue(any("LOWERCASE_MUST_NOT_ATOM_NOT_INSUFFICIENT" in item for item in issues))
 
     def test_rejects_missing_atom_quote(self):
         report = self.valid_report().replace(

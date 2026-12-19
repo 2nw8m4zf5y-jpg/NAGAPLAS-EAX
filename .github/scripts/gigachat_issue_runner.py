@@ -2760,6 +2760,8 @@ def semantic_case_output_issues(answer_text, files):
         cited_text = " ".join(source_lines[line_no] for line_no in range(first, last + 1))
         quote = re.sub(r"\s+", " ", quotes[0].group(1)).strip()
         cited_text = re.sub(r"\s+", " ", cited_text).strip()
+        quote = quote.replace("**", "").replace("__", "")
+        cited_text = cited_text.replace("**", "").replace("__", "")
         if not quote or quote not in cited_text:
             issues.append("SEMANTIC_CASE_QUOTE_NOT_IN_CITED_RANGE:" + atom_id)
 
@@ -2792,6 +2794,8 @@ def semantic_case_output_issues(answer_text, files):
         re.IGNORECASE
     ) is not None
     if has_lowercase_must_not and has_uppercase_must_not and not explicit_case_rule:
+        if "UNDERSPECIFIED" not in semantic_analysis.upper():
+            issues.append("SEMANTIC_CASE_NORMATIVE_STRENGTH_NOT_UNDERSPECIFIED")
         if positive_equivalence:
             issues.append("SEMANTIC_CASE_UNSUPPORTED_CASE_EQUIVALENCE")
         for atom_match in atom_matches:
@@ -2799,7 +2803,7 @@ def semantic_case_output_issues(answer_text, files):
             block_end = atom_matches[atom_matches.index(atom_match) + 1].start() if atom_matches.index(atom_match) + 1 < len(atom_matches) else len(atom_section)
             block = atom_section[atom_match.end():block_end]
             quote_match = quote_pattern.search(block)
-            status_match = re.search(r"(?im)^\s*Status:\s*(SUPPORTED|CONTRADICTED|INSUFFICIENT)\s*$", block)
+            status_match = re.search(r"(?im)^\s*[-*+]?\s*\*{0,2}Status:\*{0,2}\s*(SUPPORTED|CONTRADICTED|INSUFFICIENT)\s*$", block)
             if quote_match and re.search(r"(?<![A-Z])must not(?![A-Z])", quote_match.group(1)) and status_match and status_match.group(1) != "INSUFFICIENT":
                 issues.append("SEMANTIC_CASE_LOWERCASE_MUST_NOT_ATOM_NOT_INSUFFICIENT:" + atom_id)
         if len(verdicts) == 1 and verdicts[0] != "INSUFFICIENT":
