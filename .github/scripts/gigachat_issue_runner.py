@@ -2669,6 +2669,11 @@ def implementation_review_quality_issues(answer_text, finish_reason, files):
 def normalize_semantic_case_report(answer_text, files=None):
     """Normalize harmless heading duplication, translated fixed labels and source manifest."""
     text = re.sub(r"(?m)^###\s+###\s+", "### ", answer_text or "")
+    text = re.sub(
+        r"(?m)^###\s+((?:[A-Z][A-Z0-9]+-REQ-\d+|NCGS-CG-\d{2}|CG-\d{2}|ADV-\d{2}))\s+[—–:-]\s+.+$",
+        r"### \1",
+        text
+    )
     # GigaChat sometimes localizes fixed field labels; normalize labels only, never values.
     text = re.sub(
         r"(?im)^\s*[-*+]?\s*(?:\*\*)?Статус:(?:\*\*)?\s*(SUPPORTED|CONTRADICTED|INSUFFICIENT)\s*(?:\*\*)?\s*$",
@@ -2760,7 +2765,7 @@ def semantic_case_output_issues(answer_text, files, issue_body=""):
             issues.append("SEMANTIC_CASE_SOURCE_COVERAGE_MISSING:" + os.path.basename(path))
 
     atom_section = sections.get("ATOM-BY-ATOM REVIEW", "")
-    atom_matches = list(re.finditer(r"(?m)^###\s+((?:[A-Z][A-Z0-9]+-REQ-\d+|NCGS-CG-\d{2}|CG-\d{2}))\s*$", atom_section))
+    atom_matches = list(re.finditer(r"(?m)^###\s+((?:[A-Z][A-Z0-9]+-REQ-\d+|NCGS-CG-\d{2}|CG-\d{2}|ADV-\d{2}))\s*$", atom_section))
     atom_ids = [match.group(1) for match in atom_matches]
     if not atom_ids:
         issues.append("SEMANTIC_CASE_ATOM_REVIEW_MISSING")
@@ -2875,6 +2880,22 @@ def semantic_case_output_issues(answer_text, files, issue_body=""):
         re.IGNORECASE
     ) is not None
     semantic_analysis = sections.get("SEMANTIC ANALYSIS", "")
+    require_second_sentence_scope = re.search(
+        r"(?im)^REQUIRE_SECOND_SENTENCE_SCOPE:\s*true\s*$",
+        issue_body or ""
+    ) is not None
+    exception_mentions_index = re.search(
+        r"(?:exception|исключен\w*).{0,120}(?:index|индекс)",
+        review_text,
+        re.IGNORECASE
+    ) is not None
+    second_sentence_scope_explained = re.search(
+        r"(?:second sentence|second proposition|второе предложение|вторая фраза|только ко второму предложению)",
+        review_text,
+        re.IGNORECASE
+    ) is not None
+    if require_second_sentence_scope and exception_mentions_index and not second_sentence_scope_explained:
+        issues.append("SEMANTIC_CASE_SECOND_SENTENCE_SCOPE_NOT_ISOLATED")
     require_insufficient_for_unresolved_applicability = re.search(
         r"(?im)^REQUIRE_INSUFFICIENT_WHEN_APPLICABILITY_UNRESOLVED:\s*true\s*$",
         issue_body or ""
