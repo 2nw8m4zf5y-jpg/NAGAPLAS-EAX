@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 
 SCHEMA_REVISION = "NCVES-AUDITOR-EVENT-0.1"
-TRUST_ROOT_SCHEMA_REVISION = "NCVES-AUDITOR-TRUST-ROOT-0.1"
+TRUST_ROOT_SCHEMA_REVISION = "NCVES-AUDITOR-TRUST-ROOT-0.2"
 AUDITOR_STAGES = ("AUTHORED", "EXECUTED", "VERIFIED", "VERDICT_ISSUED", "INDEPENDENTLY_ACCEPTED")
 ALL_STAGES = AUDITOR_STAGES + ("OWNER_ACCEPTED",)
 GENESIS_HASH = "0" * 64
@@ -68,6 +68,8 @@ def load_trust_root(raw: str | bytes, expected_sha256: str) -> dict[str, Any]:
             or len(set(revisions)) != len(revisions) or root["revision"] not in revisions
             or any(x > root["revision"] for x in revisions) or max(revisions) != root["revision"]):
         raise TrustValidationError("accepted_revisions must uniquely include current revision")
+    if revisions != sorted(revisions):
+        raise TrustValidationError("accepted_revisions must be in ascending order")
     heads = root.get("registry_heads")
     if not isinstance(heads, dict):
         raise TrustValidationError("registry_heads must be a case-to-event-hash object")
@@ -76,21 +78,36 @@ def load_trust_root(raw: str | bytes, expected_sha256: str) -> dict[str, Any]:
             raise TrustValidationError("registry_heads contains a malformed case ID or event hash")
     keys = root.get("keys")
     if not isinstance(keys, list) or not keys: raise TrustValidationError("trust root has no keys")
-    seen = set()
-    allowed = {"key_id", "principal_id", "role", "algorithm", "public_key_b64", "valid_from",
-               "valid_until", "revoked_at", "allowed_case_ids"}
+    seen_key_ids, seen_public_keys = set(), set()
+    allowed = {"key_id", "principal_id", "role", "algorithm", "public_key_b64", "introduced_revision",
+               "valid_from", "valid_until", "revoked_at", "allowed_case_ids"}
     for i, key in enumerate(keys):
         label = f"keys[{i}]"
         if not isinstance(key, dict) or set(key) != allowed: raise TrustValidationError(f"{label}: invalid fields")
         kid = key.get("key_id")
-        if not isinstance(kid, str) or not KEY_ID.fullmatch(kid) or kid in seen: raise TrustValidationError(f"{label}: key_id invalid/duplicate")
-        seen.add(kid)
+        if not isinstance(kid, str) or not KEY_ID.fullmatch(kid) or kid in seen_key_ids:
+            raise TrustValidationError(f"{label}: key_id invalid/duplicate")
+        seen_key_ids.add(kid)
         if key.get("algorithm") != "Ed25519" or key.get("role") not in ("INDEPENDENT_AUDITOR", "OWNER"):
             raise TrustValidationError(f"{label}: algorithm or role unsupported")
-        if not isinstance(key.get("principal_id"), str) or not key["principal_id"]: raise TrustValidationError(f"{label}: principal missing")
-        try: pub = base64.b64decode(key.get("public_key_b64", ""), validate=True)
+        if not isinstance(key.get("principal_id"), str) or not key["principal_id"]:
+            raise TrustValidationError(f"{label}: principal missing")
+        encoded = key.get("public_key_b64")
+        if not isinstance(encoded, str) or not encoded:
+            raise TrustValidationError(f"{label}: public key missing")
+        try: pub = base64.b64decode(encoded, validate=True)
         except (ValueError, TypeError) as exc: raise TrustValidationError(f"{label}: public key invalid base64") from exc
         if len(pub) != 32: raise TrustValidationError(f"{label}: Ed25519 public key must be 32 bytes")
+        if base64.b64encode(pub).decode("ascii") != encoded:
+            raise TrustValidationError(f"{label}: public key base64 is not canonical")
+        if pub in seen_public_keys:
+            raise TrustValidationError(f"{label}: duplicate public-key material across key IDs or roles")
+        seen_public_keys.add(pub)
+        introduced = key.get("introduced_revision")
+        if type(introduced) is not int or introduced < 1 or introduced > root["revision"]:
+            raise TrustValidationError(f"{label}: introduced_revision is invalid")
+        if introduced not in revisions:
+            raise TrustValidationError(f"{label}: introduced_revision is not an accepted trust-root revision")
         cases = key.get("allowed_case_ids")
         if not isinstance(cases, list) or not cases or any(not isinstance(x, str) or not x.isascii() or not x for x in cases):
             raise TrustValidationError(f"{label}: allowed_case_ids invalid")
@@ -176,6 +193,8 @@ def validate_auditor_events(tests, events, *, expected_source_commit_sha, expect
         key_id = event.get("key_id"); key = keys.get(key_id) if isinstance(key_id, str) else None
         if key is None: errors.append(f"{p}: signer key not trusted")
         else:
+            if event.get("trust_root_revision") < key["introduced_revision"]:
+                errors.append(f"{p}: signing key was not introduced in this trust-root revision or earlier")
             if event.get("actor_principal_id") != key["principal_id"] or event.get("actor_role") != key["role"]:
                 errors.append(f"{p}: actor identity/role does not match trusted key")
             if case not in key["allowed_case_ids"]: errors.append(f"{p}: key not authorized for case")
