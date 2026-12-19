@@ -1,0 +1,63 @@
+{
+  "registry_id": "NCVES-REV03-INDEPENDENT-ORACLE-REGISTRY",
+  "revision": "0.1",
+  "classification": "NON_NORMATIVE_ENGINEERING_EVIDENCE",
+  "status": "ONE_ORACLE_IMPLEMENTED_PENDING_CI_AND_INDEPENDENT_REVIEW",
+  "frozen_register_unchanged": true,
+  "records": [
+    {
+      "case_id": "NCVES-RM-AC-001",
+      "requirement_id": "NCGS-AC-001",
+      "oracle_id": "NCVES-ORACLE-AC-001-REF-001",
+      "sut_target": "ncves.engine.ncgs_conformance.validate_contract_index",
+      "sut_source": {
+        "path": "ncves/engine/ncgs_conformance.py",
+        "blob_sha": "d07988811cca001bc61f251182799fc8aa2649d2",
+        "lines": "764-784"
+      },
+      "original_test": {
+        "path": "ncves/tests/test_ncgs_conformance.py",
+        "blob_sha": "1798299cc6697c5efce551d377874da09cd32540",
+        "lines": "539-547",
+        "method": "test_contract_index_rejects_duplicate_revision_and_multiple_current"
+      },
+      "oracle_implementation": {
+        "path": "ncves/independent_oracles/ac001_contract_index.py",
+        "callable": "independent_contract_index_errors"
+      },
+      "differential_tests": {
+        "path": "ncves/tests/test_ac001_independent_oracle.py",
+        "test_count": 6
+      },
+      "independence_basis": "Separate module with no production imports; sorted groupby and Counter aggregation instead of the SUT's seen-pair set and defaultdict increment loop.",
+      "source_pins": [
+        {
+          "path": "ncves/roadmap-rev03/sources/SRC-NCGS-REV0.3.2.md",
+          "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
+          "references": [
+            {
+              "section": "8.1",
+              "line": 266,
+              "statement": "Each contract MUST have exactly one current lifecycle state."
+            },
+            {
+              "section": "11.2",
+              "lines": "383-386",
+              "statement": "The contract index must include current revision and lifecycle state."
+            },
+            {
+              "section": "Acceptance criteria",
+              "lines": "588-589",
+              "statement": "NCGS-AC-001 requires a unique stable ID and revision; NCGS-AC-002 separately requires one current lifecycle state."
+            }
+          ]
+        }
+      ],
+      "computational_status": "IMPLEMENTED_PENDING_CI",
+      "semantic_mapping_status": "INSUFFICIENT_PENDING_INDEPENDENT_REVIEW",
+      "known_scope_issue": "The replayed test asserts MULTIPLE_CURRENT_REVISIONS in addition to duplicate ID+revision. The cited NCGS-AC-001 text says unique stable ID and revision; §8.1 says exactly one current lifecycle state, not one current revision; NCGS-AC-002 separately covers one current lifecycle state. Independent review must decide whether MULTIPLE_CURRENT_REVISIONS is a justified derived invariant, belongs to AC-002, or is an unsupported overreach.",
+      "acceptance": "NOT_ISSUED",
+      "independent_auditor_verdict": "NOT_ISSUED"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+# NCVES AC-001 — Independent oracle candidate v0.1
+
+Classification: NON-NORMATIVE ENGINEERING EVIDENCE
+Status: IMPLEMENTED / CI AND INDEPENDENT REVIEW PENDING
+NCVES acceptance: NOT ISSUED
+
+## Scope
+
+- Case: NCVES-RM-AC-001
+- Requirement: NCGS-AC-001
+- SUT: `ncves.engine.ncgs_conformance.validate_contract_index`
+- Original SUT regression method: `NCGSTraceabilityAndIdentityTests.test_contract_index_rejects_duplicate_revision_and_multiple_current`
+- Independent oracle: `ncves.independent_oracles.ac001_contract_index.independent_contract_index_errors`
+- Differential tests: `ncves/tests/test_ac001_independent_oracle.py` (6 tests)
+
+## Independence design
+
+The oracle is implemented in a separate module and imports no production SUT code. It uses sorted grouping for duplicate identity pairs and Counter aggregation for current-record counts. The production implementation uses a seen-pair set and a per-contract increment loop. The differential tests execute the SUT and compare its output with the independently calculated oracle output.
+
+## Exact registered test vector
+
+```python
+records = [
+    {"contract_id": "C-1", "revision": "1.0", "is_current_revision": True},
+    {"contract_id": "C-1", "revision": "1.0", "is_current_revision": True},
+    {"contract_id": "C-1", "revision": "2.0", "is_current_revision": True},
+]
+```
+
+Expected error set:
+- `DUPLICATE_CONTRACT_REVISION:C-1:1.0`
+- `MULTIPLE_CURRENT_REVISIONS:C-1`
+
+The oracle also checks non-current duplicates, distinct current revisions, literal-boolean semantics, missing identity fields and input-order invariance.
+
+## Source-mapping issue requiring independent review
+
+The exact NCGS source snapshot blob is `2eab2b84e087d60aba96e736aa000d7ae119d95d`.
+
+- §11.2, lines 383-386: contract index includes current revision and lifecycle state.
+- §8.1, line 266: each contract has exactly one current lifecycle state.
+- Acceptance criteria, lines 588-589: NCGS-AC-001 says each contract has a unique stable ID and revision; NCGS-AC-002 separately says each contract has one current lifecycle state.
+
+The existing AC-001 test method additionally asserts that multiple current revisions are invalid. The cited AC-001 sentence does not explicitly state that invariant. The independent review must determine whether this is a justified derived invariant, whether it belongs under AC-002, or whether the current AC-001 test overreaches its source mapping. No verdict is preselected.
+
+## Current boundary
+
+This oracle candidate does not change the frozen register, normative source, production SUT, or runner. It is not counted as an independent oracle result until CI evidence and a read-only independent review are complete. No NCVES acceptance or owner approval is inferred.
