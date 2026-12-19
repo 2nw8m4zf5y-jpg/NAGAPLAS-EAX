@@ -2656,7 +2656,7 @@
     "ncves/tests/test_candidate_register_integrity.py": "577d9b5e883d87dfb7feade73d98ce439c9a05e2",
     "ncves/roadmap-rev03/test_level2_artifact_replay.py": "adab0ac6edf75d53f3a68942288f952d59cd16e9",
     "ncves/roadmap-rev03/test_level3_oracle_boundary.py": "b56f10b3f5b775a6ee8e2f11ceb1bf2cbdcd5dc4",
-    "ncves/roadmap-rev03/test_auditor_provenance.py": "c24733c48af8bd742d300946747bf3243bd883cb"
+    "ncves/roadmap-rev03/test_auditor_provenance.py": "069ff8d45da6c9db598b209eec8503ef84ff20d4"
   },
   "execution_configuration_source_pins": {
     "ncves/roadmap-rev03/sources/SRC-NCVES-REV03-REV0.3.3.md": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
