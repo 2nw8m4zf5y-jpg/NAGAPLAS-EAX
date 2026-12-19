@@ -32,7 +32,8 @@
         },
         "principal_id": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{1,127}$"
         },
         "role": {
           "enum": [
@@ -68,7 +69,8 @@
           "uniqueItems": true,
           "items": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{1,127}$"
           }
         }
       }
@@ -81,6 +83,7 @@
         "trust_root_id",
         "revision",
         "accepted_revisions",
+        "registry_heads",
         "keys"
       ],
       "properties": {
@@ -89,11 +92,13 @@
         },
         "trust_root_id": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{1,127}$"
         },
         "revision": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "maximum": 9007199254740991
         },
         "accepted_revisions": {
           "type": "array",
@@ -101,7 +106,8 @@
           "uniqueItems": true,
           "items": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "maximum": 9007199254740991
           }
         },
         "keys": {
@@ -109,6 +115,16 @@
           "minItems": 1,
           "items": {
             "$ref": "#/$defs/key"
+          }
+        },
+        "registry_heads": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{1,127}$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
           }
         }
       }
@@ -146,11 +162,13 @@
         "event_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 128
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{1,127}$"
         },
         "case_id": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{1,127}$"
         },
         "stage": {
           "enum": [
@@ -164,7 +182,8 @@
         },
         "actor_principal_id": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{1,127}$"
         },
         "actor_role": {
           "enum": [
@@ -185,7 +204,8 @@
         },
         "trust_root_revision": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "maximum": 9007199254740991
         },
         "source_commit_sha": {
           "type": "string",
@@ -193,7 +213,8 @@
         },
         "manifest_revision": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
         },
         "manifest_blob_sha": {
           "type": "string",
@@ -213,7 +234,8 @@
         },
         "sequence": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "maximum": 6
         },
         "previous_event_hash": {
           "type": "string",

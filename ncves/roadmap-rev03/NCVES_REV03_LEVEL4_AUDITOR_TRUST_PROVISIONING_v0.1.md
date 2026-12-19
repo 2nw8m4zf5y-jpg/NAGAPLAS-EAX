@@ -22,6 +22,8 @@ The verifier reads only these environment inputs:
 - `NCVES_AUDITOR_TRUST_ROOT_SHA256`: canonical SHA-256 digest pinned independently of the Engineering source tree.
 - `NCVES_AUDITOR_EVIDENCE_REGISTRY_PATH`: path to a separate Auditor evidence-registry checkout, outside the Engineering checkout.
 
+The trust-root manifest includes `registry_heads`, a per-case final event hash. The verifier compares each observed chain head with this externally pinned checkpoint, so deleting the tail or entire chain is rejected. Every registry append requires a new trust-root revision and an independently re-pinned digest (or an equivalent separately trusted monotonic checkpoint). The accepted revision list must be monotonic and cannot include a future revision.
+
 The private signing key must remain under the Auditor's control. It must never be placed in NAGAPLAS-EAX, the Engineering workflow, or the GitHub Actions environment.
 
 ## Required owner provisioning before production acceptance

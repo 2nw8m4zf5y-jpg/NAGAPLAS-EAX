@@ -55,7 +55,7 @@ def load_trust_root(raw: str | bytes, expected_sha256: str) -> dict[str, Any]:
         raise TrustValidationError("externally pinned trust-root SHA-256 missing or malformed")
     try: root = json.loads(raw)
     except (TypeError, json.JSONDecodeError) as exc: raise TrustValidationError("trust-root JSON malformed") from exc
-    if not isinstance(root, dict) or set(root) != {"schema_revision", "trust_root_id", "revision", "accepted_revisions", "keys"}:
+    if not isinstance(root, dict) or set(root) != {"schema_revision", "trust_root_id", "revision", "accepted_revisions", "registry_heads", "keys"}:
         raise TrustValidationError("trust root has missing or unexpected fields")
     if sha256_hex(canonical_json_bytes(root)) != expected_sha256:
         raise TrustValidationError("trust-root digest differs from externally pinned SHA-256")
@@ -65,8 +65,15 @@ def load_trust_root(raw: str | bytes, expected_sha256: str) -> dict[str, Any]:
         raise TrustValidationError("trust-root revision must be positive")
     revisions = root.get("accepted_revisions")
     if (not isinstance(revisions, list) or not revisions or any(type(x) is not int or x < 1 for x in revisions)
-            or len(set(revisions)) != len(revisions) or root["revision"] not in revisions):
+            or len(set(revisions)) != len(revisions) or root["revision"] not in revisions
+            or any(x > root["revision"] for x in revisions) or max(revisions) != root["revision"]):
         raise TrustValidationError("accepted_revisions must uniquely include current revision")
+    heads = root.get("registry_heads")
+    if not isinstance(heads, dict):
+        raise TrustValidationError("registry_heads must be a case-to-event-hash object")
+    for case_id, digest in heads.items():
+        if not isinstance(case_id, str) or not case_id.isascii() or not case_id or not isinstance(digest, str) or not HEX64.fullmatch(digest):
+            raise TrustValidationError("registry_heads contains a malformed case ID or event hash")
     keys = root.get("keys")
     if not isinstance(keys, list) or not keys: raise TrustValidationError("trust root has no keys")
     seen = set()
@@ -144,7 +151,8 @@ def validate_auditor_events(tests, events, *, expected_source_commit_sha, expect
         elif eid in seen: errors.append(f"{p}: duplicate event_id")
         else: seen.add(eid)
         if event.get("schema_revision") != SCHEMA_REVISION: errors.append(f"{p}: schema revision mismatch")
-        if event.get("trust_root_id") != trust_root["trust_root_id"] or event.get("trust_root_revision") not in trust_root["accepted_revisions"]:
+        if (event.get("trust_root_id") != trust_root["trust_root_id"] or type(event.get("trust_root_revision")) is not int
+                or event.get("trust_root_revision") not in trust_root["accepted_revisions"]):
             errors.append(f"{p}: trust-root identity/revision not accepted")
         if event.get("source_commit_sha") != expected_source_commit_sha: errors.append(f"{p}: source commit mismatch")
         if event.get("manifest_revision") != expected_manifest_revision or event.get("manifest_blob_sha") != expected_manifest_blob_sha:
@@ -212,15 +220,25 @@ def validate_auditor_events(tests, events, *, expected_source_commit_sha, expect
             except TrustValidationError as exc: errors.append(f"{p}: event hash invalid: {exc}")
             seq += 1
         case_stages[case], heads[case] = stages, prev
+    pinned_heads = trust_root["registry_heads"]
+    for case, actual_head in case_heads.items():
+        if pinned_heads.get(case) != actual_head:
+            errors.append(f"case {case}: final event hash differs from externally pinned registry head (tail truncation or rollback)")
+    for case in pinned_heads:
+        if case not in case_heads:
+            errors.append(f"case {case}: externally pinned registry head has no event chain (complete-chain deletion)")
     if errors: return empty_lifecycle(len(assigned), "REJECTED_FAIL_CLOSED", errors, len(events))
     counts = {key:0 for key in COUNTER_KEYS}
     mapping = dict(zip(AUDITOR_STAGES, COUNTER_KEYS))
     for stages in case_stages.values():
         for stage in stages: counts[mapping[stage]] += 1
+    accepted_cases = sum("INDEPENDENTLY_ACCEPTED" in stages for stages in case_stages.values())
+    status = ("VERIFIED_EXTERNAL_ATTESTATION" if assigned and accepted_cases == len(assigned)
+              else "PARTIAL_EXTERNAL_ATTESTATION" if events else "CONFIGURED_NO_EVIDENCE")
     return {"cases_assigned_to_auditor_oracle_authority_count":len(assigned), **counts,
-            "auditor_trust_model_status":"VERIFIED_EXTERNAL_ATTESTATION" if events else "CONFIGURED_NO_EVIDENCE",
-            "auditor_evidence_errors":[],"auditor_evidence_record_count":len(events),
-            "owner_acceptance_count":owner_count,"case_chain_heads":heads}
+            "auditor_trust_model_status":status,"auditor_evidence_errors":[],
+            "auditor_evidence_record_count":len(events),"owner_acceptance_count":owner_count,
+            "case_chain_heads":heads}
 
 def load_production_context(repo_root: Path):
     raw, pinned, registry_path = (os.environ.get("NCVES_AUDITOR_TRUST_ROOT_JSON"),
@@ -239,7 +257,9 @@ def load_production_context(repo_root: Path):
         events = json.loads(events_file.read_text(encoding="utf-8"))
         if not isinstance(events, list): raise TrustValidationError("registry events.json must be an array")
         artifacts = {}
+        if len(events) > 1500: raise TrustValidationError("Auditor registry exceeds the 1500-event bound")
         for event in events:
+            if not isinstance(event, dict): raise TrustValidationError("Auditor registry contains a non-object event")
             digest, locator = event.get("evidence_sha256"), event.get("evidence_locator")
             if not isinstance(digest, str) or not HEX64.fullmatch(digest) or locator != f"artifacts/{digest}":
                 raise TrustValidationError("registry evidence locator must be artifacts/<sha256>")

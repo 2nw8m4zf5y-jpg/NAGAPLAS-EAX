@@ -39,7 +39,7 @@ def trust_root(auditor,owner=None,revoked_at=None,valid_until="2027-12-31T23:59:
     keys=[key_entry(auditor,"auditor-key-1","auditor-principal-1","INDEPENDENT_AUDITOR",revoked_at,valid_until)]
     if owner: keys.append(key_entry(owner,"owner-key-1","owner-principal-1","OWNER"))
     return {"schema_revision":TRUST_ROOT_SCHEMA_REVISION,"trust_root_id":"NCVES-TEST-ROOT",
-        "revision":1,"accepted_revisions":[1],"keys":keys}
+        "revision":1,"accepted_revisions":[1],"registry_heads":{},"keys":keys}
 
 def signed_event(pair,*,key_id="auditor-key-1",principal="auditor-principal-1",role="INDEPENDENT_AUDITOR",
     stage="AUTHORED",sequence=1,previous=GENESIS_HASH,verdict=None,case="CASE-001",
@@ -66,7 +66,14 @@ def lifecycle_chain(auditor,stages=AUDITOR_STAGES,owner=None,verdict="PASS"):
         events.append(event); artifacts[locator]=payload
     return events,artifacts
 
-def validate(events,artifacts,root):
+def validate(events,artifacts,root,pin_heads=True):
+    root=dict(root)
+    if pin_heads:
+        heads={}
+        for event in events:
+            if isinstance(event,dict) and isinstance(event.get("case_id"),str):
+                heads[event["case_id"]]=event_hash(event)
+        root["registry_heads"]=heads
     loaded=load_trust_root(json.dumps(root),sha256_hex(canonical_json_bytes(root)))
     return validate_auditor_events(TESTS,events,expected_source_commit_sha=SOURCE,
         expected_manifest_revision="2.29",expected_manifest_blob_sha=MANIFEST,
@@ -79,8 +86,8 @@ class AuditorLifecycleTests(unittest.TestCase):
     def setUp(self):
         self.auditor,self.owner=KeyPair(7),KeyPair(9); self.root=trust_root(self.auditor,self.owner)
     def tearDown(self): self.auditor.close(); self.owner.close()
-    def assert_rejected(self,events,artifacts=None,root=None):
-        result=validate(events,artifacts or {},self.root if root is None else root)
+    def assert_rejected(self,events,artifacts=None,root=None,pin_heads=True):
+        result=validate(events,artifacts or {},self.root if root is None else root,pin_heads=pin_heads)
         self.assertEqual(result["auditor_trust_model_status"],"REJECTED_FAIL_CLOSED")
         self.assertTrue(result["auditor_evidence_errors"])
         for key in ("independent_oracle_authored_count","independent_oracle_executed_count",
@@ -122,6 +129,8 @@ class AuditorLifecycleTests(unittest.TestCase):
         events,artifacts=lifecycle_chain(self.auditor,stages=("AUTHORED","EXECUTED"))
         fork=[dict(x) for x in events]; fork[1]["previous_event_hash"]="f"*64
         self.assert_rejected(fork,artifacts); self.assert_rejected(events[1:],artifacts)
+        pinned=dict(self.root); pinned["registry_heads"]={"CASE-001":event_hash(events[-1])}
+        self.assert_rejected(events[:-1],artifacts,pinned,pin_heads=False)
     def test_11_cross_case_substitution(self):
         events,artifacts=lifecycle_chain(self.auditor,stages=("AUTHORED",)); events[0]["case_id"]="CASE-999"
         self.assert_rejected(events,artifacts)
@@ -158,8 +167,9 @@ class AuditorLifecycleTests(unittest.TestCase):
             registry=Path(temp); (registry/"artifacts").mkdir()
             (registry/"events.json").write_text(json.dumps(events),encoding="utf-8")
             for locator,payload in artifacts.items(): (registry/locator).write_bytes(payload)
-            env={"NCVES_AUDITOR_TRUST_ROOT_JSON":json.dumps(self.root),
-                "NCVES_AUDITOR_TRUST_ROOT_SHA256":sha256_hex(canonical_json_bytes(self.root)),
+            pinned_root=dict(self.root); pinned_root["registry_heads"]={"CASE-001":event_hash(events[-1])}
+            env={"NCVES_AUDITOR_TRUST_ROOT_JSON":json.dumps(pinned_root),
+                "NCVES_AUDITOR_TRUST_ROOT_SHA256":sha256_hex(canonical_json_bytes(pinned_root)),
                 "NCVES_AUDITOR_EVIDENCE_REGISTRY_PATH":str(registry)}
             with patch.dict(os.environ,env,clear=True):
                 result=lifecycle_from_environment(TESTS,Path.cwd(),source_commit_sha=SOURCE,
@@ -175,7 +185,33 @@ class AuditorLifecycleTests(unittest.TestCase):
                 manifest_revision="2.29",manifest_blob_sha=MANIFEST,register_blob_sha=REGISTER)
         self.assertEqual(result["auditor_trust_model_status"],"INVALID_REGISTRY_FAIL_CLOSED")
         self.assertTrue(all(result[k]==0 for k in COUNTER_KEYS))
-    def test_22_canonicalization_rejects_float(self):
+    def test_22_partial_lifecycle_is_reported_as_partial_not_fully_verified(self):
+        events,artifacts=lifecycle_chain(self.auditor,stages=("AUTHORED",))
+        result=validate(events,artifacts,self.root)
+        self.assertEqual(result["auditor_trust_model_status"],"PARTIAL_EXTERNAL_ATTESTATION")
+        self.assertEqual(result["independent_oracle_authored_count"],1)
+        self.assertEqual(result["independently_accepted_count"],0)
+    def test_23_future_trust_root_revisions_are_rejected(self):
+        root=dict(self.root); root["accepted_revisions"]=[1,2]
+        with self.assertRaises(TrustValidationError):
+            load_trust_root(json.dumps(root),sha256_hex(canonical_json_bytes(root)))
+    def test_24_boolean_trust_root_revision_is_rejected(self):
+        events,artifacts=lifecycle_chain(self.auditor,stages=("AUTHORED",))
+        events[0]["trust_root_revision"]=True
+        self.assert_rejected(events,artifacts)
+    def test_25_non_object_registry_event_fails_closed_without_crashing(self):
+        with tempfile.TemporaryDirectory(prefix="ncves-invalid-registry-") as temp:
+            registry=Path(temp); (registry/"artifacts").mkdir()
+            (registry/"events.json").write_text("[null]",encoding="utf-8")
+            env={"NCVES_AUDITOR_TRUST_ROOT_JSON":json.dumps(self.root),
+                "NCVES_AUDITOR_TRUST_ROOT_SHA256":sha256_hex(canonical_json_bytes(self.root)),
+                "NCVES_AUDITOR_EVIDENCE_REGISTRY_PATH":str(registry)}
+            with patch.dict(os.environ,env,clear=True):
+                result=lifecycle_from_environment(TESTS,Path.cwd(),source_commit_sha=SOURCE,
+                    manifest_revision="2.29",manifest_blob_sha=MANIFEST,register_blob_sha=REGISTER)
+        self.assertEqual(result["auditor_trust_model_status"],"INVALID_REGISTRY_FAIL_CLOSED")
+        self.assertTrue(all(result[k]==0 for k in COUNTER_KEYS))
+    def test_26_canonicalization_rejects_float(self):
         with self.assertRaises(TrustValidationError): canonical_json_bytes({"float":1.5})
 
 if __name__=="__main__": unittest.main()

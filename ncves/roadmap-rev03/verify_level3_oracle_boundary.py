@@ -113,7 +113,7 @@ def summarize_oracle_coverage(
     result["auditor_evidence_record_count"] = lifecycle.get("auditor_evidence_record_count", 0)
     result["auditor_evidence_errors"] = lifecycle.get("auditor_evidence_errors", [])
     result["owner_acceptance_count"] = lifecycle.get("owner_acceptance_count", 0)
-    if status == "VERIFIED_EXTERNAL_ATTESTATION":
+    if status in {"PARTIAL_EXTERNAL_ATTESTATION", "VERIFIED_EXTERNAL_ATTESTATION"}:
         for key in COUNTER_KEYS:
             result[key] = lifecycle.get(key, 0)
     return result
