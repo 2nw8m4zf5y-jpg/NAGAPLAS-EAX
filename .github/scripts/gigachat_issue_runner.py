@@ -2771,7 +2771,7 @@ def semantic_case_output_issues(answer_text, files, issue_body=""):
             issues.append("SEMANTIC_CASE_CITATION_INCLUDES_NONCANONICAL_SOURCE:" + atom_id)
             continue
         required_citation = re.search(
-            r"(?im)^REQUIRED_EXACT_CITATION:\\s*(PART-\\d{3}\\.md):(\\d+)-(\\d+)\\s*$",
+            r"(?im)^REQUIRED_EXACT_CITATION:\s*(PART-\d{3}\.md):(\d+)-(\d+)\s*$",
             issue_body or ""
         )
         if required_citation:
@@ -2791,7 +2791,7 @@ def semantic_case_output_issues(answer_text, files, issue_body=""):
         if not quote_key or (quote_key not in cited_key and quote_key not in canonical_key):
             issues.append("SEMANTIC_CASE_QUOTE_NOT_IN_CITED_RANGE:" + atom_id)
         require_full_range_quote = re.search(
-            r"(?im)^REQUIRE_FULL_RANGE_QUOTE:\\s*true\\s*$",
+            r"(?im)^REQUIRE_FULL_RANGE_QUOTE:\s*true\s*$",
             issue_body or ""
         ) is not None
         if require_full_range_quote and quote_key != cited_key:
