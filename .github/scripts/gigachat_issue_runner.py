@@ -527,7 +527,7 @@ def contract_output_issues(answer_text, files):
                 section_ids = list(id_line_pattern.finditer(section))
             if not section_ids:
                 explicitly_empty = re.search(
-                    r"(?im)^\s*(?:Найдено не было|Не выявлено|Нет(?:\s+finding(?:s)?)?|No findings|None)\.?\s*$",
+                    r"(?im)^\s*(?:Найдено не было|Не выявлено|Не обнаружено|Не обнаружены|Нет(?:\s+finding(?:s)?)?|No findings|None)\.?\s*$",
                     section
                 )
                 if explicitly_empty:

@@ -1852,16 +1852,16 @@ class ContractOutputGateTests(unittest.TestCase):
         answer = "\n".join([
             "## FINDINGS",
             "### BLOCKER FINDINGS",
-            "Найдено не было.",
+            "Не обнаружено.",
             "### MAJOR FINDINGS",
             "1. **ID: C02-M01**",
             "Описание: Проверяемое замечание.",
             "Ссылка: PART-001.md:0001-0001",
             "ЦИТАТА: «Source evidence.»",
             "### MINOR FINDINGS",
-            "Найдено не было.",
+            "Не обнаружено.",
             "### OBSERVATION FINDINGS",
-            "Найдено не было."
+            "Не обнаружено."
         ])
         self.assertEqual([], runner.contract_output_issues(
             answer, [("PART-001.md", "0001 | Source evidence.")]
@@ -1878,9 +1878,9 @@ class ContractOutputGateTests(unittest.TestCase):
             "Ссылка: PART-001.md:0001-0001",
             "ЦИТАТА: «Source evidence.»",
             "### MINOR FINDINGS",
-            "Найдено не было.",
+            "Не обнаружено.",
             "### OBSERVATION FINDINGS",
-            "Найдено не было."
+            "Не обнаружено."
         ])
         issues = runner.contract_output_issues(
             answer, [("PART-001.md", "0001 | Source evidence.")]
