@@ -347,7 +347,7 @@ class AuditorLifecycleTests(unittest.TestCase):
             root["keys"].append(key_entry(rotated,"auditor-key-rotation",
                 "auditor-principal-1","INDEPENDENT_AUDITOR",introduced_revision=2))
             loaded=load_trust_root(json.dumps(root),sha256_hex(canonical_json_bytes(root)))
-            self.assertEqual(len(loaded["keys"]),2)
+            self.assertEqual(len(loaded["keys"]),3)
         finally:
             rotated.close()
 
