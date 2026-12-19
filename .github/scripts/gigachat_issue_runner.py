@@ -2713,8 +2713,37 @@ def locator_review_output_issues(answer_text, files, issue_body=""):
     acceptance_values = re.findall(r"(?im)^NCVES_CASE_ACCEPTANCE:[ \t]*([^\r\n]*)$", text)
     if len(acceptance_values) == 1 and acceptance_values[0].strip() != "NOT_ISSUED":
         issues.append("LOCATOR_REVIEW_CANNOT_GRANT_NCVES_ACCEPTANCE")
+    observation_values = re.findall(r"(?im)^CONTROL_OBSERVATION:[ \t]*([^\r\n]*)$", text)
+    if len(observation_values) == 1:
+        observation = observation_values[0]
+        if "BLOCKED" not in observation or "FROZEN_SCENARIO_SOURCE_TRIGGER_MISMATCH" not in observation:
+            issues.append("LOCATOR_REVIEW_CONTROL_OBSERVATION_MISMATCH")
+    owner_scope_values = re.findall(r"(?im)^OWNER_DECISION_SCOPE:[ \t]*([^\r\n]*)$", text)
+    if len(owner_scope_values) == 1:
+        owner_scope = owner_scope_values[0].upper()
+        if "CR_ACCEPTED" not in owner_scope or "SUCCESSOR_CANDIDATE_NOT_APPROVED" not in owner_scope:
+            issues.append("LOCATOR_REVIEW_OWNER_DECISION_SCOPE_INCOMPLETE")
     return list(dict.fromkeys(issues))
 
+
+def locator_review_repair_prompt(initial_report, issues, user_text):
+    """Ask GigaChat to repair only formatting, citations and required fields, preserving findings."""
+    issue_lines = "\n".join("- " + str(issue) for issue in issues)
+    return (
+        "REPAIR THE LOCATOR REVIEW REPORT. The previous report failed the strict output gate. "
+        "Preserve its evidence-based semantic findings; do not invent or broaden conclusions. "
+        "Return the complete report with the exact nine required H2 headings, bounded path:line-line citations "
+        "for every transmitted file, and all seven verdict fields exactly once. "
+        "The field line CONTROL_OBSERVATION must state BLOCKED — FROZEN_SCENARIO_SOURCE_TRIGGER_MISMATCH. "
+        "The field line OWNER_DECISION_SCOPE must state CR_ACCEPTED / SUCCESSOR_CANDIDATE_NOT_APPROVED. "
+        "The field line NCVES_CASE_ACCEPTANCE must be exactly NOT_ISSUED. "
+        "Use one enum token only on enum field lines; put explanations in the preceding sections. "
+        "Do not say that no locator semantic verdict was issued if you provide LOCATOR_SEMANTIC_VERDICT; "
+        "formal NCVES acceptance remains NOT_ISSUED. Keep the report under 1,200 words.\n\n"
+        "VALIDATION ISSUES:\n" + issue_lines + "\n\n"
+        "PREVIOUS REPORT TO REPAIR (preserve findings):\n" + str(initial_report) + "\n\n"
+        "ORIGINAL ISSUE AND EXACT TRANSMITTED EVIDENCE (for citations):\n" + str(user_text)
+    )
 
 def locator_review_quality_issues(answer_text, finish_reason, files, issue_body=""):
     """Reject incomplete locator reviews, including reports without explicit verdict fields."""
@@ -3373,6 +3402,39 @@ def main():
             raise ValueError("IMPLEMENTATION_REVIEW_QUALITY_GATE: " + "; ".join(review_issues))
     if mode == "locator_semantic_review":
         review_issues = locator_review_quality_issues(answer_text, initial_finish_reason, files, issue_body)
+        if review_issues and initial_finish_reason == "stop":
+            repair_user_text = locator_review_repair_prompt(answer_text, review_issues, user_text)
+            repair_prompt_tokens = count_tokens(access, model, system_prompt + "\n\n" + repair_user_text, tls)
+            if repair_prompt_tokens is not None and repair_prompt_tokens <= MAX_PROMPT_TOKENS:
+                repair_answer_data = request_json(
+                    f"{GIGA}/v1/chat/completions", "POST",
+                    {"model": model, "messages": [{"role": "system", "content": system_prompt},
+                                                  {"role": "user", "content": repair_user_text}],
+                     "stream": False, "temperature": 0.1, "max_tokens": MAX_CONTRACT_OUTPUT_TOKENS, "repetition_penalty": 1},
+                    {"Authorization": f"Bearer {access}"}, tls, timeout=180
+                )
+                repair_choices = repair_answer_data.get("choices") or []
+                repair_answer = (repair_choices[0].get("message") or {}).get("content", "").strip() if repair_choices else ""
+                repair_finish_reason = repair_choices[0].get("finish_reason") if repair_choices else None
+                repair_usage = repair_answer_data.get("usage") or {}
+                repair_issues = locator_review_quality_issues(repair_answer, repair_finish_reason, files, issue_body)
+                if repair_answer and not repair_issues:
+                    answer_text = repair_answer
+                    initial_finish_reason = repair_finish_reason
+                    usage_first = {"initial": usage_first, "repair": repair_usage}
+                    review_issues = []
+                else:
+                    write_contract_failure_diagnostics(
+                        number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
+                        answer_text, initial_finish_reason, usage_first,
+                        review_issues + ["LOCATOR_REVIEW_REPAIR_FAILED"] + repair_issues,
+                        repair_answer, repair_finish_reason, repair_usage,
+                        {"strategy":"one_shot_locator_report_repair","repair_prompt_tokens":repair_prompt_tokens,
+                         "initial_validation_issues":review_issues,"repair_validation_issues":repair_issues}
+                    )
+                    raise ValueError("LOCATOR_REVIEW_QUALITY_GATE: repair failed: " + "; ".join(review_issues + repair_issues))
+            else:
+                review_issues.append("LOCATOR_REVIEW_REPAIR_PROMPT_EXCEEDS_LIMIT")
         if review_issues:
             write_contract_failure_diagnostics(
                 number, token, marker, source_repo, sha, ref, model, files, prompt_tokens,
