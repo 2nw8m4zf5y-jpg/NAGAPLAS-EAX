@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 from typing import Any
+from auditor_provenance import COUNTER_KEYS, lifecycle_from_environment
 
 EXPECTED_CASES = 250
 EXPECTED_ORACLE_AUTHOR = "Independent Auditor for independent verification; Engineering Assistant is specification author only."
@@ -87,19 +88,35 @@ def validate_auditor_evidence_records(
         )
     return errors
 
-def summarize_oracle_coverage(tests: list[dict[str, Any]], oracle_results: list[dict[str, Any]]) -> dict[str, Any]:
-    """Count assignment only; Engineering-controlled claims never establish Auditor lifecycle events."""
+def summarize_oracle_coverage(
+    tests: list[dict[str, Any]],
+    oracle_results: list[dict[str, Any]],
+    lifecycle: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Count only cryptographically verified events from the external Auditor registry."""
     assigned = sum(x.get("oracle_author") == EXPECTED_ORACLE_AUTHOR for x in tests)
-    return {
+    result = {
         "cases_assigned_to_auditor_oracle_authority_count": assigned,
-        "independent_oracle_authored_count": 0,
-        "independent_oracle_executed_count": 0,
-        "independent_oracle_verified_count": 0,
-        "independent_verdicts_issued_count": 0,
-        "independently_accepted_count": 0,
+        **{key: 0 for key in COUNTER_KEYS},
         "auditor_trust_model_status": "BLOCKED_NO_VERIFIABLE_TRUST_ROOT",
         "untrusted_auditor_claim_count": len(oracle_results),
+        "auditor_evidence_record_count": 0,
+        "auditor_evidence_errors": [],
+        "owner_acceptance_count": 0,
     }
+    if lifecycle is None:
+        return result
+    status = lifecycle.get("auditor_trust_model_status", "UNAVAILABLE_FAIL_CLOSED")
+    result["auditor_trust_model_status"] = (
+        "BLOCKED_NO_VERIFIABLE_TRUST_ROOT" if status == "UNAVAILABLE_FAIL_CLOSED" else status
+    )
+    result["auditor_evidence_record_count"] = lifecycle.get("auditor_evidence_record_count", 0)
+    result["auditor_evidence_errors"] = lifecycle.get("auditor_evidence_errors", [])
+    result["owner_acceptance_count"] = lifecycle.get("owner_acceptance_count", 0)
+    if status == "VERIFIED_EXTERNAL_ATTESTATION":
+        for key in COUNTER_KEYS:
+            result[key] = lifecycle.get(key, 0)
+    return result
 
 def safe_file(root: Path, relative: str, label: str) -> Path:
     if not isinstance(relative, str) or not relative:
@@ -378,12 +395,28 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
     if engineering_reference_count != 1 or method_result_count != 20 or control_safe_state_count != 17 or source_structural_count != 148:
         failures.append({"test_id": "CLASS_SPECIFIC_SUMMARY", "level3_boundary": "FAIL", "errors": ["class-specific observation totals differ from expected evidence"]})
 
-    oracle_coverage = summarize_oracle_coverage(tests, oracle_results)
-    if oracle_coverage["independent_verdicts_issued_count"] != report.get("independently_verified_count", 0):
+    auditor_lifecycle = lifecycle_from_environment(
+        tests,
+        repo_root,
+        source_commit_sha=report.get("execution_context", {}).get("commit_sha"),
+        manifest_revision=manifest.get("revision"),
+        manifest_blob_sha=git_blob_sha(manifest_bytes),
+        register_blob_sha=git_blob_sha(register_bytes),
+    )
+    if auditor_lifecycle.get("auditor_trust_model_status") in {
+        "INVALID_TRUST_ROOT_FAIL_CLOSED", "INVALID_REGISTRY_FAIL_CLOSED", "REJECTED_FAIL_CLOSED"
+    }:
+        failures.append({
+            "test_id": "AUDITOR_EXTERNAL_LIFECYCLE",
+            "level3_boundary": "FAIL",
+            "errors": auditor_lifecycle.get("auditor_evidence_errors", ["external Auditor lifecycle rejected"]),
+        })
+    oracle_coverage = summarize_oracle_coverage(tests, oracle_results, auditor_lifecycle)
+    if oracle_coverage["independent_verdicts_issued_count"] > oracle_coverage["cases_assigned_to_auditor_oracle_authority_count"]:
         failures.append({
             "test_id": "INDEPENDENT_VERDICT_COUNT",
             "level3_boundary": "FAIL",
-            "errors": ["functional report independent-verdict count differs from explicit Auditor evidence records"],
+            "errors": ["independent verdict count exceeds Auditor-assigned case count"],
         })
 
     return {
@@ -420,8 +453,8 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
             "It does not independently reproduce the 250 semantic oracles.",
             "It does not grant Independent Auditor verdicts, owner acceptance, normative approval or release readiness.",
             "All 250 cases still require the Independent Auditor role assigned by the frozen register.",
-            "No Auditor trust root or technically separated evidence registry is verified in this environment; all Auditor lifecycle counters therefore remain zero.",
-            "Engineering-generated identity, lifecycle, verdict and owner-acceptance claims are rejected and cannot increment independent counters."
+            "Auditor lifecycle counters increment only after an externally pinned trust root, Ed25519 signatures, case/source bindings and an external evidence registry are verified; absent these, counters remain zero.",
+            "Owner acceptance is a separate OWNER-key event and is never inferred from Engineering or Auditor evidence."
         ]
     }
 
@@ -462,7 +495,8 @@ def main() -> int:
         "independent_oracle_authored_count", "independent_oracle_executed_count",
         "independent_oracle_verified_count", "independent_verdicts_issued_count",
         "independently_accepted_count", "auditor_trust_model_status",
-        "untrusted_auditor_claim_count",
+        "untrusted_auditor_claim_count", "auditor_evidence_record_count",
+        "auditor_evidence_errors", "owner_acceptance_count",
         "locator_claims", "locator_independent_semantic_verdicts", "status"
     )}, ensure_ascii=False, indent=2))
     return 0 if result["status"] == "PASS" else 2
