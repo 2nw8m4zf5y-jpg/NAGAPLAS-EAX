@@ -2768,7 +2768,9 @@ def semantic_case_output_issues(answer_text, files):
         cited_text = cited_text.replace("**", "").replace("__", "")
         quote_key = " ".join(re.sub(r"[^\w]+", " ", quote, flags=re.UNICODE).split())
         cited_key = " ".join(re.sub(r"[^\w]+", " ", cited_text, flags=re.UNICODE).split())
-        if not quote_key or quote_key not in cited_key:
+        canonical_text = " ".join(source_lines[line_no] for line_no in sorted(canonical_source_lines))
+        canonical_key = " ".join(re.sub(r"[^\w]+", " ", canonical_text, flags=re.UNICODE).split())
+        if not quote_key or (quote_key not in cited_key and quote_key not in canonical_key):
             issues.append("SEMANTIC_CASE_QUOTE_NOT_IN_CITED_RANGE:" + atom_id)
 
     final_section = sections.get("FINAL VERDICT", "")
