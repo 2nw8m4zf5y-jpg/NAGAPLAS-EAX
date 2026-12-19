@@ -81,3 +81,13 @@ The redundant trailing `.py` entry is removed in this successor commit. The orig
 - GigaChat-2 returned a generic 317-token response without any exact source citation. The quality gate rejected it with `NO_EXACT_SOURCE_CITATIONS`; no report was accepted.
 - Diagnostic artifact ID `17292752151`, ZIP SHA-256 `e199cd990731bf47c12bcd4b4d7764bc19e9d3e1e7035c49ccda6d3d43c74d55`.
 - No findings or no-findings verdict from this attempt are accepted. Runtime tests and independent per-case verdicts remain NOT ISSUED by GigaChat.
+
+
+## 8. GigaChat specialized-adapter review
+
+- Issue #172 / NCVES fallback Run #40 / ID `50446708380` completed SUCCESS on branch commit `a862442aa529b6b7bbce9380a5b9f595f770ec6d`.
+- Bridge syntax and regression tests: **272 tests passed**, 0 failures.
+- GigaChat-2 received four files: `adapters/dep01.py`, `adapters/ncgs_obligation.py`, `adapters/ncgs_review.py`, and the artifact-integrity review document.
+- GigaChat returned NO FINDINGS for the three specialized adapter modules. This is a bounded source review only; its response did not provide detailed per-function line citations. Runtime tests were not run by GigaChat and no per-case oracle verdicts were issued.
+- The default-main Issue Runner #1353 on the same Issue did not pass Python source files; the fallback Run #40 did pass all four requested files from the feature branch.
+
