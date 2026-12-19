@@ -2733,13 +2733,13 @@ def semantic_case_output_issues(answer_text, files, issue_body=""):
     if len(atom_ids) != len(set(atom_ids)):
         issues.append("SEMANTIC_CASE_DUPLICATE_ATOM_REVIEW")
     citation_pattern = re.compile(r"\b(PART-\d{3}\.md):(\d{1,4})-(\d{1,4})\b")
-    quote_pattern = re.compile(r"(?m)^\s*[-*+]?\s*\*{0,2}ЦИТАТА:\*{0,2}\s*«([^»]+)»\s*$")
+    quote_pattern = re.compile(r"(?m)^\s*[-*+]?\s*(?:\*\*)?ЦИТАТА:(?:\*\*)?\s*«([^»]+)»\s*(?:\*\*)?\s*$")
     for index, atom_match in enumerate(atom_matches):
         atom_id = atom_match.group(1)
         block_end = atom_matches[index + 1].start() if index + 1 < len(atom_matches) else len(atom_section)
         block = atom_section[atom_match.end():block_end]
         statuses = re.findall(
-            r"(?im)^\s*[-*+]?\s*\*{0,2}Status:\*{0,2}\s*(SUPPORTED|CONTRADICTED|INSUFFICIENT)\s*$",
+            r"(?im)^\s*[-*+]?\s*(?:\*\*)?Status:(?:\*\*)?\s*(SUPPORTED|CONTRADICTED|INSUFFICIENT)\s*(?:\*\*)?\s*$",
             block
         )
         citations = list(citation_pattern.finditer(block))
@@ -2848,7 +2848,7 @@ def semantic_case_output_issues(answer_text, files, issue_body=""):
             block_end = atom_matches[atom_matches.index(atom_match) + 1].start() if atom_matches.index(atom_match) + 1 < len(atom_matches) else len(atom_section)
             block = atom_section[atom_match.end():block_end]
             quote_match = quote_pattern.search(block)
-            status_match = re.search(r"(?im)^\s*[-*+]?\s*\*{0,2}Status:\*{0,2}\s*(SUPPORTED|CONTRADICTED|INSUFFICIENT)\s*$", block)
+            status_match = re.search(r"(?im)^\s*[-*+]?\s*(?:\*\*)?Status:(?:\*\*)?\s*(SUPPORTED|CONTRADICTED|INSUFFICIENT)\s*(?:\*\*)?\s*$", block)
             if quote_match and re.search(r"(?<![A-Z])must not(?![A-Z])", quote_match.group(1)) and status_match and status_match.group(1) != "INSUFFICIENT":
                 issues.append("SEMANTIC_CASE_LOWERCASE_MUST_NOT_ATOM_NOT_INSUFFICIENT:" + atom_id)
         if len(verdicts) == 1 and verdicts[0] != "INSUFFICIENT":
