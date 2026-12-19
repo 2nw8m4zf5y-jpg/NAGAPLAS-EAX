@@ -3163,7 +3163,8 @@ Normative/owner acceptance NOT ISSUED
             "0014 | CANONICAL_SOURCE | 5. traceability to dependent requirements and, where verifiable, tests or other evidence;",
             "0015 | CANONICAL_SOURCE | 6. a known lifecycle and approval state.",
             "0016 | CANONICAL_SOURCE | Additional canonical context.",
-            "0017 | DERIVED_ATOMIZATION | Derived metadata."
+            "0017 | DERIVED_ATOMIZATION | Derived metadata.",
+            "0018 | REVIEW_SCOPE | Review-only instruction."
         ])
         issue_body = (
             "REQUIRED_EXACT_CITATION: PART-005.md:0009-0015\n"
