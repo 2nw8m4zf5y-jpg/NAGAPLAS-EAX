@@ -3041,6 +3041,35 @@ Normative/owner acceptance NOT ISSUED
         files = [("PART-004.md", source_line)]
         self.assertEqual([], runner.semantic_case_output_issues(report, files))
 
+    def test_accepts_exact_cg_principle_id_without_inventing_requirement_id(self):
+        source_text = (
+            "Each contract MUST have one bounded subject, one accountable owner role "
+            "and explicit interfaces to neighboring contracts. Separate folders do "
+            "not imply separate authority domains unless the contract index says so."
+        )
+        report = """## CASE IDENTITY
+NCVES-RM-CG-01
+## SOURCE COVERAGE
+PART-006.md
+## ATOM-BY-ATOM REVIEW
+### CG-01
+Status: SUPPORTED
+Citation: PART-006.md:0009-0009
+ЦИТАТА: «Each contract MUST have one bounded subject, one accountable owner role and explicit interfaces to neighboring contracts. Separate folders do not imply separate authority domains unless the contract index says so.»
+Rationale: Exact source statement is reviewed as one governance principle.
+## SEMANTIC ANALYSIS
+Normative strength: MUST; subject: Each contract; actor: accountable owner role; action: have; scope: neighboring contracts.
+## MAPPING AND APPLICABILITY
+CG-01 remains a source principle, not an implementation or acceptance record.
+## FINAL VERDICT
+Overall verdict: SUPPORTED
+## LIMITATIONS
+Runtime tests NOT EXECUTED
+Normative/owner acceptance NOT ISSUED
+"""
+        files = [("PART-006.md", "0009 | CANONICAL_SOURCE | " + source_text)]
+        self.assertEqual([], runner.semantic_case_output_issues(report, files))
+
     def test_normalizes_translated_semantic_labels(self):
         report = self.valid_report()
         report = report.replace("Status: SUPPORTED", "**Статус:** SUPPORTED", 1)
