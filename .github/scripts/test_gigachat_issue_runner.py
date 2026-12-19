@@ -3052,7 +3052,7 @@ class SourceRevisionPinTests(unittest.TestCase):
     def test_external_repository_still_fetches_explicit_ref_without_source_commit(self):
         external = "2nw8m4zf5y-jpg/Bimob"
         with patch.object(runner.subprocess, "run") as run:
-            run.side_effect = [None, type("Completed", (), {"stdout": "b" * 40})()]
+            run.side_effect = [None, None, type("Completed", (), {"stdout": "b" * 40})()]
             resolved = runner.resolve_source_sha(external, self.REF, self.REPOSITORY)
         self.assertEqual("b" * 40, resolved)
         commands = [call.args[0] for call in run.call_args_list]
