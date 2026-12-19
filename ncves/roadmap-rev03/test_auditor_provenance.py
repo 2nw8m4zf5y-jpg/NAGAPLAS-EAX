@@ -351,4 +351,21 @@ class AuditorLifecycleTests(unittest.TestCase):
         finally:
             rotated.close()
 
+
+    def test_39_principal_id_must_match_canonical_schema_pattern(self):
+        for invalid in ("a", "auditor-principal-1 ", "auditor principal", "auditor\nprincipal"):
+            with self.subTest(principal_id=invalid):
+                root=json.loads(json.dumps(self.root))
+                root["keys"][0]["principal_id"]=invalid
+                with self.assertRaisesRegex(TrustValidationError,"principal_id is malformed"):
+                    load_trust_root(json.dumps(root),sha256_hex(canonical_json_bytes(root)))
+
+    def test_40_allowed_case_ids_must_be_unique_and_canonical(self):
+        for invalid in (["CASE-001","CASE-001"], ["bad case"], ["A"], ["CASE-001", {"malformed": True}]):
+            with self.subTest(allowed_case_ids=invalid):
+                root=json.loads(json.dumps(self.root))
+                root["keys"][0]["allowed_case_ids"]=invalid
+                with self.assertRaisesRegex(TrustValidationError,"allowed_case_ids invalid"):
+                    load_trust_root(json.dumps(root),sha256_hex(canonical_json_bytes(root)))
+
 if __name__=="__main__": unittest.main()

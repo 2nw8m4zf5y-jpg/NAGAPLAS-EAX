@@ -5,6 +5,7 @@ from verify_level2_artifact_replay import (
     validate_manifest_identity,
     validate_fixture_authority_binding,
     validate_evidence_execution_context,
+    validate_report_execution_context,
 )
 
 class Level2ExpectedObservationReplayTests(unittest.TestCase):
@@ -85,7 +86,7 @@ class Level2ExpectedObservationReplayTests(unittest.TestCase):
         context = {"repository": "owner/repo", "ref": "refs/heads/branch", "ref_name": "branch",
                    "commit_sha": "1" * 40, "run_attempt": "1", "host_run_id": "123", "run_id": "ncves-run-001"}
         report = {"run_id": "ncves-run-001", "execution_context": context}
-        row = {"run_id": "ncves-run-001"}
+        row = {"run_id": "ncves-run-001", "execution_id": "ncves-run-001-1-case"}
         evidence = {"run_id": "ncves-run-001", "baseline_commit_sha": "1" * 40,
                     "execution_context": {**context, "execution_id": "ncves-run-001-1-case"}}
         return row, evidence, report
@@ -110,6 +111,31 @@ class Level2ExpectedObservationReplayTests(unittest.TestCase):
         evidence["execution_context"]["run_id"] = "ncves-old-run"
         errors = validate_evidence_execution_context(row, evidence, report)
         self.assertTrue(any("run_id differs" in item for item in errors))
+
+    def test_f018_rejects_mismatched_per_case_execution_id(self):
+        row, evidence, report = self._execution_case()
+        evidence["execution_context"]["execution_id"] = "different-case-execution"
+        errors = validate_evidence_execution_context(row, evidence, report)
+        self.assertTrue(any("execution_id differs" in item for item in errors))
+
+    def test_f018_rejects_report_from_another_host_run_even_when_evidence_matches(self):
+        row, evidence, report = self._execution_case()
+        expected = {key: report["execution_context"][key] for key in
+                    ("repository", "ref", "ref_name", "commit_sha", "host_run_id", "run_attempt")}
+        report["execution_context"]["host_run_id"] = "999"
+        errors = validate_report_execution_context(report, expected)
+        self.assertTrue(any("host_run_id differs from actual host workflow run" in item for item in errors))
+
+    def test_f018_rejects_missing_expected_host_context(self):
+        _, _, report = self._execution_case()
+        errors = validate_report_execution_context(report, {})
+        self.assertEqual(len(errors), 6)
+
+    def test_f018_accepts_exact_report_host_context(self):
+        _, _, report = self._execution_case()
+        expected = {key: report["execution_context"][key] for key in
+                    ("repository", "ref", "ref_name", "commit_sha", "host_run_id", "run_attempt")}
+        self.assertEqual(validate_report_execution_context(report, expected), [])
 
     def test_f018_rejects_missing_report_source_or_run_identity(self):
         row, evidence, report = self._execution_case()

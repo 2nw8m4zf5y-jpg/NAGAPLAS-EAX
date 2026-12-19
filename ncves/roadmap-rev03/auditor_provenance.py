@@ -16,6 +16,7 @@ COUNTER_KEYS = ("independent_oracle_authored_count", "independent_oracle_execute
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 KEY_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{2,127}$")
+PRINCIPAL_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{1,127}$")
 EXPECTED_ORACLE_AUTHOR = "Independent Auditor for independent verification; Engineering Assistant is specification author only."
 
 class TrustValidationError(ValueError):
@@ -103,8 +104,8 @@ def load_trust_root(raw: str | bytes, expected_sha256: str) -> dict[str, Any]:
         seen_key_ids.add(kid)
         if key.get("algorithm") != "Ed25519" or key.get("role") not in ("INDEPENDENT_AUDITOR", "OWNER"):
             raise TrustValidationError(f"{label}: algorithm or role unsupported")
-        if not isinstance(key.get("principal_id"), str) or not key["principal_id"]:
-            raise TrustValidationError(f"{label}: principal missing")
+        if not isinstance(key.get("principal_id"), str) or not PRINCIPAL_ID.fullmatch(key["principal_id"]):
+            raise TrustValidationError(f"{label}: principal_id is malformed or violates the canonical schema pattern")
         principal_id = key["principal_id"]
         prior_role = principal_roles.get(principal_id)
         if prior_role is not None and prior_role != key["role"]:
@@ -127,8 +128,10 @@ def load_trust_root(raw: str | bytes, expected_sha256: str) -> dict[str, Any]:
         if introduced not in revisions:
             raise TrustValidationError(f"{label}: introduced_revision is not an accepted trust-root revision")
         cases = key.get("allowed_case_ids")
-        if not isinstance(cases, list) or not cases or any(not isinstance(x, str) or not x.isascii() or not x for x in cases):
-            raise TrustValidationError(f"{label}: allowed_case_ids invalid")
+        if (not isinstance(cases, list) or not cases
+                or any(not isinstance(x, str) or not PRINCIPAL_ID.fullmatch(x) for x in cases)
+                or len(set(cases)) != len(cases)):
+            raise TrustValidationError(f"{label}: allowed_case_ids invalid or non-canonical")
         start, end = _time(key.get("valid_from"), label), _time(key.get("valid_until"), label)
         if start > end: raise TrustValidationError(f"{label}: reversed key validity interval")
         if key.get("revoked_at") is not None: _time(key["revoked_at"], label)
