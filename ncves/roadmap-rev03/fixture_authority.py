@@ -13,7 +13,7 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 def git_blob_sha(data: bytes) -> str:
-    return hashlib.sha1(f"blob {len(data)}\\0".encode("ascii") + data).hexdigest()
+    return hashlib.sha1(f"blob {len(data)}\0".encode("ascii") + data).hexdigest()
 
 def canonical_json(value: Any) -> bytes:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
@@ -85,7 +85,7 @@ def build_fixture_authority_manifest(register: dict[str, Any], adapter_manifest:
 
 def write_manifest(path: Path, manifest: dict[str, Any]) -> str:
     path.parent.mkdir(parents=True, exist_ok=True)
-    data = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n").encode("utf-8")
+    data = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     with os.fdopen(fd, "wb") as stream:
         stream.write(data); stream.flush(); os.fsync(stream.fileno())
