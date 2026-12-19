@@ -2886,6 +2886,99 @@ class ContractOutputGateTests(unittest.TestCase):
         self.assertTrue(any("не содержит точную ссылку" in issue for issue in issues))
 
 
+class LocatorSemanticReviewOutputTests(unittest.TestCase):
+    def setUp(self):
+        self.files = [
+            ("src/runner.py", "0001 | def run():\n0002 |     return True"),
+            ("src/adapter.py", "0001 | def observe():\n0002 |     return {'safe_state': 'BLOCKED'}"),
+        ]
+        self.issue_body = "Case: NCVES-RM-ADV-01"
+
+    def valid_report(self):
+        return """## CASE IDENTITY
+NCVES-RM-ADV-01
+
+## SOURCE COVERAGE
+src/runner.py:0001-0002
+src/adapter.py:0001-0002
+
+## SOURCE AND FROZEN SCENARIO
+The frozen source/scenario mismatch is preserved.
+
+## CANDIDATE ROADMAP COVERAGE
+The candidate control text is assessed separately from implementation code.
+
+## CONTROL IMPLEMENTATION
+The control checks are implemented and have bounded CI evidence.
+
+## OWNER DECISION SCOPE
+The CR proposal is accepted; the successor candidate is not approved.
+
+## PROVENANCE AND DOCUMENT SYNCHRONIZATION
+The crosswalk and change-request status records are stale.
+
+## LOCATOR VERDICT
+LOCATOR_SEMANTIC_VERDICT: PARTIAL
+CONTROL_IMPLEMENTATION_VERDICT: PASS_WITH_LIMITATIONS
+CONTROL_OBSERVATION: BLOCKED — FROZEN_SCENARIO_SOURCE_TRIGGER_MISMATCH
+OWNER_DECISION_SCOPE: CR_ACCEPTED / SUCCESSOR_CANDIDATE_NOT_APPROVED
+CROSSWALK_PROVENANCE: STALE
+DOCUMENT_STATUS_SYNCHRONIZATION: STALE
+NCVES_CASE_ACCEPTANCE: NOT_ISSUED
+
+## LIMITATIONS
+Independent semantic acceptance has not been issued.
+"""
+
+    def test_complete_locator_review_with_all_verdict_fields_and_citations_passes(self):
+        self.assertEqual(
+            [],
+            runner.locator_review_output_issues(self.valid_report(), self.files, self.issue_body),
+        )
+
+    def test_missing_explicit_verdict_field_is_rejected(self):
+        report = self.valid_report().replace("CROSSWALK_PROVENANCE: STALE\n", "")
+        issues = runner.locator_review_output_issues(report, self.files, self.issue_body)
+        self.assertIn("LOCATOR_REVIEW_REQUIRED_FIELD_MISSING_OR_INVALID:CROSSWALK_PROVENANCE", issues)
+
+    def test_invalid_control_verdict_is_rejected(self):
+        report = self.valid_report().replace(
+            "CONTROL_IMPLEMENTATION_VERDICT: PASS_WITH_LIMITATIONS",
+            "CONTROL_IMPLEMENTATION_VERDICT: PARTIAL",
+        )
+        issues = runner.locator_review_output_issues(report, self.files, self.issue_body)
+        self.assertIn("LOCATOR_REVIEW_REQUIRED_FIELD_MISSING_OR_INVALID:CONTROL_IMPLEMENTATION_VERDICT", issues)
+
+    def test_locator_review_cannot_issue_formal_ncves_acceptance(self):
+        report = self.valid_report().replace(
+            "NCVES_CASE_ACCEPTANCE: NOT_ISSUED",
+            "NCVES_CASE_ACCEPTANCE: ACCEPTED",
+        )
+        issues = runner.locator_review_output_issues(report, self.files, self.issue_body)
+        self.assertIn("LOCATOR_REVIEW_CANNOT_GRANT_NCVES_ACCEPTANCE", issues)
+
+    def test_missing_file_coverage_is_rejected(self):
+        report = self.valid_report().replace("src/adapter.py:0001-0002\n", "")
+        issues = runner.locator_review_output_issues(report, self.files, self.issue_body)
+        self.assertIn("IMPLEMENTATION_REVIEW_FILE_COVERAGE_MISSING:src/adapter.py", issues)
+
+    def test_wrong_case_identity_is_rejected(self):
+        report = self.valid_report().replace("NCVES-RM-ADV-01", "NCVES-RM-ADV-02", 1)
+        issues = runner.locator_review_output_issues(report, self.files, self.issue_body)
+        self.assertIn("LOCATOR_REVIEW_CASE_ID_MISMATCH:NCVES-RM-ADV-01", issues)
+
+    def test_generation_must_stop_normally(self):
+        issues = runner.locator_review_quality_issues(
+            self.valid_report(), "length", self.files, self.issue_body
+        )
+        self.assertTrue(any(x.startswith("LOCATOR_REVIEW_GENERATION_INCOMPLETE") for x in issues))
+
+    def test_locator_review_system_requires_explicit_verdicts(self):
+        self.assertIn("LOCATOR_SEMANTIC_VERDICT", runner.LOCATOR_REVIEW_SYSTEM)
+        self.assertIn("CONTROL_IMPLEMENTATION_VERDICT", runner.LOCATOR_REVIEW_SYSTEM)
+        self.assertIn("NCVES_CASE_ACCEPTANCE: NOT_ISSUED", runner.LOCATOR_REVIEW_SYSTEM)
+
+
 class SourceRevisionPinTests(unittest.TestCase):
     def test_same_repository_uses_exact_workflow_event_sha_without_fetching_branch(self):
         event_sha = "a" * 40
@@ -2960,6 +3053,13 @@ class ModeSelectionTests(unittest.TestCase):
 
     def test_semantic_case_review_mode_is_explicit(self):
         self.assertEqual("semantic_case_review", runner.requested_mode("GIGACHAT_MODE: semantic_case_review"))
+
+    def test_locator_semantic_review_mode_is_explicit(self):
+        self.assertEqual("locator_semantic_review", runner.requested_mode("GIGACHAT_MODE: locator_semantic_review"))
+
+    def test_locator_semantic_review_requires_explicit_file_scope(self):
+        with self.assertRaisesRegex(ValueError, "LOCATOR_SEMANTIC_REVIEW_SCOPE_MISSING"):
+            runner.contract_scope_paths("locator_semantic_review", "GIGACHAT_MODE: locator_semantic_review")
 
     def test_unknown_mode_is_rejected(self):
         with self.assertRaises(ValueError):
