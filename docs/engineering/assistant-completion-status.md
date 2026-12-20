@@ -450,3 +450,15 @@ The initial Run #333 evidence record v0.1 contained five incorrect per-report SH
 - Documents PR #12: OPEN / DRAFT / NOT MERGED; report #023 and addendum #005 read back.
 - EAX archive records 333–335: PERSISTED / READ-BACK VERIFIED.
 - Level 4 remains BLOCKED; no independent Auditor acceptance or Owner acceptance.
+
+
+## NCVES Level 4 live continuation checkpoint — 2026-12-20T12:12:00Z
+
+- Current EAX feature branch: `engineering/ncves-l4-dep01-oracle-fail-closed-20261220`; implementation candidate: `98ef09772b41932e51d980dcfd33e14f6e32df13`; current PR #214 head: `c2c8dfccca7374b010b0abf694e561f89188c5b8`.
+- Compare confirms four documentation/evidence-only commits after the implementation candidate; no production implementation or test source changes after the exact candidate.
+- Full preflight Run #342 / `50605483746` remains bound to exact candidate `98ef097...`, SUCCESS; 261/261 Python, 89/89 registry, 250/250 strict preflight, 250/250 Level-2, 250/250 Level-3, 31/31 F-022, 78/78 manifest pins. Artifact #17356923756 SHA-256 `93670baeb4762ffbad611b0dee63a1ea2b478f09d10996b0f2f95058120d6bbf`.
+- Current PR-head validation Run #52 / `50607599922`, job `156156398612`, SUCCESS on merge commit `e8488833d64dc3f3f5a8fbdc5a54a9c3d12f35fd` for PR head `c2c8dfccca7374b010b0abf694e561f89188c5b8`; 261/261 Python and 89/89 registry tests.
+- This turn updates evidence and handoff pointers only. No A–Z item acceptance criterion is newly satisfied; no item state transition is claimed.
+- Counts remain 306 reconciled: DONE=24, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=277, NOT_APPLICABLE=0.
+- F-023 remains partial; independent semantic verdicts 0/250; locator support 0/17; production trust root not provisioned; Independent Auditor not executed; Owner acceptance not granted. Levels 5–8 remain deferred.
+- No main/protected branch, ruleset, secret, release or deployment was changed.
