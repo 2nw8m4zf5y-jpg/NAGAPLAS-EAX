@@ -94,7 +94,7 @@ class FunctionalRunnerTests(unittest.TestCase):
  def test_exact_case_registry_matches_all_250_frozen_manifest_bindings(self):
   root=Path(__file__).resolve().parent
   register=json.loads((root/"NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json").read_text(encoding="utf-8"))
-  manifest=json.loads((root/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.51.json").read_text(encoding="utf-8"))
+  manifest=json.loads((root/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.52.json").read_text(encoding="utf-8"))
   self.assertEqual(len(register["tests"]),250)
   self.assertEqual(len(manifest["bindings"]),250)
   by_id={x["test_id"]:x for x in manifest["bindings"]}
@@ -181,7 +181,7 @@ class FunctionalRunnerTests(unittest.TestCase):
 
  def test_all_60_manifest_source_pins_are_covered_by_workflow_path_filters(self):
   root=Path(__file__).resolve().parents[2]
-  manifest=json.loads((Path(__file__).resolve().parent/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.51.json").read_text(encoding="utf-8"))
+  manifest=json.loads((Path(__file__).resolve().parent/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.52.json").read_text(encoding="utf-8"))
   workflow_path=root/".github/workflows/ncves-rev03-preflight.yml"
   workflow=workflow_path.read_text(encoding="utf-8")
   lines=workflow.splitlines()
@@ -192,7 +192,7 @@ class FunctionalRunnerTests(unittest.TestCase):
    patterns.append(line[8:].strip().strip(chr(34)).strip(chr(39)))
   pinned=[]
   for group in ("implementation_source_pins","regression_test_source_pins","execution_configuration_source_pins"): pinned.extend(manifest[group].keys())
-  self.assertEqual(len(pinned),70)
+  self.assertEqual(len(pinned),71)
   self.assertEqual(manifest["execution_configuration_source_pins"][".github/workflows/ncves-rev03-preflight.yml"],runner.git_blob_sha(workflow_path.read_bytes()))
   self.assertIn("runs-on: ubuntu-latest",workflow)
   self.assertIn("Validate NCVES Python syntax",workflow)
@@ -206,12 +206,27 @@ class FunctionalRunnerTests(unittest.TestCase):
   self.assertIn("ncves/roadmap-rev03/NCVES_REV03_AUDITOR_LIFECYCLE_SCHEMA_v0.1.json",patterns)
   self.assertIn("ncves/roadmap-rev03/NCVES_REV03_AUDITOR_LIFECYCLE_SCHEMA_v0.2.json",patterns)
   self.assertIn("ncves/roadmap-rev03/NCVES_REV03_LEVEL4_AUDITOR_TRUST_PROVISIONING_v0.1.md",patterns)
-  self.assertIn("ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.51.json",patterns)
-  self.assertIn("--adapter-manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.51.json",workflow)
-  self.assertEqual(workflow.count("--manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.51.json"),3)
+  self.assertIn("ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.52.json",patterns)
+  self.assertIn("--adapter-manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.52.json",workflow)
+  self.assertEqual(workflow.count("--manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.52.json"),3)
+
+ def test_required_pr_validation_workflow_is_pinned_and_read_only(self):
+  root=Path(__file__).resolve().parents[2]
+  manifest=json.loads((Path(__file__).resolve().parent/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.52.json").read_text(encoding="utf-8"))
+  path=".github/workflows/ncves-required-pr-validation.yml"
+  workflow_path=root/path
+  workflow=workflow_path.read_text(encoding="utf-8")
+  self.assertEqual(manifest["execution_configuration_source_pins"][path],runner.git_blob_sha(workflow_path.read_bytes()))
+  self.assertIn("pull_request:",workflow)
+  self.assertIn("- main",workflow)
+  self.assertIn("NCVES required PR validation",workflow)
+  self.assertIn("contents: read",workflow)
+  self.assertNotIn("id-token: write",workflow)
+  self.assertIn("Execute NCVES regression suite",workflow)
+  self.assertIn("Execute NCVES registry integration suite",workflow)
 
  def test_execution_manifest_schema_rejects_malformed_source_pin_policy(self):
-  manifest=json.loads((Path(__file__).resolve().parent/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.51.json").read_text(encoding="utf-8"))
+  manifest=json.loads((Path(__file__).resolve().parent/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.52.json").read_text(encoding="utf-8"))
   runner.validate_manifest_schema(manifest)
   malformed=json.loads(json.dumps(manifest));malformed["source_pin_policy"]={"0":"E","1":"v"}
   with self.assertRaises(Exception): runner.validate_manifest_schema(malformed)
@@ -376,7 +391,7 @@ class FunctionalRunnerTests(unittest.TestCase):
   schema=runner.EXECUTION_MANIFEST_SCHEMA["properties"]["execution_class_counts"]
   self.assertIs(schema["additionalProperties"],False)
   self.assertIs(runner.EXECUTION_MANIFEST_SCHEMA["additionalProperties"],True)
-  manifest=json.loads((Path(__file__).resolve().parent/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.51.json").read_text(encoding="utf-8"))
+  manifest=json.loads((Path(__file__).resolve().parent/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.52.json").read_text(encoding="utf-8"))
   manifest["execution_class_counts"]["UNEXPECTED"]=0
   with self.assertRaises(Exception): runner.validate_manifest_schema(manifest)
 

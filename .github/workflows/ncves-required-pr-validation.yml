@@ -1,0 +1,45 @@
+name: NCVES Required PR Validation
+
+on:
+  pull_request:
+    branches:
+      - main
+      - engineering/ncves-audit014-f019-level4-20261220
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ncves-required-pr-validation-${{ github.event.pull_request.number }}-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: NCVES required PR validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout PR merge revision
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Set up Python 3.14
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.14"
+      - name: Install NCVES registry validation dependencies
+        run: python -m pip install -r ncves/requirements-dev.txt
+      - name: Validate NCVES Python syntax
+        run: python -m compileall -q -x 'review/' ncves/roadmap-rev03 ncves/engine
+      - name: Execute NCVES regression suite
+        run: python -m unittest discover -s ncves/roadmap-rev03 -p "test_*.py" -v
+      - name: Execute NCVES registry integration suite
+        run: PYTHONPATH=. python -m unittest discover -s ncves/tests -p "test_*.py" -v
