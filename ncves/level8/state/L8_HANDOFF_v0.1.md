@@ -1,8 +1,8 @@
-# NCVES Level 8 — Engineering Handoff v0.1
+# NCVES Level 8 — Engineering Handoff v0.2
 
 - Mission: `NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001`
 - Current branch: `engineering/ncves-level8-autonomous-contract-research-001`
-- Last verified checkpoint commit: `8d1079d9acc56f0b6d7c82abcba185890b77194e`
+- Last verified checkpoint commit: `1094e1143d9b1daef418cdec116b47e712fab61e`
 - Baseline source commit: `e3bcb669516a0c0baffee960bd1f73497ffce58f`
 - Current status: `L8_DEVELOPMENT_IN_PROGRESS_DEPENDENCIES_BLOCKED`
 
@@ -14,16 +14,20 @@
 4. Current branch ref and live HEAD.
 5. Current `ncves/README.md`, mandate v2.2, registry schema, registry/graph/lifecycle implementations and Level-4 trust provisioning specification.
 
-## Completed
+## Completed and read-back verified
 
 - Repository identity, branch, exact HEAD and complete recursive inventory inspected.
 - Current-HEAD CI run #325 read; head SHA matched baseline source commit.
 - Existing registry, dependency graph, finding lifecycle, architecture and Level-4 trust boundaries inspected.
 - Initial baseline published and exact file read-back verified.
+- Level-8 architecture v0.1.0 published.
+- Capability, work-progress, architecture-map, evidence, defect, decision, dependency, test, risk, changelog and handoff records published.
+- JSON state registers parsed; exact Git blob identities read back.
+- Architecture package WPK-L8-002: engineering publication complete; independent review pending.
 
 ## Current package
 
-- `WPK-L8-002`: architecture and compatibility contract. Architecture specification drafted; implementation-level review and architecture package closeout remain pending.
+- Next: `WPK-L8-003` — versioned L8 data contracts and legacy registry migration tests.
 
 ## Blockers and boundaries
 
@@ -35,4 +39,4 @@
 
 ## Next action
 
-Finish and publish architecture/compatibility package, then implement the versioned L8 data contracts and legacy migration tests. Do not start broad parser or engine implementation before the schema compatibility gate is specified.
+Implement versioned Level-8 data contracts as an additive extension of the existing NCVES registry. Preserve schema v0.1.0 and all existing fixture identities; add deterministic migration and compatibility tests before source parser implementation.

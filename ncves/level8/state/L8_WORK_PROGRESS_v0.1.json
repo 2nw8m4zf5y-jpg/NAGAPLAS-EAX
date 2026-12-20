@@ -1,7 +1,7 @@
 {
   "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
   "schema_version": "0.1.0",
-  "revision": 1,
+  "revision": 2,
   "baseline_commit": "8d1079d9acc56f0b6d7c82abcba185890b77194e",
   "current_status": "L8_DEVELOPMENT_IN_PROGRESS_DEPENDENCIES_BLOCKED",
   "packages": [
@@ -24,7 +24,7 @@
     {
       "id": "WPK-L8-002",
       "objective": "Define Level-8 architecture and compatibility contract",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED_ENGINEERING_PENDING_INDEPENDENT_REVIEW",
       "baseline_sha": "8d1079d9acc56f0b6d7c82abcba185890b77194e",
       "scope": [
         "Architecture ownership and interfaces",
@@ -42,12 +42,12 @@
         "No conflict with existing bootstrap authority boundary",
         "Explicit schema migration and trust limitations"
       ],
-      "result_commit": null
+      "result_commit": "1094e1143d9b1daef418cdec116b47e712fab61e"
     },
     {
       "id": "WPK-L8-003",
       "objective": "Core L8 data contracts and migration tests",
-      "status": "NOT_STARTED",
+      "status": "READY",
       "dependencies": [
         "WPK-L8-002"
       ],
@@ -174,5 +174,5 @@
     "Existing NCVES Level-4 programme is not accepted; production trust and independent retest remain pending.",
     "General contract selection remains owner-controlled; synthetic-only development until selection gate."
   ],
-  "next_executable": "Complete WPK-L8-002 architecture package, then implement versioned L8 data contracts and migration tests."
+  "next_executable": "WPK-L8-003: versioned L8 data contracts and legacy registry migration tests."
 }

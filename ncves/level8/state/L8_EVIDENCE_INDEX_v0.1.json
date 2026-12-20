@@ -1,7 +1,7 @@
 {
   "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
   "schema_version": "0.1.0",
-  "revision": 1,
+  "revision": 2,
   "records": [
     {
       "id": "EVD-L8-BASELINE-001",
@@ -44,6 +44,44 @@
       "path": "ncves/level8/L8_BASELINE_v0.1.md",
       "blob_sha": "4a805ad48ad869984189e850a7d2c309b8802311",
       "readback_exact": true
+    },
+    {
+      "id": "EVD-L8-ARCH-READBACK-001",
+      "type": "ARCHITECTURE_PUBLICATION_READBACK",
+      "status": "VERIFIED",
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "branch": "engineering/ncves-level8-autonomous-contract-research-001",
+      "commit_sha": "1094e1143d9b1daef418cdec116b47e712fab61e",
+      "path": "ncves/level8/L8_ARCHITECTURE_v0.1.md",
+      "blob_sha": "47f8ac50861089bd0b90ccd606de456722686b91",
+      "readback_exact": true,
+      "limitations": [
+        "Engineering-authored architecture; independent Auditor review pending."
+      ]
+    },
+    {
+      "id": "EVD-L8-STATE-READBACK-001",
+      "type": "PERSISTENT_STATE_READBACK",
+      "status": "VERIFIED",
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "branch": "engineering/ncves-level8-autonomous-contract-research-001",
+      "commit_sha": "1094e1143d9b1daef418cdec116b47e712fab61e",
+      "paths": [
+        "ncves/level8/state/L8_CAPABILITY_REGISTRY_v0.1.json",
+        "ncves/level8/state/L8_WORK_PROGRESS_v0.1.json",
+        "ncves/level8/state/L8_ARCHITECTURE_MAP_v0.1.json",
+        "ncves/level8/state/L8_EVIDENCE_INDEX_v0.1.json",
+        "ncves/level8/state/L8_DEFECT_REGISTER_v0.1.json",
+        "ncves/level8/state/L8_DECISION_REGISTER_v0.1.json",
+        "ncves/level8/state/L8_DEPENDENCY_REGISTER_v0.1.json",
+        "ncves/level8/state/L8_TEST_REGISTER_v0.1.json",
+        "ncves/level8/state/L8_RISK_REGISTER_v0.1.json",
+        "ncves/level8/state/L8_CHANGELOG.md",
+        "ncves/level8/state/L8_HANDOFF_v0.1.md"
+      ],
+      "limitations": [
+        "Git blob SHA read-back and JSON parsing verified; these records do not provide external WORM custody."
+      ]
     }
   ]
 }

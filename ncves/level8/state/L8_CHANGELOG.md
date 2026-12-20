@@ -13,3 +13,12 @@ Append-only engineering history. Do not rewrite prior entries.
 - Result: Exact read-back matched.
 - Status: VERIFIED.
 
+
+## 2026-12-20 — L8-CHG-002
+
+- Event: Level-8 architecture and initial persistent registers published.
+- Architecture: `ncves/level8/L8_ARCHITECTURE_v0.1.md`.
+- Architecture blob SHA: `47f8ac50861089bd0b90ccd606de456722686b91`.
+- Commit: `1094e1143d9b1daef418cdec116b47e712fab61e`.
+- Result: architecture and 11 state-register files read back; all JSON registers parsed successfully.
+- Status: VERIFIED PUBLICATION / INDEPENDENT REVIEW PENDING.
