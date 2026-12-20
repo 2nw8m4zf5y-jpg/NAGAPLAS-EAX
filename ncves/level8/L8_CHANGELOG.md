@@ -24,3 +24,10 @@ Append-only. Never rewrite a historical entry; corrections are new linked entrie
 - Mapped 84 general SUT cases and the separately tracked NCVES-RM-DEP-01 case.
 - Confirmed all 85 SUT rows in frozen register v0.3.2 have independent_oracle_required=true; DEP-01 is not excluded from independent review.
 - Preserved the historical target 84 and 85 register flags; final acceptance denominator requires owner clarification.
+
+## 2026-12-20 — L8-CHANGE-003 — Security threat model
+
+- Completed L8-WP-003 with an 18-threat model, 20-control matrix and 22 required security tests.
+- Explicitly separated Owner authority, untrusted source, parser sandbox, LLM/research, coordinator, evidence and Independent Auditor trust zones.
+- Marked parser isolation, resource ceilings, fencing-token runtime, production Auditor trust and external monotonic storage as not implemented or externally blocked.
+- No production security certification or approval is claimed.

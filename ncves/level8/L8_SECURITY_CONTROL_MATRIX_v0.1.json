@@ -1,0 +1,465 @@
+{
+  "schema_version": "0.1.0",
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "revision": "0.1",
+  "status": "ENGINEERING_DRAFT",
+  "trust_zones": [
+    "OWNER_AUTHORITY",
+    "REPOSITORY_CONTROL_PLANE",
+    "UNTRUSTED_SOURCE",
+    "PARSER_SANDBOX",
+    "LLM_RESEARCH",
+    "COORDINATOR_REGISTRY",
+    "EVIDENCE_STORE",
+    "INDEPENDENT_AUDITOR"
+  ],
+  "threats": [
+    {
+      "id": "T-01",
+      "category": "PROMPT_INJECTION",
+      "severity": "CRITICAL",
+      "controls": [
+        "C-01",
+        "C-02"
+      ],
+      "tests": [
+        "ST-01",
+        "ST-02"
+      ]
+    },
+    {
+      "id": "T-02",
+      "category": "MALICIOUS_PARSER_INPUT",
+      "severity": "CRITICAL",
+      "controls": [
+        "C-03",
+        "C-04"
+      ],
+      "tests": [
+        "ST-03",
+        "ST-04"
+      ]
+    },
+    {
+      "id": "T-03",
+      "category": "RESOURCE_EXHAUSTION",
+      "severity": "CRITICAL",
+      "controls": [
+        "C-05"
+      ],
+      "tests": [
+        "ST-05",
+        "ST-06"
+      ]
+    },
+    {
+      "id": "T-04",
+      "category": "SOURCE_SUBSTITUTION",
+      "severity": "HIGH",
+      "controls": [
+        "C-06"
+      ],
+      "tests": [
+        "ST-07"
+      ]
+    },
+    {
+      "id": "T-05",
+      "category": "REQUIREMENT_IDENTITY_CORRUPTION",
+      "severity": "HIGH",
+      "controls": [
+        "C-07"
+      ],
+      "tests": [
+        "ST-08"
+      ]
+    },
+    {
+      "id": "T-06",
+      "category": "DEPENDENCY_GRAPH_TAMPERING",
+      "severity": "HIGH",
+      "controls": [
+        "C-08"
+      ],
+      "tests": [
+        "ST-09"
+      ]
+    },
+    {
+      "id": "T-07",
+      "category": "LLM_COMMON_MODE",
+      "severity": "CRITICAL",
+      "controls": [
+        "C-02",
+        "C-09"
+      ],
+      "tests": [
+        "ST-10"
+      ]
+    },
+    {
+      "id": "T-08",
+      "category": "RESEARCH_SOURCE_POISONING",
+      "severity": "HIGH",
+      "controls": [
+        "C-10"
+      ],
+      "tests": [
+        "ST-11"
+      ]
+    },
+    {
+      "id": "T-09",
+      "category": "STALE_OR_REPLAYED_WORKER",
+      "severity": "HIGH",
+      "controls": [
+        "C-11"
+      ],
+      "tests": [
+        "ST-12",
+        "ST-13"
+      ]
+    },
+    {
+      "id": "T-10",
+      "category": "CONCURRENT_REGISTRY_WRITE",
+      "severity": "HIGH",
+      "controls": [
+        "C-12"
+      ],
+      "tests": [
+        "ST-14"
+      ]
+    },
+    {
+      "id": "T-11",
+      "category": "EVIDENCE_SPOOFING",
+      "severity": "CRITICAL",
+      "controls": [
+        "C-13"
+      ],
+      "tests": [
+        "ST-15"
+      ]
+    },
+    {
+      "id": "T-12",
+      "category": "AUDITOR_IMPERSONATION",
+      "severity": "CRITICAL",
+      "controls": [
+        "C-14"
+      ],
+      "tests": [
+        "ST-16"
+      ]
+    },
+    {
+      "id": "T-13",
+      "category": "SECRET_DISCLOSURE",
+      "severity": "CRITICAL",
+      "controls": [
+        "C-15"
+      ],
+      "tests": [
+        "ST-17"
+      ]
+    },
+    {
+      "id": "T-14",
+      "category": "ROLLBACK_REPLAY",
+      "severity": "HIGH",
+      "controls": [
+        "C-16"
+      ],
+      "tests": [
+        "ST-18"
+      ]
+    },
+    {
+      "id": "T-15",
+      "category": "SUPPLY_CHAIN",
+      "severity": "HIGH",
+      "controls": [
+        "C-17"
+      ],
+      "tests": [
+        "ST-19"
+      ]
+    },
+    {
+      "id": "T-16",
+      "category": "COPYRIGHT_LICENSE",
+      "severity": "HIGH",
+      "controls": [
+        "C-18"
+      ],
+      "tests": [
+        "ST-20"
+      ]
+    },
+    {
+      "id": "T-17",
+      "category": "DATA_RETENTION_ACCESS",
+      "severity": "HIGH",
+      "controls": [
+        "C-19"
+      ],
+      "tests": [
+        "ST-21"
+      ]
+    },
+    {
+      "id": "T-18",
+      "category": "PATH_TRAVERSAL",
+      "severity": "HIGH",
+      "controls": [
+        "C-20"
+      ],
+      "tests": [
+        "ST-22"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "C-01",
+      "name": "Untrusted content isolation",
+      "status": "DESIGN_REQUIRED",
+      "owner": "Engineering"
+    },
+    {
+      "id": "C-02",
+      "name": "LLM authority boundary and no prompt-driven actions",
+      "status": "DESIGN_REQUIRED",
+      "owner": "Engineering"
+    },
+    {
+      "id": "C-03",
+      "name": "Parser sandbox with no secrets/network",
+      "status": "MISSING",
+      "owner": "Engineering"
+    },
+    {
+      "id": "C-04",
+      "name": "Disable macros, scripts and external entities",
+      "status": "MISSING",
+      "owner": "Engineering"
+    },
+    {
+      "id": "C-05",
+      "name": "Parser resource ceilings",
+      "status": "MISSING",
+      "owner": "Engineering"
+    },
+    {
+      "id": "C-06",
+      "name": "Source-byte SHA and parser-version binding",
+      "status": "PARTIAL_EXISTING",
+      "owner": "Engineering"
+    },
+    {
+      "id": "C-07",
+      "name": "Stable IDs and immutable revision lineage",
+      "status": "PARTIAL_EXISTING",
+      "owner": "Engineering"
+    },
+    {
+      "id": "C-08",
+      "name": "Typed dependency provenance and cycle policy",
+      "status": "PARTIAL_EXISTING",
+      "owner": "Engineering"
+    },
+    {
+      "id": "C-09",
+      "name": "No LLM-to-acceptance promotion",
+      "status": "DESIGN_REQUIRED",
+      "owner": "Engineering"
+    },
+    {
+      "id": "C-10",
+      "name": "Source authority/freshness/applicability checks",
+      "status": "PARTIAL_EXISTING",
+      "owner": "Engineering"
+    },
+    {
+      "id": "C-11",
+      "name": "Lease epoch and fencing-token validation",
+      "status": "MISSING",
+      "owner": "Engineering"
+    },
+    {
+      "id": "C-12",
+      "name": "Single-writer/CAS publication",
+      "status": "PARTIAL_EXISTING",
+      "owner": "Engineering"
+    },
+    {
+      "id": "C-13",
+      "name": "Evidence provenance and common-mode disclosure",
+      "status": "PARTIAL_EXISTING",
+      "owner": "Engineering"
+    },
+    {
+      "id": "C-14",
+      "name": "Independent Auditor trust root and registry",
+      "status": "BLOCKED_EXTERNAL",
+      "owner": "Owner/Auditor"
+    },
+    {
+      "id": "C-15",
+      "name": "Secret redaction and log minimization",
+      "status": "PARTIAL_EXISTING",
+      "owner": "Engineering"
+    },
+    {
+      "id": "C-16",
+      "name": "Monotonic checkpoint and rollback detection",
+      "status": "BLOCKED_EXTERNAL",
+      "owner": "Owner"
+    },
+    {
+      "id": "C-17",
+      "name": "Pinned parser dependencies and SBOM",
+      "status": "MISSING",
+      "owner": "Engineering"
+    },
+    {
+      "id": "C-18",
+      "name": "License metadata and excerpt minimization",
+      "status": "DESIGN_REQUIRED",
+      "owner": "Engineering"
+    },
+    {
+      "id": "C-19",
+      "name": "Retention/access policy",
+      "status": "REQUIRES_OWNER_DECISION",
+      "owner": "Owner"
+    },
+    {
+      "id": "C-20",
+      "name": "Canonical output-path enforcement",
+      "status": "MISSING",
+      "owner": "Engineering"
+    }
+  ],
+  "tests": [
+    {
+      "id": "ST-01",
+      "name": "Prompt injection in extracted source text",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "ST-02",
+      "name": "Prompt injection in external research source",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "ST-03",
+      "name": "Malformed PDF/DOCX/XML parser isolation",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "ST-04",
+      "name": "Macros and external entities never execute",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "ST-05",
+      "name": "Archive expansion limits",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "ST-06",
+      "name": "CPU/memory/time/depth/row/cell quotas",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "ST-07",
+      "name": "Source mutation invalidates extraction",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "ST-08",
+      "name": "Duplicate/split/merge ID lineage",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "ST-09",
+      "name": "Provenance and cycle-policy validation",
+      "status": "PARTIAL_EXISTING"
+    },
+    {
+      "id": "ST-10",
+      "name": "LLM cannot issue acceptance or owner decision",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "ST-11",
+      "name": "Stale/low-authority source rejected",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "ST-12",
+      "name": "Expired lease rejected",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "ST-13",
+      "name": "Stale fencing token rejected",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "ST-14",
+      "name": "Concurrent CAS conflict has no lost update",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "ST-15",
+      "name": "Evidence hash tampering/replay rejected",
+      "status": "PARTIAL_EXISTING"
+    },
+    {
+      "id": "ST-16",
+      "name": "Missing/wrong Auditor trust root fails closed",
+      "status": "PARTIAL_EXISTING"
+    },
+    {
+      "id": "ST-17",
+      "name": "Secrets are redacted from logs",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "ST-18",
+      "name": "Rollback/replay checkpoint detection",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "ST-19",
+      "name": "Parser dependency provenance/SBOM",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "ST-20",
+      "name": "License/excerpt minimization",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "ST-21",
+      "name": "Retention/access enforcement",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "ST-22",
+      "name": "Path traversal and output-root enforcement",
+      "status": "NOT_IMPLEMENTED"
+    }
+  ],
+  "residual_risks": [
+    "No production parser sandbox yet",
+    "No production Auditor trust root or separate WORM registry",
+    "No external monotonic checkpoint",
+    "Retention policy requires Owner decision",
+    "No real contract source selected"
+  ],
+  "acceptance": "NOT_PRODUCTION_APPROVED"
+}
