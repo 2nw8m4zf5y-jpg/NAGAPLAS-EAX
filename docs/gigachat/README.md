@@ -44,11 +44,13 @@ branch: engineering/BRANCH_TO_AUDIT
 - path/to/implementation/source.py
 - path/to/relevant/tests.py
 - .github/workflows/relevant-workflow.yml
-
-/gigachat analyze
 ```
 
-Replace the branch and file paths with the exact target scope. The issue must contain one standalone `/gigachat analyze` command outside code fences. The runner fetches the branch once, records its exact commit SHA, transmits only listed eligible files, applies secret scanning and token limits, and posts the structured audit report with the exact source SHA, transmitted-file manifest, selected GigaChat model ID, GitHub Actions run ID/URL, and SHA-256 digests of the exact assembled prompt and generated response. These digests bind the report to the recorded request/response bytes but are not cryptographic signatures or proof of independent custody. A report that lacks any required section or exactly one allowed primary verdict is rejected and retained as a diagnostic artifact.
+Then add this command as a separate line in the Issue body, outside the code fence:
+
+/gigachat analyze
+
+Replace the branch and file paths with the exact target scope. The command must remain a standalone line outside code fences and HTML comments. The runner fetches the branch once, records its exact commit SHA, transmits only listed eligible files, applies secret scanning and token limits, and posts the structured audit report with the exact source SHA, transmitted-file manifest, selected GigaChat model ID, GitHub Actions run ID/URL, and SHA-256 digests of the exact assembled prompt and generated response. These digests bind the report to the recorded request/response bytes but are not cryptographic signatures or proof of independent custody. A report that lacks any required section or exactly one allowed primary verdict is rejected and retained as a diagnostic artifact.
 
 ### Independence and authority boundary
 
