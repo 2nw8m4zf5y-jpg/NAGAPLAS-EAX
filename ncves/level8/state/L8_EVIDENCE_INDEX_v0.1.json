@@ -1,7 +1,7 @@
 {
   "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
   "schema_version": "0.1.0",
-  "revision": 3,
+  "revision": 4,
   "records": [
     {
       "id": "EVD-L8-BASELINE-001",
@@ -110,6 +110,42 @@
       ],
       "limitations": [
         "Publication and blob read-back verified; runtime tests not yet executed."
+      ]
+    },
+    {
+      "id": "EVD-L8-PR-216",
+      "type": "DRAFT_PULL_REQUEST",
+      "status": "OBSERVED",
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "pr_number": 216,
+      "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/pull/216",
+      "head_branch": "engineering/ncves-level8-autonomous-contract-research-001",
+      "head_sha": "b52eb974a8a67b44e6fd2344ac27e54dcf0bf2ef",
+      "base_branch": "engineering/ncves-audit015-f022-f023-level4-20261220",
+      "draft": true,
+      "merged": false
+    },
+    {
+      "id": "EVD-L8-PR-RUN-50595448983",
+      "type": "PULL_REQUEST_WORKFLOW_RUN",
+      "status": "OBSERVED",
+      "run_id": 50595448983,
+      "head_sha": "b52eb974a8a67b44e6fd2344ac27e54dcf0bf2ef",
+      "workflow": "NAGAPLAS EAX GigaChat Issue Runner",
+      "conclusion": "success",
+      "job_id": 156118344141,
+      "scope": [
+        ".github/scripts Python syntax checks",
+        "tests under .github/scripts"
+      ],
+      "not_evidence_for": [
+        "NCVES Level-8 tests",
+        "NCVES core registry tests",
+        "Level-8 schema validation",
+        "Level-8 acceptance"
+      ],
+      "limitations": [
+        "Unrelated PR workflow; must not be counted as Level-8 or NCVES regression evidence."
       ]
     }
   ]

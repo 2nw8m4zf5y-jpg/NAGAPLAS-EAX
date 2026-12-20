@@ -1,37 +1,32 @@
-# NCVES Level 8 — Engineering Handoff v0.3
+# NCVES Level 8 — Engineering Handoff v0.4
 
 - Mission: `NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001`
 - Branch: `engineering/ncves-level8-autonomous-contract-research-001`
-- Last published source commit: `0da7f7baee06b6ed98b6a9d472cc64d77e8d4586`
-- Baseline source commit: `e3bcb669516a0c0baffee960bd1f73497ffce58f`
+- Last checkpoint candidate: `b52eb974a8a67b44e6fd2344ac27e54dcf0bf2ef`
+- Tree SHA: `7e770fbeeb2ca26a6f880ceb1d653a5680c84bbe`
+- Draft PR: #216 — https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/pull/216
 - Status: `L8_DEVELOPMENT_IN_PROGRESS_DEPENDENCIES_BLOCKED`
 
-## Read before resuming
+## Completed and read-back verified
 
-- `ncves/level8/L8_BASELINE_v0.1.md`
-- `ncves/level8/L8_ARCHITECTURE_v0.1.md`
-- All `ncves/level8/state/*` registers
-- Current live branch HEAD, commit tree and CI runs
-- Existing NCVES mandate, README, core registry schema/engine, dependency graph, finding lifecycle and Level-4 trust provisioning specification
+- Initial repository baseline and exact source-HEAD CI assessment.
+- Level-8 architecture and persistent registers.
+- Level-8 orchestration schema, validator, synthetic fixtures and compatibility tests published.
+- New read-only workflow definition published on the feature branch.
+- Draft PR #216 created, OPEN / DRAFT / NOT MERGED.
 
-## Verified publications
+## Test status
 
-- Baseline: commit `8d1079d9acc56f0b6d7c82abcba185890b77194e`, exact read-back verified.
-- Architecture and initial persistent registers: commit `1094e1143d9b1daef418cdec116b47e712fab61e`, exact blob read-back verified.
-- State checkpoint update: commit `8e9e70b72c8592c7a6f6c4a32605d3f2573bd161`, exact blob read-back verified.
-- L8 record contracts/validator/fixtures: commit `0da7f7baee06b6ed98b6a9d472cc64d77e8d4586`, exact blob read-back verified; runtime tests not yet executed.
+- L8 runtime tests: NOT EXECUTED.
+- PR run #50595448983: SUCCESS, but only the GigaChat Issue Runner's `.github/scripts` checks. It is not evidence for L8 or NCVES regression tests.
+- No Level-8 workflow run exists for the current head.
+- Connected GitHub tools have no workflow-dispatch action. The newly authored workflow has not been activated from the default/base branch.
+- Do not close WPK-L8-003 or claim test verification.
 
-## Work package state
+## Next action
 
-- WPK-L8-001: baseline published and read-back verified.
-- WPK-L8-002: architecture package published; independent review pending.
-- WPK-L8-003: schemas, validator, synthetic fixtures and compatibility tests implemented; exact-SHA CI pending.
-- Next: verify Level-8 workflow execution and repair failures. Do not mark WPK-L8-003 complete until tests execute and pass.
+Establish an authorized exact-SHA execution path for WPK-L8-003, then repair and rerun any failures. The PR remains Draft until real L8 and legacy-regression test evidence exists.
 
-## Boundaries and blockers
+## Boundaries
 
-- Production Auditor trust root, separate evidence registry and independent monotonic checkpoint are not provisioned.
-- Level-4 programme remains not accepted; independent Auditor retest and Owner acceptance pending.
-- Canonical contract processing remains owner-selection gated; synthetic fixtures only.
-- No workflow-dispatch action is exposed. A branch push can trigger only a workflow whose filters include this branch and changed paths.
-- Do not modify main, merge, release, deploy, alter settings, or change credentials.
+Production Auditor trust root, separate evidence registry and independent monotonic checkpoint remain unprovisioned. The existing Level-4 programme remains not accepted. Use synthetic fixtures only until owner selection of a canonical contract. No main writes, merges, releases, deployments, repository setting changes or credential changes.

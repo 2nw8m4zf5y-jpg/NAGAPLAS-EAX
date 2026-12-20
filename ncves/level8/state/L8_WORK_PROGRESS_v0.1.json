@@ -1,7 +1,7 @@
 {
   "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
   "schema_version": "0.1.0",
-  "revision": 3,
+  "revision": 4,
   "baseline_commit": "8d1079d9acc56f0b6d7c82abcba185890b77194e",
   "current_status": "L8_DEVELOPMENT_IN_PROGRESS_DEPENDENCIES_BLOCKED",
   "packages": [
@@ -52,12 +52,17 @@
         "WPK-L8-002"
       ],
       "baseline_sha": null,
-      "result_commit": "0da7f7baee06b6ed98b6a9d472cc64d77e8d4586",
+      "result_commit": "b52eb974a8a67b44e6fd2344ac27e54dcf0bf2ef",
       "implementation_paths": [
         "ncves/level8/schemas/record.schema.json",
         "ncves/level8/engine/records.py",
         "ncves/level8/tests/test_records.py",
         "ncves/level8/fixtures/valid/records.json"
+      ],
+      "pull_request": 216,
+      "verification_status": "NOT_EXECUTED",
+      "execution_blockers": [
+        "No Level-8 workflow run exists for this head. The connected GitHub tools expose no workflow-dispatch action; the new workflow file is present only on the feature branch and has not been activated by a base-branch workflow event."
       ]
     },
     {
@@ -180,5 +185,5 @@
     "Existing NCVES Level-4 programme is not accepted; production trust and independent retest remain pending.",
     "General contract selection remains owner-controlled; synthetic-only development until selection gate."
   ],
-  "next_executable": "Run the Level-8 CI workflow on the exact candidate SHA; repair schema/test failures before WPK-L8-003 can be closed."
+  "next_executable": "Obtain a supported exact-SHA test execution path for WPK-L8-003; do not treat unrelated PR workflow success as Level-8 test evidence."
 }

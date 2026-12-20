@@ -31,3 +31,12 @@ Append-only engineering history. Do not rewrite prior entries.
 - Legacy core registry schema v0.1.0 and fixture were not modified.
 - Commit: `0da7f7baee06b6ed98b6a9d472cc64d77e8d4586`.
 - Status: IMPLEMENTED / CI NOT YET EXECUTED.
+
+## 2026-12-20 — L8-CHG-004
+
+- Event: Draft PR #216 opened for the Level-8 branch.
+- Head SHA: `b52eb974a8a67b44e6fd2344ac27e54dcf0bf2ef`.
+- PR: https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/pull/216 (OPEN / DRAFT / NOT MERGED).
+- PR workflow run #50595448983 succeeded, but only executed the GigaChat Issue Runner's `.github/scripts` checks; it is not Level-8 test evidence.
+- Level-8 tests remain NOT EXECUTED because no Level-8 workflow run or workflow-dispatch action is available for this branch.
+- Status: PR PUBLISHED / LEVEL-8 VERIFICATION BLOCKED.
