@@ -9,6 +9,7 @@ from verify_level2_artifact_replay import (
     validate_host_context_shape,
     host_context_from_environment,
     validate_acceptance_mode,
+    verify,
 )
 
 class Level2ExpectedObservationReplayTests(unittest.TestCase):
@@ -210,6 +211,9 @@ class F019HostContextFailClosedTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "prohibited"):
             validate_acceptance_mode("NON_ACCEPTANCE")
         self.assertTrue(validate_report_execution_context(report, context, "NON_ACCEPTANCE"))
+        with self.assertRaisesRegex(ValueError, "prohibited"):
+            verify(None, None, None, None, None, None,
+                   expected_host_context=context, acceptance_mode="NON_ACCEPTANCE")
 
     def test_f019_t14_ci_entry_point_missing_host_environment_fails_closed(self):
         with self.assertRaisesRegex(ValueError, "required"):
