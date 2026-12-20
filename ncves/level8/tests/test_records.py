@@ -55,6 +55,58 @@ class Level8RecordSchemaTests(unittest.TestCase):
         record["requirement_id"] = "REQ-MISSING-001"
         self.assertTrue(any("DANGLING_CORE_REFERENCE" in error for error in validate_l8_records([record], self.core)))
 
+
+    def test_benchmark_schema_allows_larger_measured_dataset_sizes(self):
+        record = {
+            "schema_version": "0.1.0",
+            "record_type": "BENCHMARK_RUN",
+            "id": "BMR-L8-SYNTHETIC-7500",
+            "dataset_id": "SYNTHETIC-GOLD-7500",
+            "requirement_count": 7500,
+            "thresholds_version": "synthetic-thresholds-0.1",
+            "metrics": {
+                "ingestion_seconds": 0,
+                "requirements_per_second": 0,
+                "precision": 0,
+                "recall": 0,
+                "classification_accuracy": 0,
+                "locator_coverage": 0,
+                "memory_peak_bytes": 0,
+                "cpu_seconds": 0,
+                "storage_bytes": 0
+            },
+            "status": "NOT_EXECUTED",
+            "created_at": "2026-12-20T07:30:00Z"
+        }
+        self.assertEqual(validate_l8_record(record), [])
+
+    def test_complete_ingestion_cannot_hide_unprocessed_content(self):
+        record = {
+            "schema_version": "0.1.0",
+            "record_type": "DOCUMENT_INGESTION",
+            "id": "ING-L8-SYNTHETIC-001",
+            "source_identity": "SYNTHETIC_FIXTURE:sample.md",
+            "original_filename": "sample.md",
+            "mime_type": "text/markdown",
+            "retrieved_at": "2026-12-20T07:30:00Z",
+            "content_sha256": "a" * 64,
+            "byte_length": 12,
+            "raw_object_ref": "sha256/aa/sample",
+            "parser_id": "synthetic-markdown-parser",
+            "parser_version": "0.1.0",
+            "status": "COMPLETE",
+            "metrics": {
+                "text_extraction": 1,
+                "structure_extraction": 1,
+                "locator_coverage": 1
+            },
+            "warnings": [],
+            "unprocessed_locators": []
+        }
+        self.assertEqual(validate_l8_record(record), [])
+        record["unprocessed_locators"] = [{"line_start": 1}]
+        self.assertTrue(validate_l8_record(record))
+
     def test_event_cannot_claim_owner_acceptance_with_engineering_actor(self):
         record = copy.deepcopy(self.records[2])
         record["new_state"] = "OWNER_ACCEPTED"

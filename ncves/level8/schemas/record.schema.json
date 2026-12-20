@@ -306,7 +306,41 @@
             "$ref": "#/$defs/locator"
           }
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "COMPLETE"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "unprocessed_locators": {
+                "maxItems": 0
+              },
+              "metrics": {
+                "properties": {
+                  "text_extraction": {
+                    "const": 1
+                  },
+                  "structure_extraction": {
+                    "const": 1
+                  },
+                  "locator_coverage": {
+                    "const": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "extractedFragment": {
       "type": "object",
@@ -1262,12 +1296,8 @@
           "maxLength": 256
         },
         "requirement_count": {
-          "enum": [
-            120,
-            500,
-            1000,
-            5000
-          ]
+          "type": "integer",
+          "minimum": 1
         },
         "thresholds_version": {
           "type": "string",
