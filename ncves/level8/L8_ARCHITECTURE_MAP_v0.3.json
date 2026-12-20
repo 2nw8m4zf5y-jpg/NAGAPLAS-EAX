@@ -1,0 +1,166 @@
+{
+  "schema_version": "0.1.0",
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "revision": "0.3",
+  "baseline_sha": "e3bcb669516a0c0baffee960bd1f73497ffce58f",
+  "changed_source_pins": [
+    {
+      "path": "ncves/roadmap-rev03/verify_level3_oracle_boundary.py",
+      "blob_sha": "82811881ee037820189155582e61e4f70930980e",
+      "meaning": "Level-3 verifier after DEP-01 authority-boundary correction."
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.64.json",
+      "blob_sha": "48544c18a4589e2e44d055ae039458de82f77b76",
+      "meaning": "Manifest used by Run #325."
+    }
+  ],
+  "reuse_invariants": [
+    "Graph PASS does not authenticate owner authority.",
+    "Do not modify frozen 250-case register to resolve accounting.",
+    "Do not duplicate registry, evidence or EAX archive.",
+    "No real contract ingestion before owner source selection."
+  ],
+  "l8_commit_sha": "20df4e420ef39df5c0bc985cc45986c2f54308a1",
+  "level8_components": [
+    {
+      "component": "SourceDocument schema",
+      "path": "ncves/level8/schemas/source_document.schema.json",
+      "status": "SCHEMA_VALIDATED",
+      "runtime": "NOT_IMPLEMENTED",
+      "evidence_refs": [
+        "EV-058"
+      ]
+    },
+    {
+      "component": "RequirementExtraction schema",
+      "path": "ncves/level8/schemas/requirement_extraction.schema.json",
+      "status": "SCHEMA_VALIDATED",
+      "runtime": "NOT_IMPLEMENTED",
+      "evidence_refs": [
+        "EV-059"
+      ]
+    },
+    {
+      "component": "DependencyEdge schema",
+      "path": "ncves/level8/schemas/dependency_edge.schema.json",
+      "status": "SCHEMA_VALIDATED",
+      "runtime": "NOT_IMPLEMENTED",
+      "evidence_refs": [
+        "EV-060"
+      ]
+    },
+    {
+      "component": "ContradictionFinding schema",
+      "path": "ncves/level8/schemas/contradiction_finding.schema.json",
+      "status": "SCHEMA_VALIDATED",
+      "runtime": "NOT_IMPLEMENTED",
+      "evidence_refs": [
+        "EV-061"
+      ]
+    },
+    {
+      "component": "ResearchResult schema",
+      "path": "ncves/level8/schemas/research_result.schema.json",
+      "status": "SCHEMA_VALIDATED",
+      "runtime": "NOT_IMPLEMENTED",
+      "evidence_refs": [
+        "EV-062"
+      ]
+    },
+    {
+      "component": "WorkPackage schema",
+      "path": "ncves/level8/schemas/work_package.schema.json",
+      "status": "SCHEMA_VALIDATED",
+      "runtime": "NOT_IMPLEMENTED",
+      "evidence_refs": [
+        "EV-063"
+      ]
+    },
+    {
+      "component": "LifecycleEvent schema and hash-chain validator",
+      "path": "ncves/level8/schemas/lifecycle_event.schema.json",
+      "status": "SCHEMA_VALIDATED_CI_PASS",
+      "runtime": "PARTIAL_VALIDATION_ONLY",
+      "evidence_refs": [
+        "EV-064",
+        "EV-070"
+      ]
+    },
+    {
+      "component": "EvidenceExtension schema",
+      "path": "ncves/level8/schemas/evidence_extension.schema.json",
+      "status": "SCHEMA_VALIDATED",
+      "runtime": "NOT_IMPLEMENTED",
+      "evidence_refs": [
+        "EV-065"
+      ]
+    },
+    {
+      "component": "DefectExtension schema",
+      "path": "ncves/level8/schemas/defect_extension.schema.json",
+      "status": "SCHEMA_VALIDATED",
+      "runtime": "NOT_IMPLEMENTED",
+      "evidence_refs": [
+        "EV-066"
+      ]
+    },
+    {
+      "component": "Checkpoint schema",
+      "path": "ncves/level8/schemas/checkpoint.schema.json",
+      "status": "SCHEMA_VALIDATED",
+      "runtime": "NOT_IMPLEMENTED",
+      "evidence_refs": [
+        "EV-067"
+      ]
+    },
+    {
+      "component": "WorkerResult schema",
+      "path": "ncves/level8/schemas/worker_result.schema.json",
+      "status": "SCHEMA_VALIDATED",
+      "runtime": "NOT_IMPLEMENTED",
+      "evidence_refs": [
+        "EV-068"
+      ]
+    },
+    {
+      "component": "ExtractionSummary schema",
+      "path": "ncves/level8/schemas/extraction_summary.schema.json",
+      "status": "SCHEMA_VALIDATED",
+      "runtime": "NOT_IMPLEMENTED",
+      "evidence_refs": [
+        "EV-069"
+      ]
+    },
+    {
+      "component": "Schema registry and cross-reference validator",
+      "path": "ncves/level8/validate_schemas.py",
+      "status": "IMPLEMENTED_CI_PASS",
+      "runtime": "VALIDATION_TOOL_ONLY",
+      "evidence_refs": [
+        "EV-070",
+        "EV-075"
+      ]
+    },
+    {
+      "component": "Level 8 schema tests",
+      "path": "ncves/tests/test_level8_schemas.py",
+      "status": "IMPLEMENTED_CI_PASS",
+      "runtime": "TESTS_ONLY",
+      "evidence_refs": [
+        "EV-071",
+        "EV-056"
+      ]
+    },
+    {
+      "component": "Dedicated Level 8 CI workflow",
+      "path": ".github/workflows/ncves-level8-validation.yml",
+      "status": "IMPLEMENTED_CI_PASS",
+      "runtime": "CI_ONLY",
+      "evidence_refs": [
+        "EV-072",
+        "EV-056"
+      ]
+    }
+  ]
+}

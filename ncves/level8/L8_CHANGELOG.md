@@ -39,3 +39,14 @@ Append-only. Never rewrite a historical entry; corrections are new linked entrie
 - Kept existing NCVES registry schema v0.1.0 unchanged; Level 8 uses additive sidecar records.
 - Phase 5 remains IN_PROGRESS pending versioned JSON schemas, schema validation and architecture regression review.
 - No Level 8 runtime service or parser is claimed implemented by these documents.
+
+
+## 2026-12-20 | L8-CHANGE-005 | Schema and validation foundation
+
+- Added 12 versioned JSON Schema Draft 2020-12 contracts and a schema registry.
+- Added deterministic schema, canonical-registry cross-reference, relation-aware cycle, worker-fencing and RFC 8785 event-hash validation.
+- Added a synthetic cross-reference bundle and 21 Level 8 schema/authority-boundary tests.
+- Added a dedicated GitHub Actions workflow that runs the Level 8 tests and the complete `ncves/tests` suite.
+- First CI run detected a compound-requirement schema defect; it was corrected by requiring `child_requirement_ids` when `atomicity_status=COMPOUND`.
+- Corrected CI run #4 passed: 21/21 Level 8 tests and 110/110 complete NCVES engine tests.
+- This is schema/validator completion only, not operational Level 8 completion.
