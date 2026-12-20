@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.nagaplas.invalid/ncves/l8/evidence-extension.schema.json",
+  "title": "NCVES L8 Evidence Trust Extension",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "evidence_id",
+    "base_evidence_ref",
+    "source_commit_sha",
+    "artifact_sha256",
+    "execution_id",
+    "producer_role",
+    "producer_identity",
+    "trust_state",
+    "related_requirement_ids",
+    "captured_at",
+    "freshness_state"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "evidence_id": {
+      "type": "string",
+      "pattern": "^EVD-[A-Z0-9][A-Z0-9._-]{2,127}$"
+    },
+    "base_evidence_ref": {
+      "type": "string",
+      "pattern": "^EVD-[A-Z0-9][A-Z0-9._-]{2,127}$"
+    },
+    "source_commit_sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "artifact_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "artifact_identity": {
+      "type": "string",
+      "maxLength": 1024
+    },
+    "execution_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "test_id": {
+      "type": "string",
+      "pattern": "^TST-[A-Z0-9][A-Z0-9._-]{2,127}$"
+    },
+    "producer_role": {
+      "enum": [
+        "SYSTEM",
+        "ENGINEERING",
+        "AUDITOR",
+        "OWNER",
+        "CI"
+      ]
+    },
+    "producer_identity": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "verifier_role": {
+      "enum": [
+        "SYSTEM",
+        "ENGINEERING",
+        "AUDITOR",
+        "OWNER"
+      ]
+    },
+    "verifier_identity": {
+      "type": "string",
+      "maxLength": 256
+    },
+    "trust_state": {
+      "enum": [
+        "REPORTED",
+        "OBSERVED",
+        "CAPTURED",
+        "VERIFIED",
+        "INDEPENDENTLY_VERIFIED",
+        "INVALIDATED",
+        "REVOKED",
+        "EXPIRED"
+      ]
+    },
+    "related_requirement_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^REQ-[A-Z0-9][A-Z0-9._-]{2,127}$"
+      },
+      "uniqueItems": true
+    },
+    "related_defect_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^FND-[A-Z0-9][A-Z0-9._-]{2,127}$"
+      },
+      "uniqueItems": true
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "verified_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "freshness_state": {
+      "enum": [
+        "CURRENT",
+        "STALE",
+        "INVALIDATED",
+        "UNKNOWN"
+      ]
+    },
+    "invalidated_by_sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "revocation_ref": {
+      "type": "string",
+      "maxLength": 1024
+    },
+    "signature_ref": {
+      "type": "string",
+      "maxLength": 1024
+    },
+    "external_registry_ref": {
+      "type": "string",
+      "maxLength": 1024
+    },
+    "attestation_ref": {
+      "type": "string",
+      "maxLength": 1024
+    },
+    "independent": {
+      "type": "boolean"
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 2000
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "trust_state": {
+            "const": "INDEPENDENTLY_VERIFIED"
+          }
+        },
+        "required": [
+          "trust_state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "verifier_role": {
+            "const": "AUDITOR"
+          },
+          "independent": {
+            "const": true
+          }
+        },
+        "required": [
+          "verifier_role",
+          "independent",
+          "attestation_ref",
+          "external_registry_ref"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "trust_state": {
+            "const": "VERIFIED"
+          }
+        },
+        "required": [
+          "trust_state"
+        ]
+      },
+      "then": {
+        "required": [
+          "verifier_role",
+          "verifier_identity",
+          "verified_at"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "trust_state": {
+            "const": "INVALIDATED"
+          }
+        },
+        "required": [
+          "trust_state"
+        ]
+      },
+      "then": {
+        "required": [
+          "invalidated_by_sha"
+        ],
+        "properties": {
+          "freshness_state": {
+            "const": "INVALIDATED"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "trust_state": {
+            "const": "REVOKED"
+          }
+        },
+        "required": [
+          "trust_state"
+        ]
+      },
+      "then": {
+        "required": [
+          "revocation_ref"
+        ]
+      }
+    }
+  ]
+}

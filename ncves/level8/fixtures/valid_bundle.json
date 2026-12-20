@@ -1,0 +1,386 @@
+{
+  "sources": [
+    {
+      "schema_version": "0.1.0",
+      "ingestion_id": "ING-SYNTHETIC-001",
+      "source_id": "SRC-SYNTHETIC-001",
+      "source_origin": "SYNTHETIC_FIXTURE",
+      "original_filename": "sample.md",
+      "mime_type": "text/markdown",
+      "format": "MARKDOWN",
+      "byte_size": 128,
+      "raw_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "source_path": "sample.md",
+      "source_revision": {
+        "kind": "VERSION_TAG",
+        "value": "synthetic-source-revision-001"
+      },
+      "retrieved_at": "2026-12-20T08:00:00Z",
+      "parser_id": "synthetic-markdown-parser",
+      "parser_version": "0.1.0",
+      "resource_limits": {
+        "max_input_bytes": 10000,
+        "max_expanded_bytes": 20000,
+        "max_pages": 10,
+        "max_rows": 100,
+        "max_cells": 1000,
+        "max_depth": 8,
+        "timeout_seconds": 10,
+        "memory_mib": 128
+      },
+      "status": "COMPLETE",
+      "warnings": [],
+      "unprocessed_content": []
+    }
+  ],
+  "extractions": [
+    {
+      "schema_version": "0.1.0",
+      "extraction_id": "EXT-SYNTHETIC-001",
+      "requirement_id": "REQ-SYNTHETIC-001",
+      "source_id": "SRC-SYNTHETIC-001",
+      "source_revision": "synthetic-source-revision-001",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_location": {
+        "section": "1",
+        "line_start": 1,
+        "line_end": 1
+      },
+      "source_fragment_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "exact_source_text": "The synthetic fixture requires a stable record.",
+      "normalized_text": "The synthetic fixture requires a stable record.",
+      "normalized_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "requirement_type": "MANDATORY",
+      "normative_strength": "MUST",
+      "applicability": "GLOBAL",
+      "conditions": [],
+      "exceptions": [],
+      "atomicity_status": "ATOMIC",
+      "extraction_method": "DETERMINISTIC_RULES",
+      "confidence": 1,
+      "classification_status": "CANDIDATE",
+      "review_status": "NOT_REVIEWED",
+      "created_at": "2026-12-20T08:00:00Z",
+      "revision": 1
+    }
+  ],
+  "dependency_edges": [
+    {
+      "schema_version": "0.1.0",
+      "edge_id": "DEP-SYNTHETIC-001",
+      "source_requirement_id": "REQ-SYNTHETIC-001",
+      "target_requirement_id": "REQ-SYNTHETIC-002",
+      "relationship_type": "DEPENDS_ON",
+      "provenance_type": "SOURCE_EXPLICIT",
+      "confidence": 1,
+      "source_locations": [
+        {
+          "source_id": "SRC-SYNTHETIC-001",
+          "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "locator": {
+            "line_start": 1,
+            "line_end": 1
+          }
+        }
+      ],
+      "cycle_policy": "ACYCLIC_REQUIRED",
+      "verification_status": "UNVERIFIED",
+      "evidence_refs": [],
+      "created_at": "2026-12-20T08:00:00Z",
+      "created_by": "ENGINEERING"
+    }
+  ],
+  "contradictions": [
+    {
+      "schema_version": "0.1.0",
+      "finding_id": "FND-SYNTHETIC-001",
+      "finding_type": "AMBIGUITY",
+      "affected_requirement_ids": [
+        "REQ-SYNTHETIC-001",
+        "REQ-SYNTHETIC-002"
+      ],
+      "source_passages": [
+        {
+          "requirement_id": "REQ-SYNTHETIC-001",
+          "source_id": "SRC-SYNTHETIC-001",
+          "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "locator": {
+            "line_start": 1,
+            "line_end": 1
+          },
+          "fragment_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "excerpt": "Synthetic passage one."
+        },
+        {
+          "requirement_id": "REQ-SYNTHETIC-002",
+          "source_id": "SRC-SYNTHETIC-001",
+          "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "locator": {
+            "line_start": 2,
+            "line_end": 2
+          },
+          "fragment_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "excerpt": "Synthetic passage two."
+        }
+      ],
+      "severity": "LOW",
+      "explanation": "Synthetic ambiguity candidate only.",
+      "confidence": 0.2,
+      "required_authority": "ENGINEERING_REVIEW",
+      "status": "CANDIDATE",
+      "created_at": "2026-12-20T08:00:00Z"
+    }
+  ],
+  "research_results": [
+    {
+      "schema_version": "0.1.0",
+      "research_id": "RSR-SYNTHETIC-001",
+      "requirement_id": "REQ-SYNTHETIC-001",
+      "research_question": "Verify synthetic requirement source traceability.",
+      "task_spec_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "producer_role": "ENGINEERING",
+      "sources": [
+        {
+          "source_type": "REPOSITORY_SOURCE",
+          "source_identity": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "authority": "REPOSITORY_EVIDENCE",
+          "retrieved_at": "2026-12-20T08:00:00Z",
+          "content_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "applicability": "DIRECT",
+          "supporting_passages": [
+            {
+              "locator": {
+                "line_start": 1,
+                "line_end": 1
+              },
+              "excerpt": "Synthetic evidence excerpt."
+            }
+          ],
+          "limitations": []
+        }
+      ],
+      "research_state": "RESEARCH_FINDING",
+      "limitations": [],
+      "unresolved_questions": [],
+      "confidence": 0.5,
+      "created_at": "2026-12-20T08:00:00Z"
+    }
+  ],
+  "work_packages": [
+    {
+      "schema_version": "0.1.0",
+      "work_package_id": "WPK-SYNTHETIC-001",
+      "objective": "Validate the synthetic Level 8 schema fixture.",
+      "scope": [
+        "Validate the synthetic schema fixture."
+      ],
+      "baseline": {
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "branch": "synthetic/test",
+        "commit_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "requirement_ids": [
+        "REQ-SYNTHETIC-001"
+      ],
+      "dependencies": [],
+      "risks": [],
+      "implementation_plan": [
+        "Run schema validator."
+      ],
+      "acceptance_criteria": [
+        "All synthetic records validate."
+      ],
+      "test_plan": [
+        "Run unit tests."
+      ],
+      "evidence_plan": [
+        "Capture validator output."
+      ],
+      "owner": "ENGINEERING",
+      "status": "READY",
+      "attempt": 0,
+      "idempotency_key": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "created_at": "2026-12-20T08:00:00Z",
+      "updated_at": "2026-12-20T08:00:00Z"
+    },
+    {
+      "schema_version": "0.1.0",
+      "work_package_id": "WPK-SYNTHETIC-002",
+      "objective": "Continue synthetic schema validation.",
+      "scope": [
+        "Validate the synthetic schema fixture."
+      ],
+      "baseline": {
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "branch": "synthetic/test",
+        "commit_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "requirement_ids": [
+        "REQ-SYNTHETIC-001"
+      ],
+      "dependencies": [],
+      "risks": [],
+      "implementation_plan": [
+        "Run schema validator."
+      ],
+      "acceptance_criteria": [
+        "All synthetic records validate."
+      ],
+      "test_plan": [
+        "Run unit tests."
+      ],
+      "evidence_plan": [
+        "Capture validator output."
+      ],
+      "owner": "ENGINEERING",
+      "status": "READY",
+      "attempt": 0,
+      "idempotency_key": "11111111111111111111111111111111",
+      "created_at": "2026-12-20T08:00:00Z",
+      "updated_at": "2026-12-20T08:00:00Z"
+    }
+  ],
+  "lifecycle_events": [
+    {
+      "schema_version": "0.1.0",
+      "event_id": "EVT-SYNTHETIC-001",
+      "aggregate_type": "REQUIREMENT",
+      "aggregate_id": "REQ-SYNTHETIC-001",
+      "sequence": 1,
+      "event_type": "REQUIREMENT_CANDIDATE_CREATED",
+      "previous_state": null,
+      "new_state": "CANDIDATE",
+      "actor": "ENGINEERING",
+      "actor_authority": "SYNTHETIC_ENGINEERING_FIXTURE",
+      "timestamp": "2026-12-20T08:00:00Z",
+      "source_commit_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "transition_rule_id": "L8-REQ-CANDIDATE-001",
+      "evidence_refs": [
+        "EVD-SYNTHETIC-001"
+      ],
+      "idempotency_key": "ffffffffffffffffffffffffffffffff",
+      "previous_event_hash": null,
+      "event_payload_sha256": "a828872ce2f0b7ef4067eaf028ad860ca285d9220b8b8b05539228ad9a634f34",
+      "event_hash": "164f9353dc851ff236c211b416a397c79f0bff6abc15e3f0eceaae11bf215042"
+    }
+  ],
+  "evidence_extensions": [
+    {
+      "schema_version": "0.1.0",
+      "evidence_id": "EVD-SYNTHETIC-001",
+      "base_evidence_ref": "EVD-SYNTHETIC-001",
+      "source_commit_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "execution_id": "SYNTHETIC-EXEC-001",
+      "test_id": "TST-SYNTHETIC-001",
+      "producer_role": "ENGINEERING",
+      "producer_identity": "SYNTHETIC-ENGINEER",
+      "verifier_role": "ENGINEERING",
+      "verifier_identity": "SYNTHETIC-VERIFIER",
+      "trust_state": "CAPTURED",
+      "related_requirement_ids": [
+        "REQ-SYNTHETIC-001"
+      ],
+      "related_defect_ids": [
+        "FND-SYNTHETIC-001"
+      ],
+      "captured_at": "2026-12-20T08:00:00Z",
+      "freshness_state": "CURRENT",
+      "independent": false
+    }
+  ],
+  "defect_extensions": [
+    {
+      "schema_version": "0.1.0",
+      "finding_id": "FND-SYNTHETIC-001",
+      "affected_requirement_ids": [
+        "REQ-SYNTHETIC-001"
+      ],
+      "severity": "LOW",
+      "priority": "P4",
+      "reproduction": [
+        "Load the synthetic fixture."
+      ],
+      "expected_result": "Schema validation succeeds.",
+      "observed_result": "Fixture has not been executed.",
+      "root_cause_status": "UNKNOWN",
+      "remediation_plan": [
+        "No remediation is asserted by this fixture."
+      ],
+      "regression_test_refs": [
+        "TST-SYNTHETIC-001"
+      ],
+      "status": "OPEN",
+      "created_at": "2026-12-20T08:00:00Z",
+      "updated_at": "2026-12-20T08:00:00Z"
+    }
+  ],
+  "checkpoints": [
+    {
+      "schema_version": "0.1.0",
+      "checkpoint_id": "CHK-SYNTHETIC-001",
+      "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "branch": "synthetic/test",
+      "commit_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "tree_sha": "dddddddddddddddddddddddddddddddddddddddd",
+      "registry_version": "0.1.0",
+      "work_queue_version": "0.1",
+      "evidence_index_version": "0.1",
+      "active_defect_ids": [
+        "FND-SYNTHETIC-001"
+      ],
+      "unresolved_blockers": [],
+      "last_completed_work_package": "WPK-SYNTHETIC-001",
+      "next_authorized_work_package": "WPK-SYNTHETIC-002",
+      "event_sequence": 1,
+      "event_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "checkpoint_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "created_at": "2026-12-20T08:00:00Z"
+    }
+  ],
+  "worker_results": [
+    {
+      "schema_version": "0.1.0",
+      "worker_result_id": "WRK-SYNTHETIC-001",
+      "work_package_id": "WPK-SYNTHETIC-001",
+      "worker_id": "synthetic-worker",
+      "run_id": "synthetic-run-1",
+      "attempt": 1,
+      "lease_epoch": 1,
+      "fencing_token": 1,
+      "idempotency_key": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "input_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "baseline_commit_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "result_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "result_status": "SUCCESS",
+      "output_refs": [],
+      "completed_at": "2026-12-20T08:00:00Z",
+      "accepted_by_coordinator": false
+    }
+  ],
+  "extraction_summaries": [
+    {
+      "schema_version": "0.1.0",
+      "source_id": "SRC-SYNTHETIC-001",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "parser_id": "synthetic-markdown-parser",
+      "parser_version": "0.1.0",
+      "status": "COMPLETE",
+      "metrics": {
+        "raw_byte_custody": 1,
+        "text_extraction": 1,
+        "structure_extraction": 1,
+        "requirement_identification": 0.8,
+        "semantic_classification": 0.6,
+        "source_location": 1,
+        "dependency_extraction": 0.5
+      },
+      "unprocessed_content_count": 0,
+      "warnings_count": 0,
+      "unprocessed_locators": [],
+      "created_at": "2026-12-20T08:00:00Z"
+    }
+  ]
+}

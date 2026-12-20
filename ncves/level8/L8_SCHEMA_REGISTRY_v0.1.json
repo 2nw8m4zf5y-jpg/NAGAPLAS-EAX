@@ -1,0 +1,91 @@
+{
+  "schema_version": "0.1.0",
+  "registry_id": "NCVES-L8-SCHEMA-REGISTRY-001",
+  "status": "DRAFT",
+  "schemas": [
+    {
+      "schema_file": "source_document.schema.json",
+      "record_type": "SOURCE_DOCUMENT_INGESTION",
+      "schema_id": "https://schemas.nagaplas.invalid/ncves/l8/source-document.schema.json",
+      "schema_version": "0.1.0",
+      "status": "DRAFT"
+    },
+    {
+      "schema_file": "requirement_extraction.schema.json",
+      "record_type": "REQUIREMENT_EXTRACTION_SIDECAR",
+      "schema_id": "https://schemas.nagaplas.invalid/ncves/l8/requirement-extraction.schema.json",
+      "schema_version": "0.1.0",
+      "status": "DRAFT"
+    },
+    {
+      "schema_file": "dependency_edge.schema.json",
+      "record_type": "DEPENDENCY_EDGE_EXTENSION",
+      "schema_id": "https://schemas.nagaplas.invalid/ncves/l8/dependency-edge.schema.json",
+      "schema_version": "0.1.0",
+      "status": "DRAFT"
+    },
+    {
+      "schema_file": "contradiction_finding.schema.json",
+      "record_type": "CONTRADICTION_FINDING",
+      "schema_id": "https://schemas.nagaplas.invalid/ncves/l8/contradiction-finding.schema.json",
+      "schema_version": "0.1.0",
+      "status": "DRAFT"
+    },
+    {
+      "schema_file": "research_result.schema.json",
+      "record_type": "RESEARCH_RESULT",
+      "schema_id": "https://schemas.nagaplas.invalid/ncves/l8/research-result.schema.json",
+      "schema_version": "0.1.0",
+      "status": "DRAFT"
+    },
+    {
+      "schema_file": "work_package.schema.json",
+      "record_type": "WORK_PACKAGE",
+      "schema_id": "https://schemas.nagaplas.invalid/ncves/l8/work-package.schema.json",
+      "schema_version": "0.1.0",
+      "status": "DRAFT"
+    },
+    {
+      "schema_file": "lifecycle_event.schema.json",
+      "record_type": "LIFECYCLE_EVENT",
+      "schema_id": "https://schemas.nagaplas.invalid/ncves/l8/lifecycle-event.schema.json",
+      "schema_version": "0.1.0",
+      "status": "DRAFT"
+    },
+    {
+      "schema_file": "evidence_extension.schema.json",
+      "record_type": "EVIDENCE_TRUST_EXTENSION",
+      "schema_id": "https://schemas.nagaplas.invalid/ncves/l8/evidence-extension.schema.json",
+      "schema_version": "0.1.0",
+      "status": "DRAFT"
+    },
+    {
+      "schema_file": "defect_extension.schema.json",
+      "record_type": "DEFECT_LIFECYCLE_EXTENSION",
+      "schema_id": "https://schemas.nagaplas.invalid/ncves/l8/defect-extension.schema.json",
+      "schema_version": "0.1.0",
+      "status": "DRAFT"
+    },
+    {
+      "schema_file": "checkpoint.schema.json",
+      "record_type": "RECOVERY_CHECKPOINT",
+      "schema_id": "https://schemas.nagaplas.invalid/ncves/l8/checkpoint.schema.json",
+      "schema_version": "0.1.0",
+      "status": "DRAFT"
+    },
+    {
+      "schema_file": "worker_result.schema.json",
+      "record_type": "ISOLATED_WORKER_RESULT",
+      "schema_id": "https://schemas.nagaplas.invalid/ncves/l8/worker-result.schema.json",
+      "schema_version": "0.1.0",
+      "status": "DRAFT"
+    },
+    {
+      "schema_file": "extraction_summary.schema.json",
+      "record_type": "EXTRACTION_COMPLETENESS_SUMMARY",
+      "schema_id": "https://schemas.nagaplas.invalid/ncves/l8/extraction-summary.schema.json",
+      "schema_version": "0.1.0",
+      "status": "DRAFT"
+    }
+  ]
+}

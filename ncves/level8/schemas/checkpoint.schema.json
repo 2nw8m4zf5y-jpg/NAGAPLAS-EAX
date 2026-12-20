@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.nagaplas.invalid/ncves/l8/checkpoint.schema.json",
+  "title": "NCVES L8 Recoverable Checkpoint",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "checkpoint_id",
+    "mission_id",
+    "repository",
+    "branch",
+    "commit_sha",
+    "tree_sha",
+    "registry_version",
+    "work_queue_version",
+    "evidence_index_version",
+    "active_defect_ids",
+    "unresolved_blockers",
+    "last_completed_work_package",
+    "next_authorized_work_package",
+    "event_sequence",
+    "event_hash",
+    "checkpoint_sha256",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "checkpoint_id": {
+      "type": "string",
+      "pattern": "^CHK-[A-Z0-9][A-Z0-9._-]{2,127}$"
+    },
+    "mission_id": {
+      "const": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001"
+    },
+    "repository": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "branch": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "commit_sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "tree_sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "registry_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "work_queue_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "evidence_index_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "active_defect_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^FND-[A-Z0-9][A-Z0-9._-]{2,127}$"
+      },
+      "uniqueItems": true
+    },
+    "unresolved_blockers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000
+      }
+    },
+    "last_completed_work_package": {
+      "type": "string",
+      "pattern": "^WPK-[A-Z0-9][A-Z0-9._-]{2,127}$"
+    },
+    "next_authorized_work_package": {
+      "type": "string",
+      "pattern": "^WPK-[A-Z0-9][A-Z0-9._-]{2,127}$"
+    },
+    "event_sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "event_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "checkpoint_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

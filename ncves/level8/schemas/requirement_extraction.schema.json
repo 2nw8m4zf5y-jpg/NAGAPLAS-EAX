@@ -1,0 +1,282 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.nagaplas.invalid/ncves/l8/requirement-extraction.schema.json",
+  "title": "NCVES L8 Requirement Extraction Sidecar",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "extraction_id",
+    "requirement_id",
+    "source_id",
+    "source_revision",
+    "source_sha256",
+    "source_location",
+    "source_fragment_sha256",
+    "normalized_text",
+    "normalized_sha256",
+    "requirement_type",
+    "normative_strength",
+    "atomicity_status",
+    "extraction_method",
+    "confidence",
+    "classification_status",
+    "review_status",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "extraction_id": {
+      "type": "string",
+      "pattern": "^EXT-[A-Z0-9][A-Z0-9._-]{2,127}$"
+    },
+    "requirement_id": {
+      "type": "string",
+      "pattern": "^REQ-[A-Z0-9][A-Z0-9._-]{2,127}$"
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^SRC-[A-Z0-9][A-Z0-9._-]{2,127}$"
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "source_location": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "section": {
+          "type": "string"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "paragraph": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "table": {
+          "type": "string"
+        },
+        "row": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cell": {
+          "type": "string"
+        },
+        "line_start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "anchor": {
+          "type": "string"
+        }
+      }
+    },
+    "source_fragment_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "exact_source_text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "normalized_text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "normalized_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "requirement_type": {
+      "enum": [
+        "MANDATORY",
+        "PROHIBITION",
+        "PERMISSION",
+        "RECOMMENDATION",
+        "CONSTRAINT",
+        "CONDITION",
+        "EXCEPTION",
+        "DEFINITION",
+        "ACCEPTANCE_CRITERION",
+        "VERIFICATION_OBLIGATION",
+        "EVIDENCE_OBLIGATION",
+        "SECURITY_OBLIGATION",
+        "LIFECYCLE_OBLIGATION",
+        "OTHER"
+      ]
+    },
+    "normative_strength": {
+      "enum": [
+        "MUST",
+        "MUST_NOT",
+        "SHALL",
+        "SHALL_NOT",
+        "SHOULD",
+        "SHOULD_NOT",
+        "MAY",
+        "MAY_NOT",
+        "IMPLICIT",
+        "UNKNOWN"
+      ]
+    },
+    "applicability": {
+      "enum": [
+        "GLOBAL",
+        "CONDITIONAL",
+        "SCOPED",
+        "UNKNOWN"
+      ]
+    },
+    "conditions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 1000
+      }
+    },
+    "exceptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 1000
+      }
+    },
+    "atomicity_status": {
+      "enum": [
+        "ATOMIC",
+        "COMPOUND",
+        "UNCERTAIN",
+        "NOT_REVIEWED"
+      ]
+    },
+    "parent_requirement_id": {
+      "type": "string",
+      "pattern": "^REQ-[A-Z0-9][A-Z0-9._-]{2,127}$"
+    },
+    "child_requirement_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^REQ-[A-Z0-9][A-Z0-9._-]{2,127}$"
+      },
+      "uniqueItems": true
+    },
+    "extraction_method": {
+      "enum": [
+        "DETERMINISTIC_RULES",
+        "LLM_CANDIDATE",
+        "HUMAN_REVIEW",
+        "IMPORTED"
+      ]
+    },
+    "model_identity": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "prompt_spec_version": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "classification_status": {
+      "enum": [
+        "CANDIDATE",
+        "REVIEW_REQUIRED",
+        "CONFIRMED",
+        "REJECTED",
+        "INVALIDATED"
+      ]
+    },
+    "review_status": {
+      "enum": [
+        "NOT_REVIEWED",
+        "ENGINEERING_REVIEWED",
+        "AUDITOR_REVIEWED",
+        "OWNER_DECISION_REQUIRED"
+      ]
+    },
+    "reviewer_role": {
+      "enum": [
+        "ENGINEERING",
+        "AUDITOR",
+        "OWNER"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "atomicity_status": {
+            "const": "COMPOUND"
+          }
+        },
+        "required": [
+          "atomicity_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "child_requirement_ids": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "classification_status": {
+            "const": "CONFIRMED"
+          }
+        },
+        "required": [
+          "classification_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "review_status": {
+            "enum": [
+              "ENGINEERING_REVIEWED",
+              "AUDITOR_REVIEWED"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
