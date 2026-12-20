@@ -30,6 +30,7 @@ HOST_CONTEXT_FIELDS = ("repository", "ref", "ref_name", "commit_sha", "host_run_
 _HEX40 = re.compile(r"^[0-9a-f]{40}$")
 _POSITIVE = re.compile(r"^[1-9][0-9]*$")
 _REPOSITORY = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+_ACTIONS_RUNNER_REQUEST_HOST = re.compile(r"^run-actions-[0-9]+-azure-[a-z0-9-]+\\.actions\\.githubusercontent\\.com$")
 _MAX_HTTP_BYTES = 1_048_576
 
 
@@ -177,7 +178,9 @@ def _request_oidc_token(environ: dict[str, str]) -> str:
     if not isinstance(endpoint, str) or not endpoint.startswith("https://") or not bearer:
         raise HostContextTrustError("GitHub Actions OIDC request capability is missing")
     parts = urllib.parse.urlsplit(endpoint)
-    if (parts.scheme != "https" or parts.hostname != "pipelines.actions.githubusercontent.com"
+    trusted_request_host = (parts.hostname == "pipelines.actions.githubusercontent.com"
+                            or bool(_ACTIONS_RUNNER_REQUEST_HOST.fullmatch(parts.hostname or "")))
+    if (parts.scheme != "https" or not trusted_request_host
             or parts.username or parts.password or parts.port not in (None, 443)):
         origin = f"scheme={parts.scheme!r}, host={parts.hostname!r}, port={parts.port!r}, userinfo_present={bool(parts.username or parts.password)}"
         raise HostContextTrustError("GitHub Actions OIDC request URL has an untrusted origin (" + origin + ")")
@@ -188,7 +191,7 @@ def _request_oidc_token(environ: dict[str, str]) -> str:
                                   urllib.parse.urlencode(query), parts.fragment))
     response = _fetch_json(url, {"Authorization": "Bearer " + bearer,
                                  "Accept": "application/json"},
-                           expected_host="pipelines.actions.githubusercontent.com")
+                           expected_host=parts.hostname)
     token = response.get("value")
     if not isinstance(token, str) or token.count(".") != 2:
         raise HostContextTrustError("GitHub Actions did not return a valid OIDC JWT")
