@@ -15,7 +15,7 @@
     4
   ],
   "active_phase": 5,
-  "next_authorized_task": "L8-WP-004",
+  "next_authorized_task": "L8-WP-004-SCHEMAS",
   "work_packages": [
     {
       "id": "L8-WP-001",
@@ -121,5 +121,13 @@
     "json_records_parsed": 6,
     "branch_head": "bebd07bf14ed07befc9b3953b8e0848603413f9b"
   },
-  "architecture_status": "SPECIFICATION_DRAFTED_SCHEMAS_AND_VALIDATION_PENDING"
+  "architecture_status": "SPECIFICATION_DRAFTED_SCHEMAS_AND_VALIDATION_PENDING",
+  "architecture_spec_commit_sha": "b43c561658eafd0e69aa3e50b5bc0334bedec711",
+  "architecture_readback": {
+    "files_verified": 16,
+    "blob_sha_matches": 16,
+    "json_records_parsed": 3,
+    "api_yaml_machine_validation": "NOT_EXECUTED",
+    "branch_head": "b43c561658eafd0e69aa3e50b5bc0334bedec711"
+  }
 }

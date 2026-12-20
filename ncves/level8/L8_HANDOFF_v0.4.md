@@ -40,3 +40,5 @@ Security publication commit: bebd07bf14ed07befc9b3953b8e0848603413f9b; read-back
 - All are SPECIFIED_NOT_IMPLEMENTED until schema validation and implementation.
 - Current phase: 5, architecture and data contracts.
 - Next: implement versioned JSON schemas and a validator without modifying registry.schema v0.1.0.
+
+Architecture package commit: b43c561658eafd0e69aa3e50b5bc0334bedec711; read-back verified 16/16 files. API YAML syntax has not yet been machine-validated. Phase 5 remains IN_PROGRESS pending versioned JSON schemas and schema validator.
