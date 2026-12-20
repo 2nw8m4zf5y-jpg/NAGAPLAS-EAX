@@ -407,3 +407,13 @@ The initial Run #333 evidence record v0.1 contained five incorrect per-report SH
 - EAX machine-readable evidence index v0.5: blob `0067801e1d556413f8828cafc958f0535ae72ae4`.
 - Findings F-035/F-036/F-037 are engineering-corrected and await independent Auditor review; F-023 remains partial; independent semantic acceptance remains 0/250.
 - Level 4 remains NOT ACCEPTED. No A–Z state transition is claimed; counts remain DONE=24, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=277, NOT_APPLICABLE=0.
+
+
+## Current-turn archive receipt — 2026-12-20
+
+- Conversation: `conv-20261216-engineer-activate-8c31d7f2`; turn: `turn-20261220-level4-continuation-03`.
+- Archive branch: `conversation-archive/bootstrap`; verified head `853ef48113024987a949438684510577d7927da2`.
+- Owner message record #320: `rec-20261220-level4-continuation-owner-0320`, blob `962a3b204e777f9e7e2b5f56c2f459a34ceb3110`.
+- Engineer response record #321: `rec-20261220-level4-continuation-engineer-0321`, blob `47337ad048017e4814e4a6dbdd50734a169111a3`.
+- Both records were fetched back and exact visible content, sequence and predecessor linkage verified. No hidden reasoning or platform-private data was archived.
+- A–Z completion counts unchanged; no completion transition claimed.

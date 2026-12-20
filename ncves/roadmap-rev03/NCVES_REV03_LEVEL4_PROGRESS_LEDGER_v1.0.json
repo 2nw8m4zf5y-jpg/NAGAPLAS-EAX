@@ -1,0 +1,650 @@
+{
+  "schema_revision": "NCVES-REV03-LEVEL4-PROGRESS-LEDGER-0.3",
+  "ledger_id": "NCVES-REV03-LEVEL4-LEDGER-001",
+  "status": "IN_PROGRESS_NOT_ACCEPTED; REPORT022_PUBLISHED_READBACK_VERIFIED; ARCHIVE_TURN_320_321_VERIFIED; EVIDENCE_INDEX_V0.6; EXACT_SHA_RUN333_PASS; INDEPENDENT_ACCEPTANCE_0_OF_250; F023_PARTIAL; PRODUCTION_TRUST_BLOCKED",
+  "baseline": {
+    "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+    "commit_sha": "4f19d38c5f21b62d67671b56cb6738ed760452e5",
+    "branch": "engineering/ncves-audit014-f019-level4-20261220"
+  },
+  "candidate": {
+    "branch": "engineering/ncves-l4-dep01-oracle-fail-closed-20261220",
+    "commit_sha": "318f0ac5081d65943c20fa3b4cf6fa493c1d37e6",
+    "pull_request": 214,
+    "base_branch": "engineering/ncves-audit015-f022-f023-level4-20261220",
+    "base_sha": "7c1ddf3eceb2375d8b1e3a5e5d7eb06810ebf143",
+    "base_integration_merge_commit": "fd161d126446ffab1201f1b736cda86fa3397527",
+    "draft": true,
+    "merged": false,
+    "pull_request_state": "OPEN_DRAFT_NOT_MERGED",
+    "parent_pull_request": 211,
+    "exact_sha_tested": "318f0ac5081d65943c20fa3b4cf6fa493c1d37e6",
+    "current_documentation_head": "4a63bf3b199c618f90b9d154e4f069ff92be7f66"
+  },
+  "execution": {
+    "workflow": "NCVES Rev0.3 Automated Source Preflight",
+    "run_number": 333,
+    "run_id": "50597941828",
+    "job_id": "156126151338",
+    "attempt": 1,
+    "exact_sha": "318f0ac5081d65943c20fa3b4cf6fa493c1d37e6",
+    "status": "SUCCESS",
+    "manifest_revision": "2.66",
+    "manifest_blob_sha": "6348a014f984f16617f03455e5b3dc025b85a5dd",
+    "register_blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+    "artifact_id": "17354272408",
+    "artifact_sha256": "c815696f231af093accb2a823bd5de7037eb6efed105287df0b0cc17a885e946",
+    "artifact_file_count": 829,
+    "artifact_bytes": 1868279,
+    "python_regression": "245/245 PASS",
+    "registry_integration": "89/89 PASS",
+    "f022": "31/31 PASS",
+    "preflight_cases": "250/250 PASS",
+    "level2": "250/250 PASS",
+    "level3_boundary": "250/250 PASS",
+    "source_pins": "72/72 PASS (25 implementation, 17 regression tests, 30 execution configuration)",
+    "case_evidence_hashes": "250/250 VERIFIED",
+    "fixture_hashes": "250/250 VERIFIED",
+    "f022_evidence_hashes": "31/31 VERIFIED",
+    "f022_summary_self_hash": "VERIFIED",
+    "required_pr_validation": {
+      "run_number": 31,
+      "run_id": "50597945027",
+      "job_id": "156126161936",
+      "exact_sha": "318f0ac5081d65943c20fa3b4cf6fa493c1d37e6",
+      "status": "SUCCESS"
+    },
+    "ci_evidence_record_path": "ncves/roadmap-rev03/NCVES_REV03_CI_EVIDENCE_RECORD_RUN333_v0.2.json",
+    "ci_evidence_record_blob_sha": "fdef93708d5ba7fb58a61d904022163e7d9541de",
+    "report_file_hashes": "5/5 VERIFIED by independent container readback",
+    "evidence_record_v01": "SUPERSEDED; RETAINED",
+    "evidence_record_v02": "ACTIVE",
+    "post_documentation_pr_validation": {
+      "run_number": 33,
+      "run_id": "50598864707",
+      "job_id": "156129009918",
+      "exact_pr_head": "f1f179f0325566bc1ff5902f646bd4fc27e398fa",
+      "status": "SUCCESS",
+      "checks": "syntax, Python regression suite and registry integration completed successfully"
+    },
+    "evidence_index_path": "ncves/roadmap-rev03/NCVES_REV03_EVIDENCE_INDEX_v0.5.json",
+    "evidence_index_blob_sha": "0067801e1d556413f8828cafc958f0535ae72ae4"
+  },
+  "domains": [
+    {
+      "id": "A",
+      "name": "Trust architecture",
+      "status": "PARTIAL",
+      "implemented": "OIDC host identity and Level-2 API trust boundary verified on exact CI run.",
+      "missing": "Production Auditor trust root and independently controlled checkpoint remain absent.",
+      "evidence": [
+        "NCVES-AUDIT-015",
+        "NCVES-REPORT-020",
+        "CI run 50567751173",
+        "artifact 17341623719"
+      ],
+      "independent_acceptance": "PENDING_OR_NOT_AVAILABLE"
+    },
+    {
+      "id": "B",
+      "name": "Auditor identity and role separation",
+      "status": "SOFTWARE_REGRESSION_PASS",
+      "implemented": "Cross-role principal/key separation tests pass in exact-SHA regression suite.",
+      "missing": "Production Auditor identity provisioning and independent retest remain pending.",
+      "evidence": [
+        "NCVES-AUDIT-015",
+        "NCVES-REPORT-020",
+        "CI run 50567751173",
+        "artifact 17341623719"
+      ],
+      "independent_acceptance": "PENDING_OR_NOT_AVAILABLE"
+    },
+    {
+      "id": "C",
+      "name": "Principal lifecycle",
+      "status": "SOFTWARE_REGRESSION_PASS",
+      "implemented": "Lifecycle replay, rotation, revocation, expiry and sequence tests pass.",
+      "missing": "Production trust-root authority remains unavailable.",
+      "evidence": [
+        "NCVES-AUDIT-015",
+        "NCVES-REPORT-020",
+        "CI run 50567751173",
+        "artifact 17341623719"
+      ],
+      "independent_acceptance": "PENDING_OR_NOT_AVAILABLE"
+    },
+    {
+      "id": "D",
+      "name": "Key custody and rotation",
+      "status": "BLOCKED_PRODUCTION_KEY_CUSTODY",
+      "implemented": "Test-only keys and lifecycle checks are present.",
+      "missing": "No production private-key custody, hardware protection or operational rotation authority is provisioned.",
+      "evidence": [
+        "NCVES-AUDIT-015",
+        "NCVES-REPORT-020",
+        "CI run 50567751173",
+        "artifact 17341623719"
+      ],
+      "independent_acceptance": "PENDING_OR_NOT_AVAILABLE"
+    },
+    {
+      "id": "E",
+      "name": "Trust-root provisioning",
+      "status": "BLOCKED_NO_VERIFIABLE_TRUST_ROOT",
+      "implemented": "Fail-closed missing-root behavior is tested.",
+      "missing": "No externally verifiable production root or independent registry head is provisioned.",
+      "evidence": [
+        "NCVES-AUDIT-015",
+        "NCVES-REPORT-020",
+        "CI run 50567751173",
+        "artifact 17341623719"
+      ],
+      "independent_acceptance": "PENDING_OR_NOT_AVAILABLE"
+    },
+    {
+      "id": "F",
+      "name": "Evidence registry",
+      "status": "PARTIAL",
+      "implemented": "250 per-case evidence files and 20 F022 records are persisted in the CI artifact.",
+      "missing": "No independent externally controlled evidence registry is established.",
+      "evidence": [
+        "NCVES-AUDIT-015",
+        "NCVES-REPORT-020",
+        "CI run 50567751173",
+        "artifact 17341623719"
+      ],
+      "independent_acceptance": "PENDING_OR_NOT_AVAILABLE"
+    },
+    {
+      "id": "G",
+      "name": "Evidence immutability",
+      "status": "PARTIAL",
+      "implemented": "Downloaded artifact digest and every case/fixture digest were verified; historical reports are append-only.",
+      "missing": "GitHub artifacts and Git history are not WORM storage.",
+      "evidence": [
+        "NCVES-AUDIT-015",
+        "NCVES-REPORT-020",
+        "CI run 50567751173",
+        "artifact 17341623719"
+      ],
+      "independent_acceptance": "PENDING_OR_NOT_AVAILABLE"
+    },
+    {
+      "id": "H",
+      "name": "Provenance and source identity",
+      "status": "VERIFIED_ENGINEERING_72_OF_72",
+      "implemented": "72/72 exact source pins verified on the tested SHA: 25 implementation, 17 regression-test, 30 execution-configuration.",
+      "missing": "Independent Auditor re-fetch/review remains pending.",
+      "evidence": [
+        "manifest v2.66 blob 6348a014f984f16617f03455e5b3dc025b85a5dd",
+        "CI Run #333",
+        "artifact 17354272408"
+      ],
+      "independent_acceptance": "PENDING_OR_NOT_AVAILABLE"
+    },
+    {
+      "id": "I",
+      "name": "Execution host identity",
+      "status": "SOFTWARE_VERIFIED",
+      "implemented": "GitHub Actions OIDC RS256 proof bound repository ID, workflow, SHA, run, attempt and event; Level-2 PASS.",
+      "missing": "Independent Auditor retest of the acceptance API remains pending.",
+      "evidence": [
+        "NCVES-AUDIT-015",
+        "NCVES-REPORT-020",
+        "CI run 50567751173",
+        "artifact 17341623719"
+      ],
+      "independent_acceptance": "PENDING_OR_NOT_AVAILABLE"
+    },
+    {
+      "id": "J",
+      "name": "Artifact identity",
+      "status": "VERIFIED_ENGINEERING",
+      "implemented": "Artifact SHA-256 matched GitHub metadata; five report-file hashes verified by independent container readback; 250/250 case evidence hashes, 250/250 fixture hashes, 31/31 F-022 evidence hashes and F-022 summary self-hash verified.",
+      "missing": "Independent Auditor acceptance remains separate.",
+      "evidence": [
+        "CI Run #333",
+        "artifact 17354272408",
+        "SHA-256 c815696f231af093accb2a823bd5de7037eb6efed105287df0b0cc17a885e946"
+      ],
+      "independent_acceptance": "PENDING_OR_NOT_AVAILABLE"
+    },
+    {
+      "id": "K",
+      "name": "Replay and rollback protection",
+      "status": "PARTIAL",
+      "implemented": "Run/attempt identity, exact commit and fresh host capability re-acquisition are checked.",
+      "missing": "No external monotonic replay checkpoint or rollback-resistant registry head exists.",
+      "evidence": [
+        "NCVES-AUDIT-015",
+        "NCVES-REPORT-020",
+        "CI run 50567751173",
+        "artifact 17341623719"
+      ],
+      "independent_acceptance": "PENDING_OR_NOT_AVAILABLE"
+    },
+    {
+      "id": "L",
+      "name": "Monotonic checkpoints",
+      "status": "BLOCKED",
+      "implemented": "No independent monotonic checkpoint service was identified.",
+      "missing": "Requires externally controlled checkpoint/registry infrastructure.",
+      "evidence": [
+        "NCVES-AUDIT-015",
+        "NCVES-REPORT-020",
+        "CI run 50567751173",
+        "artifact 17341623719"
+      ],
+      "independent_acceptance": "PENDING_OR_NOT_AVAILABLE"
+    },
+    {
+      "id": "M",
+      "name": "Independent verification",
+      "status": "BLOCKED_NOT_EXECUTED",
+      "implemented": "Engineering Level-2 replay and Level-3 boundary checks pass 250/250.",
+      "missing": "Independent oracle authored/executed/verified/verdict/acceptance counts remain zero; protected Auditor trust root is not provisioned.",
+      "evidence": [
+        "CI Run #333",
+        "Level-3 report 6a05d7c4e9f2b1a8c3d6e0f5a7b9c2d4e6f8a1b3c5d7e9f0a2b4c6d8e1f3a5b7"
+      ],
+      "independent_acceptance": "PENDING_OR_NOT_AVAILABLE"
+    },
+    {
+      "id": "N",
+      "name": "Acceptance authority",
+      "status": "PARTIAL",
+      "implemented": "Auditor and Owner acceptance are separated in software and reporting.",
+      "missing": "No independent Auditor verdict or explicit Owner acceptance exists.",
+      "evidence": [
+        "NCVES-AUDIT-015",
+        "NCVES-REPORT-020",
+        "CI run 50567751173",
+        "artifact 17341623719"
+      ],
+      "independent_acceptance": "PENDING_OR_NOT_AVAILABLE"
+    },
+    {
+      "id": "O",
+      "name": "Access control and permissions",
+      "status": "PARTIAL",
+      "implemented": "Software role checks and least-privilege workflow OIDC permission are present.",
+      "missing": "Software ACL simulation is not an externally enforced ACL; repository admin policy remains unresolved.",
+      "evidence": [
+        "NCVES-AUDIT-015",
+        "NCVES-REPORT-020",
+        "CI run 50567751173",
+        "artifact 17341623719"
+      ],
+      "independent_acceptance": "PENDING_OR_NOT_AVAILABLE"
+    },
+    {
+      "id": "P",
+      "name": "Repository governance",
+      "status": "PARTIAL_ACTIVE_RULESET",
+      "implemented": "Ruleset NAGAPLAS-MAIN-GOVERNANCE ID 30025420 is active; deletion and non-fast-forward protections; pull-request rule requires one approval; no bypass actors; current user cannot bypass.",
+      "missing": "Required status checks are not configured; Code Owner review and last-push approval are disabled; classic branch-protection endpoint returns 403; no settings changed.",
+      "evidence": [
+        "F-023 current ruleset readback at main SHA 65627f204275f984e2b133f7a7e912062b7a4a4c",
+        "ruleset ID 30025420"
+      ],
+      "independent_acceptance": "PENDING_OR_NOT_AVAILABLE"
+    },
+    {
+      "id": "Q",
+      "name": "CI/CD trust boundaries",
+      "status": "SOFTWARE_VERIFIED",
+      "implemented": "Exact-SHA GitHub Actions OIDC host attestation and Level-2 replay pass.",
+      "missing": "External GitHub Actions/JWKS trust remains an explicit dependency.",
+      "evidence": [
+        "NCVES-AUDIT-015",
+        "NCVES-REPORT-020",
+        "CI run 50567751173",
+        "artifact 17341623719"
+      ],
+      "independent_acceptance": "PENDING_OR_NOT_AVAILABLE"
+    },
+    {
+      "id": "R",
+      "name": "Adapter integrity",
+      "status": "ENGINEERING_REGRESSION_PASS",
+      "implemented": "DEP-01 graph/authority contract and Level-3 fail-closed boundary verified; six adapter families and 250-case workflow pass engineering regression.",
+      "missing": "Semantic oracle acceptance remains 0/250; six families are not independently accepted.",
+      "evidence": [
+        "manifest v2.66",
+        "CI Run #333",
+        "F-036",
+        "artifact 17354272408"
+      ],
+      "independent_acceptance": "PENDING_OR_NOT_AVAILABLE"
+    },
+    {
+      "id": "S",
+      "name": "Report publication integrity",
+      "status": "REPORT_022_PUBLISHED_READBACK_VERIFIED",
+      "implemented": "NCVES-REPORT-022, INDEX, LATEST, addenda #001–#003, evidence index v0.6, progress ledger v1.0 and handoff v3.3 persisted/read back.",
+      "missing": "Documents REPORT-022, INDEX, LATEST and Auditor handoff readback remain pending.",
+      "evidence": [
+        "CI evidence record RUN-333",
+        "findings register v0.7",
+        "handoff v3.0"
+      ],
+      "independent_acceptance": "PENDING_OR_NOT_AVAILABLE"
+    },
+    {
+      "id": "T",
+      "name": "Recovery and continuity",
+      "status": "CURRENT_TURN_ARCHIVE_320_321_VERIFIED",
+      "implemented": "Current user message and complete visible assistant response archived as immutable records 320–321; exact content, sequence and predecessor blob linkage read back and verified.",
+      "missing": "Current conversation archive append and final cross-chat handoff readback remain required.",
+      "evidence": [
+        "CI evidence record RUN-333",
+        "handoff v3.0"
+      ],
+      "independent_acceptance": "PENDING_OR_NOT_AVAILABLE"
+    },
+    {
+      "id": "U",
+      "name": "Revocation and expiry",
+      "status": "SOFTWARE_REGRESSION_PASS",
+      "implemented": "Expired/revoked key and malformed trust-root cases pass.",
+      "missing": "Production key revocation authority and trusted root are not provisioned.",
+      "evidence": [
+        "NCVES-AUDIT-015",
+        "NCVES-REPORT-020",
+        "CI run 50567751173",
+        "artifact 17341623719"
+      ],
+      "independent_acceptance": "PENDING_OR_NOT_AVAILABLE"
+    },
+    {
+      "id": "V",
+      "name": "Schema evolution",
+      "status": "SOFTWARE_REGRESSION_PASS",
+      "implemented": "Auditor lifecycle schema v0.2/runtime parity tests pass.",
+      "missing": "Future schema migration governance remains subject to independent review.",
+      "evidence": [
+        "NCVES-AUDIT-015",
+        "NCVES-REPORT-020",
+        "CI run 50567751173",
+        "artifact 17341623719"
+      ],
+      "independent_acceptance": "PENDING_OR_NOT_AVAILABLE"
+    },
+    {
+      "id": "W",
+      "name": "Cross-repository consistency",
+      "status": "CROSS_REPOSITORY_REPORT_022_READBACK_VERIFIED",
+      "implemented": "Documents main report #022, INDEX, LATEST and addenda read back; EAX evidence index v0.5, handoff v3.2 and progress ledger v0.9 persisted.",
+      "missing": "New Documents report/index/latest publication and cross-repository readback remain pending.",
+      "evidence": [
+        "EAX exact SHA 318f0ac5081d65943c20fa3b4cf6fa493c1d37e6",
+        "manifest v2.66",
+        "Auditor note blob 1fcc5a317fb182016b0de3b96ed7fc02dc989756"
+      ],
+      "independent_acceptance": "PENDING_OR_NOT_AVAILABLE"
+    },
+    {
+      "id": "X",
+      "name": "Failure recovery",
+      "status": "ENGINEERING_VERIFIED",
+      "implemented": "Runs #279, #283, #287, #292, #296 and #299 retained with artifacts; bounded corrections and final rerun recorded.",
+      "missing": "No claim of zero future failure risk.",
+      "evidence": [
+        "NCVES-AUDIT-015",
+        "NCVES-REPORT-020",
+        "CI run 50567751173",
+        "artifact 17341623719"
+      ],
+      "independent_acceptance": "PENDING_OR_NOT_AVAILABLE"
+    },
+    {
+      "id": "Y",
+      "name": "External trust dependencies",
+      "status": "BLOCKED_PRODUCTION_TRUST",
+      "implemented": "GitHub OIDC issuer/JWKS, Actions runner and artifact storage are explicit dependencies; current ruleset state was read back.",
+      "missing": "Independent Auditor trust root, external evidence registry/monotonic checkpoint, required governance checks and Owner acceptance remain unavailable.",
+      "evidence": [
+        "CI Run #333",
+        "F-023 ruleset ID 30025420",
+        "Level-3 report"
+      ],
+      "independent_acceptance": "PENDING_OR_NOT_AVAILABLE"
+    },
+    {
+      "id": "Z",
+      "name": "End-to-end acceptance lifecycle",
+      "status": "BLOCKED_NOT_ACCEPTED",
+      "implemented": "Engineering implementation, regression, Level-2 and Level-3 boundary checks pass.",
+      "missing": "Independent semantic oracle, 17 locator verdicts, production trust and Owner acceptance remain incomplete.",
+      "evidence": [
+        "NCVES-AUDIT-015",
+        "NCVES-REPORT-020",
+        "CI run 50567751173",
+        "artifact 17341623719"
+      ],
+      "independent_acceptance": "PENDING_OR_NOT_AVAILABLE"
+    }
+  ],
+  "findings": {
+    "F022": "ENGINEERING_CI_RETEST_PASS_31_OF_31; INDEPENDENT_AUDITOR_RETEST_PENDING",
+    "F023": "PARTIAL_ACTIVE_RULESET_30025420; REQUIRED_STATUS_CHECKS_NOT_CONFIGURED; LAST_PUSH_APPROVAL_AND_CODEOWNER_REVIEW_DISABLED",
+    "F015_F021": "ENGINEERING_REGRESSION_RETEST_PASS; INDEPENDENT_AUDITOR_RETEST_PENDING",
+    "F024_F030": "ENGINEERING_OBSERVED_CORRECTIONS RETESTED; INDEPENDENT AUDITOR RETEST PENDING",
+    "F031": "REDIRECT_ORIGIN_GUARD ENGINEERING FIX PASS; AUDITOR RETEST PENDING",
+    "F033": "REJECTED_RESPONSE_CLOSE FIX PASS; AUDITOR RETEST PENDING",
+    "F034": "ACTIVE_MANIFEST_IDENTITY BINDING FIX PASS; AUDITOR RETEST PENDING",
+    "F035": "RESOLVED_ENGINEERING_CI; SOURCE_PINS_72_OF_72; INDEPENDENT_AUDITOR_RETEST_PENDING",
+    "F036": "RESOLVED_ENGINEERING_CI; LEVEL3_BOUNDARY_250_OF_250; INDEPENDENT_AUDITOR_RETEST_PENDING",
+    "F037": "RESOLVED_IN_EVIDENCE_RECORD_V0.2; REPORT_HASHES_5_OF_5_VERIFIED; INDEPENDENT_AUDITOR_REVIEW_PENDING"
+  },
+  "adapter_families": [
+    {
+      "family": "DEP",
+      "sut_executions": 3,
+      "semantic_acceptance": 0,
+      "status": "ENGINEERING_REGRESSION_PASS_PENDING_INDEPENDENT_ORACLE"
+    },
+    {
+      "family": "AC",
+      "sut_executions": 22,
+      "semantic_acceptance": 0,
+      "status": "ENGINEERING_REGRESSION_PASS_PENDING_INDEPENDENT_ORACLE"
+    },
+    {
+      "family": "FINDING",
+      "sut_executions": 10,
+      "semantic_acceptance": 0,
+      "status": "ENGINEERING_REGRESSION_PASS_PENDING_INDEPENDENT_ORACLE"
+    },
+    {
+      "family": "GOV",
+      "sut_executions": 4,
+      "semantic_acceptance": 0,
+      "status": "ENGINEERING_REGRESSION_PASS_PENDING_INDEPENDENT_ORACLE"
+    },
+    {
+      "family": "PHASE",
+      "sut_executions": 14,
+      "semantic_acceptance": 0,
+      "status": "ENGINEERING_REGRESSION_PASS_PENDING_INDEPENDENT_ORACLE"
+    },
+    {
+      "family": "GATE",
+      "sut_executions": 12,
+      "semantic_acceptance": 0,
+      "status": "ENGINEERING_REGRESSION_PASS_PENDING_INDEPENDENT_ORACLE"
+    }
+  ],
+  "classification": {
+    "SUT_EXECUTED": 85,
+    "CONTROL_OBSERVED": 17,
+    "SOURCE_CAPTURE_ONLY": 148,
+    "total": 250,
+    "independent_semantic_acceptance": "0/250",
+    "locator_claims": 17,
+    "locator_semantic_acceptance": 0,
+    "total_cases": 250,
+    "functional_summary": {
+      "EXECUTED_PENDING_INDEPENDENT_ORACLE": 84,
+      "CONTROL_OBSERVED_PENDING_ORACLE": 17,
+      "BLOCKED": 1,
+      "SOURCE_CAPTURE_ONLY": 148
+    },
+    "locator_semantic_verdicts": "0/17"
+  },
+  "exit_criteria": [
+    {
+      "id": 1,
+      "criterion": "F-022 fixed and independently retested",
+      "status": "F022_ENGINEERING_RETEST_PASS_31_OF_31; INDEPENDENT_AUDITOR_PENDING"
+    },
+    {
+      "id": 2,
+      "criterion": "F-023 effective repository governance",
+      "status": "PARTIAL_ACTIVE_RULESET_30025420; REQUIRED_STATUS_CHECKS_ABSENT; CODEOWNER_REVIEW_FALSE; LAST_PUSH_APPROVAL_FALSE"
+    },
+    {
+      "id": 3,
+      "criterion": "F-015 through F-021 retested",
+      "status": "F015_TO_F021_ENGINEERING_REGRESSION_PASS; INDEPENDENT_AUDITOR_PENDING"
+    },
+    {
+      "id": 4,
+      "criterion": "All six adapter families verified at semantic scope",
+      "status": "ENGINEERING_REGRESSION_PASS; SEMANTIC_ACCEPTANCE_0_OF_250"
+    },
+    {
+      "id": 5,
+      "criterion": "250-case register intact",
+      "status": "PASS_250_OF_250; FROZEN_REGISTER_UNCHANGED"
+    },
+    {
+      "id": 6,
+      "criterion": "All required execution evidence persisted",
+      "status": "PASS_250_EVIDENCE_AND_250_FIXTURES; F022_31_EVIDENCE_VERIFIED"
+    },
+    {
+      "id": 7,
+      "criterion": "Source pins match exact target commit",
+      "status": "PASS_72_OF_72; 25_IMPLEMENTATION;17_REGRESSION;30_EXECUTION_CONFIGURATION"
+    },
+    {
+      "id": 8,
+      "criterion": "CI and artifact provenance verified",
+      "status": "PASS_RUN333_EXACT_SHA_AND_ARTIFACT_DIGEST_READBACK"
+    },
+    {
+      "id": 9,
+      "criterion": "Level-2 acceptance API has no caller-context bypass",
+      "status": "ENGINEERING_TESTED_31_OF_31; INDEPENDENT_RETEST_PENDING"
+    },
+    {
+      "id": 10,
+      "criterion": "Level-3 trust boundaries tested",
+      "status": "LEVEL3_BOUNDARY_250_OF_250_PASS; PRODUCTION_TRUST_BLOCKED"
+    },
+    {
+      "id": 11,
+      "criterion": "Production trust prerequisites",
+      "status": "BLOCKED_NO_PROVISIONED_AUDITOR_TRUST_ROOT_OR_EXTERNAL_REGISTRY"
+    },
+    {
+      "id": 12,
+      "criterion": "No hidden fail-open path in audited scope",
+      "status": "ENGINEERING_REGRESSION_PASS; F031_F033_F035_F036_REQUIRE_INDEPENDENT_REVIEW"
+    },
+    {
+      "id": 13,
+      "criterion": "All new findings have stable IDs",
+      "status": "F022_F023_F024_F025_F026_F027_F028_F029_F030_F031_F033_F034_F035_F036_F037_REGISTERED; F032_NOT_ASSIGNED"
+    },
+    {
+      "id": 14,
+      "criterion": "All changes have exact-SHA evidence",
+      "status": "PASS_RUN333_EXACT_SHA"
+    },
+    {
+      "id": 15,
+      "criterion": "Engineer and Auditor records synchronized",
+      "status": "REPORT021_READBACK_VERIFIED; REPORT022_PUBLICATION_PENDING"
+    },
+    {
+      "id": 16,
+      "criterion": "Independent Auditor review requested",
+      "status": "HANDOFF021_PUBLISHED; HANDOFF_V3.0_READY_FOR_PUBLICATION"
+    },
+    {
+      "id": 17,
+      "criterion": "Owner acceptance separate",
+      "status": "NOT_GRANTED"
+    }
+  ],
+  "a_z_completion_ledger": {
+    "status": "RECONCILED_BASELINE_IMPORTED; 306/306 EXACT; REPORT022 PUBLICATION MAPPED; NO NEW STATE TRANSITIONS",
+    "canonical_program_items": 306,
+    "operational_path": "docs/engineering/assistant-completion-status.md",
+    "operational_file_blob_sha": "0827f51c4f1da64057fb592acd96d8861ac48860",
+    "rows": 306,
+    "unique_ids": 306,
+    "missing_ids": 0,
+    "extra_ids": 0,
+    "wording_mismatches": 0,
+    "state_counts": {
+      "DONE": 24,
+      "IMPLEMENTED_NOT_VERIFIED": 2,
+      "BLOCKED": 3,
+      "NOT_STARTED": 277,
+      "NOT_APPLICABLE": 0
+    },
+    "baseline_release": "0.3.25",
+    "baseline_status_snapshot": "Imported baseline checkpoint 0.3.8; historical hash not recomputed in this turn"
+  },
+  "owner_acceptance": "NOT_GRANTED",
+  "ncves_acceptance": "NOT_ACCEPTED",
+  "predecessor": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_LEVEL4_PROGRESS_LEDGER_v0.9.json",
+    "blob_sha": "326fbf6f1f286fd75d5250aa3e37574ceb744121",
+    "revision": "0.9"
+  },
+  "publication": {
+    "report_id": "NCVES-REPORT-022",
+    "report_blob_sha": "c3dacbc5cf087ff8335fc0279598f0e3de59bb57",
+    "publication_commit": "7728f433ea9a6005ad88c4864111cbf4dc447c6d",
+    "metadata_correction_commit": "df3509f49ab7f5575e5adb6ed25eba319625af6f",
+    "handoff_blob_sha": "d8c9c9deff0ae8237388a1f1848aab857adeeafe",
+    "addendum_001_blob_sha": "c37df467433c1400634a373687daec32755cf03b",
+    "addendum_001_commit": "7728f433ea9a6005ad88c4864111cbf4dc447c6d",
+    "addendum_002_blob_sha": "fe6fce7f0c63457c0bfe6a2da087ffae1ed0f8e8",
+    "addendum_002_commit": "bc2d931cfbd1fbf55cdbbf6b47620098ab0986d0",
+    "index_final_blob_sha": "9ca23fa0bbd2c4825918898b67e6283f692c5d8e",
+    "latest_final_blob_sha": "221579d91ad4a8bb26533b50f98f9e8bf25fe864",
+    "readback": "REPORT022_CANONICAL_PUBLICATION_AND_CURRENT_TURN_ARCHIVE_320_321_VERIFIED",
+    "latest_report": "NCVES-REPORT-022",
+    "latest_handoff": "NCVES_REV03_ENGINEERING_TO_AUDITOR_HANDOFF_v3.3.md",
+    "latest_run": "50597941828",
+    "ci_evidence_record_blob_sha": "fdef93708d5ba7fb58a61d904022163e7d9541de",
+    "findings_register_blob_sha": "5386e1d3a77eca2bd4c1c623eb2c79735456d6b6",
+    "progress_ledger_v0_6_blob_sha": "2429bcafb6153139cb4ce12d0a91d735f38601b0",
+    "operational_completion_ledger_blob_sha": "c20486eda0ab43ee13f040e1bc2b2f19b2df9e43",
+    "current_documentation_head": "04bc4d4c1bdbeefe74c917e25a0a13ecbdb86b4f",
+    "report_path": "ncves отчеты/инженер-для-аудитора/reports/20261220T075929Z-022_NCVES_LEVEL4_DEP01_L3_BOUNDARY_RECONCILIATION.md",
+    "documents_main_head": "df3509f49ab7f5575e5adb6ed25eba319625af6f",
+    "evidence_index_v05_blob_sha": "0067801e1d556413f8828cafc958f0535ae72ae4",
+    "archive_status": "ARCHIVED_VERIFIED",
+    "evidence_index_md_blob_sha": "0d8f250648835767f0de4ebac7ead2a2e9fbe29a",
+    "progress_ledger_v0_8_blob_sha": "6c159b16b775781d3cd58b05ea07e2da9adb7b2c",
+    "evidence_index_v06_blob_sha": "ea8b9ab1f46da3c420cbb911212e53f40d23cfbc",
+    "progress_ledger_v0_9_blob_sha": "326fbf6f1f286fd75d5250aa3e37574ceb744121",
+    "archive_branch": "conversation-archive/bootstrap",
+    "archive_commit_sha": "853ef48113024987a949438684510577d7927da2",
+    "archive_turn_id": "turn-20261220-level4-continuation-03",
+    "archive_record_ids": [
+      "rec-20261220-level4-continuation-owner-0320",
+      "rec-20261220-level4-continuation-engineer-0321"
+    ],
+    "archive_record_blob_shas": [
+      "962a3b204e777f9e7e2b5f56c2f459a34ceb3110",
+      "47337ad048017e4814e4a6dbdd50734a169111a3"
+    ]
+  }
+}

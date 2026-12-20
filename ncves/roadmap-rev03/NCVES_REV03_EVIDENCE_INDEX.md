@@ -293,3 +293,14 @@ The consolidated package explicitly requests an owner disposition for the four-r
 - Latest EAX handoff: `NCVES_REV03_ENGINEERING_TO_AUDITOR_HANDOFF_v3.1.md`; Level-4 acceptance remains pending.
 
 Successor machine-readable index: `NCVES_REV03_EVIDENCE_INDEX_v0.5.json`, blob `0067801e1d556413f8828cafc958f0535ae72ae4`. Predecessor v0.4 is preserved.
+
+
+## Conversation archive continuity — turn 2026-12-20 Level-4 continuation
+
+- Conversation: `conv-20261216-engineer-activate-8c31d7f2`.
+- Turn: `turn-20261220-level4-continuation-03`.
+- Archive branch: `conversation-archive/bootstrap`; verified head `853ef48113024987a949438684510577d7927da2`.
+- Owner record #320: `rec-20261220-level4-continuation-owner-0320`, blob `962a3b204e777f9e7e2b5f56c2f459a34ceb3110`.
+- Engineer response #321: `rec-20261220-level4-continuation-engineer-0321`, blob `47337ad048017e4814e4a6dbdd50734a169111a3`.
+- Both records were fetched back and exact visible content plus predecessor linkage verified. The assistant record contains the complete concatenated visible response for this turn.
+- Machine-readable continuity successor: `NCVES_REV03_EVIDENCE_INDEX_v0.6.json`, blob `ea8b9ab1f46da3c420cbb911212e53f40d23cfbc`.
