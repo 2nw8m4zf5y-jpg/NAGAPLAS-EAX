@@ -3369,3 +3369,53 @@ class ContractSystemPromptTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class IndependentAuditModeTests(unittest.TestCase):
+    def test_requested_mode_accepts_independent_audit(self):
+        self.assertEqual(
+            "independent_audit",
+            runner.requested_mode("GIGACHAT_MODE: independent_audit")
+        )
+
+    def test_requested_mode_rejects_unknown_mode(self):
+        with self.assertRaisesRegex(ValueError, "GIGACHAT_MODE"):
+            runner.requested_mode("GIGACHAT_MODE: autonomous_merge")
+
+    def test_independent_audit_requires_explicit_file_scope(self):
+        with self.assertRaisesRegex(ValueError, "INDEPENDENT_AUDIT_SCOPE_MISSING"):
+            runner.contract_scope_paths(
+                "independent_audit",
+                "GIGACHAT_MODE: independent_audit"
+            )
+
+    def test_independent_audit_accepts_explicit_file_scope(self):
+        body = "\n".join([
+            "GIGACHAT_MODE: independent_audit",
+            "## Files to analyze",
+            "- docs/engineering/contract.md"
+        ])
+        self.assertEqual(
+            ["docs/engineering/contract.md"],
+            runner.contract_scope_paths("independent_audit", body)
+        )
+
+    def test_independent_audit_output_requires_all_headings_and_one_verdict(self):
+        answer = "\n\n".join(
+            "## " + heading for heading in runner.INDEPENDENT_AUDIT_REQUIRED_HEADINGS
+        ) + "\n\nPRIMARY VERDICT: CONDITIONAL"
+        self.assertEqual([], runner.independent_audit_output_issues(answer))
+
+    def test_independent_audit_output_rejects_missing_heading_and_verdict(self):
+        answer = "\n".join([
+            "## EXECUTIVE VERDICT",
+            "## FINAL VERDICT",
+            "PRIMARY VERDICT: ACCEPTED"
+        ])
+        issues = runner.independent_audit_output_issues(answer)
+        self.assertTrue(any("SCOPE AND AUTHORITY" in issue for issue in issues))
+        self.assertTrue(any("PRIMARY VERDICT" in issue for issue in issues))
+
+    def test_independent_audit_prompt_forbids_formal_github_approval_claim(self):
+        self.assertIn("не является формальным GitHub approval", runner.INDEPENDENT_AUDIT_SYSTEM)
+        self.assertIn("GigaChat API credential не является ключом подписи", runner.INDEPENDENT_AUDIT_SYSTEM)
+
