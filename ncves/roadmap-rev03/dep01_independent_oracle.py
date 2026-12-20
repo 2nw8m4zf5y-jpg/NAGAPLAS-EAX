@@ -117,16 +117,28 @@ def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: d
         errors.append("OWNER_DECISION_SCOPE_TEXT_MISMATCH")
     if payload.get("scope_limit")!="TEST_FIXTURE_ONLY_NOT_A_PRODUCTION_DEPENDENCY_ASSERTION":
         errors.append("PRODUCTION_SCOPE_BOUNDARY_MISSING")
-    decision_result="PASS" if not errors else "FAIL"
+    # Static record integrity is not authenticated owner authority.
+    owner_authority_authenticated = False
+    blocking_reasons = ["OWNER_AUTHORITY_NOT_AUTHENTICATED"]
+    decision_result = "FAIL" if errors else ("BLOCKED" if blocking_reasons else "PASS")
+    if errors:
+        rationale = "Independent graph or authority evidence failed: " + ", ".join(errors)
+    elif blocking_reasons:
+        rationale = "Graph and pinned decision-record bytes match, but owner authority is not authenticated; no overall DEP-01 oracle PASS can be issued."
+    else:
+        rationale = "Independent pairwise-reachability oracle confirms the exact reciprocal strict edge set and BLOCKED disposition."
     return {
         "oracle_id":"NCVES-DEP-01-INDEPENDENT-GRAPH-AND-AUTHORITY-ORACLE-001",
         "decision":decision_result,
-        "rationale":"Independent pairwise-reachability oracle confirms the exact reciprocal strict edge set, SCC {A,B}, BLOCKED disposition, preserved SUT edges and pinned ODR003 authority scope." if decision_result=="PASS" else "Independent graph or authority comparison failed: "+", ".join(errors),
+        "graph_verdict":graph["verdict"],
+        "rationale":rationale,
         "algorithm":graph["algorithm"],
         "independent_scc":graph["actual_scc"],
         "expected_scc":graph["expected_scc"],
         "owner_decision_blob_sha":owner_sha,
-        "owner_authority_authenticated":False,
+        "owner_decision_record_integrity_verified":owner_sha == OWNER_DECISION_BLOB_SHA,
+        "owner_authority_authenticated":owner_authority_authenticated,
+        "blocking_reasons":blocking_reasons if decision_result == "BLOCKED" else [],
         "errors":errors,
         "common_mode_risks":["Shares the frozen fixture and owner-approved edge classification with the SUT.","Uses the same graph-theoretic reachability definition but a different algorithm from production Tarjan SCC."],
     }
