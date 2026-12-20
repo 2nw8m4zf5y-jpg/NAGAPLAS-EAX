@@ -98,6 +98,20 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         self.assertFalse(result["owner_authority_authenticated"])
 
 
+
+    def test_aud022_f001_baseline_reproduction_empty_original_edges_with_true_flag(self):
+        """Reproduce the pre-fix oracle accepting a lost edge list when the flag lies."""
+        record, fixture, observation = valid_inputs()
+        observation["original_edges"] = []
+        result = verify_dep01(record, fixture, observation)
+        self.assertEqual(
+            result["graph_verdict"],
+            "FAIL",
+            "baseline oracle incorrectly accepted an empty original_edges list",
+        )
+        self.assertEqual(result["decision"], "FAIL")
+        self.assertIn("SUT_ORIGINAL_EDGE_COUNT_MISMATCH", result["errors"])
+
     def test_malformed_graph_returns_fail_closed_without_key_error(self):
         record, fixture, observation = valid_inputs()
         fixture["payload"]["edges"] = "not-a-list"
