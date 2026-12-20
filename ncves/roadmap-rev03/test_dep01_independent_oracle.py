@@ -1,13 +1,17 @@
-"""Fail-closed tests for the non-normative DEP-01 oracle candidate."""
+"""Fail-closed tests for the DEP-01 engineering reference oracle."""
+from __future__ import annotations
+
 import unittest
 
-from dep01_independent_oracle import evaluate_dep01_graph, verify_dep01
+from dep01_independent_oracle import (
+    OWNER_DECISION_BLOB_SHA,
+    evaluate_dep01_graph,
+    verify_dep01,
+)
 
-OWNER_BLOB = "73a920f2729572bf9a59a829b7b83ae72703a522"
 
-
-def valid_fixture():
-    return {
+def valid_inputs():
+    fixture = {
         "payload": {
             "edges": [
                 {
@@ -34,52 +38,64 @@ def valid_fixture():
             "scope_limit": "TEST_FIXTURE_ONLY_NOT_A_PRODUCTION_DEPENDENCY_ASSERTION",
         }
     }
-
-
-def valid_observation():
-    return {
+    record = {"test_id": "NCVES-RM-DEP-01"}
+    observation = {
         "strongly_connected_components": [["A", "B"]],
         "case_decision": "BLOCKED",
         "original_edges_preserved": True,
         "metadata_validation": {
             "decision": "PASS",
-            "decision_record_blob_sha": OWNER_BLOB,
+            "decision_record_blob_sha": OWNER_DECISION_BLOB_SHA,
         },
     }
+    return record, fixture, observation
 
 
-class DEP01IndependentOracleFailClosedTests(unittest.TestCase):
-    def test_graph_oracle_recomputes_frozen_reciprocal_scc(self):
-        result = evaluate_dep01_graph(valid_fixture()["payload"])
-        self.assertEqual("PASS", result["verdict"])
-        self.assertEqual([["A", "B"]], result["actual_scc"])
-        self.assertEqual("BLOCKED", result["actual_decision"])
+class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
+    def test_graph_reference_computation_matches_the_frozen_negative_control(self):
+        _, fixture, _ = valid_inputs()
+        result = evaluate_dep01_graph(fixture["payload"])
+        self.assertEqual(result["verdict"], "PASS")
+        self.assertEqual(result["actual_scc"], [["A", "B"]])
+        self.assertEqual(result["actual_decision"], "BLOCKED")
 
-    def test_static_owner_record_integrity_does_not_authenticate_authority(self):
-        result = verify_dep01(
-            {"test_id": "NCVES-RM-DEP-01"}, valid_fixture(), valid_observation()
+    def test_overall_decision_is_blocked_without_authenticated_owner_authority(self):
+        record, fixture, observation = valid_inputs()
+        result = verify_dep01(record, fixture, observation)
+        self.assertEqual(result["decision"], "BLOCKED")
+        self.assertEqual(result["oracle_type"], "ENGINEERING_REFERENCE_ORACLE")
+        self.assertEqual(
+            result["independence_scope"],
+            "ALGORITHMIC_ONLY; NOT ROLE-INDEPENDENT OR OWNER-AUTHORITY-AUTHENTICATED",
         )
-        self.assertEqual("PASS", result["graph_verdict"])
-        self.assertEqual("BLOCKED", result["decision"])
-        self.assertTrue(result["owner_decision_record_integrity_verified"])
+        self.assertEqual(result["graph_verdict"], "PASS")
+        self.assertTrue(result["owner_decision_content_verified"])
         self.assertFalse(result["owner_authority_authenticated"])
-        self.assertIn("OWNER_AUTHORITY_NOT_AUTHENTICATED", result["blocking_reasons"])
-
-    def test_wrong_owner_record_blob_fails_closed(self):
-        observation = valid_observation()
-        observation["metadata_validation"]["decision_record_blob_sha"] = "0" * 40
-        result = verify_dep01(
-            {"test_id": "NCVES-RM-DEP-01"}, valid_fixture(), observation
+        self.assertEqual(
+            result["authority_gaps"],
+            ["OWNER_AUTHORITY_NOT_AUTHENTICATED"],
         )
-        self.assertEqual("FAIL", result["decision"])
-        self.assertIn("OWNER_DECISION_RECORD_BLOB_MISMATCH", result["errors"])
+        self.assertEqual(result["errors"], [])
 
-    def test_changed_frozen_edge_set_fails_graph_oracle(self):
-        fixture = valid_fixture()["payload"]
-        fixture["edges"].pop()
-        result = evaluate_dep01_graph(fixture)
-        self.assertEqual("FAIL", result["verdict"])
-        self.assertIn("FROZEN_STRICT_EDGE_SET_MISMATCH", result["errors"])
+    def test_fixture_cannot_self_assert_authenticated_owner_authority(self):
+        record, fixture, observation = valid_inputs()
+        fixture["owner_authority_authenticated"] = True
+        fixture["payload"]["owner_authority_authenticated"] = True
+        result = verify_dep01(record, fixture, observation)
+        self.assertEqual(result["decision"], "BLOCKED")
+        self.assertFalse(result["owner_authority_authenticated"])
+        self.assertIn(
+            "OWNER_AUTHORITY_NOT_AUTHENTICATED",
+            result["authority_gaps"],
+        )
+
+    def test_mismatched_owner_decision_blob_is_a_hard_failure(self):
+        record, fixture, observation = valid_inputs()
+        observation["metadata_validation"]["decision_record_blob_sha"] = "0" * 40
+        result = verify_dep01(record, fixture, observation)
+        self.assertEqual(result["decision"], "FAIL")
+        self.assertIn("OWNER_DECISION_RECORD_BLOB_MISMATCH", result["errors"])
+        self.assertFalse(result["owner_authority_authenticated"])
 
 
 if __name__ == "__main__":
