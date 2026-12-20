@@ -430,3 +430,13 @@ The initial Run #333 evidence record v0.1 contained five incorrect per-report SH
 - Independent semantic acceptance remains 0/250; locator semantic support remains 0/17; production trust root is not provisioned; Owner acceptance is NOT GRANTED.
 - Documents main and EAX main remain unchanged; report 023 is being prepared on a separate Documents feature branch. Bimob main was not modified.
 - A–Z completion state counts remain unchanged; no item transition or Level-4 acceptance is claimed.
+
+
+## NCVES Level 4 Supreme Remediation 002 — publication and archive readback
+
+- Documents report #023 and addendum #005 are on `engineer/ncves-level4-remediation-002-20261220`; PR #12 OPEN / DRAFT / NOT MERGED.
+- Documents branch head: `b1fe377a2f87e80a6df534fe0d797cca350f0c28`; publication commit `287d760ba8af9515762fb5cd90c3b040886187b0`; metadata/readback commit `b1fe377a2f87e80a6df534fe0d797cca350f0c28`.
+- Report #023 blob `9198e8d0fd1e54976936de2ea4038c5769664822`; addendum #005 blob `13b34e59e71f81de35c42a4798ef1babef287d71`; INDEX blob `903a57cbb2377a34c25736ca82b70e4497c34830`; LATEST blob `a4b089a88d793c1816a7cebd93af1286cc8bff52`. All read back.
+- EAX archive records 333–335 persisted and read back; archive commit `62c6c29c930a0c99958c8b7a02205e8300a08fd5`.
+- EAX branch candidate remains `98ef09772b41932e51d980dcfd33e14f6e32df13`; PR #214 OPEN / DRAFT / NOT MERGED.
+- Level 4 remains BLOCKED; independent semantic acceptance 0/250, locator support 0/17, F-023 partial, Owner acceptance not granted.
