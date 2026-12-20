@@ -3416,6 +3416,6 @@ class IndependentAuditModeTests(unittest.TestCase):
         self.assertTrue(any("PRIMARY VERDICT" in issue for issue in issues))
 
     def test_independent_audit_prompt_forbids_formal_github_approval_claim(self):
-        self.assertIn("не является формальным GitHub approval", runner.INDEPENDENT_AUDIT_SYSTEM)
+        self.assertIn("не формальное GitHub approval", runner.INDEPENDENT_AUDIT_SYSTEM)
         self.assertIn("GigaChat API credential не является ключом подписи", runner.INDEPENDENT_AUDIT_SYSTEM)
 
