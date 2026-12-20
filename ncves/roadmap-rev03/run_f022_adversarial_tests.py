@@ -68,7 +68,7 @@ def load_manifest_identity(path: Path) -> tuple[str, str, str, str, str]:
     manifest = json.loads(data)
     revision = manifest.get("revision")
     manifest_id = manifest.get("manifest_id")
-    if not isinstance(revision, str) or not re.fullmatch(r"\\d+\\.\\d+", revision):
+    if not isinstance(revision, str) or not re.fullmatch(r"\d+\.\d+", revision):
         raise ValueError("F-022 evidence manifest revision is missing or malformed")
     if resolved.name != f"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v{revision}.json":
         raise ValueError("F-022 evidence manifest filename does not match its revision")
