@@ -1,0 +1,18 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261220-ncves-report022-audit-owner-0329",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261220-ncves-report022-audit-07",
+  "sequence": 329,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-20T08:34:00.000Z",
+  "previous_record_id": "rec-20261220-auditor-activation-assistant-0328",
+  "previous_record_blob_sha": "2c33f49a918ba9b04071c76e15fd498a80bdbacd",
+  "content_format": "text/markdown",
+  "content": "Проверь отчет ncves, делай полный аудит!",
+  "attachment_refs": [],
+  "redactions": []
+}
