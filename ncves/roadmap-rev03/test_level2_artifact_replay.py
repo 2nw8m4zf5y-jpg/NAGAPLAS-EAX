@@ -1,4 +1,5 @@
 import unittest
+from github_oidc_context import HostContextCapability, validate_report_context_binding
 from verify_level2_artifact_replay import (
     compare_expected_subset,
     git_blob_sha,
@@ -125,19 +126,33 @@ class Level2ExpectedObservationReplayTests(unittest.TestCase):
         expected = {key: report["execution_context"][key] for key in
                     ("repository", "ref", "ref_name", "commit_sha", "host_run_id", "run_attempt")}
         report["execution_context"]["host_run_id"] = "999"
-        errors = validate_report_execution_context(report, expected)
-        self.assertTrue(any("host_run_id differs from actual host workflow run" in item for item in errors))
+        capability = HostContextCapability(
+            repository=expected["repository"], ref=expected["ref"], ref_name=expected["ref_name"],
+            commit_sha=expected["commit_sha"], host_run_id=expected["host_run_id"],
+            run_attempt=expected["run_attempt"], workflow_ref="owner/repo/.github/workflows/test.yml@refs/heads/branch",
+            workflow_sha=expected["commit_sha"], repository_id="test-repository-id",
+            event_name="push", token_sha256="0" * 64, jti="test-only-capability",
+        )
+        errors = validate_report_context_binding(report["execution_context"], capability)
+        self.assertTrue(any("host_run_id differs from authenticated GitHub Actions host" in item for item in errors))
 
     def test_f018_rejects_missing_expected_host_context(self):
         _, _, report = self._execution_case()
-        errors = validate_report_execution_context(report, {})
+        errors = validate_context_shape({})
         self.assertEqual(len(errors), 6)
 
     def test_f018_accepts_exact_report_host_context(self):
         _, _, report = self._execution_case()
         expected = {key: report["execution_context"][key] for key in
                     ("repository", "ref", "ref_name", "commit_sha", "host_run_id", "run_attempt")}
-        self.assertEqual(validate_report_execution_context(report, expected), [])
+        capability = HostContextCapability(
+            repository=expected["repository"], ref=expected["ref"], ref_name=expected["ref_name"],
+            commit_sha=expected["commit_sha"], host_run_id=expected["host_run_id"],
+            run_attempt=expected["run_attempt"], workflow_ref="owner/repo/.github/workflows/test.yml@refs/heads/branch",
+            workflow_sha=expected["commit_sha"], repository_id="test-repository-id",
+            event_name="push", token_sha256="0" * 64, jti="test-only-capability",
+        )
+        self.assertEqual(validate_report_context_binding(report["execution_context"], capability), [])
 
     def test_f018_rejects_missing_report_source_or_run_identity(self):
         row, evidence, report = self._execution_case()
