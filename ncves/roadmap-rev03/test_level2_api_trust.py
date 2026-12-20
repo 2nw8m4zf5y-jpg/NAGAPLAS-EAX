@@ -261,6 +261,16 @@ class F022ApiTrustTests(unittest.TestCase):
             with self.assertRaisesRegex(oidc.HostContextTrustError, "untrusted origin"):
                 oidc.acquire_host_context_capability()
 
+    def test_oidc_custom_subject_template_does_not_override_signed_context_claims(self):
+        env = self._environment()
+        token = self._signed_token(self._claims(env, sub="owner-defined-subject-template"), env)
+        with patch.dict(os.environ, env, clear=True), patch.object(
+            oidc, "_fetch_json", side_effect=[{"value": token}, {"keys": [self.jwk]}]
+        ):
+            capability = oidc.acquire_host_context_capability()
+        self.assertEqual(capability.repository, oidc.EXPECTED_REPOSITORY)
+        self.assertEqual(capability.ref, env["GITHUB_REF"])
+
     def test_oidc_rejects_wrong_repository_and_workflow_even_with_valid_signature(self):
         env = self._environment()
         claims = self._claims(env, repository="attacker/repo")
