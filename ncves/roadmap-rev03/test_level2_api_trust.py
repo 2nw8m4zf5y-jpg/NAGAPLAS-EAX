@@ -359,6 +359,67 @@ class F022ApiTrustTests(unittest.TestCase):
         self.assertEqual(pinned_parent.requests, [])
         self.assertTrue(redirect_response.closed)
 
+
+    def _assert_untrusted_redirect_rejected(self, target):
+        class RecordingOpener:
+            def __init__(self):
+                self.requests = []
+
+            def open(self, request, timeout=None, *args, **kwargs):
+                self.requests.append((request, timeout))
+                return io.BytesIO(b"follow-up")
+
+        request = oidc.urllib.request.Request(
+            "https://trusted.example/oidc",
+            headers={"Authorization": "Bearer TEST"},
+            method="GET",
+        )
+        request.timeout = 10
+        parent = RecordingOpener()
+        handler = oidc._PinnedHostRedirectHandler("trusted.example")
+        handler.parent = parent
+        response = io.BytesIO(b"redirect")
+        with self.assertRaisesRegex(
+            oidc.HostContextTrustError,
+            "redirect target is not the pinned HTTPS origin",
+        ):
+            handler.http_error_302(
+                request, response, 302, "Found", {"location": target}
+            )
+        self.assertEqual(parent.requests, [])
+        self.assertTrue(response.closed)
+
+    def test_f022_t26_rejects_http_scheme_downgrade(self):
+        self._assert_untrusted_redirect_rejected("http://trusted.example/oidc")
+
+    def test_f022_t27_rejects_non_default_port(self):
+        self._assert_untrusted_redirect_rejected("https://trusted.example:444/oidc")
+
+    def test_f022_t28_rejects_userinfo_redirect(self):
+        self._assert_untrusted_redirect_rejected("https://user:password@trusted.example/oidc")
+
+    def test_f022_t29_rejects_malformed_port(self):
+        self._assert_untrusted_redirect_rejected("https://trusted.example:invalid/oidc")
+
+    def test_f022_t30_accepts_explicit_default_https_port(self):
+        request = oidc.urllib.request.Request(
+            "https://trusted.example/oidc",
+            headers={"Authorization": "Bearer TEST"},
+            method="GET",
+        )
+        handler = oidc._PinnedHostRedirectHandler("trusted.example")
+        response = io.BytesIO(b"redirect")
+        redirected = handler.redirect_request(
+            request, response, 302, "Found", {},
+            "https://TRUSTED.EXAMPLE:443/oidc",
+        )
+        self.assertIsNotNone(redirected)
+        self.assertEqual(redirected.full_url, "https://TRUSTED.EXAMPLE:443/oidc")
+        self.assertEqual(redirected.get_header("Authorization"), "Bearer TEST")
+
+    def test_f022_t31_rejects_hostname_suffix_confusion(self):
+        self._assert_untrusted_redirect_rejected("https://trusted.example.evil/oidc")
+
     def test_oidc_rejects_wrong_audience_after_valid_signature(self):
         claims = self._claims(aud="wrong-audience")
         token = self._signed_token(claims)

@@ -48,6 +48,12 @@ TESTS = (
     ("F022-T23", "test_f022_t23_fetch_json_installs_pinned_redirect_handler"),
     ("F022-T24", "test_f022_t24_fetch_json_rejects_untrusted_initial_origin_before_open"),
     ("F022-T25", "test_f022_t25_http_redirect_callback_never_opens_untrusted_target"),
+    ("F022-T26", "test_f022_t26_rejects_http_scheme_downgrade"),
+    ("F022-T27", "test_f022_t27_rejects_non_default_port"),
+    ("F022-T28", "test_f022_t28_rejects_userinfo_redirect"),
+    ("F022-T29", "test_f022_t29_rejects_malformed_port"),
+    ("F022-T30", "test_f022_t30_accepts_explicit_default_https_port"),
+    ("F022-T31", "test_f022_t31_rejects_hostname_suffix_confusion"),
 )
 
 
