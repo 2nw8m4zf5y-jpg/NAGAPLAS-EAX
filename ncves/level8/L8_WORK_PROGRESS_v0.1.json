@@ -1,0 +1,179 @@
+{
+  "schema_version": "0.1.0",
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "revision": "0.1",
+  "status": "L8_DEVELOPMENT_IN_PROGRESS_DEPENDENCIES_BLOCKED",
+  "baseline": {
+    "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+    "branch": "engineering/ncves-audit015-f022-f023-level4-20261220",
+    "commit_sha": "8b9fcc966409a896888649954861f8577fd90204"
+  },
+  "phases": [
+    {
+      "phase": 1,
+      "name": "Foundation baseline",
+      "status": "COMPLETED"
+    },
+    {
+      "phase": 2,
+      "name": "Architecture inventory",
+      "status": "COMPLETED"
+    },
+    {
+      "phase": 3,
+      "name": "Gap/dependency analysis",
+      "status": "COMPLETED"
+    },
+    {
+      "phase": 4,
+      "name": "Threat model",
+      "status": "PENDING"
+    },
+    {
+      "phase": 5,
+      "name": "Architecture/data contracts",
+      "status": "PENDING"
+    },
+    {
+      "phase": 6,
+      "name": "Ingestion/extraction",
+      "status": "PENDING"
+    },
+    {
+      "phase": 7,
+      "name": "Registry/graph",
+      "status": "PENDING"
+    },
+    {
+      "phase": 8,
+      "name": "Contradiction analysis",
+      "status": "PENDING"
+    },
+    {
+      "phase": 9,
+      "name": "Research/parallel execution",
+      "status": "PENDING"
+    },
+    {
+      "phase": 10,
+      "name": "Work-package/lifecycle engines",
+      "status": "PENDING"
+    },
+    {
+      "phase": 11,
+      "name": "Evidence/invalidation/trust",
+      "status": "PENDING"
+    },
+    {
+      "phase": 12,
+      "name": "Persistent state/recovery",
+      "status": "PENDING"
+    },
+    {
+      "phase": 13,
+      "name": "Implementation/integration tests",
+      "status": "PENDING"
+    },
+    {
+      "phase": 14,
+      "name": "Capacity/adversarial validation",
+      "status": "PENDING"
+    },
+    {
+      "phase": 15,
+      "name": "Regression/final verification",
+      "status": "PENDING"
+    },
+    {
+      "phase": 16,
+      "name": "Independent Auditor handoff",
+      "status": "BLOCKED_FOUNDATION_TRUST_AND_LEVEL4"
+    },
+    {
+      "phase": 17,
+      "name": "Final delivery/owner acceptance",
+      "status": "NOT_STARTED"
+    }
+  ],
+  "work_packages": [
+    {
+      "id": "L8-WP-001",
+      "title": "Foundation baseline",
+      "status": "COMPLETED",
+      "acceptance": [
+        "exact branch/SHA recorded",
+        "Levels 1-7 reconciled",
+        "source/report identities recorded",
+        "blockers preserved",
+        "records read back"
+      ],
+      "publication_commit_sha": "e7365e80f0f1df731cc19ff2e9e62ebb0bf1c3f5",
+      "readback": {
+        "files_verified": 13,
+        "blob_sha_matches": 13,
+        "branch_head": "e7365e80f0f1df731cc19ff2e9e62ebb0bf1c3f5"
+      }
+    },
+    {
+      "id": "L8-WP-002",
+      "title": "Capability gap/dependency analysis",
+      "status": "COMPLETED",
+      "acceptance": [
+        "capabilities mapped to sources or explicit gaps",
+        "reuse-versus-new components identified"
+      ]
+    },
+    {
+      "id": "L8-WP-003",
+      "title": "Security threat model and trust boundaries",
+      "status": "READY",
+      "acceptance": [
+        "threats mapped to mitigations/tests",
+        "untrusted-source boundary explicit",
+        "production claims constrained"
+      ]
+    },
+    {
+      "id": "L8-WP-004",
+      "title": "Architecture and versioned data contracts",
+      "status": "PENDING"
+    },
+    {
+      "id": "L8-WP-005",
+      "title": "Ingestion and extraction vertical slice",
+      "status": "PENDING"
+    },
+    {
+      "id": "L8-WP-006",
+      "title": "Registry and graph extension",
+      "status": "PENDING"
+    },
+    {
+      "id": "L8-WP-007",
+      "title": "Contradiction and research orchestration",
+      "status": "PENDING"
+    },
+    {
+      "id": "L8-WP-008",
+      "title": "Work packages, lifecycle, invalidation and recovery",
+      "status": "PENDING"
+    },
+    {
+      "id": "L8-WP-009",
+      "title": "Capacity and adversarial validation",
+      "status": "PENDING"
+    },
+    {
+      "id": "L8-WP-010",
+      "title": "Independent audit and owner acceptance package",
+      "status": "BLOCKED"
+    }
+  ],
+  "next_authorized_task": "L8-WP-003",
+  "non_claims": [
+    "No Level 8 component implementation is complete in this baseline.",
+    "No real contract has been ingested.",
+    "No Level 8 capacity benchmark has run.",
+    "No independent Level 8 audit has occurred."
+  ]
+}

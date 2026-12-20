@@ -1,0 +1,76 @@
+{
+  "schema_version": "0.1.0",
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "revision": "0.1",
+  "dependencies": [
+    {
+      "id": "DEP-001",
+      "name": "Level 1 structural preflight",
+      "status": "EXISTING_AND_VERIFIED",
+      "evidence": "EV-004",
+      "impact": "Current SHA passes 250/250."
+    },
+    {
+      "id": "DEP-002",
+      "name": "Level 2 evidence replay",
+      "status": "EXISTING_AND_VERIFIED",
+      "evidence": "EV-004",
+      "impact": "Current SHA passes 250/250; semantic acceptance separate."
+    },
+    {
+      "id": "DEP-003",
+      "name": "Level 3 fail-closed/oracle boundary",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": "EV-004",
+      "impact": "Current SHA fails one of 250; isolated L8 development may continue."
+    },
+    {
+      "id": "DEP-004",
+      "name": "Level 4 independent semantic audit",
+      "status": "BLOCKED",
+      "evidence": "EV-007",
+      "impact": "0/250 case verdicts and 0/17 locator verdicts; production trust root unavailable."
+    },
+    {
+      "id": "DEP-005",
+      "name": "Levels 5-7 completion",
+      "status": "MISSING",
+      "evidence": "EV-009",
+      "impact": "Remediation, integrated matrix and final independent audit/owner acceptance not complete."
+    },
+    {
+      "id": "DEP-006",
+      "name": "Production Auditor trust root and external registry",
+      "status": "BLOCKED",
+      "evidence": "EV-007",
+      "impact": "Requires owner-controlled identity/key custody and independently controlled storage."
+    },
+    {
+      "id": "DEP-007",
+      "name": "Main repository governance",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": "EV-028",
+      "impact": "Active ruleset lacks required status checks; no settings changed."
+    },
+    {
+      "id": "DEP-008",
+      "name": "Real contract source selection",
+      "status": "REQUIRES_OWNER_DECISION",
+      "evidence": "EV-013",
+      "impact": "Generic development may use synthetic fixtures; real contract processing requires explicit source identity and scope."
+    },
+    {
+      "id": "DEP-009",
+      "name": "Controlled benchmark datasets",
+      "status": "MISSING",
+      "evidence": "EV-025",
+      "impact": "Build synthetic golden datasets; 250-case audit register is not a scale benchmark."
+    },
+    {
+      "id": "DEP-010",
+      "name": "Persistent Level 8 state",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "impact": "Initial records are being created; restart/reconciliation validation remains pending."
+    }
+  ]
+}

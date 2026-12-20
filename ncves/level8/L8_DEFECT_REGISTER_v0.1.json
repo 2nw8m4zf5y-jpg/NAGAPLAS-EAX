@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "revision": "0.1",
+  "defects": [
+    {
+      "id": "L8-DEF-001",
+      "classification": "FOUNDATION_INTEGRATION_FAILURE",
+      "severity": "HIGH",
+      "status": "BLOCKED_UNTRIAGED",
+      "title": "Current Level-3 preflight fails one case on exact baseline SHA",
+      "source_sha": "8b9fcc966409a896888649954861f8577fd90204",
+      "evidence": "EV-004",
+      "observed": "Run #322 reports 249/250 PASS and one FAIL; overall run FAILURE.",
+      "root_cause": "UNKNOWN; compact job output does not identify failed case ID or root cause.",
+      "required_action": "Inspect Run #322 artifact/report, identify failed case and reconcile with the F-035 DEP-01 oracle change.",
+      "l8_effect": "Blocks integrated trust/acceptance; does not block isolated L8 architecture or synthetic-only implementation."
+    },
+    {
+      "id": "L8-DEF-002",
+      "classification": "FOUNDATION_TRUST_BLOCKER",
+      "severity": "CRITICAL",
+      "status": "BLOCKED_EXTERNAL_PROVISIONING",
+      "title": "Production Auditor trust root and separate evidence registry unavailable",
+      "evidence": "EV-007",
+      "observed": "Auditor provenance reports BLOCKED_NO_VERIFIABLE_TRUST_ROOT; external registry, ACL/WORM and monotonic checkpoint not provisioned.",
+      "required_action": "Owner-controlled provisioning and independent verification; Engineering must not simulate production trust."
+    },
+    {
+      "id": "L8-DEF-003",
+      "classification": "REPOSITORY_GOVERNANCE_GAP",
+      "severity": "HIGH",
+      "status": "PARTIALLY_REMEDIATED",
+      "title": "Main ruleset lacks required status checks and additional review controls",
+      "evidence": "EV-028",
+      "observed": "Ruleset #30025420 active but no required status checks; last-push approval and Code Owner review disabled.",
+      "required_action": "Owner-authorized policy decision and effective settings read-back; no settings changed."
+    }
+  ],
+  "capability_gaps_not_defects": [
+    "General multi-format ingestion",
+    "General normative extraction",
+    "Research orchestration",
+    "Parallel worker scheduler",
+    "Finite work-package engine",
+    "Automatic stale-evidence invalidation",
+    "Capacity benchmark suite"
+  ]
+}
