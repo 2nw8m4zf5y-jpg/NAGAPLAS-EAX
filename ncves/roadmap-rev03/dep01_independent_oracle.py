@@ -28,7 +28,7 @@ def evaluate_dep01_graph(payload: dict[str, Any]) -> dict[str, Any]:
     errors: list[str] = []
     edges = payload.get("edges")
     if not isinstance(edges, list):
-        return {"verdict":"FAIL","errors":["EDGES_NOT_A_LIST"],"actual_scc":[],"expected_scc":[["A","B"]],"actual_decision":"NOT_BLOCKED"}
+        return {"verdict":"FAIL","algorithm":"PAIRWISE_REACHABILITY_EQUIVALENCE_CLASSES","errors":["EDGES_NOT_A_LIST"],"actual_scc":[],"expected_scc":[["A","B"]],"actual_decision":"NOT_BLOCKED"}
     strict_edges: list[tuple[str,str,str]] = []
     all_ids: list[str] = []
     adjacency: dict[str,set[str]] = {}
@@ -137,6 +137,7 @@ def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: d
         rationale="Graph or pinned owner-decision content comparison failed: "+", ".join(errors)
     return {
         "oracle_id":"NCVES-DEP-01-INDEPENDENT-GRAPH-AND-AUTHORITY-ORACLE-001",
+        "graph_verdict":graph["verdict"],
         "decision":decision_result,
         "rationale":rationale,
         "algorithm":graph["algorithm"],

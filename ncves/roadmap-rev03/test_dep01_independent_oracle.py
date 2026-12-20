@@ -98,5 +98,13 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         self.assertFalse(result["owner_authority_authenticated"])
 
 
+    def test_malformed_graph_returns_fail_closed_without_key_error(self):
+        record, fixture, observation = valid_inputs()
+        fixture["payload"]["edges"] = "not-a-list"
+        result = verify_dep01(record, fixture, observation)
+        self.assertEqual(result["decision"], "FAIL")
+        self.assertEqual(result["graph_verdict"], "FAIL")
+        self.assertIn("EDGES_NOT_A_LIST", result["errors"])
+
 if __name__ == "__main__":
     unittest.main()
