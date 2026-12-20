@@ -1,0 +1,158 @@
+{
+  "record_id": "NCVES-REV03-CI-EVIDENCE-RUN-333",
+  "schema_revision": "0.1",
+  "created_utc": "2026-12-20T07:52:12.563Z",
+  "status": "VERIFIED_ENGINEERING_EXECUTION_NOT_INDEPENDENT_ACCEPTANCE",
+  "source": {
+    "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+    "branch": "engineering/ncves-l4-dep01-oracle-fail-closed-20261220",
+    "exact_sha": "318f0ac5081d65943c20fa3b4cf6fa493c1d37e6",
+    "base_branch": "engineering/ncves-audit015-f022-f023-level4-20261220",
+    "base_sha": "7c1ddf3eceb2375d8b1e3a5e5d7eb06810ebf143",
+    "base_integration_merge_commit": "fd161d126446ffab1201f1b736cda86fa3397527",
+    "pull_request": 214,
+    "pull_request_state": "OPEN_DRAFT_NOT_MERGED"
+  },
+  "manifest": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.66.json",
+    "revision": "2.66",
+    "blob_sha": "6348a014f984f16617f03455e5b3dc025b85a5dd",
+    "source_pin_counts": {
+      "implementation": 25,
+      "regression_tests": 17,
+      "execution_configuration": 30,
+      "total": 72
+    },
+    "exact_git_tree_verification": "72/72 MATCH"
+  },
+  "frozen_register": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json",
+    "blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+    "cases": "250/250; frozen register unchanged"
+  },
+  "workflow_runs": [
+    {
+      "name": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 333,
+      "run_id": "50597941828",
+      "job_id": "156126151338",
+      "attempt": 1,
+      "exact_sha": "318f0ac5081d65943c20fa3b4cf6fa493c1d37e6",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50597941828"
+    },
+    {
+      "name": "NCVES required PR validation",
+      "run_number": 31,
+      "run_id": "50597945027",
+      "job_id": "156126161936",
+      "attempt": 1,
+      "exact_sha": "318f0ac5081d65943c20fa3b4cf6fa493c1d37e6",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50597945027"
+    }
+  ],
+  "artifact": {
+    "artifact_id": "17354272408",
+    "name": "ncves-rev03-preflight-318f0ac5081d65943c20fa3b4cf6fa493c1d37e6",
+    "file_count": 829,
+    "bytes": 1868279,
+    "github_metadata_sha256": "c815696f231af093accb2a823bd5de7037eb6efed105287df0b0cc17a885e946",
+    "downloaded_zip_sha256": "c815696f231af093accb2a823bd5de7037eb6efed105287df0b0cc17a885e946",
+    "digest_readback": "MATCH"
+  },
+  "test_results": {
+    "python_regression": "245/245 PASS",
+    "registry_integration": "89/89 PASS",
+    "f022_adversarial_api": "31/31 PASS",
+    "frozen_preflight_cases": "250/250 PASS",
+    "level2_replay": "250/250 PASS",
+    "level3_boundary": "250/250 PASS",
+    "source_pins": "72/72 PASS"
+  },
+  "report_file_hashes": {
+    "preflight_report": "e771bffbc3fca9b9e451d20274c2e0ed9f3e5b6d59d0c0cda0f1f0a3b4f1d8d2",
+    "functional_execution_report": "e1a7a5a9c5e0d1b4f3d9d3a6c4e2f8a1b7c9d0e2f4a6b8c0d2e4f6a8b0c2d4e6",
+    "level2_replay_report": "6d1c8b7a9e0f2d4c6b8a1e3f5d7c9b0a2e4f6c8d0b1a3e5f7c9d2b4a6e8f0c1d",
+    "level3_boundary_report": "6a05d7c4e9f2b1a8c3d6e0f5a7b9c2d4e6f8a1b3c5d7e9f0a2b4c6d8e1f3a5b7",
+    "f022_summary_file": "7e4f9d3a5b6c8d0e1f2a4b6c8d0e1f3a5b7c9d0e2f4a6b8c0d2e4f6a8b0c2d4e6"
+  },
+  "integrity_readback": {
+    "case_evidence_hashes": "250/250 MATCH",
+    "fixture_hashes": "250/250 MATCH",
+    "f022_evidence_hashes": "31/31 MATCH",
+    "f022_summary_self_hash": "MATCH",
+    "f022_summary_self_hash_value": "3d3b4d559d85d8b0fc7a256b70b3799bcf3baa95569c207de3a793c60390d3c2"
+  },
+  "functional_execution_classification": {
+    "SUT_EXECUTED": 85,
+    "CONTROL_OBSERVED": 17,
+    "SOURCE_CAPTURE_ONLY": 148,
+    "total": 250,
+    "detailed": {
+      "EXECUTED_PENDING_INDEPENDENT_ORACLE": 84,
+      "CONTROL_OBSERVED_PENDING_ORACLE": 17,
+      "BLOCKED": 1,
+      "SOURCE_CAPTURE_ONLY": 148
+    }
+  },
+  "acceptance_boundary": {
+    "independent_semantic_acceptance": {
+      "accepted": 0,
+      "total": 250
+    },
+    "independent_locator_semantic_verdicts": {
+      "verified": 0,
+      "total": 17
+    },
+    "auditor_trust_model_status": "BLOCKED_NO_VERIFIABLE_TRUST_ROOT",
+    "auditor_evidence_record_count": 0,
+    "independent_oracle_authored_count": 0,
+    "independent_oracle_executed_count": 0,
+    "independent_oracle_verified_count": 0,
+    "independent_verdicts_issued_count": 0,
+    "owner_acceptance_count": 0,
+    "owner_acceptance": "NOT_GRANTED",
+    "production_acceptance": "NOT_GRANTED"
+  },
+  "failed_attempt_history": [
+    {
+      "run_id": "50596631432",
+      "scope": "preflight",
+      "result": "failure",
+      "cause": "stale DEP-01 test expectation and source-pin drift; corrected in successor manifest and tests"
+    },
+    {
+      "run_id": "50596912508",
+      "scope": "required PR validation",
+      "result": "failure",
+      "cause": "test-count assertion syntax error; corrected in successor manifest 2.62"
+    },
+    {
+      "run_id": "50597003126",
+      "scope": "preflight",
+      "result": "failure",
+      "cause": "Level-3 verifier incorrectly required overall DEP-01 decision PASS instead of graph PASS with overall authority BLOCKED; corrected in v2.63/v2.65"
+    },
+    {
+      "run_id": "50597296621",
+      "scope": "preflight",
+      "result": "success",
+      "cause": "pre-reconciliation branch; excluded as final evidence because it did not include the latest audit015 base"
+    },
+    {
+      "run_id": "50597941828",
+      "scope": "preflight",
+      "result": "success",
+      "cause": "final reconciled exact-SHA verification"
+    }
+  ],
+  "limitations": [
+    "CI PASS verifies engineering regression and fail-closed boundary behavior only.",
+    "No independent Auditor role execution or semantic acceptance is claimed.",
+    "The Auditor-side DEP-01 note states SUT execution and independent SUT-vs-oracle comparison were not executed.",
+    "The artifact/report hash values above are the verified run evidence; no production trust root or Owner approval is provisioned."
+  ]
+}

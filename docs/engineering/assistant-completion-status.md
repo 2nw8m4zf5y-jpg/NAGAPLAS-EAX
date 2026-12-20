@@ -378,3 +378,18 @@
 - F-023 read-back: ruleset #30025420 is ACTIVE and targets the default branch plus `refs/heads/main`; it requires one PR approval, dismisses stale approvals, resolves review threads, blocks deletion and non-fast-forward updates, and has no bypass actors. It does **not** configure required status checks; last-push approval and Code Owner review are disabled. The `NCVES required PR validation` check passed on Run #10 but is not required by the ruleset. F-023 therefore remains PARTIAL, not closed.
 - Canonical A–Z reconciliation: 306/306 IDs and exact wording; 24 DONE, 2 IMPLEMENTED_NOT_VERIFIED, 3 BLOCKED, 277 NOT_STARTED, 0 NOT_APPLICABLE. No item state transition is claimed in this batch.
 - No changes were made to `main`, no PR was merged, and no production trust material or secrets were provisioned.
+
+
+## Additional work mapping — 2026-12-20 NCVES Level-4 DEP-01 continuation
+
+Exact engineering source reviewed: `2nw8m4zf5y-jpg/NAGAPLAS-EAX`, branch `engineering/ncves-l4-dep01-oracle-fail-closed-20261220`, tested SHA `318f0ac5081d65943c20fa3b4cf6fa493c1d37e6`; base branch `engineering/ncves-audit015-f022-f023-level4-20261220` at `7c1ddf3eceb2375d8b1e3a5e5d7eb06810ebf143`; reconciliation merge commit `fd161d126446ffab1201f1b736cda86fa3397527`; PR #214 remains OPEN / DRAFT / NOT MERGED.
+
+| Work area | Registered items exercised | Direct evidence | State decision |
+|---|---|---|---|
+| Repository and source discovery | E01, E02, E07, E08, E09, E10, E13, E14, E16 | Exact repository metadata, recursive tree, workflow YAML, tests, manifest chain v2.64–v2.66, branch/commit/PR readback. | No item state transition: these operations were exercised, but the broader item acceptance conditions are not all independently established. |
+| GitHub change lifecycle | F01, F03, F06, F07, F09, F10 | Isolated branch, exact commits, source overlays, PR #214 update, mergeability and open/draft state readback. | No item state transition. No protected branch, merge, release or ruleset mutation. |
+| Actions and workflow execution | G01, G04, G05, G06, G07, G08, G09, G12, H01, H06, H07, H08, H09, H10 | Preflight Run #333, required PR validation Run #31, exact SHA/job/status/log/artifact readback; artifact #17354272408. | H02/H03 remain BLOCKED: no connected workflow-dispatch action is exposed. Branch-push trigger works on the isolated feature branch. No item state transition. |
+| Bounded engineering and regression | R01, R02, R03, R04, R05, R07, R09, R10, R11, X03, X04, X05, X06, X07, X10, X12, X14 | Baseline and allowed scope checked; DEP-01 and Level-3 boundary corrected; 245 Python tests, 89 registry tests, F-022 31/31, Level-2 250/250 and Level-3 250/250 pass on exact SHA. | Engineering verification recorded; independent Auditor acceptance remains separate. No item state transition. |
+| Evidence provenance and trust boundary | S02, S03, S05, S07, S08, S09, S10 | 72/72 manifest pins; artifact SHA-256; 250/250 evidence and fixture hashes; 31/31 F-022 evidence hashes; independent verdicts 0/250 and Owner acceptance 0. | No acceptance promotion. Engineering reference is algorithmic-only; role-independent Auditor verification remains pending. |
+
+**A–Z state accounting:** 306/306 canonical IDs remain reconciled. No new DONE transitions are claimed in this batch; the actions above demonstrate sub-capabilities but do not satisfy every full item acceptance condition. Existing counts remain DONE=24, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=277, NOT_APPLICABLE=0. H02/H03 remain BLOCKED. This mapping is append-only.
