@@ -81,5 +81,12 @@
     "No real contract ingested.",
     "No capacity benchmark executed.",
     "No independent Level 8 audit."
-  ]
+  ],
+  "reconciliation_commit_sha": "246136baf0110a0082eb61173b583b4deee5adcd",
+  "readback": {
+    "files_verified": 11,
+    "blob_sha_matches": 11,
+    "json_records_parsed": 9,
+    "branch_head": "246136baf0110a0082eb61173b583b4deee5adcd"
+  }
 }
