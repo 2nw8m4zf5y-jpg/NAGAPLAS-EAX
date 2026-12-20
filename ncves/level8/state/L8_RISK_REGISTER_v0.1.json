@@ -1,0 +1,63 @@
+{
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "schema_version": "0.1.0",
+  "revision": 1,
+  "risks": [
+    {
+      "id": "RSK-L8-001",
+      "severity": "HIGH",
+      "title": "Production Auditor trust unavailable",
+      "status": "OPEN",
+      "mitigation": "Keep production trust promotion blocked; continue isolated engineering and synthetic tests."
+    },
+    {
+      "id": "RSK-L8-002",
+      "severity": "HIGH",
+      "title": "Registry schema evolution may break legacy consumers",
+      "status": "OPEN",
+      "mitigation": "Versioned schema successor, migration tool, dual-version tests and exact read-back."
+    },
+    {
+      "id": "RSK-L8-003",
+      "severity": "HIGH",
+      "title": "LLM extraction may alter normative meaning",
+      "status": "OPEN",
+      "mitigation": "Preserve exact source, parent-child lineage, uncertainty and owner decision gate."
+    },
+    {
+      "id": "RSK-L8-004",
+      "severity": "HIGH",
+      "title": "Untrusted document prompt injection and parser attacks",
+      "status": "OPEN",
+      "mitigation": "Sandbox, resource ceilings, hardened parsers, no document instruction execution."
+    },
+    {
+      "id": "RSK-L8-005",
+      "severity": "HIGH",
+      "title": "Stale evidence may be reused after source change",
+      "status": "OPEN",
+      "mitigation": "Input-bound dependency graph and explicit invalidation events."
+    },
+    {
+      "id": "RSK-L8-006",
+      "severity": "MEDIUM",
+      "title": "Repository Git history is not WORM storage",
+      "status": "OPEN",
+      "mitigation": "Do not claim immutable custody; require separately controlled trust root/checkpoint for production."
+    },
+    {
+      "id": "RSK-L8-007",
+      "severity": "MEDIUM",
+      "title": "True parallel worker runtime may be unavailable",
+      "status": "OPEN",
+      "mitigation": "Sequential bounded fallback; label parallel execution unavailable unless actual workers run."
+    },
+    {
+      "id": "RSK-L8-008",
+      "severity": "MEDIUM",
+      "title": "PDF image/OCR and embedded content may remain unprocessed",
+      "status": "OPEN",
+      "mitigation": "Explicit partial-ingestion status and unresolved locator list."
+    }
+  ]
+}

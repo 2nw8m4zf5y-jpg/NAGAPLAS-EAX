@@ -1,0 +1,69 @@
+{
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "schema_version": "0.1.0",
+  "revision": 1,
+  "tests": [
+    {
+      "id": "TST-L8-001",
+      "name": "Baseline publication read-back",
+      "status": "PASS",
+      "evidence_ref": "EVD-L8-BASELINE-PUBLICATION"
+    },
+    {
+      "id": "TST-L8-002",
+      "name": "Exact HEAD CI preflight",
+      "status": "OBSERVED_SUCCESS",
+      "evidence_ref": "EVD-L8-CI-325"
+    },
+    {
+      "id": "TST-L8-003",
+      "name": "Legacy registry v0.1 compatibility after L8 schema extension",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "TST-L8-004",
+      "name": "Ingestion raw-byte custody and source locator fidelity",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "TST-L8-005",
+      "name": "Requirement identity under reorder and harmless formatting changes",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "TST-L8-006",
+      "name": "Typed dependency graph and cycle policy",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "TST-L8-007",
+      "name": "Contradiction detection precision/recall against gold fixture",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "TST-L8-008",
+      "name": "Worker idempotency, stale fencing token and retry behavior",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "TST-L8-009",
+      "name": "Change impact and stale evidence invalidation",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "TST-L8-010",
+      "name": "Checkpoint restart and cross-chat repository recovery",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "TST-L8-011",
+      "name": "Capacity benchmarks 120/500/1000/5000",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "TST-L8-012",
+      "name": "Adversarial parser/resource exhaustion",
+      "status": "NOT_EXECUTED"
+    }
+  ]
+}

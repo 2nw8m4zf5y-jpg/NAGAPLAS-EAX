@@ -1,0 +1,49 @@
+{
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "schema_version": "0.1.0",
+  "revision": 1,
+  "records": [
+    {
+      "id": "EVD-L8-BASELINE-001",
+      "type": "REPOSITORY_BASELINE",
+      "status": "VERIFIED",
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "branch": "engineering/ncves-audit015-f022-f023-level4-20261220",
+      "commit_sha": "e3bcb669516a0c0baffee960bd1f73497ffce58f",
+      "source_paths": [
+        "ncves/README.md",
+        "ncves/NCVES_Architecture_Mandate_v2.2.md",
+        "ncves/architecture/NCVES_BOOTSTRAP_ARCHITECTURE_v0.1.md",
+        "ncves/engine/registry.py",
+        "ncves/engine/dependency_graph.py",
+        "ncves/engine/lifecycle.py"
+      ],
+      "limitations": [
+        "Repository inspection and exact refs verified; no local clone or complete runtime test execution was performed."
+      ]
+    },
+    {
+      "id": "EVD-L8-CI-325",
+      "type": "GITHUB_ACTIONS_RUN",
+      "status": "OBSERVED",
+      "run_id": 50592984764,
+      "run_number": 325,
+      "head_sha": "e3bcb669516a0c0baffee960bd1f73497ffce58f",
+      "conclusion": "success",
+      "job_id": 156110779923,
+      "limitations": [
+        "Configured preflight job only; not Level-8 acceptance or independent audit."
+      ]
+    },
+    {
+      "id": "EVD-L8-BASELINE-PUBLICATION",
+      "type": "GIT_PUBLICATION_READBACK",
+      "status": "VERIFIED",
+      "branch": "engineering/ncves-level8-autonomous-contract-research-001",
+      "commit_sha": "8d1079d9acc56f0b6d7c82abcba185890b77194e",
+      "path": "ncves/level8/L8_BASELINE_v0.1.md",
+      "blob_sha": "4a805ad48ad869984189e850a7d2c309b8802311",
+      "readback_exact": true
+    }
+  ]
+}

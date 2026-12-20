@@ -1,0 +1,153 @@
+{
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "schema_version": "0.1.0",
+  "revision": 1,
+  "baseline_commit": "8d1079d9acc56f0b6d7c82abcba185890b77194e",
+  "status": "L8_DEVELOPMENT_IN_PROGRESS_DEPENDENCIES_BLOCKED",
+  "capabilities": [
+    {
+      "id": "CAP-L8-001",
+      "name": "Foundation baseline",
+      "status": "EXISTING_AND_VERIFIED",
+      "work_package_id": "WPK-L8-001",
+      "evidence_refs": [],
+      "limitations": "Baseline exact-SHA and read-back evidence is recorded in L8_BASELINE_v0.1.md."
+    },
+    {
+      "id": "CAP-L8-002",
+      "name": "Architecture and compatibility model",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "work_package_id": "WPK-L8-002",
+      "evidence_refs": [],
+      "limitations": "No Level-8 acceptance evidence exists yet."
+    },
+    {
+      "id": "CAP-L8-003",
+      "name": "Source ingestion and raw-byte custody",
+      "status": "MISSING",
+      "work_package_id": "WPK-L8-004",
+      "evidence_refs": [],
+      "limitations": "No Level-8 acceptance evidence exists yet."
+    },
+    {
+      "id": "CAP-L8-004",
+      "name": "Multi-format parsing",
+      "status": "MISSING",
+      "work_package_id": "WPK-L8-004",
+      "evidence_refs": [],
+      "limitations": "No Level-8 acceptance evidence exists yet."
+    },
+    {
+      "id": "CAP-L8-005",
+      "name": "Requirement extraction and atomization",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "work_package_id": "WPK-L8-005",
+      "evidence_refs": [],
+      "limitations": "No Level-8 acceptance evidence exists yet."
+    },
+    {
+      "id": "CAP-L8-006",
+      "name": "Stable requirement identity and lineage",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "work_package_id": "WPK-L8-005",
+      "evidence_refs": [],
+      "limitations": "No Level-8 acceptance evidence exists yet."
+    },
+    {
+      "id": "CAP-L8-007",
+      "name": "Typed dependency graph extension",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "work_package_id": "WPK-L8-006",
+      "evidence_refs": [],
+      "limitations": "No Level-8 acceptance evidence exists yet."
+    },
+    {
+      "id": "CAP-L8-008",
+      "name": "Contradiction and ambiguity analysis",
+      "status": "MISSING",
+      "work_package_id": "WPK-L8-006",
+      "evidence_refs": [],
+      "limitations": "No Level-8 acceptance evidence exists yet."
+    },
+    {
+      "id": "CAP-L8-009",
+      "name": "Source-grounded research coordination",
+      "status": "MISSING",
+      "work_package_id": "WPK-L8-007",
+      "evidence_refs": [],
+      "limitations": "No Level-8 acceptance evidence exists yet."
+    },
+    {
+      "id": "CAP-L8-010",
+      "name": "Bounded parallel worker execution",
+      "status": "MISSING",
+      "work_package_id": "WPK-L8-007",
+      "evidence_refs": [],
+      "limitations": "No Level-8 acceptance evidence exists yet."
+    },
+    {
+      "id": "CAP-L8-011",
+      "name": "Finite work-package engine",
+      "status": "MISSING",
+      "work_package_id": "WPK-L8-008",
+      "evidence_refs": [],
+      "limitations": "No Level-8 acceptance evidence exists yet."
+    },
+    {
+      "id": "CAP-L8-012",
+      "name": "Generic requirement lifecycle",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "work_package_id": "WPK-L8-008",
+      "evidence_refs": [],
+      "limitations": "No Level-8 acceptance evidence exists yet."
+    },
+    {
+      "id": "CAP-L8-013",
+      "name": "Change impact and invalidation",
+      "status": "MISSING",
+      "work_package_id": "WPK-L8-009",
+      "evidence_refs": [],
+      "limitations": "No Level-8 acceptance evidence exists yet."
+    },
+    {
+      "id": "CAP-L8-014",
+      "name": "Evidence and provenance integration",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "work_package_id": "WPK-L8-010",
+      "evidence_refs": [],
+      "limitations": "No Level-8 acceptance evidence exists yet."
+    },
+    {
+      "id": "CAP-L8-015",
+      "name": "Independent Auditor handoff",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "work_package_id": "WPK-L8-010",
+      "evidence_refs": [],
+      "limitations": "No Level-8 acceptance evidence exists yet."
+    },
+    {
+      "id": "CAP-L8-016",
+      "name": "Persistent Level-8 state and recovery",
+      "status": "MISSING",
+      "work_package_id": "WPK-L8-011",
+      "evidence_refs": [],
+      "limitations": "No Level-8 acceptance evidence exists yet."
+    },
+    {
+      "id": "CAP-L8-017",
+      "name": "Capacity and adversarial benchmark system",
+      "status": "MISSING",
+      "work_package_id": "WPK-L8-012",
+      "evidence_refs": [],
+      "limitations": "No Level-8 acceptance evidence exists yet."
+    },
+    {
+      "id": "CAP-L8-018",
+      "name": "Security threat controls for ingestion/research",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "work_package_id": "WPK-L8-004",
+      "evidence_refs": [],
+      "limitations": "No Level-8 acceptance evidence exists yet."
+    }
+  ]
+}

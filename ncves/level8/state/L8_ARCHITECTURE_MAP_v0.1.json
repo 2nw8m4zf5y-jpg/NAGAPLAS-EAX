@@ -1,0 +1,66 @@
+{
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "schema_version": "0.1.0",
+  "revision": 1,
+  "existing_components": [
+    {
+      "path": "ncves/engine/registry.py",
+      "blob_sha": "72af07ce236d2371ce78a14de1425d6b137df362",
+      "role": "Core registry validation",
+      "reuse": "direct"
+    },
+    {
+      "path": "ncves/schemas/registry.schema.json",
+      "blob_sha": "0717fbbf1e9b54ab939a4bb21a37fe8e73b0d4bd",
+      "role": "Eight core record schemas",
+      "reuse": "versioned extension required"
+    },
+    {
+      "path": "ncves/engine/dependency_graph.py",
+      "blob_sha": "2089a798faccb2f06e47727a6e43220bde11933d",
+      "role": "SCC and dependency edge metadata validation",
+      "reuse": "extend through adapter"
+    },
+    {
+      "path": "ncves/engine/lifecycle.py",
+      "blob_sha": "54279ad9fcd878a08be74e4243a77a7abf4b391f",
+      "role": "Finding append/replay lifecycle",
+      "reuse": "reuse pattern; generic lifecycle requires separate API"
+    },
+    {
+      "path": "ncves/engine/ncgs_conformance.py",
+      "blob_sha": "d07988811cca001bc61f251182799fc8aa2649d2",
+      "role": "NCGS pilot conformance",
+      "reuse": "bounded adapter only"
+    },
+    {
+      "path": "ncves/engine/ncgs_requirement_analysis.py",
+      "blob_sha": "69bdafb05cbc3ad4630a99aceb08e1b88fff7d04",
+      "role": "NCGS pilot requirement analysis",
+      "reuse": "research; not general parser"
+    },
+    {
+      "path": "ncves/engine/test_gate.py",
+      "blob_sha": "c9fcc0bab49b22cfb414667229d2ee02633ecaa3",
+      "role": "Fail-closed unit test gate",
+      "reuse": "direct"
+    }
+  ],
+  "planned_components": [
+    "ncves/level8/engine/source_intake.py",
+    "ncves/level8/engine/parsers/",
+    "ncves/level8/engine/extraction.py",
+    "ncves/level8/engine/contradictions.py",
+    "ncves/level8/engine/research.py",
+    "ncves/level8/engine/work_packages.py",
+    "ncves/level8/engine/invalidation.py",
+    "ncves/level8/engine/recovery.py"
+  ],
+  "ownership_rules": [
+    "Core requirement IDs remain owned by existing NCVES registry.",
+    "L8 owns orchestration IDs only.",
+    "Auditor verdicts remain Auditor-owned.",
+    "Owner decisions remain Owner-owned.",
+    "Canonical contract content remains outside this repository and read-only."
+  ]
+}
