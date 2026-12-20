@@ -253,7 +253,10 @@
           "child_requirement_ids": {
             "minItems": 1
           }
-        }
+        },
+        "required": [
+          "child_requirement_ids"
+        ]
       }
     },
     {
