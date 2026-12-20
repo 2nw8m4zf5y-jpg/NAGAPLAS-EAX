@@ -3367,9 +3367,6 @@ class ContractSystemPromptTests(unittest.TestCase):
         self.assertIn("Для каждого Finding опиши проблему, контрпример или сценарий", runner.CONTRACT_SYSTEM)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 class IndependentAuditModeTests(unittest.TestCase):
     def test_requested_mode_accepts_independent_audit(self):
         self.assertEqual(
@@ -3418,4 +3415,28 @@ class IndependentAuditModeTests(unittest.TestCase):
     def test_independent_audit_prompt_forbids_formal_github_approval_claim(self):
         self.assertIn("не формальное GitHub approval", runner.INDEPENDENT_AUDIT_SYSTEM)
         self.assertIn("GigaChat API credential не является ключом подписи", runner.INDEPENDENT_AUDIT_SYSTEM)
+
+    def test_audit_provenance_binds_model_run_prompt_and_response(self):
+        first = runner.independent_audit_provenance(
+            "GigaChat-Test", "system", "user payload", "audit answer"
+        )
+        repeated = runner.independent_audit_provenance(
+            "GigaChat-Test", "system", "user payload", "audit answer"
+        )
+        changed_prompt = runner.independent_audit_provenance(
+            "GigaChat-Test", "system", "changed payload", "audit answer"
+        )
+        changed_answer = runner.independent_audit_provenance(
+            "GigaChat-Test", "system", "user payload", "changed answer"
+        )
+        self.assertEqual(first, repeated)
+        self.assertEqual("GigaChat-Test", first["model"])
+        self.assertEqual(64, len(first["prompt_sha256"]))
+        self.assertEqual(64, len(first["response_sha256"]))
+        self.assertNotEqual(first["prompt_sha256"], changed_prompt["prompt_sha256"])
+        self.assertNotEqual(first["response_sha256"], changed_answer["response_sha256"])
+
+
+if __name__ == "__main__":
+    unittest.main()
 
