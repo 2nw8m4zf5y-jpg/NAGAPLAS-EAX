@@ -357,7 +357,7 @@ class F022ApiTrustTests(unittest.TestCase):
             )
 
         self.assertEqual(pinned_parent.requests, [])
-        self.assertFalse(redirect_response.closed)
+        self.assertTrue(redirect_response.closed)
 
     def test_oidc_rejects_wrong_audience_after_valid_signature(self):
         claims = self._claims(aud="wrong-audience")

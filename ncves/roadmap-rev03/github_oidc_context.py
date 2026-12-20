@@ -65,6 +65,14 @@ class _PinnedHostRedirectHandler(urllib.request.HTTPRedirectHandler):
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         if not _is_pinned_https_origin(newurl, self.expected_host):
+            # urllib closes the redirect response only after redirect_request returns.
+            # We reject here, so close it explicitly before raising.
+            close = getattr(fp, "close", None)
+            if callable(close):
+                try:
+                    close()
+                except Exception:
+                    pass
             raise HostContextTrustError(
                 "GitHub OIDC redirect target is not the pinned HTTPS origin"
             )
