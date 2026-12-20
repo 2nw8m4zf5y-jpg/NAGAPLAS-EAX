@@ -44,10 +44,10 @@ class FixtureAuthorityTests(unittest.TestCase):
             header = b"blob " + str(len(content)).encode("ascii") + bytes([0])
             return hashlib.sha1(header + content).hexdigest()
 
-        active_manifest = read_json("NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.73.json")
-        disposition = read_json("NCVES_REV03_TEST_DISPOSITION_REGISTER_v0.9.json")
-        readiness = read_json("NCVES_REV03_FIXTURE_READINESS_REGISTER_v0.5.json")
-        ci = read_json("NCVES_REV03_CI_EVIDENCE_RECORD_RUN335_v0.1.json")
+        active_manifest = read_json("NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.74.json")
+        disposition = read_json("NCVES_REV03_TEST_DISPOSITION_REGISTER_v0.10.json")
+        readiness = read_json("NCVES_REV03_FIXTURE_READINESS_REGISTER_v0.6.json")
+        ci = read_json("NCVES_REV03_CI_EVIDENCE_RECORD_RUN335_v0.2.json")
         fixture_path = base / "fixtures/dependencies/NCVES-RM-DEP-01.json"
         fixture = read_json("fixtures/dependencies/NCVES-RM-DEP-01.json")
         owner_path = base / "NCVES-REV033-OWNER-DECISION-RECORD-003.md"
@@ -104,9 +104,9 @@ class FixtureAuthorityTests(unittest.TestCase):
         self.assertEqual(fixture["payload_sha256"], sha256(canonical_json(fixture["payload"])))
 
         for relative_path in (
-            "ncves/roadmap-rev03/NCVES_REV03_TEST_DISPOSITION_REGISTER_v0.9.json",
-            "ncves/roadmap-rev03/NCVES_REV03_FIXTURE_READINESS_REGISTER_v0.5.json",
-            "ncves/roadmap-rev03/NCVES_REV03_CI_EVIDENCE_RECORD_RUN335_v0.1.json",
+            "ncves/roadmap-rev03/NCVES_REV03_TEST_DISPOSITION_REGISTER_v0.10.json",
+            "ncves/roadmap-rev03/NCVES_REV03_FIXTURE_READINESS_REGISTER_v0.6.json",
+            "ncves/roadmap-rev03/NCVES_REV03_CI_EVIDENCE_RECORD_RUN335_v0.2.json",
         ):
             actual_path = base / relative_path.split("ncves/roadmap-rev03/", 1)[1]
             self.assertEqual(git_blob_sha(actual_path.read_bytes()), active_manifest["execution_configuration_source_pins"][relative_path])
