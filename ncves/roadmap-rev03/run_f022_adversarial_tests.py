@@ -20,7 +20,7 @@ TEST_SOURCE = ROOT / "test_level2_api_trust.py"
 IMPLEMENTATION_SOURCE = ROOT / "github_oidc_context.py"
 OUTPUT = ROOT / "generated-preflight" / "f022-api-evidence"
 REGISTER_BLOB_SHA = "d741c5604ab8c32c03fa821eda8a22b6624bafe9"
-MANIFEST_REVISION = "2.54"
+MANIFEST_REVISION = "2.56"
 TESTS = (
     ("F022-T01", "test_f022_t01_direct_verify_without_trusted_host_context_fails_closed"),
     ("F022-T02", "test_f022_t02_report_execution_context_cannot_be_passed_as_expected_context"),
