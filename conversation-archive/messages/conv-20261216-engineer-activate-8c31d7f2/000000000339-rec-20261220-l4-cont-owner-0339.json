@@ -1,0 +1,18 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261220-l4-cont-owner-0339",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261220-l4-continue-004",
+  "sequence": 339,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-20T12:19:00Z",
+  "previous_record_id": "rec-20261220-nic-roadmap-engineer-0338",
+  "previous_record_blob_sha": "eb13050cc643ba8cfa6b130fd1ac079bc4e405e2",
+  "content_format": "text/markdown",
+  "content": "Продолжай 4 уровень!",
+  "attachment_refs": [],
+  "redactions": []
+}
