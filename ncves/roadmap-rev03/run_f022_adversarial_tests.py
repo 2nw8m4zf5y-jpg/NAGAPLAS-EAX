@@ -2,10 +2,12 @@
 """Run F-022 adversarial cases separately and persist one hash-addressed record per test."""
 from __future__ import annotations
 
+import argparse
 import hashlib
 import io
 import json
 import os
+import re
 import sys
 import unittest
 from datetime import datetime, timezone
@@ -20,7 +22,6 @@ TEST_SOURCE = ROOT / "test_level2_api_trust.py"
 IMPLEMENTATION_SOURCE = ROOT / "github_oidc_context.py"
 OUTPUT = ROOT / "generated-preflight" / "f022-api-evidence"
 REGISTER_BLOB_SHA = "d741c5604ab8c32c03fa821eda8a22b6624bafe9"
-MANIFEST_REVISION = "2.56"
 TESTS = (
     ("F022-T01", "test_f022_t01_direct_verify_without_trusted_host_context_fails_closed"),
     ("F022-T02", "test_f022_t02_report_execution_context_cannot_be_passed_as_expected_context"),
@@ -58,7 +59,36 @@ def canonical_bytes(value) -> bytes:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
 
 
-def main() -> int:
+def load_manifest_identity(path: Path) -> tuple[str, str, str, str, str]:
+    resolved = path.resolve()
+    root = ROOT.resolve()
+    if not resolved.is_file() or not resolved.is_relative_to(root):
+        raise ValueError("F-022 evidence manifest must be an existing file inside the NCVES roadmap directory")
+    data = resolved.read_bytes()
+    manifest = json.loads(data)
+    revision = manifest.get("revision")
+    manifest_id = manifest.get("manifest_id")
+    if not isinstance(revision, str) or not re.fullmatch(r"\\d+\\.\\d+", revision):
+        raise ValueError("F-022 evidence manifest revision is missing or malformed")
+    if resolved.name != f"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v{revision}.json":
+        raise ValueError("F-022 evidence manifest filename does not match its revision")
+    if not isinstance(manifest_id, str) or not manifest_id.startswith("NCVES-REV03-EXECUTION-ADAPTER-MANIFEST-"):
+        raise ValueError("F-022 evidence manifest identity is missing or malformed")
+    return (
+        revision,
+        manifest_id,
+        git_blob_sha(data),
+        hashlib.sha256(data).hexdigest(),
+        resolved.relative_to(REPOSITORY_ROOT).as_posix(),
+    )
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Run F-022 adversarial tests with exact manifest-bound evidence.")
+    parser.add_argument("--manifest", required=True, type=Path)
+    args = parser.parse_args(argv)
+    manifest_path = args.manifest if args.manifest.is_absolute() else REPOSITORY_ROOT / args.manifest
+    manifest_revision, manifest_id, manifest_blob_sha, manifest_sha256, manifest_relative_path = load_manifest_identity(manifest_path)
     OUTPUT.mkdir(parents=True, exist_ok=True)
     env = os.environ
     source_sha = env.get("GITHUB_SHA", "")
@@ -90,7 +120,11 @@ def main() -> int:
             "run_attempt": run_attempt,
             "job_id": job_id,
             "timestamp_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
-            "manifest_revision": MANIFEST_REVISION,
+            "manifest_path": manifest_relative_path,
+            "manifest_id": manifest_id,
+            "manifest_revision": manifest_revision,
+            "manifest_blob_sha": manifest_blob_sha,
+            "manifest_sha256": manifest_sha256,
             "register_blob_sha": REGISTER_BLOB_SHA,
             "register_path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json",
             "fixture_path": None,
@@ -125,7 +159,11 @@ def main() -> int:
         "workflow_run_id": run_id,
         "run_attempt": run_attempt,
         "job_id": job_id,
-        "manifest_revision": MANIFEST_REVISION,
+        "manifest_path": manifest_relative_path,
+        "manifest_id": manifest_id,
+        "manifest_revision": manifest_revision,
+        "manifest_blob_sha": manifest_blob_sha,
+        "manifest_sha256": manifest_sha256,
         "register_blob_sha": REGISTER_BLOB_SHA,
         "test_count": len(TESTS),
         "passed": len(TESTS) - failed,
