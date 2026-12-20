@@ -138,6 +138,7 @@ def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: d
     return {
         "oracle_id":"NCVES-DEP-01-INDEPENDENT-GRAPH-AND-AUTHORITY-ORACLE-001",
         "decision":decision_result,
+        "graph_verdict":graph["verdict"],
         "rationale":rationale,
         "algorithm":graph["algorithm"],
         "independent_scc":graph["actual_scc"],
