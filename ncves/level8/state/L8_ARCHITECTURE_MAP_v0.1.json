@@ -1,7 +1,7 @@
 {
   "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
   "schema_version": "0.1.0",
-  "revision": 1,
+  "revision": 2,
   "existing_components": [
     {
       "path": "ncves/engine/registry.py",
@@ -62,5 +62,32 @@
     "Auditor verdicts remain Auditor-owned.",
     "Owner decisions remain Owner-owned.",
     "Canonical contract content remains outside this repository and read-only."
+  ],
+  "implemented_components": [
+    {
+      "path": "ncves/level8/schemas/record.schema.json",
+      "blob_sha": "fa7e9da763fc597873714da70664e51734b5c707",
+      "status": "PUBLISHED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "path": "ncves/level8/engine/records.py",
+      "blob_sha": "bf9237f14a7ff7bed1cde91d4e143117dbb36d64",
+      "status": "PUBLISHED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "path": "ncves/level8/tests/test_records.py",
+      "blob_sha": "5fa2abd59fd4b31765d52542fcde8ad62b1f5e66",
+      "status": "PUBLISHED_NOT_EXECUTED"
+    },
+    {
+      "path": "ncves/level8/fixtures/valid/records.json",
+      "blob_sha": "a55a5a3ce040c3ef53dbb230b8482be7b7905237",
+      "status": "PUBLISHED_NOT_EXECUTED"
+    },
+    {
+      "path": ".github/workflows/ncves-level8.yml",
+      "blob_sha": "e783fef11046c3eb2fcf1352b20f3677131359a0",
+      "status": "PUBLISHED_TRIGGER_NOT_OBSERVED"
+    }
   ]
 }

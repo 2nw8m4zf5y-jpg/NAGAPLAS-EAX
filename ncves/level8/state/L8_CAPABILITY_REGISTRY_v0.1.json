@@ -1,7 +1,7 @@
 {
   "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
   "schema_version": "0.1.0",
-  "revision": 1,
+  "revision": 2,
   "baseline_commit": "8d1079d9acc56f0b6d7c82abcba185890b77194e",
   "status": "L8_DEVELOPMENT_IN_PROGRESS_DEPENDENCIES_BLOCKED",
   "capabilities": [
@@ -148,6 +148,16 @@
       "work_package_id": "WPK-L8-004",
       "evidence_refs": [],
       "limitations": "No Level-8 acceptance evidence exists yet."
+    },
+    {
+      "id": "CAP-L8-019",
+      "name": "Versioned orchestration record contracts and compatibility validator",
+      "status": "EXISTING_BUT_NOT_VERIFIED",
+      "work_package_id": "WPK-L8-003",
+      "evidence_refs": [
+        "EVD-L8-RECORD-CONTRACTS-001"
+      ],
+      "limitations": "Git publication and read-back verified; runtime CI tests not executed."
     }
   ]
 }

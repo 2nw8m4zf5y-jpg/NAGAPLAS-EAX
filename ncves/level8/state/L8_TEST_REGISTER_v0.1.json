@@ -1,7 +1,7 @@
 {
   "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
   "schema_version": "0.1.0",
-  "revision": 1,
+  "revision": 2,
   "tests": [
     {
       "id": "TST-L8-001",
@@ -64,6 +64,25 @@
       "id": "TST-L8-012",
       "name": "Adversarial parser/resource exhaustion",
       "status": "NOT_EXECUTED"
+    }
+  ],
+  "execution_observations": [
+    {
+      "id": "OBS-L8-001",
+      "run_id": 50595448983,
+      "head_sha": "b52eb974a8a67b44e6fd2344ac27e54dcf0bf2ef",
+      "workflow": "NAGAPLAS EAX GigaChat Issue Runner",
+      "conclusion": "SUCCESS",
+      "scope": "Only .github/scripts syntax and tests",
+      "classification": "NOT_L8_TEST_EVIDENCE"
+    },
+    {
+      "id": "OBS-L8-002",
+      "head_sha": "85f57325075ebe27fbd6ac6dfa4724448049286e",
+      "workflow": "NCVES Level 8 Contract Research Validation",
+      "status": "NO_RUN_FOUND",
+      "classification": "L8_TESTS_NOT_EXECUTED",
+      "blocker": "No workflow-dispatch action; workflow not activated from the base branch."
     }
   ]
 }
