@@ -1,0 +1,90 @@
+[
+  {
+    "schema_version": "0.1.0",
+    "record_type": "WORK_PACKAGE",
+    "id": "WPK-L8-SCHEMA-001",
+    "objective": "Validate the Level-8 record schema and preserve legacy NCVES registry v0.1 compatibility.",
+    "scope": [
+      "Level-8 orchestration records only"
+    ],
+    "baseline": {
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "branch": "engineering/ncves-level8-autonomous-contract-research-001",
+      "commit_sha": "e3bcb669516a0c0baffee960bd1f73497ffce58f"
+    },
+    "requirement_ids": [
+      "REQ-SYNTHETIC-001"
+    ],
+    "dependencies": [],
+    "risks": [
+      "Schema does not itself enforce event-store concurrency or external trust."
+    ],
+    "implementation_plan": [
+      "Validate record schemas",
+      "Validate cross-record references",
+      "Run legacy registry compatibility check"
+    ],
+    "acceptance_criteria": [
+      "All valid fixtures pass",
+      "Invalid IDs and dangling work-package dependencies fail",
+      "Existing core registry fixture still passes its existing schema validator"
+    ],
+    "test_plan": [
+      "python -m unittest discover -s ncves/level8/tests -p test_*.py"
+    ],
+    "evidence_plan": [
+      "Record exact source SHA and test output"
+    ],
+    "owner": "ENGINEERING",
+    "status": "READY",
+    "attempt": 0,
+    "idempotency_key": "0123456789abcdef0123456789abcdef",
+    "created_at": "2026-12-20T07:30:00Z",
+    "updated_at": "2026-12-20T07:30:00Z"
+  },
+  {
+    "schema_version": "0.1.0",
+    "record_type": "RESEARCH_RESULT",
+    "id": "RSR-L8-SYNTHETIC-001",
+    "requirement_id": "REQ-SYNTHETIC-001",
+    "research_question": "Synthetic test question only.",
+    "task_spec_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "sources": [
+      {
+        "source_identity": "SYNTHETIC_FIXTURE:sample.md",
+        "authority": "UNKNOWN",
+        "retrieved_at": "2026-12-20T07:30:00Z",
+        "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "applicability": "UNKNOWN",
+        "limitations": [
+          "Synthetic fixture; no real research performed."
+        ]
+      }
+    ],
+    "research_state": "HYPOTHESIS",
+    "limitations": [
+      "Synthetic fixture only."
+    ],
+    "unresolved_questions": [],
+    "confidence": 0.1,
+    "created_at": "2026-12-20T07:30:00Z"
+  },
+  {
+    "schema_version": "0.1.0",
+    "record_type": "LIFECYCLE_EVENT",
+    "id": "EVT-L8-SYNTHETIC-001",
+    "aggregate_type": "WORK_PACKAGE",
+    "aggregate_id": "WPK-L8-SCHEMA-001",
+    "sequence": 1,
+    "event_type": "CREATED",
+    "previous_state": null,
+    "new_state": "READY",
+    "actor": "ENGINEERING",
+    "timestamp": "2026-12-20T07:30:00Z",
+    "source_commit_sha": "e3bcb669516a0c0baffee960bd1f73497ffce58f",
+    "evidence_refs": [],
+    "previous_event_hash": null,
+    "event_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "idempotency_key": "abcdef0123456789abcdef0123456789"
+  }
+]

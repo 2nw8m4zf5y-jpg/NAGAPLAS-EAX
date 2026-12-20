@@ -1,0 +1,1356 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nagaplas:ncves:l8:record:0.1.0",
+  "title": "NCVES Level 8 orchestration record",
+  "description": "Versioned orchestration records. Core source/requirement/dependency/finding/test/evidence/audit/decision identities remain owned by the NCVES core registry.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/documentIngestion"
+    },
+    {
+      "$ref": "#/$defs/extractedFragment"
+    },
+    {
+      "$ref": "#/$defs/researchResult"
+    },
+    {
+      "$ref": "#/$defs/workPackage"
+    },
+    {
+      "$ref": "#/$defs/workerResult"
+    },
+    {
+      "$ref": "#/$defs/lifecycleEvent"
+    },
+    {
+      "$ref": "#/$defs/invalidationEvent"
+    },
+    {
+      "$ref": "#/$defs/checkpoint"
+    },
+    {
+      "$ref": "#/$defs/benchmarkRun"
+    }
+  ],
+  "$defs": {
+    "sha1": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}-[A-Z0-9][A-Z0-9._-]{2,127}$"
+    },
+    "locator": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "section": {
+          "type": "string"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "paragraph": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "table": {
+          "type": "string"
+        },
+        "row": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cell": {
+          "type": "string"
+        },
+        "line_start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "anchor": {
+          "type": "string"
+        },
+        "json_pointer": {
+          "type": "string"
+        },
+        "sheet": {
+          "type": "string"
+        }
+      },
+      "minProperties": 1
+    },
+    "sourceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_identity",
+        "authority",
+        "retrieved_at",
+        "content_sha256",
+        "applicability"
+      ],
+      "properties": {
+        "source_identity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "authority": {
+          "enum": [
+            "OWNER_APPROVED_INTERNAL",
+            "OFFICIAL_STANDARD",
+            "OFFICIAL_VENDOR",
+            "PEER_REVIEWED",
+            "REPOSITORY_SOURCE",
+            "SECONDARY_SOURCE",
+            "UNKNOWN"
+          ]
+        },
+        "source_version": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "content_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "applicability": {
+          "enum": [
+            "DIRECT",
+            "PARTIAL",
+            "BACKGROUND_ONLY",
+            "NOT_APPLICABLE",
+            "UNKNOWN"
+          ]
+        },
+        "supporting_passages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "locator",
+              "excerpt"
+            ],
+            "properties": {
+              "locator": {
+                "$ref": "#/$defs/locator"
+              },
+              "excerpt": {
+                "type": "string",
+                "maxLength": 500
+              }
+            }
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        }
+      }
+    },
+    "documentIngestion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "record_type",
+        "id",
+        "source_identity",
+        "original_filename",
+        "mime_type",
+        "retrieved_at",
+        "content_sha256",
+        "byte_length",
+        "parser_id",
+        "parser_version",
+        "status",
+        "metrics",
+        "warnings",
+        "unprocessed_locators"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "record_type": {
+          "const": "DOCUMENT_INGESTION"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^ING-[A-Z0-9][A-Z0-9._-]{2,127}$"
+        },
+        "source_identity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "repository": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "source_path": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "source_ref": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "source_commit_sha": {
+          "$ref": "#/$defs/sha1"
+        },
+        "source_blob_sha": {
+          "$ref": "#/$defs/sha1"
+        },
+        "original_filename": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "mime_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "content_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "byte_length": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "raw_object_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "parser_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "parser_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "status": {
+          "enum": [
+            "COMPLETE",
+            "PARTIAL",
+            "FAILED",
+            "BLOCKED"
+          ]
+        },
+        "metrics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text_extraction",
+            "structure_extraction",
+            "locator_coverage"
+          ],
+          "properties": {
+            "text_extraction": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "structure_extraction": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "locator_coverage": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "unprocessed_locators": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          }
+        }
+      }
+    },
+    "extractedFragment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "record_type",
+        "id",
+        "source_id",
+        "source_sha256",
+        "locator",
+        "exact_text",
+        "fragment_sha256",
+        "fragment_type",
+        "status"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "record_type": {
+          "const": "EXTRACTED_FRAGMENT"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^FRG-[A-Z0-9][A-Z0-9._-]{2,127}$"
+        },
+        "source_id": {
+          "type": "string",
+          "pattern": "^SRC-[A-Z0-9][A-Z0-9-]{2,}$"
+        },
+        "source_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "exact_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fragment_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "fragment_type": {
+          "enum": [
+            "NORMATIVE_CANDIDATE",
+            "DEFINITION",
+            "CONDITION",
+            "EXCEPTION",
+            "TABLE_CELL",
+            "FOOTNOTE",
+            "INFORMATIVE",
+            "UNKNOWN"
+          ]
+        },
+        "parent_fragment_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^FRG-[A-Z0-9][A-Z0-9._-]{2,127}$"
+        },
+        "status": {
+          "enum": [
+            "CANDIDATE",
+            "REVIEW_REQUIRED",
+            "ACCEPTED_FOR_CLASSIFICATION",
+            "REJECTED",
+            "INVALIDATED"
+          ]
+        },
+        "review_notes": {
+          "type": "string",
+          "maxLength": 3000
+        }
+      }
+    },
+    "researchResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "record_type",
+        "id",
+        "requirement_id",
+        "research_question",
+        "task_spec_sha256",
+        "sources",
+        "research_state",
+        "limitations",
+        "confidence",
+        "created_at"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "record_type": {
+          "const": "RESEARCH_RESULT"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^RSR-[A-Z0-9][A-Z0-9._-]{2,127}$"
+        },
+        "requirement_id": {
+          "type": "string",
+          "pattern": "^REQ-[A-Z0-9][A-Z0-9-]{2,}$"
+        },
+        "research_question": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3000
+        },
+        "task_spec_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "model_identity": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "prompt_spec_version": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "tool_versions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 128
+          }
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/sourceRef"
+          }
+        },
+        "research_state": {
+          "enum": [
+            "HYPOTHESIS",
+            "RESEARCH_FINDING",
+            "PROVEN_BY_SOURCE",
+            "IMPLEMENTATION_VERIFIED",
+            "INDEPENDENTLY_VERIFIED",
+            "OWNER_ACCEPTED",
+            "REJECTED",
+            "INVALIDATED"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "unresolved_questions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "independent_verdict_ref": {
+          "type": "string",
+          "pattern": "^AUD-[A-Z0-9][A-Z0-9-]{2,}$"
+        },
+        "owner_decision_ref": {
+          "type": "string",
+          "pattern": "^DEC-[A-Z0-9][A-Z0-9-]{2,}$"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "invalidated_by_sha": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "research_state": {
+                "const": "INDEPENDENTLY_VERIFIED"
+              }
+            },
+            "required": [
+              "research_state"
+            ]
+          },
+          "then": {
+            "required": [
+              "independent_verdict_ref"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "research_state": {
+                "const": "OWNER_ACCEPTED"
+              }
+            },
+            "required": [
+              "research_state"
+            ]
+          },
+          "then": {
+            "required": [
+              "owner_decision_ref"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "research_state": {
+                "const": "INVALIDATED"
+              }
+            },
+            "required": [
+              "research_state"
+            ]
+          },
+          "then": {
+            "required": [
+              "invalidated_by_sha"
+            ]
+          }
+        }
+      ]
+    },
+    "workPackage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "record_type",
+        "id",
+        "objective",
+        "scope",
+        "baseline",
+        "requirement_ids",
+        "dependencies",
+        "acceptance_criteria",
+        "test_plan",
+        "evidence_plan",
+        "owner",
+        "status",
+        "attempt",
+        "idempotency_key",
+        "created_at",
+        "updated_at"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "record_type": {
+          "const": "WORK_PACKAGE"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^WPK-[A-Z0-9][A-Z0-9._-]{2,127}$"
+        },
+        "objective": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "scope": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "baseline": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "repository",
+            "branch",
+            "commit_sha"
+          ],
+          "properties": {
+            "repository": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "branch": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "commit_sha": {
+              "$ref": "#/$defs/sha1"
+            }
+          }
+        },
+        "requirement_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^REQ-[A-Z0-9][A-Z0-9-]{2,}$"
+          }
+        },
+        "dependencies": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^WPK-[A-Z0-9][A-Z0-9._-]{2,127}$"
+          }
+        },
+        "risks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "implementation_plan": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "acceptance_criteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "test_plan": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "evidence_plan": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "owner": {
+          "enum": [
+            "ENGINEERING",
+            "AUDITOR",
+            "OWNER"
+          ]
+        },
+        "status": {
+          "enum": [
+            "DISCOVERED",
+            "READY",
+            "QUEUED",
+            "CLAIMED",
+            "IN_PROGRESS",
+            "BLOCKED",
+            "FAILED",
+            "COMPLETED_PENDING_VERIFICATION",
+            "VERIFIED",
+            "CLOSED",
+            "CANCELLED",
+            "DEAD_LETTER"
+          ]
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32,64}$"
+        },
+        "lease": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "worker_id",
+            "lease_epoch",
+            "fencing_token",
+            "issued_at",
+            "expires_at",
+            "run_id"
+          ],
+          "properties": {
+            "worker_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "lease_epoch": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "fencing_token": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "issued_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "expires_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "run_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        },
+        "result_ref": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "result_commit_sha": {
+          "$ref": "#/$defs/sha1"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^EVD-[A-Z0-9][A-Z0-9-]{2,}$"
+          }
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "CLAIMED",
+                  "IN_PROGRESS"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "lease"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "COMPLETED_PENDING_VERIFICATION",
+                  "VERIFIED",
+                  "CLOSED"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "result_ref",
+              "result_commit_sha"
+            ]
+          }
+        }
+      ]
+    },
+    "workerResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "record_type",
+        "id",
+        "work_package_id",
+        "worker_id",
+        "run_id",
+        "attempt",
+        "lease_epoch",
+        "fencing_token",
+        "idempotency_key",
+        "input_sha256",
+        "baseline_commit_sha",
+        "output_sha256",
+        "status",
+        "completed_at"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "record_type": {
+          "const": "WORKER_RESULT"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^WRK-[A-Z0-9][A-Z0-9._-]{2,127}$"
+        },
+        "work_package_id": {
+          "type": "string",
+          "pattern": "^WPK-[A-Z0-9][A-Z0-9._-]{2,127}$"
+        },
+        "worker_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lease_epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "fencing_token": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32,64}$"
+        },
+        "input_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "baseline_commit_sha": {
+          "$ref": "#/$defs/sha1"
+        },
+        "output_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "status": {
+          "enum": [
+            "SUCCESS",
+            "PARTIAL",
+            "FAILED",
+            "CANCELLED",
+            "TIMED_OUT",
+            "REJECTED_STALE_TOKEN"
+          ]
+        },
+        "output_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1024
+          }
+        },
+        "error_code": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "error_message": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "completed_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "lifecycleEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "record_type",
+        "id",
+        "aggregate_type",
+        "aggregate_id",
+        "sequence",
+        "event_type",
+        "previous_state",
+        "new_state",
+        "actor",
+        "timestamp",
+        "previous_event_hash",
+        "event_sha256",
+        "idempotency_key"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "record_type": {
+          "const": "LIFECYCLE_EVENT"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^EVT-[A-Z0-9][A-Z0-9._-]{2,127}$"
+        },
+        "aggregate_type": {
+          "enum": [
+            "SOURCE",
+            "REQUIREMENT",
+            "DEPENDENCY",
+            "FINDING",
+            "RESEARCH_RESULT",
+            "WORK_PACKAGE",
+            "TEST",
+            "EVIDENCE",
+            "CHECKPOINT"
+          ]
+        },
+        "aggregate_id": {
+          "$ref": "#/$defs/id"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "event_type": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+        },
+        "previous_state": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "new_state": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "actor": {
+          "enum": [
+            "SYSTEM",
+            "ENGINEERING",
+            "AUDITOR",
+            "OWNER"
+          ]
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source_commit_sha": {
+          "$ref": "#/$defs/sha1"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^EVD-[A-Z0-9][A-Z0-9-]{2,}$"
+          }
+        },
+        "previous_event_hash": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "event_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32,64}$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "new_state": {
+                "const": "OWNER_ACCEPTED"
+              }
+            },
+            "required": [
+              "new_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "actor": {
+                "const": "OWNER"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "new_state": {
+                "const": "INDEPENDENTLY_VERIFIED"
+              }
+            },
+            "required": [
+              "new_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "actor": {
+                "const": "AUDITOR"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "invalidationEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "record_type",
+        "id",
+        "trigger_type",
+        "trigger_id",
+        "trigger_sha256",
+        "affected_objects",
+        "reason",
+        "created_at",
+        "event_sha256"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "record_type": {
+          "const": "INVALIDATION_EVENT"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^INV-[A-Z0-9][A-Z0-9._-]{2,127}$"
+        },
+        "trigger_type": {
+          "enum": [
+            "SOURCE",
+            "REQUIREMENT",
+            "DEPENDENCY",
+            "IMPLEMENTATION",
+            "TEST_DEFINITION",
+            "EVIDENCE",
+            "TRUST_CONFIG",
+            "EXTERNAL_STANDARD"
+          ]
+        },
+        "trigger_id": {
+          "$ref": "#/$defs/id"
+        },
+        "trigger_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "affected_objects": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3000
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "event_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "checkpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "record_type",
+        "id",
+        "mission_id",
+        "repository",
+        "branch",
+        "commit_sha",
+        "tree_sha",
+        "registry_version",
+        "work_queue_version",
+        "evidence_index_version",
+        "event_sequence",
+        "event_hash",
+        "active_finding_ids",
+        "unresolved_blockers",
+        "next_authorized_work_package",
+        "created_at"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "record_type": {
+          "const": "CHECKPOINT"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^CHK-[A-Z0-9][A-Z0-9._-]{2,127}$"
+        },
+        "mission_id": {
+          "const": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001"
+        },
+        "repository": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "branch": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "commit_sha": {
+          "$ref": "#/$defs/sha1"
+        },
+        "tree_sha": {
+          "$ref": "#/$defs/sha1"
+        },
+        "registry_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "work_queue_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "evidence_index_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "event_sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "event_hash": {
+          "$ref": "#/$defs/sha256"
+        },
+        "active_finding_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^FND-[A-Z0-9][A-Z0-9-]{2,}$"
+          }
+        },
+        "unresolved_blockers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "last_completed_work_package": {
+          "type": "string",
+          "pattern": "^WPK-[A-Z0-9][A-Z0-9._-]{2,127}$"
+        },
+        "next_authorized_work_package": {
+          "type": "string",
+          "pattern": "^WPK-[A-Z0-9][A-Z0-9._-]{2,127}$"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "benchmarkRun": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "record_type",
+        "id",
+        "dataset_id",
+        "requirement_count",
+        "thresholds_version",
+        "metrics",
+        "status",
+        "created_at"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "record_type": {
+          "const": "BENCHMARK_RUN"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^BMR-[A-Z0-9][A-Z0-9._-]{2,127}$"
+        },
+        "dataset_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "requirement_count": {
+          "enum": [
+            120,
+            500,
+            1000,
+            5000
+          ]
+        },
+        "thresholds_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "metrics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ingestion_seconds",
+            "requirements_per_second",
+            "precision",
+            "recall",
+            "classification_accuracy",
+            "locator_coverage",
+            "memory_peak_bytes",
+            "cpu_seconds",
+            "storage_bytes"
+          ],
+          "properties": {
+            "ingestion_seconds": {
+              "type": "number",
+              "minimum": 0
+            },
+            "requirements_per_second": {
+              "type": "number",
+              "minimum": 0
+            },
+            "precision": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "recall": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "classification_accuracy": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "locator_coverage": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "memory_peak_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cpu_seconds": {
+              "type": "number",
+              "minimum": 0
+            },
+            "storage_bytes": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "INCONCLUSIVE",
+            "NOT_EXECUTED"
+          ]
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^EVD-[A-Z0-9][A-Z0-9-]{2,}$"
+          }
+        }
+      }
+    }
+  }
+}
