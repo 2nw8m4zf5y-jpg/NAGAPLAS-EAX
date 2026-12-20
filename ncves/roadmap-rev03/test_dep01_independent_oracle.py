@@ -104,6 +104,7 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         result = verify_dep01(record, fixture, observation)
         self.assertEqual(result["decision"], "FAIL")
         self.assertEqual(result["graph_verdict"], "FAIL")
+        self.assertEqual(result["algorithm"], "PAIRWISE_REACHABILITY_EQUIVALENCE_CLASSES")
         self.assertIn("EDGES_NOT_A_LIST", result["errors"])
 
 if __name__ == "__main__":
