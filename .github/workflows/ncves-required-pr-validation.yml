@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - engineering/ncves-audit014-f019-level4-20261220
+      - engineering/ncves-audit015-f022-f023-level4-20261220
     types:
       - opened
       - synchronize
