@@ -2608,7 +2608,7 @@
     "blob_sha": "8e798b364a73f4b3e63b369c82e9a2fd046ab731",
     "revision": "2.60"
   },
-  "revision_reason": "DEP-01 fail-closed authority integration: align the graph-versus-overall oracle verdict contract, add malformed-input regression coverage, pin the DEP-01 oracle and its regression test, and refresh exact workflow/source pins for the dedicated Level-4 branch.",
+  "revision_reason": "F-035 DEP-01 engineering reference oracle now distinguishes graph computation PASS from overall BLOCKED when owner authority is not authenticated. Pin the oracle and its fail-closed regression tests; preserve all frozen case classifications. Update active workflow and manifest-identity regression tests to v2.61.",
   "execution_classification_version": "1.1",
   "execution_class_counts": {
     "SUT_EXECUTED": 85,
@@ -2646,15 +2646,15 @@
     "ncves/roadmap-rev03/github_oidc_context.py": "fbc7353419c149ccdec53b06807800977caa9a32"
   },
   "regression_test_source_pins": {
-    "ncves/roadmap-rev03/test_functional_runner.py": "d4d5f71bfc883208cbd5d8f81f2b8366d039ccdc",
+    "ncves/roadmap-rev03/test_functional_runner.py": "5f2070a1fb63285b5766ea6218e50530b06432b0",
     "ncves/roadmap-rev03/test_ncgs_obligation_adapter.py": "6987db660988af038def94c9ac2161ce47f234b0",
     "ncves/roadmap-rev03/test_ncgs_review_adapter.py": "331314905ecc200bd3f3c4546c040887a91c96e7",
     "ncves/roadmap-rev03/test_remaining_adapters.py": "b3f6d6e2df9af0b11a45dea15cf85f05f7426f8f",
     "ncves/roadmap-rev03/test_preflight_regressions.py": "544098df0e62cc3860e1520fac1c6e47079dda87",
     "ncves/tests/test_ncgs_conformance.py": "1798299cc6697c5efce551d377874da09cd32540",
     "ncves/tests/test_registry.py": "9dae89af0ccb77b21a30276b928c921536fee20a",
-    "ncves/roadmap-rev03/test_dep_blocker_fixtures.py": "c1c712d65a4b84e06cc721ada531114276714e62",
-    "ncves/roadmap-rev03/dep01_independent_oracle.py": "8c2113a935b99e028a4d1652e659ba48d8b68ecd",
+    "ncves/roadmap-rev03/test_dep_blocker_fixtures.py": "de573c4055542cb8cf4450994038700344c19fa4",
+    "ncves/roadmap-rev03/dep01_independent_oracle.py": "22115de26e4c363fe4e06db699704001a4fdcb75",
     "ncves/tests/test_candidate_register_integrity.py": "577d9b5e883d87dfb7feade73d98ce439c9a05e2",
     "ncves/roadmap-rev03/test_level2_artifact_replay.py": "773217f4cb856039657f15c9c5ae4e9309bb478e",
     "ncves/roadmap-rev03/test_level3_oracle_boundary.py": "b56f10b3f5b775a6ee8e2f11ceb1bf2cbdcd5dc4",
@@ -2662,11 +2662,11 @@
     "ncves/roadmap-rev03/test_fixture_authority.py": "f963163dce49428da2cb445ed0c259337acb7331",
     "ncves/roadmap-rev03/test_level2_api_trust.py": "c4b83a0de3abf8ea8ad8e8f27fe6251b3d74e804",
     "ncves/roadmap-rev03/run_f022_adversarial_tests.py": "5ff8541c7aa8714e675ca46ea53040bd1e962508",
-    "ncves/roadmap-rev03/test_dep01_independent_oracle.py": "b3b27e396b3116ddbec4e95f2da1bd55aa60b666"
+    "ncves/roadmap-rev03/test_dep01_independent_oracle.py": "117a0d88ce2e266f239021412940a7591017f956"
   },
   "execution_configuration_source_pins": {
     "ncves/roadmap-rev03/sources/SRC-NCVES-REV03-REV0.3.3.md": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
-    ".github/workflows/ncves-rev03-preflight.yml": "b2c874dfd5a59b278d3840a5b1851dba2a39b0b7",
+    ".github/workflows/ncves-rev03-preflight.yml": "ef09ef83e5e88d0909b65c5807564753b31f895f",
     "ncves/roadmap-rev03/NCVES_REV03_ADV01_CHANGE_REQUEST_001_ADDENDUM_v0.1.md": "80bbe748d65c37a66b3767bf7a11c7191256cd0c",
     "ncves/roadmap-rev03/NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.3.json": "418c4b42edc85e9ac9d38497041dd9c3bf74e93f",
     "ncves/roadmap-rev03/materialize_ncgs_obligation_fixtures.py": "179f95815263fed29d0c4981b0380ed421bc3dca",
@@ -2694,7 +2694,7 @@
     "ncves/roadmap-rev03/NCVES_REV03_FINDINGS_CORRECTION_REGISTER_v0.3.json": "d137635c59886b78d878b946d53d11208279499d",
     "ncves/roadmap-rev03/NCVES-AUDIT-015-CR-001_F022_F023_API_GOVERNANCE.md": "ce1976c90d667bdd12297e1c601087dfb4a6dc56",
     "ncves/roadmap-rev03/NCVES-AUDIT-015-F023_GITHUB_REPOSITORY_GOVERNANCE_PROPOSAL_v0.1.md": "f26b1d1c0b6e6fe0ad30ca971370937258d46222",
-    ".github/workflows/ncves-required-pr-validation.yml": "238ee4a05b9b6d191686172fe8b9d6d708ce05fd"
+    ".github/workflows/ncves-required-pr-validation.yml": "a8a8628fc7c018a84af4359303c11d3ae8842f4c"
   },
   "locator_semantic_assessment": {
     "crosswalk_path": "ncves/roadmap-rev03/NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.9.json",
@@ -2808,6 +2808,6 @@
     ]
   },
   "source_pin_policy": "Every implementation source, regression test, fixture materializer, runtime owner-decision input, source crosswalk, atomization artifact, workflow and dependency file must be pinned by exact Git blob SHA and included in workflow path filters. Unpinned execution inputs are rejected. Source pins establish identity only, not semantic correctness or independent oracle validity. Successor manifests must pin the exact Python runner, regression test module and active workflow blob; regression tests assert the workflow blob pin equals the actual Git blob identity. The Level-2 artifact replay verifier is separately implemented from functional_runner.py and independently rechecks every case's expected-observation subset, class, fixture/evidence hashes and report totals; it cannot issue semantic or independent acceptance. Level-4 Auditor lifecycle verifier, JSON schema, provisioning contract and regression tests are pinned. The positive unit-test path uses deterministic test-only Ed25519 keys; production verification requires NCVES_AUDITOR_TRUST_ROOT_JSON, independently pinned NCVES_AUDITOR_TRUST_ROOT_SHA256 and an external NCVES_AUDITOR_EVIDENCE_REGISTRY_PATH outside the Engineering checkout. Trust-root schema v0.2 requires canonical Ed25519 public-key encoding, unique raw public-key material across retained key-history records, and explicit key introduction revisions. The Level-2 ACCEPTANCE API must not accept caller-supplied host context: it acquires a short-lived GitHub Actions OIDC JWT internally, verifies RS256 against GitHub JWKS, pins issuer/audience/repository ID/workflow identity and cross-checks the live runner environment. OIDC request and JWKS origins are pinned to GitHub Actions service hosts; redirects to other hosts are rejected. It reacquires identity after replay to reject context changes. NON_ACCEPTANCE is the public API default and cannot emit Level-2 PASS. F-022 adversarial cases persist per-test evidence; test-only signing keys are never production trust. OIDC bearer Authorization must never be forwarded to a redirect target outside the exact pinned HTTPS origin; reject an untrusted target inside the redirect handler before a follow-up request is created. F-022 evidence generation must load the active manifest from the workflow-supplied path and bind its path, ID, revision, Git blob SHA and SHA-256 into every per-test record and the summary; a hardcoded revision is prohibited. F-022 evidence generation must load the active manifest from the workflow-supplied path and bind its path, ID, revision, Git blob SHA and SHA-256 into every per-test record and the summary; a hardcoded revision is prohibited.",
-  "current_sha_execution_status": "NOT YET VERIFIED: DEP-01 fail-closed integration and successor manifest 2.61 require exact-SHA regression, registry integration, F-022, Level-2 and Level-3 execution.",
+  "current_sha_execution_status": "NOT YET VERIFIED: v2.61 pins DEP-01 engineering reference oracle and fail-closed tests; exact-SHA workflow and artifact verification pending. DEP-01 remains unregistered and cannot issue independent acceptance.",
   "engineering_reference_oracle_binding_count": 1
 }
