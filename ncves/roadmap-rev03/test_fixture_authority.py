@@ -44,7 +44,7 @@ class FixtureAuthorityTests(unittest.TestCase):
             header = b"blob " + str(len(content)).encode("ascii") + bytes([0])
             return hashlib.sha1(header + content).hexdigest()
 
-        active_manifest = read_json("NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.74.json")
+        active_manifest = read_json("NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.75.json")
         disposition = read_json("NCVES_REV03_TEST_DISPOSITION_REGISTER_v0.10.json")
         readiness = read_json("NCVES_REV03_FIXTURE_READINESS_REGISTER_v0.6.json")
         ci = read_json("NCVES_REV03_CI_EVIDENCE_RECORD_RUN335_v0.2.json")
@@ -90,7 +90,7 @@ class FixtureAuthorityTests(unittest.TestCase):
         self.assertEqual(readiness["concrete_reference_count"], 250)
         self.assertEqual(ci["source"]["commit_sha"], "0db872bf91e5cc06da3bc8ed6f6a07b8ef1cd89a")
         self.assertEqual(ci["source"]["manifest"]["path"], "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.68.json")
-        prior_manifest_path = base / ci["source"]["manifest"]["path"]
+        prior_manifest_path = base / Path(ci["source"]["manifest"]["path"]).name
         self.assertEqual(git_blob_sha(prior_manifest_path.read_bytes()), ci["source"]["manifest"]["blob_sha"])
         self.assertTrue(ci["artifact"]["sha256_verified_from_bytes"])
         self.assertEqual(ci["artifact"]["sha256"], ci["artifact"]["github_upload_log_sha256"])
