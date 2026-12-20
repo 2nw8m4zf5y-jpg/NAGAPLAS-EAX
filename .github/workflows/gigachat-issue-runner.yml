@@ -166,3 +166,12 @@ jobs:
           path: ${{ runner.temp }}/gigachat-contract-review-diagnostics.json
           if-no-files-found: ignore
           retention-days: 7
+
+      - name: Upload rejected GigaChat independent-audit diagnostics (if generated)
+        if: always() && steps.command.outputs.triggered == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gigachat-independent-audit-diagnostics-${{ github.run_id }}
+          path: ${{ runner.temp }}/gigachat-independent-audit-diagnostics.json
+          if-no-files-found: ignore
+          retention-days: 7

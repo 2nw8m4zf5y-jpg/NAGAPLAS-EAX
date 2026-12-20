@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Read-only GigaChat issue runner with strict trigger and secret guards."""
-import json, os, re, ssl, subprocess, sys, uuid
+import hashlib, json, os, re, ssl, subprocess, sys, uuid
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -13,6 +13,7 @@ MAX_FILES, MAX_FILE_CHARS, MAX_CONTEXT_CHARS = 100, 16000, 80000
 MAX_RAW_FILE_BYTES = 1_000_000
 MAX_PROMPT_TOKENS, MAX_OUTPUT_TOKENS = 28000, 3000
 MAX_CONTRACT_OUTPUT_TOKENS = 8000
+MAX_AUDIT_OUTPUT_TOKENS = 6000
 
 CONTRACT_BATCH_NEXT = {3: 5, 5: 6, 6: 7, 7: 8, 8: 9}
 CONTRACT_BATCH_PREVIOUS = {5: 3, 6: 5, 7: 6, 8: 7, 9: 8}
@@ -25,6 +26,49 @@ SYSTEM = (
     "Если доказательства нет, помечай вывод UNKNOWN или UNDERSPECIFIED. Разделяй VERIFIED, REPORTED, INFERRED, HYPOTHESIS, UNDERSPECIFIED и UNKNOWN. "
     "Не выдумывай файлы, символы, строки, требования, тесты или результаты CI. Не заявляй о внесении изменений и не подменяй анализ общими советами. "
     "Если контекст не относится к заданию или недостаточен, прямо скажи это и перечисли недостающие файлы. Отвечай по-русски."
+) 
+
+INDEPENDENT_AUDIT_REQUIRED_HEADINGS = (
+    "EXECUTIVE VERDICT",
+    "SCOPE AND AUTHORITY",
+    "SOURCE BASELINE",
+    "REQUIREMENT TRACEABILITY",
+    "IMPLEMENTATION REVIEW",
+    "TEST AND ORACLE REVIEW",
+    "EVIDENCE AND PROVENANCE",
+    "FINDINGS",
+    "COUNTEREXAMPLES AND ALTERNATIVES",
+    "LIMITATIONS",
+    "FINAL VERDICT",
+)
+
+INDEPENDENT_AUDIT_SYSTEM = (
+    "Ты выполняешь независимый аналитический аудит NAGAPLAS по точному снимку исходников. "
+    "Твоя функция — READ-ONLY INDEPENDENT ANALYTICAL REVIEW: не изменяй файлы, не создавай коммиты, "
+    "не открывай, не одобряй и не сливай PR. Не объявляй OWNER_ACCEPTED или INDEPENDENTLY_ACCEPTED. "
+    "Ты не являешься отдельным юридическим лицом, GitHub-аккаунтом, криптографическим подписантом или хранителем ключей. "
+    "GigaChat API credential не является ключом подписи. Твой вывод — независимое аналитическое мнение, а не формальное GitHub approval. "
+    "Проверяй только фактически переданные файлы и точный SOURCE COMMIT. Не делай вывод о непереданных модулях, скрытых файлах, "
+    "запусках CI или внешнем хранении доказательств. Сначала восстанови требования и заявленные инженерные утверждения, затем "
+    "проверь их по исходникам, тестам, workflow и доказательствам. Не принимай отчёт инженера, зелёный CI, имена тестов или "
+    "самоподтверждающие метаданные за доказательство корректности. Ищи опровергающие примеры и common-mode зависимости оракулов. "
+    "Разделяй FACT, OBSERVATION, INFERENCE, ASSUMPTION, HYPOTHESIS и UNKNOWN. Используй статусы PROVEN, VERIFIED, OBSERVED, "
+    "REPORTED, NOT EXECUTED, NOT VERIFIED, BLOCKED и UNKNOWN строго по фактическому основанию. PROVEN требует доказательства "
+    "при явно указанных предпосылках; VERIFIED требует фактической проверки; TESTED означает реально выполненный тест и не означает PASS. "
+    "Каждое существенное Finding должно иметь стабильный ID, severity CRITICAL/HIGH/MEDIUM/LOW/INFORMATIONAL, точный путь и "
+    "локальный диапазон строк, затронутое требование, доказательство, контрпример/сценарий, последствия, false-pass risk, "
+    "минимальное исправление и проверяемый критерий повторного теста. Ссылки должны использовать только строки, напечатанные "
+    "в переданном блоке соответствующего файла; не суммируй номера между файлами и не выдумывай строки. "
+    "Для тестов различай спецификацию, готовность, фактическое выполнение и независимую проверку. Если логи запуска не переданы, "
+    "помечай тест NOT EXECUTED. Для неполного охвата указывай UNKNOWN/NOT VERIFIED, не заполняй пробелы догадками. "
+    "Рассмотри требования, реализацию, архитектурные границы, состояние/персистентность, ошибки, безопасность, совместимость, "
+    "тестовые оракулы, CI и происхождение доказательств — только там, где это покрыто переданными файлами. "
+    "Сравни существенную альтернативу, если она существует. Не соглашайся автоматически с инженером или владельцем. "
+    "Итоговый PRIMARY VERDICT должен быть ровно одним из RECOMMEND, REJECT, CONDITIONAL, INSUFFICIENT EVIDENCE. "
+    "Используй ровно один раз каждый из 11 заголовков H2 в указанном порядке: "
+    + "; ".join("## " + heading for heading in INDEPENDENT_AUDIT_REQUIRED_HEADINGS)
+    + ". В разделе FINAL VERDICT выведи отдельную строку PRIMARY VERDICT: <один допустимый вердикт>, "
+    "затем обоснование, ограничения и условия изменения позиции. Отвечай по-русски, предметно, без общих советов."
 )
 
 CONTRACT_SYSTEM = (
@@ -2502,9 +2546,101 @@ def requested_mode(body):
         return "implementation_review"
     if len(values) != 1:
         raise ValueError("Укажи ровно одно поле GIGACHAT_MODE.")
-    if values[0] not in ("implementation_review", "contract_review"):
-        raise ValueError("GIGACHAT_MODE должен быть implementation_review или contract_review.")
+    if values[0] not in ("implementation_review", "contract_review", "independent_audit"):
+        raise ValueError("GIGACHAT_MODE должен быть implementation_review, contract_review или independent_audit.")
     return values[0]
+
+
+def independent_audit_provenance(model, system_prompt, user_text, answer_text):
+    """Bind the model report to the exact prompt, response, and Actions execution."""
+    run_id = os.environ.get("GITHUB_RUN_ID", "UNKNOWN")
+    server = os.environ.get("GITHUB_SERVER_URL", "https://github.com").rstrip("/")
+    repository = os.environ.get("GITHUB_REPOSITORY", "")
+    return {
+        "model": model,
+        "run_id": run_id,
+        "run_url": (
+            server + "/" + repository + "/actions/runs/" + run_id
+            if repository and run_id != "UNKNOWN" else "UNKNOWN"
+        ),
+        "prompt_sha256": hashlib.sha256(
+            (system_prompt + "\n\n" + user_text).encode("utf-8")
+        ).hexdigest(),
+        "response_sha256": hashlib.sha256(
+            (answer_text or "").encode("utf-8")
+        ).hexdigest(),
+    }
+
+
+def independent_audit_output_issues(answer_text):
+    """Require a complete report shape and exactly one allowed primary verdict."""
+    answer_text = answer_text or ""
+    issues = []
+    for heading in INDEPENDENT_AUDIT_REQUIRED_HEADINGS:
+        matches = re.findall(
+            r"(?im)^##\s+" + re.escape(heading) + r"\s*$",
+            answer_text
+        )
+        if len(matches) != 1:
+            issues.append(
+                "Обязательный заголовок ## " + heading
+                + " должен встречаться ровно один раз; найдено " + str(len(matches)) + "."
+            )
+    verdicts = re.findall(
+        r"(?im)^\s*PRIMARY VERDICT\s*:\s*(RECOMMEND|REJECT|CONDITIONAL|INSUFFICIENT EVIDENCE)\s*$",
+        answer_text
+    )
+    if len(verdicts) != 1:
+        issues.append(
+            "Требуется ровно одна строка PRIMARY VERDICT с допустимым значением; найдено "
+            + str(len(verdicts)) + "."
+        )
+    return issues
+
+
+def write_independent_audit_failure_diagnostics(
+    issue_number, token, marker, source_repo, source_sha, ref, model, files,
+    prompt_tokens, answer_text, finish_reason, usage, validation_issues
+):
+    """Preserve rejected audit output safely; it is not an accepted audit report."""
+    def safe_text(value):
+        value = value or ""
+        if secret_findings(value):
+            return "[REDACTED: output matched the credential scanner]"
+        return value
+
+    diagnostics = {
+        "status": "REJECTED_NOT_ACCEPTED",
+        "mode": "independent_audit",
+        "issue": issue_number,
+        "source_repository": source_repo,
+        "source_ref": ref,
+        "source_commit": source_sha,
+        "model": model,
+        "transmitted_files": [path for path, _ in files],
+        "input_tokens": prompt_tokens,
+        "finish_reason": finish_reason or "UNKNOWN",
+        "usage": usage or {},
+        "answer": safe_text(answer_text),
+        "validation_issues": validation_issues,
+    }
+    path = os.path.join(
+        os.environ.get("RUNNER_TEMP", "."),
+        "gigachat-independent-audit-diagnostics.json",
+    )
+    with open(path, "w", encoding="utf-8") as stream:
+        json.dump(diagnostics, stream, ensure_ascii=False, indent=2)
+        stream.write("\n")
+    summary = (
+        marker + "\n**GigaChat: INDEPENDENT_AUDIT_QUALITY_GATE = FAIL / NOT ACCEPTED**\n\n"
+        "Ответ не прошёл структурную проверку и не считается принятым аудиторским отчётом.\n\n"
+        "**Ошибки:**\n" + "\n".join("- " + item for item in validation_issues)
+    )
+    try:
+        comment(os.environ.get("GITHUB_REPOSITORY", ""), issue_number, token, summary)
+    except Exception as exc:
+        print("INDEPENDENT_AUDIT_DIAGNOSTIC_COMMENT=FAILED; error=" + error_name(exc))
+    print("INDEPENDENT_AUDIT_DIAGNOSTIC_ARTIFACT=" + path)
 
 
 def requested_paths(body):
@@ -2529,11 +2665,11 @@ def requested_paths(body):
 
 
 def contract_scope_paths(mode, body):
-    """Fail closed for contract reviews when the issue has no explicit analysis scope."""
+    """Fail closed for contract and independent audit modes without an explicit scope."""
     wanted = requested_paths(body)
-    if mode == "contract_review" and not wanted:
+    if mode in ("contract_review", "independent_audit") and not wanted:
         raise ValueError(
-            "CONTRACT_REVIEW_SCOPE_MISSING: явный список Files to analyze не найден; "
+            mode.upper() + "_SCOPE_MISSING: явный список Files to analyze не найден; "
             "отказ от автоматического сканирования произвольных файлов репозитория."
         )
     return wanted
@@ -2731,7 +2867,11 @@ def main():
     source_repo = target_repository(issue_body)
     mode = requested_mode(issue_body)
     files_wanted = contract_scope_paths(mode, issue_body)
-    system_prompt = CONTRACT_SYSTEM if mode == "contract_review" else SYSTEM
+    system_prompt = (
+        CONTRACT_SYSTEM if mode == "contract_review"
+        else INDEPENDENT_AUDIT_SYSTEM if mode == "independent_audit"
+        else SYSTEM
+    )
     if mode != "contract_review":
         auto_continue = False
     marker = f"<!-- nagaplas-gigachat-run:{trigger} -->"
@@ -2774,6 +2914,10 @@ def main():
         "Проведи аудит нормативного контракта как частичной партии. Оцени внутреннюю полноту, непротиворечивость, математику, "
         "предпосылки и доказательства самого текста. Не требуй код для аудита контракта. Не делай вывод о реализации, если код не передан."
         if mode == "contract_review" else
+        "Проведи независимый read-only аудит точного commit. Сверь инженерные утверждения с кодом и тестами; найди контрпримеры, "
+        "проверь независимость оракулов и достаточность доказательств. Вывод ограничь перечисленными файлами и их локальными строками. "
+        "Не выдавай формальное GitHub approval и не объявляй работу принятой."
+        if mode == "independent_audit" else
         "Проведи анализ текущей реализации относительно задания Issue. Для каждого дефекта укажи path:line-line, ожидаемое и фактическое "
         "поведение, влияние, воспроизводимый сценарий и минимальную корректировку. Если файлы не содержат реализации, укажи, что аудит "
         "реализации невозможен."
@@ -2801,7 +2945,12 @@ def main():
         f"{GIGA}/v1/chat/completions", "POST",
         {"model": model, "messages": [{"role": "system", "content": system_prompt},
                                       {"role": "user", "content": user_text}],
-         "stream": False, "temperature": 0.1, "max_tokens": MAX_CONTRACT_OUTPUT_TOKENS if mode == "contract_review" else MAX_OUTPUT_TOKENS, "repetition_penalty": 1},
+         "stream": False, "temperature": 0.1,
+         "max_tokens": (
+             MAX_CONTRACT_OUTPUT_TOKENS if mode == "contract_review"
+             else MAX_AUDIT_OUTPUT_TOKENS if mode == "independent_audit"
+             else MAX_OUTPUT_TOKENS
+         ), "repetition_penalty": 1},
         {"Authorization": f"Bearer {access}"}, tls, timeout=180
     )
     choices = answer.get("choices") or []
@@ -2810,6 +2959,22 @@ def main():
     if not answer_text:
         raise ValueError("GigaChat вернул пустой ответ.")
     usage_first = answer.get("usage") or {}
+    if mode == "independent_audit":
+        audit_issues = []
+        if initial_finish_reason != "stop":
+            audit_issues.append(
+                "Генерация аудиторского отчёта не завершена: finish_reason="
+                + str(initial_finish_reason or "UNKNOWN") + "."
+            )
+        audit_issues.extend(independent_audit_output_issues(answer_text))
+        if audit_issues:
+            write_independent_audit_failure_diagnostics(
+                number, token, marker, source_repo, sha, ref, model, files,
+                prompt_tokens, answer_text, initial_finish_reason, usage_first, audit_issues
+            )
+            raise ValueError(
+                "INDEPENDENT_AUDIT_QUALITY_GATE: " + "; ".join(audit_issues)
+            )
     finding_id_normalizations = []
     scope_coverage_normalized = False
     if mode == "contract_review":
@@ -3256,13 +3421,32 @@ def main():
         usage = usage_first
     missing_list = "\n".join("- " + p for p in missing) or "- Нет"
     excluded_list = "\n".join("- " + p for p in excluded) or "- Нет"
+    audit_provenance_note = ""
+    if mode == "independent_audit":
+        audit_provenance = independent_audit_provenance(
+            model, system_prompt, user_text, answer_text
+        )
+        audit_provenance_note = (
+            "**GigaChat model:** " + audit_provenance["model"] + "  \n"
+            "**GitHub Actions run:** " + audit_provenance["run_id"] + "  \n"
+            "**Run URL:** " + audit_provenance["run_url"] + "  \n"
+            "**Prompt SHA-256:** " + audit_provenance["prompt_sha256"] + "  \n"
+            "**Response SHA-256:** " + audit_provenance["response_sha256"] + "\n\n"
+        )
+    role_note = (
+        "**Роль:** READ-ONLY INDEPENDENT ANALYTICAL REVIEW; не является GitHub approval, "
+        "Code Owner review или криптографической подписью.\n\n"
+        if mode == "independent_audit" else ""
+    )
     report = (
         marker + "\n## GigaChat: результат инженерного анализа\n\n"
         f"**Режим:** {mode}  \n**Исходный репозиторий:** {source_repo}  \n**Ветка:** {ref}  \n**Commit:** {sha}  \n"
         f"**Файлов передано:** {len(files)}  \n**Входные токены:** {prompt_tokens} (API /tokens/count)  \n"
         f"**Фактический usage:** prompt {usage.get('prompt_tokens', 'UNKNOWN')}, "
         f"completion {usage.get('completion_tokens', 'UNKNOWN')}, total {usage.get('total_tokens', 'UNKNOWN')}\n\n"
-        f"### Анализ\n\n{answer_text}\n\n### Переданные файлы\n{file_manifest}\n\n"
+        + role_note
+        + audit_provenance_note
+        + f"### Анализ\n\n{answer_text}\n\n### Переданные файлы\n{file_manifest}\n\n"
         f"### Запрошенные, но не найденные файлы\n{missing_list}\n\n### Исключённые файлы\n{excluded_list}\n\n"
         "_READ-ONLY: репозиторий не изменялся. Выводы относятся только к указанному commit и перечисленным файлам._"
     )
