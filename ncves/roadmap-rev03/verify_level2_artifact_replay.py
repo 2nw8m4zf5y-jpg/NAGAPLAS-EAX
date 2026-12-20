@@ -42,20 +42,86 @@ def validate_fixture_authority_binding(record: dict[str, Any], binding: dict[str
     return errors
 
 
-def validate_report_execution_context(report: dict[str, Any], expected_host_context: dict[str, Any] | None) -> list[str]:
-    """Bind the report to the actual GitHub Actions run, not only to self-consistent evidence."""
-    if expected_host_context is None:
-        return []
+HOST_CONTEXT_FIELDS = ("repository", "ref", "ref_name", "commit_sha", "host_run_id", "run_attempt")
+
+
+def validate_acceptance_mode(acceptance_mode: str) -> None:
+    """Only an actual host-bound invocation may produce a Level-2 acceptance result."""
+    if acceptance_mode != "ACCEPTANCE":
+        raise ValueError("Level-2 PASS is prohibited outside explicit ACCEPTANCE mode")
+
+
+def validate_host_context_shape(expected_host_context: Any) -> list[str]:
+    """Validate the six mandatory values obtained from the workflow host."""
+    if not isinstance(expected_host_context, dict):
+        return ["expected host execution context is required; None/non-object is fail-closed"]
+    errors: list[str] = []
+    for field in HOST_CONTEXT_FIELDS:
+        value = expected_host_context.get(field)
+        if not isinstance(value, str) or not value.strip():
+            errors.append(f"expected host execution context.{field} is missing")
+    if errors:
+        return errors
+    repository = expected_host_context["repository"]
+    ref = expected_host_context["ref"]
+    ref_name = expected_host_context["ref_name"]
+    commit_sha = expected_host_context["commit_sha"]
+    host_run_id = expected_host_context["host_run_id"]
+    run_attempt = expected_host_context["run_attempt"]
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository):
+        errors.append("expected host execution context.repository is malformed")
+    if not (ref.startswith("refs/heads/") or ref.startswith("refs/tags/") or
+            re.fullmatch(r"refs/pull/[1-9][0-9]*/merge", ref)):
+        errors.append("expected host execution context.ref is malformed")
+    elif ref.startswith("refs/heads/") and ref_name != ref[len("refs/heads/"):]:
+        errors.append("expected host execution context.ref_name does not match branch ref")
+    elif ref.startswith("refs/tags/") and ref_name != ref[len("refs/tags/"):]:
+        errors.append("expected host execution context.ref_name does not match tag ref")
+    elif ref.startswith("refs/pull/"):
+        pull_number = ref.split("/")[2]
+        if ref_name != f"{pull_number}/merge":
+            errors.append("expected host execution context.ref_name does not match pull ref")
+    if not re.fullmatch(r"[0-9a-f]{40}", commit_sha):
+        errors.append("expected host execution context.commit_sha is malformed")
+    if not re.fullmatch(r"[1-9][0-9]*", host_run_id):
+        errors.append("expected host execution context.host_run_id is malformed")
+    if not re.fullmatch(r"[1-9][0-9]*", run_attempt):
+        errors.append("expected host execution context.run_attempt is malformed")
+    return errors
+
+
+def host_context_from_environment(environ: Any) -> dict[str, str]:
+    """Read actual GitHub Actions context; never substitute report-supplied values."""
+    env_names = {
+        "repository": "GITHUB_REPOSITORY",
+        "ref": "GITHUB_REF",
+        "ref_name": "GITHUB_REF_NAME",
+        "commit_sha": "GITHUB_SHA",
+        "host_run_id": "GITHUB_RUN_ID",
+        "run_attempt": "GITHUB_RUN_ATTEMPT",
+    }
+    context = {field: environ.get(env_name) for field, env_name in env_names.items()}
+    errors = validate_host_context_shape(context)
+    if errors:
+        raise ValueError("; ".join(errors))
+    return context
+
+
+def validate_report_execution_context(report: dict[str, Any], expected_host_context: dict[str, Any],
+                                      acceptance_mode: str = "ACCEPTANCE") -> list[str]:
+    """Bind the report to complete actual host context; missing trust inputs never pass."""
+    try:
+        validate_acceptance_mode(acceptance_mode)
+    except ValueError as exc:
+        return [str(exc)]
+    errors = validate_host_context_shape(expected_host_context)
+    if errors:
+        return errors
     report_context = report.get("execution_context")
     if not isinstance(report_context, dict):
         return ["functional report execution_context is missing or malformed"]
-    errors: list[str] = []
-    fields = ("repository", "ref", "ref_name", "commit_sha", "host_run_id", "run_attempt")
-    for field in fields:
-        expected = expected_host_context.get(field)
-        if not isinstance(expected, str) or not expected.strip():
-            errors.append(f"expected host execution context.{field} is missing")
-        elif report_context.get(field) != expected:
+    for field in HOST_CONTEXT_FIELDS:
+        if report_context.get(field) != expected_host_context[field]:
             errors.append(f"report execution_context.{field} differs from actual host workflow run")
     return errors
 
@@ -166,9 +232,13 @@ def safe_file(root: Path, relative: str, label: str) -> Path:
         raise ValueError(f"{label}: file missing or outside root: {relative}")
     return resolved
 
-def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path: Path, register_path: Path, fixture_authority_path: Path, expected_count: int = EXPECTED_COUNT, expected_host_context: dict[str, Any] | None = None) -> dict[str, Any]:
+def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path: Path, register_path: Path, fixture_authority_path: Path, expected_count: int = EXPECTED_COUNT, *, expected_host_context: dict[str, Any], acceptance_mode: str = "ACCEPTANCE") -> dict[str, Any]:
+    validate_acceptance_mode(acceptance_mode)
+    host_context_errors = validate_host_context_shape(expected_host_context)
+    if host_context_errors:
+        raise ValueError("; ".join(host_context_errors))
     report = json.loads(report_path.read_text(encoding="utf-8"))
-    host_context_errors = validate_report_execution_context(report, expected_host_context)
+    host_context_errors = validate_report_execution_context(report, expected_host_context, acceptance_mode)
     if host_context_errors:
         raise ValueError("; ".join(host_context_errors))
     manifest_bytes = manifest_path.read_bytes()
@@ -368,16 +438,9 @@ def main() -> int:
     manifest_path = safe_file(root, args.manifest, "active manifest")
     register_path = safe_file(root, args.register, "frozen register")
     fixture_authority_path = safe_file(root, args.fixture_authority_manifest, "fixture authority manifest")
-    expected_host_context = {
-        "repository": os.environ.get("GITHUB_REPOSITORY"),
-        "ref": os.environ.get("GITHUB_REF"),
-        "ref_name": os.environ.get("GITHUB_REF_NAME"),
-        "commit_sha": os.environ.get("GITHUB_SHA"),
-        "host_run_id": os.environ.get("GITHUB_RUN_ID"),
-        "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
-    }
+    expected_host_context = host_context_from_environment(os.environ)
     result = verify(root, report_path, fixture_root, manifest_path, register_path, fixture_authority_path,
-                    expected_host_context=expected_host_context)
+                    expected_host_context=expected_host_context, acceptance_mode="ACCEPTANCE")
     output = safe_file(root, args.output, "output") if (root / args.output).exists() else (root / args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     data = (json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
