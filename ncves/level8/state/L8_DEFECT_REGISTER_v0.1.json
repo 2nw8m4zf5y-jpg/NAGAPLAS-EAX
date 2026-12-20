@@ -1,0 +1,7 @@
+{
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "schema_version": "0.1.0",
+  "revision": 1,
+  "defects": [],
+  "note": "No new L8 defect identity has been opened. Existing NCVES Level-4 findings remain in their authoritative registers and are tracked as dependencies, not duplicated."
+}

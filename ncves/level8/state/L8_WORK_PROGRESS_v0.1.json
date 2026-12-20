@@ -1,0 +1,201 @@
+{
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "schema_version": "0.1.0",
+  "revision": 7,
+  "baseline_commit": "8d1079d9acc56f0b6d7c82abcba185890b77194e",
+  "current_status": "L8_DEVELOPMENT_IN_PROGRESS_DEPENDENCIES_BLOCKED",
+  "packages": [
+    {
+      "id": "WPK-L8-001",
+      "objective": "Verify and publish initial foundation baseline",
+      "status": "COMPLETED",
+      "baseline_sha": "e3bcb669516a0c0baffee960bd1f73497ffce58f",
+      "result_commit": "8d1079d9acc56f0b6d7c82abcba185890b77194e",
+      "acceptance": [
+        "Exact branch and source HEAD inspected",
+        "Baseline document committed to dedicated branch",
+        "Exact file read-back matched committed content"
+      ],
+      "evidence": [
+        "ncves/level8/L8_BASELINE_v0.1.md",
+        "blob:4a805ad48ad869984189e850a7d2c309b8802311"
+      ]
+    },
+    {
+      "id": "WPK-L8-002",
+      "objective": "Define Level-8 architecture and compatibility contract",
+      "status": "COMPLETED_ENGINEERING_PENDING_INDEPENDENT_REVIEW",
+      "baseline_sha": "8d1079d9acc56f0b6d7c82abcba185890b77194e",
+      "scope": [
+        "Architecture ownership and interfaces",
+        "Registry compatibility and migration",
+        "Lifecycle and evidence boundaries",
+        "Security threat model",
+        "Capacity plan",
+        "Acceptance gates"
+      ],
+      "dependencies": [
+        "WPK-L8-001"
+      ],
+      "acceptance": [
+        "Architecture is additive and reuses existing core registry",
+        "No conflict with existing bootstrap authority boundary",
+        "Explicit schema migration and trust limitations"
+      ],
+      "result_commit": "1094e1143d9b1daef418cdec116b47e712fab61e"
+    },
+    {
+      "id": "WPK-L8-003",
+      "objective": "Core L8 data contracts and migration tests",
+      "status": "IMPLEMENTED_PENDING_CI",
+      "dependencies": [
+        "WPK-L8-002"
+      ],
+      "baseline_sha": null,
+      "result_commit": "bbbcf75998ea2d0ca3a4ec0137d6dfa0d6013a74",
+      "implementation_paths": [
+        "ncves/level8/schemas/record.schema.json",
+        "ncves/level8/engine/records.py",
+        "ncves/level8/tests/test_records.py",
+        "ncves/level8/fixtures/valid/records.json"
+      ],
+      "pull_request": 216,
+      "verification_status": "NOT_EXECUTED",
+      "execution_blockers": [
+        "No Level-8 workflow run exists for this head; no supported workflow-dispatch action is exposed and no authorized base-branch workflow event has executed the L8 suite."
+      ],
+      "implementation_commits": [
+        "0da7f7baee06b6ed98b6a9d472cc64d77e8d4586",
+        "bbbcf75998ea2d0ca3a4ec0137d6dfa0d6013a74"
+      ]
+    },
+    {
+      "id": "WPK-L8-004",
+      "objective": "Source intake and parser vertical slice",
+      "status": "NOT_STARTED",
+      "dependencies": [
+        "WPK-L8-003"
+      ],
+      "baseline_sha": null,
+      "result_commit": null
+    },
+    {
+      "id": "WPK-L8-005",
+      "objective": "Requirement extraction and stable identity",
+      "status": "NOT_STARTED",
+      "dependencies": [
+        "WPK-L8-003",
+        "WPK-L8-004"
+      ],
+      "baseline_sha": null,
+      "result_commit": null
+    },
+    {
+      "id": "WPK-L8-006",
+      "objective": "Graph extension and contradiction candidates",
+      "status": "NOT_STARTED",
+      "dependencies": [
+        "WPK-L8-003",
+        "WPK-L8-005"
+      ],
+      "baseline_sha": null,
+      "result_commit": null
+    },
+    {
+      "id": "WPK-L8-007",
+      "objective": "Research coordinator and bounded workers",
+      "status": "NOT_STARTED",
+      "dependencies": [
+        "WPK-L8-003",
+        "WPK-L8-006"
+      ],
+      "baseline_sha": null,
+      "result_commit": null
+    },
+    {
+      "id": "WPK-L8-008",
+      "objective": "Work-package and lifecycle engine",
+      "status": "NOT_STARTED",
+      "dependencies": [
+        "WPK-L8-003",
+        "WPK-L8-007"
+      ],
+      "baseline_sha": null,
+      "result_commit": null
+    },
+    {
+      "id": "WPK-L8-009",
+      "objective": "Change impact and invalidation",
+      "status": "NOT_STARTED",
+      "dependencies": [
+        "WPK-L8-006",
+        "WPK-L8-008"
+      ],
+      "baseline_sha": null,
+      "result_commit": null
+    },
+    {
+      "id": "WPK-L8-010",
+      "objective": "Evidence and Auditor handoff",
+      "status": "NOT_STARTED",
+      "dependencies": [
+        "WPK-L8-008",
+        "WPK-L8-009"
+      ],
+      "baseline_sha": null,
+      "result_commit": null
+    },
+    {
+      "id": "WPK-L8-011",
+      "objective": "Persistence and cross-chat recovery",
+      "status": "NOT_STARTED",
+      "dependencies": [
+        "WPK-L8-003",
+        "WPK-L8-008"
+      ],
+      "baseline_sha": null,
+      "result_commit": null
+    },
+    {
+      "id": "WPK-L8-012",
+      "objective": "Capacity and adversarial validation",
+      "status": "NOT_STARTED",
+      "dependencies": [
+        "WPK-L8-004",
+        "WPK-L8-005",
+        "WPK-L8-006",
+        "WPK-L8-007",
+        "WPK-L8-009",
+        "WPK-L8-011"
+      ],
+      "baseline_sha": null,
+      "result_commit": null
+    },
+    {
+      "id": "WPK-L8-013",
+      "objective": "Independent audit and owner package",
+      "status": "NOT_STARTED",
+      "dependencies": [
+        "WPK-L8-010",
+        "WPK-L8-011",
+        "WPK-L8-012"
+      ],
+      "baseline_sha": null,
+      "result_commit": null
+    }
+  ],
+  "blockers": [
+    "Production Auditor trust root, separate evidence registry and independently controlled monotonic checkpoint are not provisioned.",
+    "Existing NCVES Level-4 programme is not accepted; production trust and independent retest remain pending.",
+    "General contract selection remains owner-controlled; synthetic-only development until selection gate."
+  ],
+  "next_executable": "Obtain a supported exact-SHA test execution path for WPK-L8-003; do not treat unrelated PR workflow success as Level-8 test evidence.",
+  "latest_published_commit": "bbbcf75998ea2d0ca3a4ec0137d6dfa0d6013a74",
+  "pull_request": {
+    "number": 216,
+    "state": "OPEN",
+    "draft": true,
+    "head_sha": "bbbcf75998ea2d0ca3a4ec0137d6dfa0d6013a74",
+    "base_branch": "engineering/ncves-audit015-f022-f023-level4-20261220"
+  }
+}

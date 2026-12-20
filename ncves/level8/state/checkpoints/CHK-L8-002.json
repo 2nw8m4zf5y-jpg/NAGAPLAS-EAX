@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.1.0",
+  "record_type": "CHECKPOINT",
+  "id": "CHK-L8-002",
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+  "branch": "engineering/ncves-level8-autonomous-contract-research-001",
+  "commit_sha": "e95f49e25eb46e0bd03ff18e2cb0f29dced1b53a",
+  "tree_sha": "df597a92736e4e39cf24c713f58b6a559815cbb5",
+  "registry_version": "core-registry-v0.1.0",
+  "work_queue_version": "L8_WORK_PROGRESS_v0.1#5",
+  "evidence_index_version": "L8_EVIDENCE_INDEX_v0.1#5",
+  "event_sequence": 0,
+  "event_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "active_finding_ids": [],
+  "unresolved_blockers": [
+    "L8 runtime tests not executed; no supported Level-8 workflow execution path is available in this session.",
+    "Production Auditor trust root, separate evidence registry and independent monotonic checkpoint are not provisioned.",
+    "Existing NCVES Level-4 programme remains not accepted; independent retest and Owner acceptance pending."
+  ],
+  "last_completed_work_package": "WPK-L8-002",
+  "next_authorized_work_package": "WPK-L8-003",
+  "created_at": "2026-12-20T07:18:00.483Z"
+}

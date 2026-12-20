@@ -1,0 +1,216 @@
+{
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "schema_version": "0.1.0",
+  "revision": 7,
+  "records": [
+    {
+      "id": "EVD-L8-BASELINE-001",
+      "type": "REPOSITORY_BASELINE",
+      "status": "VERIFIED",
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "branch": "engineering/ncves-audit015-f022-f023-level4-20261220",
+      "commit_sha": "e3bcb669516a0c0baffee960bd1f73497ffce58f",
+      "source_paths": [
+        "ncves/README.md",
+        "ncves/NCVES_Architecture_Mandate_v2.2.md",
+        "ncves/architecture/NCVES_BOOTSTRAP_ARCHITECTURE_v0.1.md",
+        "ncves/engine/registry.py",
+        "ncves/engine/dependency_graph.py",
+        "ncves/engine/lifecycle.py"
+      ],
+      "limitations": [
+        "Repository inspection and exact refs verified; no local clone or complete runtime test execution was performed."
+      ]
+    },
+    {
+      "id": "EVD-L8-CI-325",
+      "type": "GITHUB_ACTIONS_RUN",
+      "status": "OBSERVED",
+      "run_id": 50592984764,
+      "run_number": 325,
+      "head_sha": "e3bcb669516a0c0baffee960bd1f73497ffce58f",
+      "conclusion": "success",
+      "job_id": 156110779923,
+      "limitations": [
+        "Configured preflight job only; not Level-8 acceptance or independent audit."
+      ]
+    },
+    {
+      "id": "EVD-L8-BASELINE-PUBLICATION",
+      "type": "GIT_PUBLICATION_READBACK",
+      "status": "VERIFIED",
+      "branch": "engineering/ncves-level8-autonomous-contract-research-001",
+      "commit_sha": "8d1079d9acc56f0b6d7c82abcba185890b77194e",
+      "path": "ncves/level8/L8_BASELINE_v0.1.md",
+      "blob_sha": "4a805ad48ad869984189e850a7d2c309b8802311",
+      "readback_exact": true
+    },
+    {
+      "id": "EVD-L8-ARCH-READBACK-001",
+      "type": "ARCHITECTURE_PUBLICATION_READBACK",
+      "status": "VERIFIED",
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "branch": "engineering/ncves-level8-autonomous-contract-research-001",
+      "commit_sha": "1094e1143d9b1daef418cdec116b47e712fab61e",
+      "path": "ncves/level8/L8_ARCHITECTURE_v0.1.md",
+      "blob_sha": "47f8ac50861089bd0b90ccd606de456722686b91",
+      "readback_exact": true,
+      "limitations": [
+        "Engineering-authored architecture; independent Auditor review pending."
+      ]
+    },
+    {
+      "id": "EVD-L8-STATE-READBACK-001",
+      "type": "PERSISTENT_STATE_READBACK",
+      "status": "VERIFIED",
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "branch": "engineering/ncves-level8-autonomous-contract-research-001",
+      "commit_sha": "1094e1143d9b1daef418cdec116b47e712fab61e",
+      "paths": [
+        "ncves/level8/state/L8_CAPABILITY_REGISTRY_v0.1.json",
+        "ncves/level8/state/L8_WORK_PROGRESS_v0.1.json",
+        "ncves/level8/state/L8_ARCHITECTURE_MAP_v0.1.json",
+        "ncves/level8/state/L8_EVIDENCE_INDEX_v0.1.json",
+        "ncves/level8/state/L8_DEFECT_REGISTER_v0.1.json",
+        "ncves/level8/state/L8_DECISION_REGISTER_v0.1.json",
+        "ncves/level8/state/L8_DEPENDENCY_REGISTER_v0.1.json",
+        "ncves/level8/state/L8_TEST_REGISTER_v0.1.json",
+        "ncves/level8/state/L8_RISK_REGISTER_v0.1.json",
+        "ncves/level8/state/L8_CHANGELOG.md",
+        "ncves/level8/state/L8_HANDOFF_v0.1.md"
+      ],
+      "limitations": [
+        "Git blob SHA read-back and JSON parsing verified; these records do not provide external WORM custody."
+      ]
+    },
+    {
+      "id": "EVD-L8-RECORD-CONTRACTS-001",
+      "type": "SCHEMA_AND_VALIDATOR_PUBLICATION",
+      "status": "VERIFIED",
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "branch": "engineering/ncves-level8-autonomous-contract-research-001",
+      "commit_sha": "0da7f7baee06b6ed98b6a9d472cc64d77e8d4586",
+      "files": [
+        {
+          "path": "ncves/level8/schemas/record.schema.json",
+          "blob_sha": "fa7e9da763fc597873714da70664e51734b5c707"
+        },
+        {
+          "path": "ncves/level8/engine/records.py",
+          "blob_sha": "bf9237f14a7ff7bed1cde91d4e143117dbb36d64"
+        },
+        {
+          "path": "ncves/level8/tests/test_records.py",
+          "blob_sha": "5fa2abd59fd4b31765d52542fcde8ad62b1f5e66"
+        },
+        {
+          "path": "ncves/level8/fixtures/valid/records.json",
+          "blob_sha": "a55a5a3ce040c3ef53dbb230b8482be7b7905237"
+        }
+      ],
+      "limitations": [
+        "Publication and blob read-back verified; runtime tests not yet executed."
+      ]
+    },
+    {
+      "id": "EVD-L8-PR-216",
+      "type": "DRAFT_PULL_REQUEST",
+      "status": "OBSERVED",
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "pr_number": 216,
+      "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/pull/216",
+      "head_branch": "engineering/ncves-level8-autonomous-contract-research-001",
+      "head_sha": "b52eb974a8a67b44e6fd2344ac27e54dcf0bf2ef",
+      "base_branch": "engineering/ncves-audit015-f022-f023-level4-20261220",
+      "draft": true,
+      "merged": false
+    },
+    {
+      "id": "EVD-L8-PR-RUN-50595448983",
+      "type": "PULL_REQUEST_WORKFLOW_RUN",
+      "status": "OBSERVED",
+      "run_id": 50595448983,
+      "head_sha": "b52eb974a8a67b44e6fd2344ac27e54dcf0bf2ef",
+      "workflow": "NAGAPLAS EAX GigaChat Issue Runner",
+      "conclusion": "success",
+      "job_id": 156118344141,
+      "scope": [
+        ".github/scripts Python syntax checks",
+        "tests under .github/scripts"
+      ],
+      "not_evidence_for": [
+        "NCVES Level-8 tests",
+        "NCVES core registry tests",
+        "Level-8 schema validation",
+        "Level-8 acceptance"
+      ],
+      "limitations": [
+        "Unrelated PR workflow; must not be counted as Level-8 or NCVES regression evidence."
+      ]
+    },
+    {
+      "id": "EVD-L8-CHECKPOINT-002",
+      "type": "RECOVERY_CHECKPOINT",
+      "status": "VERIFIED_PUBLICATION",
+      "checkpoint_id": "CHK-L8-002",
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "branch": "engineering/ncves-level8-autonomous-contract-research-001",
+      "commit_sha": "e95f49e25eb46e0bd03ff18e2cb0f29dced1b53a",
+      "tree_sha": "df597a92736e4e39cf24c713f58b6a559815cbb5",
+      "pull_request": 216,
+      "limitations": [
+        "Checkpoint snapshot identifies the verified parent state; live HEAD must always be re-read during recovery."
+      ]
+    },
+    {
+      "id": "EVD-L8-STATE-MAP-001",
+      "type": "PERSISTENT_STATE_READBACK",
+      "status": "VERIFIED",
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "branch": "engineering/ncves-level8-autonomous-contract-research-001",
+      "commit_sha": "4de6bc2895730d95d01d2019d78f22d79aa7d9d6",
+      "files": [
+        {
+          "path": "ncves/level8/state/L8_CAPABILITY_REGISTRY_v0.1.json",
+          "blob_sha": "730baa17dc68b49f0bf97079937a161b6c3f7ef0"
+        },
+        {
+          "path": "ncves/level8/state/L8_ARCHITECTURE_MAP_v0.1.json",
+          "blob_sha": "41741be8d5e0b4443ab66dc23e206b9c1b7f0b76"
+        },
+        {
+          "path": "ncves/level8/state/L8_TEST_REGISTER_v0.1.json",
+          "blob_sha": "24d0925e8607ced66657c42389d29bc8aa0596c1"
+        }
+      ],
+      "limitations": [
+        "State read-back and JSON parsing verified; runtime tests not executed."
+      ]
+    },
+    {
+      "id": "EVD-L8-RECORD-CONTRACTS-002",
+      "type": "SCHEMA_AND_TEST_UPDATE",
+      "status": "VERIFIED_PUBLICATION",
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "branch": "engineering/ncves-level8-autonomous-contract-research-001",
+      "commit_sha": "bbbcf75998ea2d0ca3a4ec0137d6dfa0d6013a74",
+      "files": [
+        {
+          "path": "ncves/level8/schemas/record.schema.json",
+          "blob_sha": "771729b93ddab51b54ae656c438dc42454157689"
+        },
+        {
+          "path": "ncves/level8/tests/test_records.py",
+          "blob_sha": "29b897639ca5a5d58b666f24a9319f04e5f75759"
+        }
+      ],
+      "changes": [
+        "Benchmark schema accepts any positive requirement count; 120/500/1000/5000 remain benchmark target profiles, not an artificial maximum.",
+        "COMPLETE ingestion now requires 100% text, structure and locator coverage and zero unprocessed locators."
+      ],
+      "limitations": [
+        "Publication and blob read-back verified; runtime tests not executed."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "schema_version": "0.1.0",
+  "revision": 1,
+  "dependencies": [
+    {
+      "id": "DPN-L8-001",
+      "name": "NCVES core typed registry",
+      "status": "EXISTING_PARTIAL",
+      "required_for": [
+        "requirement identity",
+        "source lineage",
+        "cross references"
+      ],
+      "blocker": "Schema evolution and general large-document registry migration not yet validated."
+    },
+    {
+      "id": "DPN-L8-002",
+      "name": "Dependency graph engine",
+      "status": "EXISTING_PARTIAL",
+      "required_for": [
+        "typed graph",
+        "cycle analysis",
+        "impact propagation"
+      ],
+      "blocker": "Full L8 relationship semantics and edge provenance adapter not yet implemented."
+    },
+    {
+      "id": "DPN-L8-003",
+      "name": "Finding lifecycle engine",
+      "status": "EXISTING_PARTIAL",
+      "required_for": [
+        "append-only event pattern"
+      ],
+      "blocker": "Finding-specific local JSONL implementation is not a generic concurrent event store."
+    },
+    {
+      "id": "DPN-L8-004",
+      "name": "Level-4 production trust infrastructure",
+      "status": "BLOCKED",
+      "required_for": [
+        "production evidence promotion",
+        "independent verification"
+      ],
+      "blocker": "Auditor key custody, external trust root, separate evidence registry and monotonic checkpoint absent."
+    },
+    {
+      "id": "DPN-L8-005",
+      "name": "Owner-selected source scope",
+      "status": "OWNER_GATED",
+      "required_for": [
+        "processing canonical contracts"
+      ],
+      "blocker": "No individual contract selected for this Level-8 mission; synthetic-only development."
+    },
+    {
+      "id": "DPN-L8-006",
+      "name": "Worker runtime",
+      "status": "UNKNOWN",
+      "required_for": [
+        "true bounded parallel research"
+      ],
+      "blocker": "No independently verified parallel worker execution service established in this session."
+    }
+  ]
+}

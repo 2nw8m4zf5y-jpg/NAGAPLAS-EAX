@@ -1,0 +1,50 @@
+{
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "schema_version": "0.1.0",
+  "revision": 1,
+  "decisions": [
+    {
+      "id": "DEC-L8-001",
+      "title": "Level 8 is an orchestration capability above existing verification layers",
+      "status": "PROPOSED_ENGINEERING_ARCHITECTURE",
+      "rationale": "Avoid conflating the user-defined Level-8 mission with the repository's ten numbered verification layers and separate Level-4 progress programme.",
+      "owner_decision_required": false,
+      "evidence": [
+        "L8_BASELINE_v0.1.md",
+        "L8_ARCHITECTURE_v0.1.md"
+      ]
+    },
+    {
+      "id": "DEC-L8-002",
+      "title": "Reuse existing NCVES core registry; do not create a competing requirement registry",
+      "status": "PROPOSED_ENGINEERING_ARCHITECTURE",
+      "rationale": "Preserve AD-NCVES-001 and existing stable identity namespaces.",
+      "owner_decision_required": false,
+      "evidence": [
+        "ncves/architecture/NCVES_ARCHITECTURE_DECISIONS_v0.1.md",
+        "ncves/schemas/registry.schema.json"
+      ]
+    },
+    {
+      "id": "DEC-L8-003",
+      "title": "Keep production trust integration fail-closed until external trust infrastructure is provisioned",
+      "status": "MANDATORY_COMPATIBILITY_CONSTRAINT",
+      "rationale": "Current Level-4 trust specification records production trust as not provisioned.",
+      "owner_decision_required": false,
+      "evidence": [
+        "ncves/roadmap-rev03/NCVES_REV03_LEVEL4_AUDITOR_TRUST_PROVISIONING_v0.1.md"
+      ]
+    },
+    {
+      "id": "DEC-L8-004",
+      "title": "Use synthetic-only fixtures until an individual contract is explicitly selected",
+      "status": "MANDATORY_EXISTING_AUTHORITY_BOUNDARY",
+      "rationale": "Preserve NCVES v2.2 Phase A / Phase B boundary.",
+      "owner_decision_required": false,
+      "evidence": [
+        "ncves/NCVES_Architecture_Mandate_v2.2.md",
+        "ncves/README.md"
+      ]
+    }
+  ]
+}
