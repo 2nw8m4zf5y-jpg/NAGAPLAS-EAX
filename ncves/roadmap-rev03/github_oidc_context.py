@@ -30,7 +30,7 @@ HOST_CONTEXT_FIELDS = ("repository", "ref", "ref_name", "commit_sha", "host_run_
 _HEX40 = re.compile(r"^[0-9a-f]{40}$")
 _POSITIVE = re.compile(r"^[1-9][0-9]*$")
 _REPOSITORY = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
-_ACTIONS_RUNNER_REQUEST_HOST = re.compile(r"^run-actions-[0-9]+-azure-[a-z0-9-]+\\.actions\\.githubusercontent\\.com$")
+_ACTIONS_RUNNER_REQUEST_HOST = re.compile(r"^run-actions-[0-9]+-azure-[a-z0-9-]+\.actions\.githubusercontent\.com$")
 _MAX_HTTP_BYTES = 1_048_576
 
 
