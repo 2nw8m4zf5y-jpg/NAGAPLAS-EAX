@@ -31,3 +31,5 @@ Repository records in ncves/level8 are authoritative for Level 8 state. EAX raw 
 - Status: DESIGN_DEFINED / IMPLEMENTATION_INCOMPLETE / NOT_PRODUCTION_APPROVED.
 - Next package: L8-WP-004, architecture and versioned data contracts.
 - No parser sandbox, lease/fencing runtime, external Auditor trust root or WORM registry is claimed implemented.
+
+Security publication commit: bebd07bf14ed07befc9b3953b8e0848603413f9b; read-back verified 8/8 files and all 6 JSON records parsed. Next package: L8-WP-004.

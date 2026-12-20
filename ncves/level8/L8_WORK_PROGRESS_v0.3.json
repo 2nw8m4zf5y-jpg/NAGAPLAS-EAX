@@ -35,7 +35,8 @@
       "deliverables": [
         "L8_SECURITY_THREAT_MODEL_v0.1.md",
         "L8_SECURITY_CONTROL_MATRIX_v0.1.json"
-      ]
+      ],
+      "publication_commit": "bebd07bf14ed07befc9b3953b8e0848603413f9b"
     },
     {
       "id": "L8-WP-004",
@@ -94,5 +95,12 @@
     "json_records_parsed": 9,
     "branch_head": "246136baf0110a0082eb61173b583b4deee5adcd"
   },
-  "security_status": "DESIGN_DEFINED_IMPLEMENTATION_INCOMPLETE_NOT_PRODUCTION_APPROVED"
+  "security_status": "DESIGN_DEFINED_IMPLEMENTATION_INCOMPLETE_NOT_PRODUCTION_APPROVED",
+  "security_publication_commit_sha": "bebd07bf14ed07befc9b3953b8e0848603413f9b",
+  "security_readback": {
+    "files_verified": 8,
+    "blob_shas_matched": 8,
+    "json_records_parsed": 6,
+    "branch_head": "bebd07bf14ed07befc9b3953b8e0848603413f9b"
+  }
 }
