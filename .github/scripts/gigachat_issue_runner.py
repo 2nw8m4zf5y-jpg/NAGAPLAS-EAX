@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Read-only GigaChat issue runner with strict trigger and secret guards."""
-import json, os, re, ssl, subprocess, sys, uuid
+import hashlib, json, os, re, ssl, subprocess, sys, uuid
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -2551,6 +2551,27 @@ def requested_mode(body):
     return values[0]
 
 
+def independent_audit_provenance(model, system_prompt, user_text, answer_text):
+    """Bind the model report to the exact prompt, response, and Actions execution."""
+    run_id = os.environ.get("GITHUB_RUN_ID", "UNKNOWN")
+    server = os.environ.get("GITHUB_SERVER_URL", "https://github.com").rstrip("/")
+    repository = os.environ.get("GITHUB_REPOSITORY", "")
+    return {
+        "model": model,
+        "run_id": run_id,
+        "run_url": (
+            server + "/" + repository + "/actions/runs/" + run_id
+            if repository and run_id != "UNKNOWN" else "UNKNOWN"
+        ),
+        "prompt_sha256": hashlib.sha256(
+            (system_prompt + "\n\n" + user_text).encode("utf-8")
+        ).hexdigest(),
+        "response_sha256": hashlib.sha256(
+            (answer_text or "").encode("utf-8")
+        ).hexdigest(),
+    }
+
+
 def independent_audit_output_issues(answer_text):
     """Require a complete report shape and exactly one allowed primary verdict."""
     answer_text = answer_text or ""
@@ -3400,6 +3421,18 @@ def main():
         usage = usage_first
     missing_list = "\n".join("- " + p for p in missing) or "- Нет"
     excluded_list = "\n".join("- " + p for p in excluded) or "- Нет"
+    audit_provenance_note = ""
+    if mode == "independent_audit":
+        audit_provenance = independent_audit_provenance(
+            model, system_prompt, user_text, answer_text
+        )
+        audit_provenance_note = (
+            "**GigaChat model:** " + audit_provenance["model"] + "  \n"
+            "**GitHub Actions run:** " + audit_provenance["run_id"] + "  \n"
+            "**Run URL:** " + audit_provenance["run_url"] + "  \n"
+            "**Prompt SHA-256:** " + audit_provenance["prompt_sha256"] + "  \n"
+            "**Response SHA-256:** " + audit_provenance["response_sha256"] + "\n\n"
+        )
     role_note = (
         "**Роль:** READ-ONLY INDEPENDENT ANALYTICAL REVIEW; не является GitHub approval, "
         "Code Owner review или криптографической подписью.\n\n"
@@ -3412,6 +3445,7 @@ def main():
         f"**Фактический usage:** prompt {usage.get('prompt_tokens', 'UNKNOWN')}, "
         f"completion {usage.get('completion_tokens', 'UNKNOWN')}, total {usage.get('total_tokens', 'UNKNOWN')}\n\n"
         + role_note
+        + audit_provenance_note
         + f"### Анализ\n\n{answer_text}\n\n### Переданные файлы\n{file_manifest}\n\n"
         f"### Запрошенные, но не найденные файлы\n{missing_list}\n\n### Исключённые файлы\n{excluded_list}\n\n"
         "_READ-ONLY: репозиторий не изменялся. Выводы относятся только к указанному commit и перечисленным файлам._"
