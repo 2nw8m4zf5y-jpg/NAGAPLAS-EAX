@@ -216,7 +216,7 @@ class F019HostContextFailClosedTests(unittest.TestCase):
                    expected_host_context=context, acceptance_mode="NON_ACCEPTANCE")
 
     def test_f019_t14_ci_entry_point_missing_host_environment_fails_closed(self):
-        with self.assertRaisesRegex(ValueError, "required"):
+        with self.assertRaisesRegex(ValueError, "missing"):
             host_context_from_environment({})
 
     def test_f019_t15_exact_host_context_and_complete_evidence_are_accepted(self):
