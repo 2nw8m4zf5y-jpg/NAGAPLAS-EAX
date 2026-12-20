@@ -259,6 +259,51 @@ class F022ApiTrustTests(unittest.TestCase):
         self.assertEqual(redirected.full_url, "https://trusted.example/oidc/continued")
         self.assertEqual(redirected.get_header("Authorization"), "Bearer TEST_ONLY_SECRET")
 
+    def test_f022_t23_fetch_json_installs_pinned_redirect_handler(self):
+        class FakeResponse:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, exc_type, exc, traceback):
+                return False
+
+            def geturl(self):
+                return "https://trusted.example/oidc"
+
+            def read(self, limit):
+                return b"{}"
+
+        class FakeOpener:
+            def open(self, request, timeout):
+                self.request = request
+                self.timeout = timeout
+                return FakeResponse()
+
+        opener = FakeOpener()
+        with patch.object(oidc.urllib.request, "build_opener", return_value=opener) as build_opener:
+            result = oidc._fetch_json(
+                "https://trusted.example/oidc",
+                headers={"Authorization": "Bearer TEST_ONLY_SECRET"},
+                expected_host="trusted.example",
+            )
+        handler = build_opener.call_args.args[0]
+        self.assertIsInstance(handler, oidc._PinnedHostRedirectHandler)
+        self.assertEqual(handler.expected_host, "trusted.example")
+        self.assertEqual(opener.request.get_header("Authorization"), "Bearer TEST_ONLY_SECRET")
+        self.assertEqual(result, {})
+
+    def test_f022_t24_fetch_json_rejects_untrusted_initial_origin_before_open(self):
+        with patch.object(oidc.urllib.request, "build_opener") as build_opener:
+            with self.assertRaisesRegex(
+                oidc.HostContextTrustError, "endpoint has an untrusted HTTPS origin"
+            ):
+                oidc._fetch_json(
+                    "https://attacker.example/oidc",
+                    headers={"Authorization": "Bearer TEST_ONLY_SECRET"},
+                    expected_host="trusted.example",
+                )
+        build_opener.assert_not_called()
+
     def test_oidc_rejects_wrong_audience_after_valid_signature(self):
         claims = self._claims(aud="wrong-audience")
         token = self._signed_token(claims)

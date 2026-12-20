@@ -20,7 +20,7 @@ TEST_SOURCE = ROOT / "test_level2_api_trust.py"
 IMPLEMENTATION_SOURCE = ROOT / "github_oidc_context.py"
 OUTPUT = ROOT / "generated-preflight" / "f022-api-evidence"
 REGISTER_BLOB_SHA = "d741c5604ab8c32c03fa821eda8a22b6624bafe9"
-MANIFEST_REVISION = "2.52"
+MANIFEST_REVISION = "2.53"
 TESTS = (
     ("F022-T01", "test_f022_t01_direct_verify_without_trusted_host_context_fails_closed"),
     ("F022-T02", "test_f022_t02_report_execution_context_cannot_be_passed_as_expected_context"),
@@ -44,6 +44,8 @@ TESTS = (
     ("F022-T20", "test_f022_t20_exact_authenticated_context_matches_report"),
     ("F022-T21", "test_f022_t21_cross_host_redirect_is_rejected_before_forwarding_bearer"),
     ("F022-T22", "test_f022_t22_same_host_https_redirect_remains_within_pinned_origin"),
+    ("F022-T23", "test_f022_t23_fetch_json_installs_pinned_redirect_handler"),
+    ("F022-T24", "test_f022_t24_fetch_json_rejects_untrusted_initial_origin_before_open"),
 )
 
 
