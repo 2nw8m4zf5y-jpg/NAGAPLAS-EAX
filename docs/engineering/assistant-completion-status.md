@@ -393,3 +393,8 @@ Exact engineering source reviewed: `2nw8m4zf5y-jpg/NAGAPLAS-EAX`, branch `engine
 | Evidence provenance and trust boundary | S02, S03, S05, S07, S08, S09, S10 | 72/72 manifest pins; artifact SHA-256; 250/250 evidence and fixture hashes; 31/31 F-022 evidence hashes; independent verdicts 0/250 and Owner acceptance 0. | No acceptance promotion. Engineering reference is algorithmic-only; role-independent Auditor verification remains pending. |
 
 **A–Z state accounting:** 306/306 canonical IDs remain reconciled. No new DONE transitions are claimed in this batch; the actions above demonstrate sub-capabilities but do not satisfy every full item acceptance condition. Existing counts remain DONE=24, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=277, NOT_APPLICABLE=0. H02/H03 remain BLOCKED. This mapping is append-only.
+
+
+## Evidence-record correction — 2026-12-20 (F-037)
+
+The initial Run #333 evidence record v0.1 contained five incorrect per-report SHA-256 literals. The artifact ZIP digest matched GitHub metadata, but the per-report literals were not accepted as evidence. A separate container readback recomputed the actual hashes and confirmed: 5/5 report files, 250/250 case-evidence files, 250/250 fixtures, 31/31 F-022 evidence files and the F-022 summary self-hash. The immutable v0.1 record is superseded by `NCVES_REV03_CI_EVIDENCE_RECORD_RUN333_v0.2.json`; F-037 is registered in findings register v0.8. No CI outcome or source-code status was changed. A–Z state counts remain unchanged; no completion transition is claimed.
