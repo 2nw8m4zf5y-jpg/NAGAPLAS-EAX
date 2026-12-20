@@ -22,3 +22,12 @@ Append-only engineering history. Do not rewrite prior entries.
 - Commit: `1094e1143d9b1daef418cdec116b47e712fab61e`.
 - Result: architecture and 11 state-register files read back; all JSON registers parsed successfully.
 - Status: VERIFIED PUBLICATION / INDEPENDENT REVIEW PENDING.
+
+## 2026-12-20 — L8-CHG-003
+
+- Event: First Level-8 orchestration data-contract vertical slice published.
+- Added versioned schema for ingestion, extracted fragments, research, work packages, worker results, lifecycle events, invalidation, checkpoints and benchmarks.
+- Added schema validator, deterministic cross-reference and work-package DAG checks, synthetic fixtures and migration-compatibility tests.
+- Legacy core registry schema v0.1.0 and fixture were not modified.
+- Commit: `0da7f7baee06b6ed98b6a9d472cc64d77e8d4586`.
+- Status: IMPLEMENTED / CI NOT YET EXECUTED.

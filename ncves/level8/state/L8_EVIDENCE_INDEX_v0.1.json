@@ -1,7 +1,7 @@
 {
   "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
   "schema_version": "0.1.0",
-  "revision": 2,
+  "revision": 3,
   "records": [
     {
       "id": "EVD-L8-BASELINE-001",
@@ -81,6 +81,35 @@
       ],
       "limitations": [
         "Git blob SHA read-back and JSON parsing verified; these records do not provide external WORM custody."
+      ]
+    },
+    {
+      "id": "EVD-L8-RECORD-CONTRACTS-001",
+      "type": "SCHEMA_AND_VALIDATOR_PUBLICATION",
+      "status": "VERIFIED",
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "branch": "engineering/ncves-level8-autonomous-contract-research-001",
+      "commit_sha": "0da7f7baee06b6ed98b6a9d472cc64d77e8d4586",
+      "files": [
+        {
+          "path": "ncves/level8/schemas/record.schema.json",
+          "blob_sha": "fa7e9da763fc597873714da70664e51734b5c707"
+        },
+        {
+          "path": "ncves/level8/engine/records.py",
+          "blob_sha": "bf9237f14a7ff7bed1cde91d4e143117dbb36d64"
+        },
+        {
+          "path": "ncves/level8/tests/test_records.py",
+          "blob_sha": "5fa2abd59fd4b31765d52542fcde8ad62b1f5e66"
+        },
+        {
+          "path": "ncves/level8/fixtures/valid/records.json",
+          "blob_sha": "a55a5a3ce040c3ef53dbb230b8482be7b7905237"
+        }
+      ],
+      "limitations": [
+        "Publication and blob read-back verified; runtime tests not yet executed."
       ]
     }
   ]

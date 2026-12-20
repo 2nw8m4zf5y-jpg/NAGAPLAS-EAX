@@ -1,7 +1,7 @@
 {
   "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
   "schema_version": "0.1.0",
-  "revision": 2,
+  "revision": 3,
   "baseline_commit": "8d1079d9acc56f0b6d7c82abcba185890b77194e",
   "current_status": "L8_DEVELOPMENT_IN_PROGRESS_DEPENDENCIES_BLOCKED",
   "packages": [
@@ -47,12 +47,18 @@
     {
       "id": "WPK-L8-003",
       "objective": "Core L8 data contracts and migration tests",
-      "status": "READY",
+      "status": "IMPLEMENTED_PENDING_CI",
       "dependencies": [
         "WPK-L8-002"
       ],
       "baseline_sha": null,
-      "result_commit": null
+      "result_commit": "0da7f7baee06b6ed98b6a9d472cc64d77e8d4586",
+      "implementation_paths": [
+        "ncves/level8/schemas/record.schema.json",
+        "ncves/level8/engine/records.py",
+        "ncves/level8/tests/test_records.py",
+        "ncves/level8/fixtures/valid/records.json"
+      ]
     },
     {
       "id": "WPK-L8-004",
@@ -174,5 +180,5 @@
     "Existing NCVES Level-4 programme is not accepted; production trust and independent retest remain pending.",
     "General contract selection remains owner-controlled; synthetic-only development until selection gate."
   ],
-  "next_executable": "WPK-L8-003: versioned L8 data contracts and legacy registry migration tests."
+  "next_executable": "Run the Level-8 CI workflow on the exact candidate SHA; repair schema/test failures before WPK-L8-003 can be closed."
 }
