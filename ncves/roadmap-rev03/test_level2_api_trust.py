@@ -3,6 +3,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import inspect
+import io
 import json
 import os
 import subprocess
@@ -303,6 +304,60 @@ class F022ApiTrustTests(unittest.TestCase):
                     expected_host="trusted.example",
                 )
         build_opener.assert_not_called()
+
+    def test_f022_t25_http_redirect_callback_never_opens_untrusted_target(self):
+        class RecordingOpener:
+            def __init__(self):
+                self.requests = []
+
+            def open(self, request, timeout=None):
+                self.requests.append((request, timeout))
+                return object()
+
+        token_header = "Bearer TEST_ONLY_SECRET"
+        target = "https://attacker.example/collect"
+
+        default_request = oidc.urllib.request.Request(
+            "https://trusted.example/oidc",
+            headers={"Authorization": token_header},
+            method="GET",
+        )
+        default_request.timeout = 10
+        default_parent = RecordingOpener()
+        default_handler = oidc.urllib.request.HTTPRedirectHandler()
+        default_handler.parent = default_parent
+        default_handler.http_error_302(
+            default_request, io.BytesIO(b"redirect"), 302, "Found",
+            {"location": target},
+        )
+        self.assertEqual(len(default_parent.requests), 1)
+        self.assertEqual(
+            default_parent.requests[0][0].get_header("Authorization"),
+            token_header,
+        )
+
+        pinned_request = oidc.urllib.request.Request(
+            "https://trusted.example/oidc",
+            headers={"Authorization": token_header},
+            method="GET",
+        )
+        pinned_request.timeout = 10
+        pinned_parent = RecordingOpener()
+        pinned_handler = oidc._PinnedHostRedirectHandler("trusted.example")
+        pinned_handler.parent = pinned_parent
+        redirect_response = io.BytesIO(b"redirect")
+
+        with self.assertRaisesRegex(
+            oidc.HostContextTrustError,
+            "redirect target is not the pinned HTTPS origin",
+        ):
+            pinned_handler.http_error_302(
+                pinned_request, redirect_response, 302, "Found",
+                {"location": target},
+            )
+
+        self.assertEqual(pinned_parent.requests, [])
+        self.assertFalse(redirect_response.closed)
 
     def test_oidc_rejects_wrong_audience_after_valid_signature(self):
         claims = self._claims(aud="wrong-audience")
