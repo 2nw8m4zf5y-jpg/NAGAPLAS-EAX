@@ -12,7 +12,7 @@
     {
       "phase": 1,
       "name": "Foundation baseline",
-      "status": "COMPLETED_PENDING_READBACK"
+      "status": "COMPLETED"
     },
     {
       "phase": 2,
@@ -99,14 +99,20 @@
     {
       "id": "L8-WP-001",
       "title": "Foundation baseline",
-      "status": "COMPLETED_PENDING_READBACK",
+      "status": "COMPLETED",
       "acceptance": [
         "exact branch/SHA recorded",
         "Levels 1-7 reconciled",
         "source/report identities recorded",
         "blockers preserved",
         "records read back"
-      ]
+      ],
+      "publication_commit_sha": "e7365e80f0f1df731cc19ff2e9e62ebb0bf1c3f5",
+      "readback": {
+        "files_verified": 13,
+        "blob_sha_matches": 13,
+        "branch_head": "e7365e80f0f1df731cc19ff2e9e62ebb0bf1c3f5"
+      }
     },
     {
       "id": "L8-WP-002",

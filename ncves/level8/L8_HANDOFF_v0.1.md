@@ -5,7 +5,7 @@ Status: L8_DEVELOPMENT_IN_PROGRESS_DEPENDENCIES_BLOCKED
 Level 8 branch: `engineering/ncves-l8-autonomous-contract-research-20261220`  
 Baseline parent branch: engineering/ncves-audit015-f022-f023-level4-20261220  
 Baseline source SHA: `8b9fcc966409a896888649954861f8577fd90204`  
-Publication commit: to be recorded in an append-only receipt after read-back.
+Publication commit: e7365e80f0f1df731cc19ff2e9e62ebb0bf1c3f5 (read-back verified: 13/13 files and Git blob SHAs).
 
 ## Recovery order
 
