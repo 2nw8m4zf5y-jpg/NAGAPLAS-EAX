@@ -86,7 +86,8 @@ on:
       - "ncves/roadmap-rev03/NCVES_REV03_FINDINGS_CORRECTION_REGISTER_v0.3.json"
       - "ncves/roadmap-rev03/NCVES-AUDIT-015-CR-001_F022_F023_API_GOVERNANCE.md"
       - "ncves/roadmap-rev03/NCVES-AUDIT-015-F023_GITHUB_REPOSITORY_GOVERNANCE_PROPOSAL_v0.1.md"
-      - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.43.json"
+      - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.44.json"
+      - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.44.json"
       - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.17.json"
       - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.18.json"
       - "ncves/roadmap-rev03/dep01_independent_oracle.py"
@@ -179,7 +180,7 @@ jobs:
         run: >-
           python ncves/roadmap-rev03/fixture_authority.py
           --register ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json
-          --manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.43.json
+          --manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.44.json
           --fixture-root ncves/roadmap-rev03
           --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FIXTURE_AUTHORITY_MANIFEST_v0.1.json
       - name: Record available SUT observations without independent verdicts
@@ -188,7 +189,7 @@ jobs:
           --register ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json
           --fixture-root ncves/roadmap-rev03
           --evidence-root ncves/roadmap-rev03/generated-preflight/functional-evidence
-          --adapter-manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.43.json
+          --adapter-manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.44.json
           --fixture-authority-manifest ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FIXTURE_AUTHORITY_MANIFEST_v0.1.json
           --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json
           --allow-partial
