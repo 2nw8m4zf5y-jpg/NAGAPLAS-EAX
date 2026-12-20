@@ -1,4 +1,4 @@
-import json, tempfile, unittest
+import hashlib, json, tempfile, unittest
 from pathlib import Path
 from fixture_authority import build_fixture_authority_manifest, validate_fixture_authority_manifest, sha256, canonical_json
 
@@ -32,6 +32,74 @@ class FixtureAuthorityTests(unittest.TestCase):
         stale=dict(self.context,commit_sha="d"*40)
         with self.assertRaisesRegex(ValueError,"context differs"):
             validate_fixture_authority_manifest(authority,self.register,self.manifest,"b"*40,"c"*40,stale,1)
+
+
+    def test_dep01_successor_registers_match_frozen_authority_and_run335_evidence(self):
+        base = Path(__file__).resolve().parent
+
+        def read_json(relative_path):
+            return json.loads((base / relative_path).read_text(encoding="utf-8"))
+
+        def git_blob_sha(content):
+            header = b"blob " + str(len(content)).encode("ascii") + b"\\0"
+            return hashlib.sha1(header + content).hexdigest()
+
+        active_manifest = read_json("NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.69.json")
+        disposition = read_json("NCVES_REV03_TEST_DISPOSITION_REGISTER_v0.9.json")
+        readiness = read_json("NCVES_REV03_FIXTURE_READINESS_REGISTER_v0.5.json")
+        ci = read_json("NCVES_REV03_CI_EVIDENCE_RECORD_RUN335_v0.1.json")
+        fixture_path = base / "fixtures/dependencies/NCVES-RM-DEP-01.json"
+        fixture = read_json("fixtures/dependencies/NCVES-RM-DEP-01.json")
+        owner_path = base / "NCVES-REV033-OWNER-DECISION-RECORD-003.md"
+        fixture_blob = git_blob_sha(fixture_path.read_bytes())
+        owner_blob = git_blob_sha(owner_path.read_bytes())
+        dep = next(item for item in disposition["tests"] if item["test_id"] == "NCVES-RM-DEP-01")
+        ready = next(item for item in readiness["fixtures"] if item["test_id"] == "NCVES-RM-DEP-01")
+        evidence = ci["dep01"]
+        fixture_rel = "ncves/roadmap-rev03/fixtures/dependencies/NCVES-RM-DEP-01.json"
+        self.assertEqual(fixture_blob, active_manifest["execution_configuration_source_pins"][fixture_rel])
+        self.assertEqual(fixture_blob, dep["fixture_file_blob_sha"])
+        self.assertEqual(fixture_blob, ready["fixture_file_blob_sha"])
+        self.assertEqual(fixture_blob, evidence["fixture_blob_sha"])
+        self.assertEqual(owner_blob, evidence["owner_decision_blob_sha"])
+        self.assertEqual(owner_blob, dep["decision_record_blob_sha"])
+        self.assertEqual(fixture["payload"]["decision"]["decision_id"], "NCVES-DEP01-OWNER-DECISION-002")
+        self.assertEqual(dep["decision_record_id"], fixture["payload"]["decision"]["decision_id"])
+        self.assertEqual(ready["authority_input_review"]["decision_record_id"], fixture["payload"]["decision"]["decision_id"])
+        self.assertTrue(any("NCVES-REV033-OWNER-DECISION-RECORD-003" in item for item in ready["authority_input_review"]["source_basis"]))
+        self.assertEqual(ready["purpose"], fixture["purpose"])
+        self.assertIn("ENGINEERING_REFERENCE_ORACLE", ready["oracle_reference"])
+        self.assertIn("Independent Auditor", ready["oracle_reference"])
+        self.assertEqual(dep["independent_verification_status"], "NOT VERIFIED")
+        self.assertEqual(dep["result_status"], "GRAPH_PASS / OVERALL_BLOCKED / INDEPENDENT_VERIFICATION_NOT_VERIFIED")
+        self.assertEqual(dep["oracle_status"], "ENGINEERING_REFERENCE_EXECUTED")
+        self.assertEqual(dep["evidence_artifact_id"], ci["artifact"]["id"])
+        self.assertEqual(dep["evidence_path"], evidence["evidence_path"])
+        self.assertEqual(dep["evidence_sha256"], evidence["evidence_sha256"])
+        self.assertEqual(dep["fixture_file_sha256"], evidence["fixture_file_sha256"])
+        self.assertEqual(dep["fixture_payload_sha256"], fixture["payload_sha256"])
+        self.assertEqual(ready["materialization_artifact_id"], ci["artifact"]["id"])
+        self.assertEqual(ready["materialization_artifact_sha256"], ci["artifact"]["sha256"])
+        self.assertEqual(ready["evidence_path"], evidence["evidence_path"])
+        self.assertEqual(ready["evidence_sha256"], evidence["evidence_sha256"])
+        self.assertEqual(readiness["materialized_fixture_payload_count"], 250)
+        self.assertEqual(readiness["template_reference_count"], 0)
+        self.assertEqual(readiness["concrete_reference_count"], 250)
+        self.assertEqual(ci["source"]["commit_sha"], "0db872bf91e5cc06da3bc8ed6f6a07b8ef1cd89a")
+        self.assertEqual(ci["source"]["manifest"]["path"], "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.68.json")
+        prior_manifest_path = base / ci["source"]["manifest"]["path"]
+        self.assertEqual(git_blob_sha(prior_manifest_path.read_bytes()), ci["source"]["manifest"]["blob_sha"])
+        self.assertTrue(ci["artifact"]["sha256_verified_from_bytes"])
+        self.assertEqual(ci["artifact"]["sha256"], ci["artifact"]["github_upload_log_sha256"])
+        self.assertEqual(ci["artifact"]["integrity_checks"]["case_evidence_hashes"], {"verified": 250, "total": 250})
+        self.assertEqual(ci["artifact"]["integrity_checks"]["fixture_hashes"], {"verified": 250, "total": 250})
+        self.assertEqual(evidence["graph_verdict"], "PASS")
+        self.assertEqual(evidence["overall_decision"], "BLOCKED")
+        self.assertFalse(evidence["owner_authority_authenticated"])
+        self.assertEqual(evidence["independent_verification_status"], "NOT VERIFIED")
+        self.assertEqual(evidence["oracle_errors"], [])
+        self.assertEqual(fixture["payload_sha256"], sha256(canonical_json(fixture["payload"])))
+
 
 if __name__ == "__main__":
     unittest.main()
