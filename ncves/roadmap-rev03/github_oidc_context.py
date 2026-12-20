@@ -179,7 +179,8 @@ def _request_oidc_token(environ: dict[str, str]) -> str:
     parts = urllib.parse.urlsplit(endpoint)
     if (parts.scheme != "https" or parts.hostname != "pipelines.actions.githubusercontent.com"
             or parts.username or parts.password or parts.port not in (None, 443)):
-        raise HostContextTrustError("GitHub Actions OIDC request URL has an untrusted origin")
+        origin = f"scheme={parts.scheme!r}, host={parts.hostname!r}, port={parts.port!r}, userinfo_present={bool(parts.username or parts.password)}"
+        raise HostContextTrustError("GitHub Actions OIDC request URL has an untrusted origin (" + origin + ")")
     query = urllib.parse.parse_qsl(parts.query, keep_blank_values=True)
     query = [(key, value) for key, value in query if key != "audience"]
     query.append(("audience", OIDC_AUDIENCE))
