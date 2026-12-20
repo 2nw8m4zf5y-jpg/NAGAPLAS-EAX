@@ -3,6 +3,7 @@ from verify_level3_oracle_boundary import (
     EXPECTED_ORACLE_AUTHOR, is_auditor_lifecycle_claim,
     validate_auditor_evidence_records, validate_control_observation,
     validate_method_results, validate_source_capture, summarize_oracle_coverage,
+    validate_engineering_reference_oracle,
 )
 
 class Level3OracleBoundaryTests(unittest.TestCase):
@@ -170,6 +171,39 @@ class Level3OracleBoundaryTests(unittest.TestCase):
                "functional_analysis": {"decision": "ACCEPTED", "validation_errors": ["missing atom"],
                "semantic_verdict": "PASS", "independent_verification": "VERIFIED"}}
         self.assertTrue(validate_source_capture(bad))
+
+    def test_engineering_reference_graph_pass_remains_blocked_without_owner_authority(self):
+        row = {
+            "oracle_decision": "BLOCKED",
+            "independent_verification": "NOT VERIFIED — PENDING INDEPENDENT AUDITOR",
+        }
+        oracle = {
+            "decision": "BLOCKED",
+            "graph_verdict": "PASS",
+            "owner_authority_authenticated": False,
+            "authority_gaps": ["OWNER_AUTHORITY_NOT_AUTHENTICATED"],
+            "owner_decision_content_verified": True,
+            "common_mode_risks": ["shared frozen fixture"],
+        }
+        self.assertEqual(validate_engineering_reference_oracle(row, oracle), [])
+
+    def test_engineering_reference_oracle_rejects_graph_or_authority_promotion(self):
+        row = {
+            "oracle_decision": "PASS",
+            "independent_verification": "NOT VERIFIED — PENDING INDEPENDENT AUDITOR",
+        }
+        oracle = {
+            "decision": "PASS",
+            "graph_verdict": "FAIL",
+            "owner_authority_authenticated": True,
+            "authority_gaps": [],
+            "owner_decision_content_verified": True,
+            "common_mode_risks": ["shared frozen fixture"],
+        }
+        errors = validate_engineering_reference_oracle(row, oracle)
+        self.assertTrue(any("must remain BLOCKED" in error for error in errors))
+        self.assertTrue(any("graph verdict is not PASS" in error for error in errors))
+        self.assertTrue(any("incorrectly authenticates" in error for error in errors))
 
     def test_frozen_register_requires_independent_auditor_author(self):
         self.assertIn("Independent Auditor", EXPECTED_ORACLE_AUTHOR)
