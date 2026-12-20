@@ -31,3 +31,11 @@ Append-only. Never rewrite a historical entry; corrections are new linked entrie
 - Explicitly separated Owner authority, untrusted source, parser sandbox, LLM/research, coordinator, evidence and Independent Auditor trust zones.
 - Marked parser isolation, resource ceilings, fencing-token runtime, production Auditor trust and external monotonic storage as not implemented or externally blocked.
 - No production security certification or approval is claimed.
+
+## 2026-12-20 — L8-CHANGE-004 — Architecture and data-contract design
+
+- Published the Level 8 architecture, data-contract, API, event, failure/recovery, compatibility, migration and capacity benchmark specifications.
+- Published operational runbook, Independent Auditor handoff and Owner acceptance specifications.
+- Kept existing NCVES registry schema v0.1.0 unchanged; Level 8 uses additive sidecar records.
+- Phase 5 remains IN_PROGRESS pending versioned JSON schemas, schema validation and architecture regression review.
+- No Level 8 runtime service or parser is claimed implemented by these documents.
