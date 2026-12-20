@@ -1,0 +1,85 @@
+{
+  "schema_version": "0.1.0",
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "revision": "0.1",
+  "status": "BASELINE_CHECKS_RECORDED_LEVEL8_TESTS_NOT_EXECUTED",
+  "source_sha": "8b9fcc966409a896888649954861f8577fd90204",
+  "tests": [
+    {
+      "id": "BL-001",
+      "name": "Repository identity and branch HEAD",
+      "status": "PASS",
+      "evidence": "EV-001"
+    },
+    {
+      "id": "BL-002",
+      "name": "Seven-stage completion plan recovery",
+      "status": "PASS",
+      "evidence": "EV-009"
+    },
+    {
+      "id": "BL-003",
+      "name": "Level 1 exact-SHA structural preflight",
+      "status": "PASS",
+      "result": "250/250",
+      "run_id": "50592551900",
+      "evidence": "EV-004"
+    },
+    {
+      "id": "BL-004",
+      "name": "Level 2 exact-SHA artifact replay",
+      "status": "PASS",
+      "result": "250/250",
+      "run_id": "50592551900",
+      "evidence": "EV-004"
+    },
+    {
+      "id": "BL-005",
+      "name": "Level 3 exact-SHA oracle boundary",
+      "status": "FAIL",
+      "result": "249/250; one failed case; 72/72 source pins",
+      "run_id": "50592551900",
+      "evidence": "EV-004",
+      "limitations": "Exact failed case ID/root cause not isolated from compact log."
+    },
+    {
+      "id": "BL-006",
+      "name": "Required PR validation workflow",
+      "status": "PASS",
+      "run_id": "50592556748",
+      "evidence": "EV-005",
+      "limitations": "Not a required main ruleset check."
+    },
+    {
+      "id": "BL-007",
+      "name": "GigaChat Issue Runner",
+      "status": "PASS",
+      "run_id": "50592556750",
+      "evidence": "EV-006",
+      "limitations": "Not an independent semantic Auditor verdict."
+    },
+    {
+      "id": "BL-008",
+      "name": "Main ruleset configuration",
+      "status": "PARTIAL",
+      "evidence": "EV-028"
+    },
+    {
+      "id": "BL-009",
+      "name": "Independent semantic acceptance",
+      "status": "NOT_EXECUTED",
+      "result": "0/250; locators 0/17",
+      "evidence": "EV-007"
+    },
+    {
+      "id": "BL-010",
+      "name": "Level 8 parser/ingestion capacity benchmarks",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "BL-011",
+      "name": "Cross-chat Level 8 state recovery",
+      "status": "NOT_EXECUTED"
+    }
+  ]
+}

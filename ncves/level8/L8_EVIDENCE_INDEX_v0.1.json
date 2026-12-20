@@ -1,0 +1,194 @@
+{
+  "schema_version": "0.1.0",
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "revision": "0.1",
+  "status": "BASELINE_EVIDENCE_INDEX",
+  "source_snapshot": {
+    "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+    "branch": "engineering/ncves-audit015-f022-f023-level4-20261220",
+    "commit_sha": "8b9fcc966409a896888649954861f8577fd90204"
+  },
+  "evidence": [
+    {
+      "id": "EV-001",
+      "type": "SOURCE_HEAD",
+      "ref": "8b9fcc966409a896888649954861f8577fd90204",
+      "meaning": "Exact NCVES implementation baseline."
+    },
+    {
+      "id": "EV-002",
+      "type": "MAIN_HEAD",
+      "ref": "65627f204275f984e2b133f7a7e912062b7a4a4c",
+      "meaning": "Current EAX main; unchanged."
+    },
+    {
+      "id": "EV-003",
+      "type": "PR",
+      "ref": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/pull/211",
+      "meaning": "Level-4 candidate OPEN/DRAFT/NOT MERGED."
+    },
+    {
+      "id": "EV-004",
+      "type": "CI",
+      "ref": "50592551900",
+      "meaning": "Run #322 FAILURE on exact SHA; L1 250/250, L2 250/250, L3 249/250, one FAIL; 72/72 source pins."
+    },
+    {
+      "id": "EV-005",
+      "type": "CI",
+      "ref": "50592556748",
+      "meaning": "PR validation Run #21 SUCCESS; not required by main ruleset."
+    },
+    {
+      "id": "EV-006",
+      "type": "CI",
+      "ref": "50592556750",
+      "meaning": "GigaChat Issue Runner #1532 SUCCESS; not independent semantic audit."
+    },
+    {
+      "id": "EV-007",
+      "type": "AUDITOR_REPORT",
+      "ref": "2nw8m4zf5y-jpg/Documents:ncves отчеты/аудитор-для-инженера/reports/20261220T013607Z-015_NCVES_REPORT_020_full_independent_audit.md#d2a6bbaa3fee15c124fb12582146166aa714cbfd",
+      "meaning": "NCVES-AUDIT-015 report 020."
+    },
+    {
+      "id": "EV-008",
+      "type": "ENGINEER_REPORT",
+      "ref": "2nw8m4zf5y-jpg/Documents:ncves отчеты/инженер-для-аудитора/reports/20261220T020918Z-021_NCVES_AUDIT015_F022_F023_LEVEL4_CONTINUATION.md#63dc59a4fa243b01242e53b6f9072022e82b1176",
+      "meaning": "NCVES-REPORT-021 and Auditor handoff."
+    },
+    {
+      "id": "EV-009",
+      "type": "SEVEN_STAGE_PLAN",
+      "ref": "2nw8m4zf5y-jpg/Documents:ncves отчеты/инженер-для-аудитора/reports/20261219T124238Z-010_NCVES_SEVEN_LEVEL_PLAN_AND_LEVEL4_AUDITOR_HANDOFF.md#0aaa065d8ddaca826fc21a7ebd6e2ae1bc9d2682",
+      "meaning": "Defines Levels 1-7."
+    },
+    {
+      "id": "EV-010",
+      "type": "AUDIT_LEVEL1_3",
+      "ref": "2nw8m4zf5y-jpg/Documents:ncves отчеты/аудитор-для-инженера/reports/20261219T181518Z-013_NCVES_LEVEL1-3_FULL_AUDIT.md#233706ee505db36c31e379eaf24808eaae78e676",
+      "meaning": "Historical independent audit found F-017/F-018."
+    },
+    {
+      "id": "EV-011",
+      "type": "BOOTSTRAP_ARCH",
+      "ref": "ncves/architecture/NCVES_BOOTSTRAP_ARCHITECTURE_v0.1.md#408d3f2dbe82122f91e8eded26aee2c6f3163105",
+      "meaning": "Phase A only; no contract selected."
+    },
+    {
+      "id": "EV-012",
+      "type": "BOOTSTRAP_TRACEABILITY",
+      "ref": "ncves/architecture/NCVES_DELIVERABLE_TRACEABILITY_v0.1.md#7d4baf5b17305e2aae8640d33c4f95ecf66e3e17",
+      "meaning": "Twenty bootstrap deliverables mostly partial/deferred."
+    },
+    {
+      "id": "EV-013",
+      "type": "MANDATE",
+      "ref": "ncves/NCVES_Architecture_Mandate_v2.2.md#ca403eef0038da3d074d17f020893925d98ba2b2",
+      "meaning": "Research/bootstrap/not approved; owner-exclusive authority."
+    },
+    {
+      "id": "EV-014",
+      "type": "REGISTRY_SCHEMA",
+      "ref": "ncves/schemas/registry.schema.json#0717fbbf1e9b54ab939a4bb21a37fe8e73b0d4bd",
+      "meaning": "Typed source/requirement/dependency/finding/test/evidence/audit/decision schema."
+    },
+    {
+      "id": "EV-015",
+      "type": "REGISTRY_VALIDATOR",
+      "ref": "ncves/engine/registry.py#72af07ce236d2371ce78a14de1425d6b137df362",
+      "meaning": "Cross-reference validator, not persistent service."
+    },
+    {
+      "id": "EV-016",
+      "type": "DEPENDENCY_GRAPH",
+      "ref": "ncves/engine/dependency_graph.py#2089a798faccb2f06e47727a6e43220bde11933d",
+      "meaning": "Cycle analysis and typed edge metadata."
+    },
+    {
+      "id": "EV-017",
+      "type": "NCGS_CONFORMANCE",
+      "ref": "ncves/engine/ncgs_conformance.py#d07988811cca001bc61f251182799fc8aa2649d2",
+      "meaning": "NCGS-specific graph/conflict/traceability/impact."
+    },
+    {
+      "id": "EV-018",
+      "type": "REQUIREMENT_ANALYSIS",
+      "ref": "ncves/engine/ncgs_requirement_analysis.py#69bdafb05cbc3ad4630a99aceb08e1b88fff7d04",
+      "meaning": "NCGS-specific obligation/atomicity analysis."
+    },
+    {
+      "id": "EV-019",
+      "type": "LIFECYCLE",
+      "ref": "ncves/engine/lifecycle.py#54279ad9fcd878a08be74e4243a77a7abf4b391f",
+      "meaning": "Pure finding transition/replay guards."
+    },
+    {
+      "id": "EV-020",
+      "type": "PHASE_GATE",
+      "ref": "ncves/engine/phase_gate.py#ffe81bcf89daee2691a49f976f278e3e2a0261f1",
+      "meaning": "Fail-closed phase/gate evaluator."
+    },
+    {
+      "id": "EV-021",
+      "type": "LEVEL2",
+      "ref": "ncves/roadmap-rev03/verify_level2_artifact_replay.py#d7a88f7023e8b1544df6c75b835c3a6855cdfa64",
+      "meaning": "Level-2 replay implementation."
+    },
+    {
+      "id": "EV-022",
+      "type": "LEVEL3",
+      "ref": "ncves/roadmap-rev03/verify_level3_oracle_boundary.py#e400ce7afdb7732366936f262ec1fc1160bac764",
+      "meaning": "Level-3 verifier; current run fails one case."
+    },
+    {
+      "id": "EV-023",
+      "type": "AUDITOR_PROVENANCE",
+      "ref": "ncves/roadmap-rev03/auditor_provenance.py#e47cf282fb2e9ef398aac27f52e403cd6b3e6871",
+      "meaning": "Fail-closed trust-root loader."
+    },
+    {
+      "id": "EV-024",
+      "type": "ACTIVE_MANIFEST",
+      "ref": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.61.json#474fda31593e8ea32d392b08e138ae1d42521a60",
+      "meaning": "Active manifest v2.61."
+    },
+    {
+      "id": "EV-025",
+      "type": "FROZEN_REGISTER",
+      "ref": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json#d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+      "meaning": "Frozen 250-case register."
+    },
+    {
+      "id": "EV-026",
+      "type": "LEVEL4_LEDGER",
+      "ref": "ncves/roadmap-rev03/NCVES_REV03_LEVEL4_PROGRESS_LEDGER_v0.4.json#c72cac64293bf686759d046872477a9354eca279",
+      "meaning": "Historical Run #317 ledger at SHA 2be636; not current-HEAD evidence."
+    },
+    {
+      "id": "EV-027",
+      "type": "FINDINGS_REGISTER",
+      "ref": "ncves/roadmap-rev03/NCVES_REV03_FINDINGS_CORRECTION_REGISTER_v0.6.json#043b400ce9c5b2b9742aebcdcf06c8ae55220ad9",
+      "meaning": "F-022 through F-034 statuses; independent retest pending."
+    },
+    {
+      "id": "EV-028",
+      "type": "RULESET",
+      "ref": "https://api.github.com/repos/2nw8m4zf5y-jpg/NAGAPLAS-EAX/rulesets/30025420",
+      "meaning": "Active main ruleset; required status checks absent."
+    },
+    {
+      "id": "EV-029",
+      "type": "A_Z_LEDGER",
+      "ref": "docs/engineering/assistant-completion-status.md#7518a6fa3651c11325054567d5dadc4e307ba3ed",
+      "meaning": "306 IDs reconciled; 24 DONE, 2 implemented-not-verified, 3 blocked, 277 not started."
+    }
+  ],
+  "non_claims": [
+    "Run #317 on SHA 2be636 is historical, not current HEAD evidence.",
+    "Current preflight on 8b9fcc is not fully successful.",
+    "Independent semantic verdicts remain 0/250 and locator verdicts 0/17.",
+    "No production Auditor trust root or independently controlled WORM registry is verified.",
+    "No Level 8 implementation or capacity benchmark has run."
+  ]
+}

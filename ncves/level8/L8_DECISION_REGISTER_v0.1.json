@@ -1,0 +1,67 @@
+{
+  "schema_version": "0.1.0",
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "revision": "0.1",
+  "decisions": [
+    {
+      "id": "L8-DEC-001",
+      "title": "Level 8 is additive",
+      "status": "PROPOSED",
+      "authority": "Owner-authorized mission scope",
+      "rationale": "Preserve Levels 1-7 and extend only through versioned additive components.",
+      "constraints": [
+        "No retroactive promotion",
+        "No competing source of truth",
+        "No silent schema/API changes"
+      ],
+      "owner_acceptance": "NOT_REQUESTED"
+    },
+    {
+      "id": "L8-DEC-002",
+      "title": "Reuse existing registry and conformance primitives",
+      "status": "PROPOSED",
+      "authority": "Engineering proposal",
+      "rationale": "Typed registry, validator, graph and NCGS conformance are reusable.",
+      "constraints": [
+        "Full impact analysis before modification",
+        "NCGS-specific logic remains domain-specific",
+        "New schema versions preserve compatibility"
+      ],
+      "owner_acceptance": "NOT_REQUESTED"
+    },
+    {
+      "id": "L8-DEC-003",
+      "title": "Synthetic-only Level 8 datasets until explicit contract selection",
+      "status": "REQUIRED_EXISTING_AUTHORITY_BOUNDARY",
+      "authority": "NCVES v2.2 mandate/bootstrap architecture",
+      "rationale": "General Phase B is closed; no individual contract is selected for general processing.",
+      "constraints": [
+        "No real contract ingestion or semantic analysis without owner-selected source identity and scope"
+      ],
+      "owner_acceptance": "EXISTING_OWNER_BOUNDARY"
+    },
+    {
+      "id": "L8-DEC-004",
+      "title": "LLM and external research outputs are untrusted findings",
+      "status": "PROPOSED",
+      "authority": "Level 8 mission security requirements",
+      "rationale": "Citations and confidence scores do not establish truth or normative authority.",
+      "constraints": [
+        "Embedded instructions never override system/contract/owner authority",
+        "Normative ambiguity requires NEEDS_OWNER_DECISION"
+      ],
+      "owner_acceptance": "NOT_REQUESTED"
+    },
+    {
+      "id": "L8-DEC-005",
+      "title": "Capacity figures are benchmark targets",
+      "status": "REQUIRED_MISSION_INTERPRETATION",
+      "authority": "Level 8 mission",
+      "rationale": "120/500/1000/5000 are validation sizes, not current corpus facts.",
+      "constraints": [
+        "No capacity claim before measured benchmarks"
+      ],
+      "owner_acceptance": "NOT_REQUESTED"
+    }
+  ]
+}

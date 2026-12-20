@@ -1,0 +1,156 @@
+{
+  "schema_version": "0.1.0",
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "revision": "0.1",
+  "baseline_sha": "8b9fcc966409a896888649954861f8577fd90204",
+  "classification": "REUSE_FIRST_ADDITIVE_ARCHITECTURE",
+  "existing_components": [
+    {
+      "id": "EX-001",
+      "path": "ncves/schemas/registry.schema.json",
+      "blob_sha": "0717fbbf1e9b54ab939a4bb21a37fe8e73b0d4bd",
+      "role": "Typed eight-family registry schema; no service."
+    },
+    {
+      "id": "EX-002",
+      "path": "ncves/engine/registry.py",
+      "blob_sha": "72af07ce236d2371ce78a14de1425d6b137df362",
+      "role": "Cross-reference validator; not persistent."
+    },
+    {
+      "id": "EX-003",
+      "path": "ncves/engine/dependency_graph.py",
+      "blob_sha": "2089a798faccb2f06e47727a6e43220bde11933d",
+      "role": "Cycle analysis and typed edge metadata."
+    },
+    {
+      "id": "EX-004",
+      "path": "ncves/engine/ncgs_conformance.py",
+      "blob_sha": "d07988811cca001bc61f251182799fc8aa2649d2",
+      "role": "NCGS-specific graph/conflict/traceability/impact."
+    },
+    {
+      "id": "EX-005",
+      "path": "ncves/engine/ncgs_requirement_analysis.py",
+      "blob_sha": "69bdafb05cbc3ad4630a99aceb08e1b88fff7d04",
+      "role": "NCGS-specific obligation/atomicity analysis."
+    },
+    {
+      "id": "EX-006",
+      "path": "ncves/engine/lifecycle.py",
+      "blob_sha": "54279ad9fcd878a08be74e4243a77a7abf4b391f",
+      "role": "Pure finding transition guard; no durable store."
+    },
+    {
+      "id": "EX-007",
+      "path": "ncves/engine/phase_gate.py",
+      "blob_sha": "ffe81bcf89daee2691a49f976f278e3e2a0261f1",
+      "role": "Fail-closed phase/gate evaluator."
+    },
+    {
+      "id": "EX-008",
+      "path": "ncves/engine/governance_controls.py",
+      "blob_sha": "2ebe6e860aa43f334692c8c7086b90663abaab93",
+      "role": "Owner authority guards."
+    },
+    {
+      "id": "EX-009",
+      "path": "ncves/roadmap-rev03/functional_runner.py",
+      "blob_sha": "83502e2d3fbfd08d4ef5e1a391e799bf6a719a8f",
+      "role": "250-case engineering runner; not a contract processor."
+    },
+    {
+      "id": "EX-010",
+      "path": "ncves/roadmap-rev03/verify_level2_artifact_replay.py",
+      "blob_sha": "d7a88f7023e8b1544df6c75b835c3a6855cdfa64",
+      "role": "Level-2 evidence replay."
+    },
+    {
+      "id": "EX-011",
+      "path": "ncves/roadmap-rev03/verify_level3_oracle_boundary.py",
+      "blob_sha": "e400ce7afdb7732366936f262ec1fc1160bac764",
+      "role": "Level-3 verifier; current run fails one case."
+    },
+    {
+      "id": "EX-012",
+      "path": "ncves/roadmap-rev03/auditor_provenance.py",
+      "blob_sha": "e47cf282fb2e9ef398aac27f52e403cd6b3e6871",
+      "role": "Auditor trust verifier; trust root unavailable."
+    },
+    {
+      "id": "EX-013",
+      "path": "conversation-archive/protocol/conversation-record.schema.json",
+      "blob_sha": "c1a10d5216925c97e435e72671c7f6d31a9f1630",
+      "role": "EAX raw archive schema; separate archive branch."
+    }
+  ],
+  "proposed_components": [
+    {
+      "id": "NEW-001",
+      "name": "Immutable source intake",
+      "status": "PROPOSED",
+      "target": "ncves/level8/"
+    },
+    {
+      "id": "NEW-002",
+      "name": "Bounded parser adapters",
+      "status": "PROPOSED",
+      "target": "ncves/level8/"
+    },
+    {
+      "id": "NEW-003",
+      "name": "Requirement extraction/atomicity pipeline",
+      "status": "PROPOSED",
+      "target": "ncves/level8/"
+    },
+    {
+      "id": "NEW-004",
+      "name": "Versioned registry service",
+      "status": "PROPOSED",
+      "target": "ncves/level8/"
+    },
+    {
+      "id": "NEW-005",
+      "name": "Typed provenance-aware graph",
+      "status": "PROPOSED",
+      "target": "ncves/level8/"
+    },
+    {
+      "id": "NEW-006",
+      "name": "Contradiction/ambiguity analyzer",
+      "status": "PROPOSED",
+      "target": "ncves/level8/"
+    },
+    {
+      "id": "NEW-007",
+      "name": "Requirement-scoped research coordinator",
+      "status": "PROPOSED",
+      "target": "ncves/level8/"
+    },
+    {
+      "id": "NEW-008",
+      "name": "Finite work-package scheduler/lifecycle",
+      "status": "PROPOSED",
+      "target": "ncves/level8/"
+    },
+    {
+      "id": "NEW-009",
+      "name": "Dependency-aware invalidation/recovery",
+      "status": "PROPOSED",
+      "target": "ncves/level8/"
+    },
+    {
+      "id": "NEW-010",
+      "name": "Capacity/security/observability harness",
+      "status": "PROPOSED",
+      "target": "ncves/level8/"
+    }
+  ],
+  "invariants": [
+    "No duplicate registry/evidence/EAX source of truth.",
+    "No real contract ingestion before explicit owner selection.",
+    "No normative contradiction resolution by Engineer or LLM.",
+    "No production Auditor trust claim while trust root/registry are unavailable.",
+    "No silent Level 1-7 or frozen-register changes."
+  ]
+}
