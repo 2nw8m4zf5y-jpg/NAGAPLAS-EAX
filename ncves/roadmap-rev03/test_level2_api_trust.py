@@ -254,6 +254,13 @@ class F022ApiTrustTests(unittest.TestCase):
         with self.assertRaisesRegex(oidc.HostContextTrustError, "signature"):
             oidc._verify_oidc_jwt(tampered, {"keys": [self.jwk]})
 
+    def test_oidc_rejects_untrusted_token_endpoint_origin(self):
+        env = self._environment()
+        env["ACTIONS_ID_TOKEN_REQUEST_URL"] = "https://attacker.invalid/oidc"
+        with patch.dict(os.environ, env, clear=True):
+            with self.assertRaisesRegex(oidc.HostContextTrustError, "untrusted origin"):
+                oidc.acquire_host_context_capability()
+
     def test_oidc_rejects_wrong_repository_and_workflow_even_with_valid_signature(self):
         env = self._environment()
         claims = self._claims(env, repository="attacker/repo")
