@@ -1,7 +1,7 @@
 {
   "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
   "schema_version": "0.1.0",
-  "revision": 4,
+  "revision": 5,
   "baseline_commit": "8d1079d9acc56f0b6d7c82abcba185890b77194e",
   "current_status": "L8_DEVELOPMENT_IN_PROGRESS_DEPENDENCIES_BLOCKED",
   "packages": [
@@ -185,5 +185,13 @@
     "Existing NCVES Level-4 programme is not accepted; production trust and independent retest remain pending.",
     "General contract selection remains owner-controlled; synthetic-only development until selection gate."
   ],
-  "next_executable": "Obtain a supported exact-SHA test execution path for WPK-L8-003; do not treat unrelated PR workflow success as Level-8 test evidence."
+  "next_executable": "Obtain a supported exact-SHA test execution path for WPK-L8-003; do not treat unrelated PR workflow success as Level-8 test evidence.",
+  "latest_published_commit": "e95f49e25eb46e0bd03ff18e2cb0f29dced1b53a",
+  "pull_request": {
+    "number": 216,
+    "state": "OPEN",
+    "draft": true,
+    "head_sha": "e95f49e25eb46e0bd03ff18e2cb0f29dced1b53a",
+    "base_branch": "engineering/ncves-audit015-f022-f023-level4-20261220"
+  }
 }

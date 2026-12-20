@@ -40,3 +40,10 @@ Append-only engineering history. Do not rewrite prior entries.
 - PR workflow run #50595448983 succeeded, but only executed the GigaChat Issue Runner's `.github/scripts` checks; it is not Level-8 test evidence.
 - Level-8 tests remain NOT EXECUTED because no Level-8 workflow run or workflow-dispatch action is available for this branch.
 - Status: PR PUBLISHED / LEVEL-8 VERIFICATION BLOCKED.
+
+## 2026-12-20 — L8-CHG-005
+
+- Event: Recovery checkpoint CHK-L8-002 created for branch head `e95f49e25eb46e0bd03ff18e2cb0f29dced1b53a`.
+- Draft PR #216 head read back and confirmed at the same SHA.
+- WPK-L8-003 remains IMPLEMENTED_PENDING_CI; Level-8 runtime tests remain NOT EXECUTED.
+- Status: CHECKPOINT PREPARED / READ-BACK PENDING.

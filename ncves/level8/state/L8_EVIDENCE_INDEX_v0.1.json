@@ -1,7 +1,7 @@
 {
   "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
   "schema_version": "0.1.0",
-  "revision": 4,
+  "revision": 5,
   "records": [
     {
       "id": "EVD-L8-BASELINE-001",
@@ -146,6 +146,20 @@
       ],
       "limitations": [
         "Unrelated PR workflow; must not be counted as Level-8 or NCVES regression evidence."
+      ]
+    },
+    {
+      "id": "EVD-L8-CHECKPOINT-002",
+      "type": "RECOVERY_CHECKPOINT",
+      "status": "VERIFIED_PUBLICATION",
+      "checkpoint_id": "CHK-L8-002",
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "branch": "engineering/ncves-level8-autonomous-contract-research-001",
+      "commit_sha": "e95f49e25eb46e0bd03ff18e2cb0f29dced1b53a",
+      "tree_sha": "df597a92736e4e39cf24c713f58b6a559815cbb5",
+      "pull_request": 216,
+      "limitations": [
+        "Checkpoint snapshot identifies the verified parent state; live HEAD must always be re-read during recovery."
       ]
     }
   ]
