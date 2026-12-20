@@ -304,3 +304,14 @@ Successor machine-readable index: `NCVES_REV03_EVIDENCE_INDEX_v0.5.json`, blob `
 - Engineer response #321: `rec-20261220-level4-continuation-engineer-0321`, blob `47337ad048017e4814e4a6dbdd50734a169111a3`.
 - Both records were fetched back and exact visible content plus predecessor linkage verified. The assistant record contains the complete concatenated visible response for this turn.
 - Machine-readable continuity successor: `NCVES_REV03_EVIDENCE_INDEX_v0.6.json`, blob `ea8b9ab1f46da3c420cbb911212e53f40d23cfbc`.
+
+
+## Level 4 Supreme Remediation 002 — Run 342
+
+- Exact source: `98ef09772b41932e51d980dcfd33e14f6e32df13`; manifest v2.75 blob `ba7e25f22ce9c1bc2493dd58f8ea2dea0d2ef0e4`.
+- CI evidence record: `NCVES_REV03_CI_EVIDENCE_RECORD_RUN342_v0.1.json`.
+- Failure attempt ledger: `NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.1.json`.
+- Artifact #17356923756 SHA-256 `93670baeb4762ffbad611b0dee63a1ea2b478f09d10996b0f2f95058120d6bbf`, downloaded and rehashed.
+- Results: 261/261 Python; 89/89 registry; 250/250 preflight; 250/250 Level-2; 250/250 Level-3; 31/31 F-022; 78/78 source pins.
+- AUD-022-F-001 and F-038 engineering-verified; Independent Auditor pending. F-023 partial; Level 4 remains BLOCKED.
+- Handoff: `NCVES_REV03_ENGINEERING_TO_AUDITOR_HANDOFF_v3.4.md` and `NCVES_REV03_DEP01_AUDITOR_HANDOFF_ADDENDUM_v0.2.md`.

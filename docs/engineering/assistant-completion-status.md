@@ -417,3 +417,16 @@ The initial Run #333 evidence record v0.1 contained five incorrect per-report SH
 - Engineer response record #321: `rec-20261220-level4-continuation-engineer-0321`, blob `47337ad048017e4814e4a6dbdd50734a169111a3`.
 - Both records were fetched back and exact visible content, sequence and predecessor linkage verified. No hidden reasoning or platform-private data was archived.
 - A–Z completion counts unchanged; no completion transition claimed.
+
+
+## NCVES Level 4 Supreme Remediation 002 — 2026-12-20
+
+- Exact candidate: `98ef09772b41932e51d980dcfd33e14f6e32df13` on `engineering/ncves-l4-dep01-oracle-fail-closed-20261220`; PR #214 remains OPEN / DRAFT / NOT MERGED.
+- Active execution manifest v2.75: Git blob `ba7e25f22ce9c1bc2493dd58f8ea2dea0d2ef0e4`; 78/78 source pins verified (25 implementation, 17 regression, 36 execution configuration).
+- Run #342 / `50605483746`: Python 261/261, registry 89/89, preflight 250/250, Level-2 250/250, Level-3 250/250, F-022 31/31; all passed.
+- Artifact #17356923756 SHA-256 `93670baeb4762ffbad611b0dee63a1ea2b478f09d10996b0f2f95058120d6bbf` recomputed from downloaded bytes. 5/5 report hashes, 250/250 case evidence, 250/250 fixtures, 31/31 F-022 evidence and summary self-hash verified.
+- AUD-022-F-001 and F-038 are ENGINEERING VERIFIED; Independent Auditor review remains pending. F-022, F-035, F-036 and F-037 are rechecked with the statuses in findings register v0.9.
+- F-023 remains partial: ruleset #30025420 has no required status checks; Code Owner review and last-push approval are disabled; branch-protection endpoint returned 403. No settings changed.
+- Independent semantic acceptance remains 0/250; locator semantic support remains 0/17; production trust root is not provisioned; Owner acceptance is NOT GRANTED.
+- Documents main and EAX main remain unchanged; report 023 is being prepared on a separate Documents feature branch. Bimob main was not modified.
+- A–Z completion state counts remain unchanged; no item transition or Level-4 acceptance is claimed.
