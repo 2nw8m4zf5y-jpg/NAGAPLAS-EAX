@@ -314,7 +314,6 @@ def acquire_host_context_capability() -> HostContextCapability:
     event_name = claims.get("event_name")
 
     expected_workflow_ref = f"{EXPECTED_REPOSITORY}/{EXPECTED_WORKFLOW_PATH}@{environ['GITHUB_REF']}"
-    expected_sub = f"repo:{EXPECTED_REPOSITORY}:ref:{environ['GITHUB_REF']}"
     checks = {
         "repository": repository == EXPECTED_REPOSITORY == environ["GITHUB_REPOSITORY"],
         "repository_id": repository_id == EXPECTED_REPOSITORY_ID,
@@ -326,7 +325,8 @@ def acquire_host_context_capability() -> HostContextCapability:
         "workflow_ref": workflow_ref == expected_workflow_ref == environ["GITHUB_WORKFLOW_REF"],
         "workflow_sha": workflow_sha == environ["GITHUB_WORKFLOW_SHA"] and isinstance(workflow_sha, str) and bool(_HEX40.fullmatch(workflow_sha)),
         "event_name": event_name == environ["GITHUB_EVENT_NAME"] and event_name in ("push", "workflow_dispatch"),
-        "subject": claims.get("sub") == expected_sub,
+        # GitHub allows owner-configured OIDC subject templates. Signed repository/ref/SHA/workflow claims above are the authority.
+        "subject_present": isinstance(claims.get("sub"), str) and bool(claims.get("sub")),
     }
     failed = [field for field, valid in checks.items() if not valid]
     if failed:
