@@ -44,7 +44,7 @@ class FixtureAuthorityTests(unittest.TestCase):
             header = b"blob " + str(len(content)).encode("ascii") + bytes([0])
             return hashlib.sha1(header + content).hexdigest()
 
-        active_manifest = read_json("NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.71.json")
+        active_manifest = read_json("NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.72.json")
         disposition = read_json("NCVES_REV03_TEST_DISPOSITION_REGISTER_v0.9.json")
         readiness = read_json("NCVES_REV03_FIXTURE_READINESS_REGISTER_v0.5.json")
         ci = read_json("NCVES_REV03_CI_EVIDENCE_RECORD_RUN335_v0.1.json")
@@ -78,6 +78,9 @@ class FixtureAuthorityTests(unittest.TestCase):
         self.assertEqual(dep["evidence_sha256"], evidence["evidence_sha256"])
         self.assertEqual(dep["fixture_file_sha256"], evidence["fixture_file_sha256"])
         self.assertEqual(dep["fixture_payload_sha256"], fixture["payload_sha256"])
+        self.assertEqual(ready["payload_sha256"], fixture["payload_sha256"])
+        self.assertEqual(evidence["fixture_payload_sha256"], fixture["payload_sha256"])
+        self.assertEqual(evidence["input_sha256"], fixture["payload_sha256"])
         self.assertEqual(ready["materialization_artifact_id"], ci["artifact"]["id"])
         self.assertEqual(ready["materialization_artifact_sha256"], ci["artifact"]["sha256"])
         self.assertEqual(ready["evidence_path"], evidence["evidence_path"])
