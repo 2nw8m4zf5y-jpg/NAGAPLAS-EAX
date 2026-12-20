@@ -33,7 +33,10 @@ CONTRACT_SYSTEM = (
     "Не требуй исходный код как условие аудита самого контракта и не отвечай, что аудит невозможен без реализации. "
     "Разделяй VERIFIED (факт наличия в переданном тексте), PROVEN (математически доказано только при явно перечисленных предпосылках), "
     "REPORTED, INFERRED, HYPOTHESIS, UNDERSPECIFIED, UNKNOWN и CONTRADICTED. "
-    "Для каждого существенного Finding укажи уникальный ID, ровно одну severity BLOCKER/MAJOR/MINOR/OBSERVATION и одну точную ссылку PART-NNN.md:СТРОКА-СТРОКА на диапазон не более десяти соседних строк, непосредственно подтверждающих Finding. Если исходник не подтверждает Finding, явно пометь его UNSUPPORTED, дай краткое обоснование и укажи проверенный диапазон внутри исходной ссылки этого Finding (не более тридцати строк). Не создавай текст цитаты: runner извлечёт точный исходный текст для подтверждённых Findings. "
+    "Для каждого существенного Finding укажи уникальный ID, ровно одну severity BLOCKER/MAJOR/MINOR/OBSERVATION и ровно одну ссылку PART-NNN.md:СТРОКА-СТРОКА на диапазон не более десяти соседних локальных строк, непосредственно подтверждающих Finding. "
+    "В каждом Finding обязательно добавь ровно одну отдельную строку вида ЦИТАТА: «дословный непрерывный фрагмент из указанного диапазона». Цитата должна буквально находиться внутри диапазона, без пересказа, нормализации или добавленных слов; runner проверит её точное совпадение. "
+    "Не повторяй ссылку в других полях и не добавляй дополнительные supporting-range citations. Если исходник не подтверждает Finding, явно пометь его UNSUPPORTED, дай краткое обоснование и укажи один проверенный диапазон внутри исходной ссылки этого Finding (не более тридцати строк); для UNSUPPORTED цитату не добавляй. "
+    "Если источник прямо помечает соответствующее правило как UNDERSPECIFIED, NOT PROVEN или OWNER CONTRACT CLARIFICATION REQUIRED, это подтверждает Finding о незакрытом правиле: сузь формулировку до точного отсутствующего определения и процитируй эту пометку, не объявляй Finding UNSUPPORTED лишь потому, что окончательное значение не задано. "
     "Формат отчёта: используй ровно десять заголовков уровня H2, каждый ровно один раз и строго в порядке: ## EXECUTIVE RESULT; ## SCOPE / SOURCE COVERAGE; ## CLAUSE REGISTER; ## FINDINGS; ## MATHEMATICAL / NUMERICAL REVIEW; ## DEPENDENCY MAP; ## OWNER DECISIONS; ## TEST ORACLE PROPOSALS; ## STATUS; ## NEXT SYNTHESIS INPUT. Не используй H1 и не дублируй разделы. "
     "Внутри ## FINDINGS используй только четыре заголовка уровня H3: ### BLOCKER FINDINGS, ### MAJOR FINDINGS, ### MINOR FINDINGS, ### OBSERVATION FINDINGS. Внутри каждого severity-раздела каждый Finding оформляй только нумерованным элементом списка: 1. **ID: C02-B01** — краткий заголовок; далее отдельные поля Статус, Описание, Ссылка, Последствие и Кандидатное исправление. Не используй заголовки Markdown для отдельных Findings. "
     "Каждый Finding ID должен встречаться ровно один раз во всём отчёте и находиться ровно в одном severity-разделе. Не копируй один Finding в несколько severity-разделов; если один дефект имеет несколько последствий, опиши их внутри одного Finding. Не создавай искусственные новые ID для повторов. "
@@ -49,7 +52,7 @@ CONTRACT_SYSTEM = (
     "но формулировки должны быть компактными и без повторов. "
     "CLAUSE REGISTER должен включать каждый исходный ID без пропусков. "
     "Каждый PART-файл имеет собственную локальную нумерацию строк с четырёхзначным префиксом; " 
-    "Карта PART-NNN с диапазонами исходного полного документа в задании описывает только происхождение фрагментов и НЕ является локальной нумерацией для цитат. " 
+    "Карта PART-NNN с диапазонами исходного полного документа в задании описывает только происхождение фрагментов и не является локальной нумерацией для цитат. " 
     "Например, если LOCAL LINE MANIFEST показывает PART-001.md:0001-0100, ссылка PART-001.md:0106-0109 недопустима, даже если исходный полный документ имел строки 106-109. " 
     "Перед ссылкой сопоставь PART с его отдельным блоком FILE и используй только четырёхзначные префиксы этого блока. " 
     "Проверь, что конец диапазона не больше локальной верхней границы этого файла из LOCAL LINE MANIFEST. "
@@ -169,6 +172,20 @@ def contract_batch_next_issue(issue_number):
     return CONTRACT_BATCH_NEXT.get(int(issue_number))
 
 
+def contract_is_descendant_issue(root_issue_number, issue_number):
+    """Accept only a later stage reachable from the owner-started root in the fixed batch chain."""
+    current = int(root_issue_number)
+    target = int(issue_number)
+    for _ in range(len(CONTRACT_BATCH_NEXT) + 1):
+        next_issue = CONTRACT_BATCH_NEXT.get(current)
+        if next_issue is None:
+            return False
+        if next_issue == target:
+            return True
+        current = next_issue
+    return False
+
+
 def contract_dispatch_context(event, actor):
     """Parse only bot-authored, sequential continuation dispatches."""
     if actor != "github-actions[bot]":
@@ -176,17 +193,23 @@ def contract_dispatch_context(event, actor):
     inputs = event.get("inputs") or {}
     try:
         issue_number = int(inputs.get("issue_number", ""))
+        root_issue_number = int(inputs.get("root_issue_number", ""))
         root_run_id = int(inputs.get("root_run_id", ""))
         parent_run_id = int(inputs.get("parent_run_id", ""))
         parent_issue_number = int(inputs.get("parent_issue_number", ""))
     except (TypeError, ValueError):
         return None
-    if min(issue_number, root_run_id, parent_run_id, parent_issue_number) <= 0:
+    if min(issue_number, root_issue_number, root_run_id, parent_run_id, parent_issue_number) <= 0:
         return None
     if CONTRACT_BATCH_PREVIOUS.get(issue_number) != parent_issue_number:
         return None
+    if root_issue_number not in CONTRACT_BATCH_NEXT:
+        return None
+    if not contract_is_descendant_issue(root_issue_number, issue_number):
+        return None
     return {
         "issue_number": issue_number,
+        "root_issue_number": root_issue_number,
         "root_run_id": root_run_id,
         "parent_run_id": parent_run_id,
         "parent_issue_number": parent_issue_number,
@@ -201,6 +224,19 @@ def contract_run_succeeded(run):
         and run.get("status") == "completed"
         and run.get("conclusion") == "success"
     )
+
+
+def gh_all_pages(repo, path, token, per_page=100, max_pages=100):
+    """Fetch a complete GitHub REST collection; never silently treat page one as the whole set."""
+    items = []
+    for page in range(1, max_pages + 1):
+        result = gh(repo, f"{path}?per_page={per_page}&page={page}", token)
+        if not isinstance(result, list):
+            raise ValueError("GitHub paginated endpoint did not return a list: " + path)
+        items.extend(result)
+        if len(result) < per_page:
+            return items
+    raise ValueError("GitHub pagination safety limit exceeded for " + path)
 
 
 def is_authorized_workflow_continuation(event, repository, token, actor=None):
@@ -223,7 +259,7 @@ def is_authorized_workflow_continuation(event, repository, token, actor=None):
         return False
 
     def has_success_marker(issue_number, marker):
-        comments = gh(repository, f"issues/{issue_number}/comments?per_page=100", token)
+        comments = gh_all_pages(repository, f"issues/{issue_number}/comments", token)
         return any(
             marker in (item.get("body") or "")
             and ((item.get("user") or {}).get("login") == "github-actions[bot]")
@@ -231,7 +267,8 @@ def is_authorized_workflow_continuation(event, repository, token, actor=None):
         )
 
     root_marker = (
-        "<!-- nagaplas-contract-stage-success:3:"
+        "<!-- nagaplas-contract-stage-success:"
+        + str(context["root_issue_number"]) + ":"
         + str(context["root_run_id"]) + ":" + str(context["root_run_id"]) + " -->"
     )
     parent_marker = (
@@ -241,17 +278,18 @@ def is_authorized_workflow_continuation(event, repository, token, actor=None):
         + str(context["parent_run_id"]) + " -->"
     )
     return (
-        has_success_marker(3, root_marker)
+        has_success_marker(context["root_issue_number"], root_marker)
         and has_success_marker(context["parent_issue_number"], parent_marker)
     )
 
 
-def dispatch_contract_workflow(repository, token, issue_number, root_run_id, parent_run_id, parent_issue_number):
+def dispatch_contract_workflow(repository, token, issue_number, root_issue_number, root_run_id, parent_run_id, parent_issue_number):
     """Dispatch one next batch; GitHub returns HTTP 204 with an empty body."""
     payload = {
         "ref": "main",
         "inputs": {
             "issue_number": str(issue_number),
+            "root_issue_number": str(root_issue_number),
             "root_run_id": str(root_run_id),
             "parent_run_id": str(parent_run_id),
             "parent_issue_number": str(parent_issue_number),
@@ -570,7 +608,7 @@ def contract_output_issues(answer_text, files):
                 if range_text(part, first, last) is None:
                     issues.append("FINDING EVIDENCE ADDENDUM для " + finding_id + " содержит недопустимый reviewed source range")
                     continue
-                allowed_ranges = contract_finding_source_ranges(report_text).get(finding_id, [])
+                allowed_ranges = contract_finding_source_ranges(report_text, files).get(finding_id, [])
                 if allowed_ranges and not any(
                     allowed_part == part and first >= allowed_first and last <= allowed_last
                     for allowed_part, allowed_first, allowed_last in allowed_ranges
@@ -605,8 +643,12 @@ def contract_output_issues(answer_text, files):
                     issues.append("FINDING EVIDENCE ADDENDUM для " + finding_id + " содержит недопустимый диапазон " + f"{part}:{first}-{last}")
                     citations_valid = False
                     continue
-                quote_for_comparison = re.sub(r"\s+", " ", (quote or "").replace(chr(96), "")).strip().rstrip(".")
-                normalized_cited_text = re.sub(r"\s+", " ", (cited_text or "").replace(chr(96), "")).strip()
+                if last - first + 1 > 10:
+                    issues.append("FINDING EVIDENCE ADDENDUM для " + finding_id + " citation превышает десять локальных строк")
+                    citations_valid = False
+                    continue
+                quote_for_comparison = contract_normalize_quote_presentation(quote).rstrip(".")
+                normalized_cited_text = contract_normalize_quote_presentation(cited_text)
                 if quote_for_comparison and quote_for_comparison in normalized_cited_text:
                     quote_verified = True
             if citations_valid and quote_verified:
@@ -631,7 +673,7 @@ def contract_output_issues(answer_text, files):
                  if begin <= citation.start() < finish),
                 None
             )
-            if valid_finding_addenda.get(owning_finding) is True:
+            if valid_finding_addenda.get(owning_finding) in (True, "UNSUPPORTED"):
                 continue
             finding_prefix = ("Finding " + owning_finding + " ") if owning_finding else ""
             if first > last:
@@ -661,6 +703,11 @@ def contract_output_issues(answer_text, files):
         for citation in finding_citations:
             part = citation.group(1)
             first, last = int(citation.group(2)), int(citation.group(3))
+            if last - first + 1 > 10:
+                if finding_id in valid_finding_addenda:
+                    continue
+                issues.append("Finding " + finding_id + " citation превышает десять локальных строк")
+                continue
             cited_text = range_text(part, first, last)
             if cited_text is not None and quote and quote in cited_text:
                 quote_verified = True
@@ -1182,11 +1229,19 @@ def contract_extract_addendum_entries(response_text, section_heading, expected_h
     return entries
 
 
+def contract_normalize_quote_presentation(text):
+    """Remove only inline-code and paired bold markup, then normalize whitespace."""
+    value = (text or "").replace(chr(96), "")
+    value = re.sub(r"\*\*(.*?)\*\*", r"\1", value)
+    value = re.sub(r"__(.*?)__", r"\1", value)
+    return re.sub(r"\s+", " ", value).strip()
+
+
 def contract_resolve_quote_to_source(quote, files, case_sensitive=True):
     """Locate a verbatim quote in numbered PART sources and derive its local line span."""
     # Normalize only Markdown presentation and a missing terminal period.
     # Words, operators, symbols, and their order must still match exactly.
-    normalized_quote = re.sub(r"\s+", " ", (quote or "").replace(chr(96), "")).strip().rstrip(".")
+    normalized_quote = contract_normalize_quote_presentation(quote).rstrip(".")
     if not normalized_quote:
         raise ValueError("Finding quote пустая.")
     for path, source_text in sorted(files, key=lambda item: os.path.basename(item[0])):
@@ -1208,7 +1263,7 @@ def contract_resolve_quote_to_source(quote, files, case_sensitive=True):
                 pending_space = True
                 if pending_line is None:
                     pending_line = line_number
-            for character in content.replace(chr(96), ""):
+            for character in contract_normalize_quote_presentation(content):
                 if character.isspace():
                     if not pending_space:
                         pending_space = True
@@ -1265,18 +1320,45 @@ def contract_resolve_quote_prefix_to_source(quote, files):
     )
 
 
-def contract_finding_source_ranges(original_answer):
-    """Return source ranges explicitly attached to each original Finding block."""
+def contract_finding_source_ranges(original_answer, files=None):
+    """Return only original Finding ranges that are bounded and resolve in local PART numbering."""
     citation_pattern = re.compile(
         r"\b(PART-\d{3})(?:\.md)?\s*:\s*(\d+)\s*[-–]\s*(\d+)\b"
     )
+    available = {}
+    for path, source_text in files or []:
+        part = os.path.basename(path)
+        if re.fullmatch(r"PART-\d{3}\.md", part):
+            available[part] = {
+                int(match.group(1))
+                for line in source_text.splitlines()
+                if (match := re.match(r"^(\d{4})\s*\|", line))
+            }
     allowed = {}
     for finding_id, block in contract_finding_blocks(original_answer or "").items():
-        allowed[finding_id] = [
+        citations = list(citation_pattern.finditer(block))
+        ranges = [
             (match.group(1) + ".md", int(match.group(2)), int(match.group(3)))
-            for match in citation_pattern.finditer(block)
+            for match in citations
         ]
+        all_ranges_valid = bool(ranges)
+        for part, first, last in ranges:
+            numbered = available.get(part)
+            if (
+                first > last
+                or last - first + 1 > 10
+                or (files is not None and (
+                    numbered is None
+                    or first not in numbered
+                    or last not in numbered
+                    or any(number not in numbered for number in range(first, last + 1))
+                ))
+            ):
+                all_ranges_valid = False
+                break
+        allowed[finding_id] = ranges if all_ranges_valid else []
     return allowed
+
 
 def contract_normalize_finding_addendum_entries(entries, files, original_answer=None):
     """Resolve exact model quotes to local source lines; preserve unsupported dispositions."""
@@ -1296,7 +1378,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
     part_pattern = re.compile(r"(?im)^\s*(?:\*\*)?PART\s*:(?:\*\*)?\s*(PART-\d{3}\.md)\s*$")
     quote_pattern = re.compile(r'(?im)^\s*(?:[-*+]\s+)?(?:\*\*)?ЦИТАТА\s*:(?:\*\*)?\s*[«"](.+?)[»"]\s*[.!?]?\s*$')
     original_blocks = contract_finding_blocks(original_answer) if original_answer else {}
-    allowed_source_ranges = contract_finding_source_ranges(original_answer) if original_answer else {}
+    allowed_source_ranges = contract_finding_source_ranges(original_answer, files) if original_answer else {}
     normalized_entries = []
 
     for entry in entries:
@@ -1321,18 +1403,67 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
         valid_original_ranges = []
         for allowed_part, allowed_first, allowed_last in declared_original_ranges:
             numbered_allowed = source_by_name.get(allowed_part, {}).get("numbered", {})
-            if allowed_first <= allowed_last and all(
-                number in numbered_allowed for number in range(allowed_first, allowed_last + 1)
+            if (
+                allowed_first <= allowed_last
+                and allowed_last - allowed_first + 1 <= 10
+                and all(number in numbered_allowed for number in range(allowed_first, allowed_last + 1))
             ):
                 valid_original_ranges.append((allowed_part, allowed_first, allowed_last))
         # A wrong/out-of-file original citation may be corrected to another
         # transmitted PART, but only when none of the original ranges resolves
         # in local numbering. Valid original ranges remain strict boundaries.
-        original_range_invalid = bool(declared_original_ranges) and not valid_original_ranges
+        original_range_invalid = bool(original_parts) and (
+            not declared_original_ranges
+            or len(valid_original_ranges) != len(declared_original_ranges)
+        )
 
         unsupported_marker = re.search(
             r"(?im)^[ \t]*(?:\*\*)?UNSUPPORTED(?:\*\*)?[ \t]*:?[ \t]*(.*)$", entry
         )
+        if unsupported_marker and original_block:
+            # A later UNSUPPORTED retry cannot override a verbatim source quote
+            # already present in the original Finding when that quote resolves
+            # inside its cited PART/range. Recover that independently verified
+            # evidence instead of preserving a contradictory unsupported status.
+            original_quotes = list(re.finditer(quote_pattern, original_block))
+            if len(original_quotes) == 1 and original_parts:
+                original_quote = contract_normalize_quote_presentation(
+                    original_quotes[0].group(1)
+                ).rstrip(".")
+                if 20 <= len(original_quote) <= 500:
+                    quote_files = [
+                        (source_by_name[part]["path"], source_by_name[part]["text"])
+                        for part in original_parts if part in source_by_name
+                    ]
+                    try:
+                        # Case-insensitive lookup is only a locator aid. The
+                        # normalized entry below always emits the exact source line.
+                        resolved_part, resolved_first, resolved_last = contract_resolve_quote_to_source(
+                            original_quote, quote_files, case_sensitive=False
+                        )
+                    except ValueError:
+                        resolved_part = None
+                    if resolved_part is not None and resolved_last - resolved_first <= 9:
+                        within_original_range = (
+                            original_range_invalid
+                            or any(
+                                allowed_part == resolved_part
+                                and resolved_first >= allowed_first
+                                and resolved_last <= allowed_last
+                                for allowed_part, allowed_first, allowed_last in valid_original_ranges
+                            )
+                        )
+                        if within_original_range:
+                            numbered = source_by_name[resolved_part]["numbered"]
+                            exact_quote = " ".join(
+                                numbered[number] for number in range(resolved_first, resolved_last + 1)
+                            ).strip()
+                            normalized_entries.append(
+                                "### " + finding_id + "\n"
+                                + resolved_part + ":" + str(resolved_first) + "-" + str(resolved_last) + "\n"
+                                + "ЦИТАТА: «" + exact_quote + "»"
+                            )
+                            continue
         citations = list(citation_pattern.finditer(entry))
         part_matches = list(part_pattern.finditer(entry))
         quote_matches = list(re.finditer(quote_pattern, entry))
@@ -1371,7 +1502,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
                 raise ValueError("Finding " + finding_id + " quote ссылается на непереданный источник " + part)
             if original_parts and part not in original_parts and not original_range_invalid:
                 raise ValueError("Finding " + finding_id + " quote must remain in its originally cited PART file.")
-            quote = re.sub(r"\s+", " ", quote_matches[0].group(1).replace(chr(96), "")).strip().rstrip(".")
+            quote = contract_normalize_quote_presentation(quote_matches[0].group(1)).rstrip(".")
             if len(quote) < 20 or len(quote) > 500:
                 raise ValueError("Finding " + finding_id + " quote must contain 20–500 characters.")
 
@@ -1389,8 +1520,8 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
                 if resolved_part != part or last_line - first_line > 9:
                     raise ValueError("Finding " + finding_id + " quote resolves outside the ten-line evidence bound.")
                 exact_quote = " ".join(numbered[number] for number in range(first_line, last_line + 1)).strip()
-                model_quote = re.sub(r"\s+", " ", quote_matches[0].group(1).replace(chr(96), "")).strip().rstrip(".")
-                source_quote = re.sub(r"\s+", " ", exact_quote.replace(chr(96), "")).strip().rstrip(".")
+                model_quote = contract_normalize_quote_presentation(quote_matches[0].group(1)).rstrip(".")
+                source_quote = contract_normalize_quote_presentation(exact_quote).rstrip(".")
                 if model_quote not in source_quote:
                     raise ValueError("Finding " + finding_id + " quote does not match the exact source excerpt.")
             else:
@@ -1462,12 +1593,49 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
                 raise ValueError("Finding " + finding_id + " ссылается на непереданный источник " + part)
             if original_parts and part not in original_parts and not original_range_invalid:
                 raise ValueError("Finding " + finding_id + " UNSUPPORTED range leaves its originally cited PART file.")
+            numbered = source_by_name[part]["numbered"]
+            range_normalization_note = None
+            if (
+                first_line <= last_line
+                and all(number in numbered for number in range(first_line, last_line + 1))
+                and last_line - first_line > 29
+                and original_block
+            ):
+                # A model may return a reviewed range slightly wider than the
+                # 30-line policy even though the original Finding already
+                # identifies a narrower source window. Intersect the model's
+                # reviewed range with its own original citation and emit only
+                # that verified subset; never expand or move to another PART.
+                original_window_candidates = []
+                for original_citation in citation_pattern.finditer(original_block):
+                    original_part = original_citation.group(1)
+                    original_first = int(original_citation.group(2))
+                    original_last = int(original_citation.group(3) or original_first)
+                    original_numbered = source_by_name.get(original_part, {}).get("numbered", {})
+                    if (
+                        original_part == part
+                        and original_first <= original_last
+                        and all(number in original_numbered for number in range(original_first, original_last + 1))
+                    ):
+                        overlap_first = max(first_line, original_first)
+                        overlap_last = min(last_line, original_last)
+                        if overlap_first <= overlap_last:
+                            clipped_last = min(overlap_last, overlap_first + 29)
+                            original_window_candidates.append((overlap_first, clipped_last))
+                if original_window_candidates:
+                    first_line, last_line = max(
+                        original_window_candidates,
+                        key=lambda item: (item[1] - item[0], -item[0])
+                    )
+                    range_normalization_note = (
+                        "The submitted reviewed range was narrowed to its intersection with the original Finding citation "
+                        "to satisfy the 30-line limit."
+                    )
             if valid_original_ranges and not any(
                 allowed_part == part and first_line >= allowed_first and last_line <= allowed_last
                 for allowed_part, allowed_first, allowed_last in valid_original_ranges
             ):
                 raise ValueError("Finding " + finding_id + " reviewed range is outside its original Finding source range.")
-            numbered = source_by_name[part]["numbered"]
             if first_line > last_line or last_line - first_line > 29 or any(
                 number not in numbered for number in range(first_line, last_line + 1)
             ):
@@ -1475,6 +1643,8 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
             reason_parts = []
             if unsupported_marker.group(1).strip():
                 reason_parts.append(unsupported_marker.group(1).strip())
+            if range_normalization_note:
+                reason_parts.append(range_normalization_note)
             for line in lines[1:]:
                 if quote_pattern.match(line):
                     continue
@@ -1506,7 +1676,7 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
                 raise ValueError("Finding " + finding_id + " quote ссылается на непереданный источник " + part)
             if original_parts and part not in original_parts and not original_range_invalid:
                 raise ValueError("Finding " + finding_id + " quote must remain in its originally cited PART file.")
-            quote = re.sub(r"\s+", " ", quote_matches[0].group(1).replace(chr(96), "")).strip().rstrip(".")
+            quote = contract_normalize_quote_presentation(quote_matches[0].group(1)).rstrip(".")
             if len(quote) < 20 or len(quote) > 500:
                 raise ValueError("Finding " + finding_id + " quote must contain 20–500 characters.")
             resolved_part, first_line, last_line = contract_resolve_quote_to_source(
@@ -1521,8 +1691,8 @@ def contract_normalize_finding_addendum_entries(entries, files, original_answer=
                 raise ValueError("Finding " + finding_id + " quote is outside its valid original source range.")
             numbered = source_by_name[part]["numbered"]
             exact_quote = " ".join(numbered[number] for number in range(first_line, last_line + 1)).strip()
-            model_quote = re.sub(r"\s+", " ", quote_matches[0].group(1).replace(chr(96), "")).strip().rstrip(".")
-            source_quote = re.sub(r"\s+", " ", exact_quote.replace(chr(96), "")).strip().rstrip(".")
+            model_quote = contract_normalize_quote_presentation(quote_matches[0].group(1)).rstrip(".")
+            source_quote = contract_normalize_quote_presentation(exact_quote).rstrip(".")
             if model_quote not in source_quote:
                 raise ValueError("Finding " + finding_id + " quote does not match the exact source excerpt.")
         else:
@@ -1669,18 +1839,19 @@ def contract_prompt_original_source_policy(original_prompt, finding_id, files):
     original_parts = list(dict.fromkeys(match.group(1) for match in citations))
     if not citations:
         return False, original_parts, available_parts
-    has_valid = False
+    has_valid = bool(citations)
     for citation in citations:
         part = citation.group(1)
         first, last = int(citation.group(2)), int(citation.group(3))
         numbered = available.get(part, set())
-        if (
+        if not (
             first <= last
             and first in numbered
             and last in numbered
             and all(number in numbered for number in range(first, last + 1))
+            and last - first + 1 <= 10
         ):
-            has_valid = True
+            has_valid = False
             break
     return (not has_valid), original_parts, available_parts
 
@@ -1716,18 +1887,19 @@ def contract_strip_invalid_finding_citations_from_retry_prompt(original_prompt, 
         citations = list(citation_pattern.finditer(block))
         if not citations:
             continue
-        has_valid_local_locator = False
+        has_valid_local_locator = bool(citations)
         for citation in citations:
             part = citation.group(1)
             first, last = int(citation.group(2)), int(citation.group(3))
             numbered = available.get(part, set())
-            if (
+            if not (
                 first <= last
                 and first in numbered
                 and last in numbered
                 and all(number in numbered for number in range(first, last + 1))
+                and last - first + 1 <= 10
             ):
-                has_valid_local_locator = True
+                has_valid_local_locator = False
                 break
         if not has_valid_local_locator:
             block = citation_pattern.sub("[INVALID ORIGINAL LOCATOR REMOVED]", block)
@@ -1749,6 +1921,14 @@ def contract_finding_evidence_retry_prompt(original_prompt, previous_answer, fin
         )
         if invalid_original_range else original_prompt
     )
+    if invalid_original_range:
+        source_context_marker = "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:"
+        if source_context_marker in retry_source_prompt:
+            retry_source_prompt = (
+                retry_source_prompt.split(source_context_marker, 1)[0]
+                + source_context_marker
+                + "\n[INVALID ORIGINAL SOURCE CONTEXT REMOVED]"
+            )
     source_context_marker = "EXACT NUMBERED SOURCE LINES REFERENCED BY THE ORIGINAL FINDINGS:"
     original_source_context = (
         retry_source_prompt.split(source_context_marker, 1)[1]
@@ -1757,14 +1937,22 @@ def contract_finding_evidence_retry_prompt(original_prompt, previous_answer, fin
     if invalid_original_range:
         exact_source_context = ""
         range_policy = (
-            "Исходная ссылка этого Finding недействительна в локальной нумерации. Не повторяй её. "
+            "Исходная ссылка этого Finding недопустима: она отсутствует в локальной нумерации или превышает десять строк. Не повторяй её. "
             "Исправь привязку: выбери одну локальную ссылку из любого переданного PART-файла, который непосредственно подтверждает Finding. "
             "Доступные PART-файлы: " + ", ".join(available_parts) + ". "
             "Полные исходники этих PART-файлов уже включены в исходный запрос выше. "
         )
-        unsupported_range_policy = (
-            "Если Finding действительно не подтверждается, reviewed source range можно выбрать из любого переданного PART-файла. "
-        )
+        retained_original_parts = [part for part in original_parts if part in available_parts]
+        if retained_original_parts:
+            unsupported_range_policy = (
+                "Если Finding действительно не подтверждается, REVIEWED SOURCE RANGE обязан оставаться в исходном PART-файле "
+                + ", ".join(retained_original_parts)
+                + "; не переходи на соседний PART только потому, что исходный номер строки оказался недопустимым. "
+            )
+        else:
+            unsupported_range_policy = (
+                "Если Finding действительно не подтверждается, reviewed source range можно выбрать из любого переданного PART-файла. "
+            )
     elif original_parts:
         exact_source_context = contract_retry_source_context(original_source_context, files or [])
         range_policy = (
@@ -1793,15 +1981,19 @@ def contract_finding_evidence_retry_prompt(original_prompt, previous_answer, fin
         + "Верни ровно один раздел ## FINDING EVIDENCE ADDENDUM и ровно эти блоки в этом порядке: "
         + manifest + ". Первый заголовок должен быть ровно ### " + finding_ids[0]
         + "; остальные заголовки должны использовать соответствующий ID из списка. Не пиши ID: перед ID. "
-        + "Для подтверждённого Finding верни только одну локальную ссылку вида PART-NNN.md:ПЕРВАЯ-ПОСЛЕДНЯЯ на одну–десять последовательных строк. "
+        + "Для подтверждённого Finding верни ровно одну ссылку в формате PART-NNN.md:ПЕРВАЯ-ПОСЛЕДНЯЯ на одну–десять последовательных локальных строк. "
+        + "В блоке addendum должна быть ровно одна occurrence PART-NNN.md:range total: не пиши поле Ссылка:, Подтверждающий фрагмент, дополнительный диапазон или повтор ссылки. "
         + range_policy
         + "Выбирай только существующие нумерованные строки, которые непосредственно подтверждают утверждение; не включай заголовки, метаданные или пустые строки. "
-        + "Не возвращай поле PART:, ЦИТАТА, пересказ или текст доказательства: runner проверит диапазон, извлечёт точный исходный текст и сформирует дословную цитату сам. "
+        + "Не возвращай поле PART:, ЦИТАТА, пересказ или текст доказательства: runner проверит единственную ссылку, извлечёт точный исходный текст и сформирует дословную цитату сам. "
         + "Не объединяй несколько несмежных диапазонов и не выбирай больше десяти последовательных строк. "
         + "Если источник не подтверждает Finding, верни ровно две строки: UNSUPPORTED: <содержательная причина не короче 15 символов> "
         + "и REVIEWED SOURCE RANGE: PART-NNN.md:ПЕРВАЯ-ПОСЛЕДНЯЯ. Не возвращай одиночное UNSUPPORTED без причины. "
         + unsupported_range_policy
-        + "Reviewed source range не должен превышать тридцати последовательных локальных строк. "
+        + "Для UNSUPPORTED REVIEWED SOURCE RANGE допускает не более 30 последовательных локальных строк, а не весь PART-файл. "
+        + "Если исходная ссылка указывает на существующий PART, но её локальный диапазон неверен, для UNSUPPORTED используй тот же PART и его фактическую границу из LOCAL LINE MANIFEST. "
+        + "Не используй полный файл как reviewed range; выбери один узкий проверенный диапазон не длиннее тридцати строк. "
+        + "Пример: PART-005.md:0001-0110 недопустим; выбери только один реально проверенный диапазон не длиннее PART-005.md:0001-0030. "
         + "Не включай цитату или дополнительные PART-ссылки в текст причины. "
         + "Не создавай новые Findings, severity, выводы или решения владельца. Не возвращай SOURCE COVERAGE ADDENDUM или другие разделы. "
         + "\n\nОБЯЗАТЕЛЬНЫЕ FINDING ID В ПОРЯДКЕ ВЫВОДА: " + manifest + ".\n\n"
@@ -1879,6 +2071,7 @@ def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_
                     first in numbered
                     and last in numbered
                     and all(number in numbered for number in range(first, last + 1))
+                    and last - first + 1 <= 10
                 ):
                     has_valid_local_range = True
                     break
@@ -1886,6 +2079,20 @@ def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_
                 invalid_original_range_ids.append(finding_id)
 
         if invalid_original_range_ids:
+            # Remove overwide or otherwise invalid locators from the repair prompt.
+            # Keeping them visible anchors the model to the very range it must replace.
+            for finding_id in invalid_original_range_ids:
+                marker = "===== ORIGINAL FINDING: " + finding_id + " ====="
+                start = finding_context.find(marker)
+                if start < 0:
+                    continue
+                content_start = start + len(marker)
+                next_start = finding_context.find("===== ORIGINAL FINDING:", content_start)
+                end = next_start if next_start >= 0 else len(finding_context)
+                block = finding_context[content_start:end]
+                block = original_citation_pattern.sub("[INVALID ORIGINAL LOCATOR REMOVED]", block)
+                finding_context = finding_context[:content_start] + block + finding_context[end:]
+
             # If every original citation for a Finding is invalid in local
             # PART numbering, provide all source PARTs so the model can repair
             # a wrong part mapping rather than being trapped in the bad file.
@@ -1916,7 +2123,10 @@ def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_
             for name in ordered_names
         )
     )
-    targeted_source_context = contract_retry_source_context(finding_context, files) if finding_context else ""
+    targeted_source_context = (
+        contract_retry_source_context(finding_context, files)
+        if finding_context and not invalid_original_range_ids else ""
+    )
     if finding_ids:
         finding_manifest = ", ".join(finding_ids)
         request = (
@@ -1931,7 +2141,7 @@ def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_
             "Для каждого подтверждённого Finding укажи ровно одну локальную ссылку вида PART-NNN.md:ПЕРВАЯ-ПОСЛЕДНЯЯ на одну–десять последовательных строк. "
             + (
                 "Для Finding ID " + ", ".join(invalid_original_range_ids)
-                + " исходная ссылка не существует в локальной нумерации. Исправь привязку: выбери подтверждающий диапазон из любого переданного PART-файла; "
+                + " исходная ссылка отсутствует в локальной нумерации или превышает десять строк. Исправь привязку: выбери подтверждающий диапазон из любого переданного PART-файла; "
                 + "не повторяй ошибочную ссылку. Доступные PART-файлы: " + ", ".join(ordered_names) + ". "
                 if invalid_original_range_ids else
                 "Диапазон должен находиться в том же PART-файле и внутри исходного диапазона этого Finding. "
@@ -1949,7 +2159,8 @@ def contract_evidence_repair_prompt(finding_ids, missing_parts, files, original_
                 if invalid_original_range_ids else
                 "Reviewed source range должен оставаться внутри исходной ссылки этого Finding. "
             )
-            + "Диапазон проверки не должен превышать тридцати последовательных локальных строк. "
+            + "Для UNSUPPORTED REVIEWED SOURCE RANGE допускает не более 30 последовательных локальных строк, а не весь PART-файл. "
+            + "Пример: PART-005.md:0001-0110 недопустим; выбери только один реально проверенный диапазон не длиннее PART-005.md:0001-0030. "
             + "Это фиксирует отсутствие доказательства, а не подтверждает исходное утверждение. "
             "Не создавай новые Findings, severity, выводы или решения владельца. "
             "Не возвращай SOURCE COVERAGE ADDENDUM и никакие другие разделы.\n\n"
@@ -2041,7 +2252,7 @@ def contract_normalize_source_coverage_entries(entries, files):
                 raise ValueError("Заголовок и citation source coverage указывают на разные PART-файлы.")
             first, last = int(citation.group(2)), int(citation.group(3))
         else:
-            quote = re.sub(r"\s+", " ", quotes[0].group(1).replace(chr(96), "")).strip().rstrip(".")
+            quote = contract_normalize_quote_presentation(quotes[0].group(1)).rstrip(".")
             if len(quote) < 20:
                 raise ValueError("Source coverage для " + part + " содержит слишком короткую цитату.")
             try:
@@ -2494,6 +2705,7 @@ def main():
             print("TRIGGER=IGNORED")
             return
         number = dispatch_context["issue_number"]
+        root_issue_number = dispatch_context["root_issue_number"]
         root_run_id = str(dispatch_context["root_run_id"])
         auto_continue = True
         trigger = "dispatch-" + str(dispatch_context["parent_run_id"]) + "-" + str(number)
@@ -2506,8 +2718,9 @@ def main():
         number = issue.get("number")
         if not number:
             raise ValueError("Не найден номер Issue.")
-        root_run_id = os.environ.get("GITHUB_RUN_ID", "") if int(number) == 3 else ""
-        auto_continue = int(number) == 3
+        root_issue_number = int(number) if int(number) in CONTRACT_BATCH_NEXT else 0
+        root_run_id = os.environ.get("GITHUB_RUN_ID", "") if root_issue_number else ""
+        auto_continue = bool(root_issue_number)
         trigger = str((event.get("comment") or {}).get("id")
                       or str(issue.get("id") or number) + "-" + str(issue.get("updated_at", "")))
     if not token:
@@ -3073,7 +3286,7 @@ def main():
         next_issue = contract_batch_next_issue(number)
         if next_issue is not None:
             dispatch_contract_workflow(
-                repo, token, next_issue, root_run_id, run_id, number
+                repo, token, next_issue, root_issue_number, root_run_id, run_id, number
             )
             print(
                 "CONTRACT_CONTINUATION=DISPATCHED; "
