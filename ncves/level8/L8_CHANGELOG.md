@@ -14,3 +14,13 @@ Append-only. Never rewrite a historical entry; corrections are new linked entrie
 - Preserved the no-real-contract-selection boundary; use synthetic fixtures until explicit owner selection.
 - No application source code, frozen register, canonical contract, main branch, ruleset, secrets, production credentials or trust settings were modified.
 - Publication commit and exact read-back receipt are recorded in a subsequent append-only publication receipt.
+
+## 2026-12-20 — L8-CHANGE-002 — Upstream baseline and 85/84 reconciliation
+
+- Merged current Level-4 candidate source SHA e3bcb669516a0c0baffee960bd1f73497ffce58f into the Level 8 feature branch.
+- Reconciled the earlier Run #322 failure against commits c17e173, e1da5f5 and e3bcb669.
+- Run #325 passed Levels 1, 2 and 3 at 250/250 on exact SHA e3bcb669; source pins 72/72.
+- Preserved that Auditor trust remains BLOCKED_NO_VERIFIABLE_TRUST_ROOT and independent semantic verdicts remain 0/250.
+- Mapped 84 general SUT cases and the separately tracked NCVES-RM-DEP-01 case.
+- Confirmed all 85 SUT rows in frozen register v0.3.2 have independent_oracle_required=true; DEP-01 is not excluded from independent review.
+- Preserved the historical target 84 and 85 register flags; final acceptance denominator requires owner clarification.

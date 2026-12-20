@@ -1,0 +1,45 @@
+{
+  "schema_version": "0.1.0",
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "revision": "0.2",
+  "defects": [
+    {
+      "id": "L8-DEF-001",
+      "status": "RESOLVED_ENGINEERING_VERIFIED_INDEPENDENT_REVIEW_PENDING",
+      "title": "Level-3 one-case failure on SHA 8b9fcc",
+      "historical_sha": "8b9fcc966409a896888649954861f8577fd90204",
+      "resolution_sha": "e3bcb669516a0c0baffee960bd1f73497ffce58f",
+      "resolution_commits": [
+        "c17e173f1a0492f7f63dd8b4116b355baf415d6e",
+        "e1da5f5a4348795dc88d96d0f46275a043be4a36",
+        "e3bcb669516a0c0baffee960bd1f73497ffce58f"
+      ],
+      "resolution": "Corrected DEP-01 authority-blocked boundary and source-pin category/count.",
+      "verification": "Run #325: Level 3 250/250 PASS; source pins 72/72.",
+      "independent_retest": "PENDING",
+      "evidence": "EV-030"
+    },
+    {
+      "id": "L8-DEF-002",
+      "status": "BLOCKED_EXTERNAL_PROVISIONING",
+      "severity": "CRITICAL",
+      "title": "Production Auditor trust root and separate evidence registry unavailable",
+      "evidence": "EV-030",
+      "required_action": "Owner-controlled provisioning and independent verification."
+    },
+    {
+      "id": "L8-DEF-003",
+      "status": "PARTIALLY_REMEDIATED",
+      "severity": "HIGH",
+      "title": "Main ruleset lacks required status checks and additional review controls",
+      "evidence": "EV-028",
+      "required_action": "Owner-authorized policy decision and effective settings read-back."
+    }
+  ],
+  "accounting_issue": {
+    "id": "L8-ACC-001",
+    "status": "REQUIRES_OWNER_DECISION",
+    "title": "84 SUT target versus 85 explicit independent_oracle_required flags",
+    "finding": "DEP-01 is separately tracked as execution-pass-pending-independent but is not excluded from independent review."
+  }
+}

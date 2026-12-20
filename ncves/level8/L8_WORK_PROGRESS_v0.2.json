@@ -1,0 +1,85 @@
+{
+  "schema_version": "0.1.0",
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "revision": "0.2",
+  "status": "L8_DEVELOPMENT_IN_PROGRESS_DEPENDENCIES_BLOCKED",
+  "baseline": {
+    "branch": "engineering/ncves-audit015-f022-f023-level4-20261220",
+    "commit_sha": "e3bcb669516a0c0baffee960bd1f73497ffce58f"
+  },
+  "l8_branch": "engineering/ncves-l8-autonomous-contract-research-20261220",
+  "completed_phases": [
+    1,
+    2,
+    3
+  ],
+  "active_phase": 4,
+  "next_authorized_task": "L8-WP-003",
+  "work_packages": [
+    {
+      "id": "L8-WP-001",
+      "title": "Foundation baseline and reconciliation",
+      "status": "COMPLETED",
+      "publication_commit": "e7365e80f0f1df731cc19ff2e9e62ebb0bf1c3f5"
+    },
+    {
+      "id": "L8-WP-002",
+      "title": "Capability gap/dependency analysis",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "L8-WP-003",
+      "title": "Security threat model and trust boundaries",
+      "status": "READY"
+    },
+    {
+      "id": "L8-WP-004",
+      "title": "Architecture and versioned data contracts",
+      "status": "PENDING"
+    },
+    {
+      "id": "L8-WP-005",
+      "title": "Ingestion and extraction vertical slice",
+      "status": "PENDING"
+    },
+    {
+      "id": "L8-WP-006",
+      "title": "Registry and graph extension",
+      "status": "PENDING"
+    },
+    {
+      "id": "L8-WP-007",
+      "title": "Contradiction and research orchestration",
+      "status": "PENDING"
+    },
+    {
+      "id": "L8-WP-008",
+      "title": "Work packages, lifecycle, invalidation and recovery",
+      "status": "PENDING"
+    },
+    {
+      "id": "L8-WP-009",
+      "title": "Capacity and adversarial validation",
+      "status": "PENDING"
+    },
+    {
+      "id": "L8-WP-010",
+      "title": "Independent audit and owner acceptance",
+      "status": "BLOCKED_FOUNDATION_TRUST_AND_LEVEL4"
+    }
+  ],
+  "baseline_reconciliation": {
+    "previous_sha": "8b9fcc966409a896888649954861f8577fd90204",
+    "current_sha": "e3bcb669516a0c0baffee960bd1f73497ffce58f",
+    "run_id": "50592984764",
+    "level1_3": "250/250 PASS",
+    "independent_semantic_verdicts": 0,
+    "owner_acceptance": "NOT_GRANTED"
+  },
+  "no_claims": [
+    "No Level 8 implementation completed.",
+    "No real contract ingested.",
+    "No capacity benchmark executed.",
+    "No independent Level 8 audit."
+  ]
+}
