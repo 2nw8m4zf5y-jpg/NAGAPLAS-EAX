@@ -365,3 +365,16 @@
 - `DONE` requires the item’s own acceptance condition, exact artifact identity, actual procedure/result, evidence reference and limitations. CI success alone is not a blanket A–Z completion result.
 - No `main` branch, PR merge, release or production setting was changed by this ledger update.
 
+
+
+### 2026-12-20 — NCVES Level-4 current-turn evidence refresh
+
+- Exact candidate: `2be636b87f8a2c37831b79cf49a2c0683376971f`; branch `engineering/ncves-audit015-f022-f023-level4-20261220`; PR #211 remains OPEN / DRAFT / UNMERGED.
+- Exact-SHA workflow Run #317: `50590137507`, job `156102065933`, SUCCESS. Artifact `17351261808`, 1867978 bytes, SHA-256 `d672ec2afbc3bcb5d148a8d67e2639d796dd3c49c63bc7bf6ad57e7ad265fc05`, 829 ZIP entries. Artifact was downloaded and re-hashed against GitHub metadata.
+- Active execution manifest: v2.60, Git blob `8e798b364a73f4b3e63b369c82e9a2fd046ab731`. F-022 adversarial API tests: 31/31 PASS; all 31 individual evidence self-hashes and summary references verified. F022 test and implementation blob pins match the current branch source.
+- Level 2 replay: 250/250 PASS; 250/250 case-evidence hashes and 250/250 fixture hashes independently rechecked from the downloaded artifact. Level 3 boundary checks: 250/250 PASS; source pins 71/71.
+- These are Engineering/CI and artifact-integrity results. Independent semantic oracle verdicts remain 0/250; locator semantic verdicts 0/17; production Auditor trust root and external evidence registry remain unprovisioned; Owner acceptance remains NOT GRANTED.
+- F-031 redirect-origin guard, F-033 rejected-response closure and F-034 manifest identity regression are recorded in the successor findings register. F-024's active-manifest binding correction is retested on Run #317.
+- F-023 read-back: ruleset #30025420 is ACTIVE and targets the default branch plus `refs/heads/main`; it requires one PR approval, dismisses stale approvals, resolves review threads, blocks deletion and non-fast-forward updates, and has no bypass actors. It does **not** configure required status checks; last-push approval and Code Owner review are disabled. The `NCVES required PR validation` check passed on Run #10 but is not required by the ruleset. F-023 therefore remains PARTIAL, not closed.
+- Canonical A–Z reconciliation: 306/306 IDs and exact wording; 24 DONE, 2 IMPLEMENTED_NOT_VERIFIED, 3 BLOCKED, 277 NOT_STARTED, 0 NOT_APPLICABLE. No item state transition is claimed in this batch.
+- No changes were made to `main`, no PR was merged, and no production trust material or secrets were provisioned.

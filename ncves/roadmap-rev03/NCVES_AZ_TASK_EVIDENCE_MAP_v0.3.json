@@ -1,0 +1,200 @@
+{
+  "canonical_item_count": 306,
+  "items_exercised": {
+    "D": [
+      "D05",
+      "D06",
+      "D07",
+      "D08",
+      "D10"
+    ],
+    "E": [
+      "E01",
+      "E02",
+      "E07",
+      "E08",
+      "E09",
+      "E13",
+      "E14",
+      "E15",
+      "E16"
+    ],
+    "F": [
+      "F03",
+      "F04",
+      "F06",
+      "F07",
+      "F09",
+      "F12"
+    ],
+    "G": [
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G12",
+      "G13",
+      "G14",
+      "G15"
+    ],
+    "P": [
+      "P01",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09"
+    ],
+    "Q": [
+      "Q03",
+      "Q04",
+      "Q05",
+      "Q07",
+      "Q08",
+      "Q09"
+    ],
+    "R": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R07",
+      "R08",
+      "R09",
+      "R10",
+      "R11",
+      "R12"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S03",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10"
+    ],
+    "T": [
+      "T01",
+      "T02",
+      "T03",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "U": [
+      "U01",
+      "U02",
+      "U03",
+      "U08",
+      "U09"
+    ],
+    "V": [
+      "V01",
+      "V03",
+      "V05",
+      "V06",
+      "V07",
+      "V08",
+      "V09",
+      "V10"
+    ],
+    "W": [
+      "W02",
+      "W03",
+      "W04",
+      "W05",
+      "W06",
+      "W07",
+      "W08",
+      "W09",
+      "W10"
+    ],
+    "X": [
+      "X01",
+      "X03",
+      "X04",
+      "X05",
+      "X06",
+      "X07",
+      "X10",
+      "X11",
+      "X12",
+      "X14",
+      "X15"
+    ],
+    "Y": [
+      "Y01",
+      "Y02",
+      "Y03",
+      "Y04",
+      "Y05",
+      "Y06",
+      "Y07",
+      "Y08",
+      "Y09",
+      "Y10"
+    ]
+  },
+  "blocked_or_not_exercised": {
+    "H02": "No workflow-dispatch action is exposed by the current connected tool inventory; push-triggered CI is not workflow_dispatch.",
+    "H03": "Fresh-session workflow-dispatch capability cannot be demonstrated without an exposed dispatch action.",
+    "I01-I12": "Native C++/CMake/CTest/Kotlin/Android/APK acceptance was outside this NCVES Python workflow.",
+    "F023": "Ruleset 30025420 is active but no required status checks are configured; last-push approval and Code Owner review are disabled. Full effective policy remains incomplete.",
+    "production_trust": "No independently provisioned Auditor trust root, external evidence registry or monotonic checkpoint."
+  },
+  "operational_ledger_persistence": {
+    "status": "VERIFIED_RECONCILED",
+    "path": "docs/engineering/assistant-completion-status.md",
+    "canonical_item_count": 306,
+    "ledger_rows": 306,
+    "unique_ids": 306,
+    "missing_ids": 0,
+    "extra_ids": 0,
+    "wording_mismatches": 0,
+    "ledger_blob_sha": "1c930da53fc4f0e88a83add78389e5279b0d91ed",
+    "baseline_release": "0.3.25",
+    "embedded_snapshot_checkpoint": "0.3.8",
+    "state_counts": {
+      "DONE": 24,
+      "IMPLEMENTED_NOT_VERIFIED": 2,
+      "BLOCKED": 3,
+      "NOT_STARTED": 277,
+      "NOT_APPLICABLE": 0
+    },
+    "state_transitions_in_this_batch": 0,
+    "note": "Exact canonical IDs and wording reconciled against the installed 306-item a-z-program.md; existing states preserved. Prior baseline hash was not recomputed in this turn."
+  },
+  "revision": "0.3",
+  "predecessor": {
+    "path": "ncves/roadmap-rev03/NCVES_AZ_TASK_EVIDENCE_MAP_v0.2.json",
+    "blob_sha": "9b0c0af5aa7d545fa2173b98d729c4a636559ae2",
+    "revision": "0.2"
+  },
+  "latest_evidence": {
+    "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+    "branch": "engineering/ncves-audit015-f022-f023-level4-20261220",
+    "commit_sha": "2be636b87f8a2c37831b79cf49a2c0683376971f",
+    "workflow_run_id": "50590137507",
+    "run_number": 317,
+    "artifact_id": "17351261808",
+    "artifact_sha256": "d672ec2afbc3bcb5d148a8d67e2639d796dd3c49c63bc7bf6ad57e7ad265fc05",
+    "manifest_revision": "2.60",
+    "manifest_blob_sha": "8e798b364a73f4b3e63b369c82e9a2fd046ab731",
+    "f022_tests": "31/31 PASS",
+    "level2": "250/250 PASS",
+    "level3": "250/250 PASS",
+    "source_pins": "71/71 PASS",
+    "independent_semantic_acceptance": "0/250",
+    "locator_semantic_verdicts": "0/17"
+  }
+}
