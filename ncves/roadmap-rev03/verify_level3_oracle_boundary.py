@@ -185,6 +185,28 @@ def validate_source_capture(observation: dict[str, Any]) -> list[str]:
         errors.append("source independent verification is not pending Auditor")
     return errors
 
+def validate_engineering_reference_oracle(row: dict[str, Any], oracle: Any) -> list[str]:
+    """Validate graph correctness separately from unauthenticated owner authority."""
+    errors: list[str] = []
+    if not isinstance(oracle, dict):
+        return ["engineering reference oracle result is not an object"]
+    if row.get("oracle_decision") != "BLOCKED" or oracle.get("decision") != "BLOCKED":
+        errors.append("engineering reference oracle must remain BLOCKED without authenticated owner authority")
+    if oracle.get("graph_verdict") != "PASS":
+        errors.append("engineering reference graph verdict is not PASS")
+    if oracle.get("owner_authority_authenticated") is not False:
+        errors.append("engineering oracle incorrectly authenticates owner authority")
+    if "OWNER_AUTHORITY_NOT_AUTHENTICATED" not in oracle.get("authority_gaps", []):
+        errors.append("engineering oracle omits the owner-authority blocker")
+    if oracle.get("owner_decision_content_verified") is not True:
+        errors.append("pinned owner-decision content integrity is not verified")
+    if not oracle.get("common_mode_risks"):
+        errors.append("engineering oracle common-mode risks are not recorded")
+    if row.get("independent_verification") is None or "NOT VERIFIED" not in str(row.get("independent_verification")):
+        errors.append("engineering reference result was promoted to independent verification")
+    return errors
+
+
 def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_path: Path,
            level2_path: Path, locator_path: Path, output_path: Path) -> dict[str, Any]:
     report_bytes = report_path.read_bytes()
@@ -253,6 +275,8 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
     control_safe_state_count = 0
     source_structural_count = 0
     engineering_reference_count = 0
+    engineering_reference_blocked_count = 0
+    engineering_reference_graph_pass_count = 0
     oracle_results: list[dict[str, Any]] = []
     case_results = []
     failures = []
@@ -312,14 +336,11 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
             if oracle_status == "ENGINEERING_REFERENCE_EXECUTED":
                 engineering_reference_count += 1
                 oracle = evidence.get("oracle_result") or {}
-                if row.get("oracle_decision") != "PASS" or oracle.get("decision") != "PASS":
-                    case_errors.append("engineering reference oracle result is not PASS")
-                if oracle.get("owner_authority_authenticated") is not False:
-                    case_errors.append("engineering oracle incorrectly authenticates owner authority")
-                if not oracle.get("common_mode_risks"):
-                    case_errors.append("engineering oracle common-mode risks are not recorded")
-                if row.get("independent_verification") is None or "NOT VERIFIED" not in str(row.get("independent_verification")):
-                    case_errors.append("engineering reference result was promoted to independent verification")
+                case_errors.extend(validate_engineering_reference_oracle(row, oracle))
+                if oracle.get("decision") == "BLOCKED":
+                    engineering_reference_blocked_count += 1
+                if oracle.get("graph_verdict") == "PASS":
+                    engineering_reference_graph_pass_count += 1
             elif oracle_status != "NOT_REGISTERED" or row.get("oracle_decision") is not None:
                 case_errors.append("SUT case without registered oracle has inconsistent status")
             methods = observation.get("method_results", [])
@@ -343,6 +364,9 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
             "test_id": test_id,
             "execution_class": execution_class,
             "oracle_status": oracle_status,
+            "oracle_decision": row.get("oracle_decision"),
+            "oracle_graph_verdict": (evidence.get("oracle_result") or {}).get("graph_verdict") if isinstance(evidence.get("oracle_result"), dict) else None,
+            "owner_authority_authenticated": (evidence.get("oracle_result") or {}).get("owner_authority_authenticated") if isinstance(evidence.get("oracle_result"), dict) else None,
             "level3_boundary": "PASS" if not case_errors else "FAIL",
             "errors": case_errors,
         }
@@ -441,6 +465,8 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
         "control_safe_state_observations": control_safe_state_count,
         "source_structural_analyses": source_structural_count,
         "engineering_reference_oracle_count": engineering_reference_count,
+        "engineering_reference_oracle_blocked_count": engineering_reference_blocked_count,
+        "engineering_reference_graph_pass_count": engineering_reference_graph_pass_count,
         "locator_claims": len(locator_rows),
         "locator_independent_semantic_verdicts": locator_summary.get("independent_semantic_support_verified"),
         "locator_auditor_dispositions_pending": locator_summary.get("auditor_disposition_pending"),

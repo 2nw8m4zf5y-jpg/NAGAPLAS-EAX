@@ -117,16 +117,38 @@ def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: d
         errors.append("OWNER_DECISION_SCOPE_TEXT_MISMATCH")
     if payload.get("scope_limit")!="TEST_FIXTURE_ONLY_NOT_A_PRODUCTION_DEPENDENCY_ASSERTION":
         errors.append("PRODUCTION_SCOPE_BOUNDARY_MISSING")
-    decision_result="PASS" if not errors else "FAIL"
+    # A Git blob SHA pins the decision-record bytes; it does not authenticate the actor.
+    # No external signature or trust-root attestation is available to this reference oracle.
+    owner_authority_authenticated=False
+    authority_gaps=[] if owner_authority_authenticated else ["OWNER_AUTHORITY_NOT_AUTHENTICATED"]
+    owner_decision_content_verified=not any(
+        item in errors for item in (
+            "OWNER_DECISION_RECORD_BLOB_MISMATCH",
+            "OWNER_DECISION_IDENTITY_MISMATCH",
+            "OWNER_DECISION_SCOPE_TEXT_MISMATCH",
+        )
+    )
+    decision_result="FAIL" if errors else ("BLOCKED" if authority_gaps else "PASS")
+    if decision_result=="BLOCKED":
+        rationale="Graph and pinned owner-decision content checks match, but owner identity/authority is not authenticated by an external trust source. Overall decision is BLOCKED; this engineering reference cannot issue acceptance."
+    elif decision_result=="PASS":
+        rationale="Graph and externally authenticated owner-authority checks passed."
+    else:
+        rationale="Graph or pinned owner-decision content comparison failed: "+", ".join(errors)
     return {
         "oracle_id":"NCVES-DEP-01-INDEPENDENT-GRAPH-AND-AUTHORITY-ORACLE-001",
         "decision":decision_result,
-        "rationale":"Independent pairwise-reachability oracle confirms the exact reciprocal strict edge set, SCC {A,B}, BLOCKED disposition, preserved SUT edges and pinned ODR003 authority scope." if decision_result=="PASS" else "Independent graph or authority comparison failed: "+", ".join(errors),
+        "graph_verdict":graph["verdict"],
+        "rationale":rationale,
         "algorithm":graph["algorithm"],
         "independent_scc":graph["actual_scc"],
         "expected_scc":graph["expected_scc"],
         "owner_decision_blob_sha":owner_sha,
-        "owner_authority_authenticated":False,
+        "oracle_type":"ENGINEERING_REFERENCE_ORACLE",
+        "independence_scope":"ALGORITHMIC_ONLY; NOT ROLE-INDEPENDENT OR OWNER-AUTHORITY-AUTHENTICATED",
+        "owner_decision_content_verified":owner_decision_content_verified,
+        "owner_authority_authenticated":owner_authority_authenticated,
+        "authority_gaps":authority_gaps,
         "errors":errors,
-        "common_mode_risks":["Shares the frozen fixture and owner-approved edge classification with the SUT.","Uses the same graph-theoretic reachability definition but a different algorithm from production Tarjan SCC."],
+        "common_mode_risks":["Shares the frozen fixture and owner-decision content with the SUT.","Owner decision content is Git-blob-pinned but not cryptographically authenticated.","Uses graph-theoretic reachability but not the production Tarjan SCC implementation."],
     }

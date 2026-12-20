@@ -1,13 +1,12 @@
 import unittest
+from github_oidc_context import HostContextCapability, validate_report_context_binding
 from verify_level2_artifact_replay import (
     compare_expected_subset,
     git_blob_sha,
     validate_manifest_identity,
     validate_fixture_authority_binding,
     validate_evidence_execution_context,
-    validate_report_execution_context,
-    validate_host_context_shape,
-    host_context_from_environment,
+    validate_context_shape,
     validate_acceptance_mode,
     verify,
 )
@@ -127,19 +126,33 @@ class Level2ExpectedObservationReplayTests(unittest.TestCase):
         expected = {key: report["execution_context"][key] for key in
                     ("repository", "ref", "ref_name", "commit_sha", "host_run_id", "run_attempt")}
         report["execution_context"]["host_run_id"] = "999"
-        errors = validate_report_execution_context(report, expected)
-        self.assertTrue(any("host_run_id differs from actual host workflow run" in item for item in errors))
+        capability = HostContextCapability(
+            repository=expected["repository"], ref=expected["ref"], ref_name=expected["ref_name"],
+            commit_sha=expected["commit_sha"], host_run_id=expected["host_run_id"],
+            run_attempt=expected["run_attempt"], workflow_ref="owner/repo/.github/workflows/test.yml@refs/heads/branch",
+            workflow_sha=expected["commit_sha"], repository_id="test-repository-id",
+            event_name="push", token_sha256="0" * 64, jti="test-only-capability",
+        )
+        errors = validate_report_context_binding(report["execution_context"], capability)
+        self.assertTrue(any("host_run_id differs from authenticated GitHub Actions host" in item for item in errors))
 
     def test_f018_rejects_missing_expected_host_context(self):
         _, _, report = self._execution_case()
-        errors = validate_report_execution_context(report, {})
+        errors = validate_context_shape({})
         self.assertEqual(len(errors), 6)
 
     def test_f018_accepts_exact_report_host_context(self):
         _, _, report = self._execution_case()
         expected = {key: report["execution_context"][key] for key in
                     ("repository", "ref", "ref_name", "commit_sha", "host_run_id", "run_attempt")}
-        self.assertEqual(validate_report_execution_context(report, expected), [])
+        capability = HostContextCapability(
+            repository=expected["repository"], ref=expected["ref"], ref_name=expected["ref_name"],
+            commit_sha=expected["commit_sha"], host_run_id=expected["host_run_id"],
+            run_attempt=expected["run_attempt"], workflow_ref="owner/repo/.github/workflows/test.yml@refs/heads/branch",
+            workflow_sha=expected["commit_sha"], repository_id="test-repository-id",
+            event_name="push", token_sha256="0" * 64, jti="test-only-capability",
+        )
+        self.assertEqual(validate_report_context_binding(report["execution_context"], capability), [])
 
     def test_f018_rejects_missing_report_source_or_run_identity(self):
         row, evidence, report = self._execution_case()
@@ -149,98 +162,42 @@ class Level2ExpectedObservationReplayTests(unittest.TestCase):
 
 
 
-class F019HostContextFailClosedTests(unittest.TestCase):
-    def _case(self):
-        context = {"repository": "owner/repo", "ref": "refs/heads/branch", "ref_name": "branch",
-                   "commit_sha": "1" * 40, "host_run_id": "123", "run_attempt": "1"}
-        return context, {"execution_context": dict(context)}
+class F019HostContextShapeTests(unittest.TestCase):
+    def _context(self):
+        return {"repository": "owner/repo", "ref": "refs/heads/branch", "ref_name": "branch",
+                "commit_sha": "1" * 40, "host_run_id": "123", "run_attempt": "1"}
 
-    def test_f019_t01_none_expected_host_context_is_rejected(self):
-        _, report = self._case()
-        self.assertTrue(validate_report_execution_context(report, None))
+    def test_f019_complete_context_shape_is_valid(self):
+        self.assertEqual(validate_context_shape(self._context()), [])
 
-    def test_f019_t02_missing_repository_is_rejected(self):
-        context, report = self._case(); del context["repository"]
-        self.assertTrue(any("repository" in e for e in validate_report_execution_context(report, context)))
+    def test_f019_missing_context_is_rejected(self):
+        self.assertTrue(validate_context_shape(None))
 
-    def test_f019_t03_missing_ref_is_rejected(self):
-        context, report = self._case(); del context["ref"]
-        self.assertTrue(any("ref" in e for e in validate_report_execution_context(report, context)))
+    def test_f019_each_missing_field_is_rejected(self):
+        for field in ("repository", "ref", "ref_name", "commit_sha", "host_run_id", "run_attempt"):
+            with self.subTest(field=field):
+                context = self._context()
+                del context[field]
+                self.assertTrue(any(field in error for error in validate_context_shape(context)))
 
-    def test_f019_t04_missing_ref_name_is_rejected(self):
-        context, report = self._case(); del context["ref_name"]
-        self.assertTrue(any("ref_name" in e for e in validate_report_execution_context(report, context)))
+    def test_f019_malformed_identifiers_are_rejected(self):
+        context = self._context()
+        context.update(commit_sha="not-a-sha", host_run_id="0", run_attempt="attempt")
+        errors = validate_context_shape(context)
+        self.assertTrue(any("commit_sha is malformed" in error for error in errors))
+        self.assertTrue(any("host_run_id is malformed" in error for error in errors))
+        self.assertTrue(any("run_attempt is malformed" in error for error in errors))
 
-    def test_f019_t05_missing_commit_sha_is_rejected(self):
-        context, report = self._case(); del context["commit_sha"]
-        self.assertTrue(any("commit_sha" in e for e in validate_report_execution_context(report, context)))
+    def test_f019_ref_and_ref_name_inconsistency_is_rejected(self):
+        context = self._context()
+        context["ref_name"] = "another-branch"
+        self.assertTrue(any("ref_name does not match" in error for error in validate_context_shape(context)))
 
-    def test_f019_t06_missing_host_run_id_is_rejected(self):
-        context, report = self._case(); del context["host_run_id"]
-        self.assertTrue(any("host_run_id" in e for e in validate_report_execution_context(report, context)))
+    def test_f019_non_acceptance_is_explicit_and_default_mode_is_non_acceptance(self):
+        validate_acceptance_mode("NON_ACCEPTANCE")
+        import inspect
+        self.assertEqual(inspect.signature(verify).parameters["acceptance_mode"].default, "NON_ACCEPTANCE")
 
-    def test_f019_t07_missing_run_attempt_is_rejected(self):
-        context, report = self._case(); del context["run_attempt"]
-        self.assertTrue(any("run_attempt" in e for e in validate_report_execution_context(report, context)))
-
-    def test_f019_t08_stale_commit_sha_is_rejected(self):
-        context, report = self._case(); context["commit_sha"] = "2" * 40
-        self.assertTrue(any("commit_sha differs" in e for e in validate_report_execution_context(report, context)))
-
-    def test_f019_t09_stale_host_run_id_is_rejected(self):
-        context, report = self._case(); context["host_run_id"] = "999"
-        self.assertTrue(any("host_run_id differs" in e for e in validate_report_execution_context(report, context)))
-
-    def test_f019_t10_stale_run_attempt_is_rejected(self):
-        context, report = self._case(); context["run_attempt"] = "2"
-        self.assertTrue(any("run_attempt differs" in e for e in validate_report_execution_context(report, context)))
-
-    def test_f019_t11_repository_and_ref_mismatch_are_rejected(self):
-        context, report = self._case()
-        context.update(repository="other/repo", ref="refs/heads/other", ref_name="other")
-        errors = validate_report_execution_context(report, context)
-        self.assertTrue(any("repository differs" in e for e in errors))
-        self.assertTrue(any("ref differs" in e for e in errors))
-
-    def test_f019_t12_exact_complete_host_context_is_accepted(self):
-        context, report = self._case()
-        self.assertEqual(validate_report_execution_context(report, context), [])
-
-    def test_f019_t13_non_acceptance_mode_cannot_produce_level2_pass(self):
-        context, report = self._case()
-        with self.assertRaisesRegex(ValueError, "prohibited"):
-            validate_acceptance_mode("NON_ACCEPTANCE")
-        self.assertTrue(validate_report_execution_context(report, context, "NON_ACCEPTANCE"))
-        with self.assertRaisesRegex(ValueError, "prohibited"):
-            verify(None, None, None, None, None, None,
-                   expected_host_context=context, acceptance_mode="NON_ACCEPTANCE")
-
-    def test_f019_t14_ci_entry_point_missing_host_environment_fails_closed(self):
-        with self.assertRaisesRegex(ValueError, "missing"):
-            host_context_from_environment({})
-
-    def test_f019_t15_exact_host_context_and_complete_evidence_are_accepted(self):
-        context, report = self._case()
-        row = {"run_id": "functional-1", "execution_id": "functional-1-case"}
-        report["run_id"] = "functional-1"
-        report["execution_context"]["run_id"] = "functional-1"
-        evidence = {"run_id": "functional-1", "baseline_commit_sha": context["commit_sha"],
-                    "execution_context": {**context, "run_id": "functional-1",
-                                          "execution_id": "functional-1-case"}}
-        self.assertEqual(validate_report_execution_context(report, context), [])
-        self.assertEqual(validate_evidence_execution_context(row, evidence, report), [])
-
-    def test_f019_rejects_malformed_host_identifiers(self):
-        context, report = self._case()
-        context.update(commit_sha="not-a-sha", host_run_id="0", run_attempt="attempt-one")
-        errors = validate_report_execution_context(report, context)
-        self.assertTrue(any("commit_sha is malformed" in e for e in errors))
-        self.assertTrue(any("host_run_id is malformed" in e for e in errors))
-        self.assertTrue(any("run_attempt is malformed" in e for e in errors))
-
-    def test_f019_rejects_ref_and_ref_name_inconsistency(self):
-        context, report = self._case(); context["ref_name"] = "another-branch"
-        self.assertTrue(any("ref_name does not match" in e for e in validate_report_execution_context(report, context)))
 
 if __name__ == "__main__":
     unittest.main()

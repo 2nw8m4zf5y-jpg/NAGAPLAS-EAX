@@ -18,6 +18,7 @@ on:
       - engineering/ncves-audit013-remediation-20261219
       - engineering/ncves-level4-f018-schema-hardening-20261219
       - engineering/ncves-audit014-f019-level4-20261220
+      - engineering/ncves-audit015-f022-f023-level4-20261220
       - engineering/ncves-f011-f014-remediation-20261219
     paths:
       - "ncves/roadmap-rev03/run_preflight.py"
@@ -35,7 +36,7 @@ on:
       - "ncves/roadmap-rev03/NCVES_REV03_AUDITOR_LIFECYCLE_SCHEMA_v0.1.json"
       - "ncves/roadmap-rev03/NCVES_REV03_AUDITOR_LIFECYCLE_SCHEMA_v0.2.json"
       - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.36.json"
-      - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.42.json"
+      - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.64.json"
       - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.41.json"
       - "ncves/roadmap-rev03/NCVES_REV03_FINDINGS_CORRECTION_REGISTER_v0.2.json"
       - "ncves/roadmap-rev03/NCVES-AUDIT-014-CR-001_F020_F021_RUNTIME_SCHEMA_HARDENING.md"
@@ -80,6 +81,11 @@ on:
       - "ncves/roadmap-rev03/verify_level3_oracle_boundary.py"
       - "ncves/roadmap-rev03/NCVES_REV03_ORACLE_TRUST_MODEL_F010_v1.0.md"
       - "ncves/roadmap-rev03/verify_level2_artifact_replay.py"
+      - "ncves/roadmap-rev03/github_oidc_context.py"
+      - "ncves/roadmap-rev03/run_f022_adversarial_tests.py"
+      - "ncves/roadmap-rev03/NCVES_REV03_FINDINGS_CORRECTION_REGISTER_v0.3.json"
+      - "ncves/roadmap-rev03/NCVES-AUDIT-015-CR-001_F022_F023_API_GOVERNANCE.md"
+      - "ncves/roadmap-rev03/NCVES-AUDIT-015-F023_GITHUB_REPOSITORY_GOVERNANCE_PROPOSAL_v0.1.md"
       - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.17.json"
       - "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.18.json"
       - "ncves/roadmap-rev03/dep01_independent_oracle.py"
@@ -116,6 +122,7 @@ on:
       - "ncves/tests/**"
       - "ncves/requirements-dev.txt"
       - ".github/workflows/ncves-rev03-preflight.yml"
+      - ".github/workflows/ncves-required-pr-validation.yml"
 
 permissions:
   contents: read
@@ -128,9 +135,10 @@ jobs:
   preflight:
     name: Structural, identity and regression preflight
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     permissions:
       contents: read
+      id-token: write
     steps:
       - name: Checkout exact source revision
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -149,6 +157,8 @@ jobs:
         run: python -m unittest discover -s ncves/roadmap-rev03 -p "test_*.py" -v
       - name: Execute NCVES registry integration tests
         run: PYTHONPATH=. python -m unittest discover -s ncves/tests -p "test_*.py" -v
+      - name: Execute F-022 adversarial verifier API tests with per-test evidence
+        run: python ncves/roadmap-rev03/run_f022_adversarial_tests.py --manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.64.json
       - name: Generate fail-closed functional readiness baseline before fixture materialization
         run: >-
           python ncves/roadmap-rev03/functional_runner.py
@@ -169,7 +179,7 @@ jobs:
         run: >-
           python ncves/roadmap-rev03/fixture_authority.py
           --register ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json
-          --manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.42.json
+          --manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.64.json
           --fixture-root ncves/roadmap-rev03
           --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FIXTURE_AUTHORITY_MANIFEST_v0.1.json
       - name: Record available SUT observations without independent verdicts
@@ -178,7 +188,7 @@ jobs:
           --register ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json
           --fixture-root ncves/roadmap-rev03
           --evidence-root ncves/roadmap-rev03/generated-preflight/functional-evidence
-          --adapter-manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.42.json
+          --adapter-manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.64.json
           --fixture-authority-manifest ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FIXTURE_AUTHORITY_MANIFEST_v0.1.json
           --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json
           --allow-partial
@@ -212,7 +222,7 @@ jobs:
           --repo-root .
           --report ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json
           --fixture-root ncves/roadmap-rev03
-          --manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.42.json
+          --manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.64.json
           --register ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json
           --fixture-authority-manifest ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FIXTURE_AUTHORITY_MANIFEST_v0.1.json
           --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_LEVEL2_REPLAY_REPORT_v0.1.json
@@ -221,7 +231,7 @@ jobs:
           python ncves/roadmap-rev03/verify_level3_oracle_boundary.py
           --repo-root .
           --report ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json
-          --manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.42.json
+          --manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.64.json
           --register ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json
           --level2-report ncves/roadmap-rev03/generated-preflight/NCVES_REV03_LEVEL2_REPLAY_REPORT_v0.1.json
           --locator-crosswalk ncves/roadmap-rev03/NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.9.json

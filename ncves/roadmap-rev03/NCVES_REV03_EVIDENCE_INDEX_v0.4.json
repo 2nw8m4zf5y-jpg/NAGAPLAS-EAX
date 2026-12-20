@@ -1,0 +1,392 @@
+{
+  "schema_revision": "NCVES-REV03-EVIDENCE-INDEX-0.3",
+  "index_id": "NCVES-REV03-EVIDENCE-INDEX-001",
+  "status": "VERIFIED_ENGINEERING_RUN317_ARTIFACT_AND_SOURCE_IDENTITY; INDEPENDENT_ACCEPTANCE_PENDING",
+  "source": {
+    "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+    "branch": "engineering/ncves-audit015-f022-f023-level4-20261220",
+    "commit_sha": "2be636b87f8a2c37831b79cf49a2c0683376971f",
+    "pull_request": 211,
+    "manifest_revision": "2.60",
+    "manifest_blob_sha": "8e798b364a73f4b3e63b369c82e9a2fd046ab731",
+    "register_path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json",
+    "register_blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+    "fixture_authority_manifest_sha256": "d8d96d82a94014959b1b450177c547f0931ca98c80c0ea9d512a50477d0d64e6"
+  },
+  "workflow": {
+    "name": "NCVES Rev0.3 Automated Source Preflight",
+    "run_number": 317,
+    "run_id": "50590137507",
+    "job_id": "156102065933",
+    "attempt": 1,
+    "conclusion": "success",
+    "exact_sha": "2be636b87f8a2c37831b79cf49a2c0683376971f",
+    "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50590137507"
+  },
+  "artifact": {
+    "id": "17351261808",
+    "name": "ncves-rev03-preflight-2be636b87f8a2c37831b79cf49a2c0683376971f",
+    "size_bytes": 1867978,
+    "sha256": "d672ec2afbc3bcb5d148a8d67e2639d796dd3c49c63bc7bf6ad57e7ad265fc05",
+    "github_digest": "sha256:d672ec2afbc3bcb5d148a8d67e2639d796dd3c49c63bc7bf6ad57e7ad265fc05",
+    "downloaded_and_rehashed": true,
+    "zip_entries": 829
+  },
+  "reports": [
+    {
+      "path": "generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json",
+      "sha256": "2d31a533847b947433f60b60a5e7af345e599dbe686b40aa334fc64711fedc7e"
+    },
+    {
+      "path": "generated-preflight/NCVES_REV03_LEVEL2_REPLAY_REPORT_v0.1.json",
+      "sha256": "fa4493d9f2148232ef36c9c62fe2c8a5e316a049cb5988053a7f353bf942a1a6"
+    },
+    {
+      "path": "generated-preflight/NCVES_REV03_LEVEL3_ORACLE_BOUNDARY_REPORT_v0.1.json",
+      "sha256": "9a8d12f0b5df154bfa52fc36611e5203f1b570f1c9e2ffe0edff18361929f249"
+    },
+    {
+      "path": "generated-preflight/NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.6.json",
+      "sha256": "026026c62e3e08752a6ee14fe366131daed6c027d4fc3205d3e27e24ba02ed17"
+    },
+    {
+      "path": "generated-preflight/NCVES_REV03_LOCATOR_SEMANTIC_REVIEW_v0.3.json",
+      "sha256": "e5ee3f7be26dae33a36d76841fe921aa74d5d3dce8b9b8b7ccf7d7801b7f4ef8"
+    },
+    {
+      "path": "generated-preflight/f022-api-evidence/SUMMARY.json",
+      "sha256": "1763f1b5655819120466c9e77bdc0717fd4e855c1504234aa57982ba3075db36"
+    }
+  ],
+  "counts": {
+    "frozen_cases": 250,
+    "case_evidence_hashes_verified": 250,
+    "fixture_hashes_verified": 250,
+    "source_pins_verified": 71,
+    "source_pins_total": 71,
+    "implementation_source_pins": 25,
+    "regression_test_source_pins": 16,
+    "execution_configuration_source_pins": 30,
+    "f022_adversarial_tests": 31,
+    "f022_passed": 31,
+    "f022_failed": 0,
+    "f022_manifest_revision": "2.60",
+    "f022_evidence_self_hashes_verified": 31,
+    "artifact_zip_entries": 829
+  },
+  "classifications": {
+    "SUT_EXECUTED": 85,
+    "CONTROL_OBSERVED": 17,
+    "SOURCE_CAPTURE_ONLY": 148
+  },
+  "f022_test_evidence": [
+    {
+      "test_id": "F022-T01",
+      "status": "PASS",
+      "manifest_revision": "2.50",
+      "sha256": "b1e49adf02f753857ba1775ed7345bf262d4b9dff60d064b668c056f6b9a7d2f"
+    },
+    {
+      "test_id": "F022-T02",
+      "status": "PASS",
+      "manifest_revision": "2.50",
+      "sha256": "2aaa2c90c6916dee0526f758d4a1280a3669450c4b47108a564efda0a0eddc73"
+    },
+    {
+      "test_id": "F022-T03",
+      "status": "PASS",
+      "manifest_revision": "2.50",
+      "sha256": "ecdfa7c6f92c5fd5268d7834194806d6fe32f5e3c71f553871ca7bb340677a31"
+    },
+    {
+      "test_id": "F022-T04",
+      "status": "PASS",
+      "manifest_revision": "2.50",
+      "sha256": "3855f8d1669b1ffb30b4144f2737815937a7edbc6f745dd19a51d1f014132672"
+    },
+    {
+      "test_id": "F022-T05",
+      "status": "PASS",
+      "manifest_revision": "2.50",
+      "sha256": "ceb66912391184a603c3ffb252578c166139f68b3b1987cb4ced2db752794d55"
+    },
+    {
+      "test_id": "F022-T06",
+      "status": "PASS",
+      "manifest_revision": "2.50",
+      "sha256": "fc5074a6dcd7a3a89c7944360caa0152a837d80931f54b8e9fa62a29f8804984"
+    },
+    {
+      "test_id": "F022-T07",
+      "status": "PASS",
+      "manifest_revision": "2.50",
+      "sha256": "d87e39bac83f2e12f313b5364c39baf8f6b2728f24ae45dd05de3f0ddd3ba597"
+    },
+    {
+      "test_id": "F022-T08",
+      "status": "PASS",
+      "manifest_revision": "2.50",
+      "sha256": "8a063d0aa17bedc004df7449797a906bd38505f07af4cb891d457d1d41dccf60"
+    },
+    {
+      "test_id": "F022-T09",
+      "status": "PASS",
+      "manifest_revision": "2.50",
+      "sha256": "7efb00c693048ba8ccca3e2509adaa7adfd93c65c2040f8401992effa3e040ee"
+    },
+    {
+      "test_id": "F022-T10",
+      "status": "PASS",
+      "manifest_revision": "2.50",
+      "sha256": "42631124bad076ff66b8971215c6d7b76821c9921ff6ef2bf0a81c6be49f4b18"
+    },
+    {
+      "test_id": "F022-T11",
+      "status": "PASS",
+      "manifest_revision": "2.50",
+      "sha256": "c2ace98e20ca070c957015de7367b088baa49b6ccb670281a5b055ea8c49814c"
+    },
+    {
+      "test_id": "F022-T12",
+      "status": "PASS",
+      "manifest_revision": "2.50",
+      "sha256": "e49e187ca2f678839851322e51a1b4ec43e13318c041083b596fd99b1c4fc54b"
+    },
+    {
+      "test_id": "F022-T13",
+      "status": "PASS",
+      "manifest_revision": "2.50",
+      "sha256": "2d8303ac94cb6004086da420bf27b62e301b53caf36fc0dbe8831549e419d8c4"
+    },
+    {
+      "test_id": "F022-T14",
+      "status": "PASS",
+      "manifest_revision": "2.50",
+      "sha256": "b282b196b7dbda760f5d38aabb1ee3e25599d271d8af47f10d79cfcc14ad6a85"
+    },
+    {
+      "test_id": "F022-T15",
+      "status": "PASS",
+      "manifest_revision": "2.50",
+      "sha256": "0538d0e495d661d51ef274b56e08614f2da7fd8545fa9b99fbcb65ceedce118f"
+    },
+    {
+      "test_id": "F022-T16",
+      "status": "PASS",
+      "manifest_revision": "2.50",
+      "sha256": "2218b64a6e6425ef8d2564035f4cdea30476baa2987dbda74c25167083f479b5"
+    },
+    {
+      "test_id": "F022-T17",
+      "status": "PASS",
+      "manifest_revision": "2.50",
+      "sha256": "f23c99f80b9ebb6009d40ae4d57929abfd14d7c4858ff6bba8233ae8bdf77dca"
+    },
+    {
+      "test_id": "F022-T18",
+      "status": "PASS",
+      "manifest_revision": "2.50",
+      "sha256": "6be979eb1bc724aee58f59af95b829dae271e8daf5764507fc13cf1173d0287c"
+    },
+    {
+      "test_id": "F022-T19",
+      "status": "PASS",
+      "manifest_revision": "2.50",
+      "sha256": "2f6e655c9b52f3538c3c3062f8dff9034af9ebe22f4af8b494f2e891724c3f0e"
+    },
+    {
+      "test_id": "F022-T20",
+      "status": "PASS",
+      "manifest_revision": "2.50",
+      "sha256": "d01dac3dd21c07844fbc175a471391841985218f783fdaa66f534f38cf8480b7"
+    }
+  ],
+  "level2": {
+    "status": "PASS",
+    "cases": 250,
+    "passed": 250,
+    "failed": 0,
+    "evidence_hashes_verified": 250,
+    "fixture_hashes_verified": 250,
+    "acceptance_mode": "GITHUB_ACTIONS_OIDC_RS256_TECHNICAL_CONTEXT_ONLY",
+    "independent_acceptance": 0
+  },
+  "level3": {
+    "status": "PASS",
+    "cases": 250,
+    "passed": 250,
+    "failed": 0,
+    "source_pins": 71,
+    "source_pins_verified": 71,
+    "independent_oracle_required": 250,
+    "independent_oracle_executed": 0,
+    "independent_verdicts": 0,
+    "locator_claims": 17,
+    "locator_independent_semantic_verdicts": 0,
+    "auditor_trust_model_status": "BLOCKED_NO_VERIFIABLE_TRUST_ROOT"
+  },
+  "previous_attempts": [
+    {
+      "run_id": "50566892778",
+      "head_sha": "3cfcdba0670c4ae8e50f5d66e91ee2ada0e3fffe",
+      "artifact_id": "17341925456",
+      "artifact_sha256": "1d1b5fa826565d42e19181883f0774cf359efb4582c029639a374ccf65fa5e42",
+      "outcome": "FAIL",
+      "cause": "test fixture used wrong OIDC request host; F-018 tests referenced removed helper"
+    },
+    {
+      "run_id": "50567135304",
+      "head_sha": "d81952519c9342942cbf01126e0a99c52b3081b3",
+      "artifact_id": "17342120419",
+      "artifact_sha256": "ffb2944d803253d94be8124cf754c79d9c02f98109b1c5eac1269fde36bf3a11",
+      "outcome": "FAIL",
+      "cause": "F022 evidence records stamped manifest 2.43 while active manifest 2.44; Level-2 live OIDC origin mismatch"
+    },
+    {
+      "run_id": "50567333668",
+      "head_sha": "ce2bfb26785e0a13e752494eda137a7be3ea62f5",
+      "artifact_id": "17340999956",
+      "artifact_sha256": "9fcc39b34ba90224843f5bd949cdfa5dda99ad965758d7ed0f5f1255f1f8d2c3",
+      "outcome": "FAIL",
+      "cause": "over-escaped GitHub Actions runner-host regex"
+    },
+    {
+      "run_id": "50567455343",
+      "head_sha": "aa0718bb248c205fad19d55ffa17828ed5729233",
+      "artifact_id": "17341976553",
+      "artifact_sha256": "d537ba061cb5c19d6391e3ac8b75cb152a2a22dce47a43323b4711c3c2d06920",
+      "outcome": "FAIL",
+      "cause": "strict runner-host regex correction preserved; run attempt retained"
+    },
+    {
+      "run_id": "50567516308",
+      "head_sha": "57470e9e1f44cd301bde1264ddb5772ba033de7f",
+      "artifact_id": "17342071425",
+      "artifact_sha256": "0e1b00fdb95c4d8864433eea2f90c0f21fa828830ae7138c63c30d61f59c37ab",
+      "outcome": "FAIL",
+      "cause": "OIDC subject claim format was hard-coded to default template"
+    },
+    {
+      "run_id": "50567617382",
+      "head_sha": "49c8e184949c8b675c628c55e4b01b9baa90d8e6",
+      "artifact_id": "17342335102",
+      "artifact_sha256": "0502ac464a9f141973d14c6537b77ef9cbaf0e6330c36056353bfc599cce7c55",
+      "outcome": "FAIL",
+      "cause": "OIDC subject default-template assumption confirmed"
+    },
+    {
+      "run_id": "50567751173",
+      "head_sha": "2001b6090d4f3e52a6fc4fdcfae917c2a23251cc",
+      "artifact_id": "17341623719",
+      "artifact_sha256": "cd8ad03e183ece1414b29cc7efb493e86ca804a267a02b01e299f663f99ffbe0",
+      "outcome": "SUCCESS",
+      "cause": "v2.49 exact-SHA engineering pass; superseded by v2.50 final candidate"
+    }
+  ],
+  "non_claims": [
+    "No independent semantic acceptance is created by Engineering CI.",
+    "No production trust root or independent WORM registry is provisioned.",
+    "No Owner acceptance is granted.",
+    "The 148 SOURCE_CAPTURE_ONLY cases are not SUT execution.",
+    "The 17 locator claims have zero independent semantic verdicts.",
+    "Run #317 does not create independent semantic oracle verdicts or Owner acceptance.",
+    "The active main ruleset is partial: required status checks are absent; last-push approval and Code Owner review are disabled.",
+    "Production Auditor trust root, private-key custody, external WORM registry and monotonic checkpoint remain unprovisioned."
+  ],
+  "predecessor": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_EVIDENCE_INDEX_v0.3.json",
+    "blob_sha": "ae17c33c04be66764d8a1ca4f224b34621906667",
+    "revision": "0.3"
+  },
+  "publication": {
+    "report_id": "NCVES-REPORT-021",
+    "report_path": "ncves отчеты/инженер-для-аудитора/reports/20261220T020918Z-021_NCVES_AUDIT015_F022_F023_LEVEL4_CONTINUATION.md",
+    "report_blob_sha": "63dc59a4fa243b01242e53b6f9072022e82b1176",
+    "publication_commit": "159b67906ac590cd36b4c19bc8ee7373bccfa3a1",
+    "metadata_correction_commit": "38dab7c9048f8526f8b69618ced7197cf1ad83d7",
+    "handoff_path": "ncves отчеты/инженер-для-аудитора/handoffs/NCVES-AUDIT-015_HANDOFF_021.md",
+    "handoff_blob_sha": "66319fa2389beed9c2a1951233f993add6679b55",
+    "addendum_001_path": "ncves отчеты/инженер-для-аудитора/reports/20261220T021245Z-021-ADDENDUM-001_CHANGED_FILES.md",
+    "addendum_001_blob_sha": "0ddfd742391cfc92b9bca3e918b835cd402eb645",
+    "addendum_001_commit": "313bd001c47e7fff00540f76ace18750800ff53c",
+    "addendum_002_path": "ncves отчеты/инженер-для-аудитора/reports/20261220T021418Z-021-ADDENDUM-002_PUBLICATION_READBACK.md",
+    "addendum_002_blob_sha": "2bd8aaf5fcbe7701257b49316ca6747ac532c098",
+    "addendum_002_commit": "d058a42d1a78ebd6843baaddaaf730e6d2f93de2",
+    "index_final_blob_sha": "8e6c2b47740c448388a41b1589eab652ba096539",
+    "index_update_commit": "b6fc83ddee4e9f1c686aba8e9213e15e7b6af7d0",
+    "latest_final_blob_sha": "5a6ae45ce2d5179ca226d9b9190fff1dcafea246",
+    "latest_update_commit": "e3780add0cb78986bd9821f50cfcd5de3ea63197",
+    "readback": "VERIFIED",
+    "latest_report": "PENDING_REPORT_022",
+    "latest_handoff": "PENDING_HANDOFF_022",
+    "latest_run_id": "50590137507"
+  },
+  "f022_summary": {
+    "path": "generated-preflight/f022-api-evidence/SUMMARY.json",
+    "sha256": "1763f1b5655819120466c9e77bdc0717fd4e855c1504234aa57982ba3075db36",
+    "manifest_revision": "2.60",
+    "manifest_blob_sha": "8e798b364a73f4b3e63b369c82e9a2fd046ab731",
+    "test_count": 31,
+    "passed": 31,
+    "failed": 0,
+    "individual_evidence_hashes_verified": 31,
+    "exact_sha": "2be636b87f8a2c37831b79cf49a2c0683376971f"
+  },
+  "pr_validation": {
+    "run_number": 10,
+    "run_id": "50590141312",
+    "job_id": "156102077226",
+    "sha": "2be636b87f8a2c37831b79cf49a2c0683376971f",
+    "conclusion": "success",
+    "event": "pull_request",
+    "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50590141312",
+    "check_name": "NCVES required PR validation",
+    "job_conclusion": "success",
+    "checks_are_required_in_ruleset": false
+  },
+  "f023_governance_readback": {
+    "main_sha": "65627f204275f984e2b133f7a7e912062b7a4a4c",
+    "ruleset": {
+      "id": 30025420,
+      "name": "NAGAPLAS-MAIN-GOVERNANCE",
+      "target": "branch",
+      "enforcement": "active",
+      "conditions": {
+        "ref_name": {
+          "exclude": [],
+          "include": [
+            "~DEFAULT_BRANCH",
+            "refs/heads/main"
+          ]
+        }
+      },
+      "rules": [
+        "deletion",
+        "non_fast_forward",
+        {
+          "type": "pull_request",
+          "required_approving_review_count": 1,
+          "dismiss_stale_approvals_on_push": true,
+          "required_reviewers": [],
+          "require_code_owner_review": false,
+          "require_last_push_approval": false,
+          "required_review_thread_resolution": true,
+          "allowed_merge_methods": [
+            "merge",
+            "squash",
+            "rebase"
+          ]
+        }
+      ],
+      "bypass_actors": [],
+      "current_user_can_bypass": "never",
+      "updated_at": "2026-12-20T08:27:00.757+03:00",
+      "missing": [
+        "required_status_checks"
+      ]
+    },
+    "branch_protection_api": "403_RESOURCE_NOT_ACCESSIBLE_BY_INTEGRATION",
+    "branch_object_protected": true,
+    "branch_protection_enabled": false
+  }
+}

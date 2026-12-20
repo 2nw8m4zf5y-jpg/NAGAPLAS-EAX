@@ -1,0 +1,289 @@
+{
+  "schema_revision": "NCVES-REV03-EVIDENCE-INDEX-0.1",
+  "index_id": "NCVES-REV03-EVIDENCE-INDEX-001",
+  "status": "VERIFIED_ENGINEERING_ARTIFACT; INDEPENDENT_AUDITOR_PENDING",
+  "source": {
+    "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+    "branch": "engineering/ncves-audit015-f022-f023-level4-20261220",
+    "commit_sha": "2001b6090d4f3e52a6fc4fdcfae917c2a23251cc",
+    "pull_request": 211,
+    "manifest_revision": "2.49",
+    "manifest_blob_sha": "add05597c0e6fa9c2eb643958fc593fd67f7e7c7",
+    "register_path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json",
+    "register_blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+    "fixture_authority_manifest_sha256": "84e0bfc5822ee8a9f4611b98a60ba84af2a94ababe27048c5b068f7e98621bb4"
+  },
+  "workflow": {
+    "name": "NCVES Rev0.3 Automated Source Preflight",
+    "run_number": 304,
+    "run_id": "50567751173",
+    "job_id": "156032374398",
+    "attempt": 1,
+    "conclusion": "success"
+  },
+  "artifact": {
+    "id": "17341623719",
+    "name": "ncves-rev03-preflight-2001b6090d4f3e52a6fc4fdcfae917c2a23251cc",
+    "size_bytes": 1851457,
+    "sha256": "cd8ad03e183ece1414b29cc7efb493e86ca804a267a02b01e299f663f99ffbe0",
+    "github_digest": "sha256:cd8ad03e183ece1414b29cc7efb493e86ca804a267a02b01e299f663f99ffbe0",
+    "download_url": "https://api.github.com/repos/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/artifacts/17341623719/zip",
+    "downloaded_and_rehashed": true,
+    "zip_entries": 528
+  },
+  "reports": [
+    {
+      "path": "generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json",
+      "sha256": "ee4cd2c0e4a1cedb256e96bc48547c87af56cae82906dadd35da01cf9762202e"
+    },
+    {
+      "path": "generated-preflight/NCVES_REV03_LEVEL2_REPLAY_REPORT_v0.1.json",
+      "sha256": "6943cb74cf3031ce916afd1cdbab4cb7fde3d693f6594cc846b7ba244e7294c2"
+    },
+    {
+      "path": "generated-preflight/NCVES_REV03_LEVEL3_ORACLE_BOUNDARY_REPORT_v0.1.json",
+      "sha256": "06a87cd50915ed955bfd6d07a697b167a6eea8b80382e38364b08b3a29b4f980"
+    },
+    {
+      "path": "generated-preflight/NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.6.json",
+      "sha256": "06bd462e4f3848875884a64fb0220f8494463f12ed4735a4d72756a6addcf166"
+    },
+    {
+      "path": "generated-preflight/NCVES_REV03_LOCATOR_SEMANTIC_REVIEW_v0.3.json",
+      "sha256": "e5ee3f7be26dae33a36d76841fe921aa74d5d3dce8b9b8b7ccf7d7801b7f4ef8"
+    },
+    {
+      "path": "generated-preflight/f022-api-evidence/SUMMARY.json",
+      "sha256": "ca091aa872693cc20f77c0f94b2d8bb0ed32699c65eb018f7d2de265e0c891fa"
+    }
+  ],
+  "counts": {
+    "frozen_cases": 250,
+    "case_evidence_hashes_verified": 250,
+    "fixture_hashes_verified": 250,
+    "source_pins_verified": 70,
+    "source_pins_total": 70,
+    "implementation_source_pins": 25,
+    "regression_test_source_pins": 16,
+    "execution_configuration_source_pins": 29,
+    "f022_adversarial_tests": 20,
+    "f022_passed": 20,
+    "f022_failed": 0,
+    "f022_manifest_revision": "2.49",
+    "f022_evidence_self_hashes_verified": 20
+  },
+  "classifications": {
+    "SUT_EXECUTED": 85,
+    "CONTROL_OBSERVED": 17,
+    "SOURCE_CAPTURE_ONLY": 148
+  },
+  "f022_test_evidence": [
+    {
+      "test_id": "F022-T01",
+      "status": "PASS",
+      "manifest_revision": "2.49",
+      "sha256": "40c6e2a086f33cc270eca34059178cd7fbadb33a400af234da2fa04295dc030f"
+    },
+    {
+      "test_id": "F022-T02",
+      "status": "PASS",
+      "manifest_revision": "2.49",
+      "sha256": "4aa50fb9cc34c02eccda93e8c51ff1635041460564f74debf809406fe7c8745a"
+    },
+    {
+      "test_id": "F022-T03",
+      "status": "PASS",
+      "manifest_revision": "2.49",
+      "sha256": "e0753e41cdc6d1c3e20a4a4ad6b8b64d05196efcb1d6241d87e60a347a7dd2f6"
+    },
+    {
+      "test_id": "F022-T04",
+      "status": "PASS",
+      "manifest_revision": "2.49",
+      "sha256": "c162d445d956651d8428f01885bc2a94d4590529ca4f71b90267d1a69a77872c"
+    },
+    {
+      "test_id": "F022-T05",
+      "status": "PASS",
+      "manifest_revision": "2.49",
+      "sha256": "fe92f25b0ad99a52d7dfdf58dd73a4759820be6c73ec37d68b9ba8db10c01c01"
+    },
+    {
+      "test_id": "F022-T06",
+      "status": "PASS",
+      "manifest_revision": "2.49",
+      "sha256": "8a43e8ef0583cb3f368273076d393b8e653bb6b67f2b183c7203175f1be686d4"
+    },
+    {
+      "test_id": "F022-T07",
+      "status": "PASS",
+      "manifest_revision": "2.49",
+      "sha256": "5df1abdb445d174ce04ea4ebbdbab126daa8e8175efef66b9c3e9f0946606af0"
+    },
+    {
+      "test_id": "F022-T08",
+      "status": "PASS",
+      "manifest_revision": "2.49",
+      "sha256": "8319e3b79dffa5affe750a7b7b3c6e952c64a1a6dd19d1bf4be61d20c33ff1d1"
+    },
+    {
+      "test_id": "F022-T09",
+      "status": "PASS",
+      "manifest_revision": "2.49",
+      "sha256": "0d25fc0c26c19b283f27ffc634f903b309a0d92859b300a4791919dfd0a395c4"
+    },
+    {
+      "test_id": "F022-T10",
+      "status": "PASS",
+      "manifest_revision": "2.49",
+      "sha256": "086b0ca63a70b9060622977b60a21f203bf402e878af927c8586469f3d204941"
+    },
+    {
+      "test_id": "F022-T11",
+      "status": "PASS",
+      "manifest_revision": "2.49",
+      "sha256": "07a343b49d46d9ef18f2ede252ae521abbf432f1dd26c0e4cdfe406568fdd39f"
+    },
+    {
+      "test_id": "F022-T12",
+      "status": "PASS",
+      "manifest_revision": "2.49",
+      "sha256": "ab635f9e3b2527d982f53cd25892a57eb5f5edbf3567d78febd32355ddbeb103"
+    },
+    {
+      "test_id": "F022-T13",
+      "status": "PASS",
+      "manifest_revision": "2.49",
+      "sha256": "35ad306e03b047b8dc81a6bbbb1560beb409c7d727dfedad3012456173c62fae"
+    },
+    {
+      "test_id": "F022-T14",
+      "status": "PASS",
+      "manifest_revision": "2.49",
+      "sha256": "b21f1d231beb07787cfe2240ccf19d90b6960a5dceb6f21ebf0dd6991f4a912a"
+    },
+    {
+      "test_id": "F022-T15",
+      "status": "PASS",
+      "manifest_revision": "2.49",
+      "sha256": "a9038dc0d9d58ef70d869294afda393eced7be94949c04d691c39596a7ebdc44"
+    },
+    {
+      "test_id": "F022-T16",
+      "status": "PASS",
+      "manifest_revision": "2.49",
+      "sha256": "4047e96a5a7738d5e612c64183f9cbf1e902596e52d414c8d37293f8d8095337"
+    },
+    {
+      "test_id": "F022-T17",
+      "status": "PASS",
+      "manifest_revision": "2.49",
+      "sha256": "7696a24f9f54dfbba8682f2ae28f5d3ba929cccc8e4ffc8ac1d1ffc7addc9f6b"
+    },
+    {
+      "test_id": "F022-T18",
+      "status": "PASS",
+      "manifest_revision": "2.49",
+      "sha256": "bfd87d038a28f38e35d9cf493793b52fef1ced6b032188962e197073e13d4569"
+    },
+    {
+      "test_id": "F022-T19",
+      "status": "PASS",
+      "manifest_revision": "2.49",
+      "sha256": "d47b877ebb1558a8788eeb5e7b216241ed6185830f89e4b219f13a99755c6cd2"
+    },
+    {
+      "test_id": "F022-T20",
+      "status": "PASS",
+      "manifest_revision": "2.49",
+      "sha256": "4258905a564815e09af91a5b0ece86e608f844615a11def1f3d11719497faaf5"
+    }
+  ],
+  "level2": {
+    "status": "PASS",
+    "cases": 250,
+    "passed": 250,
+    "failed": 0,
+    "acceptance_mode": "ACCEPTANCE",
+    "host_context_authentication": "GITHUB_ACTIONS_OIDC_RS256",
+    "independent_acceptance": 0,
+    "host_context_proof": {
+      "issuer": "https://token.actions.githubusercontent.com",
+      "audience": "ncves-level2-replay",
+      "repository_id": "1490981369",
+      "workflow_ref": "2nw8m4zf5y-jpg/NAGAPLAS-EAX/.github/workflows/ncves-rev03-preflight.yml@refs/heads/engineering/ncves-audit015-f022-f023-level4-20261220",
+      "workflow_sha": "2001b6090d4f3e52a6fc4fdcfae917c2a23251cc",
+      "event_name": "push",
+      "oidc_token_sha256": "623b95121cb6699e40362d67db46a240146a24b006585e7d1b0d9d305f0afc3c",
+      "oidc_jti": "ea643256-7307-4571-9fbf-13c6ac01926a"
+    }
+  },
+  "level3": {
+    "status": "PASS",
+    "cases": 250,
+    "passed": 250,
+    "failed": 0,
+    "source_pins": 70,
+    "source_pins_verified": 70,
+    "locator_claims": 17,
+    "locator_independent_semantic_verdicts": 0,
+    "auditor_trust_model_status": "BLOCKED_NO_VERIFIABLE_TRUST_ROOT"
+  },
+  "previous_attempts": [
+    {
+      "run_id": "50566892778",
+      "head_sha": "3cfcdba0670c4ae8e50f5d66e91ee2ada0e3fffe",
+      "artifact_id": "17341925456",
+      "artifact_sha256": "1d1b5fa826565d42e19181883f0774cf359efb4582c029639a374ccf65fa5e42",
+      "outcome": "FAIL",
+      "cause": "test fixture used wrong OIDC request host; F-018 tests referenced removed helper"
+    },
+    {
+      "run_id": "50567135304",
+      "head_sha": "d81952519c9342942cbf01126e0a99c52b3081b3",
+      "artifact_id": "17342120419",
+      "artifact_sha256": "ffb2944d803253d94be8124cf754c79d9c02f98109b1c5eac1269fde36bf3a11",
+      "outcome": "FAIL",
+      "cause": "F022 evidence records stamped manifest 2.43 while active manifest 2.44; Level-2 live OIDC origin mismatch"
+    },
+    {
+      "run_id": "50567333668",
+      "head_sha": "ce2bfb26785e0a13e752494eda137a7be3ea62f5",
+      "artifact_id": "17340999956",
+      "artifact_sha256": "9fcc39b34ba90224843f5bd949cdfa5dda99ad965758d7ed0f5f1255f1f8d2c3",
+      "outcome": "FAIL",
+      "cause": "over-escaped GitHub Actions runner-host regex"
+    },
+    {
+      "run_id": "50567455343",
+      "head_sha": "aa0718bb248c205fad19d55ffa17828ed5729233",
+      "artifact_id": "17341976553",
+      "artifact_sha256": "d537ba061cb5c19d6391e3ac8b75cb152a2a22dce47a43323b4711c3c2d06920",
+      "outcome": "FAIL",
+      "cause": "strict runner-host regex correction preserved; run attempt retained"
+    },
+    {
+      "run_id": "50567516308",
+      "head_sha": "57470e9e1f44cd301bde1264ddb5772ba033de7f",
+      "artifact_id": "17342071425",
+      "artifact_sha256": "0e1b00fdb95c4d8864433eea2f90c0f21fa828830ae7138c63c30d61f59c37ab",
+      "outcome": "FAIL",
+      "cause": "OIDC subject claim format was hard-coded to default template"
+    },
+    {
+      "run_id": "50567617382",
+      "head_sha": "49c8e184949c8b675c628c55e4b01b9baa90d8e6",
+      "artifact_id": "17342335102",
+      "artifact_sha256": "0502ac464a9f141973d14c6537b77ef9cbaf0e6330c36056353bfc599cce7c55",
+      "outcome": "FAIL",
+      "cause": "OIDC subject default-template assumption confirmed; later corrected"
+    }
+  ],
+  "non_claims": [
+    "No independent semantic acceptance is created by Engineering CI.",
+    "No production trust root or independent WORM registry is provisioned.",
+    "No Owner acceptance is granted.",
+    "The 148 SOURCE_CAPTURE_ONLY cases are not SUT execution.",
+    "The 17 locator claims have zero independent semantic verdicts."
+  ]
+}
