@@ -1,0 +1,367 @@
+# NAGAPLAS Engineering Assistant A–Z Operational Completion Ledger
+
+**Canonical scope:** 306 items, A01–Z15.  **Ledger type:** operational, append-only transition history.
+
+## Baseline provenance
+
+- Target repository: `2nw8m4zf5y-jpg/NAGAPLAS-EAX`.
+- Baseline source: current private plugin release `0.3.25`, release ID `splugrel_6b26cf5026288191b3cd86f81dcf65f0`, file `COMPLETION-STATUS.md`.
+- The embedded snapshot identifies its last status checkpoint as plugin release 0.3.8. It is imported as the last published baseline, not represented as a live status database.
+- Canonical item definitions: `skills/nagaplas-completion-control/references/a-z-program.md` from the same current plugin release.
+- Reconciliation: 306 rows, 306 unique IDs, 306 canonical IDs; no missing or extra IDs.
+- The repository had no `docs/engineering/assistant-completion-status.md` at import time; this file is the first operational ledger on the authorized feature branch.
+- Previous evidence record reports historical UTF-8 SHA-256 `385ee421a21d4751b2d7a1bc3e05c536b126e5413acfb629fe1f8d2317182474` for `COMPLETION-STATUS.md`; this hash is carried as prior evidence and was not recomputed in this turn.
+
+## State counts
+
+| State | Imported baseline | Current ledger |
+|---|---:|---:|
+| `DONE` | 24 | 24 |
+| `IMPLEMENTED_NOT_VERIFIED` | 2 | 2 |
+| `BLOCKED` | 1 | 3 |
+| `NOT_STARTED` | 279 | 277 |
+| `NOT_APPLICABLE` | 0 | 0 |
+| **Total** | **306** | **306** |
+
+## Current item ledger
+
+| ID | State | Original item | Last transition | Evidence / blocker |
+|---|---|---|---|---|
+| `A01` | `DONE` | Зафиксировать официальное название `NAGAPLAS Engineering Assistant`. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `A02` | `DONE` | Зафиксировать назначение плагина. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `A03` | `DONE` | Разделить функции инженерного помощника и независимого аудитора. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `A04` | `DONE` | Зафиксировать, что плагин предназначен для разработки NAGAPLAS, а не только для чтения GitHub. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `A05` | `DONE` | Зафиксировать владельца проекта и его право окончательного решения. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `A06` | `DONE` | Проверить описание, инструкции, метаданные и версию. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `A07` | `DONE` | Установить единые правила обозначения доказательств. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `A08` | `IMPLEMENTED_NOT_VERIFIED` | Проверить отсутствие противоречий между системными инструкциями и отдельными Skills. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `B01` | `DONE` | Проверить основной `plugin.json`. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `B02` | `DONE` | Проверить `.codex-plugin/plugin.json`. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `B03` | `DONE` | Проверить `.mcp.json`. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `B04` | `DONE` | Проверить отдельный `mcp.json`. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `B05` | `DONE` | Установить, какая конфигурация действительно активна. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `B06` | `DONE` | Проверить пути ко всем Skills. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `B07` | `DONE` | Проверить ссылки между инструкциями и файлами. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `B08` | `BLOCKED` | Проверить отсутствие дублирующих и конфликтующих конфигураций. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `B09` | `DONE` | Проверить сохранность всех файлов при обновлении. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `B10` | `DONE` | Проверить соответствие фактического пакета опубликованной версии. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `C01` | `DONE` | Установить фактическую текущую версию. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `C02` | `DONE` | Проверить историю релизов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `C03` | `IMPLEMENTED_NOT_VERIFIED` | Составить список изменений между версиями. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `C04` | `DONE` | Проверить механизм обновления. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `C05` | `DONE` | Исключить потерю Skills при обновлении. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `C06` | `DONE` | Исключить случайную потерю MCP-подключений. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `C07` | `DONE` | Проверить корректность метаданных после обновления. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `C08` | `DONE` | Установить правило изменения версии. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `C09` | `DONE` | Провести контрольное чтение файлов после публикации. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `D01` | `NOT_STARTED` | Проверить GitHub OAuth. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `D02` | `NOT_STARTED` | Проверить авторизацию в новой сессии. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `D03` | `NOT_STARTED` | Проверить повторную авторизацию после истечения токена. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `D04` | `NOT_STARTED` | Проверить обработку отказа авторизации. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `D05` | `NOT_STARTED` | Проверить доступ к нужной организации и репозиторию. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `D06` | `NOT_STARTED` | Проверить реальные права чтения. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `D07` | `NOT_STARTED` | Проверить реальные права записи. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `D08` | `NOT_STARTED` | Проверить права GitHub Actions отдельно. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `D09` | `NOT_STARTED` | Проверить, что плагин не использует несанкционированные аккаунты. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `D10` | `NOT_STARTED` | Проверить обработку ошибок доступа. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `E01` | `NOT_STARTED` | Получение информации о репозитории. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `E02` | `NOT_STARTED` | Чтение дерева файлов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `E03` | `NOT_STARTED` | Чтение исходников C++. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `E04` | `NOT_STARTED` | Чтение Kotlin. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `E05` | `NOT_STARTED` | Чтение CMake. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `E06` | `NOT_STARTED` | Чтение Gradle. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `E07` | `NOT_STARTED` | Чтение GitHub Actions YAML. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `E08` | `NOT_STARTED` | Чтение документации. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `E09` | `NOT_STARTED` | Чтение тестов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `E10` | `NOT_STARTED` | Чтение конфигураций. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `E11` | `NOT_STARTED` | Поиск по коду. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `E12` | `NOT_STARTED` | Поиск по истории изменений. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `E13` | `NOT_STARTED` | Чтение конкретных коммитов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `E14` | `NOT_STARTED` | Чтение веток. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `E15` | `NOT_STARTED` | Чтение PR и комментариев. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `E16` | `NOT_STARTED` | Проверка актуальности полученных данных. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `F01` | `NOT_STARTED` | Просмотр веток. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `F02` | `NOT_STARTED` | Сравнение веток. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `F03` | `NOT_STARTED` | Просмотр коммитов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `F04` | `NOT_STARTED` | Анализ diff. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `F05` | `NOT_STARTED` | Создание рабочей ветки. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `F06` | `NOT_STARTED` | Подготовка изменений. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `F07` | `NOT_STARTED` | Создание коммита. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `F08` | `NOT_STARTED` | Создание PR. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `F09` | `NOT_STARTED` | Обновление PR. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `F10` | `NOT_STARTED` | Просмотр конфликтов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `F11` | `NOT_STARTED` | Анализ конфликтов слияния. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `F12` | `NOT_STARTED` | Проверка соответствия изменения поставленной задаче. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `G01` | `NOT_STARTED` | Проверить доступ к Actions MCP. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `G02` | `NOT_STARTED` | Проверить, что Actions MCP действительно активен в конфигурации. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `G03` | `NOT_STARTED` | Получить список workflows. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `G04` | `NOT_STARTED` | Читать YAML каждого workflow. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `G05` | `NOT_STARTED` | Читать историю запусков. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `G06` | `NOT_STARTED` | Получать состояние выполнения. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `G07` | `NOT_STARTED` | Читать jobs. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `G08` | `NOT_STARTED` | Читать отдельные steps. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `G09` | `NOT_STARTED` | Получать логи. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `G10` | `NOT_STARTED` | Читать ошибки компиляции. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `G11` | `NOT_STARTED` | Читать результаты CTest. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `G12` | `NOT_STARTED` | Получать artifacts. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `G13` | `NOT_STARTED` | Скачивать artifacts. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `G14` | `NOT_STARTED` | Проверять SHA коммита, на котором выполнялась сборка. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `G15` | `NOT_STARTED` | Различать успешную сборку и успешные тесты. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `H01` | `NOT_STARTED` | Проверить наличие `workflow_dispatch` в нужных workflows. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `H02` | `BLOCKED` | Проверить наличие реального инструмента запуска workflow. | 2026-12-20: NOT_STARTED → BLOCKED | No workflow-dispatch operation is exposed by the current connected GitHub tool inventory. Push-triggered CI is not workflow_dispatch. See this ledger’s H02/H03 transition history. |
+| `H03` | `BLOCKED` | Проверить его доступность именно через подключение плагина. | 2026-12-20: NOT_STARTED → BLOCKED | A plugin-session workflow-dispatch capability cannot be demonstrated without an exposed dispatch action. See this ledger’s H02/H03 transition history. |
+| `H04` | `NOT_STARTED` | Проверить передачу параметров. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `H05` | `NOT_STARTED` | Проверить выбор ветки. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `H06` | `NOT_STARTED` | Проверить выбор конкретного commit SHA. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `H07` | `NOT_STARTED` | Проверить получение ID запущенного workflow. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `H08` | `NOT_STARTED` | Проверить отслеживание выполнения. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `H09` | `NOT_STARTED` | Проверить получение итогового статуса. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `H10` | `NOT_STARTED` | Проверить обработку неудачного запуска. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `H11` | `NOT_STARTED` | Проверить повторный запуск только неудачных jobs. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `H12` | `NOT_STARTED` | Проверить защиту от случайного запуска не того workflow. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `I01` | `NOT_STARTED` | Запуск Native C++ build. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `I02` | `NOT_STARTED` | Запуск CMake. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `I03` | `NOT_STARTED` | Запуск CTest. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `I04` | `NOT_STARTED` | Запуск Kotlin core tests. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `I05` | `NOT_STARTED` | Запуск Android tests. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `I06` | `NOT_STARTED` | Запуск APK assembly. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `I07` | `NOT_STARTED` | Получение APK. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `I08` | `NOT_STARTED` | Проверка SHA сборки. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `I09` | `NOT_STARTED` | Проверка artifacts. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `I10` | `NOT_STARTED` | Сопоставление результата сборки с исходным commit. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `I11` | `NOT_STARTED` | Формирование отчёта. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `I12` | `NOT_STARTED` | Разделение ошибок инфраструктуры и ошибок приложения. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `J01` | `NOT_STARTED` | Анализ архитектуры NAGAPLAS. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `J02` | `NOT_STARTED` | Анализ модулей. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `J03` | `NOT_STARTED` | Анализ зависимостей. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `J04` | `NOT_STARTED` | Анализ потоков данных. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `J05` | `NOT_STARTED` | Анализ границ ответственности. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `J06` | `NOT_STARTED` | Анализ SSOT. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `J07` | `NOT_STARTED` | Выявление дублирования логики. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `J08` | `NOT_STARTED` | Выявление архитектурных противоречий. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `J09` | `NOT_STARTED` | Проверка соответствия реализации архитектурным документам. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `J10` | `NOT_STARTED` | Анализ влияния изменений на остальные модули. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `K01` | `NOT_STARTED` | Проверка соответствия C++20. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `K02` | `NOT_STARTED` | Анализ заголовочных файлов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `K03` | `NOT_STARTED` | Анализ исходников. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `K04` | `NOT_STARTED` | Анализ владения памятью. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `K05` | `NOT_STARTED` | Анализ RAII. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `K06` | `NOT_STARTED` | Анализ потокобезопасности. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `K07` | `NOT_STARTED` | Анализ mutex и синхронизации. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `K08` | `NOT_STARTED` | Анализ исключений. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `K09` | `NOT_STARTED` | Анализ ошибок. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `K10` | `NOT_STARTED` | Анализ API. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `K11` | `NOT_STARTED` | Поиск заглушек и фиктивной реализации. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `K12` | `NOT_STARTED` | Проверка отсутствия `TODO/FIXME` в запрещённых местах. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `K13` | `NOT_STARTED` | Проверка предупреждений компилятора. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `K14` | `NOT_STARTED` | Проверка поведения при граничных условиях. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `K15` | `NOT_STARTED` | Анализ производительности. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `L01` | `NOT_STARTED` | Проверка математической корректности алгоритмов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `L02` | `NOT_STARTED` | Анализ точности вычислений. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `L03` | `NOT_STARTED` | Анализ floating-point ошибок. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `L04` | `NOT_STARTED` | Проверка переполнения. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `L05` | `NOT_STARTED` | Проверка underflow. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `L06` | `NOT_STARTED` | Проверка устойчивости геометрических операций. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `L07` | `NOT_STARTED` | Проверка пересечений отрезков. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `L08` | `NOT_STARTED` | Проверка проекций. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `L09` | `NOT_STARTED` | Проверка расстояний. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `L10` | `NOT_STARTED` | Проверка коллинеарности. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `L11` | `NOT_STARTED` | Проверка ориентации. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `L12` | `NOT_STARTED` | Проверка допусков. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `L13` | `NOT_STARTED` | Проверка snap. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `L14` | `NOT_STARTED` | Проверка L/T/X-соединений. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `L15` | `NOT_STARTED` | Проверка узловой топологии. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `L16` | `NOT_STARTED` | Проверка вырожденных случаев. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `L17` | `NOT_STARTED` | Независимые математические оракулы. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `L18` | `NOT_STARTED` | Поиск контрпримеров. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `M01` | `NOT_STARTED` | Анализ модели проекта. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `M02` | `NOT_STARTED` | Анализ стен. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `M03` | `NOT_STARTED` | Анализ узлов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `M04` | `NOT_STARTED` | Анализ соединений. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `M05` | `NOT_STARTED` | Анализ уровней. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `M06` | `NOT_STARTED` | Анализ размеров. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `M07` | `NOT_STARTED` | Анализ координат. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `M08` | `NOT_STARTED` | Анализ геометрических ограничений. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `M09` | `NOT_STARTED` | Проверка сохранения модели. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `M10` | `NOT_STARTED` | Проверка восстановления проекта. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `M11` | `NOT_STARTED` | Проверка совместимости формата `.nagaplas`. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `M12` | `NOT_STARTED` | Проверка целостности модели после редактирования. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `N01` | `NOT_STARTED` | Анализ Kotlin-слоя. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `N02` | `NOT_STARTED` | Проверка JNI. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `N03` | `NOT_STARTED` | Проверка Native/Kotlin parity. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `N04` | `NOT_STARTED` | Проверка передачи данных. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `N05` | `NOT_STARTED` | Проверка потоков. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `N06` | `NOT_STARTED` | Проверка жизненного цикла Android. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `N07` | `NOT_STARTED` | Проверка инициализации Native Core. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `N08` | `NOT_STARTED` | Проверка закрытия и сброса состояния. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `N09` | `NOT_STARTED` | Проверка отсутствия дублирования бизнес-логики. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `N10` | `NOT_STARTED` | Проверка отсутствия Kotlin как геометрического SSOT. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `O01` | `NOT_STARTED` | Unit tests. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `O02` | `NOT_STARTED` | Integration tests. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `O03` | `NOT_STARTED` | Regression tests. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `O04` | `NOT_STARTED` | Property-based tests. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `O05` | `NOT_STARTED` | Differential tests. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `O06` | `NOT_STARTED` | Metamorphic tests. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `O07` | `NOT_STARTED` | Exact mathematical oracle. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `O08` | `NOT_STARTED` | Native/Kotlin parity. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `O09` | `NOT_STARTED` | Независимость тестового oracle. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `O10` | `NOT_STARTED` | Проверка полноты тестов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `O11` | `NOT_STARTED` | Проверка воспроизводимости. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `O12` | `NOT_STARTED` | Анализ ложноположительных результатов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `O13` | `NOT_STARTED` | Анализ ложноотрицательных результатов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `O14` | `NOT_STARTED` | Проверка регрессий. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `O15` | `NOT_STARTED` | Контроль неизменности эталонных данных. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `P01` | `NOT_STARTED` | Выделение требований из документации. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `P02` | `NOT_STARTED` | Нумерация требований. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `P03` | `NOT_STARTED` | Разделение нормативных и ненормативных требований. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `P04` | `NOT_STARTED` | Прослеживаемость требований до кода. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `P05` | `NOT_STARTED` | Прослеживаемость требований до тестов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `P06` | `NOT_STARTED` | Поиск противоречий. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `P07` | `NOT_STARTED` | Выявление неопределённых требований. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `P08` | `NOT_STARTED` | Запрет на самостоятельное изобретение нормативных требований. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `P09` | `NOT_STARTED` | Контроль изменений требований. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `P10` | `NOT_STARTED` | Проверка полноты реализации. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Q01` | `NOT_STARTED` | Подготовка технических спецификаций. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Q02` | `NOT_STARTED` | Формализация алгоритмов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Q03` | `NOT_STARTED` | Определение инвариантов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Q04` | `NOT_STARTED` | Определение предусловий. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Q05` | `NOT_STARTED` | Определение постусловий. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Q06` | `NOT_STARTED` | Определение ошибок. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Q07` | `NOT_STARTED` | Определение состояний. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Q08` | `NOT_STARTED` | Формирование acceptance criteria. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Q09` | `NOT_STARTED` | Подготовка тестовых оракулов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Q10` | `NOT_STARTED` | Независимый анализ реализуемости. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `R01` | `NOT_STARTED` | Разбиение задач на ограниченные этапы. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `R02` | `NOT_STARTED` | Фиксация исходного состояния. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `R03` | `NOT_STARTED` | Определение затрагиваемых файлов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `R04` | `NOT_STARTED` | Определение разрешённых изменений. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `R05` | `NOT_STARTED` | Подготовка плана реализации. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `R06` | `NOT_STARTED` | Проверка плана до изменений. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `R07` | `NOT_STARTED` | Реализация в отдельной ветке. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `R08` | `NOT_STARTED` | Проверка diff. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `R09` | `NOT_STARTED` | Запуск тестов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `R10` | `NOT_STARTED` | Анализ результатов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `R11` | `NOT_STARTED` | Подготовка PR. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `R12` | `NOT_STARTED` | Отчёт о выполненной работе. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `S01` | `NOT_STARTED` | Источник каждого фактического утверждения. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `S02` | `NOT_STARTED` | Привязка результата к commit SHA. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `S03` | `NOT_STARTED` | Привязка CI к commit SHA. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `S04` | `NOT_STARTED` | Проверка времени получения данных. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `S05` | `NOT_STARTED` | Разделение исходного факта и вывода. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `S06` | `NOT_STARTED` | Разделение гипотезы и доказанного результата. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `S07` | `NOT_STARTED` | Сохранение логов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `S08` | `NOT_STARTED` | Сохранение тестовых результатов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `S09` | `NOT_STARTED` | Сохранение ссылок на PR и CI. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `S10` | `NOT_STARTED` | Проверка независимости доказательств. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `T01` | `NOT_STARTED` | Отчёт о каждом этапе. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `T02` | `NOT_STARTED` | Перечень проверенных файлов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `T03` | `NOT_STARTED` | Перечень изменённых файлов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `T04` | `NOT_STARTED` | Перечень неизменённых файлов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `T05` | `NOT_STARTED` | Список тестов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `T06` | `NOT_STARTED` | Результаты тестов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `T07` | `NOT_STARTED` | Список обнаруженных дефектов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `T08` | `NOT_STARTED` | Список нерешённых вопросов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `T09` | `NOT_STARTED` | Список рисков. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `T10` | `NOT_STARTED` | Точная контрольная точка проекта. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `U01` | `NOT_STARTED` | Запрет несанкционированного изменения `main`. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `U02` | `NOT_STARTED` | Запрет несанкционированного merge. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `U03` | `NOT_STARTED` | Запрет несанкционированного release. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `U04` | `NOT_STARTED` | Запрет удаления репозитория и веток. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `U05` | `NOT_STARTED` | Запрет изменения настроек защиты веток. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `U06` | `NOT_STARTED` | Запрет публикации APK без разрешения. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `U07` | `NOT_STARTED` | Запрет деплоя без разрешения. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `U08` | `NOT_STARTED` | Проверка прав каждого действия. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `U09` | `NOT_STARTED` | Запись всех изменений. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `U10` | `NOT_STARTED` | Контроль сторонних инструкций в репозитории. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `V01` | `NOT_STARTED` | Запрет выдавать успешный CI за доказательство корректности всей архитектуры. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `V02` | `NOT_STARTED` | Запрет считать компиляцию доказательством правильной геометрии. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `V03` | `NOT_STARTED` | Запрет изменять эталонные тесты ради прохождения CI. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `V04` | `NOT_STARTED` | Запрет ослаблять строгие parity-проверки ради зелёного статуса. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `V05` | `NOT_STARTED` | Запрет скрывать ошибки. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `V06` | `NOT_STARTED` | Запрет выдавать непроверенный код за готовый. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `V07` | `NOT_STARTED` | Запрет придумывать результаты тестирования. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `V08` | `NOT_STARTED` | Запрет придумывать источники. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `V09` | `NOT_STARTED` | Проверка независимости oracle. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `V10` | `NOT_STARTED` | Проверка соответствия отчёта реальным логам. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `W01` | `NOT_STARTED` | Проверка архитектурных решений. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `W02` | `NOT_STARTED` | Red-team анализ. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `W03` | `NOT_STARTED` | Анализ отказов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `W04` | `NOT_STARTED` | Поиск скрытых предположений. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `W05` | `NOT_STARTED` | Поиск контрпримеров. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `W06` | `NOT_STARTED` | Проверка полноты требований. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `W07` | `NOT_STARTED` | Проверка корректности тестовых критериев. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `W08` | `NOT_STARTED` | Проверка воспроизводимости аудита. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `W09` | `NOT_STARTED` | Проверка происхождения доказательств. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `W10` | `NOT_STARTED` | Отдельная граница между разработкой и независимым аудитом. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `X01` | `NOT_STARTED` | Изучить новый репозиторий. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `X02` | `NOT_STARTED` | Восстановить архитектурный контекст. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `X03` | `NOT_STARTED` | Найти дефект. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `X04` | `NOT_STARTED` | Подготовить доказательство дефекта. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `X05` | `NOT_STARTED` | Предложить исправление. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `X06` | `NOT_STARTED` | Проверить исправление. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `X07` | `NOT_STARTED` | Подготовить тест. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `X08` | `NOT_STARTED` | Запустить сборку. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `X09` | `NOT_STARTED` | Получить APK. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `X10` | `NOT_STARTED` | Проанализировать CI. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `X11` | `NOT_STARTED` | Создать PR. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `X12` | `NOT_STARTED` | Продолжить работу с контрольной точки. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `X13` | `NOT_STARTED` | Сравнить новую реализацию с предыдущей. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `X14` | `NOT_STARTED` | Проверить регрессии. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `X15` | `NOT_STARTED` | Подготовить итоговый инженерный отчёт. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Y01` | `NOT_STARTED` | Фиксация текущей задачи. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Y02` | `NOT_STARTED` | Фиксация текущей ветки. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Y03` | `NOT_STARTED` | Фиксация commit SHA. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Y04` | `NOT_STARTED` | Фиксация последнего CI. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Y05` | `NOT_STARTED` | Фиксация незакрытых дефектов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Y06` | `NOT_STARTED` | Фиксация принятых решений. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Y07` | `NOT_STARTED` | Фиксация отклонённых решений. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Y08` | `NOT_STARTED` | Фиксация заблокированных задач. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Y09` | `NOT_STARTED` | Восстановление контекста в новой сессии. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Y10` | `NOT_STARTED` | Проверка актуальности сохранённой информации. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Z01` | `NOT_STARTED` | Новая сессия | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Z02` | `NOT_STARTED` | OAuth | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Z03` | `NOT_STARTED` | Repository MCP | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Z04` | `NOT_STARTED` | Actions MCP | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Z05` | `NOT_STARTED` | Workflow discovery | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Z06` | `NOT_STARTED` | Workflow dispatch | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Z07` | `NOT_STARTED` | Logs | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Z08` | `NOT_STARTED` | Artifacts | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Z09` | `NOT_STARTED` | C++ audit | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Z10` | `NOT_STARTED` | Geometry audit | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Z11` | `NOT_STARTED` | Tests | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Z12` | `NOT_STARTED` | PR workflow | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Z13` | `NOT_STARTED` | Safety | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Z14` | `NOT_STARTED` | Recovery | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Z15` | `NOT_STARTED` | Final report | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+
+## Append-only transition history
+
+### 2026-12-20 — H02: NOT_STARTED → BLOCKED
+
+- Finding: the existing NCVES preflight workflow declares `workflow_dispatch`, but the current connected tool inventory exposes workflow/run inspection, job/step/log retrieval and artifact download only; no action that dispatches a selected workflow with a selected ref/input is exposed.
+- A push to the authorized feature branch triggered CI runs #308 and #309. Those are push events, not evidence that workflow_dispatch can be invoked.
+- Exact evidence: NAGAPLAS-EAX branch `engineering/ncves-audit015-f022-f023-level4-20261220`; latest commit `3fd2f7f595fd73b075fb18c6574be9214a7e02d0`; workflow blob `9c9cf67ff95f96e2332fd36837867e233cf4278c`; run #309 ID `50588136749`.
+- Next action: provide an actual workflow-dispatch action in the plugin session and execute a controlled non-destructive dispatch with explicit workflow/ref/input; then record the run ID and exact head SHA.
+
+### 2026-12-20 — H03: NOT_STARTED → BLOCKED
+
+- Finding: plugin-session availability of workflow dispatch is not established. The current tool inventory contains no dispatch action; repository workflow YAML and successful push-triggered runs do not establish this capability.
+- Exact supporting evidence is the same current branch/workflow/run evidence recorded for H02. The current plugin release is 0.3.25; its packaged file listing did not include `.mcp.json` or `mcp.json`, so host-level MCP configuration was not independently read back through the package file API.
+- Next action: expose and verify the actual dispatch operation through the plugin’s active connection, then test selected workflow/ref/input and failure handling.
+
+## Current-session work mapping (not additional DONE transitions)
+
+| Work area | A–Z items exercised | Evidence | Why no extra state transition is claimed |
+|---|---|---|---|
+| Repository/branch/commit/PR operations | F03, F04, F07, F09 | Feature branch head `3fd2f7f...`; PR #211 remains OPEN/DRAFT/UNMERGED. | This records successful operations in this session; other item-specific acceptance conditions remain outside this bounded NCVES task.
+| Actions runs, jobs, steps, logs, artifacts and SHA | G05–G09, G12–G15 | Runs #308/#309, artifacts 17350038007/17350044716, SHA-256 read-back in mission evidence. | The observed Actions surface does not prove manual workflow dispatch or all-workflow coverage.
+| Evidence provenance and reporting | S01–S09, T01–T10 | Exact source/blob SHAs, run/job IDs, raw logs, artifacts, hash verification and checkpoint reports. | These are task-scoped observations; the A–Z items retain their baseline states until their own full acceptance procedure is completed.
+| Workflow dispatch | H01–H03 | Workflow YAML includes `workflow_dispatch`; no dispatch action is exposed. | H02/H03 are explicitly BLOCKED; H01 remains at baseline because the broader required-workflow inventory has not been fully audited.
+
+## Governance
+
+- This ledger is separate from the plugin release snapshot. Never edit or replace the historical `COMPLETION-STATUS.md` as a substitute for this operational ledger.
+- Update only item states supported by their own acceptance evidence. Preserve prior transitions and all 306 canonical IDs.
+- `DONE` requires the item’s own acceptance condition, exact artifact identity, actual procedure/result, evidence reference and limitations. CI success alone is not a blanket A–Z completion result.
+- No `main` branch, PR merge, release or production setting was changed by this ledger update.
+
