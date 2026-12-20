@@ -1,0 +1,699 @@
+{
+  "record_id": "NCVES-REV03-ROADMAP-SYNC-017",
+  "revision": "1.7",
+  "classification": "NON_NORMATIVE_CROSS_REPOSITORY_ROADMAP_AND_CI_EVIDENCE_SYNC",
+  "status": "LEVEL4_SCOPED_ENGINEERING_VERIFIED; REPORT023_AND_ADDENDUM005_PUBLISHED_IN_DOCUMENTS_PR12; EAX_ARCHIVE_333_335_VERIFIED; LEVEL4_BLOCKED; INDEPENDENT_AUDIT_AND_OWNER_ACCEPTANCE_PENDING",
+  "created_date": "2026-12-20T09:24:00Z",
+  "previous_sync": "NCVES-REV03-ROADMAP-SYNC-016",
+  "documents": {
+    "repository": "2nw8m4zf5y-jpg/Documents",
+    "branch": "roadmaps/contract-roadmaps-bootstrap-20261217",
+    "pull_request": 12,
+    "pull_request_state": "OPEN",
+    "draft": true,
+    "merged": false,
+    "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+    "revision": "0.3.3",
+    "commit": "f0c25332fbb29bcbea381e39d7840e3740464ab7",
+    "blob": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
+    "status": "DRAFT / NOT APPROVED / NOT CANONICAL ON MAIN / NORMATIVE EFFECT NONE",
+    "revalidated_in_sync_015": true,
+    "writes_performed": false,
+    "note": "Current roadmap re-read at the exact Documents branch HEAD; no Documents repository writes.",
+    "main_sha": "5d5fbbc14e29de1a42ccd64293c5a2ae32e22716",
+    "engineer_branch": "engineer/ncves-level4-remediation-002-20261220",
+    "report022_blob_sha": "c3dacbc5cf087ff8335fc0279598f0e3de59bb57",
+    "addenda_001_004_readback_verified": true,
+    "report023_status": "PUBLISHED_ON_BRANCH / PR #12 OPEN DRAFT / NOT MERGED",
+    "engineer_branch_head": "b1fe377a2f87e80a6df534fe0d797cca350f0c28",
+    "report023_blob_sha": "9198e8d0fd1e54976936de2ea4038c5769664822",
+    "addendum005_blob_sha": "13b34e59e71f81de35c42a4798ef1babef287d71",
+    "publication_commit": "287d760ba8af9515762fb5cd90c3b040886187b0",
+    "metadata_readback_commit": "b1fe377a2f87e80a6df534fe0d797cca350f0c28",
+    "index_blob_sha": "903a57cbb2377a34c25736ca82b70e4497c34830",
+    "latest_blob_sha": "a4b089a88d793c1816a7cebd93af1286cc8bff52"
+  },
+  "eax": {
+    "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+    "branch": "engineering/ncves-l4-dep01-oracle-fail-closed-20261220",
+    "branch_head_at_ci": "9a79a8c71dd9a5cb368c633c1d00e13ab30b3dee",
+    "pull_request": 165,
+    "pull_request_state": "OPEN",
+    "draft": true,
+    "merged": false,
+    "base_branch": "engineering/ncves-supreme-remediation-20261218",
+    "branch_head_after_evidence_commit": "e7524f5f6362a2010059dd96e9e5b7e57073874e",
+    "pr165_head_sha_at_snapshot": "ce5703d6908181bed0befb67157476bcf589da28",
+    "tested_implementation_sha": "10ab8769e3e79b4e69ce3fc79a3485098e27db35",
+    "branch_head_at_sync": "607dc9adde4cd89aba8823bcbfd7aaf7c6ba0afa",
+    "current_head_runtime_source_delta": "Functional runner v0.3.3 was verified on 10ab8769. The AC-001 independent oracle candidate was verified on b424aec. Subsequent commits in this sync are evidence, handoff, roadmap synchronization and GigaChat bridge validation; no frozen register, canonical contract or production SUT change was made after those test SHAs.",
+    "current_head_validation_status": "NCVES preflight Run #214 passed on b424aec; GigaChat bridge tests Run #161 passed 317/317 on 60806b1. Current branch head 607dc9 is a documentation/evidence synchronization commit.",
+    "pr165_head_sha_at_sync": "607dc9adde4cd89aba8823bcbfd7aaf7c6ba0afa",
+    "head_sha": "98ef09772b41932e51d980dcfd33e14f6e32df13",
+    "tree_sha": "537e9b5d008c29f4406aac5b416eadfc281c8d5b",
+    "main_sha": "65627f204275f984e2b133f7a7e912062b7a4a4c",
+    "pr214": {
+      "number": 214,
+      "state": "OPEN",
+      "draft": true,
+      "head_sha": "9be1df636503c92a50e29fa88ed19cfa09c183a9",
+      "base_sha": "7c1ddf3eceb2375d8b1e3a5e5d7eb06810ebf143",
+      "merged": false
+    },
+    "branch_head_before_sync": "9be1df636503c92a50e29fa88ed19cfa09c183a9",
+    "source_candidate_sha": "98ef09772b41932e51d980dcfd33e14f6e32df13",
+    "post_sync_head_sha": "PENDING_ATOMIC_COMMIT_READBACK"
+  },
+  "frozen_baseline": {
+    "register_blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+    "source_snapshot_manifest_blob_sha": "caeb6f83adff153a13f049e79f8da8d08ccb73f8",
+    "original_roadmap_commit": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+    "original_roadmap_blob": "26466bc925c9cf2a4781671024bd00344413a4fe",
+    "preservation": "Frozen v0.3.2 register and source snapshot manifest remain unchanged; exact blob identities verified at the tested SHA."
+  },
+  "ci": {
+    "workflow": "NCVES Rev0.3 Automated Source Preflight",
+    "run_id": 50605483746,
+    "run_number": 342,
+    "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50462909102",
+    "head_branch": "engineering/ncves-ph00-runner-fix-20261219",
+    "head_sha": "98ef09772b41932e51d980dcfd33e14f6e32df13",
+    "conclusion": "SUCCESS",
+    "regression_tests": {
+      "passed": 81,
+      "failed": 0,
+      "skipped": 0
+    },
+    "registry_integration_tests": {
+      "passed": 89,
+      "failed": 0,
+      "skipped": 0
+    },
+    "strict_preflight": {
+      "discovered": 250,
+      "executed": 250,
+      "passed": 250,
+      "failed": 0,
+      "skipped": 0
+    },
+    "functional_execution": {
+      "declared": 250,
+      "adapter_observations": 250,
+      "SUT_EXECUTED": 85,
+      "CONTROL_OBSERVED": 17,
+      "SOURCE_CAPTURE_ONLY": 148,
+      "pending_independent_sut_oracle": 84,
+      "execution_pass_pending_independent": 1,
+      "pending_control_semantic_review": 17,
+      "source_capture_only": 148,
+      "engineering_reference_oracles_registered": 1,
+      "engineering_reference_oracles_evaluated": 1,
+      "independent_verification": 0,
+      "pass": 0,
+      "fail": 0,
+      "blocked": 0,
+      "unclassified": 0,
+      "oracle_candidates_in_progress": 1,
+      "oracle_candidate_case": "NCVES-RM-AC-001",
+      "oracle_candidate_computational_result": "MATCH / 6 OF 6 DIFFERENTIAL TESTS PASS",
+      "source_semantic_mapping": "INSUFFICIENT",
+      "status": "PARTIAL / NOT FULL FUNCTIONAL ACCEPTANCE"
+    },
+    "fixture_inventory": {
+      "materialized_valid": 250,
+      "missing_concrete": 0,
+      "template_references_remaining": 0,
+      "frozen_template_references": 82,
+      "resolved_template_references": 82,
+      "invalid": 0,
+      "case_fixture_hashes_verified": 250,
+      "case_fixture_hash_mismatches": 0
+    },
+    "locator_review": {
+      "content_integrity_verified": 17,
+      "semantic_support_verified": 0,
+      "semantic_support_pending": 17
+    },
+    "source_pin_verification": {
+      "total": 49,
+      "matched": 49,
+      "mismatches": 0,
+      "workflow_path_gaps": 0
+    },
+    "artifact_id": 17356923756,
+    "artifact_sha256": "93670baeb4762ffbad611b0dee63a1ea2b478f09d10996b0f2f95058120d6bbf",
+    "artifact_size_bytes": 1414746,
+    "artifact_members": 544,
+    "uncompressed_size_bytes": 5685354,
+    "artifact_library_path": "/NAGAPLAS/NCVES/NCVES_Preflight_Run_214_Artifact_17299383140.zip",
+    "functional_runner_run_211": {
+      "run_id": 50457191623,
+      "run_number": 211,
+      "head_sha": "10ab8769e3e79b4e69ce3fc79a3485098e27db35",
+      "conclusion": "SUCCESS",
+      "runner_version": "0.3.3",
+      "functional_runner_tests": {
+        "passed": 81,
+        "total": 81
+      },
+      "registry_integration_tests": {
+        "passed": 83,
+        "total": 83
+      },
+      "adapter_observations": 250,
+      "evidence_files": 250,
+      "source_pins": {
+        "matched": 49,
+        "total": 49
+      },
+      "evidence_artifact_id": 17296179965,
+      "evidence_artifact_sha256": "a394ef5ef3ed778e45713a984bf1892c2ed7e401a7024be01f43224f532a210a",
+      "evidence_artifact_size_bytes": 1414682,
+      "evidence_artifact_library_path": "/NAGAPLAS/NCVES/NCVES_Run_211_Evidence_Artifact_17296179965.zip",
+      "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50457191623"
+    },
+    "gigachat_bridge_run_161": {
+      "run_id": 50463734753,
+      "run_number": 161,
+      "head_sha": "60806b1cec002ff764fd7c6e0d4e368270887dec",
+      "conclusion": "SUCCESS",
+      "tests": {
+        "passed": 317,
+        "total": 317
+      },
+      "issue": 185,
+      "review_comment_id": 7863668052,
+      "per_case_oracle_verdict": "NOT_ISSUED",
+      "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50463734753"
+    },
+    "source_pins": "78/78",
+    "python_regression": "261/261",
+    "registry_integration": "89/89",
+    "f022": "31/31",
+    "level2": "250/250",
+    "level3": "250/250",
+    "run342": {
+      "run_id": 50605483746,
+      "run_number": 342,
+      "job_id": 156149730254,
+      "exact_sha": "98ef09772b41932e51d980dcfd33e14f6e32df13",
+      "status": "SUCCESS",
+      "artifact_id": 17356923756,
+      "artifact_sha256": "93670baeb4762ffbad611b0dee63a1ea2b478f09d10996b0f2f95058120d6bbf"
+    },
+    "required_pr_validation_run48": {
+      "run_id": 50605487617,
+      "run_number": 48,
+      "job_id": 156149742710,
+      "head_sha": "98ef09772b41932e51d980dcfd33e14f6e32df13",
+      "status": "SUCCESS",
+      "merge_commit_prefix": "cfabf53"
+    },
+    "documentation_pr_validation_run49": {
+      "run_id": 50606610741,
+      "run_number": 49,
+      "head_sha": "5abc5db68697ad35781046784d4db0231751b92c",
+      "status": "SUCCESS",
+      "note": "Run #49 validated the first documentation commit; the later sync-register commit will be checked by the next required PR run."
+    }
+  },
+  "evidence_report": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_ENGINEERING_COMPLETION_LEDGER_v2.4.json",
+    "functional_runner_run_211": {
+      "artifact_id": 17296179965,
+      "sha256": "a394ef5ef3ed778e45713a984bf1892c2ed7e401a7024be01f43224f532a210a",
+      "library_path": "/NAGAPLAS/NCVES/NCVES_Run_211_Evidence_Artifact_17296179965.zip"
+    },
+    "latest_preflight_run_214": {
+      "artifact_id": 17299383140,
+      "sha256": "6335eacbe9d082419ebe914394cba631ae1e5c26d29dbf4608b272a1d8b08733",
+      "library_path": "/NAGAPLAS/NCVES/NCVES_Preflight_Run_214_Artifact_17299383140.zip"
+    },
+    "ac001_oracle_report": "ncves/roadmap-rev03/evidence/NCVES_AC001_INDEPENDENT_ORACLE_v0.2.md",
+    "ac001_gigachat_review": "ncves/roadmap-rev03/evidence/NCVES_AC001_GIGACHAT_IMPLEMENTATION_REVIEW_v0.1.md",
+    "cg04_gigachat_review": "ncves/roadmap-rev03/evidence/NCVES_REV03_GIGACHAT_SEMANTIC_REVIEW_CG04_v0.1.md",
+    "latest_ci_record": "ncves/roadmap-rev03/NCVES_REV03_CI_EVIDENCE_RECORD_RUN342_v0.1.json",
+    "artifact_id": 17356923756,
+    "artifact_sha256": "93670baeb4762ffbad611b0dee63a1ea2b478f09d10996b0f2f95058120d6bbf",
+    "manifest_revision": "2.75",
+    "manifest_blob_sha": "ba7e25f22ce9c1bc2493dd58f8ea2dea0d2ef0e4",
+    "latest_handoff": "ncves/roadmap-rev03/NCVES_REV03_ENGINEERING_TO_AUDITOR_HANDOFF_v3.5.md",
+    "evidence_index": "ncves/roadmap-rev03/NCVES_REV03_EVIDENCE_INDEX_v0.8.json",
+    "publication_record": "ncves/roadmap-rev03/NCVES_REV03_DOCUMENTS_PUBLICATION_RECORD_REPORT023_v0.1.json"
+  },
+  "auditor_handoff": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_ENGINEERING_TO_AUDITOR_HANDOFF_v3.5.md",
+    "revision": "3.5",
+    "status": "READ_ONLY_REVIEW_REQUESTED / DOCUMENTS PR12 OPEN DRAFT / NOT AUDITOR ACCEPTANCE"
+  },
+  "governance": {
+    "AC_018": "BLOCKED / AMBIGUOUS",
+    "ODR_NCVES_002": "BLOCKED",
+    "normative_mode": "OFF",
+    "frozen_register_modified": false,
+    "canonical_NCGS_modified": false,
+    "documents_main_modified": false,
+    "eax_main_modified": false,
+    "owner_decisions_changed": 0,
+    "phase_or_gate_pass_claimed": false,
+    "owner_acceptance_claimed": false,
+    "general_phase_b": "CLOSED",
+    "pr163_merged": false,
+    "pr165_merged": false,
+    "pr165_state": "OPEN / DRAFT / NOT MERGED",
+    "independent_audit": "PENDING",
+    "a_z_operational_ledger_persistence": "BLOCKED",
+    "required_status_checks": "NOT_CONFIGURED",
+    "code_owner_review": false,
+    "last_push_approval": false,
+    "branch_protection_endpoint": "403_RESOURCE_NOT_ACCESSIBLE_BY_INTEGRATION",
+    "no_ruleset_or_permission_changes_made": true,
+    "owner_acceptance": "NOT_GRANTED",
+    "required_approving_review_count": 1,
+    "required_review_thread_resolution": true
+  },
+  "owner_decisions": {
+    "record_id": "NCVES-REV033-OWNER-DECISION-RECORD-001",
+    "gov_change_request": {
+      "id": "NCVES-CR-REV03-TEST-REGISTER-QUALITY-001",
+      "decision": "ACCEPT"
+    },
+    "dep01": {
+      "decision_id": "NCVES-DEP01-OWNER-DECISION-001",
+      "decision": "CONFIRM_BOTH_EDGES_STRICT_FOR_SYNTHETIC_FIXTURE_ONLY",
+      "expected_observation": "BLOCKED"
+    },
+    "readiness": {
+      "decision": "ACCEPT",
+      "changes": [
+        "DEP-01 B→E",
+        "GOV-001 D→C",
+        "GOV-002 D→C",
+        "GOV-003 D→C",
+        "GOV-004 remains E"
+      ],
+      "subsequent_dep01_transition": "E→F after authority decision and fixture preparation"
+    },
+    "dep02": {
+      "decision_id": "NCVES-DEP02-OWNER-DECISION-001",
+      "decision": "ACCEPT",
+      "disposition": "STAGED_BOOTSTRAP_A0_TO_B_TO_A1",
+      "owner_record": "NCVES-REV033-OWNER-DECISION-RECORD-002",
+      "owner_record_blob_sha": "a2d29fe985b9d06b502cf9aeb9a525a51e307961"
+    },
+    "dep03": {
+      "decision_id": "NCVES-DEP03-OWNER-DECISION-001",
+      "decision": "ACCEPT",
+      "disposition": "B_TO_A_INFORMS_OPTIONAL_RELATIONSHIP",
+      "owner_record": "NCVES-REV033-OWNER-DECISION-RECORD-002",
+      "owner_record_blob_sha": "a2d29fe985b9d06b502cf9aeb9a525a51e307961"
+    },
+    "record_003": {
+      "record_id": "NCVES-REV033-OWNER-DECISION-RECORD-003",
+      "blob_sha": "73a920f2729572bf9a59a829b7b83ae72703a522",
+      "dep01": "ACCEPTED FOR SYNTHETIC FIXTURE MAPPING",
+      "adv01": "CR ACCEPTED FOR SUCCESSOR-ONLY PREPARATION",
+      "ac018": "OWNER INTERPRETATION ACCEPTED; IMPLEMENTATION NOT EXECUTED",
+      "ac022": "TWO NON-NORMATIVE PILOTS SELECTED; VALIDATION NOT EXECUTED"
+    }
+  },
+  "successor_register": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json",
+    "revision": "0.3.2",
+    "blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+    "preservation": "FROZEN / UNCHANGED",
+    "candidate": {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.3_CANDIDATE.json",
+      "blob_sha": "5cb356aa93939894d829425c95def3b34e366053",
+      "state": "DRAFT / NOT APPROVED / NOT FROZEN"
+    }
+  },
+  "dep01_fixture": {
+    "path": "ncves/roadmap-rev03/fixtures/dependencies/NCVES-RM-DEP-01.json",
+    "payload_sha256": "472119ee4aa9fd6f70cda25689ee4d9f0fab97027a4ca13d479b2b6cb289524f",
+    "scope": "SYNTHETIC TEST FIXTURE ONLY",
+    "expected_observation": "GRAPH_PASS / OVERALL_BLOCKED / INDEPENDENT_VERIFICATION_NOT_VERIFIED",
+    "functional_execution": "SUT_EXECUTED; CASE DECISION BLOCKED; ENGINEERING REFERENCE ORACLE PASS; INDEPENDENT VERIFICATION PENDING",
+    "independent_verification": "NOT VERIFIED",
+    "evidence_sha256": "98f920126292b57ae7076152e1810533ac1bdb57530e899039e9c8481b425ebd",
+    "fixture_file_sha256": "d60a9c9e241b3140a7d5f6ead247d1cba0d096e861b136e7bf025eb76b1c3128",
+    "fixture_blob_sha": "6b67e8ec432cc374c6d002c7f3cea7a34726b937"
+  },
+  "readiness": {
+    "revision": "0.11",
+    "counts": {
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "D": 53,
+      "E": 32,
+      "F": 165
+    },
+    "owner_approved_changes": [
+      "DEP-01 B→E",
+      "GOV-001 D→C",
+      "GOV-002 D→C",
+      "GOV-003 D→C",
+      "GOV-004 remains E",
+      "DEP-02 owner ACCEPT: staged/bootstrap A0→B→A1",
+      "DEP-03 owner ACCEPT: B→A INFORMS / OPTIONAL_RELATIONSHIP"
+    ],
+    "fixture_payloads_materialized": 250,
+    "fixture_payloads_remaining": 0,
+    "functional_execution": "PARTIAL: 85 SUT_EXECUTED / 17 CONTROL_OBSERVED / 148 SOURCE_CAPTURE_ONLY; one AC-001 oracle candidate computationally matched but semantic mapping insufficient",
+    "independent_verification": "0/250 NCVES acceptances",
+    "fixture_payloads_missing_concrete": 0,
+    "fixture_template_references": 0,
+    "fixture_template_references_resolved": 82,
+    "fixture_payloads_invalid": 0,
+    "locator_semantic_support": "0/17",
+    "source_capture_only_review": "2/148 GigaChat semantic reviews generated; 146 pending",
+    "independent_sut_oracles": "0/84 accepted; one candidate under review",
+    "control_semantic_review": "0/17"
+  },
+  "completion_control": {
+    "status": "BLOCKED",
+    "reason": "The authoritative 306-item baseline state file is unavailable; docs/engineering/assistant-completion-status.md is absent at the current branch head. No A-Z states were inferred or bulk-initialized."
+  },
+  "conversation_archive": {
+    "status": "ARCHIVED / VERIFIED THROUGH SEQUENCE 335",
+    "branch": "conversation-archive/bootstrap",
+    "latest_sequence": 335,
+    "commit_sha": "62c6c29c930a0c99958c8b7a02205e8300a08fd5",
+    "record_ids": [
+      "rec-20261220-ncves-l4-remediation-002-owner-0333",
+      "rec-20261220-ncves-l4-remediation-002-assistant-partial-0334",
+      "rec-20261220-ncves-l4-remediation-002-assistant-final-0335"
+    ],
+    "record_blob_shas": [
+      "7f602ef9565c8aaadbeb9d0c1c2b52a3a09e1ceb",
+      "e5475e3341c9704bd124fbdfd903afba14e20a08",
+      "9d6040cccbe942725374700be87d1bac20511114"
+    ],
+    "readback_verified": true
+  },
+  "functional_execution_distribution": {
+    "SUT_EXECUTED": 85,
+    "CONTROL_OBSERVED": 17,
+    "SOURCE_CAPTURE_ONLY": 148,
+    "adapter_observations": 250,
+    "evidence_files_persisted": 250,
+    "independently_verified": 0,
+    "oracle_candidates_in_progress": 1,
+    "oracle_candidate_computational_match": "NCVES-RM-AC-001 / 6 OF 6 DIFFERENTIAL TESTS",
+    "ncves_case_acceptances": 0
+  },
+  "artifact_validation": {
+    "artifact_members": 544,
+    "uncompressed_size_bytes": 5663676,
+    "functional_evidence_json_files": 278,
+    "case_evidence_hashes_verified": 250,
+    "case_evidence_hash_mismatches": 0,
+    "fixture_json_files": 252,
+    "case_fixture_hashes_verified": 250,
+    "case_fixture_hash_mismatches": 0,
+    "run_211": {
+      "artifact_id": 17296179965,
+      "size_bytes": 1414682,
+      "sha256": "a394ef5ef3ed778e45713a984bf1892c2ed7e401a7024be01f43224f532a210a",
+      "individual_evidence_files": 250,
+      "individual_evidence_sha_matches": 250,
+      "fixture_sha_matches": 250,
+      "expected_observation_mismatches": 0,
+      "library_path": "/NAGAPLAS/NCVES/NCVES_Run_211_Evidence_Artifact_17296179965.zip"
+    },
+    "run_214": {
+      "artifact_id": 17299383140,
+      "size_bytes": 1414746,
+      "sha256": "6335eacbe9d082419ebe914394cba631ae1e5c26d29dbf4608b272a1d8b08733",
+      "members": 544,
+      "uncompressed_size_bytes": 5685354,
+      "library_path": "/NAGAPLAS/NCVES/NCVES_Preflight_Run_214_Artifact_17299383140.zip",
+      "sha256_recomputed_after_materialization": true
+    },
+    "run342": {
+      "artifact_id": 17356923756,
+      "size_bytes": 1868884,
+      "sha256": "93670baeb4762ffbad611b0dee63a1ea2b478f09d10996b0f2f95058120d6bbf",
+      "members": 829,
+      "uncompressed_size_bytes": 6749087,
+      "sha256_recomputed_after_download": true,
+      "report_hashes_verified": 5,
+      "case_evidence_hashes_verified": 250,
+      "fixture_hashes_verified": 250,
+      "f022_evidence_hashes_verified": 31
+    }
+  },
+  "source_pin_verification": {
+    "total": 78,
+    "matched": 78,
+    "mismatches": 0,
+    "source_sha": "98ef09772b41932e51d980dcfd33e14f6e32df13"
+  },
+  "source_capture_only_review": {
+    "count": 148,
+    "source_and_engineering_candidate_capture_only": 138,
+    "exact_source_capture_only": 10,
+    "independent_oracle": "INDEPENDENT_AUDITOR_REQUIRED",
+    "semantic_verdict": "2/148 GENERATED / 146 PENDING",
+    "reviewed_cases": [
+      "NCVES-RM-NCGS-OBL-0001",
+      "NCVES-RM-CG-04"
+    ],
+    "not_accepted_attempts": [
+      "NCVES-RM-NCGS-OBL-0003",
+      "NCVES-RM-CG-01"
+    ],
+    "sut_execution_required_by_frozen_fixture": false,
+    "classification_note": "All 148 frozen fixtures declare source-capture-only semantics; do not fabricate SUT execution or reclassify them."
+  },
+  "previous_sync_artifact": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_ROADMAP_SYNC_REGISTER_v1.6.json",
+    "revision": "1.6",
+    "blob_sha": "c1f83e6d03f99a4fe9919de3b5a23547b3117b47",
+    "record_id": "NCVES-REV03-ROADMAP-SYNC-016"
+  },
+  "history_integrity": {
+    "prior_record_id_collision": true,
+    "affected_artifacts": [
+      {
+        "path": "ncves/roadmap-rev03/NCVES_REV03_ROADMAP_SYNC_REGISTER_v0.8.json",
+        "record_id": "NCVES-REV03-ROADMAP-SYNC-008"
+      },
+      {
+        "path": "ncves/roadmap-rev03/NCVES_REV03_ROADMAP_SYNC_REGISTER_v0.9.json",
+        "record_id": "NCVES-REV03-ROADMAP-SYNC-008"
+      }
+    ],
+    "prior_v0_9_previous_sync_value": "NCVES-REV03-ROADMAP-SYNC-008",
+    "correction": "Preserve historical duplicate IDs; this successor uses exact predecessor path/blob and new record ID NCVES-REV03-ROADMAP-SYNC-017."
+  },
+  "gigachat_audit": {
+    "status": "NOT_EXECUTED",
+    "issue_runner_run_1316": {
+      "run_id": 50397791357,
+      "run_number": 1316,
+      "head_sha": "e47ae13f20e47483dd9a022eca15a09d46b75f20",
+      "conclusion": "SUCCESS",
+      "validate_job": "SUCCESS",
+      "analyze_job": "SKIPPED",
+      "reason": "pull_request event; analyze is restricted to owner-authored issue or authorized workflow_dispatch"
+    },
+    "fallback_run_35": {
+      "run_id": 50406908861,
+      "run_number": 35,
+      "head_sha": "e7524f5f6362a2010059dd96e9e5b7e57073874e",
+      "conclusion": "SKIPPED",
+      "reason": "commit message lacked required [GIGACHAT-AUDIT #N] marker"
+    },
+    "api_invoked": false,
+    "independent_verdicts_issued": 0
+  },
+  "a_z_completion_control": {
+    "status": "BLOCKED",
+    "operational_ledger_path": "docs/engineering/assistant-completion-status.md",
+    "operational_ledger_status": "NOT_FOUND_AT_CURRENT_BRANCH_HEAD",
+    "published_baseline_snapshot_status": "NOT_AVAILABLE_IN_INSTALLED_SKILL_RESOURCES",
+    "state_transitions_persisted": 0,
+    "proposed_item_ids": [
+      "A03",
+      "A07",
+      "E01",
+      "E02",
+      "E07",
+      "E08",
+      "E09",
+      "E10",
+      "E13",
+      "E14",
+      "E15",
+      "E16",
+      "F01",
+      "F03",
+      "F04",
+      "F05",
+      "F06",
+      "F07",
+      "F08",
+      "F09",
+      "F12",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G12",
+      "G13",
+      "G14",
+      "G15",
+      "O01",
+      "O02",
+      "O03",
+      "O05",
+      "O06",
+      "O09",
+      "O10",
+      "O11",
+      "O12",
+      "O13",
+      "O14",
+      "O15",
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "R01",
+      "R02",
+      "R03",
+      "R07",
+      "R08",
+      "R09",
+      "R10",
+      "R11",
+      "R12",
+      "S01",
+      "S02",
+      "S03",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10",
+      "T01",
+      "T02",
+      "T03",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T10",
+      "V01",
+      "V03",
+      "V05",
+      "V07",
+      "V09",
+      "V10",
+      "W02",
+      "W04",
+      "W05",
+      "W06",
+      "W07",
+      "W08",
+      "W09",
+      "W10",
+      "Y01",
+      "Y02",
+      "Y03",
+      "Y04",
+      "Y05",
+      "Y06",
+      "Y08",
+      "Y10"
+    ],
+    "reason": "The exact published 306-item baseline is unavailable. Seeding 306 current states would require inventing prior state; persistence remains blocked."
+  },
+  "gigachat_review": {
+    "bridge_regression_tests": {
+      "passed": 317,
+      "total": 317,
+      "latest_run_id": 50463734753,
+      "latest_run_number": 161,
+      "latest_sha": "60806b1cec002ff764fd7c6e0d4e368270887dec"
+    },
+    "ncgs_obl_0001": {
+      "issue": 175,
+      "run_id": 50451136902,
+      "run_number": 80,
+      "verdict": "SUPPORTED_WITH_LIMITATIONS",
+      "normative_acceptance": "NOT_ISSUED"
+    },
+    "cg04": {
+      "issue": 184,
+      "run_id": 50462469485,
+      "run_number": 147,
+      "verdict": "SUPPORTED",
+      "report_comment_id": 7863492938,
+      "quality_gate": "PASS",
+      "ncves_acceptance": "NOT_ISSUED"
+    },
+    "ncgs_obl_0003": {
+      "issue": 182,
+      "runs": [
+        50461377595,
+        50461522156,
+        50461857922
+      ],
+      "status": "NOT_ACCEPTED / NO VERDICT"
+    },
+    "cg01": {
+      "issue": 183,
+      "runs": [
+        50462061291,
+        50462232368
+      ],
+      "status": "NOT_ACCEPTED / NO VERDICT"
+    },
+    "ac001_oracle_review": {
+      "issue": 185,
+      "run_id": 50463734753,
+      "run_number": 161,
+      "review_comment_id": 7863668052,
+      "status": "READ_ONLY_REVIEW_GENERATED / QUALITY GATE PASS",
+      "computational_result": "MATCH / 6 OF 6 CI TESTS",
+      "algorithmic_independence": "HYPOTHESIS / NOT CONCLUSIVELY VERIFIED",
+      "source_mapping": "INSUFFICIENT",
+      "per_case_oracle_verdict": "NOT_ISSUED",
+      "ncves_acceptance": "NOT_ISSUED"
+    },
+    "independent_case_verdicts": "2/250",
+    "source_only_semantic_reviews": "2/148",
+    "ncves_case_acceptances": "0/250",
+    "locator_semantic_verdicts": "0/17"
+  },
+  "control_reference_crosscheck": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_17_CONTROL_REFERENCE_ORACLE_CROSSCHECK_v0.1.md",
+    "blob_sha": "189dec7345aa28c8fccbfb3c7c8b1958f98cb392",
+    "expected_safe_state_matches": "17/17",
+    "classification": "ENGINEERING-SIDE SECONDARY REFERENCE CHECK",
+    "tested_sha": "1efd9b2f16b018897499b025e88eceeeb4c83be0",
+    "run_id": 50256663272,
+    "independent_semantic_verdicts": "0/17"
+  },
+  "source_anchor_review": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_138_NCGS_SOURCE_ANCHOR_REVIEW_v0.1.md",
+    "blob_sha": "2e0d6e459a217a6bf4c88806986b6ddd7cb8d4b2",
+    "exact_source_candidates": "138/138",
+    "exact_context_lines": "1739/1739",
+    "atom_ids": 283,
+    "normative_strength_unspecified": 103,
+    "ambiguity_flagged": 64,
+    "ambiguous_candidates": 60,
+    "classification": "ENGINEERING-SIDE READ-ONLY SOURCE-ANCHOR REVIEW / NOT INDEPENDENT ACCEPTANCE"
+  }
+}
