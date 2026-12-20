@@ -398,3 +398,12 @@ Exact engineering source reviewed: `2nw8m4zf5y-jpg/NAGAPLAS-EAX`, branch `engine
 ## Evidence-record correction — 2026-12-20 (F-037)
 
 The initial Run #333 evidence record v0.1 contained five incorrect per-report SHA-256 literals. The artifact ZIP digest matched GitHub metadata, but the per-report literals were not accepted as evidence. A separate container readback recomputed the actual hashes and confirmed: 5/5 report files, 250/250 case-evidence files, 250/250 fixtures, 31/31 F-022 evidence files and the F-022 summary self-hash. The immutable v0.1 record is superseded by `NCVES_REV03_CI_EVIDENCE_RECORD_RUN333_v0.2.json`; F-037 is registered in findings register v0.8. No CI outcome or source-code status was changed. A–Z state counts remain unchanged; no completion transition is claimed.
+
+
+## NCVES-REPORT-022 publication mapping — 2026-12-20
+
+- Canonical Engineer-to-Auditor report: `ncves отчеты/инженер-для-аудитора/reports/20261220T075929Z-022_NCVES_LEVEL4_DEP01_L3_BOUNDARY_RECONCILIATION.md`, blob `c3dacbc5cf087ff8335fc0279598f0e3de59bb57`, canonical publication commit `7728f433ea9a6005ad88c4864111cbf4dc447c6d`.
+- INDEX/LATEST final metadata commit: `df3509f49ab7f5575e5adb6ed25eba319625af6f`; publication readback verified with two append-only addenda.
+- EAX machine-readable evidence index v0.5: blob `0067801e1d556413f8828cafc958f0535ae72ae4`.
+- Findings F-035/F-036/F-037 are engineering-corrected and await independent Auditor review; F-023 remains partial; independent semantic acceptance remains 0/250.
+- Level 4 remains NOT ACCEPTED. No A–Z state transition is claimed; counts remain DONE=24, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=277, NOT_APPLICABLE=0.

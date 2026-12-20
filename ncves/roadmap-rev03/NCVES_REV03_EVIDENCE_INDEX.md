@@ -277,3 +277,19 @@ The consolidated package explicitly requests an owner disposition for the four-r
 - Engineering artifact recheck: evidence hashes 250/250; fixture identities 250/250; fixture raw hashes 250/250; payload hashes 250/250; evidence/fixture source revisions 250/250; oracle results null 250/250.
 - Independent verification remains 0/250; locator semantic support remains 0/17; NCVES remains incomplete.
 
+
+
+## Run #333 — exact-SHA engineering evidence and NCVES-REPORT-022
+
+- Exact implementation SHA: `318f0ac5081d65943c20fa3b4cf6fa493c1d37e6`; current feature-branch HEAD: `613ee6c8531b03d39dcc42ebc9f950a44118223f` (documentation/evidence-only successors).
+- Manifest v2.66: blob `6348a014f984f16617f03455e5b3dc025b85a5dd`; 72/72 source pins (25 implementation, 17 regression, 30 execution configuration).
+- Preflight Run #333: `50597941828`, SUCCESS; required PR validation #31 `50597945027` SUCCESS; documentation-only PR validation #33 `50598864707` SUCCESS.
+- Artifact #17354272408, ZIP SHA-256 `c815696f231af093accb2a823bd5de7037eb6efed105287df0b0cc17a885e946`; 829 entries.
+- 245 Python regression tests, 89 registry integration tests, F-022 31/31, frozen preflight 250/250, Level-2 250/250, Level-3 boundary 250/250.
+- Byte-level readback: 250/250 case evidence, 250/250 fixtures, 31/31 F-022 evidence, F-022 summary self-hash; five report hashes are corrected in CI evidence record v0.2. Record v0.1 is preserved but superseded (F-037).
+- Independent semantic acceptance 0/250; locator verdicts 0/17; Auditor trust root blocked; Owner acceptance not granted.
+- Findings F-035, F-036 and F-037 are engineering-corrected and await independent Auditor review; F-023 remains partial.
+- Engineer report: NCVES-REPORT-022, blob `c3dacbc5cf087ff8335fc0279598f0e3de59bb57`, publication commit `7728f433ea9a6005ad88c4864111cbf4dc447c6d`; Documents INDEX/LATEST readback verified at commit `df3509f49ab7f5575e5adb6ed25eba319625af6f`.
+- Latest EAX handoff: `NCVES_REV03_ENGINEERING_TO_AUDITOR_HANDOFF_v3.1.md`; Level-4 acceptance remains pending.
+
+Successor machine-readable index: `NCVES_REV03_EVIDENCE_INDEX_v0.5.json`, blob `0067801e1d556413f8828cafc958f0535ae72ae4`. Predecessor v0.4 is preserved.
