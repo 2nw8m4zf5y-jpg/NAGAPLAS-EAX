@@ -440,3 +440,13 @@ The initial Run #333 evidence record v0.1 contained five incorrect per-report SH
 - EAX archive records 333–335 persisted and read back; archive commit `62c6c29c930a0c99958c8b7a02205e8300a08fd5`.
 - EAX branch candidate remains `98ef09772b41932e51d980dcfd33e14f6e32df13`; PR #214 OPEN / DRAFT / NOT MERGED.
 - Level 4 remains BLOCKED; independent semantic acceptance 0/250, locator support 0/17, F-023 partial, Owner acceptance not granted.
+
+
+## Required PR validation Run #51 — 2026-12-20
+
+- PR #214 head: `39e809e156737e7dca0a2982bba4dd285cc14a46`.
+- Run #51 / `50607380593`, job `156155683632`: SUCCESS; Python regression 261/261 and registry integration 89/89.
+- Checkout was PR merge ref; observed merge prefix `49ae08d`; full merge SHA not separately verified.
+- Documents PR #12: OPEN / DRAFT / NOT MERGED; report #023 and addendum #005 read back.
+- EAX archive records 333–335: PERSISTED / READ-BACK VERIFIED.
+- Level 4 remains BLOCKED; no independent Auditor acceptance or Owner acceptance.

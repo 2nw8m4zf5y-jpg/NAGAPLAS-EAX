@@ -325,3 +325,13 @@ Successor machine-readable index: `NCVES_REV03_EVIDENCE_INDEX_v0.5.json`, blob `
 - EAX archive records 333–335 persisted and read back; archive commit `62c6c29c930a0c99958c8b7a02205e8300a08fd5`.
 - EAX branch candidate remains `98ef09772b41932e51d980dcfd33e14f6e32df13`; PR #214 OPEN / DRAFT / NOT MERGED.
 - Level 4 remains BLOCKED; independent semantic acceptance 0/250, locator support 0/17, F-023 partial, Owner acceptance not granted.
+
+
+## Required PR validation Run #51
+
+- PR #214 head `39e809e156737e7dca0a2982bba4dd285cc14a46`.
+- Run #51 / ID `50607380593`, job `156155683632`, SUCCESS.
+- Python regression 261/261; registry integration 89/89.
+- Checked PR merge ref; observed merge prefix `49ae08d`; full merge SHA not separately verified.
+- Documents PR #12 remains OPEN / DRAFT / NOT MERGED; report #023 and addendum #005 read back.
+- Level 4 remains BLOCKED.
