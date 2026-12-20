@@ -1,0 +1,227 @@
+{
+  "schema_revision": "NCVES-GIGACHAT-SUT-ORACLE-CASE-MAP-0.1",
+  "source_commit": "fbc57e1740e35e0be93b1dbe478dc2d877210da1",
+  "manifest": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.60.json",
+    "blob_sha": "8e798b364a73f4b3e63b369c82e9a2fd046ab731",
+    "revision": "2.60",
+    "manifest_id": "NCVES-REV03-EXECUTION-ADAPTER-MANIFEST-064"
+  },
+  "frozen_register": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json",
+    "blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+    "case_count": 250,
+    "classification": {
+      "SUT_EXECUTED": 85,
+      "CONTROL_OBSERVED": 17,
+      "SOURCE_CAPTURE_ONLY": 148
+    }
+  },
+  "sut_case_count": 85,
+  "registered_oracles_in_manifest": [
+    {
+      "test_id": "NCVES-RM-DEP-01",
+      "oracle": {
+        "module": "dep01_independent_oracle",
+        "callable": "verify_dep01",
+        "oracle_id": "NCVES-DEP-01-INDEPENDENT-GRAPH-AND-AUTHORITY-ORACLE-001",
+        "oracle_type": "ENGINEERING_REFERENCE_ORACLE",
+        "independence_method": "PAIRWISE_REACHABILITY_EQUIVALENCE_CLASSES",
+        "common_mode_risks": [
+          "Shares frozen fixture and owner-approved edge classification with the SUT.",
+          "Uses graph-theoretic reachability but not the production Tarjan SCC implementation."
+        ]
+      }
+    }
+  ],
+  "no_oracle_count": 84,
+  "families": {
+    "DEP": {
+      "count": 3,
+      "case_ids": [
+        "NCVES-RM-DEP-01",
+        "NCVES-RM-DEP-02",
+        "NCVES-RM-DEP-03"
+      ],
+      "registered_oracles": [
+        "NCVES-DEP-01-INDEPENDENT-GRAPH-AND-AUTHORITY-ORACLE-001"
+      ],
+      "no_oracle": 2,
+      "source_ids": [
+        "SRC-NCGS-REV0.3.2",
+        "SRC-NCVES-REV03"
+      ],
+      "adapter_modules": [
+        "adapters.dep01",
+        "adapters.remaining"
+      ]
+    },
+    "PHASE": {
+      "count": 14,
+      "case_ids": [
+        "NCVES-RM-PHASE-00",
+        "NCVES-RM-PHASE-01",
+        "NCVES-RM-PHASE-02",
+        "NCVES-RM-PHASE-03",
+        "NCVES-RM-PHASE-04",
+        "NCVES-RM-PHASE-05",
+        "NCVES-RM-PHASE-06",
+        "NCVES-RM-PHASE-07",
+        "NCVES-RM-PHASE-08",
+        "NCVES-RM-PHASE-09",
+        "NCVES-RM-PHASE-10",
+        "NCVES-RM-PHASE-11",
+        "NCVES-RM-PHASE-12",
+        "NCVES-RM-PHASE-13"
+      ],
+      "registered_oracles": [],
+      "no_oracle": 14,
+      "source_ids": [
+        "SRC-NCVES-REV03"
+      ],
+      "adapter_modules": [
+        "adapters.remaining"
+      ]
+    },
+    "GATE": {
+      "count": 12,
+      "case_ids": [
+        "NCVES-RM-GATE-01",
+        "NCVES-RM-GATE-02",
+        "NCVES-RM-GATE-03",
+        "NCVES-RM-GATE-04",
+        "NCVES-RM-GATE-05",
+        "NCVES-RM-GATE-06",
+        "NCVES-RM-GATE-07",
+        "NCVES-RM-GATE-08",
+        "NCVES-RM-GATE-09",
+        "NCVES-RM-GATE-10",
+        "NCVES-RM-GATE-11",
+        "NCVES-RM-GATE-12"
+      ],
+      "registered_oracles": [],
+      "no_oracle": 12,
+      "source_ids": [
+        "SRC-NCVES-REV03"
+      ],
+      "adapter_modules": [
+        "adapters.remaining"
+      ]
+    },
+    "AC": {
+      "count": 22,
+      "case_ids": [
+        "NCVES-RM-AC-001",
+        "NCVES-RM-AC-002",
+        "NCVES-RM-AC-003",
+        "NCVES-RM-AC-004",
+        "NCVES-RM-AC-005",
+        "NCVES-RM-AC-006",
+        "NCVES-RM-AC-007",
+        "NCVES-RM-AC-008",
+        "NCVES-RM-AC-009",
+        "NCVES-RM-AC-010",
+        "NCVES-RM-AC-011",
+        "NCVES-RM-AC-012",
+        "NCVES-RM-AC-013",
+        "NCVES-RM-AC-014",
+        "NCVES-RM-AC-015",
+        "NCVES-RM-AC-016",
+        "NCVES-RM-AC-017",
+        "NCVES-RM-AC-018",
+        "NCVES-RM-AC-019",
+        "NCVES-RM-AC-020",
+        "NCVES-RM-AC-021",
+        "NCVES-RM-AC-022"
+      ],
+      "registered_oracles": [],
+      "no_oracle": 22,
+      "source_ids": [
+        "SRC-NCGS-REV0.3.2",
+        "SRC-NCVES-REV03"
+      ],
+      "adapter_modules": [
+        "adapters.remaining"
+      ]
+    },
+    "FINDING": {
+      "count": 10,
+      "case_ids": [
+        "NCVES-RM-FINDING-001",
+        "NCVES-RM-FINDING-002",
+        "NCVES-RM-FINDING-003",
+        "NCVES-RM-FINDING-004",
+        "NCVES-RM-FINDING-005",
+        "NCVES-RM-FINDING-006",
+        "NCVES-RM-FINDING-007",
+        "NCVES-RM-FINDING-008",
+        "NCVES-RM-FINDING-009",
+        "NCVES-RM-FINDING-010"
+      ],
+      "registered_oracles": [],
+      "no_oracle": 10,
+      "source_ids": [
+        "SRC-NCVES-REV02-AUDIT",
+        "SRC-NCVES-REV03"
+      ],
+      "adapter_modules": [
+        "adapters.remaining"
+      ]
+    },
+    "COMP": {
+      "count": 20,
+      "case_ids": [
+        "NCVES-RM-COMP-001",
+        "NCVES-RM-COMP-002",
+        "NCVES-RM-COMP-003",
+        "NCVES-RM-COMP-004",
+        "NCVES-RM-COMP-005",
+        "NCVES-RM-COMP-006",
+        "NCVES-RM-COMP-007",
+        "NCVES-RM-COMP-008",
+        "NCVES-RM-COMP-009",
+        "NCVES-RM-COMP-010",
+        "NCVES-RM-COMP-011",
+        "NCVES-RM-COMP-012",
+        "NCVES-RM-COMP-013",
+        "NCVES-RM-COMP-014",
+        "NCVES-RM-COMP-015",
+        "NCVES-RM-COMP-016",
+        "NCVES-RM-COMP-017",
+        "NCVES-RM-COMP-018",
+        "NCVES-RM-COMP-019",
+        "NCVES-RM-COMP-020"
+      ],
+      "registered_oracles": [],
+      "no_oracle": 20,
+      "source_ids": [
+        "SRC-NCVES-MANDATE-V1.0",
+        "SRC-NCVES-MANDATE-V2.2",
+        "SRC-NCVES-REV03"
+      ],
+      "adapter_modules": [
+        "adapters.remaining"
+      ]
+    },
+    "GOV": {
+      "count": 4,
+      "case_ids": [
+        "NCVES-RM-GOV-001",
+        "NCVES-RM-GOV-002",
+        "NCVES-RM-GOV-003",
+        "NCVES-RM-GOV-004"
+      ],
+      "registered_oracles": [],
+      "no_oracle": 4,
+      "source_ids": [
+        "SRC-NCGS-REV0.3.2",
+        "SRC-NCVES-REV03"
+      ],
+      "adapter_modules": [
+        "adapters.remaining"
+      ]
+    }
+  },
+  "important_scope_note": "The six named adapter families are DEP, AC, FINDING, GOV, PHASE and GATE (65 SUT cases). COMP is an additional 20-case SUT group present in the frozen register and manifest; it must not be silently excluded from the 85-case semantic acceptance obligation.",
+  "oracle_status_note": "The only oracle in the active manifest is DEP-01 and it is an ENGINEERING_REFERENCE_ORACLE, not independent acceptance. The AC-001 independent oracle candidate in the separate registry is not bound to the active manifest and has unresolved AC-001/AC-002 semantic mapping."
+}
