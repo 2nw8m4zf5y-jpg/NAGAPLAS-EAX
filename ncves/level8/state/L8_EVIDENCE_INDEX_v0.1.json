@@ -1,7 +1,7 @@
 {
   "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
   "schema_version": "0.1.0",
-  "revision": 5,
+  "revision": 6,
   "records": [
     {
       "id": "EVD-L8-BASELINE-001",
@@ -160,6 +160,31 @@
       "pull_request": 216,
       "limitations": [
         "Checkpoint snapshot identifies the verified parent state; live HEAD must always be re-read during recovery."
+      ]
+    },
+    {
+      "id": "EVD-L8-STATE-MAP-001",
+      "type": "PERSISTENT_STATE_READBACK",
+      "status": "VERIFIED",
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "branch": "engineering/ncves-level8-autonomous-contract-research-001",
+      "commit_sha": "4de6bc2895730d95d01d2019d78f22d79aa7d9d6",
+      "files": [
+        {
+          "path": "ncves/level8/state/L8_CAPABILITY_REGISTRY_v0.1.json",
+          "blob_sha": "730baa17dc68b49f0bf97079937a161b6c3f7ef0"
+        },
+        {
+          "path": "ncves/level8/state/L8_ARCHITECTURE_MAP_v0.1.json",
+          "blob_sha": "41741be8d5e0b4443ab66dc23e206b9c1b7f0b76"
+        },
+        {
+          "path": "ncves/level8/state/L8_TEST_REGISTER_v0.1.json",
+          "blob_sha": "24d0925e8607ced66657c42389d29bc8aa0596c1"
+        }
+      ],
+      "limitations": [
+        "State read-back and JSON parsing verified; runtime tests not executed."
       ]
     }
   ]

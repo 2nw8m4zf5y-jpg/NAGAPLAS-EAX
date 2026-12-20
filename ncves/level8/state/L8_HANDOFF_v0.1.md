@@ -1,30 +1,22 @@
-# NCVES Level 8 — Engineering Handoff v0.5
+# NCVES Level 8 — Engineering Handoff v0.6
 
 - Mission: `NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001`
 - Branch: `engineering/ncves-level8-autonomous-contract-research-001`
-- Recovery checkpoint: `CHK-L8-002`
-- Checkpoint source snapshot: `e95f49e25eb46e0bd03ff18e2cb0f29dced1b53a`
-- Tree SHA: `df597a92736e4e39cf24c713f58b6a559815cbb5`
+- Recovery checkpoint: `CHK-L8-003`
+- Snapshot source SHA: `4de6bc2895730d95d01d2019d78f22d79aa7d9d6`
+- Snapshot tree SHA: `420ea8e9a477d3e21db4a578f5f1445b97d30bfa`
 - Draft PR #216: OPEN / DRAFT / NOT MERGED
-- PR head SHA: `e95f49e25eb46e0bd03ff18e2cb0f29dced1b53a`
+- PR head SHA at this snapshot: `4de6bc2895730d95d01d2019d78f22d79aa7d9d6`
 - Mission status: `L8_DEVELOPMENT_IN_PROGRESS_DEPENDENCIES_BLOCKED`
-
-## Read before resuming
-
-1. `ncves/level8/L8_BASELINE_v0.1.md`
-2. `ncves/level8/L8_ARCHITECTURE_v0.1.md`
-3. All `ncves/level8/state/*` registers and latest checkpoint.
-4. Live branch ref and current HEAD; reconcile any commits after CHK-L8-002.
-5. Existing NCVES mandate, README, core registry schema/engine, dependency graph, finding lifecycle and Level-4 trust provisioning specification.
 
 ## Completed and read-back verified
 
-- Initial foundation baseline and architecture published.
-- Persistent state registers and capability/work-progress records published.
+- Initial repository baseline and architecture published.
+- Persistent state registers and recovery checkpoints CHK-L8-001/002 published.
 - L8 orchestration schema, validator, synthetic fixtures and compatibility tests published.
 - Read-only L8 workflow definition published on the feature branch.
-- Draft PR #216 created and its current head read back.
-- CHK-L8-001 and CHK-L8-002 are persistent checkpoint records.
+- Capability registry and architecture map reconciled with the implementation.
+- Draft PR #216 updated; current branch and PR head read back.
 
 ## Work package state
 
@@ -35,7 +27,7 @@
 
 ## Exact verification boundary
 
-PR run #50595448983 succeeded on the initial PR head but only ran the GigaChat Issue Runner's `.github/scripts` tests. It is not Level-8 or NCVES regression evidence. No Level-8 workflow run exists. The connected GitHub tools expose no workflow-dispatch action; the new workflow file is only on this feature branch and has not been activated by a base-branch workflow event.
+PR run #50595448983 succeeded on the initial PR head but only ran the GigaChat Issue Runner's `.github/scripts` tests. It is not L8 or NCVES regression evidence. No Level-8 workflow run exists for the current snapshot. The connected GitHub tools expose no workflow-dispatch action; the new workflow file is only on this feature branch and has not been activated by a base-branch workflow event.
 
 ## Blockers and authority
 

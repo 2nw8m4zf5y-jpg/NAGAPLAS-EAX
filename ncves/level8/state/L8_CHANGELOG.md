@@ -47,3 +47,10 @@ Append-only engineering history. Do not rewrite prior entries.
 - Draft PR #216 head read back and confirmed at the same SHA.
 - WPK-L8-003 remains IMPLEMENTED_PENDING_CI; Level-8 runtime tests remain NOT EXECUTED.
 - Status: CHECKPOINT PREPARED / READ-BACK PENDING.
+
+## 2026-12-20 — L8-CHG-006
+
+- Event: Capability registry, architecture map and test register reconciled with the implemented record-contract slice.
+- State read-back: exact Git blob identities and JSON parsing verified.
+- Snapshot HEAD: `4de6bc2895730d95d01d2019d78f22d79aa7d9d6`.
+- WPK-L8-003 remains IMPLEMENTED_PENDING_CI; no runtime test or Level-8 CI pass is claimed.
