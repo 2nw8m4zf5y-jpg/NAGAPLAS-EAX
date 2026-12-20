@@ -15,6 +15,11 @@ COUNTER_KEYS = ("independent_oracle_authored_count", "independent_oracle_execute
                 "independently_accepted_count")
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
+SCHEMA_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{1,127}$")
+MANIFEST_REVISION = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
+EVIDENCE_LOCATOR = re.compile(r"^artifacts/[0-9a-f]{64}$")
+RFC3339_DATETIME = re.compile(r"^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$")
+MAX_SAFE_INTEGER = 9007199254740991
 KEY_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{2,127}$")
 PRINCIPAL_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{1,127}$")
 EXPECTED_ORACLE_AUTHOR = "Independent Auditor for independent verification; Engineering Assistant is specification author only."
@@ -46,6 +51,7 @@ def sha256_hex(data: bytes) -> str:
 
 def _time(value, label):
     if not isinstance(value, str) or not value: raise TrustValidationError(f"{label}: timestamp missing")
+    if not RFC3339_DATETIME.fullmatch(value): raise TrustValidationError(f"{label}: timestamp is not RFC3339 date-time")
     try: result = datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError as exc: raise TrustValidationError(f"{label}: malformed timestamp") from exc
     if result.tzinfo is None or result.utcoffset() is None: raise TrustValidationError(f"{label}: timezone required")
@@ -73,12 +79,12 @@ def load_trust_root(raw: str | bytes, expected_sha256: str) -> dict[str, Any]:
         raise TrustValidationError("trust root has missing or unexpected fields")
     if sha256_hex(canonical_json_bytes(root)) != expected_sha256:
         raise TrustValidationError("trust-root digest differs from externally pinned SHA-256")
-    if root.get("schema_revision") != TRUST_ROOT_SCHEMA_REVISION or not isinstance(root.get("trust_root_id"), str) or not root["trust_root_id"]:
+    if root.get("schema_revision") != TRUST_ROOT_SCHEMA_REVISION or not isinstance(root.get("trust_root_id"), str) or not SCHEMA_ID.fullmatch(root["trust_root_id"]):
         raise TrustValidationError("trust-root identity/schema invalid")
-    if type(root.get("revision")) is not int or root["revision"] < 1:
+    if type(root.get("revision")) is not int or root["revision"] < 1 or root["revision"] > MAX_SAFE_INTEGER:
         raise TrustValidationError("trust-root revision must be positive")
     revisions = root.get("accepted_revisions")
-    if (not isinstance(revisions, list) or not revisions or any(type(x) is not int or x < 1 for x in revisions)
+    if (not isinstance(revisions, list) or not revisions or any(type(x) is not int or x < 1 or x > MAX_SAFE_INTEGER for x in revisions)
             or len(set(revisions)) != len(revisions) or root["revision"] not in revisions
             or any(x > root["revision"] for x in revisions) or max(revisions) != root["revision"]):
         raise TrustValidationError("accepted_revisions must uniquely include current revision")
@@ -175,7 +181,7 @@ def validate_auditor_events(tests, events, *, expected_source_commit_sha, expect
         return empty_lifecycle(len(assigned), "REJECTED_FAIL_CLOSED", ["events must be an array"], record_count)
     expected_shas = (expected_source_commit_sha, expected_manifest_blob_sha, expected_register_blob_sha)
     if (any(not isinstance(value, str) or not HEX40.fullmatch(value) for value in expected_shas)
-            or not isinstance(expected_manifest_revision, str) or not expected_manifest_revision.strip()):
+            or not isinstance(expected_manifest_revision, str) or not MANIFEST_REVISION.fullmatch(expected_manifest_revision)):
         return empty_lifecycle(len(assigned), "REJECTED_FAIL_CLOSED",
                                ["expected source/manifest/register identity malformed"], record_count)
     keys = {x["key_id"]: x for x in trust_root["keys"]}
@@ -191,7 +197,7 @@ def validate_auditor_events(tests, events, *, expected_source_commit_sha, expect
         case = event.get("case_id")
         if not isinstance(case, str) or case not in assigned: errors.append(f"{p}: unknown/unassigned Auditor case")
         eid = event.get("event_id")
-        if not isinstance(eid, str) or not eid.isascii() or not eid: errors.append(f"{p}: event_id malformed")
+        if not isinstance(eid, str) or not SCHEMA_ID.fullmatch(eid): errors.append(f"{p}: event_id malformed")
         elif eid in seen: errors.append(f"{p}: duplicate event_id")
         else: seen.add(eid)
         if event.get("schema_revision") != SCHEMA_REVISION: errors.append(f"{p}: schema revision mismatch")
@@ -203,14 +209,18 @@ def validate_auditor_events(tests, events, *, expected_source_commit_sha, expect
             errors.append(f"{p}: manifest identity mismatch")
         if event.get("register_blob_sha") != expected_register_blob_sha: errors.append(f"{p}: frozen register mismatch")
         if event.get("algorithm") != "Ed25519": errors.append(f"{p}: unsupported signature algorithm")
-        if type(event.get("sequence")) is not int or event["sequence"] < 1: errors.append(f"{p}: sequence invalid")
+        if type(event.get("sequence")) is not int or event["sequence"] < 1 or event["sequence"] > len(ALL_STAGES):
+            errors.append(f"{p}: sequence invalid")
         if not isinstance(event.get("previous_event_hash"), str) or not HEX64.fullmatch(event["previous_event_hash"]):
             errors.append(f"{p}: previous-event hash malformed")
         digest, locator = event.get("evidence_sha256"), event.get("evidence_locator")
         if not isinstance(digest, str) or not HEX64.fullmatch(digest): errors.append(f"{p}: evidence digest malformed")
+        if not isinstance(locator, str) or not EVIDENCE_LOCATOR.fullmatch(locator):
+            errors.append(f"{p}: evidence locator is malformed")
         artifact = artifacts.get(locator) if isinstance(locator, str) else None
-        if artifact is None: errors.append(f"{p}: evidence artifact unavailable for read-back")
-        elif sha256_hex(artifact) != digest: errors.append(f"{p}: evidence artifact digest mismatch")
+        if not isinstance(artifact, bytes): errors.append(f"{p}: evidence artifact unavailable or not raw bytes")
+        elif isinstance(digest, str) and HEX64.fullmatch(digest) and sha256_hex(artifact) != digest:
+            errors.append(f"{p}: evidence artifact digest mismatch")
         try:
             timestamp = _time(event.get("timestamp"), p)
             if timestamp > datetime.now(timezone.utc) + timedelta(minutes=5):

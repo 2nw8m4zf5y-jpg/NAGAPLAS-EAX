@@ -406,4 +406,66 @@ class AuditorLifecycleTests(unittest.TestCase):
             self.assertEqual(result[key], 0, key)
         self.assertEqual(result["owner_acceptance_count"], 0)
 
+
+
+    def test_44_trust_root_id_must_match_schema_pattern(self):
+        for invalid in ("x", "bad trust root", "root\nname"):
+            with self.subTest(trust_root_id=invalid):
+                root = json.loads(json.dumps(self.root))
+                root["trust_root_id"] = invalid
+                with self.assertRaisesRegex(TrustValidationError, "trust-root identity/schema invalid"):
+                    load_trust_root(json.dumps(root), sha256_hex(canonical_json_bytes(root)))
+
+    def test_45_event_id_must_match_schema_pattern(self):
+        events, artifacts = lifecycle_chain(self.auditor, stages=("AUTHORED",))
+        events[0]["event_id"] = "x"
+        result = validate(events, artifacts, self.root)
+        self.assertEqual(result["auditor_trust_model_status"], "REJECTED_FAIL_CLOSED")
+        self.assertTrue(any("event_id malformed" in e for e in result["auditor_evidence_errors"]))
+
+    def test_46_manifest_revision_must_match_schema_pattern(self):
+        events, artifacts = lifecycle_chain(self.auditor, stages=("AUTHORED",))
+        loaded = load_trust_root(json.dumps(self.root), sha256_hex(canonical_json_bytes(self.root)))
+        result = validate_auditor_events(TESTS, events,
+            expected_source_commit_sha=SOURCE, expected_manifest_revision="bad revision",
+            expected_manifest_blob_sha=MANIFEST, expected_register_blob_sha=REGISTER,
+            trust_root=loaded, artifact_bytes_by_locator=artifacts)
+        self.assertEqual(result["auditor_trust_model_status"], "REJECTED_FAIL_CLOSED")
+        self.assertTrue(result["auditor_evidence_errors"])
+
+    def test_47_evidence_locator_must_match_content_addressed_schema(self):
+        events, artifacts = lifecycle_chain(self.auditor, stages=("AUTHORED",))
+        events[0]["evidence_locator"] = "../outside/artifact"
+        result = validate(events, artifacts, self.root)
+        self.assertEqual(result["auditor_trust_model_status"], "REJECTED_FAIL_CLOSED")
+        self.assertTrue(any("evidence locator is malformed" in e for e in result["auditor_evidence_errors"]))
+
+    def test_48_trust_root_revision_is_bounded_by_json_safe_integer(self):
+        root = json.loads(json.dumps(self.root))
+        root["revision"] = 9007199254740992
+        root["accepted_revisions"] = [9007199254740992]
+        with self.assertRaisesRegex(TrustValidationError, "revision must be positive"):
+            load_trust_root(json.dumps(root), sha256_hex(canonical_json_bytes(root)))
+
+    def test_49_event_sequence_cannot_exceed_schema_maximum(self):
+        events, artifacts = lifecycle_chain(self.auditor, stages=("AUTHORED",))
+        events[0]["sequence"] = 7
+        result = validate(events, artifacts, self.root)
+        self.assertEqual(result["auditor_trust_model_status"], "REJECTED_FAIL_CLOSED")
+        self.assertTrue(any("sequence invalid" in e for e in result["auditor_evidence_errors"]))
+
+    def test_50_non_rfc3339_timestamps_are_rejected(self):
+        root = json.loads(json.dumps(self.root))
+        root["keys"][0]["valid_from"] = "2026-12-19 14:00:00+00:00"
+        with self.assertRaisesRegex(TrustValidationError, "not RFC3339"):
+            load_trust_root(json.dumps(root), sha256_hex(canonical_json_bytes(root)))
+
+    def test_51_non_byte_artifact_readback_fails_closed_without_crashing(self):
+        events, artifacts = lifecycle_chain(self.auditor, stages=("AUTHORED",))
+        locator = events[0]["evidence_locator"]
+        artifacts[locator] = "not bytes"
+        result = validate(events, artifacts, self.root)
+        self.assertEqual(result["auditor_trust_model_status"], "REJECTED_FAIL_CLOSED")
+        self.assertTrue(any("not raw bytes" in e for e in result["auditor_evidence_errors"]))
+
 if __name__=="__main__": unittest.main()
