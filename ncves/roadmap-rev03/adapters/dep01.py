@@ -1,6 +1,7 @@
 """SUT adapter for the frozen synthetic NCVES DEP-01 scenario."""
 from __future__ import annotations
 
+from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
@@ -25,11 +26,26 @@ def observe_dep01(record: dict[str, Any], fixture: dict[str, Any]) -> dict[str, 
     components = strongly_connected_components(nodes, graph_edges)
     cyclic = cyclic_edges(graph_edges)
     original_edges = [
-        {"relation_id": edge["relation_id"], "source": edge["source"]["node_id"], "target": edge["target"]["node_id"], "strict_prerequisite": edge["strict_prerequisite"]}
+        {
+            "relation_id": edge["relation_id"],
+            "source": edge["source"]["node_id"],
+            "target": edge["target"]["node_id"],
+            "relation_type": edge["relation_type"],
+            "dependency_class": edge["dependency_class"],
+            "strict_prerequisite": edge["strict_prerequisite"],
+            "owner": edge["owner"],
+            "owner_authority": edge["owner_authority"],
+            "decision_record_id": edge["decision_record_id"],
+            "rationale": edge["rationale"],
+            "source_locator": deepcopy(edge["source_locator"]),
+            "exit_condition": edge["exit_condition"],
+            "source_revision": edge["source"]["revision"],
+            "target_revision": edge["target"]["revision"],
+        }
         for edge in raw_edges
     ]
     original_ids = [edge["relation_id"] for edge in raw_edges]
-    observed_ids = [edge["id"] for edge in cyclic]
+    cyclic_ids = [edge["id"] for edge in cyclic]
 
     owner_record_path = Path(__file__).resolve().parents[1] / "NCVES-REV033-OWNER-DECISION-RECORD-003.md"
     owner_record_bytes = owner_record_path.read_bytes()
@@ -95,10 +111,10 @@ def observe_dep01(record: dict[str, Any], fixture: dict[str, Any]) -> dict[str, 
         "disposition": "BLOCKED",
         "strongly_connected_components": components,
         "cycle_present": bool(components),
-        "cyclic_edge_ids": observed_ids,
+        "cyclic_edge_ids": cyclic_ids,
         "original_edges": original_edges,
         "observed_edge_ids": original_ids,
-        "original_edges_preserved": observed_ids == sorted(original_ids),
+        "original_edges_preserved": cyclic_ids == sorted(original_ids),
         "metadata_validation": metadata_validation,
         "scope_limit": payload.get("scope_limit"),
         "edge_deletion_permitted": False,

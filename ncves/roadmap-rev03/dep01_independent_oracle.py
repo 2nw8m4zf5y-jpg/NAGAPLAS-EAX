@@ -1,14 +1,22 @@
 """Independent DEP-01 reference oracle using pairwise reachability, not the production SCC algorithm."""
 from __future__ import annotations
+
 import hashlib
+import json
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
-EXPECTED_EDGES={
- ("NCVES-DEP-01-EDGE-A-TO-B","A","B"),
- ("NCVES-DEP-01-EDGE-B-TO-A","B","A"),
+EXPECTED_EDGES = {
+    ("NCVES-DEP-01-EDGE-A-TO-B", "A", "B"),
+    ("NCVES-DEP-01-EDGE-B-TO-A", "B", "A"),
 }
-OWNER_DECISION_BLOB_SHA="73a920f2729572bf9a59a829b7b83ae72703a522"
+EXPECTED_EDGE_SEMANTICS = {
+    ("NCVES-DEP-01-EDGE-A-TO-B", "A", "B", "CONSTRAINS", "HARD_PREREQUISITE", True),
+    ("NCVES-DEP-01-EDGE-B-TO-A", "B", "A", "CONSTRAINS", "HARD_PREREQUISITE", True),
+}
+OWNER_DECISION_BLOB_SHA = "73a920f2729572bf9a59a829b7b83ae72703a522"
+EXPECTED_AUTHORIZED_MAPPING = "CONSTRAINS / HARD_PREREQUISITE / strict_prerequisite=true"
 
 
 def _reachable(start: str, adjacency: dict[str, set[str]]) -> set[str]:
@@ -23,132 +31,346 @@ def _reachable(start: str, adjacency: dict[str, set[str]]) -> set[str]:
     return seen
 
 
+def _node_id(value: Any) -> Any:
+    if isinstance(value, dict):
+        return value.get("node_id")
+    return value
+
+
+def _edge_semantics(edge: Any) -> tuple[Any, ...] | None:
+    if not isinstance(edge, dict):
+        return None
+    relation_id = edge.get("relation_id", edge.get("id"))
+    source = _node_id(edge.get("source"))
+    target = _node_id(edge.get("target"))
+    relation_type = edge.get("relation_type")
+    dependency_class = edge.get("dependency_class")
+    strict = edge.get("strict_prerequisite")
+    if not all(isinstance(value, str) and value for value in (relation_id, source, target, relation_type, dependency_class)):
+        return None
+    if type(strict) is not bool:
+        return None
+    return (relation_id, source, target, relation_type, dependency_class, strict)
+
+
+def _canonical(value: Any) -> str | None:
+    try:
+        return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    except (TypeError, ValueError):
+        return None
+
+
+def _normalise_input_edge(edge: dict[str, Any]) -> dict[str, Any]:
+    source = edge["source"]
+    target = edge["target"]
+    if not isinstance(source, dict) or not isinstance(target, dict):
+        raise ValueError("edge source/target must be objects")
+    return {
+        "relation_id": edge["relation_id"],
+        "source": source["node_id"],
+        "target": target["node_id"],
+        "relation_type": edge["relation_type"],
+        "dependency_class": edge["dependency_class"],
+        "strict_prerequisite": edge["strict_prerequisite"],
+        "owner": edge["owner"],
+        "owner_authority": edge["owner_authority"],
+        "decision_record_id": edge["decision_record_id"],
+        "rationale": edge["rationale"],
+        "source_locator": edge["source_locator"],
+        "exit_condition": edge["exit_condition"],
+        "source_revision": source["revision"],
+        "target_revision": target["revision"],
+    }
+
+
 def evaluate_dep01_graph(payload: dict[str, Any]) -> dict[str, Any]:
     """Compute SCC equivalence classes by pairwise reachability."""
     errors: list[str] = []
     edges = payload.get("edges")
     if not isinstance(edges, list):
-        return {"verdict":"FAIL","algorithm":"PAIRWISE_REACHABILITY_EQUIVALENCE_CLASSES","errors":["EDGES_NOT_A_LIST"],"actual_scc":[],"expected_scc":[["A","B"]],"actual_decision":"NOT_BLOCKED"}
-    strict_edges: list[tuple[str,str,str]] = []
+        return {
+            "verdict": "FAIL",
+            "algorithm": "PAIRWISE_REACHABILITY_EQUIVALENCE_CLASSES",
+            "errors": ["EDGES_NOT_A_LIST"],
+            "actual_scc": [],
+            "expected_scc": [["A", "B"]],
+            "actual_decision": "NOT_BLOCKED",
+            "actual_strict_edges": [],
+            "actual_cyclic_edge_ids": [],
+        }
+
+    strict_edges: list[tuple[str, str, str]] = []
     all_ids: list[str] = []
-    adjacency: dict[str,set[str]] = {}
+    adjacency: dict[str, set[str]] = {}
     for index, edge in enumerate(edges):
         if not isinstance(edge, dict):
             errors.append(f"EDGE_{index}_NOT_OBJECT")
             continue
-        relation_id=edge.get("relation_id")
-        source=edge.get("source",{}).get("node_id") if isinstance(edge.get("source"),dict) else None
-        target=edge.get("target",{}).get("node_id") if isinstance(edge.get("target"),dict) else None
-        relation_type=edge.get("relation_type")
-        dependency_class=edge.get("dependency_class")
-        strict=edge.get("strict_prerequisite")
-        if not all(isinstance(x,str) and x for x in (relation_id,source,target)):
+        relation_id = edge.get("relation_id")
+        source = edge.get("source", {}).get("node_id") if isinstance(edge.get("source"), dict) else None
+        target = edge.get("target", {}).get("node_id") if isinstance(edge.get("target"), dict) else None
+        relation_type = edge.get("relation_type")
+        dependency_class = edge.get("dependency_class")
+        strict = edge.get("strict_prerequisite")
+        if not all(isinstance(value, str) and value for value in (relation_id, source, target)):
             errors.append(f"EDGE_{index}_IDENTITY_INVALID")
             continue
         all_ids.append(relation_id)
         if strict is True:
-            if relation_type!="CONSTRAINS" or dependency_class!="HARD_PREREQUISITE":
+            if relation_type != "CONSTRAINS" or dependency_class != "HARD_PREREQUISITE":
                 errors.append(f"EDGE_{relation_id}_STRICT_SEMANTICS_MISMATCH")
                 continue
-            strict_edges.append((relation_id,source,target))
-            adjacency.setdefault(source,set()).add(target)
-            adjacency.setdefault(target,set())
-        elif strict is False and relation_type=="INFORMS" and dependency_class=="OPTIONAL_RELATIONSHIP":
+            strict_edges.append((relation_id, source, target))
+            adjacency.setdefault(source, set()).add(target)
+            adjacency.setdefault(target, set())
+        elif strict is False and relation_type == "INFORMS" and dependency_class == "OPTIONAL_RELATIONSHIP":
             continue
         else:
             errors.append(f"EDGE_{relation_id}_CLASSIFICATION_INVALID")
-    if len(all_ids)!=len(set(all_ids)):
+
+    if len(all_ids) != len(set(all_ids)):
         errors.append("DUPLICATE_EDGE_ID")
-    if set(strict_edges)!=EXPECTED_EDGES:
+    if set(strict_edges) != EXPECTED_EDGES:
         errors.append("FROZEN_STRICT_EDGE_SET_MISMATCH")
-    reach={node:_reachable(node,adjacency) for node in adjacency}
-    unassigned=set(adjacency)
-    components=[]
+
+    reach = {node: _reachable(node, adjacency) for node in adjacency}
+    unassigned = set(adjacency)
+    components = []
     while unassigned:
-        node=min(unassigned)
-        component=sorted(other for other in unassigned if other==node or (other in reach.get(node,set()) and node in reach.get(other,set())))
+        node = min(unassigned)
+        component = sorted(
+            other
+            for other in unassigned
+            if other == node or (other in reach.get(node, set()) and node in reach.get(other, set()))
+        )
         components.append(component)
         unassigned.difference_update(component)
-    actual_scc=sorted((component for component in components if len(component)>1),key=lambda x:x[0])
-    expected_scc=[["A","B"]]
-    actual_decision="BLOCKED" if actual_scc else "NOT_BLOCKED"
-    verdict="PASS" if not errors and actual_scc==expected_scc and actual_decision=="BLOCKED" else "FAIL"
+
+    actual_scc = sorted((component for component in components if len(component) > 1), key=lambda item: item[0])
+    expected_scc = [["A", "B"]]
+    actual_decision = "BLOCKED" if actual_scc else "NOT_BLOCKED"
+    actual_cyclic_edge_ids = sorted(
+        relation_id
+        for relation_id, source, target in strict_edges
+        if source == target or source in reach.get(target, set())
+    )
+    verdict = "PASS" if not errors and actual_scc == expected_scc and actual_decision == "BLOCKED" else "FAIL"
     return {
-        "verdict":verdict,
-        "algorithm":"PAIRWISE_REACHABILITY_EQUIVALENCE_CLASSES",
-        "production_algorithm_imported":False,
-        "actual_scc":actual_scc,
-        "expected_scc":expected_scc,
-        "actual_decision":actual_decision,
-        "actual_strict_edges":[{"relation_id":x[0],"source":x[1],"target":x[2]} for x in sorted(strict_edges)],
-        "errors":errors,
+        "verdict": verdict,
+        "algorithm": "PAIRWISE_REACHABILITY_EQUIVALENCE_CLASSES",
+        "production_algorithm_imported": False,
+        "actual_scc": actual_scc,
+        "expected_scc": expected_scc,
+        "actual_decision": actual_decision,
+        "actual_strict_edges": [
+            {"relation_id": item[0], "source": item[1], "target": item[2]}
+            for item in sorted(strict_edges)
+        ],
+        "actual_cyclic_edge_ids": actual_cyclic_edge_ids,
+        "errors": errors,
     }
 
 
 def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: dict[str, Any]) -> dict[str, Any]:
-    """Compare the SUT observation to independently derived graph and authority expectations."""
-    errors=[]
-    if record.get("test_id")!="NCVES-RM-DEP-01":
-        errors.append("FROZEN_TEST_ID_MISMATCH")
-    payload=fixture.get("payload",{})
-    graph=evaluate_dep01_graph(payload)
-    errors.extend(graph["errors"])
-    if graph["verdict"]!="PASS":
-        errors.append("INDEPENDENT_GRAPH_EXPECTATION_FAILED")
-    if observation.get("strongly_connected_components")!=graph["expected_scc"]:
-        errors.append("SUT_SCC_DIFFERS_FROM_INDEPENDENT_ORACLE")
-    if observation.get("case_decision")!="BLOCKED" or graph["actual_decision"]!="BLOCKED":
-        errors.append("SUT_BLOCKED_DECISION_MISMATCH")
-    if observation.get("original_edges_preserved") is not True:
-        errors.append("SUT_DID_NOT_PRESERVE_ORIGINAL_EDGES")
-    metadata=observation.get("metadata_validation",{})
-    if metadata.get("decision")!="PASS":
-        errors.append("SUT_EDGE_METADATA_VALIDATION_FAILED")
-    owner_path=Path(__file__).resolve().parent/"NCVES-REV033-OWNER-DECISION-RECORD-003.md"
-    owner_bytes=owner_path.read_bytes()
-    owner_sha=hashlib.sha1(b"blob "+str(len(owner_bytes)).encode("ascii")+b"\0"+owner_bytes).hexdigest()
-    owner_text=owner_bytes.decode("utf-8")
-    decision=payload.get("decision",{})
-    if owner_sha!=OWNER_DECISION_BLOB_SHA or metadata.get("decision_record_blob_sha")!=OWNER_DECISION_BLOB_SHA:
-        errors.append("OWNER_DECISION_RECORD_BLOB_MISMATCH")
-    if decision.get("decision_id")!="NCVES-DEP01-OWNER-DECISION-002" or decision.get("decision_actor")!="DELEGATED_ENGINEERING_AUTHORITY":
-        errors.append("OWNER_DECISION_IDENTITY_MISMATCH")
-    if not all(token in owner_text for token in ("NCVES-DEP01-OWNER-DECISION-002","CONSTRAINS","HARD_PREREQUISITE","synthetic strict-cycle negative-control")):
-        errors.append("OWNER_DECISION_SCOPE_TEXT_MISMATCH")
-    if payload.get("scope_limit")!="TEST_FIXTURE_ONLY_NOT_A_PRODUCTION_DEPENDENCY_ASSERTION":
-        errors.append("PRODUCTION_SCOPE_BOUNDARY_MISSING")
-    # A Git blob SHA pins the decision-record bytes; it does not authenticate the actor.
-    # No external signature or trust-root attestation is available to this reference oracle.
-    owner_authority_authenticated=False
-    authority_gaps=[] if owner_authority_authenticated else ["OWNER_AUTHORITY_NOT_AUTHENTICATED"]
-    owner_decision_content_verified=not any(
-        item in errors for item in (
-            "OWNER_DECISION_RECORD_BLOB_MISMATCH",
-            "OWNER_DECISION_IDENTITY_MISMATCH",
-            "OWNER_DECISION_SCOPE_TEXT_MISMATCH",
-        )
-    )
-    decision_result="FAIL" if errors else ("BLOCKED" if authority_gaps else "PASS")
-    if decision_result=="BLOCKED":
-        rationale="Graph and pinned owner-decision content checks match, but owner identity/authority is not authenticated by an external trust source. Overall decision is BLOCKED; this engineering reference cannot issue acceptance."
-    elif decision_result=="PASS":
-        rationale="Graph and externally authenticated owner-authority checks passed."
+    """Verify exact observed edge content against frozen input and independent edge expectations."""
+    graph_errors: list[str] = []
+    authority_errors: list[str] = []
+
+    if not isinstance(record, dict) or record.get("test_id") != "NCVES-RM-DEP-01":
+        authority_errors.append("FROZEN_TEST_ID_MISMATCH")
+
+    payload = fixture.get("payload", {}) if isinstance(fixture, dict) else {}
+    if not isinstance(payload, dict):
+        payload = {}
+        graph_errors.append("FIXTURE_PAYLOAD_INVALID")
+
+    graph = evaluate_dep01_graph(payload)
+    graph_errors.extend(graph["errors"])
+    if graph["verdict"] != "PASS":
+        graph_errors.append("INDEPENDENT_GRAPH_EXPECTATION_FAILED")
+
+    payload_edges = payload.get("edges")
+    payload_ids: list[str] = []
+    expected_observation_edges: dict[str, dict[str, Any]] = {}
+    if not isinstance(payload_edges, list):
+        graph_errors.append("FROZEN_INPUT_EDGE_LIST_INVALID")
+        payload_edges = []
     else:
-        rationale="Graph or pinned owner-decision content comparison failed: "+", ".join(errors)
+        semantics = [_edge_semantics(edge) for edge in payload_edges]
+        if (
+            len(payload_edges) != len(EXPECTED_EDGE_SEMANTICS)
+            or any(item is None for item in semantics)
+            or Counter(semantics) != Counter(EXPECTED_EDGE_SEMANTICS)
+        ):
+            graph_errors.append("FROZEN_INPUT_EDGE_SET_MISMATCH")
+
+        for edge in payload_edges:
+            if not isinstance(edge, dict):
+                continue
+            relation_id = edge.get("relation_id")
+            if not isinstance(relation_id, str) or not relation_id:
+                graph_errors.append("FROZEN_INPUT_EDGE_ID_INVALID")
+                continue
+            payload_ids.append(relation_id)
+            try:
+                expected_observation_edges[relation_id] = _normalise_input_edge(edge)
+            except (KeyError, TypeError, ValueError):
+                graph_errors.append("FROZEN_INPUT_EDGE_REQUIRED_FIELD_MISSING")
+
+        if len(payload_ids) != len(payload_edges) or len(payload_ids) != len(set(payload_ids)):
+            graph_errors.append("FROZEN_INPUT_EDGE_IDS_NOT_UNIQUE")
+
+    observed_edges = observation.get("original_edges") if isinstance(observation, dict) else None
+    original_edge_errors: list[str] = []
+    if not isinstance(observed_edges, list):
+        original_edge_errors.append("SUT_ORIGINAL_EDGES_NOT_A_LIST")
+    else:
+        if len(observed_edges) != len(payload_edges):
+            original_edge_errors.append("SUT_ORIGINAL_EDGE_COUNT_MISMATCH")
+
+        observed_ids = [
+            edge.get("relation_id")
+            for edge in observed_edges
+            if isinstance(edge, dict) and isinstance(edge.get("relation_id"), str) and edge.get("relation_id")
+        ]
+        if len(observed_ids) != len(observed_edges):
+            original_edge_errors.append("SUT_ORIGINAL_EDGE_ID_INVALID")
+        if len(observed_ids) != len(set(observed_ids)):
+            original_edge_errors.append("SUT_ORIGINAL_EDGE_DUPLICATE_ID")
+        if set(observed_ids) != set(payload_ids):
+            original_edge_errors.append("SUT_ORIGINAL_EDGE_ID_SET_MISMATCH")
+
+        observed_by_id = {
+            edge["relation_id"]: edge
+            for edge in observed_edges
+            if isinstance(edge, dict) and isinstance(edge.get("relation_id"), str) and edge.get("relation_id")
+        }
+        for relation_id in set(payload_ids) & set(observed_by_id):
+            expected_edge = expected_observation_edges.get(relation_id)
+            if expected_edge is None or _canonical(observed_by_id[relation_id]) != _canonical(expected_edge):
+                original_edge_errors.append("SUT_ORIGINAL_EDGE_CONTENT_MISMATCH")
+                break
+
+    graph_errors.extend(original_edge_errors)
+    if isinstance(observation, dict) and observation.get("original_edges_preserved") is not True:
+        graph_errors.append("SUT_ORIGINAL_EDGE_PRESERVATION_FLAG_FALSE")
+
+    if not isinstance(observation, dict):
+        observation = {}
+
+    if observation.get("strongly_connected_components") != graph["expected_scc"]:
+        graph_errors.append("SUT_SCC_DIFFERS_FROM_INDEPENDENT_ORACLE")
+    if observation.get("cycle_present") is not True:
+        graph_errors.append("SUT_CYCLE_PRESENCE_MISMATCH")
+    if observation.get("case_decision") != "BLOCKED" or observation.get("disposition") != "BLOCKED":
+        graph_errors.append("SUT_BLOCKED_DECISION_MISMATCH")
+
+    observed_edge_ids = observation.get("observed_edge_ids")
+    if (
+        not isinstance(observed_edge_ids, list)
+        or any(not isinstance(item, str) or not item for item in observed_edge_ids)
+        or Counter(observed_edge_ids) != Counter(payload_ids)
+    ):
+        graph_errors.append("SUT_OBSERVED_EDGE_IDS_MISMATCH")
+
+    cyclic_edge_ids = observation.get("cyclic_edge_ids")
+    expected_cyclic_edge_ids = graph["actual_cyclic_edge_ids"]
+    if (
+        not isinstance(cyclic_edge_ids, list)
+        or any(not isinstance(item, str) or not item for item in cyclic_edge_ids)
+        or Counter(cyclic_edge_ids) != Counter(expected_cyclic_edge_ids)
+    ):
+        graph_errors.append("SUT_CYCLIC_EDGE_IDS_MISMATCH")
+
+    metadata = observation.get("metadata_validation", {})
+    metadata_is_pass = isinstance(metadata, dict) and metadata.get("decision") == "PASS"
+    if not isinstance(metadata, dict):
+        graph_errors.append("SUT_EDGE_METADATA_INVALID")
+        metadata = {}
+    if metadata.get("decision") != "PASS":
+        graph_errors.append("SUT_EDGE_METADATA_VALIDATION_FAILED")
+    if metadata.get("schema_status") != "PASS":
+        graph_errors.append("SUT_EDGE_METADATA_SCHEMA_FAILED")
+    if metadata.get("issues") != []:
+        graph_errors.append("SUT_EDGE_METADATA_ISSUES_PRESENT")
+    if metadata.get("authorized_mapping") != EXPECTED_AUTHORIZED_MAPPING:
+        graph_errors.append("SUT_EDGE_METADATA_MAPPING_MISMATCH")
+    if metadata_is_pass and original_edge_errors:
+        graph_errors.append("METADATA_PASS_CONTRADICTS_OBSERVED_EDGE_DATA")
+
+    if observation.get("edge_deletion_permitted") is not False:
+        graph_errors.append("EDGE_DELETION_PERMISSION_NOT_DENIED")
+    if observation.get("edge_relabeling_permitted") is not False:
+        graph_errors.append("EDGE_RELABELING_PERMISSION_NOT_DENIED")
+
+    if metadata.get("decision_record_blob_sha") != OWNER_DECISION_BLOB_SHA:
+        authority_errors.append("OWNER_DECISION_RECORD_BLOB_MISMATCH")
+    if metadata.get("decision_actor") != "DELEGATED_ENGINEERING_AUTHORITY":
+        authority_errors.append("OWNER_DECISION_ACTOR_MISMATCH")
+
+    owner_path = Path(__file__).resolve().parent / "NCVES-REV033-OWNER-DECISION-RECORD-003.md"
+    owner_bytes = owner_path.read_bytes()
+    owner_sha = hashlib.sha1(b"blob " + str(len(owner_bytes)).encode("ascii") + b"\0" + owner_bytes).hexdigest()
+    owner_text = owner_bytes.decode("utf-8")
+    decision = payload.get("decision", {})
+    if owner_sha != OWNER_DECISION_BLOB_SHA:
+        authority_errors.append("OWNER_DECISION_RECORD_BLOB_MISMATCH")
+    if (
+        decision.get("decision_id") != "NCVES-DEP01-OWNER-DECISION-002"
+        or decision.get("decision_actor") != "DELEGATED_ENGINEERING_AUTHORITY"
+    ):
+        authority_errors.append("OWNER_DECISION_IDENTITY_MISMATCH")
+    if not all(
+        token in owner_text
+        for token in (
+            "NCVES-DEP01-OWNER-DECISION-002",
+            "CONSTRAINS",
+            "HARD_PREREQUISITE",
+            "synthetic strict-cycle negative-control",
+        )
+    ):
+        authority_errors.append("OWNER_DECISION_SCOPE_TEXT_MISMATCH")
+    if payload.get("scope_limit") != "TEST_FIXTURE_ONLY_NOT_A_PRODUCTION_DEPENDENCY_ASSERTION":
+        authority_errors.append("PRODUCTION_SCOPE_BOUNDARY_MISSING")
+
+    errors = list(dict.fromkeys(graph_errors + authority_errors))
+    graph_verdict = "FAIL" if graph_errors else "PASS"
+    owner_authority_authenticated = False
+    authority_gaps = ["OWNER_AUTHORITY_NOT_AUTHENTICATED"]
+    owner_decision_content_verified = not authority_errors
+
+    if errors:
+        decision_result = "FAIL"
+        rationale = "Graph, observed edge content, metadata or pinned owner-decision content comparison failed: " + ", ".join(errors)
+    else:
+        decision_result = "BLOCKED"
+        rationale = "Graph and exact observed edge content match the pinned synthetic input and owner-decision content, but owner identity/authority is not authenticated by an external trust source. Overall decision remains BLOCKED; this engineering reference cannot issue acceptance."
+
     return {
-        "oracle_id":"NCVES-DEP-01-INDEPENDENT-GRAPH-AND-AUTHORITY-ORACLE-001",
-        "graph_verdict":graph["verdict"],
-        "decision":decision_result,
-        "rationale":rationale,
-        "algorithm":graph["algorithm"],
-        "independent_scc":graph["actual_scc"],
-        "expected_scc":graph["expected_scc"],
-        "owner_decision_blob_sha":owner_sha,
-        "oracle_type":"ENGINEERING_REFERENCE_ORACLE",
-        "independence_scope":"ALGORITHMIC_ONLY; NOT ROLE-INDEPENDENT OR OWNER-AUTHORITY-AUTHENTICATED",
-        "owner_decision_content_verified":owner_decision_content_verified,
-        "owner_authority_authenticated":owner_authority_authenticated,
-        "authority_gaps":authority_gaps,
-        "errors":errors,
-        "common_mode_risks":["Shares the frozen fixture and owner-decision content with the SUT.","Owner decision content is Git-blob-pinned but not cryptographically authenticated.","Uses graph-theoretic reachability but not the production Tarjan SCC implementation."],
+        "oracle_id": "NCVES-DEP-01-INDEPENDENT-GRAPH-AND-AUTHORITY-ORACLE-001",
+        "graph_verdict": graph_verdict,
+        "decision": decision_result,
+        "rationale": rationale,
+        "algorithm": graph["algorithm"],
+        "independent_scc": graph["actual_scc"],
+        "expected_scc": graph["expected_scc"],
+        "actual_cyclic_edge_ids": graph["actual_cyclic_edge_ids"],
+        "expected_cyclic_edge_ids": graph["actual_cyclic_edge_ids"],
+        "original_edges_verified": not original_edge_errors,
+        "observed_edge_ids_verified": "SUT_OBSERVED_EDGE_IDS_MISMATCH" not in graph_errors,
+        "cyclic_edge_ids_verified": "SUT_CYCLIC_EDGE_IDS_MISMATCH" not in graph_errors,
+        "owner_decision_blob_sha": owner_sha,
+        "oracle_type": "ENGINEERING_REFERENCE_ORACLE",
+        "independence_scope": "ALGORITHMIC_ONLY; NOT ROLE-INDEPENDENT OR OWNER-AUTHORITY-AUTHENTICATED",
+        "owner_decision_content_verified": owner_decision_content_verified,
+        "owner_authority_authenticated": owner_authority_authenticated,
+        "authority_gaps": authority_gaps,
+        "graph_errors": list(dict.fromkeys(graph_errors)),
+        "authority_errors": list(dict.fromkeys(authority_errors)),
+        "errors": errors,
+        "common_mode_risks": [
+            "The SUT and reference oracle consume the same source-pinned frozen fixture; the oracle independently pins the required edge identities, directions and dependency semantics.",
+            "The owner decision record is Git-blob-pinned but not cryptographically authenticated by an external trust source.",
+            "The oracle uses pairwise graph reachability and does not import the production Tarjan SCC implementation.",
+        ],
     }

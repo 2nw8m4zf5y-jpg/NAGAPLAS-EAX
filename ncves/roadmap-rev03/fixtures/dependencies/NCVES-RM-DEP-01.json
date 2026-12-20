@@ -11,26 +11,96 @@
   ],
   "expected_observation": {
     "disposition": "BLOCKED",
+    "case_decision": "BLOCKED",
     "strongly_connected_components": [
       [
         "A",
         "B"
       ]
     ],
+    "cycle_present": true,
+    "cyclic_edge_ids": [
+      "NCVES-DEP-01-EDGE-A-TO-B",
+      "NCVES-DEP-01-EDGE-B-TO-A"
+    ],
     "original_edges": [
       {
         "relation_id": "NCVES-DEP-01-EDGE-A-TO-B",
         "source": "A",
         "target": "B",
-        "strict_prerequisite": true
+        "relation_type": "CONSTRAINS",
+        "dependency_class": "HARD_PREREQUISITE",
+        "strict_prerequisite": true,
+        "owner": "repository-owner:2nw8m4zf5y-jpg",
+        "owner_authority": "Owner-delegated decision recorded in NCVES-REV033-OWNER-DECISION-RECORD-003, limited to this synthetic DEP-01 fixture.",
+        "decision_record_id": "NCVES-DEP01-OWNER-DECISION-002",
+        "rationale": "Synthetic test edge: the scenario asserts A requires B. The assertion is fixture data used to create the reciprocal strict cycle, not a production dependency claim.",
+        "source_locator": [
+          {
+            "source": "NCGS Rev0.3.2 §6, lines 200-230",
+            "repository": "2nw8m4zf5y-jpg/Documents",
+            "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+            "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+            "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
+          },
+          {
+            "source": "NCVES Rev0.3 §5, lines 76-78",
+            "repository": "2nw8m4zf5y-jpg/Documents",
+            "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+            "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+            "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+          }
+        ],
+        "exit_condition": "Preserve the strict edge unchanged; the synthetic reciprocal cycle remains BLOCKED and must be independently reproduced.",
+        "source_revision": "DEP-01-SYNTHETIC-v1",
+        "target_revision": "DEP-01-SYNTHETIC-v1"
       },
       {
         "relation_id": "NCVES-DEP-01-EDGE-B-TO-A",
         "source": "B",
         "target": "A",
-        "strict_prerequisite": true
+        "relation_type": "CONSTRAINS",
+        "dependency_class": "HARD_PREREQUISITE",
+        "strict_prerequisite": true,
+        "owner": "repository-owner:2nw8m4zf5y-jpg",
+        "owner_authority": "Owner-delegated decision recorded in NCVES-REV033-OWNER-DECISION-RECORD-003, limited to this synthetic DEP-01 fixture.",
+        "decision_record_id": "NCVES-DEP01-OWNER-DECISION-002",
+        "rationale": "Synthetic test edge: the scenario asserts B requires A. The assertion is fixture data used to create the reciprocal strict cycle, not a production dependency claim.",
+        "source_locator": [
+          {
+            "source": "NCGS Rev0.3.2 §6, lines 200-230",
+            "repository": "2nw8m4zf5y-jpg/Documents",
+            "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+            "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+            "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
+          },
+          {
+            "source": "NCVES Rev0.3 §5, lines 76-78",
+            "repository": "2nw8m4zf5y-jpg/Documents",
+            "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+            "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+            "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+          }
+        ],
+        "exit_condition": "Preserve the strict edge unchanged; the synthetic reciprocal cycle remains BLOCKED and must be independently reproduced.",
+        "source_revision": "DEP-01-SYNTHETIC-v1",
+        "target_revision": "DEP-01-SYNTHETIC-v1"
       }
     ],
+    "observed_edge_ids": [
+      "NCVES-DEP-01-EDGE-A-TO-B",
+      "NCVES-DEP-01-EDGE-B-TO-A"
+    ],
+    "original_edges_preserved": true,
+    "metadata_validation": {
+      "decision": "PASS",
+      "schema_status": "PASS",
+      "issues": [],
+      "authorized_mapping": "CONSTRAINS / HARD_PREREQUISITE / strict_prerequisite=true",
+      "decision_actor": "DELEGATED_ENGINEERING_AUTHORITY",
+      "decision_record_blob_sha": "73a920f2729572bf9a59a829b7b83ae72703a522"
+    },
+    "scope_limit": "TEST_FIXTURE_ONLY_NOT_A_PRODUCTION_DEPENDENCY_ASSERTION",
     "edge_deletion_permitted": false,
     "edge_relabeling_permitted": false
   },
