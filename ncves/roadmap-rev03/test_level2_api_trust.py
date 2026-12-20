@@ -63,7 +63,7 @@ class F022ApiTrustTests(unittest.TestCase):
             "GITHUB_WORKFLOW_REF": f"{oidc.EXPECTED_REPOSITORY}/{oidc.EXPECTED_WORKFLOW_PATH}@{ref}",
             "GITHUB_WORKFLOW_SHA": sha,
             "GITHUB_EVENT_NAME": "push",
-            "ACTIONS_ID_TOKEN_REQUEST_URL": "https://token.actions.githubusercontent.com/actions/runs/123456789/oidc",
+            "ACTIONS_ID_TOKEN_REQUEST_URL": "https://pipelines.actions.githubusercontent.com/actions/runs/123456789/oidc",
             "ACTIONS_ID_TOKEN_REQUEST_TOKEN": "test-only-bearer",
         }
 
