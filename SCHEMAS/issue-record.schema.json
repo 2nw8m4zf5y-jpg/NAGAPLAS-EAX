@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nagaplas.dev/eax/schemas/issue-record.schema.json",
+  "title": "NAGAPLAS EAX issue opening record",
+  "description": "The registry record is the immutable ISSUE opening state. Subsequent status changes are append-only events in EXCHANGE/ISSUES and are replayed by the validator.",
+  "type": "object",
+  "required": [
+    "issue_id",
+    "task_id",
+    "title",
+    "status",
+    "opened_at",
+    "opened_by",
+    "source_document_ids",
+    "evidence_ids",
+    "unresolved_items",
+    "schema_version"
+  ],
+  "properties": {
+    "issue_id": {
+      "type": "string",
+      "pattern": "^EAX-ISSUE-[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "const": "OPEN"
+    },
+    "opened_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "opened_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_document_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^EAX-DOC-[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+      },
+      "uniqueItems": true
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^EV-[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+      },
+      "uniqueItems": true
+    },
+    "response_document_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^EAX-DOC-[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+      },
+      "uniqueItems": true
+    },
+    "reverification_document_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^EAX-DOC-[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+      },
+      "uniqueItems": true
+    },
+    "resolution_document_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^EAX-DOC-[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+      },
+      "uniqueItems": true
+    },
+    "dispute_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "escalation_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "unresolved_items": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    }
+  },
+  "additionalProperties": true
+}

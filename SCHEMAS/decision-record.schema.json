@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nagaplas.dev/eax/schemas/decision-record.schema.json",
+  "title": "NAGAPLAS EAX decision record",
+  "description": "Bootstrap proposal derived from NAGAPLAS-EAX-MC-001 v1.1.0-DRAFT; status vocabulary remains intentionally open.",
+  "type": "object",
+  "required": ["dec_id", "decision_text", "rationale", "decision_owner", "decided_at", "status", "supersedes", "related_task_ids", "dependency_ids", "source_document_ids", "schema_version"],
+  "properties": {
+    "dec_id": {"type": "string", "pattern": "^DEC-[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"},
+    "decision_text": {"type": "string", "minLength": 1},
+    "rationale": {"type": "string", "minLength": 1},
+    "decision_owner": {"type": "string", "minLength": 1},
+    "decided_at": {"type": "string", "format": "date-time"},
+    "status": {"type": "string", "minLength": 1},
+    "supersedes": {"type": "array", "items": {"type": "string", "pattern": "^DEC-[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"}, "uniqueItems": true},
+    "related_task_ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "dependency_ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "source_document_ids": {"type": "array", "items": {"type": "string", "pattern": "^EAX-DOC-[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"}, "uniqueItems": true},
+    "schema_version": {"type": "string", "const": "1.0.0"}
+  },
+  "additionalProperties": true
+}
