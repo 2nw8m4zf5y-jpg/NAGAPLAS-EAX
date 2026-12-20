@@ -228,6 +228,37 @@ class F022ApiTrustTests(unittest.TestCase):
         capability = self._acquire()
         self.assertEqual(oidc.validate_report_context_binding(capability.context(), capability), [])
 
+    def test_f022_t21_cross_host_redirect_is_rejected_before_forwarding_bearer(self):
+        handler = oidc._PinnedHostRedirectHandler("trusted.example")
+        request = oidc.urllib.request.Request(
+            "https://trusted.example/oidc",
+            headers={"Authorization": "Bearer TEST_ONLY_SECRET"},
+            method="GET",
+        )
+        for target in (
+            "https://attacker.example/collect",
+            "http://trusted.example/collect",
+            "https://trusted.example:444/collect",
+        ):
+            with self.subTest(target=target):
+                with self.assertRaisesRegex(
+                    oidc.HostContextTrustError, "redirect target is not the pinned HTTPS origin"
+                ):
+                    handler.redirect_request(request, None, 302, "Found", {}, target)
+
+    def test_f022_t22_same_host_https_redirect_remains_within_pinned_origin(self):
+        handler = oidc._PinnedHostRedirectHandler("trusted.example")
+        request = oidc.urllib.request.Request(
+            "https://trusted.example/oidc",
+            headers={"Authorization": "Bearer TEST_ONLY_SECRET"},
+            method="GET",
+        )
+        redirected = handler.redirect_request(
+            request, None, 302, "Found", {}, "https://trusted.example/oidc/continued"
+        )
+        self.assertEqual(redirected.full_url, "https://trusted.example/oidc/continued")
+        self.assertEqual(redirected.get_header("Authorization"), "Bearer TEST_ONLY_SECRET")
+
     def test_oidc_rejects_wrong_audience_after_valid_signature(self):
         claims = self._claims(aud="wrong-audience")
         token = self._signed_token(claims)

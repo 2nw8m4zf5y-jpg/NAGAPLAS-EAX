@@ -38,6 +38,38 @@ class HostContextTrustError(ValueError):
     """Raised when actual GitHub Actions host identity cannot be authenticated."""
 
 
+
+def _is_pinned_https_origin(url: str, expected_host: str) -> bool:
+    try:
+        parts = urllib.parse.urlsplit(url)
+        port = parts.port
+    except ValueError:
+        return False
+    return (
+        parts.scheme == "https"
+        and parts.hostname == expected_host
+        and not parts.username
+        and not parts.password
+        and port in (None, 443)
+    )
+
+
+class _PinnedHostRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Reject an untrusted redirect before urllib can forward Authorization."""
+
+    def __init__(self, expected_host: str) -> None:
+        super().__init__()
+        if not isinstance(expected_host, str) or not expected_host:
+            raise HostContextTrustError("a pinned GitHub OIDC response host is required")
+        self.expected_host = expected_host
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not _is_pinned_https_origin(newurl, self.expected_host):
+            raise HostContextTrustError(
+                "GitHub OIDC redirect target is not the pinned HTTPS origin"
+            )
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
 @dataclass(frozen=True, slots=True)
 class HostContextCapability:
     """Immutable proof-derived context. verify() never accepts one from its caller."""
@@ -157,14 +189,18 @@ def _verify_rs256(signing_input: bytes, signature: bytes, jwk: dict[str, Any]) -
         raise HostContextTrustError("GitHub OIDC JWT signature verification failed")
 
 
-def _fetch_json(url: str, headers: dict[str, str] | None = None, *, expected_host: str | None = None) -> dict[str, Any]:
+def _fetch_json(url: str, headers: dict[str, str] | None = None, *, expected_host: str) -> dict[str, Any]:
+    if not _is_pinned_https_origin(url, expected_host):
+        raise HostContextTrustError("GitHub OIDC endpoint has an untrusted HTTPS origin")
     request = urllib.request.Request(url, headers=headers or {}, method="GET")
+    opener = urllib.request.build_opener(_PinnedHostRedirectHandler(expected_host))
     try:
-        with urllib.request.urlopen(request, timeout=10) as response:
-            final_host = urllib.parse.urlsplit(response.geturl()).hostname
-            if expected_host is not None and final_host != expected_host:
-                raise HostContextTrustError("GitHub OIDC response redirected to an untrusted host")
+        with opener.open(request, timeout=10) as response:
+            if not _is_pinned_https_origin(response.geturl(), expected_host):
+                raise HostContextTrustError("GitHub OIDC response redirected to an untrusted origin")
             raw = response.read(_MAX_HTTP_BYTES + 1)
+    except HostContextTrustError:
+        raise
     except Exception as exc:
         raise HostContextTrustError("GitHub OIDC endpoint could not be reached") from exc
     if len(raw) > _MAX_HTTP_BYTES:
