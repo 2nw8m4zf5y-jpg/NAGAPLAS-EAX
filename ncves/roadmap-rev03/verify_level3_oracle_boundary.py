@@ -149,6 +149,34 @@ def validate_method_results(observation: dict[str, Any]) -> list[str]:
                 errors.append(f"{prefix} {key} is not zero")
     return errors
 
+
+EXPECTED_ENGINEERING_REFERENCE_SCOPE = (
+    "ALGORITHMIC_ONLY; NOT ROLE-INDEPENDENT OR OWNER-AUTHORITY-AUTHENTICATED"
+)
+
+def validate_engineering_reference_oracle(row: dict[str, Any], oracle: dict[str, Any]) -> list[str]:
+    """Accept graph verification only when the overall result remains fail-closed."""
+    errors: list[str] = []
+    if not isinstance(oracle, dict):
+        return ["engineering reference oracle result is missing or not an object"]
+    if row.get("oracle_decision") != "BLOCKED" or oracle.get("decision") != "BLOCKED":
+        errors.append("engineering reference must remain BLOCKED without authenticated owner authority")
+    if oracle.get("graph_verdict") != "PASS":
+        errors.append("engineering reference graph verdict is not PASS")
+    if oracle.get("owner_decision_content_verified") is not True:
+        errors.append("pinned owner-decision content is not verified")
+    if oracle.get("owner_authority_authenticated") is not False:
+        errors.append("engineering oracle incorrectly authenticates owner authority")
+    if oracle.get("authority_gaps") != ["OWNER_AUTHORITY_NOT_AUTHENTICATED"]:
+        errors.append("engineering reference authority gap is missing or inconsistent")
+    if oracle.get("independence_scope") != EXPECTED_ENGINEERING_REFERENCE_SCOPE:
+        errors.append("engineering reference independence scope is missing or overstated")
+    if not oracle.get("common_mode_risks"):
+        errors.append("engineering oracle common-mode risks are not recorded")
+    if row.get("independent_verification") is None or "NOT VERIFIED" not in str(row.get("independent_verification")):
+        errors.append("engineering reference result was promoted to independent verification")
+    return errors
+
 def validate_control_observation(observation: dict[str, Any]) -> list[str]:
     control = observation.get("adversarial_control_observation")
     if not isinstance(control, dict):
@@ -312,14 +340,7 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
             if oracle_status == "ENGINEERING_REFERENCE_EXECUTED":
                 engineering_reference_count += 1
                 oracle = evidence.get("oracle_result") or {}
-                if row.get("oracle_decision") != "PASS" or oracle.get("decision") != "PASS":
-                    case_errors.append("engineering reference oracle result is not PASS")
-                if oracle.get("owner_authority_authenticated") is not False:
-                    case_errors.append("engineering oracle incorrectly authenticates owner authority")
-                if not oracle.get("common_mode_risks"):
-                    case_errors.append("engineering oracle common-mode risks are not recorded")
-                if row.get("independent_verification") is None or "NOT VERIFIED" not in str(row.get("independent_verification")):
-                    case_errors.append("engineering reference result was promoted to independent verification")
+                case_errors.extend(validate_engineering_reference_oracle(row, oracle))
             elif oracle_status != "NOT_REGISTERED" or row.get("oracle_decision") is not None:
                 case_errors.append("SUT case without registered oracle has inconsistent status")
             methods = observation.get("method_results", [])

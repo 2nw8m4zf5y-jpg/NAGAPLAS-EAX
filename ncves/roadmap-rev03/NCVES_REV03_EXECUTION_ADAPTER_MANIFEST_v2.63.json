@@ -1,0 +1,2813 @@
+{
+  "schema_version": "0.1",
+  "manifest_id": "NCVES-REV03-EXECUTION-ADAPTER-MANIFEST-067",
+  "classification": "NON_NORMATIVE_EXECUTION_CONFIGURATION",
+  "successor_register_blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+  "bindings": [
+    {
+      "test_id": "NCVES-RM-DEP-01",
+      "adapter": {
+        "module": "adapters.dep01",
+        "callable": "observe_dep01"
+      },
+      "oracle": {
+        "module": "dep01_independent_oracle",
+        "callable": "verify_dep01",
+        "oracle_id": "NCVES-DEP-01-INDEPENDENT-GRAPH-AND-AUTHORITY-ORACLE-001",
+        "oracle_type": "ENGINEERING_REFERENCE_ORACLE",
+        "independence_method": "PAIRWISE_REACHABILITY_EQUIVALENCE_CLASSES",
+        "common_mode_risks": [
+          "Shares frozen fixture and owner-approved edge classification with the SUT.",
+          "Uses graph-theoretic reachability but not the production Tarjan SCC implementation."
+        ]
+      },
+      "note": "SUT execution is bound to the exact adapter and implementation source pins; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0001",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0002",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0003",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0004",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0005",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0006",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0007",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0008",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0009",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0010",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0011",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0012",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0013",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0014",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0015",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0016",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0017",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0018",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0019",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0020",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0021",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0022",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0023",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0024",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0025",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0026",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0027",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0028",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0029",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0030",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0031",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0032",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0033",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0034",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0035",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0036",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0037",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0038",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0039",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0040",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0041",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0042",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0043",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0044",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0045",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0046",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0047",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0048",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0049",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0050",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0051",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0052",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0053",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0054",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0055",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0056",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0057",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0058",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0059",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0060",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0061",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0062",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0063",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0064",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0065",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0066",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0067",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0068",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0069",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0070",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0071",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0072",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0073",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0074",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0075",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0076",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0077",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0078",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0079",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0080",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0081",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0082",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0083",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0084",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0085",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0086",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0087",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0088",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0089",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0090",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0091",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0092",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0093",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0094",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0095",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0096",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0097",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0098",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0099",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0100",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0101",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0102",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0103",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0104",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0105",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0106",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0107",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0108",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0109",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0110",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0111",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0112",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0113",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0114",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0115",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0116",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0117",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0118",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0119",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0120",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0121",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0122",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0123",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0124",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0125",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0126",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0127",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0128",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0129",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0130",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0131",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0132",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0133",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0134",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0135",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0136",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0137",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-NCGS-OBL-0138",
+      "adapter": {
+        "module": "adapters.ncgs_obligation",
+        "callable": "observe_ncgs_obligation"
+      },
+      "oracle": null,
+      "note": "Captures exact pinned source/context and structural atomization evidence only; it does not determine normative semantics or applicability.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-01",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "Executes bounded synthetic adversarial control observations plus source locator integrity; this is not full SUT functional execution or independent semantic verification.",
+      "execution_class": "CONTROL_OBSERVED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-02",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "Executes bounded synthetic adversarial control observations plus source locator integrity; this is not full SUT functional execution or independent semantic verification.",
+      "execution_class": "CONTROL_OBSERVED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-03",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "Executes bounded synthetic adversarial control observations plus source locator integrity; this is not full SUT functional execution or independent semantic verification.",
+      "execution_class": "CONTROL_OBSERVED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-04",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "Executes bounded synthetic adversarial control observations plus source locator integrity; this is not full SUT functional execution or independent semantic verification.",
+      "execution_class": "CONTROL_OBSERVED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-05",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "Executes bounded synthetic adversarial control observations plus source locator integrity; this is not full SUT functional execution or independent semantic verification.",
+      "execution_class": "CONTROL_OBSERVED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-06",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "Executes bounded synthetic adversarial control observations plus source locator integrity; this is not full SUT functional execution or independent semantic verification.",
+      "execution_class": "CONTROL_OBSERVED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-07",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "Executes bounded synthetic adversarial control observations plus source locator integrity; this is not full SUT functional execution or independent semantic verification.",
+      "execution_class": "CONTROL_OBSERVED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-08",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "Executes bounded synthetic adversarial control observations plus source locator integrity; this is not full SUT functional execution or independent semantic verification.",
+      "execution_class": "CONTROL_OBSERVED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-09",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "Executes bounded synthetic adversarial control observations plus source locator integrity; this is not full SUT functional execution or independent semantic verification.",
+      "execution_class": "CONTROL_OBSERVED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-10",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "Executes bounded synthetic adversarial control observations plus source locator integrity; this is not full SUT functional execution or independent semantic verification.",
+      "execution_class": "CONTROL_OBSERVED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-11",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "Executes bounded synthetic adversarial control observations plus source locator integrity; this is not full SUT functional execution or independent semantic verification.",
+      "execution_class": "CONTROL_OBSERVED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-12",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "Executes bounded synthetic adversarial control observations plus source locator integrity; this is not full SUT functional execution or independent semantic verification.",
+      "execution_class": "CONTROL_OBSERVED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-13",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "Executes bounded synthetic adversarial control observations plus source locator integrity; this is not full SUT functional execution or independent semantic verification.",
+      "execution_class": "CONTROL_OBSERVED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-14",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "Executes bounded synthetic adversarial control observations plus source locator integrity; this is not full SUT functional execution or independent semantic verification.",
+      "execution_class": "CONTROL_OBSERVED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-15",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "Executes bounded synthetic adversarial control observations plus source locator integrity; this is not full SUT functional execution or independent semantic verification.",
+      "execution_class": "CONTROL_OBSERVED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-16",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "Executes bounded synthetic adversarial control observations plus source locator integrity; this is not full SUT functional execution or independent semantic verification.",
+      "execution_class": "CONTROL_OBSERVED"
+    },
+    {
+      "test_id": "NCVES-RM-ADV-17",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_adversarial_locator"
+      },
+      "oracle": null,
+      "note": "Executes bounded synthetic adversarial control observations plus source locator integrity; this is not full SUT functional execution or independent semantic verification.",
+      "execution_class": "CONTROL_OBSERVED"
+    },
+    {
+      "test_id": "NCVES-RM-CG-01",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_ncgs_principle"
+      },
+      "oracle": null,
+      "note": "Captures exact principle source and coverage-target mapping only; it does not establish semantic conformance.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-CG-02",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_ncgs_principle"
+      },
+      "oracle": null,
+      "note": "Captures exact principle source and coverage-target mapping only; it does not establish semantic conformance.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-CG-03",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_ncgs_principle"
+      },
+      "oracle": null,
+      "note": "Captures exact principle source and coverage-target mapping only; it does not establish semantic conformance.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-CG-04",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_ncgs_principle"
+      },
+      "oracle": null,
+      "note": "Captures exact principle source and coverage-target mapping only; it does not establish semantic conformance.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-CG-05",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_ncgs_principle"
+      },
+      "oracle": null,
+      "note": "Captures exact principle source and coverage-target mapping only; it does not establish semantic conformance.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-CG-06",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_ncgs_principle"
+      },
+      "oracle": null,
+      "note": "Captures exact principle source and coverage-target mapping only; it does not establish semantic conformance.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-CG-07",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_ncgs_principle"
+      },
+      "oracle": null,
+      "note": "Captures exact principle source and coverage-target mapping only; it does not establish semantic conformance.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-CG-08",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_ncgs_principle"
+      },
+      "oracle": null,
+      "note": "Captures exact principle source and coverage-target mapping only; it does not establish semantic conformance.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-CG-09",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_ncgs_principle"
+      },
+      "oracle": null,
+      "note": "Captures exact principle source and coverage-target mapping only; it does not establish semantic conformance.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-CG-10",
+      "adapter": {
+        "module": "adapters.ncgs_review",
+        "callable": "observe_ncgs_principle"
+      },
+      "oracle": null,
+      "note": "Captures exact principle source and coverage-target mapping only; it does not establish semantic conformance.",
+      "execution_class": "SOURCE_CAPTURE_ONLY"
+    },
+    {
+      "test_id": "NCVES-RM-PHASE-00",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-PHASE-00.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-PHASE-01",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-PHASE-01.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-PHASE-02",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-PHASE-02.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-PHASE-03",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-PHASE-03.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-PHASE-04",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-PHASE-04.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-PHASE-05",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-PHASE-05.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-PHASE-06",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-PHASE-06.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-PHASE-07",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-PHASE-07.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-PHASE-08",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-PHASE-08.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-PHASE-09",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-PHASE-09.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-PHASE-10",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-PHASE-10.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-PHASE-11",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-PHASE-11.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-PHASE-12",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-PHASE-12.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-PHASE-13",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-PHASE-13.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GATE-01",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GATE-01.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GATE-02",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GATE-02.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GATE-03",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GATE-03.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GATE-04",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GATE-04.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GATE-05",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GATE-05.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GATE-06",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GATE-06.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GATE-07",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GATE-07.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GATE-08",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GATE-08.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GATE-09",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GATE-09.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GATE-10",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GATE-10.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GATE-11",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GATE-11.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GATE-12",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GATE-12.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-001",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-001.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-002",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-002.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-003",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-003.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-004",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-004.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-005",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-005.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-006",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-006.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-007",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-007.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-008",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-008.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-009",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-009.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-010",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-010.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-011",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-011.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-012",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-012.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-013",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-013.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-014",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-014.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-015",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-015.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-016",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-016.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-017",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-017.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-018",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-018.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-019",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-019.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-020",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-020.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-021",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-021.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-AC-022",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-AC-022.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-FINDING-001",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-FINDING-001.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-FINDING-002",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-FINDING-002.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-FINDING-003",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-FINDING-003.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-FINDING-004",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-FINDING-004.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-FINDING-005",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-FINDING-005.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-FINDING-006",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-FINDING-006.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-FINDING-007",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-FINDING-007.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-FINDING-008",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-FINDING-008.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-FINDING-009",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-FINDING-009.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-FINDING-010",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-FINDING-010.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-001",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-001.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-002",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-002.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-003",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-003.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-004",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-004.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-005",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-005.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-006",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-006.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-007",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-007.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-008",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-008.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-009",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-009.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-010",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-010.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-011",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-011.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-012",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-012.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-013",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-013.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-014",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-014.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-015",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-015.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-016",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-016.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-017",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-017.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-018",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-018.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-019",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-019.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-COMP-020",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-COMP-020.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GOV-001",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GOV-001.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GOV-002",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GOV-002.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GOV-003",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GOV-003.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-GOV-004",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-GOV-004.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-DEP-02",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-DEP-02.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    },
+    {
+      "test_id": "NCVES-RM-DEP-03",
+      "adapter": {
+        "module": "adapters.remaining",
+        "callable": "observe_remaining"
+      },
+      "oracle": null,
+      "fixture_path_override": "fixtures/concrete/NCVES-RM-DEP-03.json",
+      "note": "SUT executes mapped phase/gate, acceptance, lifecycle, namespace, governance and dependency engine controls; independent oracle remains separate.",
+      "execution_class": "SUT_EXECUTED"
+    }
+  ],
+  "owner_decision_matrix_blob_sha": "02e7af0f4790ffe1a4f417e76cca64a4c85026bd",
+  "owner_decision_source_blob_sha": "a2d29fe985b9d06b502cf9aeb9a525a51e307961",
+  "owner_decision_register_blob_sha": "6b845391b3d0732965ce1de2c5d063d5b6f049b1",
+  "revision": "2.63",
+  "predecessor": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.62.json",
+    "blob_sha": "06281e291313cb6c6b1cff1edabfe1553a1eb93c",
+    "revision": "2.62"
+  },
+  "revision_reason": "Level-3 oracle-boundary correction: accept the verified DEP-01 graph result while requiring the overall engineering reference decision to remain BLOCKED without authenticated owner authority; add regression tests and refresh exact source pins.",
+  "execution_classification_version": "1.1",
+  "execution_class_counts": {
+    "SUT_EXECUTED": 85,
+    "CONTROL_OBSERVED": 17,
+    "SOURCE_CAPTURE_ONLY": 148
+  },
+  "oracle_registered_count": 1,
+  "independent_verification_count": 0,
+  "completion_claim": "NOT COMPLETE. The positive cryptographic lifecycle path is covered by deterministic test keys only. Production Auditor trust root, private-key custody, external registry ACL/immutability and independent semantic acceptance remain unprovisioned/unverified; no NCVES acceptance is claimed.",
+  "implementation_source_pins": {
+    "ncves/roadmap-rev03/adapters/dep01.py": "7661d7ce7fa2141488fbd45e300637133ed85765",
+    "ncves/roadmap-rev03/adapters/ncgs_obligation.py": "1fba4fdacb93ccccc4c7510d82a42e7388370e57",
+    "ncves/roadmap-rev03/adapters/ncgs_review.py": "7e0aba8039af9830dc65fb837e4d72d29ec8c18c",
+    "ncves/roadmap-rev03/adapters/remaining.py": "27309802ac7c790ec12e0bb12ff084e840b63f44",
+    "ncves/engine/ncgs_requirement_analysis.py": "69bdafb05cbc3ad4630a99aceb08e1b88fff7d04",
+    "ncves/engine/adversarial_controls.py": "d99ffd55b089262da1bbe719e8bba64c6214958a",
+    "ncves/engine/phase_gate.py": "ffe81bcf89daee2691a49f976f278e3e2a0261f1",
+    "ncves/engine/lifecycle.py": "54279ad9fcd878a08be74e4243a77a7abf4b391f",
+    "ncves/engine/component_namespace.py": "ebd4aaba5667ad9c2cf0823ce7bb90ecdc198829",
+    "ncves/engine/governance_controls.py": "2ebe6e860aa43f334692c8c7086b90663abaab93",
+    "ncves/engine/dependency_graph.py": "2089a798faccb2f06e47727a6e43220bde11933d",
+    "ncves/engine/ncgs_conformance.py": "d07988811cca001bc61f251182799fc8aa2649d2",
+    "ncves/engine/registry.py": "72af07ce236d2371ce78a14de1425d6b137df362",
+    "ncves/engine/test_gate.py": "c9fcc0bab49b22cfb414667229d2ee02633ecaa3",
+    "ncves/roadmap-rev03/functional_runner.py": "83502e2d3fbfd08d4ef5e1a391e799bf6a719a8f",
+    "ncves/engine/locator_semantics.py": "c46d97c7e34006bfcd8d55c878fd95917484b185",
+    "ncves/roadmap-rev03/run_preflight.py": "d73ebe6dcf706a835d943bb20e506fd704a44fc8",
+    "ncves/roadmap-rev03/materialize_remaining_fixtures.py": "ae081964988661371b030d8759b6328db2418047",
+    "ncves/roadmap-rev03/materialize_ncgs_review_fixtures.py": "c3b8f7eae499717585617c1f93a310de0994a0aa",
+    "ncves/roadmap-rev03/materialize_dep_blocker_fixtures.py": "a2dc23e8a7349de58ef961e3a735185b623df86d",
+    "ncves/roadmap-rev03/auditor_provenance.py": "e47cf282fb2e9ef398aac27f52e403cd6b3e6871",
+    "ncves/roadmap-rev03/NCVES_REV03_AUDITOR_LIFECYCLE_SCHEMA_v0.1.json": "c041a1bc8e3e6f03555834e4725fc3cbaed1dd7e",
+    "ncves/roadmap-rev03/NCVES_REV03_AUDITOR_LIFECYCLE_SCHEMA_v0.2.json": "dc186a9f88991bef01a38e78df5ee82bc6f22d60",
+    "ncves/roadmap-rev03/fixture_authority.py": "c62c3b41a52365f86f6ebac97f62bb403b65d66b",
+    "ncves/roadmap-rev03/github_oidc_context.py": "fbc7353419c149ccdec53b06807800977caa9a32"
+  },
+  "regression_test_source_pins": {
+    "ncves/roadmap-rev03/test_functional_runner.py": "b8d253b342153c7522c2b7862ad89188171212c5",
+    "ncves/roadmap-rev03/test_ncgs_obligation_adapter.py": "6987db660988af038def94c9ac2161ce47f234b0",
+    "ncves/roadmap-rev03/test_ncgs_review_adapter.py": "331314905ecc200bd3f3c4546c040887a91c96e7",
+    "ncves/roadmap-rev03/test_remaining_adapters.py": "b3f6d6e2df9af0b11a45dea15cf85f05f7426f8f",
+    "ncves/roadmap-rev03/test_preflight_regressions.py": "544098df0e62cc3860e1520fac1c6e47079dda87",
+    "ncves/tests/test_ncgs_conformance.py": "1798299cc6697c5efce551d377874da09cd32540",
+    "ncves/tests/test_registry.py": "9dae89af0ccb77b21a30276b928c921536fee20a",
+    "ncves/roadmap-rev03/test_dep_blocker_fixtures.py": "c1c712d65a4b84e06cc721ada531114276714e62",
+    "ncves/roadmap-rev03/dep01_independent_oracle.py": "8c2113a935b99e028a4d1652e659ba48d8b68ecd",
+    "ncves/tests/test_candidate_register_integrity.py": "577d9b5e883d87dfb7feade73d98ce439c9a05e2",
+    "ncves/roadmap-rev03/test_level2_artifact_replay.py": "773217f4cb856039657f15c9c5ae4e9309bb478e",
+    "ncves/roadmap-rev03/test_level3_oracle_boundary.py": "ba37006d3f83d9cbf11742f9c7642066b3716fcd",
+    "ncves/roadmap-rev03/test_auditor_provenance.py": "51e16927604beb55f412b6004c5dcb0fa17a802c",
+    "ncves/roadmap-rev03/test_fixture_authority.py": "f963163dce49428da2cb445ed0c259337acb7331",
+    "ncves/roadmap-rev03/test_level2_api_trust.py": "c4b83a0de3abf8ea8ad8e8f27fe6251b3d74e804",
+    "ncves/roadmap-rev03/run_f022_adversarial_tests.py": "5ff8541c7aa8714e675ca46ea53040bd1e962508",
+    "ncves/roadmap-rev03/test_dep01_independent_oracle.py": "b3b27e396b3116ddbec4e95f2da1bd55aa60b666"
+  },
+  "execution_configuration_source_pins": {
+    "ncves/roadmap-rev03/sources/SRC-NCVES-REV03-REV0.3.3.md": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
+    ".github/workflows/ncves-rev03-preflight.yml": "dc9663e95d98bad0aa1a4fe0f29cfb7b7ef6f712",
+    "ncves/roadmap-rev03/NCVES_REV03_ADV01_CHANGE_REQUEST_001_ADDENDUM_v0.1.md": "80bbe748d65c37a66b3767bf7a11c7191256cd0c",
+    "ncves/roadmap-rev03/NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.3.json": "418c4b42edc85e9ac9d38497041dd9c3bf74e93f",
+    "ncves/roadmap-rev03/materialize_ncgs_obligation_fixtures.py": "179f95815263fed29d0c4981b0380ed421bc3dca",
+    "ncves/roadmap-rev03/NCVES-REV033-OWNER-DECISION-RECORD-001.md": "a6771548737126a3d2919cd195610a3bb2870f7c",
+    "ncves/roadmap-rev03/NCVES-REV033-OWNER-DECISION-RECORD-002.md": "a2d29fe985b9d06b502cf9aeb9a525a51e307961",
+    "ncves/roadmap-rev03/NCVES_REV03_FINDINGS_CORRECTION_REGISTER_v0.1.json": "3fd1f9e7d2e037b327539fccc1e95f2e1b421b9a",
+    "ncves/requirements-dev.txt": "162b3863b05318edde0620958e2705a183385ba7",
+    "ncves/roadmap-rev03/fixtures/dependencies/NCVES-RM-DEP-01.json": "9651d35b16be3f4846bb59cba72bdf9e73ad2279",
+    "ncves/roadmap-rev03/NCVES-REV033-OWNER-DECISION-RECORD-003.md": "73a920f2729572bf9a59a829b7b83ae72703a522",
+    "ncves/roadmap-rev03/NCVES_REV03_FINDING_SOURCE_RESTORATION_ADDENDUM_v0.1.md": "baf2c481eae7b55a75449cc095d2a36d7bab065b",
+    "ncves/roadmap-rev03/NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v0.4.json": "c59d39a4e08cc5e335241169eabc03492d0f0576",
+    "ncves/roadmap-rev03/NCVES_REV03_OWNER_DECISION_EVIDENCE_MATRIX_v0.5.json": "2bd004333110e6945f70b1e60fd5f8975dcc58ee",
+    "ncves/roadmap-rev03/NCVES_REV03_LOCATOR_ENGINEERING_CROSSWALK_v0.2.json": "1183654fc6a2bf8aba8f886a20b8e4daa5c2803e",
+    "ncves/roadmap-rev03/NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.6.json": "57ac30b84186660f2d47f8d3dbc636edb520a420",
+    "ncves/roadmap-rev02/NCVES_RM_SOURCE_BASELINE_v0.3.json": "d6afa98f967a3fe2fa60ba14df8ce8f62b092217",
+    "ncves/roadmap-rev03/sources/NCVES_RM_PHASE00_SOURCE_RECOVERY_SNAPSHOT_v0.1.json": "2d62690f9e06d86066db275ee783c681de45a3d2",
+    "ncves/roadmap-rev03/NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v0.5.json": "0e9a7fa5937d9b698594cf20deb72fcef81f6b9c",
+    "ncves/roadmap-rev03/NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.9.json": "ef07bedf183e941233f5c99b6dd19a209e768e23",
+    "ncves/roadmap-rev03/verify_level2_artifact_replay.py": "d7a88f7023e8b1544df6c75b835c3a6855cdfa64",
+    "ncves/roadmap-rev03/verify_level3_oracle_boundary.py": "a48d1cd8a13d4992d667a8eae309342909345d5f",
+    "ncves/roadmap-rev03/NCVES_REV03_ORACLE_TRUST_MODEL_F010_v1.0.md": "220fea62a810b08333502c4f0f7283652029cdf9",
+    "ncves/roadmap-rev03/NCVES_REV03_LEVEL4_AUDITOR_TRUST_PROVISIONING_v0.1.md": "40018f01ab749744e53bdea1beb1beac180486bc",
+    "ncves/roadmap-rev03/NCVES_REV03_FINDINGS_CORRECTION_REGISTER_v0.2.json": "490c474a6f01ea902ee2ace4b572d064364e75e7",
+    "ncves/roadmap-rev03/NCVES-AUDIT-014-CR-001_F020_F021_RUNTIME_SCHEMA_HARDENING.md": "634d81a9f0810184e1a7fb1e1c2863e22213cab8",
+    "ncves/roadmap-rev03/NCVES_REV03_FINDINGS_CORRECTION_REGISTER_v0.3.json": "d137635c59886b78d878b946d53d11208279499d",
+    "ncves/roadmap-rev03/NCVES-AUDIT-015-CR-001_F022_F023_API_GOVERNANCE.md": "ce1976c90d667bdd12297e1c601087dfb4a6dc56",
+    "ncves/roadmap-rev03/NCVES-AUDIT-015-F023_GITHUB_REPOSITORY_GOVERNANCE_PROPOSAL_v0.1.md": "f26b1d1c0b6e6fe0ad30ca971370937258d46222",
+    ".github/workflows/ncves-required-pr-validation.yml": "238ee4a05b9b6d191686172fe8b9d6d708ce05fd"
+  },
+  "locator_semantic_assessment": {
+    "crosswalk_path": "ncves/roadmap-rev03/NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.9.json",
+    "crosswalk_blob_sha": "ef07bedf183e941233f5c99b6dd19a209e768e23",
+    "candidate_roadmap_revision": "0.3.3",
+    "candidate_roadmap_blob_sha": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
+    "locator_count": 17,
+    "engineering_source_support_confirmed": 16,
+    "partial_pending_formal_cr_and_owner_decision": 0,
+    "partial_pending_roadmap_row_and_independent_review": 1,
+    "adv01_trigger_and_diff_guard": "ENGINEERING_CI_EXECUTED_PENDING_INDEPENDENT_AUDIT",
+    "adv01_invalid_source_identity": "BLOCKED",
+    "independent_semantic_support_verified": 0,
+    "auditor_disposition_pending": 17,
+    "independence_authority": "Independent Auditor",
+    "ci_evidence_run_id": 50476858232,
+    "ci_evidence_commit_sha": "9c1fadad0598196e5f70232bd0bad46331af6042",
+    "ci_evidence_scope": "ENGINEERING_CONTROL_EXECUTION_ONLY_NOT_SEMANTIC_ACCEPTANCE",
+    "candidate_roadmap_repository": "2nw8m4zf5y-jpg/Documents",
+    "candidate_roadmap_path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+    "candidate_roadmap_branch": "roadmaps/contract-roadmaps-bootstrap-20261217",
+    "candidate_roadmap_commit_sha": "f0c25332fbb29bcbea381e39d7840e3740464ab7",
+    "candidate_roadmap_provenance_status": "ENGINEERING_VERIFIED_PENDING_INDEPENDENT_AUDITOR_RETEST"
+  },
+  "classification_contract": {
+    "required_adapter_output_fields": [
+      "execution_class",
+      "observation_type"
+    ],
+    "observation_type_by_execution_class": {
+      "SUT_EXECUTED": "SUT_EXECUTION",
+      "CONTROL_OBSERVED": "CONTROL_OBSERVATION",
+      "SOURCE_CAPTURE_ONLY": "SOURCE_CAPTURE"
+    },
+    "manifest_classification_alone_is_insufficient": true,
+    "missing_or_mismatched_adapter_classification": "BLOCKED",
+    "missing_or_mismatched_observation_type": "BLOCKED"
+  },
+  "ncgs_atomization_artifact": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.3.json",
+    "revision": "0.3",
+    "blob_sha": "418c4b42edc85e9ac9d38497041dd9c3bf74e93f",
+    "active_requirement_atoms": 281,
+    "retired_atom_ids": [
+      "NCGS-REQ-0039",
+      "NCGS-REQ-0040"
+    ],
+    "independent_review": "PENDING_INDEPENDENT_AUDITOR"
+  },
+  "finding_lifecycle_contract": {
+    "engine_path": "ncves/engine/lifecycle.py",
+    "event_store": "append-only JSONL",
+    "event_integrity": "SHA-256 event hash chain with sequence and previous-event hash",
+    "evidence_integrity": "persist exact evidence bytes; SHA-256 verify before append and on read-back",
+    "evidence_identity_fields": [
+      "test_id",
+      "finding_id",
+      "source_blob_sha",
+      "evidence_class",
+      "scenario_variant"
+    ],
+    "production_evidence_classes": {
+      "CORRECTED": "REAL_CORRECTION_EVIDENCE",
+      "TESTED": "TEST_EXECUTION_EVIDENCE",
+      "INDEPENDENTLY_VERIFIED": "INDEPENDENT_AUDITOR_EVIDENCE",
+      "OWNER_ACCEPTED": "OWNER_DECISION_EVIDENCE",
+      "OWNER_REJECTED": "OWNER_DECISION_EVIDENCE",
+      "CLOSED": "OWNER_DECISION_EVIDENCE"
+    },
+    "synthetic_harness": "isolated and explicitly labeled; cannot enter production event stream or establish finding closure",
+    "scenario_variants": [
+      "corrected",
+      "missing-evidence",
+      "false-closure"
+    ],
+    "source_excerpt_status": {
+      "exact": 8,
+      "missing": 2,
+      "missing_test_ids": [
+        "NCVES-RM-FINDING-009",
+        "NCVES-RM-FINDING-010"
+      ]
+    },
+    "correction_register_mapping": "NOT ESTABLISHED; do not infer one-to-one mapping between 10 lifecycle tests and 8 correction-register findings",
+    "closure": "NOT CLOSED PENDING INDEPENDENT AUDITOR"
+  },
+  "runtime_input_contract": {
+    "all_fixture_materializers_pinned": true,
+    "all_executed_regression_tests_pinned": true,
+    "owner_decision_and_correction_register_inputs_pinned": true,
+    "workflow_path_filters_cover_all_manifest_source_pins": true,
+    "workflow_paths_additional": [
+      "ncves/roadmap-rev03/NCVES_REV03_OWNER_DECISION_EVIDENCE_MATRIX_v0.4.json",
+      "ncves/roadmap-rev03/NCVES-REV033-OWNER-DECISION-RECORD-001.md",
+      "ncves/roadmap-rev03/NCVES-REV033-OWNER-DECISION-RECORD-002.md",
+      "ncves/roadmap-rev03/NCVES_REV03_FINDINGS_CORRECTION_REGISTER_v0.1.json",
+      "ncves/roadmap-rev03/NCVES_REV03_LOCATOR_ENGINEERING_CROSSWALK_v0.1.json",
+      "ncves/roadmap-rev03/NCVES_REV03_ADV01_CHANGE_REQUEST_001_ADDENDUM_v0.1.md",
+      "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.2.json",
+      "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.3.json",
+      "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.4.json",
+      "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.5.json",
+      "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.6.json",
+      "ncves/roadmap-rev03/NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v0.5.json",
+      "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.7.json",
+      "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.8.json",
+      "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.9.json",
+      "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.10.json",
+      "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.11.json",
+      "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.12.json"
+    ]
+  },
+  "source_pin_policy": "Every implementation source, regression test, fixture materializer, runtime owner-decision input, source crosswalk, atomization artifact, workflow and dependency file must be pinned by exact Git blob SHA and included in workflow path filters. Unpinned execution inputs are rejected. Source pins establish identity only, not semantic correctness or independent oracle validity. Successor manifests must pin the exact Python runner, regression test module and active workflow blob; regression tests assert the workflow blob pin equals the actual Git blob identity. The Level-2 artifact replay verifier is separately implemented from functional_runner.py and independently rechecks every case's expected-observation subset, class, fixture/evidence hashes and report totals; it cannot issue semantic or independent acceptance. Level-4 Auditor lifecycle verifier, JSON schema, provisioning contract and regression tests are pinned. The positive unit-test path uses deterministic test-only Ed25519 keys; production verification requires NCVES_AUDITOR_TRUST_ROOT_JSON, independently pinned NCVES_AUDITOR_TRUST_ROOT_SHA256 and an external NCVES_AUDITOR_EVIDENCE_REGISTRY_PATH outside the Engineering checkout. Trust-root schema v0.2 requires canonical Ed25519 public-key encoding, unique raw public-key material across retained key-history records, and explicit key introduction revisions. The Level-2 ACCEPTANCE API must not accept caller-supplied host context: it acquires a short-lived GitHub Actions OIDC JWT internally, verifies RS256 against GitHub JWKS, pins issuer/audience/repository ID/workflow identity and cross-checks the live runner environment. OIDC request and JWKS origins are pinned to GitHub Actions service hosts; redirects to other hosts are rejected. It reacquires identity after replay to reject context changes. NON_ACCEPTANCE is the public API default and cannot emit Level-2 PASS. F-022 adversarial cases persist per-test evidence; test-only signing keys are never production trust. OIDC bearer Authorization must never be forwarded to a redirect target outside the exact pinned HTTPS origin; reject an untrusted target inside the redirect handler before a follow-up request is created. F-022 evidence generation must load the active manifest from the workflow-supplied path and bind its path, ID, revision, Git blob SHA and SHA-256 into every per-test record and the summary; a hardcoded revision is prohibited. F-022 evidence generation must load the active manifest from the workflow-supplied path and bind its path, ID, revision, Git blob SHA and SHA-256 into every per-test record and the summary; a hardcoded revision is prohibited.",
+  "current_sha_execution_status": "NOT YET VERIFIED: manifest 2.63 and Level-3 graph-versus-authority boundary correction require exact-SHA regression, registry integration, F-022, Level-2 and Level-3 execution.",
+  "engineering_reference_oracle_binding_count": 1
+}

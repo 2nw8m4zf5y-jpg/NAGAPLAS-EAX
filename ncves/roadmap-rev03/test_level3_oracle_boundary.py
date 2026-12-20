@@ -2,7 +2,8 @@ import unittest
 from verify_level3_oracle_boundary import (
     EXPECTED_ORACLE_AUTHOR, is_auditor_lifecycle_claim,
     validate_auditor_evidence_records, validate_control_observation,
-    validate_method_results, validate_source_capture, summarize_oracle_coverage,
+    validate_engineering_reference_oracle, validate_method_results,
+    validate_source_capture, summarize_oracle_coverage,
 )
 
 class Level3OracleBoundaryTests(unittest.TestCase):
@@ -174,6 +175,48 @@ class Level3OracleBoundaryTests(unittest.TestCase):
     def test_frozen_register_requires_independent_auditor_author(self):
         self.assertIn("Independent Auditor", EXPECTED_ORACLE_AUTHOR)
         self.assertIn("specification author only", EXPECTED_ORACLE_AUTHOR)
+
+
+    def _engineering_reference(self):
+        row = {
+            "oracle_decision": "BLOCKED",
+            "independent_verification": "NOT VERIFIED; separate Auditor execution required",
+        }
+        oracle = {
+            "graph_verdict": "PASS",
+            "decision": "BLOCKED",
+            "owner_decision_content_verified": True,
+            "owner_authority_authenticated": False,
+            "authority_gaps": ["OWNER_AUTHORITY_NOT_AUTHENTICATED"],
+            "independence_scope": "ALGORITHMIC_ONLY; NOT ROLE-INDEPENDENT OR OWNER-AUTHORITY-AUTHENTICATED",
+            "common_mode_risks": ["shared frozen fixture"],
+        }
+        return row, oracle
+
+    def test_engineering_reference_graph_pass_does_not_promote_overall_acceptance(self):
+        row, oracle = self._engineering_reference()
+        self.assertEqual(validate_engineering_reference_oracle(row, oracle), [])
+
+    def test_engineering_reference_rejects_overall_pass_without_owner_authority(self):
+        row, oracle = self._engineering_reference()
+        row["oracle_decision"] = "PASS"
+        oracle["decision"] = "PASS"
+        self.assertTrue(validate_engineering_reference_oracle(row, oracle))
+
+    def test_engineering_reference_rejects_graph_failure(self):
+        row, oracle = self._engineering_reference()
+        oracle["graph_verdict"] = "FAIL"
+        self.assertTrue(validate_engineering_reference_oracle(row, oracle))
+
+    def test_engineering_reference_rejects_owner_authority_promotion(self):
+        row, oracle = self._engineering_reference()
+        oracle["owner_authority_authenticated"] = True
+        self.assertTrue(validate_engineering_reference_oracle(row, oracle))
+
+    def test_engineering_reference_requires_explicit_authority_gap(self):
+        row, oracle = self._engineering_reference()
+        oracle["authority_gaps"] = []
+        self.assertTrue(validate_engineering_reference_oracle(row, oracle))
 
 if __name__ == "__main__":
     unittest.main()
