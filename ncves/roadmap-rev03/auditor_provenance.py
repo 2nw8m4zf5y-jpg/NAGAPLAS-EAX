@@ -168,12 +168,16 @@ def validate_auditor_events(tests, events, *, expected_source_commit_sha, expect
                             artifact_bytes_by_locator=None):
     assigned = {x.get("test_id") for x in tests if x.get("independent_oracle_required") is True
                 and x.get("oracle_author") == EXPECTED_ORACLE_AUTHOR}
-    if trust_root is None: return empty_lifecycle(len(assigned), "UNAVAILABLE_FAIL_CLOSED", ["trust root not configured"], len(events))
+    record_count = len(events) if isinstance(events, (list, tuple, dict, str, bytes)) else 0
+    if trust_root is None:
+        return empty_lifecycle(len(assigned), "UNAVAILABLE_FAIL_CLOSED", ["trust root not configured"], record_count)
     if not isinstance(events, list):
-        record_count = len(events) if isinstance(events, (tuple, dict, str, bytes)) else 0
         return empty_lifecycle(len(assigned), "REJECTED_FAIL_CLOSED", ["events must be an array"], record_count)
-    if not HEX40.fullmatch(expected_source_commit_sha or "") or not HEX40.fullmatch(expected_manifest_blob_sha or "") or not HEX40.fullmatch(expected_register_blob_sha or ""):
-        return empty_lifecycle(len(assigned), "REJECTED_FAIL_CLOSED", ["expected source/manifest/register SHA malformed"], len(events))
+    expected_shas = (expected_source_commit_sha, expected_manifest_blob_sha, expected_register_blob_sha)
+    if (any(not isinstance(value, str) or not HEX40.fullmatch(value) for value in expected_shas)
+            or not isinstance(expected_manifest_revision, str) or not expected_manifest_revision.strip()):
+        return empty_lifecycle(len(assigned), "REJECTED_FAIL_CLOSED",
+                               ["expected source/manifest/register identity malformed"], record_count)
     keys = {x["key_id"]: x for x in trust_root["keys"]}
     artifacts = artifact_bytes_by_locator or {}
     errors, by_case, seen = [], {}, set()
@@ -216,7 +220,8 @@ def validate_auditor_events(tests, events, *, expected_source_commit_sha, expect
         key_id = event.get("key_id"); key = keys.get(key_id) if isinstance(key_id, str) else None
         if key is None: errors.append(f"{p}: signer key not trusted")
         else:
-            if event.get("trust_root_revision") < key["introduced_revision"]:
+            event_trust_revision = event.get("trust_root_revision")
+            if type(event_trust_revision) is int and event_trust_revision < key["introduced_revision"]:
                 errors.append(f"{p}: signing key was not introduced in this trust-root revision or earlier")
             if event.get("actor_principal_id") != key["principal_id"] or event.get("actor_role") != key["role"]:
                 errors.append(f"{p}: actor identity/role does not match trusted key")

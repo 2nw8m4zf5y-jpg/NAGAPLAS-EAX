@@ -368,4 +368,42 @@ class AuditorLifecycleTests(unittest.TestCase):
                 with self.assertRaisesRegex(TrustValidationError,"allowed_case_ids invalid"):
                     load_trust_root(json.dumps(root),sha256_hex(canonical_json_bytes(root)))
 
+
+
+    def test_41_malformed_trust_root_revision_values_fail_closed_without_crashing(self):
+        for invalid in ("1", None, True, 0):
+            events, artifacts = lifecycle_chain(self.auditor, stages=("AUTHORED",))
+            events[0]["trust_root_revision"] = invalid
+            with self.subTest(trust_root_revision=invalid):
+                result = validate(events, artifacts, self.root)
+                self.assertEqual(result["auditor_trust_model_status"], "REJECTED_FAIL_CLOSED")
+                self.assertTrue(result["auditor_evidence_errors"])
+                for key in COUNTER_KEYS:
+                    self.assertEqual(result[key], 0, key)
+                self.assertEqual(result["owner_acceptance_count"], 0)
+
+    def test_42_missing_trust_root_with_none_events_returns_fail_closed_without_crashing(self):
+        result = validate_auditor_events(TESTS, None,
+            expected_source_commit_sha=SOURCE, expected_manifest_revision="2.29",
+            expected_manifest_blob_sha=MANIFEST, expected_register_blob_sha=REGISTER,
+            trust_root=None, artifact_bytes_by_locator={})
+        self.assertEqual(result["auditor_trust_model_status"], "UNAVAILABLE_FAIL_CLOSED")
+        self.assertTrue(result["auditor_evidence_errors"])
+        for key in COUNTER_KEYS:
+            self.assertEqual(result[key], 0, key)
+        self.assertEqual(result["owner_acceptance_count"], 0)
+
+    def test_43_non_string_expected_source_sha_returns_rejected_without_crashing(self):
+        events, artifacts = lifecycle_chain(self.auditor, stages=("AUTHORED",))
+        loaded = load_trust_root(json.dumps(self.root), sha256_hex(canonical_json_bytes(self.root)))
+        result = validate_auditor_events(TESTS, events,
+            expected_source_commit_sha=123, expected_manifest_revision="2.29",
+            expected_manifest_blob_sha=MANIFEST, expected_register_blob_sha=REGISTER,
+            trust_root=loaded, artifact_bytes_by_locator=artifacts)
+        self.assertEqual(result["auditor_trust_model_status"], "REJECTED_FAIL_CLOSED")
+        self.assertTrue(result["auditor_evidence_errors"])
+        for key in COUNTER_KEYS:
+            self.assertEqual(result[key], 0, key)
+        self.assertEqual(result["owner_acceptance_count"], 0)
+
 if __name__=="__main__": unittest.main()
