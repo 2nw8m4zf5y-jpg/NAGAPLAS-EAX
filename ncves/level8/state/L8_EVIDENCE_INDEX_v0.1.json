@@ -1,7 +1,7 @@
 {
   "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
   "schema_version": "0.1.0",
-  "revision": 6,
+  "revision": 7,
   "records": [
     {
       "id": "EVD-L8-BASELINE-001",
@@ -185,6 +185,31 @@
       ],
       "limitations": [
         "State read-back and JSON parsing verified; runtime tests not executed."
+      ]
+    },
+    {
+      "id": "EVD-L8-RECORD-CONTRACTS-002",
+      "type": "SCHEMA_AND_TEST_UPDATE",
+      "status": "VERIFIED_PUBLICATION",
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "branch": "engineering/ncves-level8-autonomous-contract-research-001",
+      "commit_sha": "bbbcf75998ea2d0ca3a4ec0137d6dfa0d6013a74",
+      "files": [
+        {
+          "path": "ncves/level8/schemas/record.schema.json",
+          "blob_sha": "771729b93ddab51b54ae656c438dc42454157689"
+        },
+        {
+          "path": "ncves/level8/tests/test_records.py",
+          "blob_sha": "29b897639ca5a5d58b666f24a9319f04e5f75759"
+        }
+      ],
+      "changes": [
+        "Benchmark schema accepts any positive requirement count; 120/500/1000/5000 remain benchmark target profiles, not an artificial maximum.",
+        "COMPLETE ingestion now requires 100% text, structure and locator coverage and zero unprocessed locators."
+      ],
+      "limitations": [
+        "Publication and blob read-back verified; runtime tests not executed."
       ]
     }
   ]

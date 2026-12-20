@@ -54,3 +54,12 @@ Append-only engineering history. Do not rewrite prior entries.
 - State read-back: exact Git blob identities and JSON parsing verified.
 - Snapshot HEAD: `4de6bc2895730d95d01d2019d78f22d79aa7d9d6`.
 - WPK-L8-003 remains IMPLEMENTED_PENDING_CI; no runtime test or Level-8 CI pass is claimed.
+
+## 2026-12-20 — L8-CHG-007
+
+- Event: Hardened the L8 data contract after review.
+- Benchmark requirement_count now accepts any positive measured size; 120/500/1,000/5,000 remain target benchmark profiles, not a hard schema ceiling.
+- COMPLETE ingestion now requires full text/structure/locator coverage and no unprocessed locators.
+- Added regression tests for both constraints.
+- Commit: `bbbcf75998ea2d0ca3a4ec0137d6dfa0d6013a74`.
+- Status: PUBLISHED / RUNTIME TESTS NOT EXECUTED.

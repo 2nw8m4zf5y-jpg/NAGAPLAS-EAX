@@ -1,7 +1,7 @@
 {
   "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
   "schema_version": "0.1.0",
-  "revision": 2,
+  "revision": 3,
   "tests": [
     {
       "id": "TST-L8-001",
@@ -64,6 +64,18 @@
       "id": "TST-L8-012",
       "name": "Adversarial parser/resource exhaustion",
       "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "TST-L8-013",
+      "name": "Benchmark schema accepts datasets larger than 5,000 when measured",
+      "status": "NOT_EXECUTED",
+      "notes": "Schema fixture only; no capacity benchmark run."
+    },
+    {
+      "id": "TST-L8-014",
+      "name": "COMPLETE ingestion cannot hide unprocessed content",
+      "status": "NOT_EXECUTED",
+      "notes": "Schema fixture only; runtime test not executed."
     }
   ],
   "execution_observations": [
