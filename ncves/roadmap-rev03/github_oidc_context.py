@@ -156,10 +156,13 @@ def _verify_rs256(signing_input: bytes, signature: bytes, jwk: dict[str, Any]) -
         raise HostContextTrustError("GitHub OIDC JWT signature verification failed")
 
 
-def _fetch_json(url: str, headers: dict[str, str] | None = None) -> dict[str, Any]:
+def _fetch_json(url: str, headers: dict[str, str] | None = None, *, expected_host: str | None = None) -> dict[str, Any]:
     request = urllib.request.Request(url, headers=headers or {}, method="GET")
     try:
         with urllib.request.urlopen(request, timeout=10) as response:
+            final_host = urllib.parse.urlsplit(response.geturl()).hostname
+            if expected_host is not None and final_host != expected_host:
+                raise HostContextTrustError("GitHub OIDC response redirected to an untrusted host")
             raw = response.read(_MAX_HTTP_BYTES + 1)
     except Exception as exc:
         raise HostContextTrustError("GitHub OIDC endpoint could not be reached") from exc
@@ -174,13 +177,17 @@ def _request_oidc_token(environ: dict[str, str]) -> str:
     if not isinstance(endpoint, str) or not endpoint.startswith("https://") or not bearer:
         raise HostContextTrustError("GitHub Actions OIDC request capability is missing")
     parts = urllib.parse.urlsplit(endpoint)
+    if (parts.scheme != "https" or parts.hostname != "pipelines.actions.githubusercontent.com"
+            or parts.username or parts.password or parts.port not in (None, 443)):
+        raise HostContextTrustError("GitHub Actions OIDC request URL has an untrusted origin")
     query = urllib.parse.parse_qsl(parts.query, keep_blank_values=True)
     query = [(key, value) for key, value in query if key != "audience"]
     query.append(("audience", OIDC_AUDIENCE))
     url = urllib.parse.urlunsplit((parts.scheme, parts.netloc, parts.path,
                                   urllib.parse.urlencode(query), parts.fragment))
     response = _fetch_json(url, {"Authorization": "Bearer " + bearer,
-                                 "Accept": "application/json"})
+                                 "Accept": "application/json"},
+                           expected_host="pipelines.actions.githubusercontent.com")
     token = response.get("value")
     if not isinstance(token, str) or token.count(".") != 2:
         raise HostContextTrustError("GitHub Actions did not return a valid OIDC JWT")
@@ -287,7 +294,8 @@ def acquire_host_context_capability() -> HostContextCapability:
         raise HostContextTrustError("GitHub Actions host context is incomplete: " + ", ".join(missing))
 
     token = _request_oidc_token(environ)
-    jwks = _fetch_json(OIDC_JWKS_URL, {"Accept": "application/json"})
+    jwks = _fetch_json(OIDC_JWKS_URL, {"Accept": "application/json"},
+                       expected_host="token.actions.githubusercontent.com")
     claims = _verify_oidc_jwt(token, jwks)
 
     repository = claims.get("repository")
