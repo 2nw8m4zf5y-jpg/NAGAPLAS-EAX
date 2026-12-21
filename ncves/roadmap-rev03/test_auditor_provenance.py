@@ -468,4 +468,70 @@ class AuditorLifecycleTests(unittest.TestCase):
         self.assertEqual(result["auditor_trust_model_status"], "REJECTED_FAIL_CLOSED")
         self.assertTrue(any("not raw bytes" in e for e in result["auditor_evidence_errors"]))
 
+
+    def test_52_full_signed_lifecycle_for_all_250_frozen_cases(self):
+        # Test-only Ed25519 material exercises the complete 250-case lifecycle.
+        # It is deliberately not production Auditor authority or Owner acceptance.
+        register_path = Path(__file__).resolve().parent / "NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json"
+        cases = json.loads(register_path.read_text(encoding="utf-8"))["tests"]
+        case_ids = [case["test_id"] for case in cases]
+        self.assertEqual(len(cases), 250)
+        self.assertEqual(len(set(case_ids)), 250)
+        self.assertTrue(all(case.get("independent_oracle_required") is True for case in cases))
+        self.assertTrue(all(case.get("oracle_author") == AUTH for case in cases))
+
+        root = json.loads(json.dumps(self.root))
+        root["keys"][0]["allowed_case_ids"] = case_ids
+        events, artifacts, heads = [], {}, {}
+
+        for case_index, case_id in enumerate(case_ids, 1):
+            previous = GENESIS_HASH
+            for sequence, stage in enumerate(AUDITOR_STAGES, 1):
+                evidence = f"NCVES test-only Level-4 evidence:{case_index}:{case_id}:{stage}".encode("utf-8")
+                event, locator, payload = signed_event(
+                    self.auditor,
+                    stage=stage,
+                    sequence=sequence,
+                    previous=previous,
+                    verdict="PASS" if stage == "VERDICT_ISSUED" else None,
+                    case=case_id,
+                    source=SOURCE,
+                    manifest=MANIFEST,
+                    register=REGISTER,
+                    timestamp=TIMESTAMP,
+                    evidence=evidence,
+                    event_id=f"event-case-{case_index:03d}-{sequence}-{stage.lower()}",
+                )
+                event["manifest_revision"] = "3.4"
+                event["signature"] = self.auditor.sign(
+                    canonical_json_bytes({key: value for key, value in event.items() if key != "signature"})
+                )
+                events.append(event)
+                artifacts[locator] = payload
+                previous = event_hash(event)
+            heads[case_id] = previous
+
+        root["registry_heads"] = heads
+        loaded_root = load_trust_root(
+            json.dumps(root),
+            sha256_hex(canonical_json_bytes(root)),
+        )
+        result = validate_auditor_events(
+            cases,
+            events,
+            expected_source_commit_sha=SOURCE,
+            expected_manifest_revision="3.4",
+            expected_manifest_blob_sha=MANIFEST,
+            expected_register_blob_sha=REGISTER,
+            trust_root=loaded_root,
+            artifact_bytes_by_locator=artifacts,
+        )
+
+        self.assertEqual(result["auditor_trust_model_status"], "VERIFIED_EXTERNAL_ATTESTATION")
+        self.assertEqual(result["cases_assigned_to_auditor_oracle_authority_count"], 250)
+        self.assertEqual(result["auditor_evidence_record_count"], 1250)
+        for counter in COUNTER_KEYS:
+            self.assertEqual(result[counter], 250, counter)
+        self.assertEqual(result["owner_acceptance_count"], 0)
+
 if __name__=="__main__": unittest.main()
