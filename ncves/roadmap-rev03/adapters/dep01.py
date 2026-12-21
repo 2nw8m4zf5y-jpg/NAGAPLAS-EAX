@@ -88,25 +88,22 @@ def observe_dep01(record: dict[str, Any], fixture: dict[str, Any]) -> dict[str, 
     payload = fixture["payload"]
     raw_edges = _validate_raw_edges(payload.get("edges"))
 
-    # Carry the exact raw record through the production cyclic-edge function.
+    # The production filter receives the complete raw source records directly.
+    # A deep copy isolates the frozen fixture from mutations at the SUT boundary.
     graph_edges = [
         {
             "id": edge["relation_id"],
             "source_node": edge["source"]["node_id"],
             "target_node": edge["target"]["node_id"],
-            "original_record": deepcopy(edge),
         }
         for edge in raw_edges
     ]
     nodes = {node for edge in graph_edges for node in (edge["source_node"], edge["target_node"])}
     components = strongly_connected_components(nodes, graph_edges)
-    cyclic = cyclic_edges(graph_edges)
-    cyclic_ids = [edge.get("id") for edge in cyclic if isinstance(edge, dict)]
-    original_edge_records = [
-        deepcopy(edge["original_record"])
-        for edge in cyclic
-        if isinstance(edge, dict) and isinstance(edge.get("original_record"), dict)
-    ]
+    sut_input_records = deepcopy(raw_edges)
+    cyclic = cyclic_edges(sut_input_records)
+    cyclic_ids = [edge.get("relation_id") for edge in cyclic if isinstance(edge, dict)]
+    original_edge_records = [deepcopy(edge) for edge in cyclic if isinstance(edge, dict)]
     original_edge_records.sort(key=lambda edge: edge.get("relation_id", ""))
     original_edges = [_normalise_original_edge_record(edge) for edge in original_edge_records]
     observed_edge_ids = [edge.get("relation_id") for edge in original_edge_records]

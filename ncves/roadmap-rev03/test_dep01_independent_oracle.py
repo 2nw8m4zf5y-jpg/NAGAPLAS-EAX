@@ -11,7 +11,6 @@ from unittest.mock import patch
 from adapters.dep01 import observe_dep01
 from ncves.engine.dependency_graph import cyclic_edges, strongly_connected_components
 from dep01_independent_oracle import evaluate_dep01_graph, verify_dep01
-from ncves.engine.dependency_graph import strongly_connected_components, cyclic_edges
 
 FIXTURE_PATH = Path(__file__).resolve().parent / "fixtures" / "dependencies" / "NCVES-RM-DEP-01.json"
 
@@ -343,7 +342,7 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         from ncves.engine.dependency_graph import cyclic_edges as production_cyclic_edges
         def tampered(edges):
             returned = production_cyclic_edges(edges)
-            returned[0]["original_record"]["rationale"] = "tampered after SUT return"
+            returned[0]["rationale"] = "tampered after SUT return"
             return returned
         with patch("adapters.dep01.cyclic_edges", side_effect=tampered):
             observation = observe_dep01(record, fixture)
@@ -393,6 +392,42 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         ]
         self.assertEqual(strongly_connected_components(["A", "B"], edges), [["A", "B"]])
         self.assertEqual(cyclic_edges(edges), sorted(edges, key=lambda edge: edge["id"]))
+
+
+    def test_cyclic_edges_accepts_full_raw_records_and_returns_original_objects(self):
+        edges = [
+            {
+                "relation_id": "edge-b-c",
+                "source": {"node_id": "B", "revision": "rev-1"},
+                "target": {"node_id": "C", "revision": "rev-1"},
+                "owner": "owner-bc",
+                "rationale": "outside the cycle",
+                "source_locator": [{"path": "bc.md", "blob_sha": "b" * 40}],
+            },
+            {
+                "relation_id": "edge-b-a",
+                "source": {"node_id": "B", "revision": "rev-1"},
+                "target": {"node_id": "A", "revision": "rev-1"},
+                "owner": "owner-ba",
+                "rationale": "reverse cycle edge",
+                "source_locator": [{"path": "ba.md", "blob_sha": "a" * 40}],
+            },
+            {
+                "relation_id": "edge-a-b",
+                "source": {"node_id": "A", "revision": "rev-1"},
+                "target": {"node_id": "B", "revision": "rev-1"},
+                "owner": "owner-ab",
+                "rationale": "forward cycle edge",
+                "source_locator": [{"path": "ab.md", "blob_sha": "c" * 40}],
+                "unmodeled_extension": {"preserve": [1, 2, 3]},
+            },
+        ]
+        returned = cyclic_edges(edges)
+        self.assertEqual([edge["relation_id"] for edge in returned], ["edge-a-b", "edge-b-a"])
+        self.assertIs(returned[0], edges[2])
+        self.assertIs(returned[1], edges[1])
+        self.assertEqual(returned[0]["source_locator"], edges[2]["source_locator"])
+        self.assertEqual(returned[0]["unmodeled_extension"], {"preserve": [1, 2, 3]})
 
     def test_scc_large_chain_and_cycle_do_not_depend_on_python_recursion_limit(self):
         nodes = [f"N{index:04d}" for index in range(1500)]
