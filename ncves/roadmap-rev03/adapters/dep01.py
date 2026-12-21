@@ -33,8 +33,24 @@ def _validate_raw_edges(raw_edges: Any) -> list[dict[str, Any]]:
                       "exit_condition"):
             if not isinstance(edge.get(field), str) or not edge[field]:
                 raise ValueError(f"DEP-01 edge {index} {field} is invalid")
-        if not isinstance(edge.get("source_locator"), list):
-            raise ValueError(f"DEP-01 edge {index} source_locator has an invalid type")
+        source_locators = edge.get("source_locator")
+        if not isinstance(source_locators, list) or not source_locators:
+            raise ValueError(f"DEP-01 edge {index} source_locator must be a non-empty list")
+        for locator_index, locator in enumerate(source_locators):
+            if not isinstance(locator, dict):
+                raise ValueError(f"DEP-01 edge {index} source_locator[{locator_index}] must be an object")
+            for locator_field in ("source", "repository", "path", "commit_sha", "blob_sha"):
+                value = locator.get(locator_field)
+                if not isinstance(value, str) or not value:
+                    raise ValueError(
+                        f"DEP-01 edge {index} source_locator[{locator_index}] {locator_field} is invalid"
+                    )
+            for digest_field in ("commit_sha", "blob_sha"):
+                digest = locator[digest_field]
+                if len(digest) != 40 or any(char not in "0123456789abcdef" for char in digest):
+                    raise ValueError(
+                        f"DEP-01 edge {index} source_locator[{locator_index}] {digest_field} must be a lowercase Git SHA-1"
+                    )
         for endpoint_name, endpoint in (("source", source), ("target", target)):
             if not isinstance(endpoint.get("node_id"), str) or not endpoint["node_id"]:
                 raise ValueError(f"DEP-01 edge {index} {endpoint_name} node_id is invalid")

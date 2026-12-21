@@ -357,6 +357,32 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "source/target must be objects"):
             observe_dep01(record, fixture)
 
+    def test_adapter_rejects_malformed_source_locator_without_key_error(self):
+        mutations = (
+            lambda edge: edge.update(source_locator=[]),
+            lambda edge: edge.update(source_locator=[None]),
+            lambda edge: edge.update(source_locator=[{"repository": "2nw8m4zf5y-jpg/Documents"}]),
+            lambda edge: edge.update(source_locator=[{
+                "source": "NCGS §6",
+                "repository": "2nw8m4zf5y-jpg/Documents",
+                "path": "contracts/canonical/NCGS.md",
+                "commit_sha": "g" * 40,
+                "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
+            }]),
+        )
+        expected_messages = (
+            "source_locator must be a non-empty list",
+            r"source_locator\[0\] must be an object",
+            r"source_locator\[0\] source is invalid",
+            r"source_locator\[0\] commit_sha must be a lowercase Git SHA-1",
+        )
+        for mutate, message in zip(mutations, expected_messages):
+            with self.subTest(message=message):
+                record, fixture, _ = valid_inputs()
+                mutate(fixture["payload"]["edges"][0])
+                with self.assertRaisesRegex(ValueError, message):
+                    observe_dep01(record, fixture)
+
     def test_scc_empty_graph_and_parallel_edges_preserve_every_cyclic_record(self):
         self.assertEqual(strongly_connected_components([], []), [])
         self.assertEqual(cyclic_edges([]), [])
