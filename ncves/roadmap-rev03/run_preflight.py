@@ -223,7 +223,7 @@ def packet_test_status(test_id, fixture_inventory, functional_report):
  result=next((x for x in results if x.get("test_id")==test_id),None)
  if result is None:
   execution="UNKNOWN_REPORT_NOT_AVAILABLE" if functional_report is None else "NOT_REPRESENTED_IN_REPORT"
-  disposition="UNKNOWN";independent="UNKNOWN";execution_class="UNKNOWN";observation_type="UNKNOWN";case_decision="UNKNOWN";oracle_status="UNKNOWN"
+  disposition="UNKNOWN";independent="UNKNOWN";execution_class="UNKNOWN";execution_scope="UNKNOWN";observation_type="UNKNOWN";case_decision="UNKNOWN";oracle_status="UNKNOWN"
   evidence_path=evidence_sha=reason=oracle_decision=None
  else:
   execution=result.get("functional_execution","UNKNOWN")
@@ -232,6 +232,7 @@ def packet_test_status(test_id, fixture_inventory, functional_report):
   execution_class=result.get("execution_class","UNKNOWN")
   observation_type=result.get("observation_type","UNKNOWN")
   case_decision=result.get("case_decision")
+  execution_scope=result.get("execution_scope")
   oracle_status=result.get("oracle_status","UNKNOWN")
   evidence_path=result.get("evidence_path")
   evidence_sha=result.get("evidence_sha256")
@@ -239,7 +240,7 @@ def packet_test_status(test_id, fixture_inventory, functional_report):
   oracle_decision=result.get("oracle_decision")
  return {
   "fixture_payload_status":fixture_status,**fixture_fields,
-  "functional_execution":execution,"execution_class":execution_class,
+  "functional_execution":execution,"execution_class":execution_class,"execution_scope":execution_scope,
   "observation_type":observation_type,"case_decision":case_decision,
   "functional_disposition":disposition,"oracle_status":oracle_status,
   "independent_verification":independent,"evidence_path":evidence_path,
@@ -249,7 +250,7 @@ def packet_test_status(test_id, fixture_inventory, functional_report):
 
 def functional_execution_summary(functional_report, declared_count):
  if functional_report is None:
-  return {"report_available":False,"executed":0,"control_observed":0,"source_captured":0,"adapter_observations":0,"not_sut_executed":declared_count,"execution_pending_independent_oracle":0,"control_observed_pending_oracle":0,"source_capture_only":0,"execution_pass_pending_independent":0,"execution_fail_pending_independent":0,"blocked":0,"not_executed":declared_count,"unclassified_dispositions":0,"execution_count_matches_results":False,"disposition_count_matches_results":False,"oracle_evaluated":0,"independently_verified":0,"execution_class_counts":{},"status":"UNKNOWN_REPORT_NOT_AVAILABLE"}
+  return {"report_available":False,"executed":0,"control_observed":0,"source_captured":0,"adapter_observations":0,"not_sut_executed":declared_count,"execution_pending_independent_oracle":0,"control_observed_pending_oracle":0,"source_capture_only":0,"execution_pass_pending_independent":0,"execution_fail_pending_independent":0,"blocked":0,"not_executed":declared_count,"unclassified_dispositions":0,"execution_count_matches_results":False,"disposition_count_matches_results":False,"oracle_evaluated":0,"independently_verified":0,"execution_class_counts":{},"execution_scope_counts":{},"status":"UNKNOWN_REPORT_NOT_AVAILABLE"}
  data=functional_report.get("data",{})
  results=data.get("results",[])
  dispositions=[x.get("disposition","UNKNOWN") for x in results]
@@ -266,6 +267,7 @@ def functional_execution_summary(functional_report, declared_count):
  known={"EXECUTED_PENDING_INDEPENDENT_ORACLE","CONTROL_OBSERVED_PENDING_ORACLE","SOURCE_CAPTURE_ONLY","EXECUTION_PASS_PENDING_INDEPENDENT_VERIFICATION","EXECUTION_FAIL","BLOCKED","NOT_EXECUTED_EVIDENCE_NOT_PERSISTED"}
  unclassified=sum(x not in known for x in dispositions)
  class_counts=data.get("execution_class_counts",{})
+ scope_counts=data.get("execution_scope_counts",{})
  executed=int(data.get("executed_count",executed_rows))
  adapter_observations=int(data.get("adapter_observation_count",executed_rows+control_rows+source_rows))
  return {
@@ -279,7 +281,7 @@ def functional_execution_summary(functional_report, declared_count):
   "disposition_count_matches_results":len(dispositions)==(sum(data.get("summary",{}).values()) if data.get("summary") else len(results)),
   "oracle_evaluated":int(data.get("oracle_evaluated_count",sum(x.get("oracle_decision") is not None for x in results))),
   "independently_verified":int(data.get("independently_verified_count",0)),
-  "execution_class_counts":class_counts,"all_250_have_adapter_observation":data.get("all_250_have_adapter_observation",False),
+  "execution_class_counts":class_counts,"execution_scope_counts":scope_counts,"all_250_have_adapter_observation":data.get("all_250_have_adapter_observation",False),
   "evidence_persisted_count":int(data.get("evidence_persisted_count",0)),
   "status":data.get("execution_mode","UNKNOWN"),
  }
