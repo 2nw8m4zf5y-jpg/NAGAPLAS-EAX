@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261221-ncves-strict-tesla-owner-0397",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261221-ncves-strict-tesla-002",
+  "sequence": 397,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-21T19:01:50.526Z",
+  "previous_record_id": "rec-20261221-ncves-level4-einstein-engineer-0396",
+  "previous_record_blob_sha": "85143353732a6bab372d367496bdbedd635622cc",
+  "content_format": "text/markdown",
+  "content": "Включи строгий режим своих навыков в режиме Теслы, и реши эти проблемы!\n\n- 148 случаев SOURCE_CAPTURE_ONLY.\n- 84 исполнения ожидают независимого Oracle.\n- 17 контрольных случаев ожидают независимого семантического заключения.\n- DEP-01: долговременная сохранность и повторная загрузка не доказаны."
+}

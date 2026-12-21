@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261221-ncves-strict-tesla-assistant-0401",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261221-ncves-strict-tesla-002",
+  "sequence": 401,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-21T19:01:57.037Z",
+  "previous_record_id": "rec-20261221-ncves-strict-tesla-assistant-0400",
+  "previous_record_blob_sha": "de9335e5245d7b76a7bc7d4619af32bc1faaa160",
+  "content_format": "text/markdown",
+  "content": "Во время повторной проверки обнаружилась ещё одна проблема, уже в новом инженерном артефакте: в `NCVES_REV03_LEVEL4_PROGRESS_LEDGER_v2.6.json` некоторые текстовые поля доменов B и C записаны как массивы отдельных символов вместо строк. Это не меняет счётчики NCVES, но нарушает качество и пригодность реестра для машинной обработки. Такой дефект нельзя оставлять в актуальном successor-ledger.\n\nЯ проверяю масштаб повреждения и происхождение изменений, прежде чем выпускать исправленную версию. Историческую v2.6 переписывать не буду."
+}
