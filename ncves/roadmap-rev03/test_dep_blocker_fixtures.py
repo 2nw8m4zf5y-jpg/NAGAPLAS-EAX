@@ -26,7 +26,7 @@ class DependencyOwnerDecisionFixtureTests(unittest.TestCase):
   self.assertEqual(graph["actual_scc"],[["A","B"]])
   self.assertEqual(sut["sut_outputs"]["strongly_connected_components"],oracle["independent_scc"])
   self.assertEqual(sut.get("case_decision"),None)
-  self.assertEqual(sut["adapter_assessment"]["original_edge_preservation_status"],"SUT_RETURNED_FULL_CYCLIC_EDGE_RECORDS")
+  self.assertEqual(sut["adapter_assessment"]["adapter_derived"]["original_edge_preservation_status"],"SUT_RETURNED_FULL_CYCLIC_EDGE_RECORDS")
   self.assertTrue(oracle["original_edges_verified"])
   self.assertTrue(oracle["observed_edge_ids_verified"])
   self.assertEqual(sut["sut_outputs"]["original_edge_records"],fixture["payload"]["edges"])
