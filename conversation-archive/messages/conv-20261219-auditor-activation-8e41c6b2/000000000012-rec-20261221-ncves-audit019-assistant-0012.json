@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261221-ncves-audit019-assistant-0012",
+  "conversation_id": "conv-20261219-auditor-activation-8e41c6b2",
+  "turn_id": "turn-20261221-ncves-audit019-0011",
+  "sequence": 12,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-21T15:22:50Z",
+  "previous_record_id": "rec-20261221-ncves-audit019-user-0011",
+  "previous_record_blob_sha": "bb89689dfe06dd16cfa7eb9590367c5534f6f3ba",
+  "content_format": "text/markdown",
+  "content": "Проверка завершена. Итог: **PARTIALLY VERIFIED**. Уровень 4 остаётся BLOCKED, NCVES не принят.\n\nОпубликован независимый отчёт **NCVES-AUDIT-019**:\n[Открыть полный аудиторский отчёт](https://github.com/2nw8m4zf5y-jpg/Documents/blob/main/ncves%20%D0%BE%D1%82%D1%87%D0%B5%D1%82%D1%8B/%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%BE%D1%80-%D0%B4%D0%BB%D1%8F-%D0%B8%D0%BD%D0%B6%D0%B5%D0%BD%D0%B5%D1%80%D0%B0/reports/20261221T152129Z-019_NCVES_REPORT_028_INDEPENDENT_RETEST.md).\n\n### Что подтверждено\n\n- REPORT-028, его LATEST и INDEX на ветке PR #12 совпадают по Git blob SHA.\n- Исправление DEP-01 подтверждено по исходникам и артефакту.\n- Независимо перепроверены 250/250 хешей evidence, 250/250 хешей fixtures и 84/84 записи source pins.\n- Preflight #446 выполнен на точном SHA `bcb50c93f5d592cfdffeabaedf3e912e7a04e01e`.\n- SHA-256 артефакта #17448325322 совпал: `af4efcc1a7eb6f3aeb34502c5d84cb6ba0d0101625cbeaa19d6be6280da7edc1`.\n\n### Новое замечание аудитора\n\n**AUD-019-F-001 / MEDIUM:** Required PR Validation #145 фактически проверял merge commit `aa2face00bba9179b2461b8bc5ec95ef2e2d0a35`, а не сам head SHA `bcb50c...`. Preflight #446 действительно проверял точный candidate SHA. Инженеру необходимо исправить это различие в неизменяемом successor-отчёте. Исправление исходного кода для этого не требуется.\n\n### Что не принято\n\n- Независимая семантическая приёмка: 0/250.\n- Независимые locator-вердикты: 0/17.\n- Production Auditor trust root: BLOCKED.\n- Owner acceptance: 0.\n- Долговременное сохранение и повторная загрузка DEP-01: NOT TESTED.\n\nREPORT-028 пока находится только в ветке PR #12. Основной LATEST инженера по-прежнему указывает на REPORT-022. PR #12 остаётся OPEN / DRAFT; после публикации AUDIT-019 его базу нужно обновить относительно нового Documents main. Ни один PR не объединялся, исходники EAX не изменялись.\n\nEAX archive: **ARCHIVED / VERIFIED**."
+}
