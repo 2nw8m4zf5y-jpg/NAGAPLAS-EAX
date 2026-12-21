@@ -1,0 +1,156 @@
+{
+  "record_id": "NCVES-REV03-CI-EVIDENCE-RECORD-RUN418",
+  "revision": "0.1",
+  "created_utc": "2026-12-21T12:06:00Z",
+  "mission_id": "NCVES-L4-AUDIT017-FULL-REMEDIATION-001",
+  "classification": "ENGINEERING_VERIFIED_NOT_INDEPENDENTLY_ACCEPTED",
+  "workflow": "NCVES Rev0.3 Automated Source Preflight",
+  "run_number": 418,
+  "run_id": 50796503521,
+  "job_id": 156759632498,
+  "attempt": 1,
+  "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50796503521",
+  "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+  "branch": "engineering/ncves-l4-dep01-oracle-fail-closed-20261220",
+  "head_sha": "842ac34c948d5508be8cb57b5b3736eb6eba0ce9",
+  "conclusion": "success",
+  "manifest": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.99.json",
+    "revision": "2.99",
+    "git_blob_sha": "aedb50edc352c67e3b832a1eef1a2c5aa41a16c5",
+    "binding_count": 250,
+    "execution_class_counts": {
+      "SUT_EXECUTED": 85,
+      "CONTROL_OBSERVED": 17,
+      "SOURCE_CAPTURE_ONLY": 148
+    },
+    "dep01_execution_scope": "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"
+  },
+  "frozen_register": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json",
+    "revision": "0.3.2",
+    "git_blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+    "changed": false
+  },
+  "tests": {
+    "python_regression": "285/285 PASS",
+    "registry_integration": "89/89 PASS",
+    "f022_adversarial_api": "31/31 PASS",
+    "strict_preflight": "250/250 PASS",
+    "level2_replay": "250/250 PASS",
+    "level3_boundary": "250/250 PASS",
+    "adapter_observations": "250/250 persisted",
+    "case_evidence_hashes": "250/250 VERIFIED",
+    "fixture_payloads": "250/250 materialized and validated",
+    "source_pins": "83/83 VERIFIED (26 implementation, 17 regression tests, 40 execution configuration)",
+    "artifact_files": 829
+  },
+  "functional_execution": {
+    "execution_class_counts": {
+      "SUT_EXECUTED": 85,
+      "CONTROL_OBSERVED": 17,
+      "SOURCE_CAPTURE_ONLY": 148
+    },
+    "summary": {
+      "EXECUTED_PENDING_INDEPENDENT_ORACLE": 84,
+      "CONTROL_OBSERVED_PENDING_ORACLE": 17,
+      "BLOCKED": 1,
+      "SOURCE_CAPTURE_ONLY": 148
+    },
+    "functional_pass_count": 0,
+    "functional_fail_count": 0,
+    "independently_verified_count": 0,
+    "auditor_independent_verdicts": 0,
+    "locator_semantic_verdicts": 0,
+    "owner_acceptance_count": 0,
+    "trust_model_status": "BLOCKED_NO_VERIFIABLE_TRUST_ROOT"
+  },
+  "dep01": {
+    "test_id": "NCVES-RM-DEP-01",
+    "execution_class": "SUT_EXECUTED",
+    "execution_scope": "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS",
+    "scc_projection": [
+      [
+        "A",
+        "B"
+      ]
+    ],
+    "cyclic_edge_ids": [
+      "NCVES-DEP-01-EDGE-A-TO-B",
+      "NCVES-DEP-01-EDGE-B-TO-A"
+    ],
+    "graph_verdict": "PASS",
+    "original_edges_verified": true,
+    "observed_edge_ids_verified": true,
+    "original_edge_preservation_status": "ENGINEERING_REFERENCE_VERIFIED_AT_FUNCTION_RETURN_BOUNDARY",
+    "overall_decision": "BLOCKED",
+    "owner_authority_authenticated": false,
+    "durable_persistence": "NOT_TESTED",
+    "independent_auditor_verification": "PENDING"
+  },
+  "artifact": {
+    "id": 17434608971,
+    "name": "ncves-rev03-preflight-842ac34c948d5508be8cb57b5b3736eb6eba0ce9",
+    "size_bytes": 1872634,
+    "entry_count": 829,
+    "github_digest": "sha256:228f2c0cc003601c26b0398a6427053a3198414d023dc14ba7e2f6b944f5a540",
+    "sha256_computed_from_downloaded_bytes": "228f2c0cc003601c26b0398a6427053a3198414d023dc14ba7e2f6b944f5a540",
+    "downloaded_and_rehashed": true,
+    "report_hashes": [
+      {
+        "path": "generated-preflight/NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.6.json",
+        "sha256": "be8c56cfb307488ac1f40cf33b3496aebe755333f6923e6e037d75a0a4e91957"
+      },
+      {
+        "path": "generated-preflight/NCVES_REV03_AUTOMATED_PREFLIGHT_REPORT_v0.5.json",
+        "sha256": "8180e7ed7a65b1b14b467ba1a00e2ad85b7b6e2e8974ca6489db3aa0d5223ec9"
+      },
+      {
+        "path": "generated-preflight/NCVES_REV03_FIXTURE_AUTHORITY_MANIFEST_v0.1.json",
+        "sha256": "b1347002556044cebb04a49dcfab57b827123908b4f8f8b40a49c1063f8f00c4"
+      },
+      {
+        "path": "generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.1.json",
+        "sha256": "9bd36a2ab4b65c1421928d945b30f071f12cc585b92aa79e1d073685e2d0e0f0"
+      },
+      {
+        "path": "generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json",
+        "sha256": "f58e88ffece87dc7d4329c098406814022f60c5bb3c31d8d962361275d977057"
+      },
+      {
+        "path": "generated-preflight/NCVES_REV03_LEVEL2_REPLAY_REPORT_v0.1.json",
+        "sha256": "a355156cb7d16621138727eb493c6d6135f28a5720efd622f08760d7bacf4426"
+      },
+      {
+        "path": "generated-preflight/NCVES_REV03_LEVEL3_ORACLE_BOUNDARY_REPORT_v0.1.json",
+        "sha256": "76e35381ea78b4a4746a0a359fb7631279fc89f353b50eef05bb21f98097ef2e"
+      },
+      {
+        "path": "generated-preflight/NCVES_REV03_LOCATOR_SEMANTIC_REVIEW_v0.3.json",
+        "sha256": "e5ee3f7be26dae33a36d76841fe921aa74d5d3dce8b9b8b7ccf7d7801b7f4ef8"
+      }
+    ]
+  },
+  "pr_validation": {
+    "workflow": "NCVES Required PR Validation",
+    "run_number": 112,
+    "run_id": 50796513182,
+    "job_id": 156759663056,
+    "attempt": 1,
+    "head_sha": "842ac34c948d5508be8cb57b5b3736eb6eba0ce9",
+    "conclusion": "success",
+    "tests": {
+      "python_regression": "285/285 PASS",
+      "registry_integration": "89/89 PASS"
+    },
+    "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50796513182"
+  },
+  "non_claims": [
+    "The 250 records are not 250 distinct SUT functions; typed classes remain 85 SUT_EXECUTED, 17 CONTROL_OBSERVED and 148 SOURCE_CAPTURE_ONLY.",
+    "Independent semantic acceptance remains 0/250; locator semantic verdicts remain 0/17.",
+    "The production Auditor trust root and external evidence registry are not provisioned.",
+    "DEP-01 durable persistence is not tested and Owner authority is not externally authenticated; overall DEP-01 remains BLOCKED.",
+    "Owner acceptance is not granted.",
+    "No PR merge, main write, release, deployment, secret or governance-setting mutation occurred."
+  ]
+}
