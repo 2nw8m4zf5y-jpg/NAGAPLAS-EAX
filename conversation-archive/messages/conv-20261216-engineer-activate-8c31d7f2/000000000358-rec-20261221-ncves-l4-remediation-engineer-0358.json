@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261221-ncves-l4-remediation-engineer-0358",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261221-ncves-l4-remediation-003",
+  "sequence": 358,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-21T04:56:59Z",
+  "previous_record_id": "rec-20261221-ncves-l4-remediation-owner-0357",
+  "previous_record_blob_sha": "73325cad57ef4264b05741a3aea209fc57ede004",
+  "content_format": "text/markdown",
+  "content": "## NCVES Level 4: инженерная проверка начата\n\n<badge color=\"success\">HANDOFF VERIFIED</badge> <badge color=\"warning\">IMPLEMENTATION NOT STARTED</badge>\n\n### 1. Подтверждённая исходная точка\n\n| Проверка | Результат |\n|---|---|\n| Репозиторий | `NAGAPLAS-EAX` |\n| Инженерная ветка | Совпадает |\n| Initial HEAD | `be3ff141c9fd31d41efdd6ff601456e34d871557` |\n| Handoff blob SHA | Совпадает: `8dc11531214ebc55d4a4039772dc6b2652ff3f70` |\n| PR #214 | OPEN |\n| PR #214 | DRAFT |\n| PR head SHA | `be3ff141...` |\n| Main SHA | `65627f...` |\n\n**Обнаружено расхождение:** описание PR содержит устаревшие SHA и противоречивое описание F-023. Сам handoff корректно объясняет текущую инженерную задачу. Исторические записи переписывать нельзя.\n\n### 2. Первое подтверждение DEP-01\n\nВ `adapters/dep01.py` обнаружен именно тот механизм, который описал аудитор:\n\n- `raw_edges` берётся непосредственно из fixture.\n- `original_edges` формируется копированием этих записей.\n- `observed_edge_ids` также строится из fixture.\n- Производственный `dependency_graph.py` возвращает SCC и циклические рёбра, но не предоставляет полный набор исходных записей с metadata.\n\nСледовательно, текущая проверка сохранности оригинальных записей действительно не имеет независимого источника наблюдения.\n\nЭто пока не исправление, а подтверждение исходного дефекта по коду."
+}

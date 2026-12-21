@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261221-ncves-l4-remediation-engineer-0360",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261221-ncves-l4-remediation-003",
+  "sequence": 360,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-21T04:56:59Z",
+  "previous_record_id": "rec-20261221-ncves-l4-remediation-engineer-0359",
+  "previous_record_blob_sha": "925ea9a37900710b173befc0ba889ca7be4d6b23",
+  "content_format": "text/markdown",
+  "content": "### 4. Исправление второго уровня\n\n<badge color=\"success\">REGRESSION TEST STEP PASSED</badge>\n\nНа следующем exact SHA `c021a9e0...`:\n\nПодтверждено чтением GitHub Actions:\n\n- Python regression tests: SUCCESS.\n- NCVES registry integration tests: SUCCESS.\n- Синтаксическая проверка: SUCCESS.\n\nИсправлен ещё один важный момент: замороженная fixture остаётся неизменной. Новый функциональный runner исключает из сравнения только три неподтверждённых поля сохранности оригинальных записей. При этом он требует явного `NOT_VERIFIED` от DEP-01.\n\nЭто принципиально: мы не переписываем нормативную фикстуру под возможности существующего продукта."
+}
