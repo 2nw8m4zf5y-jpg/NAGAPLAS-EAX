@@ -189,22 +189,31 @@ def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: d
     if graph["verdict"] != "PASS":
         graph_errors.append("INDEPENDENT_GRAPH_EXPECTATION_FAILED")
 
-    original_edge_preservation_status = observation.get("original_edge_preservation_status") if isinstance(observation, dict) else None
+    assessment = observation.get("adapter_assessment") if isinstance(observation, dict) else None
+    sut_outputs = observation.get("sut_outputs") if isinstance(observation, dict) else None
+    if observation.get("execution_scope") != "GRAPH_PROJECTION_ONLY":
+        graph_errors.append("SUT_EXECUTION_SCOPE_NOT_EXPLICIT")
+    if not isinstance(sut_outputs, dict):
+        graph_errors.append("SUT_GRAPH_PROJECTION_MISSING")
+        sut_outputs = {}
+    if not isinstance(assessment, dict):
+        graph_errors.append("ADAPTER_ASSESSMENT_MISSING")
+        assessment = {}
+
+    original_edge_preservation_status = assessment.get("original_edge_preservation_status")
     if original_edge_preservation_status != "NOT_VERIFIED":
         graph_errors.append("ORIGINAL_EDGE_PRESERVATION_STATUS_NOT_EXPLICIT")
-    if isinstance(observation, dict) and any(
-        field in observation for field in ("original_edges", "observed_edge_ids", "original_edges_preserved")
-    ):
+    if any(field in observation for field in ("original_edges", "observed_edge_ids", "original_edges_preserved")):
         graph_errors.append("UNSUPPORTED_ORIGINAL_EDGE_OBSERVATION_CLAIM")
 
-    if observation.get("strongly_connected_components") != graph["expected_scc"]:
+    if sut_outputs.get("strongly_connected_components") != graph["expected_scc"]:
         graph_errors.append("SUT_SCC_DIFFERS_FROM_INDEPENDENT_ORACLE")
-    if observation.get("cycle_present") is not True:
+    if sut_outputs.get("cycle_present") is not True:
         graph_errors.append("SUT_CYCLE_PRESENCE_MISMATCH")
-    if observation.get("case_decision") != "BLOCKED" or observation.get("disposition") != "BLOCKED":
-        graph_errors.append("SUT_BLOCKED_DECISION_MISMATCH")
+    if assessment.get("decision_origin") != "NOT_EXPOSED_BY_PRODUCTION_SUT":
+        graph_errors.append("SUT_DECISION_ORIGIN_MISREPRESENTED")
 
-    cyclic_edge_ids = observation.get("cyclic_edge_ids")
+    cyclic_edge_ids = sut_outputs.get("cyclic_edge_ids")
     expected_cyclic_edge_ids = graph["actual_cyclic_edge_ids"]
     if (
         not isinstance(cyclic_edge_ids, list)
@@ -213,9 +222,11 @@ def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: d
     ):
         graph_errors.append("SUT_CYCLIC_EDGE_IDS_MISMATCH")
 
-    metadata = observation.get("metadata_validation", {})
+    if assessment.get("metadata_validation_origin") != "ENGINEERING_ADAPTER_VALIDATION_OF_FIXTURE_DERIVED_NORMALIZED_RECORDS":
+        graph_errors.append("ADAPTER_METADATA_VALIDATION_ORIGIN_NOT_EXPLICIT")
+    metadata = assessment.get("metadata_validation", {})
     if not isinstance(metadata, dict):
-        graph_errors.append("SUT_EDGE_METADATA_INVALID")
+        graph_errors.append("ADAPTER_EDGE_METADATA_INVALID")
         metadata = {}
     if metadata.get("decision") != "PASS":
         graph_errors.append("SUT_EDGE_METADATA_VALIDATION_FAILED")
@@ -226,10 +237,10 @@ def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: d
     if metadata.get("authorized_mapping") != EXPECTED_AUTHORIZED_MAPPING:
         graph_errors.append("SUT_EDGE_METADATA_MAPPING_MISMATCH")
 
-    if observation.get("edge_deletion_permitted") is not False:
-        graph_errors.append("EDGE_DELETION_PERMISSION_NOT_DENIED")
-    if observation.get("edge_relabeling_permitted") is not False:
-        graph_errors.append("EDGE_RELABELING_PERMISSION_NOT_DENIED")
+    if assessment.get("edge_deletion_permitted") is not False:
+        graph_errors.append("ADAPTER_EDGE_DELETION_PERMISSION_NOT_DENIED")
+    if assessment.get("edge_relabeling_permitted") is not False:
+        graph_errors.append("ADAPTER_EDGE_RELABELING_PERMISSION_NOT_DENIED")
 
     if metadata.get("decision_record_blob_sha") != OWNER_DECISION_BLOB_SHA:
         authority_errors.append("OWNER_DECISION_RECORD_BLOB_MISMATCH")
@@ -272,7 +283,7 @@ def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: d
         rationale = "Graph output, metadata or pinned owner-decision content comparison failed: " + ", ".join(errors)
     else:
         decision_result = "BLOCKED"
-        rationale = "The independently computed graph result matches the synthetic fixture and owner-decision content, but complete original-edge record preservation is NOT VERIFIED because the production SUT exposes no such output or persisted record; Owner authority is also not externally authenticated. Overall decision remains BLOCKED."
+        rationale = "The independent oracle computes BLOCKED from the graph projection and policy. The production SUT exposes graph projections only; it does not expose a case decision, complete original-edge records, or a persisted record. Adapter metadata validation is explicitly adapter-derived. Owner authority is not externally authenticated. Overall decision remains BLOCKED."
 
     return {
         "oracle_id": "NCVES-DEP-01-INDEPENDENT-GRAPH-AND-AUTHORITY-ORACLE-001",
@@ -287,6 +298,8 @@ def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: d
         "original_edges_verified": False,
         "observed_edge_ids_verified": False,
         "original_edge_preservation_status": original_edge_preservation_status,
+        "sut_execution_scope": observation.get("execution_scope"),
+        "decision_origin": "ENGINEERING_REFERENCE_ORACLE",
         "cyclic_edge_ids_verified": "SUT_CYCLIC_EDGE_IDS_MISMATCH" not in graph_errors,
         "owner_decision_blob_sha": owner_sha,
         "oracle_type": "ENGINEERING_REFERENCE_ORACLE",
