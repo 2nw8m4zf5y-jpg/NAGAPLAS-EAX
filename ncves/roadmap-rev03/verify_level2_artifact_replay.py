@@ -302,7 +302,7 @@ def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path
                 case_errors.append("fixture expected_observation is not an object")
             else:
                 if test_id == "NCVES-RM-DEP-01":
-                    if observation.get("original_edge_preservation_status") != "NOT_VERIFIED":
+                    if not isinstance(observation.get("adapter_assessment"), dict) or observation["adapter_assessment"].get("original_edge_preservation_status") != "NOT_VERIFIED":
                         case_errors.append("DEP-01 original-edge preservation is not explicitly NOT_VERIFIED")
                     if any(field in observation for field in DEP01_UNOBSERVABLE_EXPECTED_FIELDS):
                         case_errors.append("DEP-01 observation contains unsupported original-edge record claims")
