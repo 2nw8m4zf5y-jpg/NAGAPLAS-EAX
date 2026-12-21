@@ -61,15 +61,23 @@ class RemainingSutCallCaptureTests(unittest.TestCase):
         self.assertEqual(value["implementation_authorization_state"], "NOT_AUTHORIZED")
         self.assertNotIsInstance(value["implementation_authorization_state"], dict)
 
-    def test_zero_business_argument_engine_calls_capture_referenced_global_inputs(self):
-        mapping = next(item for item in self.crosswalk["mappings"] if item["test_id"] == "NCVES-RM-AC-009")
-        result = _adapter.run_method(mapping["method_selectors"][0])
-        calls = [
-            call for call in result.get("sut_call_observations", [])
-            if call["function"].endswith("validate_evidence_bundle")
-        ]
-        self.assertTrue(calls)
-        self.assertTrue(any("function_global_inputs" in call for call in calls))
+    def test_zero_argument_engine_calls_capture_referenced_global_inputs(self):
+        from types import ModuleType
+        dummy = ModuleType("ncves.engine.capture_dummy")
+        dummy.GLOBAL_VALUE = "reference-input"
+        exec("def read_global():\n    return GLOBAL_VALUE\n", dummy.__dict__)
+        sys.modules[dummy.__name__] = dummy
+        test_module = ModuleType("ncves.tests.capture_dummy")
+        test_module.read_global = dummy.read_global
+        captured, restorers = _adapter._install_sut_call_capture(test_module)
+        try:
+            self.assertEqual(test_module.read_global(), "reference-input")
+        finally:
+            for owner, attribute, original in reversed(restorers):
+                setattr(owner, attribute, original)
+            sys.modules.pop(dummy.__name__, None)
+        self.assertEqual(len(captured), 1)
+        self.assertEqual(captured[0]["function_global_inputs"]["GLOBAL_VALUE"], "reference-input")
 
 
 if __name__ == "__main__":
