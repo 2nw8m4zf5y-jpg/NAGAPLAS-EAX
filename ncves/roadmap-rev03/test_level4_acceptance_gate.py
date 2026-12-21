@@ -13,26 +13,24 @@ from pathlib import Path
 
 ROADMAP = Path(__file__).resolve().parent
 REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+from ncves.engine.phase_gate import git_blob_sha
 BASELINE_PATH = ROADMAP / "records" / "NCVES_REV03_LEVEL4_250_CASE_INDIVIDUAL_BASELINE_v0.3.1.json"
 REGISTER_PATH = ROADMAP / "NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json"
-MANIFEST_PATH = ROADMAP / "NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.7.json"
-PREDECESSOR_MANIFEST_PATH = ROADMAP / "NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.6.json"
+MANIFEST_PATH = ROADMAP / "NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.8.json"
+PREDECESSOR_MANIFEST_PATH = ROADMAP / "NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.7.json"
 WORKFLOW_PATH = REPO_ROOT / ".github" / "workflows" / "ncves-rev03-preflight.yml"
 
 EXPECTED_BASELINE_BLOB = "ae15d78d2d56d011b673a9ffd65173130e3161d5"
 EXPECTED_REGISTER_BLOB = "d741c5604ab8c32c03fa821eda8a22b6624bafe9"
-EXPECTED_PREDECESSOR_MANIFEST_BLOB = "72bfede788edd4d6ac3d2084a92436a3871d16cd"
+EXPECTED_PREDECESSOR_MANIFEST_BLOB = "5f448c1d8b9200cea9381ff27ad29170da58e4af"
 EXPECTED_RUN_ID = 50837043978
 EXPECTED_SOURCE_SHA = "c935410c5cf0ba8fb10248ada7882dc8f17c6b92"
 EXPECTED_ARTIFACT_ID = 17453910446
 EXPECTED_ARTIFACT_SHA256 = "68a74326f4bd0ecdca80fe48fbd3f0a394437bf6bc575da5cd6353ac6d470103"
 TEST_RELATIVE_PATH = "ncves/roadmap-rev03/test_level4_acceptance_gate.py"
 WORKFLOW_RELATIVE_PATH = ".github/workflows/ncves-rev03-preflight.yml"
-
-
-def git_blob_sha(data: bytes) -> str:
-    header = b"blob " + str(len(data)).encode("ascii") + b"\0"
-    return hashlib.sha1(header + data).hexdigest()
 
 
 class Level4AcceptanceGateTests(unittest.TestCase):
@@ -172,13 +170,13 @@ class Level4AcceptanceGateTests(unittest.TestCase):
 
     def test_manifest_successor_preserves_case_bindings_and_pins_this_gate(self):
         self.assertEqual(git_blob_sha(self.predecessor_manifest_bytes), EXPECTED_PREDECESSOR_MANIFEST_BLOB)
-        self.assertEqual(self.manifest["revision"], "4.7")
+        self.assertEqual(self.manifest["revision"], "4.8")
         self.assertEqual(
             self.manifest["predecessor"],
             {
-                "revision": "4.6",
+                "revision": "4.7",
                 "blob_sha": EXPECTED_PREDECESSOR_MANIFEST_BLOB,
-                "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.6.json",
+                "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.7.json",
             },
         )
         self.assertEqual(self.manifest["bindings"], self.predecessor_manifest["bindings"])
