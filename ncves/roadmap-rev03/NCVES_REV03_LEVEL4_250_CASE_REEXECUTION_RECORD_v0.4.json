@@ -1,0 +1,52 @@
+{
+  "schema_revision": "NCVES-REV03-LEVEL4-250-CASE-REEXECUTION-RECORD-0.4",
+  "record_id": "NCVES-REV03-L4-250-REEXEC-004",
+  "mission_id": "NCVES-L4-AUDIT017-FULL-REMEDIATION-001",
+  "created_utc": "2026-12-21T14:10:00Z",
+  "status": "SUCCESSOR_ENGINEERING_RUN_PENDING",
+  "classification": "NON_NORMATIVE_ENGINEERING_EXECUTION_CONTROL",
+  "predecessor_record": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_LEVEL4_250_CASE_REEXECUTION_RECORD_v0.3.json",
+    "blob_sha": "2144dbbb301f03153184fe39e4eda83dc03844c9"
+  },
+  "branch": "engineering/ncves-l4-dep01-oracle-fail-closed-20261220",
+  "parent_commit_sha": "15cf5ed8752ecaa23f5e6fb5bb6ede56b36ddb58",
+  "scope": {
+    "frozen_case_count": 250,
+    "independent_oracle_required_count": 250,
+    "typed_execution_classes": {
+      "SUT_EXECUTED": 85,
+      "CONTROL_OBSERVED": 17,
+      "SOURCE_CAPTURE_ONLY": 148
+    },
+    "rule": "All 250 frozen records require an Independent Auditor-authored oracle. Engineering must not simulate or self-issue those verdicts."
+  },
+  "changes": [
+    {
+      "path": "ncves/roadmap-rev03/test_level4_250_case_authority_gate.py",
+      "blob_sha": "335d253e851f55700bbea58a9372161cf7f990aa",
+      "description": "New regression reads the frozen register, proves 250 unique records all require Independent Auditor authority, and verifies zero lifecycle/Owner counters when production trust is absent."
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v3.0.json",
+      "blob_sha": "6323a3232aaaf69a05fde8da79c8d418db3a4db7",
+      "description": "Manifest v3.0 successor pins the new regression and the updated active workflow."
+    },
+    {
+      "path": ".github/workflows/ncves-rev03-preflight.yml",
+      "blob_sha": "5a8cd43448785214e0fe4e2debe67bd42953f465",
+      "description": "Preflight uses manifest v3.0 and retains exact-source pin enforcement."
+    }
+  ],
+  "required_runs": {
+    "full_preflight": "PENDING",
+    "required_pr_validation": "PENDING",
+    "target_exact_sha": "PENDING_COMMIT_SHA"
+  },
+  "non_claims": [
+    "No CI result is presumed.",
+    "No semantic Auditor verdict is claimed.",
+    "No production trust root or external registry is provisioned.",
+    "NCVES Level 4 remains NOT COMPLETE until the independent Auditor and authority gates are satisfied."
+  ]
+}
