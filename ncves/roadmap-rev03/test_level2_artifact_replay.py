@@ -13,7 +13,7 @@ from verify_level2_artifact_replay import (
 )
 
 class Level2ExpectedObservationReplayTests(unittest.TestCase):
-    def test_dep01_replay_projection_excludes_only_unobservable_original_record_claims(self):
+    def test_dep01_replay_projection_contains_only_production_sut_graph_outputs(self):
         expected = {
             "cycle_present": True,
             "original_edges": [{"relation_id": "edge"}],
@@ -21,7 +21,7 @@ class Level2ExpectedObservationReplayTests(unittest.TestCase):
             "original_edges_preserved": True,
         }
         projected = expected_observation_projection("NCVES-RM-DEP-01", expected)
-        self.assertEqual(projected, {"cycle_present": True})
+        self.assertEqual(projected, {"execution_scope": "GRAPH_PROJECTION_ONLY", "sut_outputs": {"cycle_present": True}})
         self.assertEqual(len(expected), 4)
         self.assertIs(expected_observation_projection("NCVES-RM-DEP-02", expected), expected)
 
