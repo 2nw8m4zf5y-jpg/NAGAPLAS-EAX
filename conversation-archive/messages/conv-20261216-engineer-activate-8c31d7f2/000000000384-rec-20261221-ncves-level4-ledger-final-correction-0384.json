@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261221-ncves-level4-ledger-final-correction-0384",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261221-ncves-level4-250-0380",
+  "sequence": 384,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message_correction",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-21T11:51:39.782Z",
+  "previous_record_id": "rec-20261221-ncves-level4-prvalidation-final-correction-0383",
+  "previous_record_blob_sha": "e6eb055e5878a7209f1dc965a4b812012428ac91",
+  "content_format": "text/markdown",
+  "content": "**Финальная фиксация записей:** progress ledger v2.2 (blob 01978832a52d2d9e3ce22a86508723675c1b9fbf) опубликован как successor v2.1; он фиксирует PR Validation #109 и archive correction 382. Archive chain дополнен до sequence 383; correction record 383 фиксирует успешный PR Validation #110. Текущий EAX PR head aa61716f3b52fe3f64b5288c49b581f084776cfc содержит только ledger v2.2; последний успешный run #110 был на предыдущем head 7b61a5bd7788ab23f1d2cd711b20976511406caa. На текущем head отдельной required validation пока нет. Кодовый кандидат ba5d18c079c405920a242b22c1a7cc75abaf8127 остаётся неизменным."
+}
