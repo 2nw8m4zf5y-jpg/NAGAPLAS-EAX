@@ -1,0 +1,171 @@
+{
+  "record_id": "NCVES-REV03-CI-EVIDENCE-RECORD-RUN417",
+  "revision": "0.1",
+  "created_utc": "2026-12-21T11:39:26.892Z",
+  "mission_id": "NCVES-L4-AUDIT017-FULL-REMEDIATION-001",
+  "classification": "ENGINEERING_VERIFIED_NOT_INDEPENDENTLY_ACCEPTED",
+  "workflow": "NCVES Rev0.3 Automated Source Preflight",
+  "run_number": 417,
+  "run_id": 50790721505,
+  "job_id": 156739999096,
+  "attempt": 1,
+  "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50790721505",
+  "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+  "branch": "engineering/ncves-l4-dep01-oracle-fail-closed-20261220",
+  "head_sha": "ba5d18c079c405920a242b22c1a7cc75abaf8127",
+  "tree_sha": "932b2cf742573f204acf8ad04eff300f845b15eb",
+  "conclusion": "success",
+  "manifest": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.99.json",
+    "revision": "2.99",
+    "git_blob_sha": "aedb50edc352c67e3b832a1eef1a2c5aa41a16c5",
+    "execution_scope": "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"
+  },
+  "frozen_register": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json",
+    "revision": "0.3.2",
+    "git_blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+    "changed": false
+  },
+  "source_pins": {
+    "implementation": 26,
+    "regression_tests": 17,
+    "execution_configuration": 40,
+    "total": 83,
+    "unique_paths": 82,
+    "method": "Exact Git blob SHA read-back against the tested candidate"
+  },
+  "tests": {
+    "python_regression": "285/285 PASS",
+    "registry_integration": "89/89 PASS",
+    "f022_adversarial_api": "31/31 PASS",
+    "strict_preflight": "250/250 PASS",
+    "level2_replay": "250/250 PASS",
+    "level3_boundary": "250/250 PASS",
+    "case_evidence_hashes": "250/250 VERIFIED",
+    "fixture_hashes": "250/250 VERIFIED",
+    "graph_adversarial": "Empty graph PASS; parallel cyclic edge records PASS; 1,500-node chain and cycle PASS; malformed raw input rejected; tampered original record rejected.",
+    "randomized_differential": "120/120 graph cases PASS",
+    "real_sut_boundary_tests": "3/3 PASS"
+  },
+  "dep01": {
+    "test_id": "NCVES-RM-DEP-01",
+    "execution_class": "SUT_EXECUTED",
+    "execution_scope": "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS",
+    "scc_projection": [
+      [
+        "A",
+        "B"
+      ]
+    ],
+    "cyclic_edge_ids": [
+      "NCVES-DEP-01-EDGE-A-TO-B",
+      "NCVES-DEP-01-EDGE-B-TO-A"
+    ],
+    "graph_verdict": "PASS",
+    "case_decision": null,
+    "overall_decision": "BLOCKED",
+    "oracle_decision": "BLOCKED",
+    "oracle_type": "ENGINEERING_REFERENCE_ORACLE",
+    "original_edges_verified": true,
+    "observed_edge_ids_verified": true,
+    "original_edge_preservation_status": "ENGINEERING_REFERENCE_VERIFIED_AT_FUNCTION_RETURN_BOUNDARY",
+    "owner_authority_authenticated": false,
+    "durable_persistence": "NOT_TESTED",
+    "independent_auditor_verification": "PENDING"
+  },
+  "artifact": {
+    "id": 17433880007,
+    "name": "ncves-rev03-preflight-ba5d18c079c405920a242b22c1a7cc75abaf8127",
+    "size_bytes": 1872735,
+    "entry_count": 829,
+    "github_digest": "sha256:84ef79d5d0c0cc84c748b7916a920890cf7cb8bdf45b51901d62fbaa02f9f66d",
+    "sha256_computed_from_downloaded_bytes": "84ef79d5d0c0cc84c748b7916a920890cf7cb8bdf45b51901d62fbaa02f9f66d",
+    "downloaded_and_rehashed": true,
+    "report_hashes": [
+      {
+        "path": "generated-preflight/NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.6.json",
+        "sha256": "347b31e73235d7e78d4620c41b4730489c9be18b65ac8e2c79cf5f9b786df71b"
+      },
+      {
+        "path": "generated-preflight/NCVES_REV03_AUTOMATED_PREFLIGHT_REPORT_v0.5.json",
+        "sha256": "36918fd68ce9ac9526d14a15c9a240a097f717e6ccdbb23e40176e1beed43152"
+      },
+      {
+        "path": "generated-preflight/NCVES_REV03_FIXTURE_AUTHORITY_MANIFEST_v0.1.json",
+        "sha256": "9a94cd3dee28ac9dcdc41034d4b8e32b2bf19b416d867a8f25970d9d76534516"
+      },
+      {
+        "path": "generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.1.json",
+        "sha256": "4ad47160afd7456fac24c9b7f88f83727b34bce1c95c07854a22695351e1475d"
+      },
+      {
+        "path": "generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json",
+        "sha256": "3b87214bdadbd512bebd48b059255c881fd21294d750034a610f975a9f1f3cd8"
+      },
+      {
+        "path": "generated-preflight/NCVES_REV03_LEVEL2_REPLAY_REPORT_v0.1.json",
+        "sha256": "432a851be6917d623beb3aaccb88cf9c0d6cdd7ddf7930107117bafecde26d70"
+      },
+      {
+        "path": "generated-preflight/NCVES_REV03_LEVEL3_ORACLE_BOUNDARY_REPORT_v0.1.json",
+        "sha256": "83605421eb478fcfe79a2cacde2156350ddc6bd14bcf7b85e93c40555750e093"
+      },
+      {
+        "path": "generated-preflight/NCVES_REV03_LOCATOR_SEMANTIC_REVIEW_v0.3.json",
+        "sha256": "e5ee3f7be26dae33a36d76841fe921aa74d5d3dce8b9b8b7ccf7d7801b7f4ef8"
+      }
+    ]
+  },
+  "pr_validation": {
+    "workflow": "NCVES Required PR Validation",
+    "run_number": 106,
+    "run_id": 50790728980,
+    "job_id": 156740023885,
+    "attempt": 1,
+    "head_sha": "ba5d18c079c405920a242b22c1a7cc75abaf8127",
+    "merge_commit_sha": null,
+    "conclusion": "success",
+    "tests": {
+      "python_regression": "285/285 PASS",
+      "registry_integration": "89/89 PASS"
+    },
+    "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50790728980"
+  },
+  "prior_failed_attempts": [
+    {
+      "run_number": 413,
+      "run_id": 50789188049,
+      "head_sha": "aa13df8c24aba80ba58f4ffbb501ae4089b08cf4",
+      "failure": "Eight stale DEP-01 regression assertions and source identity references."
+    },
+    {
+      "run_number": 414,
+      "run_id": 50789759593,
+      "head_sha": "3906677bd0743c2e5f6abd4059bd348e1db7a41d",
+      "failure": "Three stale DEP-01 assertions and one crosswalk/source-pin error."
+    },
+    {
+      "run_number": 415,
+      "run_id": 50789990601,
+      "head_sha": "aec2958e3b63c8a79b8c55f1763bbcd12a54a627",
+      "failure": "Two stale runner/negative-test assertions and one source-pin count mismatch."
+    },
+    {
+      "run_number": 416,
+      "run_id": 50790216989,
+      "head_sha": "89a63ecdd0524eeac5fecc92ff88d6e79adec857",
+      "failure": "249/250 Level-2 replay; one obsolete DEP-01 NOT_VERIFIED gate."
+    }
+  ],
+  "non_claims": [
+    "Independent semantic acceptance remains 0/250.",
+    "Locator semantic support remains 0/17.",
+    "Independent Auditor execution and verdicts are not claimed.",
+    "Production Auditor trust root and external evidence registry are not provisioned.",
+    "Owner acceptance is not granted.",
+    "Level 4 remains BLOCKED.",
+    "Durable persistence of original edge records was not tested.",
+    "No merge, release, deployment, secret or governance-setting mutation occurred."
+  ]
+}
