@@ -15,7 +15,7 @@ class FunctionalRunnerTests(unittest.TestCase):
    payload={"synthetic":True}
    fixture={"fixture_id":"FIXTURE-DEP01","test_id":record["test_id"],"source_revision":record["source_revision"],"purpose":"runner regression","preconditions":["fixture precondition"],"expected_observation":{"disposition":"BLOCKED"},"oracle_id":"TEST-DEP01-REFERENCE","payload":payload,"payload_sha256":runner.sha256_bytes(runner.canonical_json_bytes(payload))}
    (fixture_root/"dep01.json").write_text(json.dumps(fixture),encoding="utf-8")
-   adapter=lambda rec,fix:{"observation_type":"SUT_EXECUTION","execution_class":"SUT_EXECUTED","case_decision":"BLOCKED","disposition":"BLOCKED"}
+   adapter=lambda rec,fix:{"observation_type":"SUT_EXECUTION","execution_class":"SUT_EXECUTED","case_decision":"BLOCKED","disposition":"BLOCKED","original_edge_preservation_status":"NOT_VERIFIED"}
    oracle=lambda rec,fix,obs:{"decision":"PASS","rationale":"The independent reference oracle confirms the expected blocked negative-control."}
    binding={"adapter":{"module":"adapters.dep01","callable":"observe_dep01"},"execution_class":"SUT_EXECUTED","oracle":{"module":"dep01_independent_oracle","callable":"verify_dep01"}}
    with patch.object(runner,"load_callable",side_effect=[adapter,oracle]):

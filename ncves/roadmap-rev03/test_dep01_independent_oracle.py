@@ -166,12 +166,14 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         self.assertEqual(result["decision"], "BLOCKED")
 
     def test_metadata_pass_cannot_override_invalid_edge_content(self):
-        def mutate(payload):
-            payload["edges"][0]["relation_type"] = "INFORMS"
-        result = self.assert_fixture_mutation_rejected(
-            mutate, "SUT_EDGE_METADATA_VALIDATION_FAILED"
-        )
+        record, fixture, _ = valid_inputs()
+        fixture["payload"]["edges"][0]["relation_type"] = "INFORMS"
+        observation = observe_dep01(record, fixture)
+        self.assertEqual(observation["metadata_validation"]["decision"], "PASS")
+        result = verify_dep01(record, fixture, observation)
+        self.assertEqual(result["decision"], "FAIL")
         self.assertEqual(result["graph_verdict"], "FAIL")
+        self.assertIn("EDGE_NCVES-DEP-01-EDGE-A-TO-B_STRICT_SEMANTICS_MISMATCH", result["errors"])
 
     def test_cyclic_edge_ids_must_match_the_independent_cycle_result(self):
         record, fixture, observation = valid_inputs()
