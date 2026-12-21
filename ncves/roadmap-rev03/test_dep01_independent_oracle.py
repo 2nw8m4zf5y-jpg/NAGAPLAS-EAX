@@ -5,6 +5,7 @@ from copy import deepcopy
 import json
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 from adapters.dep01 import observe_dep01
 from dep01_independent_oracle import evaluate_dep01_graph, verify_dep01
@@ -188,6 +189,59 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         self.assertEqual(result["graph_verdict"], "FAIL")
         self.assertEqual(result["algorithm"], "PAIRWISE_REACHABILITY_EQUIVALENCE_CLASSES")
         self.assertIn("EDGES_NOT_A_LIST", result["errors"])
+
+
+    def test_sut_boundary_dropping_all_cyclic_edges_is_rejected(self):
+        record, fixture, _ = valid_inputs()
+        with patch("adapters.dep01.cyclic_edges", return_value=[]):
+            observation = observe_dep01(record, fixture)
+        self.assertEqual(observation["strongly_connected_components"], [["A", "B"]])
+        self.assertEqual(observation["cyclic_edge_ids"], [])
+        self.assert_oracle_failure(
+            record, fixture, observation, "SUT_CYCLIC_EDGE_IDS_MISMATCH"
+        )
+
+    def test_sut_boundary_dropping_one_cyclic_edge_is_rejected(self):
+        record, fixture, _ = valid_inputs()
+        one_edge = [{"id": "NCVES-DEP-01-EDGE-A-TO-B"}]
+        with patch("adapters.dep01.cyclic_edges", return_value=one_edge):
+            observation = observe_dep01(record, fixture)
+        self.assertEqual(observation["strongly_connected_components"], [["A", "B"]])
+        self.assertEqual(observation["cyclic_edge_ids"], ["NCVES-DEP-01-EDGE-A-TO-B"])
+        self.assert_oracle_failure(
+            record, fixture, observation, "SUT_CYCLIC_EDGE_IDS_MISMATCH"
+        )
+
+    def test_sut_boundary_substituted_cyclic_edge_id_is_rejected(self):
+        record, fixture, _ = valid_inputs()
+        forged_edge = [{"id": "UNREGISTERED-SUT-EDGE"}]
+        with patch("adapters.dep01.cyclic_edges", return_value=forged_edge):
+            observation = observe_dep01(record, fixture)
+        self.assertEqual(observation["cyclic_edge_ids"], ["UNREGISTERED-SUT-EDGE"])
+        self.assert_oracle_failure(
+            record, fixture, observation, "SUT_CYCLIC_EDGE_IDS_MISMATCH"
+        )
+
+    def test_sut_boundary_incorrect_scc_projection_is_rejected(self):
+        record, fixture, _ = valid_inputs()
+        with patch("adapters.dep01.strongly_connected_components", return_value=[]):
+            observation = observe_dep01(record, fixture)
+        self.assertEqual(observation["strongly_connected_components"], [])
+        self.assert_oracle_failure(
+            record, fixture, observation, "SUT_SCC_DIFFERS_FROM_INDEPENDENT_ORACLE"
+        )
+
+    def test_sut_boundary_never_promotes_graph_projection_to_full_record_preservation(self):
+        record, fixture, _ = valid_inputs()
+        observation = observe_dep01(record, fixture)
+        self.assertEqual(observation["strongly_connected_components"], [["A", "B"]])
+        self.assertEqual(observation["original_edge_preservation_status"], "NOT_VERIFIED")
+        self.assertNotIn("original_edges", observation)
+        self.assertNotIn("observed_edge_ids", observation)
+        self.assertNotIn("original_edges_preserved", observation)
+        result = verify_dep01(record, fixture, observation)
+        self.assertEqual(result["graph_verdict"], "PASS")
+        self.assertEqual(result["decision"], "BLOCKED")
 
 
 if __name__ == "__main__":
