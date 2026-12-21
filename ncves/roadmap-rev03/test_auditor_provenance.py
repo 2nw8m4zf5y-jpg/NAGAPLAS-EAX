@@ -46,7 +46,7 @@ def signed_event(pair,*,key_id="auditor-key-1",principal="auditor-principal-1",r
     stage="AUTHORED",sequence=1,previous=GENESIS_HASH,verdict=None,case="CASE-001",
     source=SOURCE,manifest=MANIFEST,register=REGISTER,timestamp=TIMESTAMP,evidence=ARTIFACT,event_id=None,trust_revision=1):
     digest=hashlib.sha256(evidence).hexdigest(); locator="artifacts/"+digest
-    event={"schema_revision":SCHEMA_REVISION,"event_id":event_id or f"event-{case}-{sequence}-{stage.lower()}",
+    event={"schema_revision":SCHEMA_REVISION,"event_id":event_id or f"event-{case}-{sequence}-{stage.lower().replace("_", "-")}",
         "case_id":case,"stage":stage,"actor_principal_id":principal,"actor_role":role,"key_id":key_id,
         "algorithm":"Ed25519","trust_root_id":"NCVES-TEST-ROOT","trust_root_revision":trust_revision,
         "source_commit_sha":source,"manifest_revision":"2.29","manifest_blob_sha":manifest,
@@ -59,7 +59,7 @@ def lifecycle_chain(auditor,stages=AUDITOR_STAGES,owner=None,verdict="PASS"):
     events,artifacts,previous=[],{},GENESIS_HASH
     for i,stage in enumerate(stages,1):
         event,locator,payload=signed_event(auditor,stage=stage,sequence=i,previous=previous,
-            verdict=verdict if stage=="VERDICT_ISSUED" else None,event_id=f"event-{i}-{stage.lower()}")
+            verdict=verdict if stage=="VERDICT_ISSUED" else None,event_id=f"event-{i}-{stage.lower().replace("_", "-")}")
         events.append(event); artifacts[locator]=payload; previous=event_hash(event)
     if owner:
         event,locator,payload=signed_event(owner,key_id="owner-key-1",principal="owner-principal-1",
@@ -500,7 +500,7 @@ class AuditorLifecycleTests(unittest.TestCase):
                     register=REGISTER,
                     timestamp=TIMESTAMP,
                     evidence=evidence,
-                    event_id=f"event-case-{case_index:03d}-{sequence}-{stage.lower()}",
+                    event_id=f"event-case-{case_index:03d}-{sequence}-{stage.lower().replace("_", "-")}",
                 )
                 event["manifest_revision"] = "3.4"
                 event["signature"] = self.auditor.sign(
@@ -531,7 +531,7 @@ class AuditorLifecycleTests(unittest.TestCase):
                     cases,
                     repo_root,
                     source_commit_sha=SOURCE,
-                    manifest_revision="3.5",
+                    manifest_revision="3.6",
                     manifest_blob_sha=MANIFEST,
                     register_blob_sha=REGISTER,
                 )
@@ -551,7 +551,7 @@ class AuditorLifecycleTests(unittest.TestCase):
                     cases,
                     repo_root,
                     source_commit_sha=SOURCE,
-                    manifest_revision="3.5",
+                    manifest_revision="3.6",
                     manifest_blob_sha=MANIFEST,
                     register_blob_sha=REGISTER,
                 )
