@@ -54,6 +54,23 @@ class RemainingSutCallCaptureTests(unittest.TestCase):
         self.assertEqual(len(value["private_key"]["sha256"]), 64)
         self.assertEqual(value["ordinary_value"], "visible")
 
+    def test_capture_preserves_nonsecret_implementation_authorization_state(self):
+        value = _adapter._capture_value(
+            {"implementation_authorization_state": "NOT_AUTHORIZED"},
+        )
+        self.assertEqual(value["implementation_authorization_state"], "NOT_AUTHORIZED")
+        self.assertNotIsInstance(value["implementation_authorization_state"], dict)
+
+    def test_zero_argument_engine_calls_capture_referenced_global_inputs(self):
+        mapping = next(item for item in self.crosswalk["mappings"] if item["test_id"] == "NCVES-RM-AC-009")
+        result = _adapter.run_method(mapping["method_selectors"][0])
+        calls = [
+            call for call in result.get("sut_call_observations", [])
+            if call["function"].endswith("validate_evidence_bundle")
+        ]
+        self.assertTrue(calls)
+        self.assertTrue(any("function_global_inputs" in call for call in calls))
+
 
 if __name__ == "__main__":
     unittest.main()

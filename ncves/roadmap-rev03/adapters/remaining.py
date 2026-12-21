@@ -23,7 +23,9 @@ def load_test_module(path:str):
     if spec is None or spec.loader is None:raise ImportError(f"cannot load test module {path}")
     module=importlib.util.module_from_spec(spec);sys.modules[name]=module;spec.loader.exec_module(module);CACHE[path]=module;return module
 def _capture_value(value:Any,depth:int=0,key:str|None=None)->Any:
-    sensitive=key is not None and any(token in key.lower() for token in ("private_key","secret","password","token","authorization","api_key"))
+    lowered=key.lower() if key is not None else ""
+    sensitive=(lowered in {"private_key","secret","password","token","api_key","authorization","authorization_header","credential"}
+               or lowered.endswith(("_private_key","_secret","_password","_token","_api_key","_authorization_header","_credential")))
     if value is None or isinstance(value,(bool,int,str)):
         raw=value.encode("utf-8") if isinstance(value,str) else repr(value).encode("utf-8")
         if sensitive:return {"$redacted":True,"sha256":hashlib.sha256(raw).hexdigest(),"length":len(raw)}
@@ -75,6 +77,21 @@ def _install_sut_call_capture(test_module:ModuleType)->tuple[list[dict[str,Any]]
                 arguments={"positional":_capture_value(args),"keyword":_capture_value(kwargs)}
             event={"call_index":index,"module":function.__module__,"function":function.__qualname__,
                    "arguments":arguments}
+            if not arguments:
+                defaults=function.__defaults__
+                kwdefaults=function.__kwdefaults__
+                event["function_defaults"]=_capture_value(defaults) if defaults else None
+                event["function_keyword_defaults"]=_capture_value(kwdefaults) if kwdefaults else None
+                global_inputs={}
+                for global_name in function.__code__.co_names:
+                    if global_name not in function.__globals__ or global_name in global_inputs:
+                        continue
+                    global_value=function.__globals__[global_name]
+                    if isinstance(global_value,(str,int,float,bool,bytes,dict,list,tuple,set,frozenset,Path)) or is_dataclass(global_value):
+                        global_inputs[global_name]=_capture_value(global_value,key=global_name)
+                    if len(global_inputs)>=50:
+                        break
+                event["function_global_inputs"]=global_inputs
             try:
                 result=function(*args,**kwargs)
                 event["status"]="RETURNED"
