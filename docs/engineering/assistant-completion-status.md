@@ -462,3 +462,32 @@ The initial Run #333 evidence record v0.1 contained five incorrect per-report SH
 - Counts remain 306 reconciled: DONE=24, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=277, NOT_APPLICABLE=0.
 - F-023 remains partial; independent semantic verdicts 0/250; locator support 0/17; production trust root not provisioned; Independent Auditor not executed; Owner acceptance not granted. Levels 5–8 remain deferred.
 - No main/protected branch, ruleset, secret, release or deployment was changed.
+
+
+## NCVES Level 4 — AUDIT-017 remediation work mapping (2026-12-21)
+
+**Mapping status:** MATERIAL WORK MAPPING RECORDED / NO A–Z STATE TRANSITIONS / NO COMPLETION CLAIMS.
+
+This mission materially exercised the following canonical A–Z items. IDs and descriptions are from the canonical 306-item register. This mapping records work performed; it does not mark any item DONE or accepted.
+
+- **A — Role and evidence governance:** A03 (separate Engineer and Independent Auditor functions); A07 (uniform evidence labels).
+- **E — Repository inspection:** E01, E02, E07, E08, E09, E10, E13, E14, E15, E16 (repository, tree, workflow, documentation, tests, configuration, commit, branch, PR and freshness checks).
+- **F — Git operations:** F01, F03, F06, F07, F09, F12 (branch/commit inspection, scoped changes, commits, PR update and task alignment).
+- **G — Actions and artifacts:** G01, G04, G05, G06, G07, G08, G09, G12, G13, G14, G15 (Actions access, workflow YAML, run/job/step/log inspection, artifact retrieval, exact SHA and test-vs-build distinction).
+- **J — Architecture and data boundaries:** J03, J04, J05, J06, J08, J09, J10 (dependencies, data flow, responsibility, SSOT, contradiction, contract conformance and impact analysis).
+- **O — Verification:** O01, O02, O03, O04, O05, O07, O09, O10, O11, O12, O13, O14, O15 (unit/integration/regression/property/differential tests, independent oracle, completeness, reproducibility, false-positive/negative analysis, regression and frozen data integrity).
+- **P — Requirements traceability:** P04, P05, P06, P07, P08, P09, P10 (requirements-to-code/tests, contradictions, ambiguity, no invented normative requirements, change control and completeness).
+- **Q — Formal specification:** Q02, Q03, Q04, Q05, Q06, Q08, Q09, Q10 (algorithm/invariant/precondition/postcondition/error/acceptance/oracle/feasibility).
+- **R — Engineering workflow:** R01, R02, R03, R04, R05, R07, R08, R09, R10, R11, R12 (bounded work, baseline, affected files, allowed changes, plan, isolated branch, diff, tests, results, PR and report).
+- **S — Evidence provenance:** S01, S02, S03, S04, S05, S06, S07, S08, S09, S10 (sources, SHA binding, CI binding, timestamps, fact/inference separation, hypothesis/proven distinction, logs, test results, PR/CI links and evidence independence).
+- **T — Reporting:** T01, T02, T03, T04, T05, T06, T07, T08, T09, T10 (stage reports, inspected/changed/unchanged files, tests, results, defects, open issues, risks and checkpoint).
+- **U — Authorization boundaries:** U01, U02, U05, U08, U09 (no unauthorized main/merge/settings changes, permission checks and change records).
+- **V — Truthful claims:** V01, V03, V05, V06, V07, V08, V09, V10 (CI not architecture proof, immutable tests, no hidden errors, no unverified-ready claims, no fabricated results/sources, oracle independence and report/log consistency).
+- **W — Adversarial review:** W02, W03, W04, W05, W06, W07, W08, W09, W10 (red-team, failure analysis, hidden assumptions, counterexamples, requirement/test completeness, audit reproducibility, evidence provenance and Engineer/Auditor separation).
+- **X — Defect lifecycle:** X03, X04, X05, X06, X07, X10, X11, X12, X13, X14, X15 (defect, proof, correction, verification, tests, CI, PR, recovery, comparison, regression and report).
+- **Y — Continuity:** Y01, Y02, Y03, Y04, Y05, Y06, Y07, Y08, Y09, Y10 (task/branch/SHA/CI, defects, decisions, rejected options, blockers, recovery and freshness).
+- **Z — End-to-end workflow:** Z01, Z03, Z04, Z05, Z07, Z08, Z11, Z12, Z14, Z15 (new session, repository/actions MCP, workflow discovery, logs, artifacts, tests, PR workflow, recovery and final report).
+
+**Exact engineering checkpoint:** candidate SHA `51ed50d841963978d61bc2e90d7b9e4673b4b9fc`; manifest v2.94; Preflight #411 SUCCESS; PR validation #94 SUCCESS; 82/82 source pins; 280/280 Python, 89/89 registry, 31/31 F-022, 250/250 preflight, Level-2 and Level-3; artifact #17416910051 SHA-256 `623d2e41d920ba4298c84b3f6397d74a4755319e42137f9a837097fcad6fc75a`.
+
+**Outstanding:** AUD-016-F-001 main-branch readback, independent Auditor verdicts, complete original-edge record preservation, production trust root, F-023 governance and Owner acceptance remain unresolved. All 306 item states remain unchanged.
