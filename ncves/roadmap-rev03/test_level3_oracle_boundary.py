@@ -1,6 +1,6 @@
 import unittest
 from verify_level3_oracle_boundary import (
-    EXPECTED_ORACLE_AUTHOR, is_auditor_lifecycle_claim,
+    EXPECTED_ORACLE_AUTHOR, is_auditor_lifecycle_claim, validate_execution_scope_binding, validate_manifest_execution_scope_contract,
     validate_auditor_evidence_records, validate_control_observation,
     validate_engineering_reference_oracle, validate_method_results,
     validate_source_capture, summarize_oracle_coverage,
@@ -32,6 +32,28 @@ class Level3OracleBoundaryTests(unittest.TestCase):
             self.assertEqual(summary[key], 0, key)
         self.assertEqual(summary["auditor_trust_model_status"], "BLOCKED_NO_VERIFIABLE_TRUST_ROOT")
         self.assertEqual(summary["untrusted_auditor_claim_count"], len(records))
+
+    def test_dep01_scope_binding_is_machine_readable_and_fail_closed(self):
+        self.assertTrue(validate_execution_scope_binding("NCVES-RM-DEP-01", {
+            "test_id":"NCVES-RM-DEP-01","execution_class":"SUT_EXECUTED","execution_scope":"GRAPH_PROJECTION_ONLY"
+        }) == [])
+        invalid = [
+            {"test_id":"NCVES-RM-DEP-01","execution_class":"SUT_EXECUTED","note":"GRAPH_PROJECTION_ONLY"},
+            {"test_id":"NCVES-RM-DEP-01","execution_class":"SUT_EXECUTED","execution_scope":"FULL_RECORD_PRESERVATION"},
+            {"test_id":"NCVES-RM-DEP-01","execution_class":"CONTROL_OBSERVED","execution_scope":"GRAPH_PROJECTION_ONLY"},
+            {"test_id":"NCVES-RM-DEP-02","execution_class":"SUT_EXECUTED","execution_scope":"GRAPH_PROJECTION_ONLY"},
+        ]
+        for binding in invalid:
+            with self.subTest(binding=binding):
+                self.assertTrue(validate_execution_scope_binding(binding["test_id"], binding))
+
+    def test_legacy_note_only_manifest_cannot_pass_level3_scope_contract(self):
+        manifest = {"revision":"2.89","bindings":[
+            {"test_id":"NCVES-RM-DEP-01","execution_class":"SUT_EXECUTED","note":"GRAPH_PROJECTION_ONLY"}
+        ]}
+        errors = validate_manifest_execution_scope_contract(manifest)
+        self.assertTrue(any("compatibility policy" in error for error in errors))
+        self.assertTrue(any("structured execution_scope" in error for error in errors))
 
     def test_01_forged_role_and_all_lifecycle_booleans_fail_closed(self):
         payload = {"author_role": "Independent Auditor", "authored": True, "executed": True,

@@ -34,6 +34,22 @@ class FixtureAuthorityTests(unittest.TestCase):
             validate_fixture_authority_manifest(authority,self.register,self.manifest,"b"*40,"c"*40,stale,1)
 
 
+    def test_dep01_execution_scope_is_frozen_into_fixture_authority(self):
+        fixture = {"test_id":"NCVES-RM-DEP-01","source_revision":"SRC-DEP01","payload":{"edges":[]},"expected_observation":{}}
+        fixture["payload_sha256"] = sha256(canonical_json(fixture["payload"]))
+        (self.root / "dep01.json").write_text(json.dumps(fixture), encoding="utf-8")
+        register = {"tests":[{"test_id":"NCVES-RM-DEP-01","fixture":"dep01.json","source_revision":"SRC-DEP01"}]}
+        manifest = {"revision":"2.90","successor_register_blob_sha":"b"*40,
+            "bindings":[{"test_id":"NCVES-RM-DEP-01","fixture_path_override":"dep01.json",
+                         "execution_class":"SUT_EXECUTED","execution_scope":"GRAPH_PROJECTION_ONLY"}]}
+        authority = build_fixture_authority_manifest(register,manifest,self.root,"b"*40,"c"*40,self.context,1)
+        self.assertEqual(authority["fixtures"][0]["execution_scope"],"GRAPH_PROJECTION_ONLY")
+        self.assertEqual(authority["execution_scope_counts"],{"GRAPH_PROJECTION_ONLY":1})
+        validate_fixture_authority_manifest(authority,register,manifest,"b"*40,"c"*40,self.context,1)
+        authority["fixtures"][0]["execution_scope"] = None
+        with self.assertRaisesRegex(ValueError,"execution_scope"):
+            validate_fixture_authority_manifest(authority,register,manifest,"b"*40,"c"*40,self.context,1)
+
     def test_dep01_successor_registers_match_frozen_authority_and_run335_evidence(self):
         base = Path(__file__).resolve().parent
 
@@ -44,7 +60,7 @@ class FixtureAuthorityTests(unittest.TestCase):
             header = b"blob " + str(len(content)).encode("ascii") + bytes([0])
             return hashlib.sha1(header + content).hexdigest()
 
-        active_manifest = read_json("NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.89.json")
+        active_manifest = read_json("NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.90.json")
         disposition = read_json("NCVES_REV03_TEST_DISPOSITION_REGISTER_v0.10.json")
         readiness = read_json("NCVES_REV03_FIXTURE_READINESS_REGISTER_v0.6.json")
         ci = read_json("NCVES_REV03_CI_EVIDENCE_RECORD_RUN335_v0.2.json")
@@ -134,7 +150,7 @@ class FixtureAuthorityTests(unittest.TestCase):
             header = b"blob " + str(len(content)).encode("ascii") + bytes([0])
             return hashlib.sha1(header + content).hexdigest()
 
-        active = read_json("NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.89.json")
+        active = read_json("NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.90.json")
         disposition = read_json("NCVES_REV03_TEST_DISPOSITION_REGISTER_v0.11.json")
         readiness = read_json("NCVES_REV03_FIXTURE_READINESS_REGISTER_v0.7.json")
         ci = read_json("NCVES_REV03_CI_EVIDENCE_RECORD_RUN350_v0.1.json")

@@ -3,12 +3,14 @@ from __future__ import annotations
 
 from copy import deepcopy
 import json
+import random
 from pathlib import Path
 import unittest
 from unittest.mock import patch
 
 from adapters.dep01 import observe_dep01
 from dep01_independent_oracle import evaluate_dep01_graph, verify_dep01
+from ncves.engine.dependency_graph import strongly_connected_components, cyclic_edges
 
 FIXTURE_PATH = Path(__file__).resolve().parent / "fixtures" / "dependencies" / "NCVES-RM-DEP-01.json"
 
@@ -248,6 +250,84 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         result = verify_dep01(record, fixture, observation)
         self.assertEqual(result["graph_verdict"], "PASS")
         self.assertEqual(result["decision"], "BLOCKED")
+
+
+    def test_real_sut_boundary_dropped_edge_input_changes_projection_and_fails_oracle(self):
+        record, fixture, _ = valid_inputs()
+        fixture["payload"]["edges"].pop()
+        observation = observe_dep01(record, fixture)
+        self.assertEqual(observation["execution_scope"], "GRAPH_PROJECTION_ONLY")
+        self.assertEqual(observation["sut_outputs"]["strongly_connected_components"], [])
+        self.assertFalse(observation["sut_outputs"]["cycle_present"])
+        self.assertEqual(observation["sut_outputs"]["cyclic_edge_ids"], [])
+        self.assertEqual(observation["adapter_assessment"]["original_edge_preservation_status"], "NOT_VERIFIED")
+        result = verify_dep01(record, fixture, observation)
+        self.assertEqual(result["decision"], "FAIL")
+        self.assertEqual(result["graph_verdict"], "FAIL")
+
+    def test_real_sut_boundary_reversed_edge_input_changes_projection_and_fails_oracle(self):
+        record, fixture, _ = valid_inputs()
+        edge = fixture["payload"]["edges"][0]
+        edge["source"]["node_id"], edge["target"]["node_id"] = edge["target"]["node_id"], edge["source"]["node_id"]
+        observation = observe_dep01(record, fixture)
+        self.assertEqual(observation["execution_scope"], "GRAPH_PROJECTION_ONLY")
+        self.assertEqual(observation["sut_outputs"]["strongly_connected_components"], [])
+        result = verify_dep01(record, fixture, observation)
+        self.assertEqual(result["decision"], "FAIL")
+        self.assertEqual(result["graph_verdict"], "FAIL")
+
+    def test_real_sut_boundary_duplicate_edge_is_not_silently_normalized(self):
+        record, fixture, _ = valid_inputs()
+        fixture["payload"]["edges"].append(deepcopy(fixture["payload"]["edges"][0]))
+        observation = observe_dep01(record, fixture)
+        self.assertEqual(len(observation["sut_outputs"]["cyclic_edge_ids"]), 3)
+        self.assertEqual(observation["adapter_assessment"]["original_edge_preservation_status"], "NOT_VERIFIED")
+        result = verify_dep01(record, fixture, observation)
+        self.assertEqual(result["decision"], "FAIL")
+        self.assertEqual(result["graph_verdict"], "FAIL")
+
+    def test_seeded_randomized_scc_matches_independent_pairwise_reachability_oracle(self):
+        def independent_scc(nodes, edges):
+            reach = {node: {node} for node in nodes}
+            for edge in edges:
+                reach[edge["source_node"]].add(edge["target_node"])
+            for pivot in nodes:
+                for source in nodes:
+                    if pivot in reach[source]:
+                        reach[source].update(reach[pivot])
+            components = []
+            remaining = set(nodes)
+            while remaining:
+                first = min(remaining)
+                component = sorted(node for node in nodes if node in reach[first] and first in reach[node])
+                if len(component) > 1 or any(
+                    edge["source_node"] == first and edge["target_node"] == first for edge in edges
+                ):
+                    components.append(component)
+                remaining.difference_update(component)
+            return sorted(components)
+
+        rng = random.Random(20261221)
+        nodes = ["A", "B", "C", "D", "E"]
+        for case_index in range(120):
+            edges = []
+            for source in nodes:
+                for target in nodes:
+                    if rng.random() < 0.24:
+                        edges.append({
+                            "id": f"case-{case_index}-edge-{len(edges)}",
+                            "source_node": source,
+                            "target_node": target,
+                        })
+            with self.subTest(case=case_index):
+                expected = independent_scc(nodes, edges)
+                self.assertEqual(strongly_connected_components(nodes, edges), expected)
+                cyclic = cyclic_edges(edges)
+                expected_ids = sorted(
+                    edge["id"] for edge in edges
+                    if any(edge["source_node"] in component and edge["target_node"] in component for component in expected)
+                )
+                self.assertEqual([edge["id"] for edge in cyclic], expected_ids)
 
 
 if __name__ == "__main__":

@@ -146,15 +146,15 @@ def validate_fixture(record:dict[str,Any],fixture:dict[str,Any])->None:
 
 DEP01_UNOBSERVABLE_EXPECTED_FIELDS=frozenset({"original_edges","observed_edge_ids","original_edges_preserved","disposition","case_decision","metadata_validation","scope_limit","edge_deletion_permitted","edge_relabeling_permitted"})
 
-def expected_observation_projection(test_id:str, expected:dict[str,Any])->dict[str,Any]:
- """Exclude only fixture-declared original-record claims that the DEP-01 SUT cannot observe."""
- if test_id!="NCVES-RM-DEP-01":
-  return expected
- if not isinstance(expected,dict):
-  raise ValueError("DEP-01 expected observation must be an object")
+def expected_observation_projection(test_id:str, expected:dict[str,Any], execution_scope:str|None=None)->dict[str,Any]:
+ """Project only fields the structured manifest says the production SUT can observe."""
+ required_scope=required_execution_scope(test_id)
+ if execution_scope!=required_scope:
+  raise ValueError(f"{test_id}: expected-observation projection scope differs from manifest binding")
+ if required_scope is None: return expected
+ if not isinstance(expected,dict): raise ValueError("DEP-01 expected observation must be an object")
  projected={key:value for key,value in expected.items() if key not in DEP01_UNOBSERVABLE_EXPECTED_FIELDS}
- return {"execution_scope":"GRAPH_PROJECTION_ONLY","sut_outputs":projected}
-
+ return {"execution_scope":required_scope,"sut_outputs":projected}
 
 def validate_expected_observation(expected:dict[str,Any],actual:dict[str,Any])->None:
  """Require every fixture-declared expected field to be present and equal in the adapter observation."""
@@ -323,7 +323,7 @@ def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|No
   if not isinstance(observation,dict) or not observation:
    raise ValueError("adapter must return a non-empty structured observation")
   validate_execution_classification(manifest_class,observation,required_scope)
-  expected_observation=expected_observation_projection(tid,fixture["expected_observation"])
+  expected_observation=expected_observation_projection(tid,fixture["expected_observation"],required_scope)
   if tid=="NCVES-RM-DEP-01" and (not isinstance(observation.get("adapter_assessment"),dict) or observation["adapter_assessment"].get("original_edge_preservation_status")!="NOT_VERIFIED"):
    raise ValueError("DEP-01 original-edge preservation must remain explicitly NOT_VERIFIED")
   validate_expected_observation(expected_observation,observation)
@@ -423,6 +423,9 @@ def run_register(register:dict[str,Any],fixture_root:Path,adapter_manifest:dict[
   if adapter_manifest.get("compatibility_policy")!=MANIFEST_COMPATIBILITY_POLICY:
    raise ValueError("active manifest compatibility policy is missing or unsupported")
   items=adapter_manifest.get("bindings")
+  expected_scope_counts={"GRAPH_PROJECTION_ONLY":sum(x.get("execution_scope")=="GRAPH_PROJECTION_ONLY" for x in items)}
+  if adapter_manifest.get("execution_scope_counts")!=expected_scope_counts:
+   raise ValueError("active manifest execution_scope_counts differ from structured bindings")
   if not isinstance(items,list) or len(items)!=250: raise ValueError("adapter manifest must bind exactly 250 test records")
   for item in items:
    test_id=item.get("test_id")
