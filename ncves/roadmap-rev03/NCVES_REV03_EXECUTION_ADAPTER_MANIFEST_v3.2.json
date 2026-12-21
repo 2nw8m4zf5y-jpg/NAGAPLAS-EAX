@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1",
-  "manifest_id": "NCVES-REV03-EXECUTION-ADAPTER-MANIFEST-101",
+  "manifest_id": "NCVES-REV03-EXECUTION-ADAPTER-MANIFEST-100",
   "classification": "NON_NORMATIVE_EXECUTION_CONFIGURATION",
   "successor_register_blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
   "bindings": [
@@ -2611,7 +2611,7 @@
     "blob_sha": "0fda5e626636ff64c09532f50e1956af1b703ce0",
     "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v3.1.json"
   },
-  "revision_reason": "Correct the remaining Level-2 replay assertion that still required DEP-01 original-edge status NOT_VERIFIED after v2.97 established exact record read-back at the SUT return boundary. Add a dedicated replay validator and regression test.",
+  "revision_reason": "Harden DEP-01 source-locator input validation against malformed, missing and non-canonical locator records; add adversarial regressions and bind the successor manifest, active workflow and test sources to their exact Git blob identities.",
   "execution_classification_version": "1.1",
   "execution_class_counts": {
     "SUT_EXECUTED": 85,
@@ -2663,7 +2663,7 @@
     "ncves/roadmap-rev03/test_level2_artifact_replay.py": "79e57cd5efc045c537f21b1351bb7a45d688ffd1",
     "ncves/roadmap-rev03/test_level3_oracle_boundary.py": "aa6adf9804453fd4a04e28c6531952d43aab94ef",
     "ncves/roadmap-rev03/test_auditor_provenance.py": "51e16927604beb55f412b6004c5dcb0fa17a802c",
-    "ncves/roadmap-rev03/test_fixture_authority.py": "c1368b2a60195dbb3c3f659b451034b11eaacc67",
+    "ncves/roadmap-rev03/test_fixture_authority.py": "b09bc3871fca1a457bc3fb9eea7338c2bda0da2c",
     "ncves/roadmap-rev03/test_level2_api_trust.py": "c4b83a0de3abf8ea8ad8e8f27fe6251b3d74e804",
     "ncves/roadmap-rev03/run_f022_adversarial_tests.py": "5ff8541c7aa8714e675ca46ea53040bd1e962508",
     "ncves/roadmap-rev03/test_dep01_independent_oracle.py": "427284d627d12b3c65dd8795bbbcd62e57b1ed8f",
@@ -2821,14 +2821,13 @@
       "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.11.json",
       "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.12.json",
       "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v3.0.json",
-      "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v3.1.json",
-      "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v3.2.json"
+      "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v3.1.json"
     ]
   },
   "source_pin_policy": "Every implementation source, regression test, fixture materializer, runtime owner-decision input, source crosswalk, atomization artifact, workflow and dependency file must be pinned by exact Git blob SHA and included in workflow path filters. Unpinned execution inputs are rejected. Source pins establish identity only, not semantic correctness or independent oracle validity. Successor manifests must pin the exact Python runner, regression test module and active workflow blob; regression tests assert the workflow blob pin equals the actual Git blob identity. The Level-2 artifact replay verifier is separately implemented from functional_runner.py and independently rechecks every case's expected-observation subset, class, fixture/evidence hashes and report totals; it cannot issue semantic or independent acceptance. Level-4 Auditor lifecycle verifier, JSON schema, provisioning contract and regression tests are pinned. The positive unit-test path uses deterministic test-only Ed25519 keys; production verification requires NCVES_AUDITOR_TRUST_ROOT_JSON, independently pinned NCVES_AUDITOR_TRUST_ROOT_SHA256 and an external NCVES_AUDITOR_EVIDENCE_REGISTRY_PATH outside the Engineering checkout. Trust-root schema v0.2 requires canonical Ed25519 public-key encoding, unique raw public-key material across retained key-history records, and explicit key introduction revisions. The Level-2 ACCEPTANCE API must not accept caller-supplied host context: it acquires a short-lived GitHub Actions OIDC JWT internally, verifies RS256 against GitHub JWKS, pins issuer/audience/repository ID/workflow identity and cross-checks the live runner environment. OIDC request and JWKS origins are pinned to GitHub Actions service hosts; redirects to other hosts are rejected. It reacquires identity after replay to reject context changes. NON_ACCEPTANCE is the public API default and cannot emit Level-2 PASS. F-022 adversarial cases persist per-test evidence; test-only signing keys are never production trust. OIDC bearer Authorization must never be forwarded to a redirect target outside the exact pinned HTTPS origin; reject an untrusted target inside the redirect handler before a follow-up request is created. F-022 evidence generation must load the active manifest from the workflow-supplied path and bind its path, ID, revision, Git blob SHA and SHA-256 into every per-test record and the summary; a hardcoded revision is prohibited. F-022 evidence generation must load the active manifest from the workflow-supplied path and bind its path, ID, revision, Git blob SHA and SHA-256 into every per-test record and the summary; a hardcoded revision is prohibited. Successor v3.0 adds an exact 250-case regression asserting that all frozen records assign oracle authority to the Independent Auditor and that absent production trust fails closed with zero Auditor/Owner counters.",
-  "current_sha_execution_status": "PENDING_SUCCESSOR_SHA_EXECUTION; DEP01 SOURCE LOCATOR VALIDATION PINNED; ALL-250 AUTHORITY GATE RETAINED",
+  "current_sha_execution_status": "PENDING_SUCCESSOR_SHA_EXECUTION; DEP-01 SOURCE-LOCATOR ADVERSARIAL REGRESSION; ALL-250 ENGINEERING PIPELINE",
   "engineering_reference_oracle_binding_count": 1,
-  "change_note": "Successor v3.2 binds the new DEP-01 source_locator fail-closed validation and adversarial regression, updates all affected exact source pins, and retains the 250-case Auditor-authority regression.",
+  "change_note": "Successor v3.2 hardens DEP-01 source_locator structure and Git SHA validation, adds fail-closed adversarial tests, and updates exact pins for the adapter, DEP-01 regression tests, active runner regression tests and workflow.",
   "compatibility_policy": {
     "policy_id": "NCVES-MANIFEST-COMPAT-001",
     "legacy_manifests": "HISTORICAL_ONLY_NO_CURRENT_EXECUTION_OR_ACCEPTANCE",
