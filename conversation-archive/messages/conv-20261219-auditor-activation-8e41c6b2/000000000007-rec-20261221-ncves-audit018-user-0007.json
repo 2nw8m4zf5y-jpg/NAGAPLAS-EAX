@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261221-ncves-audit018-user-0007",
+  "conversation_id": "conv-20261219-auditor-activation-8e41c6b2",
+  "turn_id": "turn-20261221-ncves-audit018-0007",
+  "sequence": 7,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-21T13:47:54.003Z",
+  "previous_record_id": "rec-20261220-ncves-audit020-assistant-0006",
+  "previous_record_blob_sha": "cefc5fedeff5eeca6aa1ed1ff5f33b65f9e9e339",
+  "content_format": "text/markdown",
+  "content": "[$nagaplas-independent-auditor](app://plugins_6b12acf55d4081919b35f1c6fd6084bf)  проверь отчет ncves"
+}

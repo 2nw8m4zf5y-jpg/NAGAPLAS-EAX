@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261221-ncves-audit018-assistant-0008",
+  "conversation_id": "conv-20261219-auditor-activation-8e41c6b2",
+  "turn_id": "turn-20261221-ncves-audit018-0007",
+  "sequence": 8,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-21T13:47:54.004Z",
+  "previous_record_id": "rec-20261221-ncves-audit018-user-0007",
+  "previous_record_blob_sha": "184e5380aa31755d90663e75864fbc30a0d34fe3",
+  "content_format": "text/markdown",
+  "content": "Проверка завершена. Итог: **PARTIALLY VERIFIED**. Уровень 4 остаётся BLOCKED, NCVES не принят.\n\nОпубликован независимый отчёт **NCVES-AUDIT-018**:\n[Открыть полный аудиторский отчёт](https://github.com/2nw8m4zf5y-jpg/Documents/blob/main/ncves%20%D0%BE%D1%82%D1%87%D0%B5%D1%82%D1%8B/%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%BE%D1%80-%D0%B4%D0%BB%D1%8F-%D0%B8%D0%BD%D0%B6%D0%B5%D0%BD%D0%B5%D1%80%D0%B0/reports/20261221T134624Z-018_NCVES_REPORT_022_027_CURRENT_STATE_AUDIT.md)\n\nGit blob SHA: b0dc495004ca6e79ba608ff71c662f3da575b215  \nПубликационный commit: 3cf06dfb2de1eb02a5ca206df412df7d3c4c2e91\n\n## Что подтверждено\n\n- Артефакт REPORT-027 №17433880007: SHA-256 совпал; доказательства 250/250 и фикстуры 250/250 проверены.\n- Текущий EAX HEAD: 9bd9aae42dacb6f8c2ae9765c09d8443b13a5810. Preflight Run #441 и Required PR Validation #140 успешны на этом SHA.\n- Текущий артефакт №17440319918: SHA-256 совпал; доказательства 250/250, фикстуры 250/250 и source pins 84/84 проверены.\n- DEP-01 возвращает две полные записи циклических рёбер на границе функции. Графический вердикт PASS, но итоговое решение остаётся BLOCKED из-за неподтверждённой внешней Owner authority. Долговременное сохранение и повторная загрузка не проверены.\n\n## Два новых замечания\n\n1. **AUD-018-F-001, MEDIUM.** В REPORT-027, строка 20, указан неверный Git blob SHA манифеста v2.99. Правильный SHA: **aedb50edc352c67e3b832a1eef1a2c5aa41a16c5**. Сами 83 source pins при этом совпали с Git tree.\n\n2. **AUD-018-F-002, MEDIUM.** DEP-01 помещает вычисленные адаптером поля, включая original_edges_preserved, observed_edge_ids и нормализованные записи, внутрь sut_outputs. Нужно отделить прямые результаты SUT от производных значений адаптера. Поэтому AUD-016-F-002 пока остаётся частично исправленным, но открытым.\n\n## Что остаётся заблокированным\n\n- Documents main LATEST всё ещё указывает на REPORT-022. REPORT-027 опубликован только в незлитой ветке PR #12; сам PR открыт, Draft, его базовая версия устарела.\n- F-023 остаётся частичным: Code Owner Review выключен, строгая политика status checks выключена, CODEOWNERS отсутствует.\n- Независимая семантическая приёмка: 0/250.\n- Независимые locator-вердикты: 0/17.\n- Production Auditor trust root: BLOCKED.\n- Owner acceptance: 0.\n\nИсходники EAX, CI, настройки репозитория и PR не изменялись. В Documents main опубликован только аудиторский отчёт и обновлены его INDEX/LATEST.\n\nEAX archive: **ARCHIVED / VERIFIED**."
+}
