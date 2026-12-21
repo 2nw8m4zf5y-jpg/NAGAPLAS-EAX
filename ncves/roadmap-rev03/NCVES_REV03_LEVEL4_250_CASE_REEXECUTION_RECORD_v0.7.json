@@ -1,0 +1,56 @@
+{
+  "schema_revision": "NCVES-REV03-LEVEL4-250-CASE-REEXECUTION-RECORD-0.7",
+  "record_id": "NCVES-REV03-L4-250-REEXEC-007",
+  "mission_id": "NCVES-L4-AUDIT017-FULL-REMEDIATION-001",
+  "created_utc": "2026-12-21T14:30:00Z",
+  "status": "ENGINEERING_GATES_PASS_ON_EXACT_SHA_AUDITOR_EXECUTION_REQUIRED_LEVEL4_NOT_COMPLETE",
+  "predecessor_record": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_LEVEL4_250_CASE_REEXECUTION_RECORD_v0.6.json",
+    "blob_sha": "3fb33c10fbb330a9da13d0c170daa6cf6d56f156"
+  },
+  "exact_sha": "09cabca32c3d6fd8ca6ae8260a2df2125af96fb1",
+  "branch": "engineering/ncves-l4-dep01-oracle-fail-closed-20261220",
+  "pull_request": {
+    "number": 214,
+    "state": "OPEN",
+    "draft": true,
+    "merged": false
+  },
+  "evidence_record_path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_EVIDENCE_RECORD_RUN422_v0.1.json",
+  "evidence_record_blob_sha": "e92f40dd30ea32638079a13998956ed736cb935d",
+  "run_422": {
+    "run_id": 50800742102,
+    "run_number": 422,
+    "conclusion": "SUCCESS",
+    "sha": "09cabca32c3d6fd8ca6ae8260a2df2125af96fb1",
+    "python_tests": "286/286 PASS",
+    "registry_tests": "89/89 PASS",
+    "frozen_preflight": "250/250 PASS",
+    "level2": "250/250 PASS",
+    "level3": "250/250 PASS",
+    "source_pins": "84/84 VERIFIED",
+    "artifact_id": 17435769916,
+    "artifact_sha256": "91be969699cee07c441c4698a40d50c4b4f47bd281c1a68673c9fcaa6c872899"
+  },
+  "required_pr_validation": {
+    "run_id": 50800754179,
+    "run_number": 120,
+    "conclusion": "SUCCESS",
+    "sha": "09cabca32c3d6fd8ca6ae8260a2df2125af96fb1"
+  },
+  "all_250_authority_gate": "PASS",
+  "typed_execution_classes": {
+    "SUT_EXECUTED": 85,
+    "CONTROL_OBSERVED": 17,
+    "SOURCE_CAPTURE_ONLY": 148
+  },
+  "auditor_semantic_verdicts": 0,
+  "owner_acceptance": 0,
+  "trust_model": "BLOCKED_NO_VERIFIABLE_TRUST_ROOT",
+  "dep01_overall": "BLOCKED",
+  "non_claims": [
+    "NCVES Level 4 is not complete.",
+    "No semantic independent Auditor verdict is claimed.",
+    "No production trust root or external registry is provisioned."
+  ]
+}
