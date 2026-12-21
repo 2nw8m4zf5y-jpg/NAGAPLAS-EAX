@@ -560,3 +560,14 @@ This increment materially exercised the following canonical A–Z capabilities. 
 **Exact evidence:** EAX candidate SHA `c935410c5cf0ba8fb10248ada7882dc8f17c6b92`; Preflight Run #448 / `50837043978`; Required PR Validation #147 / `50837058455`; merge checkout SHA `755f0ead83a207a391c731d7ef1fab9ec5713c34`; artifact #17453910446 SHA-256 `68a74326f4bd0ecdca80fe48fbd3f0a394437bf6bc575da5cd6353ac6d470103`; individual baseline v0.3.
 
 **No A–Z state transition is claimed.** Counts remain DONE=24, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=277, NOT_APPLICABLE=0. H02/H03 remain BLOCKED.
+
+
+## Evidence batch — NCVES-L4-250-INDIVIDUAL-COMPLETION-001 / Run #454
+
+- Recorded UTC: 2026-12-21T18:55:00Z.
+- Scope: NCVES Rev0.3 Level 4 engineering evidence refresh; no product SUT implementation or A–Z package implementation was changed.
+- A–Z items exercised (not completed): D05, D06, D07, D08, E01, E02, E07, E08, E09, E13, E14, E15, E16, F03, F04, F06, F07, F12, G05, G06, G07, G08, G09, G12, G13, G14, G15, P01, P03, P04, P05, P06, P07, P08, P09, Q03, Q04, Q05, Q07, Q08, Q09, R01, R02, R03, R04, R05, R07, R08, R09, R10, R12, S01, S02, S03, S05, S06, S07, S08, S09, S10, T01, T02, T03, T04, T05, T06, T07, T08, T09, T10, U01, U02, U03, U08, U09, V01, V03, V05, V06, V07, V08, V09, V10, W03, W04, W06, W07, W08, W09, W10, X10, X12, X14, X15, Y01, Y02, Y03, Y04, Y05, Y06, Y07, Y08, Y09, Y10.
+- Evidence: EAX repository `2nw8m4zf5y-jpg/NAGAPLAS-EAX`, branch `engineering/ncves-l4-dep01-oracle-fail-closed-20261220`; evidence/handoff commit `433541124b66fd97d05b63b88b943c931f0c0775`; full preflight Run #454 / ID `50870079317` / exact checkout `c942dcadfafe4327556602abf0ae15fcaf0373b9`; Required PR Validation #157 / ID `50873461355` / merge checkout `8c2d6613bfd14b1728a119b33b832ff3d06b4398`; artifact #17468436348; SHA-256 `c67e6a468343c4f178cf3a40fdda740658ce8c8a925bd0317e9ec72533641708`; 250/250 case-evidence hashes and 250/250 fixture hashes independently rechecked.
+- State transitions in this batch: **0**. No A–Z item is promoted to DONE based solely on a single NCVES task; full item-specific acceptance conditions, fresh-session checks, dispatch, Native/Android build gates, independent audit or other required scope were not all established. Several item descriptions remain underspecified for closure.
+- Recomputed current state counts from all 306 rows: DONE 24; IMPLEMENTED_NOT_VERIFIED 2; BLOCKED 3; NOT_STARTED 277; NOT_APPLICABLE 0; total 306.
+- This is an append-only evidence refresh, not an item-state transition and not a claim that the 306-item program is complete.
