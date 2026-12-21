@@ -61,7 +61,7 @@ class RemainingSutCallCaptureTests(unittest.TestCase):
         self.assertEqual(value["implementation_authorization_state"], "NOT_AUTHORIZED")
         self.assertNotIsInstance(value["implementation_authorization_state"], dict)
 
-    def test_zero_argument_engine_calls_capture_referenced_global_inputs(self):
+    def test_zero_business_argument_engine_calls_capture_referenced_global_inputs(self):
         mapping = next(item for item in self.crosswalk["mappings"] if item["test_id"] == "NCVES-RM-AC-009")
         result = _adapter.run_method(mapping["method_selectors"][0])
         calls = [

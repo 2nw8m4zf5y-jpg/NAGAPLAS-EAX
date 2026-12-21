@@ -77,7 +77,12 @@ def _install_sut_call_capture(test_module:ModuleType)->tuple[list[dict[str,Any]]
                 arguments={"positional":_capture_value(args),"keyword":_capture_value(kwargs)}
             event={"call_index":index,"module":function.__module__,"function":function.__qualname__,
                    "arguments":arguments}
-            if not arguments:
+            if not any(name not in {"self","cls"} for name in arguments):
+                for receiver_name in ("self","cls"):
+                    receiver=arguments.get(receiver_name)
+                    receiver_state=getattr(receiver,"__dict__",None) if receiver is not None else None
+                    if isinstance(receiver_state,dict):
+                        event["receiver_state"]=_capture_value(receiver_state,key="receiver_state")
                 defaults=function.__defaults__
                 kwdefaults=function.__kwdefaults__
                 event["function_defaults"]=_capture_value(defaults) if defaults else None
