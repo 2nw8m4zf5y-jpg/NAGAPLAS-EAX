@@ -1,0 +1,173 @@
+{
+  "schema_revision": "NCVES-REV03-CI-EVIDENCE-RECORD-0.1",
+  "record_id": "NCVES-REV03-CI-EVIDENCE-RECORD-RUN454",
+  "mission_id": "NCVES-L4-250-INDIVIDUAL-COMPLETION-001",
+  "status": "ENGINEERING_PREAUDIT_PIPELINE_PASS_ON_EXACT_CHECKOUT; LEVEL4_BLOCKED_NOT_COMPLETE",
+  "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+  "branch": "engineering/ncves-l4-dep01-oracle-fail-closed-20261220",
+  "implementation_source_baseline_sha": "bcb50c93f5d592cfdffeabaedf3e912e7a04e01e",
+  "exact_preflight_checkout_sha": "c942dcadfafe4327556602abf0ae15fcaf0373b9",
+  "source_comparison": {
+    "from_sha": "bcb50c93f5d592cfdffeabaedf3e912e7a04e01e",
+    "to_sha": "c942dcadfafe4327556602abf0ae15fcaf0373b9",
+    "finding": "No ncves/engine or ncves/roadmap-rev03/adapters implementation source changed. Later commits changed workflow, execution manifests, documentation/evidence, and regression tests; these were exercised by Run 454.",
+    "implementation_source_changes": 0,
+    "regression_test_changes": "Present and re-executed",
+    "workflow_and_manifest_changes": "Present and re-executed"
+  },
+  "frozen_register": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json",
+    "revision": "0.3.2",
+    "blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+    "registered_test_ids": 250,
+    "unique_test_ids": 250,
+    "distinct_function_ids": 0,
+    "actual_item_kind": "TEST_CASE"
+  },
+  "active_manifest": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.10.json",
+    "revision": "4.10",
+    "blob_sha": "83eedac973a7c19a38ee864ccc40294a6fa461fa",
+    "predecessor_revision": "4.9",
+    "predecessor_blob_sha": "8bfba052aed1e226f751baf2839c49df8018660b",
+    "binding_count": 250,
+    "execution_class_counts": {
+      "SUT_EXECUTED": 85,
+      "CONTROL_OBSERVED": 17,
+      "SOURCE_CAPTURE_ONLY": 148
+    },
+    "bindings_preserved_from_predecessor": true
+  },
+  "preflight": {
+    "workflow": "NCVES Rev0.3 Automated Source Preflight",
+    "run_number": 454,
+    "run_id": 50870079317,
+    "job_id": 157014323516,
+    "attempt": 1,
+    "conclusion": "SUCCESS",
+    "exact_checkout_sha": "c942dcadfafe4327556602abf0ae15fcaf0373b9",
+    "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50870079317",
+    "python_regression": "302/302 PASS",
+    "registry_integration": "89/89 PASS",
+    "f022_adversarial": "31/31 PASS",
+    "frozen_preflight": "250/250 PASS",
+    "level2_replay": "250/250 PASS",
+    "level3_boundary": "250/250 PASS",
+    "source_pins": "85/85 VERIFIED (26 implementation, 19 regression-test, 40 execution-configuration entries)"
+  },
+  "required_pr_validation": {
+    "workflow": "NCVES Required PR Validation",
+    "run_number": 156,
+    "run_id": 50870092295,
+    "job_id": 157014367062,
+    "attempt": 1,
+    "conclusion": "SUCCESS",
+    "pr_number": 214,
+    "pr_head_sha": "c942dcadfafe4327556602abf0ae15fcaf0373b9",
+    "base_sha": "7c1ddf3eceb2375d8b1e3a5e5d7eb06810ebf143",
+    "actual_checkout_sha": "ec3f26578ad059c9118429248547df0b736e7deb",
+    "checkout_kind": "SYNTHETIC_PR_MERGE_COMMIT",
+    "checkout_description": "Merge c942dcadfafe4327556602abf0ae15fcaf0373b9 into 7c1ddf3eceb2375d8b1e3a5e5d7eb06810ebf143",
+    "python_regression": "302/302 PASS",
+    "registry_integration": "89/89 PASS",
+    "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50870092295"
+  },
+  "artifact": {
+    "artifact_id": 17468436348,
+    "name": "ncves-rev03-preflight-c942dcadfafe4327556602abf0ae15fcaf0373b9",
+    "entry_count": 829,
+    "size_bytes": 1872651,
+    "github_sha256": "c67e6a468343c4f178cf3a40fdda740658ce8c8a925bd0317e9ec72533641708",
+    "downloaded": true,
+    "independently_recomputed_sha256": "c67e6a468343c4f178cf3a40fdda740658ce8c8a925bd0317e9ec72533641708",
+    "digest_match": true,
+    "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50870079317/artifacts/17468436348"
+  },
+  "generated_reports": {
+    "automated_preflight": {
+      "path": "generated-preflight/NCVES_REV03_AUTOMATED_PREFLIGHT_REPORT_v0.5.json",
+      "sha256": "77cebb9f0e4f48d9cb4da8387d0694864e26c93d9e80e4dec55d3009e4d43769"
+    },
+    "functional_execution": {
+      "path": "generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json",
+      "sha256": "2c44fa68b6dc898dc8f9397d75929f86232adaef5125de5842fcd2284ec682dd"
+    },
+    "level2_replay": {
+      "path": "generated-preflight/NCVES_REV03_LEVEL2_REPLAY_REPORT_v0.1.json",
+      "sha256": "3727ddb2193b585ad4300d476f0491fa582a859333a4f778c0de22f57c3b3f1d"
+    },
+    "level3_boundary": {
+      "path": "generated-preflight/NCVES_REV03_LEVEL3_ORACLE_BOUNDARY_REPORT_v0.1.json",
+      "sha256": "19cc621a063a09c356ad5b98bf0171217b41ba343c795f4dd7993d256010a3a0"
+    },
+    "auditor_review_packet": {
+      "path": "generated-preflight/NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.6.json",
+      "sha256": "5f7d4e03e34fa2b6282ef3a96898ae7ee3088772685dae9b5acfca397fc91caf"
+    },
+    "locator_semantic_review": {
+      "path": "generated-preflight/NCVES_REV03_LOCATOR_SEMANTIC_REVIEW_v0.3.json",
+      "sha256": "e5ee3f7be26dae33a36d76841fe921aa74d5d3dce8b9b8b7ccf7d7801b7f4ef8"
+    },
+    "fixture_authority_manifest": {
+      "path": "generated-preflight/NCVES_REV03_FIXTURE_AUTHORITY_MANIFEST_v0.1.json",
+      "sha256": "4e978ddac2f16cf195a57d904ccba37105f987bb58826ee75ef808d60c328218"
+    }
+  },
+  "per_case_integrity": {
+    "case_evidence_files_present": 250,
+    "case_evidence_sha256_recomputed_and_matched": 250,
+    "fixture_files_present": 250,
+    "fixture_sha256_recomputed_and_matched": 250,
+    "missing_files": 0,
+    "hash_mismatches": 0,
+    "verification_method": "Downloaded Run #454 artifact ZIP; recomputed archive SHA-256, then independently recomputed each case evidence and fixture SHA-256 against the functional execution report."
+  },
+  "functional_disposition": {
+    "case_records": 250,
+    "SUT_EXECUTED": 85,
+    "executed_pending_independent_oracle": 84,
+    "CONTROL_OBSERVED": 17,
+    "SOURCE_CAPTURE_ONLY": 148,
+    "BLOCKED": 1,
+    "functional_pass_count": 0,
+    "functional_fail_count": 0
+  },
+  "locator_review": {
+    "claims": 17,
+    "content_integrity_checked": 17,
+    "independent_semantic_support_verified": 0,
+    "semantic_support_pending": 17
+  },
+  "fixture_readiness": {
+    "payloads_materialized": 250,
+    "missing_concrete_payloads": 0,
+    "invalid_payloads": 0,
+    "frozen_template_references": 82,
+    "resolved_template_references": 82
+  },
+  "authority_and_acceptance": {
+    "engineering_reference_oracles_registered": 1,
+    "engineering_reference_oracles_evaluated": 1,
+    "independent_auditor_oracles_authored": 0,
+    "independent_auditor_oracles_executed": 0,
+    "independent_auditor_oracles_verified": 0,
+    "independent_verdicts": 0,
+    "independently_accepted": 0,
+    "auditor_trust_root": "BLOCKED_NO_VERIFIABLE_TRUST_ROOT",
+    "auditor_evidence_errors": [
+      "protected Auditor trust root is not provisioned"
+    ],
+    "owner_acceptance": 0,
+    "dep01_overall": "BLOCKED",
+    "dep01_durable_persistence_reload": "NOT TESTED"
+  },
+  "non_claims": [
+    "250/250 preflight, Level-2 and Level-3 are engineering structural, replay and boundary results, not 250 independent semantic verdicts.",
+    "The 250 registered items are Test Cases, not 250 distinct software functions; no Function IDs are present and none are invented.",
+    "SUT_EXECUTED, CONTROL_OBSERVED and SOURCE_CAPTURE_ONLY remain distinct; 85 SUT_EXECUTED class records include one blocked DEP-01 case.",
+    "The 148 SOURCE_CAPTURE_ONLY cases are 138 NCGS obligations and 10 NCGS principles; their adapter captures source and an engineering atomization candidate but does not decide normative semantics.",
+    "The 17 CONTROL_OBSERVED cases are not independent semantic verdicts.",
+    "No independent Auditor or Owner acceptance is claimed; no trust root, private key, external registry or protected setting was created or changed.",
+    "DEP-01 transient function-return evidence does not establish durable persistence/reload or external Owner authority."
+  ]
+}
