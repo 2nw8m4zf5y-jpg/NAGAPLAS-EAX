@@ -1,0 +1,162 @@
+{
+  "schema_revision": "NCVES-REV03-AUDIT-FINDING-REMEDIATION-0.1",
+  "register_id": "NCVES-REV03-AUDIT017-FINDING-REMEDIATION",
+  "revision": "0.3",
+  "created_utc": "2026-12-21T11:43:02.806Z",
+  "mission_id": "NCVES-L4-AUDIT017-FULL-REMEDIATION-001",
+  "source_audit": {
+    "report_id": "NCVES-AUDIT-017",
+    "repository": "2nw8m4zf5y-jpg/Documents",
+    "path": "ncves отчеты/аудитор-для-инженера/reports/20261221T065837Z-017_NCVES_REPORT_024_INDEPENDENT_REVIEW.md",
+    "git_blob_sha": "ccc6a257fca5191059a543448dffb8ca5bf20835",
+    "previously_recorded_in_v0_1": "ccc6a257a8d7e9fbd10d4b8e4a0f1fce4e1b5b13"
+  },
+  "findings": [
+    {
+      "id": "AUD-016-F-001",
+      "severity": "HIGH",
+      "status": "OPEN_DOCUMENTS_MAIN_READBACK_PENDING",
+      "finding": "Engineer-to-Auditor report bridge in Documents was stale.",
+      "engineering_disposition": "NCVES-REPORT-027, INDEX.md and LATEST.md are committed and read back on Documents PR #12 branch. PR remains OPEN/DRAFT/NOT MERGED; Documents main still points to REPORT-022. PR base SHA is stale relative to live main, so no rebase or merge was performed.",
+      "evidence": {
+        "report_id": "NCVES-REPORT-027",
+        "report_path": "ncves отчеты/инженер-для-аудитора/reports/20261221T114139Z-027_NCVES_AUDIT017_LEVEL4_250CASE_REMEDIATION.md",
+        "report_blob_sha": "23010ae3624e57cd982e25aa0954f9188e0fb8d0",
+        "report_creation_commit": "0023bd6a6c5d97fabadfa07f4f819eed8facb4cb",
+        "index_blob_sha": "8eff0210845dae4608f96f4bba6d339b68a58b13",
+        "latest_blob_sha": "00be7ff0feed11c1c7e710e39471e3b29cda5ee9",
+        "documents_metadata_commit": "b7086b4198798f5f147e35078a2138218140787c",
+        "documents_branch_head": "b7086b4198798f5f147e35078a2138218140787c",
+        "documents_main_head": "e7d4cafd95c05fb92c5e0a0e0fd8913ccf53e4c6",
+        "documents_pr_base_sha": "5d5fbbc14e29de1a42ccd64293c5a2ae32e22716",
+        "documents_pr_number": 12,
+        "documents_pr_state": "OPEN_DRAFT_NOT_MERGED",
+        "source_audit_actual_blob_sha": "ccc6a257fca5191059a543448dffb8ca5bf20835"
+      },
+      "closure_criteria": [
+        "Owner-authorized merge of Documents PR #12 after base freshness is reconciled",
+        "Read back INDEX.md and LATEST.md from Documents main after merge",
+        "Verify exact main-branch blob SHAs point to NCVES-REPORT-027"
+      ],
+      "owner_action_required": true
+    },
+    {
+      "id": "AUD-016-F-002",
+      "severity": "MEDIUM",
+      "status": "ENGINEERING_CORRECTION_CI_VERIFIED_AUDITOR_PENDING",
+      "finding": "DEP-01 execution scope was too broadly labelled and adapter-derived decision provenance was not sufficiently separated.",
+      "engineering_disposition": "Manifest v2.99 uses structured execution_scope=GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS. The runner, fixture authority, Level-2 replay and Level-3 boundary require complete original cyclic-edge records returned and read back at the production SUT function boundary. Case decision and owner-authority assessment remain separate and are not represented as SUT outputs.",
+      "evidence": {
+        "candidate_sha": "ba5d18c079c405920a242b22c1a7cc75abaf8127",
+        "manifest_path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.99.json",
+        "manifest_blob_sha": "aedb50c9d1c24c2b43e3b15b1ec02dd94f8c3dd1",
+        "preflight_run": 417,
+        "preflight_run_id": 50790721505,
+        "required_pr_validation": 106,
+        "required_pr_validation_run_id": 50790728980,
+        "required_pr_validation_head_sha": "ba5d18c079c405920a242b22c1a7cc75abaf8127",
+        "artifact_id": 17433880007,
+        "artifact_sha256": "84ef79d5d0c0cc84c748b7916a920890cf7cb8bdf45b51901d62fbaa02f9f66d",
+        "source_pins": "83/83",
+        "python_regression": "285/285",
+        "registry_integration": "89/89",
+        "level2": "250/250",
+        "level3": "250/250",
+        "report_path": "ncves отчеты/инженер-для-аудитора/reports/20261221T114139Z-027_NCVES_AUDIT017_LEVEL4_250CASE_REMEDIATION.md",
+        "report_blob_sha": "23010ae3624e57cd982e25aa0954f9188e0fb8d0",
+        "source_audit_blob_sha": "ccc6a257fca5191059a543448dffb8ca5bf20835"
+      },
+      "closure_criteria": [
+        "Independent Auditor re-fetches the exact candidate and manifest",
+        "Independent Auditor replays Level-2/Level-3 and challenges the structured scope and original-edge record propagation",
+        "Independent Auditor issues an explicit finding verdict"
+      ],
+      "owner_action_required": false
+    },
+    {
+      "id": "AUD-022-F-001",
+      "severity": "NOT_SPECIFIED_IN_AUDIT_REPORT",
+      "status": "ENGINEERING_CORRECTION_CI_VERIFIED_AUDITOR_PENDING",
+      "finding": "Full original-edge record preservation was not demonstrated at the production SUT boundary.",
+      "engineering_disposition": "The production SUT boundary now returns complete original cyclic-edge records carried in the graph edges. The adapter exposes the original raw records, normalized original records, observed edge IDs and canonical read-back preservation flag. The Engineering reference oracle independently checks the returned records against the frozen fixture. Exact-SHA tests cover dropped/reversed/duplicate edges, tampered original records, malformed input, empty graphs, parallel edges, and 1,500-node chain/cycle cases. Overall DEP-01 remains BLOCKED because owner authority is not externally authenticated. Durable persistence is not claimed.",
+      "evidence": {
+        "candidate_sha": "ba5d18c079c405920a242b22c1a7cc75abaf8127",
+        "manifest_revision": "2.99",
+        "manifest_path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.99.json",
+        "manifest_blob_sha": "aedb50c9d1c24c2b43e3b15b1ec02dd94f8c3dd1",
+        "execution_scope": "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS",
+        "original_edge_preservation_status": "ENGINEERING_REFERENCE_VERIFIED_AT_FUNCTION_RETURN_BOUNDARY",
+        "original_edges_verified": true,
+        "observed_edge_ids_verified": true,
+        "graph_verdict": "PASS",
+        "overall_dep01_decision": "BLOCKED",
+        "owner_authority_authenticated": false,
+        "durable_persistence": "NOT_TESTED",
+        "preflight_run": 417,
+        "preflight_run_id": 50790721505,
+        "required_pr_validation": 106,
+        "required_pr_validation_run_id": 50790728980,
+        "artifact_id": 17433880007,
+        "artifact_sha256": "84ef79d5d0c0cc84c748b7916a920890cf7cb8bdf45b51901d62fbaa02f9f66d",
+        "source_pins": "83/83",
+        "python_regression": "285/285",
+        "f022_adversarial_api": "31/31",
+        "randomized_differential_graphs": 120,
+        "level2": "250/250",
+        "level3": "250/250",
+        "evidence_record_path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_EVIDENCE_RECORD_RUN417_v0.1.json",
+        "evidence_record_blob_sha": "fa95bc149114e6921267295ede7a8f70a6e19c66",
+        "oracle_matrix_path": "ncves/roadmap-rev03/NCVES_REV03_DEP01_ORACLE_INDEPENDENCE_MATRIX_v0.2.md",
+        "oracle_matrix_blob_sha": "954dd5d564dac33fb213267778b7ed272cfd0a7c",
+        "handoff_path": "ncves/roadmap-rev03/NCVES_REV03_ENGINEERING_TO_AUDITOR_HANDOFF_v4.6.md",
+        "handoff_blob_sha": "c147ffd54695a9147ad3d4b23f81fce6b6d8e1c3",
+        "report_path": "ncves отчеты/инженер-для-аудитора/reports/20261221T114139Z-027_NCVES_AUDIT017_LEVEL4_250CASE_REMEDIATION.md",
+        "report_blob_sha": "23010ae3624e57cd982e25aa0954f9188e0fb8d0"
+      },
+      "closure_criteria": [
+        "Independent Auditor re-fetches the exact candidate and artifact and verifies the production function-return boundary carries complete original cyclic-edge records without mutation or loss",
+        "Independent Auditor independently challenges dropped, reversed, duplicate, parallel, malformed, empty and large-graph cases and issues an explicit finding verdict",
+        "Any durable persistence claim must be separately tested; it is not part of this engineering closure claim"
+      ],
+      "owner_action_required": false
+    }
+  ],
+  "acceptance": {
+    "independent_semantic_acceptance": "0/250",
+    "locator_semantic_support": "0/17",
+    "owner_acceptance": "NOT_GRANTED",
+    "level4": "BLOCKED_NOT_COMPLETE"
+  },
+  "separate_blockers": [
+    {
+      "id": "F-023",
+      "status": "PARTIAL_ACTIVE_RULESET_30025420; REQUIRED_STATUS_CHECK_AND_LAST_PUSH_APPROVAL_ENABLED; CODEOWNER_REVIEW_DISABLED; NOT_CLOSED",
+      "note": "Live EAX main readback at 65627f204275f984e2b133f7a7e912062b7a4a4c: required status check and Last Push Approval enabled; Code Owner Review disabled; no CODEOWNERS file; strict checks false; no negative main enforcement test; no settings changed."
+    }
+  ],
+  "change_history": [
+    {
+      "revision": "0.1",
+      "created_utc": "2026-12-21T07:33:10.698Z",
+      "source": "NCVES-L4-AUDIT017-FULL-REMEDIATION-001",
+      "reason": "Register the three independent Auditor findings with exact engineering evidence and explicit non-closure criteria."
+    },
+    {
+      "revision": "0.2",
+      "created_utc": "2026-12-21T09:50:00Z",
+      "source": "NCVES-L4-AUDIT017-FULL-REMEDIATION-001 live-state reconciliation",
+      "reason": "Correct the source Auditor report blob SHA using live GitHub readback; update AUD-016-F-001 to REPORT-026 publication and refresh AUD-022 Run411 evidence without changing any finding closure status.",
+      "predecessor_blob_sha": "2aad8cf51dc895e56e177ad8db57d4bcfc22f23f"
+    },
+    {
+      "revision": "0.3",
+      "created_utc": "2026-12-21T11:43:02.806Z",
+      "source": "NCVES-L4-AUDIT017-FULL-REMEDIATION-001 final exact-SHA engineering pass",
+      "reason": "Record Run417/manifest v2.99 evidence, correct DEP-01 scope to include complete original cyclic-edge records at the production function-return boundary, update AUD-016-F-001 to REPORT-027 branch readback, and preserve independent Auditor/trust-root/owner-acceptance blockers."
+    }
+  ],
+  "predecessor": {
+    "path": "ncves/roadmap-rev03/records/NCVES_REV03_AUDIT017_FINDING_REMEDIATION_REGISTER_v0.2.json",
+    "blob_sha": "bc84ee579bbe3ea7e2c9b20bb285031e729fd928"
+  }
+}
