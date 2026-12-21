@@ -302,7 +302,7 @@ def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|No
    raise ValueError("adapter must return a non-empty structured observation")
   validate_execution_classification(manifest_class,observation)
   expected_observation=expected_observation_projection(tid,fixture["expected_observation"])
-  if tid=="NCVES-RM-DEP-01" and observation.get("original_edge_preservation_status")!="NOT_VERIFIED":
+  if tid=="NCVES-RM-DEP-01" and (not isinstance(observation.get("adapter_assessment"),dict) or observation["adapter_assessment"].get("original_edge_preservation_status")!="NOT_VERIFIED"):
    raise ValueError("DEP-01 original-edge preservation must remain explicitly NOT_VERIFIED")
   validate_expected_observation(expected_observation,observation)
   case_decision=observation.get("case_decision")
