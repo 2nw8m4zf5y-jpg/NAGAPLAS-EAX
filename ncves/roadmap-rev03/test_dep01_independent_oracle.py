@@ -69,6 +69,9 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         self.assertEqual(result["authority_gaps"], ["OWNER_AUTHORITY_NOT_AUTHENTICATED"])
         self.assertEqual(result["errors"], [])
         self.assertNotIn("original_edges", observation)
+        self.assertEqual(observation["execution_scope"], "GRAPH_PROJECTION_ONLY")
+        self.assertNotIn("case_decision", observation)
+        self.assertNotIn("disposition", observation)
         self.assertNotIn("observed_edge_ids", observation)
         self.assertNotIn("original_edges_preserved", observation)
 
@@ -106,7 +109,7 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
 
     def test_single_missing_cyclic_edge_output_is_rejected(self):
         record, fixture, observation = valid_inputs()
-        observation["cyclic_edge_ids"].pop()
+        observation["sut_outputs"]["cyclic_edge_ids"].pop()
         self.assert_oracle_failure(record, fixture, observation, "SUT_CYCLIC_EDGE_IDS_MISMATCH")
 
     def test_reversed_edge_direction_in_input_is_rejected(self):
@@ -160,7 +163,7 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
 
     def test_correct_scc_does_not_mask_unverified_original_record_provenance(self):
         record, fixture, observation = valid_inputs()
-        self.assertEqual(observation["strongly_connected_components"], [["A", "B"]])
+        self.assertEqual(observation["sut_outputs"]["strongly_connected_components"], [["A", "B"]])
         result = verify_dep01(record, fixture, observation)
         self.assertEqual(result["graph_verdict"], "PASS")
         self.assertEqual(result["original_edge_preservation_status"], "NOT_VERIFIED")
@@ -178,7 +181,7 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
 
     def test_cyclic_edge_ids_must_match_the_independent_cycle_result(self):
         record, fixture, observation = valid_inputs()
-        observation["cyclic_edge_ids"][0] = "UNKNOWN-EDGE"
+        observation["sut_outputs"]["cyclic_edge_ids"][0] = "UNKNOWN-EDGE"
         self.assert_oracle_failure(record, fixture, observation, "SUT_CYCLIC_EDGE_IDS_MISMATCH")
 
     def test_malformed_graph_returns_fail_closed_without_key_error(self):
@@ -195,8 +198,8 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         record, fixture, _ = valid_inputs()
         with patch("adapters.dep01.cyclic_edges", return_value=[]):
             observation = observe_dep01(record, fixture)
-        self.assertEqual(observation["strongly_connected_components"], [["A", "B"]])
-        self.assertEqual(observation["cyclic_edge_ids"], [])
+        self.assertEqual(observation["sut_outputs"]["strongly_connected_components"], [["A", "B"]])
+        self.assertEqual(observation["sut_outputs"]["cyclic_edge_ids"], [])
         self.assert_oracle_failure(
             record, fixture, observation, "SUT_CYCLIC_EDGE_IDS_MISMATCH"
         )
@@ -206,8 +209,8 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         one_edge = [{"id": "NCVES-DEP-01-EDGE-A-TO-B"}]
         with patch("adapters.dep01.cyclic_edges", return_value=one_edge):
             observation = observe_dep01(record, fixture)
-        self.assertEqual(observation["strongly_connected_components"], [["A", "B"]])
-        self.assertEqual(observation["cyclic_edge_ids"], ["NCVES-DEP-01-EDGE-A-TO-B"])
+        self.assertEqual(observation["sut_outputs"]["strongly_connected_components"], [["A", "B"]])
+        self.assertEqual(observation["sut_outputs"]["cyclic_edge_ids"], ["NCVES-DEP-01-EDGE-A-TO-B"])
         self.assert_oracle_failure(
             record, fixture, observation, "SUT_CYCLIC_EDGE_IDS_MISMATCH"
         )
@@ -217,7 +220,7 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         forged_edge = [{"id": "UNREGISTERED-SUT-EDGE"}]
         with patch("adapters.dep01.cyclic_edges", return_value=forged_edge):
             observation = observe_dep01(record, fixture)
-        self.assertEqual(observation["cyclic_edge_ids"], ["UNREGISTERED-SUT-EDGE"])
+        self.assertEqual(observation["sut_outputs"]["cyclic_edge_ids"], ["UNREGISTERED-SUT-EDGE"])
         self.assert_oracle_failure(
             record, fixture, observation, "SUT_CYCLIC_EDGE_IDS_MISMATCH"
         )
@@ -226,7 +229,7 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         record, fixture, _ = valid_inputs()
         with patch("adapters.dep01.strongly_connected_components", return_value=[]):
             observation = observe_dep01(record, fixture)
-        self.assertEqual(observation["strongly_connected_components"], [])
+        self.assertEqual(observation["sut_outputs"]["strongly_connected_components"], [])
         self.assert_oracle_failure(
             record, fixture, observation, "SUT_SCC_DIFFERS_FROM_INDEPENDENT_ORACLE"
         )
@@ -234,9 +237,12 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
     def test_sut_boundary_never_promotes_graph_projection_to_full_record_preservation(self):
         record, fixture, _ = valid_inputs()
         observation = observe_dep01(record, fixture)
-        self.assertEqual(observation["strongly_connected_components"], [["A", "B"]])
-        self.assertEqual(observation["original_edge_preservation_status"], "NOT_VERIFIED")
+        self.assertEqual(observation["sut_outputs"]["strongly_connected_components"], [["A", "B"]])
+        self.assertEqual(observation["adapter_assessment"]["original_edge_preservation_status"], "NOT_VERIFIED")
         self.assertNotIn("original_edges", observation)
+        self.assertEqual(observation["execution_scope"], "GRAPH_PROJECTION_ONLY")
+        self.assertNotIn("case_decision", observation)
+        self.assertNotIn("disposition", observation)
         self.assertNotIn("observed_edge_ids", observation)
         self.assertNotIn("original_edges_preserved", observation)
         result = verify_dep01(record, fixture, observation)
