@@ -2,6 +2,7 @@ import unittest
 from github_oidc_context import HostContextCapability, validate_report_context_binding
 from verify_level2_artifact_replay import (
     compare_expected_subset,
+    expected_observation_projection,
     git_blob_sha,
     validate_manifest_identity,
     validate_fixture_authority_binding,
@@ -12,6 +13,18 @@ from verify_level2_artifact_replay import (
 )
 
 class Level2ExpectedObservationReplayTests(unittest.TestCase):
+    def test_dep01_replay_projection_excludes_only_unobservable_original_record_claims(self):
+        expected = {
+            "cycle_present": True,
+            "original_edges": [{"relation_id": "edge"}],
+            "observed_edge_ids": ["edge"],
+            "original_edges_preserved": True,
+        }
+        projected = expected_observation_projection("NCVES-RM-DEP-01", expected)
+        self.assertEqual(projected, {"cycle_present": True})
+        self.assertEqual(len(expected), 4)
+        self.assertIs(expected_observation_projection("NCVES-RM-DEP-02", expected), expected)
+
     def test_git_blob_sha_uses_exact_git_blob_framing(self):
         data = b"test\n"
         self.assertEqual(git_blob_sha(data), "9daeafb9864cf43055ae93beb0afd6c7d144bfa4")

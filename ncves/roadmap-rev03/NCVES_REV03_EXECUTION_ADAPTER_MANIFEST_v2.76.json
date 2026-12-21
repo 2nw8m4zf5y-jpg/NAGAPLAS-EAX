@@ -2609,7 +2609,7 @@
     "blob_sha": "ba7e25f22ce9c1bc2493dd58f8ea2dea0d2ef0e4",
     "revision": "2.75"
   },
-  "revision_reason": "Correct DEP-01 observation scope: production SUT exposes graph/SCC and cyclic-edge projections but no complete original-edge record output or persisted record. Remove fixture-echo claims, mark original-edge preservation NOT_VERIFIED, retain graph-result and Owner-authority gates, and pin the successor adapter/oracle/tests/preflight workflow. Correct first CI regression findings: remove obsolete observed_edge_ids requirement, assert only graph outputs, and migrate active-manifest consumer tests to v2.76. Align DEP-01 mutation assertions with actual fail-closed oracle error taxonomy observed in Run 50729571128. Add a narrowly scoped expected-observation projection for DEP-01: preserve the frozen fixture unchanged while excluding only its unsupported original-edge-record claims from SUT output comparison, and require explicit NOT_VERIFIED status. Align test doubles with the explicit DEP-01 NOT_VERIFIED contract and assert strict-edge graph semantics rather than expecting metadata validator behavior that the production adapter does not provide.",
+  "revision_reason": "Correct DEP-01 observation scope: production SUT exposes graph/SCC and cyclic-edge projections but no complete original-edge record output or persisted record. Remove fixture-echo claims, mark original-edge preservation NOT_VERIFIED, retain graph-result and Owner-authority gates, and pin the successor adapter/oracle/tests/preflight workflow. Correct first CI regression findings: remove obsolete observed_edge_ids requirement, assert only graph outputs, and migrate active-manifest consumer tests to v2.76. Align DEP-01 mutation assertions with actual fail-closed oracle error taxonomy observed in Run 50729571128. Add a narrowly scoped expected-observation projection for DEP-01: preserve the frozen fixture unchanged while excluding only its unsupported original-edge-record claims from SUT output comparison, and require explicit NOT_VERIFIED status. Align test doubles with the explicit DEP-01 NOT_VERIFIED contract and assert strict-edge graph semantics rather than expecting metadata validator behavior that the production adapter does not provide. Apply the same explicit DEP-01 original-record observability limit in the independent Level-2 replay, so the frozen fixture remains unchanged while replay verifies graph outputs and NOT_VERIFIED status.",
   "execution_classification_version": "1.1",
   "execution_class_counts": {
     "SUT_EXECUTED": 85,
@@ -2644,7 +2644,8 @@
     "ncves/roadmap-rev03/NCVES_REV03_AUDITOR_LIFECYCLE_SCHEMA_v0.1.json": "c041a1bc8e3e6f03555834e4725fc3cbaed1dd7e",
     "ncves/roadmap-rev03/NCVES_REV03_AUDITOR_LIFECYCLE_SCHEMA_v0.2.json": "dc186a9f88991bef01a38e78df5ee82bc6f22d60",
     "ncves/roadmap-rev03/fixture_authority.py": "c62c3b41a52365f86f6ebac97f62bb403b65d66b",
-    "ncves/roadmap-rev03/github_oidc_context.py": "fbc7353419c149ccdec53b06807800977caa9a32"
+    "ncves/roadmap-rev03/github_oidc_context.py": "fbc7353419c149ccdec53b06807800977caa9a32",
+    "ncves/roadmap-rev03/verify_level2_artifact_replay.py": "a83c1a1fccf6c54cf82c3611b71e4978f08cf2a4"
   },
   "regression_test_source_pins": {
     "ncves/roadmap-rev03/test_functional_runner.py": "174eb3c28b860cf8dd3e5bd5a1c9df1b029006c7",
@@ -2657,7 +2658,7 @@
     "ncves/roadmap-rev03/test_dep_blocker_fixtures.py": "8d9439abfb5a974149375f2e6e56b000db7906bf",
     "ncves/roadmap-rev03/dep01_independent_oracle.py": "cf2e952ff3e006309e7c5709417d493d3efc4dd1",
     "ncves/tests/test_candidate_register_integrity.py": "577d9b5e883d87dfb7feade73d98ce439c9a05e2",
-    "ncves/roadmap-rev03/test_level2_artifact_replay.py": "773217f4cb856039657f15c9c5ae4e9309bb478e",
+    "ncves/roadmap-rev03/test_level2_artifact_replay.py": "4930b02b0ecd518b1fc0ee9a31f1c1a16c6bb742",
     "ncves/roadmap-rev03/test_level3_oracle_boundary.py": "ba37006d3f83d9cbf11742f9c7642066b3716fcd",
     "ncves/roadmap-rev03/test_auditor_provenance.py": "51e16927604beb55f412b6004c5dcb0fa17a802c",
     "ncves/roadmap-rev03/test_fixture_authority.py": "c15fafbcee053b91b7397b2abf861502453e74d6",

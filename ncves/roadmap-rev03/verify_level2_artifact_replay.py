@@ -116,6 +116,17 @@ def validate_manifest_identity(report: dict[str, Any], manifest_bytes: bytes,
 def canonical_json(value: Any) -> bytes:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
 
+DEP01_UNOBSERVABLE_EXPECTED_FIELDS = frozenset({"original_edges", "observed_edge_ids", "original_edges_preserved"})
+
+def expected_observation_projection(test_id: str, expected: dict[str, Any]) -> dict[str, Any]:
+    """Independently exclude only unsupported DEP-01 original-record claims from replay."""
+    if test_id != "NCVES-RM-DEP-01":
+        return expected
+    if not isinstance(expected, dict):
+        raise ValueError("DEP-01 expected observation must be an object")
+    return {key: value for key, value in expected.items() if key not in DEP01_UNOBSERVABLE_EXPECTED_FIELDS}
+
+
 def compare_expected_subset(expected: Any, actual: Any, path: str = "$") -> list[str]:
     """Independent strict recursive subset comparator; arrays retain exact length and order."""
     if isinstance(expected, dict):
@@ -289,6 +300,12 @@ def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path
             if not isinstance(expected, dict):
                 case_errors.append("fixture expected_observation is not an object")
             else:
+                if test_id == "NCVES-RM-DEP-01":
+                    if observation.get("original_edge_preservation_status") != "NOT_VERIFIED":
+                        case_errors.append("DEP-01 original-edge preservation is not explicitly NOT_VERIFIED")
+                    if any(field in observation for field in DEP01_UNOBSERVABLE_EXPECTED_FIELDS):
+                        case_errors.append("DEP-01 observation contains unsupported original-edge record claims")
+                    expected = expected_observation_projection(test_id, expected)
                 case_errors.extend(compare_expected_subset(expected, observation))
             if case_class in ("CONTROL_OBSERVED", "SOURCE_CAPTURE_ONLY"):
                 if observation.get("semantic_verdict") != "NOT_ISSUED":
