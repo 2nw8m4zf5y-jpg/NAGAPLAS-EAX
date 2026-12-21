@@ -1,4 +1,4 @@
-"""Fail-closed tests for the DEP-01 engineering reference oracle."""
+"""Fail-closed DEP-01 graph tests with an explicit original-record observability limit."""
 from __future__ import annotations
 
 from copy import deepcopy
@@ -7,11 +7,7 @@ from pathlib import Path
 import unittest
 
 from adapters.dep01 import observe_dep01
-from dep01_independent_oracle import (
-    OWNER_DECISION_BLOB_SHA,
-    evaluate_dep01_graph,
-    verify_dep01,
-)
+from dep01_independent_oracle import evaluate_dep01_graph, verify_dep01
 
 FIXTURE_PATH = Path(__file__).resolve().parent / "fixtures" / "dependencies" / "NCVES-RM-DEP-01.json"
 
@@ -25,6 +21,16 @@ def valid_inputs():
 
 class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
     def assert_oracle_failure(self, record, fixture, observation, *expected_errors):
+        result = verify_dep01(record, fixture, observation)
+        self.assertEqual(result["decision"], "FAIL")
+        for expected_error in expected_errors:
+            self.assertIn(expected_error, result["errors"])
+        return result
+
+    def assert_fixture_mutation_rejected(self, mutate, *expected_errors):
+        record, fixture, _ = valid_inputs()
+        mutate(fixture["payload"])
+        observation = observe_dep01(record, fixture)
         result = verify_dep01(record, fixture, observation)
         self.assertEqual(result["decision"], "FAIL")
         for expected_error in expected_errors:
@@ -52,13 +58,17 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
             result["independence_scope"],
             "ALGORITHMIC_ONLY; NOT ROLE-INDEPENDENT OR OWNER-AUTHORITY-AUTHENTICATED",
         )
-        self.assertTrue(result["original_edges_verified"])
-        self.assertTrue(result["observed_edge_ids_verified"])
+        self.assertFalse(result["original_edges_verified"])
+        self.assertFalse(result["observed_edge_ids_verified"])
+        self.assertEqual(result["original_edge_preservation_status"], "NOT_VERIFIED")
         self.assertTrue(result["cyclic_edge_ids_verified"])
         self.assertTrue(result["owner_decision_content_verified"])
         self.assertFalse(result["owner_authority_authenticated"])
         self.assertEqual(result["authority_gaps"], ["OWNER_AUTHORITY_NOT_AUTHENTICATED"])
         self.assertEqual(result["errors"], [])
+        self.assertNotIn("original_edges", observation)
+        self.assertNotIn("observed_edge_ids", observation)
+        self.assertNotIn("original_edges_preserved", observation)
 
     def test_fixture_cannot_self_assert_authenticated_owner_authority(self):
         record, fixture, observation = valid_inputs()
@@ -77,113 +87,95 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         self.assertIn("OWNER_DECISION_RECORD_BLOB_MISMATCH", result["errors"])
         self.assertFalse(result["owner_authority_authenticated"])
 
-    def test_complete_loss_of_original_edges_is_rejected(self):
+    def test_original_edge_preservation_is_explicitly_not_verified(self):
         record, fixture, observation = valid_inputs()
-        observation["original_edges"] = []
+        result = verify_dep01(record, fixture, observation)
+        self.assertEqual(result["graph_verdict"], "PASS")
+        self.assertEqual(result["decision"], "BLOCKED")
+        self.assertEqual(result["original_edge_preservation_status"], "NOT_VERIFIED")
+        self.assertFalse(result["original_edges_verified"])
+
+    def test_fabricated_original_edge_observation_claim_is_rejected(self):
+        record, fixture, observation = valid_inputs()
+        observation["original_edges"] = deepcopy(fixture["payload"]["edges"])
         self.assert_oracle_failure(
-            record, fixture, observation,
-            "SUT_ORIGINAL_EDGE_COUNT_MISMATCH",
-            "SUT_ORIGINAL_EDGE_ID_SET_MISMATCH",
-            "METADATA_PASS_CONTRADICTS_OBSERVED_EDGE_DATA",
+            record, fixture, observation, "UNSUPPORTED_ORIGINAL_EDGE_OBSERVATION_CLAIM"
         )
 
-    def test_single_original_edge_deletion_is_rejected(self):
+    def test_single_missing_cyclic_edge_output_is_rejected(self):
         record, fixture, observation = valid_inputs()
-        observation["original_edges"].pop()
-        self.assert_oracle_failure(record, fixture, observation, "SUT_ORIGINAL_EDGE_COUNT_MISMATCH")
+        observation["cyclic_edge_ids"].pop()
+        self.assert_oracle_failure(record, fixture, observation, "SUT_CYCLIC_EDGE_IDS_MISMATCH")
 
-    def test_reversed_edge_direction_is_rejected(self):
-        record, fixture, observation = valid_inputs()
-        observation["original_edges"][0]["source"], observation["original_edges"][0]["target"] = (
-            observation["original_edges"][0]["target"],
-            observation["original_edges"][0]["source"],
+    def test_reversed_edge_direction_in_input_is_rejected(self):
+        def mutate(payload):
+            edge = payload["edges"][0]
+            edge["source"]["node_id"], edge["target"]["node_id"] = (
+                edge["target"]["node_id"], edge["source"]["node_id"]
+            )
+        self.assert_fixture_mutation_rejected(mutate, "FROZEN_INPUT_EDGE_SET_MISMATCH")
+
+    def test_relation_type_mutation_in_input_is_rejected(self):
+        self.assert_fixture_mutation_rejected(
+            lambda payload: payload["edges"][0].update(relation_type="INFORMS"),
+            "FROZEN_INPUT_EDGE_SET_MISMATCH",
         )
-        self.assert_oracle_failure(record, fixture, observation, "SUT_ORIGINAL_EDGE_CONTENT_MISMATCH")
 
-    def test_relation_type_mutation_is_rejected(self):
-        record, fixture, observation = valid_inputs()
-        observation["original_edges"][0]["relation_type"] = "INFORMS"
-        self.assert_oracle_failure(record, fixture, observation, "SUT_ORIGINAL_EDGE_CONTENT_MISMATCH")
+    def test_dependency_class_mutation_in_input_is_rejected(self):
+        self.assert_fixture_mutation_rejected(
+            lambda payload: payload["edges"][0].update(dependency_class="OPTIONAL_RELATIONSHIP"),
+            "FROZEN_INPUT_EDGE_SET_MISMATCH",
+        )
 
-    def test_dependency_class_mutation_is_rejected(self):
-        record, fixture, observation = valid_inputs()
-        observation["original_edges"][0]["dependency_class"] = "OPTIONAL_RELATIONSHIP"
-        self.assert_oracle_failure(record, fixture, observation, "SUT_ORIGINAL_EDGE_CONTENT_MISMATCH")
+    def test_strict_prerequisite_mutation_in_input_is_rejected(self):
+        self.assert_fixture_mutation_rejected(
+            lambda payload: payload["edges"][0].update(strict_prerequisite=False),
+            "FROZEN_INPUT_EDGE_SET_MISMATCH",
+        )
 
-    def test_strict_prerequisite_mutation_is_rejected(self):
-        record, fixture, observation = valid_inputs()
-        observation["original_edges"][0]["strict_prerequisite"] = False
-        self.assert_oracle_failure(record, fixture, observation, "SUT_ORIGINAL_EDGE_CONTENT_MISMATCH")
-
-    def test_edge_id_substitution_is_rejected(self):
-        record, fixture, observation = valid_inputs()
-        observation["original_edges"][0]["relation_id"] = "UNREGISTERED-EDGE-ID"
-        self.assert_oracle_failure(record, fixture, observation, "SUT_ORIGINAL_EDGE_ID_SET_MISMATCH")
+    def test_edge_id_substitution_in_input_is_rejected(self):
+        self.assert_fixture_mutation_rejected(
+            lambda payload: payload["edges"][0].update(relation_id="UNREGISTERED-EDGE-ID"),
+            "FROZEN_INPUT_EDGE_SET_MISMATCH",
+        )
 
     def test_unknown_edge_insertion_is_rejected(self):
-        record, fixture, observation = valid_inputs()
-        unknown = deepcopy(observation["original_edges"][0])
-        unknown["relation_id"] = "UNKNOWN-EDGE"
-        observation["original_edges"].append(unknown)
-        self.assert_oracle_failure(
-            record, fixture, observation,
-            "SUT_ORIGINAL_EDGE_COUNT_MISMATCH",
-            "SUT_ORIGINAL_EDGE_ID_SET_MISMATCH",
-        )
+        def mutate(payload):
+            unknown = deepcopy(payload["edges"][0])
+            unknown["relation_id"] = "UNKNOWN-EDGE"
+            payload["edges"].append(unknown)
+        self.assert_fixture_mutation_rejected(mutate, "FROZEN_INPUT_EDGE_SET_MISMATCH")
 
     def test_duplicate_edge_insertion_is_rejected(self):
-        record, fixture, observation = valid_inputs()
-        observation["original_edges"].append(deepcopy(observation["original_edges"][0]))
-        self.assert_oracle_failure(
-            record, fixture, observation,
-            "SUT_ORIGINAL_EDGE_COUNT_MISMATCH",
-            "SUT_ORIGINAL_EDGE_DUPLICATE_ID",
-        )
+        def mutate(payload):
+            payload["edges"].append(deepcopy(payload["edges"][0]))
+        self.assert_fixture_mutation_rejected(mutate, "FROZEN_INPUT_EDGE_SET_MISMATCH")
 
-    def test_missing_original_edges_field_is_rejected(self):
-        record, fixture, observation = valid_inputs()
-        observation.pop("original_edges")
-        self.assert_oracle_failure(record, fixture, observation, "SUT_ORIGINAL_EDGES_NOT_A_LIST")
+    def test_missing_input_edge_is_rejected(self):
+        def mutate(payload):
+            payload["edges"].pop()
+        self.assert_fixture_mutation_rejected(mutate, "FROZEN_INPUT_EDGE_SET_MISMATCH")
 
-    def test_correct_scc_does_not_mask_an_incorrect_edge_set(self):
+    def test_correct_scc_does_not_mask_unverified_original_record_provenance(self):
         record, fixture, observation = valid_inputs()
-        observation["original_edges"][0]["target"] = "C"
         self.assertEqual(observation["strongly_connected_components"], [["A", "B"]])
-        result = self.assert_oracle_failure(
-            record, fixture, observation,
-            "SUT_ORIGINAL_EDGE_CONTENT_MISMATCH",
-        )
-        self.assertEqual(result["graph_verdict"], "FAIL")
+        result = verify_dep01(record, fixture, observation)
+        self.assertEqual(result["graph_verdict"], "PASS")
+        self.assertEqual(result["original_edge_preservation_status"], "NOT_VERIFIED")
+        self.assertEqual(result["decision"], "BLOCKED")
 
     def test_metadata_pass_cannot_override_invalid_edge_content(self):
-        record, fixture, observation = valid_inputs()
-        observation["original_edges"][0]["relation_type"] = "INFORMS"
-        observation["metadata_validation"]["decision"] = "PASS"
-        self.assert_oracle_failure(
-            record, fixture, observation,
-            "SUT_ORIGINAL_EDGE_CONTENT_MISMATCH",
-            "METADATA_PASS_CONTRADICTS_OBSERVED_EDGE_DATA",
+        def mutate(payload):
+            payload["edges"][0]["relation_type"] = "INFORMS"
+        result = self.assert_fixture_mutation_rejected(
+            mutate, "FROZEN_INPUT_EDGE_SET_MISMATCH", "SUT_EDGE_METADATA_VALIDATION_FAILED"
         )
-
-    def test_observed_edge_ids_must_match_the_original_edge_set(self):
-        record, fixture, observation = valid_inputs()
-        observation["observed_edge_ids"][0] = "UNKNOWN-EDGE"
-        self.assert_oracle_failure(record, fixture, observation, "SUT_OBSERVED_EDGE_IDS_MISMATCH")
+        self.assertEqual(result["graph_verdict"], "FAIL")
 
     def test_cyclic_edge_ids_must_match_the_independent_cycle_result(self):
         record, fixture, observation = valid_inputs()
         observation["cyclic_edge_ids"][0] = "UNKNOWN-EDGE"
         self.assert_oracle_failure(record, fixture, observation, "SUT_CYCLIC_EDGE_IDS_MISMATCH")
-
-    def test_frozen_fixture_edges_cannot_be_changed_with_a_matching_sut_observation(self):
-        record, fixture, observation = valid_inputs()
-        fixture["payload"]["edges"][0]["target"]["node_id"] = "C"
-        observation["original_edges"][0]["target"] = "C"
-        result = self.assert_oracle_failure(
-            record, fixture, observation,
-            "FROZEN_INPUT_EDGE_SET_MISMATCH",
-        )
-        self.assertEqual(result["graph_verdict"], "FAIL")
 
     def test_malformed_graph_returns_fail_closed_without_key_error(self):
         record, fixture, observation = valid_inputs()

@@ -25,26 +25,6 @@ def observe_dep01(record: dict[str, Any], fixture: dict[str, Any]) -> dict[str, 
     nodes = {node for edge in graph_edges for node in (edge["source_node"], edge["target_node"])}
     components = strongly_connected_components(nodes, graph_edges)
     cyclic = cyclic_edges(graph_edges)
-    original_edges = [
-        {
-            "relation_id": edge["relation_id"],
-            "source": edge["source"]["node_id"],
-            "target": edge["target"]["node_id"],
-            "relation_type": edge["relation_type"],
-            "dependency_class": edge["dependency_class"],
-            "strict_prerequisite": edge["strict_prerequisite"],
-            "owner": edge["owner"],
-            "owner_authority": edge["owner_authority"],
-            "decision_record_id": edge["decision_record_id"],
-            "rationale": edge["rationale"],
-            "source_locator": deepcopy(edge["source_locator"]),
-            "exit_condition": edge["exit_condition"],
-            "source_revision": edge["source"]["revision"],
-            "target_revision": edge["target"]["revision"],
-        }
-        for edge in raw_edges
-    ]
-    original_ids = [edge["relation_id"] for edge in raw_edges]
     cyclic_ids = [edge["id"] for edge in cyclic]
 
     owner_record_path = Path(__file__).resolve().parents[1] / "NCVES-REV033-OWNER-DECISION-RECORD-003.md"
@@ -112,9 +92,8 @@ def observe_dep01(record: dict[str, Any], fixture: dict[str, Any]) -> dict[str, 
         "strongly_connected_components": components,
         "cycle_present": bool(components),
         "cyclic_edge_ids": cyclic_ids,
-        "original_edges": original_edges,
-        "observed_edge_ids": original_ids,
-        "original_edges_preserved": cyclic_ids == sorted(original_ids),
+        "original_edge_preservation_status": "NOT_VERIFIED",
+        "original_edge_preservation_reason": "The production dependency graph API returns SCC and cyclic-edge projections only; it does not return or persist complete source edge records.",
         "metadata_validation": metadata_validation,
         "scope_limit": payload.get("scope_limit"),
         "edge_deletion_permitted": False,

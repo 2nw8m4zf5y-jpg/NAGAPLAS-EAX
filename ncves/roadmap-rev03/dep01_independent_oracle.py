@@ -189,74 +189,13 @@ def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: d
     if graph["verdict"] != "PASS":
         graph_errors.append("INDEPENDENT_GRAPH_EXPECTATION_FAILED")
 
-    payload_edges = payload.get("edges")
-    payload_ids: list[str] = []
-    expected_observation_edges: dict[str, dict[str, Any]] = {}
-    if not isinstance(payload_edges, list):
-        graph_errors.append("FROZEN_INPUT_EDGE_LIST_INVALID")
-        payload_edges = []
-    else:
-        semantics = [_edge_semantics(edge) for edge in payload_edges]
-        if (
-            len(payload_edges) != len(EXPECTED_EDGE_SEMANTICS)
-            or any(item is None for item in semantics)
-            or Counter(semantics) != Counter(EXPECTED_EDGE_SEMANTICS)
-        ):
-            graph_errors.append("FROZEN_INPUT_EDGE_SET_MISMATCH")
-
-        for edge in payload_edges:
-            if not isinstance(edge, dict):
-                continue
-            relation_id = edge.get("relation_id")
-            if not isinstance(relation_id, str) or not relation_id:
-                graph_errors.append("FROZEN_INPUT_EDGE_ID_INVALID")
-                continue
-            payload_ids.append(relation_id)
-            try:
-                expected_observation_edges[relation_id] = _normalise_input_edge(edge)
-            except (KeyError, TypeError, ValueError):
-                graph_errors.append("FROZEN_INPUT_EDGE_REQUIRED_FIELD_MISSING")
-
-        if len(payload_ids) != len(payload_edges) or len(payload_ids) != len(set(payload_ids)):
-            graph_errors.append("FROZEN_INPUT_EDGE_IDS_NOT_UNIQUE")
-
-    observed_edges = observation.get("original_edges") if isinstance(observation, dict) else None
-    original_edge_errors: list[str] = []
-    if not isinstance(observed_edges, list):
-        original_edge_errors.append("SUT_ORIGINAL_EDGES_NOT_A_LIST")
-    else:
-        if len(observed_edges) != len(payload_edges):
-            original_edge_errors.append("SUT_ORIGINAL_EDGE_COUNT_MISMATCH")
-
-        observed_ids = [
-            edge.get("relation_id")
-            for edge in observed_edges
-            if isinstance(edge, dict) and isinstance(edge.get("relation_id"), str) and edge.get("relation_id")
-        ]
-        if len(observed_ids) != len(observed_edges):
-            original_edge_errors.append("SUT_ORIGINAL_EDGE_ID_INVALID")
-        if len(observed_ids) != len(set(observed_ids)):
-            original_edge_errors.append("SUT_ORIGINAL_EDGE_DUPLICATE_ID")
-        if set(observed_ids) != set(payload_ids):
-            original_edge_errors.append("SUT_ORIGINAL_EDGE_ID_SET_MISMATCH")
-
-        observed_by_id = {
-            edge["relation_id"]: edge
-            for edge in observed_edges
-            if isinstance(edge, dict) and isinstance(edge.get("relation_id"), str) and edge.get("relation_id")
-        }
-        for relation_id in set(payload_ids) & set(observed_by_id):
-            expected_edge = expected_observation_edges.get(relation_id)
-            if expected_edge is None or _canonical(observed_by_id[relation_id]) != _canonical(expected_edge):
-                original_edge_errors.append("SUT_ORIGINAL_EDGE_CONTENT_MISMATCH")
-                break
-
-    graph_errors.extend(original_edge_errors)
-    if isinstance(observation, dict) and observation.get("original_edges_preserved") is not True:
-        graph_errors.append("SUT_ORIGINAL_EDGE_PRESERVATION_FLAG_FALSE")
-
-    if not isinstance(observation, dict):
-        observation = {}
+    original_edge_preservation_status = observation.get("original_edge_preservation_status") if isinstance(observation, dict) else None
+    if original_edge_preservation_status != "NOT_VERIFIED":
+        graph_errors.append("ORIGINAL_EDGE_PRESERVATION_STATUS_NOT_EXPLICIT")
+    if isinstance(observation, dict) and any(
+        field in observation for field in ("original_edges", "observed_edge_ids", "original_edges_preserved")
+    ):
+        graph_errors.append("UNSUPPORTED_ORIGINAL_EDGE_OBSERVATION_CLAIM")
 
     if observation.get("strongly_connected_components") != graph["expected_scc"]:
         graph_errors.append("SUT_SCC_DIFFERS_FROM_INDEPENDENT_ORACLE")
@@ -283,7 +222,6 @@ def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: d
         graph_errors.append("SUT_CYCLIC_EDGE_IDS_MISMATCH")
 
     metadata = observation.get("metadata_validation", {})
-    metadata_is_pass = isinstance(metadata, dict) and metadata.get("decision") == "PASS"
     if not isinstance(metadata, dict):
         graph_errors.append("SUT_EDGE_METADATA_INVALID")
         metadata = {}
@@ -295,8 +233,6 @@ def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: d
         graph_errors.append("SUT_EDGE_METADATA_ISSUES_PRESENT")
     if metadata.get("authorized_mapping") != EXPECTED_AUTHORIZED_MAPPING:
         graph_errors.append("SUT_EDGE_METADATA_MAPPING_MISMATCH")
-    if metadata_is_pass and original_edge_errors:
-        graph_errors.append("METADATA_PASS_CONTRADICTS_OBSERVED_EDGE_DATA")
 
     if observation.get("edge_deletion_permitted") is not False:
         graph_errors.append("EDGE_DELETION_PERMISSION_NOT_DENIED")
@@ -344,7 +280,7 @@ def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: d
         rationale = "Graph, observed edge content, metadata or pinned owner-decision content comparison failed: " + ", ".join(errors)
     else:
         decision_result = "BLOCKED"
-        rationale = "Graph and exact observed edge content match the pinned synthetic input and owner-decision content, but owner identity/authority is not authenticated by an external trust source. Overall decision remains BLOCKED; this engineering reference cannot issue acceptance."
+        rationale = "The independently computed graph result matches the synthetic fixture and owner-decision content, but complete original-edge record preservation is NOT VERIFIED because the production SUT exposes no such output or persisted record; Owner authority is also not externally authenticated. Overall decision remains BLOCKED."
 
     return {
         "oracle_id": "NCVES-DEP-01-INDEPENDENT-GRAPH-AND-AUTHORITY-ORACLE-001",
@@ -356,8 +292,9 @@ def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: d
         "expected_scc": graph["expected_scc"],
         "actual_cyclic_edge_ids": graph["actual_cyclic_edge_ids"],
         "expected_cyclic_edge_ids": graph["actual_cyclic_edge_ids"],
-        "original_edges_verified": not original_edge_errors,
-        "observed_edge_ids_verified": "SUT_OBSERVED_EDGE_IDS_MISMATCH" not in graph_errors,
+        "original_edges_verified": False,
+        "observed_edge_ids_verified": False,
+        "original_edge_preservation_status": original_edge_preservation_status,
         "cyclic_edge_ids_verified": "SUT_CYCLIC_EDGE_IDS_MISMATCH" not in graph_errors,
         "owner_decision_blob_sha": owner_sha,
         "oracle_type": "ENGINEERING_REFERENCE_ORACLE",
