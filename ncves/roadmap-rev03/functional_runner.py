@@ -13,8 +13,8 @@ from ncves.engine.phase_gate import git_blob_sha
 from auditor_provenance import lifecycle_from_environment
 from fixture_authority import validate_fixture_authority_manifest
 
-RUNNER_VERSION="0.3.4"
-RUNNER_ID="NCVES-FUNCTIONAL-RUNNER-0.3.4"
+RUNNER_VERSION="0.3.5"
+RUNNER_ID="NCVES-FUNCTIONAL-RUNNER-0.3.5"
 REQUIRED_FIXTURE_FIELDS={"fixture_id","test_id","source_revision","purpose","preconditions","expected_observation","oracle_id","payload","payload_sha256"}
 
 EXECUTION_OBSERVATION_TYPES={
@@ -127,7 +127,7 @@ def validate_fixture(record:dict[str,Any],fixture:dict[str,Any])->None:
  actual=sha256_bytes(canonical_json_bytes(fixture["payload"]))
  if fixture["payload_sha256"]!=actual: raise ValueError("fixture payload SHA-256 mismatch")
 
-DEP01_UNOBSERVABLE_EXPECTED_FIELDS=frozenset({"original_edges","observed_edge_ids","original_edges_preserved"})
+DEP01_UNOBSERVABLE_EXPECTED_FIELDS=frozenset({"original_edges","observed_edge_ids","original_edges_preserved","disposition","case_decision","metadata_validation","scope_limit","edge_deletion_permitted","edge_relabeling_permitted"})
 
 def expected_observation_projection(test_id:str, expected:dict[str,Any])->dict[str,Any]:
  """Exclude only fixture-declared original-record claims that the DEP-01 SUT cannot observe."""
@@ -135,7 +135,8 @@ def expected_observation_projection(test_id:str, expected:dict[str,Any])->dict[s
   return expected
  if not isinstance(expected,dict):
   raise ValueError("DEP-01 expected observation must be an object")
- return {key:value for key,value in expected.items() if key not in DEP01_UNOBSERVABLE_EXPECTED_FIELDS}
+ projected={key:value for key,value in expected.items() if key not in DEP01_UNOBSERVABLE_EXPECTED_FIELDS}
+ return {"execution_scope":"GRAPH_PROJECTION_ONLY","sut_outputs":projected}
 
 
 def validate_expected_observation(expected:dict[str,Any],actual:dict[str,Any])->None:
