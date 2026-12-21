@@ -1,7 +1,15 @@
 """SUT adapter for the frozen synthetic NCVES DEP-01 scenario."""
 from __future__ import annotations
 
+import atexit
+import hashlib
 import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import uuid
 from copy import deepcopy
 from pathlib import Path
 from typing import Any
@@ -13,6 +21,135 @@ _DEP01_OWNER_DECISION_BLOB_SHA = "73a920f2729572bf9a59a829b7b83ae72703a522"
 _DEP01_SOURCE_ID = "SRC-NCVES-REV03"
 _DEP01_SOURCE_BLOB_SHA = "26466bc925c9cf2a4781671024bd00344413a4fe"
 _DEP01_EXECUTION_SCOPE = "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"
+_REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
+_DEFAULT_EVIDENCE_ROOT = Path(tempfile.mkdtemp(prefix="ncves-dep01-test-evidence-"))
+atexit.register(shutil.rmtree, str(_DEFAULT_EVIDENCE_ROOT), ignore_errors=True)
+
+
+def _persist_and_reload_original_edge_records(
+    records: list[dict[str, Any]],
+    execution_context: dict[str, Any] | None,
+) -> dict[str, Any]:
+    context = execution_context if isinstance(execution_context, dict) else {}
+    configured_root = context.get("evidence_root")
+    evidence_root = (
+        Path(configured_root).resolve()
+        if isinstance(configured_root, str) and configured_root
+        else _DEFAULT_EVIDENCE_ROOT / uuid.uuid4().hex
+    )
+    evidence_root.mkdir(parents=True, exist_ok=True)
+    storage_root = evidence_root / "dep01-persistence"
+    storage_root.mkdir(parents=True, exist_ok=True)
+    database_path = storage_root / "dependency-graph.sqlite3"
+
+    records_digest = hashlib.sha256(_canonical(records).encode("utf-8")).hexdigest()
+    graph_id = f"NCVES-RM-DEP-01:{records_digest}"
+    input_path = storage_root / f"writer-input-{uuid.uuid4().hex}.json"
+    input_bytes = _canonical({"graph_id": graph_id, "records": records}).encode("utf-8")
+    with input_path.open("xb") as stream:
+        stream.write(input_bytes)
+        stream.flush()
+        os.fsync(stream.fileno())
+
+    writer = subprocess.run(
+        [
+            sys.executable, "-m", "ncves.engine.dependency_store",
+            "write", "--db", str(database_path), "--input", str(input_path),
+        ],
+        cwd=str(_REPOSITORY_ROOT),
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    base = {
+        "storage_boundary": "NCVES_DEPENDENCY_GRAPH_SQLITE_SNAPSHOT_V1",
+        "database_path_absolute": str(database_path.resolve()),
+        "database_path_relative": str(database_path.relative_to(evidence_root)),
+        "graph_id": graph_id,
+        "schema_version": 1,
+        "record_count": len(records),
+        "database_size_bytes": database_path.stat().st_size if database_path.is_file() else None,
+        "writer_process_terminated_before_reload": True,
+        "readback_exact_match": False,
+        "readback_records": None,
+    }
+    if writer.returncode != 0:
+        return {
+            **base,
+            "writer_process_id": None,
+            "reader_process_id": None,
+            "writer_exit_code": writer.returncode,
+            "reader_exit_code": None,
+            "payload_sha256": None,
+            "status": "PERSISTENCE_WRITE_FAILED",
+            "error": writer.stderr.strip(),
+        }
+    try:
+        writer_result = json.loads(writer.stdout)
+    except json.JSONDecodeError:
+        return {
+            **base,
+            "writer_process_id": None,
+            "reader_process_id": None,
+            "writer_exit_code": writer.returncode,
+            "reader_exit_code": None,
+            "payload_sha256": None,
+            "status": "PERSISTENCE_WRITER_OUTPUT_INVALID",
+            "error": "writer did not return valid JSON",
+        }
+
+    # The writer subprocess has exited before a separate process opens the database.
+    reader = subprocess.run(
+        [
+            sys.executable, "-m", "ncves.engine.dependency_store",
+            "read", "--db", str(database_path), "--graph-id", graph_id,
+        ],
+        cwd=str(_REPOSITORY_ROOT),
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    if reader.returncode != 0:
+        return {
+            **base,
+            "writer_process_id": writer_result.get("writer_pid"),
+            "reader_process_id": None,
+            "writer_exit_code": writer.returncode,
+            "reader_exit_code": reader.returncode,
+            "payload_sha256": writer_result.get("payload_sha256"),
+            "status": "PERSISTENCE_RELOAD_FAILED",
+            "error": reader.stderr.strip(),
+        }
+    try:
+        reader_result = json.loads(reader.stdout)
+    except json.JSONDecodeError:
+        return {
+            **base,
+            "writer_process_id": writer_result.get("writer_pid"),
+            "reader_process_id": None,
+            "writer_exit_code": writer.returncode,
+            "reader_exit_code": reader.returncode,
+            "payload_sha256": writer_result.get("payload_sha256"),
+            "status": "PERSISTENCE_READER_OUTPUT_INVALID",
+            "error": "reader did not return valid JSON",
+        }
+    exact_match = _canonical(reader_result.get("records")) == _canonical(records)
+    return {
+        **base,
+        "schema_version": reader_result.get("schema_version"),
+        "record_count": reader_result.get("record_count"),
+        "payload_sha256": reader_result.get("payload_sha256"),
+        "database_size_bytes": reader_result.get("database_size_bytes"),
+        "writer_process_id": writer_result.get("writer_pid"),
+        "reader_process_id": reader_result.get("reader_pid"),
+        "writer_exit_code": writer.returncode,
+        "reader_exit_code": reader.returncode,
+        "readback_exact_match": exact_match,
+        "readback_records": reader_result.get("records"),
+        "status": "PERSISTED_AND_RELOADED" if exact_match else "PERSISTENCE_READBACK_MISMATCH",
+    }
 
 
 def _canonical(value: Any) -> str:
@@ -80,7 +217,11 @@ def _normalise_original_edge_record(edge: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def observe_dep01(record: dict[str, Any], fixture: dict[str, Any]) -> dict[str, Any]:
+def observe_dep01(
+    record: dict[str, Any],
+    fixture: dict[str, Any],
+    execution_context: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     if not isinstance(record, dict) or record.get("test_id") != "NCVES-RM-DEP-01":
         raise ValueError("DEP-01 adapter received a different test record")
     if not isinstance(fixture, dict) or not isinstance(fixture.get("payload"), dict):
@@ -103,6 +244,9 @@ def observe_dep01(record: dict[str, Any], fixture: dict[str, Any]) -> dict[str, 
     sut_input_records = deepcopy(raw_edges)
     cyclic_edge_records = cyclic_edges(sut_input_records)
     original_edge_records = cyclic_edge_records
+    persistence_observation = _persist_and_reload_original_edge_records(
+        original_edge_records, execution_context
+    )
     cyclic_ids = [
         edge.get("relation_id", edge.get("id"))
         for edge in cyclic_edge_records
@@ -212,6 +356,7 @@ def observe_dep01(record: dict[str, Any], fixture: dict[str, Any]) -> dict[str, 
             "strongly_connected_components": components,
             "original_edge_records": original_edge_records,
         },
+        "persistence_observation": persistence_observation,
         "adapter_assessment": {
             "decision_origin": "NOT_EXPOSED_BY_PRODUCTION_SUT",
             "adapter_derived": {

@@ -4,6 +4,7 @@ from __future__ import annotations
 from copy import deepcopy
 import json
 import random
+import sqlite3
 from pathlib import Path
 import unittest
 from unittest.mock import patch
@@ -94,7 +95,7 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         self.assertIn("OWNER_DECISION_RECORD_BLOB_MISMATCH", result["errors"])
         self.assertFalse(result["owner_authority_authenticated"])
 
-    def test_original_edge_preservation_is_verified_at_return_boundary_not_durable(self):
+    def test_original_edge_preservation_and_durable_reload_are_verified_separately(self):
         record, fixture, observation = valid_inputs()
         result = verify_dep01(record, fixture, observation)
         self.assertEqual(result["graph_verdict"], "PASS")
@@ -102,7 +103,44 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         self.assertEqual(result["original_edge_preservation_status"], "ENGINEERING_REFERENCE_VERIFIED_AT_FUNCTION_RETURN_BOUNDARY")
         self.assertTrue(result["original_edges_verified"])
         self.assertTrue(result["observed_edge_ids_verified"])
-        self.assertIn("does not claim durable persistence", result["rationale"])
+        self.assertTrue(result["durable_persistence_verified"])
+        self.assertEqual(result["durable_persistence_status"], "ENGINEERING_REFERENCE_VERIFIED_ACROSS_PROCESS_RELOAD")
+        persistence = observation["persistence_observation"]
+        self.assertEqual(persistence["status"], "PERSISTED_AND_RELOADED")
+        self.assertTrue(persistence["writer_process_terminated_before_reload"])
+        self.assertNotEqual(persistence["writer_process_id"], persistence["reader_process_id"])
+        self.assertTrue(persistence["readback_exact_match"])
+
+    def test_oracle_rejects_tampered_persisted_snapshot_bytes(self):
+        record, fixture, observation = valid_inputs()
+        persistence = observation["persistence_observation"]
+        connection = sqlite3.connect(persistence["database_path_absolute"])
+        try:
+            connection.execute(
+                "UPDATE dependency_snapshots SET payload = ? WHERE graph_id = ?",
+                (sqlite3.Binary(b'{"tampered":true}'), persistence["graph_id"]),
+            )
+            connection.commit()
+        finally:
+            connection.close()
+        result = verify_dep01(record, fixture, observation)
+        self.assertEqual(result["decision"], "FAIL")
+        self.assertIn("PERSISTED_SNAPSHOT_SHA256_MISMATCH", result["persistence_errors"])
+
+    def test_oracle_rejects_missing_persisted_snapshot_database(self):
+        record, fixture, observation = valid_inputs()
+        Path(observation["persistence_observation"]["database_path_absolute"]).unlink()
+        result = verify_dep01(record, fixture, observation)
+        self.assertEqual(result["decision"], "FAIL")
+        self.assertIn("DURABLE_PERSISTENCE_DATABASE_MISSING", result["persistence_errors"])
+
+    def test_oracle_rejects_reused_writer_and_reader_process_identity(self):
+        record, fixture, observation = valid_inputs()
+        persistence = observation["persistence_observation"]
+        persistence["reader_process_id"] = persistence["writer_process_id"]
+        result = verify_dep01(record, fixture, observation)
+        self.assertEqual(result["decision"], "FAIL")
+        self.assertIn("PERSISTENCE_WRITER_READER_PROCESS_NOT_DISTINCT", result["persistence_errors"])
 
     def test_fabricated_original_edge_observation_claim_is_rejected(self):
         record, fixture, observation = valid_inputs()

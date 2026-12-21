@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sqlite3
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -191,6 +192,110 @@ def _normalise_original_edge_record(edge: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _verify_durable_persistence(
+    observation: dict[str, Any],
+    expected_records: list[dict[str, Any]],
+) -> list[str]:
+    """Independently inspect SQLite bytes after the adapter's writer process has exited."""
+    errors: list[str] = []
+    persisted = observation.get("persistence_observation") if isinstance(observation, dict) else None
+    if not isinstance(persisted, dict):
+        return ["DURABLE_PERSISTENCE_OBSERVATION_MISSING"]
+
+    database_value = persisted.get("database_path_absolute")
+    if not isinstance(database_value, str) or not database_value:
+        return ["DURABLE_PERSISTENCE_DATABASE_PATH_MISSING"]
+    database = Path(database_value).resolve()
+    if database.name != "dependency-graph.sqlite3" or database.parent.name != "dep01-persistence":
+        errors.append("DURABLE_PERSISTENCE_DATABASE_PATH_INVALID")
+    if not database.is_file():
+        return errors + ["DURABLE_PERSISTENCE_DATABASE_MISSING"]
+
+    relative_value = persisted.get("database_path_relative")
+    if (
+        not isinstance(relative_value, str)
+        or Path(relative_value).is_absolute()
+        or ".." in Path(relative_value).parts
+    ):
+        errors.append("DURABLE_PERSISTENCE_RELATIVE_PATH_INVALID")
+
+    graph_id = persisted.get("graph_id")
+    if not isinstance(graph_id, str) or not graph_id:
+        return errors + ["DURABLE_PERSISTENCE_GRAPH_ID_MISSING"]
+
+    connection = None
+    try:
+        connection = sqlite3.connect(f"file:{database.as_posix()}?mode=ro", uri=True, timeout=5.0)
+        quick_check = connection.execute("PRAGMA quick_check").fetchone()
+        if not quick_check or quick_check[0] != "ok":
+            errors.append("DURABLE_PERSISTENCE_SQLITE_INTEGRITY_FAILURE")
+        user_version = connection.execute("PRAGMA user_version").fetchone()[0]
+        if user_version != 1:
+            errors.append("DURABLE_PERSISTENCE_SCHEMA_VERSION_MISMATCH")
+        row = connection.execute(
+            "SELECT schema_version, record_count, payload, payload_sha256 "
+            "FROM dependency_snapshots WHERE graph_id = ?",
+            (graph_id,),
+        ).fetchone()
+        if row is None:
+            errors.append("DURABLE_PERSISTENCE_SNAPSHOT_NOT_FOUND")
+        else:
+            schema_version, record_count, raw_payload, expected_digest = row
+            payload = bytes(raw_payload)
+            actual_digest = hashlib.sha256(payload).hexdigest()
+            if actual_digest != expected_digest:
+                errors.append("PERSISTED_SNAPSHOT_SHA256_MISMATCH")
+            if persisted.get("payload_sha256") != actual_digest:
+                errors.append("PERSISTENCE_OBSERVATION_SHA256_MISMATCH")
+            if schema_version != 1 or persisted.get("schema_version") != 1:
+                errors.append("PERSISTED_SNAPSHOT_SCHEMA_VERSION_MISMATCH")
+            if record_count != len(expected_records) or persisted.get("record_count") != record_count:
+                errors.append("PERSISTED_SNAPSHOT_RECORD_COUNT_MISMATCH")
+            try:
+                decoded = json.loads(payload.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                decoded = None
+                errors.append("PERSISTED_SNAPSHOT_JSON_INVALID")
+            if isinstance(decoded, dict):
+                if set(decoded) != {"graph_id", "records", "schema_version"}:
+                    errors.append("PERSISTED_SNAPSHOT_ENVELOPE_INVALID")
+                if decoded.get("graph_id") != graph_id or decoded.get("schema_version") != 1:
+                    errors.append("PERSISTED_SNAPSHOT_IDENTITY_MISMATCH")
+                if _canonical(decoded) != payload.decode("utf-8"):
+                    errors.append("PERSISTED_SNAPSHOT_NOT_CANONICAL")
+                if _canonical(decoded.get("records")) != _canonical(expected_records):
+                    errors.append("PERSISTED_ORIGINAL_EDGE_RECORDS_MISMATCH")
+                if _canonical(persisted.get("readback_records")) != _canonical(decoded.get("records")):
+                    errors.append("PERSISTENCE_READER_OUTPUT_MISMATCH")
+            else:
+                errors.append("PERSISTED_SNAPSHOT_ENVELOPE_INVALID")
+        if persisted.get("database_size_bytes") != database.stat().st_size:
+            errors.append("PERSISTED_DATABASE_SIZE_MISMATCH")
+    except (OSError, sqlite3.Error, ValueError, TypeError) as exc:
+        errors.append("DURABLE_PERSISTENCE_READBACK_ERROR:" + type(exc).__name__)
+    finally:
+        if connection is not None:
+            connection.close()
+
+    writer_pid = persisted.get("writer_process_id")
+    reader_pid = persisted.get("reader_process_id")
+    if not isinstance(writer_pid, int) or writer_pid <= 0:
+        errors.append("PERSISTENCE_WRITER_PROCESS_ID_INVALID")
+    if not isinstance(reader_pid, int) or reader_pid <= 0:
+        errors.append("PERSISTENCE_READER_PROCESS_ID_INVALID")
+    if isinstance(writer_pid, int) and isinstance(reader_pid, int) and writer_pid == reader_pid:
+        errors.append("PERSISTENCE_WRITER_READER_PROCESS_NOT_DISTINCT")
+    if persisted.get("writer_exit_code") != 0 or persisted.get("reader_exit_code") != 0:
+        errors.append("PERSISTENCE_PROCESS_EXIT_FAILURE")
+    if persisted.get("writer_process_terminated_before_reload") is not True:
+        errors.append("PERSISTENCE_WRITER_NOT_TERMINATED_BEFORE_RELOAD")
+    if persisted.get("readback_exact_match") is not True:
+        errors.append("PERSISTENCE_READBACK_NOT_EXACT")
+    if persisted.get("status") != "PERSISTED_AND_RELOADED":
+        errors.append("PERSISTENCE_STATUS_NOT_COMPLETE")
+    return list(dict.fromkeys(errors))
+
+
 def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: dict[str, Any]) -> dict[str, Any]:
     """Independently verify graph semantics and exact cyclic-edge record carry-through."""
     graph_errors: list[str] = []
@@ -233,6 +338,7 @@ def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: d
         ],
         key=lambda edge: edge.get("relation_id", ""),
     )
+    persistence_errors = _verify_durable_persistence(observation, expected_raw_cyclic_edges)
     observed_raw_edges = sut_outputs.get("original_edge_records")
     raw_records_match = (
         isinstance(observed_raw_edges, list)
@@ -332,8 +438,9 @@ def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: d
     if payload.get("scope_limit") != "TEST_FIXTURE_ONLY_NOT_A_PRODUCTION_DEPENDENCY_ASSERTION":
         authority_errors.append("PRODUCTION_SCOPE_BOUNDARY_MISSING")
 
-    errors = list(dict.fromkeys(graph_errors + authority_errors))
+    errors = list(dict.fromkeys(graph_errors + persistence_errors + authority_errors))
     graph_verdict = "FAIL" if graph_errors else "PASS"
+    durable_persistence_verified = not persistence_errors
     owner_authority_authenticated = False
     authority_gaps = ["OWNER_AUTHORITY_NOT_AUTHENTICATED"]
     owner_decision_content_verified = not authority_errors
@@ -346,9 +453,10 @@ def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: d
     else:
         decision_result = "BLOCKED"
         rationale = (
-            "The algorithmically distinct Engineering reference oracle verifies the SCC and the exact original cyclic-edge "
-            "records at the production function-return boundary. This does not claim durable persistence or role-independent "
-            "Auditor verification. Overall decision remains BLOCKED because Owner authority is not externally authenticated."
+            "The algorithmically distinct Engineering reference oracle verifies the SCC, exact original cyclic-edge records, "
+            "and SQLite persistence/reload after the writer process exits. This is runner-local file-backed persistence, "
+            "not proof of replicated production storage or role-independent Auditor verification. Overall decision remains "
+            "BLOCKED because Owner authority is not externally authenticated."
         )
 
     return {
@@ -364,6 +472,9 @@ def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: d
         "original_edges_verified": original_edges_verified,
         "observed_edge_ids_verified": observed_edge_ids_verified,
         "original_edge_preservation_status": "ENGINEERING_REFERENCE_VERIFIED_AT_FUNCTION_RETURN_BOUNDARY" if original_edges_verified else "NOT_VERIFIED",
+        "durable_persistence_verified": durable_persistence_verified,
+        "durable_persistence_status": "ENGINEERING_REFERENCE_VERIFIED_ACROSS_PROCESS_RELOAD" if durable_persistence_verified else "NOT_VERIFIED",
+        "persistence_errors": persistence_errors,
         "sut_execution_scope": observation.get("execution_scope") if isinstance(observation, dict) else None,
         "decision_origin": "ENGINEERING_REFERENCE_ORACLE",
         "cyclic_edge_ids_verified": "SUT_CYCLIC_EDGE_IDS_MISMATCH" not in graph_errors,
@@ -378,7 +489,7 @@ def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: d
         "errors": errors,
         "common_mode_risks": [
             "The SUT and reference oracle consume the same source-pinned frozen fixture; the oracle independently pins the required edge identities, directions and dependency semantics.",
-            "The adapter carries the original record through the production cyclic-edge return boundary; no durable storage layer is exercised by this test.",
+            "The new SQLite snapshot is a runner-local file-backed boundary; this test does not prove replicated storage, host-loss recovery, or integration with the NAGAPLAS application database.",
             "The owner decision record is Git-blob-pinned but not cryptographically authenticated by an external trust source.",
             "The oracle uses pairwise graph reachability and does not import the production iterative Tarjan SCC implementation.",
         ],
