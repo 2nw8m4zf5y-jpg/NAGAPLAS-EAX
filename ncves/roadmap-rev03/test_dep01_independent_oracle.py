@@ -86,7 +86,7 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
 
     def test_mismatched_owner_decision_blob_is_a_hard_failure(self):
         record, fixture, observation = valid_inputs()
-        observation["metadata_validation"]["decision_record_blob_sha"] = "0" * 40
+        observation["adapter_assessment"]["metadata_validation"]["decision_record_blob_sha"] = "0" * 40
         result = verify_dep01(record, fixture, observation)
         self.assertEqual(result["decision"], "FAIL")
         self.assertIn("OWNER_DECISION_RECORD_BLOB_MISMATCH", result["errors"])
@@ -173,7 +173,7 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         record, fixture, _ = valid_inputs()
         fixture["payload"]["edges"][0]["relation_type"] = "INFORMS"
         observation = observe_dep01(record, fixture)
-        self.assertEqual(observation["metadata_validation"]["decision"], "PASS")
+        self.assertEqual(observation["adapter_assessment"]["metadata_validation"]["decision"], "PASS")
         result = verify_dep01(record, fixture, observation)
         self.assertEqual(result["decision"], "FAIL")
         self.assertEqual(result["graph_verdict"], "FAIL")
