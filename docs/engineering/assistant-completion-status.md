@@ -523,3 +523,16 @@ This correction supersedes the earlier appended statements in this file that des
 - H02 and H03 are present and BLOCKED, with their append-only NOT_STARTED → BLOCKED transitions dated 2026-12-20. No new A–Z state transition occurred in this current remediation turn.
 - The current AUDIT-017 work mapping contains 148 unique canonical IDs.
 - The imported baseline is available in this operational ledger. Fresh re-verification of the original release-file bytes is not claimed.
+
+
+## NCVES Level 4 — DEP-01 v3.3 and Run #434 continuation checkpoint (2026-12-21)
+
+- Work mapping only; no A–Z state transition is claimed.
+- Relevant canonical items exercised in this continuation: E01, E02, E13–E16; F02–F04, F07, F09, F12; G03, G05–G09, G12–G15; R02, R03, R07–R12; S01–S10; V01, V05–V10; W02–W10; X03–X07, X10, X11, X15.
+- Exact implementation SHA: `8579fb219aa1b6b366deb6fe49f1f84717da0c6a`; PR #214 remains OPEN / DRAFT / NOT MERGED.
+- DEP-01 v3.3 validates the delegated decision container type before field access and rejects missing/malformed decision identity and actor fields. Adversarial regressions are included in Python regression 289/289 PASS.
+- Run #433 failure is preserved as diagnostic evidence: two tests still referenced the v3.2 manifest path and therefore compared stale workflow blob pins. Successor commit synchronized both test references and exact blob pins.
+- Preflight Run #434 / 50804750197 and Required PR Validation #132 / 50804763254: SUCCESS on exact SHA `8579fb219aa1b6b366deb6fe49f1f84717da0c6a`. Python 289/289; registry 89/89; preflight 250/250; Level-2 250/250; Level-3 250/250; source pins 84/84.
+- Artifact #17439591070: 829 entries, 1,872,791 bytes; GitHub digest and downloaded ZIP digest both `854e41ca431b1b9b42ddef5f9154f86587d97a30719602053a2a1d03cf8b697f`.
+- Functional classes remain 85 SUT_EXECUTED, 17 CONTROL_OBSERVED, 148 SOURCE_CAPTURE_ONLY. Independent semantic verdicts remain 0/250. DEP-01 overall remains BLOCKED; durable graph persistence is NOT TESTED; production trust root is unavailable.
+- State counts remain unchanged: DONE=24, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=277, NOT_APPLICABLE=0; 306/306 IDs reconciled. This checkpoint does not convert test/CI execution into item acceptance.
