@@ -1,0 +1,118 @@
+{
+  "schema_version": "0.1.0",
+  "record_id": "NCVES-REV03-CI-EVIDENCE-RUN448",
+  "created_at": "2026-12-21T15:46:08.913Z",
+  "status": "PASS_EXACT_SHA / ARTIFACT_AND_250_CASE_HASHES_RECOMPUTED / LEVEL4_BLOCKED",
+  "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+  "branch": "engineering/ncves-l4-dep01-oracle-fail-closed-20261220",
+  "source_commit_sha": "c935410c5cf0ba8fb10248ada7882dc8f17c6b92",
+  "workflow": {
+    "name": "NCVES Rev0.3 Automated Source Preflight",
+    "run_number": 448,
+    "run_id": 50837043978,
+    "run_attempt": 1,
+    "job_id": 156898998028,
+    "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50837043978"
+  },
+  "required_pr_validation": {
+    "name": "NCVES Required PR Validation",
+    "run_number": 147,
+    "run_id": 50837058455,
+    "run_attempt": 1,
+    "job_id": 156899044144,
+    "head_sha": "c935410c5cf0ba8fb10248ada7882dc8f17c6b92",
+    "base_sha": "7c1ddf3eceb2375d8b1e3a5e5d7eb06810ebf143",
+    "merge_checkout_sha": "755f0ead83a207a391c731d7ef1fab9ec5713c34",
+    "conclusion": "SUCCESS"
+  },
+  "test_results": {
+    "python_regression": "292/292 PASS",
+    "registry_integration": "89/89 PASS",
+    "f022_adversarial_api": "31/31 PASS",
+    "preflight": "250/250 PASS",
+    "level2_replay": "250/250 PASS",
+    "level3_boundary": "250/250 PASS",
+    "source_pins": "84/84 VERIFIED"
+  },
+  "artifact": {
+    "id": 17453910446,
+    "name": "ncves-rev03-preflight-c935410c5cf0ba8fb10248ada7882dc8f17c6b92",
+    "size_bytes": 1873068,
+    "zip_entries": 829,
+    "sha256": "68a74326f4bd0ecdca80fe48fbd3f0a394437bf6bc575da5cd6353ac6d470103",
+    "downloaded": true,
+    "recomputed_sha256": "68a74326f4bd0ecdca80fe48fbd3f0a394437bf6bc575da5cd6353ac6d470103",
+    "github_digest_match": true
+  },
+  "reports": {
+    "functional": {
+      "path": "generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json",
+      "sha256": "804b055d5ffb269fd23b692475a26081585f7cf83291d1ee8a86d397672a74bf",
+      "git_blob_sha": "6e486a4d7675aca17622e0c31c09c206044f0fca",
+      "run_id": "ncves-88b005ef5aa246dd8b7170c54871706a"
+    },
+    "level2": {
+      "path": "generated-preflight/NCVES_REV03_LEVEL2_REPLAY_REPORT_v0.1.json",
+      "sha256": "42af50afe045a94565fc5580260475d0f7cbf2f8330f0389d8d208d6eea458e6",
+      "git_blob_sha": "31c4405a84e47ef8cf0335a991f53adbfe5782aa"
+    },
+    "level3": {
+      "path": "generated-preflight/NCVES_REV03_LEVEL3_ORACLE_BOUNDARY_REPORT_v0.1.json",
+      "sha256": "58c5077fc747c4d69bbb14e471293dc3e5e7c008181109ec103e3973a732fc7f",
+      "git_blob_sha": "e60e26b7e0e996d29fbb9f9b4776eb34fa85acc1"
+    },
+    "auditor_packet": {
+      "path": "generated-preflight/NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.6.json",
+      "sha256": "a4213d2f5d9532418371b2efe5d0c631f39dcccd3a9569083e5a6593364aa717",
+      "git_blob_sha": "fc6916b1117066d5bf78fc249fff6814ae6254e5"
+    }
+  },
+  "case_execution": {
+    "total": 250,
+    "unique_test_ids": 250,
+    "execution_class_counts": {
+      "SUT_EXECUTED": 85,
+      "CONTROL_OBSERVED": 17,
+      "SOURCE_CAPTURE_ONLY": 148
+    },
+    "dispositions": {
+      "EXECUTED_PENDING_INDEPENDENT_ORACLE": 84,
+      "CONTROL_OBSERVED_PENDING_ORACLE": 17,
+      "BLOCKED": 1,
+      "SOURCE_CAPTURE_ONLY": 148
+    },
+    "adapter_observations": 250,
+    "evidence_persisted": 250,
+    "oracle_registered": 1,
+    "oracle_evaluated": 1,
+    "independent_oracle_authored": 0,
+    "independent_oracle_executed": 0,
+    "independent_oracle_verified": 0,
+    "independent_verdicts": 0,
+    "owner_acceptance": 0,
+    "functional_pass": 0,
+    "functional_fail": 0,
+    "auditor_trust_model_status": "UNAVAILABLE_FAIL_CLOSED"
+  },
+  "integrity": {
+    "case_evidence_present": 250,
+    "case_evidence_sha256_recomputed_match": 250,
+    "fixtures_present": 250,
+    "fixture_sha256_recomputed_match": 250,
+    "missing": 0,
+    "mismatches": 0
+  },
+  "limitations": [
+    "250 frozen registry entries are Test IDs, not 250 distinct Function IDs; the frozen schema has no function_id field.",
+    "148 entries are SOURCE_CAPTURE_ONLY; no SUT execution is claimed.",
+    "17 entries are CONTROL_OBSERVED; they are not full SUT semantic verdicts.",
+    "84 SUT observations await independent Auditor oracles; one DEP-01 case remains BLOCKED.",
+    "The single registered oracle is an Engineering reference oracle, not an independent Auditor oracle.",
+    "Production Auditor trust root and separate evidence registry are not provisioned."
+  ],
+  "baseline_reference": {
+    "path": "ncves/roadmap-rev03/records/NCVES_REV03_LEVEL4_250_CASE_INDIVIDUAL_BASELINE_v0.3.json",
+    "git_blob_sha": "edb1784b3e6b17c791bafb3296d5f24f7915b5e2",
+    "revision": "0.3.0"
+  }
+}

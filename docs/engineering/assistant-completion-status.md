@@ -536,3 +536,27 @@ This correction supersedes the earlier appended statements in this file that des
 - Artifact #17439591070: 829 entries, 1,872,791 bytes; GitHub digest and downloaded ZIP digest both `854e41ca431b1b9b42ddef5f9154f86587d97a30719602053a2a1d03cf8b697f`.
 - Functional classes remain 85 SUT_EXECUTED, 17 CONTROL_OBSERVED, 148 SOURCE_CAPTURE_ONLY. Independent semantic verdicts remain 0/250. DEP-01 overall remains BLOCKED; durable graph persistence is NOT TESTED; production trust root is unavailable.
 - State counts remain unchanged: DONE=24, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=277, NOT_APPLICABLE=0; 306/306 IDs reconciled. This checkpoint does not convert test/CI execution into item acceptance.
+
+
+## NCVES Level 4 — 250-case individual baseline and Run #448 (2026-12-21)
+
+**Mapping status:** CURRENT WORK MAPPED / NO A–Z STATE TRANSITIONS / NO COMPLETION CLAIMS.
+
+This increment materially exercised the following canonical A–Z capabilities. This is evidence of use in this task, not a claim that the broader item acceptance criteria are complete.
+
+- **E — Repository inspection:** E01, E02, E07, E08, E09, E10, E13, E14, E15, E16.
+- **F — Git operations:** F01, F03, F06, F07, F12.
+- **G — Actions and artifacts:** G01, G04, G05, G06, G07, G08, G09, G12, G13, G14, G15.
+- **H — Workflow dispatch:** H01 checked in workflow YAML; H02/H03 remain BLOCKED because no connected dispatch action is exposed. Push-triggered CI is not workflow_dispatch.
+- **S — Evidence provenance:** S01–S10 exercised through exact source SHA, CI checkout SHA, logs, artifacts, hash recomputation, and explicit separation of fact/inference and engineering/auditor authority.
+- **T — Reporting:** T01, T02, T05, T06, T07, T08, T09, T10.
+- **U — Authorization:** U01, U02, U05, U08, U09; no main/protected branch, merge, ruleset, secret or release mutation.
+- **V — Truthful claims:** V01, V03, V05, V06, V07, V08, V09, V10.
+- **W — Adversarial review and evidence:** W02, W03, W04, W05, W06, W07, W08, W09, W10.
+- **X — Engineering lifecycle:** X03, X04, X07, X10, X11, X12, X15.
+- **Y — Continuity:** Y01, Y02, Y03, Y04, Y05, Y06, Y08, Y09, Y10.
+- **Z — End-to-end workflow:** Z01, Z03, Z04, Z05, Z07, Z08, Z11, Z12, Z14, Z15.
+
+**Exact evidence:** EAX candidate SHA `c935410c5cf0ba8fb10248ada7882dc8f17c6b92`; Preflight Run #448 / `50837043978`; Required PR Validation #147 / `50837058455`; merge checkout SHA `755f0ead83a207a391c731d7ef1fab9ec5713c34`; artifact #17453910446 SHA-256 `68a74326f4bd0ecdca80fe48fbd3f0a394437bf6bc575da5cd6353ac6d470103`; individual baseline v0.3.
+
+**No A–Z state transition is claimed.** Counts remain DONE=24, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=277, NOT_APPLICABLE=0. H02/H03 remain BLOCKED.
