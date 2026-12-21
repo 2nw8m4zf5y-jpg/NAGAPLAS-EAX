@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261221-ncves-level4-250-continuation-owner-0385",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261221-ncves-level4-250-0385",
+  "sequence": 385,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-21T12:10:00Z",
+  "previous_record_id": "rec-20261221-ncves-level4-ledger-final-correction-0384",
+  "previous_record_blob_sha": "bce95047f8a494fb5377457fa3e3259a50290a5c",
+  "content_format": "text/markdown",
+  "content": "1. Завершить DEP-01.\n2. Последовательно пройти все 250 функций на Level 4.\n3. При каждой ошибке исправлять причину и повторять проверки.\n4. Провести регрессионные и adversarial-тесты.\n5. Создать CI на итоговом SHA.\n6. Сформировать полный пакет доказательств.\n7. Только после этого передать независимому аудитору."
+}
