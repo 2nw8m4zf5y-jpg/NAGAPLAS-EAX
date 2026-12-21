@@ -127,6 +127,17 @@ def validate_fixture(record:dict[str,Any],fixture:dict[str,Any])->None:
  actual=sha256_bytes(canonical_json_bytes(fixture["payload"]))
  if fixture["payload_sha256"]!=actual: raise ValueError("fixture payload SHA-256 mismatch")
 
+DEP01_UNOBSERVABLE_EXPECTED_FIELDS=frozenset({"original_edges","observed_edge_ids","original_edges_preserved"})
+
+def expected_observation_projection(test_id:str, expected:dict[str,Any])->dict[str,Any]:
+ """Exclude only fixture-declared original-record claims that the DEP-01 SUT cannot observe."""
+ if test_id!="NCVES-RM-DEP-01":
+  return expected
+ if not isinstance(expected,dict):
+  raise ValueError("DEP-01 expected observation must be an object")
+ return {key:value for key,value in expected.items() if key not in DEP01_UNOBSERVABLE_EXPECTED_FIELDS}
+
+
 def validate_expected_observation(expected:dict[str,Any],actual:dict[str,Any])->None:
  """Require every fixture-declared expected field to be present and equal in the adapter observation."""
  if not isinstance(expected,dict) or not isinstance(actual,dict):
@@ -289,7 +300,10 @@ def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|No
   if not isinstance(observation,dict) or not observation:
    raise ValueError("adapter must return a non-empty structured observation")
   validate_execution_classification(manifest_class,observation)
-  validate_expected_observation(fixture["expected_observation"],observation)
+  expected_observation=expected_observation_projection(tid,fixture["expected_observation"])
+  if tid=="NCVES-RM-DEP-01" and observation.get("original_edge_preservation_status")!="NOT_VERIFIED":
+   raise ValueError("DEP-01 original-edge preservation must remain explicitly NOT_VERIFIED")
+  validate_expected_observation(expected_observation,observation)
   case_decision=observation.get("case_decision")
   if case_decision not in {None,"PASS","FAIL","BLOCKED"}:
    raise ValueError("adapter case_decision is invalid")

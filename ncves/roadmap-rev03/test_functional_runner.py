@@ -316,6 +316,8 @@ class FunctionalRunnerTests(unittest.TestCase):
   self.assertTrue(observation["cycle_present"])
   self.assertEqual(observation["cyclic_edge_ids"],["NCVES-DEP-01-EDGE-A-TO-B","NCVES-DEP-01-EDGE-B-TO-A"])
   self.assertEqual(observation["original_edge_preservation_status"],"NOT_VERIFIED")
+  self.assertIn("original_edges",fixture["expected_observation"])
+  self.assertTrue(fixture["expected_observation"]["original_edges_preserved"])
   self.assertNotIn("original_edges",observation)
   self.assertNotIn("observed_edge_ids",observation)
   self.assertNotIn("original_edges_preserved",observation)
@@ -328,6 +330,14 @@ class FunctionalRunnerTests(unittest.TestCase):
   self.assertEqual(observation["metadata_validation"]["unresolved_relation_types"],[])
   self.assertEqual(observation["metadata_validation"]["unresolved_dependency_classes"],[])
   self.assertEqual(observation["disposition"],"BLOCKED")
+
+ def test_dep01_expected_observation_projection_excludes_only_unobservable_original_record_claims(self):
+  from functional_runner import expected_observation_projection
+  expected={"cycle_present":True,"original_edges":[{"relation_id":"edge"}],"observed_edge_ids":["edge"],"original_edges_preserved":True}
+  projected=expected_observation_projection("NCVES-RM-DEP-01",expected)
+  self.assertEqual(projected,{"cycle_present":True})
+  self.assertEqual(len(expected),4)
+  self.assertIs(expected_observation_projection("NCVES-RM-DEP-02",expected),expected)
 
  def test_dep01_observation_is_persisted_without_claiming_an_oracle_verdict(self):
   root=Path(__file__).resolve().parent

@@ -2609,7 +2609,7 @@
     "blob_sha": "ba7e25f22ce9c1bc2493dd58f8ea2dea0d2ef0e4",
     "revision": "2.75"
   },
-  "revision_reason": "Correct DEP-01 observation scope: production SUT exposes graph/SCC and cyclic-edge projections but no complete original-edge record output or persisted record. Remove fixture-echo claims, mark original-edge preservation NOT_VERIFIED, retain graph-result and Owner-authority gates, and pin the successor adapter/oracle/tests/preflight workflow. Correct first CI regression findings: remove obsolete observed_edge_ids requirement, assert only graph outputs, and migrate active-manifest consumer tests to v2.76. Align DEP-01 mutation assertions with actual fail-closed oracle error taxonomy observed in Run 50729571128.",
+  "revision_reason": "Correct DEP-01 observation scope: production SUT exposes graph/SCC and cyclic-edge projections but no complete original-edge record output or persisted record. Remove fixture-echo claims, mark original-edge preservation NOT_VERIFIED, retain graph-result and Owner-authority gates, and pin the successor adapter/oracle/tests/preflight workflow. Correct first CI regression findings: remove obsolete observed_edge_ids requirement, assert only graph outputs, and migrate active-manifest consumer tests to v2.76. Align DEP-01 mutation assertions with actual fail-closed oracle error taxonomy observed in Run 50729571128. Add a narrowly scoped expected-observation projection for DEP-01: preserve the frozen fixture unchanged while excluding only its unsupported original-edge-record claims from SUT output comparison, and require explicit NOT_VERIFIED status.",
   "execution_classification_version": "1.1",
   "execution_class_counts": {
     "SUT_EXECUTED": 85,
@@ -2634,7 +2634,7 @@
     "ncves/engine/ncgs_conformance.py": "d07988811cca001bc61f251182799fc8aa2649d2",
     "ncves/engine/registry.py": "72af07ce236d2371ce78a14de1425d6b137df362",
     "ncves/engine/test_gate.py": "c9fcc0bab49b22cfb414667229d2ee02633ecaa3",
-    "ncves/roadmap-rev03/functional_runner.py": "83502e2d3fbfd08d4ef5e1a391e799bf6a719a8f",
+    "ncves/roadmap-rev03/functional_runner.py": "bc6d1c6db68f8f48d27df0e3916b66b95b2c65c3",
     "ncves/engine/locator_semantics.py": "c46d97c7e34006bfcd8d55c878fd95917484b185",
     "ncves/roadmap-rev03/run_preflight.py": "d73ebe6dcf706a835d943bb20e506fd704a44fc8",
     "ncves/roadmap-rev03/materialize_remaining_fixtures.py": "ae081964988661371b030d8759b6328db2418047",
@@ -2647,7 +2647,7 @@
     "ncves/roadmap-rev03/github_oidc_context.py": "fbc7353419c149ccdec53b06807800977caa9a32"
   },
   "regression_test_source_pins": {
-    "ncves/roadmap-rev03/test_functional_runner.py": "3f4acd1b0286bd7014dd39eff462a25389d59c72",
+    "ncves/roadmap-rev03/test_functional_runner.py": "93f43f4a3cb1ca7e49ed7fdbdef4ceaef2f2ae34",
     "ncves/roadmap-rev03/test_ncgs_obligation_adapter.py": "6987db660988af038def94c9ac2161ce47f234b0",
     "ncves/roadmap-rev03/test_ncgs_review_adapter.py": "331314905ecc200bd3f3c4546c040887a91c96e7",
     "ncves/roadmap-rev03/test_remaining_adapters.py": "b3f6d6e2df9af0b11a45dea15cf85f05f7426f8f",
