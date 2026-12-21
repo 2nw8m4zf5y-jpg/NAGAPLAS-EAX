@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261221-ncves-audit018-remediation-user-0390",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261221-ncves-audit018-remediation-0390",
+  "sequence": 390,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-21T14:47:26.311Z",
+  "previous_record_id": "rec-20261221-ncves-level4-archive-status-engineer-0389",
+  "previous_record_blob_sha": "c2069a341a63096f0777989aebe915becaefdf80",
+  "content_format": "text/markdown",
+  "content": "Проверь отчет ncves и исправь замечание"
+}
