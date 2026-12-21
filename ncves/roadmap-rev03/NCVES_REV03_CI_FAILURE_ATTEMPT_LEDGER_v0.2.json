@@ -1,0 +1,379 @@
+{
+  "record_id": "NCVES-REV03-CI-FAILURE-ATTEMPT-LEDGER-001",
+  "revision": "0.2",
+  "created_utc": "2026-12-20T09:10:00Z",
+  "mission_id": "NCVES-L4-SUPREME-REMEDIATION-002",
+  "policy": "APPEND_ONLY; FAILED RUNS AND ARTIFACTS PRESERVED; FAILURE CAUSES CLASSIFIED; NO FAILURE HIDDEN",
+  "preflight_attempts": [
+    {
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 334,
+      "run_id": 50603783174,
+      "job_id": 156144412302,
+      "head_sha": "7c08e644dfc95cd243ed170eb4685fe7586b8f17",
+      "conclusion": "failure",
+      "failure_class": "BASELINE_ORACLE_DEFECT_REPRODUCED_AND_STALE_MANIFEST_TEST_REFERENCE",
+      "artifact": {
+        "id": 17357215770,
+        "size_bytes": 2237,
+        "entries": 1,
+        "sha256": "522b72898b86354bcfdc5ef8605f434047cf52ad4747aba5f78f645b7c70d555",
+        "verified_from_download": true
+      },
+      "tests": [
+        "test_aud022_f001_baseline_reproduction_empty_original_edges_with_true_flag",
+        "active manifest v2.67 path/pin migration test"
+      ],
+      "disposition": "PRESERVED; CORRECTIONS IN v2.68"
+    },
+    {
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 336,
+      "run_id": 50604908871,
+      "job_id": 156147963220,
+      "head_sha": "d9c44c1f5cde28032fdd5f53277cd8332ba78b1d",
+      "conclusion": "failure",
+      "failure_class": "TEST_HARNESS_GIT_BLOB_PREIMAGE_SEPARATOR_BUG",
+      "artifact": {
+        "id": 17356982791,
+        "size_bytes": 2434,
+        "entries": 1,
+        "sha256": "75234f1fa8fde012f6478702a964958776ead93218269795b27b5c5fece56694",
+        "verified_from_download": true
+      },
+      "disposition": "PRESERVED; FIXED IN v2.71"
+    },
+    {
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 337,
+      "run_id": 50604971951,
+      "job_id": 156148144607,
+      "head_sha": "d43525f5fbae3b53bf74f76226cdbdb2f727087a",
+      "conclusion": "failure",
+      "failure_class": "SAME_TEST_HARNESS_GIT_BLOB_PREIMAGE_SEPARATOR_BUG",
+      "artifact": {
+        "id": 17357586668,
+        "size_bytes": 2434,
+        "entries": 1,
+        "sha256": "3815268040a780b27bd42f403972f4e3d8003ddfda106e6fd89500c8a2f382c1",
+        "verified_from_download": true
+      },
+      "disposition": "PRESERVED; FIXED IN v2.71"
+    },
+    {
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 338,
+      "run_id": 50605090077,
+      "job_id": 156148513634,
+      "head_sha": "569c8df032d4c28c986dcd7c859a7d589244c186",
+      "conclusion": "failure",
+      "failure_class": "STALE_DEP01_FIXTURE_PAYLOAD_SHA256_IN_DISPOSITION_READINESS_AND_CI_RECORD",
+      "artifact": {
+        "id": 17357745788,
+        "size_bytes": 2434,
+        "entries": 1,
+        "sha256": "4b6c30c4e3efcf33da52a435f706097a3b555f6cfbc9e1285e64e83b9c5cd9b5",
+        "verified_from_download": true
+      },
+      "actual_payload_sha256": "472119ee4aa9fd6f70cda25689ee4d9f0fab97027a4ca13d479b2b6cb289524f",
+      "stale_value": "15e6a9fe20f93c1276f278b2f399335c553811c851ee58a8de7bac0d6220362c",
+      "disposition": "PRESERVED; CORRECTED IN REGISTER v0.10 / v0.6 / CI RECORD v0.2"
+    },
+    {
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 339,
+      "run_id": 50605217921,
+      "job_id": 156148910259,
+      "head_sha": "26f7f8ec05a4afd118e6dff9dfdc51c8621790cc",
+      "conclusion": "failure",
+      "failure_class": "REGRESSION_READ_OLDER_REGISTER_REVISIONS_INSTEAD_OF_SUCCESSORS",
+      "artifact": {
+        "id": 17356994781,
+        "size_bytes": 2434,
+        "entries": 1,
+        "sha256": "926d737898e1ec00fe61c329ecf05201a0a1dcfc7ea086501c3247c3a362046e",
+        "verified_from_download": true
+      },
+      "disposition": "PRESERVED; TEST UPDATED IN v2.74"
+    },
+    {
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 340,
+      "run_id": 50605275937,
+      "job_id": 156149088802,
+      "head_sha": "d2126ae0994ff825cf76ac656a67fce084e8ef65",
+      "conclusion": "failure",
+      "failure_class": "REPOSITORY_RELATIVE_PATH_RESOLVED_TWICE_IN_TEST",
+      "artifact": {
+        "id": 17356524814,
+        "size_bytes": 2434,
+        "entries": 1,
+        "sha256": "97738b93ca1e8dc295bcfd9b1b3376b7c71995bf1236bc038d8e8380f3632018",
+        "verified_from_download": true
+      },
+      "disposition": "PRESERVED; TEST PATH FIXED IN v2.75"
+    },
+    {
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 341,
+      "run_id": 50605377488,
+      "job_id": 156149406430,
+      "head_sha": "6fd699f9bba993592d644a7fe2432408924ae256",
+      "conclusion": "failure",
+      "failure_class": "SAME_PREVIOUS_MANIFEST_PATH_RESOLUTION_BUG",
+      "artifact": {
+        "id": 17357910674,
+        "size_bytes": 2434,
+        "entries": 1,
+        "sha256": "d2d3e7b1639bd9df095764eadeaa535e1dabcfae9a1526239c059e0c82d92961",
+        "verified_from_download": true
+      },
+      "disposition": "PRESERVED; TEST PATH FIXED IN v2.75"
+    },
+    {
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 343,
+      "run_id": 50729571128,
+      "head_sha": "3665eb351f59788f30c00bec52af7c040197613f",
+      "conclusion": "failure",
+      "failure_class": "DEP01_OBSERVATION_CONTRACT_AND_ACTIVE_MANIFEST_REFERENCE_MISMATCH",
+      "artifact": {
+        "id": 17407733101,
+        "github_digest": "sha256:9211ed9aadbefb2ea2b3ce560759fd090d757efd17e7df2ce1e5bc01d7373440",
+        "downloaded_and_rehashed": false
+      }
+    },
+    {
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 345,
+      "run_id": 50729816791,
+      "head_sha": "3d98220aca187b5481ae9d67e8f5f7d3539820af",
+      "conclusion": "failure",
+      "failure_class": "DEP01_ORACLE_OBSERVED_EDGE_ID_ASSERTION_AND_MUTATION_TEST_EXPECTATION_MISMATCH",
+      "artifact": {
+        "id": 17407559303,
+        "github_digest": "sha256:8063c970dcc1a6823f6a2626df5c54429ea8941f165de5622efb701f6698a230",
+        "downloaded_and_rehashed": false
+      }
+    },
+    {
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 346,
+      "run_id": 50729968926,
+      "head_sha": "a7285bc092eea2a318f5c6ccf8801f9f8ca5d3ea",
+      "conclusion": "failure",
+      "failure_class": "DEP01_FUNCTIONAL_RUNNER_TEST_DOUBLE_AND_METADATA_ASSERTION_MISMATCH",
+      "artifact": {
+        "id": 17407344280,
+        "github_digest": "sha256:97fe5b89cfb6a3962df37753d1c50c43f897638a476e569cc69acf3bad241be2",
+        "downloaded_and_rehashed": false
+      }
+    },
+    {
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 347,
+      "run_id": 50730083115,
+      "head_sha": "c021a9e0b0ab27a3c6a2d2e5d565021e7ae4f4c3",
+      "conclusion": "failure",
+      "failure_class": "LEVEL2_REPLAY_STILL_COMPARED_UNOBSERVABLE_DEP01_ORIGINAL_EDGE_FIELDS; 249_OF_250_REPLAY",
+      "artifact": {
+        "id": 17408405720,
+        "github_digest": "sha256:31a584ea706c4ac551c43a9205e2801c7ce188e4ad884e48200db350f3aa2ef9",
+        "downloaded_and_rehashed": true,
+        "recomputed_sha256": "31a584ea706c4ac551c43a9205e2801c7ce188e4ad884e48200db350f3aa2ef9"
+      }
+    },
+    {
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 348,
+      "run_id": 50730279781,
+      "head_sha": "cc6a74ca6f503784ea3ae7c2fe094bb3b83da0fd",
+      "conclusion": "failure",
+      "failure_class": "SOURCE_PIN_COUNT_ASSERTION_STALE_78_VS_79",
+      "artifact": {
+        "id": 17408540392,
+        "github_digest": "sha256:01f4a9de9b854cda79b2e6e16c8394e8a4206ab202227686c904cd31694a7767",
+        "downloaded_and_rehashed": false
+      }
+    },
+    {
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 349,
+      "run_id": 50730401717,
+      "head_sha": "abd4972341e80106420b54d06b465aa08d2482c5",
+      "conclusion": "failure",
+      "failure_class": "DUPLICATE_LEVEL2_VERIFIER_SOURCE_PIN_MISMATCH",
+      "artifact": {
+        "id": 17407993544,
+        "github_digest": "sha256:a11b3eb8a896d2b22ed9697c0e4309bb736294257899b67b9ea7d0200e3714cb",
+        "downloaded_and_rehashed": false
+      }
+    }
+  ],
+  "pr_validation_attempts": [
+    {
+      "run_number": 39,
+      "run_id": 50603787613,
+      "job_id": 156144425376,
+      "head_sha": "7c08e644dfc95cd243ed170eb4685fe7586b8f17",
+      "conclusion": "failure",
+      "failure_class": "BASELINE_ORACLE_AND_MANIFEST_TEST_FAILURE",
+      "artifact": "NONE"
+    },
+    {
+      "run_number": 42,
+      "run_id": 50604913821,
+      "job_id": 156147976522,
+      "head_sha": "d9c44c1f5cde28032fdd5f53277cd8332ba78b1d",
+      "conclusion": "failure",
+      "failure_class": "TEST_HARNESS_GIT_BLOB_PREIMAGE_SEPARATOR_BUG",
+      "artifact": "NONE"
+    },
+    {
+      "run_number": 43,
+      "run_id": 50604978156,
+      "job_id": 156148161309,
+      "head_sha": "d43525f5fbae3b53bf74f76226cdbdb2f727087a",
+      "conclusion": "failure",
+      "failure_class": "TEST_HARNESS_GIT_BLOB_PREIMAGE_SEPARATOR_BUG",
+      "artifact": "NONE"
+    },
+    {
+      "run_number": 44,
+      "run_id": 50605095610,
+      "job_id": 156148530738,
+      "head_sha": "569c8df032d4c28c986dcd7c859a7d589244c186",
+      "conclusion": "failure",
+      "failure_class": "STALE_DEP01_FIXTURE_PAYLOAD_SHA256",
+      "artifact": "NONE"
+    },
+    {
+      "run_number": 45,
+      "run_id": 50605223312,
+      "job_id": 156148927059,
+      "head_sha": "26f7f8ec05a4afd118e6dff9dfdc51c8621790cc",
+      "conclusion": "failure",
+      "failure_class": "REGRESSION_READ_OLDER_REGISTER_REVISIONS",
+      "artifact": "NONE"
+    },
+    {
+      "run_number": 46,
+      "run_id": 50605281470,
+      "job_id": 156149105893,
+      "head_sha": "d2126ae0994ff825cf76ac656a67fce084e8ef65",
+      "conclusion": "failure",
+      "failure_class": "REPOSITORY_RELATIVE_PATH_RESOLUTION_BUG",
+      "artifact": "NONE"
+    },
+    {
+      "run_number": 47,
+      "run_id": 50605384202,
+      "job_id": 156149426369,
+      "head_sha": "6fd699f9bba993592d644a7fe2432408924ae256",
+      "conclusion": "failure",
+      "failure_class": "REPOSITORY_RELATIVE_PATH_RESOLUTION_BUG",
+      "artifact": "NONE"
+    },
+    {
+      "run_number": 56,
+      "run_id": 50729575838,
+      "head_sha": "3665eb351f59788f30c00bec52af7c040197613f",
+      "conclusion": "failure",
+      "failure_class": "DEP01_OBSERVATION_CONTRACT_REGRESSION",
+      "artifact": "NONE"
+    },
+    {
+      "run_number": 58,
+      "run_id": 50729822142,
+      "head_sha": "3d98220aca187b5481ae9d67e8f5f7d3539820af",
+      "conclusion": "failure",
+      "failure_class": "DEP01_ORACLE_AND_TEST_EXPECTATION_REGRESSION",
+      "artifact": "NONE"
+    },
+    {
+      "run_number": 59,
+      "run_id": 50729975714,
+      "head_sha": "a7285bc092eea2a318f5c6ccf8801f9f8ca5d3ea",
+      "conclusion": "failure",
+      "failure_class": "DEP01_FUNCTIONAL_RUNNER_AND_METADATA_ASSERTION_REGRESSION",
+      "artifact": "NONE"
+    },
+    {
+      "run_number": 60,
+      "run_id": 50730088074,
+      "head_sha": "c021a9e0b0ab27a3c6a2d2e5d565021e7ae4f4c3",
+      "conclusion": "success",
+      "failure_class": "NONE",
+      "artifact": "NONE"
+    },
+    {
+      "run_number": 61,
+      "run_id": 50730285504,
+      "head_sha": "cc6a74ca6f503784ea3ae7c2fe094bb3b83da0fd",
+      "conclusion": "failure",
+      "failure_class": "SOURCE_PIN_COUNT_ASSERTION_STALE",
+      "artifact": "NONE"
+    },
+    {
+      "run_number": 62,
+      "run_id": 50730405979,
+      "head_sha": "abd4972341e80106420b54d06b465aa08d2482c5",
+      "conclusion": "success",
+      "failure_class": "NONE",
+      "artifact": "NONE"
+    },
+    {
+      "run_number": 63,
+      "run_id": 50730497824,
+      "head_sha": "04a165ea79d6bdd89aebdabe43afabd5579815a1",
+      "conclusion": "success",
+      "failure_class": "NONE",
+      "artifact": "NONE"
+    },
+    {
+      "run_number": 64,
+      "run_id": 50731091303,
+      "head_sha": "fb3a558af03ed4d80b0bc3c6aad95df48b82ea10",
+      "conclusion": "success",
+      "failure_class": "NONE",
+      "artifact": "NONE"
+    }
+  ],
+  "successful_retest": {
+    "run_number": 351,
+    "run_id": 50731086392,
+    "head_sha": "fb3a558af03ed4d80b0bc3c6aad95df48b82ea10",
+    "conclusion": "SUCCESS",
+    "artifact_id": 17408311743,
+    "artifact_sha256": "3de26b558c7f66c4ff408cd9f2aeeddd5cb703fd88e378e2b0dc1609f714a838"
+  },
+  "notes": [
+    "All seven failed preflight artifacts were downloaded and their SHA-256 recomputed from actual bytes; all match GitHub artifact digests.",
+    "PR validation failures had no downloadable artifacts; workflow logs and run metadata remain retained in GitHub.",
+    "Run #335 / PR validation #40 succeeded on the earlier DEP-01 correction SHA; run #342 / PR validation #48 succeeded on final register-consistency candidate SHA.",
+    "Runs #343 and #345–#349 are preserved as failed engineering iterations; their failure causes are classified above. Run #347 artifact #17408405720 was downloaded and its ZIP SHA-256 recomputed; other listed failed-artifact digests are GitHub metadata only and are not represented as independently rehashed.",
+    "Run #351 supersedes these failures for the final exact source SHA. PR validation #64 also passed."
+  ],
+  "predecessor": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.1.json",
+    "blob_sha": "1af1b64f656fb166abfb83a81a3b1b6ac6ed4512"
+  },
+  "successful_retests": [
+    {
+      "run_number": 350,
+      "run_id": 50730493343,
+      "head_sha": "04a165ea79d6bdd89aebdabe43afabd5579815a1",
+      "conclusion": "SUCCESS",
+      "artifact_id": 17408505544,
+      "artifact_sha256": "9e9c3c9dce19364fbf14176ad89a541419c8487c09e8e82619bf0768ba0ba577"
+    },
+    {
+      "run_number": 351,
+      "run_id": 50731086392,
+      "head_sha": "fb3a558af03ed4d80b0bc3c6aad95df48b82ea10",
+      "conclusion": "SUCCESS",
+      "artifact_id": 17408311743,
+      "artifact_sha256": "3de26b558c7f66c4ff408cd9f2aeeddd5cb703fd88e378e2b0dc1609f714a838"
+    }
+  ]
+}
