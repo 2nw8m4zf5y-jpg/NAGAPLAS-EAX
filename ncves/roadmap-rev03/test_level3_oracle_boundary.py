@@ -35,13 +35,13 @@ class Level3OracleBoundaryTests(unittest.TestCase):
 
     def test_dep01_scope_binding_is_machine_readable_and_fail_closed(self):
         self.assertTrue(validate_execution_scope_binding("NCVES-RM-DEP-01", {
-            "test_id":"NCVES-RM-DEP-01","execution_class":"SUT_EXECUTED","execution_scope":"GRAPH_PROJECTION_ONLY"
+            "test_id":"NCVES-RM-DEP-01","execution_class":"SUT_EXECUTED","execution_scope":"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"
         }) == [])
         invalid = [
             {"test_id":"NCVES-RM-DEP-01","execution_class":"SUT_EXECUTED","note":"GRAPH_PROJECTION_ONLY"},
             {"test_id":"NCVES-RM-DEP-01","execution_class":"SUT_EXECUTED","execution_scope":"FULL_RECORD_PRESERVATION"},
-            {"test_id":"NCVES-RM-DEP-01","execution_class":"CONTROL_OBSERVED","execution_scope":"GRAPH_PROJECTION_ONLY"},
-            {"test_id":"NCVES-RM-DEP-02","execution_class":"SUT_EXECUTED","execution_scope":"GRAPH_PROJECTION_ONLY"},
+            {"test_id":"NCVES-RM-DEP-01","execution_class":"CONTROL_OBSERVED","execution_scope":"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"},
+            {"test_id":"NCVES-RM-DEP-02","execution_class":"SUT_EXECUTED","execution_scope":"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"},
         ]
         for binding in invalid:
             with self.subTest(binding=binding):
@@ -49,7 +49,7 @@ class Level3OracleBoundaryTests(unittest.TestCase):
 
     def test_legacy_note_only_manifest_cannot_pass_level3_scope_contract(self):
         manifest = {"revision":"2.89","bindings":[
-            {"test_id":"NCVES-RM-DEP-01","execution_class":"SUT_EXECUTED","note":"GRAPH_PROJECTION_ONLY"}
+            {"test_id":"NCVES-RM-DEP-01","execution_class":"SUT_EXECUTED","note":"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"}
         ]}
         errors = validate_manifest_execution_scope_contract(manifest)
         self.assertTrue(any("compatibility policy" in error for error in errors))

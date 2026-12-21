@@ -9,6 +9,7 @@ import unittest
 from unittest.mock import patch
 
 from adapters.dep01 import observe_dep01
+from ncves.engine.dependency_graph import cyclic_edges, strongly_connected_components
 from dep01_independent_oracle import evaluate_dep01_graph, verify_dep01
 from ncves.engine.dependency_graph import strongly_connected_components, cyclic_edges
 
@@ -71,7 +72,7 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         self.assertEqual(result["authority_gaps"], ["OWNER_AUTHORITY_NOT_AUTHENTICATED"])
         self.assertEqual(result["errors"], [])
         self.assertNotIn("original_edges", observation)
-        self.assertEqual(observation["execution_scope"], "GRAPH_PROJECTION_ONLY")
+        self.assertEqual(observation["execution_scope"], "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS")
         self.assertNotIn("case_decision", observation)
         self.assertNotIn("disposition", observation)
         self.assertNotIn("observed_edge_ids", observation)
@@ -236,27 +237,29 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
             record, fixture, observation, "SUT_SCC_DIFFERS_FROM_INDEPENDENT_ORACLE"
         )
 
-    def test_sut_boundary_never_promotes_graph_projection_to_full_record_preservation(self):
+    def test_sut_boundary_returns_complete_original_cyclic_edge_records_without_promoting_acceptance(self):
         record, fixture, _ = valid_inputs()
         observation = observe_dep01(record, fixture)
         self.assertEqual(observation["sut_outputs"]["strongly_connected_components"], [["A", "B"]])
-        self.assertEqual(observation["adapter_assessment"]["original_edge_preservation_status"], "NOT_VERIFIED")
-        self.assertNotIn("original_edges", observation)
-        self.assertEqual(observation["execution_scope"], "GRAPH_PROJECTION_ONLY")
+        self.assertEqual(observation["sut_outputs"]["original_edge_records"], fixture["payload"]["edges"])
+        self.assertEqual(observation["sut_outputs"]["original_edges"], fixture["expected_observation"]["original_edges"])
+        self.assertEqual(observation["sut_outputs"]["observed_edge_ids"], fixture["expected_observation"]["observed_edge_ids"])
+        self.assertTrue(observation["sut_outputs"]["original_edges_preserved"])
+        self.assertEqual(observation["adapter_assessment"]["original_edge_preservation_status"], "SUT_RETURNED_FULL_CYCLIC_EDGE_RECORDS")
+        self.assertEqual(observation["execution_scope"], "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS")
         self.assertNotIn("case_decision", observation)
         self.assertNotIn("disposition", observation)
-        self.assertNotIn("observed_edge_ids", observation)
-        self.assertNotIn("original_edges_preserved", observation)
         result = verify_dep01(record, fixture, observation)
         self.assertEqual(result["graph_verdict"], "PASS")
+        self.assertTrue(result["original_edges_verified"])
+        self.assertTrue(result["observed_edge_ids_verified"])
         self.assertEqual(result["decision"], "BLOCKED")
-
 
     def test_real_sut_boundary_dropped_edge_input_changes_projection_and_fails_oracle(self):
         record, fixture, _ = valid_inputs()
         fixture["payload"]["edges"].pop()
         observation = observe_dep01(record, fixture)
-        self.assertEqual(observation["execution_scope"], "GRAPH_PROJECTION_ONLY")
+        self.assertEqual(observation["execution_scope"], "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS")
         self.assertEqual(observation["sut_outputs"]["strongly_connected_components"], [])
         self.assertFalse(observation["sut_outputs"]["cycle_present"])
         self.assertEqual(observation["sut_outputs"]["cyclic_edge_ids"], [])
@@ -270,7 +273,7 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         edge = fixture["payload"]["edges"][0]
         edge["source"]["node_id"], edge["target"]["node_id"] = edge["target"]["node_id"], edge["source"]["node_id"]
         observation = observe_dep01(record, fixture)
-        self.assertEqual(observation["execution_scope"], "GRAPH_PROJECTION_ONLY")
+        self.assertEqual(observation["execution_scope"], "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS")
         self.assertEqual(observation["sut_outputs"]["strongly_connected_components"], [])
         result = verify_dep01(record, fixture, observation)
         self.assertEqual(result["decision"], "FAIL")
@@ -328,6 +331,47 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
                     if any(edge["source_node"] in component and edge["target_node"] in component for component in expected)
                 )
                 self.assertEqual([edge["id"] for edge in cyclic], expected_ids)
+
+    
+    def test_sut_boundary_mutated_original_record_is_rejected(self):
+        record, fixture, _ = valid_inputs()
+        from ncves.engine.dependency_graph import cyclic_edges as production_cyclic_edges
+        def tampered(edges):
+            returned = production_cyclic_edges(edges)
+            returned[0]["original_record"]["rationale"] = "tampered after SUT return"
+            return returned
+        with patch("adapters.dep01.cyclic_edges", side_effect=tampered):
+            observation = observe_dep01(record, fixture)
+        result = verify_dep01(record, fixture, observation)
+        self.assertEqual(result["graph_verdict"], "FAIL")
+        self.assertIn("SUT_ORIGINAL_EDGE_RECORDS_MISMATCH", result["graph_errors"])
+
+    def test_adapter_rejects_malformed_raw_edge_without_key_error(self):
+        record, fixture, _ = valid_inputs()
+        fixture["payload"]["edges"][0]["source"] = "A"
+        with self.assertRaisesRegex(ValueError, "source/target must be objects"):
+            observe_dep01(record, fixture)
+
+    def test_scc_empty_graph_and_parallel_edges_preserve_every_cyclic_record(self):
+        self.assertEqual(strongly_connected_components([], []), [])
+        self.assertEqual(cyclic_edges([]), [])
+        edges = [
+            {"id": "ab-1", "source_node": "A", "target_node": "B", "payload": {"owner": "one"}},
+            {"id": "ab-2", "source_node": "A", "target_node": "B", "payload": {"owner": "two"}},
+            {"id": "ba-1", "source_node": "B", "target_node": "A", "payload": {"owner": "three"}},
+        ]
+        self.assertEqual(strongly_connected_components(["A", "B"], edges), [["A", "B"]])
+        self.assertEqual(cyclic_edges(edges), sorted(edges, key=lambda edge: edge["id"]))
+
+    def test_scc_large_chain_and_cycle_do_not_depend_on_python_recursion_limit(self):
+        nodes = [f"N{index:04d}" for index in range(1500)]
+        chain = [
+            {"id": f"E{index:04d}", "source_node": nodes[index], "target_node": nodes[index + 1]}
+            for index in range(len(nodes) - 1)
+        ]
+        self.assertEqual(strongly_connected_components(nodes, chain), [])
+        cycle = chain + [{"id": "E-CLOSE", "source_node": nodes[-1], "target_node": nodes[0]}]
+        self.assertEqual(strongly_connected_components(nodes, cycle), [nodes])
 
 
 if __name__ == "__main__":

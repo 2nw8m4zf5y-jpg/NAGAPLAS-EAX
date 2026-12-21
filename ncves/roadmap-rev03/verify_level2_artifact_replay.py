@@ -17,7 +17,7 @@ EXPECTED_MANIFEST_COMPATIBILITY_POLICY = {
     "missing_dep01_execution_scope": "REJECT_FAIL_CLOSED",
     "scope_note_inference": "PROHIBITED",
 }
-DEP01_EXECUTION_SCOPE = "GRAPH_PROJECTION_ONLY"
+DEP01_EXECUTION_SCOPE = "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"
 
 def validate_execution_scope_binding(test_id: str, binding: dict[str, Any]) -> list[str]:
     errors: list[str] = []
@@ -25,7 +25,7 @@ def validate_execution_scope_binding(test_id: str, binding: dict[str, Any]) -> l
     if binding.get("execution_scope") != expected_scope:
         errors.append(f"{test_id}: structured execution_scope differs from reviewed case contract")
     if test_id == "NCVES-RM-DEP-01" and binding.get("execution_class") != "SUT_EXECUTED":
-        errors.append("DEP-01 GRAPH_PROJECTION_ONLY must remain attached to actual SUT_EXECUTED graph calls")
+        errors.append("DEP-01 GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS must remain attached to actual SUT_EXECUTED graph calls")
     return errors
 
 def validate_manifest_execution_scope_contract(manifest: dict[str, Any]) -> list[str]:
@@ -156,7 +156,7 @@ def validate_manifest_identity(report: dict[str, Any], manifest_bytes: bytes,
 def canonical_json(value: Any) -> bytes:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
 
-DEP01_UNOBSERVABLE_EXPECTED_FIELDS = frozenset({"original_edges", "observed_edge_ids", "original_edges_preserved", "disposition", "case_decision", "metadata_validation", "scope_limit", "edge_deletion_permitted", "edge_relabeling_permitted"})
+DEP01_UNOBSERVABLE_EXPECTED_FIELDS = frozenset({"disposition", "case_decision", "metadata_validation", "scope_limit", "edge_deletion_permitted", "edge_relabeling_permitted"})
 
 def expected_observation_projection(test_id: str, expected: dict[str, Any],
                                       execution_scope: str | None) -> dict[str, Any]:
@@ -166,7 +166,7 @@ def expected_observation_projection(test_id: str, expected: dict[str, Any],
             raise ValueError("non-DEP-01 case cannot declare DEP-01 execution_scope")
         return expected
     if execution_scope != DEP01_EXECUTION_SCOPE:
-        raise ValueError("DEP-01 replay requires binding-level GRAPH_PROJECTION_ONLY")
+        raise ValueError("DEP-01 replay requires binding-level GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS")
     if not isinstance(expected, dict):
         raise ValueError("DEP-01 expected observation must be an object")
     projected = {key: value for key, value in expected.items() if key not in DEP01_UNOBSERVABLE_EXPECTED_FIELDS}

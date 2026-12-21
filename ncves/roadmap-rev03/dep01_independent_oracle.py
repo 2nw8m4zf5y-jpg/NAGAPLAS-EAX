@@ -17,6 +17,7 @@ EXPECTED_EDGE_SEMANTICS = {
 }
 OWNER_DECISION_BLOB_SHA = "73a920f2729572bf9a59a829b7b83ae72703a522"
 EXPECTED_AUTHORIZED_MAPPING = "CONSTRAINS / HARD_PREREQUISITE / strict_prerequisite=true"
+DEP01_EXECUTION_SCOPE = "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"
 
 
 def _reachable(start: str, adjacency: dict[str, set[str]]) -> set[str]:
@@ -171,8 +172,27 @@ def evaluate_dep01_graph(payload: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _normalise_original_edge_record(edge: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "relation_id": edge["relation_id"],
+        "source": edge["source"]["node_id"],
+        "target": edge["target"]["node_id"],
+        "relation_type": edge["relation_type"],
+        "dependency_class": edge["dependency_class"],
+        "strict_prerequisite": edge["strict_prerequisite"],
+        "owner": edge["owner"],
+        "owner_authority": edge["owner_authority"],
+        "decision_record_id": edge["decision_record_id"],
+        "rationale": edge["rationale"],
+        "source_locator": edge["source_locator"],
+        "exit_condition": edge["exit_condition"],
+        "source_revision": edge["source"]["revision"],
+        "target_revision": edge["target"]["revision"],
+    }
+
+
 def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: dict[str, Any]) -> dict[str, Any]:
-    """Verify exact observed edge content against frozen input and independent edge expectations."""
+    """Independently verify graph semantics and exact cyclic-edge record carry-through."""
     graph_errors: list[str] = []
     authority_errors: list[str] = []
 
@@ -191,7 +211,7 @@ def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: d
 
     assessment = observation.get("adapter_assessment") if isinstance(observation, dict) else None
     sut_outputs = observation.get("sut_outputs") if isinstance(observation, dict) else None
-    if observation.get("execution_scope") != "GRAPH_PROJECTION_ONLY":
+    if not isinstance(observation, dict) or observation.get("execution_scope") != DEP01_EXECUTION_SCOPE:
         graph_errors.append("SUT_EXECUTION_SCOPE_NOT_EXPLICIT")
     if not isinstance(sut_outputs, dict):
         graph_errors.append("SUT_GRAPH_PROJECTION_MISSING")
@@ -200,11 +220,30 @@ def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: d
         graph_errors.append("ADAPTER_ASSESSMENT_MISSING")
         assessment = {}
 
-    original_edge_preservation_status = assessment.get("original_edge_preservation_status")
-    if original_edge_preservation_status != "NOT_VERIFIED":
-        graph_errors.append("ORIGINAL_EDGE_PRESERVATION_STATUS_NOT_EXPLICIT")
-    if any(field in observation for field in ("original_edges", "observed_edge_ids", "original_edges_preserved")):
-        graph_errors.append("UNSUPPORTED_ORIGINAL_EDGE_OBSERVATION_CLAIM")
+    expected_raw_edges = payload.get("edges", [])
+    if not isinstance(expected_raw_edges, list):
+        expected_raw_edges = []
+        graph_errors.append("FIXTURE_ORIGINAL_EDGE_RECORDS_INVALID")
+    expected_raw_edges = sorted(expected_raw_edges, key=lambda edge: edge.get("relation_id", "") if isinstance(edge, dict) else "")
+    observed_raw_edges = sut_outputs.get("original_edge_records")
+    if not isinstance(observed_raw_edges, list) or _canonical(observed_raw_edges) != _canonical(expected_raw_edges):
+        graph_errors.append("SUT_ORIGINAL_EDGE_RECORDS_MISMATCH")
+
+    expected_original_edges = [
+        _normalise_original_edge_record(edge)
+        for edge in expected_raw_edges
+        if isinstance(edge, dict)
+    ]
+    if sut_outputs.get("original_edges") != expected_original_edges:
+        graph_errors.append("SUT_NORMALIZED_ORIGINAL_EDGE_RECORDS_MISMATCH")
+
+    expected_observed_ids = [edge.get("relation_id") for edge in expected_raw_edges if isinstance(edge, dict)]
+    if sut_outputs.get("observed_edge_ids") != expected_observed_ids:
+        graph_errors.append("SUT_OBSERVED_EDGE_IDS_MISMATCH")
+    if sut_outputs.get("original_edges_preserved") is not True:
+        graph_errors.append("SUT_ORIGINAL_EDGE_PRESERVATION_FLAG_MISMATCH")
+    if assessment.get("original_edge_preservation_status") != "SUT_RETURNED_FULL_CYCLIC_EDGE_RECORDS":
+        graph_errors.append("SUT_ORIGINAL_EDGE_PRESERVATION_STATUS_MISMATCH")
 
     if sut_outputs.get("strongly_connected_components") != graph["expected_scc"]:
         graph_errors.append("SUT_SCC_DIFFERS_FROM_INDEPENDENT_ORACLE")
@@ -277,13 +316,22 @@ def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: d
     owner_authority_authenticated = False
     authority_gaps = ["OWNER_AUTHORITY_NOT_AUTHENTICATED"]
     owner_decision_content_verified = not authority_errors
+    original_edges_verified = (
+        "SUT_ORIGINAL_EDGE_RECORDS_MISMATCH" not in graph_errors
+        and "SUT_NORMALIZED_ORIGINAL_EDGE_RECORDS_MISMATCH" not in graph_errors
+    )
+    observed_edge_ids_verified = "SUT_OBSERVED_EDGE_IDS_MISMATCH" not in graph_errors
 
     if errors:
         decision_result = "FAIL"
-        rationale = "Graph output, metadata or pinned owner-decision content comparison failed: " + ", ".join(errors)
+        rationale = "Graph output, original edge records, metadata or pinned owner-decision content comparison failed: " + ", ".join(errors)
     else:
         decision_result = "BLOCKED"
-        rationale = "The independent oracle computes BLOCKED from the graph projection and policy. The production SUT exposes graph projections only; it does not expose a case decision, complete original-edge records, or a persisted record. Adapter metadata validation is explicitly adapter-derived. Owner authority is not externally authenticated. Overall decision remains BLOCKED."
+        rationale = (
+            "The algorithmically distinct Engineering reference oracle verifies the SCC and the exact original cyclic-edge "
+            "records at the production function-return boundary. This does not claim durable persistence or role-independent "
+            "Auditor verification. Overall decision remains BLOCKED because Owner authority is not externally authenticated."
+        )
 
     return {
         "oracle_id": "NCVES-DEP-01-INDEPENDENT-GRAPH-AND-AUTHORITY-ORACLE-001",
@@ -295,10 +343,10 @@ def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: d
         "expected_scc": graph["expected_scc"],
         "actual_cyclic_edge_ids": graph["actual_cyclic_edge_ids"],
         "expected_cyclic_edge_ids": graph["actual_cyclic_edge_ids"],
-        "original_edges_verified": False,
-        "observed_edge_ids_verified": False,
-        "original_edge_preservation_status": original_edge_preservation_status,
-        "sut_execution_scope": observation.get("execution_scope"),
+        "original_edges_verified": original_edges_verified,
+        "observed_edge_ids_verified": observed_edge_ids_verified,
+        "original_edge_preservation_status": "ENGINEERING_REFERENCE_VERIFIED_AT_FUNCTION_RETURN_BOUNDARY" if original_edges_verified else "NOT_VERIFIED",
+        "sut_execution_scope": observation.get("execution_scope") if isinstance(observation, dict) else None,
         "decision_origin": "ENGINEERING_REFERENCE_ORACLE",
         "cyclic_edge_ids_verified": "SUT_CYCLIC_EDGE_IDS_MISMATCH" not in graph_errors,
         "owner_decision_blob_sha": owner_sha,
@@ -312,7 +360,8 @@ def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: d
         "errors": errors,
         "common_mode_risks": [
             "The SUT and reference oracle consume the same source-pinned frozen fixture; the oracle independently pins the required edge identities, directions and dependency semantics.",
+            "The adapter carries the original record through the production cyclic-edge return boundary; no durable storage layer is exercised by this test.",
             "The owner decision record is Git-blob-pinned but not cryptographically authenticated by an external trust source.",
-            "The oracle uses pairwise graph reachability and does not import the production Tarjan SCC implementation.",
+            "The oracle uses pairwise graph reachability and does not import the production iterative Tarjan SCC implementation.",
         ],
     }

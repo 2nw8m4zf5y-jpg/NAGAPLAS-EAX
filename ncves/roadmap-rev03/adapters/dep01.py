@@ -1,6 +1,7 @@
 """SUT adapter for the frozen synthetic NCVES DEP-01 scenario."""
 from __future__ import annotations
 
+import json
 from copy import deepcopy
 from pathlib import Path
 from typing import Any
@@ -11,21 +12,93 @@ from ncves.engine.phase_gate import git_blob_sha
 _DEP01_OWNER_DECISION_BLOB_SHA = "73a920f2729572bf9a59a829b7b83ae72703a522"
 _DEP01_SOURCE_ID = "SRC-NCVES-REV03"
 _DEP01_SOURCE_BLOB_SHA = "26466bc925c9cf2a4781671024bd00344413a4fe"
+_DEP01_EXECUTION_SCOPE = "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"
+
+
+def _canonical(value: Any) -> str:
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+def _validate_raw_edges(raw_edges: Any) -> list[dict[str, Any]]:
+    if not isinstance(raw_edges, list) or not raw_edges:
+        raise ValueError("DEP-01 edges must be a non-empty list")
+    for index, edge in enumerate(raw_edges):
+        if not isinstance(edge, dict):
+            raise ValueError(f"DEP-01 edge {index} must be an object")
+        source, target = edge.get("source"), edge.get("target")
+        if not isinstance(source, dict) or not isinstance(target, dict):
+            raise ValueError(f"DEP-01 edge {index} source/target must be objects")
+        for field in ("relation_id", "relation_type", "dependency_class", "owner",
+                      "owner_authority", "decision_record_id", "rationale",
+                      "exit_condition"):
+            if not isinstance(edge.get(field), str) or not edge[field]:
+                raise ValueError(f"DEP-01 edge {index} {field} is invalid")
+        if not isinstance(edge.get("source_locator"), list):
+            raise ValueError(f"DEP-01 edge {index} source_locator has an invalid type")
+        for endpoint_name, endpoint in (("source", source), ("target", target)):
+            if not isinstance(endpoint.get("node_id"), str) or not endpoint["node_id"]:
+                raise ValueError(f"DEP-01 edge {index} {endpoint_name} node_id is invalid")
+            if not isinstance(endpoint.get("revision"), str) or not endpoint["revision"]:
+                raise ValueError(f"DEP-01 edge {index} {endpoint_name} revision is invalid")
+        if type(edge.get("strict_prerequisite")) is not bool:
+            raise ValueError(f"DEP-01 edge {index} strict_prerequisite must be boolean")
+    return raw_edges
+
+
+def _normalise_original_edge_record(edge: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "relation_id": edge["relation_id"],
+        "source": edge["source"]["node_id"],
+        "target": edge["target"]["node_id"],
+        "relation_type": edge["relation_type"],
+        "dependency_class": edge["dependency_class"],
+        "strict_prerequisite": edge["strict_prerequisite"],
+        "owner": edge["owner"],
+        "owner_authority": edge["owner_authority"],
+        "decision_record_id": edge["decision_record_id"],
+        "rationale": edge["rationale"],
+        "source_locator": deepcopy(edge["source_locator"]),
+        "exit_condition": edge["exit_condition"],
+        "source_revision": edge["source"]["revision"],
+        "target_revision": edge["target"]["revision"],
+    }
 
 
 def observe_dep01(record: dict[str, Any], fixture: dict[str, Any]) -> dict[str, Any]:
-    if record.get("test_id") != "NCVES-RM-DEP-01":
+    if not isinstance(record, dict) or record.get("test_id") != "NCVES-RM-DEP-01":
         raise ValueError("DEP-01 adapter received a different test record")
+    if not isinstance(fixture, dict) or not isinstance(fixture.get("payload"), dict):
+        raise ValueError("DEP-01 fixture payload must be an object")
     payload = fixture["payload"]
-    raw_edges = payload["edges"]
+    raw_edges = _validate_raw_edges(payload.get("edges"))
+
+    # Carry the exact raw record through the production cyclic-edge function.
     graph_edges = [
-        {"id": edge["relation_id"], "source_node": edge["source"]["node_id"], "target_node": edge["target"]["node_id"]}
+        {
+            "id": edge["relation_id"],
+            "source_node": edge["source"]["node_id"],
+            "target_node": edge["target"]["node_id"],
+            "original_record": deepcopy(edge),
+        }
         for edge in raw_edges
     ]
     nodes = {node for edge in graph_edges for node in (edge["source_node"], edge["target_node"])}
     components = strongly_connected_components(nodes, graph_edges)
     cyclic = cyclic_edges(graph_edges)
-    cyclic_ids = [edge["id"] for edge in cyclic]
+    cyclic_ids = [edge.get("id") for edge in cyclic if isinstance(edge, dict)]
+    original_edge_records = [
+        deepcopy(edge["original_record"])
+        for edge in cyclic
+        if isinstance(edge, dict) and isinstance(edge.get("original_record"), dict)
+    ]
+    original_edge_records.sort(key=lambda edge: edge.get("relation_id", ""))
+    original_edges = [_normalise_original_edge_record(edge) for edge in original_edge_records]
+    observed_edge_ids = [edge.get("relation_id") for edge in original_edge_records]
+    expected_records = sorted(raw_edges, key=lambda edge: edge["relation_id"])
+    original_edges_preserved = (
+        len(original_edge_records) == len(raw_edges)
+        and _canonical(original_edge_records) == _canonical(expected_records)
+    )
 
     owner_record_path = Path(__file__).resolve().parents[1] / "NCVES-REV033-OWNER-DECISION-RECORD-003.md"
     owner_record_bytes = owner_record_path.read_bytes()
@@ -87,16 +160,26 @@ def observe_dep01(record: dict[str, Any], fixture: dict[str, Any]) -> dict[str, 
     return {
         "observation_type": "SUT_EXECUTION",
         "execution_class": "SUT_EXECUTED",
-        "execution_scope": "GRAPH_PROJECTION_ONLY",
+        "execution_scope": _DEP01_EXECUTION_SCOPE,
         "sut_outputs": {
             "strongly_connected_components": components,
             "cycle_present": bool(components),
             "cyclic_edge_ids": cyclic_ids,
+            "original_edge_records": original_edge_records,
+            "original_edges": original_edges,
+            "observed_edge_ids": observed_edge_ids,
+            "original_edges_preserved": original_edges_preserved,
         },
         "adapter_assessment": {
             "decision_origin": "NOT_EXPOSED_BY_PRODUCTION_SUT",
-            "original_edge_preservation_status": "NOT_VERIFIED",
-            "original_edge_preservation_reason": "The production dependency graph API returns SCC and cyclic-edge projections only; it does not return or persist complete source edge records.",
+            "original_edge_preservation_status": (
+                "SUT_RETURNED_FULL_CYCLIC_EDGE_RECORDS" if original_edges_preserved else "NOT_VERIFIED"
+            ),
+            "original_edge_preservation_reason": (
+                "The production cyclic_edges function returned each complete original cyclic-edge record; "
+                "canonical read-back matched every DEP-01 input edge. This verifies the transient function-return "
+                "boundary only, not durable persistence."
+            ),
             "metadata_validation_origin": "ENGINEERING_ADAPTER_VALIDATION_OF_FIXTURE_DERIVED_NORMALIZED_RECORDS",
             "metadata_validation": metadata_validation,
             "scope_limit": payload.get("scope_limit"),

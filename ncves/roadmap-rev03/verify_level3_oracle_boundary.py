@@ -16,7 +16,7 @@ EXPECTED_MANIFEST_COMPATIBILITY_POLICY = {
     "missing_dep01_execution_scope": "REJECT_FAIL_CLOSED",
     "scope_note_inference": "PROHIBITED",
 }
-DEP01_EXECUTION_SCOPE = "GRAPH_PROJECTION_ONLY"
+DEP01_EXECUTION_SCOPE = "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"
 
 def validate_execution_scope_binding(test_id: str, binding: dict[str, Any]) -> list[str]:
     errors: list[str] = []
@@ -24,7 +24,7 @@ def validate_execution_scope_binding(test_id: str, binding: dict[str, Any]) -> l
     if binding.get("execution_scope") != expected_scope:
         errors.append(f"{test_id}: structured execution_scope differs from reviewed case contract")
     if test_id == "NCVES-RM-DEP-01" and binding.get("execution_class") != "SUT_EXECUTED":
-        errors.append("DEP-01 GRAPH_PROJECTION_ONLY must remain attached to actual SUT_EXECUTED graph calls")
+        errors.append("DEP-01 GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS must remain attached to actual SUT_EXECUTED graph calls")
     return errors
 
 def validate_manifest_execution_scope_contract(manifest: dict[str, Any]) -> list[str]:

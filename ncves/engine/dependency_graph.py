@@ -27,36 +27,49 @@ def strongly_connected_components(
     on_stack: set[str] = set()
     cyclic: list[list[str]] = []
 
-    def visit(node: str) -> None:
-        nonlocal index
-        indices[node] = index
-        lowlinks[node] = index
+    # Iterative Tarjan traversal avoids RecursionError on valid large graphs.
+    for root in sorted(graph):
+        if root in indices:
+            continue
+        indices[root] = index
+        lowlinks[root] = index
         index += 1
-        stack.append(node)
-        on_stack.add(node)
+        stack.append(root)
+        on_stack.add(root)
+        frames: list[tuple[str, Any, str | None]] = [
+            (root, iter(sorted(graph[root])), None)
+        ]
 
-        for target in sorted(graph[node]):
+        while frames:
+            node, neighbours, parent = frames[-1]
+            try:
+                target = next(neighbours)
+            except StopIteration:
+                frames.pop()
+                if parent is not None:
+                    lowlinks[parent] = min(lowlinks[parent], lowlinks[node])
+                if lowlinks[node] == indices[node]:
+                    component: list[str] = []
+                    while True:
+                        member = stack.pop()
+                        on_stack.remove(member)
+                        component.append(member)
+                        if member == node:
+                            break
+                    component.sort()
+                    if len(component) > 1 or node in graph[node]:
+                        cyclic.append(component)
+                continue
+
             if target not in indices:
-                visit(target)
-                lowlinks[node] = min(lowlinks[node], lowlinks[target])
+                indices[target] = index
+                lowlinks[target] = index
+                index += 1
+                stack.append(target)
+                on_stack.add(target)
+                frames.append((target, iter(sorted(graph[target])), node))
             elif target in on_stack:
                 lowlinks[node] = min(lowlinks[node], indices[target])
-
-        if lowlinks[node] == indices[node]:
-            component: list[str] = []
-            while True:
-                member = stack.pop()
-                on_stack.remove(member)
-                component.append(member)
-                if member == node:
-                    break
-            component.sort()
-            if len(component) > 1 or node in graph[node]:
-                cyclic.append(component)
-
-    for node in sorted(graph):
-        if node not in indices:
-            visit(node)
 
     return sorted(cyclic)
 

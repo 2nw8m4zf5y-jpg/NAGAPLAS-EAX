@@ -20,24 +20,24 @@ class Level2ExpectedObservationReplayTests(unittest.TestCase):
             "observed_edge_ids": ["edge"],
             "original_edges_preserved": True,
         }
-        projected = expected_observation_projection("NCVES-RM-DEP-01", expected, "GRAPH_PROJECTION_ONLY")
-        self.assertEqual(projected, {"execution_scope": "GRAPH_PROJECTION_ONLY", "sut_outputs": {"cycle_present": True}})
+        projected = expected_observation_projection("NCVES-RM-DEP-01", expected, "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS")
+        self.assertEqual(projected, {"execution_scope": "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS", "sut_outputs": expected})
         self.assertEqual(len(expected), 4)
         self.assertIs(expected_observation_projection("NCVES-RM-DEP-02", expected, None), expected)
 
     def test_dep01_scope_contract_rejects_missing_note_only_unsupported_and_contradictory_bindings(self):
         cases = [
-            ({"test_id":"NCVES-RM-DEP-01","execution_class":"SUT_EXECUTED","note":"GRAPH_PROJECTION_ONLY"}, "structured execution_scope"),
+            ({"test_id":"NCVES-RM-DEP-01","execution_class":"SUT_EXECUTED","note":"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"}, "structured execution_scope"),
             ({"test_id":"NCVES-RM-DEP-01","execution_class":"SUT_EXECUTED","execution_scope":"FULL_RECORD_PRESERVATION"}, "structured execution_scope"),
-            ({"test_id":"NCVES-RM-DEP-01","execution_class":"CONTROL_OBSERVED","execution_scope":"GRAPH_PROJECTION_ONLY"}, "must remain attached"),
-            ({"test_id":"NCVES-RM-DEP-02","execution_class":"SUT_EXECUTED","execution_scope":"GRAPH_PROJECTION_ONLY"}, "structured execution_scope"),
+            ({"test_id":"NCVES-RM-DEP-01","execution_class":"CONTROL_OBSERVED","execution_scope":"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"}, "must remain attached"),
+            ({"test_id":"NCVES-RM-DEP-02","execution_class":"SUT_EXECUTED","execution_scope":"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"}, "structured execution_scope"),
         ]
         for binding, expected in cases:
             with self.subTest(binding=binding):
                 self.assertTrue(any(expected in error for error in validate_execution_scope_binding(binding["test_id"], binding)))
 
     def test_legacy_manifest_without_structured_scope_is_not_currently_executable(self):
-        manifest = {"revision":"2.89","bindings":[{"test_id":"NCVES-RM-DEP-01","execution_class":"SUT_EXECUTED","note":"GRAPH_PROJECTION_ONLY"}]}
+        manifest = {"revision":"2.89","bindings":[{"test_id":"NCVES-RM-DEP-01","execution_class":"SUT_EXECUTED","note":"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"}]}
         errors = validate_manifest_execution_scope_contract(manifest)
         self.assertTrue(any("compatibility policy" in error for error in errors))
         self.assertTrue(any("structured execution_scope" in error for error in errors))

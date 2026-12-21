@@ -13,8 +13,8 @@ from ncves.engine.phase_gate import git_blob_sha
 from auditor_provenance import lifecycle_from_environment
 from fixture_authority import validate_fixture_authority_manifest
 
-RUNNER_VERSION="0.3.5"
-RUNNER_ID="NCVES-FUNCTIONAL-RUNNER-0.3.5"
+RUNNER_VERSION="0.3.6"
+RUNNER_ID="NCVES-FUNCTIONAL-RUNNER-0.3.6"
 REQUIRED_FIXTURE_FIELDS={"fixture_id","test_id","source_revision","purpose","preconditions","expected_observation","oracle_id","payload","payload_sha256"}
 
 EXECUTION_OBSERVATION_TYPES={
@@ -32,7 +32,7 @@ MANIFEST_COMPATIBILITY_POLICY={
 
 def required_execution_scope(test_id:str)->str|None:
  if test_id=="NCVES-RM-DEP-01":
-  return "GRAPH_PROJECTION_ONLY"
+  return "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"
  return None
 
 def validate_execution_classification(expected_class:str, observation:dict[str,Any], expected_scope:str|None=None)->None:
@@ -93,7 +93,7 @@ EXECUTION_MANIFEST_SCHEMA={
   "revision":{"type":"string","minLength":1},
   "source_pin_policy":{"type":"string","minLength":1},
   "compatibility_policy":{"type":"object","required":["policy_id","legacy_manifests","missing_dep01_execution_scope","scope_note_inference"],"properties":{"policy_id":{"const":"NCVES-MANIFEST-COMPAT-001"},"legacy_manifests":{"const":"HISTORICAL_ONLY_NO_CURRENT_EXECUTION_OR_ACCEPTANCE"},"missing_dep01_execution_scope":{"const":"REJECT_FAIL_CLOSED"},"scope_note_inference":{"const":"PROHIBITED"}},"additionalProperties":False},
-  "bindings":{"type":"array","minItems":250,"maxItems":250,"items":{"type":"object","required":["test_id","adapter","execution_class"],"properties":{"test_id":{"type":"string","minLength":1},"adapter":{"type":"object","required":["module","callable"],"properties":{"module":{"type":"string","minLength":1},"callable":{"type":"string","minLength":1}}},"execution_class":{"enum":["SUT_EXECUTED","CONTROL_OBSERVED","SOURCE_CAPTURE_ONLY"]},"execution_scope":{"enum":["GRAPH_PROJECTION_ONLY"]},"oracle":{"type":["object","null"]}},"allOf":[{"if":{"properties":{"test_id":{"const":"NCVES-RM-DEP-01"}},"required":["test_id"]},"then":{"required":["execution_scope"],"properties":{"execution_class":{"const":"SUT_EXECUTED"},"execution_scope":{"const":"GRAPH_PROJECTION_ONLY"}}}},{"if":{"properties":{"test_id":{"not":{"const":"NCVES-RM-DEP-01"}}},"required":["test_id"]},"then":{"not":{"required":["execution_scope"]}}}]}},
+  "bindings":{"type":"array","minItems":250,"maxItems":250,"items":{"type":"object","required":["test_id","adapter","execution_class"],"properties":{"test_id":{"type":"string","minLength":1},"adapter":{"type":"object","required":["module","callable"],"properties":{"module":{"type":"string","minLength":1},"callable":{"type":"string","minLength":1}}},"execution_class":{"enum":["SUT_EXECUTED","CONTROL_OBSERVED","SOURCE_CAPTURE_ONLY"]},"execution_scope":{"enum":["GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"]},"oracle":{"type":["object","null"]}},"allOf":[{"if":{"properties":{"test_id":{"const":"NCVES-RM-DEP-01"}},"required":["test_id"]},"then":{"required":["execution_scope"],"properties":{"execution_class":{"const":"SUT_EXECUTED"},"execution_scope":{"const":"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"}}}},{"if":{"properties":{"test_id":{"not":{"const":"NCVES-RM-DEP-01"}}},"required":["test_id"]},"then":{"not":{"required":["execution_scope"]}}}]}},
   "execution_class_counts":{"type":"object","required":["SUT_EXECUTED","CONTROL_OBSERVED","SOURCE_CAPTURE_ONLY"],"properties":{"SUT_EXECUTED":{"type":"integer","minimum":0},"CONTROL_OBSERVED":{"type":"integer","minimum":0},"SOURCE_CAPTURE_ONLY":{"type":"integer","minimum":0}},"additionalProperties":False},
   "implementation_source_pins":{"type":"object","minProperties":1,"additionalProperties":{"type":"string","pattern":"^[0-9a-f]{40}$"}},
   "regression_test_source_pins":{"type":"object","minProperties":1,"additionalProperties":{"type":"string","pattern":"^[0-9a-f]{40}$"}},
@@ -144,7 +144,7 @@ def validate_fixture(record:dict[str,Any],fixture:dict[str,Any])->None:
  actual=sha256_bytes(canonical_json_bytes(fixture["payload"]))
  if fixture["payload_sha256"]!=actual: raise ValueError("fixture payload SHA-256 mismatch")
 
-DEP01_UNOBSERVABLE_EXPECTED_FIELDS=frozenset({"original_edges","observed_edge_ids","original_edges_preserved","disposition","case_decision","metadata_validation","scope_limit","edge_deletion_permitted","edge_relabeling_permitted"})
+DEP01_UNOBSERVABLE_EXPECTED_FIELDS=frozenset({"disposition","case_decision","metadata_validation","scope_limit","edge_deletion_permitted","edge_relabeling_permitted"})
 
 def expected_observation_projection(test_id:str, expected:dict[str,Any], execution_scope:str|None=None)->dict[str,Any]:
  """Project only fields the structured manifest says the production SUT can observe."""
@@ -423,7 +423,7 @@ def run_register(register:dict[str,Any],fixture_root:Path,adapter_manifest:dict[
   if adapter_manifest.get("compatibility_policy")!=MANIFEST_COMPATIBILITY_POLICY:
    raise ValueError("active manifest compatibility policy is missing or unsupported")
   items=adapter_manifest.get("bindings")
-  expected_scope_counts={"GRAPH_PROJECTION_ONLY":sum(x.get("execution_scope")=="GRAPH_PROJECTION_ONLY" for x in items)}
+  expected_scope_counts={"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS":sum(x.get("execution_scope")=="GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS" for x in items)}
   if adapter_manifest.get("execution_scope_counts")!=expected_scope_counts:
    raise ValueError("active manifest execution_scope_counts differ from structured bindings")
   if not isinstance(items,list) or len(items)!=250: raise ValueError("adapter manifest must bind exactly 250 test records")

@@ -41,10 +41,10 @@ class FixtureAuthorityTests(unittest.TestCase):
         register = {"tests":[{"test_id":"NCVES-RM-DEP-01","fixture":"dep01.json","source_revision":"SRC-DEP01"}]}
         manifest = {"revision":"2.93","successor_register_blob_sha":"b"*40,
             "bindings":[{"test_id":"NCVES-RM-DEP-01","fixture_path_override":"dep01.json",
-                         "execution_class":"SUT_EXECUTED","execution_scope":"GRAPH_PROJECTION_ONLY"}]}
+                         "execution_class":"SUT_EXECUTED","execution_scope":"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"}]}
         authority = build_fixture_authority_manifest(register,manifest,self.root,"b"*40,"c"*40,self.context,1)
-        self.assertEqual(authority["fixtures"][0]["execution_scope"],"GRAPH_PROJECTION_ONLY")
-        self.assertEqual(authority["execution_scope_counts"],{"GRAPH_PROJECTION_ONLY":1})
+        self.assertEqual(authority["fixtures"][0]["execution_scope"],"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS")
+        self.assertEqual(authority["execution_scope_counts"],{"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS":1})
         validate_fixture_authority_manifest(authority,register,manifest,"b"*40,"c"*40,self.context,1)
         authority["fixtures"][0]["execution_scope"] = None
         with self.assertRaisesRegex(ValueError,"execution_scope"):
