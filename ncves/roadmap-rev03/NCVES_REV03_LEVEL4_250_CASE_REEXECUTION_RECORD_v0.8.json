@@ -1,0 +1,53 @@
+{
+  "schema_revision": "NCVES-REV03-LEVEL4-250-CASE-REEXECUTION-RECORD-0.8",
+  "record_id": "NCVES-REV03-L4-250-REEXEC-008",
+  "mission_id": "NCVES-L4-AUDIT017-FULL-REMEDIATION-001",
+  "created_utc": "2026-12-21T14:45:00Z",
+  "status": "RUN425_ENGINEERING_GATES_PASS; LATEST_BRANCH_HEAD_REVALIDATION_PENDING; AUDITOR_EXECUTION_REQUIRED; LEVEL4_NOT_COMPLETE",
+  "predecessor_record": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_LEVEL4_250_CASE_REEXECUTION_RECORD_v0.7.json",
+    "blob_sha": "fc6318a54ea570f2ac0d829e9779b24b47df6a07"
+  },
+  "branch": "engineering/ncves-l4-dep01-oracle-fail-closed-20261220",
+  "previous_head_sha": "75b8cc6c2a1f118e8be167e5d36d065f856af531",
+  "run_425": {
+    "id": 50801399746,
+    "number": 425,
+    "sha": "cf9bb4420295c3bd78ac2beb09b3881e217d1353",
+    "conclusion": "SUCCESS",
+    "python": "287/287 PASS",
+    "registry": "89/89 PASS",
+    "f022": "PASS",
+    "dep01_locator_adversarial": "PASS",
+    "preflight": "250/250 PASS",
+    "level2": "250/250 PASS",
+    "level3": "250/250 PASS",
+    "source_pins": "84/84 VERIFIED",
+    "artifact_id": 17436663480,
+    "artifact_sha256": "992b6ec41fb9d13f5e60cac770af06a5aaec706a4bd61c4902df6cbdafaaee22"
+  },
+  "required_pr_validation": {
+    "id": 50801407449,
+    "number": 123,
+    "sha": "cf9bb4420295c3bd78ac2beb09b3881e217d1353",
+    "conclusion": "SUCCESS"
+  },
+  "active_manifest": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v3.2.json",
+    "blob_sha": "047ac26d072258247182a6e5faf1131e3944c304"
+  },
+  "current_branch_head_before_this_record": "75b8cc6c2a1f118e8be167e5d36d065f856af531",
+  "execution_classes": {
+    "SUT_EXECUTED": 85,
+    "CONTROL_OBSERVED": 17,
+    "SOURCE_CAPTURE_ONLY": 148
+  },
+  "independent_semantic_verdicts": 0,
+  "owner_acceptance": 0,
+  "dep01_status": "GRAPH_REFERENCE_PASS; LOCATOR_INPUT_HARDENED; PERSISTENCE_AND_EXTERNAL_OWNER_AUTHORITY_BLOCKED",
+  "non_claims": [
+    "Level 4 overall remains NOT COMPLETE.",
+    "No semantic independent Auditor verdict is claimed.",
+    "No production trust root or external registry is provisioned."
+  ]
+}
