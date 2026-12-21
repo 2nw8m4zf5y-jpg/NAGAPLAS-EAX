@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261219-engineer-activate-user-0303",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261219-engineer-activate-01",
+  "sequence": 303,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-19T18:53:31.248Z",
+  "previous_record_id": "rec-20261219-engineer-plugin-upgrade-assistant-0302",
+  "previous_record_blob_sha": "75fa44b724e4327ca83e7bb24e2b9c8665f4738a",
+  "content_format": "text/markdown",
+  "content": "[$nagaplas-engineering-assistant](app://plugins_6b11b626bd048191996b666340cee27c)"
+}

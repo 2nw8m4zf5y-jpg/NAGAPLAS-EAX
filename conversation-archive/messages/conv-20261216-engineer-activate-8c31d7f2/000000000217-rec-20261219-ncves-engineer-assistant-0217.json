@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261219-ncves-engineer-assistant-0217",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261219-ncves-engineer-0215",
+  "sequence": 217,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-19T11:25:04.021Z",
+  "previous_record_id": "rec-20261219-ncves-engineer-assistant-0216",
+  "previous_record_blob_sha": "d9e477554816a9733454e435605dddc903a9f0db",
+  "content_format": "text/markdown",
+  "content": "Первый конкретный дефект уже устранён на отдельной ветке: инженерный locator crosswalk содержал устаревшие SHA реализации и тестов, хотя код ADV-контролей уже изменился.\n\nСоздан successor crosswalk `v0.7`, обновлены manifest и preflight-ссылки. На текущем commit `25cce96a44b16650ea878767e874c413a8856abf` я отдельно сверил все **50 source pins** с Git tree: несовпадений нет. Все 17 locator-записей теперь ссылаются на актуальные инженерные исходники и тесты. Это исправление происхождения доказательств, **не** независимая семантическая приёмка: её счётчик остаётся 0/17."
+}

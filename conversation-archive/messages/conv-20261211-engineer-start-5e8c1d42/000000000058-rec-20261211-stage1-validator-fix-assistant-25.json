@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261211-stage1-validator-fix-assistant-25",
+  "conversation_id": "conv-20261211-engineer-start-5e8c1d42",
+  "turn_id": "turn-20261211-stage1-validator-fix-25",
+  "sequence": 58,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-11T18:09:00.000Z",
+  "previous_record_id": "rec-20261211-stage1-validator-fix-user-25",
+  "previous_record_blob_sha": "55bcaa9d41df9dcc123b00a05e1d9adf57b7c81d",
+  "content_format": "text/markdown",
+  "content": "Выполнил инженерную коррекцию причины ложного прохождения Stage 1.\n\n### Что было сломано\n\nRunner распознавал старый формат заголовков findings, но не распознавал фактический формат GigaChat:\n\n`### BLOCKER (ID: C02-B01): ...`\n\nИз-за этого обязательная проверка ссылок и цитат для findings фактически пропускалась. Поэтому `GIGACHAT=PASS` в Run #37 подтвердил успешный вызов модели, но не прохождение полного quality gate.\n\n### Что исправлено в EAX\n\nПодготовил Draft PR #10:\n\nhttps://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/pull/10\n\nИсправление:\n- распознаёт заголовки BLOCKER / MAJOR / MINOR / OBSERVATION с ID в скобках;\n- отклоняет finding без уникального ID;\n- требует точный формат `PART-NNN.md:line-line`;\n- проверяет существование каждой строки указанного диапазона;\n- проверяет, что дословная цитата действительно находится внутри процитированного диапазона;\n- требует ссылку на каждую переданную часть PART;\n- сохраняет проверку полноты реестра требований R-ID.\n\nДобавлены регрессионные тесты на прежний дефект и связанные случаи.\n\n### Проверка\n\n<badge color=\"success\">CI SUCCESS</badge>\n\n- PR head: `b4b1d58359a5b482b7207f8b33816cc1eef28952`\n- [GitHub Actions Run #41](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/48843823627)\n- Python syntax check: PASS\n- Regression suite: **47/47 PASS**\n\nДва предыдущих неуспешных CI-запуска сохранены в истории. После исправления тесты прошли.\n\nВ Issue #3 добавил инженерное объяснение причины отказа и критерии повторного запуска.\n\n### Что пока не закрыто\n\nPR #10 остаётся Draft и не слит. `main` не изменялся. Поэтому исправленный валидатор ещё не активен в рабочем Runner.\n\nStage 1 остаётся **NOT ACCEPTED**. Этапы #5–#8 не запускаю до активации исправления, повторного запуска Stage 1 и проверки нового отчёта.\n\nДля слияния PR #10 требуется отдельное разрешение. Предыдущее разрешение относилось только к PR #4 и не распространяется автоматически на новые изменения.\n\nADR-006, исходные PART-файлы, продуктовый код и Implementation Gate не изменялись.\n\n**Архив EAX:** текущий ответ и твоя команда будут сохранены отдельными последовательными записями с проверкой чтения обратно."
+}

@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261218-ncves-remediation-user-0130",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261218-ncves-blocker-remediation-0130",
+  "sequence": 130,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-18T06:53:52.444Z",
+  "previous_record_id": "rec-20261218-engineer-249-tests-assistant-0129",
+  "previous_record_blob_sha": "caaead915a5bb2eb60d1f200f5b21d1a9b1f8dbd",
+  "content_format": "text/markdown",
+  "content": "- Из 249 запрошенных проверок 165 имеют source-observation execution; 84 остаются BLOCKED.\n- 82 template references ещё не раскрыты в полноценные реальные сценарии.\n- DEP-02/03 заблокированы отсутствием отдельных owner decisions.\n- Исправь это все!"
+}

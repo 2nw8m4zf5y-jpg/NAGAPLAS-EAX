@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261216-engineer-activate-49-engineer",
+  "conversation_id": "conv-20261213-sec001-docs-6c8f2a91",
+  "turn_id": "turn-20261216-engineer-activate-49",
+  "sequence": 108,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-16T12:11:00Z",
+  "previous_record_id": "rec-20261216-engineer-activate-49-owner",
+  "previous_record_blob_sha": "480e8e391135213b9537c7b8779e81eef2a37d4d",
+  "content_format": "text/markdown",
+  "content": "<badge color=\"success\">NAGAPLAS Engineering Assistant активирован</badge>\n\nИнженерный контекст восстановлен. Загружены обязательные правила NCGS, EAX, непрерывного исполнения, дорожной карты и проверки результатов.\n\n**Последняя зафиксированная точка работы:**\n- T-324 / F-030: PARTIAL.\n- T-326 / F-029: PARTIAL.\n- T-315: PARTIAL.\n- Следующий обозначенный блок: **T-323**, интеграция `reviewer_attestation_refs` с T-322 signature verifier.\n- PR #96: исторически OPEN / DRAFT / UNMERGED.\n\nЭто историческая контрольная точка, а не подтверждение текущего состояния исходников.\n\n**Восстановление архива:** ветка `conversation-archive/bootstrap`, поток `conv-20261213-sec001-docs-6c8f2a91`. Записи 105 и 106 прочитаны, их последовательность и связь predecessor/blob SHA подтверждены. В ранней части потока обнаружены отсутствующие последовательности 13 и 14, поэтому полная непрерывность истории имеет статус UNKNOWN. Текущая точка 106 подтверждена; пробелы не реконструировались.\n\n**Текущая задача:** пока не задана. Одно упоминание плагина не разрешает выбирать следующий инженерный объём, менять репозитории или запускать CI."
+}

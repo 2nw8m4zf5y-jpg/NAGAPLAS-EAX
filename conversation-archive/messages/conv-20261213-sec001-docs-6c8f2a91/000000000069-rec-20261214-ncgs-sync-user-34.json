@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261214-ncgs-sync-user-34",
+  "conversation_id": "conv-20261213-sec001-docs-6c8f2a91",
+  "turn_id": "turn-20261214-ncgs-sync-34",
+  "sequence": 69,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-14T15:00:15.570Z",
+  "previous_record_id": "rec-20261214-ncgs-whole-contract-assistant-33",
+  "previous_record_blob_sha": "bdb7eb885dd96a3b64683131033fe68022d44806",
+  "content_format": "text/markdown",
+  "content": "Хорошо, сделай сейчас синхронизацию все достижение! Снова в воздух работаем? Подними архив! Нужно все достижение сохранить! Именно начиная с последней синхронизации!"
+}

@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261214-ncgs-whole-contract-partial-33",
+  "conversation_id": "conv-20261213-sec001-docs-6c8f2a91",
+  "turn_id": "turn-20261214-ncgs-whole-contract-audit-33",
+  "sequence": 67,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-14T13:15:49.295Z",
+  "previous_record_id": "rec-20261214-ncgs-whole-contract-correction-33",
+  "previous_record_blob_sha": "fc9a17e313864c9a51c75d795d8bab8432ab2645",
+  "content_format": "text/markdown",
+  "content": "Нашёл и независимо перепроверил ещё один дефект из параллельного инженерного исследования: **кандидат NCGS-F-028 подтверждается**.\n\nИсходная схема evidence-bundle.schema.json в Documents имеет blob SHA f80c1640…; EAX-слепок совпадает с ней побайтно по Git blob SHA. Проверка структуры через Draft 2020-12 validator приняла тестовую запись с пустыми repository, command, stdout_ref, stderr_ref, environment, artifact_id и uri, при том что эти поля обязательны по схеме.\n\nЭто опасно именно для доказательств: запись может выглядеть заполненной, но ссылки на исходник и журналы фактически бесполезны. Кандидатная AI-attestation схема сохраняет те же ограничения и этот дефект не устраняет.\n\nРасширил проверку на все семь схем: нашёл и другие обязательные строки без ограничений непустоты. Сейчас отделяю реальные идентификаторы и ссылки от полей, где пустое значение может быть допустимо."
+}

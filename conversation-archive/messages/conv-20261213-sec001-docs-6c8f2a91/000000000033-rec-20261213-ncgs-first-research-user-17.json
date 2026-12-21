@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261213-ncgs-first-research-user-17",
+  "conversation_id": "conv-20261213-sec001-docs-6c8f2a91",
+  "turn_id": "turn-20261213-ncgs-first-research-17",
+  "sequence": 33,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-13T16:05:00.000Z",
+  "previous_record_id": "rec-20261213-ncgs-adr006-assistant-16",
+  "previous_record_blob_sha": "7bf06a74cca7dbb91a6f674debcaa9f84552c27c",
+  "content_format": "text/markdown",
+  "content": "Нужно сначала исследовать ncgs?"
+}

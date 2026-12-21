@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261219-ncves-f010-engineer-final-0258",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261219-ncves-f010-remediation-0253",
+  "sequence": 258,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-19T13:42:35.208Z",
+  "previous_record_id": "rec-20261219-ncves-f010-engineer-partial-0257",
+  "previous_record_blob_sha": "18567a4bf17fdc6325ca4e6dfd0f7bb4e8307ef7",
+  "content_format": "text/markdown",
+  "content": "## Проверка выполнения\n\n**F-010: ENGINEERING-REMEDIATED / PENDING INDEPENDENT RETEST.** Исправление прошло проверку на точном PR head \\`af75b3125f5a152a2fa3cf544eaf0e2bcf2f2aa0\\`.\n\n<badge color=\"success\">CI RUN #236: SUCCESS</badge>\n\n- Регрессионный набор: **116 tests, OK**.\n- NCVES registry integration: **89 tests, OK**.\n- Все 250 preflight cases: **250/250**.\n- Level 2 replay: **250/250**.\n- Level 3 fail-closed boundary: **250/250**.\n- Source pins: **55/55 verified**.\n- GitHub Actions artifact: **17312072787**.\n- SHA-256 ZIP, повторно вычисленный после скачивания и совпавший с GitHub digest: \\`afa318ebe38a3cf5a819deffa53181a0db5675cd83f5831746200608fbc36901\\`.\n\nПервый запуск #235 обнаружил одну ошибку в ожидаемом количестве source pins: тест ожидал 54 вместо 55. Исправление вошло во второй commit; ошибка не скрыта, повторная проверка #236 прошла.\n\n## Что по-прежнему не принято\n\nУспех Level 3 означает, что инженерная граница отказа работает. Он **не означает независимую приёмку**.\n\n- 85 SUT_EXECUTED: 84 требуют независимого oracle; один результат является инженерным reference oracle.\n- 17 CONTROL_OBSERVED: независимые проверки ещё требуются.\n- 148 SOURCE_CAPTURE_ONLY: это не исполнение SUT.\n- Независимые authored / executed / verified / verdict-issued / accepted: **0 / 0 / 0 / 0 / 0**.\n- Locator semantic verdicts: **0/17**, все 17 остаются ожидающими решения аудитора.\n\n## Передача аудитору\n\nСоздан Draft PR **#195**, не объединённый и не затрагивающий main:\nhttps://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/pull/195\n\nCI run #236:\nhttps://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50494037922\n\nНовый инженерный handoff **NCVES-REPORT-012** опубликован в Documents и повторно прочитан с проверкой Git blob SHA:\nhttps://github.com/2nw8m4zf5y-jpg/Documents/blob/main/ncves%20%D0%BE%D1%82%D1%87%D0%B5%D1%82%D1%8B/%D0%B8%D0%BD%D0%B6%D0%B5%D0%BD%D0%B5%D1%80-%D0%B4%D0%BB%D1%8F-%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%BE%D1%80%D0%B0/reports/20261219T133939Z-012_NCVES_F010_fail_closed_remediation.md\n\n- Report Git blob SHA: \\`59688f14aada3b34eec8b9dd389b656de111ae36\\`.\n- Report creation commit: \\`92f2d306d407fef9a63fadfd16b414c255caca1b\\`.\n- Metadata correction commit: \\`c091b0becacf32b262fabc5164c2d5ccb9b48091\\`.\n\nАудитор должен независимо перепроверить PR #195 на точном SHA, проверить 17 adversarial cases, оспорить полноту trust boundary и отдельно вынести решения по 17 locator claims. F-010 не закрывается инженерным отчётом.\n\n**Общий статус NCVES: OPEN / PARTIAL / NOT ACCEPTED.** A–Z operational ledger не изменялся: в EAX отсутствует рабочий ledger, а опубликованный baseline completion status недоступен в ресурсах установленного пакета."
+}

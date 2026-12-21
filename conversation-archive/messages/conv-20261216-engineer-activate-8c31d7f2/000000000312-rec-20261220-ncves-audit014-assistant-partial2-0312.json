@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261220-ncves-audit014-assistant-partial2-0312",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261220-ncves-audit014-03",
+  "sequence": 312,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-20T01:27:40.698Z",
+  "previous_record_id": "rec-20261220-ncves-audit014-assistant-partial1-0311",
+  "previous_record_blob_sha": "f5787603f02028235d955a814efc39c5481fa494",
+  "content_format": "text/markdown",
+  "content": "## 1. F-019: реализация и первая регрессия\n\n<badge color=\"success\">Исходная коррекция опубликована</badge>\n\nСоздана отдельная ветка:\n\n`engineering/ncves-audit014-f019-level4-20261220`\n\nПервый инженерный коммит:\n\n`09ad320ec0421885ad346b2eeb251d878a623be7`\n\nПосле первого CI обнаружились две проблемы:\n\n1. Изменение workflow нарушило проверку его криптографического source pin.\n2. Один новый тест ожидал неправильный текст ошибки, хотя отказ действительно происходил.\n\nЭто не повод ослаблять проверки. Исправляю причину, включая обязательную преемственность манифеста, вместо переписывания старого v2.37."
+}

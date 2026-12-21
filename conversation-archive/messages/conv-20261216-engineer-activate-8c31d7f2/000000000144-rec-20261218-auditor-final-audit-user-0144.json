@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "content_format": "text/markdown",
+  "source_plugin": "nagaplas-independent-auditor",
+  "record_id": "rec-20261218-auditor-final-audit-user-0144",
+  "turn_id": "turn-20261218-auditor-activation-0144",
+  "sequence": 144,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "created_at": "2026-12-18T09:50:27.529Z",
+  "previous_record_id": "rec-20261218-engineer-archive-status-0143",
+  "previous_record_blob_sha": "de3b3c2ef6d3f0ee135e9b6f49f99ba24bc00fbf",
+  "content": "[$nagaplas-independent-auditor](app://plugins_6b12acf55d4081919b35f1c6fd6084bf)"
+}

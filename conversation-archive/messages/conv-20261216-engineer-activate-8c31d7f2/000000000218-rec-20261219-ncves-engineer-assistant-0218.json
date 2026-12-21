@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261219-ncves-engineer-assistant-0218",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261219-ncves-engineer-0215",
+  "sequence": 218,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-19T11:47:24.928Z",
+  "previous_record_id": "rec-20261219-ncves-engineer-assistant-0217",
+  "previous_record_blob_sha": "4419447430667adf8a1d360d9ebb0d54f28d4cb4",
+  "content_format": "text/markdown",
+  "content": "Исправление AC-адаптера готово. Теперь `run_method()` не считает успешным исполнением тест, который был пропущен, помечен `expectedFailure` или завершился неожиданным успехом. Добавлены проверки всех четырёх состояний, включая обычный успешный тест.\n\n<badge color=\"success\">CI Run #223 — PASS</badge>\n\n- 83/83 регрессионных теста;\n- 89/89 интеграционных тестов реестра;\n- 250/250 структурных preflight-проверок;\n- все 50 source pins совпадают с Git tree.\n\nCommit: `e953550d45f95946ac17fbb83c959347803a5565`.\n\nЭто закрывает инженерный дефект ложного успеха на уровне реализации и тестов. Независимое закрытие Finding пока не заявляю."
+}

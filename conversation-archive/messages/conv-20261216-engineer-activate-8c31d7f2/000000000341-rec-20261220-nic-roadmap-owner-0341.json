@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261220-nic-roadmap-owner-0341",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261220-nic-roadmap-002",
+  "sequence": 341,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-20T12:23:59.070Z",
+  "previous_record_id": "rec-20261220-l4-cont-engineer-0340",
+  "previous_record_blob_sha": "64da13efa1014cb30f55ee2da7ac9b977490b9b1",
+  "content_format": "text/markdown",
+  "content": "хорошо, создай дорожную карту, и кинь к остальным в documents"
+}

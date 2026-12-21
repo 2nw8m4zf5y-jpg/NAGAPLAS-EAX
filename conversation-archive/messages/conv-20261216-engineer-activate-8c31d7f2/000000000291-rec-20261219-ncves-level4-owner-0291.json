@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261219-ncves-level4-owner-0291",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261219-ncves-level4-continuation-0005",
+  "sequence": 291,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-19T17:43:37.313Z",
+  "previous_record_id": "rec-20261219-ncves-level3-assistant-0290",
+  "previous_record_blob_sha": "3a592c60c743b81266c4cc56b49b8097ae61dc6a",
+  "content_format": "text/markdown",
+  "content": "Продолжай уровень 4"
+}

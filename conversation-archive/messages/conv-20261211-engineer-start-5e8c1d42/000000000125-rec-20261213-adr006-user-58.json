@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261213-adr006-user-58",
+  "conversation_id": "conv-20261211-engineer-start-5e8c1d42",
+  "turn_id": "turn-20261213-adr006-58",
+  "sequence": 125,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-13T08:48:11.605Z",
+  "previous_record_id": "rec-20261213-adr006-assistant-57",
+  "previous_record_blob_sha": "b99e6a43ebc8487ce0b839b9cf685ac18416446f",
+  "content_format": "text/markdown",
+  "content": "[$nagaplas-engineering-assistant](app://plugins_6b11b626bd048191996b666340cee27c)\nПродолжай исследование контракта adr 006 используя все свои навыки максимально эффективно! Не отходим от дорожной карты adr 006, Действуй!"
+}

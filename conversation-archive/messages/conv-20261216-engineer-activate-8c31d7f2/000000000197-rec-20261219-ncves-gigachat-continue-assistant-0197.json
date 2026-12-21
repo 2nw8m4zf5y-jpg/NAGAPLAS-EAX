@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261219-ncves-gigachat-continue-assistant-0197",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261219-ncves-gigachat-continue-0195",
+  "sequence": 197,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-19T06:03:42.618Z",
+  "previous_record_id": "rec-20261219-ncves-gigachat-continue-assistant-0196",
+  "previous_record_blob_sha": "8d903e8fe80892ee734b17cd6f3aebcac793ca73",
+  "content_format": "text/markdown",
+  "content": "Поправка по актуальной версии handoff: v2.6 supersedes v2.5. В нём также зафиксирован первый запуск `semantic_case_review` для NCGS-OBL-0002 (Issue #179 / Run #86 / SHA `74f6f33bba75e430e605e07f4dd59b5392b61362`).\n\nBridge tests прошли **284/284**, но ответ GigaChat отклонён quality gate: отсутствовали статусы атомов, ограничения и явные объявления пустых severity-разделов. Корректирующий commit `77db618fd5eb3a68d63ce9e471cdf191ab5e84ca` внесён; Run #87 был SKIPPED из-за отсутствия issue marker. Поэтому по NCGS-OBL-0002 вердикта пока нет.\n\nАктуальные записи:\n- [Handoff v2.6](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/blob/engineering/ncves-ph00-runner-fix-20261219/ncves/roadmap-rev03/NCVES_REV03_ENGINEERING_TO_AUDITOR_HANDOFF_v2.6.md)\n- [Completion Ledger v2.1](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/blob/engineering/ncves-ph00-runner-fix-20261219/ncves/roadmap-rev03/NCVES_REV03_ENGINEERING_COMPLETION_LEDGER_v2.1.json)\n- [Roadmap Sync Register v1.4](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/blob/engineering/ncves-ph00-runner-fix-20261219/ncves/roadmap-rev03/NCVES_REV03_ROADMAP_SYNC_REGISTER_v1.4.json)\n- [PR #165 update, comment 7862016802](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/pull/165#issuecomment-7862016802).\n\nPR #165 остаётся OPEN / DRAFT / NOT MERGED. NCVES остаётся OPEN / BLOCKED / NOT ACCEPTED. Счётчики: 1/250 независимых GigaChat-вердиктов, 0/250 NCVES-приёмок, 0/17 locator semantic verdicts."
+}

@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261219-ncves-audit-mission-assistant-0270",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261219-ncves-audit-mission-0001",
+  "sequence": 270,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-19T15:47:46.031Z",
+  "previous_record_id": "rec-20261219-ncves-audit-mission-user-0269",
+  "previous_record_blob_sha": "6adfcc2098b444d5de104b21d11d009744b6d4f5",
+  "content_format": "text/markdown",
+  "content": "## Уровень 3. Проверка Runner и адаптеров\n\n<badge color=\"success\">SOURCE REVIEW VERIFIED</badge>\n\nПроверены:\n- Runner v0.3.3.\n- Manifest v2.29.\n- Все 59 source pins: **59/59 совпадают** с Git tree точного SHA.\n- Привязка всех 250 CASE к адаптерам: **250/250**.\n- Сохранение evidence с read-back.\n- Проверка входных fixtures и ожидаемых наблюдений.\n- Разделение SUT, control и source capture.\n\nРаспределение фактических классов:\n\n| Семейство | SUT | Control | Source |\n|---|---:|---:|---:|\n| PHASE | 14 | 0 | 0 |\n| GATE | 12 | 0 | 0 |\n| AC | 22 | 0 | 0 |\n| FINDING | 10 | 0 | 0 |\n| COMP | 20 | 0 | 0 |\n| GOV | 4 | 0 | 0 |\n| DEP | 3 | 0 | 0 |\n| ADV | 0 | 17 | 0 |\n| NCGS obligations | 0 | 0 | 138 |\n| NCGS principles | 0 | 0 | 10 |\n| **Всего** | **85** | **17** | **148** |\n\n### Найденные проблемы Runner\n\n**RUNNER-F-001: неизвестные семейства автоматически классифицируются как SUT.**\n\n`functional_runner.py:36-54`\n\nФункция `required_adapter_binding()` для неизвестного CASE возвращает адаптер `adapters.remaining`. Следующая функция автоматически назначает ему `SUT_EXECUTED`.\n\nЭто недостаточно строгая политика регистрации новых семейств. Неизвестный тип должен блокироваться, а не получать статус исполнения.\n\n**RUNNER-F-002: повторный запуск может перезаписать прежнее доказательство.**\n\n`functional_runner.py:169-175`\n\nФайл сохраняется по постоянному пути `{CASE_ID}.json` через замену существующего файла. Проверки запрета перезаписи нет.\n\nВ текущем CI я не обнаружил факта такой перезаписи. Это подтверждённый дефект политики сохранения при повторном использовании одного evidence-root, а не доказанная порча артефакта №248.\n\nОба замечания требуют исправления и регрессионных тестов."
+}

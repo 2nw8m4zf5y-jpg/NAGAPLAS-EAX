@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261211-gigachat-run-assistant-21",
+  "conversation_id": "conv-20261211-engineer-start-5e8c1d42",
+  "turn_id": "turn-20261211-gigachat-secret-21",
+  "sequence": 51,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-11T17:56:30.000Z",
+  "previous_record_id": "rec-20261211-gigachat-run-user-21",
+  "previous_record_blob_sha": "d133e415390bea74345b951db2d4f6233aa94304",
+  "content_format": "text/markdown",
+  "content": "Запуск выполнил. Но снова остановился на проверке ключа.\n\n<badge color=\"danger\">BLOCKED</badge> **GitHub Actions по-прежнему не видит `GIGACHAT_AUTH_KEY` в репозитории NAGAPLAS-EAX.**\n\nНовый запуск: [GitHub Actions №36](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/48841858556).\n\nЯ проверил журнал выполнения:\n- Команда `/gigachat analyze` принята.\n- Проверка сертификата прошла.\n- Проверка секрета завершилась ошибкой: переменная `GIGACHAT_AUTH_KEY` пришла в Runner пустой.\n- OAuth и обращение к GigaChat не запускались. Анализ ADR-006 не начался, токены на генерацию не расходовались.\n\nТо есть комментарий и запуск сработали. Проблема именно в том, что Actions не получает секрет."
+}

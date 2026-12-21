@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261212-adr006-autofix-assistant-51",
+  "conversation_id": "conv-20261211-engineer-start-5e8c1d42",
+  "turn_id": "turn-20261212-adr006-autofix-51",
+  "sequence": 110,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-12T11:24:25.959Z",
+  "previous_record_id": "rec-20261212-adr006-autofix-user-51",
+  "previous_record_blob_sha": "393211ae24303dd7a70a927d8acbe0b1a263b57e",
+  "content_format": "text/markdown",
+  "content": "Выполнил несколько циклов исправления GigaChat-проверки ADR-006.\n\n**В `main` слиты пять исправлений:**\n- PR #55: восстановление точных цитат в пределах исходного PART-файла.\n- PR #56: корректная обработка цитат, пересекающих пустые строки.\n- PR #57: динамические Finding ID и правильное принятие успешного retry.\n- PR #58: распознавание заголовков Findings в формате GigaChat.\n- PR #59: направление ошибочных диапазонов на исправление и канонизация цитат source coverage с отличием только в регистре.\n\nИтоговый коммит `1a321809a22128ebe969dd7b12ca1ce0ee3eb309` прошёл CI: полный регрессионный набор успешен.\n\n**Последний запуск:** Stage 1/5, run `48968256131`. Предварительные проверки прошли; на момент последней проверки выполнялся пакетный анализ GigaChat. Терминальный результат этого запуска ещё не получен, поэтому не утверждаю, что Stage 1 завершён или что автоматический переход к Stage 2–5 состоялся.\n\n**Статус ADR-006 не изменён:** `PARTIAL REVIEW ONLY`; Implementation Gate остаётся `NOT AUTHORIZED`. Нормативный текст ADR-006 не редактировал."
+}

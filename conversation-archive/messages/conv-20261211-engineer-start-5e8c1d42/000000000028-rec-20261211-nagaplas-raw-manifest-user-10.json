@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261211-nagaplas-raw-manifest-user-10",
+  "conversation_id": "conv-20261211-engineer-start-5e8c1d42",
+  "turn_id": "turn-20261211-nagaplas-raw-manifest-10",
+  "sequence": 28,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-11T14:41:00.760Z",
+  "previous_record_id": "rec-20261211-adr006-gigachat-transfer-archive-status-09",
+  "previous_record_blob_sha": "4d06a0d10de2e8e32d91756ae2385e84b4c4d5c4",
+  "content_format": "text/markdown",
+  "content": "Добавь ко всему этому прямые ссылки raw файлов на всю репозиторию nagaplas,"
+}

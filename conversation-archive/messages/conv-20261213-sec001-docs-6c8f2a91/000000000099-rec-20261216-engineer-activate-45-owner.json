@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261216-engineer-activate-45-owner",
+  "conversation_id": "conv-20261213-sec001-docs-6c8f2a91",
+  "turn_id": "turn-20261216-engineer-activate-45",
+  "sequence": 99,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-16T04:05:00.000Z",
+  "previous_record_id": "rec-20261215-contract-canonical-44-engineer",
+  "previous_record_blob_sha": "88a4471e635c1882651f807c16e01b3079443a72",
+  "content_format": "text/markdown",
+  "content": "[$nagaplas-engineering-assistant](app://plugins_6b11b626bd048191996b666340cee27c)"
+}

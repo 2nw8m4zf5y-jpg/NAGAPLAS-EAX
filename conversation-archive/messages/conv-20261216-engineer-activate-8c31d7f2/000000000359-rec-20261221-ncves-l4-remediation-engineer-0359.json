@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261221-ncves-l4-remediation-engineer-0359",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261221-ncves-l4-remediation-003",
+  "sequence": 359,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-21T04:56:59Z",
+  "previous_record_id": "rec-20261221-ncves-l4-remediation-engineer-0358",
+  "previous_record_blob_sha": "19f14cf4cb107d2926a17198ad01cf8a7f242900",
+  "content_format": "text/markdown",
+  "content": "### 3. Первый CI-прогон: обнаружены регрессии\n\n<badge color=\"danger\">PREFLIGHT FAILED</badge>\n\nЗапущен реальный CI на SHA `3665eb351f59788f30c00bec52af7c040197613f`.\n\n- Preflight Run: `50729571128`.\n- PR validation Run: `50729575838`.\n- Preflight остановился на регрессионных тестах.\n- Source-pin manifest: **78/78 совпадений**.\n\nЛоги выявили несколько проблем в моей первой корректировке:\n\n1. Старый oracle всё ещё проверял `observed_edge_ids`, хотя новое наблюдение больше не должно заявлять о сохранности полного набора исходных записей.\n2. Некоторые тесты ожидали слишком конкретный код ошибки.\n3. Два существующих теста жёстко ссылались на manifest v2.75 вместо нового v2.76.\n\nНе скрываю этот прогон и не объявляю исправление успешным. Ошибки сохраняются как регрессионное доказательство."
+}

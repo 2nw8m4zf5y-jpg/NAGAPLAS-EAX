@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261221-engineering-handoff-engineer-0354",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261221-engineering-handoff-01",
+  "sequence": 354,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-21T04:32:06.998Z",
+  "previous_record_id": "rec-20261221-engineering-handoff-owner-0353",
+  "previous_record_blob_sha": "b53c6bfa17947e444a8c3cb3931eab286232c6a4",
+  "content_format": "text/markdown",
+  "content": "Готово. Создал отдельный инженерный handoff в репозитории:\n\n- Файл: `ncves/roadmap-rev03/NCVES-L4-SUPREME-REMEDIATION-002_ENGINEERING_HANDOFF_v0.1.md`\n- [Открыть файл в GitHub](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/blob/engineering/ncves-l4-dep01-oracle-fail-closed-20261220/ncves/roadmap-rev03/NCVES-L4-SUPREME-REMEDIATION-002_ENGINEERING_HANDOFF_v0.1.md)\n- Ветка: `engineering/ncves-l4-dep01-oracle-fail-closed-20261220`\n- Коммит: `be3ff141c9fd31d41efdd6ff601456e34d871557`\n- Blob SHA: `8dc11531214ebc55d4a4039772dc6b2652ff3f70`\n\nФайл физически записан в Git и повторно прочитан из репозитория. Blob SHA совпал. PR #214 остаётся OPEN / DRAFT / NOT MERGED; после публикации файла его текущая ветка указывает на новый коммит `be3ff141...`. Отдельный CI-прогон именно на этом документальном коммите пока не подтверждён.\n\n**Что улучшено в handoff:**\n1. Разделены проверенные результаты Run #342 на SHA `98ef097...` и PR validation Run #54 на SHA `4a85fb...`. Они не выдаются за одну и ту же проверку.\n2. DEP-01 описан как дефект происхождения наблюдения: адаптер копирует рёбра из фикстуры, поэтому пока не доказано, что их сохранил реальный SUT.\n3. Инженеру дан конкретный план: найти реальный SUT output или persisted record, проверить поток данных, добавить adversarial end-to-end тесты и честно оставить сохранность рёбер NOT VERIFIED, если продукт не предоставляет такого результата.\n4. F-023 приведён к фактическому read-back: обязательная проверка и Last Push Approval включены, Code Owner Review выключен. Статус остаётся PARTIAL / NOT CLOSED.\n5. Сохранены ограничения: 0/250 независимых семантических verdicts, 0/17 locator verdicts, отсутствие production trust root и внешнего Auditor-controlled WORM registry.\n6. Добавлены критерии закрытия, append-only требования, список доказательств и запреты на merge, изменение main, ICM-001 и переход к Level 5–8.\n\n**Кому отправлять:** этот файл отправляй Инженеру NAGAPLAS. Аудитор уже сформировал finding; его следующий шаг будет независимая перепроверка нового exact SHA после инженерного исправления.\n\nКлюч для продолжения DEP-01 не нужен. NCVES Level 4 остаётся BLOCKED / NOT COMPLETE."
+}

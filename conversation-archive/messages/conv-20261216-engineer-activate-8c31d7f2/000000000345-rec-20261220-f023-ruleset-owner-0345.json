@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261220-f023-ruleset-owner-0345",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261220-f023-ruleset-verification-02",
+  "sequence": 345,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-20T20:21:00Z",
+  "previous_record_id": "rec-20261220-f023-trust-engineer-0344",
+  "previous_record_blob_sha": "1e160ed7f79df318217999bd18777055292da0ae",
+  "content_format": "text/markdown",
+  "content": "Можешь проводить проверку!"
+}

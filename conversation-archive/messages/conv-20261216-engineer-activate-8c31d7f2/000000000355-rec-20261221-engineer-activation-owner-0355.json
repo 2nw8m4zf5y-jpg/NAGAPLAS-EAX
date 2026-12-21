@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261221-engineer-activation-owner-0355",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261221-engineer-activation-02",
+  "sequence": 355,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-21T04:34:00.000Z",
+  "previous_record_id": "rec-20261221-engineering-handoff-engineer-0354",
+  "previous_record_blob_sha": "f3c8f68e4a4632fcbbc6750bdc091974edf55e05",
+  "content_format": "text/markdown",
+  "content": "[$nagaplas-engineering-assistant](app://plugins_6b11b626bd048191996b666340cee27c)"
+}

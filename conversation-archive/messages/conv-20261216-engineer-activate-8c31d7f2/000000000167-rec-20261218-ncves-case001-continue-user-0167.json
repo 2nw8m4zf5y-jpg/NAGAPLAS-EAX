@@ -1,0 +1,18 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261218-ncves-case001-continue-user-0167",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261218-ncves-case001-continue-0167",
+  "sequence": 167,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-18T20:56:44.552Z",
+  "previous_record_id": "rec-20261218-ncves-canonical-sync-assistant-0166",
+  "previous_record_blob_sha": "f3c10a0834d85aa791aad9f87e64cf17876b5cda",
+  "content_format": "text/markdown",
+  "content": "Начинай!",
+  "attachment_refs": [],
+  "redactions": []
+}

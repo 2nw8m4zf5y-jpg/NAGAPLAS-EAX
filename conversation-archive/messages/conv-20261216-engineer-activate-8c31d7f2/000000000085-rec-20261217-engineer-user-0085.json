@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261217-engineer-user-0085",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261217-engineer-owner-delegation-0085",
+  "sequence": 85,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-17T15:52:26.585Z",
+  "previous_record_id": "rec-20261217-engineer-asst-0084",
+  "previous_record_blob_sha": "b1f94d945d0064e64d34e036936b50faa2d91c6c",
+  "content_format": "text/markdown",
+  "content": "Я даю тебе все полномочия в репозитории nagaplas-eax и в проекте ncves, действуй!"
+}

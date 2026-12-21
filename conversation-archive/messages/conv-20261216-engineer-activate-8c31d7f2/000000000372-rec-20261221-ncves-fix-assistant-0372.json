@@ -1,0 +1,18 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261221-ncves-fix-assistant-0372",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261221-ncves-aud016-fix-0370",
+  "sequence": 372,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-21T06:53:13.645Z",
+  "previous_record_id": "rec-20261221-ncves-fix-assistant-0371",
+  "previous_record_blob_sha": "47c78ecbafc5c71f1f5a4c584d5aa5fdea8bd193",
+  "content_format": "text/markdown",
+  "content": "Архив EAX: ARCHIVED / VERIFIED. Записи 370–371, commit 5042e91165f341f20773c967fbd2ef4b3ff601e0.",
+  "attachment_refs": [],
+  "redactions": []
+}

@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261218-engineer-archive-status-0143",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261218-engineering-activation-0139",
+  "sequence": 143,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-18T08:58:47.346Z",
+  "previous_record_id": "rec-20261218-engineer-activation-final-0142",
+  "previous_record_blob_sha": "ce4a44636329396b3ec740affc70426d58a0f45e",
+  "content_format": "text/markdown",
+  "content": "**EAX archive:** ARCHIVED / VERIFIED. Сохранены исходное сообщение и все три видимых сообщения ассистента, записи 139–142, в `conversation-archive/bootstrap` / `conv-20261216-engineer-activate-8c31d7f2`; read-back всех четырёх записей совпал. Commit: `331020bbc2d610fc7ec1165d6f15447b0cb2c74c`."
+}

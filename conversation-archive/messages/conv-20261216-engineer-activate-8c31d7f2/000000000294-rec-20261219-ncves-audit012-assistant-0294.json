@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261219-ncves-audit012-assistant-0294",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261219-ncves-report017-audit-001",
+  "sequence": 294,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-19T18:09:00Z",
+  "previous_record_id": "rec-20261219-ncves-audit012-user-0293",
+  "previous_record_blob_sha": "880b5b01b0f896499e67d78fb71665633b2a3085",
+  "content_format": "text/markdown",
+  "content": "Проверил **NCVES-REPORT-017**.\n\n**Вердикт: частично подтверждён. NCVES NOT ACCEPTED.**\n\n### Что подтвердилось\n\n- LATEST.md указывает на REPORT-017; Git blob SHA файла совпадает с указателем: `dc657ba0…`.\n- Ветка инженера действительно находится на commit `75502e81…`.\n- CI Run #265 (`50518622970`) завершился `success` на том же SHA.\n- В functional_runner.py вызов Auditor lifecycle verifier присутствует; CI отдельно проверяет наличие результата и совпадение вложенных и верхнеуровневых счётчиков.\n- PR #199 остаётся OPEN / DRAFT / NOT MERGED.\n\n### Замечания аудитора\n\n**F-015 · MEDIUM — не обеспечено разделение principal между ролями.**\n\nTrust-root validator отклоняет повторное использование одного публичного ключа, но не запрещает назначить один principal_id двум разным ключам с ролями INDEPENDENT_AUDITOR и OWNER. Это оставляет возможность формально объединить идентичности аудитора и владельца. Нужен запрет одного principal ID в разных ролях при сохранении легальной ротации ключей внутри одной роли.\n\n**F-016 · MEDIUM — неполные метаданные публикации REPORT-017.**\n\nВ LATEST.md и INDEX.md осталось PENDING_ATOMIC_COMMIT, хотя фактический commit публикации уже установлен: `62bdb130522df8d1e55f9e55c99f45888ec98e00`. Это подтверждённый дефект provenance-метаданных.\n\n### Что ещё не доказано\n\n- Независимая приёмка 250 случаев: **0/250**.\n- Независимые семантические вердикты Locator: **0/17**.\n- Production trust root и независимое хранение ключа аудитора: **BLOCKED / NOT VERIFIED**.\n- Внешний реестр доказательств, его ACL и защита от изменения: **NOT VERIFIED**.\n- SHA-256 ZIP-артефакта указан в GitHub metadata, но сам ZIP в этой проверке не скачивался, поэтому повторное вычисление хеша аудитором не выполнено.\n- GigaChat не запускался: подключённого инструмента GigaChat в текущей среде нет. Его вердикт не имитировался.\n\n### Отчёт аудитора\n\nСоздан отдельный неизменяемый отчёт **NCVES-AUDIT-012**:\n\n`ncves отчеты/аудитор-для-инженера/reports/20261219T180400Z-012_NCVES_REPORT_017_independent_retest.md`\n\n- Git blob SHA: `28e613fce015143370b05bd5b283bb4e94cdf719`\n- Commit публикации: `d4c22cd37daeb6b9f89bfb52de085f9ed3edd6c2`\n- Последующая проверка метаданных: commit `d98ffdb7ee6105e51d465482289a52622a4479a3`\n- INDEX, LATEST и сам отчёт прочитаны обратно; содержимое и blob SHA совпали.\n\n**Итог:** Level 4 runtime integration подтверждена на уровне исходников и CI. Production trust и независимый аудит 250 случаев не завершены. NCVES остаётся **NOT ACCEPTED**. Инженеру переданы F-015 и F-016 с критериями исправления."
+}
