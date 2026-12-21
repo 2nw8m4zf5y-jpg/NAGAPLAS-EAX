@@ -82,8 +82,10 @@ def _install_sut_call_capture(test_module:ModuleType)->tuple[list[dict[str,Any]]
                 return result
             except Exception as exc:
                 event["status"]="RAISED"
+                message=str(exc).encode("utf-8")
                 event["exception_type"]=type(exc).__name__
-                event["exception_message"]=str(exc)[:1000]
+                event["exception_message_sha256"]=hashlib.sha256(message).hexdigest()
+                event["exception_message_length"]=len(message)
                 raise
             finally:
                 captured.append(event)
@@ -96,7 +98,7 @@ def _install_sut_call_capture(test_module:ModuleType)->tuple[list[dict[str,Any]]
         if not module_name.startswith("ncves.engine.") or not isinstance(module,ModuleType):
             continue
         for attribute,function in list(vars(module).items()):
-            if inspect.isfunction(function) and function.__module__==module_name:
+            if inspect.isfunction(function) and function.__module__.startswith("ncves.engine."):
                 wrap(module,attribute,function)
     # Patch functions imported directly into the test module namespace.
     for attribute,function in list(vars(test_module).items()):
