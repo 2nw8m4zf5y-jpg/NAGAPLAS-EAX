@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261221-ncves-level4-250-user-0380",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261221-ncves-level4-250-0380",
+  "sequence": 380,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-21T11:45:54.845Z",
+  "previous_record_id": "rec-20261221-ncves-engineer-activate-assistant-0379",
+  "previous_record_blob_sha": "df19f159b9d07c094189be958dd1ae5c6cfab4bb",
+  "content_format": "text/markdown",
+  "content": "Исправь все замечание! Есть 250 исполнительных функций! Пройдись за раз по всем 250 на 4 уровне, на каком то исполнительном функции выходит ошибка, исправляй и так дальше, пока не завершишь весь 4 уровень, а уже после передадим аудитору! Не растягивай работу!"
+}
