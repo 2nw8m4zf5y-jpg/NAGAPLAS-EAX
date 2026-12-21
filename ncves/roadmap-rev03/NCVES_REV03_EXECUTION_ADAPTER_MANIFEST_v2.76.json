@@ -2609,7 +2609,7 @@
     "blob_sha": "ba7e25f22ce9c1bc2493dd58f8ea2dea0d2ef0e4",
     "revision": "2.75"
   },
-  "revision_reason": "Correct DEP-01 observation scope: production SUT exposes graph/SCC and cyclic-edge projections but no complete original-edge record output or persisted record. Remove fixture-echo claims, mark original-edge preservation NOT_VERIFIED, retain graph-result and Owner-authority gates, and pin the successor adapter/oracle/tests/preflight workflow.",
+  "revision_reason": "Correct DEP-01 observation scope: production SUT exposes graph/SCC and cyclic-edge projections but no complete original-edge record output or persisted record. Remove fixture-echo claims, mark original-edge preservation NOT_VERIFIED, retain graph-result and Owner-authority gates, and pin the successor adapter/oracle/tests/preflight workflow. Correct first CI regression findings: remove obsolete observed_edge_ids requirement, assert only graph outputs, and migrate active-manifest consumer tests to v2.76.",
   "execution_classification_version": "1.1",
   "execution_class_counts": {
     "SUT_EXECUTED": 85,
@@ -2647,7 +2647,7 @@
     "ncves/roadmap-rev03/github_oidc_context.py": "fbc7353419c149ccdec53b06807800977caa9a32"
   },
   "regression_test_source_pins": {
-    "ncves/roadmap-rev03/test_functional_runner.py": "fd6637fccc6bed4165ad608e7804c9287b4b3c83",
+    "ncves/roadmap-rev03/test_functional_runner.py": "3f4acd1b0286bd7014dd39eff462a25389d59c72",
     "ncves/roadmap-rev03/test_ncgs_obligation_adapter.py": "6987db660988af038def94c9ac2161ce47f234b0",
     "ncves/roadmap-rev03/test_ncgs_review_adapter.py": "331314905ecc200bd3f3c4546c040887a91c96e7",
     "ncves/roadmap-rev03/test_remaining_adapters.py": "b3f6d6e2df9af0b11a45dea15cf85f05f7426f8f",
@@ -2655,15 +2655,15 @@
     "ncves/tests/test_ncgs_conformance.py": "1798299cc6697c5efce551d377874da09cd32540",
     "ncves/tests/test_registry.py": "9dae89af0ccb77b21a30276b928c921536fee20a",
     "ncves/roadmap-rev03/test_dep_blocker_fixtures.py": "8d9439abfb5a974149375f2e6e56b000db7906bf",
-    "ncves/roadmap-rev03/dep01_independent_oracle.py": "9a58a75cdf51893d5a18160a591121f6a85dcbbc",
+    "ncves/roadmap-rev03/dep01_independent_oracle.py": "cf2e952ff3e006309e7c5709417d493d3efc4dd1",
     "ncves/tests/test_candidate_register_integrity.py": "577d9b5e883d87dfb7feade73d98ce439c9a05e2",
     "ncves/roadmap-rev03/test_level2_artifact_replay.py": "773217f4cb856039657f15c9c5ae4e9309bb478e",
     "ncves/roadmap-rev03/test_level3_oracle_boundary.py": "ba37006d3f83d9cbf11742f9c7642066b3716fcd",
     "ncves/roadmap-rev03/test_auditor_provenance.py": "51e16927604beb55f412b6004c5dcb0fa17a802c",
-    "ncves/roadmap-rev03/test_fixture_authority.py": "6a757c5a94f3ffa07358ae761f678ff72164998e",
+    "ncves/roadmap-rev03/test_fixture_authority.py": "c15fafbcee053b91b7397b2abf861502453e74d6",
     "ncves/roadmap-rev03/test_level2_api_trust.py": "c4b83a0de3abf8ea8ad8e8f27fe6251b3d74e804",
     "ncves/roadmap-rev03/run_f022_adversarial_tests.py": "5ff8541c7aa8714e675ca46ea53040bd1e962508",
-    "ncves/roadmap-rev03/test_dep01_independent_oracle.py": "b721561373afff05cee2c56f78153b072de0e5d6"
+    "ncves/roadmap-rev03/test_dep01_independent_oracle.py": "b4eb830e9e6542d9c22d93f7c376d3c54c4d0206"
   },
   "execution_configuration_source_pins": {
     "ncves/roadmap-rev03/sources/SRC-NCVES-REV03-REV0.3.3.md": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",

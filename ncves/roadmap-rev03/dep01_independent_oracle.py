@@ -204,14 +204,6 @@ def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: d
     if observation.get("case_decision") != "BLOCKED" or observation.get("disposition") != "BLOCKED":
         graph_errors.append("SUT_BLOCKED_DECISION_MISMATCH")
 
-    observed_edge_ids = observation.get("observed_edge_ids")
-    if (
-        not isinstance(observed_edge_ids, list)
-        or any(not isinstance(item, str) or not item for item in observed_edge_ids)
-        or Counter(observed_edge_ids) != Counter(payload_ids)
-    ):
-        graph_errors.append("SUT_OBSERVED_EDGE_IDS_MISMATCH")
-
     cyclic_edge_ids = observation.get("cyclic_edge_ids")
     expected_cyclic_edge_ids = graph["actual_cyclic_edge_ids"]
     if (
@@ -277,7 +269,7 @@ def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: d
 
     if errors:
         decision_result = "FAIL"
-        rationale = "Graph, observed edge content, metadata or pinned owner-decision content comparison failed: " + ", ".join(errors)
+        rationale = "Graph output, metadata or pinned owner-decision content comparison failed: " + ", ".join(errors)
     else:
         decision_result = "BLOCKED"
         rationale = "The independently computed graph result matches the synthetic fixture and owner-decision content, but complete original-edge record preservation is NOT VERIFIED because the production SUT exposes no such output or persisted record; Owner authority is also not externally authenticated. Overall decision remains BLOCKED."

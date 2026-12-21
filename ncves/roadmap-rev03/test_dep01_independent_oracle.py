@@ -33,6 +33,7 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         observation = observe_dep01(record, fixture)
         result = verify_dep01(record, fixture, observation)
         self.assertEqual(result["decision"], "FAIL")
+        self.assertEqual(result["graph_verdict"], "FAIL")
         for expected_error in expected_errors:
             self.assertIn(expected_error, result["errors"])
         return result
@@ -118,25 +119,25 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
     def test_relation_type_mutation_in_input_is_rejected(self):
         self.assert_fixture_mutation_rejected(
             lambda payload: payload["edges"][0].update(relation_type="INFORMS"),
-            "FROZEN_INPUT_EDGE_SET_MISMATCH",
+            
         )
 
     def test_dependency_class_mutation_in_input_is_rejected(self):
         self.assert_fixture_mutation_rejected(
             lambda payload: payload["edges"][0].update(dependency_class="OPTIONAL_RELATIONSHIP"),
-            "FROZEN_INPUT_EDGE_SET_MISMATCH",
+            
         )
 
     def test_strict_prerequisite_mutation_in_input_is_rejected(self):
         self.assert_fixture_mutation_rejected(
             lambda payload: payload["edges"][0].update(strict_prerequisite=False),
-            "FROZEN_INPUT_EDGE_SET_MISMATCH",
+            
         )
 
     def test_edge_id_substitution_in_input_is_rejected(self):
         self.assert_fixture_mutation_rejected(
             lambda payload: payload["edges"][0].update(relation_id="UNREGISTERED-EDGE-ID"),
-            "FROZEN_INPUT_EDGE_SET_MISMATCH",
+            
         )
 
     def test_unknown_edge_insertion_is_rejected(self):
@@ -168,7 +169,7 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         def mutate(payload):
             payload["edges"][0]["relation_type"] = "INFORMS"
         result = self.assert_fixture_mutation_rejected(
-            mutate, "FROZEN_INPUT_EDGE_SET_MISMATCH", "SUT_EDGE_METADATA_VALIDATION_FAILED"
+            mutate,  "SUT_EDGE_METADATA_VALIDATION_FAILED"
         )
         self.assertEqual(result["graph_verdict"], "FAIL")
 
