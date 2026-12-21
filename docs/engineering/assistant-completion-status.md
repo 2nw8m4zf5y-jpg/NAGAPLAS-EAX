@@ -502,3 +502,11 @@ This mission materially exercised the following canonical A–Z items. IDs and d
 - The 148-item work mapping remains evidence of activity only. No new A–Z state transition or item acceptance is claimed.
 - The 306-row operational ledger is present on this feature branch; however the authoritative release 0.3.25 baseline state snapshot/hash remains unavailable. Imported state counts are not independently reconstructed or revalidated. Preserve `baseline_available=false`, `states_reconstructed=false`, and `state_transitions_persisted=0`.
 - AUD-016-F-001 remains open pending authorized merge and Documents main readback. AUD-016-F-002 awaits independent Auditor verdict. AUD-022-F-001 remains `NOT_VERIFIED` for complete original-edge preservation. F-023 remains partial because Code Owner Review is disabled.
+
+
+## NCVES Level 4 — oracle independence and adversarial coverage matrix (2026-12-21)
+
+- Current PR #214 HEAD `278aa38a31ed6155bcb47f3ed44b8991a3345506`; Required PR Validation #97 passed on merge revision `5a5796e` (280/280 Python, 89/89 registry).
+- DEP-01 oracle independence matrix v0.1 separates algorithmic/implementation distinction from data, execution, organizational, authority and cryptographic independence. Only algorithmic and implementation distinction are achieved.
+- Adversarial coverage remains partial. Three non-mocked SUT-boundary regressions and 120 seeded graph differential cases passed; complete original-edge preservation remains NOT_VERIFIED.
+- The 148-item A–Z mapping is unchanged. No item state transition or acceptance is claimed; authoritative release baseline snapshot/hash remains unavailable.

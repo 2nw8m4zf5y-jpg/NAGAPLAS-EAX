@@ -327,3 +327,13 @@ The frozen Master Test Register Rev0.3.2 and all 250 test definitions remain unc
 - Live F-023 readback: required status check and Last Push Approval are enabled; Code Owner Review remains disabled; strict freshness disabled; no CODEOWNERS file; no settings changed.
 - Documents PR #12 remains OPEN/DRAFT/NOT MERGED; REPORT-026, INDEX and LATEST are read back on the feature branch. Documents main remains unchanged. EAX PR #214 remains OPEN/DRAFT/NOT MERGED.
 - Updated successor work package, handoff, finding registers and A–Z work mapping. No normative contract, frozen test register, A–Z state, protected branch, secret, key, trust root or repository setting was changed. Independent Auditor verdicts and Owner acceptance remain pending.
+
+
+## 2026-12-21 — DEP-01 oracle independence and adversarial coverage matrix
+
+- Added `NCVES_REV03_DEP01_ORACLE_INDEPENDENCE_MATRIX_v0.1.md` (blob `0e4dc063647f42b7775657674fc519294b18b480`) to separate algorithmic distinction from data, execution, organizational, authority and cryptographic independence.
+- Confirmed the Engineering reference oracle uses pairwise reachability equivalence classes and does not call the production Tarjan SCC implementation. It shares the frozen fixture and owner-decision content and runs in the same Engineering CI pipeline; it is not an independent Auditor oracle.
+- Exact source pins on PR #214 HEAD `278aa38a31ed6155bcb47f3ed44b8991a3345506`: 82/82.
+- Required PR Validation #97 / ID `50776646583` / Job `156692333432`: SUCCESS on merge revision `5a5796e`; Python 280/280 and registry 89/89.
+- Coverage analysis identifies tested and untested cases. Gate 5 is PARTIAL; complete original-edge preservation remains NOT_VERIFIED. No unsupported domain semantics were invented.
+- Frozen Master Test Register v0.3.2 remains unchanged. No independent Auditor verdict or Owner acceptance is claimed.
