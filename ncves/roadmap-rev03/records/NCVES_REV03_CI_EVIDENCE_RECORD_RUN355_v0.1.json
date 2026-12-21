@@ -1,0 +1,192 @@
+{
+  "record_id": "NCVES-REV03-CI-EVIDENCE-RUN-355",
+  "revision": "0.1",
+  "created_utc": "2026-12-21T06:13:00Z",
+  "mission_id": "NCVES-L4-SUPREME-REMEDIATION-002",
+  "classification": "ENGINEERING_CI_EVIDENCE; INDEPENDENT_AUDIT_PENDING",
+  "workflow": "NCVES Rev0.3 Automated Source Preflight",
+  "run_number": 355,
+  "run_id": 50740952228,
+  "job_id": 156575769278,
+  "attempt": 1,
+  "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50740952228",
+  "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+  "branch": "engineering/ncves-l4-dep01-oracle-fail-closed-20261220",
+  "head_sha": "9daffee4bc2ecd60472fb9634619a36dc0a136f2",
+  "tree_sha": "0566b4b4f0f3c97fdc2c80f32113a26353888c2e",
+  "conclusion": "SUCCESS",
+  "manifest": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.79.json",
+    "revision": "2.79",
+    "manifest_id": "NCVES-REV03-EXECUTION-ADAPTER-MANIFEST-083",
+    "git_blob_sha": "33636ce8ad06fde8876fb6d94d7ce2409c6acc60"
+  },
+  "frozen_register": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json",
+    "revision": "0.3.2",
+    "git_blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9"
+  },
+  "source_pins": {
+    "implementation": {
+      "verified": 26,
+      "total": 26
+    },
+    "regression_tests": {
+      "verified": 17,
+      "total": 17
+    },
+    "execution_configuration": {
+      "verified": 39,
+      "total": 39
+    },
+    "total": {
+      "verified": 82,
+      "total": 82
+    },
+    "method": "Exact Git tree blob SHA comparison against manifest v2.79."
+  },
+  "tests": {
+    "python_regression": {
+      "passed": 268,
+      "failed": 0,
+      "exit_code": 0
+    },
+    "registry_integration": {
+      "passed": 89,
+      "failed": 0,
+      "exit_code": 0
+    },
+    "strict_preflight": {
+      "discovered": 250,
+      "executed": 250,
+      "passed": 250,
+      "failed": 0
+    },
+    "level2_replay": {
+      "discovered": 250,
+      "executed": 250,
+      "passed": 250,
+      "failed": 0
+    },
+    "level3_boundary": {
+      "discovered": 250,
+      "executed": 250,
+      "passed": 250,
+      "failed": 0
+    },
+    "f022_adversarial_api": {
+      "passed": 31,
+      "total": 31,
+      "failed": 0,
+      "exit_code": 0
+    }
+  },
+  "dep01": {
+    "test_id": "NCVES-RM-DEP-01",
+    "execution_class": "SUT_EXECUTED",
+    "scc_projection": [
+      [
+        "A",
+        "B"
+      ]
+    ],
+    "cyclic_edge_ids": [
+      "NCVES-DEP-01-EDGE-A-TO-B",
+      "NCVES-DEP-01-EDGE-B-TO-A"
+    ],
+    "graph_verdict": "PASS",
+    "overall_decision": "BLOCKED",
+    "owner_authority_authenticated": false,
+    "original_edge_preservation_status": "NOT_VERIFIED",
+    "independent_verification_status": "NOT VERIFIED",
+    "adversarial_boundary_tests": [
+      {
+        "name": "test_sut_boundary_dropping_all_cyclic_edges_is_rejected",
+        "result": "PASS",
+        "test_double_scope": "CONTROLLED_MUTATION_AT_ADAPTER_SUT_OUTPUT_SEAM"
+      },
+      {
+        "name": "test_sut_boundary_dropping_one_cyclic_edge_is_rejected",
+        "result": "PASS",
+        "test_double_scope": "CONTROLLED_MUTATION_AT_ADAPTER_SUT_OUTPUT_SEAM"
+      },
+      {
+        "name": "test_sut_boundary_substituted_cyclic_edge_id_is_rejected",
+        "result": "PASS",
+        "test_double_scope": "CONTROLLED_MUTATION_AT_ADAPTER_SUT_OUTPUT_SEAM"
+      },
+      {
+        "name": "test_sut_boundary_incorrect_scc_projection_is_rejected",
+        "result": "PASS",
+        "test_double_scope": "CONTROLLED_MUTATION_AT_ADAPTER_SUT_OUTPUT_SEAM"
+      },
+      {
+        "name": "test_sut_boundary_never_promotes_graph_projection_to_full_record_preservation",
+        "result": "PASS",
+        "test_double_scope": "CONTROLLED_MUTATION_AT_ADAPTER_SUT_OUTPUT_SEAM"
+      }
+    ]
+  },
+  "artifact": {
+    "id": 17412890001,
+    "name": "ncves-rev03-preflight-9daffee4bc2ecd60472fb9634619a36dc0a136f2",
+    "size_bytes": 1869070,
+    "entry_count": 829,
+    "github_digest": "sha256:6bb2e1e7ed6b0909e2daf75917cc372640065a81b4f72e3ca53bc94855eeca57",
+    "sha256_computed_from_downloaded_bytes": "6bb2e1e7ed6b0909e2daf75917cc372640065a81b4f72e3ca53bc94855eeca57",
+    "downloaded_and_rehashed": true,
+    "report_hashes": {
+      "generated-preflight/NCVES_REV03_AUTOMATED_PREFLIGHT_REPORT_v0.5.json": "3e1780799b3ab84b478f15a0985f9fe1f3e761022fc01a1c70f8514598207c38",
+      "generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json": "ea1f35ef2664c7db726843cc687c58d389d360b54691fdafc2a7f650eba993d9",
+      "generated-preflight/NCVES_REV03_LEVEL2_REPLAY_REPORT_v0.1.json": "d956d168f884bd6827fdbb2f74f95f0bb3923c31d2404e9c7bcd15d01dddb678",
+      "generated-preflight/NCVES_REV03_LEVEL3_ORACLE_BOUNDARY_REPORT_v0.1.json": "fd0b1190d9b8aa5ff0d36fccba49d026ea1d7b2bb3ad936ce7e4d61f3595fb0f",
+      "generated-preflight/f022-api-evidence/SUMMARY.json": "e58bd4e37d98acbf668c3e296d70a07047fce4fe30f2a24c4163548b4dad934f"
+    }
+  },
+  "pr_validation": {
+    "workflow": "NCVES Required PR Validation",
+    "run_number": 68,
+    "run_id": 50740957361,
+    "job_id": 156575786350,
+    "attempt": 1,
+    "head_sha": "9daffee4bc2ecd60472fb9634619a36dc0a136f2",
+    "merge_commit_sha": "fbf9a5579b7eb6740a00b9b0d1043abb1c13e4e2",
+    "conclusion": "SUCCESS",
+    "tests": {
+      "python_regression": {
+        "passed": 268,
+        "failed": 0
+      },
+      "registry_integration": {
+        "passed": 89,
+        "failed": 0
+      }
+    },
+    "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50740957361"
+  },
+  "prior_failed_attempts": [
+    {
+      "run_number": 353,
+      "run_id": 50740552158,
+      "head_sha": "54af34806a23d0c00d4039539a6dc8e236ff2caa",
+      "conclusion": "FAILURE",
+      "failure": "stale DEP-01 regression test blob pin"
+    },
+    {
+      "run_number": 354,
+      "run_id": 50740751499,
+      "head_sha": "9938452234a7403eba266459a3512ebc84e1dee5",
+      "conclusion": "FAILURE",
+      "failure": "test_fixture_authority.py retained stale active manifest reference/pin"
+    }
+  ],
+  "non_claims": {
+    "independent_semantic_acceptance": "0/250",
+    "locator_semantic_support": "0/17",
+    "auditor_execution": "NOT EXECUTED",
+    "production_trust_root": "NOT PROVISIONED",
+    "external_evidence_registry": "NOT PROVISIONED",
+    "owner_acceptance": "NOT GRANTED",
+    "level4": "BLOCKED"
+  }
+}
