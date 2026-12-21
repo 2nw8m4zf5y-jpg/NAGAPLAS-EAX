@@ -491,3 +491,14 @@ This mission materially exercised the following canonical A–Z items. IDs and d
 **Exact engineering checkpoint:** candidate SHA `51ed50d841963978d61bc2e90d7b9e4673b4b9fc`; manifest v2.94; Preflight #411 SUCCESS; PR validation #94 SUCCESS; 82/82 source pins; 280/280 Python, 89/89 registry, 31/31 F-022, 250/250 preflight, Level-2 and Level-3; artifact #17416910051 SHA-256 `623d2e41d920ba4298c84b3f6397d74a4755319e42137f9a837097fcad6fc75a`.
 
 **Outstanding:** AUD-016-F-001 main-branch readback, independent Auditor verdicts, complete original-edge record preservation, production trust root, F-023 governance and Owner acceptance remain unresolved. All 306 item states remain unchanged.
+
+
+## NCVES Level 4 — AUDIT-017 provenance and live-state revalidation (2026-12-21)
+
+- Exact code candidate: `51ed50d841963978d61bc2e90d7b9e4673b4b9fc`; manifest v2.94.
+- Preflight #411 and Required PR Validation #94: SUCCESS; 280/280 Python, 89/89 registry, 31/31 F-022, 250/250 preflight, Level-2 and Level-3.
+- Artifact #17416910051 SHA-256 `623d2e41d920ba4298c84b3f6397d74a4755319e42137f9a837097fcad6fc75a`; 82/82 source pins; 250/250 evidence and fixture hashes.
+- Documents REPORT-026 corrects the AUDIT-017 source blob SHA. No historical report or prior ledger row was overwritten.
+- The 148-item work mapping remains evidence of activity only. No new A–Z state transition or item acceptance is claimed.
+- The 306-row operational ledger is present on this feature branch; however the authoritative release 0.3.25 baseline state snapshot/hash remains unavailable. Imported state counts are not independently reconstructed or revalidated. Preserve `baseline_available=false`, `states_reconstructed=false`, and `state_transitions_persisted=0`.
+- AUD-016-F-001 remains open pending authorized merge and Documents main readback. AUD-016-F-002 awaits independent Auditor verdict. AUD-022-F-001 remains `NOT_VERIFIED` for complete original-edge preservation. F-023 remains partial because Code Owner Review is disabled.
