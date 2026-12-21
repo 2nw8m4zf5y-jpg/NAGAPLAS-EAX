@@ -512,22 +512,55 @@ class AuditorLifecycleTests(unittest.TestCase):
             heads[case_id] = previous
 
         root["registry_heads"] = heads
-        loaded_root = load_trust_root(
-            json.dumps(root),
-            sha256_hex(canonical_json_bytes(root)),
-        )
-        result = validate_auditor_events(
-            cases,
-            events,
-            expected_source_commit_sha=SOURCE,
-            expected_manifest_revision="3.4",
-            expected_manifest_blob_sha=MANIFEST,
-            expected_register_blob_sha=REGISTER,
-            trust_root=loaded_root,
-            artifact_bytes_by_locator=artifacts,
-        )
+        repo_root = Path(__file__).resolve().parents[2]
+        with tempfile.TemporaryDirectory(prefix="ncves-level4-250-test-registry-") as temp:
+            registry = Path(temp)
+            (registry / "artifacts").mkdir()
+            events_path = registry / "events.json"
+            events_path.write_text(json.dumps(events), encoding="utf-8")
+            for locator, payload in artifacts.items():
+                (registry / locator).write_bytes(payload)
 
-        self.assertEqual(result["auditor_trust_model_status"], "VERIFIED_EXTERNAL_ATTESTATION")
+            env = {
+                "NCVES_AUDITOR_TRUST_ROOT_JSON": json.dumps(root),
+                "NCVES_AUDITOR_TRUST_ROOT_SHA256": sha256_hex(canonical_json_bytes(root)),
+                "NCVES_AUDITOR_EVIDENCE_REGISTRY_PATH": str(registry),
+            }
+            with patch.dict(os.environ, env, clear=True):
+                result = lifecycle_from_environment(
+                    cases,
+                    repo_root,
+                    source_commit_sha=SOURCE,
+                    manifest_revision="3.5",
+                    manifest_blob_sha=MANIFEST,
+                    register_blob_sha=REGISTER,
+                )
+
+            self.assertEqual(result["auditor_trust_model_status"], "VERIFIED_EXTERNAL_ATTESTATION")
+            self.assertEqual(result["cases_assigned_to_auditor_oracle_authority_count"], 250)
+            self.assertEqual(result["auditor_evidence_record_count"], 1250)
+            for counter in COUNTER_KEYS:
+                self.assertEqual(result[counter], 250, counter)
+            self.assertEqual(result["owner_acceptance_count"], 0)
+
+            # A missing final event for one case must fail closed against the
+            # externally pinned registry head; no partial counters may survive.
+            events_path.write_text(json.dumps(events[:-1]), encoding="utf-8")
+            with patch.dict(os.environ, env, clear=True):
+                truncated = lifecycle_from_environment(
+                    cases,
+                    repo_root,
+                    source_commit_sha=SOURCE,
+                    manifest_revision="3.5",
+                    manifest_blob_sha=MANIFEST,
+                    register_blob_sha=REGISTER,
+                )
+            self.assertEqual(truncated["auditor_trust_model_status"], "REJECTED_FAIL_CLOSED")
+            self.assertTrue(any("final event hash differs" in error for error in truncated["auditor_evidence_errors"]))
+            for counter in COUNTER_KEYS:
+                self.assertEqual(truncated[counter], 0, counter)
+            self.assertEqual(truncated["owner_acceptance_count"], 0)
+
         self.assertEqual(result["cases_assigned_to_auditor_oracle_authority_count"], 250)
         self.assertEqual(result["auditor_evidence_record_count"], 1250)
         for counter in COUNTER_KEYS:
