@@ -405,5 +405,26 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         self.assertEqual(strongly_connected_components(nodes, cycle), [nodes])
 
 
+    def test_adapter_rejects_malformed_decision_container_without_attribute_error(self):
+        for malformed_decision in (None, [], "invalid", 7):
+            with self.subTest(decision=malformed_decision):
+                record, fixture, _ = valid_inputs()
+                fixture["payload"]["decision"] = malformed_decision
+                with self.assertRaisesRegex(ValueError, "decision must be an object"):
+                    observe_dep01(record, fixture)
+
+    def test_adapter_rejects_missing_or_malformed_decision_identity_without_attribute_error(self):
+        malformed_decisions = (
+            {},
+            {"decision_id": None, "decision_actor": "DELEGATED_ENGINEERING_AUTHORITY"},
+            {"decision_id": "NCVES-DEP01-OWNER-DECISION-002", "decision_actor": []},
+        )
+        for malformed_decision in malformed_decisions:
+            with self.subTest(decision=malformed_decision):
+                record, fixture, _ = valid_inputs()
+                fixture["payload"]["decision"] = malformed_decision
+                with self.assertRaisesRegex(ValueError, "decision identity/actor mismatch"):
+                    observe_dep01(record, fixture)
+
 if __name__ == "__main__":
     unittest.main()

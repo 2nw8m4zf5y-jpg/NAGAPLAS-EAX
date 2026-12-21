@@ -119,10 +119,21 @@ def observe_dep01(record: dict[str, Any], fixture: dict[str, Any]) -> dict[str, 
     owner_record_path = Path(__file__).resolve().parents[1] / "NCVES-REV033-OWNER-DECISION-RECORD-003.md"
     owner_record_bytes = owner_record_path.read_bytes()
     owner_record_blob_sha = git_blob_sha(owner_record_bytes)
-    decision = payload.get("decision", {})
+    decision = payload.get("decision")
+    if not isinstance(decision, dict):
+        raise ValueError("DEP-01 decision must be an object")
     if owner_record_blob_sha != _DEP01_OWNER_DECISION_BLOB_SHA:
         raise ValueError("DEP-01 delegated decision record blob pin mismatch")
-    if decision.get("decision_id") != "NCVES-DEP01-OWNER-DECISION-002" or decision.get("decision_actor") != "DELEGATED_ENGINEERING_AUTHORITY":
+    decision_id = decision.get("decision_id")
+    decision_actor = decision.get("decision_actor")
+    if (
+        not isinstance(decision_id, str)
+        or not decision_id.strip()
+        or not isinstance(decision_actor, str)
+        or not decision_actor.strip()
+    ):
+        raise ValueError("DEP-01 delegated decision identity/actor mismatch")
+    if decision_id != "NCVES-DEP01-OWNER-DECISION-002" or decision_actor != "DELEGATED_ENGINEERING_AUTHORITY":
         raise ValueError("DEP-01 delegated decision identity/actor mismatch")
     owner_text = owner_record_bytes.decode("utf-8")
     required_owner_text = ("Owner-Delegated Decision Record 003", "owner explicitly instructed the Engineering Assistant", "NCVES-DEP01-OWNER-DECISION-002", "CONSTRAINS", "HARD_PREREQUISITE", "synthetic strict-cycle negative-control")
