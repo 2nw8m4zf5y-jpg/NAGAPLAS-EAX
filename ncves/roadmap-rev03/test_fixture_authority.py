@@ -60,7 +60,7 @@ class FixtureAuthorityTests(unittest.TestCase):
             header = b"blob " + str(len(content)).encode("ascii") + bytes([0])
             return hashlib.sha1(header + content).hexdigest()
 
-        active_manifest = read_json("NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.96.json")
+        active_manifest = read_json("NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.97.json")
         disposition = read_json("NCVES_REV03_TEST_DISPOSITION_REGISTER_v0.10.json")
         readiness = read_json("NCVES_REV03_FIXTURE_READINESS_REGISTER_v0.6.json")
         ci = read_json("NCVES_REV03_CI_EVIDENCE_RECORD_RUN335_v0.2.json")
@@ -150,7 +150,7 @@ class FixtureAuthorityTests(unittest.TestCase):
             header = b"blob " + str(len(content)).encode("ascii") + bytes([0])
             return hashlib.sha1(header + content).hexdigest()
 
-        active = read_json("NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.96.json")
+        active = read_json("NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.97.json")
         disposition = read_json("NCVES_REV03_TEST_DISPOSITION_REGISTER_v0.11.json")
         readiness = read_json("NCVES_REV03_FIXTURE_READINESS_REGISTER_v0.7.json")
         ci = read_json("NCVES_REV03_CI_EVIDENCE_RECORD_RUN350_v0.1.json")
