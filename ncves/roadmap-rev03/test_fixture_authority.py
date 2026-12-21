@@ -44,7 +44,7 @@ class FixtureAuthorityTests(unittest.TestCase):
             header = b"blob " + str(len(content)).encode("ascii") + bytes([0])
             return hashlib.sha1(header + content).hexdigest()
 
-        active_manifest = read_json("NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.76.json")
+        active_manifest = read_json("NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.77.json")
         disposition = read_json("NCVES_REV03_TEST_DISPOSITION_REGISTER_v0.10.json")
         readiness = read_json("NCVES_REV03_FIXTURE_READINESS_REGISTER_v0.6.json")
         ci = read_json("NCVES_REV03_CI_EVIDENCE_RECORD_RUN335_v0.2.json")
@@ -123,6 +123,59 @@ class FixtureAuthorityTests(unittest.TestCase):
             git_blob_sha(workflow_path.read_bytes()),
             active_manifest["execution_configuration_source_pins"][".github/workflows/ncves-rev03-preflight.yml"],
         )
+
+    def test_dep01_successor_registers_v011_v07_and_run350_bind_observability_limit(self):
+        base = Path(__file__).resolve().parent
+
+        def read_json(relative_path):
+            return json.loads((base / relative_path).read_text(encoding="utf-8"))
+
+        def git_blob_sha(content):
+            header = b"blob " + str(len(content)).encode("ascii") + bytes([0])
+            return hashlib.sha1(header + content).hexdigest()
+
+        active = read_json("NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.77.json")
+        disposition = read_json("NCVES_REV03_TEST_DISPOSITION_REGISTER_v0.11.json")
+        readiness = read_json("NCVES_REV03_FIXTURE_READINESS_REGISTER_v0.7.json")
+        ci = read_json("NCVES_REV03_CI_EVIDENCE_RECORD_RUN350_v0.1.json")
+        fixture = read_json("fixtures/dependencies/NCVES-RM-DEP-01.json")
+        dep = next(x for x in disposition["tests"] if x["test_id"] == "NCVES-RM-DEP-01")
+        ready = next(x for x in readiness["fixtures"] if x["test_id"] == "NCVES-RM-DEP-01")
+
+        self.assertEqual(dep["result_status"], "GRAPH_PASS / OVERALL_BLOCKED / ORIGINAL_EDGE_PRESERVATION_NOT_VERIFIED")
+        self.assertEqual(dep["original_edge_preservation_status"], "NOT_VERIFIED")
+        self.assertFalse(dep["original_edges_verified"])
+        self.assertFalse(dep["observed_edge_ids_verified"])
+        self.assertTrue(dep["cyclic_edge_ids_verified"])
+        self.assertEqual(dep["evidence_artifact_id"], ci["artifact"]["id"])
+        self.assertEqual(dep["evidence_sha256"], ci["dep01"]["evidence_sha256"])
+        self.assertEqual(dep["tested_source_sha"], ci["head_sha"])
+        self.assertEqual(dep["evidence_path"], ci["dep01"]["evidence_path"])
+
+        self.assertEqual(ready["original_edge_preservation_status"], "NOT_VERIFIED")
+        self.assertFalse(ready["original_edges_verified"])
+        self.assertTrue(ready["cyclic_edge_ids_verified"])
+        self.assertEqual(ready["evidence_artifact_id"], ci["artifact"]["id"])
+        self.assertEqual(ready["evidence_sha256"], ci["dep01"]["evidence_sha256"])
+
+        # Frozen fixture is intentionally unchanged and still declares its own expected edge records.
+        self.assertEqual(len(fixture["expected_observation"]["original_edges"]), 2)
+        self.assertTrue(fixture["expected_observation"]["original_edges_preserved"])
+        self.assertEqual(ci["dep01"]["original_edge_preservation_status"], "NOT_VERIFIED")
+        self.assertFalse(ci["dep01"]["original_edges_verified"])
+        self.assertEqual(ci["dep01"]["graph_verdict"], "PASS")
+        self.assertEqual(ci["dep01"]["overall_decision"], "BLOCKED")
+        self.assertEqual(ci["source_pins"]["total"], {"verified": 79, "total": 79})
+        self.assertEqual(ci["head_sha"], "04a165ea79d6bdd89aebdabe43afabd5579815a1")
+
+        for relative in (
+            "ncves/roadmap-rev03/NCVES_REV03_TEST_DISPOSITION_REGISTER_v0.11.json",
+            "ncves/roadmap-rev03/NCVES_REV03_FIXTURE_READINESS_REGISTER_v0.7.json",
+            "ncves/roadmap-rev03/NCVES_REV03_CI_EVIDENCE_RECORD_RUN350_v0.1.json",
+        ):
+            actual = base / relative.split("ncves/roadmap-rev03/", 1)[1]
+            self.assertEqual(git_blob_sha(actual.read_bytes()), active["execution_configuration_source_pins"][relative])
+
 
 
 
