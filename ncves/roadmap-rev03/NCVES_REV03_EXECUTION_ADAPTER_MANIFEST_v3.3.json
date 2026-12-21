@@ -2650,7 +2650,7 @@
     "ncves/roadmap-rev03/verify_level2_artifact_replay.py": "e7115ad4b456f6b358f0d938b8be7cb297b3e4ea"
   },
   "regression_test_source_pins": {
-    "ncves/roadmap-rev03/test_functional_runner.py": "b5f0cf63728ee94b1529f3117fcdb4aed499ba72",
+    "ncves/roadmap-rev03/test_functional_runner.py": "fe52b47b22501dee1357f9a41300770da68f0b83",
     "ncves/roadmap-rev03/test_ncgs_obligation_adapter.py": "6987db660988af038def94c9ac2161ce47f234b0",
     "ncves/roadmap-rev03/test_ncgs_review_adapter.py": "331314905ecc200bd3f3c4546c040887a91c96e7",
     "ncves/roadmap-rev03/test_remaining_adapters.py": "b3f6d6e2df9af0b11a45dea15cf85f05f7426f8f",
@@ -2663,7 +2663,7 @@
     "ncves/roadmap-rev03/test_level2_artifact_replay.py": "79e57cd5efc045c537f21b1351bb7a45d688ffd1",
     "ncves/roadmap-rev03/test_level3_oracle_boundary.py": "aa6adf9804453fd4a04e28c6531952d43aab94ef",
     "ncves/roadmap-rev03/test_auditor_provenance.py": "51e16927604beb55f412b6004c5dcb0fa17a802c",
-    "ncves/roadmap-rev03/test_fixture_authority.py": "c1368b2a60195dbb3c3f659b451034b11eaacc67",
+    "ncves/roadmap-rev03/test_fixture_authority.py": "2c2c4e315f67bb6cf719d3668e6a544e905bf139",
     "ncves/roadmap-rev03/test_level2_api_trust.py": "c4b83a0de3abf8ea8ad8e8f27fe6251b3d74e804",
     "ncves/roadmap-rev03/run_f022_adversarial_tests.py": "5ff8541c7aa8714e675ca46ea53040bd1e962508",
     "ncves/roadmap-rev03/test_dep01_independent_oracle.py": "088f034b7ff5d98e2043f34abcaa802c181cb77f",
@@ -2826,9 +2826,9 @@
     ]
   },
   "source_pin_policy": "Every implementation source, regression test, fixture materializer, runtime owner-decision input, source crosswalk, atomization artifact, workflow and dependency file must be pinned by exact Git blob SHA and included in workflow path filters. Unpinned execution inputs are rejected. Source pins establish identity only, not semantic correctness or independent oracle validity. Successor manifests must pin the exact Python runner, regression test module and active workflow blob; regression tests assert the workflow blob pin equals the actual Git blob identity. The Level-2 artifact replay verifier is separately implemented from functional_runner.py and independently rechecks every case's expected-observation subset, class, fixture/evidence hashes and report totals; it cannot issue semantic or independent acceptance. Level-4 Auditor lifecycle verifier, JSON schema, provisioning contract and regression tests are pinned. The positive unit-test path uses deterministic test-only Ed25519 keys; production verification requires NCVES_AUDITOR_TRUST_ROOT_JSON, independently pinned NCVES_AUDITOR_TRUST_ROOT_SHA256 and an external NCVES_AUDITOR_EVIDENCE_REGISTRY_PATH outside the Engineering checkout. Trust-root schema v0.2 requires canonical Ed25519 public-key encoding, unique raw public-key material across retained key-history records, and explicit key introduction revisions. The Level-2 ACCEPTANCE API must not accept caller-supplied host context: it acquires a short-lived GitHub Actions OIDC JWT internally, verifies RS256 against GitHub JWKS, pins issuer/audience/repository ID/workflow identity and cross-checks the live runner environment. OIDC request and JWKS origins are pinned to GitHub Actions service hosts; redirects to other hosts are rejected. It reacquires identity after replay to reject context changes. NON_ACCEPTANCE is the public API default and cannot emit Level-2 PASS. F-022 adversarial cases persist per-test evidence; test-only signing keys are never production trust. OIDC bearer Authorization must never be forwarded to a redirect target outside the exact pinned HTTPS origin; reject an untrusted target inside the redirect handler before a follow-up request is created. F-022 evidence generation must load the active manifest from the workflow-supplied path and bind its path, ID, revision, Git blob SHA and SHA-256 into every per-test record and the summary; a hardcoded revision is prohibited. F-022 evidence generation must load the active manifest from the workflow-supplied path and bind its path, ID, revision, Git blob SHA and SHA-256 into every per-test record and the summary; a hardcoded revision is prohibited. Successor v3.0 adds an exact 250-case regression asserting that all frozen records assign oracle authority to the Independent Auditor and that absent production trust fails closed with zero Auditor/Owner counters.",
-  "current_sha_execution_status": "PENDING_SUCCESSOR_SHA_EXECUTION; DEP01 DECISION CONTAINER FAIL-CLOSED VALIDATION ADDED",
+  "current_sha_execution_status": "PENDING_SUCCESSOR_SHA_EXECUTION; DEP01 DECISION CONTAINER FAIL-CLOSED; ACTIVE MANIFEST V3.3 TEST REFERENCES RECONCILED",
   "engineering_reference_oracle_binding_count": 1,
-  "change_note": "Successor v3.3 validates the DEP-01 delegated decision container before field access and pins adversarial regressions for malformed decision values and identity fields; active preflight references v3.3.",
+  "change_note": "Successor v3.3 binds fail-closed DEP-01 decision-container validation and adversarial tests; active manifest references in fixture-authority and functional-runner regression tests are synchronized to v3.3 and their exact blobs are pinned.",
   "compatibility_policy": {
     "policy_id": "NCVES-MANIFEST-COMPAT-001",
     "legacy_manifests": "HISTORICAL_ONLY_NO_CURRENT_EXECUTION_OR_ACCEPTANCE",
