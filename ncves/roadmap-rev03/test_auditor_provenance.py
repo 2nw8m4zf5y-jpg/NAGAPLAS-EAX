@@ -502,7 +502,7 @@ class AuditorLifecycleTests(unittest.TestCase):
                     evidence=evidence,
                     event_id=f"event-case-{case_index:03d}-{sequence}-{stage.lower().replace("_", "-")}",
                 )
-                event["manifest_revision"] = "3.4"
+                event["manifest_revision"] = "3.7"
                 event["signature"] = self.auditor.sign(
                     canonical_json_bytes({key: value for key, value in event.items() if key != "signature"})
                 )
@@ -531,12 +531,12 @@ class AuditorLifecycleTests(unittest.TestCase):
                     cases,
                     repo_root,
                     source_commit_sha=SOURCE,
-                    manifest_revision="3.6",
+                    manifest_revision="3.7",
                     manifest_blob_sha=MANIFEST,
                     register_blob_sha=REGISTER,
                 )
 
-            self.assertEqual(result["auditor_trust_model_status"], "VERIFIED_EXTERNAL_ATTESTATION")
+            self.assertEqual(result["auditor_trust_model_status"], "VERIFIED_EXTERNAL_ATTESTATION", json.dumps(result["auditor_evidence_errors"], ensure_ascii=False))
             self.assertEqual(result["cases_assigned_to_auditor_oracle_authority_count"], 250)
             self.assertEqual(result["auditor_evidence_record_count"], 1250)
             for counter in COUNTER_KEYS:
@@ -551,7 +551,7 @@ class AuditorLifecycleTests(unittest.TestCase):
                     cases,
                     repo_root,
                     source_commit_sha=SOURCE,
-                    manifest_revision="3.6",
+                    manifest_revision="3.7",
                     manifest_blob_sha=MANIFEST,
                     register_blob_sha=REGISTER,
                 )
