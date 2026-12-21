@@ -1,0 +1,53 @@
+{
+  "schema_revision": "NCVES-REV03-LEVEL4-250-CASE-REEXECUTION-RECORD-1.0",
+  "record_id": "NCVES-REV03-L4-250-REEXEC-010",
+  "mission_id": "NCVES-L4-AUDIT017-FULL-REMEDIATION-001",
+  "created_utc": "2026-12-21T14:50:00Z",
+  "status": "RUN428_ENGINEERING_GATES_PASS_ON_EXACT_SHA; LATEST_BRANCH_HEAD_DOCUMENTATION_SUCCESSOR_PENDING_FULL_REVALIDATION; LEVEL4_NOT_COMPLETE",
+  "predecessor_record": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_LEVEL4_250_CASE_REEXECUTION_RECORD_v0.9.json",
+    "blob_sha": "872281f378af90b133d86e4f6b15cebbb28cda96"
+  },
+  "branch": "engineering/ncves-l4-dep01-oracle-fail-closed-20261220",
+  "previous_head_sha": "1bcb769c46a1401aaa7c144b7f3511499200471d",
+  "run_428": {
+    "id": 50801978660,
+    "number": 428,
+    "sha": "649c2fdd5cea2dc6ac48f4a91a8aa09ad693e1df",
+    "conclusion": "SUCCESS",
+    "python": "287/287 PASS",
+    "registry": "89/89 PASS",
+    "f022": "PASS",
+    "dep01_locator_adversarial": "PASS",
+    "preflight": "250/250 PASS",
+    "level2": "250/250 PASS",
+    "level3": "250/250 PASS",
+    "source_pins": "84/84 VERIFIED",
+    "artifact_id": 17438840165,
+    "artifact_sha256": "0af12097f77f38ba9f0dc2eb7af3e8828b10f03739be30a0d0d59d0e17395a3a"
+  },
+  "required_pr_validation": {
+    "id": 50801986089,
+    "number": 126,
+    "sha": "649c2fdd5cea2dc6ac48f4a91a8aa09ad693e1df",
+    "conclusion": "SUCCESS"
+  },
+  "active_manifest": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v3.2.json",
+    "blob_sha": "047ac26d072258247182a6e5faf1131e3944c304"
+  },
+  "execution_classes": {
+    "SUT_EXECUTED": 85,
+    "CONTROL_OBSERVED": 17,
+    "SOURCE_CAPTURE_ONLY": 148
+  },
+  "independent_semantic_verdicts": 0,
+  "owner_acceptance": 0,
+  "trust_model": "BLOCKED_NO_VERIFIABLE_TRUST_ROOT",
+  "dep01_overall": "BLOCKED",
+  "non_claims": [
+    "Level 4 overall remains NOT COMPLETE.",
+    "No independent Auditor semantic verdict is claimed.",
+    "No production trust root or external registry is provisioned."
+  ]
+}
