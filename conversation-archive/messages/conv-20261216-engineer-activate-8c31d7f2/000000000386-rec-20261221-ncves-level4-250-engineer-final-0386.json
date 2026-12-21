@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261221-ncves-level4-250-engineer-final-0386",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261221-ncves-level4-250-0385",
+  "sequence": 386,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-21T12:10:30Z",
+  "previous_record_id": "rec-20261221-ncves-level4-250-continuation-owner-0385",
+  "previous_record_blob_sha": "02f1abfd04ca22c1b604cb5bd834b8b202e6b99c",
+  "content_format": "text/markdown",
+  "content": "**Инженерный этап выполнен, но Level 4 в целом пока не закрыт.**\n\n### CI и итоговые SHA\n\n- Полный NCVES preflight **Run #418**: SUCCESS на точном кодовом SHA `842ac34c948d5508be8cb57b5b3736eb6eba0ce9`.\n- Текущий head ветки: `d79164469dfb1abd1f704108888df6ceb6edc865`. Required PR Validation **Run #116**: SUCCESS на этом head.\n- PR #214 остаётся OPEN / DRAFT / NOT MERGED.\n\n### Результаты 250 записей\n\n- Preflight: **250/250 PASS**.\n- Level 2: **250/250 PASS**.\n- Level 3: **250/250 PASS**.\n- Level 4 software-lifecycle fail-closed regression: PASS.\n- Python regression: **285/285 PASS**.\n- Registry integration: **89/89 PASS**.\n- F-022 adversarial API: **31/31 PASS**.\n- Source pins: **83/83 VERIFIED**.\n- Case-evidence и fixture hashes: **250/250 VERIFIED**.\n\nВажное ограничение реестра: это 250 тестовых записей, а не 250 одинаковых SUT-функций. Классы сохранены без подмены: **85 SUT_EXECUTED, 17 CONTROL_OBSERVED, 148 SOURCE_CAPTURE_ONLY**. Из SUT-кейсов 84 ожидают независимую проверку, DEP-01 остаётся BLOCKED. Независимых вердиктов пока **0/250**.\n\n### DEP-01\n\nГрафовая проверка прошла; полные исходные cyclic-edge records подтверждены на границе возврата production-функции. Но общий статус DEP-01 остаётся **BLOCKED**: Owner authority не аутентифицирована внешним доверенным способом. Долговременное сохранение и повторная загрузка записей не проверялись. Поэтому объявлять DEP-01 полностью закрытым нельзя.\n\n### Пакет доказательств\n\n- [Актуальный handoff v4.9 для независимого аудитора](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/blob/engineering/ncves-l4-dep01-oracle-fail-closed-20261220/ncves/roadmap-rev03/NCVES_REV03_ENGINEERING_TO_AUDITOR_HANDOFF_v4.9.md)\n- [CI evidence record Run #418](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/blob/engineering/ncves-l4-dep01-oracle-fail-closed-20261220/ncves/roadmap-rev03/records/NCVES_REV03_CI_EVIDENCE_RECORD_RUN418_v0.1.json)\n- [Полный preflight Run #418](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50796503521)\n- [Required PR Validation Run #116](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50797257356)\n- [CI artifact, 829 файлов](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50796503521/artifacts/17434608971)\n\nSHA-256 скачанного artifact повторно вычислен и совпал с GitHub digest: `228f2c0cc003601c26b0398a6427053a3198414d023dc14ba7e2f6b944f5a540`. PR description обновлён ссылками на Run #418 и handoff v4.9.\n\nПакет опубликован и подготовлен к независимой проверке. Сам независимый аудит ещё не выполнялся, поэтому я не приписываю аудитору несуществующие вердикты. Следующий этап: независимый аудитор проверяет 250 кейсов и отдельно перепроверяет DEP-01."
+}
