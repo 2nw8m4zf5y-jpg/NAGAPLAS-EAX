@@ -63,20 +63,19 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
             result["independence_scope"],
             "ALGORITHMIC_ONLY; NOT ROLE-INDEPENDENT OR OWNER-AUTHORITY-AUTHENTICATED",
         )
-        self.assertFalse(result["original_edges_verified"])
-        self.assertFalse(result["observed_edge_ids_verified"])
-        self.assertEqual(result["original_edge_preservation_status"], "NOT_VERIFIED")
+        self.assertTrue(result["original_edges_verified"])
+        self.assertTrue(result["observed_edge_ids_verified"])
+        self.assertEqual(result["original_edge_preservation_status"], "ENGINEERING_REFERENCE_VERIFIED_AT_FUNCTION_RETURN_BOUNDARY")
         self.assertTrue(result["cyclic_edge_ids_verified"])
         self.assertTrue(result["owner_decision_content_verified"])
         self.assertFalse(result["owner_authority_authenticated"])
         self.assertEqual(result["authority_gaps"], ["OWNER_AUTHORITY_NOT_AUTHENTICATED"])
         self.assertEqual(result["errors"], [])
-        self.assertNotIn("original_edges", observation)
         self.assertEqual(observation["execution_scope"], "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS")
+        self.assertEqual(observation["sut_outputs"]["original_edge_records"], fixture["payload"]["edges"])
+        self.assertTrue(observation["sut_outputs"]["original_edges_preserved"])
         self.assertNotIn("case_decision", observation)
         self.assertNotIn("disposition", observation)
-        self.assertNotIn("observed_edge_ids", observation)
-        self.assertNotIn("original_edges_preserved", observation)
 
     def test_fixture_cannot_self_assert_authenticated_owner_authority(self):
         record, fixture, observation = valid_inputs()
@@ -95,19 +94,21 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         self.assertIn("OWNER_DECISION_RECORD_BLOB_MISMATCH", result["errors"])
         self.assertFalse(result["owner_authority_authenticated"])
 
-    def test_original_edge_preservation_is_explicitly_not_verified(self):
+    def test_original_edge_preservation_is_verified_at_return_boundary_not_durable(self):
         record, fixture, observation = valid_inputs()
         result = verify_dep01(record, fixture, observation)
         self.assertEqual(result["graph_verdict"], "PASS")
         self.assertEqual(result["decision"], "BLOCKED")
-        self.assertEqual(result["original_edge_preservation_status"], "NOT_VERIFIED")
-        self.assertFalse(result["original_edges_verified"])
+        self.assertEqual(result["original_edge_preservation_status"], "ENGINEERING_REFERENCE_VERIFIED_AT_FUNCTION_RETURN_BOUNDARY")
+        self.assertTrue(result["original_edges_verified"])
+        self.assertTrue(result["observed_edge_ids_verified"])
+        self.assertIn("does not claim durable persistence", result["rationale"])
 
     def test_fabricated_original_edge_observation_claim_is_rejected(self):
         record, fixture, observation = valid_inputs()
-        observation["original_edges"] = deepcopy(fixture["payload"]["edges"])
+        observation["sut_outputs"]["original_edge_records"][0]["rationale"] = "fabricated"
         self.assert_oracle_failure(
-            record, fixture, observation, "UNSUPPORTED_ORIGINAL_EDGE_OBSERVATION_CLAIM"
+            record, fixture, observation, "SUT_ORIGINAL_EDGE_RECORDS_MISMATCH"
         )
 
     def test_single_missing_cyclic_edge_output_is_rejected(self):
@@ -164,13 +165,15 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
             payload["edges"].pop()
         self.assert_fixture_mutation_rejected(mutate)
 
-    def test_correct_scc_does_not_mask_unverified_original_record_provenance(self):
+    def test_correct_scc_and_edge_records_do_not_mask_owner_authority_blocker(self):
         record, fixture, observation = valid_inputs()
         self.assertEqual(observation["sut_outputs"]["strongly_connected_components"], [["A", "B"]])
         result = verify_dep01(record, fixture, observation)
         self.assertEqual(result["graph_verdict"], "PASS")
-        self.assertEqual(result["original_edge_preservation_status"], "NOT_VERIFIED")
+        self.assertTrue(result["original_edges_verified"])
+        self.assertEqual(result["original_edge_preservation_status"], "ENGINEERING_REFERENCE_VERIFIED_AT_FUNCTION_RETURN_BOUNDARY")
         self.assertEqual(result["decision"], "BLOCKED")
+        self.assertFalse(result["owner_authority_authenticated"])
 
     def test_metadata_pass_cannot_override_invalid_edge_content(self):
         record, fixture, _ = valid_inputs()
@@ -263,7 +266,8 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         self.assertEqual(observation["sut_outputs"]["strongly_connected_components"], [])
         self.assertFalse(observation["sut_outputs"]["cycle_present"])
         self.assertEqual(observation["sut_outputs"]["cyclic_edge_ids"], [])
-        self.assertEqual(observation["adapter_assessment"]["original_edge_preservation_status"], "NOT_VERIFIED")
+        self.assertEqual(observation["adapter_assessment"]["original_edge_preservation_status"], "SUT_RETURNED_FULL_CYCLIC_EDGE_RECORDS")
+        self.assertTrue(observation["sut_outputs"]["original_edges_preserved"])
         result = verify_dep01(record, fixture, observation)
         self.assertEqual(result["decision"], "FAIL")
         self.assertEqual(result["graph_verdict"], "FAIL")

@@ -324,8 +324,11 @@ def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|No
    raise ValueError("adapter must return a non-empty structured observation")
   validate_execution_classification(manifest_class,observation,required_scope)
   expected_observation=expected_observation_projection(tid,fixture["expected_observation"],required_scope)
-  if tid=="NCVES-RM-DEP-01" and (not isinstance(observation.get("adapter_assessment"),dict) or observation["adapter_assessment"].get("original_edge_preservation_status")!="NOT_VERIFIED"):
-   raise ValueError("DEP-01 original-edge preservation must remain explicitly NOT_VERIFIED")
+  if tid=="NCVES-RM-DEP-01":
+   assessment=observation.get("adapter_assessment")
+   outputs=observation.get("sut_outputs")
+   if (not isinstance(assessment,dict) or assessment.get("original_edge_preservation_status")!="SUT_RETURNED_FULL_CYCLIC_EDGE_RECORDS" or not isinstance(outputs,dict) or outputs.get("original_edges_preserved") is not True or not isinstance(outputs.get("original_edge_records"),list)):
+    raise ValueError("DEP-01 complete original cyclic-edge records were not returned and read back at the SUT boundary")
   validate_expected_observation(expected_observation,observation)
   case_decision=observation.get("case_decision")
   if case_decision not in {None,"PASS","FAIL","BLOCKED"}:
