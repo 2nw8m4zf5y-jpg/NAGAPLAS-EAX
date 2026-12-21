@@ -39,7 +39,7 @@ class FixtureAuthorityTests(unittest.TestCase):
         fixture["payload_sha256"] = sha256(canonical_json(fixture["payload"]))
         (self.root / "dep01.json").write_text(json.dumps(fixture), encoding="utf-8")
         register = {"tests":[{"test_id":"NCVES-RM-DEP-01","fixture":"dep01.json","source_revision":"SRC-DEP01"}]}
-        manifest = {"revision":"2.92","successor_register_blob_sha":"b"*40,
+        manifest = {"revision":"2.93","successor_register_blob_sha":"b"*40,
             "bindings":[{"test_id":"NCVES-RM-DEP-01","fixture_path_override":"dep01.json",
                          "execution_class":"SUT_EXECUTED","execution_scope":"GRAPH_PROJECTION_ONLY"}]}
         authority = build_fixture_authority_manifest(register,manifest,self.root,"b"*40,"c"*40,self.context,1)
@@ -60,7 +60,7 @@ class FixtureAuthorityTests(unittest.TestCase):
             header = b"blob " + str(len(content)).encode("ascii") + bytes([0])
             return hashlib.sha1(header + content).hexdigest()
 
-        active_manifest = read_json("NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.92.json")
+        active_manifest = read_json("NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.93.json")
         disposition = read_json("NCVES_REV03_TEST_DISPOSITION_REGISTER_v0.10.json")
         readiness = read_json("NCVES_REV03_FIXTURE_READINESS_REGISTER_v0.6.json")
         ci = read_json("NCVES_REV03_CI_EVIDENCE_RECORD_RUN335_v0.2.json")
@@ -150,7 +150,7 @@ class FixtureAuthorityTests(unittest.TestCase):
             header = b"blob " + str(len(content)).encode("ascii") + bytes([0])
             return hashlib.sha1(header + content).hexdigest()
 
-        active = read_json("NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.92.json")
+        active = read_json("NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.93.json")
         disposition = read_json("NCVES_REV03_TEST_DISPOSITION_REGISTER_v0.11.json")
         readiness = read_json("NCVES_REV03_FIXTURE_READINESS_REGISTER_v0.7.json")
         ci = read_json("NCVES_REV03_CI_EVIDENCE_RECORD_RUN350_v0.1.json")
