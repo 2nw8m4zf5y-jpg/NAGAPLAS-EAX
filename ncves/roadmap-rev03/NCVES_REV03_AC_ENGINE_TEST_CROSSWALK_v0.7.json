@@ -1,0 +1,352 @@
+{
+  "schema_version": "0.3",
+  "crosswalk_id": "NCVES-REV03-AC-ENGINE-TEST-CROSSWALK-007",
+  "classification": "NON_NORMATIVE_ENGINEERING_METHOD_REPLAY_CANDIDATE_PENDING_INDEPENDENT_AUDITOR",
+  "register_blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+  "ncgs_source_blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
+  "test_modules": {
+    "ncves/tests/test_ncgs_conformance.py": "1798299cc6697c5efce551d377874da09cd32540",
+    "ncves/tests/test_registry.py": "9dae89af0ccb77b21a30276b928c921536fee20a"
+  },
+  "engine_modules": {
+    "ncves/engine/ncgs_conformance.py": "d07988811cca001bc61f251182799fc8aa2649d2",
+    "ncves/engine/registry.py": "72af07ce236d2371ce78a14de1425d6b137df362",
+    "ncves/engine/lifecycle.py": "54279ad9fcd878a08be74e4243a77a7abf4b391f",
+    "ncves/engine/dependency_graph.py": "3bde06cccebd25a7fa9971d2b4335c0a0bddc114",
+    "ncves/engine/test_gate.py": "c9fcc0bab49b22cfb414667229d2ee02633ecaa3"
+  },
+  "coverage_limitations": [
+    "One existing engine regression method per previously mapped AC; this is not complete valid/invalid/boundary acceptance.",
+    "AC-018 owner interpretation is accepted by ODR003; technical validation remains blocked pending external lifecycle sidecar/event chain, deterministic baseline generation, execution and independent review.",
+    "AC-022 two pilot revisions are selected by ODR003; all five validation dimensions remain pending and external trust/lifecycle artifacts are not available in Documents main.",
+    "AC-013 and AC-021 have distinct method selectors but still require independent Auditor review.",
+    "AC-018 and AC-022 have no executable method bound in this crosswalk; owner decisions are not functional evidence.",
+    "All mappings require independent Auditor review.",
+    "Successor v0.7 updates the dependency_graph engine source pin to the raw-edge-preserving cyclic_edges implementation; it adds no AC method coverage or acceptance."
+  ],
+  "mappings": [
+    {
+      "test_id": "NCVES-RM-AC-001",
+      "method_selectors": [
+        {
+          "module_path": "ncves/tests/test_ncgs_conformance.py",
+          "class_name": "NCGSTraceabilityAndIdentityTests",
+          "method_name": "test_contract_index_rejects_duplicate_revision_and_multiple_current"
+        }
+      ],
+      "coverage_claim": "ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_ONLY",
+      "mapping_review": "PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-AC-002",
+      "method_selectors": [
+        {
+          "module_path": "ncves/tests/test_ncgs_conformance.py",
+          "class_name": "NCGSLifecycleTests",
+          "method_name": "test_direct_draft_to_active_is_forbidden"
+        }
+      ],
+      "coverage_claim": "ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_ONLY",
+      "mapping_review": "PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-AC-003",
+      "method_selectors": [
+        {
+          "module_path": "ncves/tests/test_ncgs_conformance.py",
+          "class_name": "NCGSTraceabilityAndIdentityTests",
+          "method_name": "test_contract_record_binds_spec_and_metadata_hashes"
+        }
+      ],
+      "coverage_claim": "ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_ONLY",
+      "mapping_review": "PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-AC-004",
+      "method_selectors": [
+        {
+          "module_path": "ncves/tests/test_ncgs_conformance.py",
+          "class_name": "NCGSGraphTests",
+          "method_name": "test_parent_child_links_must_be_reciprocal"
+        }
+      ],
+      "coverage_claim": "ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_ONLY",
+      "mapping_review": "PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-AC-005",
+      "method_selectors": [
+        {
+          "module_path": "ncves/tests/test_ncgs_conformance.py",
+          "class_name": "NCGSGraphTests",
+          "method_name": "test_hard_prerequisite_cycle_blocks"
+        }
+      ],
+      "coverage_claim": "ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_ONLY",
+      "mapping_review": "PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-AC-006",
+      "method_selectors": [
+        {
+          "module_path": "ncves/tests/test_ncgs_conformance.py",
+          "class_name": "NCGSConflictChangeDeviationTests",
+          "method_name": "test_material_conflict_blocks_scope_and_requires_owner_resolution"
+        }
+      ],
+      "coverage_claim": "ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_ONLY",
+      "mapping_review": "PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-AC-007",
+      "method_selectors": [
+        {
+          "module_path": "ncves/tests/test_ncgs_conformance.py",
+          "class_name": "NCGSLifecycleTests",
+          "method_name": "test_owner_only_approval"
+        }
+      ],
+      "coverage_claim": "ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_ONLY",
+      "mapping_review": "PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-AC-008",
+      "method_selectors": [
+        {
+          "module_path": "ncves/tests/test_ncgs_conformance.py",
+          "class_name": "NCGSConflictChangeDeviationTests",
+          "method_name": "test_change_record_requires_transitive_impact_and_disposition"
+        }
+      ],
+      "coverage_claim": "ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_ONLY",
+      "mapping_review": "PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-AC-009",
+      "method_selectors": [
+        {
+          "module_path": "ncves/tests/test_ncgs_conformance.py",
+          "class_name": "NCGSEvidenceAndAuthorityTests",
+          "method_name": "test_automated_test_evidence_requires_retained_logs"
+        }
+      ],
+      "coverage_claim": "ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_ONLY",
+      "mapping_review": "PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-AC-010",
+      "method_selectors": [
+        {
+          "module_path": "ncves/tests/test_registry.py",
+          "class_name": "FindingLifecycleGuardTests",
+          "method_name": "test_workflow_is_research_only_and_read_only"
+        }
+      ],
+      "coverage_claim": "ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_ONLY",
+      "mapping_review": "PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-AC-011",
+      "method_selectors": [
+        {
+          "module_path": "ncves/tests/test_ncgs_conformance.py",
+          "class_name": "NCGSTraceabilityAndIdentityTests",
+          "method_name": "test_retroactive_current_revision_event_is_rejected"
+        }
+      ],
+      "coverage_claim": "ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_ONLY",
+      "mapping_review": "PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-AC-012",
+      "method_selectors": [
+        {
+          "module_path": "ncves/tests/test_ncgs_conformance.py",
+          "class_name": "NCGSConflictChangeDeviationTests",
+          "method_name": "test_deviation_rejects_nonwaivable_scope_and_expired_active_state"
+        }
+      ],
+      "coverage_claim": "ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_ONLY",
+      "mapping_review": "PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-AC-013",
+      "method_selectors": [
+        {
+          "module_path": "ncves/tests/test_ncgs_conformance.py",
+          "class_name": "NCGSEvidenceAndAuthorityTests",
+          "method_name": "test_ai_artifact_cannot_self_approve_or_bypass_change_gate"
+        }
+      ],
+      "coverage_claim": "ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_ONLY",
+      "mapping_review": "PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-AC-014",
+      "method_selectors": [
+        {
+          "module_path": "ncves/tests/test_ncgs_conformance.py",
+          "class_name": "NCGSSchemaTests",
+          "method_name": "test_schema_is_valid_and_rejects_legacy_untyped_dependency"
+        }
+      ],
+      "coverage_claim": "ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_ONLY",
+      "mapping_review": "PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-AC-015",
+      "method_selectors": [
+        {
+          "module_path": "ncves/tests/test_ncgs_conformance.py",
+          "class_name": "NCGSTraceabilityAndIdentityTests",
+          "method_name": "test_traceability_does_not_invent_missing_evidence_or_acceptance"
+        }
+      ],
+      "coverage_claim": "ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_ONLY",
+      "mapping_review": "PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-AC-016",
+      "method_selectors": [
+        {
+          "module_path": "ncves/tests/test_ncgs_conformance.py",
+          "class_name": "NCGSLifecycleTests",
+          "method_name": "test_event_chain_requires_exact_hash_and_authority"
+        }
+      ],
+      "coverage_claim": "ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_ONLY",
+      "mapping_review": "PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-AC-017",
+      "method_selectors": [
+        {
+          "module_path": "ncves/tests/test_ncgs_conformance.py",
+          "class_name": "NCGSHashingTests",
+          "method_name": "test_jcs_uses_compact_canonical_json"
+        }
+      ],
+      "coverage_claim": "ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_ONLY",
+      "mapping_review": "PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-AC-019",
+      "method_selectors": [
+        {
+          "module_path": "ncves/tests/test_ncgs_conformance.py",
+          "class_name": "NCGSEvidenceAndAuthorityTests",
+          "method_name": "test_evidence_revocation_preserves_history_and_changes_projection"
+        }
+      ],
+      "coverage_claim": "ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_ONLY",
+      "mapping_review": "PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-AC-020",
+      "method_selectors": [
+        {
+          "module_path": "ncves/tests/test_ncgs_conformance.py",
+          "class_name": "NCGSEvidenceAndAuthorityTests",
+          "method_name": "test_delegation_requires_cryptographic_verifier"
+        }
+      ],
+      "coverage_claim": "ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_ONLY",
+      "mapping_review": "PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-AC-021",
+      "method_selectors": [
+        {
+          "module_path": "ncves/tests/test_ncgs_conformance.py",
+          "class_name": "NCGSEvidenceAndAuthorityTests",
+          "method_name": "test_ai_artifact_provenance_and_human_review_binding_are_exact"
+        }
+      ],
+      "coverage_claim": "ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_ONLY",
+      "mapping_review": "PENDING_INDEPENDENT_AUDITOR"
+    },
+    {
+      "test_id": "NCVES-RM-AC-018",
+      "method_selectors": [],
+      "coverage_claim": "NO_EXECUTION_METHOD_BOUND; OWNER_INTERPRETATION_ACCEPTED; TECHNICAL_VALIDATION_PENDING",
+      "mapping_review": "PENDING_INDEPENDENT_AUDITOR",
+      "owner_decision_id": "NCVES-AC018-OWNER-INTERPRETATION-001",
+      "owner_decision_record_blob_sha": "73a920f2729572bf9a59a829b7b83ae72703a522",
+      "accepted_interpretation": "For NCGS Rev0.3.2, generate and validate the initial-approved-set baseline manifest after a valid APPROVED lifecycle event and before APPROVED→ACTIVE; do not reuse the Rev0.2.0-only §24.10 exception.",
+      "technical_status": "NOT EXECUTED; external metadata/lifecycle evidence and deterministic baseline validation remain pending.",
+      "blocked_condition": "No verified Documents-side metadata sidecar, lifecycle event chain, baseline manifest or independent oracle is available."
+    },
+    {
+      "test_id": "NCVES-RM-AC-022",
+      "method_selectors": [],
+      "coverage_claim": "NO_EXECUTION_METHOD_BOUND; TWO_PILOTS_SELECTED; FIVE_VALIDATION_DIMENSIONS_PENDING",
+      "mapping_review": "PENDING_INDEPENDENT_AUDITOR",
+      "owner_decision_id": "NCVES-AC022-OWNER-PILOT-SELECTION-001",
+      "owner_decision_record_blob_sha": "73a920f2729572bf9a59a829b7b83ae72703a522",
+      "selected_pilots": [
+        {
+          "contract_id": "NAGAPLAS-CGF-001",
+          "revision": "0.3.2",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+          "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
+          "lifecycle_status": "UNKNOWN_UNLESS_EXTERNAL_RECORDS_VERIFY"
+        },
+        {
+          "contract_id": "SEC-001",
+          "revision": "0.5",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "blob_sha": "78f3e9fa431518e325eee61635ffa729f47b60b5",
+          "lifecycle_status": "PROPOSED_DRAFT_FOR_REVIEW"
+        }
+      ],
+      "required_validation_dimensions": [
+        "metadata schema and exact source/hash binding",
+        "typed dependency graph and cycle/conflict validation",
+        "lifecycle event semantics, authority and append-only chain",
+        "evidence identity, integrity, read-back and provenance",
+        "deterministic baseline validation with actual lifecycle states preserved"
+      ],
+      "technical_status": "NOT EXECUTED; selected pilot validation remains blocked pending external records and separate Documents authorization.",
+      "blocked_condition": "No verified external metadata, trusted key registry, lifecycle events or baseline records are available; no Documents main writes authorized."
+    }
+  ],
+  "predecessor": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v0.5.json",
+    "blob_sha": "0e9a7fa5937d9b698594cf20deb72fcef81f6b9c",
+    "revision": "0.5"
+  },
+  "revision_reason": "Refresh the exact engine source pin after the dependency graph SCC implementation moved to iterative Tarjan traversal; preserve all prior AC method mappings and test-module identities.",
+  "source_changes": [
+    {
+      "path": "ncves/engine/ncgs_conformance.py",
+      "previous_blob_sha": "de298e1f3d385ae28824f97388b23d79d2a598af",
+      "current_blob_sha": "23738407a04c0bcfd20d85c859ba65d87293061a",
+      "reason": "Preserve append order when validating lifecycle event-chain sequence and previous-hash linkage."
+    },
+    {
+      "path": "ncves/engine/dependency_graph.py",
+      "previous_blob_sha": "261b82b4bca4ecbb77922d0bca7fbf94180a6f8b",
+      "current_blob_sha": "2089a798faccb2f06e47727a6e43220bde11933d",
+      "reason": "Re-pin the exact current dependency graph implementation after adding fail-closed validation for malformed edge metadata; runtime source pin verification remains enabled."
+    },
+    {
+      "path": "ncves/engine/ncgs_conformance.py",
+      "previous_blob_sha": "7164ee293effb72e096911facefa619e005544c7",
+      "current_blob_sha": "d07988811cca001bc61f251182799fc8aa2649d2",
+      "reason": "Allow an explicitly present empty findings array in a human attestation; empty means no findings, not missing evidence."
+    },
+    {
+      "path": "ncves/engine/dependency_graph.py",
+      "previous_blob_sha": "2089a798faccb2f06e47727a6e43220bde11933d",
+      "current_blob_sha": "c56e2859f14c0aec185d856953ebe21afa37d162",
+      "reason": "Iterative Tarjan traversal removes recursion-depth failure while preserving SCC semantics."
+    }
+  ],
+  "revision": "0.6",
+  "owner_decision_record": {
+    "path": "ncves/roadmap-rev03/NCVES-REV033-OWNER-DECISION-RECORD-003.md",
+    "blob_sha": "73a920f2729572bf9a59a829b7b83ae72703a522",
+    "record_id": "NCVES-REV033-OWNER-DECISION-RECORD-003"
+  }
+}

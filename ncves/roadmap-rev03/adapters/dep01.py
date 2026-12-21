@@ -102,11 +102,24 @@ def observe_dep01(record: dict[str, Any], fixture: dict[str, Any]) -> dict[str, 
     components = strongly_connected_components(nodes, graph_edges)
     sut_input_records = deepcopy(raw_edges)
     cyclic = cyclic_edges(sut_input_records)
-    cyclic_ids = [edge.get("relation_id") for edge in cyclic if isinstance(edge, dict)]
-    original_edge_records = [deepcopy(edge) for edge in cyclic if isinstance(edge, dict)]
-    original_edge_records.sort(key=lambda edge: edge.get("relation_id", ""))
-    original_edges = [_normalise_original_edge_record(edge) for edge in original_edge_records]
-    observed_edge_ids = [edge.get("relation_id") for edge in original_edge_records]
+    cyclic_ids = [
+        edge.get("relation_id", edge.get("id"))
+        for edge in cyclic
+        if isinstance(edge, dict)
+    ]
+    verified_records = []
+    for edge in cyclic:
+        if not isinstance(edge, dict) or not isinstance(edge.get("relation_id"), str) or not edge["relation_id"]:
+            continue
+        try:
+            normalised = _normalise_original_edge_record(edge)
+        except (KeyError, TypeError, ValueError):
+            continue
+        verified_records.append((edge["relation_id"], deepcopy(edge), normalised))
+    verified_records.sort(key=lambda item: item[0])
+    original_edge_records = [item[1] for item in verified_records]
+    original_edges = [item[2] for item in verified_records]
+    observed_edge_ids = [edge["relation_id"] for edge in original_edge_records]
     expected_records = sorted(raw_edges, key=lambda edge: edge["relation_id"])
     original_edges_preserved = (
         len(original_edge_records) == len(raw_edges)

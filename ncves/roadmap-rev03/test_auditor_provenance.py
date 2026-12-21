@@ -502,7 +502,7 @@ class AuditorLifecycleTests(unittest.TestCase):
                     evidence=evidence,
                     event_id=f"event-case-{case_index:03d}-{sequence}-{stage.lower().replace("_", "-")}",
                 )
-                event["manifest_revision"] = "3.8"
+                event["manifest_revision"] = "3.9"
                 event["signature"] = self.auditor.sign(
                     canonical_json_bytes({key: value for key, value in event.items() if key != "signature"})
                 )
@@ -531,7 +531,7 @@ class AuditorLifecycleTests(unittest.TestCase):
                     cases,
                     repo_root,
                     source_commit_sha=SOURCE,
-                    manifest_revision="3.8",
+                    manifest_revision="3.9",
                     manifest_blob_sha=MANIFEST,
                     register_blob_sha=REGISTER,
                 )
@@ -551,7 +551,7 @@ class AuditorLifecycleTests(unittest.TestCase):
                     cases,
                     repo_root,
                     source_commit_sha=SOURCE,
-                    manifest_revision="3.8",
+                    manifest_revision="3.9",
                     manifest_blob_sha=MANIFEST,
                     register_blob_sha=REGISTER,
                 )
