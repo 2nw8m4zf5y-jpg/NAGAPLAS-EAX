@@ -2,6 +2,7 @@ import unittest
 from github_oidc_context import HostContextCapability, validate_report_context_binding
 from verify_level2_artifact_replay import (
     compare_expected_subset,
+    validate_dep01_original_edge_return_boundary,
     expected_observation_projection,
     git_blob_sha,
     validate_manifest_identity, validate_execution_scope_binding, validate_manifest_execution_scope_contract,
@@ -24,6 +25,20 @@ class Level2ExpectedObservationReplayTests(unittest.TestCase):
         self.assertEqual(projected, {"execution_scope": "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS", "sut_outputs": expected})
         self.assertEqual(len(expected), 4)
         self.assertIs(expected_observation_projection("NCVES-RM-DEP-02", expected, None), expected)
+
+    def test_dep01_level2_requires_full_cyclic_edge_record_readback(self):
+        valid = {
+            "adapter_assessment": {"original_edge_preservation_status": "SUT_RETURNED_FULL_CYCLIC_EDGE_RECORDS"},
+            "sut_outputs": {"original_edges_preserved": True, "original_edge_records": [{"relation_id": "edge-1"}]},
+        }
+        self.assertEqual(validate_dep01_original_edge_return_boundary(valid), [])
+        missing = {
+            "adapter_assessment": {"original_edge_preservation_status": "NOT_VERIFIED"},
+            "sut_outputs": {"original_edges_preserved": False, "original_edge_records": []},
+        }
+        errors = validate_dep01_original_edge_return_boundary(missing)
+        self.assertTrue(any("not explicitly returned" in error for error in errors))
+        self.assertTrue(any("not read back intact" in error for error in errors))
 
     def test_dep01_scope_contract_rejects_missing_note_only_unsupported_and_contradictory_bindings(self):
         cases = [

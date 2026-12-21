@@ -158,6 +158,25 @@ def canonical_json(value: Any) -> bytes:
 
 DEP01_UNOBSERVABLE_EXPECTED_FIELDS = frozenset({"disposition", "case_decision", "metadata_validation", "scope_limit", "edge_deletion_permitted", "edge_relabeling_permitted"})
 
+def validate_dep01_original_edge_return_boundary(observation: dict[str, Any]) -> list[str]:
+    """Require full cyclic-edge records to be returned and read back at the SUT boundary."""
+    errors: list[str] = []
+    if not isinstance(observation, dict):
+        return ["DEP-01 observation is not an object"]
+    assessment = observation.get("adapter_assessment")
+    outputs = observation.get("sut_outputs")
+    if (
+        not isinstance(assessment, dict)
+        or assessment.get("original_edge_preservation_status") != "SUT_RETURNED_FULL_CYCLIC_EDGE_RECORDS"
+    ):
+        errors.append("DEP-01 original cyclic-edge records were not explicitly returned by the SUT")
+    if not isinstance(outputs, dict) or outputs.get("original_edges_preserved") is not True:
+        errors.append("DEP-01 original cyclic-edge records were not read back intact")
+    if not isinstance(outputs, dict) or not isinstance(outputs.get("original_edge_records"), list):
+        errors.append("DEP-01 original cyclic-edge record list is missing")
+    return errors
+
+
 def expected_observation_projection(test_id: str, expected: dict[str, Any],
                                       execution_scope: str | None) -> dict[str, Any]:
     """Apply only the structured manifest scope; never infer scope from explanatory note text."""
@@ -361,8 +380,7 @@ def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path
                 case_errors.append("fixture expected_observation is not an object")
             else:
                 if test_id == "NCVES-RM-DEP-01":
-                    if not isinstance(observation.get("adapter_assessment"), dict) or observation["adapter_assessment"].get("original_edge_preservation_status") != "NOT_VERIFIED":
-                        case_errors.append("DEP-01 original-edge preservation is not explicitly NOT_VERIFIED")
+                    case_errors.extend(validate_dep01_original_edge_return_boundary(observation))
                     if any(field in observation for field in DEP01_UNOBSERVABLE_EXPECTED_FIELDS):
                         case_errors.append("DEP-01 observation contains unsupported original-edge record claims")
                     expected = expected_observation_projection(test_id, expected, case_scope)
