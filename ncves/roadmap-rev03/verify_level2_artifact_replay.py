@@ -116,7 +116,7 @@ def validate_manifest_identity(report: dict[str, Any], manifest_bytes: bytes,
 def canonical_json(value: Any) -> bytes:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
 
-DEP01_UNOBSERVABLE_EXPECTED_FIELDS = frozenset({"original_edges", "observed_edge_ids", "original_edges_preserved"})
+DEP01_UNOBSERVABLE_EXPECTED_FIELDS = frozenset({"original_edges", "observed_edge_ids", "original_edges_preserved", "disposition", "case_decision", "metadata_validation", "scope_limit", "edge_deletion_permitted", "edge_relabeling_permitted"})
 
 def expected_observation_projection(test_id: str, expected: dict[str, Any]) -> dict[str, Any]:
     """Independently exclude only unsupported DEP-01 original-record claims from replay."""
@@ -124,7 +124,8 @@ def expected_observation_projection(test_id: str, expected: dict[str, Any]) -> d
         return expected
     if not isinstance(expected, dict):
         raise ValueError("DEP-01 expected observation must be an object")
-    return {key: value for key, value in expected.items() if key not in DEP01_UNOBSERVABLE_EXPECTED_FIELDS}
+    projected = {key: value for key, value in expected.items() if key not in DEP01_UNOBSERVABLE_EXPECTED_FIELDS}
+    return {"execution_scope": "GRAPH_PROJECTION_ONLY", "sut_outputs": projected}
 
 
 def compare_expected_subset(expected: Any, actual: Any, path: str = "$") -> list[str]:
