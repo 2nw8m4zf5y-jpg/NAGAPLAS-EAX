@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261221-ncves-l4-250-individual-completion-assistant-0394",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261221-ncves-l4-250-individual-completion-0392",
+  "sequence": 394,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-21T15:56:38.145Z",
+  "previous_record_id": "rec-20261221-ncves-l4-250-individual-completion-user-0392-correction-0393",
+  "previous_record_blob_sha": "01d474f1183a042824d4d75392f57773e1a594f4",
+  "content_format": "text/markdown",
+  "content": "NCVES-REPORT-029 готов: [черновик PR #14](https://github.com/2nw8m4zf5y-jpg/Documents/pull/14). Level 4 остаётся заблокирован."
+}
