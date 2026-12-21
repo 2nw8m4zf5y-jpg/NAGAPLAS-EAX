@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261221-ncves-level4-archive-status-engineer-0389",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261221-ncves-level4-continue-0387",
+  "sequence": 389,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-21T13:04:49.396Z",
+  "previous_record_id": "rec-20261221-ncves-level4-continue-engineer-0388",
+  "previous_record_blob_sha": "be3ae516c91b3d91c2b849287029f2a30a1816c4",
+  "content_format": "text/markdown",
+  "content": "Архив: ARCHIVED / VERIFIED. Записи 387 и 388 добавлены в `conversation-archive/bootstrap` и прочитаны обратно; commit `466237d5e4fff72f9b2bd2456dc16e9cf8a476fa`."
+}
