@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261221-ncves-level4-prvalidation-final-correction-0383",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261221-ncves-level4-250-0380",
+  "sequence": 383,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message_correction",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-21T11:51:03.466Z",
+  "previous_record_id": "rec-20261221-ncves-level4-prvalidation-correction-0382",
+  "previous_record_blob_sha": "17065615b6ffabc4f0eca8514a86bc0a3730fd24",
+  "content_format": "text/markdown",
+  "content": "**Сводное уточнение по PR validation:** после записи 382 Required PR Validation #109 завершился SUCCESS на head 4058956afb85138d79722c2139a8155ff8d37223 (run 50793075901, job 156747965539), а #110 завершился SUCCESS на head 7b61a5bd7788ab23f1d2cd711b20976511406caa (run 50793958092, job 156750948915). Текущий EAX PR head aa61716f3b52fe3f64b5288c49b581f084776cfc содержит только progress ledger v2.2 и не имеет отдельного required run. Кодовый кандидат ba5d18c079c405920a242b22c1a7cc75abaf8127 не менялся и прошёл Run #417 и PR Validation #106."
+}
