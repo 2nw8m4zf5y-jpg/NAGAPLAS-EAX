@@ -510,3 +510,16 @@ This mission materially exercised the following canonical A–Z items. IDs and d
 - DEP-01 oracle independence matrix v0.1 separates algorithmic/implementation distinction from data, execution, organizational, authority and cryptographic independence. Only algorithmic and implementation distinction are achieved.
 - Adversarial coverage remains partial. Three non-mocked SUT-boundary regressions and 120 seeded graph differential cases passed; complete original-edge preservation remains NOT_VERIFIED.
 - The 148-item A–Z mapping is unchanged. No item state transition or acceptance is claimed; authoritative release baseline snapshot/hash remains unavailable.
+
+
+## A–Z baseline reconciliation correction — 2026-12-21T10:25:00Z
+
+This correction supersedes the earlier appended statements in this file that described the imported release baseline as unavailable. Those statements were inaccurate.
+
+- The operational ledger contains the imported baseline provenance: private plugin release `0.3.25`, release ID `splugrel_6b26cf5026288191b3cd86f81dcf65f0`, source file `COMPLETION-STATUS.md`, embedded status checkpoint `0.3.8`.
+- Prior evidence carries historical source SHA-256 `385ee421a21d4751b2d7a1bc3e05c536b126e5413acfb629fe1f8d2317182474`; the original release file bytes were not independently re-fetched/rehashed in this session.
+- The operational ledger was reconciled against the canonical A–Z registry: 306/306 rows, 306 unique IDs, no missing/extra/duplicate IDs, 0 exact-wording mismatches.
+- Current counts recomputed from rows: DONE=24, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=277, NOT_APPLICABLE=0.
+- H02 and H03 are present and BLOCKED, with their append-only NOT_STARTED → BLOCKED transitions dated 2026-12-20. No new A–Z state transition occurred in this current remediation turn.
+- The current AUDIT-017 work mapping contains 148 unique canonical IDs.
+- The imported baseline is available in this operational ledger. Fresh re-verification of the original release-file bytes is not claimed.

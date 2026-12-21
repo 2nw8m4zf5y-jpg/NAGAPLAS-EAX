@@ -337,3 +337,13 @@ The frozen Master Test Register Rev0.3.2 and all 250 test definitions remain unc
 - Required PR Validation #97 / ID `50776646583` / Job `156692333432`: SUCCESS on merge revision `5a5796e`; Python 280/280 and registry 89/89.
 - Coverage analysis identifies tested and untested cases. Gate 5 is PARTIAL; complete original-edge preservation remains NOT_VERIFIED. No unsupported domain semantics were invented.
 - Frozen Master Test Register v0.3.2 remains unchanged. No independent Auditor verdict or Owner acceptance is claimed.
+
+
+## 2026-12-21 — A–Z baseline reconciliation correction
+
+- Corrected the prior progress/handoff interpretation: the operational A–Z ledger contains the imported baseline provenance from private plugin release 0.3.25 (embedded checkpoint 0.3.8).
+- Reconciled the operational ledger against the canonical A–Z registry: 306/306 unique IDs, no missing/extra/duplicate IDs, exact wording mismatches 0.
+- Recomputed current states from the 306 rows: DONE 24; IMPLEMENTED_NOT_VERIFIED 2; BLOCKED 3; NOT_STARTED 277; NOT_APPLICABLE 0.
+- H02 and H03 remain BLOCKED with existing 2026-12-20 transitions. No new state transition occurred in this turn.
+- The historical source-file SHA is carried from prior evidence and was not recomputed in this session; do not claim fresh source-byte verification.
+- Superseding records: Work Package v0.7 and Engineer-to-Auditor Handoff v4.5.
