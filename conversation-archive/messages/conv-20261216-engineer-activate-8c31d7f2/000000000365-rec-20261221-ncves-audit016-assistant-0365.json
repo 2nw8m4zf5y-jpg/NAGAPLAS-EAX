@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261221-ncves-audit016-assistant-0365",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261221-ncves-audit016-0364",
+  "sequence": 365,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-21T06:24:00Z",
+  "previous_record_id": "rec-20261221-ncves-audit016-user-0364",
+  "previous_record_blob_sha": "2537846920ad6d5f5436d863ab18ccde3d9c2ff3",
+  "content_format": "text/markdown",
+  "content": "Проверка завершена.\n\n<badge color=\"warning\">PARTIALLY VERIFIED</badge> **NCVES Level 4 остаётся BLOCKED / NOT COMPLETE.**\n\n### Что подтверждено\n- Исправление DEP-01 убрало ложное копирование fixture edges в SUT observation.\n- Статус сохранности полных исходных edge records теперь честно указан как `NOT_VERIFIED`.\n- Все **82/82 source pins** манифеста v2.79 независимо сверены с Git tree точного SHA.\n- Run #355 и PR validation #68 действительно относятся к исправленному SHA `9daffee4bc2ecd60472fb9634619a36dc0a136f2` и имеют SUCCESS.\n- Последующие два коммита PR #214 содержат только документы и evidence, не меняя проверенный код и тесты.\n\n### Что не доказано\n- Сохранение полных исходных dependency-edge records.\n- Независимая семантическая приёмка: **0/250**.\n- Locator verdicts: **0/17**.\n- Production Auditor trust root и Owner acceptance отсутствуют.\n- Пять новых adversarial-тестов используют test doubles на границе адаптера. Они проверяют отказ при повреждённых graph projections, но не доказывают наличие product persistence API.\n- Я не скачивал ZIP артефакт повторно, поэтому его byte-level SHA-256 не объявляю независимо перепроверенным.\n\n### Два замечания аудитора\n1. **AUD-016-F-001, HIGH:** Documents LATEST инженера всё ещё указывает на REPORT-022 от 20 декабря. Handoff v3.9 и Run #355 от 21 декабря не отражены в канале передачи.\n2. **AUD-016-F-002, MEDIUM:** нужно явно обозначить `SUT_EXECUTED` как `GRAPH_PROJECTION_ONLY`. Case-level BLOCKED и metadata validation формируются адаптером из fixture, а не возвращаются production graph API.\n\nAUD-022-F-001 **частично смягчён, но остаётся открытым**. Инженер правильно перестал заявлять неподтверждённое сохранение оригинальных записей. Закрывать finding пока нельзя.\n\n**Полный независимый отчёт:** [NCVES-AUDIT-016](https://github.com/2nw8m4zf5y-jpg/Documents/blob/main/ncves%20%D0%BE%D1%82%D1%87%D0%B5%D1%82%D1%8B/%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%BE%D1%80-%D0%B4%D0%BB%D1%8F-%D0%B8%D0%BD%D0%B6%D0%B5%D0%BD%D0%B5%D1%80%D0%B0/reports/20261221T062400Z-016_NCVES_DEP01_SUT_BOUNDARY_AUDIT.md)\n\nОтчёт, INDEX и LATEST опубликованы в Documents и прочитаны обратно. PR #214 не изменялся, merge не выполнялся."
+}
