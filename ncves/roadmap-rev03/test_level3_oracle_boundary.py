@@ -1,4 +1,5 @@
 import unittest
+import json
 from verify_level3_oracle_boundary import (
     EXPECTED_ORACLE_AUTHOR, is_auditor_lifecycle_claim, validate_execution_scope_binding, validate_manifest_execution_scope_contract,
     validate_auditor_evidence_records, validate_control_observation, validate_dep01_observation_provenance,

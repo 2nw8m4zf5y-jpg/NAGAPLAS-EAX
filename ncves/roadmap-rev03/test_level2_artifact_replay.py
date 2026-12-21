@@ -1,4 +1,5 @@
 import unittest
+import json
 from github_oidc_context import HostContextCapability, validate_report_context_binding
 from verify_level2_artifact_replay import (
     compare_expected_subset,

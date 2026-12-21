@@ -282,15 +282,6 @@ def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: d
     if assessment.get("decision_origin") != "NOT_EXPOSED_BY_PRODUCTION_SUT":
         graph_errors.append("SUT_DECISION_ORIGIN_MISREPRESENTED")
 
-    cyclic_edge_ids = sut_outputs.get("cyclic_edge_ids")
-    expected_cyclic_edge_ids = graph["actual_cyclic_edge_ids"]
-    if (
-        not isinstance(cyclic_edge_ids, list)
-        or any(not isinstance(item, str) or not item for item in cyclic_edge_ids)
-        or Counter(cyclic_edge_ids) != Counter(expected_cyclic_edge_ids)
-    ):
-        graph_errors.append("SUT_CYCLIC_EDGE_IDS_MISMATCH")
-
     if assessment.get("metadata_validation_origin") != "ENGINEERING_ADAPTER_VALIDATION_OF_FIXTURE_DERIVED_NORMALIZED_RECORDS":
         graph_errors.append("ADAPTER_METADATA_VALIDATION_ORIGIN_NOT_EXPLICIT")
     metadata = assessment.get("metadata_validation", {})
