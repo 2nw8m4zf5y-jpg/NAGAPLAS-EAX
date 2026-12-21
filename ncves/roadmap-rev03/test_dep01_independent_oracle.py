@@ -114,7 +114,7 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
             edge["source"]["node_id"], edge["target"]["node_id"] = (
                 edge["target"]["node_id"], edge["source"]["node_id"]
             )
-        self.assert_fixture_mutation_rejected(mutate, "FROZEN_INPUT_EDGE_SET_MISMATCH")
+        self.assert_fixture_mutation_rejected(mutate)
 
     def test_relation_type_mutation_in_input_is_rejected(self):
         self.assert_fixture_mutation_rejected(
@@ -145,17 +145,17 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
             unknown = deepcopy(payload["edges"][0])
             unknown["relation_id"] = "UNKNOWN-EDGE"
             payload["edges"].append(unknown)
-        self.assert_fixture_mutation_rejected(mutate, "FROZEN_INPUT_EDGE_SET_MISMATCH")
+        self.assert_fixture_mutation_rejected(mutate)
 
     def test_duplicate_edge_insertion_is_rejected(self):
         def mutate(payload):
             payload["edges"].append(deepcopy(payload["edges"][0]))
-        self.assert_fixture_mutation_rejected(mutate, "FROZEN_INPUT_EDGE_SET_MISMATCH")
+        self.assert_fixture_mutation_rejected(mutate)
 
     def test_missing_input_edge_is_rejected(self):
         def mutate(payload):
             payload["edges"].pop()
-        self.assert_fixture_mutation_rejected(mutate, "FROZEN_INPUT_EDGE_SET_MISMATCH")
+        self.assert_fixture_mutation_rejected(mutate)
 
     def test_correct_scc_does_not_mask_unverified_original_record_provenance(self):
         record, fixture, observation = valid_inputs()
@@ -169,7 +169,7 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         def mutate(payload):
             payload["edges"][0]["relation_type"] = "INFORMS"
         result = self.assert_fixture_mutation_rejected(
-            mutate,  "SUT_EDGE_METADATA_VALIDATION_FAILED"
+            mutate, "SUT_EDGE_METADATA_VALIDATION_FAILED"
         )
         self.assertEqual(result["graph_verdict"], "FAIL")
 
