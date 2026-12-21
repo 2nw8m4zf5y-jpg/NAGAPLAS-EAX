@@ -412,7 +412,7 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
             case_errors.append("observation type differs from execution class")
         if test_id == "NCVES-RM-DEP-01":
             try:
-                fixture_path = safe_file(repo_root, evidence.get("fixture_path_used"), f"{test_id} fixture")
+                fixture_path = safe_file(repo_root / "ncves/roadmap-rev03", evidence.get("fixture_path_used"), f"{test_id} fixture")
                 fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
                 case_errors.extend(validate_dep01_observation_provenance(observation, fixture))
             except Exception as exc:
