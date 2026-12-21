@@ -1,0 +1,106 @@
+{
+  "schema_revision": "NCVES-REV03-AUDIT-FINDING-REMEDIATION-0.1",
+  "register_id": "NCVES-REV03-AUDIT017-FINDING-REMEDIATION",
+  "revision": "0.1",
+  "created_utc": "2026-12-21T07:33:10.698Z",
+  "mission_id": "NCVES-L4-AUDIT017-FULL-REMEDIATION-001",
+  "source_audit": {
+    "report_id": "NCVES-AUDIT-017",
+    "repository": "2nw8m4zf5y-jpg/Documents",
+    "path": "ncves отчеты/аудитор-для-инженера/reports/20261221T065837Z-017_NCVES_REPORT_024_INDEPENDENT_REVIEW.md",
+    "git_blob_sha": "ccc6a257a8d7e9fbd10d4b8e4a0f1fce4e1b5b13"
+  },
+  "findings": [
+    {
+      "id": "AUD-016-F-001",
+      "severity": "HIGH",
+      "status": "OPEN_DOCUMENTS_MAIN_READBACK_PENDING",
+      "finding": "Engineer-to-Auditor report bridge in Documents was stale.",
+      "engineering_disposition": "NCVES-REPORT-025, INDEX.md and LATEST.md are committed/read back on Documents PR #12 branch; PR title/body updated to report 025. Documents main remains unchanged.",
+      "evidence": {
+        "report_path": "ncves отчеты/инженер-для-аудитора/reports/20261221T073000Z-025_NCVES_AUDIT017_LEVEL4_REMEDIATION.md",
+        "report_blob_sha": "9f2be324441e379be00ee170531f5b0afa0a91c4",
+        "report_commit": "c17784f9c233f303daaecf68058bb8ddfd1c11ac",
+        "index_blob_sha": "699eb80b6bb8140cfe9b2dbbd971908feabc3671",
+        "latest_blob_sha": "b1ccda7289d8d0be561f8426a5fc6fcd2f66c724",
+        "documents_branch_head": "d561ea6510c4dabf026564b7afd6abc2eb12069f",
+        "documents_pr_number": 12,
+        "documents_pr_state": "OPEN_DRAFT_NOT_MERGED"
+      },
+      "closure_criteria": [
+        "Owner-authorized merge of Documents PR #12",
+        "Read back INDEX.md and LATEST.md from Documents main after merge",
+        "Verify exact main-branch blob SHAs point to NCVES-REPORT-025"
+      ],
+      "owner_action_required": true
+    },
+    {
+      "id": "AUD-016-F-002",
+      "severity": "MEDIUM",
+      "status": "ENGINEERING_CORRECTION_CI_VERIFIED_AUDITOR_PENDING",
+      "finding": "DEP-01 execution scope was too broadly labelled and adapter-derived decision provenance was not sufficiently separated.",
+      "engineering_disposition": "Structured binding-level execution_scope=GRAPH_PROJECTION_ONLY is required by manifest v2.94 and enforced through runner, fixture authority, evidence, Level-2 replay, Level-3 boundary and preflight report. Legacy note-based inference is rejected.",
+      "evidence": {
+        "candidate_sha": "51ed50d841963978d61bc2e90d7b9e4673b4b9fc",
+        "manifest_path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.94.json",
+        "manifest_blob_sha": "12d22d1599db6cccc9e421af8283077e46089e43",
+        "preflight_run": 411,
+        "preflight_run_id": 50750970875,
+        "required_pr_validation": 94,
+        "required_pr_validation_run_id": 50750977288,
+        "artifact_id": 17416910051,
+        "artifact_sha256": "623d2e41d920ba4298c84b3f6397d74a4755319e42137f9a837097fcad6fc75a",
+        "source_pins": "82/82"
+      },
+      "closure_criteria": [
+        "Independent Auditor re-fetches exact candidate and manifest",
+        "Independent Auditor replays Level-2/Level-3 and challenges scope propagation",
+        "Independent Auditor issues explicit finding verdict"
+      ],
+      "owner_action_required": false
+    },
+    {
+      "id": "AUD-022-F-001",
+      "severity": "NOT_SPECIFIED_IN_AUDIT_REPORT",
+      "status": "OPEN_ORIGINAL_EDGE_PRESERVATION_NOT_VERIFIED",
+      "finding": "Full original-edge record preservation was not demonstrated at the production SUT boundary.",
+      "engineering_disposition": "Added three real non-mocked production graph-boundary adversarial tests and a deterministic 120-graph SCC/cyclic-edge differential test. These verify graph projections only; they do not prove full source-edge record persistence.",
+      "evidence": {
+        "candidate_sha": "51ed50d841963978d61bc2e90d7b9e4673b4b9fc",
+        "addendum_path": "ncves/roadmap-rev03/NCVES_REV03_DEP01_SUT_BOUNDARY_ADDENDUM_v0.2.md",
+        "addendum_blob_sha": "5f88053751f458c10cd77edb1e90906a07831aad",
+        "real_sut_adversarial_tests": "3/3 PASS",
+        "randomized_differential_graphs": 120,
+        "execution_scope": "GRAPH_PROJECTION_ONLY",
+        "original_edge_preservation_status": "NOT_VERIFIED",
+        "owner_authority_authenticated": false
+      },
+      "closure_criteria": [
+        "Obtain a real production API output or persisted readback containing complete original edge records, with identity and metadata preserved",
+        "Or obtain explicit Owner authorization for a normative requirement change, followed by contract update and independent review"
+      ],
+      "owner_action_required": true
+    }
+  ],
+  "acceptance": {
+    "independent_semantic_acceptance": "0/250",
+    "locator_semantic_support": "0/17",
+    "owner_acceptance": "NOT_GRANTED",
+    "level4": "BLOCKED_NOT_COMPLETE"
+  },
+  "separate_blockers": [
+    {
+      "id": "F-023",
+      "status": "PARTIAL_ACTIVE_RULESET",
+      "note": "Required status checks and last-push approval were previously read back; Code Owner review remains disabled; no governance settings changed in this mission."
+    }
+  ],
+  "change_history": [
+    {
+      "revision": "0.1",
+      "created_utc": "2026-12-21T07:33:10.698Z",
+      "source": "NCVES-L4-AUDIT017-FULL-REMEDIATION-001",
+      "reason": "Register the three independent Auditor findings with exact engineering evidence and explicit non-closure criteria."
+    }
+  ]
+}
