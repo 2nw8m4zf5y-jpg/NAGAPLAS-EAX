@@ -101,29 +101,39 @@ def observe_dep01(record: dict[str, Any], fixture: dict[str, Any]) -> dict[str, 
     nodes = {node for edge in graph_edges for node in (edge["source_node"], edge["target_node"])}
     components = strongly_connected_components(nodes, graph_edges)
     sut_input_records = deepcopy(raw_edges)
-    cyclic = cyclic_edges(sut_input_records)
+    cyclic_edge_records = cyclic_edges(sut_input_records)
+    original_edge_records = cyclic_edge_records
     cyclic_ids = [
         edge.get("relation_id", edge.get("id"))
-        for edge in cyclic
+        for edge in cyclic_edge_records
         if isinstance(edge, dict)
     ]
     verified_records = []
-    for edge in cyclic:
+    for edge in cyclic_edge_records:
         if not isinstance(edge, dict) or not isinstance(edge.get("relation_id"), str) or not edge["relation_id"]:
             continue
         try:
             normalised = _normalise_original_edge_record(edge)
         except (KeyError, TypeError, ValueError):
             continue
-        verified_records.append((edge["relation_id"], deepcopy(edge), normalised))
+        verified_records.append((edge["relation_id"], normalised))
     verified_records.sort(key=lambda item: item[0])
-    original_edge_records = [item[1] for item in verified_records]
-    original_edges = [item[2] for item in verified_records]
-    observed_edge_ids = [edge["relation_id"] for edge in original_edge_records]
-    expected_records = sorted(raw_edges, key=lambda edge: edge["relation_id"])
+    original_edges = [item[1] for item in verified_records]
+    observed_edge_ids = [
+        edge.get("relation_id", edge.get("id"))
+        for edge in cyclic_edge_records
+        if isinstance(edge, dict)
+    ]
+    component_by_node = {node: component for component in components for node in component}
+    expected_cyclic_records = [
+        edge for edge in raw_edges
+        if component_by_node.get(edge["source"]["node_id"]) is not None
+        and component_by_node.get(edge["source"]["node_id"]) is component_by_node.get(edge["target"]["node_id"])
+    ]
+    expected_cyclic_records.sort(key=lambda edge: edge["relation_id"])
     original_edges_preserved = (
-        len(original_edge_records) == len(raw_edges)
-        and _canonical(original_edge_records) == _canonical(expected_records)
+        len(cyclic_edge_records) == len(expected_cyclic_records)
+        and _canonical(cyclic_edge_records) == _canonical(expected_cyclic_records)
     )
 
     owner_record_path = Path(__file__).resolve().parents[1] / "NCVES-REV033-OWNER-DECISION-RECORD-003.md"
@@ -200,23 +210,26 @@ def observe_dep01(record: dict[str, Any], fixture: dict[str, Any]) -> dict[str, 
         "execution_scope": _DEP01_EXECUTION_SCOPE,
         "sut_outputs": {
             "strongly_connected_components": components,
-            "cycle_present": bool(components),
-            "cyclic_edge_ids": cyclic_ids,
             "original_edge_records": original_edge_records,
-            "original_edges": original_edges,
-            "observed_edge_ids": observed_edge_ids,
-            "original_edges_preserved": original_edges_preserved,
         },
         "adapter_assessment": {
             "decision_origin": "NOT_EXPOSED_BY_PRODUCTION_SUT",
-            "original_edge_preservation_status": (
-                "SUT_RETURNED_FULL_CYCLIC_EDGE_RECORDS" if original_edges_preserved else "NOT_VERIFIED"
-            ),
-            "original_edge_preservation_reason": (
-                "The production cyclic_edges function returned each complete original cyclic-edge record; "
-                "canonical read-back matched every DEP-01 input edge. This verifies the transient function-return "
-                "boundary only, not durable persistence."
-            ),
+            "adapter_derived": {
+                "derivation_origin": "ENGINEERING_ADAPTER_DERIVED_FROM_SUT_RETURNS_AND_FROZEN_FIXTURE",
+                "cycle_present": bool(components),
+                "cyclic_edge_ids": cyclic_ids,
+                "normalized_original_edges": original_edges,
+                "observed_edge_ids": observed_edge_ids,
+                "original_edges_preserved": original_edges_preserved,
+                "original_edge_preservation_status": (
+                    "SUT_RETURNED_FULL_CYCLIC_EDGE_RECORDS" if original_edges_preserved else "NOT_VERIFIED"
+                ),
+                "original_edge_preservation_reason": (
+                    "Adapter-derived comparison of raw production return records with the fixture-selected cyclic "
+                    "records. Level-2, Level-3 and the reference oracle independently re-derive identifiers and "
+                    "compare raw records; this is not itself SUT evidence or durable persistence."
+                ),
+            },
             "metadata_validation_origin": "ENGINEERING_ADAPTER_VALIDATION_OF_FIXTURE_DERIVED_NORMALIZED_RECORDS",
             "metadata_validation": metadata_validation,
             "scope_limit": payload.get("scope_limit"),

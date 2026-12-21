@@ -72,7 +72,8 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         self.assertEqual(result["errors"], [])
         self.assertEqual(observation["execution_scope"], "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS")
         self.assertEqual(observation["sut_outputs"]["original_edge_records"], fixture["payload"]["edges"])
-        self.assertTrue(observation["sut_outputs"]["original_edges_preserved"])
+        self.assertEqual(set(observation["sut_outputs"]), {"strongly_connected_components", "original_edge_records"})
+        self.assertTrue(observation["adapter_assessment"]["adapter_derived"]["original_edges_preserved"])
         self.assertNotIn("case_decision", observation)
         self.assertNotIn("disposition", observation)
 
@@ -112,8 +113,8 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
 
     def test_single_missing_cyclic_edge_output_is_rejected(self):
         record, fixture, observation = valid_inputs()
-        observation["sut_outputs"]["cyclic_edge_ids"].pop()
-        self.assert_oracle_failure(record, fixture, observation, "SUT_CYCLIC_EDGE_IDS_MISMATCH")
+        observation["sut_outputs"]["original_edge_records"].pop()
+        self.assert_oracle_failure(record, fixture, observation, "SUT_ORIGINAL_EDGE_RECORDS_MISMATCH")
 
     def test_reversed_edge_direction_in_input_is_rejected(self):
         def mutate(payload):
@@ -186,8 +187,8 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
 
     def test_cyclic_edge_ids_must_match_the_independent_cycle_result(self):
         record, fixture, observation = valid_inputs()
-        observation["sut_outputs"]["cyclic_edge_ids"][0] = "UNKNOWN-EDGE"
-        self.assert_oracle_failure(record, fixture, observation, "SUT_CYCLIC_EDGE_IDS_MISMATCH")
+        observation["adapter_assessment"]["adapter_derived"]["cyclic_edge_ids"][0] = "UNKNOWN-EDGE"
+        self.assert_oracle_failure(record, fixture, observation, "ADAPTER_DERIVED_CYCLIC_EDGE_IDS_MISMATCH")
 
     def test_malformed_graph_returns_fail_closed_without_key_error(self):
         record, fixture, observation = valid_inputs()
@@ -204,7 +205,7 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         with patch("adapters.dep01.cyclic_edges", return_value=[]):
             observation = observe_dep01(record, fixture)
         self.assertEqual(observation["sut_outputs"]["strongly_connected_components"], [["A", "B"]])
-        self.assertEqual(observation["sut_outputs"]["cyclic_edge_ids"], [])
+        self.assertEqual(observation["adapter_assessment"]["adapter_derived"]["cyclic_edge_ids"], [])
         self.assert_oracle_failure(
             record, fixture, observation, "SUT_CYCLIC_EDGE_IDS_MISMATCH"
         )
@@ -215,7 +216,7 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         with patch("adapters.dep01.cyclic_edges", return_value=one_edge):
             observation = observe_dep01(record, fixture)
         self.assertEqual(observation["sut_outputs"]["strongly_connected_components"], [["A", "B"]])
-        self.assertEqual(observation["sut_outputs"]["cyclic_edge_ids"], ["NCVES-DEP-01-EDGE-A-TO-B"])
+        self.assertEqual(observation["adapter_assessment"]["adapter_derived"]["cyclic_edge_ids"], ["NCVES-DEP-01-EDGE-A-TO-B"])
         self.assert_oracle_failure(
             record, fixture, observation, "SUT_CYCLIC_EDGE_IDS_MISMATCH"
         )
@@ -225,7 +226,7 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         forged_edge = [{"id": "UNREGISTERED-SUT-EDGE"}]
         with patch("adapters.dep01.cyclic_edges", return_value=forged_edge):
             observation = observe_dep01(record, fixture)
-        self.assertEqual(observation["sut_outputs"]["cyclic_edge_ids"], ["UNREGISTERED-SUT-EDGE"])
+        self.assertEqual(observation["adapter_assessment"]["adapter_derived"]["cyclic_edge_ids"], ["UNREGISTERED-SUT-EDGE"])
         self.assert_oracle_failure(
             record, fixture, observation, "SUT_CYCLIC_EDGE_IDS_MISMATCH"
         )
@@ -244,10 +245,12 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         observation = observe_dep01(record, fixture)
         self.assertEqual(observation["sut_outputs"]["strongly_connected_components"], [["A", "B"]])
         self.assertEqual(observation["sut_outputs"]["original_edge_records"], fixture["payload"]["edges"])
-        self.assertEqual(observation["sut_outputs"]["original_edges"], fixture["expected_observation"]["original_edges"])
-        self.assertEqual(observation["sut_outputs"]["observed_edge_ids"], fixture["expected_observation"]["observed_edge_ids"])
-        self.assertTrue(observation["sut_outputs"]["original_edges_preserved"])
-        self.assertEqual(observation["adapter_assessment"]["original_edge_preservation_status"], "SUT_RETURNED_FULL_CYCLIC_EDGE_RECORDS")
+        self.assertEqual(observation["adapter_assessment"]["adapter_derived"]["normalized_original_edges"], fixture["expected_observation"]["original_edges"])
+        self.assertNotIn("cyclic_edge_ids", observation["sut_outputs"])
+        self.assertNotIn("original_edges_preserved", observation["sut_outputs"])
+        self.assertEqual(observation["adapter_assessment"]["adapter_derived"]["observed_edge_ids"], fixture["expected_observation"]["observed_edge_ids"])
+        self.assertTrue(observation["adapter_assessment"]["adapter_derived"]["original_edges_preserved"])
+        self.assertEqual(observation["adapter_assessment"]["adapter_derived"]["original_edge_preservation_status"], "SUT_RETURNED_FULL_CYCLIC_EDGE_RECORDS")
         self.assertEqual(observation["execution_scope"], "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS")
         self.assertNotIn("case_decision", observation)
         self.assertNotIn("disposition", observation)
@@ -263,10 +266,10 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         observation = observe_dep01(record, fixture)
         self.assertEqual(observation["execution_scope"], "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS")
         self.assertEqual(observation["sut_outputs"]["strongly_connected_components"], [])
-        self.assertFalse(observation["sut_outputs"]["cycle_present"])
-        self.assertEqual(observation["sut_outputs"]["cyclic_edge_ids"], [])
-        self.assertEqual(observation["adapter_assessment"]["original_edge_preservation_status"], "NOT_VERIFIED")
-        self.assertFalse(observation["sut_outputs"]["original_edges_preserved"])
+        self.assertFalse(observation["adapter_assessment"]["adapter_derived"]["cycle_present"])
+        self.assertEqual(observation["adapter_assessment"]["adapter_derived"]["cyclic_edge_ids"], [])
+        self.assertEqual(observation["adapter_assessment"]["adapter_derived"]["original_edge_preservation_status"], "NOT_VERIFIED")
+        self.assertFalse(observation["adapter_assessment"]["adapter_derived"]["original_edges_preserved"])
         result = verify_dep01(record, fixture, observation)
         self.assertEqual(result["decision"], "FAIL")
         self.assertEqual(result["graph_verdict"], "FAIL")
@@ -286,9 +289,9 @@ class Dep01ReferenceOracleFailClosedTests(unittest.TestCase):
         record, fixture, _ = valid_inputs()
         fixture["payload"]["edges"].append(deepcopy(fixture["payload"]["edges"][0]))
         observation = observe_dep01(record, fixture)
-        self.assertEqual(len(observation["sut_outputs"]["cyclic_edge_ids"]), 3)
-        self.assertEqual(observation["adapter_assessment"]["original_edge_preservation_status"], "SUT_RETURNED_FULL_CYCLIC_EDGE_RECORDS")
-        self.assertTrue(observation["sut_outputs"]["original_edges_preserved"])
+        self.assertEqual(len(observation["adapter_assessment"]["adapter_derived"]["cyclic_edge_ids"]), 3)
+        self.assertEqual(observation["adapter_assessment"]["adapter_derived"]["original_edge_preservation_status"], "SUT_RETURNED_FULL_CYCLIC_EDGE_RECORDS")
+        self.assertTrue(observation["adapter_assessment"]["adapter_derived"]["original_edges_preserved"])
         result = verify_dep01(record, fixture, observation)
         self.assertEqual(result["decision"], "FAIL")
         self.assertEqual(result["graph_verdict"], "FAIL")

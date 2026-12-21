@@ -1,7 +1,7 @@
 import unittest
 from verify_level3_oracle_boundary import (
     EXPECTED_ORACLE_AUTHOR, is_auditor_lifecycle_claim, validate_execution_scope_binding, validate_manifest_execution_scope_contract,
-    validate_auditor_evidence_records, validate_control_observation,
+    validate_auditor_evidence_records, validate_control_observation, validate_dep01_observation_provenance,
     validate_engineering_reference_oracle, validate_method_results,
     validate_source_capture, summarize_oracle_coverage,
 )
@@ -32,6 +32,22 @@ class Level3OracleBoundaryTests(unittest.TestCase):
             self.assertEqual(summary[key], 0, key)
         self.assertEqual(summary["auditor_trust_model_status"], "BLOCKED_NO_VERIFIABLE_TRUST_ROOT")
         self.assertEqual(summary["untrusted_auditor_claim_count"], len(records))
+
+    def test_dep01_level3_rederives_identifiers_and_raw_record_preservation(self):
+        fixture = {
+            "expected_observation": {"strongly_connected_components": [["A", "B"]], "cyclic_edge_ids": ["edge-1"]},
+            "payload": {"edges": [{"relation_id": "edge-1", "source": {"node_id": "A"}, "target": {"node_id": "B"}}]},
+        }
+        observation = {
+            "sut_outputs": {"strongly_connected_components": [["A", "B"]], "original_edge_records": [{"relation_id": "edge-1", "source": {"node_id": "A"}, "target": {"node_id": "B"}}]},
+            "adapter_assessment": {"adapter_derived": {"derivation_origin": "ENGINEERING_ADAPTER_DERIVED_FROM_SUT_RETURNS_AND_FROZEN_FIXTURE", "original_edges_preserved": False}},
+        }
+        self.assertEqual(validate_dep01_observation_provenance(observation, fixture), [])
+        tampered = json.loads(json.dumps(observation))
+        tampered["sut_outputs"]["original_edge_records"][0]["relation_id"] = "forged"
+        errors = validate_dep01_observation_provenance(tampered, fixture)
+        self.assertTrue(any("raw-return-derived identifiers" in error for error in errors))
+        self.assertTrue(any("raw cyclic-edge records differ" in error for error in errors))
 
     def test_dep01_scope_binding_is_machine_readable_and_fail_closed(self):
         self.assertTrue(validate_execution_scope_binding("NCVES-RM-DEP-01", {

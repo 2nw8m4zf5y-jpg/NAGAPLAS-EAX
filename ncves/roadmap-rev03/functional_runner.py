@@ -144,17 +144,48 @@ def validate_fixture(record:dict[str,Any],fixture:dict[str,Any])->None:
  actual=sha256_bytes(canonical_json_bytes(fixture["payload"]))
  if fixture["payload_sha256"]!=actual: raise ValueError("fixture payload SHA-256 mismatch")
 
-DEP01_UNOBSERVABLE_EXPECTED_FIELDS=frozenset({"disposition","case_decision","metadata_validation","scope_limit","edge_deletion_permitted","edge_relabeling_permitted"})
-
+DEP01_ADAPTER_DERIVED_EXPECTED_FIELDS=frozenset({
+ "disposition","case_decision","cycle_present","cyclic_edge_ids","original_edges",
+ "observed_edge_ids","original_edges_preserved","metadata_validation","scope_limit",
+ "edge_deletion_permitted","edge_relabeling_permitted"
+})
 def expected_observation_projection(test_id:str, expected:dict[str,Any], execution_scope:str|None=None)->dict[str,Any]:
- """Project only fields the structured manifest says the production SUT can observe."""
  required_scope=required_execution_scope(test_id)
  if execution_scope!=required_scope:
   raise ValueError(f"{test_id}: expected-observation projection scope differs from manifest binding")
- if required_scope is None: return expected
- if not isinstance(expected,dict): raise ValueError("DEP-01 expected observation must be an object")
- projected={key:value for key,value in expected.items() if key not in DEP01_UNOBSERVABLE_EXPECTED_FIELDS}
- return {"execution_scope":required_scope,"sut_outputs":projected}
+ if test_id!="NCVES-RM-DEP-01":
+  return expected
+ if not isinstance(expected,dict) or not isinstance(expected.get("strongly_connected_components"),list):
+  raise ValueError("DEP-01 expected_observation must contain strongly_connected_components")
+ return {"execution_scope":required_scope,"sut_outputs":{"strongly_connected_components":expected["strongly_connected_components"]}}
+
+def validate_dep01_direct_sut_outputs(observation:dict[str,Any], fixture:dict[str,Any])->None:
+ outputs=observation.get("sut_outputs") if isinstance(observation,dict) else None
+ if not isinstance(outputs,dict) or set(outputs)!={"strongly_connected_components","original_edge_records"}:
+  raise ValueError("DEP-01 sut_outputs must contain only direct production returns: SCC and raw cyclic-edge records")
+ expected=fixture.get("expected_observation",{})
+ payload=fixture.get("payload",{})
+ expected_ids=expected.get("cyclic_edge_ids") if isinstance(expected,dict) else None
+ edges=payload.get("edges") if isinstance(payload,dict) else None
+ if not isinstance(expected_ids,list) or not isinstance(edges,list):
+  raise ValueError("DEP-01 frozen fixture lacks cyclic-edge expectations")
+ expected_id_set=set(expected_ids)
+ expected_records=sorted([edge for edge in edges if isinstance(edge,dict) and edge.get("relation_id") in expected_id_set],key=lambda edge:edge.get("relation_id",""))
+ returned=outputs.get("original_edge_records")
+ if not isinstance(returned,list):
+  raise ValueError("DEP-01 raw cyclic-edge return records are missing")
+ returned_ids=[edge.get("relation_id") if isinstance(edge,dict) else None for edge in returned]
+ if returned_ids!=expected_ids:
+  raise ValueError("DEP-01 raw returned edge identifiers differ from the frozen fixture")
+ if json.dumps(returned,ensure_ascii=False,sort_keys=True,separators=(",",":"))!=json.dumps(expected_records,ensure_ascii=False,sort_keys=True,separators=(",",":")):
+  raise ValueError("DEP-01 raw returned cyclic-edge records differ from the frozen fixture")
+ if outputs.get("strongly_connected_components")!=expected.get("strongly_connected_components"):
+  raise ValueError("DEP-01 direct SCC return differs from the frozen fixture")
+ assessment=observation.get("adapter_assessment")
+ derived=assessment.get("adapter_derived") if isinstance(assessment,dict) else None
+ if not isinstance(derived,dict) or derived.get("derivation_origin")!="ENGINEERING_ADAPTER_DERIVED_FROM_SUT_RETURNS_AND_FROZEN_FIXTURE":
+  raise ValueError("DEP-01 adapter-derived values are not explicitly separated from direct SUT returns")
+
 
 def validate_expected_observation(expected:dict[str,Any],actual:dict[str,Any])->None:
  """Require every fixture-declared expected field to be present and equal in the adapter observation."""
@@ -325,10 +356,7 @@ def execute_case(record:dict[str,Any],fixture_root:Path,binding:dict[str,Any]|No
   validate_execution_classification(manifest_class,observation,required_scope)
   expected_observation=expected_observation_projection(tid,fixture["expected_observation"],required_scope)
   if tid=="NCVES-RM-DEP-01":
-   assessment=observation.get("adapter_assessment")
-   outputs=observation.get("sut_outputs")
-   if (not isinstance(assessment,dict) or assessment.get("original_edge_preservation_status")!="SUT_RETURNED_FULL_CYCLIC_EDGE_RECORDS" or not isinstance(outputs,dict) or outputs.get("original_edges_preserved") is not True or not isinstance(outputs.get("original_edge_records"),list)):
-    raise ValueError("DEP-01 complete original cyclic-edge records were not returned and read back at the SUT boundary")
+   validate_dep01_direct_sut_outputs(observation,fixture)
   validate_expected_observation(expected_observation,observation)
   case_decision=observation.get("case_decision")
   if case_decision not in {None,"PASS","FAIL","BLOCKED"}:

@@ -16,29 +16,37 @@ from verify_level2_artifact_replay import (
 class Level2ExpectedObservationReplayTests(unittest.TestCase):
     def test_dep01_replay_projection_contains_only_production_sut_graph_outputs(self):
         expected = {
+            "strongly_connected_components": [["A", "B"]],
             "cycle_present": True,
-            "original_edges": [{"relation_id": "edge"}],
-            "observed_edge_ids": ["edge"],
+            "cyclic_edge_ids": ["edge-1"],
+            "original_edges": [{"relation_id": "edge-1"}],
+            "observed_edge_ids": ["edge-1"],
             "original_edges_preserved": True,
         }
         projected = expected_observation_projection("NCVES-RM-DEP-01", expected, "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS")
-        self.assertEqual(projected, {"execution_scope": "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS", "sut_outputs": expected})
-        self.assertEqual(len(expected), 4)
+        self.assertEqual(projected, {"execution_scope": "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS", "sut_outputs": {"strongly_connected_components": [["A", "B"]]}})
+        self.assertEqual(len(expected), 6)
         self.assertIs(expected_observation_projection("NCVES-RM-DEP-02", expected, None), expected)
 
-    def test_dep01_level2_requires_full_cyclic_edge_record_readback(self):
+    def test_dep01_level2_rederives_ids_and_raw_record_preservation(self):
+        fixture = {
+            "expected_observation": {"strongly_connected_components": [["A", "B"]], "cyclic_edge_ids": ["edge-1"]},
+            "payload": {"edges": [{"relation_id": "edge-1", "source": {"node_id": "A"}, "target": {"node_id": "B"}}]},
+        }
         valid = {
-            "adapter_assessment": {"original_edge_preservation_status": "SUT_RETURNED_FULL_CYCLIC_EDGE_RECORDS"},
-            "sut_outputs": {"original_edges_preserved": True, "original_edge_records": [{"relation_id": "edge-1"}]},
+            "adapter_assessment": {"adapter_derived": {"derivation_origin": "ENGINEERING_ADAPTER_DERIVED_FROM_SUT_RETURNS_AND_FROZEN_FIXTURE", "original_edges_preserved": False}},
+            "sut_outputs": {"strongly_connected_components": [["A", "B"]], "original_edge_records": [{"relation_id": "edge-1", "source": {"node_id": "A"}, "target": {"node_id": "B"}}]},
         }
-        self.assertEqual(validate_dep01_original_edge_return_boundary(valid), [])
-        missing = {
-            "adapter_assessment": {"original_edge_preservation_status": "NOT_VERIFIED"},
-            "sut_outputs": {"original_edges_preserved": False, "original_edge_records": []},
-        }
-        errors = validate_dep01_original_edge_return_boundary(missing)
-        self.assertTrue(any("not explicitly returned" in error for error in errors))
-        self.assertTrue(any("not read back intact" in error for error in errors))
+        self.assertEqual(validate_dep01_original_edge_return_boundary(valid, fixture), [])
+        tampered = json.loads(json.dumps(valid))
+        tampered["sut_outputs"]["original_edge_records"][0]["relation_id"] = "forged"
+        errors = validate_dep01_original_edge_return_boundary(tampered, fixture)
+        self.assertTrue(any("identifiers derived from raw returned records" in error for error in errors))
+        self.assertTrue(any("raw cyclic-edge records differ" in error for error in errors))
+        misplaced = json.loads(json.dumps(valid))
+        misplaced["sut_outputs"]["original_edges_preserved"] = True
+        errors = validate_dep01_original_edge_return_boundary(misplaced, fixture)
+        self.assertTrue(any("adapter-derived or unsupported fields" in error for error in errors))
 
     def test_dep01_scope_contract_rejects_missing_note_only_unsupported_and_contradictory_bindings(self):
         cases = [

@@ -156,40 +156,65 @@ def validate_manifest_identity(report: dict[str, Any], manifest_bytes: bytes,
 def canonical_json(value: Any) -> bytes:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
 
-DEP01_UNOBSERVABLE_EXPECTED_FIELDS = frozenset({"disposition", "case_decision", "metadata_validation", "scope_limit", "edge_deletion_permitted", "edge_relabeling_permitted"})
+DEP01_ADAPTER_DERIVED_EXPECTED_FIELDS = frozenset({
+    "disposition", "case_decision", "cycle_present", "cyclic_edge_ids", "original_edges",
+    "observed_edge_ids", "original_edges_preserved", "metadata_validation", "scope_limit",
+    "edge_deletion_permitted", "edge_relabeling_permitted",
+})
 
-def validate_dep01_original_edge_return_boundary(observation: dict[str, Any]) -> list[str]:
-    """Require full cyclic-edge records to be returned and read back at the SUT boundary."""
+def validate_dep01_original_edge_return_boundary(observation: dict[str, Any], fixture: dict[str, Any]) -> list[str]:
+    """Independently compare direct raw SUT returns with the frozen fixture; never trust adapter flags."""
     errors: list[str] = []
     if not isinstance(observation, dict):
         return ["DEP-01 observation is not an object"]
-    assessment = observation.get("adapter_assessment")
     outputs = observation.get("sut_outputs")
-    if (
-        not isinstance(assessment, dict)
-        or assessment.get("original_edge_preservation_status") != "SUT_RETURNED_FULL_CYCLIC_EDGE_RECORDS"
-    ):
-        errors.append("DEP-01 original cyclic-edge records were not explicitly returned by the SUT")
-    if not isinstance(outputs, dict) or outputs.get("original_edges_preserved") is not True:
-        errors.append("DEP-01 original cyclic-edge records were not read back intact")
-    if not isinstance(outputs, dict) or not isinstance(outputs.get("original_edge_records"), list):
-        errors.append("DEP-01 original cyclic-edge record list is missing")
+    if not isinstance(outputs, dict):
+        return ["DEP-01 direct SUT output object is missing"]
+    if set(outputs) != {"strongly_connected_components", "original_edge_records"}:
+        errors.append("DEP-01 sut_outputs contains adapter-derived or unsupported fields")
+    expected = fixture.get("expected_observation", {}) if isinstance(fixture, dict) else {}
+    payload = fixture.get("payload", {}) if isinstance(fixture, dict) else {}
+    expected_ids = expected.get("cyclic_edge_ids") if isinstance(expected, dict) else None
+    input_edges = payload.get("edges") if isinstance(payload, dict) else None
+    if not isinstance(expected_ids, list) or not isinstance(input_edges, list):
+        return errors + ["DEP-01 frozen fixture lacks raw cyclic-edge expectations"]
+    expected_id_set = set(expected_ids)
+    expected_records = sorted(
+        [edge for edge in input_edges if isinstance(edge, dict) and edge.get("relation_id") in expected_id_set],
+        key=lambda edge: edge.get("relation_id", ""),
+    )
+    returned = outputs.get("original_edge_records")
+    if not isinstance(returned, list):
+        errors.append("DEP-01 raw cyclic-edge records were not returned")
+        returned = []
+    returned_ids = [edge.get("relation_id") if isinstance(edge, dict) else None for edge in returned]
+    if returned_ids != expected_ids:
+        errors.append("DEP-01 identifiers derived from raw returned records differ from the frozen fixture")
+    if json.dumps(returned, ensure_ascii=False, sort_keys=True, separators=(",", ":")) != json.dumps(expected_records, ensure_ascii=False, sort_keys=True, separators=(",", ":")):
+        errors.append("DEP-01 raw cyclic-edge records differ from the frozen fixture")
+    if outputs.get("strongly_connected_components") != expected.get("strongly_connected_components"):
+        errors.append("DEP-01 direct SCC return differs from the frozen fixture")
+    assessment = observation.get("adapter_assessment")
+    derived = assessment.get("adapter_derived") if isinstance(assessment, dict) else None
+    if not isinstance(derived, dict) or derived.get("derivation_origin") != "ENGINEERING_ADAPTER_DERIVED_FROM_SUT_RETURNS_AND_FROZEN_FIXTURE":
+        errors.append("DEP-01 adapter-derived values are not separately classified")
     return errors
 
 
 def expected_observation_projection(test_id: str, expected: dict[str, Any],
                                       execution_scope: str | None) -> dict[str, Any]:
-    """Apply only the structured manifest scope; never infer scope from explanatory note text."""
+    """Project only direct production returns; adapter calculations are never SUT outputs."""
     if test_id != "NCVES-RM-DEP-01":
         if execution_scope is not None:
             raise ValueError("non-DEP-01 case cannot declare DEP-01 execution_scope")
         return expected
     if execution_scope != DEP01_EXECUTION_SCOPE:
         raise ValueError("DEP-01 replay requires binding-level GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS")
-    if not isinstance(expected, dict):
-        raise ValueError("DEP-01 expected observation must be an object")
-    projected = {key: value for key, value in expected.items() if key not in DEP01_UNOBSERVABLE_EXPECTED_FIELDS}
-    return {"execution_scope": execution_scope, "sut_outputs": projected}
+    if not isinstance(expected, dict) or not isinstance(expected.get("strongly_connected_components"), list):
+        raise ValueError("DEP-01 expected observation must contain strongly_connected_components")
+    return {"execution_scope": execution_scope, "sut_outputs": {
+        "strongly_connected_components": expected["strongly_connected_components"]
+    }}
 
 
 def compare_expected_subset(expected: Any, actual: Any, path: str = "$") -> list[str]:
@@ -380,8 +405,8 @@ def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path
                 case_errors.append("fixture expected_observation is not an object")
             else:
                 if test_id == "NCVES-RM-DEP-01":
-                    case_errors.extend(validate_dep01_original_edge_return_boundary(observation))
-                    if any(field in observation for field in DEP01_UNOBSERVABLE_EXPECTED_FIELDS):
+                    case_errors.extend(validate_dep01_original_edge_return_boundary(observation, fixture))
+                    if any(field in observation for field in DEP01_ADAPTER_DERIVED_EXPECTED_FIELDS):
                         case_errors.append("DEP-01 observation contains unsupported original-edge record claims")
                     expected = expected_observation_projection(test_id, expected, case_scope)
                 case_errors.extend(compare_expected_subset(expected, observation))

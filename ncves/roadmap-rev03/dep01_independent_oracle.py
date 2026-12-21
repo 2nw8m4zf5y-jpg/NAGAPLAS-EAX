@@ -224,31 +224,61 @@ def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: d
     if not isinstance(expected_raw_edges, list):
         expected_raw_edges = []
         graph_errors.append("FIXTURE_ORIGINAL_EDGE_RECORDS_INVALID")
-    expected_raw_edges = sorted(expected_raw_edges, key=lambda edge: edge.get("relation_id", "") if isinstance(edge, dict) else "")
+    expected_cyclic_edge_ids = graph.get("actual_cyclic_edge_ids", [])
+    expected_cyclic_id_set = set(expected_cyclic_edge_ids)
+    expected_raw_cyclic_edges = sorted(
+        [
+            edge for edge in expected_raw_edges
+            if isinstance(edge, dict) and edge.get("relation_id") in expected_cyclic_id_set
+        ],
+        key=lambda edge: edge.get("relation_id", ""),
+    )
     observed_raw_edges = sut_outputs.get("original_edge_records")
-    if not isinstance(observed_raw_edges, list) or _canonical(observed_raw_edges) != _canonical(expected_raw_edges):
+    raw_records_match = (
+        isinstance(observed_raw_edges, list)
+        and _canonical(observed_raw_edges) == _canonical(expected_raw_cyclic_edges)
+    )
+    if not raw_records_match:
         graph_errors.append("SUT_ORIGINAL_EDGE_RECORDS_MISMATCH")
+    if set(sut_outputs) != {"strongly_connected_components", "original_edge_records"}:
+        graph_errors.append("SUT_OUTPUTS_CONTAIN_ADAPTER_DERIVED_OR_UNSUPPORTED_FIELDS")
+
+    observed_ids_from_raw = [
+        edge.get("relation_id") if isinstance(edge, dict) else None
+        for edge in observed_raw_edges
+    ] if isinstance(observed_raw_edges, list) else []
+    observed_ids_match = observed_ids_from_raw == expected_cyclic_edge_ids
+    if not observed_ids_match:
+        graph_errors.append("SUT_CYCLIC_EDGE_IDS_MISMATCH")
 
     expected_original_edges = [
         _normalise_original_edge_record(edge)
-        for edge in expected_raw_edges
+        for edge in expected_raw_cyclic_edges
         if isinstance(edge, dict)
     ]
-    if sut_outputs.get("original_edges") != expected_original_edges:
-        graph_errors.append("SUT_NORMALIZED_ORIGINAL_EDGE_RECORDS_MISMATCH")
-
-    expected_observed_ids = [edge.get("relation_id") for edge in expected_raw_edges if isinstance(edge, dict)]
-    if sut_outputs.get("observed_edge_ids") != expected_observed_ids:
-        graph_errors.append("SUT_OBSERVED_EDGE_IDS_MISMATCH")
-    if sut_outputs.get("original_edges_preserved") is not True:
-        graph_errors.append("SUT_ORIGINAL_EDGE_PRESERVATION_FLAG_MISMATCH")
-    if assessment.get("original_edge_preservation_status") != "SUT_RETURNED_FULL_CYCLIC_EDGE_RECORDS":
-        graph_errors.append("SUT_ORIGINAL_EDGE_PRESERVATION_STATUS_MISMATCH")
-
     if sut_outputs.get("strongly_connected_components") != graph["expected_scc"]:
         graph_errors.append("SUT_SCC_DIFFERS_FROM_INDEPENDENT_ORACLE")
-    if sut_outputs.get("cycle_present") is not True:
-        graph_errors.append("SUT_CYCLE_PRESENCE_MISMATCH")
+
+    adapter_derived = assessment.get("adapter_derived")
+    if not isinstance(adapter_derived, dict):
+        graph_errors.append("ADAPTER_DERIVED_ASSESSMENT_MISSING")
+        adapter_derived = {}
+    if adapter_derived.get("derivation_origin") != "ENGINEERING_ADAPTER_DERIVED_FROM_SUT_RETURNS_AND_FROZEN_FIXTURE":
+        graph_errors.append("ADAPTER_DERIVED_ORIGIN_NOT_EXPLICIT")
+    if adapter_derived.get("cycle_present") is not bool(graph["expected_scc"]):
+        graph_errors.append("ADAPTER_DERIVED_CYCLE_PRESENCE_MISMATCH")
+    if adapter_derived.get("cyclic_edge_ids") != expected_cyclic_edge_ids:
+        graph_errors.append("ADAPTER_DERIVED_CYCLIC_EDGE_IDS_MISMATCH")
+    if adapter_derived.get("normalized_original_edges") != expected_original_edges:
+        graph_errors.append("ADAPTER_DERIVED_NORMALIZED_EDGE_RECORDS_MISMATCH")
+    if adapter_derived.get("observed_edge_ids") != observed_ids_from_raw:
+        graph_errors.append("ADAPTER_DERIVED_OBSERVED_EDGE_IDS_MISMATCH")
+    if adapter_derived.get("original_edges_preserved") is not raw_records_match:
+        graph_errors.append("ADAPTER_DERIVED_PRESERVATION_FLAG_MISMATCH")
+    expected_status = "SUT_RETURNED_FULL_CYCLIC_EDGE_RECORDS" if raw_records_match else "NOT_VERIFIED"
+    if adapter_derived.get("original_edge_preservation_status") != expected_status:
+        graph_errors.append("ADAPTER_DERIVED_PRESERVATION_STATUS_MISMATCH")
+
     if assessment.get("decision_origin") != "NOT_EXPOSED_BY_PRODUCTION_SUT":
         graph_errors.append("SUT_DECISION_ORIGIN_MISREPRESENTED")
 
@@ -316,11 +346,8 @@ def verify_dep01(record: dict[str, Any], fixture: dict[str, Any], observation: d
     owner_authority_authenticated = False
     authority_gaps = ["OWNER_AUTHORITY_NOT_AUTHENTICATED"]
     owner_decision_content_verified = not authority_errors
-    original_edges_verified = (
-        "SUT_ORIGINAL_EDGE_RECORDS_MISMATCH" not in graph_errors
-        and "SUT_NORMALIZED_ORIGINAL_EDGE_RECORDS_MISMATCH" not in graph_errors
-    )
-    observed_edge_ids_verified = "SUT_OBSERVED_EDGE_IDS_MISMATCH" not in graph_errors
+    original_edges_verified = raw_records_match
+    observed_edge_ids_verified = observed_ids_match
 
     if errors:
         decision_result = "FAIL"

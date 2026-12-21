@@ -48,6 +48,42 @@ def validate_manifest_execution_scope_contract(manifest: dict[str, Any]) -> list
         errors.extend(validate_execution_scope_binding(test_id, item))
     return errors
 
+def validate_dep01_observation_provenance(observation: dict[str, Any], fixture: dict[str, Any]) -> list[str]:
+    """Level-3 independently derives returned edge IDs and exact record preservation from raw values."""
+    errors: list[str] = []
+    outputs = observation.get("sut_outputs") if isinstance(observation, dict) else None
+    if not isinstance(outputs, dict):
+        return ["DEP-01 direct SUT outputs are missing"]
+    if set(outputs) != {"strongly_connected_components", "original_edge_records"}:
+        errors.append("DEP-01 SUT output object contains adapter-derived or unsupported fields")
+    expected = fixture.get("expected_observation", {}) if isinstance(fixture, dict) else {}
+    payload = fixture.get("payload", {}) if isinstance(fixture, dict) else {}
+    expected_ids = expected.get("cyclic_edge_ids") if isinstance(expected, dict) else None
+    input_edges = payload.get("edges") if isinstance(payload, dict) else None
+    if not isinstance(expected_ids, list) or not isinstance(input_edges, list):
+        return errors + ["DEP-01 fixture lacks frozen raw cyclic-edge expectations"]
+    expected_id_set = set(expected_ids)
+    expected_records = sorted(
+        [edge for edge in input_edges if isinstance(edge, dict) and edge.get("relation_id") in expected_id_set],
+        key=lambda edge: edge.get("relation_id", ""),
+    )
+    returned = outputs.get("original_edge_records")
+    if not isinstance(returned, list):
+        errors.append("DEP-01 raw cyclic-edge records are missing")
+        returned = []
+    returned_ids = [edge.get("relation_id") if isinstance(edge, dict) else None for edge in returned]
+    if returned_ids != expected_ids:
+        errors.append("DEP-01 raw-return-derived identifiers differ from frozen fixture")
+    if json.dumps(returned, ensure_ascii=False, sort_keys=True, separators=(",", ":")) != json.dumps(expected_records, ensure_ascii=False, sort_keys=True, separators=(",", ":")):
+        errors.append("DEP-01 raw cyclic-edge records differ from frozen fixture")
+    if outputs.get("strongly_connected_components") != expected.get("strongly_connected_components"):
+        errors.append("DEP-01 SCC return differs from frozen fixture")
+    assessment = observation.get("adapter_assessment") if isinstance(observation, dict) else None
+    derived = assessment.get("adapter_derived") if isinstance(assessment, dict) else None
+    if not isinstance(derived, dict) or derived.get("derivation_origin") != "ENGINEERING_ADAPTER_DERIVED_FROM_SUT_RETURNS_AND_FROZEN_FIXTURE":
+        errors.append("DEP-01 adapter-derived assessment is not explicitly separated")
+    return errors
+
 EXPECTED_CLASS = {
     "SUT_EXECUTED": "SUT_EXECUTION",
     "CONTROL_OBSERVED": "CONTROL_OBSERVATION",
@@ -374,6 +410,13 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
             case_errors.append("evidence promotes or omits independent-verification status")
         if observation.get("observation_type") != EXPECTED_CLASS.get(execution_class):
             case_errors.append("observation type differs from execution class")
+        if test_id == "NCVES-RM-DEP-01":
+            try:
+                fixture_path = safe_file(repo_root, evidence.get("fixture_path_used"), f"{test_id} fixture")
+                fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
+                case_errors.extend(validate_dep01_observation_provenance(observation, fixture))
+            except Exception as exc:
+                case_errors.append(f"DEP-01 Level-3 raw-output provenance validation failed: {exc}")
         if observation.get("execution_scope") != execution_scope:
             case_errors.append("observation execution_scope differs from manifest binding")
         if observation.get("semantic_verdict") not in (None, "NOT_ISSUED", "PRELIMINARY_ENGINEERING_ASSESSMENT_ONLY"):
