@@ -347,3 +347,11 @@ The frozen Master Test Register Rev0.3.2 and all 250 test definitions remain unc
 - H02 and H03 remain BLOCKED with existing 2026-12-20 transitions. No new state transition occurred in this turn.
 - The historical source-file SHA is carried from prior evidence and was not recomputed in this session; do not claim fresh source-byte verification.
 - Superseding records: Work Package v0.7 and Engineer-to-Auditor Handoff v4.5.
+
+
+## 2026-12-21 — Progress ledger v2.0 and evidence index v1.4
+
+- Successor progress ledger v2.0 and evidence index v1.4 synchronize Run411 exact-code evidence, current PR Validation #99, REPORT-026, handoff v4.5, work package v0.7, oracle-independence matrix v0.1, F-023 live ruleset state, and the corrected A–Z baseline interpretation.
+- A–Z operational ledger: 306/306 canonical IDs, 0 wording mismatches, current state counts 24/2/3/277/0, 148 mapped IDs, no state transition in this turn. Imported baseline source bytes were not re-fetched/rehashed.
+- Archive stream readback verified through sequence 374; current turn archive append is pending in this snapshot.
+- NCVES Level 4 remains BLOCKED / NOT COMPLETE. Independent Auditor verdicts and Owner acceptance remain separate.
