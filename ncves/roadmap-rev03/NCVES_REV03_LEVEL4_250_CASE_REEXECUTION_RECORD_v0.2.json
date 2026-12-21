@@ -1,0 +1,128 @@
+{
+  "schema_revision": "NCVES-REV03-LEVEL4-250-CASE-REEXECUTION-RECORD-0.2",
+  "record_id": "NCVES-REV03-L4-250-REEXEC-002",
+  "mission_id": "NCVES-L4-AUDIT017-FULL-REMEDIATION-001",
+  "created_utc": "2026-12-21T12:15:00Z",
+  "status": "AUTHORIZED_FOR_FRESH_EXACT_SHA_EXECUTION",
+  "classification": "NON_NORMATIVE_ENGINEERING_EXECUTION_CONTROL",
+  "purpose": "Fresh full NCVES Rev0.3.2 250-case engineering pipeline run on the current successor commit, including typed functional execution, Level-2 replay, Level-3 boundary verification, Level-4 software lifecycle regression, adversarial and source-pin checks.",
+  "predecessor_record": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_LEVEL4_250_CASE_REEXECUTION_RECORD_v0.1.json",
+    "blob_sha": "2ad330273fedd812763258f5f6aa897fcb88b7ba"
+  },
+  "baseline": {
+    "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+    "branch": "engineering/ncves-l4-dep01-oracle-fail-closed-20261220",
+    "parent_commit_sha": "aa61716f3b52fe3f64b5288c49b581f084776cfc",
+    "pull_request": 214,
+    "pull_request_state": "OPEN_DRAFT_NOT_MERGED",
+    "register": {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json",
+      "revision": "0.3.2",
+      "blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9"
+    },
+    "manifest": {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.99.json",
+      "revision": "2.99",
+      "blob_sha": "aedb50edc352c67e3b832a1eef1a2c5aa41a16c5"
+    },
+    "predecessor_successful_full_preflight": {
+      "run_id": 50790721505,
+      "run_number": 417,
+      "exact_sha": "ba5d18c079c405920a242b22c1a7cc75abaf8127",
+      "artifact_id": 17433880007,
+      "artifact_sha256": "84ef79d5d0c0cc84c748b7916a920890cf7cb8bdf45b51901d62fbaa02f9f66d"
+    }
+  },
+  "scope": {
+    "frozen_case_count": 250,
+    "required_manifest_binding_count": 250,
+    "typed_execution_classes": {
+      "SUT_EXECUTED": 85,
+      "CONTROL_OBSERVED": 17,
+      "SOURCE_CAPTURE_ONLY": 148
+    },
+    "rule": "Preserve all frozen typed classifications. A source-capture observation is not SUT execution; a control observation is not semantic acceptance.",
+    "dep01": {
+      "test_id": "NCVES-RM-DEP-01",
+      "execution_scope": "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS",
+      "supported_engineering_claim": "Complete original cyclic-edge records are returned through the production cyclic_edges function boundary and compared canonically.",
+      "explicit_limits": [
+        "Durable persistence is not tested by this scope.",
+        "Owner authority is not externally authenticated.",
+        "Overall DEP-01 decision remains BLOCKED until the authority gate is independently resolved."
+      ]
+    },
+    "excluded_mutations": [
+      "No frozen register edits",
+      "No Auditor-owned verdict edits",
+      "No fabricated independent oracle or verdict",
+      "No main write or PR merge",
+      "No trust-root, key, credential, secret or repository-setting mutation"
+    ]
+  },
+  "acceptance_gates": [
+    {
+      "gate": "FUNCTIONAL_CASE_EXECUTION",
+      "expected": "250/250 case-bound observations and persisted evidence; zero failures; exact typed counts 85/17/148."
+    },
+    {
+      "gate": "SOURCE_PREFLIGHT",
+      "expected": "250/250 PASS on this exact commit."
+    },
+    {
+      "gate": "LEVEL_2",
+      "expected": "250/250 evidence/fixture replay PASS on the same exact SHA and manifest/register identities."
+    },
+    {
+      "gate": "LEVEL_3",
+      "expected": "250/250 boundary PASS; typed classifications preserved; 17 locator semantic verdicts remain pending Auditor."
+    },
+    {
+      "gate": "LEVEL_4_SOFTWARE_LIFECYCLE",
+      "expected": "Lifecycle tests pass; production trust remains fail-closed without independently provisioned trust-root/registry; independent verdict and owner acceptance counters remain zero."
+    },
+    {
+      "gate": "REGRESSION_AND_ADVERSARIAL",
+      "expected": "Full Python regression, registry integration, F-022 adversarial suite and DEP-01 boundary tests pass."
+    },
+    {
+      "gate": "SOURCE_PIN_AND_ARTIFACT_PROVENANCE",
+      "expected": "All manifest pins match; artifact is retrievable and SHA-256 recomputed; all evidence and fixture hashes are verified and bound to this exact SHA."
+    },
+    {
+      "gate": "CURRENT_PR_VALIDATION",
+      "expected": "Required PR validation passes on the resulting branch head; PR remains OPEN/DRAFT/NOT MERGED."
+    }
+  ],
+  "failure_policy": {
+    "preserve_failed_runs_and_logs": true,
+    "identify_first_causal_failure": true,
+    "fix_root_cause_on_authorized_feature_branch": true,
+    "add_regression_test_when_warranted": true,
+    "rerun_affected_checks_and_full_preflight": true,
+    "never_weaken_assertions_or_reclassify_cases": true,
+    "never_report_semantic_or_independent_acceptance_from_engineering_ci": true
+  },
+  "authority_boundary": {
+    "authorized": "Engineering code/test/documentation corrections and CI on the isolated feature branch.",
+    "owner_retained": [
+      "Protected branch changes",
+      "PR merge",
+      "Production trust provisioning",
+      "External key custody",
+      "Repository settings",
+      "Independent Auditor verdicts",
+      "NCVES and Owner acceptance"
+    ],
+    "handoff": "Do not send an acceptance claim to the Auditor until all engineering gates pass. Auditor must independently verify semantic oracles and issue its own verdicts."
+  },
+  "current_results": null,
+  "evidence_refs": [],
+  "non_claims": [
+    "This successor record does not claim that its fresh run has started or passed.",
+    "The prior Run #417 is historical evidence on a different exact SHA.",
+    "Engineering pipeline execution is not independent Auditor verification.",
+    "A green engineering pipeline does not establish 250 independent semantic verdicts or Owner acceptance."
+  ]
+}
