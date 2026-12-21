@@ -1,58 +1,63 @@
 # NCVES Rev0.3 — Engineering-to-Auditor Handoff v5.7
 
-**Status:** ENGINEERING PRE-AUDIT PIPELINE PASS ON EXACT SHA / LATEST DOCUMENTATION SUCCESSOR REVALIDATION PENDING / LEVEL4 NOT COMPLETE  
+**Status:** ENGINEERING PRE-AUDIT PIPELINE PASS ON EXACT SHA / LEVEL 4 OVERALL NOT COMPLETE  
 **Mission:** `NCVES-L4-AUDIT017-FULL-REMEDIATION-001`  
 **Repository:** `2nw8m4zf5y-jpg/NAGAPLAS-EAX`  
 **Branch:** `engineering/ncves-l4-dep01-oracle-fail-closed-20261220`  
-**Latest previously validated code SHA:** `649c2fdd5cea2dc6ac48f4a91a8aa09ad693e1df`  
+**Exact validated SHA:** `1bcb769c46a1401aaa7c144b7f3511499200471d`  
 **PR:** #214 OPEN / DRAFT / NOT MERGED
 
-## 1. Latest full engineering validation
+## 1. Latest exact-SHA engineering validation
 
-Run #428 / `50801978660` and Required PR Validation #126 / `50801986089` both passed on exact SHA `649c2fdd5cea2dc6ac48f4a91a8aa09ad693e1df`.
+Both required workflows passed on the same PR head SHA `1bcb769c46a1401aaa7c144b7f3511499200471d`:
 
+- NCVES Rev0.3 Automated Source Preflight Run #429 / `50802107498`: SUCCESS.
+- NCVES Required PR Validation #127 / `50802114995`: SUCCESS; PR merge revision `c467ccf`.
+
+Run #429 results:
 - Python regression: 287/287 PASS.
 - Registry integration: 89/89 PASS.
-- F-022 adversarial API: PASS.
-- DEP-01 malformed source-locator adversarial test: PASS.
-- All-250 Independent Auditor authority/fail-closed regression: PASS.
-- Preflight: 250/250 PASS.
-- Level-2 replay: 250/250 PASS.
+- F-022 adversarial API: 31/31 PASS.
+- Frozen-register preflight: 250/250 PASS.
+- Level-2 replay: 250/250 PASS; 250/250 evidence hashes verified.
 - Level-3 boundary: 250/250 PASS.
 - Source pins: 84/84 VERIFIED.
-- Fixtures: 250/250 materialized.
-- Case evidence hashes: 250/250 VERIFIED.
+- Fixtures: 250/250 materialized, 0 invalid.
+- Auditor review packet: 250 records, 0 missing navigation excerpts.
 
-## 2. Artifact integrity
+The artifact #17437948391 contains 829 entries and 1,872,319 bytes. Its downloaded ZIP digest was independently recomputed and matches GitHub:
+`af7ff9f4b33f47fbfed329181e84afe146ea4f1474646816f650cb8280ed60aa`.
 
-Artifact #17438840165 contains 829 entries. Downloaded ZIP SHA-256 was recomputed and matches GitHub's digest exactly:
+## 2. DEP-01
 
-`0af12097f77f38ba9f0dc2eb7af3e8828b10f03739be30a0d0d59d0e17395a3a`.
+Malformed source locators now fail closed for empty lists, non-object entries, missing/empty required fields and malformed/non-canonical 40-hex Git SHA-1 values. Four adversarial mutation variants are covered. The updated 287-test regression suite passes.
 
-Evidence record:
-`ncves/roadmap-rev03/records/NCVES_REV03_CI_EVIDENCE_RECORD_RUN428_v0.1.json`.
+The graph result remains narrowly scoped:
+- SCC projection and both complete original cyclic-edge records verified at the production function-return boundary.
+- Engineering reference graph verdict: PASS.
+- Overall DEP-01 decision: BLOCKED because Owner authority is not externally authenticated.
+- Durable graph persistence/reload: NOT TESTED.
+- No edge deletion, reversal, weakening or relabelling.
 
-## 3. DEP-01 hardening and remaining boundary
+## 3. Frozen 250-case disposition
 
-The adapter rejects malformed source locators: empty/missing arrays, non-object entries, missing/empty source/repository/path/commit/blob fields, and non-canonical 40-hex Git SHA-1 values. Four adversarial mutation variants pass.
-
-SCC projection and complete original cyclic-edge records are engineering-reference verified at the production function-return boundary. Durable persistence/reload is NOT TESTED. External Owner authority is not authenticated. DEP-01 overall remains BLOCKED.
-
-## 4. All 250 frozen records
-
-Execution classes:
+Execution classes remain:
 - 85 `SUT_EXECUTED`.
 - 17 `CONTROL_OBSERVED`.
 - 148 `SOURCE_CAPTURE_ONLY`.
 
-All 250 require an Independent Auditor-authored oracle. The new all-250 authority test verifies this and the fail-closed behavior. Independent semantic verdicts remain 0/250; Owner acceptance remains 0.
+Functional disposition:
+- 84 SUT-executed cases await independent Auditor oracle verification.
+- 17 control-observed cases await independent Auditor oracle verification.
+- 148 source-capture-only cases have source/fixture evidence, not SUT functional execution.
+- 1 DEP-01 case remains BLOCKED at the overall authority decision.
 
-The 250/250 preflight, Level-2 and Level-3 results are engineering pipeline results, not independent semantic acceptance.
+The 250/250 preflight, Level-2 and Level-3 results are engineering pipeline results, not 250 independent semantic verdicts. Independent semantic verdicts remain 0/250.
 
-## 5. Engineering decision
+## 4. Engineering decision
 
-Engineering's configured pre-audit pipeline passes on Run #428. NCVES Level 4 overall remains NOT COMPLETE.
+**Engineering pre-audit pipeline: PASS on exact SHA. NCVES Level 4 overall: NOT COMPLETE.**
 
-The next stage is the Independent Auditor's full 250-case semantic verification, with separately provisioned production trust root and external evidence registry. After Auditor findings, Engineering will remediate each confirmed issue, add adversarial/regression coverage, rerun full exact-SHA CI, append successor evidence, and return for another independent audit cycle.
+The Engineering-side implementation, adversarial regressions and configured pre-audit pipeline are validated on Run #429 and Required PR Validation #127. Remaining Level-4 work requires independent Auditor-authored/reproduced semantic oracles and signed lifecycle evidence for all 250 records, externally controlled trust-root and registry provisioning, and resolution/review of DEP-01 authority and persistence boundaries.
 
-No PR merge, protected/default branch write, release, deployment, Owner acceptance or production trust provisioning is claimed.
+After Auditor findings are returned, Engineering continues the same loop: investigate, remediate, add adversarial/regression coverage, rerun exact-SHA CI, append successor evidence, and return for another independent audit. This handoff is not an Auditor verdict, Owner acceptance, PR merge, release or deployment.
