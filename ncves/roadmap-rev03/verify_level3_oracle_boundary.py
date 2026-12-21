@@ -10,6 +10,44 @@ from auditor_provenance import COUNTER_KEYS, lifecycle_from_environment
 
 EXPECTED_CASES = 250
 EXPECTED_ORACLE_AUTHOR = "Independent Auditor for independent verification; Engineering Assistant is specification author only."
+EXPECTED_MANIFEST_COMPATIBILITY_POLICY = {
+    "policy_id": "NCVES-MANIFEST-COMPAT-001",
+    "legacy_manifests": "HISTORICAL_ONLY_NO_CURRENT_EXECUTION_OR_ACCEPTANCE",
+    "missing_dep01_execution_scope": "REJECT_FAIL_CLOSED",
+    "scope_note_inference": "PROHIBITED",
+}
+DEP01_EXECUTION_SCOPE = "GRAPH_PROJECTION_ONLY"
+
+def validate_execution_scope_binding(test_id: str, binding: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    expected_scope = DEP01_EXECUTION_SCOPE if test_id == "NCVES-RM-DEP-01" else None
+    if binding.get("execution_scope") != expected_scope:
+        errors.append(f"{test_id}: structured execution_scope differs from reviewed case contract")
+    if test_id == "NCVES-RM-DEP-01" and binding.get("execution_class") != "SUT_EXECUTED":
+        errors.append("DEP-01 GRAPH_PROJECTION_ONLY must remain attached to actual SUT_EXECUTED graph calls")
+    return errors
+
+def validate_manifest_execution_scope_contract(manifest: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    if manifest.get("compatibility_policy") != EXPECTED_MANIFEST_COMPATIBILITY_POLICY:
+        errors.append("active manifest compatibility policy missing/unsupported; legacy note-based inference is prohibited")
+    bindings = manifest.get("bindings")
+    if not isinstance(bindings, list):
+        return errors + ["active manifest bindings are missing or malformed"]
+    ids = [item.get("test_id") for item in bindings if isinstance(item, dict)]
+    if len(ids) != len(bindings) or len(ids) != len(set(ids)):
+        errors.append("active manifest binding IDs are malformed or duplicated")
+    for item in bindings:
+        if not isinstance(item, dict):
+            errors.append("active manifest binding is not an object")
+            continue
+        test_id = item.get("test_id")
+        if not isinstance(test_id, str) or not test_id:
+            errors.append("active manifest binding test_id is missing")
+            continue
+        errors.extend(validate_execution_scope_binding(test_id, item))
+    return errors
+
 EXPECTED_CLASS = {
     "SUT_EXECUTED": "SUT_EXECUTION",
     "CONTROL_OBSERVED": "CONTROL_OBSERVATION",
@@ -276,6 +314,7 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
     by_binding = {x["test_id"]: x for x in bindings}
     by_register = {x["test_id"]: x for x in tests}
     counts = {"SUT_EXECUTED": 0, "CONTROL_OBSERVED": 0, "SOURCE_CAPTURE_ONLY": 0}
+    execution_scope_counts: dict[str, int] = {}
     oracle_status_counts: dict[str, int] = {}
     method_result_count = 0
     control_safe_state_count = 0
@@ -291,6 +330,12 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
         record = by_register[test_id]
         case_errors: list[str] = []
         execution_class = binding.get("execution_class")
+        execution_scope = binding.get("execution_scope")
+        case_errors.extend(validate_execution_scope_binding(test_id, binding))
+        if execution_scope is not None:
+            execution_scope_counts[execution_scope] = execution_scope_counts.get(execution_scope, 0) + 1
+        if row.get("execution_scope") != execution_scope:
+            case_errors.append("report execution_scope differs from manifest binding")
         counts[execution_class] = counts.get(execution_class, 0) + 1
         oracle_status = row.get("oracle_status")
         oracle_status_counts[oracle_status or "UNSET"] = oracle_status_counts.get(oracle_status or "UNSET", 0) + 1
@@ -319,6 +364,8 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
             case_errors.append("evidence test_id differs")
         if evidence.get("execution_class") != execution_class:
             case_errors.append("evidence execution class differs")
+        if evidence.get("execution_scope") != execution_scope:
+            case_errors.append("evidence execution_scope differs from manifest binding")
         if evidence.get("oracle_status") != oracle_status:
             case_errors.append("evidence oracle status differs from report")
         if evidence.get("case_decision") != row.get("case_decision"):
@@ -327,6 +374,8 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
             case_errors.append("evidence promotes or omits independent-verification status")
         if observation.get("observation_type") != EXPECTED_CLASS.get(execution_class):
             case_errors.append("observation type differs from execution class")
+        if observation.get("execution_scope") != execution_scope:
+            case_errors.append("observation execution_scope differs from manifest binding")
         if observation.get("semantic_verdict") not in (None, "NOT_ISSUED", "PRELIMINARY_ENGINEERING_ASSESSMENT_ONLY"):
             case_errors.append("observation contains an unapproved semantic verdict")
         if row.get("oracle_decision") is not None:
@@ -363,6 +412,7 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
         result = {
             "test_id": test_id,
             "execution_class": execution_class,
+            "execution_scope": execution_scope,
             "oracle_status": oracle_status,
             "level3_boundary": "PASS" if not case_errors else "FAIL",
             "errors": case_errors,
@@ -409,6 +459,10 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
         failures.append({"test_id": "LOCATOR_CROSSWALK", "level3_boundary": "FAIL", "errors": locator_errors})
     if counts != manifest.get("execution_class_counts"):
         failures.append({"test_id": "CLASS_COUNTS", "level3_boundary": "FAIL", "errors": ["execution class counts differ from manifest"]})
+    if report.get("execution_scope_counts") != execution_scope_counts:
+        failures.append({"test_id": "REPORT_SCOPE_SUMMARY", "level3_boundary": "FAIL", "errors": ["functional report execution_scope counts differ from case rows"]})
+    if level2.get("execution_scope_counts") != execution_scope_counts:
+        failures.append({"test_id": "LEVEL2_SCOPE_SUMMARY", "level3_boundary": "FAIL", "errors": ["Level-2 execution_scope counts differ from active manifest bindings"]})
     if report.get("independently_verified_count") != 0:
         failures.append({"test_id": "INDEPENDENT_ACCEPTANCE_BOUNDARY", "level3_boundary": "FAIL", "errors": ["engineering report contains independent verdicts"]})
     if report.get("oracle_registered_count") != 1 or report.get("oracle_evaluated_count") != 1:
@@ -452,6 +506,7 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
         "case_pass_count": sum(x["level3_boundary"] == "PASS" for x in case_results),
         "case_fail_count": sum(x["level3_boundary"] == "FAIL" for x in case_results),
         "execution_class_counts": counts,
+        "execution_scope_counts": execution_scope_counts,
         "oracle_status_counts": oracle_status_counts,
         "independent_oracle_required_count": sum(x.get("independent_oracle_required") is True for x in tests),
         **oracle_coverage,
