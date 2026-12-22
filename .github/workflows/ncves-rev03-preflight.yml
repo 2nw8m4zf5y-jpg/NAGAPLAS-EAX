@@ -79,6 +79,7 @@ on:
       - "ncves/roadmap-rev03/test_ncgs_review_adapter.py"
       - "ncves/roadmap-rev03/materialize_ncgs_review_fixtures.py"
       - "ncves/roadmap-rev03/materialize_dep_blocker_fixtures.py"
+      - "ncves/roadmap-rev03/materialize_remaining_fixtures.py"
       - "ncves/roadmap-rev03/test_dep_blocker_fixtures.py"
       - "ncves/engine/**"
       - "ncves/roadmap-rev03/NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.5.json"
