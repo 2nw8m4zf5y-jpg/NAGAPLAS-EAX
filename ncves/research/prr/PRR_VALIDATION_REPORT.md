@@ -1,7 +1,7 @@
 # PRR Validation Report
 
 **Revision:** 0.1.0  
-**Status:** IMPLEMENTED_CANDIDATE / FINAL_HEAD_VERIFIED_ON_D04 / UITS_NAMESPACE_APPROVAL_PENDING / CAMPAIGN_NOT_STARTED  
+**Status:** IMPLEMENTED_CANDIDATE / CODE_AND_REGISTRY_VERIFIED_ON_D04 / UITS_NAMESPACE_APPROVAL_PENDING / CAMPAIGN_NOT_STARTED  
 **Source base:** `engineering/ncves-uits-core-registry-20261222` @ `f9bf6370ff74982efbdeffd99582edec02223033`  
 **Scope:** PRR schemas, deterministic UITS identity adapter, duplicate screening, registry consistency and fail-closed authority checks.
 
@@ -37,7 +37,7 @@ No hypotheses or experiments have been registered or executed by this initial im
 
 The failing test incorrectly expected two identical hypothesis inputs to receive different identities. The observed equality is correct UITS deterministic identity behavior, not an implementation defect. The test has been corrected to assert idempotent identity for identical inputs and to create distinct hypothesis inputs when testing dependency-cycle rejection. The cycle test now exercises the full registry validator. A new test covers experiment/evidence cross-link append operations.
 
-The failed run is retained as negative evidence. Corrective CI must run on the new exact head SHA before validation can be marked PASS.
+The failed run is retained as negative evidence. Later exact-SHA corrective runs are recorded in Sections 14–15; this initial failure does not represent the final branch state.
 
 ## 12. Corrective CI result
 
@@ -51,7 +51,7 @@ The failed run is retained as negative evidence. Corrective CI must run on the n
 - PRR tests: 21/21 PASS.
 - Initial failing run `51056857385` remains retained as negative evidence; the idempotency/cycle-test correction resolved it.
 
-This report update also closes a discovered identity-model gap: registry, method, decision and blocker IDs are UITS-derived native references. The PRR namespace and source authority remain proposed and unregistered. The follow-up commit must receive its own exact-SHA CI before final branch verification.
+This report update records the registry, method, decision and blocker IDs as UITS-derived native references. The PRR namespace and source authority remain proposed and unregistered. The final exact-SHA checks are recorded in Sections 14–15.
 
 ## 13. UITS metadata fail-closed finding
 
