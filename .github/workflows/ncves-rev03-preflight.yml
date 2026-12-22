@@ -22,6 +22,7 @@ on:
       - engineering/ncves-l4-dep01-oracle-fail-closed-20261220
       - engineering/ncves-audit020-adv01-owner-binding-20261222
       - engineering/ncves-l4-evidence-custody-20261222
+      - engineering/ncves-audit023-dep03-stage-remediation-20261222
       - engineering/ncves-f011-f014-remediation-20261219
     paths:
       - ".github/workflows/ncves-rev03-preflight.yml"
