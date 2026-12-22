@@ -17,7 +17,7 @@ class Level4IdentityCandidateTests(unittest.TestCase):
         before = register.read_bytes()
         with tempfile.TemporaryDirectory(prefix="ncves-uits-id-candidate-test-") as directory:
             output = Path(directory) / "l4-250-identities.json"
-            summary = build_candidate(ROOT.parents[1], output)
+            summary = build_candidate(ROOT.parent, output)
             bundle = json.loads(output.read_text(encoding="utf-8"))
             records = bundle["records"]
 
