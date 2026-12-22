@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261222-ncves-audit020-assistant-0016",
+  "conversation_id": "conv-20261219-auditor-activation-8e41c6b2",
+  "turn_id": "turn-20261222-ncves-audit020-complete",
+  "sequence": 16,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-22T03:15:30.964Z",
+  "previous_record_id": "rec-20261222-ncves-audit020-user-0015",
+  "previous_record_blob_sha": "1614a15387c3e951a334d1140f08d96829747775",
+  "content_format": "text/markdown",
+  "content": "Завершил и опубликовал независимый отчёт **NCVES-AUDIT-020** в Documents.\n\n**17 отдельных семантических вердиктов:**\n- PASS: 0\n- FAIL: 1, ADV-01\n- PARTIAL: 13\n- INDETERMINATE: 3, ADV-06, ADV-11, ADV-12\n\nИсправление арифметики опубликовано отдельным append-only Addendum 001. Индивидуальные вердикты в отчёте не менялись.\n\n**Главный вывод:** ADV-01 имеет подтверждённое расхождение сценария с первичным source trigger. По остальным кейсам есть частичная нормативная поддержка, но независимые функциональные SUT-вердикты ещё не получены. В текущем окружении я не мог запустить тестовый runtime; все 17 остаются CONTROL_OBSERVED, а не независимо принятыми функциональными испытаниями.\n\n**Файлы:**\n- [Полный отчёт и инженерный handoff](https://github.com/2nw8m4zf5y-jpg/Documents/blob/main/ncves%20%D0%BE%D1%82%D1%87%D0%B5%D1%82%D1%8B/%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%BE%D1%80-%D0%B4%D0%BB%D1%8F-%D0%B8%D0%BD%D0%B6%D0%B5%D0%BD%D0%B5%D1%80%D0%B0/reports/20261222-020_NCVES_ADV01-17_INDEPENDENT_SEMANTIC_AUDIT.md)\n- [Addendum 001: исправление подсчёта вердиктов](https://github.com/2nw8m4zf5y-jpg/Documents/blob/main/ncves%20%D0%BE%D1%82%D1%87%D0%B5%D1%82%D1%8B/%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%BE%D1%80-%D0%B4%D0%BB%D1%8F-%D0%B8%D0%BD%D0%B6%D0%B5%D0%BD%D0%B5%D1%80%D0%B0/reports/20261222-020-ADDENDUM-001_VERDICT_COUNT_CORRECTION.md)\n\nПубликация отчёта: commit `0c85e3bbd2b8d8b16b78e8f977eb7af269e0afa8`.  \nBlob отчёта: `024780163cd66f21495c23ddca58a96624d51de3`.  \nПубликация Addendum: commit `2e3b68ceb42981d560ac890415912f4533411629`.\n\nТочные read-back проверки отчёта, индекса, LATEST и Addendum пройдены.\n\n**NCVES Level 4: NOT COMPLETE / NOT ACCEPTED.**"
+}
