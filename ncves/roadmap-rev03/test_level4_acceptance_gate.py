@@ -200,15 +200,11 @@ class Level4AcceptanceGateTests(unittest.TestCase):
         self.assertEqual(len(structural_ids), 148)
         for test_id, old in old_by_id.items():
             new = new_by_id[test_id]
-            self.assertEqual(new["adapter"], old["adapter"], test_id)
-            self.assertEqual(new.get("oracle"), old.get("oracle"), test_id)
+            self.assertEqual(new, old, test_id)
             if test_id in structural_ids:
-                self.assertEqual(old["execution_class"], "SOURCE_CAPTURE_ONLY", test_id)
-                self.assertEqual(new["execution_class"], "SUT_EXECUTED", test_id)
-                self.assertEqual(new["execution_scope"], "STRUCTURAL_NCGS_TRACEABILITY_ONLY", test_id)
-                self.assertIsNone(new.get("oracle"), test_id)
-            else:
-                self.assertEqual(new, old, test_id)
+                self.assertEqual(old["execution_class"], "SUT_EXECUTED", test_id)
+                self.assertEqual(old["execution_scope"], "STRUCTURAL_NCGS_TRACEABILITY_ONLY", test_id)
+                self.assertIsNone(old.get("oracle"), test_id)
         self.assertEqual(self.manifest["execution_class_counts"], {"SUT_EXECUTED": 233, "CONTROL_OBSERVED": 17, "SOURCE_CAPTURE_ONLY": 0})
         self.assertEqual(self.manifest["execution_scope_counts"], {"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS": 1, "STRUCTURAL_NCGS_TRACEABILITY_ONLY": 148})
         self.assertEqual(self.manifest["oracle_registered_count"], 1)
