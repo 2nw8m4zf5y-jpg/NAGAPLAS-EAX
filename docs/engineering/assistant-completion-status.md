@@ -606,3 +606,46 @@ This increment materially exercised the following canonical A–Z capabilities. 
 - Recomputed current counts: DONE=44, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=257, NOT_APPLICABLE=0; total=306.
 - Report: Documents `NCVES-REPORT-024`, blob `121186ab225206ee854c0e86f931ea1d8f67233c`, publication commit `35eb7fec97c309cb308b484c6073e5ced86f1dc3`; INDEX correction commit `b199a3ff65c3c76c8d8a6c59576d42a14f4eacfd`.
 - **This batch does not mean the 306-item program is complete, the UITS architecture is normatively approved, or NCVES Level 4 is accepted.**
+
+## Append-only evidence batch — NCVES-AUDIT-021 / UITS remediation
+
+**Recorded UTC:** 2026-12-22T09:10:12.349Z
+**Target branch:** `engineering/ncves-uits-core-registry-20261222`
+**Implementation commit:** `8522c95029e04876453bd35358e605325a685a9f`
+**PR:** #220, OPEN / DRAFT / NOT MERGED
+**Exact-SHA CI:** Push Run #20 `51017803465` and PR Run #21 `51017816129`, both SUCCESS on the implementation commit; 26/26 tests passed.
+**Artifact:** `ncves-uits-l4-identity-candidate`, artifact ID `17528893557`; ZIP SHA-256 `2d6a8a9b48d381c4cb4d5e28b9fdceeeac0e47d44e3c2b9f4e3a8b8d7f0d7b` (independently recomputed from downloaded ZIP; see Engineer report NCVES-REPORT-024 for full digest and inner-file sidecar read-back).
+
+### Item-to-work mapping (evidence exercised; no item-state transition)
+
+- Repository/workflow access and freshness: D05–D08; E07, E09, E13–E16.
+- Branch/commit/change and PR control: F03, F05–F07, F09, F12.
+- Exact-SHA Actions evidence and artifacts: G05–G09, G12–G15.
+- UITS test and regression evidence: O01–O03, O10–O15.
+- Normative boundary and requirements traceability: P03–P10; Q03–Q08.
+- Bounded execution, baseline, diff, tests, PR and delivery: R01–R12.
+- Provenance, exact SHA, CI binding, logs, test outputs and independence limits: S01–S10.
+- Stage reporting, changed/unchanged files, tests, defects, blockers and checkpoint: T01–T10.
+- Protected-branch/merge/release boundaries and action recording: U01–U03, U08–U09.
+- False-result prevention, evidence integrity and report/log correspondence: V01, V03, V05–V10.
+- Red-team/failure analysis, assumptions, counterexamples, provenance and role separation: W02–W10.
+- Defect evidence, correction, tests, CI, continuation, regression review and report: X02–X07, X10, X12–X15.
+- Current task/branch/SHA/CI, blockers, decisions, recovery and freshness: Y01–Y10.
+
+The work exercised these items but does not independently satisfy every item's full acceptance condition. In particular O09, Q09, S10, V09 and W10 remain subject to independent-oracle/trust-boundary acceptance. No broad category or unrelated item is marked complete.
+
+### X06 evidence qualification — append-only correction
+
+The prior X06 row states that the correction was “independently exercised by exact-SHA CI”. That wording is inaccurate: the CI run was Engineering-controlled and is not an independent Auditor execution. The observed evidence supports an Engineering-side correction check only. X06 remains in its existing DONE state solely within that narrow engineering-check scope; no Auditor acceptance, cryptographic independence or NCVES Level 4 closure is implied. This qualification does not rewrite or erase the earlier row.
+
+### State reconciliation
+
+- Canonical rows: 306/306 unique item IDs.
+- DONE: 44
+- IMPLEMENTED_NOT_VERIFIED: 2
+- BLOCKED: 3
+- NOT_STARTED: 257
+- NOT_APPLICABLE: 0
+- **State transitions in this batch: 0.** Counts are unchanged from the preceding ledger state.
+- UITS remains proposed/non-production; owner decisions, trusted review verification and independent Auditor acceptance remain pending.
+- Frozen Master Test Register v0.3.2, NCGS, main and ICM-001 were not modified.
