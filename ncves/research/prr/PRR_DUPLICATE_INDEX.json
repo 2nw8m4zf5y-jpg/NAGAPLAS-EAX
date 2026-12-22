@@ -1,0 +1,7 @@
+{
+  "schema_version": "0.1.0",
+  "index_id": "native:sha256:b9c7945eeb5f40765e93e64939a5208af277e2b6b23d4783c101b8a376fcb736",
+  "revision": "0.1.0",
+  "algorithm": "canonical SHA-256 + normalized mechanism/result fingerprints + same-blocker/family token Jaccard review; heuristic candidates require human disposition",
+  "entries": []
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": "0.1.0",
+  "catalog_id": "native:sha256:9b4427235095e6b6909ff79ea5caa1168393187cc0aac6684c33d770669bb633",
+  "revision": "0.1.0",
+  "methods": [
+    {
+      "method_id": "native:sha256:7823932ea669dd33b2b3d25eae9d72e7f9cac37f406b3ce15f088b45af087c73",
+      "natural_key": "SOURCE_ANALYSIS",
+      "family": "SOURCE_ANALYSIS",
+      "name": "Pinned source analysis",
+      "description": "Inspect exact source and contract context; preserve source path, commit and blob identities.",
+      "oracle_policy": "Engineering may prepare a candidate analysis; semantic acceptance requires an independently authored Auditor verdict."
+    },
+    {
+      "method_id": "native:sha256:391570ed03545c8a29b9dab06be31df267910f82cdb7a3ed23089bf9059efcbe",
+      "natural_key": "REFERENCE_ORACLE",
+      "family": "REFERENCE_ORACLE",
+      "name": "Independent reference oracle",
+      "description": "Derive expected results separately from the SUT implementation and disclose common-mode dependencies.",
+      "oracle_policy": "Auditor-owned for Level 4 acceptance; Engineering reference outputs are candidates only."
+    },
+    {
+      "method_id": "native:sha256:02bc1992067aceb2130a4a16ecf3da42d5712d3ab581f4b5cefa607955ef17a9",
+      "natural_key": "PROPERTY_BASED",
+      "family": "PROPERTY_BASED",
+      "name": "Property-based testing",
+      "description": "Generate bounded input families and check explicit invariants with recorded generators and seeds.",
+      "oracle_policy": "The invariant and generator domain must be independently reviewable; finite samples are not universal proof."
+    },
+    {
+      "method_id": "native:sha256:67d174195d0741cccbd88511581a8f6a6487e95fc2436f2ed5bdc03776877640",
+      "natural_key": "METAMORPHIC",
+      "family": "METAMORPHIC",
+      "name": "Metamorphic testing",
+      "description": "Apply declared transformations and verify independently specified relations between outputs.",
+      "oracle_policy": "Do not compare two SUT calls as the sole oracle."
+    },
+    {
+      "method_id": "native:sha256:0c2144a473157b22cd380c59d00c017f598342d32ee082a98b0ff55d78bad8c7",
+      "natural_key": "DIFFERENTIAL",
+      "family": "DIFFERENTIAL",
+      "name": "Differential testing",
+      "description": "Compare distinct implementations and disclose shared code, libraries, fixtures and assumptions.",
+      "oracle_policy": "Shared implementation or common fixtures reduce independence and must be declared."
+    },
+    {
+      "method_id": "native:sha256:1fa25988add2e9baa01155de9eb08cc6e773a66686731ec9ec9540da60269426",
+      "natural_key": "ADVERSARIAL",
+      "family": "ADVERSARIAL",
+      "name": "Adversarial and fail-closed testing",
+      "description": "Exercise malformed, stale, substituted, duplicated, incomplete and unauthorized inputs.",
+      "oracle_policy": "Expected safe state must be derived from the contract, not copied from SUT output."
+    },
+    {
+      "method_id": "native:sha256:fe75a0a366d070389ef9711ba7051870a7dd5bef67e64c79472ab5a3909e3aec",
+      "natural_key": "PERSISTENCE_RECOVERY",
+      "family": "PERSISTENCE_RECOVERY",
+      "name": "Persistence and reload",
+      "description": "Verify persisted bytes and records across process boundaries, restart, corruption and recovery.",
+      "oracle_policy": "Engineering persistence evidence is not production durability or independent acceptance."
+    },
+    {
+      "method_id": "native:sha256:97657a9f786c3bbb954146b04ae64c87c4e8fa72d0eb4503fccfdc9bc443e501",
+      "natural_key": "SEMANTIC_REVIEW",
+      "family": "SEMANTIC_REVIEW",
+      "name": "Normative semantic review",
+      "description": "Review actor, modality, scope, conditions, exceptions, applicability, atomicity and source context.",
+      "oracle_policy": "Independent Auditor owns semantic verdicts; source capture and structural checks do not qualify."
+    },
+    {
+      "method_id": "native:sha256:d138fed8241f8673d12921d629af359eb3eae06785629e1d3bf44561296b9726",
+      "natural_key": "PROVENANCE_TRUST",
+      "family": "PROVENANCE_TRUST",
+      "name": "Cryptographic provenance",
+      "description": "Bind records to exact artifacts, key custody, signatures and independently controlled checkpoints.",
+      "oracle_policy": "A public-key file alone is not a trust root; key provenance and external custody must be verified."
+    }
+  ]
+}

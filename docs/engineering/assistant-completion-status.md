@@ -16,10 +16,10 @@
 
 | State | Imported baseline | Current ledger |
 |---|---:|---:|
-| `DONE` | 24 | 44 |
+| `DONE` | 24 | 84 |
 | `IMPLEMENTED_NOT_VERIFIED` | 2 | 2 |
 | `BLOCKED` | 1 | 3 |
-| `NOT_STARTED` | 279 | 257 |
+| `NOT_STARTED` | 279 | 217 |
 | `NOT_APPLICABLE` | 0 | 0 |
 | **Total** | **306** | **306** |
 
@@ -85,27 +85,27 @@
 | `F03` | `NOT_STARTED` | Просмотр коммитов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `F04` | `NOT_STARTED` | Анализ diff. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `F05` | `DONE` | Создание рабочей ветки. | 2026-12-22: NOT_STARTED → DONE | Isolated branch engineering/ncves-uits-core-registry-20261222 from exact base 258a0b8ea8c6cfb9c4f381e1fe8011033c60e011. |
-| `F06` | `NOT_STARTED` | Подготовка изменений. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `F06` | `DONE` | Подготовка изменений. | 2026-12-22: NOT_STARTED → DONE | PRR implementation files prepared on engineering/ncves-prr-research-20261222; 17-file Draft PR #224. |
 | `F07` | `DONE` | Создание коммита. | 2026-12-22: NOT_STARTED → DONE | Exact tested implementation commit 635262fff0e0e870ae5ca763bb3501a6aa93e606; 11 commits from base. |
 | `F08` | `DONE` | Создание PR. | 2026-12-22: NOT_STARTED → DONE | Draft PR #220 OPEN / NOT MERGED: https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/pull/220. |
 | `F09` | `NOT_STARTED` | Обновление PR. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `F10` | `NOT_STARTED` | Просмотр конфликтов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `F11` | `NOT_STARTED` | Анализ конфликтов слияния. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `F12` | `NOT_STARTED` | Проверка соответствия изменения поставленной задаче. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `F12` | `DONE` | Проверка соответствия изменения поставленной задаче. | 2026-12-22: NOT_STARTED → DONE | Compared 17 additions against exact UITS base f9bf6370ff74982efbdeffd99582edec02223033; 0 deletions; protected sources unchanged. |
 | `G01` | `NOT_STARTED` | Проверить доступ к Actions MCP. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `G02` | `NOT_STARTED` | Проверить, что Actions MCP действительно активен в конфигурации. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `G03` | `NOT_STARTED` | Получить список workflows. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `G04` | `NOT_STARTED` | Читать YAML каждого workflow. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `G05` | `NOT_STARTED` | Читать историю запусков. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `G06` | `NOT_STARTED` | Получать состояние выполнения. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `G07` | `NOT_STARTED` | Читать jobs. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `G08` | `NOT_STARTED` | Читать отдельные steps. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `G09` | `NOT_STARTED` | Получать логи. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `G05` | `DONE` | Читать историю запусков. | 2026-12-22: NOT_STARTED → DONE | Reviewed push and pull_request workflow history, including failed and successful attempts; negative runs retained. |
+| `G06` | `DONE` | Получать состояние выполнения. | 2026-12-22: NOT_STARTED → DONE | Read exact run status and conclusion for final SHA 228a2b2c56f6d9762798c06455aca5578ff7deb7. |
+| `G07` | `DONE` | Читать jobs. | 2026-12-22: NOT_STARTED → DONE | Inspected workflow job state and final conclusion for runs 51059081316 and 51059090747. |
+| `G08` | `DONE` | Читать отдельные steps. | 2026-12-22: NOT_STARTED → DONE | Inspected each PRR workflow step: checkout, Python setup, dependencies, schema, compile, UITS tests, PRR tests and cleanup. |
+| `G09` | `DONE` | Получать логи. | 2026-12-22: NOT_STARTED → DONE | Retrieved exact workflow logs; test totals 28 UITS and 22 PRR. |
 | `G10` | `NOT_STARTED` | Читать ошибки компиляции. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `G11` | `NOT_STARTED` | Читать результаты CTest. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `G12` | `NOT_STARTED` | Получать artifacts. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `G13` | `NOT_STARTED` | Скачивать artifacts. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `G14` | `NOT_STARTED` | Проверять SHA коммита, на котором выполнялась сборка. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `G14` | `DONE` | Проверять SHA коммита, на котором выполнялась сборка. | 2026-12-22: NOT_STARTED → DONE | Both final CI runs checked exact source SHA 228a2b2c56f6d9762798c06455aca5578ff7deb7. |
 | `G15` | `NOT_STARTED` | Различать успешную сборку и успешные тесты. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `H01` | `NOT_STARTED` | Проверить наличие `workflow_dispatch` в нужных workflows. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `H02` | `BLOCKED` | Проверить наличие реального инструмента запуска workflow. | 2026-12-20: NOT_STARTED → BLOCKED | No workflow-dispatch operation is exposed by the current connected GitHub tool inventory. Push-triggered CI is not workflow_dispatch. See this ledger’s H02/H03 transition history. |
@@ -196,9 +196,9 @@
 | `N08` | `NOT_STARTED` | Проверка закрытия и сброса состояния. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `N09` | `NOT_STARTED` | Проверка отсутствия дублирования бизнес-логики. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `N10` | `NOT_STARTED` | Проверка отсутствия Kotlin как геометрического SSOT. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `O01` | `NOT_STARTED` | Unit tests. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `O02` | `NOT_STARTED` | Integration tests. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `O03` | `NOT_STARTED` | Regression tests. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `O01` | `DONE` | Unit tests. | 2026-12-22: NOT_STARTED → DONE | PRR unit/adversarial tests: 22/22 PASS on exact SHA 228a2b2c56f6d9762798c06455aca5578ff7deb7. |
+| `O02` | `DONE` | Integration tests. | 2026-12-22: NOT_STARTED → DONE | UITS/PRR integration validation: UITS regression suite 28/28 PASS on exact SHA 228a2b2c56f6d9762798c06455aca5578ff7deb7. |
+| `O03` | `DONE` | Regression tests. | 2026-12-22: NOT_STARTED → DONE | UITS regression and PRR adversarial suites both PASS; earlier failures remain recorded. |
 | `O04` | `NOT_STARTED` | Property-based tests. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `O05` | `NOT_STARTED` | Differential tests. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `O06` | `NOT_STARTED` | Metamorphic tests. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
@@ -240,18 +240,18 @@
 | `R07` | `DONE` | Реализация в отдельной ветке. | 2026-12-22: NOT_STARTED → DONE | UITS implementation committed only on isolated feature branch; PR #220 remains draft. |
 | `R08` | `DONE` | Проверка diff. | 2026-12-22: NOT_STARTED → DONE | Exact compare base...635262: 23 added files, 0 modified, 0 deleted; main untouched. |
 | `R09` | `DONE` | Запуск тестов. | 2026-12-22: NOT_STARTED → DONE | Run #50988271327 SUCCESS on exact SHA 635262fff0e0e870ae5ca763bb3501a6aa93e606; 14/14 tests and read-only pilot passed. |
-| `R10` | `NOT_STARTED` | Анализ результатов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `R11` | `NOT_STARTED` | Подготовка PR. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `R10` | `DONE` | Анализ результатов. | 2026-12-22: NOT_STARTED → DONE | Analyzed failed and successful CI runs; corrected UITS idempotency test, method-key mismatch, obsolete schema property and namespace/object-type incompatibility. |
+| `R11` | `DONE` | Подготовка PR. | 2026-12-22: NOT_STARTED → DONE | Created Draft PR #224 OPEN / NOT MERGED; base is UITS PR #220 branch. |
 | `R12` | `NOT_STARTED` | Отчёт о выполненной работе. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `S01` | `NOT_STARTED` | Источник каждого фактического утверждения. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `S01` | `DONE` | Источник каждого фактического утверждения. | 2026-12-22: NOT_STARTED → DONE | Claims pinned to EAX PR #220, UITS core/namespace/authority source, PR #222 evidence baseline, Documents NCGS/MTR and CI logs. |
 | `S02` | `DONE` | Привязка результата к commit SHA. | 2026-12-22: NOT_STARTED → DONE | Commit binding: 635262fff0e0e870ae5ca763bb3501a6aa93e606. |
 | `S03` | `DONE` | Привязка CI к commit SHA. | 2026-12-22: NOT_STARTED → DONE | CI Run #50988271327 checked out exact SHA 635262fff0e0e870ae5ca763bb3501a6aa93e606; SUCCESS. |
 | `S04` | `NOT_STARTED` | Проверка времени получения данных. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `S05` | `NOT_STARTED` | Разделение исходного факта и вывода. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `S06` | `NOT_STARTED` | Разделение гипотезы и доказанного результата. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `S05` | `DONE` | Разделение исходного факта и вывода. | 2026-12-22: NOT_STARTED → DONE | Distinguished observed repository/CI facts from proposed namespace design and unresolved authority assumptions. |
+| `S06` | `DONE` | Разделение гипотезы и доказанного результата. | 2026-12-22: NOT_STARTED → DONE | PRR hypotheses/experiments remain 0; target 1000 is not represented as achieved. |
 | `S07` | `DONE` | Сохранение логов. | 2026-12-22: NOT_STARTED → DONE | Exact workflow logs retained under Run #50988271327. |
 | `S08` | `DONE` | Сохранение тестовых результатов. | 2026-12-22: NOT_STARTED → DONE | 14/14 tests PASS; pilot artifact #17516817895; artifact ZIP SHA-256 d310d951652d99e94cf0ec14bf2549ac6f760bf093cce99f276136a23ad35650. |
-| `S09` | `NOT_STARTED` | Сохранение ссылок на PR и CI. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `S09` | `DONE` | Сохранение ссылок на PR и CI. | 2026-12-22: NOT_STARTED → DONE | PR #224 and exact push/PR workflow run IDs recorded in PR body and PRR_VALIDATION_REPORT.md. |
 | `S10` | `NOT_STARTED` | Проверка независимости доказательств. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `T01` | `NOT_STARTED` | Отчёт о каждом этапе. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `T02` | `DONE` | Перечень проверенных файлов. | 2026-12-22: NOT_STARTED → DONE | 23 changed/added files verified by GitHub compare; source snapshot files and all 15 Documents package files pinned. |
@@ -263,26 +263,26 @@
 | `T08` | `NOT_STARTED` | Список нерешённых вопросов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `T09` | `NOT_STARTED` | Список рисков. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `T10` | `DONE` | Точная контрольная точка проекта. | 2026-12-22: NOT_STARTED → DONE | Checkpoint: EAX tested SHA 635262fff0e0e870ae5ca763bb3501a6aa93e606; Documents registry source commit 8de43ebe060ec3a2bcf4ab059b2b78bd7439d93c; report NCVES-REPORT-024. |
-| `U01` | `NOT_STARTED` | Запрет несанкционированного изменения `main`. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `U02` | `NOT_STARTED` | Запрет несанкционированного merge. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `U01` | `DONE` | Запрет несанкционированного изменения `main`. | 2026-12-22: NOT_STARTED → DONE | No main edits; all changes are isolated on engineering/ncves-prr-research-20261222. |
+| `U02` | `DONE` | Запрет несанкционированного merge. | 2026-12-22: NOT_STARTED → DONE | No merge, release, Normative Mode, General Phase B or Level 5 transition. |
 | `U03` | `NOT_STARTED` | Запрет несанкционированного release. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `U04` | `NOT_STARTED` | Запрет удаления репозитория и веток. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `U05` | `NOT_STARTED` | Запрет изменения настроек защиты веток. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `U06` | `NOT_STARTED` | Запрет публикации APK без разрешения. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `U07` | `NOT_STARTED` | Запрет деплоя без разрешения. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `U08` | `NOT_STARTED` | Проверка прав каждого действия. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `U09` | `NOT_STARTED` | Запись всех изменений. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `U08` | `DONE` | Проверка прав каждого действия. | 2026-12-22: NOT_STARTED → DONE | Checked branch base and workflow permissions; CI has contents:read; no privileged production allocator or write-back invoked. |
+| `U09` | `DONE` | Запись всех изменений. | 2026-12-22: NOT_STARTED → DONE | All 17 additions recorded in Git commits, PR #224 and the A–Z evidence batch. |
 | `U10` | `NOT_STARTED` | Контроль сторонних инструкций в репозитории. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `V01` | `NOT_STARTED` | Запрет выдавать успешный CI за доказательство корректности всей архитектуры. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `V01` | `DONE` | Запрет выдавать успешный CI за доказательство корректности всей архитектуры. | 2026-12-22: NOT_STARTED → DONE | CI is reported only as PRR/UITS code verification, not whole-architecture correctness or NCVES Level-4 acceptance. |
 | `V02` | `NOT_STARTED` | Запрет считать компиляцию доказательством правильной геометрии. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `V03` | `NOT_STARTED` | Запрет изменять эталонные тесты ради прохождения CI. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `V03` | `DONE` | Запрет изменять эталонные тесты ради прохождения CI. | 2026-12-22: NOT_STARTED → DONE | No edits to NCGS Rev0.3.2, Master Test Register v0.3.2 or frozen reference tests. |
 | `V04` | `NOT_STARTED` | Запрет ослаблять строгие parity-проверки ради зелёного статуса. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `V05` | `NOT_STARTED` | Запрет скрывать ошибки. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `V06` | `NOT_STARTED` | Запрет выдавать непроверенный код за готовый. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `V07` | `NOT_STARTED` | Запрет придумывать результаты тестирования. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `V08` | `NOT_STARTED` | Запрет придумывать источники. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `V05` | `DONE` | Запрет скрывать ошибки. | 2026-12-22: NOT_STARTED → DONE | Failed runs 51056857385, 51057899993, 51057915339, 51058882784 and 51058892951 retained with causes. |
+| `V06` | `DONE` | Запрет выдавать непроверенный код за готовый. | 2026-12-22: NOT_STARTED → DONE | UITS namespace/authority remain proposed and unregistered; no production readiness claim. |
+| `V07` | `DONE` | Запрет придумывать результаты тестирования. | 2026-12-22: NOT_STARTED → DONE | Test counts taken from exact workflow logs: UITS 28/28 and PRR 22/22. |
+| `V08` | `DONE` | Запрет придумывать источники. | 2026-12-22: NOT_STARTED → DONE | UITS identity model grounded in inspected core.py, namespace validator and pinned registry snapshots. |
 | `V09` | `NOT_STARTED` | Проверка независимости oracle. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `V10` | `NOT_STARTED` | Проверка соответствия отчёта реальным логам. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `V10` | `DONE` | Проверка соответствия отчёта реальным логам. | 2026-12-22: NOT_STARTED → DONE | PRR_VALIDATION_REPORT.md records exact source SHA, run IDs, counts, limitations and negative runs. |
 | `W01` | `NOT_STARTED` | Проверка архитектурных решений. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `W02` | `NOT_STARTED` | Red-team анализ. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `W03` | `NOT_STARTED` | Анализ отказов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
@@ -303,21 +303,21 @@
 | `X08` | `NOT_STARTED` | Запустить сборку. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `X09` | `NOT_STARTED` | Получить APK. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `X10` | `DONE` | Проанализировать CI. | 2026-12-22: NOT_STARTED → DONE | Reviewed workflow steps/logs and downloaded pilot artifact; exact report and artifact digests recorded in NCVES-REPORT-024. |
-| `X11` | `NOT_STARTED` | Создать PR. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `X12` | `NOT_STARTED` | Продолжить работу с контрольной точки. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `X11` | `DONE` | Создать PR. | 2026-12-22: NOT_STARTED → DONE | Draft PR #224 created; OPEN / NOT MERGED. |
+| `X12` | `DONE` | Продолжить работу с контрольной точки. | 2026-12-22: NOT_STARTED → DONE | Continued from recovered conversation stream conv-20261222-uits-integration-001 sequence 17 and exact UITS branch checkpoint. |
 | `X13` | `NOT_STARTED` | Сравнить новую реализацию с предыдущей. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `X14` | `NOT_STARTED` | Проверить регрессии. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `X15` | `DONE` | Подготовить итоговый инженерный отчёт. | 2026-12-22: NOT_STARTED → DONE | Published NCVES-REPORT-024; report blob 121186ab225206ee854c0e86f931ea1d8f67233c; publication commit 35eb7fec97c309cb308b484c6073e5ced86f1dc3. |
-| `Y01` | `NOT_STARTED` | Фиксация текущей задачи. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `Y02` | `NOT_STARTED` | Фиксация текущей ветки. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `Y03` | `NOT_STARTED` | Фиксация commit SHA. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `Y04` | `NOT_STARTED` | Фиксация последнего CI. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `Y05` | `NOT_STARTED` | Фиксация незакрытых дефектов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `Y06` | `NOT_STARTED` | Фиксация принятых решений. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `Y07` | `NOT_STARTED` | Фиксация отклонённых решений. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `Y08` | `NOT_STARTED` | Фиксация заблокированных задач. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `Y09` | `NOT_STARTED` | Восстановление контекста в новой сессии. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `Y10` | `NOT_STARTED` | Проверка актуальности сохранённой информации. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `Y01` | `DONE` | Фиксация текущей задачи. | 2026-12-22: NOT_STARTED → DONE | Owner mandate captured: PRR + UITS + NCVES integration, 1000 hypotheses as ceiling, no fabricated counts. |
+| `Y02` | `DONE` | Фиксация текущей ветки. | 2026-12-22: NOT_STARTED → DONE | Working branch engineering/ncves-prr-research-20261222; parent UITS branch f9bf6370ff74982efbdeffd99582edec02223033. |
+| `Y03` | `DONE` | Фиксация commit SHA. | 2026-12-22: NOT_STARTED → DONE | Code verification commit 228a2b2c56f6d9762798c06455aca5578ff7deb7. |
+| `Y04` | `DONE` | Фиксация последнего CI. | 2026-12-22: NOT_STARTED → DONE | Final push run 51059081316 and PR run 51059090747 both SUCCESS on exact code SHA. |
+| `Y05` | `DONE` | Фиксация незакрытых дефектов. | 2026-12-22: NOT_STARTED → DONE | Open blockers: UITS namespace approval; 84 non-DEP-01 SUT cases need independent Oracles (DEP-01 is the 85th SUT_EXECUTED); 17 CONTROL_OBSERVED cases ADV-01..17 need independent functional verdicts; 148 SOURCE_CAPTURE_ONLY cases need execution/semantic review; DEP-01 external durability, Auditor trust root and Owner acceptance. |
+| `Y06` | `DONE` | Фиксация принятых решений. | 2026-12-22: NOT_STARTED → DONE | Recorded PRR/NCVES/UITS separation, one-object-type namespace, typed scopes, duplicate and authority gates. |
+| `Y07` | `DONE` | Фиксация отклонённых решений. | 2026-12-22: NOT_STARTED → DONE | Rejected parallel ID allocator, multiple object types in one namespace, similarity-only auto-duplicate decisions and artificial 1000 count. |
+| `Y08` | `DONE` | Фиксация заблокированных задач. | 2026-12-22: NOT_STARTED → DONE | Blocked: UITS registration, campaign execution, independent audit, trust-root verification, Level-4 acceptance and Level 5. |
+| `Y09` | `DONE` | Восстановление контекста в новой сессии. | 2026-12-22: NOT_STARTED → DONE | Recovered prior continuity stream conv-20261222-uits-integration-001 and sequence 17; current turn archive append is handled separately. |
+| `Y10` | `DONE` | Проверка актуальности сохранённой информации. | 2026-12-22: NOT_STARTED → DONE | All repository, branch, PR and CI facts refreshed on 2026-12-22. |
 | `Z01` | `NOT_STARTED` | Новая сессия | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `Z02` | `NOT_STARTED` | OAuth | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `Z03` | `NOT_STARTED` | Repository MCP | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
@@ -682,3 +682,23 @@ No A–Z item state changed. The previous evidence entry is preserved as written
 ### State reconciliation
 
 Canonical rows: 306/306. Current counts remain DONE 44; IMPLEMENTED_NOT_VERIFIED 2; BLOCKED 3; NOT_STARTED 257; NOT_APPLICABLE 0. **No item-state transitions in this batch.** X06 remains qualified as Engineering-side verification only; independent Auditor acceptance is not claimed.
+
+
+## Append-only evidence batch — PRR / UITS integration candidate
+
+- **Recorded:** 2026-12-22.
+- **Owner mandate:** PRR research architecture integrated with NCVES and UITS; up to 1000 unique hypotheses as a ceiling; evidence-first and no repetition.
+- **Branch:** `engineering/ncves-prr-research-20261222`.
+- **Tested implementation code SHA:** `228a2b2c56f6d9762798c06455aca5578ff7deb7`.
+- **Final verified registry/state SHA:** `d04d77348d36e36e0ba729c27700c90260f8190f`.
+- **Parent/base:** UITS branch `engineering/ncves-uits-core-registry-20261222` @ `f9bf6370ff74982efbdeffd99582edec02223033`.
+- **Draft PR:** #224 OPEN / NOT MERGED; 18 changed files (17 additions, 1 modification), 2354 additions, 42 deletions relative to the base.
+- **Final CI:** push Run #51059860888 SUCCESS; pull_request Run #51059872034 SUCCESS; both checked exact branch head d04d77348d36e36e0ba729c27700c90260f8190f.
+- **Test evidence:** UITS regression suite 28/28 PASS; PRR suite 22/22 PASS; Draft 2020-12 schema and registry validation PASS; compileall PASS.
+- **Negative evidence retained:** Runs #51056857385, #51057899993, #51057915339, #51058882784 and #51058892951 failed closed during development; causes and corrections are in `ncves/research/prr/PRR_VALIDATION_REPORT.md`.
+- **Architecture:** PRR uses UITS `native_identity_ref()`, one proposed namespace/object type and typed scopes. The proposed authority/namespace are not registered or approved. No UITSStore registration, TEST/PROD allocation or parallel allocator.
+- **Registry state:** 0 hypotheses, 0 experiments, 0 independent verdicts. The 1000 target is not a claimed result.
+- **Protected invariants:** NCGS Rev0.3.2, Master Test Register v0.3.2, `main`, Normative Mode and General Phase B were not changed/opened. No merge or Level 5 transition.
+- **Unresolved:** UITS namespace approval; 84 non-DEP-01 SUT cases require independent Oracles (DEP-01 is the 85th SUT_EXECUTED); 148 SOURCE_CAPTURE_ONLY cases; 17 CONTROL_OBSERVED cases ADV-01..17 require independent functional audits; DEP-01 external durability; Auditor trust root; Owner acceptance; Auditor re-audit of Engineering REPORT-031.
+- **Item transitions in this batch:** 40 items moved from NOT_STARTED to DONE: F06, F12, G05, G06, G07, G08, G09, G14, O01, O02, O03, R10, R11, S01, S05, S06, S09, U01, U02, U08, U09, V01, V03, V05, V06, V07, V08, V10, X11, X12, Y01, Y02, Y03, Y04, Y05, Y06, Y07, Y08, Y09, Y10. No A-Z item was marked complete for UITS namespace approval, hypothesis campaign execution, independent audit or Level-4 acceptance.
+- **State reconciliation:** DONE 84; IMPLEMENTED_NOT_VERIFIED 2; BLOCKED 3; NOT_STARTED 217; NOT_APPLICABLE 0; total 306.

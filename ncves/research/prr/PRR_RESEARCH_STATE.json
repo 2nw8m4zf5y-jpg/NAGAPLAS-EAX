@@ -1,0 +1,57 @@
+{
+  "schema_version": "0.1.0",
+  "state_id": "native:sha256:0f8ab442e1b7d7960f763ddb1aa239c0ea619403f7b0bd675979e197c5b3def4",
+  "revision": "0.1.0",
+  "campaign_target": 1000,
+  "hypotheses_registered": 0,
+  "hypotheses_unique": 0,
+  "experiments_executed": 0,
+  "independent_verdicts": 0,
+  "batches_completed": 0,
+  "campaign_status": "INITIALIZED_NOT_RUN",
+  "blockers": [
+    {
+      "blocker_id": "native:sha256:8af05f2e912f775762be053a728dd85a8833adf62c6a05490a1eb3f76e97d918",
+      "source_native_id": "NCVES-L4-SUT-84",
+      "status": "PENDING_INDEPENDENT_ORACLE",
+      "detail": "84 non-DEP-01 SUT cases require Auditor-authored independent oracles; DEP-01 is the 85th SUT_EXECUTED case in the frozen 250-row register and is tracked separately."
+    },
+    {
+      "blocker_id": "native:sha256:9598f55cbc2cc37679fb4cc93ac2917cb1b79e8f788542cb18e6c3dcc77f3ae9",
+      "source_native_id": "NCVES-L4-NCGS-148",
+      "status": "PENDING_SEMANTIC_REVIEW",
+      "detail": "138 NCGS obligation candidates and 10 principles require independent semantic review; structural source capture is not semantic acceptance."
+    },
+    {
+      "blocker_id": "native:sha256:484d6b05abeafa1bbac4ea98433f62730340ca429558a384a8a7fdb217651221",
+      "source_native_id": "NCVES-L4-ADV-17",
+      "status": "PENDING_FUNCTIONAL_AUDIT",
+      "detail": "17 CONTROL_OBSERVED cases (ADV-01..17): 17/17 semantic-traceability dispositions issued (0 PASS, 1 FAIL, 13 PARTIAL, 3 INDETERMINATE); independent functional execution verdicts remain 0/17."
+    },
+    {
+      "blocker_id": "native:sha256:db14ca254899a8218e9394c283b3799c75d33a315d37880b4da9526d5be73399",
+      "source_native_id": "NCVES-L4-DEP-01",
+      "status": "PARTIALLY_VERIFIED_ENGINEERING_ONLY",
+      "detail": "Engineering runner-local SQLite write/reload and original-edge checks pass; production replication, host-loss durability, external authority and Auditor acceptance remain unverified."
+    },
+    {
+      "blocker_id": "native:sha256:7bfbbb0a856f7596c12e4461b968f0548a99fce378b4cc6c7677c5736ea8d9b0",
+      "source_native_id": "NCVES-L4-TRUST-ROOT",
+      "status": "BLOCKED",
+      "detail": "No externally provisioned Auditor key, separately controlled evidence registry or monotonic checkpoint is verified."
+    },
+    {
+      "blocker_id": "native:sha256:cc3511d9468ebc35dca42558e132732db47bbc5661b4c9efda2be3aeb097a8ba",
+      "source_native_id": "NCVES-L4-OWNER-ACCEPTANCE",
+      "status": "NOT_GRANTED",
+      "detail": "Owner acceptance is a separate decision and is absent."
+    },
+    {
+      "blocker_id": "native:sha256:676e195613dbf3ae68b0935d7c93f66487576ddebec8ffc81e2bc4aa08490b12",
+      "source_native_id": "NCVES-RDX-022",
+      "status": "RDX_INVALID",
+      "detail": "Auditor LATEST points to NCVES-AUDIT-022, whose receiving-role prompt was misaddressed; Engineering REPORT-031 is the latest outgoing handoff and still awaits Auditor re-audit."
+    }
+  ],
+  "last_checkpoint": "2026-12-22T12:38:30Z — frozen 250-case class clarification and exact-SHA verification; branch head d04d77348d36e36e0ba729c27700c90260f8190f"
+}
