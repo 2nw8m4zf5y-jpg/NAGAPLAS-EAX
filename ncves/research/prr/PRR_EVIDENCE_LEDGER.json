@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1.0",
   "registry_id": "native:sha256:6b55f87817b9d749209146bad262c4676199ec773c605d94821855cf8e2d510b",
-  "revision": "0.5.0",
+  "revision": "0.6.0",
   "records": [
     {
       "evidence_id": "native:sha256:42566fc2e914bb9dad2fca7d13bc7f059fb34edb87d71ed14904c8a013660311",
@@ -98,6 +98,54 @@
       "claim": "84/84 non-DEP-01 SUT observations matched the Engineering reference candidate with zero validation errors; the replay is not an independent Auditor oracle and shares frozen fixture inputs.",
       "independence_status": "ENGINEERING",
       "captured_at": "2026-12-22T13:34:28Z"
+    },
+    {
+      "evidence_id": "native:sha256:70a7641ee936816e6495fbfcf789d9fe7d8aafe1f8de48260195b80c4bbe6d07",
+      "identity": {
+        "source_authority_id": "AUTH-NCVES-EAX-RESEARCH",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "namespace_id": "ncves-research-record",
+        "object_type": "NCVES_RESEARCH_RECORD",
+        "scope": "PRR@0.1.0/EVIDENCE",
+        "native_id": "PRR-EVD-99f3358bd184759896dd5aee60041767d43b2762d0071ea608161aec11b57cdf",
+        "native_identity_ref": "native:sha256:70a7641ee936816e6495fbfcf789d9fe7d8aafe1f8de48260195b80c4bbe6d07",
+        "registration_status": "PENDING_UITS_NAMESPACE_APPROVAL"
+      },
+      "kind": "CI_REPLAY_EVIDENCE",
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "ref": "research/ncves-prr-history-import-20261222",
+      "commit_sha": "8fc5135b5804ddec46dd5b40e62d1e87b0601423",
+      "path": "ncves/research/prr/PRR_249_REFERENCE_REPLAY_EVIDENCE_v0.1.json",
+      "blob_sha": "c2bf379729bbd951f0543690e812cb9bb92da0b6",
+      "sha256": "953f9545f2239c2c16704179e3d0006d0e09c3f21b22ccc043399541d14806c8",
+      "source_version": "PRR_249_REFERENCE_REPLAY_EVIDENCE_v0.1",
+      "claim": "Exact-head Run #9 produced a 249-case Engineering reference replay with 249/249 matches and zero mismatches; independent verdicts remain 0 and all common-mode limitations remain.",
+      "independence_status": "ENGINEERING",
+      "captured_at": "2026-12-22T14:30:21Z"
+    },
+    {
+      "evidence_id": "native:sha256:d08da33bdd5708c7fbe3cb8c1781de954a803f5deb1ab4511c204127da5bb43b",
+      "identity": {
+        "source_authority_id": "AUTH-NCVES-EAX-RESEARCH",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "namespace_id": "ncves-research-record",
+        "object_type": "NCVES_RESEARCH_RECORD",
+        "scope": "PRR@0.1.0/EVIDENCE",
+        "native_id": "PRR-EVD-96d9b43d0727e8902ce8e5d453279654de3f44b187a0b68e97097e90b964dcfd",
+        "native_identity_ref": "native:sha256:d08da33bdd5708c7fbe3cb8c1781de954a803f5deb1ab4511c204127da5bb43b",
+        "registration_status": "PENDING_UITS_NAMESPACE_APPROVAL"
+      },
+      "kind": "SOURCE_FIDELITY_RECONSTRUCTION",
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "ref": "research/ncves-prr-history-import-20261222",
+      "commit_sha": "faf124a155405fdbf86ce913960b203a816a488d",
+      "path": "ncves/research/prr/PRR_NCGS_EXACT_EXCERPT_RECONSTRUCTION_EVIDENCE_v0.1.json",
+      "blob_sha": "5f7292d3a969af4b68a2624a44c5223d22b98d55",
+      "sha256": "f261db3c335ab450818b1b9cc42ae7adc630540b35123d761c6d41fc8aa230b2",
+      "source_version": "PRR_NCGS_EXACT_EXCERPT_RECONSTRUCTION_EVIDENCE_v0.1",
+      "claim": "Exact-head Run #9 reconstructed all 281 NCGS atom excerpts as unique source substrings; 64 were corrected from source bytes, with no semantic or independent Auditor verdict.",
+      "independence_status": "ENGINEERING",
+      "captured_at": "2026-12-22T14:30:21Z"
     }
   ]
 }
