@@ -571,3 +571,19 @@ This increment materially exercised the following canonical A–Z capabilities. 
 - State transitions in this batch: **0**. No A–Z item is promoted to DONE based solely on a single NCVES task; full item-specific acceptance conditions, fresh-session checks, dispatch, Native/Android build gates, independent audit or other required scope were not all established. Several item descriptions remain underspecified for closure.
 - Recomputed current state counts from all 306 rows: DONE 24; IMPLEMENTED_NOT_VERIFIED 2; BLOCKED 3; NOT_STARTED 277; NOT_APPLICABLE 0; total 306.
 - This is an append-only evidence refresh, not an item-state transition and not a claim that the 306-item program is complete.
+
+
+## Evidence batch — NCVES-L4-250-STRUCTURAL-SUT-RUN498-002
+
+- Recorded UTC: 2026-12-22T07:40:00Z.
+- Scope: NCVES Level 4 exact-SHA engineering evidence refresh; 148 NCGS/CG cases were moved from SOURCE_CAPTURE_ONLY to structural SUT execution. No A-Z item state changed.
+- A-Z items exercised (not completed): D05, D06, D07, D08, E01, E02, E07, E08, E09, E13, E14, E15, E16, F03, F04, F06, F07, F12, G05, G06, G07, G08, G09, G12, G13, G14, G15, P01, P03, P04, P05, P06, P07, P08, P09, Q03, Q04, Q05, Q07, Q08, Q09, R01, R02, R03, R04, R05, R07, R08, R09, R10, R12, S01, S02, S03, S05, S06, S07, S08, S09, S10, T01, T02, T03, T04, T05, T06, T07, T08, T09, T10, U01, U02, U03, U08, U09, V01, V03, V05, V06, V07, V08, V09, V10, W03, W04, W06, W07, W08, W09, W10, X10, X12, X14, X15, Y01, Y02, Y03, Y04, Y05, Y06, Y07, Y08, Y09, Y10.
+- Evidence: EAX branch `engineering/ncves-l4-dep01-oracle-fail-closed-20261220`; tested source SHA `c5827fb54616499e3df2e313fd6ab837abffa7ab`; docs-only branch head before this ledger update `19482eb139d0f8357a771235282fb22b221a5f27`; Run #498 / ID `51001412720`; Required PR Validation #184 on source SHA and #186 on the docs-only successor; GigaChat Issue Runner #1735.
+- Artifact #17522108535, 1,900,436 bytes, 831 ZIP entries; SHA-256 `80a639c003f33ab8b98d31e0f285a5023c7a69ac52b88b03f314cab1323d1f01`; downloaded and recomputed successfully. 250/250 case-evidence hashes and 250/250 fixture hashes verified.
+- Results: 320/320 Python regression; 89/89 registry; 31/31 F-022; 250/250 preflight; Level-2 250/250; Level-3 250/250; source pins 89/89.
+- Classification: SUT_EXECUTED 233; CONTROL_OBSERVED 17; SOURCE_CAPTURE_ONLY 0. Dispositions: 232 EXECUTED_PENDING_INDEPENDENT_ORACLE; 17 CONTROL_OBSERVED_PENDING_ORACLE; 1 DEP-01 BLOCKED.
+- Independent semantic verdicts 0/250; independent oracle authored/executed/verified 0/0/0; Auditor trust root BLOCKED; Owner acceptance NOT GRANTED.
+- State transitions in this batch: **0**. Counts remain DONE=24, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=277, NOT_APPLICABLE=0, total=306. H02/H03 remain BLOCKED because no workflow-dispatch action is exposed.
+- Current 250-case classification snapshot: `ncves/roadmap-rev03/records/NCVES_REV03_LEVEL4_250_CASE_CLASSIFICATION_SNAPSHOT_v0.1.json`, blob `e8888ca4f65f8b1317d57218c8fbbea1731558f4`. Full per-case evidence and fixture digests remain in the Run #498 artifact and are verified by the Level-2 replay report.
+
+This is an append-only evidence refresh, not an A-Z item-state transition or a claim that the 306-item program is complete.
