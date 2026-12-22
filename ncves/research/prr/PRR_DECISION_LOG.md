@@ -82,3 +82,15 @@ The proposed source authority `AUTH-NCVES-EAX-RESEARCH` and namespace are absent
 - **Evidence:** Run #38 `51066991089` / Job `157677526229`; Run #48 `51067739869` / Job `157680108068`. Exact result SHA-256 values are recorded in the corresponding experiment-result files and evidence ledger.
 - **Decision:** retain both hypotheses as Engineering-supported, with independent verdicts PENDING and Owner acceptance NOT_REQUESTED.
 - **Non-claim:** neither process-crash recovery nor local SQLite lock serialization proves power-loss durability, storage-controller behavior, host-loss recovery, production replication or Level-4 closure.
+
+
+## native:sha256:b0811b25f04c07ca0c48554efbdc54b75dbca88a62bdf71083594f4f3b3d49ea — 84-case Engineering reference oracle replay
+
+- **Status:** ENGINEERING-SUPPORTED / INDEPENDENT REVIEW PENDING.
+- **Hypothesis:** `native:sha256:defe650dc0b62b6da415fabb805c7e001632b016cf1fdd536ee74c337154d638`.
+- **Experiment:** `native:sha256:bc5b02ea6a335e1594180205c0a0fdd3da750fec09fe935ac3e4769a11f37f17`.
+- **Observation:** 84/84 non-DEP-01 SUT observations matched the Engineering reference candidate, with zero mismatches and zero validation errors across seven families.
+- **Evidence:** Workflow Run `51070591910`, Job `157689864031`; exact artifact ID `17551649927`; artifact ZIP SHA-256 `8d2266f9be6c1209321b559a5e69f85be388e7af9324f4dcc798e0cd55b57356`; committed result SHA-256 `0ed4109e2ae88921d05b9faa330aac867dd73ea4d4d802579f0370dbe3a24b3b`.
+- **Decision:** retain the 84 outputs as Engineering candidate oracle evidence for Auditor review. No independent PASS is issued.
+- **Common-mode boundary:** same fixtures and captured observations are consumed by Engineering runner and reference replay. Independent Auditor must separately retrieve sources, author/approve expected results and reproduce all 84 cases.
+- **Constraint:** independent verdicts remain 0/84; Owner acceptance NOT_REQUESTED; NCVES Level 4 remains NOT ACCEPTED.
