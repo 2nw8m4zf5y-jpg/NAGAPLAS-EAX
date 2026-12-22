@@ -116,3 +116,14 @@ The proposed source authority `AUTH-NCVES-EAX-RESEARCH` and namespace are absent
 - **Evidence:** Run #9 `51082609991`, Job `157731443747`, exact SHA `3617b3829f53c7d368fdd8ca2fb7099f0729683d`; artifact #17557226554, ZIP SHA-256 `de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16`; replay output SHA-256 `ede13399df949153035d97767c869c64815360ce9269d6a8de763de0d8adc1e5`; Draft 2020-12 validation PASS.
 - **Trust decision:** Research workflow Level 2 correctly rejected the non-authorized `workflow_ref`; Level 3 correctly remained blocked because no Level-2 report was issued. Neither gate was bypassed or fabricated.
 - **Constraint:** Engineering candidate checks share fixture/observation inputs and are not an Independent Auditor oracle. NCVES Level 4 remains NOT ACCEPTED.
+
+
+## native:sha256:0818e774fd0916cb516c6d116f986aadb46cc4412b5a5696cec7df9430dff8e3 — 148-case NCGS semantic review packet completeness
+
+- **Status:** ENGINEERING-SUPPORTED / AUDITOR HANDOFF READY / INDEPENDENT REVIEW PENDING.
+- **Hypothesis:** `native:sha256:d696ae8647a997ab1d8158bc8c96e63496c597062e36ed50af3875c317a58983`.
+- **Experiment:** `native:sha256:591734a2d13f06685656e99d5f7869b1ce10a8dbe1ae769677fcc954ac3aaa4b`.
+- **Decision:** Package all 148 frozen semantic review tasks as a source-bound Auditor work packet. Keep them classified as semantic source-review tasks, not software SUT functional tests.
+- **Observed result:** 148/148 unique case records (138 obligations, 10 principles); 281/281 unique atom records; 64 corrected excerpts; zero unresolved mappings; 259 actor fields unspecified; 281 applicability statuses pending; independent semantic verdicts 0.
+- **Evidence:** Run #11 `51086963879`, Job `157746603209`, exact SHA `4b69da97803802c4c790e280365fb8fef8cf1ef2`; artifact #17560185103, ZIP SHA-256 `65897341677638e9d0e643a50c99cd35d47994bd3c6bf62bc7949bd203f9584b`; packet SHA-256 `6c0c82dd5020aaf143342dec673f2851c29d7548d298f330f2bccfc2cf836bfd`; schema PASS; dedicated tests 5/5 PASS.
+- **Boundary:** All 148 verdicts remain `PENDING_INDEPENDENT_AUDITOR`. Packet construction is not semantic acceptance and does not alter NCGS v0.3.2 or frozen Master Test Register v0.3.2.
