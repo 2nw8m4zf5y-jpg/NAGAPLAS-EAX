@@ -55,7 +55,7 @@ class NCGSObligationObservationTests(unittest.TestCase):
     def test_terminal_newline_sentinel_is_not_a_source_line(self):
         source = (ROADMAP / "sources" / "SRC-NCGS-REV0.3.2.md").read_text(encoding="utf-8")
         source_lines = source.splitlines()
-        self.assertTrue(source.endswith("\\n"))
+        self.assertTrue(source.endswith("\n"))
         self.assertEqual(len(source_lines), 1067)
         atomization = json.loads((ROADMAP / "NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.4.json").read_text(encoding="utf-8"))
         candidate = next(item for item in atomization["candidates"] if item["test_id"] == "NCVES-RM-NCGS-OBL-0138")
