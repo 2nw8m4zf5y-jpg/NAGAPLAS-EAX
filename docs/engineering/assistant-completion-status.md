@@ -590,3 +590,26 @@ This increment materially exercised the following canonical A–Z capabilities. 
 - EAX Draft PR #219 targets `engineering/ncves-l4-dep01-oracle-fail-closed-20261220`; OPEN / DRAFT / NOT MERGED. Required PR validation was not run because that target base is not in the currently configured PR workflow trigger list. No merge/release/main mutation.
 - Prior failed CI attempts were preserved, not hidden: Run #471 exposed the source-line boundary defect; Run #472 exposed harness assertions; Run #473 exposed the pin-count assertion. Run #474 is the first fully successful run after corrections.
 - Current A–Z counts remain DONE=24, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=277, NOT_APPLICABLE=0; total 306. Imported baseline provenance and its prior source-hash caveat remain unchanged.
+
+
+## Evidence batch — NCVES-L4-EVIDENCE-CUSTODY-20261222
+
+**Disposition:** mapping only; no A–Z state transition is claimed in this batch.
+
+- Exact code branch/head: `engineering/ncves-l4-evidence-custody-20261222` / `7845a46b05cee520ce6f705521a86ad4abd0dde9`.
+- Draft PR: #222, OPEN / DRAFT / NOT MERGED.
+- Active execution manifest: v4.27, Git blob `a2df830e3bc644ea344c42c70ed508f4d19c08af`; predecessor v4.26 is pinned as an execution input.
+- Frozen Master Test Register v0.3.2 remains unchanged, Git blob `d741c5604ab8c32c03fa821eda8a22b6624bafe9`.
+- Workflow Run #512 / ID `51050608744` / Job `157621479901`: SUCCESS.
+- Python regression 572/572; registry integration 89/89; F-022 dedicated tests 31/31; F-022 case runner 250/250; automated preflight 250/250; Level-2 replay 250/250; Level-3 boundary 250/250; source pins 94/94.
+- Artifact #17541919559: 833 entries, 2,031,949 bytes, ZIP SHA-256 `294274ecbd8f7c9e9cac871d6eae2be3b89133713fcb5a188d4c49519b56dd66`, downloaded and rehashed.
+- Supplemental report v0.2: 250 unique results = 249 frozen Test IDs plus one ADV-01 successor scenario; zero missing/duplicate/extra IDs; all per-case hashes and report sidecar verified.
+- Primary evidence and fixture files: 250/250 SHA-256 checks; supplemental fixture hashes cross-check against primary report: 249/249.
+- Frozen classifications remain 85 SUT_EXECUTED / 17 CONTROL_OBSERVED / 148 SOURCE_CAPTURE_ONLY.
+- Auditor semantic-traceability dispositions already issued: 17 (0 PASS / 1 FAIL / 13 PARTIAL / 3 INDETERMINATE); Auditor functional execution remains 0/17. Independent oracles for the 84 SUT cases remain 0/84; 138 obligation and 10 principle semantic reviews remain pending.
+- Auditor trust root remains blocked; Owner acceptance absent; Level 4 NOT ACCEPTED; Level 5 CLOSED.
+- Engineer→Auditor handoff: NCVES-REPORT-031, blob `17c04d8e23b48759fb118150f212c678853ce749`, Documents main head `46aed131fd38e68534deea6230ea4b796a864212`.
+
+**Canonical A–Z mapping exercised in this batch:** E01,E02,E07,E08,E09,E10,E13,E14,E15,E16; F01,F03,F06,F07,F09,F12; G05,G06,G07,G08,G09,G12,G13,G14,G15; H01; O01,O03,O09,O10,O11,O12,O13,O15; R07,R08,R09,R10,R11,R12; S01–S10; T01–T10; U01,U02,U08,U09; V01,V03,V05–V10; W02–W10; X03,X04,X07,X10,X11,X12,X15; Y01–Y06,Y08–Y10; Z01,Z03–Z05,Z07,Z08,Z11,Z12,Z14,Z15.
+
+**State counts unchanged:** 24 DONE / 2 IMPLEMENTED_NOT_VERIFIED / 3 BLOCKED / 277 NOT_STARTED / 0 N/A. No state transition or completion claim is made by this evidence batch.
