@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-AUDIT023-DEP03-REMEDIATION-20261222-08",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "content_format": "text/markdown",
+  "record_id": "EAX-UITS-026",
+  "sequence": 26,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "created_at": "2026-12-22T16:11:00.000Z",
+  "previous_record_id": "EAX-UITS-025",
+  "previous_record_blob_sha": "8bd9c87605f17e8eec79ca6737d70e3464721b07",
+  "content": "Проверь отчет аудитора и продолжай уровень 4!"
+}
