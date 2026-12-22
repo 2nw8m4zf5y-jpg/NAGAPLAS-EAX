@@ -344,10 +344,27 @@ def verify_remaining_candidate(
             errors.append("DEP_REFERENCE_FOUND_UNEXPECTED_STRICT_CYCLE")
         if observation.get("dependency_result", {}).get("decision") != "OWNER_DECISION_PRESENT_REQUIRES_INDEPENDENT_GRAPH_ORACLE":
             errors.append("DEP_OWNER_DECISION_DID_NOT_REMAIN_PENDING_ORACLE")
-        if observation.get("stage_execution_results"):
-            for item in observation["stage_execution_results"]:
-                if item.get("actual", {}).get("decision") != item.get("expected_decision"):
-                    errors.append("DEP_STAGE_SEQUENCE_REFERENCE_MISMATCH:" + str(item.get("case_id")))
+        scenarios = payload.get("stage_transition_scenarios")
+        stage_results = observation.get("stage_execution_results")
+        if not isinstance(scenarios, list) or not isinstance(stage_results, list):
+            errors.append("DEP_STAGE_SEQUENCE_EVIDENCE_MISSING")
+        elif len(stage_results) != len(scenarios):
+            errors.append("DEP_STAGE_RESULT_COUNT_MISMATCH")
+        else:
+            expected_by_id = {
+                item.get("case_id"): item.get("expected_decision")
+                for item in scenarios if isinstance(item, dict)
+            }
+            actual_by_id = {
+                item.get("case_id"): item
+                for item in stage_results if isinstance(item, dict)
+            }
+            if len(actual_by_id) != len(stage_results) or set(actual_by_id) != set(expected_by_id):
+                errors.append("DEP_STAGE_RESULT_INVENTORY_MISMATCH")
+            for case_id, expected_decision in expected_by_id.items():
+                item = actual_by_id.get(case_id, {})
+                if item.get("expected_decision") != expected_decision or item.get("actual", {}).get("decision") != expected_decision:
+                    errors.append("DEP_STAGE_SEQUENCE_REFERENCE_MISMATCH:" + str(case_id))
     else:
         errors.append("UNSUPPORTED_REMAINING_FAMILY")
     return {
