@@ -6,11 +6,13 @@ on:
       - engineering/ncves-uits-core-registry-20261222
     paths:
       - "ncves/uits/**"
+      - "docs/engineering/assistant-completion-status.md"
       - ".github/workflows/ncves-uits-core.yml"
   pull_request:
     branches: [main]
     paths:
       - "ncves/uits/**"
+      - "docs/engineering/assistant-completion-status.md"
       - ".github/workflows/ncves-uits-core.yml"
 
 permissions:
