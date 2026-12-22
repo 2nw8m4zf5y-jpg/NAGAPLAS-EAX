@@ -10,6 +10,10 @@ on:
       - "ncves/engine/**"
       - "ncves/research/prr/replay_84_engineering_oracle.py"
       - "ncves/research/prr/replay_249_engineering_reference.py"
+      - "ncves/research/prr/reconstruct_ncgs_exact_excerpts.py"
+      - "ncves/research/prr/verify_research_level2_fail_closed.py"
+      - "ncves/research/prr/PRR_NCGS_EXACT_EXCERPT_RECONSTRUCTION_SCHEMA.json"
+      - "ncves/research/prr/tests/test_ncgs_exact_excerpt_reconstruction.py"
 
 permissions:
   contents: read
@@ -21,7 +25,7 @@ concurrency:
 
 jobs:
   research-preflight:
-    name: Exact-head 250-case research preflight and 84-case reference replay
+    name: Exact-head 250-case research preflight, 249-case reference replay and NCGS source-fidelity check
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -106,9 +110,17 @@ jobs:
           PYTHONPATH=. python -m ncves.research.prr.replay_249_engineering_reference
           --root ncves/roadmap-rev03
           --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_ENGINEERING_REFERENCE_REPLAY_249_v0.1.json
-      - name: Independently replay all 250 observations, fixtures and evidence (Level 2)
+      - name: Reconstruct exact source excerpts for all 281 NCGS atoms without modifying v0.4
         run: >-
-          python ncves/roadmap-rev03/verify_level2_artifact_replay.py
+          PYTHONPATH=. python -m ncves.research.prr.reconstruct_ncgs_exact_excerpts
+          --source ncves/roadmap-rev03/sources/SRC-NCGS-REV0.3.2.md
+          --atomization ncves/roadmap-rev03/NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.4.json
+          --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_NCGS_EXACT_EXCERPT_RECONSTRUCTION_v0.1.json
+      - name: Run exact NCGS excerpt reconstruction regression tests
+        run: PYTHONPATH=. python -m unittest ncves.research.prr.tests.test_ncgs_exact_excerpt_reconstruction -v
+      - name: Assert Level-2 rejects the non-authorized research workflow identity (expected fail-closed)
+        run: >-
+          PYTHONPATH=. python -m ncves.research.prr.verify_research_level2_fail_closed
           --repo-root .
           --report ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json
           --fixture-root ncves/roadmap-rev03
