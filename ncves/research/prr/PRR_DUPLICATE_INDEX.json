@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1.0",
   "index_id": "native:sha256:b9c7945eeb5f40765e93e64939a5208af277e2b6b23d4783c101b8a376fcb736",
-  "revision": "0.3.0",
+  "revision": "0.5.0",
   "algorithm": "canonical SHA-256 + normalized mechanism/result fingerprints + same-blocker/family token Jaccard review; heuristic candidates require human disposition",
   "entries": [
     {
@@ -15,6 +15,12 @@
       "duplicate_fingerprint": "d129947d845426972923f9755db4400267118ba25f1537b0a4c2d01da41c28ce",
       "solution_family": "SQLITE_COMMIT_CRASH_RECOVERY",
       "blocker_id": "native:sha256:db14ca254899a8218e9394c283b3799c75d33a315d37880b4da9526d5be73399"
+    },
+    {
+      "hypothesis_id": "native:sha256:defe650dc0b62b6da415fabb805c7e001632b016cf1fdd536ee74c337154d638",
+      "duplicate_fingerprint": "a80351c1b73cbc1fc94d096216652ef0e895b508c102797c6542949296417f5f",
+      "solution_family": "ENGINEERING_REFERENCE_ORACLE_DIFFERENTIAL_REPLAY",
+      "blocker_id": "native:sha256:8af05f2e912f775762be053a728dd85a8833adf62c6a05490a1eb3f76e97d918"
     }
   ]
 }
