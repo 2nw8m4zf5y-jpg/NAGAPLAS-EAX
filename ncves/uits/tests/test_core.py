@@ -257,14 +257,14 @@ class UITSCoreTests(unittest.TestCase):
                 self.assertEqual(first,second)
                 self.assertEqual(store.verify_events(),[])
                 self.assertEqual(store.counts()["uits_identities"],1)
-            with UITSStore(path) as reopened:
+            with UITSStore(path, validation_context=validation_context(sample_bundle())) as reopened:
                 self.assertEqual(reopened.counts()["uits_identities"],1)
                 self.assertEqual(reopened.verify_events(),[])
 
     def test_production_allocator_requires_trusted_owner_verifier(self):
         with tempfile.TemporaryDirectory() as tmp:
             key=sample_bundle()["records"]["native_identities"][0]
-            with UITSStore(Path(tmp)/"registry.sqlite") as store:
+            with UITSStore(Path(tmp)/"registry.sqlite", validation_context=validation_context(sample_bundle())) as store:
                 store.register_native(key)
                 with self.assertRaises(AllocationDisabled):
                     store.allocate(key,namespace="PROD",enabled=True,production_enabled=True,owner_approval_ref="ODR-FAKE")
@@ -295,7 +295,7 @@ class UITSCoreTests(unittest.TestCase):
 
     def test_event_log_is_append_only(self):
         with tempfile.TemporaryDirectory() as tmp:
-            with UITSStore(Path(tmp)/"registry.sqlite") as store:
+            with UITSStore(Path(tmp)/"registry.sqlite", validation_context=validation_context(sample_bundle())) as store:
                 store.append_event("TEST_EVENT","test:one",{"state":"created"},"test")
                 with self.assertRaises(Exception):
                     store.db.execute("UPDATE events SET event_json='{}' WHERE sequence=1")
