@@ -275,7 +275,7 @@
       "solution_family": "ENGINEERING_REFERENCE_ORACLE_DIFFERENTIAL_REPLAY",
       "hypothesis_title": "Engineering reference oracle cross-checks all 84 non-DEP-01 SUT observations",
       "hypothesis_description": "A source-pinned Engineering reference function that imports neither production NCVES engine nor functional adapter can evaluate all 84 non-DEP-01 SUT observations against their frozen fixture inputs and report family-specific fail-closed invariants without mismatch.",
-      "proposed_mechanism": "Load the exact SHA-pinned Engineering reference oracle module, which imports neither the production NCVES engine nor the functional adapter, then evaluate each of the 84 current-head SUT observations against its frozen source-pinned fixture using family-specific fail-closed invariants.",
+      "proposed_mechanism": "Load the exact SHA-pinned Engineering reference oracle module, which imports neither the production NCVES engine nor the functional adapter, then independently evaluate each of the 84 current-head SUT observations against its frozen source-pinned fixture using family-specific fail-closed invariants.",
       "assumptions": [
         "The exact functional execution report, fixtures and persisted SUT observations belong to the same exact preflight run and source commit.",
         "The reference function is Engineering-authored and does not import production engine or functional adapter code.",
