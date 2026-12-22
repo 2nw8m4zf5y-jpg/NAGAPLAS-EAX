@@ -1,11 +1,11 @@
 {
   "schema_version": "0.1.0",
   "state_id": "native:sha256:0f8ab442e1b7d7960f763ddb1aa239c0ea619403f7b0bd675979e197c5b3def4",
-  "revision": "0.3.0",
+  "revision": "0.4.0",
   "campaign_target": 1000,
   "hypotheses_registered": 2,
   "hypotheses_unique": 2,
-  "experiments_executed": 2,
+  "experiments_executed": 3,
   "independent_verdicts": 0,
   "batches_completed": 0,
   "campaign_status": "IN_PROGRESS",
@@ -53,5 +53,5 @@
       "detail": "Auditor LATEST points to NCVES-AUDIT-022, whose receiving-role prompt was misaddressed; Engineering REPORT-031 is the latest outgoing handoff and still awaits Auditor re-audit."
     }
   ],
-  "last_checkpoint": "2026-12-22T13:16:22Z — second unique DEP-01 crash-window hypothesis executed: 10/10 abrupt post-COMMIT exits followed by exact readback PASS; runner-local scope only."
+  "last_checkpoint": "2026-12-22T13:20:23Z — third DEP-01 experiment executed: synchronized BEGIN IMMEDIATE contention, 10/10 rounds with measured lock wait >=0.10s, 20/20 writes and exact readbacks PASS; runner-local scope only."
 }
