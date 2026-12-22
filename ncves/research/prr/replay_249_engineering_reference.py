@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+from jsonschema import Draft202012Validator, FormatChecker
+
 REPO_ROOT = Path(__file__).resolve().parents[3]
 ORACLE_PATH = REPO_ROOT / "ncves" / "roadmap-rev03" / "l4_reference_oracle.py"
 EXPECTED_ORACLE_GIT_BLOB = "70f1068d6d51b220c510917e541e2f8f7e9db6e6"
@@ -200,12 +202,6 @@ def main() -> int:
         "results": results,
     }
 
-    output_path = Path(args.output)
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_bytes = (json.dumps(output, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
-    output_path.write_bytes(output_bytes)
-    print("PRR_249_ORACLE_REPLAY_JSON=" + json.dumps(output, ensure_ascii=False, sort_keys=True, separators=(",", ":")))
-    print("PRR_249_ORACLE_REPLAY_SHA256=" + sha256(output_bytes))
     expected_counts = {
         "SUT_ENGINEERING_REFERENCE": 84,
         "CONTROL_SAFE_STATE_REFERENCE_ONLY": 17,
@@ -213,8 +209,28 @@ def main() -> int:
         "NCGS_PRINCIPLE_STRUCTURAL_REFERENCE_ONLY": 10,
     }
     actual_counts = {key: value["count"] for key, value in classes.items()}
-    if len(results) != 249 or actual_counts != expected_counts or summary["total_mismatched"] != 0:
+    test_ids = [item["test_id"] for item in results]
+    if len(results) != 249 or len(set(test_ids)) != 249 or actual_counts != expected_counts or summary["total_matched"] != 249 or summary["total_mismatched"] != 0:
         return 1
+
+    schema_path = Path(__file__).with_name("PRR_249_ENGINEERING_REFERENCE_REPLAY_SCHEMA.json")
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    Draft202012Validator.check_schema(schema)
+    schema_errors = sorted(
+        f"{'/'.join(map(str, error.absolute_path))}:{error.message}"
+        for error in Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(output)
+    )
+    if schema_errors:
+        print("PRR_249_SCHEMA_ERRORS=" + json.dumps(schema_errors, ensure_ascii=False))
+        return 1
+
+    output_path = Path(args.output)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_bytes = (json.dumps(output, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    output_path.write_bytes(output_bytes)
+    print("PRR_249_ORACLE_REPLAY_JSON=" + json.dumps(output, ensure_ascii=False, sort_keys=True, separators=(",", ":")))
+    print("PRR_249_ORACLE_REPLAY_SHA256=" + sha256(output_bytes))
+    print("PRR_249_SCHEMA_VALIDATION=PASS")
     return 0
 
 if __name__ == "__main__":
