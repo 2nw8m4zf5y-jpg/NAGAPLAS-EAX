@@ -145,7 +145,9 @@ def build_fixtures(repo_root:Path,fixture_root:Path):
      {"case_id":"b-output-readback-corruption","events":[a,{**b,"simulate_readback_corruption":True}],"expected_decision":"FAIL"},
      {"case_id":"repeated-a-stage","events":[a,a],"expected_decision":"FAIL"},
      {"case_id":"repeated-b-stage","events":[a,b,b],"expected_decision":"FAIL"},
-     {"case_id":"a-output-digest-mismatch","events":[{**a,"output_sha256":"0"*64}],"expected_decision":"FAIL"}
+     {"case_id":"a-output-digest-mismatch","events":[{**a,"output_sha256":"0"*64}],"expected_decision":"FAIL"},
+     {"case_id":"b-source-identity-missing","events":[a,{**b,"source_identity_verified":False}],"expected_decision":"BLOCKED"},
+     {"case_id":"b-source-revision-mismatch","events":[a,{**b,"source_blob_sha":"f"*40}],"expected_decision":"FAIL"}
     ]
     decision_id="NCVES-DEP03-OWNER-DECISION-001"
     decision_rationale="Owner ACCEPTED B→A as non-strict INFORMS / OPTIONAL_RELATIONSHIP; A→B remains strict HARD_PREREQUISITE."
