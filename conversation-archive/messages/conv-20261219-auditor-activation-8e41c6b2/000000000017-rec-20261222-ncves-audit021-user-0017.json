@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261222-ncves-audit021-user-0017",
+  "conversation_id": "conv-20261219-auditor-activation-8e41c6b2",
+  "turn_id": "turn-20261222-ncves-audit021",
+  "sequence": 17,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-22T08:42:00Z",
+  "previous_record_id": "rec-20261222-ncves-audit020-assistant-0016",
+  "previous_record_blob_sha": "6f4c21df90484184293efc6e8434318695ad4dc4",
+  "content_format": "text/markdown",
+  "content": "[$nagaplas-independent-auditor](app://plugins_6b12acf55d408191996b666340cee27c) проверь отчет ncves"
+}
