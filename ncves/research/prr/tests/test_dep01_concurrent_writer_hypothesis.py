@@ -9,7 +9,7 @@ from pathlib import Path
 
 from ncves.engine.dependency_store import read_snapshot
 
-REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
+REPOSITORY_ROOT = Path(__file__).resolve().parents[4]
 
 
 class DependencyStoreConcurrentWriterHypothesisTests(unittest.TestCase):
