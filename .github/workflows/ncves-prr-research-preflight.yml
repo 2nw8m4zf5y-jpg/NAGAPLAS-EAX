@@ -14,6 +14,7 @@ on:
       - "ncves/research/prr/verify_research_level2_fail_closed.py"
       - "ncves/research/prr/verify_research_level3_fail_closed.py"
       - "ncves/research/prr/PRR_NCGS_EXACT_EXCERPT_RECONSTRUCTION_SCHEMA.json"
+      - "ncves/research/prr/PRR_249_ENGINEERING_REFERENCE_REPLAY_SCHEMA.json"
       - "ncves/research/prr/tests/test_ncgs_exact_excerpt_reconstruction.py"
 
 permissions:
