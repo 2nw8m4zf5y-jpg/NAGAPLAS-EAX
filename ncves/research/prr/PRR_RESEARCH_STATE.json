@@ -1,11 +1,11 @@
 {
   "schema_version": "0.1.0",
   "state_id": "native:sha256:0f8ab442e1b7d7960f763ddb1aa239c0ea619403f7b0bd675979e197c5b3def4",
-  "revision": "0.6.0",
+  "revision": "0.7.0",
   "campaign_target": 1000,
-  "hypotheses_registered": 4,
-  "hypotheses_unique": 4,
-  "experiments_executed": 6,
+  "hypotheses_registered": 5,
+  "hypotheses_unique": 5,
+  "experiments_executed": 7,
   "independent_verdicts": 0,
   "batches_completed": 0,
   "campaign_status": "IN_PROGRESS",
@@ -53,5 +53,5 @@
       "detail": "Auditor LATEST points to NCVES-AUDIT-022, whose receiving-role prompt was misaddressed; Engineering REPORT-031 is the latest outgoing handoff and still awaits Auditor re-audit."
     }
   ],
-  "last_checkpoint": "2026-12-22T14:30:20Z — 249-case Engineering reference replay: 249/249 candidate matches, 0 mismatches; exact NCGS excerpt reconstruction: 281/281 unique source-line matches, 64 corrected, 0 unresolved. Independent verdicts remain 0; Level 2/3 correctly fail closed without Auditor trust root."
+  "last_checkpoint": "2026-12-22T14:49:54Z — exact-head Run #11 built and validated a 148-case NCGS Auditor packet: 138 obligations, 10 principles, 281 atoms, 64 corrected excerpts, 0 unresolved; all 148 semantic verdicts remain pending. 249-case Engineering replay 249/249; independent verdicts 0; Level 2/3 fail closed."
 }
