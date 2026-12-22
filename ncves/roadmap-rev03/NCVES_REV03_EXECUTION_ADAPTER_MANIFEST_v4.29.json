@@ -2798,13 +2798,14 @@
     "ncves/roadmap-rev03/github_oidc_context.py": "fbc7353419c149ccdec53b06807800977caa9a32",
     "ncves/roadmap-rev03/verify_level2_artifact_replay.py": "262d72d84ff1bb2025045a95b7f6a1eca84a1bde",
     "ncves/engine/dependency_store.py": "066841fab01b7864fb0688224fd5142349fd6605",
-    "ncves/roadmap-rev03/materialize_ncgs_obligation_fixtures.py": "462970b21e54e39389603de9539e9bc517c7132c"
+    "ncves/roadmap-rev03/materialize_ncgs_obligation_fixtures.py": "462970b21e54e39389603de9539e9bc517c7132c",
+    "ncves/roadmap-rev03/l4_reference_oracle.py": "07c51da3cfaeda5ffe50d8f5444afd68e176082e"
   },
   "regression_test_source_pins": {
     "ncves/roadmap-rev03/test_functional_runner.py": "5c43fb821f5436a389cbb7ddba3b42a8387f4a4a",
     "ncves/roadmap-rev03/test_ncgs_obligation_adapter.py": "617a3ea55eb287abebfe688346039f98c40602da",
     "ncves/roadmap-rev03/test_ncgs_review_adapter.py": "192a52fb0e724b7d0d07b3995ce4aff5120084da",
-    "ncves/roadmap-rev03/test_remaining_adapters.py": "80ac81ab32593511f6ccace64e94ec5e3816f262",
+    "ncves/roadmap-rev03/test_remaining_adapters.py": "ecfcdd6295461741328655bf7cced3dcd186dc9f",
     "ncves/roadmap-rev03/test_preflight_regressions.py": "878adfe422e64530ee67b8e9cb098c04573b40a4",
     "ncves/tests/test_ncgs_conformance.py": "1798299cc6697c5efce551d377874da09cd32540",
     "ncves/tests/test_registry.py": "9dae89af0ccb77b21a30276b928c921536fee20a",
@@ -3088,7 +3089,7 @@
   "successor_change_summary_v4_29": {
     "defect_id": "NCVES-L4-DEP03-STAGE-EXECUTION-001",
     "root_cause": "The DEP-03 fixture defined the strict A→B edge and optional B→A INFORMS edge and verified typed edge provenance, but generated no stage-transition scenarios; the runtime wrapper returned an empty stage_execution_results array.",
-    "correction": "Materialize a fixed 14-case A→B stage suite; execute A as strict prerequisite, B only after exact A output read-back, keep B optional and non-authoritative, verify exact output digests through temporary file-backed persistence, and reject source drift, authority escalation, duplicate stages and read-back corruption. Update supplemental tests to distinguish active structural SUT execution from the frozen register's historical SOURCE_CAPTURE_ONLY classification.",
+    "correction": "Materialize a fixed 14-case A→B stage suite; execute A as strict prerequisite, B only after exact A output read-back, keep B optional and non-authoritative, verify exact output digests through temporary file-backed persistence, and reject source drift, authority escalation, duplicate stages and read-back corruption. Update supplemental tests to distinguish active structural SUT execution from the frozen register's historical SOURCE_CAPTURE_ONLY classification. The Engineering reference candidate now requires the exact complete stage-result ID set and rejects missing, duplicate or extra DEP stage outputs.",
     "preserved": "Frozen Master Test Register v0.3.2 and all 250 Test IDs; NCGS Rev0.3.2 source bytes; Normative Mode OFF; General Phase B CLOSED; no independent semantic or Auditor verdicts; no Owner acceptance.",
     "semantic_verdict": "NOT_ISSUED",
     "independent_verification": "PENDING_INDEPENDENT_AUDITOR",
