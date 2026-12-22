@@ -9,7 +9,7 @@ PRR is a non-normative research layer for NCVES. It records falsifiable hypothes
 - One proposed UITS namespace/object type is used; typed scopes distinguish record classes.
 - The proposed source authority and namespace are not registered or approved. IDs remain `PENDING_UITS_NAMESPACE_APPROVAL`.
 - No production registration, TEST/PROD allocation, NCVES status mutation, independent audit or owner acceptance is enabled.
-- Current campaign: 3 unique hypotheses, 4 executed Engineering experiments, 7 historical attempts, 0 independent verdicts. No 1000-hypothesis campaign is claimed.
+- Current campaign: 4 unique hypotheses, 6 executed Engineering experiments, 7 historical attempts, 0 independent verdicts. No 1000-hypothesis campaign is claimed.
 
 ## Commands
 
@@ -60,3 +60,12 @@ A separate non-normative research workflow mirrors the protected NCVES preflight
 ## Independent Auditor handoff
 
 `PRR_INDEPENDENT_AUDITOR_HANDOFF_v0.1.md` provides exact source pins and separate review instructions for the 84 SUT cases, 17 control observations, 148 NCGS semantic-review cases, DEP-01 durability and the trusted workflow boundary. Engineering candidate outputs are explicitly not independent verdicts.
+
+
+## 249-case Engineering reference replay
+
+`PRR_249_REFERENCE_REPLAY_EVIDENCE_v0.1.json` binds Run #9 and artifact #17557226554 to the exact source SHA. The generated replay contains 249/249 Engineering candidate matches: 84 SUT comparisons, 17 control safe-state checks and 148 NCGS structural checks. It is not an Independent Auditor oracle; independent verdicts remain 0. Level 2 and Level 3 were verified to fail closed without trusted Auditor identity/evidence.
+
+## NCGS exact source excerpt correction candidate
+
+`PRR_NCGS_EXACT_EXCERPT_RECONSTRUCTION_EVIDENCE_v0.1.json` records the source-bound reconstruction output. All 281 atom excerpts align uniquely with exact source-line substrings; 64 normalized excerpts were restored from the pinned source bytes, including identifiers such as `spec_hash`, `DERIVES_FROM`, `AT_RISK` and `submit_for_review`. The original v0.4 file is unchanged. 259 actor fields and 281 applicability statuses still require semantic review; no independent verdict is issued.
