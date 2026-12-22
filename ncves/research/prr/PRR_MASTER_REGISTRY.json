@@ -1,8 +1,118 @@
 {
   "schema_version": "0.1.0",
   "registry_id": "native:sha256:725ceaed82f8ed6c549374202e39693f1d5839b22f5ea76c13f70d081b4084ec",
-  "revision": "0.1.0",
+  "revision": "0.2.0",
   "status": "RESEARCH_ONLY_NOT_ACTIVE",
   "identity_system": "UITS",
-  "hypotheses": []
+  "hypotheses": [
+    {
+      "hypothesis_id": "native:sha256:c56da8cc5cb0778e5b4ee5705f21dba93e1bfc2ff3cdd72154dc0d839cf1752f",
+      "identity": {
+        "source_authority_id": "AUTH-NCVES-EAX-RESEARCH",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "namespace_id": "ncves-research-record",
+        "object_type": "NCVES_RESEARCH_RECORD",
+        "scope": "PRR@0.1.0/HYPOTHESIS",
+        "native_id": "PRR-REC-fbb9977b3f6a8844b7934f5a3a55b59747310df9d21adda0058f1b012565796e",
+        "native_identity_ref": "native:sha256:c56da8cc5cb0778e5b4ee5705f21dba93e1bfc2ff3cdd72154dc0d839cf1752f",
+        "registration_status": "PENDING_UITS_NAMESPACE_APPROVAL"
+      },
+      "problem_id": "native:sha256:507d44b7fbf575b3eb9dd15f6425abd85d9251234cc479c59e38475b6f77d438",
+      "blocker_id": "native:sha256:db14ca254899a8218e9394c283b3799c75d33a315d37880b4da9526d5be73399",
+      "function_ids": [],
+      "requirement_ids": [],
+      "contract_ids": [],
+      "test_ids": [],
+      "evidence_ids": [
+        "native:sha256:42566fc2e914bb9dad2fca7d13bc7f059fb34edb87d71ed14904c8a013660311"
+      ],
+      "experiment_ids": [
+        "native:sha256:f791fa959c118295cafd8a840ee37dda432be1fea3856fa1d59b4e82c2d82104"
+      ],
+      "auditor_report_ids": [],
+      "research_batch_id": "native:sha256:dbdd2fda726b6cac9fc0efa9d8364d4ebbd012cd05e546a533102f57cfce0e07",
+      "solution_family": "SQLITE_CONCURRENT_WRITER_INTEGRITY",
+      "hypothesis_title": "Concurrent SQLite writers preserve independent graph snapshots",
+      "hypothesis_description": "The DEP-01 snapshot store's BEGIN IMMEDIATE transaction, synchronous FULL setting and post-commit fsync operations should preserve both distinct snapshots when independent writer processes contend for one database.",
+      "proposed_mechanism": "Run two independent writer processes concurrently against one SQLite database; each writes a distinct immutable graph snapshot under BEGIN IMMEDIATE and synchronous FULL, then verify both records via separate readback.",
+      "assumptions": [
+        "Both processes use the same local SQLite database file on the same filesystem.",
+        "Each writer uses a distinct graph_id and unique relation_id.",
+        "The experiment validates GitHub Actions runner filesystem behavior only."
+      ],
+      "expected_observable_result": "Both writer processes complete successfully and both exact snapshots remain readable with their original records after contention across ten independent rounds.",
+      "falsification_criteria": [
+        "Any writer exits nonzero or reports database locked.",
+        "Either graph snapshot is missing after both writer processes terminate.",
+        "Any readback record differs from its submitted canonical record.",
+        "Any stored payload digest fails during read_snapshot."
+      ],
+      "required_oracle": "Independent readback of both graph IDs after both writer processes terminate; validate exact records and payload digests. Auditor must separately reproduce before any independent verdict.",
+      "required_test_cases": [
+        "test_two_independent_processes_commit_distinct_graphs_without_lost_writes"
+      ],
+      "evidence_requirements": [
+        "Exact workflow run and job IDs",
+        "Exact source commit SHA and test-file Git blob SHA",
+        "Per-round writer exit codes",
+        "Exact readback of both graph records",
+        "Result summary SHA-256"
+      ],
+      "source_references": [
+        {
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "ref": "engineering/ncves-audit020-adv01-owner-binding-20261222",
+          "commit_sha": "258a0b8ea8c6cfb9c4f381e1fe8011033c60e011",
+          "path": "ncves/engine/dependency_store.py",
+          "blob_sha": "066841fab01b7864fb0688224fd5142349fd6605"
+        },
+        {
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "ref": "research/ncves-prr-history-import-20261222",
+          "commit_sha": "1113768b9c7b049ee6660abfa6f4bdf8328eecff",
+          "path": "ncves/research/prr/tests/test_dep01_concurrent_writer_hypothesis.py",
+          "blob_sha": "159adc05afd221136890f917538dec0dff35fba0"
+        }
+      ],
+      "dependency_ids": [],
+      "duplicate_fingerprint": "69329db591f0a8f40dfcde9b5c634eb89d1fe6803f51bf71db1b36230addf923",
+      "previous_attempt_ids": [
+        "native:sha256:3633ce11c3f4e266dbf60ede15f9696ba7222fd02b6da6066465e3841c5d3da0",
+        "native:sha256:9fbb6cd28702af44da3c7f78d506e350797e610a2cc608574a278afac23f64a3"
+      ],
+      "confidence_assessment": {
+        "level": "MEDIUM",
+        "rationale": "The implementation has explicit SQLite transaction and durability settings; this is a new concurrency condition not covered by the prior sequential writer/readback tests. Confidence was set before the experiment."
+      },
+      "evidence_strength": "MODERATE",
+      "feasibility_assessment": {
+        "status": "FEASIBLE",
+        "rationale": "Bounded local CI experiment with two subprocess writers and deterministic exact readback."
+      },
+      "regression_risk": "LOW",
+      "contract_compatibility": "PENDING_REVIEW",
+      "experiment_status": "EXECUTED",
+      "measured_result": {
+        "rounds": 10,
+        "writers_per_round": 2,
+        "successful_writes": 20,
+        "exact_readbacks": 20,
+        "failed_writes": 0,
+        "lost_snapshots": 0,
+        "result": "PASS",
+        "scope_limit": "Engineering CI filesystem concurrency test only; does not establish production replication, host-loss durability, external trust or independent Auditor acceptance."
+      },
+      "evidence_sha256": "867957d59947119c6a9708ce1c5bf563ced571535dd907896edd821d66a826a8",
+      "implementation_sha": "1113768b9c7b049ee6660abfa6f4bdf8328eecff",
+      "status": "SUPPORTED",
+      "independent_verdict": {
+        "status": "PENDING",
+        "auditor_report_id": null
+      },
+      "owner_acceptance": "NOT_REQUESTED",
+      "rejection_reason": null,
+      "next_action": "Seek independent reproduction on a separately controlled environment; do not treat runner-local concurrency as production durability.",
+      "created_at": "2026-12-22T13:10:33Z"
+    }
+  ]
 }
