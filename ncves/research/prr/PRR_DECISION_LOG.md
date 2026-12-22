@@ -1,7 +1,7 @@
 # PRR Decision Log
 
 **Registry:** NAGAPLAS-NCVES-PRR-MASTER-001  
-**Revision:** 0.1.0  
+**Revision:** 0.2.0  
 **Policy:** Append-only. Corrections are new linked entries; prior entries are never rewritten.
 
 ## native:sha256:2e51f9e055894e00cf1aef4b148fea591e3aca36f6f427246e383820f4c55a44 — Research-layer separation
@@ -94,3 +94,25 @@ The proposed source authority `AUTH-NCVES-EAX-RESEARCH` and namespace are absent
 - **Decision:** retain the 84 outputs as Engineering candidate oracle evidence for Auditor review. No independent PASS is issued.
 - **Common-mode boundary:** same fixtures and captured observations are consumed by Engineering runner and reference replay. Independent Auditor must separately retrieve sources, author/approve expected results and reproduce all 84 cases.
 - **Constraint:** independent verdicts remain 0/84; Owner acceptance NOT_REQUESTED; NCVES Level 4 remains NOT ACCEPTED.
+
+
+## native:sha256:1328df2055de3554d5afcddf353123e3cb40941eb610d4e227a0179dd2705161 — Exact NCGS source excerpt fidelity correction
+
+- **Status:** ENGINEERING-SUPPORTED / NON-NORMATIVE CANDIDATE / INDEPENDENT REVIEW PENDING.
+- **Hypothesis:** `native:sha256:c05545aa71211ca8f73cd6a240c3cf5f522243dd508cb3fd5803be1a3ff9a551`.
+- **Experiment:** `native:sha256:5a0e98669436313c9761d9f1d8dd60d05a582d340a9e25718a81a6d236a8ba22`.
+- **Decision:** Preserve NCGS v0.4 and its historical blob unchanged. Publish a separate source-bound reconstruction candidate that restores each atom excerpt from the exact pinned source line; use normalized text only to locate a unique span, never as emitted source.
+- **Observed result:** 281/281 unique alignments; 64 excerpts corrected from source bytes; 138/138 candidate lines exact; 113/113 explicit normative-keyword lines covered; zero unresolved mappings.
+- **Evidence:** Run #9 `51082609991`, Job `157731443747`, exact SHA `3617b3829f53c7d368fdd8ca2fb7099f0729683d`; artifact #17557226554, ZIP SHA-256 `de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16`; reconstruction output SHA-256 `ae737d38ca17634bbe929af35fc9433c91e3d3d27f5bada703414e713f70912a`.
+- **Boundary:** This corrects source-text fidelity only. 259 actor fields remain unspecified, 281 applicability statuses remain pending and independent semantic verdicts remain 0. No normative NCGS, frozen register or acceptance state changed.
+
+## native:sha256:0c32f717991020fe400fa20dbbb7b910736937b0d32d8d96e6d34606ccdfcc8d — 249-case Engineering reference replay boundary
+
+- **Status:** ENGINEERING-SUPPORTED / INDEPENDENT REVIEW PENDING.
+- **Hypothesis under test:** `native:sha256:defe650dc0b62b6da415fabb805c7e001632b016cf1fdd536ee74c337154d638`.
+- **Experiment:** `native:sha256:6dcee196abbb703530742ce49d90e0a0eb67c75c8ea483e8becdc97ce41cc358`.
+- **Decision:** Record all 249 non-DEP-01 candidate comparisons with class-specific boundaries: 84 SUT reference comparisons, 17 control safe-state checks, 138 obligation structural checks and 10 principle structural checks. None may be promoted to independent verdicts.
+- **Observed result:** 249/249 candidate matches, zero mismatches; independent verdicts 0.
+- **Evidence:** Run #9 `51082609991`, Job `157731443747`, exact SHA `3617b3829f53c7d368fdd8ca2fb7099f0729683d`; artifact #17557226554, ZIP SHA-256 `de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16`; replay output SHA-256 `ede13399df949153035d97767c869c64815360ce9269d6a8de763de0d8adc1e5`; Draft 2020-12 validation PASS.
+- **Trust decision:** Research workflow Level 2 correctly rejected the non-authorized `workflow_ref`; Level 3 correctly remained blocked because no Level-2 report was issued. Neither gate was bypassed or fabricated.
+- **Constraint:** Engineering candidate checks share fixture/observation inputs and are not an Independent Auditor oracle. NCVES Level 4 remains NOT ACCEPTED.
