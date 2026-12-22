@@ -20,9 +20,9 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
    self.assertEqual(owner_matrix["revision"],"0.4")
    self.assertEqual(owner_matrix["decision_status"].startswith("DEP-02 AND DEP-03 OWNER DECISIONS ACCEPTED"),True)
    self.assertEqual(owner_matrix["count"],34)
-   manifest=json.loads((ROADMAP/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.4.json").read_text())
-   self.assertEqual(manifest["revision"],"2.4")
-   self.assertEqual(manifest["execution_class_counts"],{"SUT_EXECUTED":85,"CONTROL_OBSERVED":17,"SOURCE_CAPTURE_ONLY":148})
+   manifest=json.loads((ROADMAP/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.5.json").read_text())
+   self.assertEqual(manifest["revision"],"2.5")
+   self.assertEqual(manifest["execution_class_counts"],{"SUT_EXECUTED":233,"CONTROL_OBSERVED":17,"SOURCE_CAPTURE_ONLY":0})
    records={x["test_id"]:x for x in register["tests"]};bindings={x["test_id"]:x for x in manifest["bindings"]}
    self.assertEqual(sum(1 for x in register["tests"] if "{" in x["fixture"]),82)
    self.assertEqual(sum(1 for x in bindings if x in records and x!="NCVES-RM-DEP-01"),249)
