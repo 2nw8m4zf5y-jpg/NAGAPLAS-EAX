@@ -9,6 +9,7 @@ on:
       - "ncves/roadmap-rev03/**"
       - "ncves/engine/**"
       - "ncves/research/prr/replay_84_engineering_oracle.py"
+      - "ncves/research/prr/replay_249_engineering_reference.py"
 
 permissions:
   contents: read
@@ -100,11 +101,11 @@ jobs:
           PY
       - name: Execute all 250 frozen-record preflight cases
         run: python ncves/roadmap-rev03/run_preflight.py
-      - name: Execute Engineering reference oracle against current exact-head SUT observations
+      - name: Execute Engineering reference replay across 249 non-DEP-01 cases
         run: >-
-          PYTHONPATH=. python -m ncves.research.prr.replay_84_engineering_oracle
+          PYTHONPATH=. python -m ncves.research.prr.replay_249_engineering_reference
           --root ncves/roadmap-rev03
-          --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_ENGINEERING_ORACLE_REPLAY_v0.1.json
+          --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_ENGINEERING_REFERENCE_REPLAY_249_v0.1.json
       - name: Independently replay all 250 observations, fixtures and evidence (Level 2)
         run: >-
           python ncves/roadmap-rev03/verify_level2_artifact_replay.py
