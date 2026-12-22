@@ -122,7 +122,7 @@ The final registry-state clarification and this report are validated on exact br
 ## 19. Source-pinned historical attempt import and current registry validation
 
 - Historical attempt ledger: `PRR_HISTORICAL_ATTEMPT_LEDGER.json`, revision 0.1.0.
-- Historical records imported: **6**; each binds repository ref, commit SHA, path and Git blob SHA.
+- Historical records imported: **7**; each binds repository ref, commit SHA, path and Git blob SHA.
 - Imported classes: DEP-01 fixture-mirror false confidence; DEP-01 transient return-boundary-only evidence; NCGS source-anchor capture without semantic acceptance; ADV synthetic common-fixture reference-only check; PRR infrastructure without a campaign.
 - Each record carries a non-repeat rule. These are historical attempts, not hypotheses, experiments or independent verdicts.
 - Ledger schema: separate Draft 2020-12 schema; regression test verifies schema, source pins and UITS-native identity recomputation.
@@ -154,7 +154,7 @@ The final registry-state clarification and this report are validated on exact br
 - Registered / unique hypotheses: **2 / 2**.
 - Executed experiments: **3**.
 - Independent verdicts: **0**.
-- Historical attempt records: **6**.
+- Historical attempt records: **7**.
 - Completed 100-hypothesis batches: **0**.
 - Campaign target 1000 remains a ceiling. No artificial filler hypotheses were created.
 - NCVES Level 4 remains **NOT ACCEPTED**; Level 5 remains closed.
@@ -232,3 +232,27 @@ This triage makes the remaining work explicit: the Independent Auditor must perf
 - DEP-01 research: 2 unique hypotheses, 3 executed experiments, all Engineering-supported only; independent verdicts 0.
 - PR #225 remains OPEN / DRAFT / NOT MERGED, stacked on PR #224.
 - NCVES Level 4 remains **NOT ACCEPTED**; Level 5 remains closed.
+
+
+## 28. Current 250-case exact-head research preflight and trusted-workflow boundary
+
+- Non-normative research workflow: `.github/workflows/ncves-prr-research-preflight.yml`.
+- Exact source head for Research Preflight Run #1: `06878fdb4d4c8eaaec861b830a1f9716cf25e43b`.
+- Workflow Run #1 / `51070321720`; artifact ID `17550314447`; artifact SHA-256 `ab0c17f8eb4d090686d8df2b72109d5cd82cba27d7d520c0b41cedfd54807778`.
+- Structural preflight: **250/250 PASS**, 0 structural failures.
+- Functional classes on this exact current run: 85 SUT_EXECUTED (84 pending independent oracle plus DEP-01), 17 CONTROL_OBSERVED, 148 SOURCE_CAPTURE_ONLY.
+- Functional independent verdicts: **0**. 17 control semantic reviews remain pending; 148 NCGS semantic reviews remain pending.
+- Functional execution report SHA-256: `79436647dd9e1e72f1affcedfdde7fe4bbd8919848cce0a8912e5799c6bb536d`.
+- Preflight report SHA-256: `be16faeb9bc6af14a1ed847e57640c82da76ea45ac0b50f27f3ae7a65ad1e247`.
+- Level 2 failed closed with `HostContextTrustError`: the GitHub OIDC `workflow_ref` claim did not match the authorized protected preflight workflow. This research-only mirror is not an authorized trusted workflow and cannot issue Level-2 acceptance. Level 3 and the 84-case reference replay were skipped in Run #1.
+- The protected `.github/workflows/ncves-rev03-preflight.yml` was restored to its exact pinned Git blob `e9a46dd6833e89c4a3e7ebe8837bf34c9796754c`. The source-pin rejection is recorded as historical attempt 7. No manifest or contract pin was weakened.
+- Research Preflight Run #2 moves the non-authoritative 84-case Engineering reference replay before the Level-2 trust gate so candidate oracle results can be captured without bypassing Level 2. Level 2 remains expected to fail closed under the untrusted research workflow identity.
+- The new research workflow is an explicit non-normative mirror for Engineering experiments only. It cannot replace the protected workflow or confer trusted host capability.
+
+## 29. Current counters after protected-workflow finding
+
+- Unique hypotheses: **2**.
+- Executed experiments: **3**.
+- Historical attempt records: **7**.
+- Independent verdicts: **0**.
+- NCVES Level 4: **NOT ACCEPTED**; Level 5 remains closed.
