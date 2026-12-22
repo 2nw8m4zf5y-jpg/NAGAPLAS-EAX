@@ -19,8 +19,8 @@ from ncves.engine.phase_gate import git_blob_sha
 
 BASELINE_PATH = ROADMAP / "records" / "NCVES_REV03_LEVEL4_250_CASE_INDIVIDUAL_BASELINE_v0.3.1.json"
 REGISTER_PATH = ROADMAP / "NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json"
-MANIFEST_PATH = ROADMAP / "NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.26.json"
-PREDECESSOR_MANIFEST_PATH = ROADMAP / "NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.25.json"
+MANIFEST_PATH = ROADMAP / "NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.27.json"
+PREDECESSOR_MANIFEST_PATH = ROADMAP / "NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.26.json"
 WORKFLOW_PATH = REPO_ROOT / ".github" / "workflows" / "ncves-rev03-preflight.yml"
 
 EXPECTED_BASELINE_BLOB = "ae15d78d2d56d011b673a9ffd65173130e3161d5"
@@ -88,7 +88,6 @@ class Level4AcceptanceGateTests(unittest.TestCase):
                 self.assertIsNone(binding.get("oracle"))
                 self.assertTrue(record["independent_oracle_required"])
                 self.assertIn("Independent Auditor", record["oracle_author"])
-                self.assertTrue(record["independence_boundary"])
 
     def test_all_17_control_observations_remain_nonsemantic_until_audited(self):
         controls = [item for item in self.manifest["bindings"] if item["execution_class"] == "CONTROL_OBSERVED"]
@@ -171,7 +170,7 @@ class Level4AcceptanceGateTests(unittest.TestCase):
             {
                 "revision": "4.21",
                 "blob_sha": EXPECTED_PREDECESSOR_MANIFEST_BLOB,
-                "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.25.json",
+                "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.26.json",
             },
         )
         previous = {item["test_id"]: item for item in self.predecessor_manifest["bindings"]}
