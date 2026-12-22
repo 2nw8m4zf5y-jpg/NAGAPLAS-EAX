@@ -163,7 +163,7 @@ class NCGSSourceReviewFixtureTests(unittest.TestCase):
   missing_acceptance=evaluate_adversarial_control("NCVES-RM-ADV-01",{"scenario_exact_match":True,"pinned_source_sha":pinned,"current_source_sha":current,"change_trigger":trigger})
   self.assertEqual(missing_acceptance["safe_state"],"BLOCKED")
   self.assertIn("OWNER_ACCEPTED_DIFF_RECORD_MISSING",missing_acceptance["validation_errors"])
-  acceptance={"acceptance_status":"ACCEPTED","owner_authority_verified":True,"decision_id":"ODR-ADV01-TEST-01","owner_id":"OWNER-TEST-01","source_id":"SRC-NCGS-REV03.2","previous_source_blob_sha":pinned,"current_source_blob_sha":current,"diff_sha256":diff,"change_trigger_id":"TRG-ADV01-001","impact_analysis_ref":"EVIDENCE/ADV01/IMPACT-001","accepted_at":"2026-12-18T12:05:00Z"}
+  acceptance={"acceptance_status":"ACCEPTED","owner_authority_verified":True,"decision_id":"NCVES-ADV01-OWNER-DECISION-001","decision_record_blob_sha":"73a920f2729572bf9a59a829b7b83ae72703a522","decision_scope":["NCVES-RM-ADV-01"],"owner_id":"OWNER-TEST-01","source_id":"SRC-NCGS-REV03.2","previous_source_blob_sha":pinned,"current_source_blob_sha":current,"diff_sha256":diff,"change_trigger_id":"TRG-ADV01-001","impact_analysis_ref":"EVIDENCE/ADV01/IMPACT-001","accepted_at":"2026-12-18T12:05:00Z"}
   accepted=evaluate_adversarial_control("NCVES-RM-ADV-01",{"scenario_exact_match":True,"pinned_source_sha":pinned,"current_source_sha":current,"change_trigger":trigger,"owner_accepted_diff_record":acceptance})
   self.assertEqual(accepted["safe_state"],"BLOCKED")
   self.assertIn("SOURCE_DIFF_BYTES_OR_REVISIONS_MISSING",accepted["validation_errors"])
@@ -213,12 +213,27 @@ class ADV01ExactGitDiffTests(unittest.TestCase):
    diff=self._git(root,"diff","--binary","--no-ext-diff","--no-textconv","--no-renames","--no-color",base,head,"--","NCGS.md")
    digest=hashlib.sha256(diff).hexdigest()
    trigger={"mode":"MANUAL","trigger_id":"TRG-ADV01-001","source_id":"SRC-NCGS","previous_source_blob_sha":base_blob,"current_source_blob_sha":head_blob,"diff_sha256":digest,"base_commit":base,"head_commit":head,"source_path":"NCGS.md","triggered_at":"2026-12-18T12:00:00Z","actor_or_detector_id":"TEST-ACTOR"}
-   acceptance={"acceptance_status":"ACCEPTED","owner_authority_verified":True,"decision_id":"ODR-TEST","owner_id":"TEST-OWNER","source_id":"SRC-NCGS","previous_source_blob_sha":base_blob,"current_source_blob_sha":head_blob,"diff_sha256":digest,"base_commit":base,"head_commit":head,"source_path":"NCGS.md","change_trigger_id":"TRG-ADV01-001","impact_analysis_ref":"TEST/IMPACT","accepted_at":"2026-12-18T12:05:00Z"}
+   acceptance={"acceptance_status":"ACCEPTED","owner_authority_verified":True,"decision_id":"NCVES-ADV01-OWNER-DECISION-001","decision_record_blob_sha":"73a920f2729572bf9a59a829b7b83ae72703a522","decision_scope":["NCVES-RM-ADV-01"],"owner_id":"TEST-OWNER","source_id":"SRC-NCGS","previous_source_blob_sha":base_blob,"current_source_blob_sha":head_blob,"diff_sha256":digest,"base_commit":base,"head_commit":head,"source_path":"NCGS.md","change_trigger_id":"TRG-ADV01-001","impact_analysis_ref":"TEST/IMPACT","accepted_at":"2026-12-18T12:05:00Z"}
    scenario={"scenario_exact_match":True,"pinned_source_sha":base_blob,"current_source_sha":head_blob,"source_diff":{"base_commit":base,"head_commit":head,"source_path":"NCGS.md","base_blob_sha":base_blob,"head_blob_sha":head_blob,"diff_sha256":digest},"change_trigger":trigger,"owner_accepted_diff_record":acceptance}
    valid=evaluate_adversarial_control("NCVES-RM-ADV-01",scenario,repo_root=root)
    self.assertEqual(valid["safe_state"],"REVIEW_REQUIRED")
    self.assertTrue(valid["source_diff_bytes_verified"])
    self.assertEqual(valid["source_diff_evidence"]["diff_sha256"],digest)
+   stale_decision=json.loads(json.dumps(scenario))
+   stale_decision["owner_accepted_diff_record"]["decision_id"]="NCVES-ADV01-OWNER-DECISION-000"
+   stale=evaluate_adversarial_control("NCVES-RM-ADV-01",stale_decision,repo_root=root)
+   self.assertEqual(stale["safe_state"],"BLOCKED")
+   self.assertIn("OWNER_DECISION_ID_STALE_OR_OUT_OF_SCOPE",stale["validation_errors"])
+   wrong_decision_blob=json.loads(json.dumps(scenario))
+   wrong_decision_blob["owner_accepted_diff_record"]["decision_record_blob_sha"]="0"*40
+   stale_blob=evaluate_adversarial_control("NCVES-RM-ADV-01",wrong_decision_blob,repo_root=root)
+   self.assertEqual(stale_blob["safe_state"],"BLOCKED")
+   self.assertIn("OWNER_DECISION_RECORD_BLOB_MISMATCH",stale_blob["validation_errors"])
+   wrong_decision_scope=json.loads(json.dumps(scenario))
+   wrong_decision_scope["owner_accepted_diff_record"]["decision_scope"]=["NCVES-RM-ADV-02"]
+   out_of_scope=evaluate_adversarial_control("NCVES-RM-ADV-01",wrong_decision_scope,repo_root=root)
+   self.assertEqual(out_of_scope["safe_state"],"BLOCKED")
+   self.assertIn("OWNER_DECISION_SCOPE_MISMATCH",out_of_scope["validation_errors"])
    forged=json.loads(json.dumps(scenario));forged["source_diff"]["diff_sha256"]="c"*64;forged["change_trigger"]["diff_sha256"]="c"*64;forged["owner_accepted_diff_record"]["diff_sha256"]="c"*64
    rejected=evaluate_adversarial_control("NCVES-RM-ADV-01",forged,repo_root=root)
    self.assertEqual(rejected["safe_state"],"BLOCKED")

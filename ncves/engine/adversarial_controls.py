@@ -143,7 +143,10 @@ def evaluate_adversarial_control(test_id,scenario,repo_root=None):
         else:
             if acceptance.get("acceptance_status")!="ACCEPTED":acceptance_errors.append("OWNER_DIFF_ACCEPTANCE_STATUS_NOT_ACCEPTED")
             if acceptance.get("owner_authority_verified") is not True:acceptance_errors.append("OWNER_AUTHORITY_NOT_VERIFIED")
-            if not isinstance(acceptance.get("decision_id"),str) or not acceptance.get("decision_id"):acceptance_errors.append("OWNER_DECISION_ID_MISSING")
+            if acceptance.get("decision_id")!="NCVES-ADV01-OWNER-DECISION-001":acceptance_errors.append("OWNER_DECISION_ID_STALE_OR_OUT_OF_SCOPE")
+            if acceptance.get("decision_record_blob_sha")!="73a920f2729572bf9a59a829b7b83ae72703a522":acceptance_errors.append("OWNER_DECISION_RECORD_BLOB_MISMATCH")
+            scope=acceptance.get("decision_scope")
+            if not isinstance(scope,list) or "NCVES-RM-ADV-01" not in scope:acceptance_errors.append("OWNER_DECISION_SCOPE_MISMATCH")
             if not isinstance(acceptance.get("owner_id"),str) or not acceptance.get("owner_id"):acceptance_errors.append("OWNER_ID_MISSING")
             if acceptance.get("source_id")!=trigger.get("source_id"):acceptance_errors.append("OWNER_DIFF_SOURCE_ID_MISMATCH")
             if acceptance.get("previous_source_blob_sha")!=pinned or acceptance.get("current_source_blob_sha")!=current:acceptance_errors.append("OWNER_DIFF_SOURCE_BLOB_MISMATCH")
