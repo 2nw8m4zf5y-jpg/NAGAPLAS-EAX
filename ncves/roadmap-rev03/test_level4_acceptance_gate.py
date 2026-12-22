@@ -188,9 +188,9 @@ class Level4AcceptanceGateTests(unittest.TestCase):
         self.assertEqual(
             self.manifest["predecessor"],
             {
-                "revision": "4.27",
+                "revision": "4.28",
                 "blob_sha": EXPECTED_PREDECESSOR_MANIFEST_BLOB,
-                "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.27.json",
+                "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.28.json",
             },
         )
         self.assertEqual([x["test_id"] for x in self.manifest["bindings"]], [x["test_id"] for x in self.predecessor_manifest["bindings"]])
