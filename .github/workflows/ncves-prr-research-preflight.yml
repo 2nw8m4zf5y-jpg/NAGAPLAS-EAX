@@ -12,6 +12,7 @@ on:
       - "ncves/research/prr/replay_249_engineering_reference.py"
       - "ncves/research/prr/reconstruct_ncgs_exact_excerpts.py"
       - "ncves/research/prr/verify_research_level2_fail_closed.py"
+      - "ncves/research/prr/verify_research_level3_fail_closed.py"
       - "ncves/research/prr/PRR_NCGS_EXACT_EXCERPT_RECONSTRUCTION_SCHEMA.json"
       - "ncves/research/prr/tests/test_ncgs_exact_excerpt_reconstruction.py"
 
@@ -128,9 +129,9 @@ jobs:
           --register ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json
           --fixture-authority-manifest ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FIXTURE_AUTHORITY_MANIFEST_v0.1.json
           --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_LEVEL2_REPLAY_REPORT_v0.1.json
-      - name: Verify Level-3 fail-closed and oracle boundaries across all 250 cases
+      - name: Assert Level-3 is blocked when Level-2 trust evidence is not issued
         run: >-
-          python ncves/roadmap-rev03/verify_level3_oracle_boundary.py
+          PYTHONPATH=. python -m ncves.research.prr.verify_research_level3_fail_closed
           --repo-root .
           --report ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json
           --manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.23.json
