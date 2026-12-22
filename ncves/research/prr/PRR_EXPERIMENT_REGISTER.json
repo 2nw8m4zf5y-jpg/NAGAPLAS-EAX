@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1.0",
   "registry_id": "native:sha256:3d6759a9d748aebabd5748186dfb03e868f02d8902bcbb39e4fa5888c5fe17bd",
-  "revision": "0.6.0",
+  "revision": "0.7.0",
   "experiments": [
     {
       "experiment_id": "native:sha256:f791fa959c118295cafd8a840ee37dda432be1fea3856fa1d59b4e82c2d82104",
@@ -205,6 +205,43 @@
       "result_sha256": "ae737d38ca17634bbe929af35fc9433c91e3d3d27f5bada703414e713f70912a",
       "status": "PASSED",
       "executed_at": "2026-12-22T14:30:20Z"
+    },
+    {
+      "experiment_id": "native:sha256:591734a2d13f06685656e99d5f7869b1ce10a8dbe1ae769677fcc954ac3aaa4b",
+      "identity": {
+        "source_authority_id": "AUTH-NCVES-EAX-RESEARCH",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "namespace_id": "ncves-research-record",
+        "object_type": "NCVES_RESEARCH_RECORD",
+        "scope": "PRR@0.1.0/EXPERIMENT",
+        "native_id": "PRR-EXP-0822f8d94c10b6e911d9877c2e8b37a96e7c892420d0b8139397c8de9c9051d3",
+        "native_identity_ref": "native:sha256:591734a2d13f06685656e99d5f7869b1ce10a8dbe1ae769677fcc954ac3aaa4b",
+        "registration_status": "PENDING_UITS_NAMESPACE_APPROVAL"
+      },
+      "hypothesis_id": "native:sha256:d696ae8647a997ab1d8158bc8c96e63496c597062e36ed50af3875c317a58983",
+      "source_commit_sha": "4b69da97803802c4c790e280365fb8fef8cf1ef2",
+      "changed_files": [
+        "ncves/research/prr/build_148_semantic_review_packet.py",
+        "ncves/research/prr/PRR_148_SEMANTIC_REVIEW_PACKET_SCHEMA.json",
+        "ncves/research/prr/tests/test_148_semantic_review_packet.py",
+        ".github/workflows/ncves-prr-research-preflight.yml"
+      ],
+      "execution_environment": "GitHub Actions ubuntu-latest; Python 3.14.11; exact-head non-normative research preflight; source-bound packet build from pinned NCGS, atomization, triage and reconstruction report",
+      "input_sha256": "7c9c541b99b7c2b66a3a32d1ad51de2eab6e0e7c8ebfe3cdfd53cb6d9d296279",
+      "expected_result": "148 unique semantic review cases (138 obligations and 10 principles), 281 unique atom records exactly once, 64 corrected excerpt records, zero unresolved mappings and zero independent verdicts.",
+      "actual_result": "PASS: 148/148 unique case records, 138 obligations, 10 principles, 281/281 unique atom records, 64 corrected excerpts, 0 unresolved mappings, 259 actor fields unspecified, 281 applicability statuses pending, 0 independent semantic verdicts. Draft 2020-12 schema and 5/5 packet regression tests passed.",
+      "log_refs": [
+        "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51086963879",
+        "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51086963879/job/157746603209"
+      ],
+      "artifact_refs": [
+        "GitHub Actions artifact 17560185103; ZIP SHA-256 65897341677638e9d0e643a50c99cd35d47994bd3c6bf62bc7949bd203f9584b",
+        "generated-preflight/NCVES_REV03_148_SEMANTIC_REVIEW_PACKET_v0.1.json; SHA-256 6c0c82dd5020aaf143342dec673f2851c29d7548d298f330f2bccfc2cf836bfd",
+        "ncves/research/prr/PRR_148_SEMANTIC_REVIEW_PACKET_EVIDENCE_v0.1.json; Git blob 6964cdd62c246c664e92d11bd9d10700ffed585a"
+      ],
+      "result_sha256": "6c0c82dd5020aaf143342dec673f2851c29d7548d298f330f2bccfc2cf836bfd",
+      "status": "PASSED",
+      "executed_at": "2026-12-22T14:49:54Z"
     }
   ]
 }
