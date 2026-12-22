@@ -16,13 +16,22 @@
 | Independent Auditor | Independent execution, semantic verdicts, trust review and finding lifecycle | Engineering cannot impersonate or pre-accept the Auditor |
 | Owner | Scope, owner decisions and final acceptance | No automatic acceptance or phase transition |
 
-## 2. Identity contract
+## 2. UITS identity contract
 
-PRR calls the existing `ncves.uits.core.native_identity_ref()` function. Its primary IDs are UITS qualified native references (`native:sha256:<64 hex>`), not PRR counters or a second sequence allocator.
+PRR calls the existing `ncves.uits.core.native_identity_ref()` function. Every PRR ID is a UITS-native reference (`native:sha256:<64 hex>`); PRR has no separate counter or ID allocator.
 
-The proposed UITS namespace `ncves-research-record`, authority `AUTH-NCVES-EAX-RESEARCH`, and object types are **not present in the pinned UITS namespace catalogue**. They are candidate metadata only. Every PRR identity therefore carries `PENDING_UITS_NAMESPACE_APPROVAL`. PRR does not call `UITSStore.allocate()`, does not allocate PROD IDs, and does not register source identities until the owner-approved namespace and source-authority records are added to UITS through its controlled revision process.
+UITS validation was inspected directly. Its current validator binds each `namespace_id` to exactly one `object_type` and rejects mismatches. Therefore PRR uses one proposed namespace/object type pair:
 
-The native identity reference is deterministic and UITS-derived; pending namespace registration is an explicit limitation, not hidden activation.
+- Namespace: `ncves-research-record`
+- Object type: `NCVES_RESEARCH_RECORD`
+- Proposed executable native-ID pattern: `^PRR-REC-[0-9a-f]{64}$`
+- Typed scopes: `PRR@0.1.0/{RECORD_KIND}` (REGISTRY, METHOD, BLOCKER, DECISION, HYPOTHESIS, EXPERIMENT, EVIDENCE and future approved kinds).
+
+The record kind and natural key are deterministically hashed into the native ID. Scope separates record classes while preserving UITS's one-object-type-per-namespace invariant.
+
+The proposed source authority `AUTH-NCVES-EAX-RESEARCH` and namespace are **not present in the pinned UITS authority/namespace catalogues**. Those catalogues remain `PROPOSED_NOT_APPROVED`; descriptive namespace patterns are not executable registration rules. PRR IDs therefore carry `PENDING_UITS_NAMESPACE_APPROVAL`. PRR does not call `UITSStore.register_native()`, does not allocate TEST or PROD IDs, and does not register source identities until the Owner approves a controlled UITS source revision.
+
+The deterministic reference is UITS-derived; pending namespace registration is explicit and must not be represented as active UITS registration.
 
 ## 3. Data and evidence model
 

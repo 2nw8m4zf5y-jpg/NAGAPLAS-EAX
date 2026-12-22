@@ -22,6 +22,7 @@ REGISTRY_FILES = {
     "experiment_register": ("PRR_EXPERIMENT_REGISTER.json", "experimentRegister"),
 }
 UITS_NAMESPACE_CANDIDATE = "ncves-research-record"
+UITS_OBJECT_TYPE = "NCVES_RESEARCH_RECORD"
 UITS_AUTHORITY_CANDIDATE = "AUTH-NCVES-EAX-RESEARCH"
 REPOSITORY = "2nw8m4zf5y-jpg/NAGAPLAS-EAX"
 SCOPE = "PRR@0.1.0"
@@ -46,14 +47,16 @@ def token_set(value: str) -> set[str]:
     return {token for token in normalize_text(value).split() if len(token) > 2}
 
 
-def build_uits_identity(object_type: str, native_id: str) -> dict[str, Any]:
-    """Build a deterministic UITS-native reference; registration remains gated."""
+def build_uits_identity(record_kind: str, natural_key: str) -> dict[str, Any]:
+    """Build a UITS-native identity using one namespace/object_type and a typed scope."""
+    scope = f"{SCOPE}/{record_kind}"
+    native_id = "PRR-REC-" + sha256(canonical_bytes({"record_kind": record_kind, "natural_key": natural_key}))
     key = {
         "source_authority_id": UITS_AUTHORITY_CANDIDATE,
         "repository": REPOSITORY,
         "namespace_id": UITS_NAMESPACE_CANDIDATE,
-        "object_type": object_type,
-        "scope": SCOPE,
+        "object_type": UITS_OBJECT_TYPE,
+        "scope": scope,
         "native_id": native_id,
     }
     return {
@@ -129,7 +132,7 @@ def detect_duplicate(candidate: dict[str, Any], existing: list[dict[str, Any]], 
 
 
 def make_hypothesis_identity(native_id: str) -> dict[str, Any]:
-    return build_uits_identity("NCVES_RESEARCH_HYPOTHESIS", native_id)
+    return build_uits_identity("HYPOTHESIS", native_id)
 
 
 def _require_uits_ref(value: str, field: str) -> None:
@@ -244,7 +247,7 @@ def build_experiment_record(*, hypothesis_id: str, source_commit_sha: str, chang
         "hypothesis_id": hypothesis_id, "source_commit_sha": source_commit_sha,
         "input_sha256": input_sha256, "result_sha256": result_sha256,
     }))
-    identity = build_uits_identity("NCVES_RESEARCH_EXPERIMENT", native_id)
+    identity = build_uits_identity("EXPERIMENT", native_id)
     return {
         "experiment_id": identity["native_identity_ref"], "identity": identity,
         "hypothesis_id": hypothesis_id, "source_commit_sha": source_commit_sha,
@@ -265,7 +268,7 @@ def build_evidence_record(*, kind: str, repository: str, ref: str, commit_sha: s
         "repository": repository, "ref": ref, "commit_sha": commit_sha,
         "path": path, "blob_sha": blob_sha, "sha256": evidence_sha256,
     }))
-    identity = build_uits_identity("NCVES_RESEARCH_EVIDENCE", native_id)
+    identity = build_uits_identity("EVIDENCE", native_id)
     return {
         "evidence_id": identity["native_identity_ref"], "identity": identity,
         "kind": kind, "repository": repository, "ref": ref, "commit_sha": commit_sha,
@@ -326,23 +329,23 @@ def validate_directory(root: str | Path = ROOT) -> tuple[dict[str, Any], list[st
         return data, sorted(set(errors))
 
     registry_identity_expectations = (
-        ("master_registry", "registry_id", "NCVES_PRR_REGISTRY", "PRR_MASTER_REGISTRY"),
-        ("method_catalog", "catalog_id", "NCVES_PRR_REGISTRY", "PRR_METHOD_CATALOG"),
-        ("research_state", "state_id", "NCVES_PRR_REGISTRY", "PRR_RESEARCH_STATE"),
-        ("duplicate_index", "index_id", "NCVES_PRR_REGISTRY", "PRR_DUPLICATE_INDEX"),
-        ("evidence_ledger", "registry_id", "NCVES_PRR_REGISTRY", "PRR_EVIDENCE_LEDGER"),
-        ("experiment_register", "registry_id", "NCVES_PRR_REGISTRY", "PRR_EXPERIMENT_REGISTER"),
+        ("master_registry", "registry_id", "PRR_MASTER_REGISTRY"),
+        ("method_catalog", "catalog_id", "PRR_METHOD_CATALOG"),
+        ("research_state", "state_id", "PRR_RESEARCH_STATE"),
+        ("duplicate_index", "index_id", "PRR_DUPLICATE_INDEX"),
+        ("evidence_ledger", "registry_id", "PRR_EVIDENCE_LEDGER"),
+        ("experiment_register", "registry_id", "PRR_EXPERIMENT_REGISTER"),
     )
-    for key, field, object_type, native_id in registry_identity_expectations:
-        expected_ref = build_uits_identity(object_type, native_id)["native_identity_ref"]
+    for key, field, natural_key in registry_identity_expectations:
+        expected_ref = build_uits_identity("REGISTRY", natural_key)["native_identity_ref"]
         if data[key][field] != expected_ref:
             errors.append(f"REGISTRY_ID_NOT_UITS_DERIVED:{key}:{field}")
     for method in data["method_catalog"]["methods"]:
-        expected_ref = build_uits_identity("NCVES_PRR_METHOD", method["native_id"])["native_identity_ref"]
+        expected_ref = build_uits_identity("METHOD", method["natural_key"])["native_identity_ref"]
         if method["method_id"] != expected_ref:
-            errors.append(f"METHOD_ID_NOT_UITS_DERIVED:{method['native_id']}")
+            errors.append(f"METHOD_ID_NOT_UITS_DERIVED:{method['natural_key']}")
     for blocker in data["research_state"]["blockers"]:
-        expected_ref = build_uits_identity("NCVES_PRR_BLOCKER", blocker["source_native_id"])["native_identity_ref"]
+        expected_ref = build_uits_identity("BLOCKER", blocker["source_native_id"])["native_identity_ref"]
         if blocker["blocker_id"] != expected_ref:
             errors.append(f"BLOCKER_ID_NOT_UITS_DERIVED:{blocker['source_native_id']}")
 

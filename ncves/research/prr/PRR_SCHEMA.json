@@ -617,7 +617,7 @@
           "const": "0.1.0"
         },
         "registry_id": {
-          "const": "native:sha256:a236d44e69b3b486be827e5c64f9338d511afff23b07b83dc85f13eee93ff6b4"
+          "const": "native:sha256:725ceaed82f8ed6c549374202e39693f1d5839b22f5ea76c13f70d081b4084ec"
         },
         "revision": {
           "type": "string",
@@ -651,7 +651,7 @@
           "const": "0.1.0"
         },
         "registry_id": {
-          "const": "native:sha256:9921a11b05f3b5c1a50d972f0dab73d6ec85c5483f6490be3aed9d649f00ffb8"
+          "const": "native:sha256:3d6759a9d748aebabd5748186dfb03e868f02d8902bcbb39e4fa5888c5fe17bd"
         },
         "revision": {
           "type": "string",
@@ -679,7 +679,7 @@
           "const": "0.1.0"
         },
         "registry_id": {
-          "const": "native:sha256:6e6382e14c9ecd2c74456b62b3cb7445913fa8847f519e951d852fa857c2f5a2"
+          "const": "native:sha256:6b55f87817b9d749209146bad262c4676199ec773c605d94821855cf8e2d510b"
         },
         "revision": {
           "type": "string",
@@ -707,7 +707,7 @@
           "const": "0.1.0"
         },
         "catalog_id": {
-          "const": "native:sha256:ca36626e832e571733d1dd10557f310034887cf5f1f4238b0c867146218bf9ac"
+          "const": "native:sha256:9b4427235095e6b6909ff79ea5caa1168393187cc0aac6684c33d770669bb633"
         },
         "revision": {
           "type": "string",
@@ -776,7 +776,7 @@
           "const": "0.1.0"
         },
         "state_id": {
-          "const": "native:sha256:1be15574d9651529e23c450e39d644452c1ea4843e0065aebba5f0a877e24255"
+          "const": "native:sha256:0f8ab442e1b7d7960f763ddb1aa239c0ea619403f7b0bd675979e197c5b3def4"
         },
         "revision": {
           "type": "string",
@@ -862,7 +862,7 @@
           "const": "0.1.0"
         },
         "index_id": {
-          "const": "native:sha256:df9e42f53d7c10de78d5c8ace4d603efb6417905ca687cfb1d4d6145c68d723d"
+          "const": "native:sha256:b9c7945eeb5f40765e93e64939a5208af277e2b6b23d4783c101b8a376fcb736"
         },
         "revision": {
           "type": "string",

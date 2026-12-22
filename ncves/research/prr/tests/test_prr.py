@@ -67,10 +67,21 @@ class PRRTests(unittest.TestCase):
         self.assertEqual(validate_schema_meta(), [])
 
     def test_uits_identity_uses_existing_uits_primitive(self):
-        identity = make_hypothesis_identity("PRR-HYP-" + "a" * 64)
+        identity = make_hypothesis_identity("sample-hypothesis")
         self.assertEqual(identity["native_identity_ref"], native_identity_ref(identity))
         self.assertEqual(identity["registration_status"], "PENDING_UITS_NAMESPACE_APPROVAL")
         self.assertEqual(identity["namespace_id"], "ncves-research-record")
+        self.assertEqual(identity["object_type"], "NCVES_RESEARCH_RECORD")
+        self.assertEqual(identity["scope"], "PRR@0.1.0/HYPOTHESIS")
+        self.assertRegex(identity["native_id"], r"^PRR-REC-[0-9a-f]{64}$")
+
+    def test_one_uits_namespace_uses_one_object_type_and_distinct_scopes(self):
+        hypothesis = make_hypothesis_identity("same-natural-key")
+        experiment = build_uits_identity("EXPERIMENT", "same-natural-key")
+        self.assertEqual(hypothesis["namespace_id"], experiment["namespace_id"])
+        self.assertEqual(hypothesis["object_type"], experiment["object_type"])
+        self.assertNotEqual(hypothesis["scope"], experiment["scope"])
+        self.assertNotEqual(hypothesis["native_identity_ref"], experiment["native_identity_ref"])
 
     def test_hypothesis_builder_emits_complete_uits_native_record(self):
         item = complete_hypothesis()
