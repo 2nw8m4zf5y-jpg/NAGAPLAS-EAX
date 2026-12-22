@@ -60,6 +60,15 @@ def reconstruct_excerpt(old_excerpt: str, source_line: str) -> tuple[str, int]:
             raw_end += len(wrapper)
             break
 
+    first_alnum = next((i for i, char in enumerate(old_excerpt) if char.isalnum()), None)
+    last_alnum = next((i for i in range(len(old_excerpt)-1, -1, -1) if old_excerpt[i].isalnum()), None)
+    prefix = old_excerpt[:first_alnum] if first_alnum is not None else ""
+    suffix = old_excerpt[last_alnum + 1:] if last_alnum is not None else ""
+    if prefix and raw_start >= len(prefix) and source_line[raw_start-len(prefix):raw_start] == prefix:
+        raw_start -= len(prefix)
+    if suffix and source_line[raw_end:raw_end+len(suffix)] == suffix:
+        raw_end += len(suffix)
+
     restored = source_line[raw_start:raw_end]
     if normalized_with_offsets(restored)[0] != needle:
         raise ValueError("RESTORED_EXCERPT_NORMALIZATION_MISMATCH")
