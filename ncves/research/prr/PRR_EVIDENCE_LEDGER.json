@@ -1,6 +1,31 @@
 {
   "schema_version": "0.1.0",
   "registry_id": "native:sha256:6b55f87817b9d749209146bad262c4676199ec773c605d94821855cf8e2d510b",
-  "revision": "0.1.0",
-  "records": []
+  "revision": "0.2.0",
+  "records": [
+    {
+      "evidence_id": "native:sha256:42566fc2e914bb9dad2fca7d13bc7f059fb34edb87d71ed14904c8a013660311",
+      "identity": {
+        "source_authority_id": "AUTH-NCVES-EAX-RESEARCH",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "namespace_id": "ncves-research-record",
+        "object_type": "NCVES_RESEARCH_RECORD",
+        "scope": "PRR@0.1.0/EVIDENCE",
+        "native_id": "PRR-REC-48821f05f0abb510370cb3b1eed0306b5b8a3a1d5bcea949fdac61c8fc4695b1",
+        "native_identity_ref": "native:sha256:42566fc2e914bb9dad2fca7d13bc7f059fb34edb87d71ed14904c8a013660311",
+        "registration_status": "PENDING_UITS_NAMESPACE_APPROVAL"
+      },
+      "kind": "CI_EXPERIMENT_RESULT",
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "ref": "research/ncves-prr-history-import-20261222",
+      "commit_sha": "845930cf6bf536ade9264bda1b4524f49371bc83",
+      "path": "ncves/research/prr/PRR_EXPERIMENT_RESULT_DEP01_CONCURRENT_WRITERS_001.json",
+      "blob_sha": "49defb026d6b554c9287aef10d0cf1e67c45d2b6",
+      "sha256": "867957d59947119c6a9708ce1c5bf563ced571535dd907896edd821d66a826a8",
+      "source_version": "PRR_EXPERIMENT_RESULT_DEP01_CONCURRENT_WRITERS_001",
+      "claim": "Engineering CI experiment result: 20/20 concurrent SQLite snapshot writes and exact readbacks passed; runner-local only.",
+      "independence_status": "ENGINEERING",
+      "captured_at": "2026-12-22T13:10:33Z"
+    }
+  ]
 }
