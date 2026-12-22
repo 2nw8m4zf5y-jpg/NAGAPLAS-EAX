@@ -159,7 +159,7 @@ class UITSCoreTests(unittest.TestCase):
         fixture_root=Path(__file__).parent/"fixtures"/"documents-registry-snapshot-20261222"
         root=fixture_root/"registry"
         manifest=json.loads((fixture_root/"source_manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["commit_sha"],"8b8b30d21953ba09507984d77fdb70b690b41a8f")
+        self.assertEqual(manifest["commit_sha"],"8de43ebe060ec3a2bcf4ab059b2b78bd7439d93c")
         for name, binding in manifest["files"].items():
             data=(root/name).read_bytes()
             git_blob=hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()

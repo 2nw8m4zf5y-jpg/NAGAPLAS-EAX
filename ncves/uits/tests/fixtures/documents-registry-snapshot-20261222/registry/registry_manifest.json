@@ -44,6 +44,6 @@
     "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
     "branch": "engineering/ncves-uits-core-registry-20261222",
     "module": "ncves/uits/",
-    "status": "IMPLEMENTED_IN_FEATURE_BRANCH_PENDING_FINAL_CI_AND_AUDIT"
+    "status": "IMPLEMENTED_IN_FEATURE_BRANCH_AUDIT_PENDING"
   }
 }
