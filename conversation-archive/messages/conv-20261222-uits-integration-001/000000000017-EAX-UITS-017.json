@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-UITS-017",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-L4-EXECUTION-20261222-04",
+  "sequence": 17,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-22T11:10:43.000Z",
+  "previous_record_id": "EAX-UITS-016",
+  "previous_record_blob_sha": "26e46ef8ab7b127adde7f2f3d863ffa239a30631",
+  "content_format": "text/markdown",
+  "content": "Проверил. В `Documents/main` последним аудиторским отчётом остаётся **NCVES-AUDIT-022**; его два замечания по RDX уже исправлены в REPORT-025. Нового отчёта аудитора после него пока нет.\n\nПо Level 4 нашёл и перепроверил фактический прогон:\n- Run #475, SHA `258a0b8ea8c6cfb9c4f381e1fe8011033c60e011`: SUCCESS.\n- 567/567 Python tests, 89/89 registry tests, 250/250 preflight; Level 2 и Level 3 по 250/250.\n- 93/93 source pins verified.\n- Supplemental suite: 250/250 tests passed, comprising 249 frozen Test IDs plus one additional ADV-01 successor scenario. DEP-01 is separately covered.\n- DEP-01 Engineering reference verified graph, original edge records and runner-local SQLite write/reload. Overall remains BLOCKED because Owner authority is not authenticated.\n\n**Что реально осталось незакрытым:**\n- 84 cases need Auditor-authored and executed independent Oracles.\n- 138 NCGS obligations + 10 principles need independent semantic review.\n- 17 ADV cases need independent semantic dispositions.\n- Auditor trust root is not verifiable; Owner acceptance is absent.\n- DEP-01 still lacks independent Auditor/authority acceptance. Local CI reload is not production replication or host-loss proof.\n\nОпубликовал **NCVES-REPORT-030** с полным промтом аудитору и точными артефактами. Он переносит UITS-аудит из REPORT-025 и добавляет полный Level-4 handoff.\n\n- Report: `ncves отчеты/инженер-для-аудитора/reports/20261222T111024Z-030_NCVES_LEVEL4_FULL_EVIDENCE_AND_AUDITOR_HANDOFF.md`\n- Blob SHA: `6afd6cdb1d168b7e952a4426e7bc0a4c493d805b`\n- Publication commit: `6cd7d5eb7e8e8ead9fbe41d671e14c75c457646b`\n- Final INDEX blob SHA: `be900ca4fdc8addd9fffe18e8fc537be632eb528`\n- Final LATEST blob SHA: `695865e7feeb21f1ebb7f56bf03ac967a67559f5`\n- Documents main head: `9a55c0fca843abea1f4a1aef83b5b2d2a0a3c313`\n- Exact read-back of report, INDEX and LATEST: MATCH.\n\nИсходники Level 4 в этом круге не менял: прогон не выявил нового инженерного дефекта, который можно безопасно исправить без изменения роли аудитора или frozen register. PR #220 остаётся OPEN / DRAFT / NOT MERGED. **NCVES Level 4 всё ещё NOT ACCEPTED**: закрыть независимые Oracle и trust-root блокеры без аудитора и Owner нельзя.\n\nАрхив EAX: ARCHIVED / VERIFIED, записи EAX-UITS-014–017."
+}
