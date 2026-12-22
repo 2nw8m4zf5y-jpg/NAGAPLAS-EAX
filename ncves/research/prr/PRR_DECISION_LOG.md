@@ -57,3 +57,15 @@ Each native ID is derived from the record kind and its natural key. UITS remains
 ### Activation gate
 
 The proposed source authority `AUTH-NCVES-EAX-RESEARCH` and namespace are absent from the pinned UITS authority/namespace catalogues, which remain `PROPOSED_NOT_APPROVED`. No `UITSStore.register_native()`, TEST allocation or PROD allocation is enabled. Registration requires a separately approved UITS source revision and exact source bindings.
+
+
+## native:sha256:4f7c4c6b67a79f3b4a1f2c7a6a1e5d90f0f3f6c2c9b8a7d6e5f4c3b2a1908e7d — First DEP-01 concurrency experiment
+
+- **Status:** ENGINEERING-SUPPORTED / INDEPENDENT REVIEW PENDING.
+- **Hypothesis ID:** `native:sha256:c56da8cc5cb0778e5b4ee5705f21dba93e1bfc2ff3cdd72154dc0d839cf1752f`.
+- **Experiment ID:** `native:sha256:f791fa959c118295cafd8a840ee37dda432be1fea3856fa1d59b4e82c2d82104`.
+- **Decision:** Register the concurrent-writer hypothesis as supported by bounded Engineering CI evidence only.
+- **Observed result:** 10 rounds × 2 concurrent writer processes; 20/20 writes and 20/20 exact readbacks passed.
+- **Evidence:** Workflow Run `51065774731`, Job `157673371502`, exact test source commit `1113768b9c7b049ee6660abfa6f4bdf8328eecff`; result SHA-256 `867957d59947119c6a9708ce1c5bf563ced571535dd907896edd821d66a826a8`.
+- **Constraint:** This result is runner-local. It does not prove host-loss durability, production replication, independent Auditor acceptance or Level-4 closure. Auditor verdict remains PENDING; Owner acceptance is NOT_REQUESTED.
+- **Rejected interpretation:** A green concurrency test is not a production persistence guarantee and cannot close DEP-01.
