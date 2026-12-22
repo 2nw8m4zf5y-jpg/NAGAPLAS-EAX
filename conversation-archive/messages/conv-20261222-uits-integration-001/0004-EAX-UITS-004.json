@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-UITS-004",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-CORE-REGISTRY-20261222-01",
+  "sequence": 4,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-22T05:33:00Z",
+  "previous_record_id": "EAX-UITS-003",
+  "previous_record_blob_sha": "914980b17cf1463eb0a8e496191b2541839813a1",
+  "content_format": "text/markdown",
+  "content": "# NCVES Core Registry Rev0.1\n\n<badge color=\"success\">Файлы синхронизированы и прочитаны обратно</badge>\n\nСоздан пакет **NCVES Core Registry Rev0.1** в репозитории Documents:\n\n`дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/`\n\n**15 файлов:**\n- `README.md`, `registry_manifest.json`, `INDEX.json`, `GIT_BLOB_SHA_INDEX.json`\n- `namespace_catalogue.json`, `source_authority_registry.json`, `source_snapshot_registry.json`\n- `native_identity_registry.json`, `uits_identity_registry.json`\n- `identity_mapping_registry.json`, `relationship_registry.json`, `revision_binding_registry.json`\n- `event_log.jsonl`, `registry_schemas.json`, `VALIDATION_AND_SYNC.md`\n\n**Содержимое реестра**\n- Каталог 13 существующих пространств идентификаторов.\n- 6 записей об источниках полномочий.\n- 3 набора точных исходных снимков с commit/blob-привязками.\n- 5 JSON Schema в общем пакете схем.\n- Пять рабочих коллекций созданы пустыми: native identities, UITS identities, mappings, relationships и revision bindings.\n- Выделение production UITS ID, автоматическое сопоставление и запись в исходные системы выключены.\n\n**Проверка синхронизации**\n- Все 14 файлов, перечисленных в SHA-индексе, повторно получены из GitHub.\n- **14/14 Git blob SHA совпали.**\n- Все JSON-файлы успешно разобраны.\n- `INDEX.json` включает все 15 файлов; SHA-индекс исключает только собственный файл, чтобы не создавать циклическую ссылку.\n- Финальный HEAD ветки Documents: `ed60384fd6f488e95ebe048b9c6045625906f1ab`.\n\nВетка: `roadmaps/uits-identity-traceability-20261222`. Изменения опубликованы одним базовым пакетом и двумя синхронизирующими коммитами. Default branch, EAX, Bimob, NCGS, Frozen Master Test Register, ICM-001 и записи Level 4 не изменялись.\n\n**Ограничения:** JSON parse проверен, но полная проверка JSON Schema по метасхеме и семантическая межреестровая валидация ещё не запускались. Код `ncves/uits/`, allocator, база данных и read-only pilot не реализованы. Независимый аудит и одобрение владельца не получены. Реестр остаётся `BOOTSTRAP_EMPTY / NOT APPROVED / NOT ACTIVE`; это не меняет статус NCVES Level 4."
+}
