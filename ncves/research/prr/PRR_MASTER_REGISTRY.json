@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1.0",
   "registry_id": "native:sha256:725ceaed82f8ed6c549374202e39693f1d5839b22f5ea76c13f70d081b4084ec",
-  "revision": "0.2.0",
+  "revision": "0.3.0",
   "status": "RESEARCH_ONLY_NOT_ACTIVE",
   "identity_system": "UITS",
   "hypotheses": [
@@ -124,6 +124,117 @@
       "rejection_reason": null,
       "next_action": "Seek independent reproduction on a separately controlled environment; do not treat runner-local concurrency as production durability.",
       "created_at": "2026-12-22T13:10:33Z"
+    },
+    {
+      "hypothesis_id": "native:sha256:1a8721db6811bc7c3bbf0faecbe0c8fd58e962ffbbca208e9251556fd0ea0283",
+      "identity": {
+        "source_authority_id": "AUTH-NCVES-EAX-RESEARCH",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "namespace_id": "ncves-research-record",
+        "object_type": "NCVES_RESEARCH_RECORD",
+        "scope": "PRR@0.1.0/HYPOTHESIS",
+        "native_id": "PRR-REC-9114af4bf3a03dab7309d5e5b099eafbef745df6192abb46daf753058e49d56e",
+        "native_identity_ref": "native:sha256:1a8721db6811bc7c3bbf0faecbe0c8fd58e962ffbbca208e9251556fd0ea0283",
+        "registration_status": "PENDING_UITS_NAMESPACE_APPROVAL"
+      },
+      "problem_id": "native:sha256:b4aede75688d863e6ea1ddf3a90d6308d4b5e9d4cfda869c8bcfe6d055c642d6",
+      "blocker_id": "native:sha256:db14ca254899a8218e9394c283b3799c75d33a315d37880b4da9526d5be73399",
+      "function_ids": [],
+      "requirement_ids": [],
+      "contract_ids": [],
+      "test_ids": [],
+      "evidence_ids": [
+        "native:sha256:b94757dc36b5f56062a7d53886b0d337a3f956105cf0f5e73af4581af032a686"
+      ],
+      "experiment_ids": [
+        "native:sha256:9ed5a630db613d842bfd2a8b55ca1ad76cfd6b500723f5c09eddad9eaabc76f8"
+      ],
+      "auditor_report_ids": [],
+      "research_batch_id": "native:sha256:dbdd2fda726b6cac9fc0efa9d8364d4ebbd012cd05e546a533102f57cfce0e07",
+      "solution_family": "SQLITE_COMMIT_CRASH_RECOVERY",
+      "hypothesis_title": "Committed DEP-01 snapshots survive abrupt process exit before explicit fsync",
+      "hypothesis_description": "SQLite synchronous FULL should leave a committed graph snapshot recoverable by a fresh reader when the writer process terminates immediately after COMMIT and connection close but before the store's explicit post-commit file fsync.",
+      "proposed_mechanism": "Terminate the writer process with os._exit immediately after SQLite COMMIT and connection close but before the explicit post-commit file fsync, then open a separate reader and verify the exact committed graph snapshot and digest.",
+      "assumptions": [
+        "The injected exit occurs only after SQLite COMMIT and connection.close return.",
+        "The experiment uses the GitHub Actions runner filesystem and does not simulate power loss or kernel crash.",
+        "The graph_id and relation_id are unique per round."
+      ],
+      "expected_observable_result": "After abrupt process termination at the post-commit pre-fsync boundary, each committed graph snapshot remains readable and byte-exact in a fresh reader across ten independent rounds.",
+      "falsification_criteria": [
+        "Any process fails to terminate at the injected boundary with the expected exit code.",
+        "The database is missing or fails SQLite integrity checks after process termination.",
+        "The graph snapshot is missing after restart.",
+        "Any readback record or payload digest differs from the committed input."
+      ],
+      "required_oracle": "A separate reader process must reopen the committed database and independently compare the exact records and payload digest with the pre-commit input. Auditor must separately reproduce before any independent verdict.",
+      "required_test_cases": [
+        "test_committed_snapshot_survives_process_exit_before_post_commit_fsync"
+      ],
+      "evidence_requirements": [
+        "Exact workflow run and job IDs",
+        "Exact source commit SHA and test-file Git blob SHA",
+        "Expected injected process exit code 73 in every round",
+        "Exact readback of all committed records",
+        "Result summary SHA-256"
+      ],
+      "source_references": [
+        {
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "ref": "engineering/ncves-audit020-adv01-owner-binding-20261222",
+          "commit_sha": "258a0b8ea8c6cfb9c4f381e1fe8011033c60e011",
+          "path": "ncves/engine/dependency_store.py",
+          "blob_sha": "066841fab01b7864fb0688224fd5142349fd6605"
+        },
+        {
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "ref": "research/ncves-prr-history-import-20261222",
+          "commit_sha": "15c6deb9f66af45e37d1d0b209c6efa84e90d84d",
+          "path": "ncves/research/prr/tests/test_dep01_concurrent_writer_hypothesis.py",
+          "blob_sha": "d33dd661c63487557a504bd2e2e9b67e8d368894"
+        },
+        {
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "ref": "engineering/ncves-audit020-adv01-owner-binding-20261222",
+          "commit_sha": "258a0b8ea8c6cfb9c4f381e1fe8011033c60e011",
+          "path": "ncves/roadmap-rev03/test_dep01_persistence.py",
+          "blob_sha": "72b33be4064a7e78e588f55e352d73f40d0ca81b"
+        }
+      ],
+      "dependency_ids": [],
+      "duplicate_fingerprint": "d129947d845426972923f9755db4400267118ba25f1537b0a4c2d01da41c28ce",
+      "previous_attempt_ids": [],
+      "confidence_assessment": {
+        "level": "MEDIUM",
+        "rationale": "The implementation configures SQLite synchronous FULL, and a distinct sequential writer/reader test exists. The crash boundary before explicit post-commit fsync has not previously been tested."
+      },
+      "evidence_strength": "MODERATE",
+      "feasibility_assessment": {
+        "status": "FEASIBLE",
+        "rationale": "Bounded subprocess experiment can deterministically terminate at the post-commit fsync hook and use a separate reader."
+      },
+      "regression_risk": "LOW",
+      "contract_compatibility": "PENDING_REVIEW",
+      "experiment_status": "EXECUTED",
+      "measured_result": {
+        "rounds": 10,
+        "successful_crash_injections": 10,
+        "exact_readbacks": 10,
+        "failed_readbacks": 0,
+        "result": "PASS",
+        "scope_limit": "Process termination after SQLite COMMIT on a GitHub Actions runner only. Does not simulate kernel crash, power loss, storage-controller cache loss, host loss, replication or production durability."
+      },
+      "evidence_sha256": "7bc2eab4ecc125d87c67807b9eeb4b848d5a41b129f7f749dffb9b5a4273cfb6",
+      "implementation_sha": "15c6deb9f66af45e37d1d0b209c6efa84e90d84d",
+      "status": "SUPPORTED",
+      "independent_verdict": {
+        "status": "PENDING",
+        "auditor_report_id": null
+      },
+      "owner_acceptance": "NOT_REQUESTED",
+      "rejection_reason": null,
+      "next_action": "Run kernel/storage crash and production recovery tests only in an explicitly authorized durable environment; obtain independent Auditor reproduction. Do not equate process termination with host-loss durability.",
+      "created_at": "2026-12-22T13:16:22Z"
     }
   ]
 }
