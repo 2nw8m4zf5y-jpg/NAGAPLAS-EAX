@@ -45,10 +45,12 @@ def write_registry(root: Path, bundle):
         "identity_mapping_registry.json":{"records":r["mappings"]},
         "relationship_registry.json":{"records":r["relationships"]},
         "revision_binding_registry.json":{"records":r["revision_bindings"]},
+        "registry_schemas.json":{"schema_version":"0.1.0","draft":"2020-12","schemas":{"fixture":{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"urn:nagaplas:test:fixture:0.1.0","type":"object"}}},
     }
     root.mkdir(parents=True,exist_ok=True)
     for name,value in wrappers.items():
         (root/name).write_text(json.dumps(value,sort_keys=True,indent=2)+"\n",encoding="utf-8")
+    (root/"registry_schemas.json").write_text(json.dumps(wrappers["registry_schemas.json"],sort_keys=True,indent=2)+"\n",encoding="utf-8")
     (root/"event_log.jsonl").write_text("".join(json.dumps(e,sort_keys=True)+"\n" for e in r["events"]),encoding="utf-8")
 
 

@@ -289,6 +289,10 @@ class UITSStore:
 
     def close(self): self.db.close()
 
+    def __enter__(self): return self
+
+    def __exit__(self, *_): self.close()
+
     def register_native(self, record: dict[str, Any]) -> str:
         key = native_identity_key(record)
         ref = native_identity_ref(record)
