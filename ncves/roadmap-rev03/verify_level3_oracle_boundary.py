@@ -233,7 +233,7 @@ def active_ac_crosswalk_method_count(repo_root: Path, manifest: dict[str, Any]) 
         return None, ["active manifest execution-configuration source pins are missing"]
     candidates = []
     for relative, expected_sha in pins.items():
-        match = re.search(r"NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v(\\d+)\\.(\\d+)\\.json$", relative)
+        match = re.search(r"NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v(\d+)\.(\d+)\.json$", relative)
         if match:
             candidates.append(((int(match.group(1)), int(match.group(2))), relative, expected_sha))
     if not candidates:
