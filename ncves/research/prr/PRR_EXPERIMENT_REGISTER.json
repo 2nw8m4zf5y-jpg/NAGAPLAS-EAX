@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1.0",
   "registry_id": "native:sha256:3d6759a9d748aebabd5748186dfb03e868f02d8902bcbb39e4fa5888c5fe17bd",
-  "revision": "0.3.0",
+  "revision": "0.4.0",
   "experiments": [
     {
       "experiment_id": "native:sha256:f791fa959c118295cafd8a840ee37dda432be1fea3856fa1d59b4e82c2d82104",
@@ -66,6 +66,38 @@
       "result_sha256": "7bc2eab4ecc125d87c67807b9eeb4b848d5a41b129f7f749dffb9b5a4273cfb6",
       "status": "PASSED",
       "executed_at": "2026-12-22T13:16:22Z"
+    },
+    {
+      "experiment_id": "native:sha256:f74d04ca0b196fe950370d8c27e801b9c20e1291971f30c16dcbff01ee02a881",
+      "identity": {
+        "source_authority_id": "AUTH-NCVES-EAX-RESEARCH",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "namespace_id": "ncves-research-record",
+        "object_type": "NCVES_RESEARCH_RECORD",
+        "scope": "PRR@0.1.0/EXPERIMENT",
+        "native_id": "PRR-REC-dbcfe2b4c876176660f212026296858cc34b8256c7059b69d94bb00553a79064",
+        "native_identity_ref": "native:sha256:f74d04ca0b196fe950370d8c27e801b9c20e1291971f30c16dcbff01ee02a881",
+        "registration_status": "PENDING_UITS_NAMESPACE_APPROVAL"
+      },
+      "hypothesis_id": "native:sha256:c56da8cc5cb0778e5b4ee5705f21dba93e1bfc2ff3cdd72154dc0d839cf1752f",
+      "source_commit_sha": "708b6b6ab950722c87099115c92a35e204d48a61",
+      "changed_files": [
+        "ncves/research/prr/tests/test_dep01_concurrent_writer_hypothesis.py"
+      ],
+      "execution_environment": "GitHub Actions ubuntu-latest; Python 3.14.11; SQLite runtime; 10 independent rounds",
+      "input_sha256": "ecbd8326d9824783d2a00e5d6c75d94cb5c547e07001f3ae80bf510e92ff80b0",
+      "expected_result": "In every round both writer processes rendezvous immediately before BEGIN IMMEDIATE; one holds the acquired transaction for 0.15 seconds, the other records a lock wait of at least 0.10 seconds; both commits and exact readbacks succeed.",
+      "actual_result": "PASS: all 10 rounds passed the synchronized BEGIN IMMEDIATE contention barrier; each round measured a lock wait >=0.10 seconds; 20/20 graph writes and 20/20 exact readbacks succeeded.",
+      "log_refs": [
+        "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51067739869",
+        "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51067739869/job/157680108068"
+      ],
+      "artifact_refs": [
+        "ncves/research/prr/PRR_EXPERIMENT_RESULT_DEP01_BEGIN_IMMEDIATE_LOCK_CONTENTION_001.json"
+      ],
+      "result_sha256": "c87775a98e432fee3a35f92218166a68ef7a323de23278fe54bd4d0dcd34de62",
+      "status": "PASSED",
+      "executed_at": "2026-12-22T13:20:23Z"
     }
   ]
 }
