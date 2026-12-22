@@ -7,6 +7,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+from jsonschema import Draft202012Validator, FormatChecker
+
 EXPECTED_SOURCE_BLOB = "2eab2b84e087d60aba96e736aa000d7ae119d95d"
 EXPECTED_ATOMIZATION_BLOB = "3d906d58ecfb42e1aee48a48d3686554c4047d10"
 NORMATIVE = re.compile(r"\b(MUST(?:\s+NOT)?|SHALL(?:\s+NOT)?|SHOULD(?:\s+NOT)?|REQUIRED|MAY|OPTIONAL)\b")
@@ -184,7 +186,16 @@ def main() -> int:
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
     result = reconstruct(Path(args.source).read_bytes(), Path(args.atomization).read_bytes())
-    output = (json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    schema_path = Path(__file__).with_name("PRR_NCGS_EXACT_EXCERPT_RECONSTRUCTION_SCHEMA.json")
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    Draft202012Validator.check_schema(schema)
+    errors = sorted(
+        f"{'/'.join(map(str, error.absolute_path))}:{error.message}"
+        for error in Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(result)
+    )
+    if errors:
+        raise ValueError("RECONSTRUCTION_SCHEMA_VALIDATION_FAILED:" + ";".join(errors[:20]))
+    output = (json.dumps(result, ensure_ascii=False, indent=2) + "\\n").encode("utf-8")
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     Path(args.output).write_bytes(output)
     print(json.dumps({"summary": result["summary"], "sha256": sha256(output)}, ensure_ascii=False, sort_keys=True))
