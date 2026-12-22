@@ -19,6 +19,10 @@ PYTHONPATH=. python -m ncves.research.prr.cli validate ncves/research/prr
 PYTHONPATH=. python -m unittest discover -s ncves/research/prr/tests -p "test_*.py" -v
 ```
 
+## Historical attempt import
+
+`PRR_HISTORICAL_ATTEMPT_LEDGER.json` is an append-only, source-pinned import of prior NCVES engineering approaches. It records five verified historical approaches and their non-repeat rules. These records are not new hypotheses, experiments, independent verdicts or accepted outcomes. Each source is bound to an exact repository ref, commit SHA, path and Git blob SHA; each identity remains pending UITS namespace approval. The ledger has its own Draft 2020-12 schema and regression test.
+
 ## Duplicate policy
 
 Exact canonical fingerprints are deterministic. Mechanism/result fingerprints detect structural repeats. Token similarity only raises `NEEDS_REVIEW`; it is not semantic proof. Re-tests require new evidence and changed conditions. No duplicate is automatically executed.
