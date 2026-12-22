@@ -16,10 +16,10 @@
 
 | State | Imported baseline | Current ledger |
 |---|---:|---:|
-| `DONE` | 24 | 84 |
-| `IMPLEMENTED_NOT_VERIFIED` | 2 | 2 |
+| `DONE` | 24 | 99 |
+| `IMPLEMENTED_NOT_VERIFIED` | 2 | 5 |
 | `BLOCKED` | 1 | 3 |
-| `NOT_STARTED` | 279 | 217 |
+| `NOT_STARTED` | 279 | 199 |
 | `NOT_APPLICABLE` | 0 | 0 |
 | **Total** | **306** | **306** |
 
@@ -64,23 +64,23 @@
 | `D08` | `NOT_STARTED` | Проверить права GitHub Actions отдельно. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `D09` | `NOT_STARTED` | Проверить, что плагин не использует несанкционированные аккаунты. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `D10` | `NOT_STARTED` | Проверить обработку ошибок доступа. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `E01` | `NOT_STARTED` | Получение информации о репозитории. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `E02` | `NOT_STARTED` | Чтение дерева файлов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `E01` | `DONE` | Получение информации о репозитории. | EVIDENCE_BATCH_20261222_PRR_LEVEL4 | Repository metadata, exact branch and PR base were read back. Exact-head research Run #9 51082609991 / SHA 3617b3829f53c7d368fdd8ca2fb7099f0729683d; artifact 17557226554 ZIP SHA-256 de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16; PR #225 OPEN/DRAFT/NOT MERGED head c37850d560849ba87ea005b38bcebc4e6cd6e7dd. |
+| `E02` | `DONE` | Чтение дерева файлов. | EVIDENCE_BATCH_20261222_PRR_LEVEL4 | Repository tree listing was retrieved and inspected. Exact-head research Run #9 51082609991 / SHA 3617b3829f53c7d368fdd8ca2fb7099f0729683d; artifact 17557226554 ZIP SHA-256 de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16; PR #225 OPEN/DRAFT/NOT MERGED head c37850d560849ba87ea005b38bcebc4e6cd6e7dd. |
 | `E03` | `NOT_STARTED` | Чтение исходников C++. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `E04` | `NOT_STARTED` | Чтение Kotlin. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `E05` | `NOT_STARTED` | Чтение CMake. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `E06` | `NOT_STARTED` | Чтение Gradle. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `E07` | `NOT_STARTED` | Чтение GitHub Actions YAML. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `E07` | `DONE` | Чтение GitHub Actions YAML. | EVIDENCE_BATCH_20261222_PRR_LEVEL4 | Research workflow YAML was read, reviewed and changed only on the feature branch. Exact-head research Run #9 51082609991 / SHA 3617b3829f53c7d368fdd8ca2fb7099f0729683d; artifact 17557226554 ZIP SHA-256 de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16; PR #225 OPEN/DRAFT/NOT MERGED head c37850d560849ba87ea005b38bcebc4e6cd6e7dd. |
 | `E08` | `NOT_STARTED` | Чтение документации. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `E09` | `NOT_STARTED` | Чтение тестов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `E09` | `DONE` | Чтение тестов. | EVIDENCE_BATCH_20261222_PRR_LEVEL4 | Relevant Python tests and CI test suites/logs were inspected. Exact-head research Run #9 51082609991 / SHA 3617b3829f53c7d368fdd8ca2fb7099f0729683d; artifact 17557226554 ZIP SHA-256 de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16; PR #225 OPEN/DRAFT/NOT MERGED head c37850d560849ba87ea005b38bcebc4e6cd6e7dd. |
 | `E10` | `NOT_STARTED` | Чтение конфигураций. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `E11` | `NOT_STARTED` | Поиск по коду. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `E12` | `NOT_STARTED` | Поиск по истории изменений. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `E13` | `NOT_STARTED` | Чтение конкретных коммитов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `E14` | `NOT_STARTED` | Чтение веток. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `E13` | `DONE` | Чтение конкретных коммитов. | EVIDENCE_BATCH_20261222_PRR_LEVEL4 | Exact source commits and Git blob SHAs were read back. Exact-head research Run #9 51082609991 / SHA 3617b3829f53c7d368fdd8ca2fb7099f0729683d; artifact 17557226554 ZIP SHA-256 de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16; PR #225 OPEN/DRAFT/NOT MERGED head c37850d560849ba87ea005b38bcebc4e6cd6e7dd. |
+| `E14` | `DONE` | Чтение веток. | EVIDENCE_BATCH_20261222_PRR_LEVEL4 | Feature and base branch refs were inspected. Exact-head research Run #9 51082609991 / SHA 3617b3829f53c7d368fdd8ca2fb7099f0729683d; artifact 17557226554 ZIP SHA-256 de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16; PR #225 OPEN/DRAFT/NOT MERGED head c37850d560849ba87ea005b38bcebc4e6cd6e7dd. |
 | `E15` | `NOT_STARTED` | Чтение PR и комментариев. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `E16` | `NOT_STARTED` | Проверка актуальности полученных данных. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `F01` | `NOT_STARTED` | Просмотр веток. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `E16` | `DONE` | Проверка актуальности полученных данных. | EVIDENCE_BATCH_20261222_PRR_LEVEL4 | Branch HEAD, PR HEAD and exact workflow run SHA were refreshed and matched. Exact-head research Run #9 51082609991 / SHA 3617b3829f53c7d368fdd8ca2fb7099f0729683d; artifact 17557226554 ZIP SHA-256 de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16; PR #225 OPEN/DRAFT/NOT MERGED head c37850d560849ba87ea005b38bcebc4e6cd6e7dd. |
+| `F01` | `DONE` | Просмотр веток. | EVIDENCE_BATCH_20261222_PRR_LEVEL4 | Feature/base branches and their current refs were inspected. Exact-head research Run #9 51082609991 / SHA 3617b3829f53c7d368fdd8ca2fb7099f0729683d; artifact 17557226554 ZIP SHA-256 de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16; PR #225 OPEN/DRAFT/NOT MERGED head c37850d560849ba87ea005b38bcebc4e6cd6e7dd. |
 | `F02` | `NOT_STARTED` | Сравнение веток. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `F03` | `NOT_STARTED` | Просмотр коммитов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `F04` | `NOT_STARTED` | Анализ diff. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
@@ -88,7 +88,7 @@
 | `F06` | `DONE` | Подготовка изменений. | 2026-12-22: NOT_STARTED → DONE | PRR implementation files prepared on engineering/ncves-prr-research-20261222; 17-file Draft PR #224. |
 | `F07` | `DONE` | Создание коммита. | 2026-12-22: NOT_STARTED → DONE | Exact tested implementation commit 635262fff0e0e870ae5ca763bb3501a6aa93e606; 11 commits from base. |
 | `F08` | `DONE` | Создание PR. | 2026-12-22: NOT_STARTED → DONE | Draft PR #220 OPEN / NOT MERGED: https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/pull/220. |
-| `F09` | `NOT_STARTED` | Обновление PR. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `F09` | `DONE` | Обновление PR. | EVIDENCE_BATCH_20261222_PRR_LEVEL4 | PR #225 description updated and read back; 249 replay, exact-source correction and boundaries present. Exact-head research Run #9 51082609991 / SHA 3617b3829f53c7d368fdd8ca2fb7099f0729683d; artifact 17557226554 ZIP SHA-256 de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16; PR #225 OPEN/DRAFT/NOT MERGED head c37850d560849ba87ea005b38bcebc4e6cd6e7dd. |
 | `F10` | `NOT_STARTED` | Просмотр конфликтов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `F11` | `NOT_STARTED` | Анализ конфликтов слияния. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `F12` | `DONE` | Проверка соответствия изменения поставленной задаче. | 2026-12-22: NOT_STARTED → DONE | Compared 17 additions against exact UITS base f9bf6370ff74982efbdeffd99582edec02223033; 0 deletions; protected sources unchanged. |
@@ -103,10 +103,10 @@
 | `G09` | `DONE` | Получать логи. | 2026-12-22: NOT_STARTED → DONE | Retrieved exact workflow logs; test totals 28 UITS and 22 PRR. |
 | `G10` | `NOT_STARTED` | Читать ошибки компиляции. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `G11` | `NOT_STARTED` | Читать результаты CTest. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `G12` | `NOT_STARTED` | Получать artifacts. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `G13` | `NOT_STARTED` | Скачивать artifacts. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `G12` | `DONE` | Получать artifacts. | EVIDENCE_BATCH_20261222_PRR_LEVEL4 | Exact Actions artifact metadata and artifact ID retrieved. Exact-head research Run #9 51082609991 / SHA 3617b3829f53c7d368fdd8ca2fb7099f0729683d; artifact 17557226554 ZIP SHA-256 de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16; PR #225 OPEN/DRAFT/NOT MERGED head c37850d560849ba87ea005b38bcebc4e6cd6e7dd. |
+| `G13` | `DONE` | Скачивать artifacts. | EVIDENCE_BATCH_20261222_PRR_LEVEL4 | Artifact ZIP downloaded; SHA-256 independently recomputed and matched. Exact-head research Run #9 51082609991 / SHA 3617b3829f53c7d368fdd8ca2fb7099f0729683d; artifact 17557226554 ZIP SHA-256 de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16; PR #225 OPEN/DRAFT/NOT MERGED head c37850d560849ba87ea005b38bcebc4e6cd6e7dd. |
 | `G14` | `DONE` | Проверять SHA коммита, на котором выполнялась сборка. | 2026-12-22: NOT_STARTED → DONE | Both final CI runs checked exact source SHA 228a2b2c56f6d9762798c06455aca5578ff7deb7. |
-| `G15` | `NOT_STARTED` | Различать успешную сборку и успешные тесты. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `G15` | `DONE` | Различать успешную сборку и успешные тесты. | EVIDENCE_BATCH_20261222_PRR_LEVEL4 | Workflow conclusion, test suites and trust-gate expected blocks were reported separately. Exact-head research Run #9 51082609991 / SHA 3617b3829f53c7d368fdd8ca2fb7099f0729683d; artifact 17557226554 ZIP SHA-256 de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16; PR #225 OPEN/DRAFT/NOT MERGED head c37850d560849ba87ea005b38bcebc4e6cd6e7dd. |
 | `H01` | `NOT_STARTED` | Проверить наличие `workflow_dispatch` в нужных workflows. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `H02` | `BLOCKED` | Проверить наличие реального инструмента запуска workflow. | 2026-12-20: NOT_STARTED → BLOCKED | No workflow-dispatch operation is exposed by the current connected GitHub tool inventory. Push-triggered CI is not workflow_dispatch. See this ledger’s H02/H03 transition history. |
 | `H03` | `BLOCKED` | Проверить его доступность именно через подключение плагина. | 2026-12-20: NOT_STARTED → BLOCKED | A plugin-session workflow-dispatch capability cannot be demonstrated without an exposed dispatch action. See this ledger’s H02/H03 transition history. |
@@ -129,7 +129,7 @@
 | `I08` | `NOT_STARTED` | Проверка SHA сборки. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `I09` | `NOT_STARTED` | Проверка artifacts. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `I10` | `NOT_STARTED` | Сопоставление результата сборки с исходным commit. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `I11` | `NOT_STARTED` | Формирование отчёта. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `I11` | `DONE` | Формирование отчёта. | EVIDENCE_BATCH_20261222_PRR_LEVEL4 | PRR validation report and independent Auditor handoff v0.2 updated with exact evidence. Exact-head research Run #9 51082609991 / SHA 3617b3829f53c7d368fdd8ca2fb7099f0729683d; artifact 17557226554 ZIP SHA-256 de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16; PR #225 OPEN/DRAFT/NOT MERGED head c37850d560849ba87ea005b38bcebc4e6cd6e7dd. |
 | `I12` | `NOT_STARTED` | Разделение ошибок инфраструктуры и ошибок приложения. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `J01` | `NOT_STARTED` | Анализ архитектуры NAGAPLAS. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `J02` | `NOT_STARTED` | Анализ модулей. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
@@ -287,12 +287,12 @@
 | `W02` | `NOT_STARTED` | Red-team анализ. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `W03` | `NOT_STARTED` | Анализ отказов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `W04` | `NOT_STARTED` | Поиск скрытых предположений. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `W05` | `NOT_STARTED` | Поиск контрпримеров. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `W06` | `NOT_STARTED` | Проверка полноты требований. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `W05` | `IMPLEMENTED_NOT_VERIFIED` | Поиск контрпримеров. | EVIDENCE_BATCH_20261222_PRR_LEVEL4 | Concrete counterexamples found in 64 normalized NCGS excerpts (e.g. spec_hash, DERIVES_FROM, AT_RISK); ambiguity/missing-match negative tests exist. Full red-team counterexample campaign remains incomplete. Exact-head research Run #9 51082609991 / SHA 3617b3829f53c7d368fdd8ca2fb7099f0729683d; artifact 17557226554 ZIP SHA-256 de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16; PR #225 OPEN/DRAFT/NOT MERGED head c37850d560849ba87ea005b38bcebc4e6cd6e7dd. |
+| `W06` | `IMPLEMENTED_NOT_VERIFIED` | Проверка полноты требований. | EVIDENCE_BATCH_20261222_PRR_LEVEL4 | A reproducible lexical coverage check covers 113/113 explicit normative-keyword source lines, but this does not prove complete semantic requirement coverage. Exact-head research Run #9 51082609991 / SHA 3617b3829f53c7d368fdd8ca2fb7099f0729683d; artifact 17557226554 ZIP SHA-256 de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16; PR #225 OPEN/DRAFT/NOT MERGED head c37850d560849ba87ea005b38bcebc4e6cd6e7dd. |
 | `W07` | `NOT_STARTED` | Проверка корректности тестовых критериев. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `W08` | `NOT_STARTED` | Проверка воспроизводимости аудита. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `W09` | `NOT_STARTED` | Проверка происхождения доказательств. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `W10` | `NOT_STARTED` | Отдельная граница между разработкой и независимым аудитом. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `W08` | `IMPLEMENTED_NOT_VERIFIED` | Проверка воспроизводимости аудита. | EVIDENCE_BATCH_20261222_PRR_LEVEL4 | Deterministic exact-source reconstruction and five regression tests reproduce the alignment result; independent Auditor reproduction remains pending. Exact-head research Run #9 51082609991 / SHA 3617b3829f53c7d368fdd8ca2fb7099f0729683d; artifact 17557226554 ZIP SHA-256 de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16; PR #225 OPEN/DRAFT/NOT MERGED head c37850d560849ba87ea005b38bcebc4e6cd6e7dd. |
+| `W09` | `DONE` | Проверка происхождения доказательств. | EVIDENCE_BATCH_20261222_PRR_LEVEL4 | Evidence bound to source SHA, run/job IDs, artifact ID, ZIP SHA and generated-report SHA. Exact-head research Run #9 51082609991 / SHA 3617b3829f53c7d368fdd8ca2fb7099f0729683d; artifact 17557226554 ZIP SHA-256 de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16; PR #225 OPEN/DRAFT/NOT MERGED head c37850d560849ba87ea005b38bcebc4e6cd6e7dd. |
+| `W10` | `DONE` | Отдельная граница между разработкой и независимым аудитом. | EVIDENCE_BATCH_20261222_PRR_LEVEL4 | Engineering/Auditor boundary enforced: independent verdicts remain zero; Level 2/3 correctly fail closed. Exact-head research Run #9 51082609991 / SHA 3617b3829f53c7d368fdd8ca2fb7099f0729683d; artifact 17557226554 ZIP SHA-256 de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16; PR #225 OPEN/DRAFT/NOT MERGED head c37850d560849ba87ea005b38bcebc4e6cd6e7dd. |
 | `X01` | `NOT_STARTED` | Изучить новый репозиторий. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `X02` | `NOT_STARTED` | Восстановить архитектурный контекст. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `X03` | `NOT_STARTED` | Найти дефект. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
@@ -702,3 +702,50 @@ Canonical rows: 306/306. Current counts remain DONE 44; IMPLEMENTED_NOT_VERIFIED
 - **Unresolved:** UITS namespace approval; 84 non-DEP-01 SUT cases require independent Oracles (DEP-01 is the 85th SUT_EXECUTED); 148 SOURCE_CAPTURE_ONLY cases; 17 CONTROL_OBSERVED cases ADV-01..17 require independent functional audits; DEP-01 external durability; Auditor trust root; Owner acceptance; Auditor re-audit of Engineering REPORT-031.
 - **Item transitions in this batch:** 40 items moved from NOT_STARTED to DONE: F06, F12, G05, G06, G07, G08, G09, G14, O01, O02, O03, R10, R11, S01, S05, S06, S09, U01, U02, U08, U09, V01, V03, V05, V06, V07, V08, V10, X11, X12, Y01, Y02, Y03, Y04, Y05, Y06, Y07, Y08, Y09, Y10. No A-Z item was marked complete for UITS namespace approval, hypothesis campaign execution, independent audit or Level-4 acceptance.
 - **State reconciliation:** DONE 84; IMPLEMENTED_NOT_VERIFIED 2; BLOCKED 3; NOT_STARTED 217; NOT_APPLICABLE 0; total 306.
+
+
+## Append-only evidence batch — Level-4 exact-source fidelity and 249-case replay
+
+**Recorded UTC:** 2026-12-22T14:35:00Z  
+**Target branch:** `research/ncves-prr-history-import-20261222`  
+**Exact tested source SHA:** `3617b3829f53c7d368fdd8ca2fb7099f0729683d`  
+**Research Preflight Run #9:** `51082609991`, Job `157731443747`, SUCCESS.  
+**Artifact:** ID `17557226554`; ZIP SHA-256 `de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16`.  
+**PR:** #225 OPEN / DRAFT / NOT MERGED; head `c37850d560849ba87ea005b38bcebc4e6cd6e7dd`.
+
+### Item-to-work mapping and transitions
+
+**Moved from NOT_STARTED to DONE (15):**
+- E01, E02, E07, E09, E13, E14, E16 — repository metadata/tree, workflow/test reading, exact commit and branch inspection, freshness checks.
+- F01, F09 — branch inspection; PR #225 updated and read back.
+- G12, G13, G15 — artifact metadata, download with independently recomputed ZIP SHA-256, and distinct reporting of workflow/test/trust outcomes.
+- I11 — PRR report and Auditor handoff updated with exact evidence.
+- W09 — source/run/artifact/report provenance bound to exact SHA values.
+- W10 — engineering versus independent Auditor boundary demonstrated by explicit zero independent verdicts and fail-closed Level-2/3 checks.
+
+**Moved from NOT_STARTED to IMPLEMENTED_NOT_VERIFIED (3):**
+- W05 — concrete source-text counterexamples and ambiguity/missing-match tests exist; complete red-team search is not accepted.
+- W06 — 113/113 explicit normative-keyword lines are covered by a reproducible check; full semantic requirement completeness is not proven.
+- W08 — deterministic reconstruction and five regression tests reproduce the source-alignment result; independent Auditor reproduction remains pending.
+
+### Evidence and limitations
+
+- 249/249 Engineering reference candidate matches: 84 SUT comparisons, 17 control safe-state checks, 138 obligation structural checks, 10 principle structural checks. Independent verdicts remain 0.
+- NCGS source fidelity: 281/281 unique atom-to-source-line alignments; 64 excerpts restored from source bytes; 138/138 candidate lines exact; 113/113 explicit normative-keyword lines covered; zero unresolved mappings.
+- NCGS v0.4 and frozen Master Test Register v0.3.2 remain unchanged.
+- 259 actor fields remain unspecified; 281 applicability statuses remain pending.
+- Level 2 rejected the research workflow identity; Level 3 remained blocked because no Level-2 report was issued.
+- O09, P01, P03, P04, S10 and V09 remain NOT_STARTED; no independent Oracle or semantic acceptance is claimed.
+- No main/NCGS/MTR/Normative Mode/General Phase B change and no merge occurred.
+
+### State reconciliation
+
+- Canonical rows: 306/306 unique item IDs.
+- DONE: **99**
+- IMPLEMENTED_NOT_VERIFIED: **5**
+- BLOCKED: **3**
+- NOT_STARTED: **199**
+- NOT_APPLICABLE: **0**
+- Total: **306**
+- State transitions in this batch: **15 to DONE, 3 to IMPLEMENTED_NOT_VERIFIED**.
+- NCVES Level 4 remains **NOT ACCEPTED**; Level 5 remains closed.

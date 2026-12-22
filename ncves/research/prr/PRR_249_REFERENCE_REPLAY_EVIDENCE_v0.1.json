@@ -1,0 +1,95 @@
+{
+  "schema_version": "0.1.0",
+  "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+  "branch": "research/ncves-prr-history-import-20261222",
+  "source_commit_sha": "3617b3829f53c7d368fdd8ca2fb7099f0729683d",
+  "workflow": {
+    "name": "NCVES PRR Research Preflight (Non-Normative Mirror)",
+    "run_id": "51082609991",
+    "run_number": 9,
+    "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51082609991",
+    "conclusion": "SUCCESS"
+  },
+  "artifact": {
+    "artifact_id": 17557226554,
+    "name": "ncves-prr-research-preflight-3617b3829f53c7d368fdd8ca2fb7099f0729683d",
+    "zip_sha256": "de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16",
+    "retention_days": 30
+  },
+  "functional_execution_report": {
+    "path": "generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json",
+    "sha256": "d8d7e68b5d4c20d15bb987795593eb4ee970f2f524200a087c8f0597e11b4a68",
+    "frozen_register_blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+    "adapter_manifest_blob_sha": "6dd7b7de00c9ecb8092839cb758ed5b48ee1c45f",
+    "fixture_authority_manifest_sha256": "a59cc8b98f22402a53210519c7adb0c43700c7a65dcbb2617d339bad696e4b96",
+    "execution_class_counts": {
+      "SUT_EXECUTED": 85,
+      "CONTROL_OBSERVED": 17,
+      "SOURCE_CAPTURE_ONLY": 148
+    },
+    "auditor_trust_model_status": "UNAVAILABLE_FAIL_CLOSED"
+  },
+  "test_results": {
+    "roadmap_tests": 567,
+    "prr_tests": 89,
+    "level4_acceptance_tests": 250,
+    "exact_excerpt_tests": 5,
+    "all_passed": true
+  },
+  "trust_boundary": {
+    "level2": "EXPECTED_FAIL_CLOSED_WORKFLOW_REF_MISMATCH",
+    "level3": "EXPECTED_BLOCKED_NO_LEVEL2_REPORT",
+    "auditor_trust_root": "UNAVAILABLE_FAIL_CLOSED",
+    "independent_verdicts": 0,
+    "owner_acceptance": "NOT_REQUESTED"
+  },
+  "normative_changes": {
+    "main_modified": false,
+    "ncgs_rev032_modified": false,
+    "frozen_master_test_register_modified": false,
+    "normative_mode_enabled": false,
+    "general_phase_b_opened": false,
+    "merge_performed": false
+  },
+  "artifact_id": "NCVES-L4-249-ENGINEERING-REFERENCE-REPLAY-001",
+  "classification": "ENGINEERING_CANDIDATE_REFERENCE_ONLY",
+  "result_path": "generated-preflight/NCVES_REV03_ENGINEERING_REFERENCE_REPLAY_249_v0.1.json",
+  "result_sha256": "ede13399df949153035d97767c869c64815360ce9269d6a8de763de0d8adc1e5",
+  "summary": {
+    "candidate_cases_replayed": 249,
+    "total_matched": 249,
+    "total_mismatched": 0,
+    "independent_verdicts": 0,
+    "classes": {
+      "SUT_ENGINEERING_REFERENCE": {
+        "count": 84,
+        "matched": 84,
+        "mismatched": 0
+      },
+      "CONTROL_SAFE_STATE_REFERENCE_ONLY": {
+        "count": 17,
+        "matched": 17,
+        "mismatched": 0
+      },
+      "NCGS_OBLIGATION_STRUCTURAL_REFERENCE_ONLY": {
+        "count": 138,
+        "matched": 138,
+        "mismatched": 0
+      },
+      "NCGS_PRINCIPLE_STRUCTURAL_REFERENCE_ONLY": {
+        "count": 10,
+        "matched": 10,
+        "mismatched": 0
+      }
+    }
+  },
+  "schema_validation": "PASS_DRAFT_2020_12",
+  "oracle_source_blob_sha": "70f1068d6d51b220c510917e541e2f8f7e9db6e6",
+  "common_mode_risks": [
+    "Engineering-authored reference oracle; not an Independent Auditor oracle.",
+    "Same frozen fixtures and captured observations as Engineering runner.",
+    "17 checks compare safe states only; no semantic locator sufficiency.",
+    "148 checks are structural/source-reference only; no normative semantic correctness or applicability.",
+    "No independent source retrieval or Auditor-authored expected results."
+  ]
+}

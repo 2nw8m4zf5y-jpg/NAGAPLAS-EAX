@@ -1,0 +1,169 @@
+name: NCVES PRR Research Preflight (Non-Normative Mirror)
+
+on:
+  push:
+    branches:
+      - research/ncves-prr-history-import-20261222
+    paths:
+      - ".github/workflows/ncves-prr-research-preflight.yml"
+      - "ncves/roadmap-rev03/**"
+      - "ncves/engine/**"
+      - "ncves/research/prr/replay_84_engineering_oracle.py"
+      - "ncves/research/prr/replay_249_engineering_reference.py"
+      - "ncves/research/prr/reconstruct_ncgs_exact_excerpts.py"
+      - "ncves/research/prr/build_148_semantic_review_packet.py"
+      - "ncves/research/prr/PRR_148_SEMANTIC_REVIEW_PACKET_SCHEMA.json"
+      - "ncves/research/prr/tests/test_148_semantic_review_packet.py"
+      - "ncves/research/prr/verify_research_level2_fail_closed.py"
+      - "ncves/research/prr/verify_research_level3_fail_closed.py"
+      - "ncves/research/prr/PRR_NCGS_EXACT_EXCERPT_RECONSTRUCTION_SCHEMA.json"
+      - "ncves/research/prr/PRR_249_ENGINEERING_REFERENCE_REPLAY_SCHEMA.json"
+      - "ncves/research/prr/tests/test_ncgs_exact_excerpt_reconstruction.py"
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: ncves-prr-research-preflight-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  research-preflight:
+    name: Exact-head 250-case research preflight, 249-case reference replay and NCGS source-fidelity check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout exact source revision
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Set up Python 3.14
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.14"
+      - name: Install NCVES registry validation dependencies
+        run: python -m pip install -r ncves/requirements-dev.txt
+      - name: Validate NCVES Python syntax
+        run: python -m compileall -q -x 'review/' ncves/roadmap-rev03 ncves/engine ncves/research/prr
+      - name: Execute preflight regression tests
+        run: python -m unittest discover -s ncves/roadmap-rev03 -p "test_*.py" -v
+      - name: Execute NCVES registry integration tests
+        run: PYTHONPATH=. python -m unittest discover -s ncves/tests -p "test_*.py" -v
+      - name: Execute F-022 adversarial verifier API tests with per-test evidence
+        run: python ncves/roadmap-rev03/run_f022_adversarial_tests.py --manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.24.json
+      - name: Generate fail-closed functional readiness baseline before fixture materialization
+        run: >-
+          python ncves/roadmap-rev03/functional_runner.py
+          --register ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json
+          --fixture-root ncves/roadmap-rev03
+          --evidence-root ncves/roadmap-rev03/generated-preflight/functional-evidence
+          --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.1.json
+          --readiness-only
+      - name: Materialize 138 source-grounded NCGS obligation fixtures
+        run: python ncves/roadmap-rev03/materialize_ncgs_obligation_fixtures.py --repo-root . --fixture-root ncves/roadmap-rev03
+      - name: Materialize 10 NCGS principle and 17 adversarial locator fixtures
+        run: python ncves/roadmap-rev03/materialize_ncgs_review_fixtures.py --repo-root . --fixture-root ncves/roadmap-rev03
+      - name: Materialize accepted DEP-02/03 owner-decision evidence fixtures
+        run: python ncves/roadmap-rev03/materialize_dep_blocker_fixtures.py --repo-root . --fixture-root ncves/roadmap-rev03
+      - name: Materialize 82 frozen template references as concrete source-pinned scenario bundles
+        run: python ncves/roadmap-rev03/materialize_remaining_fixtures.py --repo-root . --fixture-root ncves/roadmap-rev03
+      - name: Freeze canonical fixture selection and bytes before SUT execution
+        run: >-
+          python ncves/roadmap-rev03/fixture_authority.py
+          --register ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json
+          --manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.24.json
+          --fixture-root ncves/roadmap-rev03
+          --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FIXTURE_AUTHORITY_MANIFEST_v0.1.json
+      - name: Record available SUT observations without independent verdicts
+        run: >-
+          python ncves/roadmap-rev03/functional_runner.py
+          --register ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json
+          --fixture-root ncves/roadmap-rev03
+          --evidence-root ncves/roadmap-rev03/generated-preflight/functional-evidence
+          --adapter-manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.24.json
+          --fixture-authority-manifest ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FIXTURE_AUTHORITY_MANIFEST_v0.1.json
+          --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json
+          --allow-partial
+      - name: Assert Auditor lifecycle runtime integration and fail-closed production defaults
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json").read_text(encoding="utf-8"))
+          lifecycle = report.get("auditor_lifecycle")
+          assert isinstance(lifecycle, dict), "functional runner omitted Auditor lifecycle result"
+          assert report.get("auditor_trust_model_status") == lifecycle.get("auditor_trust_model_status")
+          fields = (
+              "independent_oracle_authored_count",
+              "independent_oracle_executed_count",
+              "independent_oracle_verified_count",
+              "independent_verdicts_issued_count",
+              "independently_accepted_count",
+              "owner_acceptance_count",
+          )
+          for field in fields:
+              assert type(report.get(field)) is int, f"missing top-level {field}"
+              assert report[field] == lifecycle[field], f"top-level {field} differs from lifecycle result"
+          print(json.dumps({"auditor_trust_model_status": report["auditor_trust_model_status"], **{field: report[field] for field in fields}}, indent=2))
+          PY
+      - name: Execute all 250 frozen-record preflight cases
+        run: python ncves/roadmap-rev03/run_preflight.py
+      - name: Execute Engineering reference replay across 249 non-DEP-01 cases
+        run: >-
+          PYTHONPATH=. python -m ncves.research.prr.replay_249_engineering_reference
+          --root ncves/roadmap-rev03
+          --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_ENGINEERING_REFERENCE_REPLAY_249_v0.1.json
+      - name: Reconstruct exact source excerpts for all 281 NCGS atoms without modifying v0.4
+        run: >-
+          PYTHONPATH=. python -m ncves.research.prr.reconstruct_ncgs_exact_excerpts
+          --source ncves/roadmap-rev03/sources/SRC-NCGS-REV0.3.2.md
+          --atomization ncves/roadmap-rev03/NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.4.json
+          --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_NCGS_EXACT_EXCERPT_RECONSTRUCTION_v0.1.json
+      - name: Run exact NCGS excerpt reconstruction regression tests
+        run: PYTHONPATH=. python -m unittest ncves.research.prr.tests.test_ncgs_exact_excerpt_reconstruction -v
+      - name: Build source-bound 148-case semantic review packet for Independent Auditor
+        run: >-
+          PYTHONPATH=. python -m ncves.research.prr.build_148_semantic_review_packet
+          --source ncves/roadmap-rev03/sources/SRC-NCGS-REV0.3.2.md
+          --atomization ncves/roadmap-rev03/NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.4.json
+          --triage ncves/research/prr/PRR_148_SEMANTIC_REVIEW_TRIAGE_v0.1.json
+          --reconstruction ncves/roadmap-rev03/generated-preflight/NCVES_REV03_NCGS_EXACT_EXCERPT_RECONSTRUCTION_v0.1.json
+          --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_148_SEMANTIC_REVIEW_PACKET_v0.1.json
+      - name: Run 148-case semantic review packet regression tests
+        run: PYTHONPATH=. python -m unittest ncves.research.prr.tests.test_148_semantic_review_packet -v
+      - name: Assert Level-2 rejects the non-authorized research workflow identity (expected fail-closed)
+        run: >-
+          PYTHONPATH=. python -m ncves.research.prr.verify_research_level2_fail_closed
+          --repo-root .
+          --report ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json
+          --fixture-root ncves/roadmap-rev03
+          --manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.24.json
+          --register ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json
+          --fixture-authority-manifest ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FIXTURE_AUTHORITY_MANIFEST_v0.1.json
+          --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_LEVEL2_REPLAY_REPORT_v0.1.json
+      - name: Assert Level-3 is blocked when Level-2 trust evidence is not issued
+        run: >-
+          PYTHONPATH=. python -m ncves.research.prr.verify_research_level3_fail_closed
+          --repo-root .
+          --report ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json
+          --manifest ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.24.json
+          --register ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json
+          --level2-report ncves/roadmap-rev03/generated-preflight/NCVES_REV03_LEVEL2_REPLAY_REPORT_v0.1.json
+          --locator-crosswalk ncves/roadmap-rev03/NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.9.json
+          --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_LEVEL3_ORACLE_BOUNDARY_REPORT_v0.1.json
+      - name: Upload machine-readable report and Auditor review packet
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ncves-prr-research-preflight-${{ github.sha }}
+          path: |
+            ncves/roadmap-rev03/generated-preflight/
+            ncves/roadmap-rev03/fixtures/ncgs-obligations/
+            ncves/roadmap-rev03/fixtures/adversarial/
+            ncves/roadmap-rev03/fixtures/ncgs/
+            ncves/roadmap-rev03/fixtures/dependencies/
+            ncves/roadmap-rev03/fixtures/concrete/
+          if-no-files-found: error
+          retention-days: 30

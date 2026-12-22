@@ -1,0 +1,18 @@
+{
+  "experiment": "DEP01_CONCURRENT_WRITER_ATOMICITY_001",
+  "workflow_run_id": 51065774731,
+  "workflow_run_number": 25,
+  "job_id": 157673371502,
+  "source_commit_sha": "1113768b9c7b049ee6660abfa6f4bdf8328eecff",
+  "execution_environment": "GitHub Actions ubuntu-latest; Python 3.14.11; SQLite runtime; 10 independent rounds; 2 simultaneous writer processes per round",
+  "test": "test_two_independent_processes_commit_distinct_graphs_without_lost_writes",
+  "expected": "Both writer processes commit distinct graph snapshots successfully in every round; readback returns exact records for both graph IDs.",
+  "actual": "PASS: both independent writer processes committed successfully and both exact snapshots were read back in all 10 rounds.",
+  "rounds": 10,
+  "writers_per_round": 2,
+  "successful_writes": 20,
+  "exact_readbacks": 20,
+  "failed_writes": 0,
+  "lost_snapshots": 0,
+  "scope_limit": "Engineering CI filesystem concurrency test only; does not establish production replication, host-loss durability, external trust or independent Auditor acceptance."
+}

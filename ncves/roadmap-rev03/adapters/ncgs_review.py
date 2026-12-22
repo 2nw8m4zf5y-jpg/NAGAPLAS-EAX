@@ -20,9 +20,9 @@ EXPECTED_ROADMAP = "26466bc925c9cf2a4781671024bd00344413a4fe"
 EXPECTED_LOCATOR = "dbd076dd15215aa0b0efd5c434ae1be32c0c7970"
 EXPECTED_CROSSWALK = "1183654fc6a2bf8aba8f886a20b8e4daa5c2803e"
 EXPECTED_ATOMIZATION = "418c4b42edc85e9ac9d38497041dd9c3bf74e93f"
-SEMANTIC_CROSSWALK_PATH = ROADMAP_ROOT / "NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.6.json"
+SEMANTIC_CROSSWALK_PATH = ROADMAP_ROOT / "NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.9.json"
 CANDIDATE_ROADMAP_PATH = ROADMAP_ROOT / "sources" / "SRC-NCVES-REV03-REV0.3.3.md"
-EXPECTED_SEMANTIC_CROSSWALK = "57ac30b84186660f2d47f8d3dbc636edb520a420"
+EXPECTED_SEMANTIC_CROSSWALK = "ef07bedf183e941233f5c99b6dd19a209e768e23"
 EXPECTED_CANDIDATE_ROADMAP = "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a"
 
 def git_blob_sha(data: bytes) -> str:
@@ -125,7 +125,13 @@ def observe_adversarial_locator(record: dict[str, Any], fixture: dict[str, Any])
         "execution_class": "CONTROL_OBSERVED",
         "test_id": test_id,
         "locator_blob_sha_verified": EXPECTED_LOCATOR,
+        "engineering_crosswalk_blob_sha_verified": EXPECTED_CROSSWALK,
         "crosswalk_blob_sha_verified": EXPECTED_CROSSWALK,
+        "semantic_crosswalk_blob_sha_verified": EXPECTED_SEMANTIC_CROSSWALK,
+        "semantic_crosswalk_revision_verified": "0.9",
+        "candidate_roadmap_blob_sha_verified": EXPECTED_CANDIDATE_ROADMAP,
+        "candidate_roadmap_revision_verified": "0.3.3",
+        "candidate_roadmap_status_verified": "DRAFT / NOT APPROVED",
         "source_line": line_number,
         "exact_source_line": actual_line,
         "registered_scenario": registered,

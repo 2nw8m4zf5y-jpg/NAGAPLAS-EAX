@@ -1,14 +1,14 @@
 {
   "schema_version": "0.1.0",
   "state_id": "native:sha256:0f8ab442e1b7d7960f763ddb1aa239c0ea619403f7b0bd675979e197c5b3def4",
-  "revision": "0.1.0",
+  "revision": "0.7.0",
   "campaign_target": 1000,
-  "hypotheses_registered": 0,
-  "hypotheses_unique": 0,
-  "experiments_executed": 0,
+  "hypotheses_registered": 5,
+  "hypotheses_unique": 5,
+  "experiments_executed": 7,
   "independent_verdicts": 0,
   "batches_completed": 0,
-  "campaign_status": "INITIALIZED_NOT_RUN",
+  "campaign_status": "IN_PROGRESS",
   "blockers": [
     {
       "blocker_id": "native:sha256:8af05f2e912f775762be053a728dd85a8833adf62c6a05490a1eb3f76e97d918",
@@ -53,5 +53,5 @@
       "detail": "Auditor LATEST points to NCVES-AUDIT-022, whose receiving-role prompt was misaddressed; Engineering REPORT-031 is the latest outgoing handoff and still awaits Auditor re-audit."
     }
   ],
-  "last_checkpoint": "2026-12-22T12:38:30Z — frozen 250-case class clarification and exact-SHA verification; branch head d04d77348d36e36e0ba729c27700c90260f8190f"
+  "last_checkpoint": "2026-12-22T14:49:54Z — exact-head Run #11 built and validated a 148-case NCGS Auditor packet: 138 obligations, 10 principles, 281 atoms, 64 corrected excerpts, 0 unresolved; all 148 semantic verdicts remain pending. 249-case Engineering replay 249/249; independent verdicts 0; Level 2/3 fail closed."
 }

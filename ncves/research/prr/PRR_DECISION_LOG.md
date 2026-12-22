@@ -1,7 +1,7 @@
 # PRR Decision Log
 
 **Registry:** NAGAPLAS-NCVES-PRR-MASTER-001  
-**Revision:** 0.1.0  
+**Revision:** 0.2.0  
 **Policy:** Append-only. Corrections are new linked entries; prior entries are never rewritten.
 
 ## native:sha256:2e51f9e055894e00cf1aef4b148fea591e3aca36f6f427246e383820f4c55a44 — Research-layer separation
@@ -57,3 +57,73 @@ Each native ID is derived from the record kind and its natural key. UITS remains
 ### Activation gate
 
 The proposed source authority `AUTH-NCVES-EAX-RESEARCH` and namespace are absent from the pinned UITS authority/namespace catalogues, which remain `PROPOSED_NOT_APPROVED`. No `UITSStore.register_native()`, TEST allocation or PROD allocation is enabled. Registration requires a separately approved UITS source revision and exact source bindings.
+
+
+## native:sha256:3a9e0124f8724c2dbb5c953b0b2f0e69cb2f78efd5ef615a940652ef19fc5b75 — First DEP-01 concurrency experiment
+
+- **Status:** ENGINEERING-SUPPORTED / INDEPENDENT REVIEW PENDING.
+- **Hypothesis ID:** `native:sha256:c56da8cc5cb0778e5b4ee5705f21dba93e1bfc2ff3cdd72154dc0d839cf1752f`.
+- **Experiment ID:** `native:sha256:f791fa959c118295cafd8a840ee37dda432be1fea3856fa1d59b4e82c2d82104`.
+- **Decision:** Register the concurrent-writer hypothesis as supported by bounded Engineering CI evidence only.
+- **Observed result:** 10 rounds × 2 concurrent writer processes; 20/20 writes and 20/20 exact readbacks passed.
+- **Evidence:** Workflow Run `51065774731`, Job `157673371502`, exact test source commit `1113768b9c7b049ee6660abfa6f4bdf8328eecff`; result SHA-256 `867957d59947119c6a9708ce1c5bf563ced571535dd907896edd821d66a826a8`.
+- **Constraint:** This result is runner-local. It does not prove host-loss durability, production replication, independent Auditor acceptance or Level-4 closure. Auditor verdict remains PENDING; Owner acceptance is NOT_REQUESTED.
+- **Rejected interpretation:** A green concurrency test is not a production persistence guarantee and cannot close DEP-01.
+
+
+## native:sha256:2964c37c3054df4a3736003becf54d91f8438b0f82062516534e0b958069e823 — DEP-01 crash-window and synchronized contention results
+
+- **Status:** ENGINEERING-SUPPORTED / INDEPENDENT REVIEW PENDING.
+- **Second hypothesis:** `native:sha256:1a8721db6811bc7c3bbf0faecbe0c8fd58e962ffbbca208e9251556fd0ea0283`.
+- **Second experiment:** `native:sha256:9ed5a630db613d842bfd2a8b55ca1ad76cfd6b500723f5c09eddad9eaabc76f8`.
+- **Observation:** 10/10 abrupt writer-process exits immediately after COMMIT and before explicit post-commit fsync were followed by exact fresh-reader recovery.
+- **Third experiment (same first hypothesis):** `native:sha256:f74d04ca0b196fe950370d8c27e801b9c20e1291971f30c16dcbff01ee02a881`.
+- **Observation:** synchronized `BEGIN IMMEDIATE` contention produced a measured lock wait >=0.10 seconds in each of 10 rounds; 20/20 writes and exact readbacks passed.
+- **Evidence:** Run #38 `51066991089` / Job `157677526229`; Run #48 `51067739869` / Job `157680108068`. Exact result SHA-256 values are recorded in the corresponding experiment-result files and evidence ledger.
+- **Decision:** retain both hypotheses as Engineering-supported, with independent verdicts PENDING and Owner acceptance NOT_REQUESTED.
+- **Non-claim:** neither process-crash recovery nor local SQLite lock serialization proves power-loss durability, storage-controller behavior, host-loss recovery, production replication or Level-4 closure.
+
+
+## native:sha256:b0811b25f04c07ca0c48554efbdc54b75dbca88a62bdf71083594f4f3b3d49ea — 84-case Engineering reference oracle replay
+
+- **Status:** ENGINEERING-SUPPORTED / INDEPENDENT REVIEW PENDING.
+- **Hypothesis:** `native:sha256:defe650dc0b62b6da415fabb805c7e001632b016cf1fdd536ee74c337154d638`.
+- **Experiment:** `native:sha256:bc5b02ea6a335e1594180205c0a0fdd3da750fec09fe935ac3e4769a11f37f17`.
+- **Observation:** 84/84 non-DEP-01 SUT observations matched the Engineering reference candidate, with zero mismatches and zero validation errors across seven families.
+- **Evidence:** Workflow Run `51070591910`, Job `157689864031`; exact artifact ID `17551649927`; artifact ZIP SHA-256 `8d2266f9be6c1209321b559a5e69f85be388e7af9324f4dcc798e0cd55b57356`; committed result SHA-256 `0ed4109e2ae88921d05b9faa330aac867dd73ea4d4d802579f0370dbe3a24b3b`.
+- **Decision:** retain the 84 outputs as Engineering candidate oracle evidence for Auditor review. No independent PASS is issued.
+- **Common-mode boundary:** same fixtures and captured observations are consumed by Engineering runner and reference replay. Independent Auditor must separately retrieve sources, author/approve expected results and reproduce all 84 cases.
+- **Constraint:** independent verdicts remain 0/84; Owner acceptance NOT_REQUESTED; NCVES Level 4 remains NOT ACCEPTED.
+
+
+## native:sha256:1328df2055de3554d5afcddf353123e3cb40941eb610d4e227a0179dd2705161 — Exact NCGS source excerpt fidelity correction
+
+- **Status:** ENGINEERING-SUPPORTED / NON-NORMATIVE CANDIDATE / INDEPENDENT REVIEW PENDING.
+- **Hypothesis:** `native:sha256:c05545aa71211ca8f73cd6a240c3cf5f522243dd508cb3fd5803be1a3ff9a551`.
+- **Experiment:** `native:sha256:5a0e98669436313c9761d9f1d8dd60d05a582d340a9e25718a81a6d236a8ba22`.
+- **Decision:** Preserve NCGS v0.4 and its historical blob unchanged. Publish a separate source-bound reconstruction candidate that restores each atom excerpt from the exact pinned source line; use normalized text only to locate a unique span, never as emitted source.
+- **Observed result:** 281/281 unique alignments; 64 excerpts corrected from source bytes; 138/138 candidate lines exact; 113/113 explicit normative-keyword lines covered; zero unresolved mappings.
+- **Evidence:** Run #9 `51082609991`, Job `157731443747`, exact SHA `3617b3829f53c7d368fdd8ca2fb7099f0729683d`; artifact #17557226554, ZIP SHA-256 `de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16`; reconstruction output SHA-256 `ae737d38ca17634bbe929af35fc9433c91e3d3d27f5bada703414e713f70912a`.
+- **Boundary:** This corrects source-text fidelity only. 259 actor fields remain unspecified, 281 applicability statuses remain pending and independent semantic verdicts remain 0. No normative NCGS, frozen register or acceptance state changed.
+
+## native:sha256:0c32f717991020fe400fa20dbbb7b910736937b0d32d8d96e6d34606ccdfcc8d — 249-case Engineering reference replay boundary
+
+- **Status:** ENGINEERING-SUPPORTED / INDEPENDENT REVIEW PENDING.
+- **Hypothesis under test:** `native:sha256:defe650dc0b62b6da415fabb805c7e001632b016cf1fdd536ee74c337154d638`.
+- **Experiment:** `native:sha256:6dcee196abbb703530742ce49d90e0a0eb67c75c8ea483e8becdc97ce41cc358`.
+- **Decision:** Record all 249 non-DEP-01 candidate comparisons with class-specific boundaries: 84 SUT reference comparisons, 17 control safe-state checks, 138 obligation structural checks and 10 principle structural checks. None may be promoted to independent verdicts.
+- **Observed result:** 249/249 candidate matches, zero mismatches; independent verdicts 0.
+- **Evidence:** Run #9 `51082609991`, Job `157731443747`, exact SHA `3617b3829f53c7d368fdd8ca2fb7099f0729683d`; artifact #17557226554, ZIP SHA-256 `de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16`; replay output SHA-256 `ede13399df949153035d97767c869c64815360ce9269d6a8de763de0d8adc1e5`; Draft 2020-12 validation PASS.
+- **Trust decision:** Research workflow Level 2 correctly rejected the non-authorized `workflow_ref`; Level 3 correctly remained blocked because no Level-2 report was issued. Neither gate was bypassed or fabricated.
+- **Constraint:** Engineering candidate checks share fixture/observation inputs and are not an Independent Auditor oracle. NCVES Level 4 remains NOT ACCEPTED.
+
+
+## native:sha256:0818e774fd0916cb516c6d116f986aadb46cc4412b5a5696cec7df9430dff8e3 — 148-case NCGS semantic review packet completeness
+
+- **Status:** ENGINEERING-SUPPORTED / AUDITOR HANDOFF READY / INDEPENDENT REVIEW PENDING.
+- **Hypothesis:** `native:sha256:d696ae8647a997ab1d8158bc8c96e63496c597062e36ed50af3875c317a58983`.
+- **Experiment:** `native:sha256:591734a2d13f06685656e99d5f7869b1ce10a8dbe1ae769677fcc954ac3aaa4b`.
+- **Decision:** Package all 148 frozen semantic review tasks as a source-bound Auditor work packet. Keep them classified as semantic source-review tasks, not software SUT functional tests.
+- **Observed result:** 148/148 unique case records (138 obligations, 10 principles); 281/281 unique atom records; 64 corrected excerpts; zero unresolved mappings; 259 actor fields unspecified; 281 applicability statuses pending; independent semantic verdicts 0.
+- **Evidence:** Run #11 `51086963879`, Job `157746603209`, exact SHA `4b69da97803802c4c790e280365fb8fef8cf1ef2`; artifact #17560185103, ZIP SHA-256 `65897341677638e9d0e643a50c99cd35d47994bd3c6bf62bc7949bd203f9584b`; packet SHA-256 `6c0c82dd5020aaf143342dec673f2851c29d7548d298f330f2bccfc2cf836bfd`; schema PASS; dedicated tests 5/5 PASS.
+- **Boundary:** All 148 verdicts remain `PENDING_INDEPENDENT_AUDITOR`. Packet construction is not semantic acceptance and does not alter NCGS v0.3.2 or frozen Master Test Register v0.3.2.

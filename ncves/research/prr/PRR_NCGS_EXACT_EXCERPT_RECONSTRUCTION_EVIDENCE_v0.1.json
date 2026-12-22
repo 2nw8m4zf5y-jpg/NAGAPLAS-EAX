@@ -1,0 +1,105 @@
+{
+  "schema_version": "0.1.0",
+  "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+  "branch": "research/ncves-prr-history-import-20261222",
+  "source_commit_sha": "3617b3829f53c7d368fdd8ca2fb7099f0729683d",
+  "workflow": {
+    "name": "NCVES PRR Research Preflight (Non-Normative Mirror)",
+    "run_id": "51082609991",
+    "run_number": 9,
+    "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51082609991",
+    "conclusion": "SUCCESS"
+  },
+  "artifact": {
+    "artifact_id": 17557226554,
+    "name": "ncves-prr-research-preflight-3617b3829f53c7d368fdd8ca2fb7099f0729683d",
+    "zip_sha256": "de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16",
+    "retention_days": 30
+  },
+  "functional_execution_report": {
+    "path": "generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json",
+    "sha256": "d8d7e68b5d4c20d15bb987795593eb4ee970f2f524200a087c8f0597e11b4a68",
+    "frozen_register_blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+    "adapter_manifest_blob_sha": "6dd7b7de00c9ecb8092839cb758ed5b48ee1c45f",
+    "fixture_authority_manifest_sha256": "a59cc8b98f22402a53210519c7adb0c43700c7a65dcbb2617d339bad696e4b96",
+    "execution_class_counts": {
+      "SUT_EXECUTED": 85,
+      "CONTROL_OBSERVED": 17,
+      "SOURCE_CAPTURE_ONLY": 148
+    },
+    "auditor_trust_model_status": "UNAVAILABLE_FAIL_CLOSED"
+  },
+  "test_results": {
+    "roadmap_tests": 567,
+    "prr_tests": 89,
+    "level4_acceptance_tests": 250,
+    "exact_excerpt_tests": 5,
+    "all_passed": true
+  },
+  "trust_boundary": {
+    "level2": "EXPECTED_FAIL_CLOSED_WORKFLOW_REF_MISMATCH",
+    "level3": "EXPECTED_BLOCKED_NO_LEVEL2_REPORT",
+    "auditor_trust_root": "UNAVAILABLE_FAIL_CLOSED",
+    "independent_verdicts": 0,
+    "owner_acceptance": "NOT_REQUESTED"
+  },
+  "normative_changes": {
+    "main_modified": false,
+    "ncgs_rev032_modified": false,
+    "frozen_master_test_register_modified": false,
+    "normative_mode_enabled": false,
+    "general_phase_b_opened": false,
+    "merge_performed": false
+  },
+  "artifact_id": "NCVES-PRR-NCGS-EXACT-EXCERPT-RECONSTRUCTION-001",
+  "classification": "ENGINEERING_SOURCE_FIDELITY_CORRECTION_CANDIDATE",
+  "result_path": "generated-preflight/NCVES_REV03_NCGS_EXACT_EXCERPT_RECONSTRUCTION_v0.1.json",
+  "result_sha256": "ae737d38ca17634bbe929af35fc9433c91e3d3d27f5bada703414e713f70912a",
+  "summary": {
+    "candidate_count": 138,
+    "candidate_source_lines_exact": 138,
+    "normative_keyword_source_lines": 113,
+    "uncovered_normative_keyword_source_lines": 0,
+    "atom_count": 281,
+    "unique_atom_ids": 281,
+    "unique_normalized_matches": 281,
+    "changed_excerpt_count": 64,
+    "unresolved_excerpt_count": 0
+  },
+  "source_baseline": {
+    "ncgs_git_blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
+    "atomization_v04_git_blob_sha": "3d906d58ecfb42e1aee48a48d3686554c4047d10"
+  },
+  "method": {
+    "normalization": "casefold+alphanumeric-only, used solely for unique alignment",
+    "output": "original contiguous source substring, preserving punctuation, underscores, identifiers and inline Markdown",
+    "modifies_predecessor": false
+  },
+  "corrected_examples": {
+    "NCGS-REQ-0096": [
+      "ATRISK",
+      "AT_RISK"
+    ],
+    "NCGS-REQ-0134": [
+      "spechash",
+      "spec_hash"
+    ],
+    "NCGS-REQ-0137": [
+      "DERIVESFROM",
+      "DERIVES_FROM"
+    ],
+    "NCGS-REQ-0154": [
+      "submitforreview / spechash",
+      "submit_for_review / spec_hash"
+    ],
+    "NCGS-REQ-0171": [
+      "spechash / metahash",
+      "spec_hash / meta_hash"
+    ]
+  },
+  "remaining_semantic_gaps": {
+    "actors_unspecified": 259,
+    "applicability_pending": 281,
+    "independent_semantic_verdicts": 0
+  }
+}

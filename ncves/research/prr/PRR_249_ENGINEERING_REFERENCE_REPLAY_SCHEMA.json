@@ -1,0 +1,309 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nagaplas:ncves:prr:engineering-reference-replay-249:0.1.0",
+  "title": "NCVES 249-Case Engineering Reference Replay",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "artifact_id",
+    "classification",
+    "status",
+    "execution_source",
+    "oracle_source",
+    "summary",
+    "excluded",
+    "common_mode_risks",
+    "independent_verification",
+    "owner_acceptance",
+    "results"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "artifact_id": {
+      "const": "NCVES-L4-249-ENGINEERING-REFERENCE-REPLAY-001"
+    },
+    "classification": {
+      "const": "NON_NORMATIVE_ENGINEERING_REFERENCE_REPLAY"
+    },
+    "status": {
+      "enum": [
+        "ENGINEERING_REPLAY_COMPLETE_PENDING_INDEPENDENT_AUDITOR",
+        "ENGINEERING_REPLAY_WITH_MISMATCHES_PENDING_INDEPENDENT_AUDITOR"
+      ]
+    },
+    "execution_source": {
+      "type": "object",
+      "required": [
+        "repository",
+        "github_workflow_run_id",
+        "github_workflow_run_number",
+        "source_commit_sha",
+        "functional_report_path",
+        "functional_report_sha256",
+        "functional_run_id",
+        "frozen_register_blob_sha",
+        "adapter_manifest_blob_sha",
+        "fixture_authority_manifest_sha256",
+        "ncgs_source_blob_sha",
+        "atomization_v0_4_blob_sha",
+        "adapter_manifest_revision",
+        "semantic_crosswalk_blob_sha",
+        "candidate_roadmap_blob_sha"
+      ],
+      "properties": {
+        "repository": {
+          "const": "2nw8m4zf5y-jpg/NAGAPLAS-EAX"
+        },
+        "github_workflow_run_id": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "github_workflow_run_number": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "source_commit_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "functional_report_path": {
+          "type": "string"
+        },
+        "functional_report_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "functional_run_id": {
+          "type": "string"
+        },
+        "frozen_register_blob_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "adapter_manifest_blob_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "fixture_authority_manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "ncgs_source_blob_sha": {
+          "const": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
+        },
+        "atomization_v0_4_blob_sha": {
+          "const": "3d906d58ecfb42e1aee48a48d3686554c4047d10"
+        },
+        "adapter_manifest_revision": {
+          "const": "4.24"
+        },
+        "semantic_crosswalk_blob_sha": {
+          "const": "ef07bedf183e941233f5c99b6dd19a209e768e23"
+        },
+        "candidate_roadmap_blob_sha": {
+          "const": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a"
+        }
+      }
+    },
+    "oracle_source": {
+      "type": "object",
+      "required": [
+        "path",
+        "git_blob_sha",
+        "authority",
+        "imports_production_engine",
+        "imports_functional_adapter"
+      ],
+      "properties": {
+        "path": {
+          "const": "ncves/roadmap-rev03/l4_reference_oracle.py"
+        },
+        "git_blob_sha": {
+          "const": "70f1068d6d51b220c510917e541e2f8f7e9db6e6"
+        },
+        "authority": {
+          "const": "ENGINEERING_REFERENCE_CANDIDATE_ONLY"
+        },
+        "imports_production_engine": {
+          "const": false
+        },
+        "imports_functional_adapter": {
+          "const": false
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "candidate_cases_replayed",
+        "total_matched",
+        "total_mismatched",
+        "classes",
+        "independent_verdicts"
+      ],
+      "properties": {
+        "candidate_cases_replayed": {
+          "const": 249
+        },
+        "total_matched": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 249
+        },
+        "total_mismatched": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 249
+        },
+        "classes": {
+          "const": {
+            "SUT_ENGINEERING_REFERENCE": {
+              "count": 84,
+              "matched": 84,
+              "mismatched": 0
+            },
+            "CONTROL_SAFE_STATE_REFERENCE_ONLY": {
+              "count": 17,
+              "matched": 17,
+              "mismatched": 0
+            },
+            "NCGS_OBLIGATION_STRUCTURAL_REFERENCE_ONLY": {
+              "count": 138,
+              "matched": 138,
+              "mismatched": 0
+            },
+            "NCGS_PRINCIPLE_STRUCTURAL_REFERENCE_ONLY": {
+              "count": 10,
+              "matched": 10,
+              "mismatched": 0
+            }
+          }
+        },
+        "independent_verdicts": {
+          "const": 0
+        }
+      }
+    },
+    "excluded": {
+      "type": "object",
+      "required": [
+        "DEP-01",
+        "independent_verdicts"
+      ],
+      "properties": {
+        "DEP-01": {
+          "type": "string"
+        },
+        "independent_verdicts": {
+          "const": 0
+        }
+      }
+    },
+    "common_mode_risks": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "string"
+      }
+    },
+    "independent_verification": {
+      "const": "PENDING_INDEPENDENT_AUDITOR"
+    },
+    "owner_acceptance": {
+      "const": "NOT_REQUESTED"
+    },
+    "results": {
+      "type": "array",
+      "minItems": 249,
+      "maxItems": 249,
+      "items": {
+        "type": "object",
+        "required": [
+          "test_id",
+          "execution_class",
+          "case_class",
+          "fixture_sha256",
+          "evidence_sha256",
+          "independent_verification",
+          "matched",
+          "semantic_verdict"
+        ],
+        "properties": {
+          "test_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "execution_class": {
+            "enum": [
+              "SUT_EXECUTED",
+              "CONTROL_OBSERVED",
+              "SOURCE_CAPTURE_ONLY"
+            ]
+          },
+          "case_class": {
+            "enum": [
+              "SUT_ENGINEERING_REFERENCE",
+              "CONTROL_SAFE_STATE_REFERENCE_ONLY",
+              "NCGS_OBLIGATION_STRUCTURAL_REFERENCE_ONLY",
+              "NCGS_PRINCIPLE_STRUCTURAL_REFERENCE_ONLY"
+            ]
+          },
+          "fixture_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "independent_verification": {
+            "const": "PENDING_INDEPENDENT_AUDITOR"
+          },
+          "matched": {
+            "const": true
+          },
+          "semantic_verdict": {
+            "const": "NOT_ISSUED"
+          },
+          "validation_errors": {
+            "type": "array",
+            "maxItems": 0
+          },
+          "source_binding_verified": {
+            "const": true
+          },
+          "semantic_crosswalk_blob_sha_verified": {
+            "const": "ef07bedf183e941233f5c99b6dd19a209e768e23"
+          },
+          "candidate_roadmap_blob_sha_verified": {
+            "const": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "case_class": {
+                  "const": "CONTROL_SAFE_STATE_REFERENCE_ONLY"
+                }
+              },
+              "required": [
+                "case_class"
+              ]
+            },
+            "then": {
+              "required": [
+                "source_binding_verified",
+                "semantic_crosswalk_blob_sha_verified",
+                "candidate_roadmap_blob_sha_verified"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

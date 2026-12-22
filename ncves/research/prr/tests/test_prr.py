@@ -199,8 +199,8 @@ class PRRTests(unittest.TestCase):
             duplicate_path.write_text(json.dumps(duplicate), encoding="utf-8")
             state_path = root / "PRR_RESEARCH_STATE.json"
             state = json.loads(state_path.read_text(encoding="utf-8"))
-            state["hypotheses_registered"] = 1
-            state["hypotheses_unique"] = 1
+            state["hypotheses_registered"] = len(master["hypotheses"])
+            state["hypotheses_unique"] = len(master["hypotheses"])
             state_path.write_text(json.dumps(state), encoding="utf-8")
             _, errors = validate_directory(root)
             self.assertEqual(errors, [])

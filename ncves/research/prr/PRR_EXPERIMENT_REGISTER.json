@@ -1,6 +1,247 @@
 {
   "schema_version": "0.1.0",
   "registry_id": "native:sha256:3d6759a9d748aebabd5748186dfb03e868f02d8902bcbb39e4fa5888c5fe17bd",
-  "revision": "0.1.0",
-  "experiments": []
+  "revision": "0.7.0",
+  "experiments": [
+    {
+      "experiment_id": "native:sha256:f791fa959c118295cafd8a840ee37dda432be1fea3856fa1d59b4e82c2d82104",
+      "identity": {
+        "source_authority_id": "AUTH-NCVES-EAX-RESEARCH",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "namespace_id": "ncves-research-record",
+        "object_type": "NCVES_RESEARCH_RECORD",
+        "scope": "PRR@0.1.0/EXPERIMENT",
+        "native_id": "PRR-REC-021f3ca2e0d99d368227f68bd6917aa3a7536c458b3fa4f7fa74a970a67a9ed3",
+        "native_identity_ref": "native:sha256:f791fa959c118295cafd8a840ee37dda432be1fea3856fa1d59b4e82c2d82104",
+        "registration_status": "PENDING_UITS_NAMESPACE_APPROVAL"
+      },
+      "hypothesis_id": "native:sha256:c56da8cc5cb0778e5b4ee5705f21dba93e1bfc2ff3cdd72154dc0d839cf1752f",
+      "source_commit_sha": "1113768b9c7b049ee6660abfa6f4bdf8328eecff",
+      "changed_files": [
+        "ncves/research/prr/tests/test_dep01_concurrent_writer_hypothesis.py"
+      ],
+      "execution_environment": "GitHub Actions ubuntu-latest; Python 3.14.11; SQLite runtime; 10 independent rounds; 2 simultaneous writer processes per round",
+      "input_sha256": "b0c724cad000a60875266de42aa8fbe07416a16f0607cf72267af8b269dbc4a4",
+      "expected_result": "Both writer processes complete successfully and both exact snapshots remain readable with their original records after contention across ten independent rounds.",
+      "actual_result": "PASS: both independent writer processes committed successfully and both exact snapshots were read back in all 10 rounds.",
+      "log_refs": [
+        "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51065774731",
+        "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51065774731/job/157673371502"
+      ],
+      "artifact_refs": [
+        "ncves/research/prr/PRR_EXPERIMENT_RESULT_DEP01_CONCURRENT_WRITERS_001.json"
+      ],
+      "result_sha256": "867957d59947119c6a9708ce1c5bf563ced571535dd907896edd821d66a826a8",
+      "status": "PASSED",
+      "executed_at": "2026-12-22T13:10:33Z"
+    },
+    {
+      "experiment_id": "native:sha256:9ed5a630db613d842bfd2a8b55ca1ad76cfd6b500723f5c09eddad9eaabc76f8",
+      "identity": {
+        "source_authority_id": "AUTH-NCVES-EAX-RESEARCH",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "namespace_id": "ncves-research-record",
+        "object_type": "NCVES_RESEARCH_RECORD",
+        "scope": "PRR@0.1.0/EXPERIMENT",
+        "native_id": "PRR-REC-9ef24abc6208a15fbdeb069129fd1e6f8a051942b7c9fc6194434b9946e372b7",
+        "native_identity_ref": "native:sha256:9ed5a630db613d842bfd2a8b55ca1ad76cfd6b500723f5c09eddad9eaabc76f8",
+        "registration_status": "PENDING_UITS_NAMESPACE_APPROVAL"
+      },
+      "hypothesis_id": "native:sha256:1a8721db6811bc7c3bbf0faecbe0c8fd58e962ffbbca208e9251556fd0ea0283",
+      "source_commit_sha": "15c6deb9f66af45e37d1d0b209c6efa84e90d84d",
+      "changed_files": [
+        "ncves/research/prr/tests/test_dep01_concurrent_writer_hypothesis.py"
+      ],
+      "execution_environment": "GitHub Actions ubuntu-latest; Python 3.14.11; SQLite runtime; 10 independent rounds",
+      "input_sha256": "0901a131a9b4f0f6d2f8ece254528ac7835561cd8c3490a21a3a8da4707558d8",
+      "expected_result": "After abrupt process termination at the post-commit pre-fsync boundary, each committed graph snapshot remains readable and byte-exact in a fresh reader across ten independent rounds.",
+      "actual_result": "PASS: all 10 writer processes terminated at the injected post-commit boundary and all 10 exact snapshots were readable with matching records and payload digests.",
+      "log_refs": [
+        "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51066991089",
+        "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51066991089/job/157677526229"
+      ],
+      "artifact_refs": [
+        "ncves/research/prr/PRR_EXPERIMENT_RESULT_DEP01_COMMIT_CRASH_WINDOW_001.json"
+      ],
+      "result_sha256": "7bc2eab4ecc125d87c67807b9eeb4b848d5a41b129f7f749dffb9b5a4273cfb6",
+      "status": "PASSED",
+      "executed_at": "2026-12-22T13:16:22Z"
+    },
+    {
+      "experiment_id": "native:sha256:f74d04ca0b196fe950370d8c27e801b9c20e1291971f30c16dcbff01ee02a881",
+      "identity": {
+        "source_authority_id": "AUTH-NCVES-EAX-RESEARCH",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "namespace_id": "ncves-research-record",
+        "object_type": "NCVES_RESEARCH_RECORD",
+        "scope": "PRR@0.1.0/EXPERIMENT",
+        "native_id": "PRR-REC-dbcfe2b4c876176660f212026296858cc34b8256c7059b69d94bb00553a79064",
+        "native_identity_ref": "native:sha256:f74d04ca0b196fe950370d8c27e801b9c20e1291971f30c16dcbff01ee02a881",
+        "registration_status": "PENDING_UITS_NAMESPACE_APPROVAL"
+      },
+      "hypothesis_id": "native:sha256:c56da8cc5cb0778e5b4ee5705f21dba93e1bfc2ff3cdd72154dc0d839cf1752f",
+      "source_commit_sha": "708b6b6ab950722c87099115c92a35e204d48a61",
+      "changed_files": [
+        "ncves/research/prr/tests/test_dep01_concurrent_writer_hypothesis.py"
+      ],
+      "execution_environment": "GitHub Actions ubuntu-latest; Python 3.14.11; SQLite runtime; 10 independent rounds",
+      "input_sha256": "ecbd8326d9824783d2a00e5d6c75d94cb5c547e07001f3ae80bf510e92ff80b0",
+      "expected_result": "In every round both writer processes rendezvous immediately before BEGIN IMMEDIATE; one holds the acquired transaction for 0.15 seconds, the other records a lock wait of at least 0.10 seconds; both commits and exact readbacks succeed.",
+      "actual_result": "PASS: all 10 rounds passed the synchronized BEGIN IMMEDIATE contention barrier; each round measured a lock wait >=0.10 seconds; 20/20 graph writes and 20/20 exact readbacks succeeded.",
+      "log_refs": [
+        "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51067739869",
+        "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51067739869/job/157680108068"
+      ],
+      "artifact_refs": [
+        "ncves/research/prr/PRR_EXPERIMENT_RESULT_DEP01_BEGIN_IMMEDIATE_LOCK_CONTENTION_001.json"
+      ],
+      "result_sha256": "c87775a98e432fee3a35f92218166a68ef7a323de23278fe54bd4d0dcd34de62",
+      "status": "PASSED",
+      "executed_at": "2026-12-22T13:20:23Z"
+    },
+    {
+      "experiment_id": "native:sha256:bc5b02ea6a335e1594180205c0a0fdd3da750fec09fe935ac3e4769a11f37f17",
+      "identity": {
+        "source_authority_id": "AUTH-NCVES-EAX-RESEARCH",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "namespace_id": "ncves-research-record",
+        "object_type": "NCVES_RESEARCH_RECORD",
+        "scope": "PRR@0.1.0/EXPERIMENT",
+        "native_id": "PRR-REC-043d3d899c2a15310aa5dd8a9c5f31e9f8cb02d4a6f88b6f947a1be833a421e6",
+        "native_identity_ref": "native:sha256:bc5b02ea6a335e1594180205c0a0fdd3da750fec09fe935ac3e4769a11f37f17",
+        "registration_status": "PENDING_UITS_NAMESPACE_APPROVAL"
+      },
+      "hypothesis_id": "native:sha256:defe650dc0b62b6da415fabb805c7e001632b016cf1fdd536ee74c337154d638",
+      "source_commit_sha": "f9f75122cc26771e7686af73a623ae2995deb495",
+      "changed_files": [
+        "ncves/research/prr/replay_84_engineering_oracle.py",
+        ".github/workflows/ncves-prr-research-preflight.yml"
+      ],
+      "execution_environment": "GitHub Actions ubuntu-latest; Python 3.14.11; current exact-head non-normative research preflight; exact Run #2 artifact and pinned oracle source",
+      "input_sha256": "3a9ec75a02bc98b40ac1dc60ed40d717c228497efd11f6be32e1276e6605949c",
+      "expected_result": "All 84 non-DEP-01 SUT observations match the Engineering reference oracle with zero validation errors across PHASE, GATE, AC, DEP, FINDING, COMP and GOV families.",
+      "actual_result": "84/84 Engineering reference matches, zero mismatches and zero validation errors across seven SUT families; independent verdicts remain zero.",
+      "log_refs": [
+        "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51070591910",
+        "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51070591910/job/157689864031"
+      ],
+      "artifact_refs": [
+        "GitHub Actions artifact 17551649927; ZIP SHA-256 8d2266f9be6c1209321b559a5e69f85be388e7af9324f4dcc798e0cd55b57356",
+        "ncves/research/prr/PRR_84_ENGINEERING_ORACLE_REPLAY_v0.1.json"
+      ],
+      "result_sha256": "0ed4109e2ae88921d05b9faa330aac867dd73ea4d4d802579f0370dbe3a24b3b",
+      "status": "PASSED",
+      "executed_at": "2026-12-22T13:34:28Z"
+    },
+    {
+      "experiment_id": "native:sha256:6dcee196abbb703530742ce49d90e0a0eb67c75c8ea483e8becdc97ce41cc358",
+      "identity": {
+        "source_authority_id": "AUTH-NCVES-EAX-RESEARCH",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "namespace_id": "ncves-research-record",
+        "object_type": "NCVES_RESEARCH_RECORD",
+        "scope": "PRR@0.1.0/EXPERIMENT",
+        "native_id": "PRR-EXP-4cf628a664ed7a18e1a2aeea0a5bf3c574e256b236fc9e651cdfe9e17c42db23",
+        "native_identity_ref": "native:sha256:6dcee196abbb703530742ce49d90e0a0eb67c75c8ea483e8becdc97ce41cc358",
+        "registration_status": "PENDING_UITS_NAMESPACE_APPROVAL"
+      },
+      "hypothesis_id": "native:sha256:defe650dc0b62b6da415fabb805c7e001632b016cf1fdd536ee74c337154d638",
+      "source_commit_sha": "3617b3829f53c7d368fdd8ca2fb7099f0729683d",
+      "changed_files": [
+        "ncves/research/prr/replay_249_engineering_reference.py",
+        "ncves/research/prr/PRR_249_ENGINEERING_REFERENCE_REPLAY_SCHEMA.json",
+        ".github/workflows/ncves-prr-research-preflight.yml"
+      ],
+      "execution_environment": "GitHub Actions ubuntu-latest; Python 3.14.11; exact-head non-normative research preflight; 249-case reference replay over frozen fixtures and captured observations",
+      "input_sha256": "01d73c77f18d68ced3a630382d820a5eab81ff0ad7e353e9c6ae9386f99b4e0c",
+      "expected_result": "The 84 non-DEP-01 SUT observations match the Engineering reference candidate with zero mismatches; additional control and NCGS structural checks are reported separately and never counted as independent verdicts.",
+      "actual_result": "249/249 candidate reference matches: 84/84 SUT reference comparisons, 17/17 control safe-state comparisons and 148/148 NCGS structural/source-reference checks; zero mismatches. Independent verdicts remain 0. The Level-2 workflow trust gate correctly rejected the non-authorized research workflow and Level-3 remained blocked.",
+      "log_refs": [
+        "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51082609991",
+        "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51082609991/job/157731443747"
+      ],
+      "artifact_refs": [
+        "GitHub Actions artifact 17557226554; ZIP SHA-256 de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16",
+        "generated-preflight/NCVES_REV03_ENGINEERING_REFERENCE_REPLAY_249_v0.1.json; SHA-256 ede13399df949153035d97767c869c64815360ce9269d6a8de763de0d8adc1e5",
+        "ncves/research/prr/PRR_249_REFERENCE_REPLAY_EVIDENCE_v0.1.json; Git blob c2bf379729bbd951f0543690e812cb9bb92da0b6"
+      ],
+      "result_sha256": "ede13399df949153035d97767c869c64815360ce9269d6a8de763de0d8adc1e5",
+      "status": "PASSED",
+      "executed_at": "2026-12-22T14:30:20Z"
+    },
+    {
+      "experiment_id": "native:sha256:5a0e98669436313c9761d9f1d8dd60d05a582d340a9e25718a81a6d236a8ba22",
+      "identity": {
+        "source_authority_id": "AUTH-NCVES-EAX-RESEARCH",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "namespace_id": "ncves-research-record",
+        "object_type": "NCVES_RESEARCH_RECORD",
+        "scope": "PRR@0.1.0/EXPERIMENT",
+        "native_id": "PRR-EXP-eb4b59f11a02070ef22d579bf0cf55e469a7d4c73b3e346327cca717bccab39d",
+        "native_identity_ref": "native:sha256:5a0e98669436313c9761d9f1d8dd60d05a582d340a9e25718a81a6d236a8ba22",
+        "registration_status": "PENDING_UITS_NAMESPACE_APPROVAL"
+      },
+      "hypothesis_id": "native:sha256:c05545aa71211ca8f73cd6a240c3cf5f522243dd508cb3fd5803be1a3ff9a551",
+      "source_commit_sha": "3617b3829f53c7d368fdd8ca2fb7099f0729683d",
+      "changed_files": [
+        "ncves/research/prr/reconstruct_ncgs_exact_excerpts.py",
+        "ncves/research/prr/PRR_NCGS_EXACT_EXCERPT_RECONSTRUCTION_SCHEMA.json",
+        "ncves/research/prr/tests/test_ncgs_exact_excerpt_reconstruction.py",
+        ".github/workflows/ncves-prr-research-preflight.yml"
+      ],
+      "execution_environment": "GitHub Actions ubuntu-latest; Python 3.14.11; exact NCGS 0.3.2 source blob and atomization v0.4 blob; non-normative research preflight",
+      "input_sha256": "edb8536dfb6cd304fe9d5040775163889d231af41dad98502df082ea600b2ce3",
+      "expected_result": "All 281 atom excerpts are uniquely restored from their exact pinned source lines; 64 altered excerpts are corrected; no source candidate line or normative-keyword line is missing.",
+      "actual_result": "PASS: 281/281 unique alignments, 138/138 exact candidate lines, 113/113 explicit normative-keyword lines covered, 64 excerpts restored from source, 0 unresolved; all 5 dedicated regression tests passed. 259 actor fields and 281 applicability statuses remain unresolved for semantic review.",
+      "log_refs": [
+        "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51082609991",
+        "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51082609991/job/157731443747"
+      ],
+      "artifact_refs": [
+        "GitHub Actions artifact 17557226554; ZIP SHA-256 de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16",
+        "generated-preflight/NCVES_REV03_NCGS_EXACT_EXCERPT_RECONSTRUCTION_v0.1.json; SHA-256 ae737d38ca17634bbe929af35fc9433c91e3d3d27f5bada703414e713f70912a",
+        "ncves/research/prr/PRR_NCGS_EXACT_EXCERPT_RECONSTRUCTION_EVIDENCE_v0.1.json; Git blob 5f7292d3a969af4b68a2624a44c5223d22b98d55"
+      ],
+      "result_sha256": "ae737d38ca17634bbe929af35fc9433c91e3d3d27f5bada703414e713f70912a",
+      "status": "PASSED",
+      "executed_at": "2026-12-22T14:30:20Z"
+    },
+    {
+      "experiment_id": "native:sha256:591734a2d13f06685656e99d5f7869b1ce10a8dbe1ae769677fcc954ac3aaa4b",
+      "identity": {
+        "source_authority_id": "AUTH-NCVES-EAX-RESEARCH",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "namespace_id": "ncves-research-record",
+        "object_type": "NCVES_RESEARCH_RECORD",
+        "scope": "PRR@0.1.0/EXPERIMENT",
+        "native_id": "PRR-EXP-0822f8d94c10b6e911d9877c2e8b37a96e7c892420d0b8139397c8de9c9051d3",
+        "native_identity_ref": "native:sha256:591734a2d13f06685656e99d5f7869b1ce10a8dbe1ae769677fcc954ac3aaa4b",
+        "registration_status": "PENDING_UITS_NAMESPACE_APPROVAL"
+      },
+      "hypothesis_id": "native:sha256:d696ae8647a997ab1d8158bc8c96e63496c597062e36ed50af3875c317a58983",
+      "source_commit_sha": "4b69da97803802c4c790e280365fb8fef8cf1ef2",
+      "changed_files": [
+        "ncves/research/prr/build_148_semantic_review_packet.py",
+        "ncves/research/prr/PRR_148_SEMANTIC_REVIEW_PACKET_SCHEMA.json",
+        "ncves/research/prr/tests/test_148_semantic_review_packet.py",
+        ".github/workflows/ncves-prr-research-preflight.yml"
+      ],
+      "execution_environment": "GitHub Actions ubuntu-latest; Python 3.14.11; exact-head non-normative research preflight; source-bound packet build from pinned NCGS, atomization, triage and reconstruction report",
+      "input_sha256": "7c9c541b99b7c2b66a3a32d1ad51de2eab6e0e7c8ebfe3cdfd53cb6d9d296279",
+      "expected_result": "148 unique semantic review cases (138 obligations and 10 principles), 281 unique atom records exactly once, 64 corrected excerpt records, zero unresolved mappings and zero independent verdicts.",
+      "actual_result": "PASS: 148/148 unique case records, 138 obligations, 10 principles, 281/281 unique atom records, 64 corrected excerpts, 0 unresolved mappings, 259 actor fields unspecified, 281 applicability statuses pending, 0 independent semantic verdicts. Draft 2020-12 schema and 5/5 packet regression tests passed.",
+      "log_refs": [
+        "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51086963879",
+        "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51086963879/job/157746603209"
+      ],
+      "artifact_refs": [
+        "GitHub Actions artifact 17560185103; ZIP SHA-256 65897341677638e9d0e643a50c99cd35d47994bd3c6bf62bc7949bd203f9584b",
+        "generated-preflight/NCVES_REV03_148_SEMANTIC_REVIEW_PACKET_v0.1.json; SHA-256 6c0c82dd5020aaf143342dec673f2851c29d7548d298f330f2bccfc2cf836bfd",
+        "ncves/research/prr/PRR_148_SEMANTIC_REVIEW_PACKET_EVIDENCE_v0.1.json; Git blob 6964cdd62c246c664e92d11bd9d10700ffed585a"
+      ],
+      "result_sha256": "6c0c82dd5020aaf143342dec673f2851c29d7548d298f330f2bccfc2cf836bfd",
+      "status": "PASSED",
+      "executed_at": "2026-12-22T14:49:54Z"
+    }
+  ]
 }

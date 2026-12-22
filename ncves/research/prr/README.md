@@ -9,7 +9,7 @@ PRR is a non-normative research layer for NCVES. It records falsifiable hypothes
 - One proposed UITS namespace/object type is used; typed scopes distinguish record classes.
 - The proposed source authority and namespace are not registered or approved. IDs remain `PENDING_UITS_NAMESPACE_APPROVAL`.
 - No production registration, TEST/PROD allocation, NCVES status mutation, independent audit or owner acceptance is enabled.
-- Initial campaign counts are zero. No 1000-hypothesis campaign is claimed.
+- Current campaign: 5 unique hypotheses, 7 executed Engineering experiments, 7 historical attempts, 0 independent verdicts. No 1000-hypothesis campaign is claimed.
 
 ## Commands
 
@@ -18,6 +18,10 @@ python -m pip install -r ncves/requirements-dev.txt
 PYTHONPATH=. python -m ncves.research.prr.cli validate ncves/research/prr
 PYTHONPATH=. python -m unittest discover -s ncves/research/prr/tests -p "test_*.py" -v
 ```
+
+## Historical attempt import
+
+`PRR_HISTORICAL_ATTEMPT_LEDGER.json` is an append-only, source-pinned import of prior NCVES engineering approaches. It records seven verified historical approaches and their non-repeat rules. These records are not new hypotheses, experiments, independent verdicts or accepted outcomes. Each source is bound to an exact repository ref, commit SHA, path and Git blob SHA; each identity remains pending UITS namespace approval. The ledger has its own Draft 2020-12 schema and regression test.
 
 ## Duplicate policy
 
@@ -36,3 +40,37 @@ Exact canonical fingerprints are deterministic. Mechanism/result fingerprints de
 - `PRR_ARCHITECTURE_CONTRACT.md`
 - `PRR_UITS_NAMESPACE_PROPOSAL.md`
 - `PRR_VALIDATION_REPORT.md`
+
+
+## Level-4 semantic triage
+
+`PRR_148_SEMANTIC_REVIEW_TRIAGE_v0.1.json` maps all 148 frozen NCGS semantic-review cases (138 obligation cases and 10 core principles) to exact source-bound triage records. It deliberately classifies these as semantic source-review tasks, not software SUT function tests. All 148 independent verdicts remain pending. The separate Draft 2020-12 schema and regression test validate the case count, unique test IDs, source bindings and fail-closed review status.
+
+
+## Exact-head 250-case research preflight
+
+A separate non-normative research workflow mirrors the protected NCVES preflight commands without changing the source-pinned protected workflow. Run #1 executed 250/250 structural preflight cases successfully and recorded 85 SUT executions, 17 control observations and 148 source-only semantic review tasks. Level 2 correctly rejected the research workflow's OIDC `workflow_ref`; this runner is not trusted and cannot issue Level-2 acceptance. The protected preflight workflow was restored to its exact pinned Git blob. A subsequent research run may execute Engineering candidate-oracle replay before the trust gate, but cannot bypass or satisfy that gate.
+
+
+## 84-case Engineering reference replay
+
+`PRR_84_ENGINEERING_ORACLE_REPLAY_v0.1.json` records 84/84 Engineering reference matches across seven SUT families. The exact reference module imports neither the production engine nor the functional adapter. However, the replay uses the same fixtures and observations as the Engineering runner and remains Engineering-authored. It is not an Independent Auditor oracle; independent verdicts remain 0/84. A separate Draft 2020-12 schema and regression test preserve this boundary.
+
+
+## Independent Auditor handoff
+
+`PRR_INDEPENDENT_AUDITOR_HANDOFF_v0.1.md` provides exact source pins and separate review instructions for the 84 SUT cases, 17 control observations, 148 NCGS semantic-review cases, DEP-01 durability and the trusted workflow boundary. Engineering candidate outputs are explicitly not independent verdicts.
+
+
+## 249-case Engineering reference replay
+
+`PRR_249_REFERENCE_REPLAY_EVIDENCE_v0.1.json` binds Run #9 and artifact #17557226554 to the exact source SHA. The generated replay contains 249/249 Engineering candidate matches: 84 SUT comparisons, 17 control safe-state checks and 148 NCGS structural checks. It is not an Independent Auditor oracle; independent verdicts remain 0. Level 2 and Level 3 were verified to fail closed without trusted Auditor identity/evidence.
+
+## NCGS exact source excerpt correction candidate
+
+`PRR_NCGS_EXACT_EXCERPT_RECONSTRUCTION_EVIDENCE_v0.1.json` records the source-bound reconstruction output. All 281 atom excerpts align uniquely with exact source-line substrings; 64 normalized excerpts were restored from the pinned source bytes, including identifiers such as `spec_hash`, `DERIVES_FROM`, `AT_RISK` and `submit_for_review`. The original v0.4 file is unchanged. 259 actor fields and 281 applicability statuses still require semantic review; no independent verdict is issued.
+
+
+## 148-case Independent Auditor semantic review packet
+
+`PRR_148_SEMANTIC_REVIEW_PACKET_EVIDENCE_v0.1.json` binds Run #11 and artifact #17560185103 to the exact source SHA. The generated packet includes all 148 frozen semantic cases (138 NCGS obligations and 10 principles), all 281 atoms, exact source contexts and the 64 excerpt corrections. All 148 verdicts remain pending; this is a structured read-only Auditor handoff, not semantic execution or acceptance. The packet preserves the distinction between source-review tasks and software SUT functions.

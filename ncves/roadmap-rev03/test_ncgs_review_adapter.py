@@ -10,7 +10,7 @@ if str(ROOT) not in sys.path: sys.path.insert(0,str(ROOT))
 if str(ROADMAP) not in sys.path: sys.path.insert(0,str(ROADMAP))
 
 import functional_runner as runner
-from adapters.ncgs_review import observe_adversarial_locator, observe_ncgs_principle
+from adapters.ncgs_review import observe_adversarial_locator, observe_ncgs_principle, SEMANTIC_CROSSWALK_PATH, EXPECTED_SEMANTIC_CROSSWALK, EXPECTED_CANDIDATE_ROADMAP
 from ncves.engine.locator_semantics import analyze_locator_support
 from ncves.engine.adversarial_controls import evaluate_adversarial_control
 from ncves.engine.adversarial_controls import evaluate_adversarial_control
@@ -19,6 +19,22 @@ from materialize_ncgs_review_fixtures import build_fixtures
 
 
 class NCGSSourceReviewFixtureTests(unittest.TestCase):
+ def test_adapter_semantic_crosswalk_matches_successor_manifest_v4_24(self):
+  manifest=json.loads((ROADMAP/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.24.json").read_text(encoding="utf-8"))
+  crosswalk=ROADMAP/"NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.9.json"
+  data=crosswalk.read_bytes()
+  actual=__import__("hashlib").sha1(b"blob "+str(len(data)).encode("ascii")+b"\0"+data).hexdigest()
+  declared=manifest["locator_semantic_assessment"]
+  self.assertEqual(declared["crosswalk_path"],"ncves/roadmap-rev03/NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.9.json")
+  self.assertEqual(declared["crosswalk_blob_sha"],"ef07bedf183e941233f5c99b6dd19a209e768e23")
+  self.assertEqual(actual,declared["crosswalk_blob_sha"])
+  self.assertEqual(SEMANTIC_CROSSWALK_PATH.name,"NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.9.json")
+  self.assertEqual(EXPECTED_SEMANTIC_CROSSWALK,declared["crosswalk_blob_sha"])
+  self.assertEqual(EXPECTED_CANDIDATE_ROADMAP,"8744b28b6f9d0a246e82a2b40c255fb685d7ab6a")
+  pins=manifest["execution_configuration_source_pins"]
+  self.assertEqual(pins["ncves/roadmap-rev03/NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.9.json"],actual)
+  self.assertNotIn("ncves/roadmap-rev03/NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.6.json",pins)
+
  def test_materializes_10_principles_and_17_adversarial_locator_fixtures(self):
   with tempfile.TemporaryDirectory() as directory:
    fixture_root=Path(directory)/"fixtures"
@@ -67,6 +83,8 @@ class NCGSSourceReviewFixtureTests(unittest.TestCase):
     self.assertEqual(observed["adversarial_control_observation"]["safe_state"],wanted,test_id)
     self.assertEqual(observed["semantic_verdict"],"NOT_ISSUED")
     self.assertEqual(observed["independent_verification"],"PENDING_INDEPENDENT_AUDITOR")
+    self.assertEqual(observed["semantic_crosswalk_blob_sha_verified"],"ef07bedf183e941233f5c99b6dd19a209e768e23")
+    self.assertEqual(observed["candidate_roadmap_blob_sha_verified"],"8744b28b6f9d0a246e82a2b40c255fb685d7ab6a")
 
  def test_adv05_detects_self_loops_and_ignores_non_strict_cycles(self):
   self_loop=evaluate_adversarial_control("NCVES-RM-ADV-05",{"nodes":["A"],"edges":[{"source":"A","target":"A","strict_prerequisite":True}]})
@@ -132,6 +150,9 @@ class NCGSSourceReviewFixtureTests(unittest.TestCase):
     self.assertEqual(result["disposition"],expected_disposition,record["test_id"])
     evidence=json.loads(Path(result["evidence_path"]).read_text(encoding="utf-8"))
     self.assertEqual(evidence["observation"]["semantic_verdict"],"NOT_ISSUED")
+    if not is_principle:
+     self.assertEqual(evidence["observation"]["semantic_crosswalk_blob_sha_verified"],"ef07bedf183e941233f5c99b6dd19a209e768e23")
+     self.assertEqual(evidence["observation"]["candidate_roadmap_blob_sha_verified"],"8744b28b6f9d0a246e82a2b40c255fb685d7ab6a")
     self.assertIsNone(evidence["oracle_result"])
     if is_principle:
      self.assertEqual(evidence["observation"]["functional_analysis"]["decision"],"STRUCTURE_VALIDATED_PENDING_SEMANTIC_REVIEW")
@@ -171,7 +192,7 @@ class NCGSSourceReviewFixtureTests(unittest.TestCase):
   self.assertFalse(accepted["normative_activation_allowed"])
 
  def test_locator_semantics_refuses_to_promote_adv01_scenario_mismatch(self):
-  crosswalk=json.loads((ROADMAP/"NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.6.json").read_text(encoding="utf-8"))
+  crosswalk=json.loads((ROADMAP/"NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.9.json").read_text(encoding="utf-8"))
   roadmap_lines=(ROADMAP/"sources"/"SRC-NCVES-REV03-REV0.3.3.md").read_text(encoding="utf-8").splitlines()
   crosswalk["locators"][0]["engineering_semantic_support"]="ENGINEERING_SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR"
   result=analyze_locator_support("NCVES-RM-ADV-01",crosswalk,roadmap_lines,"8744b28b6f9d0a246e82a2b40c255fb685d7ab6a")

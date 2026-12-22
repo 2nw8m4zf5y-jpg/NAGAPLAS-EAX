@@ -1,0 +1,198 @@
+{
+  "schema_version": "0.1.0",
+  "ledger_id": "native:sha256:c9f501b74875340dd662ce3be50d6e956fe0a023bffb9c5f402d1e5d27abd5de",
+  "revision": "0.1.0",
+  "classification": "NON_NORMATIVE_APPEND_ONLY_HISTORICAL_IMPORT",
+  "identity_status": "PENDING_UITS_NAMESPACE_APPROVAL",
+  "records": [
+    {
+      "attempt_id": "native:sha256:3633ce11c3f4e266dbf60ede15f9696ba7222fd02b6da6066465e3841c5d3da0",
+      "identity": {
+        "source_authority_id": "AUTH-NCVES-EAX-RESEARCH",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "namespace_id": "ncves-research-record",
+        "object_type": "NCVES_RESEARCH_RECORD",
+        "scope": "PRR@0.1.0/HISTORICAL_ATTEMPT",
+        "native_id": "PRR-REC-bb3fd9c74b6002505280e7d52f0c0ea8e9fd256afecbdbc0b5654ada31d2b945",
+        "native_identity_ref": "native:sha256:3633ce11c3f4e266dbf60ede15f9696ba7222fd02b6da6066465e3841c5d3da0",
+        "registration_status": "PENDING_UITS_NAMESPACE_APPROVAL"
+      },
+      "natural_key": "DEP01_FIXTURE_MIRROR_FALSE_CONFIDENCE",
+      "classification": "FAILED_APPROACH_SUPERSEDED",
+      "source_ref": {
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "ref": "engineering/ncves-l4-dep01-oracle-fail-closed-20261220",
+        "commit_sha": "dcb6a933505a6c98ac093fa0703aacbb09eb647b",
+        "path": "ncves/roadmap-rev03/NCVES_REV03_DEP01_ORACLE_REMEDIATION_REPORT_v0.2.md",
+        "blob_sha": "5190f8317f062228a1d256eee5072b60bbbe5c1d"
+      },
+      "observed_outcome": "Earlier adapter copied fixture raw_edges into observation.original_edges and derived observed IDs from the same fixture, creating a false preservation claim. Later remediation withdrew the claim as NOT_VERIFIED.",
+      "non_repeat_rule": "Never derive SUT preservation evidence by copying expected fixture records into observations. Observe actual SUT-produced records.",
+      "related_blocker": "DEP-01",
+      "import_status": "HISTORICAL_IMPORT_SOURCE_PINNED_NOT_INDEPENDENTLY_AUDITED"
+    },
+    {
+      "attempt_id": "native:sha256:9fbb6cd28702af44da3c7f78d506e350797e610a2cc608574a278afac23f64a3",
+      "identity": {
+        "source_authority_id": "AUTH-NCVES-EAX-RESEARCH",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "namespace_id": "ncves-research-record",
+        "object_type": "NCVES_RESEARCH_RECORD",
+        "scope": "PRR@0.1.0/HISTORICAL_ATTEMPT",
+        "native_id": "PRR-REC-856bba54a517f2cac71bff8e6d21e439fd2f02ee4730b379ddf39c1d6af1fb7d",
+        "native_identity_ref": "native:sha256:9fbb6cd28702af44da3c7f78d506e350797e610a2cc608574a278afac23f64a3",
+        "registration_status": "PENDING_UITS_NAMESPACE_APPROVAL"
+      },
+      "natural_key": "DEP01_TRANSIENT_RETURN_BOUNDARY_ONLY",
+      "classification": "PARTIAL_ENGINEERING_ONLY",
+      "source_ref": {
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "ref": "engineering/ncves-l4-dep01-oracle-fail-closed-20261220",
+        "commit_sha": "dcb6a933505a6c98ac093fa0703aacbb09eb647b",
+        "path": "ncves/roadmap-rev03/NCVES_REV03_DEP01_ORACLE_INDEPENDENCE_MATRIX_v0.2.md",
+        "blob_sha": "954dd5d564dac33fb213267778b7ed272cfd0a7c"
+      },
+      "observed_outcome": "Distinct pairwise reachability reference and original-edge comparisons passed at transient function-return boundary; durable persistence, restart recovery, external trust and Auditor acceptance were not tested.",
+      "non_repeat_rule": "Keep graph semantics, edge preservation, persistence/reload, external trust and Auditor verdict as separate proof obligations.",
+      "related_blocker": "DEP-01",
+      "import_status": "HISTORICAL_IMPORT_SOURCE_PINNED_NOT_INDEPENDENTLY_AUDITED"
+    },
+    {
+      "attempt_id": "native:sha256:d2b6798b1da6a236f1314ab69160946330302423989b3b4b33ab9b28d052acd0",
+      "identity": {
+        "source_authority_id": "AUTH-NCVES-EAX-RESEARCH",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "namespace_id": "ncves-research-record",
+        "object_type": "NCVES_RESEARCH_RECORD",
+        "scope": "PRR@0.1.0/HISTORICAL_ATTEMPT",
+        "native_id": "PRR-REC-80b3c59be79b4c8c4a80183289c9d94280dd2adf61ebeb6c678e694c70094c83",
+        "native_identity_ref": "native:sha256:d2b6798b1da6a236f1314ab69160946330302423989b3b4b33ab9b28d052acd0",
+        "registration_status": "PENDING_UITS_NAMESPACE_APPROVAL"
+      },
+      "natural_key": "NCGS_SOURCE_ANCHOR_CAPTURE_ONLY",
+      "classification": "PARTIAL_SEMANTIC_REVIEW_OPEN",
+      "source_ref": {
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "ref": "engineering/ncves-audit020-adv01-owner-binding-20261222",
+        "commit_sha": "258a0b8ea8c6cfb9c4f381e1fe8011033c60e011",
+        "path": "ncves/roadmap-rev03/NCVES_REV03_138_NCGS_SOURCE_ANCHOR_REVIEW_v0.1.md",
+        "blob_sha": "2e0d6e459a217a6bf4c88806986b6ddd7cb8d4b2"
+      },
+      "observed_outcome": "Exact source anchoring 138/138 and context 1739/1739, but 60 ambiguous candidates, 103/283 atoms unspecified normative strength and one likely list marker; no semantic acceptance.",
+      "non_repeat_rule": "Exact locator/source anchoring and structural atomization do not prove valid atomic applicable normative obligations.",
+      "related_blocker": "NCVES-L4-NCGS-148",
+      "import_status": "HISTORICAL_IMPORT_SOURCE_PINNED_NOT_INDEPENDENTLY_AUDITED"
+    },
+    {
+      "attempt_id": "native:sha256:b4c5b658c2e1163398346bcc13034d354dd4c3781b7d58c6118894df8e0ce9a9",
+      "identity": {
+        "source_authority_id": "AUTH-NCVES-EAX-RESEARCH",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "namespace_id": "ncves-research-record",
+        "object_type": "NCVES_RESEARCH_RECORD",
+        "scope": "PRR@0.1.0/HISTORICAL_ATTEMPT",
+        "native_id": "PRR-REC-8941b1d9b96cc95748fe46c59760bc316cf9fb5b5ec71adcebd186a6a6519cb1",
+        "native_identity_ref": "native:sha256:b4c5b658c2e1163398346bcc13034d354dd4c3781b7d58c6118894df8e0ce9a9",
+        "registration_status": "PENDING_UITS_NAMESPACE_APPROVAL"
+      },
+      "natural_key": "ADV_SYNTHETIC_COMMON_FIXTURE_REFERENCE",
+      "classification": "NOT_INDEPENDENT_REFERENCE_ONLY",
+      "source_ref": {
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "ref": "engineering/ncves-audit020-adv01-owner-binding-20261222",
+        "commit_sha": "258a0b8ea8c6cfb9c4f381e1fe8011033c60e011",
+        "path": "ncves/roadmap-rev03/NCVES_REV03_17_CONTROL_REFERENCE_ORACLE_CROSSCHECK_v0.1.md",
+        "blob_sha": "189dec7345aa28c8fccbfb3c7c8b1958f98cb392"
+      },
+      "observed_outcome": "Secondary implementation matched 17/17 expected safe states but reused same synthetic fixtures and artifact as SUT and did not independently retrieve authoritative sources.",
+      "non_repeat_rule": "Differential agreement over shared synthetic inputs is engineering cross-check, not independent verdict.",
+      "related_blocker": "NCVES-L4-ADV-17",
+      "import_status": "HISTORICAL_IMPORT_SOURCE_PINNED_NOT_INDEPENDENTLY_AUDITED"
+    },
+    {
+      "attempt_id": "native:sha256:91400fe1d8a63ebc3638c113ab23af5adcc48818a96cc068b2a1d3dd997d618b",
+      "identity": {
+        "source_authority_id": "AUTH-NCVES-EAX-RESEARCH",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "namespace_id": "ncves-research-record",
+        "object_type": "NCVES_RESEARCH_RECORD",
+        "scope": "PRR@0.1.0/HISTORICAL_ATTEMPT",
+        "native_id": "PRR-REC-6266bc6e512a46043f372e08e0d3f46a0784303379fbc2bac5502e085c39acfe",
+        "native_identity_ref": "native:sha256:91400fe1d8a63ebc3638c113ab23af5adcc48818a96cc068b2a1d3dd997d618b",
+        "registration_status": "PENDING_UITS_NAMESPACE_APPROVAL"
+      },
+      "natural_key": "PRR_INFRASTRUCTURE_WITHOUT_CAMPAIGN",
+      "classification": "INFRASTRUCTURE_ONLY_NOT_EXPERIMENT",
+      "source_ref": {
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "ref": "engineering/ncves-prr-research-20261222",
+        "commit_sha": "4dba634d362833255c52346aa62f885e8fd6bae7",
+        "path": "ncves/research/prr/PRR_VALIDATION_REPORT.md",
+        "blob_sha": "7cae46936d2f1a47eb10d508ad71577f8906f4c8"
+      },
+      "observed_outcome": "PRR schemas, identity adapter, duplicate screening and CI infrastructure were validated, but master registry and experiment register remained empty: zero hypotheses and zero experiments.",
+      "non_repeat_rule": "Infrastructure validation is not a research experiment; count only falsifiable hypotheses and executed experiments with exact evidence.",
+      "related_blocker": "NCVES-L4-RESEARCH-CAMPAIGN",
+      "import_status": "HISTORICAL_IMPORT_SOURCE_PINNED_NOT_INDEPENDENTLY_AUDITED"
+    },
+    {
+      "attempt_id": "native:sha256:ed4cc612da813175b1dcb72012684e8055ae7828026cbc74ed6bc515761582cf",
+      "identity": {
+        "source_authority_id": "AUTH-NCVES-EAX-RESEARCH",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "namespace_id": "ncves-research-record",
+        "object_type": "NCVES_RESEARCH_RECORD",
+        "scope": "PRR@0.1.0/HISTORICAL_ATTEMPT",
+        "native_id": "PRR-REC-0bcfd37a3a5d4deb182be5706e8fa14514676ce8cfcb25f875b1cf6751ba0e25",
+        "native_identity_ref": "native:sha256:ed4cc612da813175b1dcb72012684e8055ae7828026cbc74ed6bc515761582cf",
+        "registration_status": "PENDING_UITS_NAMESPACE_APPROVAL"
+      },
+      "natural_key": "NCGS_ATOMIZATION_V04_SUPERSEDES_V01_REVIEW",
+      "classification": "STALE_BASELINE_IDENTIFIED",
+      "source_ref": {
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "ref": "engineering/ncves-audit020-adv01-owner-binding-20261222",
+        "commit_sha": "258a0b8ea8c6cfb9c4f381e1fe8011033c60e011",
+        "path": "ncves/roadmap-rev03/NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.4.json",
+        "blob_sha": "3d906d58ecfb42e1aee48a48d3686554c4047d10"
+      },
+      "observed_outcome": "The earlier source-anchor review v0.1 reports 283 atoms and 103 atoms with unspecified normative strength from an older atomization baseline. The current frozen-register adapter pins atomization v0.4 (blob 3d906d58ecfb42e1aee48a48d3686554c4047d10): 138 candidates, 281 atoms, 60 candidate ambiguity flags, 64 atom ambiguity flags, 101 atoms with UNSPECIFIED normative strength, 130 candidates with review questions, 259 atoms whose actor is not explicit, and 281/281 applicability statuses pending independent context review.",
+      "non_repeat_rule": "Never reuse semantic atomization counts without binding them to the exact atomization revision and Git blob SHA. Treat older reports as historical evidence, not current counts.",
+      "related_blocker": "NCVES-L4-NCGS-148",
+      "import_status": "HISTORICAL_IMPORT_SOURCE_PINNED_NOT_INDEPENDENTLY_AUDITED"
+    },
+    {
+      "attempt_id": "native:sha256:db9390a5c609be990482c6136e005193ce3b83dce81d9748566497721c5cb171",
+      "identity": {
+        "source_authority_id": "AUTH-NCVES-EAX-RESEARCH",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "namespace_id": "ncves-research-record",
+        "object_type": "NCVES_RESEARCH_RECORD",
+        "scope": "PRR@0.1.0/HISTORICAL_ATTEMPT",
+        "native_id": "PRR-REC-bc293e37f4ea6a78f0ace82050a271c5f0a7c343f48660320b0bb4ed8b600334",
+        "native_identity_ref": "native:sha256:db9390a5c609be990482c6136e005193ce3b83dce81d9748566497721c5cb171",
+        "registration_status": "PENDING_UITS_NAMESPACE_APPROVAL"
+      },
+      "natural_key": "PROTECTED_PREFLIGHT_WORKFLOW_SOURCE_PIN_ENFORCED",
+      "classification": "GOVERNANCE_GATE_ENFORCED",
+      "source_ref": {
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "ref": "research/ncves-prr-history-import-20261222",
+        "commit_sha": "b027fb88e37f95d95dc1cfac434c8f8d69bfc4ec",
+        "path": ".github/workflows/ncves-rev03-preflight.yml",
+        "blob_sha": "1dbeccfeedc7820b63ad3d16fc1e965f0c7135f2"
+      },
+      "observed_outcome": "An attempt to add the PRR research branch and an oracle step directly to the pinned NCVES preflight workflow caused source-identity regression failures. The acceptance and fixture-authority tests rejected the changed workflow Git blob (1dbeccfeedc7820b63ad3d16fc1e965f0c7135f2) because the active manifest pins the original workflow blob e9a46dd6833e89c4a3e7ebe8837bf34c9796754c. The workflow was restored to the exact pinned blob; no protected manifest or normative contract was weakened.",
+      "non_repeat_rule": "Never alter the pinned NCVES preflight workflow in a research branch without an approved versioned successor to its source pins. Use a separate explicitly non-normative research runner and preserve the original workflow identity.",
+      "related_blocker": "NCVES-L4-TRUSTED-WORKFLOW-IDENTITY",
+      "import_status": "HISTORICAL_IMPORT_SOURCE_PINNED_NOT_INDEPENDENTLY_AUDITED"
+    }
+  ],
+  "import_summary": {
+    "records_imported": 7,
+    "hypotheses_created": 0,
+    "experiments_created": 0,
+    "independent_verdicts": 0,
+    "note": "Historical attempt/evidence records only; not new hypotheses or experiments."
+  }
+}

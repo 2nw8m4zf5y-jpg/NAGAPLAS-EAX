@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - engineering/ncves-prr-research-20261222
+      - research/ncves-prr-history-import-20261222
     paths:
       - "ncves/research/prr/**"
       - "docs/engineering/assistant-completion-status.md"
