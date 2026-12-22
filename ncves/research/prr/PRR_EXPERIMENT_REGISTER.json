@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1.0",
   "registry_id": "native:sha256:3d6759a9d748aebabd5748186dfb03e868f02d8902bcbb39e4fa5888c5fe17bd",
-  "revision": "0.4.0",
+  "revision": "0.5.0",
   "experiments": [
     {
       "experiment_id": "native:sha256:f791fa959c118295cafd8a840ee37dda432be1fea3856fa1d59b4e82c2d82104",
@@ -98,6 +98,40 @@
       "result_sha256": "c87775a98e432fee3a35f92218166a68ef7a323de23278fe54bd4d0dcd34de62",
       "status": "PASSED",
       "executed_at": "2026-12-22T13:20:23Z"
+    },
+    {
+      "experiment_id": "native:sha256:bc5b02ea6a335e1594180205c0a0fdd3da750fec09fe935ac3e4769a11f37f17",
+      "identity": {
+        "source_authority_id": "AUTH-NCVES-EAX-RESEARCH",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "namespace_id": "ncves-research-record",
+        "object_type": "NCVES_RESEARCH_RECORD",
+        "scope": "PRR@0.1.0/EXPERIMENT",
+        "native_id": "PRR-REC-043d3d899c2a15310aa5dd8a9c5f31e9f8cb02d4a6f88b6f947a1be833a421e6",
+        "native_identity_ref": "native:sha256:bc5b02ea6a335e1594180205c0a0fdd3da750fec09fe935ac3e4769a11f37f17",
+        "registration_status": "PENDING_UITS_NAMESPACE_APPROVAL"
+      },
+      "hypothesis_id": "native:sha256:defe650dc0b62b6da415fabb805c7e001632b016cf1fdd536ee74c337154d638",
+      "source_commit_sha": "f9f75122cc26771e7686af73a623ae2995deb495",
+      "changed_files": [
+        "ncves/research/prr/replay_84_engineering_oracle.py",
+        ".github/workflows/ncves-prr-research-preflight.yml"
+      ],
+      "execution_environment": "GitHub Actions ubuntu-latest; Python 3.14.11; current exact-head non-normative research preflight; exact Run #2 artifact and pinned oracle source",
+      "input_sha256": "3a9ec75a02bc98b40ac1dc60ed40d717c228497efd11f6be32e1276e6605949c",
+      "expected_result": "All 84 non-DEP-01 SUT observations match the Engineering reference oracle with zero validation errors across PHASE, GATE, AC, DEP, FINDING, COMP and GOV families.",
+      "actual_result": "84/84 Engineering reference matches, zero mismatches and zero validation errors across seven SUT families; independent verdicts remain zero.",
+      "log_refs": [
+        "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51070591910",
+        "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51070591910/job/157689864031"
+      ],
+      "artifact_refs": [
+        "GitHub Actions artifact 17551649927; ZIP SHA-256 8d2266f9be6c1209321b559a5e69f85be388e7af9324f4dcc798e0cd55b57356",
+        "ncves/research/prr/PRR_84_ENGINEERING_ORACLE_REPLAY_v0.1.json"
+      ],
+      "result_sha256": "0ed4109e2ae88921d05b9faa330aac867dd73ea4d4d802579f0370dbe3a24b3b",
+      "status": "PASSED",
+      "executed_at": "2026-12-22T13:34:28Z"
     }
   ]
 }
