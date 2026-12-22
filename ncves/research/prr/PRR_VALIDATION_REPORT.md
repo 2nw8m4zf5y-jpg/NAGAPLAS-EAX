@@ -1,7 +1,7 @@
 # PRR Validation Report
 
 **Revision:** 0.1.0  
-**Status:** IMPLEMENTED_CANDIDATE / CODE_AND_REGISTRY_VERIFIED_ON_D04 / UITS_NAMESPACE_APPROVAL_PENDING / CAMPAIGN_IN_PROGRESS / 3 UNIQUE HYPOTHESES / 4 EXECUTED EXPERIMENTS  
+**Status:** IMPLEMENTED_CANDIDATE / CODE_AND_REGISTRY_VERIFIED_ON_D04 / UITS_NAMESPACE_APPROVAL_PENDING / CAMPAIGN_IN_PROGRESS / 4 UNIQUE HYPOTHESES / 6 EXECUTED EXPERIMENTS  
 **Source base:** `engineering/ncves-uits-core-registry-20261222` @ `f9bf6370ff74982efbdeffd99582edec02223033`  
 **Scope:** PRR schemas, deterministic UITS identity adapter, duplicate screening, registry consistency and fail-closed authority checks.
 
@@ -22,7 +22,7 @@
 
 ## Explicit non-claims
 
-No hypotheses or experiments have been registered or executed by this initial implementation. The 1000 target is not a count. No independent Auditor verdict, trust-root validation, Level-4 acceptance or Owner acceptance is claimed.
+The current PRR campaign contains 4 unique hypotheses, 6 executed Engineering experiments and 7 historical attempts. The 1000 target remains a ceiling, not a completion claim. Independent Auditor verdicts remain 0; trusted Auditor root, NCVES Level-4 acceptance and Owner acceptance are not established.
 
 ## 11. Initial exact-SHA CI attempt and correction
 
@@ -251,8 +251,8 @@ This triage makes the remaining work explicit: the Independent Auditor must perf
 
 ## 29. Current counters after protected-workflow finding
 
-- Unique hypotheses: **3**.
-- Executed experiments: **4**.
+- Unique hypotheses: **4**.
+- Executed experiments: **6**.
 - Historical attempt records: **7**.
 - Independent verdicts: **0**.
 - NCVES Level 4: **NOT ACCEPTED**; Level 5 remains closed.
@@ -283,3 +283,30 @@ This triage makes the remaining work explicit: the Independent Auditor must perf
 - Independent functional/semantic verdicts: **0**.
 - Level 2: NOT ACCEPTED under the non-authoritative research workflow identity.
 - NCVES Level 4: **NOT ACCEPTED**; Level 5 remains closed.
+
+
+## 32. Exact-head 249-case Engineering reference replay
+
+- Research branch: `research/ncves-prr-history-import-20261222`.
+- Exact source SHA: `3617b3829f53c7d368fdd8ca2fb7099f0729683d`.
+- Workflow Run #9 / `51082609991`; Job `157731443747`: **SUCCESS**.
+- Artifact ID: `17557226554`; ZIP SHA-256: `de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16`.
+- Functional report SHA-256: `d8d7e68b5d4c20d15bb987795593eb4ee970f2f524200a087c8f0597e11b4a68`.
+- Replay output: `NCVES_REV03_ENGINEERING_REFERENCE_REPLAY_249_v0.1.json`; SHA-256 `ede13399df949153035d97767c869c64815360ce9269d6a8de763de0d8adc1e5`.
+- Results: **249/249** candidate matches, 0 mismatches: 84 SUT reference comparisons, 17 control safe-state comparisons, 138 obligation structural checks and 10 principle structural checks.
+- Draft 2020-12 schema validation: PASS.
+- Independent verdicts: **0**. Engineering reference remains common-mode and non-independent; 17 checks do not prove locator semantics, and 148 checks do not prove normative semantic correctness or applicability.
+- Level 2 expected fail-closed on untrusted `workflow_ref`; Level 3 expected blocked because no Level-2 report was issued. Neither gate was bypassed.
+
+## 33. Exact NCGS source excerpt reconstruction
+
+- Hypothesis: `native:sha256:c05545aa71211ca8f73cd6a240c3cf5f522243dd508cb3fd5803be1a3ff9a551`.
+- Experiment: `native:sha256:5a0e98669436313c9761d9f1d8dd60d05a582d340a9e25718a81a6d236a8ba22`.
+- Exact source SHA: `3617b3829f53c7d368fdd8ca2fb7099f0729683d`.
+- NCGS source blob: `2eab2b84e087d60aba96e736aa000d7ae119d95d`; atomization v0.4 blob: `3d906d58ecfb42e1aee48a48d3686554c4047d10`.
+- Generated report: `NCVES_REV03_NCGS_EXACT_EXCERPT_RECONSTRUCTION_v0.1.json`; SHA-256 `ae737d38ca17634bbe929af35fc9433c91e3d3d27f5bada703414e713f70912a`.
+- Results: 138/138 candidate source lines exact; 113/113 explicit normative-keyword source lines covered; 281/281 atom IDs unique; 281/281 excerpt alignments unique; 64 excerpts restored from exact source bytes; 0 unresolved.
+- Examples corrected: `ATRISK` → `AT_RISK`; `spechash` → `spec_hash`; `DERIVESFROM` → `DERIVES_FROM`; `submitforreview` → `submit_for_review`; `metahash` → `meta_hash`.
+- v0.4 was not modified. The reconstruction is a separate non-normative candidate overlay; no normative interpretation was changed.
+- Dedicated tests: 5/5 PASS; full Run #9 also passed 567 roadmap tests, 89 PRR tests and 250 Level-4 acceptance tests.
+- Remaining semantic gaps: 259 actor fields remain unspecified; 281 applicability statuses remain pending; independent semantic verdicts remain 0. The source-fidelity correction does not itself accept any of the 148 cases.
