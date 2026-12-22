@@ -157,6 +157,8 @@ def build_packet(source_bytes: bytes, atomization_bytes: bytes, triage_bytes: by
 
     obligation_count = sum(1 for item in records if item["case_type"] == "NCGS_OBLIGATION_SEMANTIC_REVIEW")
     principle_count = sum(1 for item in records if item["case_type"] == "NCGS_CORE_PRINCIPLE_SEMANTIC_REVIEW")
+    actor_unspecified = sum(1 for atom in atom_by_id.values() if atom.get("actor") == "UNSPECIFIED_IN_SOURCE")
+    applicability_pending = sum(1 for atom in atom_by_id.values() if atom.get("applicability_status") == "PENDING_INDEPENDENT_CONTEXT_REVIEW")
     if len(records) != 148 or len(seen_test_ids) != 148 or obligation_count != 138 or principle_count != 10:
         raise ValueError("SEMANTIC_PACKET_CASE_COUNTS_MISMATCH")
     if len(seen_atom_ids) != 281 or len(set(seen_atom_ids)) != 281 or set(seen_atom_ids) != set(atom_by_id):
@@ -191,8 +193,8 @@ def build_packet(source_bytes: bytes, atomization_bytes: bytes, triage_bytes: by
             "atoms_included": len(seen_atom_ids),
             "corrected_excerpt_records": reconstruction["summary"]["changed_excerpt_count"],
             "unresolved_excerpt_records": reconstruction["summary"]["unresolved_excerpt_count"],
-            "actor_unspecified_atoms": reconstruction["summary"]["atom_count"] - 22,
-            "applicability_pending_atoms": 281,
+            "actor_unspecified_atoms": actor_unspecified,
+            "applicability_pending_atoms": applicability_pending,
             "independent_semantic_verdicts": 0,
         },
         "review_policy": {
