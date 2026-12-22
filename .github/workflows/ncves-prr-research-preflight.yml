@@ -100,6 +100,11 @@ jobs:
           PY
       - name: Execute all 250 frozen-record preflight cases
         run: python ncves/roadmap-rev03/run_preflight.py
+      - name: Execute Engineering reference oracle against current exact-head SUT observations
+        run: >-
+          PYTHONPATH=. python -m ncves.research.prr.replay_84_engineering_oracle
+          --root ncves/roadmap-rev03
+          --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_ENGINEERING_ORACLE_REPLAY_v0.1.json
       - name: Independently replay all 250 observations, fixtures and evidence (Level 2)
         run: >-
           python ncves/roadmap-rev03/verify_level2_artifact_replay.py
@@ -120,11 +125,6 @@ jobs:
           --level2-report ncves/roadmap-rev03/generated-preflight/NCVES_REV03_LEVEL2_REPLAY_REPORT_v0.1.json
           --locator-crosswalk ncves/roadmap-rev03/NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.9.json
           --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_LEVEL3_ORACLE_BOUNDARY_REPORT_v0.1.json
-      - name: Execute Engineering reference oracle against current exact-head SUT observations
-        run: >-
-          PYTHONPATH=. python -m ncves.research.prr.replay_84_engineering_oracle
-          --root ncves/roadmap-rev03
-          --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_ENGINEERING_ORACLE_REPLAY_v0.1.json
       - name: Upload machine-readable report and Auditor review packet
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
