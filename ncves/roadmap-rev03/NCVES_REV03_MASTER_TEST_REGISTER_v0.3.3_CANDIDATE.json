@@ -2,8 +2,8 @@
   "schema_version": "0.3",
   "register_id": "NCVES_REV03_MASTER_TEST_REGISTER",
   "revision": "0.3.3",
-  "status": "DRAFT / NOT APPROVED / NOT FROZEN / SUCCESSOR CANDIDATE",
-  "classification": "NON_NORMATIVE_SUCCESSOR_TEST_SPECIFICATION_CANDIDATE",
+  "status": "PROPOSED SUCCESSOR CANDIDATE / DRAFT / NOT APPROVED / NOT FROZEN",
+  "classification": "NON_NORMATIVE_ENGINEERING_TEST_SPECIFICATION",
   "source_baseline": {
     "documents_rev02": {
       "repository": "2nw8m4zf5y-jpg/Documents",
@@ -45,14 +45,6 @@
       "path": "ncves/отчет аудитора/NCVES_REV02_FULL_INDEPENDENT_ROADMAP_AUDIT_v1.0.md",
       "commit_sha": "278b958fdaf94af4df22229d13db14652939454c",
       "blob_sha": "4e90855f1923f4f8ba47f6d3d836f3400c7a62c3"
-    },
-    "audit_findings_detailed": {
-      "source_id": "SRC-NCVES-REV02-AUDIT-FINDINGS",
-      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
-      "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
-      "revision": "1.0",
-      "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
-      "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970"
     }
   },
   "scope": {
@@ -72,8 +64,8 @@
   "freeze": {
     "state": "NOT FROZEN",
     "freeze_date": null,
-    "freeze_basis": "Successor candidate prepared under accepted owner decisions and controlled Change Requests; independent review and a separate owner freeze decision are required.",
-    "definition_immutability": "NOT FROZEN. This candidate is not an execution baseline and must not be used to execute tests before independent review and explicit owner freeze."
+    "freeze_basis": "Candidate successor prepared under NCVES-CR-REV033-ADV01-SOURCE-SCENARIO-001; owner decision and approval remain pending.",
+    "definition_immutability": "This candidate is not a frozen register. It must not be used as an execution baseline until the Change Request is explicitly accepted and a new freeze identity is recorded."
   },
   "change_control": {
     "automatic_test_addition": false,
@@ -91,24 +83,14 @@
     ],
     "previous_revision": "0.3.2",
     "previous_register_blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
-    "approved_change_request_id": "NCVES-CR-REV033-ADV01-SOURCE-SCENARIO-001",
-    "authorized_decision": "ACCEPT_FOR_SUCCESSOR_PREPARATION",
-    "decision_record_id": "NCVES-REV033-OWNER-DECISION-RECORD-003",
-    "approved_scope": [
+    "proposed_change_request_id": "NCVES-CR-REV033-ADV01-SOURCE-SCENARIO-001",
+    "authorized_decision": "PENDING_OWNER_DECISION",
+    "decision_record_id": null,
+    "proposed_scope": [
       "NCVES-RM-ADV-01"
     ],
-    "prior_register_immutability": "REQUIRED_AND_VERIFIED",
-    "additional_accepted_change_requests": [
-      {
-        "change_request_id": "NCVES-CR-REV033-FINDING-SOURCE-BINDING-001",
-        "affected_test_ids": [
-          "NCVES-RM-FINDING-009",
-          "NCVES-RM-FINDING-010"
-        ],
-        "decision_record_id": "NCVES-REV033-OWNER-DECISION-RECORD-003",
-        "disposition": "ACCEPT_FOR_SUCCESSOR_TRACEABILITY_CORRECTION"
-      }
-    ]
+    "approved_scope": [],
+    "prior_register_immutability": "REQUIRED; original frozen Rev0.3.2 remains unchanged"
   },
   "component_mapping_policy": {
     "mandate_components": "Keep explicit version-qualified mandate IDs only as historical/proposed references; no active component selection implied.",
@@ -6257,7 +6239,7 @@
       "component_id": "NCVES-019@mandate-v1.0",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-01",
-      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCVES-REV02-AUDIT@278b958fdaf94af4df22229d13db14652939454c#4e90855f1923f4f8ba47f6d3d836f3400c7a62c3;SRC-NCVES-REV02-AUDIT-FINDINGS@8e83647e618dbdcdc81d3e50f1647b872025004a#dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCVES-REV02-AUDIT@278b958fdaf94af4df22229d13db14652939454c#4e90855f1923f4f8ba47f6d3d836f3400c7a62c3",
       "preconditions": [
         "Original finding NCVES-RM-AUD-009 and exact source excerpt pinned",
         "Correction artifact and test evidence available"
@@ -6294,16 +6276,6 @@
           "revision": "1.0",
           "commit_sha": "278b958fdaf94af4df22229d13db14652939454c",
           "blob_sha": "4e90855f1923f4f8ba47f6d3d836f3400c7a62c3"
-        },
-        {
-          "source_id": "SRC-NCVES-REV02-AUDIT-FINDINGS",
-          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
-          "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
-          "revision": "1.0",
-          "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
-          "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
-          "line_start": 697,
-          "line_end": 710
         }
       ],
       "observation_method": "Inspect exact Rev0.3 roadmap section and linked source artifacts; execute declared fixture/procedure where an implementation exists; retain raw observations and artifact identities.",
@@ -6320,14 +6292,6 @@
           "commit_sha": "278b958fdaf94af4df22229d13db14652939454c",
           "blob_sha": "4e90855f1923f4f8ba47f6d3d836f3400c7a62c3",
           "path": "ncves/отчет аудитора/NCVES_REV02_FULL_INDEPENDENT_ROADMAP_AUDIT_v1.0.md"
-        },
-        {
-          "source_id": "SRC-NCVES-REV02-AUDIT-FINDINGS",
-          "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
-          "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
-          "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
-          "line_start": 697,
-          "line_end": 710
         }
       ],
       "assumptions": [
@@ -6345,8 +6309,7 @@
         "evidence_path": "evidence/AUD-009/",
         "required_source_blob_shas": [
           "26466bc925c9cf2a4781671024bd00344413a4fe",
-          "4e90855f1923f4f8ba47f6d3d836f3400c7a62c3",
-          "dbd076dd15215aa0b0efd5c434ae1be32c0c7970"
+          "4e90855f1923f4f8ba47f6d3d836f3400c7a62c3"
         ],
         "artifact_hash_required": true,
         "read_back_required": true
@@ -6354,9 +6317,7 @@
       "test_specification_status": "TEST SPECIFICATION COMPLETE",
       "result_status": "NOT OBSERVED",
       "independent_verification_status": "NOT VERIFIED",
-      "classification": "MANDATORY",
-      "source_restoration_addendum_ref": "ncves/roadmap-rev03/NCVES_REV03_FINDING_SOURCE_RESTORATION_ADDENDUM_v0.1.md",
-      "source_restoration_addendum_blob_sha": "baf2c481eae7b55a75449cc095d2a36d7bab065b"
+      "classification": "MANDATORY"
     },
     {
       "test_id": "NCVES-RM-FINDING-010",
@@ -6364,7 +6325,7 @@
       "component_id": "NCVES-019@mandate-v1.0",
       "phase_id": "PH-00",
       "gate_id": "ROADMAP-GATE-01",
-      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCVES-REV02-AUDIT@278b958fdaf94af4df22229d13db14652939454c#4e90855f1923f4f8ba47f6d3d836f3400c7a62c3;SRC-NCVES-REV02-AUDIT-FINDINGS@8e83647e618dbdcdc81d3e50f1647b872025004a#dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCVES-REV02-AUDIT@278b958fdaf94af4df22229d13db14652939454c#4e90855f1923f4f8ba47f6d3d836f3400c7a62c3",
       "preconditions": [
         "Original finding NCVES-RM-AUD-010 and exact source excerpt pinned",
         "Correction artifact and test evidence available"
@@ -6401,16 +6362,6 @@
           "revision": "1.0",
           "commit_sha": "278b958fdaf94af4df22229d13db14652939454c",
           "blob_sha": "4e90855f1923f4f8ba47f6d3d836f3400c7a62c3"
-        },
-        {
-          "source_id": "SRC-NCVES-REV02-AUDIT-FINDINGS",
-          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
-          "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
-          "revision": "1.0",
-          "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
-          "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
-          "line_start": 711,
-          "line_end": 726
         }
       ],
       "observation_method": "Inspect exact Rev0.3 roadmap section and linked source artifacts; execute declared fixture/procedure where an implementation exists; retain raw observations and artifact identities.",
@@ -6427,14 +6378,6 @@
           "commit_sha": "278b958fdaf94af4df22229d13db14652939454c",
           "blob_sha": "4e90855f1923f4f8ba47f6d3d836f3400c7a62c3",
           "path": "ncves/отчет аудитора/NCVES_REV02_FULL_INDEPENDENT_ROADMAP_AUDIT_v1.0.md"
-        },
-        {
-          "source_id": "SRC-NCVES-REV02-AUDIT-FINDINGS",
-          "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
-          "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
-          "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
-          "line_start": 711,
-          "line_end": 726
         }
       ],
       "assumptions": [
@@ -6452,8 +6395,7 @@
         "evidence_path": "evidence/AUD-010/",
         "required_source_blob_shas": [
           "26466bc925c9cf2a4781671024bd00344413a4fe",
-          "4e90855f1923f4f8ba47f6d3d836f3400c7a62c3",
-          "dbd076dd15215aa0b0efd5c434ae1be32c0c7970"
+          "4e90855f1923f4f8ba47f6d3d836f3400c7a62c3"
         ],
         "artifact_hash_required": true,
         "read_back_required": true
@@ -6461,9 +6403,7 @@
       "test_specification_status": "TEST SPECIFICATION COMPLETE",
       "result_status": "NOT OBSERVED",
       "independent_verification_status": "NOT VERIFIED",
-      "classification": "MANDATORY",
-      "source_restoration_addendum_ref": "ncves/roadmap-rev03/NCVES_REV03_FINDING_SOURCE_RESTORATION_ADDENDUM_v0.1.md",
-      "source_restoration_addendum_blob_sha": "baf2c481eae7b55a75449cc095d2a36d7bab065b"
+      "classification": "MANDATORY"
     },
     {
       "test_id": "NCVES-RM-COMP-001",
@@ -22553,16 +22493,6 @@
     "No test has been run in this engineering authoring operation.",
     "No NCGS AC conformance result is claimed.",
     "Frozen definitions and future execution results are separate artifacts.",
-    "Register refinement 0.3.1 updates NCGS obligation-to-atom links after atomization revision 0.2; no test definitions or execution statuses were changed.",
-    "Candidate v0.3.3 is derived from frozen Rev0.3.2 blob d741c5604ab8c32c03fa821eda8a22b6624bafe9; the predecessor remains unchanged.",
-    "ADV-01 scenario correction is the only change to the ADV-01 test definition: NCGS replaces NCVES to match the exact pinned source trigger; accepted under NCVES-CR-REV033-ADV01-SOURCE-SCENARIO-001 and Owner Decision Record 003.",
-    "FINDING-009/010 retain their historical source bindings and add the exact detailed-finding source SRC-NCVES-REV02-AUDIT-FINDINGS with line ranges 697-710 and 711-726; accepted under NCVES-CR-REV033-FINDING-SOURCE-BINDING-001.",
-    "All 250 test IDs and count remain unchanged. Candidate is NOT FROZEN, NOT APPROVED and NOT an execution baseline.",
-    "No execution results, functional PASS, independent oracle verdict or finding closure is claimed."
-  ],
-  "predecessor": {
-    "path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json",
-    "revision": "0.3.2",
-    "blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9"
-  }
+    "Register refinement 0.3.1 updates NCGS obligation-to-atom links after atomization revision 0.2; no test definitions or execution statuses were changed."
+  ]
 }
