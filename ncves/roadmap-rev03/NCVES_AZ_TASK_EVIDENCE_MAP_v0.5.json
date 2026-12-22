@@ -1,0 +1,427 @@
+{
+  "canonical_item_count": 306,
+  "items_exercised": {
+    "D": [
+      "D05",
+      "D06",
+      "D07",
+      "D08"
+    ],
+    "E": [
+      "E01",
+      "E02",
+      "E07",
+      "E08",
+      "E09",
+      "E10",
+      "E13",
+      "E14",
+      "E15",
+      "E16"
+    ],
+    "F": [
+      "F01",
+      "F03",
+      "F04",
+      "F06",
+      "F07",
+      "F09",
+      "F12"
+    ],
+    "G": [
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G12",
+      "G13",
+      "G14",
+      "G15"
+    ],
+    "P": [
+      "P01",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09"
+    ],
+    "Q": [
+      "Q03",
+      "Q04",
+      "Q05",
+      "Q07",
+      "Q08",
+      "Q09"
+    ],
+    "R": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R07",
+      "R08",
+      "R09",
+      "R10",
+      "R11",
+      "R12"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10"
+    ],
+    "T": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "U": [
+      "U01",
+      "U02",
+      "U03",
+      "U08",
+      "U09"
+    ],
+    "V": [
+      "V01",
+      "V03",
+      "V05",
+      "V06",
+      "V07",
+      "V08",
+      "V09",
+      "V10"
+    ],
+    "W": [
+      "W02",
+      "W03",
+      "W04",
+      "W05",
+      "W06",
+      "W07",
+      "W08",
+      "W09",
+      "W10"
+    ],
+    "X": [
+      "X03",
+      "X04",
+      "X07",
+      "X10",
+      "X11",
+      "X12",
+      "X14",
+      "X15"
+    ],
+    "Y": [
+      "Y01",
+      "Y02",
+      "Y03",
+      "Y04",
+      "Y05",
+      "Y06",
+      "Y07",
+      "Y08",
+      "Y09",
+      "Y10"
+    ],
+    "H": [
+      "H01"
+    ],
+    "O": [
+      "O01",
+      "O03",
+      "O09",
+      "O10",
+      "O11",
+      "O12",
+      "O13",
+      "O15"
+    ],
+    "Z": [
+      "Z01",
+      "Z03",
+      "Z04",
+      "Z05",
+      "Z07",
+      "Z08",
+      "Z11",
+      "Z12",
+      "Z14",
+      "Z15"
+    ]
+  },
+  "blocked_or_not_exercised": {
+    "H02": "No workflow_dispatch action is exposed by the current connected tool inventory.",
+    "H03": "Fresh-session workflow-dispatch capability cannot be demonstrated without an exposed dispatch action.",
+    "I01-I12": "Native C++/CMake/CTest/Kotlin/Android/APK acceptance was outside this NCVES Python workflow.",
+    "F023": "Ruleset/CODEOWNERS governance was not re-tested in Run #454; prior F-023 status remains PARTIAL.",
+    "production_trust": "No independently provisioned Auditor trust root, external evidence registry or monotonic checkpoint.",
+    "D10": "No authorization-denial/access-error scenario was encountered in this NCVES task."
+  },
+  "operational_ledger_persistence": {
+    "status": "MAPPING_ONLY_NO_STATE_TRANSITIONS",
+    "path": "docs/engineering/assistant-completion-status.md",
+    "canonical_item_count": 306,
+    "ledger_rows": 306,
+    "unique_ids": 306,
+    "missing_ids": 0,
+    "extra_ids": 0,
+    "wording_mismatches": 0,
+    "ledger_blob_sha": "bb491a3bc9d2049ba98ffd60c35b155888a8293d",
+    "baseline_release": "0.3.25",
+    "embedded_snapshot_checkpoint": "0.3.8",
+    "state_counts": {
+      "DONE": 24,
+      "IMPLEMENTED_NOT_VERIFIED": 2,
+      "BLOCKED": 3,
+      "NOT_STARTED": 277
+    },
+    "state_transitions_in_this_batch": 0,
+    "items_exercised_count": 134,
+    "note": "A–Z evidence was refreshed for this NCVES task; no A–Z item state changed because full item-specific acceptance conditions were not established.",
+    "git_blob_sha": "1df670bbf9be7c9c49747ae8fac2e5f622860196",
+    "duplicate_ids": 0,
+    "current_state_counts": {
+      "DONE": 24,
+      "IMPLEMENTED_NOT_VERIFIED": 2,
+      "BLOCKED": 3,
+      "NOT_STARTED": 277,
+      "NOT_APPLICABLE": 0
+    },
+    "state_transitions_in_current_batch": 0
+  },
+  "revision": "0.5",
+  "predecessor": {
+    "path": "ncves/roadmap-rev03/NCVES_AZ_TASK_EVIDENCE_MAP_v0.4.json",
+    "git_blob_sha": "3bc14c9524b2baed3b2cefb0254b1bd2f239d983",
+    "revision": "0.4"
+  },
+  "latest_evidence": {
+    "batch_id": "NCVES-L4-EVIDENCE-CUSTODY-20261222",
+    "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+    "branch": "engineering/ncves-l4-evidence-custody-20261222",
+    "tested_head_sha": "7845a46b05cee520ce6f705521a86ad4abd0dde9",
+    "draft_pr_number": 222,
+    "draft_pr_state": "OPEN_DRAFT_NOT_MERGED",
+    "manifest_revision": "4.27",
+    "manifest_blob_sha": "a2df830e3bc644ea344c42c70ed508f4d19c08af",
+    "frozen_register_revision": "0.3.2",
+    "frozen_register_blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+    "workflow_run_number": 512,
+    "workflow_run_id": 51050608744,
+    "workflow_job_id": 157621479901,
+    "workflow_conclusion": "SUCCESS",
+    "tests": {
+      "python": "572/572 PASS",
+      "registry": "89/89 PASS",
+      "f022_dedicated": "31/31 PASS",
+      "f022_case_runner": "250/250 PASS",
+      "preflight": "250/250 PASS",
+      "level2": "250/250 PASS",
+      "level3": "250/250 PASS",
+      "source_pins": "94/94 VERIFIED"
+    },
+    "artifact": {
+      "id": 17541919559,
+      "zip_sha256": "294274ecbd8f7c9e9cac871d6eae2be3b89133713fcb5a188d4c49519b56dd66",
+      "entries": 833,
+      "size_bytes": 2031949
+    },
+    "supplemental_report": {
+      "report_id": "NCVES-REV03-L4-MULTIVECTOR-SUPPLEMENTAL-EXECUTION-002",
+      "sha256": "e431203665709afd61b4c58f76dbb8994e6d5542ce08fd2b20231650f5f4330d",
+      "unique_case_ids": 250,
+      "frozen_ids": 249,
+      "successor_ids": 1,
+      "missing": 0,
+      "duplicates": 0,
+      "extra": 0,
+      "per_case_hashes": "250/250 VERIFIED"
+    },
+    "auditor_state": {
+      "semantic_traceability_dispositions": 17,
+      "distribution": "0 PASS / 1 FAIL / 13 PARTIAL / 3 INDETERMINATE",
+      "functional_execution": "0/17",
+      "independent_oracles_for_84": "0/84",
+      "semantic_reviews_for_148": "0/148",
+      "trust_root": "BLOCKED",
+      "owner_acceptance": "ABSENT"
+    },
+    "level4": "NOT_ACCEPTED",
+    "level5": "CLOSED",
+    "engineer_report": {
+      "id": "NCVES-REPORT-031",
+      "blob_sha": "17c04d8e23b48759fb118150f212c678853ce749",
+      "documents_main_head": "46aed131fd38e68534deea6230ea4b796a864212"
+    }
+  },
+  "current_batch": {
+    "mapping_only": true,
+    "state_transitions": 0,
+    "items_exercised": {
+      "E": [
+        "E01",
+        "E02",
+        "E07",
+        "E08",
+        "E09",
+        "E10",
+        "E13",
+        "E14",
+        "E15",
+        "E16"
+      ],
+      "F": [
+        "F01",
+        "F03",
+        "F06",
+        "F07",
+        "F09",
+        "F12"
+      ],
+      "G": [
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G12",
+        "G13",
+        "G14",
+        "G15"
+      ],
+      "H": [
+        "H01"
+      ],
+      "O": [
+        "O01",
+        "O03",
+        "O09",
+        "O10",
+        "O11",
+        "O12",
+        "O13",
+        "O15"
+      ],
+      "R": [
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "S": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10"
+      ],
+      "T": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "U": [
+        "U01",
+        "U02",
+        "U08",
+        "U09"
+      ],
+      "V": [
+        "V01",
+        "V03",
+        "V05",
+        "V06",
+        "V07",
+        "V08",
+        "V09",
+        "V10"
+      ],
+      "W": [
+        "W02",
+        "W03",
+        "W04",
+        "W05",
+        "W06",
+        "W07",
+        "W08",
+        "W09",
+        "W10"
+      ],
+      "X": [
+        "X03",
+        "X04",
+        "X07",
+        "X10",
+        "X11",
+        "X12",
+        "X15"
+      ],
+      "Y": [
+        "Y01",
+        "Y02",
+        "Y03",
+        "Y04",
+        "Y05",
+        "Y06",
+        "Y08",
+        "Y09",
+        "Y10"
+      ],
+      "Z": [
+        "Z01",
+        "Z03",
+        "Z04",
+        "Z05",
+        "Z07",
+        "Z08",
+        "Z11",
+        "Z12",
+        "Z14",
+        "Z15"
+      ]
+    },
+    "state_counts_unchanged": {
+      "DONE": 24,
+      "IMPLEMENTED_NOT_VERIFIED": 2,
+      "BLOCKED": 3,
+      "NOT_STARTED": 277,
+      "NOT_APPLICABLE": 0
+    },
+    "evidence_status": "ENGINEERING_EVIDENCE_CUSTODY_VERIFIED; NO COMPLETION CLAIM"
+  }
+}
