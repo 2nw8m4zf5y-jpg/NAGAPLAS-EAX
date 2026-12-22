@@ -22,25 +22,39 @@ def load_test_module(path:str):
     spec=importlib.util.spec_from_file_location(name,file)
     if spec is None or spec.loader is None:raise ImportError(f"cannot load test module {path}")
     module=importlib.util.module_from_spec(spec);sys.modules[name]=module;spec.loader.exec_module(module);CACHE[path]=module;return module
+def _safe_capture_text(value:str)->str:
+    return value.encode("utf-8","backslashreplace").decode("utf-8")
+
+def _contains_surrogate(value:str)->bool:
+    return any(0xD800<=ord(character)<=0xDFFF for character in value)
+
 def _capture_value(value:Any,depth:int=0,key:str|None=None)->Any:
     lowered=key.lower() if key is not None else ""
     sensitive=(lowered in {"private_key","secret","password","token","api_key","authorization","authorization_header","credential"}
                or lowered.endswith(("_private_key","_secret","_password","_token","_api_key","_authorization_header","_credential")))
-    if value is None or isinstance(value,(bool,int,str)):
-        raw=value.encode("utf-8") if isinstance(value,str) else repr(value).encode("utf-8")
+    if value is None or isinstance(value,(bool,int)):
+        raw=repr(value).encode("utf-8")
         if sensitive:return {"$redacted":True,"sha256":hashlib.sha256(raw).hexdigest(),"length":len(raw)}
         return value
+    if isinstance(value,str):
+        raw=value.encode("utf-8","surrogatepass")
+        safe=_safe_capture_text(value)
+        if sensitive:return {"$redacted":True,"sha256":hashlib.sha256(raw).hexdigest(),"length":len(raw)}
+        return safe
     if isinstance(value,float):
         return value if math.isfinite(value) else repr(value)
     if isinstance(value,bytes):
         return {"$bytes_base64":base64.b64encode(value).decode("ascii"),"sha256":hashlib.sha256(value).hexdigest(),"length":len(value)} if not sensitive else {"$redacted":True,"sha256":hashlib.sha256(value).hexdigest(),"length":len(value)}
     if depth>=8:return {"$truncated":True,"type":type(value).__name__}
-    if isinstance(value,Path):return str(value)
+    if isinstance(value,Path):return _safe_capture_text(str(value))
     if isinstance(value,Enum):return _capture_value(value.value,depth+1,key)
     if is_dataclass(value):return _capture_value(asdict(value),depth+1,key)
     if isinstance(value,dict):
         items=list(value.items())[:500]
-        result={str(k):_capture_value(v,depth+1,str(k)) for k,v in items}
+        if any(_contains_surrogate(str(k)) for k,_ in items):
+            result={"$mapping_entries":[[_capture_value(k,depth+1),_capture_value(v,depth+1,_safe_capture_text(str(k)))] for k,v in items]}
+        else:
+            result={_safe_capture_text(str(k)):_capture_value(v,depth+1,_safe_capture_text(str(k))) for k,v in items}
         if len(value)>len(items):result["$truncated_items"]=len(value)-len(items)
         return result
     if isinstance(value,(list,tuple,set,frozenset)):
@@ -52,9 +66,9 @@ def _capture_value(value:Any,depth:int=0,key:str|None=None)->Any:
     if isinstance(value,ModuleType):return {"$module":value.__name__}
     iso=getattr(value,"isoformat",None)
     if callable(iso):
-        try:return iso()
+        try:return _safe_capture_text(str(iso()))
         except Exception:pass
-    raw=repr(value)
+    raw=_safe_capture_text(repr(value))
     return {"$type":f"{type(value).__module__}.{type(value).__qualname__}","$repr":raw[:1000]}
 
 
