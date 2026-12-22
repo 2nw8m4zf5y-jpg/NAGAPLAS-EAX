@@ -1,8 +1,8 @@
 {
   "ledger_id": "NCVES_LEVEL4_APPROACH_LEDGER",
-  "revision": "0.2",
+  "revision": "0.3",
   "classification": "NON_NORMATIVE_APPEND_ONLY_ENGINEERING_ATTEMPT_INDEX",
-  "status": "PARTIAL_CI_AND_AUDIT_RECONCILIATION_INDEXED",
+  "status": "PARTIAL_CI_AUDIT_RECONCILIATION_AND_METADATA_CORRECTION_INDEXED",
   "append_only": true,
   "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
   "branch": "engineering/ncves-l4-dep01-oracle-fail-closed-20261220",
@@ -25,12 +25,13 @@
     }
   ],
   "coverage": {
-    "indexed_attempt_count": 88,
+    "indexed_attempt_count": 89,
     "preflight_attempts": 41,
     "pr_validation_attempts": 43,
     "additional_nonduplicated_successful_retests": 3,
-    "scope": "Legacy CI attempts plus one AUDIT-023 evidence reconciliation; non-CI engineering hypotheses and experiments beyond this reconciliation remain UNKNOWN.",
-    "non_ci_approaches": 1
+    "scope": "Legacy CI attempts, one AUDIT-023 evidence reconciliation and one append-only metadata correction; other non-CI engineering hypotheses and experiments remain UNKNOWN.",
+    "non_ci_approaches": 1,
+    "ledger_metadata_corrections": 1
   },
   "attempts": [
     {
@@ -3402,12 +3403,56 @@
       "why_alternative_better_or_worse": "Option 2 preserves independent Auditor work without changing or rewriting history because all 84 current observations match after narrowly defined transient-field normalization and all fixtures/source blob maps match. Option 1 remains necessary after any code, fixture or source change; option 3 discards valid source-level and observation-level work without evidence of semantic drift.",
       "status": "RECONCILED_WITH_COMPATIBILITY_PROOF",
       "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-AUDIT023-RECON-001-CORR-001",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_LEVEL4_APPROACH_LEDGER_v0.1.json",
+        "blob_sha": "9b323059b376ea97d289cfda2dd1a5b4e8bc1b23",
+        "array": "attempts",
+        "index": 87
+      },
+      "approach_type": "APPEND_ONLY_LEDGER_METADATA_CORRECTION",
+      "workflow": "NCVES Level 4 approach ledger metadata correction",
+      "run_number": 512,
+      "run_id": 51050608744,
+      "job_id": 157621479901,
+      "exact_sha": "28904cac93486cbb2384fca173bd0da3758bcc01",
+      "hypothesis": "The prior reconciliation attempt contains a path/blob association error in its source_record and raw_evidence.auditor_report_path fields; append-only correction must clarify the true report path without rewriting the prior record.",
+      "technical_idea": "Add a correction record linking the prior attempt ID to the exact Documents repository report path and its verified Git blob SHA; retain the earlier record byte-for-byte.",
+      "conditions": {
+        "prior_approach_id": "NCVES-L4-APP-AUDIT023-RECON-001",
+        "prior_ledger_revision": "0.2",
+        "prior_ledger_blob_sha": "9b323059b376ea97d289cfda2dd1a5b4e8bc1b23",
+        "report_repository": "2nw8m4zf5y-jpg/Documents"
+      },
+      "result": "Correct source location is Documents repository path `ncves отчеты/аудитор-для-инженера/reports/20261222T154500Z-023_NCVES_LEVEL4_249_CASE_INDEPENDENT_AUDIT.md` with report blob SHA eea8994291aeda05f81fd8ebc72f9ee1a0d74264. The prior record remains unchanged; this correction is the authoritative path-to-blob association.",
+      "reason_for_failure": {
+        "failure_class": "INCORRECT_SOURCE_RECORD_PATH_METADATA",
+        "details": "The prior attempt incorrectly used the reconciliation matrix path while retaining the AUDIT-023 report blob SHA. This correction does not change any audit finding, verdict, artifact hash or case record."
+      },
+      "raw_evidence": {
+        "prior_approach_id": "NCVES-L4-APP-AUDIT023-RECON-001",
+        "correct_report_repository": "2nw8m4zf5y-jpg/Documents",
+        "correct_report_path": "ncves отчеты/аудитор-для-инженера/reports/20261222T154500Z-023_NCVES_LEVEL4_249_CASE_INDEPENDENT_AUDIT.md",
+        "correct_report_blob_sha": "eea8994291aeda05f81fd8ebc72f9ee1a0d74264",
+        "reconciliation_matrix_path": "ncves/roadmap-rev03/records/NCVES_REV03_AUDIT023_RECONCILIATION_MATRIX_v0.1.json",
+        "reconciliation_matrix_blob_sha": "d0cf166134f2a600dcb03a4c6aa3235f6e89b39e"
+      },
+      "affected_modules": "Approach ledger evidence provenance and source-reference integrity.",
+      "risks": "The prior record remains historically inaccurate in its source_record path; consumers must follow this correction record for the authoritative path/blob pairing.",
+      "alternatives": "Rewrite the prior attempt in place; append a correction record.",
+      "why_alternative_better_or_worse": "Append-only correction preserves the historical record and makes the metadata error explicit; in-place rewrite would violate ledger history.",
+      "status": "CORRECTED_BY_APPEND_ONLY_RECORD",
+      "previous_attempt_ids": [
+        "NCVES-L4-APP-AUDIT023-RECON-001"
+      ]
     }
   ],
   "supersedes": {
     "path": "ncves/roadmap-rev03/records/NCVES_LEVEL4_APPROACH_LEDGER_v0.1.json",
-    "blob_sha": "9d25026b0c308c9694c46fdca405c48416b51889",
-    "revision": "0.1"
+    "blob_sha": "9b323059b376ea97d289cfda2dd1a5b4e8bc1b23",
+    "revision": "0.2"
   },
-  "revision_reason": "Append one stable AUDIT-023 reconciliation attempt. All 87 legacy CI references are preserved byte-for-byte; the new record captures the 84-case normalized observation comparison and evidence custody. No prior attempt is overwritten."
+  "revision_reason": "Append one correction record for the source path/blob association in the preceding AUDIT-023 reconciliation attempt. Preserve all prior 88 records unchanged."
 }
