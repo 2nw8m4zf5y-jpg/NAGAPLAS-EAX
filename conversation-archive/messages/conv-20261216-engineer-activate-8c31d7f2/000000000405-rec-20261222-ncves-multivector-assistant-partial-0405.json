@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261222-ncves-multivector-assistant-partial-0405",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261222-ncves-multivector-003",
+  "sequence": 405,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-22T05:06:46.438Z",
+  "previous_record_id": "rec-20261222-ncves-multivector-owner-0404",
+  "previous_record_blob_sha": "3de328980c5632d54a56de186705dc04d42ae3fb",
+  "content_format": "text/markdown",
+  "content": "## Первое важное обнаружение\n\nЯ проверил не только отчёты, но и фактическую архитектуру исполнения.\n\nВ CI #466 обнаружена принципиальная проблема:\n\n- 250/250 прошли структурный preflight.\n- 85 реально исполненных SUT-кейсов.\n- 17 контрольных наблюдений.\n- 148 только source capture.\n- Независимый Oracle оценил один случай, независимых принятия: ноль.\n\nПри этом 138 из 148 уже вызывают `analyze_obligation_candidate`, но классифицируются только как source capture. Это означает, что есть возможность расширить доказательства исполнения самого анализатора, не выдавая анализ структуры за семантическую проверку нормативных требований.\n\nЭто первое направление, где можно двигаться без изменения frozen register."
+}

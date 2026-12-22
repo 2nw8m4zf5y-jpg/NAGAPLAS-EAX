@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261222-ncves-multivector-assistant-partial-0406",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261222-ncves-multivector-003",
+  "sequence": 406,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-22T05:06:46.438Z",
+  "previous_record_id": "rec-20261222-ncves-multivector-assistant-partial-0405",
+  "previous_record_blob_sha": "b631c118892432fafdfa48e731cf7175a4adb1d6",
+  "content_format": "text/markdown",
+  "content": "### Второе обнаружение: найден реальный дефект\n\nВ случае `NCVES-RM-NCGS-OBL-0138` обнаружено расхождение:\n\n- Источник содержит 1067 реальных строк.\n- Старый кандидат ссылается на строку 1068, представляющую конечную пустую строку после перевода строки.\n- Адаптер использует `split(\"\\n\")`, а независимая проверка использует нормализацию реальных строк.\n- Из-за этого анализатор принимает некорректную границу контекста.\n\nЭто не просто проблема отчётности. Это дефект проверки происхождения данных.\n\nЯ не буду ослаблять Oracle ради зелёного CI. Исправление должно устранить расхождение, сохранить исходный артефакт и создать корректную successor-версию."
+}
