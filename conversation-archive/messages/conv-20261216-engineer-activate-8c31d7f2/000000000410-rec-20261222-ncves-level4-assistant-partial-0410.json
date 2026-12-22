@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261222-ncves-level4-assistant-partial-0410",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261222-ncves-level4-master-004",
+  "sequence": 410,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-22T18:09:26.459Z",
+  "previous_record_id": "rec-20261222-ncves-level4-owner-0409",
+  "previous_record_blob_sha": "69509eede434b0035758c1f93e2ae11e6a44b363",
+  "content_format": "text/markdown",
+  "content": "Этап 0: BASELINE RECONCILIATION начат. Живое состояние GitHub проверено.\n\n250/250 Case ID сверены; 89/89 source pins; Level 4 остаётся заблокирован.\n\nОбнаружено важное обновление: прежняя классификация 148 SOURCE_CAPTURE_ONLY больше не актуальна.\n\nТекущая классификация по Run #498:\n\n| Категория | Количество |\n|---|---:|\n| SUT_EXECUTED | 233 |\n| CONTROL_OBSERVED | 17 |\n| SOURCE_CAPTURE_ONLY | 0 |\n| Ожидают независимый Oracle | 232 |\n| DEP-01 | 1 заблокирован |\n\nКлючевое различие: 233 случая имеют статус SUT_EXECUTED, но это не означает 233 независимых PASS. Независимых семантических заключений пока 0/250."
+}
