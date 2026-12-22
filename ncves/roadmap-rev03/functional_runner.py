@@ -13,8 +13,8 @@ from ncves.engine.phase_gate import git_blob_sha
 from auditor_provenance import lifecycle_from_environment
 from fixture_authority import validate_fixture_authority_manifest
 
-RUNNER_VERSION="0.3.6"
-RUNNER_ID="NCVES-FUNCTIONAL-RUNNER-0.3.6"
+RUNNER_VERSION="0.3.7"
+RUNNER_ID="NCVES-FUNCTIONAL-RUNNER-0.3.7"
 REQUIRED_FIXTURE_FIELDS={"fixture_id","test_id","source_revision","purpose","preconditions","expected_observation","oracle_id","payload","payload_sha256"}
 
 EXECUTION_OBSERVATION_TYPES={
@@ -27,12 +27,15 @@ MANIFEST_COMPATIBILITY_POLICY={
  "policy_id":"NCVES-MANIFEST-COMPAT-001",
  "legacy_manifests":"HISTORICAL_ONLY_NO_CURRENT_EXECUTION_OR_ACCEPTANCE",
  "missing_dep01_execution_scope":"REJECT_FAIL_CLOSED",
+ "missing_ncgs_structural_execution_scope":"REJECT_FAIL_CLOSED",
  "scope_note_inference":"PROHIBITED",
 }
 
 def required_execution_scope(test_id:str)->str|None:
  if test_id=="NCVES-RM-DEP-01":
   return "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"
+ if re.fullmatch(r"NCVES-RM-NCGS-OBL-\d{4}",test_id) or re.fullmatch(r"NCVES-RM-CG-\d{2}",test_id):
+  return "STRUCTURAL_NCGS_TRACEABILITY_ONLY"
  return None
 
 def validate_execution_classification(expected_class:str, observation:dict[str,Any], expected_scope:str|None=None)->None:
@@ -53,8 +56,8 @@ def validate_execution_classification(expected_class:str, observation:dict[str,A
 
 
 CASE_FAMILY_REGISTRY=(
- (re.compile(r"^NCVES-RM-NCGS-OBL-(\d{4})$"),1,138,{"module":"adapters.ncgs_obligation","callable":"observe_ncgs_obligation"},"SOURCE_CAPTURE_ONLY"),
- (re.compile(r"^NCVES-RM-CG-(\d{2})$"),1,10,{"module":"adapters.ncgs_review","callable":"observe_ncgs_principle"},"SOURCE_CAPTURE_ONLY"),
+ (re.compile(r"^NCVES-RM-NCGS-OBL-(\d{4})$"),1,138,{"module":"adapters.ncgs_obligation","callable":"observe_ncgs_obligation"},"SUT_EXECUTED"),
+ (re.compile(r"^NCVES-RM-CG-(\d{2})$"),1,10,{"module":"adapters.ncgs_review","callable":"observe_ncgs_principle"},"SUT_EXECUTED"),
  (re.compile(r"^NCVES-RM-ADV-(\d{2})$"),1,17,{"module":"adapters.ncgs_review","callable":"observe_adversarial_locator"},"CONTROL_OBSERVED"),
  (re.compile(r"^NCVES-RM-PHASE-(\d{2})$"),0,13,{"module":"adapters.remaining","callable":"observe_remaining"},"SUT_EXECUTED"),
  (re.compile(r"^NCVES-RM-GATE-(\d{2})$"),1,12,{"module":"adapters.remaining","callable":"observe_remaining"},"SUT_EXECUTED"),
@@ -92,8 +95,8 @@ EXECUTION_MANIFEST_SCHEMA={
   "manifest_id":{"type":"string","minLength":1},
   "revision":{"type":"string","minLength":1},
   "source_pin_policy":{"type":"string","minLength":1},
-  "compatibility_policy":{"type":"object","required":["policy_id","legacy_manifests","missing_dep01_execution_scope","scope_note_inference"],"properties":{"policy_id":{"const":"NCVES-MANIFEST-COMPAT-001"},"legacy_manifests":{"const":"HISTORICAL_ONLY_NO_CURRENT_EXECUTION_OR_ACCEPTANCE"},"missing_dep01_execution_scope":{"const":"REJECT_FAIL_CLOSED"},"scope_note_inference":{"const":"PROHIBITED"}},"additionalProperties":False},
-  "bindings":{"type":"array","minItems":250,"maxItems":250,"items":{"type":"object","required":["test_id","adapter","execution_class"],"properties":{"test_id":{"type":"string","minLength":1},"adapter":{"type":"object","required":["module","callable"],"properties":{"module":{"type":"string","minLength":1},"callable":{"type":"string","minLength":1}}},"execution_class":{"enum":["SUT_EXECUTED","CONTROL_OBSERVED","SOURCE_CAPTURE_ONLY"]},"execution_scope":{"enum":["GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"]},"oracle":{"type":["object","null"]}},"allOf":[{"if":{"properties":{"test_id":{"const":"NCVES-RM-DEP-01"}},"required":["test_id"]},"then":{"required":["execution_scope"],"properties":{"execution_class":{"const":"SUT_EXECUTED"},"execution_scope":{"const":"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"}}}},{"if":{"properties":{"test_id":{"not":{"const":"NCVES-RM-DEP-01"}}},"required":["test_id"]},"then":{"not":{"required":["execution_scope"]}}}]}},
+  "compatibility_policy":{"type":"object","required":["policy_id","legacy_manifests","missing_dep01_execution_scope","missing_ncgs_structural_execution_scope","scope_note_inference"],"properties":{"policy_id":{"const":"NCVES-MANIFEST-COMPAT-001"},"legacy_manifests":{"const":"HISTORICAL_ONLY_NO_CURRENT_EXECUTION_OR_ACCEPTANCE"},"missing_dep01_execution_scope":{"const":"REJECT_FAIL_CLOSED"},"missing_ncgs_structural_execution_scope":{"const":"REJECT_FAIL_CLOSED"},"scope_note_inference":{"const":"PROHIBITED"}},"additionalProperties":False},
+  "bindings":{"type":"array","minItems":250,"maxItems":250,"items":{"type":"object","required":["test_id","adapter","execution_class"],"properties":{"test_id":{"type":"string","minLength":1},"adapter":{"type":"object","required":["module","callable"],"properties":{"module":{"type":"string","minLength":1},"callable":{"type":"string","minLength":1}}},"execution_class":{"enum":["SUT_EXECUTED","CONTROL_OBSERVED","SOURCE_CAPTURE_ONLY"]},"execution_scope":{"enum":["GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS","STRUCTURAL_NCGS_TRACEABILITY_ONLY"]},"oracle":{"type":["object","null"]}},"allOf":[{"if":{"properties":{"test_id":{"const":"NCVES-RM-DEP-01"}},"required":["test_id"]},"then":{"required":["execution_scope"],"properties":{"execution_class":{"const":"SUT_EXECUTED"},"execution_scope":{"const":"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"}}}},{"if":{"properties":{"test_id":{"pattern":"^NCVES-RM-NCGS-OBL-\\d{4}$"}},"required":["test_id"]},"then":{"required":["execution_scope"],"properties":{"execution_class":{"const":"SUT_EXECUTED"},"execution_scope":{"const":"STRUCTURAL_NCGS_TRACEABILITY_ONLY"}}}},{"if":{"properties":{"test_id":{"pattern":"^NCVES-RM-CG-\\d{2}$"}},"required":["test_id"]},"then":{"required":["execution_scope"],"properties":{"execution_class":{"const":"SUT_EXECUTED"},"execution_scope":{"const":"STRUCTURAL_NCGS_TRACEABILITY_ONLY"}}}},{"if":{"properties":{"test_id":{"not":{"anyOf":[{"const":"NCVES-RM-DEP-01"},{"pattern":"^NCVES-RM-NCGS-OBL-\\d{4}$"},{"pattern":"^NCVES-RM-CG-\\d{2}$"}]}}},"required":["test_id"]},"then":{"not":{"required":["execution_scope"]}}}]}},
   "execution_class_counts":{"type":"object","required":["SUT_EXECUTED","CONTROL_OBSERVED","SOURCE_CAPTURE_ONLY"],"properties":{"SUT_EXECUTED":{"type":"integer","minimum":0},"CONTROL_OBSERVED":{"type":"integer","minimum":0},"SOURCE_CAPTURE_ONLY":{"type":"integer","minimum":0}},"additionalProperties":False},
   "implementation_source_pins":{"type":"object","minProperties":1,"additionalProperties":{"type":"string","pattern":"^[0-9a-f]{40}$"}},
   "regression_test_source_pins":{"type":"object","minProperties":1,"additionalProperties":{"type":"string","pattern":"^[0-9a-f]{40}$"}},
@@ -454,7 +457,10 @@ def run_register(register:dict[str,Any],fixture_root:Path,adapter_manifest:dict[
   if adapter_manifest.get("compatibility_policy")!=MANIFEST_COMPATIBILITY_POLICY:
    raise ValueError("active manifest compatibility policy is missing or unsupported")
   items=adapter_manifest.get("bindings")
-  expected_scope_counts={"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS":sum(x.get("execution_scope")=="GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS" for x in items)}
+  expected_scope_counts={}
+  for item in items:
+   scope=item.get("execution_scope")
+   if scope is not None: expected_scope_counts[scope]=expected_scope_counts.get(scope,0)+1
   if adapter_manifest.get("execution_scope_counts")!=expected_scope_counts:
    raise ValueError("active manifest execution_scope_counts differ from structured bindings")
   if not isinstance(items,list) or len(items)!=250: raise ValueError("adapter manifest must bind exactly 250 test records")

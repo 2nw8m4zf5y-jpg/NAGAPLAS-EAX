@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 from typing import Any
 from auditor_provenance import COUNTER_KEYS, lifecycle_from_environment
@@ -14,17 +15,24 @@ EXPECTED_MANIFEST_COMPATIBILITY_POLICY = {
     "policy_id": "NCVES-MANIFEST-COMPAT-001",
     "legacy_manifests": "HISTORICAL_ONLY_NO_CURRENT_EXECUTION_OR_ACCEPTANCE",
     "missing_dep01_execution_scope": "REJECT_FAIL_CLOSED",
+    "missing_ncgs_structural_execution_scope": "REJECT_FAIL_CLOSED",
     "scope_note_inference": "PROHIBITED",
 }
 DEP01_EXECUTION_SCOPE = "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"
+STRUCTURAL_NCGS_SCOPE = "STRUCTURAL_NCGS_TRACEABILITY_ONLY"
 
 def validate_execution_scope_binding(test_id: str, binding: dict[str, Any]) -> list[str]:
     errors: list[str] = []
-    expected_scope = DEP01_EXECUTION_SCOPE if test_id == "NCVES-RM-DEP-01" else None
+    if test_id == "NCVES-RM-DEP-01":
+        expected_scope = DEP01_EXECUTION_SCOPE
+    elif re.fullmatch(r"NCVES-RM-NCGS-OBL-\d{4}", test_id) or re.fullmatch(r"NCVES-RM-CG-\d{2}", test_id):
+        expected_scope = STRUCTURAL_NCGS_SCOPE
+    else:
+        expected_scope = None
     if binding.get("execution_scope") != expected_scope:
         errors.append(f"{test_id}: structured execution_scope differs from reviewed case contract")
-    if test_id == "NCVES-RM-DEP-01" and binding.get("execution_class") != "SUT_EXECUTED":
-        errors.append("DEP-01 GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS must remain attached to actual SUT_EXECUTED graph calls")
+    if expected_scope is not None and binding.get("execution_class") != "SUT_EXECUTED":
+        errors.append(f"{test_id}: {expected_scope} must remain attached to actual SUT_EXECUTED calls")
     return errors
 
 def validate_manifest_execution_scope_contract(manifest: dict[str, Any]) -> list[str]:
@@ -272,6 +280,36 @@ def validate_control_observation(observation: dict[str, Any]) -> list[str]:
         errors.append("control independent verification is not pending Auditor")
     return errors
 
+def validate_ncgs_structural_sut(observation: dict[str, Any], test_id: str) -> list[str]:
+    errors: list[str] = []
+    if observation.get("execution_class") != "SUT_EXECUTED" or observation.get("observation_type") != "SUT_EXECUTION":
+        errors.append("NCGS structural analysis is not an actual SUT execution")
+    if observation.get("execution_scope") != STRUCTURAL_NCGS_SCOPE or observation.get("observation_scope") != STRUCTURAL_NCGS_SCOPE:
+        errors.append("NCGS structural SUT scope is missing or incorrect")
+    if observation.get("semantic_verdict") != "NOT_ISSUED":
+        errors.append("NCGS structural SUT observation issued an unauthorized semantic verdict")
+    if "PENDING_INDEPENDENT_AUDITOR" not in str(observation.get("independent_verification", "")):
+        errors.append("NCGS structural SUT observation is not pending Independent Auditor")
+    if observation.get("independent_oracle") != "INDEPENDENT_AUDITOR_REQUIRED":
+        errors.append("NCGS structural SUT observation does not preserve Auditor oracle authority")
+    analysis = observation.get("functional_analysis")
+    if not isinstance(analysis, dict):
+        return errors + ["NCGS structural SUT functional_analysis is missing"]
+    if analysis.get("decision") != "STRUCTURE_VALIDATED_PENDING_SEMANTIC_REVIEW":
+        errors.append("NCGS structural SUT decision is not pending semantic review")
+    if analysis.get("validation_errors") != []:
+        errors.append("NCGS structural SUT analysis contains structural validation errors")
+    if analysis.get("semantic_verdict") != "NOT_ISSUED":
+        errors.append("NCGS structural SUT analysis issued a semantic verdict")
+    if "PENDING_INDEPENDENT_AUDITOR" not in str(analysis.get("independent_verification", "")):
+        errors.append("NCGS structural SUT analysis is not pending Independent Auditor")
+    if test_id.startswith("NCVES-RM-CG-") and analysis.get("test_id") != test_id:
+        errors.append("NCGS principle SUT analysis test_id differs from frozen case")
+    if test_id.startswith("NCVES-RM-NCGS-OBL-") and analysis.get("candidate_id") != "NCGS-OBL-" + test_id.rsplit("-", 1)[-1]:
+        errors.append("NCGS obligation SUT analysis candidate_id differs from frozen case")
+    return errors
+
+
 def validate_source_capture(observation: dict[str, Any]) -> list[str]:
     analysis = observation.get("functional_analysis")
     if not isinstance(analysis, dict):
@@ -355,6 +393,8 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
     method_result_count = 0
     control_safe_state_count = 0
     source_structural_count = 0
+    ncgs_structural_sut_count = 0
+    source_capture_count = 0
     engineering_reference_count = 0
     oracle_results: list[dict[str, Any]] = []
     case_results = []
@@ -429,6 +469,9 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
             case_errors.append("unregistered case contains an oracle result")
 
         if execution_class == "SUT_EXECUTED":
+            if execution_scope == STRUCTURAL_NCGS_SCOPE:
+                case_errors.extend(validate_ncgs_structural_sut(observation, test_id))
+                ncgs_structural_sut_count += 1
             if oracle_status == "ENGINEERING_REFERENCE_EXECUTED":
                 engineering_reference_count += 1
                 oracle = evidence.get("oracle_result") or {}
@@ -448,7 +491,7 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
             if oracle_status != "NOT_REGISTERED" or row.get("oracle_decision") is not None:
                 case_errors.append("source capture is incorrectly oracle-accepted")
             case_errors.extend(validate_source_capture(observation))
-            source_structural_count += 1
+            source_capture_count += 1
         else:
             case_errors.append("unknown execution class")
 
@@ -510,8 +553,8 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
         failures.append({"test_id": "INDEPENDENT_ACCEPTANCE_BOUNDARY", "level3_boundary": "FAIL", "errors": ["engineering report contains independent verdicts"]})
     if report.get("oracle_registered_count") != 1 or report.get("oracle_evaluated_count") != 1:
         failures.append({"test_id": "ORACLE_COVERAGE", "level3_boundary": "FAIL", "errors": ["unexpected engineering oracle coverage; inspect individually"]})
-    if engineering_reference_count != 1 or method_result_count != 20 or control_safe_state_count != 17 or source_structural_count != 148:
-        failures.append({"test_id": "CLASS_SPECIFIC_SUMMARY", "level3_boundary": "FAIL", "errors": ["class-specific observation totals differ from expected evidence"]})
+    if engineering_reference_count != 1 or method_result_count != 20 or control_safe_state_count != 17 or ncgs_structural_sut_count != 148 or source_capture_count != 0:
+        failures.append({"test_id": "CLASS_SPECIFIC_SUMMARY", "level3_boundary": "FAIL", "errors": ["class-specific observation totals differ from expected scoped SUT evidence"]})
 
     auditor_lifecycle = lifecycle_from_environment(
         tests,
@@ -558,7 +601,9 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
         "source_pin_failures": source_pin_failures,
         "mapped_regression_method_results": method_result_count,
         "control_safe_state_observations": control_safe_state_count,
-        "source_structural_analyses": source_structural_count,
+        "source_structural_analyses": ncgs_structural_sut_count,
+        "ncgs_structural_sut_executions": ncgs_structural_sut_count,
+        "source_capture_only_count": source_capture_count,
         "engineering_reference_oracle_count": engineering_reference_count,
         "locator_claims": len(locator_rows),
         "locator_independent_semantic_verdicts": locator_summary.get("independent_semantic_support_verified"),

@@ -69,14 +69,14 @@ def build_fixtures(repo_root: Path, fixture_root: Path) -> list[Path]:
             "fixture_id": f"FIXTURE-{test_id}-SOURCE-CAPTURE-001",
             "test_id": test_id,
             "source_revision": record["source_revision"],
-            "purpose": "Capture exact pinned NCGS source context and the existing engineering atomization candidate for independent semantic review; no expected semantic verdict is created.",
+            "purpose": "Execute the deterministic NCGS structural traceability analyzer over exact pinned source context and the existing engineering atomization candidate; semantic interpretation and applicability remain reserved for independent review.",
             "preconditions": [
                 "Frozen successor register and exact source binding verified by Git blob identity",
                 "NCGS source snapshot and atomization artifact match their pinned Git blob identities",
                 "Candidate source line and context match the exact source snapshot"
             ],
             "expected_observation": {
-                "observation_scope": "SOURCE_AND_ENGINEERING_CANDIDATE_CAPTURE_ONLY",
+                "observation_scope": "STRUCTURAL_NCGS_TRACEABILITY_ONLY",
                 "semantic_verdict": "NOT_ISSUED",
                 "independent_oracle": "INDEPENDENT_AUDITOR_REQUIRED"
             },
@@ -99,7 +99,7 @@ def main() -> int:
     parser.add_argument("--fixture-root", default="ncves/roadmap-rev03")
     args = parser.parse_args()
     paths = build_fixtures(Path(args.repo_root), Path(args.fixture_root))
-    print(json.dumps({"materialized_fixture_payloads": len(paths), "first": str(paths[0]) if paths else None, "last": str(paths[-1]) if paths else None, "classification": "SOURCE_OBSERVATION_ONLY_NO_SEMANTIC_VERDICT"}, ensure_ascii=False, indent=2))
+    print(json.dumps({"materialized_fixture_payloads": len(paths), "first": str(paths[0]) if paths else None, "last": str(paths[-1]) if paths else None, "classification": "STRUCTURAL_SUT_EXECUTION_NO_SEMANTIC_VERDICT"}, ensure_ascii=False, indent=2))
     return 0
 
 if __name__ == "__main__":

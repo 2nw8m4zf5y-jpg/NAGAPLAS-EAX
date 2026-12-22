@@ -50,6 +50,23 @@ class FixtureAuthorityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"execution_scope"):
             validate_fixture_authority_manifest(authority,register,manifest,"b"*40,"c"*40,self.context,1)
 
+    def test_ncgs_structural_execution_scope_is_frozen_into_fixture_authority(self):
+        test_id = "NCVES-RM-NCGS-OBL-0001"
+        fixture = {"test_id": test_id, "source_revision": "SRC-NCGS-REV0.3.2",
+            "payload": {"source_line": 10},
+            "expected_observation": {"observation_scope": "STRUCTURAL_NCGS_TRACEABILITY_ONLY",
+                "semantic_verdict": "NOT_ISSUED", "independent_oracle": "INDEPENDENT_AUDITOR_REQUIRED"}}
+        fixture["payload_sha256"] = sha256(canonical_json(fixture["payload"]))
+        (self.root / "obligation.json").write_text(json.dumps(fixture), encoding="utf-8")
+        register = {"tests": [{"test_id": test_id, "fixture": "obligation.json", "source_revision": "SRC-NCGS-REV0.3.2"}]}
+        manifest = {"revision": "4.28", "successor_register_blob_sha": "b" * 40,
+            "bindings": [{"test_id": test_id, "fixture_path_override": "obligation.json",
+                "execution_class": "SUT_EXECUTED", "execution_scope": "STRUCTURAL_NCGS_TRACEABILITY_ONLY"}]}
+        authority = build_fixture_authority_manifest(register, manifest, self.root, "b" * 40, "c" * 40, self.context, 1)
+        self.assertEqual(authority["fixtures"][0]["execution_scope"], "STRUCTURAL_NCGS_TRACEABILITY_ONLY")
+        self.assertEqual(authority["execution_scope_counts"], {"STRUCTURAL_NCGS_TRACEABILITY_ONLY": 1})
+        validate_fixture_authority_manifest(authority, register, manifest, "b" * 40, "c" * 40, self.context, 1)
+
     def test_dep01_successor_registers_match_frozen_authority_and_run335_evidence(self):
         base = Path(__file__).resolve().parent
 
@@ -60,7 +77,7 @@ class FixtureAuthorityTests(unittest.TestCase):
             header = b"blob " + str(len(content)).encode("ascii") + bytes([0])
             return hashlib.sha1(header + content).hexdigest()
 
-        active_manifest = read_json("NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.27.json")
+        active_manifest = read_json("NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.28.json")
         disposition = read_json("NCVES_REV03_TEST_DISPOSITION_REGISTER_v0.10.json")
         readiness = read_json("NCVES_REV03_FIXTURE_READINESS_REGISTER_v0.6.json")
         ci = read_json("NCVES_REV03_CI_EVIDENCE_RECORD_RUN335_v0.2.json")
