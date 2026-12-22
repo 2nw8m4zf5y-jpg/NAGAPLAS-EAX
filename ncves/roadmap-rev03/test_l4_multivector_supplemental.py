@@ -120,7 +120,7 @@ class L4MultiVectorSupplementalExecutionTests(unittest.TestCase):
         cls._register_path = ROADMAP / "NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json"
         cls._register_bytes = cls._register_path.read_bytes()
         cls._register = json.loads(cls._register_bytes.decode("utf-8"))
-        cls._manifest_path = ROADMAP / "NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.27.json"
+        cls._manifest_path = ROADMAP / "NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.29.json"
         cls._manifest_bytes = cls._manifest_path.read_bytes()
         cls._manifest = json.loads(cls._manifest_bytes.decode("utf-8"))
         cls._records = {item["test_id"]: item for item in cls._register["tests"]}
@@ -319,13 +319,17 @@ class L4MultiVectorSupplementalExecutionTests(unittest.TestCase):
         analysis = observation["functional_analysis"]
         self.assertEqual(reference["decision"], analysis["decision"], test_id + ": " + ";".join(reference["validation_errors"]))
         self.assertEqual(reference["validation_errors"], analysis["validation_errors"], test_id + ": reference=" + repr(reference["validation_errors"]) + " sut=" + repr(analysis["validation_errors"]))
-        self.assertEqual(observation["execution_class"], "SOURCE_CAPTURE_ONLY", test_id)
+        self.assertEqual(observation["execution_class"], "SUT_EXECUTED", test_id)
+        self.assertEqual(observation["execution_scope"], "STRUCTURAL_NCGS_TRACEABILITY_ONLY", test_id)
+        self.assertEqual(observation["observation_type"], "SUT_EXECUTION", test_id)
         self.assertEqual(observation["semantic_verdict"], "NOT_ISSUED", test_id)
         self.assertEqual(observation["independent_verification"], "PENDING_INDEPENDENT_AUDITOR", test_id)
         self._record({
             "test_id": test_id, "family": "NCGS_OBLIGATION",
             "supplemental_sut": "ncves.engine.ncgs_requirement_analysis.analyze_obligation_candidate",
             "frozen_execution_class_preserved": "SOURCE_CAPTURE_ONLY",
+            "active_manifest_execution_class": "SUT_EXECUTED",
+            "execution_scope": "STRUCTURAL_NCGS_TRACEABILITY_ONLY",
             "supplemental_execution": "EXECUTED",
             "source_blob_sha": observation["source_blob_sha_verified"],
             "source_bindings": {
@@ -353,12 +357,16 @@ class L4MultiVectorSupplementalExecutionTests(unittest.TestCase):
         analysis = observation["functional_analysis"]
         self.assertEqual(reference["decision"], analysis["decision"], test_id)
         self.assertEqual(reference["validation_errors"], analysis["validation_errors"], test_id)
-        self.assertEqual(observation["execution_class"], "SOURCE_CAPTURE_ONLY", test_id)
+        self.assertEqual(observation["execution_class"], "SUT_EXECUTED", test_id)
+        self.assertEqual(observation["execution_scope"], "STRUCTURAL_NCGS_TRACEABILITY_ONLY", test_id)
+        self.assertEqual(observation["observation_type"], "SUT_EXECUTION", test_id)
         self.assertEqual(observation["semantic_verdict"], "NOT_ISSUED", test_id)
         self._record({
             "test_id": test_id, "family": "NCGS_PRINCIPLE",
             "supplemental_sut": "ncves.engine.ncgs_requirement_analysis.analyze_principle_coverage",
             "frozen_execution_class_preserved": "SOURCE_CAPTURE_ONLY",
+            "active_manifest_execution_class": "SUT_EXECUTED",
+            "execution_scope": "STRUCTURAL_NCGS_TRACEABILITY_ONLY",
             "supplemental_execution": "EXECUTED",
             "source_blob_sha": observation["ncgs_blob_sha_verified"],
             "source_bindings": {
