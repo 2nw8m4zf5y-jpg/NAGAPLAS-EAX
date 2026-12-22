@@ -1,7 +1,7 @@
 # PRR Validation Report
 
 **Revision:** 0.1.0  
-**Status:** IMPLEMENTED_CANDIDATE / CODE_AND_REGISTRY_VERIFIED_ON_D04 / UITS_NAMESPACE_APPROVAL_PENDING / CAMPAIGN_IN_PROGRESS / 4 UNIQUE HYPOTHESES / 6 EXECUTED EXPERIMENTS  
+**Status:** IMPLEMENTED_CANDIDATE / CODE_AND_REGISTRY_VERIFIED_ON_D04 / UITS_NAMESPACE_APPROVAL_PENDING / CAMPAIGN_IN_PROGRESS / 5 UNIQUE HYPOTHESES / 7 EXECUTED EXPERIMENTS  
 **Source base:** `engineering/ncves-uits-core-registry-20261222` @ `f9bf6370ff74982efbdeffd99582edec02223033`  
 **Scope:** PRR schemas, deterministic UITS identity adapter, duplicate screening, registry consistency and fail-closed authority checks.
 
@@ -22,7 +22,7 @@
 
 ## Explicit non-claims
 
-The current PRR campaign contains 4 unique hypotheses, 6 executed Engineering experiments and 7 historical attempts. The 1000 target remains a ceiling, not a completion claim. Independent Auditor verdicts remain 0; trusted Auditor root, NCVES Level-4 acceptance and Owner acceptance are not established.
+The current PRR campaign contains 5 unique hypotheses, 7 executed Engineering experiments and 7 historical attempts. The 1000 target remains a ceiling, not a completion claim. Independent Auditor verdicts remain 0; trusted Auditor root, NCVES Level-4 acceptance and Owner acceptance are not established.
 
 ## 11. Initial exact-SHA CI attempt and correction
 
@@ -251,8 +251,8 @@ This triage makes the remaining work explicit: the Independent Auditor must perf
 
 ## 29. Current counters after protected-workflow finding
 
-- Unique hypotheses: **4**.
-- Executed experiments: **6**.
+- Unique hypotheses: **5**.
+- Executed experiments: **7**.
 - Historical attempt records: **7**.
 - Independent verdicts: **0**.
 - NCVES Level 4: **NOT ACCEPTED**; Level 5 remains closed.
@@ -324,3 +324,17 @@ This triage makes the remaining work explicit: the Independent Auditor must perf
 - Validated state: 4 unique hypotheses, 6 executed experiments, 7 historical attempts, 0 independent verdicts.
 - New hypothesis #4, both new experiments, both evidence records, UITS-derived identity references and duplicate-index entry passed registry consistency and identity recomputation.
 - PR #225 remains OPEN / DRAFT / NOT MERGED. The PRR validation does not confer Auditor trust, independent verdicts, UITS namespace approval or Level-4 acceptance.
+
+
+## 35. Exact-head 148-case Independent Auditor semantic review packet
+
+- Hypothesis: `native:sha256:d696ae8647a997ab1d8158bc8c96e63496c597062e36ed50af3875c317a58983`.
+- Experiment: `native:sha256:591734a2d13f06685656e99d5f7869b1ce10a8dbe1ae769677fcc954ac3aaa4b`.
+- Exact source SHA: `4b69da97803802c4c790e280365fb8fef8cf1ef2`.
+- Research Preflight Run #11 / `51086963879`; Job `157746603209`: **SUCCESS**.
+- Artifact ID: `17560185103`; ZIP SHA-256: `65897341677638e9d0e643a50c99cd35d47994bd3c6bf62bc7949bd203f9584b`.
+- Generated packet: `NCVES_REV03_148_SEMANTIC_REVIEW_PACKET_v0.1.json`; SHA-256 `6c0c82dd5020aaf143342dec673f2851c29d7548d298f330f2bccfc2cf836bfd`.
+- Packet coverage: 148/148 unique cases, 138 obligations, 10 principles, 281/281 unique atom records, 64 corrected excerpts, 0 unresolved mappings.
+- All 148 semantic verdicts remain `PENDING_INDEPENDENT_AUDITOR`; 259 actor fields remain unspecified and 281 applicability statuses remain pending.
+- Draft 2020-12 schema validation: PASS; dedicated packet regression tests: 5/5 PASS.
+- This is a complete review handoff packet, not semantic execution or acceptance. It does not change the frozen register or issue any independent verdict.
