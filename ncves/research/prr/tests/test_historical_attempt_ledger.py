@@ -8,7 +8,7 @@ from jsonschema import Draft202012Validator
 from ncves.uits.core import native_identity_ref
 from ncves.research.prr.core import build_uits_identity
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class HistoricalAttemptLedgerTests(unittest.TestCase):
