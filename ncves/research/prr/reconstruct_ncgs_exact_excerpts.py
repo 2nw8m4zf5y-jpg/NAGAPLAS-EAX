@@ -9,11 +9,11 @@ from typing import Any
 
 EXPECTED_SOURCE_BLOB = "2eab2b84e087d60aba96e736aa000d7ae119d95d"
 EXPECTED_ATOMIZATION_BLOB = "3d906d58ecfb42e1aee48a48d3686554c4047d10"
-NORMATIVE = re.compile(r"\\b(MUST(?:\\s+NOT)?|SHALL(?:\\s+NOT)?|SHOULD(?:\\s+NOT)?|REQUIRED|MAY|OPTIONAL)\\b")
+NORMATIVE = re.compile(r"\b(MUST(?:\s+NOT)?|SHALL(?:\s+NOT)?|SHOULD(?:\s+NOT)?|REQUIRED|MAY|OPTIONAL)\b")
 
 
 def git_blob_sha(data: bytes) -> str:
-    return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\\0" + data).hexdigest()
+    return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
 
 
 def sha256(data: bytes) -> str:
@@ -52,7 +52,7 @@ def reconstruct_excerpt(old_excerpt: str, source_line: str) -> tuple[str, int]:
 
     # Restore paired inline Markdown wrappers when the normalized match sits
     # inside the wrapper. The output remains a contiguous source substring.
-    for wrapper in ("**", "__", "`", "*", "_"):
+    for wrapper in ("**", "__", "\`", "*", "_"):
         if raw_start >= len(wrapper) and source_line[raw_start-len(wrapper):raw_start] == wrapper and source_line[raw_end:raw_end+len(wrapper)] == wrapper:
             raw_start -= len(wrapper)
             raw_end += len(wrapper)
@@ -184,7 +184,7 @@ def main() -> int:
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
     result = reconstruct(Path(args.source).read_bytes(), Path(args.atomization).read_bytes())
-    output = (json.dumps(result, ensure_ascii=False, indent=2) + "\\n").encode("utf-8")
+    output = (json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     Path(args.output).write_bytes(output)
     print(json.dumps({"summary": result["summary"], "sha256": sha256(output)}, ensure_ascii=False, sort_keys=True))
