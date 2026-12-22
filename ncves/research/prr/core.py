@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -25,6 +26,8 @@ UITS_AUTHORITY_CANDIDATE = "AUTH-NCVES-EAX-RESEARCH"
 REPOSITORY = "2nw8m4zf5y-jpg/NAGAPLAS-EAX"
 SCOPE = "PRR@0.1.0"
 UITS_REF = re.compile(r"^native:sha256:[0-9a-f]{64}$")
+SHA1 = re.compile(r"^[0-9a-f]{40}$")
+SHA256 = re.compile(r"^[0-9a-f]{64}$")
 
 
 def canonical_bytes(value: Any) -> bytes:
@@ -44,7 +47,7 @@ def token_set(value: str) -> set[str]:
 
 
 def build_uits_identity(object_type: str, native_id: str) -> dict[str, Any]:
-    """Build a deterministic UITS-native identity reference; registration remains gated."""
+    """Build a deterministic UITS-native reference; registration remains gated."""
     key = {
         "source_authority_id": UITS_AUTHORITY_CANDIDATE,
         "repository": REPOSITORY,
@@ -61,11 +64,10 @@ def build_uits_identity(object_type: str, native_id: str) -> dict[str, Any]:
 
 
 def _mechanism_fingerprint(mechanism: str, expected: str) -> str:
-    normalized = {
+    return sha256(canonical_bytes({
         "mechanism": normalize_text(mechanism),
         "expected": normalize_text(expected),
-    }
-    return sha256(canonical_bytes(normalized))
+    }))
 
 
 def duplicate_fingerprint(candidate: dict[str, Any]) -> str:
@@ -90,7 +92,7 @@ def detect_duplicate(candidate: dict[str, Any], existing: list[dict[str, Any]], 
                      retest_justification: str | None = None,
                      new_evidence_ids: list[str] | None = None,
                      conditions_changed: bool = False) -> dict[str, Any]:
-    """Return a conservative duplicate disposition; similarity is a review signal only."""
+    """Exact hashes are deterministic; similarity-only hits are review signals."""
     exact = duplicate_fingerprint(candidate)
     mechanism = _mechanism_fingerprint(candidate["proposed_mechanism"], candidate["expected_observable_result"])
     possible: list[dict[str, Any]] = []
@@ -128,6 +130,149 @@ def detect_duplicate(candidate: dict[str, Any], existing: list[dict[str, Any]], 
 
 def make_hypothesis_identity(native_id: str) -> dict[str, Any]:
     return build_uits_identity("NCVES_RESEARCH_HYPOTHESIS", native_id)
+
+
+def _require_uits_ref(value: str, field: str) -> None:
+    if not isinstance(value, str) or not UITS_REF.fullmatch(value):
+        raise ValueError(f"{field} must be a UITS native identity reference")
+
+
+def build_hypothesis_record(*, problem_id: str, blocker_id: str, research_batch_id: str,
+                            solution_family: str, hypothesis_title: str,
+                            hypothesis_description: str, proposed_mechanism: str,
+                            expected_observable_result: str, falsification_criteria: list[str],
+                            required_oracle: str, required_test_cases: list[str],
+                            evidence_requirements: list[str], source_references: list[dict[str, Any]],
+                            function_ids: list[str] | None = None,
+                            requirement_ids: list[str] | None = None,
+                            contract_ids: list[str] | None = None,
+                            test_ids: list[str] | None = None,
+                            evidence_ids: list[str] | None = None,
+                            experiment_ids: list[str] | None = None,
+                            auditor_report_ids: list[str] | None = None,
+                            dependency_ids: list[str] | None = None,
+                            previous_attempt_ids: list[str] | None = None,
+                            assumptions: list[str] | None = None,
+                            confidence_level: str = "LOW",
+                            confidence_rationale: str = "Initial proposal; no experiment has been executed.",
+                            feasibility_assessment: dict[str, Any] | None = None,
+                            regression_risk: str = "UNKNOWN",
+                            contract_compatibility: str = "UNKNOWN",
+                            created_at: str | None = None) -> dict[str, Any]:
+    """Create a proposed record with a deterministic identity derived by UITS."""
+    for name, value in (("problem_id", problem_id), ("blocker_id", blocker_id), ("research_batch_id", research_batch_id)):
+        _require_uits_ref(value, name)
+    for group_name, values in (("function_ids", function_ids or []), ("requirement_ids", requirement_ids or []),
+                               ("contract_ids", contract_ids or []), ("test_ids", test_ids or []),
+                               ("evidence_ids", evidence_ids or []), ("experiment_ids", experiment_ids or []),
+                               ("auditor_report_ids", auditor_report_ids or []), ("dependency_ids", dependency_ids or []),
+                               ("previous_attempt_ids", previous_attempt_ids or [])):
+        for value in values:
+            _require_uits_ref(value, group_name)
+    if not source_references:
+        raise ValueError("at least one exact source reference is required")
+    if not falsification_criteria or not required_test_cases or not evidence_requirements:
+        raise ValueError("falsification criteria, test cases and evidence requirements must be explicit")
+    seed = {
+        "problem_id": problem_id, "blocker_id": blocker_id,
+        "solution_family": normalize_text(solution_family),
+        "proposed_mechanism": normalize_text(proposed_mechanism),
+        "expected_observable_result": normalize_text(expected_observable_result),
+        "falsification_criteria": sorted(normalize_text(x) for x in falsification_criteria),
+    }
+    native_id = "PRR-HYP-" + sha256(canonical_bytes(seed))
+    identity = make_hypothesis_identity(native_id)
+    record = {
+        "hypothesis_id": identity["native_identity_ref"],
+        "identity": identity,
+        "problem_id": problem_id,
+        "blocker_id": blocker_id,
+        "function_ids": function_ids or [],
+        "requirement_ids": requirement_ids or [],
+        "contract_ids": contract_ids or [],
+        "test_ids": test_ids or [],
+        "evidence_ids": evidence_ids or [],
+        "experiment_ids": experiment_ids or [],
+        "auditor_report_ids": auditor_report_ids or [],
+        "research_batch_id": research_batch_id,
+        "solution_family": solution_family,
+        "hypothesis_title": hypothesis_title,
+        "hypothesis_description": hypothesis_description,
+        "proposed_mechanism": proposed_mechanism,
+        "assumptions": assumptions or [],
+        "expected_observable_result": expected_observable_result,
+        "falsification_criteria": falsification_criteria,
+        "required_oracle": required_oracle,
+        "required_test_cases": required_test_cases,
+        "evidence_requirements": evidence_requirements,
+        "source_references": source_references,
+        "dependency_ids": dependency_ids or [],
+        "duplicate_fingerprint": duplicate_fingerprint(seed | {
+            "blocker_id": blocker_id, "solution_family": solution_family,
+            "proposed_mechanism": proposed_mechanism,
+            "expected_observable_result": expected_observable_result,
+            "falsification_criteria": falsification_criteria,
+        }),
+        "previous_attempt_ids": previous_attempt_ids or [],
+        "confidence_assessment": {"level": confidence_level, "rationale": confidence_rationale},
+        "evidence_strength": "NONE",
+        "feasibility_assessment": feasibility_assessment or {"status": "UNKNOWN", "rationale": "Not yet investigated."},
+        "regression_risk": regression_risk,
+        "contract_compatibility": contract_compatibility,
+        "experiment_status": "NOT_STARTED",
+        "measured_result": None,
+        "evidence_sha256": None,
+        "implementation_sha": None,
+        "status": "PROPOSED",
+        "independent_verdict": {"status": "PENDING", "auditor_report_id": None},
+        "owner_acceptance": "NOT_REQUESTED",
+        "rejection_reason": None,
+        "next_action": "Run duplicate screening; register only if NEW_APPROACH or justified retest.",
+        "created_at": created_at or datetime.now(timezone.utc).isoformat(),
+    }
+    return record
+
+
+def build_experiment_record(*, hypothesis_id: str, source_commit_sha: str, changed_files: list[str],
+                            execution_environment: str, input_sha256: str, expected_result: str,
+                            actual_result: str, log_refs: list[str], artifact_refs: list[str],
+                            result_sha256: str, status: str, executed_at: str) -> dict[str, Any]:
+    _require_uits_ref(hypothesis_id, "hypothesis_id")
+    if not SHA1.fullmatch(source_commit_sha) or not SHA256.fullmatch(input_sha256) or not SHA256.fullmatch(result_sha256):
+        raise ValueError("experiment source commit and SHA-256 digests must be exact")
+    native_id = "PRR-EXP-" + sha256(canonical_bytes({
+        "hypothesis_id": hypothesis_id, "source_commit_sha": source_commit_sha,
+        "input_sha256": input_sha256, "result_sha256": result_sha256,
+    }))
+    identity = build_uits_identity("NCVES_RESEARCH_EXPERIMENT", native_id)
+    return {
+        "experiment_id": identity["native_identity_ref"], "identity": identity,
+        "hypothesis_id": hypothesis_id, "source_commit_sha": source_commit_sha,
+        "changed_files": changed_files, "execution_environment": execution_environment,
+        "input_sha256": input_sha256, "expected_result": expected_result,
+        "actual_result": actual_result, "log_refs": log_refs, "artifact_refs": artifact_refs,
+        "result_sha256": result_sha256, "status": status, "executed_at": executed_at,
+    }
+
+
+def build_evidence_record(*, kind: str, repository: str, ref: str, commit_sha: str,
+                          path: str, blob_sha: str, evidence_sha256: str,
+                          source_version: str, claim: str, independence_status: str,
+                          captured_at: str) -> dict[str, Any]:
+    if not SHA1.fullmatch(commit_sha) or not SHA1.fullmatch(blob_sha) or not SHA256.fullmatch(evidence_sha256):
+        raise ValueError("evidence must bind exact Git commit/blob and byte SHA-256")
+    native_id = "PRR-EVD-" + sha256(canonical_bytes({
+        "repository": repository, "ref": ref, "commit_sha": commit_sha,
+        "path": path, "blob_sha": blob_sha, "sha256": evidence_sha256,
+    }))
+    identity = build_uits_identity("NCVES_RESEARCH_EVIDENCE", native_id)
+    return {
+        "evidence_id": identity["native_identity_ref"], "identity": identity,
+        "kind": kind, "repository": repository, "ref": ref, "commit_sha": commit_sha,
+        "path": path, "blob_sha": blob_sha, "sha256": evidence_sha256,
+        "source_version": source_version, "claim": claim,
+        "independence_status": independence_status, "captured_at": captured_at,
+    }
 
 
 def validate_schema_meta(schema_path: str | Path = SCHEMA_PATH) -> list[str]:
@@ -179,10 +324,12 @@ def validate_directory(root: str | Path = ROOT) -> tuple[dict[str, Any], list[st
         data[key] = item
     if errors:
         return data, sorted(set(errors))
+
     hypotheses = data["master_registry"]["hypotheses"]
     experiments = data["experiment_register"]["experiments"]
     evidence = data["evidence_ledger"]["records"]
     duplicates = data["duplicate_index"]["entries"]
+    state = data["research_state"]
     hypothesis_by_id: dict[str, dict[str, Any]] = {}
     for item in hypotheses:
         if item["hypothesis_id"] in hypothesis_by_id:
@@ -196,36 +343,48 @@ def validate_directory(root: str | Path = ROOT) -> tuple[dict[str, Any], list[st
             errors.append(f"HYPOTHESIS_FINGERPRINT_MISMATCH:{item['hypothesis_id']}")
         if item["identity"]["registration_status"] == "REGISTERED_IN_UITS" and item["identity"]["namespace_id"] == UITS_NAMESPACE_CANDIDATE:
             errors.append(f"UNAPPROVED_UITS_NAMESPACE_MARKED_REGISTERED:{item['hypothesis_id']}")
-        if item["independent_verdict"]["status"] not in ("PENDING", "NOT_REVIEWED") and not item["independent_verdict"]["auditor_report_id"]:
+        verdict = item["independent_verdict"]
+        if verdict["status"] not in ("PENDING", "NOT_REVIEWED") and not verdict["auditor_report_id"]:
             errors.append(f"AUDITOR_VERDICT_WITHOUT_REPORT:{item['hypothesis_id']}")
+        if item["status"] == "INDEPENDENTLY_VERIFIED" and verdict["status"] != "SUPPORTED":
+            errors.append(f"INDEPENDENT_VERIFICATION_STATUS_CONFLICT:{item['hypothesis_id']}")
+        if item["status"] == "ACCEPTED" and (item["owner_acceptance"] != "ACCEPTED" or verdict["status"] != "SUPPORTED"):
+            errors.append(f"ACCEPTANCE_WITHOUT_OWNER_AND_AUDITOR:{item['hypothesis_id']}")
         if item["owner_acceptance"] == "ACCEPTED" and item["status"] != "ACCEPTED":
             errors.append(f"OWNER_ACCEPTANCE_STATUS_CONFLICT:{item['hypothesis_id']}")
-    exp_ids: set[str] = set()
+        if item["status"] == "REJECTED" and not item["rejection_reason"]:
+            errors.append(f"REJECTED_WITHOUT_REASON:{item['hypothesis_id']}")
+
+    exp_by_id: dict[str, dict[str, Any]] = {}
     for experiment in experiments:
-        if experiment["experiment_id"] in exp_ids:
+        if experiment["experiment_id"] in exp_by_id:
             errors.append(f"DUPLICATE_EXPERIMENT_ID:{experiment['experiment_id']}")
-        exp_ids.add(experiment["experiment_id"])
+        exp_by_id[experiment["experiment_id"]] = experiment
         if experiment["hypothesis_id"] not in hypothesis_by_id:
             errors.append(f"EXPERIMENT_DANGLING_HYPOTHESIS:{experiment['experiment_id']}")
         if experiment["identity"]["native_identity_ref"] != experiment["experiment_id"]:
             errors.append(f"EXPERIMENT_IDENTITY_REF_MISMATCH:{experiment['experiment_id']}")
         if experiment["identity"]["native_identity_ref"] != native_identity_ref(experiment["identity"]):
             errors.append(f"EXPERIMENT_UITS_NATIVE_REF_MISMATCH:{experiment['experiment_id']}")
-    evidence_ids: set[str] = set()
+
+    evidence_by_id: dict[str, dict[str, Any]] = {}
     for item in evidence:
-        if item["evidence_id"] in evidence_ids:
+        if item["evidence_id"] in evidence_by_id:
             errors.append(f"DUPLICATE_EVIDENCE_ID:{item['evidence_id']}")
-        evidence_ids.add(item["evidence_id"])
+        evidence_by_id[item["evidence_id"]] = item
         if item["identity"]["native_identity_ref"] != item["evidence_id"]:
             errors.append(f"EVIDENCE_IDENTITY_REF_MISMATCH:{item['evidence_id']}")
         if item["identity"]["native_identity_ref"] != native_identity_ref(item["identity"]):
             errors.append(f"EVIDENCE_UITS_NATIVE_REF_MISMATCH:{item['evidence_id']}")
+
     for item in hypotheses:
         for ref in item["experiment_ids"]:
-            if ref not in exp_ids:
+            if ref not in exp_by_id:
                 errors.append(f"HYPOTHESIS_DANGLING_EXPERIMENT:{item['hypothesis_id']}:{ref}")
+            elif exp_by_id[ref]["hypothesis_id"] != item["hypothesis_id"]:
+                errors.append(f"HYPOTHESIS_EXPERIMENT_OWNER_MISMATCH:{item['hypothesis_id']}:{ref}")
         for ref in item["evidence_ids"]:
-            if ref not in evidence_ids:
+            if ref not in evidence_by_id:
                 errors.append(f"HYPOTHESIS_DANGLING_EVIDENCE:{item['hypothesis_id']}:{ref}")
         for ref in item["previous_attempt_ids"]:
             if ref not in hypothesis_by_id:
@@ -233,10 +392,20 @@ def validate_directory(root: str | Path = ROOT) -> tuple[dict[str, Any], list[st
         for ref in item["dependency_ids"]:
             if ref not in hypothesis_by_id:
                 errors.append(f"HYPOTHESIS_DANGLING_DEPENDENCY:{item['hypothesis_id']}:{ref}")
+
+    duplicate_by_id: dict[str, dict[str, Any]] = {}
     for item in duplicates:
-        if item["hypothesis_id"] not in hypothesis_by_id:
+        if item["hypothesis_id"] in duplicate_by_id:
+            errors.append(f"DUPLICATE_INDEX_DUPLICATE_HYPOTHESIS:{item['hypothesis_id']}")
+        duplicate_by_id[item["hypothesis_id"]] = item
+        hypothesis = hypothesis_by_id.get(item["hypothesis_id"])
+        if hypothesis is None:
             errors.append(f"DUPLICATE_INDEX_DANGLING_HYPOTHESIS:{item['hypothesis_id']}")
-    # Dependency cycles are forbidden; the graph is a research traceability graph, not a workflow engine.
+        elif item["duplicate_fingerprint"] != hypothesis["duplicate_fingerprint"]:
+            errors.append(f"DUPLICATE_INDEX_FINGERPRINT_MISMATCH:{item['hypothesis_id']}")
+    if set(duplicate_by_id) != set(hypothesis_by_id):
+        errors.append("DUPLICATE_INDEX_MEMBERSHIP_MISMATCH")
+
     visiting: set[str] = set()
     visited: set[str] = set()
     def visit(node: str) -> None:
@@ -252,29 +421,67 @@ def validate_directory(root: str | Path = ROOT) -> tuple[dict[str, Any], list[st
         visited.add(node)
     for hypothesis_id in hypothesis_by_id:
         visit(hypothesis_id)
+
+    executed = sum(1 for item in experiments if item["status"] in ("PASSED", "FAILED", "NOT_REPRODUCIBLE"))
+    independent = sum(1 for item in hypotheses if item["independent_verdict"]["status"] not in ("PENDING", "NOT_REVIEWED"))
+    if state["hypotheses_registered"] != len(hypotheses):
+        errors.append("RESEARCH_STATE_HYPOTHESIS_COUNT_MISMATCH")
+    if state["hypotheses_unique"] != len({item["duplicate_fingerprint"] for item in hypotheses}):
+        errors.append("RESEARCH_STATE_UNIQUE_COUNT_MISMATCH")
+    if state["experiments_executed"] != executed:
+        errors.append("RESEARCH_STATE_EXPERIMENT_COUNT_MISMATCH")
+    if state["independent_verdicts"] != independent:
+        errors.append("RESEARCH_STATE_INDEPENDENT_VERDICT_COUNT_MISMATCH")
     return data, sorted(set(errors))
 
 
 def require_authorized_transition(record: dict[str, Any], *, actor_role: str, new_status: str,
-                                 auditor_report_id: str | None = None) -> None:
-    if new_status == "INDEPENDENTLY_VERIFIED":
+                                  auditor_report_id: str | None = None) -> None:
+    if new_status in ("INDEPENDENTLY_VERIFIED", "SUPPORTED", "REFUTED"):
         if actor_role != "INDEPENDENT_AUDITOR" or not auditor_report_id:
-            raise PermissionError("only an Independent Auditor with a report reference may set INDEPENDENTLY_VERIFIED")
-    if new_status == "ACCEPTED" and actor_role != "OWNER":
-        raise PermissionError("only the Owner may set ACCEPTED")
-    if new_status in ("SUPPORTED", "REFUTED") and actor_role != "INDEPENDENT_AUDITOR":
-        raise PermissionError("only the Independent Auditor may issue a supported/refuted verdict")
-    if new_status == "ACCEPTED" and record.get("independent_verdict", {}).get("status") != "SUPPORTED":
-        raise PermissionError("Owner acceptance requires an independently supported result")
+            raise PermissionError("only the Independent Auditor with a report reference may issue a verdict")
+    if new_status == "ACCEPTED":
+        if actor_role != "OWNER":
+            raise PermissionError("only the Owner may set ACCEPTED")
+        if record.get("independent_verdict", {}).get("status") != "SUPPORTED":
+            raise PermissionError("Owner acceptance requires an independently supported result")
+    if new_status == "REJECTED" and actor_role not in ("OWNER", "INDEPENDENT_AUDITOR", "ENGINEERING"):
+        raise PermissionError("unauthorized actor for REJECTED disposition")
 
 
 def append_hypothesis(registry: dict[str, Any], candidate: dict[str, Any], *,
-                      duplicate_disposition: dict[str, Any]) -> None:
+                      duplicate_disposition: dict[str, Any],
+                      duplicate_index: dict[str, Any] | None = None) -> None:
     if duplicate_disposition["status"] not in ("NEW_APPROACH", "JUSTIFIED_RETEST"):
         raise ValueError("duplicate or unresolved candidate cannot be registered for experiment")
     if any(item["hypothesis_id"] == candidate["hypothesis_id"] for item in registry["hypotheses"]):
         raise ValueError("hypothesis ID already exists")
     registry["hypotheses"].append(candidate)
+    if duplicate_index is not None:
+        duplicate_index["entries"].append({
+            "hypothesis_id": candidate["hypothesis_id"],
+            "duplicate_fingerprint": candidate["duplicate_fingerprint"],
+            "solution_family": candidate["solution_family"],
+            "blocker_id": candidate["blocker_id"],
+        })
+
+
+def append_experiment(experiment_register: dict[str, Any], hypothesis: dict[str, Any],
+                      experiment: dict[str, Any]) -> None:
+    if experiment["hypothesis_id"] != hypothesis["hypothesis_id"]:
+        raise ValueError("experiment belongs to a different hypothesis")
+    if any(item["experiment_id"] == experiment["experiment_id"] for item in experiment_register["experiments"]):
+        raise ValueError("experiment ID already exists")
+    experiment_register["experiments"].append(experiment)
+    hypothesis["experiment_ids"].append(experiment["experiment_id"])
+
+
+def append_evidence(evidence_ledger: dict[str, Any], hypothesis: dict[str, Any],
+                    evidence: dict[str, Any]) -> None:
+    if any(item["evidence_id"] == evidence["evidence_id"] for item in evidence_ledger["records"]):
+        raise ValueError("evidence ID already exists")
+    evidence_ledger["records"].append(evidence)
+    hypothesis["evidence_ids"].append(evidence["evidence_id"])
 
 
 def write_json_atomic(path: str | Path, value: Any) -> None:
