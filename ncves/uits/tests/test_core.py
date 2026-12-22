@@ -51,8 +51,23 @@ def write_registry(root: Path, bundle):
     root.mkdir(parents=True,exist_ok=True)
     for name,value in wrappers.items():
         (root/name).write_text(json.dumps(value,sort_keys=True,indent=2)+"\n",encoding="utf-8")
-    (root/"registry_schemas.json").write_text(json.dumps(wrappers["registry_schemas.json"],sort_keys=True,indent=2)+"\n",encoding="utf-8")
     (root/"event_log.jsonl").write_text("".join(json.dumps(e,sort_keys=True)+"\n" for e in r["events"]),encoding="utf-8")
+    manifest={"artifact_id":"NAGAPLAS-NCVES-CORE-REGISTRY-001","revision":"0.1.0",
+              "production_allocation_enabled":False,"source_writeback_enabled":False,
+              "runtime_consumption_enabled":False,"read_only_pilot_enabled":True}
+    (root/"registry_manifest.json").write_text(json.dumps(manifest,sort_keys=True,indent=2)+"\n",encoding="utf-8")
+    (root/"README.md").write_text("synthetic registry fixture\n",encoding="utf-8")
+    (root/"VALIDATION_AND_SYNC.md").write_text("synthetic validation fixture\n",encoding="utf-8")
+    names=sorted(p.name for p in root.iterdir() if p.is_file())
+    names.append("GIT_BLOB_SHA_INDEX.json")
+    index={"files":[{"path":name,"role":"FIXTURE"} for name in sorted(names)]}
+    (root/"INDEX.json").write_text(json.dumps(index,sort_keys=True,indent=2)+"\n",encoding="utf-8")
+    sha_files={}
+    for path in sorted(p for p in root.iterdir() if p.is_file()):
+        data=path.read_bytes()
+        sha_files[path.name]=hashlib.sha1(b"blob "+str(len(data)).encode("ascii")+b"\\0"+data).hexdigest()
+    sha_index={"algorithm":"Git blob SHA-1","excludes":["GIT_BLOB_SHA_INDEX.json"],"files":sha_files}
+    (root/"GIT_BLOB_SHA_INDEX.json").write_text(json.dumps(sha_index,sort_keys=True,indent=2)+"\n",encoding="utf-8")
 
 
 class UITSCoreTests(unittest.TestCase):
