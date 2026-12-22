@@ -334,7 +334,7 @@ def review_packet(fixture_inventory=None, functional_report=None):
 def fixture_payload_inventory()->dict[str,Any]:
  materialized=0; missing=0; templates=0; invalid=[]; items={}
  root=ROOT.resolve()
- manifest_path=ROOT/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.1.json"
+ manifest_path=ROOT/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.2.json"
  manifest=json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.is_file() else {"bindings":[]}
  overrides={x.get("test_id"):x.get("fixture_path_override") for x in manifest.get("bindings",[]) if x.get("fixture_path_override")}
  template_ids={x.get("test_id") for x in Preflight.tests if "{" in x.get("fixture","")}
