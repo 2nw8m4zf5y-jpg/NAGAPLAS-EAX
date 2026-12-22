@@ -195,7 +195,7 @@ def main() -> int:
     )
     if errors:
         raise ValueError("RECONSTRUCTION_SCHEMA_VALIDATION_FAILED:" + ";".join(errors[:20]))
-    output = (json.dumps(result, ensure_ascii=False, indent=2) + "\\n").encode("utf-8")
+    output = (json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     Path(args.output).write_bytes(output)
     print(json.dumps({"summary": result["summary"], "sha256": sha256(output)}, ensure_ascii=False, sort_keys=True))
