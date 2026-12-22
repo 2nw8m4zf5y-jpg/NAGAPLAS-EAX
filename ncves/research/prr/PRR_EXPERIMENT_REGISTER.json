@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1.0",
   "registry_id": "native:sha256:3d6759a9d748aebabd5748186dfb03e868f02d8902bcbb39e4fa5888c5fe17bd",
-  "revision": "0.2.0",
+  "revision": "0.3.0",
   "experiments": [
     {
       "experiment_id": "native:sha256:f791fa959c118295cafd8a840ee37dda432be1fea3856fa1d59b4e82c2d82104",
@@ -34,6 +34,38 @@
       "result_sha256": "867957d59947119c6a9708ce1c5bf563ced571535dd907896edd821d66a826a8",
       "status": "PASSED",
       "executed_at": "2026-12-22T13:10:33Z"
+    },
+    {
+      "experiment_id": "native:sha256:9ed5a630db613d842bfd2a8b55ca1ad76cfd6b500723f5c09eddad9eaabc76f8",
+      "identity": {
+        "source_authority_id": "AUTH-NCVES-EAX-RESEARCH",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "namespace_id": "ncves-research-record",
+        "object_type": "NCVES_RESEARCH_RECORD",
+        "scope": "PRR@0.1.0/EXPERIMENT",
+        "native_id": "PRR-REC-860f9663c3c95e19403de0a75d876562f7db33b1607e97e25504524119326bae",
+        "native_identity_ref": "native:sha256:9ed5a630db613d842bfd2a8b55ca1ad76cfd6b500723f5c09eddad9eaabc76f8",
+        "registration_status": "PENDING_UITS_NAMESPACE_APPROVAL"
+      },
+      "hypothesis_id": "native:sha256:1a8721db6811bc7c3bbf0faecbe0c8fd58e962ffbbca208e9251556fd0ea0283",
+      "source_commit_sha": "15c6deb9f66af45e37d1d0b209c6efa84e90d84d",
+      "changed_files": [
+        "ncves/research/prr/tests/test_dep01_concurrent_writer_hypothesis.py"
+      ],
+      "execution_environment": "GitHub Actions ubuntu-latest; Python 3.14.11; SQLite runtime; 10 independent rounds",
+      "input_sha256": "0901a131a9b4f0f6d2f8ece254528ac7835561cd8c3490a21a3a8da4707558d8",
+      "expected_result": "After abrupt process termination at the post-commit pre-fsync boundary, each committed graph snapshot remains readable and byte-exact in a fresh reader across ten independent rounds.",
+      "actual_result": "PASS: all 10 writer processes terminated at the injected post-commit boundary and all 10 exact snapshots were readable with matching records and payload digests.",
+      "log_refs": [
+        "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51066991089",
+        "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51066991089/job/157677526229"
+      ],
+      "artifact_refs": [
+        "ncves/research/prr/PRR_EXPERIMENT_RESULT_DEP01_COMMIT_CRASH_WINDOW_001.json"
+      ],
+      "result_sha256": "7bc2eab4ecc125d87c67807b9eeb4b848d5a41b129f7f749dffb9b5a4273cfb6",
+      "status": "PASSED",
+      "executed_at": "2026-12-22T13:16:22Z"
     }
   ]
 }
