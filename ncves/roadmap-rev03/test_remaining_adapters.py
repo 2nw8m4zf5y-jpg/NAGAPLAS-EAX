@@ -20,8 +20,8 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
    self.assertEqual(owner_matrix["revision"],"0.4")
    self.assertEqual(owner_matrix["decision_status"].startswith("DEP-02 AND DEP-03 OWNER DECISIONS ACCEPTED"),True)
    self.assertEqual(owner_matrix["count"],34)
-   manifest=json.loads((ROADMAP/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.2.json").read_text())
-   self.assertEqual(manifest["revision"],"2.2")
+   manifest=json.loads((ROADMAP/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.3.json").read_text())
+   self.assertEqual(manifest["revision"],"2.3")
    self.assertEqual(manifest["execution_class_counts"],{"SUT_EXECUTED":85,"CONTROL_OBSERVED":17,"SOURCE_CAPTURE_ONLY":148})
    records={x["test_id"]:x for x in register["tests"]};bindings={x["test_id"]:x for x in manifest["bindings"]}
    self.assertEqual(sum(1 for x in register["tests"] if "{" in x["fixture"]),82)
@@ -121,7 +121,11 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
     "closure_recorded":False
    }
    reader=lambda path:(root/path).read_bytes()
-   self.assertEqual(evaluate_closure(scenario,reader)["decision"],"PASS")
+   closure_result=evaluate_closure(scenario,reader)
+   self.assertEqual(closure_result["decision"],"BLOCKED")
+   self.assertEqual(closure_result["trust_root"]["status"],"BLOCKED_NO_VERIFIABLE_TRUST_ROOT")
+   self.assertIn("TRUST_ROOT_NOT_ACTIVE",closure_result["blockers"])
+   self.assertIn("TRUST_ROOT_KEYS_MISSING",closure_result["blockers"])
    self.assertEqual(evaluate_closure(scenario)["decision"],"BLOCKED")
    stale={**scenario,"source_binding":{**scenario["source_binding"],"blob_sha":"0"*40}}
    self.assertEqual(evaluate_closure(stale,reader)["decision"],"BLOCKED")

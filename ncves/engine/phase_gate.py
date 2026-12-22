@@ -10,6 +10,8 @@ from typing import Any
 
 _GIT_SHA1 = re.compile(r"^[0-9a-f]{40}$")
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
+TRUST_ROOT_REGISTRY_PATH = Path(__file__).resolve().parents[1] / "roadmap-rev03" / "NCVES_TRUST_ROOT_REGISTRY_v0.1.json"
+EXPECTED_TRUST_ROOT_REGISTRY_BLOB_SHA = "e919bebe7434562bb55f1dd5435307e33a94ccef"
 
 
 def git_blob_sha(data: bytes) -> str:
@@ -241,21 +243,47 @@ def _verify_independent_review(scenario: Mapping[str, Any], source: Mapping[str,
     return actual_hash
 
 
+def _verify_trust_root_registry(blockers: list[str]) -> dict[str, Any]:
+    try:
+        raw = TRUST_ROOT_REGISTRY_PATH.read_bytes()
+    except OSError:
+        blockers.append("TRUST_ROOT_REGISTRY_UNAVAILABLE")
+        return {"status": "UNAVAILABLE", "blob_sha": None, "key_count": 0}
+    actual = git_blob_sha(raw)
+    if actual != EXPECTED_TRUST_ROOT_REGISTRY_BLOB_SHA:
+        blockers.append("TRUST_ROOT_REGISTRY_BLOB_SHA_MISMATCH")
+    registry = _json_object(raw, "trust-root-registry", blockers)
+    if registry is None:
+        return {"status": "INVALID", "blob_sha": actual, "key_count": 0}
+    status = registry.get("status")
+    keys = registry.get("keys")
+    key_count = len(keys) if isinstance(keys, list) else 0
+    if status != "ACTIVE":
+        blockers.append("TRUST_ROOT_NOT_ACTIVE")
+    if registry.get("activation_allowed") is not True:
+        blockers.append("TRUST_ROOT_ACTIVATION_NOT_AUTHORIZED")
+    if key_count == 0:
+        blockers.append("TRUST_ROOT_KEYS_MISSING")
+    if registry.get("signature_verification_status") != "VERIFIED":
+        blockers.append("TRUST_ROOT_SIGNATURE_VERIFIER_UNAVAILABLE")
+    return {"status": status, "blob_sha": actual, "key_count": key_count}
+
 def evaluate_closure(scenario: dict[str, Any], evidence_reader: Callable[[str], bytes] | None = None) -> dict[str, Any]:
-    """Evaluate closure only when exact source, output, owner and Auditor evidence read back."""
+    """Evaluate closure only when exact evidence and an active verifiable trust root exist."""
     blockers: list[str] = []
     failures: list[str] = []
+    trust_root = _verify_trust_root_registry(blockers)
     source = _verify_source(scenario, evidence_reader, blockers)
     outputs = _verify_outputs(scenario, evidence_reader, blockers)
     _verify_mandatory_tests(scenario, outputs, blockers, failures)
     owner_blob = _verify_owner_decision(scenario, source, evidence_reader, blockers)
     review_hash = _verify_independent_review(scenario, source, owner_blob, evidence_reader, blockers)
     if failures:
-        return {"decision": "FAIL", "failures": sorted(set(failures)), "blockers": sorted(set(blockers)), "gate_state": "FAIL"}
+        return {"decision": "FAIL", "failures": sorted(set(failures)), "blockers": sorted(set(blockers)), "gate_state": "FAIL", "trust_root": trust_root}
     if blockers:
         decision = "FAIL" if scenario.get("closure_recorded") is True else "BLOCKED"
-        return {"decision": decision, "blockers": sorted(set(blockers)), "gate_state": decision}
-    return {"decision": "PASS", "gate_state": "PASS", "verified_source_blob_sha": source["blob_sha"] if source else None, "verified_output_sha256": outputs, "verified_owner_decision_blob_sha": owner_blob, "verified_independent_review_sha256": review_hash, "closure_recorded": scenario.get("closure_recorded") is True}
+        return {"decision": decision, "blockers": sorted(set(blockers)), "gate_state": decision, "trust_root": trust_root}
+    return {"decision": "PASS", "gate_state": "PASS", "verified_source_blob_sha": source["blob_sha"] if source else None, "verified_output_sha256": outputs, "verified_owner_decision_blob_sha": owner_blob, "verified_independent_review_sha256": review_hash, "closure_recorded": scenario.get("closure_recorded") is True, "trust_root": trust_root}
 
 
 def evaluate_mission_closure(gate_state: str, blockers: list[str], test_states_preserved: bool) -> dict[str, Any]:
