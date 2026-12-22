@@ -1,70 +1,78 @@
 {
   "schema_version": "0.1.0",
-  "catalog_id": "NAGAPLAS-PRR-METHOD-CATALOG-001",
+  "catalog_id": "native:sha256:ca36626e832e571733d1dd10557f310034887cf5f1f4238b0c867146218bf9ac",
   "revision": "0.1.0",
   "methods": [
     {
-      "method_id": "PRR-METHOD-STATIC-SOURCE",
       "family": "SOURCE_ANALYSIS",
       "name": "Pinned source analysis",
       "description": "Inspect exact source and contract context; preserve source path, commit and blob identities.",
-      "oracle_policy": "Engineering may prepare a candidate analysis; semantic acceptance requires an independently authored Auditor verdict."
+      "oracle_policy": "Engineering may prepare a candidate analysis; semantic acceptance requires an independently authored Auditor verdict.",
+      "native_id": "SOURCE_ANALYSIS"
     },
     {
-      "method_id": "PRR-METHOD-REFERENCE-ORACLE",
+      "method_id": "native:sha256:5f6a2d0eef0350a81f086868fb77261b27a9b923ae66215f14dca9a6c0f97f11",
       "family": "REFERENCE_ORACLE",
       "name": "Independent reference oracle",
       "description": "Derive expected results separately from the SUT implementation and disclose common-mode dependencies.",
-      "oracle_policy": "Auditor-owned for Level 4 acceptance; Engineering references are candidates only."
+      "oracle_policy": "Auditor-owned for Level 4 acceptance; Engineering references are candidates only.",
+      "native_id": "REFERENCE_ORACLE"
     },
     {
-      "method_id": "PRR-METHOD-PROPERTY",
+      "method_id": "native:sha256:0a030bd40840ba7bcbca1e3ab59fc2b94a6278512ad7712932d7e917ed511271",
       "family": "PROPERTY_BASED",
       "name": "Property-based testing",
       "description": "Generate bounded input families and check explicit invariants with recorded generators and seeds.",
-      "oracle_policy": "The invariant and generator domain must be independently reviewable; finite samples are not universal proof."
+      "oracle_policy": "The invariant and generator domain must be independently reviewable; finite samples are not universal proof.",
+      "native_id": "PROPERTY_BASED"
     },
     {
-      "method_id": "PRR-METHOD-METAMORPHIC",
+      "method_id": "native:sha256:ff580b73b32b7a670405bd751149334f7278a3eaa6da5e7b3d6596ebca542d54",
       "family": "METAMORPHIC",
       "name": "Metamorphic testing",
       "description": "Apply declared transformations and verify independently specified relations between outputs.",
-      "oracle_policy": "Do not compare two SUT calls as the sole oracle."
+      "oracle_policy": "Do not compare two SUT calls as the sole oracle.",
+      "native_id": "METAMORPHIC"
     },
     {
-      "method_id": "PRR-METHOD-DIFFERENTIAL",
+      "method_id": "native:sha256:d8a14d207be0f42cdc7743bfd8d4c0651ddf8665e7630744cdec39caa70d699e",
       "family": "DIFFERENTIAL",
       "name": "Differential testing",
       "description": "Compare distinct implementations and disclose shared code, libraries, fixtures and assumptions.",
-      "oracle_policy": "Shared implementation or common fixtures reduce independence and must be declared."
+      "oracle_policy": "Shared implementation or common fixtures reduce independence and must be declared.",
+      "native_id": "DIFFERENTIAL"
     },
     {
-      "method_id": "PRR-METHOD-ADVERSARIAL",
+      "method_id": "native:sha256:ab6d961dee200ba6906cf6b6662037510fddcbff37f71a628e5a6d320ccd09bc",
       "family": "ADVERSARIAL",
       "name": "Adversarial and fail-closed testing",
       "description": "Exercise malformed, stale, substituted, duplicated, incomplete and unauthorized inputs.",
-      "oracle_policy": "Expected safe state must be derived from the contract, not copied from SUT output."
+      "oracle_policy": "Expected safe state must be derived from the contract, not copied from SUT output.",
+      "native_id": "ADVERSARIAL"
     },
     {
-      "method_id": "PRR-METHOD-PERSISTENCE",
+      "method_id": "native:sha256:7d024529695faf070fbf203091a48807896f399872f1ac0d298b44d28645911a",
       "family": "PERSISTENCE_RECOVERY",
       "name": "Persistence and reload",
       "description": "Verify persisted bytes and records across process boundaries, restart, corruption and recovery.",
-      "oracle_policy": "Engineering persistence evidence is not production durability or independent acceptance."
+      "oracle_policy": "Engineering persistence evidence is not production durability or independent acceptance.",
+      "native_id": "PERSISTENCE_RECOVERY"
     },
     {
-      "method_id": "PRR-METHOD-SEMANTIC",
+      "method_id": "native:sha256:e17041b325e081e513b41b224ef8741eb4bb11c697dcd2acecd847988eac5f46",
       "family": "SEMANTIC_REVIEW",
       "name": "Normative semantic review",
       "description": "Review actor, modality, scope, conditions, exceptions, applicability, atomicity and source context.",
-      "oracle_policy": "Independent Auditor owns semantic verdicts; source capture and structural checks do not qualify."
+      "oracle_policy": "Independent Auditor owns semantic verdicts; source capture and structural checks do not qualify.",
+      "native_id": "SEMANTIC_REVIEW"
     },
     {
-      "method_id": "PRR-METHOD-CRYPTO",
+      "method_id": "native:sha256:c63dcd09eb2aa73a0dd7466bcd52f020963a28a595e27c9d9c6c227b8b4d4c8e",
       "family": "PROVENANCE_TRUST",
       "name": "Cryptographic provenance",
       "description": "Bind records to exact artifacts, key custody, signatures and independently controlled checkpoints.",
-      "oracle_policy": "A public-key file alone is not a trust root; key provenance and external custody must be verified."
+      "oracle_policy": "A public-key file alone is not a trust root; key provenance and external custody must be verified.",
+      "native_id": "PROVENANCE_TRUST"
     }
   ]
 }

@@ -325,6 +325,27 @@ def validate_directory(root: str | Path = ROOT) -> tuple[dict[str, Any], list[st
     if errors:
         return data, sorted(set(errors))
 
+    registry_identity_expectations = (
+        ("master_registry", "registry_id", "NCVES_PRR_REGISTRY", "PRR_MASTER_REGISTRY"),
+        ("method_catalog", "catalog_id", "NCVES_PRR_REGISTRY", "PRR_METHOD_CATALOG"),
+        ("research_state", "state_id", "NCVES_PRR_REGISTRY", "PRR_RESEARCH_STATE"),
+        ("duplicate_index", "index_id", "NCVES_PRR_REGISTRY", "PRR_DUPLICATE_INDEX"),
+        ("evidence_ledger", "registry_id", "NCVES_PRR_REGISTRY", "PRR_EVIDENCE_LEDGER"),
+        ("experiment_register", "registry_id", "NCVES_PRR_REGISTRY", "PRR_EXPERIMENT_REGISTER"),
+    )
+    for key, field, object_type, native_id in registry_identity_expectations:
+        expected_ref = build_uits_identity(object_type, native_id)["native_identity_ref"]
+        if data[key][field] != expected_ref:
+            errors.append(f"REGISTRY_ID_NOT_UITS_DERIVED:{key}:{field}")
+    for method in data["method_catalog"]["methods"]:
+        expected_ref = build_uits_identity("NCVES_PRR_METHOD", method["native_id"])["native_identity_ref"]
+        if method["method_id"] != expected_ref:
+            errors.append(f"METHOD_ID_NOT_UITS_DERIVED:{method['native_id']}")
+    for blocker in data["research_state"]["blockers"]:
+        expected_ref = build_uits_identity("NCVES_PRR_BLOCKER", blocker["source_native_id"])["native_identity_ref"]
+        if blocker["blocker_id"] != expected_ref:
+            errors.append(f"BLOCKER_ID_NOT_UITS_DERIVED:{blocker['source_native_id']}")
+
     hypotheses = data["master_registry"]["hypotheses"]
     experiments = data["experiment_register"]["experiments"]
     evidence = data["evidence_ledger"]["records"]

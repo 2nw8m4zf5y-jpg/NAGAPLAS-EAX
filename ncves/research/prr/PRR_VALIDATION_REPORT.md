@@ -1,7 +1,7 @@
 # PRR Validation Report
 
 **Revision:** 0.1.0  
-**Status:** IMPLEMENTED_CANDIDATE / INITIAL_CI_FAILED / CORRECTION_PENDING  
+**Status:** IMPLEMENTED_CANDIDATE / INITIAL_CI_FAILED / CODE_CI_PASS_ON_E374 / FINAL_HEAD_RECHECK_PENDING  
 **Source base:** `engineering/ncves-uits-core-registry-20261222` @ `f9bf6370ff74982efbdeffd99582edec02223033`  
 **Scope:** PRR schemas, deterministic UITS identity adapter, duplicate screening, registry consistency and fail-closed authority checks.
 
@@ -38,3 +38,17 @@ No hypotheses or experiments have been registered or executed by this initial im
 The failing test incorrectly expected two identical hypothesis inputs to receive different identities. The observed equality is correct UITS deterministic identity behavior, not an implementation defect. The test has been corrected to assert idempotent identity for identical inputs and to create distinct hypothesis inputs when testing dependency-cycle rejection. The cycle test now exercises the full registry validator. A new test covers experiment/evidence cross-link append operations.
 
 The failed run is retained as negative evidence. Corrective CI must run on the new exact head SHA before validation can be marked PASS.
+
+## 12. Corrective CI result
+
+- Pull-request run: `51057118890`
+- Push run: `51057109005`
+- Both runs checked exact source SHA: `e3746f8dfaef79a2ce8dc6ecf2ff3c0f45e878fb`
+- Pull-request workflow conclusion: SUCCESS.
+- Schema validation: PASS.
+- Python compile: PASS.
+- Parent UITS regression suite: 28/28 PASS.
+- PRR tests: 21/21 PASS.
+- Initial failing run `51056857385` remains retained as negative evidence; the idempotency/cycle-test correction resolved it.
+
+This report update also closes a discovered identity-model gap: registry, method, decision and blocker IDs are UITS-derived native references. The PRR namespace and source authority remain proposed and unregistered. The follow-up commit must receive its own exact-SHA CI before final branch verification.

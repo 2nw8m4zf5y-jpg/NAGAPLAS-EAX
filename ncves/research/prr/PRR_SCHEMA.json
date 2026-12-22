@@ -617,7 +617,7 @@
           "const": "0.1.0"
         },
         "registry_id": {
-          "const": "NAGAPLAS-NCVES-PRR-MASTER-001"
+          "const": "native:sha256:a236d44e69b3b486be827e5c64f9338d511afff23b07b83dc85f13eee93ff6b4"
         },
         "revision": {
           "type": "string",
@@ -651,7 +651,7 @@
           "const": "0.1.0"
         },
         "registry_id": {
-          "const": "NAGAPLAS-PRR-EXPERIMENT-REGISTER-001"
+          "const": "native:sha256:9921a11b05f3b5c1a50d972f0dab73d6ec85c5483f6490be3aed9d649f00ffb8"
         },
         "revision": {
           "type": "string",
@@ -679,7 +679,7 @@
           "const": "0.1.0"
         },
         "registry_id": {
-          "const": "NAGAPLAS-PRR-EVIDENCE-LEDGER-001"
+          "const": "native:sha256:6e6382e14c9ecd2c74456b62b3cb7445913fa8847f519e951d852fa857c2f5a2"
         },
         "revision": {
           "type": "string",
@@ -707,7 +707,7 @@
           "const": "0.1.0"
         },
         "catalog_id": {
-          "const": "NAGAPLAS-PRR-METHOD-CATALOG-001"
+          "const": "native:sha256:ca36626e832e571733d1dd10557f310034887cf5f1f4238b0c867146218bf9ac"
         },
         "revision": {
           "type": "string",
@@ -722,12 +722,12 @@
               "family",
               "name",
               "description",
-              "oracle_policy"
+              "oracle_policy",
+              "native_id"
             ],
             "properties": {
               "method_id": {
-                "type": "string",
-                "minLength": 1
+                "$ref": "#/$defs/uitsRef"
               },
               "family": {
                 "type": "string",
@@ -742,6 +742,10 @@
                 "minLength": 1
               },
               "oracle_policy": {
+                "type": "string",
+                "minLength": 1
+              },
+              "native_id": {
                 "type": "string",
                 "minLength": 1
               }
@@ -772,7 +776,7 @@
           "const": "0.1.0"
         },
         "state_id": {
-          "const": "NAGAPLAS-PRR-RESEARCH-STATE-001"
+          "const": "native:sha256:1be15574d9651529e23c450e39d644452c1ea4843e0065aebba5f0a877e24255"
         },
         "revision": {
           "type": "string",
@@ -816,18 +820,23 @@
             "type": "object",
             "required": [
               "blocker_id",
+              "source_native_id",
               "status",
               "detail"
             ],
             "properties": {
               "blocker_id": {
-                "type": "string"
+                "$ref": "#/$defs/uitsRef"
               },
               "status": {
                 "type": "string"
               },
               "detail": {
                 "type": "string"
+              },
+              "source_native_id": {
+                "type": "string",
+                "minLength": 1
               }
             }
           }
@@ -853,7 +862,7 @@
           "const": "0.1.0"
         },
         "index_id": {
-          "const": "NAGAPLAS-PRR-DUPLICATE-INDEX-001"
+          "const": "native:sha256:df9e42f53d7c10de78d5c8ace4d603efb6417905ca687cfb1d4d6145c68d723d"
         },
         "revision": {
           "type": "string",
