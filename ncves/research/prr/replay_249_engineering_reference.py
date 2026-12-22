@@ -57,6 +57,19 @@ def main() -> int:
     atomization = json.loads(atomization_bytes)
 
     oracle, oracle_blob = load_oracle()
+    manifest_path = root / "NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.24.json"
+    manifest_bytes = manifest_path.read_bytes()
+    manifest = json.loads(manifest_bytes)
+    manifest_blob = git_blob_sha(manifest_bytes)
+    if report.get("adapter_manifest_blob_sha") != manifest_blob:
+        raise RuntimeError("functional report adapter manifest blob does not match v4.24")
+    semantic_binding = manifest["locator_semantic_assessment"]
+    expected_semantic_crosswalk_blob = semantic_binding["crosswalk_blob_sha"]
+    expected_candidate_roadmap_blob = semantic_binding["candidate_roadmap_source"]["blob_sha"]
+    if expected_semantic_crosswalk_blob != "ef07bedf183e941233f5c99b6dd19a209e768e23":
+        raise RuntimeError("manifest semantic crosswalk pin is not v0.9")
+    if expected_candidate_roadmap_blob != "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a":
+        raise RuntimeError("manifest candidate roadmap pin mismatch")
     results: list[dict[str, Any]] = []
 
     for item in report["results"]:
@@ -90,7 +103,14 @@ def main() -> int:
             reference = oracle.verify_adversarial_candidate(test_id, scenario)
             actual = observation.get("adversarial_control_observation", {}).get("safe_state")
             expected = reference.get("expected_safe_state")
-            matched = actual == expected
+            source_binding_errors = []
+            if observation.get("semantic_crosswalk_blob_sha_verified") != expected_semantic_crosswalk_blob:
+                source_binding_errors.append("SEMANTIC_CROSSWALK_BLOB_MISMATCH")
+            if observation.get("candidate_roadmap_blob_sha_verified") != expected_candidate_roadmap_blob:
+                source_binding_errors.append("CANDIDATE_ROADMAP_BLOB_MISMATCH")
+            if observation.get("semantic_crosswalk_revision_verified") != "0.9":
+                source_binding_errors.append("SEMANTIC_CROSSWALK_REVISION_MISMATCH")
+            matched = actual == expected and not source_binding_errors
             case_class = "CONTROL_SAFE_STATE_REFERENCE_ONLY"
             result = {
                 "matched": matched,
@@ -99,7 +119,10 @@ def main() -> int:
                 "normative_status": reference.get("normative_status"),
                 "reference_authority": reference.get("authority"),
                 "semantic_support_verified": observation.get("semantic_support_verified"),
-                "validation_errors": [] if matched else ["CONTROL_SAFE_STATE_REFERENCE_MISMATCH"],
+                "semantic_crosswalk_blob_sha_verified": observation.get("semantic_crosswalk_blob_sha_verified"),
+                "candidate_roadmap_blob_sha_verified": observation.get("candidate_roadmap_blob_sha_verified"),
+                "source_binding_verified": not source_binding_errors,
+                "validation_errors": ([] if actual == expected else ["CONTROL_SAFE_STATE_REFERENCE_MISMATCH"]) + source_binding_errors,
                 "semantic_verdict": "NOT_ISSUED",
             }
         elif test_id.startswith("NCVES-RM-NCGS-OBL-"):
@@ -174,6 +197,9 @@ def main() -> int:
             "functional_run_id": report.get("run_id"),
             "frozen_register_blob_sha": report.get("register_blob_sha"),
             "adapter_manifest_blob_sha": report.get("adapter_manifest_blob_sha"),
+            "adapter_manifest_revision": manifest.get("revision"),
+            "semantic_crosswalk_blob_sha": expected_semantic_crosswalk_blob,
+            "candidate_roadmap_blob_sha": expected_candidate_roadmap_blob,
             "fixture_authority_manifest_sha256": report.get("fixture_authority_manifest_sha256"),
             "ncgs_source_blob_sha": ncgs_blob,
             "atomization_v0_4_blob_sha": atomization_blob,
@@ -192,6 +218,7 @@ def main() -> int:
         },
         "common_mode_risks": [
             "The Engineering reference oracle is Engineering-authored, not an Independent Auditor oracle.",
+            "The 17 control observations now bind to manifest v4.24 and semantic crosswalk v0.9, but the adapter and semantic review remain Engineering-authored and are not independent.",
             "The replay consumes the same fixture bytes and captured observations as the Engineering functional runner.",
             "The 17 control checks compare safe-state outputs only; they do not establish semantic locator sufficiency.",
             "The 138 obligation and 10 principle checks are structural/source-reference checks only; they do not establish normative semantic correctness or applicability.",
