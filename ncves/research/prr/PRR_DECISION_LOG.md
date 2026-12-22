@@ -69,3 +69,16 @@ The proposed source authority `AUTH-NCVES-EAX-RESEARCH` and namespace are absent
 - **Evidence:** Workflow Run `51065774731`, Job `157673371502`, exact test source commit `1113768b9c7b049ee6660abfa6f4bdf8328eecff`; result SHA-256 `867957d59947119c6a9708ce1c5bf563ced571535dd907896edd821d66a826a8`.
 - **Constraint:** This result is runner-local. It does not prove host-loss durability, production replication, independent Auditor acceptance or Level-4 closure. Auditor verdict remains PENDING; Owner acceptance is NOT_REQUESTED.
 - **Rejected interpretation:** A green concurrency test is not a production persistence guarantee and cannot close DEP-01.
+
+
+## native:sha256:2964c37c3054df4a3736003becf54d91f8438b0f82062516534e0b958069e823 — DEP-01 crash-window and synchronized contention results
+
+- **Status:** ENGINEERING-SUPPORTED / INDEPENDENT REVIEW PENDING.
+- **Second hypothesis:** `native:sha256:1a8721db6811bc7c3bbf0faecbe0c8fd58e962ffbbca208e9251556fd0ea0283`.
+- **Second experiment:** `native:sha256:9ed5a630db613d842bfd2a8b55ca1ad76cfd6b500723f5c09eddad9eaabc76f8`.
+- **Observation:** 10/10 abrupt writer-process exits immediately after COMMIT and before explicit post-commit fsync were followed by exact fresh-reader recovery.
+- **Third experiment (same first hypothesis):** `native:sha256:f74d04ca0b196fe950370d8c27e801b9c20e1291971f30c16dcbff01ee02a881`.
+- **Observation:** synchronized `BEGIN IMMEDIATE` contention produced a measured lock wait >=0.10 seconds in each of 10 rounds; 20/20 writes and exact readbacks passed.
+- **Evidence:** Run #38 `51066991089` / Job `157677526229`; Run #48 `51067739869` / Job `157680108068`. Exact result SHA-256 values are recorded in the corresponding experiment-result files and evidence ledger.
+- **Decision:** retain both hypotheses as Engineering-supported, with independent verdicts PENDING and Owner acceptance NOT_REQUESTED.
+- **Non-claim:** neither process-crash recovery nor local SQLite lock serialization proves power-loss durability, storage-controller behavior, host-loss recovery, production replication or Level-4 closure.
