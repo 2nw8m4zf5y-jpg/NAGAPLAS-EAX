@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nagaplas:ncves:prr:84-engineering-oracle-replay:0.1.0",
+  "title": "NCVES 84-case Engineering Reference Oracle Replay",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "artifact_id",
+    "classification",
+    "status",
+    "execution_source",
+    "oracle_source",
+    "summary",
+    "common_mode_risks",
+    "independent_verdicts",
+    "independent_verification",
+    "owner_acceptance",
+    "results"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "artifact_id": {
+      "const": "NCVES-L4-84-ENGINEERING-ORACLE-REPLAY-001"
+    },
+    "classification": {
+      "const": "NON_NORMATIVE_ENGINEERING_REFERENCE_ORACLE_REPLAY"
+    },
+    "status": {
+      "const": "ENGINEERING_REPLAY_COMPLETE_PENDING_INDEPENDENT_AUDITOR"
+    },
+    "execution_source": {
+      "type": "object",
+      "required": [
+        "repository",
+        "github_workflow_run_id",
+        "github_workflow_run_number",
+        "source_commit_sha",
+        "functional_report_path",
+        "functional_report_sha256",
+        "functional_run_id",
+        "frozen_register_blob_sha",
+        "adapter_manifest_blob_sha",
+        "fixture_authority_manifest_sha256",
+        "artifact_id",
+        "artifact_zip_sha256",
+        "original_replay_report_sha256"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string"
+        },
+        "github_workflow_run_id": {
+          "type": "string"
+        },
+        "github_workflow_run_number": {
+          "type": "string"
+        },
+        "source_commit_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "functional_report_path": {
+          "type": "string"
+        },
+        "functional_report_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "functional_run_id": {
+          "type": "string"
+        },
+        "frozen_register_blob_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "adapter_manifest_blob_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "fixture_authority_manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "artifact_id": {
+          "const": 17551649927
+        },
+        "artifact_zip_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "original_replay_report_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "oracle_source": {
+      "type": "object",
+      "required": [
+        "repository",
+        "path",
+        "git_blob_sha",
+        "oracle_function",
+        "imports_production_engine",
+        "imports_functional_adapter",
+        "authority"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "git_blob_sha": {
+          "const": "70f1068d6d51b220c510917e541e2f8f7e9db6e6"
+        },
+        "oracle_function": {
+          "const": "verify_remaining_candidate"
+        },
+        "imports_production_engine": {
+          "const": false
+        },
+        "imports_functional_adapter": {
+          "const": false
+        },
+        "authority": {
+          "const": "ENGINEERING_REFERENCE_CANDIDATE_ONLY"
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "sut_cases_selected",
+        "engineering_reference_matches",
+        "engineering_reference_mismatches",
+        "validation_errors",
+        "family_counts"
+      ],
+      "properties": {
+        "sut_cases_selected": {
+          "const": 84
+        },
+        "engineering_reference_matches": {
+          "const": 84
+        },
+        "engineering_reference_mismatches": {
+          "const": 0
+        },
+        "validation_errors": {
+          "const": 0
+        },
+        "family_counts": {
+          "const": {
+            "PHASE": 14,
+            "GATE": 12,
+            "AC": 22,
+            "DEP": 2,
+            "FINDING": 10,
+            "COMP": 20,
+            "GOV": 4
+          }
+        }
+      }
+    },
+    "common_mode_risks": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "string"
+      }
+    },
+    "independent_verdicts": {
+      "const": 0
+    },
+    "independent_verification": {
+      "const": "PENDING_INDEPENDENT_AUDITOR"
+    },
+    "owner_acceptance": {
+      "const": "NOT_REQUESTED"
+    },
+    "results": {
+      "type": "array",
+      "minItems": 84,
+      "maxItems": 84,
+      "items": {
+        "type": "object",
+        "required": [
+          "test_id",
+          "family",
+          "matched",
+          "validation_errors",
+          "reference_scope",
+          "reference_status",
+          "semantic_verdict",
+          "independent_verification"
+        ],
+        "properties": {
+          "test_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "family": {
+            "enum": [
+              "PHASE",
+              "GATE",
+              "AC",
+              "DEP",
+              "FINDING",
+              "COMP",
+              "GOV"
+            ]
+          },
+          "matched": {
+            "const": true
+          },
+          "validation_errors": {
+            "type": "array",
+            "maxItems": 0
+          },
+          "reference_scope": {
+            "type": "string"
+          },
+          "reference_status": {
+            "const": "ENGINEERING_CANDIDATE_ONLY"
+          },
+          "semantic_verdict": {
+            "const": "NOT_ISSUED"
+          },
+          "independent_verification": {
+            "const": "PENDING_INDEPENDENT_AUDITOR"
+          }
+        }
+      }
+    }
+  }
+}
