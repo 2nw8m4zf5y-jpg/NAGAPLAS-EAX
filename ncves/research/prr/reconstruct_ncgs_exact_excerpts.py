@@ -54,7 +54,7 @@ def reconstruct_excerpt(old_excerpt: str, source_line: str) -> tuple[str, int]:
 
     # Restore paired inline Markdown wrappers when the normalized match sits
     # inside the wrapper. The output remains a contiguous source substring.
-    for wrapper in ("**", "__", "\`", "*", "_"):
+    for wrapper in ("**", "__", chr(96), "*", "_"):
         if raw_start >= len(wrapper) and source_line[raw_start-len(wrapper):raw_start] == wrapper and source_line[raw_end:raw_end+len(wrapper)] == wrapper:
             raw_start -= len(wrapper)
             raw_end += len(wrapper)
