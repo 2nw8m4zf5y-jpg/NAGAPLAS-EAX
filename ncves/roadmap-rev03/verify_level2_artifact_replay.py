@@ -62,6 +62,19 @@ CLASS_TO_OBSERVATION = {
     "SOURCE_CAPTURE_ONLY": "SOURCE_CAPTURE",
 }
 
+SUPPORTED_FIXTURE_AUTHORITY_SCHEMA_REVISION = "NCVES-FIXTURE-AUTHORITY-0.3"
+
+def validate_fixture_authority_schema_revision(authority_manifest: dict[str, Any]) -> None:
+    if not isinstance(authority_manifest, dict):
+        raise ValueError("fixture authority manifest must be an object")
+    if authority_manifest.get("schema_revision") != SUPPORTED_FIXTURE_AUTHORITY_SCHEMA_REVISION:
+        raise ValueError("fixture authority schema revision is unsupported")
+    required_fields = ("execution_context", "execution_scope_counts", "fixture_count", "fixtures")
+    missing = [field for field in required_fields if field not in authority_manifest]
+    if missing:
+        raise ValueError("fixture authority v0.3 required fields are missing: " + ",".join(missing))
+
+
 def validate_fixture_authority_binding(record: dict[str, Any], binding: dict[str, Any],
                                        authority: dict[str, Any], evidence: dict[str, Any],
                                        actual_fixture_sha256: str,
@@ -326,8 +339,7 @@ def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path
     if report.get("fixture_authority_manifest_sha256") != authority_sha256:
         raise ValueError("fixture authority manifest SHA-256 differs from functional report")
     authority_manifest = json.loads(authority_bytes.decode("utf-8"))
-    if authority_manifest.get("schema_revision") != "NCVES-FIXTURE-AUTHORITY-0.2":
-        raise ValueError("fixture authority schema revision is unsupported")
+    validate_fixture_authority_schema_revision(authority_manifest)
     if authority_manifest.get("register_blob_sha") != register_blob_sha:
         raise ValueError("fixture authority register blob differs from frozen register")
     if authority_manifest.get("adapter_manifest_revision") != manifest.get("revision"):
