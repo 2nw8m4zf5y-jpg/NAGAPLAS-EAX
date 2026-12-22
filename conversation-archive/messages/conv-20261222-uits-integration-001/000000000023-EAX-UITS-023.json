@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-UITS-023",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-PRR-RESEARCH-20261222-06",
+  "sequence": 23,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-22T12:46:36.665Z",
+  "previous_record_id": "EAX-UITS-022",
+  "previous_record_blob_sha": "b15b3aa2c622d54d0794e6fb9ab704e15dea0808",
+  "content_format": "text/markdown",
+  "content": "PRR: [PR #224](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/pull/224) открыт; CI PASS. Level 4 NOT ACCEPTED. EAX: VERIFIED."
+}
