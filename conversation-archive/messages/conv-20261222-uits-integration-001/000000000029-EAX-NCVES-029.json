@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-029",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-L4-ORACLE-20261222-09",
+  "sequence": 29,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-22T17:14:35.531Z",
+  "previous_record_id": "EAX-UITS-028",
+  "previous_record_blob_sha": "adbf2281c87a42d4ce79ecc0dd899e4e9a36fefe",
+  "content_format": "text/markdown",
+  "content": "Сделай 232 независимый Oracle!"
+}
