@@ -340,7 +340,7 @@ DEP03_STAGE_EXPECTED_DECISIONS={
 
 def validate_dep03_stage_scenarios(scenarios):
     if not isinstance(scenarios,list) or len(scenarios)!=len(DEP03_STAGE_EXPECTED_DECISIONS):
-        raise ValueError("DEP-03 must contain the complete 14-case A -> B optional-context stage set")
+        raise ValueError("DEP-03 must contain the complete 16-case A -> B optional-context stage set")
     by_id={item.get("case_id"):item for item in scenarios if isinstance(item,dict)}
     if len(by_id)!=len(scenarios) or set(by_id)!=set(DEP03_STAGE_EXPECTED_DECISIONS):
         raise ValueError("DEP-03 stage-transition case IDs are missing, duplicated or unexpected")
