@@ -1,0 +1,20 @@
+{
+  "experiment": "DEP01_BEGIN_IMMEDIATE_LOCK_CONTENTION_001",
+  "workflow_run_id": 51067739869,
+  "workflow_run_number": 48,
+  "job_id": 157680108068,
+  "source_commit_sha": "708b6b6ab950722c87099115c92a35e204d48a61",
+  "test_file_blob_sha": "3bb36e03caeafda880b9b00dfbda116daaf28764",
+  "execution_environment": "GitHub Actions ubuntu-latest; Python 3.14.11; SQLite runtime; 10 independent rounds",
+  "test": "test_begin_immediate_contention_is_serialized_without_lost_snapshots",
+  "expected": "In every round both writer processes rendezvous immediately before BEGIN IMMEDIATE; one holds the acquired transaction for 0.15 seconds, the other records a lock wait of at least 0.10 seconds; both commits and exact readbacks succeed.",
+  "actual": "PASS: all 10 rounds passed the synchronized BEGIN IMMEDIATE contention barrier; each round measured a lock wait >=0.10 seconds; 20/20 graph writes and 20/20 exact readbacks succeeded.",
+  "rounds": 10,
+  "writers_per_round": 2,
+  "minimum_observed_lock_wait_seconds": 0.1,
+  "successful_writes": 20,
+  "exact_readbacks": 20,
+  "failed_writes": 0,
+  "lost_snapshots": 0,
+  "scope_limit": "SQLite lock serialization and exact readback on GitHub Actions runner filesystem only; does not establish host-loss durability, power-loss behavior, replication, production storage semantics or independent Auditor acceptance."
+}
