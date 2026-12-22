@@ -1,0 +1,135 @@
+{
+  "record_id": "NCVES-REV03-CI-EVIDENCE-RECORD-RUN498",
+  "revision": "0.1",
+  "created_utc": "2026-12-22T07:31:00Z",
+  "status": "EXACT_SHA_ENGINEERING_PREFLIGHT_SUCCESS / LEVEL2_LEVEL3_PASS / INDEPENDENT_ACCEPTANCE_PENDING / LEVEL4_NOT_COMPLETE",
+  "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+  "branch": "engineering/ncves-l4-dep01-oracle-fail-closed-20261220",
+  "source": {
+    "exact_sha": "c5827fb54616499e3df2e313fd6ab837abffa7ab",
+    "manifest_path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.32.json",
+    "manifest_revision": "4.32",
+    "manifest_blob_sha": "d8edbd76037eadde54de1ae70cec7a627a55c31d",
+    "frozen_register_path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json",
+    "frozen_register_blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+    "canonical_ncgs_blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
+  },
+  "push_workflow": {
+    "name": "NCVES Rev0.3 Automated Source Preflight",
+    "run_number": 498,
+    "run_id": 51001412720,
+    "job_id": 157455174112,
+    "attempt": 1,
+    "conclusion": "SUCCESS",
+    "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51001412720"
+  },
+  "required_pr_validation": {
+    "workflow": "NCVES Required PR Validation",
+    "run_number": 184,
+    "run_id": 51001421412,
+    "job_id": 157455200433,
+    "head_sha": "c5827fb54616499e3df2e313fd6ab837abffa7ab",
+    "conclusion": "SUCCESS",
+    "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51001421412"
+  },
+  "supplementary_pr_workflow": {
+    "workflow": "GigaChat Issue Runner",
+    "run_number": 1733,
+    "run_id": 51001428000,
+    "head_sha": "c5827fb54616499e3df2e313fd6ab837abffa7ab",
+    "conclusion": "SUCCESS"
+  },
+  "test_results": {
+    "python_regression": "320/320 PASS",
+    "registry_integration": "89/89 PASS",
+    "f022_adversarial": "31/31 PASS",
+    "preflight_cases": "250/250 PASS",
+    "level2_replay": "250/250 PASS",
+    "level3_oracle_boundary": "250/250 PASS",
+    "source_pins": {
+      "implementation": 27,
+      "regression": 21,
+      "execution_configuration": 41,
+      "total": 89,
+      "verified": "89/89"
+    },
+    "per_case_evidence_hashes": "250/250 VERIFIED",
+    "per_case_fixture_hashes": "250/250 VERIFIED"
+  },
+  "execution_classification": {
+    "total": 250,
+    "counts": {
+      "SUT_EXECUTED": 233,
+      "CONTROL_OBSERVED": 17,
+      "SOURCE_CAPTURE_ONLY": 0
+    },
+    "SUT_EXECUTED_breakdown": {
+      "prior_SUT_cases_including_DEP01": 85,
+      "ncgs_obligation_structural_analysis": 138,
+      "principle_coverage_structural_analysis": 10
+    },
+    "current_dispositions": {
+      "EXECUTED_PENDING_INDEPENDENT_ORACLE": 232,
+      "CONTROL_OBSERVED_PENDING_ORACLE": 17,
+      "BLOCKED": 1
+    },
+    "structural_scope": "The 138 NCGS obligations and 10 principle-coverage cases invoke real NCVES structural-analysis SUT callables. Structural validation is not semantic acceptance."
+  },
+  "oracle_and_acceptance": {
+    "engineering_reference_oracles_registered": 1,
+    "engineering_reference_oracles_evaluated": 1,
+    "independent_oracles_authored": 0,
+    "independent_oracles_executed": 0,
+    "independent_oracles_verified": 0,
+    "independent_semantic_verdicts": "0/250",
+    "independent_acceptance": "0/250",
+    "locator_semantic_verdicts": "0/17",
+    "auditor_trust_model_status": "BLOCKED_NO_VERIFIABLE_TRUST_ROOT",
+    "owner_acceptance": "NOT GRANTED (0)",
+    "dep01": "BLOCKED_PENDING_INDEPENDENT_AUDITOR_AND_OWNER_AUTHORITY"
+  },
+  "artifact": {
+    "id": 17522108535,
+    "name": "ncves-rev03-preflight-c5827fb54616499e3df2e313fd6ab837abffa7ab",
+    "file_name": "ncves-rev03-preflight-c5827fb54616499e3df2e313fd6ab837abffa7ab.zip",
+    "bytes": 1900436,
+    "zip_entries": 831,
+    "github_sha256": "80a639c003f33ab8b98d31e0f285a5023c7a69ac52b88b03f314cab1323d1f01",
+    "recomputed_sha256": "80a639c003f33ab8b98d31e0f285a5023c7a69ac52b88b03f314cab1323d1f01",
+    "downloaded": true,
+    "digest_match": true,
+    "case_evidence_files": 250,
+    "case_fixture_files": 250,
+    "report_sha256": {
+      "functional": "cbf8a6d9c62a8862284c167f8413337be64da79b76654b281ac0378b0e991f07",
+      "level2": "a0a2a4f6da3f905830ae5b4a1e083937c6217b40d2a55c54fdd692c52c7e5651",
+      "level3": "b3535b9f1dd6509204fe1c7e21509ff9a62887434f04a4df265880f97218fd4b",
+      "auditor_packet": "c32082d92d30565d19c3eca7c164caf07607ce2573f6e35d7a6700caf420159a",
+      "locator_review": "e5ee3f7be26dae33a36d76841fe921aa74d5d3dce8b9b8b7ccf7d7801b7f4ef8"
+    }
+  },
+  "source_class_correction": {
+    "defect_id": "NCVES-ENG-CLASS-0001",
+    "cases": {
+      "ncgs_obligations": 138,
+      "principle_coverage": 10,
+      "total": 148
+    },
+    "prior": "SOURCE_CAPTURE_ONLY",
+    "current": "SUT_EXECUTED",
+    "SUT_callables": [
+      "ncves.engine.ncgs_requirement_analysis.analyze_obligation_candidate",
+      "ncves.engine.ncgs_requirement_analysis.analyze_principle_coverage"
+    ],
+    "semantic_verdict": "NOT_ISSUED",
+    "independent_auditor_oracle": "NOT_REGISTERED"
+  },
+  "non_claims": [
+    "No independent Auditor semantic verdict or acceptance is claimed.",
+    "No Owner acceptance is claimed.",
+    "The Auditor trust root is not provisioned.",
+    "DEP-01 persistence/reload remains blocked for independent acceptance and Owner authority.",
+    "No normative policy question is decided by Engineering.",
+    "No merge, main-branch change, Normative Mode activation, General Phase B opening or NCVES Level-4 acceptance is claimed."
+  ]
+}
