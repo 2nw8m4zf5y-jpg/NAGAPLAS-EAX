@@ -19,13 +19,13 @@ from ncves.engine.phase_gate import git_blob_sha
 
 BASELINE_PATH = ROADMAP / "records" / "NCVES_REV03_LEVEL4_250_CASE_INDIVIDUAL_BASELINE_v0.3.1.json"
 REGISTER_PATH = ROADMAP / "NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json"
-MANIFEST_PATH = ROADMAP / "NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.19.json"
-PREDECESSOR_MANIFEST_PATH = ROADMAP / "NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.18.json"
+MANIFEST_PATH = ROADMAP / "NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.20.json"
+PREDECESSOR_MANIFEST_PATH = ROADMAP / "NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.19.json"
 WORKFLOW_PATH = REPO_ROOT / ".github" / "workflows" / "ncves-rev03-preflight.yml"
 
 EXPECTED_BASELINE_BLOB = "ae15d78d2d56d011b673a9ffd65173130e3161d5"
 EXPECTED_REGISTER_BLOB = "d741c5604ab8c32c03fa821eda8a22b6624bafe9"
-EXPECTED_PREDECESSOR_MANIFEST_BLOB = "d6184b35387cc4dd773781379d8815bb615600ca"
+EXPECTED_PREDECESSOR_MANIFEST_BLOB = "98d9e1c3a9820b169c77bb8713b964b6b8db242d"
 EXPECTED_RUN_ID = 50837043978
 EXPECTED_SOURCE_SHA = "c935410c5cf0ba8fb10248ada7882dc8f17c6b92"
 EXPECTED_ARTIFACT_ID = 17453910446
@@ -172,13 +172,13 @@ class Level4AcceptanceGateTests(unittest.TestCase):
     def test_manifest_successor_preserves_case_bindings_and_pins_this_gate(self):
         self.assertNotEqual(MANIFEST_PATH, PREDECESSOR_MANIFEST_PATH)
         self.assertEqual(git_blob_sha(self.predecessor_manifest_bytes), EXPECTED_PREDECESSOR_MANIFEST_BLOB)
-        self.assertEqual(self.manifest["revision"], "4.19")
+        self.assertEqual(self.manifest["revision"], "4.20")
         self.assertEqual(
             self.manifest["predecessor"],
             {
-                "revision": "4.18",
+                "revision": "4.19",
                 "blob_sha": EXPECTED_PREDECESSOR_MANIFEST_BLOB,
-                "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.18.json",
+                "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.19.json",
             },
         )
         self.assertEqual(self.manifest["bindings"], self.predecessor_manifest["bindings"])
