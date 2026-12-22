@@ -44,3 +44,19 @@ jobs:
         run: python -m compileall -q ncves/uits
       - name: Execute UITS adversarial and persistence tests
         run: PYTHONPATH=. python -m unittest discover -s ncves/uits/tests -p "test_*.py" -v
+      - name: Execute read-only pilot on exact pinned Documents registry snapshot
+        run: >-
+          PYTHONPATH=. python -m ncves.uits.cli pilot
+          ncves/uits/tests/fixtures/documents-registry-snapshot-20261222/registry
+          --output "$RUNNER_TEMP/ncves-uits-readonly-pilot.json"
+      - name: Record pilot report SHA-256
+        run: sha256sum "$RUNNER_TEMP/ncves-uits-readonly-pilot.json" > "$RUNNER_TEMP/ncves-uits-readonly-pilot.sha256"
+      - name: Upload read-only pilot evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ncves-uits-readonly-pilot-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/ncves-uits-readonly-pilot.json
+            ${{ runner.temp }}/ncves-uits-readonly-pilot.sha256
+          if-no-files-found: error
+          retention-days: 30
