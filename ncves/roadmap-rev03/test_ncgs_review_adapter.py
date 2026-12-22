@@ -32,8 +32,8 @@ class NCGSSourceReviewFixtureTests(unittest.TestCase):
   self.assertEqual(EXPECTED_SEMANTIC_CROSSWALK,declared["crosswalk_blob_sha"])
   self.assertEqual(EXPECTED_CANDIDATE_ROADMAP,"8744b28b6f9d0a246e82a2b40c255fb685d7ab6a")
   pins=manifest["execution_configuration_source_pins"]
-  self.assertTrue(any(x["path"].endswith("NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.9.json") and x["git_blob_sha"]==actual for x in pins))
-  self.assertFalse(any(x["path"].endswith("NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.6.json") for x in pins))
+  self.assertEqual(pins["ncves/roadmap-rev03/NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.9.json"],actual)
+  self.assertNotIn("ncves/roadmap-rev03/NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.6.json",pins)
 
  def test_materializes_10_principles_and_17_adversarial_locator_fixtures(self):
   with tempfile.TemporaryDirectory() as directory:
