@@ -2828,7 +2828,7 @@
   },
   "execution_configuration_source_pins": {
     "ncves/roadmap-rev03/sources/SRC-NCVES-REV03-REV0.3.3.md": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",
-    ".github/workflows/ncves-rev03-preflight.yml": "414a980f1ba67641b709ae0cc04801e8c5246237",
+    ".github/workflows/ncves-rev03-preflight.yml": "cb9ef147caaaae10c368161e0ae8a218d7257656",
     "ncves/roadmap-rev03/NCVES_REV03_ADV01_CHANGE_REQUEST_001_ADDENDUM_v0.1.md": "80bbe748d65c37a66b3767bf7a11c7191256cd0c",
     "ncves/roadmap-rev03/NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.3.json": "418c4b42edc85e9ac9d38497041dd9c3bf74e93f",
     "ncves/roadmap-rev03/materialize_ncgs_obligation_fixtures.py": "462970b21e54e39389603de9539e9bc517c7132c",
