@@ -1,9 +1,13 @@
 import unittest
+import json
 from github_oidc_context import HostContextCapability, validate_report_context_binding
 from verify_level2_artifact_replay import (
     compare_expected_subset,
+    initialize_execution_class_counts,
+    validate_dep01_original_edge_return_boundary,
+    expected_observation_projection,
     git_blob_sha,
-    validate_manifest_identity,
+    validate_manifest_identity, validate_execution_scope_binding, validate_manifest_execution_scope_contract,
     validate_fixture_authority_binding,
     validate_evidence_execution_context,
     validate_context_shape,
@@ -12,6 +16,62 @@ from verify_level2_artifact_replay import (
 )
 
 class Level2ExpectedObservationReplayTests(unittest.TestCase):
+    def test_declared_zero_execution_class_is_retained_in_level2_counts(self):
+        declared = {"SUT_EXECUTED": 233, "CONTROL_OBSERVED": 17, "SOURCE_CAPTURE_ONLY": 0}
+        self.assertEqual(initialize_execution_class_counts(declared),
+                         {"SUT_EXECUTED": 0, "CONTROL_OBSERVED": 0, "SOURCE_CAPTURE_ONLY": 0})
+
+    def test_dep01_replay_projection_contains_only_production_sut_graph_outputs(self):
+        expected = {
+            "strongly_connected_components": [["A", "B"]],
+            "cycle_present": True,
+            "cyclic_edge_ids": ["edge-1"],
+            "original_edges": [{"relation_id": "edge-1"}],
+            "observed_edge_ids": ["edge-1"],
+            "original_edges_preserved": True,
+        }
+        projected = expected_observation_projection("NCVES-RM-DEP-01", expected, "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS")
+        self.assertEqual(projected, {"execution_scope": "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS", "sut_outputs": {"strongly_connected_components": [["A", "B"]]}})
+        self.assertEqual(len(expected), 6)
+        self.assertIs(expected_observation_projection("NCVES-RM-DEP-02", expected, None), expected)
+
+    def test_dep01_level2_rederives_ids_and_raw_record_preservation(self):
+        fixture = {
+            "expected_observation": {"strongly_connected_components": [["A", "B"]], "cyclic_edge_ids": ["edge-1"]},
+            "payload": {"edges": [{"relation_id": "edge-1", "source": {"node_id": "A"}, "target": {"node_id": "B"}}]},
+        }
+        valid = {
+            "adapter_assessment": {"adapter_derived": {"derivation_origin": "ENGINEERING_ADAPTER_DERIVED_FROM_SUT_RETURNS_AND_FROZEN_FIXTURE", "original_edges_preserved": False}},
+            "sut_outputs": {"strongly_connected_components": [["A", "B"]], "original_edge_records": [{"relation_id": "edge-1", "source": {"node_id": "A"}, "target": {"node_id": "B"}}]},
+        }
+        self.assertEqual(validate_dep01_original_edge_return_boundary(valid, fixture), [])
+        tampered = json.loads(json.dumps(valid))
+        tampered["sut_outputs"]["original_edge_records"][0]["relation_id"] = "forged"
+        errors = validate_dep01_original_edge_return_boundary(tampered, fixture)
+        self.assertTrue(any("identifiers derived from raw returned records" in error for error in errors))
+        self.assertTrue(any("raw cyclic-edge records differ" in error for error in errors))
+        misplaced = json.loads(json.dumps(valid))
+        misplaced["sut_outputs"]["original_edges_preserved"] = True
+        errors = validate_dep01_original_edge_return_boundary(misplaced, fixture)
+        self.assertTrue(any("adapter-derived or unsupported fields" in error for error in errors))
+
+    def test_dep01_scope_contract_rejects_missing_note_only_unsupported_and_contradictory_bindings(self):
+        cases = [
+            ({"test_id":"NCVES-RM-DEP-01","execution_class":"SUT_EXECUTED","note":"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"}, "structured execution_scope"),
+            ({"test_id":"NCVES-RM-DEP-01","execution_class":"SUT_EXECUTED","execution_scope":"FULL_RECORD_PRESERVATION"}, "structured execution_scope"),
+            ({"test_id":"NCVES-RM-DEP-01","execution_class":"CONTROL_OBSERVED","execution_scope":"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"}, "must remain attached"),
+            ({"test_id":"NCVES-RM-DEP-02","execution_class":"SUT_EXECUTED","execution_scope":"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"}, "structured execution_scope"),
+        ]
+        for binding, expected in cases:
+            with self.subTest(binding=binding):
+                self.assertTrue(any(expected in error for error in validate_execution_scope_binding(binding["test_id"], binding)))
+
+    def test_legacy_manifest_without_structured_scope_is_not_currently_executable(self):
+        manifest = {"revision":"2.89","bindings":[{"test_id":"NCVES-RM-DEP-01","execution_class":"SUT_EXECUTED","note":"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"}]}
+        errors = validate_manifest_execution_scope_contract(manifest)
+        self.assertTrue(any("compatibility policy" in error for error in errors))
+        self.assertTrue(any("structured execution_scope" in error for error in errors))
+
     def test_git_blob_sha_uses_exact_git_blob_framing(self):
         data = b"test\n"
         self.assertEqual(git_blob_sha(data), "9daeafb9864cf43055ae93beb0afd6c7d144bfa4")

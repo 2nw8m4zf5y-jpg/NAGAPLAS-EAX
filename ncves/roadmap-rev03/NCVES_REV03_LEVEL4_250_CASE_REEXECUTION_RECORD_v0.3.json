@@ -1,0 +1,98 @@
+{
+  "schema_revision": "NCVES-REV03-LEVEL4-250-CASE-REEXECUTION-RECORD-0.3",
+  "record_id": "NCVES-REV03-L4-250-REEXEC-003",
+  "mission_id": "NCVES-L4-AUDIT017-FULL-REMEDIATION-001",
+  "created_utc": "2026-12-21T14:00:00Z",
+  "status": "ENGINEERING_GATES_PASS_AUDITOR_EXECUTION_REQUIRED_LEVEL4_NOT_COMPLETE",
+  "classification": "NON_NORMATIVE_ENGINEERING_EXECUTION_CONTROL",
+  "predecessor_record": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_LEVEL4_250_CASE_REEXECUTION_RECORD_v0.2.json",
+    "blob_sha": "3367e10dcff7d884f542ea1a504f2095012116bd"
+  },
+  "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+  "branch": "engineering/ncves-l4-dep01-oracle-fail-closed-20261220",
+  "observed_branch_head_before_this_record": "d79164469dfb1abd1f704108888df6ceb6edc865",
+  "pull_request": {
+    "number": 214,
+    "state": "OPEN",
+    "draft": true,
+    "merged": false,
+    "head_sha": "d79164469dfb1abd1f704108888df6ceb6edc865",
+    "base": "engineering/ncves-audit015-f022-f023-level4-20261220"
+  },
+  "frozen_register": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json",
+    "revision": "0.3.2",
+    "blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+    "record_count": 250,
+    "independent_oracle_required_count": 250,
+    "oracle_author": "Independent Auditor for independent verification; Engineering Assistant is specification author only."
+  },
+  "active_manifest": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.99.json",
+    "revision": "2.99",
+    "blob_sha": "aedb50edc352c67e3b832a1eef1a2c5aa41a16c5"
+  },
+  "predecessor_full_preflight": {
+    "workflow": "NCVES Rev0.3 Automated Source Preflight",
+    "run_number": 418,
+    "run_id": 50796503521,
+    "job_id": 156759632498,
+    "exact_sha": "842ac34c948d5508be8cb57b5b3736eb6eba0ce9",
+    "conclusion": "SUCCESS",
+    "artifact_id": 17434608971,
+    "artifact_sha256": "228f2c0cc003601c26b0398a6427053a3198414d023dc14ba7e2f6b944f5a540"
+  },
+  "latest_pr_validation": {
+    "workflow": "NCVES Required PR Validation",
+    "run_number": 116,
+    "run_id": 50797257356,
+    "exact_sha": "d79164469dfb1abd1f704108888df6ceb6edc865",
+    "conclusion": "SUCCESS"
+  },
+  "engineering_results": {
+    "python_regression": "285/285 PASS",
+    "registry_integration": "89/89 PASS",
+    "f022_adversarial_api": "31/31 PASS",
+    "frozen_record_preflight": "250/250 PASS",
+    "level2_evidence_replay": "250/250 PASS",
+    "level3_oracle_boundary": "250/250 PASS",
+    "exact_source_pins": "83/83 VERIFIED",
+    "fixture_payloads": "250/250 MATERIALIZED_AND_VALIDATED",
+    "case_evidence_hashes": "250/250 VERIFIED",
+    "case_observations_and_evidence": "250/250 PERSISTED",
+    "level4_software_lifecycle": "WORKFLOW_STEP_PASS; production trust root absent; fail-closed counters remain zero"
+  },
+  "typed_execution_classes": {
+    "SUT_EXECUTED": 85,
+    "CONTROL_OBSERVED": 17,
+    "SOURCE_CAPTURE_ONLY": 148
+  },
+  "semantic_and_authority_status": {
+    "independent_semantic_verdicts": "0/250",
+    "independent_auditor_acceptance": "0/250",
+    "owner_acceptance": 0,
+    "auditor_trust_model_status": "BLOCKED_NO_VERIFIABLE_TRUST_ROOT",
+    "external_evidence_registry": "NOT_PROVISIONED",
+    "reason": "All 250 frozen records explicitly assign independent oracle authority to the Independent Auditor. Engineering must not author, simulate or self-issue those verdicts."
+  },
+  "dep01": {
+    "execution_scope": "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS",
+    "graph_reference_verdict": "PASS",
+    "original_cyclic_edge_records": "VERIFIED_AT_PRODUCTION_FUNCTION_RETURN_BOUNDARY",
+    "durable_persistence": "NOT_TESTED",
+    "owner_authority_authenticated": false,
+    "overall_decision": "BLOCKED"
+  },
+  "exact_sha_reconciliation": {
+    "status": "PENDING_SUCCESSOR_COMMIT_RUNS",
+    "note": "Run #418 and Required PR Validation #116 passed on different SHAs. A successor evidence/handoff commit is being created so both required workflows can be checked against one current branch head. No future run is presumed."
+  },
+  "non_claims": [
+    "NCVES Level 4 is not complete or accepted.",
+    "The 250 preflight, Level-2 and Level-3 passes are not 250 semantic verdicts.",
+    "The 148 SOURCE_CAPTURE_ONLY cases are not SUT executions.",
+    "The 17 CONTROL_OBSERVED cases are not semantic acceptance.",
+    "No production trust root, external registry, Owner acceptance, PR merge, release or deployment is claimed."
+  ]
+}

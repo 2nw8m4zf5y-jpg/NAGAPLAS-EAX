@@ -378,3 +378,212 @@
 - F-023 read-back: ruleset #30025420 is ACTIVE and targets the default branch plus `refs/heads/main`; it requires one PR approval, dismisses stale approvals, resolves review threads, blocks deletion and non-fast-forward updates, and has no bypass actors. It does **not** configure required status checks; last-push approval and Code Owner review are disabled. The `NCVES required PR validation` check passed on Run #10 but is not required by the ruleset. F-023 therefore remains PARTIAL, not closed.
 - Canonical A–Z reconciliation: 306/306 IDs and exact wording; 24 DONE, 2 IMPLEMENTED_NOT_VERIFIED, 3 BLOCKED, 277 NOT_STARTED, 0 NOT_APPLICABLE. No item state transition is claimed in this batch.
 - No changes were made to `main`, no PR was merged, and no production trust material or secrets were provisioned.
+
+
+## Additional work mapping — 2026-12-20 NCVES Level-4 DEP-01 continuation
+
+Exact engineering source reviewed: `2nw8m4zf5y-jpg/NAGAPLAS-EAX`, branch `engineering/ncves-l4-dep01-oracle-fail-closed-20261220`, tested SHA `318f0ac5081d65943c20fa3b4cf6fa493c1d37e6`; base branch `engineering/ncves-audit015-f022-f023-level4-20261220` at `7c1ddf3eceb2375d8b1e3a5e5d7eb06810ebf143`; reconciliation merge commit `fd161d126446ffab1201f1b736cda86fa3397527`; PR #214 remains OPEN / DRAFT / NOT MERGED.
+
+| Work area | Registered items exercised | Direct evidence | State decision |
+|---|---|---|---|
+| Repository and source discovery | E01, E02, E07, E08, E09, E10, E13, E14, E16 | Exact repository metadata, recursive tree, workflow YAML, tests, manifest chain v2.64–v2.66, branch/commit/PR readback. | No item state transition: these operations were exercised, but the broader item acceptance conditions are not all independently established. |
+| GitHub change lifecycle | F01, F03, F06, F07, F09, F10 | Isolated branch, exact commits, source overlays, PR #214 update, mergeability and open/draft state readback. | No item state transition. No protected branch, merge, release or ruleset mutation. |
+| Actions and workflow execution | G01, G04, G05, G06, G07, G08, G09, G12, H01, H06, H07, H08, H09, H10 | Preflight Run #333, required PR validation Run #31, exact SHA/job/status/log/artifact readback; artifact #17354272408. | H02/H03 remain BLOCKED: no connected workflow-dispatch action is exposed. Branch-push trigger works on the isolated feature branch. No item state transition. |
+| Bounded engineering and regression | R01, R02, R03, R04, R05, R07, R09, R10, R11, X03, X04, X05, X06, X07, X10, X12, X14 | Baseline and allowed scope checked; DEP-01 and Level-3 boundary corrected; 245 Python tests, 89 registry tests, F-022 31/31, Level-2 250/250 and Level-3 250/250 pass on exact SHA. | Engineering verification recorded; independent Auditor acceptance remains separate. No item state transition. |
+| Evidence provenance and trust boundary | S02, S03, S05, S07, S08, S09, S10 | 72/72 manifest pins; artifact SHA-256; 250/250 evidence and fixture hashes; 31/31 F-022 evidence hashes; independent verdicts 0/250 and Owner acceptance 0. | No acceptance promotion. Engineering reference is algorithmic-only; role-independent Auditor verification remains pending. |
+
+**A–Z state accounting:** 306/306 canonical IDs remain reconciled. No new DONE transitions are claimed in this batch; the actions above demonstrate sub-capabilities but do not satisfy every full item acceptance condition. Existing counts remain DONE=24, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=277, NOT_APPLICABLE=0. H02/H03 remain BLOCKED. This mapping is append-only.
+
+
+## Evidence-record correction — 2026-12-20 (F-037)
+
+The initial Run #333 evidence record v0.1 contained five incorrect per-report SHA-256 literals. The artifact ZIP digest matched GitHub metadata, but the per-report literals were not accepted as evidence. A separate container readback recomputed the actual hashes and confirmed: 5/5 report files, 250/250 case-evidence files, 250/250 fixtures, 31/31 F-022 evidence files and the F-022 summary self-hash. The immutable v0.1 record is superseded by `NCVES_REV03_CI_EVIDENCE_RECORD_RUN333_v0.2.json`; F-037 is registered in findings register v0.8. No CI outcome or source-code status was changed. A–Z state counts remain unchanged; no completion transition is claimed.
+
+
+## NCVES-REPORT-022 publication mapping — 2026-12-20
+
+- Canonical Engineer-to-Auditor report: `ncves отчеты/инженер-для-аудитора/reports/20261220T075929Z-022_NCVES_LEVEL4_DEP01_L3_BOUNDARY_RECONCILIATION.md`, blob `c3dacbc5cf087ff8335fc0279598f0e3de59bb57`, canonical publication commit `7728f433ea9a6005ad88c4864111cbf4dc447c6d`.
+- INDEX/LATEST final metadata commit: `df3509f49ab7f5575e5adb6ed25eba319625af6f`; publication readback verified with two append-only addenda.
+- EAX machine-readable evidence index v0.5: blob `0067801e1d556413f8828cafc958f0535ae72ae4`.
+- Findings F-035/F-036/F-037 are engineering-corrected and await independent Auditor review; F-023 remains partial; independent semantic acceptance remains 0/250.
+- Level 4 remains NOT ACCEPTED. No A–Z state transition is claimed; counts remain DONE=24, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=277, NOT_APPLICABLE=0.
+
+
+## Current-turn archive receipt — 2026-12-20
+
+- Conversation: `conv-20261216-engineer-activate-8c31d7f2`; turn: `turn-20261220-level4-continuation-03`.
+- Archive branch: `conversation-archive/bootstrap`; verified head `853ef48113024987a949438684510577d7927da2`.
+- Owner message record #320: `rec-20261220-level4-continuation-owner-0320`, blob `962a3b204e777f9e7e2b5f56c2f459a34ceb3110`.
+- Engineer response record #321: `rec-20261220-level4-continuation-engineer-0321`, blob `47337ad048017e4814e4a6dbdd50734a169111a3`.
+- Both records were fetched back and exact visible content, sequence and predecessor linkage verified. No hidden reasoning or platform-private data was archived.
+- A–Z completion counts unchanged; no completion transition claimed.
+
+
+## NCVES Level 4 Supreme Remediation 002 — 2026-12-20
+
+- Exact candidate: `98ef09772b41932e51d980dcfd33e14f6e32df13` on `engineering/ncves-l4-dep01-oracle-fail-closed-20261220`; PR #214 remains OPEN / DRAFT / NOT MERGED.
+- Active execution manifest v2.75: Git blob `ba7e25f22ce9c1bc2493dd58f8ea2dea0d2ef0e4`; 78/78 source pins verified (25 implementation, 17 regression, 36 execution configuration).
+- Run #342 / `50605483746`: Python 261/261, registry 89/89, preflight 250/250, Level-2 250/250, Level-3 250/250, F-022 31/31; all passed.
+- Artifact #17356923756 SHA-256 `93670baeb4762ffbad611b0dee63a1ea2b478f09d10996b0f2f95058120d6bbf` recomputed from downloaded bytes. 5/5 report hashes, 250/250 case evidence, 250/250 fixtures, 31/31 F-022 evidence and summary self-hash verified.
+- AUD-022-F-001 and F-038 are ENGINEERING VERIFIED; Independent Auditor review remains pending. F-022, F-035, F-036 and F-037 are rechecked with the statuses in findings register v0.9.
+- F-023 remains partial: ruleset #30025420 has no required status checks; Code Owner review and last-push approval are disabled; branch-protection endpoint returned 403. No settings changed.
+- Independent semantic acceptance remains 0/250; locator semantic support remains 0/17; production trust root is not provisioned; Owner acceptance is NOT GRANTED.
+- Documents main and EAX main remain unchanged; report 023 is being prepared on a separate Documents feature branch. Bimob main was not modified.
+- A–Z completion state counts remain unchanged; no item transition or Level-4 acceptance is claimed.
+
+
+## NCVES Level 4 Supreme Remediation 002 — publication and archive readback
+
+- Documents report #023 and addendum #005 are on `engineer/ncves-level4-remediation-002-20261220`; PR #12 OPEN / DRAFT / NOT MERGED.
+- Documents branch head: `b1fe377a2f87e80a6df534fe0d797cca350f0c28`; publication commit `287d760ba8af9515762fb5cd90c3b040886187b0`; metadata/readback commit `b1fe377a2f87e80a6df534fe0d797cca350f0c28`.
+- Report #023 blob `9198e8d0fd1e54976936de2ea4038c5769664822`; addendum #005 blob `13b34e59e71f81de35c42a4798ef1babef287d71`; INDEX blob `903a57cbb2377a34c25736ca82b70e4497c34830`; LATEST blob `a4b089a88d793c1816a7cebd93af1286cc8bff52`. All read back.
+- EAX archive records 333–335 persisted and read back; archive commit `62c6c29c930a0c99958c8b7a02205e8300a08fd5`.
+- EAX branch candidate remains `98ef09772b41932e51d980dcfd33e14f6e32df13`; PR #214 OPEN / DRAFT / NOT MERGED.
+- Level 4 remains BLOCKED; independent semantic acceptance 0/250, locator support 0/17, F-023 partial, Owner acceptance not granted.
+
+
+## Required PR validation Run #51 — 2026-12-20
+
+- PR #214 head: `39e809e156737e7dca0a2982bba4dd285cc14a46`.
+- Run #51 / `50607380593`, job `156155683632`: SUCCESS; Python regression 261/261 and registry integration 89/89.
+- Checkout was PR merge ref; observed merge prefix `49ae08d`; full merge SHA not separately verified.
+- Documents PR #12: OPEN / DRAFT / NOT MERGED; report #023 and addendum #005 read back.
+- EAX archive records 333–335: PERSISTED / READ-BACK VERIFIED.
+- Level 4 remains BLOCKED; no independent Auditor acceptance or Owner acceptance.
+
+
+## NCVES Level 4 live continuation checkpoint — 2026-12-20T12:12:00Z
+
+- Current EAX feature branch: `engineering/ncves-l4-dep01-oracle-fail-closed-20261220`; implementation candidate: `98ef09772b41932e51d980dcfd33e14f6e32df13`; current PR #214 head: `c2c8dfccca7374b010b0abf694e561f89188c5b8`.
+- Compare confirms four documentation/evidence-only commits after the implementation candidate; no production implementation or test source changes after the exact candidate.
+- Full preflight Run #342 / `50605483746` remains bound to exact candidate `98ef097...`, SUCCESS; 261/261 Python, 89/89 registry, 250/250 strict preflight, 250/250 Level-2, 250/250 Level-3, 31/31 F-022, 78/78 manifest pins. Artifact #17356923756 SHA-256 `93670baeb4762ffbad611b0dee63a1ea2b478f09d10996b0f2f95058120d6bbf`.
+- Current PR-head validation Run #52 / `50607599922`, job `156156398612`, SUCCESS on merge commit `e8488833d64dc3f3f5a8fbdc5a54a9c3d12f35fd` for PR head `c2c8dfccca7374b010b0abf694e561f89188c5b8`; 261/261 Python and 89/89 registry tests.
+- This turn updates evidence and handoff pointers only. No A–Z item acceptance criterion is newly satisfied; no item state transition is claimed.
+- Counts remain 306 reconciled: DONE=24, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=277, NOT_APPLICABLE=0.
+- F-023 remains partial; independent semantic verdicts 0/250; locator support 0/17; production trust root not provisioned; Independent Auditor not executed; Owner acceptance not granted. Levels 5–8 remain deferred.
+- No main/protected branch, ruleset, secret, release or deployment was changed.
+
+
+## NCVES Level 4 — AUDIT-017 remediation work mapping (2026-12-21)
+
+**Mapping status:** MATERIAL WORK MAPPING RECORDED / NO A–Z STATE TRANSITIONS / NO COMPLETION CLAIMS.
+
+This mission materially exercised the following canonical A–Z items. IDs and descriptions are from the canonical 306-item register. This mapping records work performed; it does not mark any item DONE or accepted.
+
+- **A — Role and evidence governance:** A03 (separate Engineer and Independent Auditor functions); A07 (uniform evidence labels).
+- **E — Repository inspection:** E01, E02, E07, E08, E09, E10, E13, E14, E15, E16 (repository, tree, workflow, documentation, tests, configuration, commit, branch, PR and freshness checks).
+- **F — Git operations:** F01, F03, F06, F07, F09, F12 (branch/commit inspection, scoped changes, commits, PR update and task alignment).
+- **G — Actions and artifacts:** G01, G04, G05, G06, G07, G08, G09, G12, G13, G14, G15 (Actions access, workflow YAML, run/job/step/log inspection, artifact retrieval, exact SHA and test-vs-build distinction).
+- **J — Architecture and data boundaries:** J03, J04, J05, J06, J08, J09, J10 (dependencies, data flow, responsibility, SSOT, contradiction, contract conformance and impact analysis).
+- **O — Verification:** O01, O02, O03, O04, O05, O07, O09, O10, O11, O12, O13, O14, O15 (unit/integration/regression/property/differential tests, independent oracle, completeness, reproducibility, false-positive/negative analysis, regression and frozen data integrity).
+- **P — Requirements traceability:** P04, P05, P06, P07, P08, P09, P10 (requirements-to-code/tests, contradictions, ambiguity, no invented normative requirements, change control and completeness).
+- **Q — Formal specification:** Q02, Q03, Q04, Q05, Q06, Q08, Q09, Q10 (algorithm/invariant/precondition/postcondition/error/acceptance/oracle/feasibility).
+- **R — Engineering workflow:** R01, R02, R03, R04, R05, R07, R08, R09, R10, R11, R12 (bounded work, baseline, affected files, allowed changes, plan, isolated branch, diff, tests, results, PR and report).
+- **S — Evidence provenance:** S01, S02, S03, S04, S05, S06, S07, S08, S09, S10 (sources, SHA binding, CI binding, timestamps, fact/inference separation, hypothesis/proven distinction, logs, test results, PR/CI links and evidence independence).
+- **T — Reporting:** T01, T02, T03, T04, T05, T06, T07, T08, T09, T10 (stage reports, inspected/changed/unchanged files, tests, results, defects, open issues, risks and checkpoint).
+- **U — Authorization boundaries:** U01, U02, U05, U08, U09 (no unauthorized main/merge/settings changes, permission checks and change records).
+- **V — Truthful claims:** V01, V03, V05, V06, V07, V08, V09, V10 (CI not architecture proof, immutable tests, no hidden errors, no unverified-ready claims, no fabricated results/sources, oracle independence and report/log consistency).
+- **W — Adversarial review:** W02, W03, W04, W05, W06, W07, W08, W09, W10 (red-team, failure analysis, hidden assumptions, counterexamples, requirement/test completeness, audit reproducibility, evidence provenance and Engineer/Auditor separation).
+- **X — Defect lifecycle:** X03, X04, X05, X06, X07, X10, X11, X12, X13, X14, X15 (defect, proof, correction, verification, tests, CI, PR, recovery, comparison, regression and report).
+- **Y — Continuity:** Y01, Y02, Y03, Y04, Y05, Y06, Y07, Y08, Y09, Y10 (task/branch/SHA/CI, defects, decisions, rejected options, blockers, recovery and freshness).
+- **Z — End-to-end workflow:** Z01, Z03, Z04, Z05, Z07, Z08, Z11, Z12, Z14, Z15 (new session, repository/actions MCP, workflow discovery, logs, artifacts, tests, PR workflow, recovery and final report).
+
+**Exact engineering checkpoint:** candidate SHA `51ed50d841963978d61bc2e90d7b9e4673b4b9fc`; manifest v2.94; Preflight #411 SUCCESS; PR validation #94 SUCCESS; 82/82 source pins; 280/280 Python, 89/89 registry, 31/31 F-022, 250/250 preflight, Level-2 and Level-3; artifact #17416910051 SHA-256 `623d2e41d920ba4298c84b3f6397d74a4755319e42137f9a837097fcad6fc75a`.
+
+**Outstanding:** AUD-016-F-001 main-branch readback, independent Auditor verdicts, complete original-edge record preservation, production trust root, F-023 governance and Owner acceptance remain unresolved. All 306 item states remain unchanged.
+
+
+## NCVES Level 4 — AUDIT-017 provenance and live-state revalidation (2026-12-21)
+
+- Exact code candidate: `51ed50d841963978d61bc2e90d7b9e4673b4b9fc`; manifest v2.94.
+- Preflight #411 and Required PR Validation #94: SUCCESS; 280/280 Python, 89/89 registry, 31/31 F-022, 250/250 preflight, Level-2 and Level-3.
+- Artifact #17416910051 SHA-256 `623d2e41d920ba4298c84b3f6397d74a4755319e42137f9a837097fcad6fc75a`; 82/82 source pins; 250/250 evidence and fixture hashes.
+- Documents REPORT-026 corrects the AUDIT-017 source blob SHA. No historical report or prior ledger row was overwritten.
+- The 148-item work mapping remains evidence of activity only. No new A–Z state transition or item acceptance is claimed.
+- The 306-row operational ledger is present on this feature branch; however the authoritative release 0.3.25 baseline state snapshot/hash remains unavailable. Imported state counts are not independently reconstructed or revalidated. Preserve `baseline_available=false`, `states_reconstructed=false`, and `state_transitions_persisted=0`.
+- AUD-016-F-001 remains open pending authorized merge and Documents main readback. AUD-016-F-002 awaits independent Auditor verdict. AUD-022-F-001 remains `NOT_VERIFIED` for complete original-edge preservation. F-023 remains partial because Code Owner Review is disabled.
+
+
+## NCVES Level 4 — oracle independence and adversarial coverage matrix (2026-12-21)
+
+- Current PR #214 HEAD `278aa38a31ed6155bcb47f3ed44b8991a3345506`; Required PR Validation #97 passed on merge revision `5a5796e` (280/280 Python, 89/89 registry).
+- DEP-01 oracle independence matrix v0.1 separates algorithmic/implementation distinction from data, execution, organizational, authority and cryptographic independence. Only algorithmic and implementation distinction are achieved.
+- Adversarial coverage remains partial. Three non-mocked SUT-boundary regressions and 120 seeded graph differential cases passed; complete original-edge preservation remains NOT_VERIFIED.
+- The 148-item A–Z mapping is unchanged. No item state transition or acceptance is claimed; authoritative release baseline snapshot/hash remains unavailable.
+
+
+## A–Z baseline reconciliation correction — 2026-12-21T10:25:00Z
+
+This correction supersedes the earlier appended statements in this file that described the imported release baseline as unavailable. Those statements were inaccurate.
+
+- The operational ledger contains the imported baseline provenance: private plugin release `0.3.25`, release ID `splugrel_6b26cf5026288191b3cd86f81dcf65f0`, source file `COMPLETION-STATUS.md`, embedded status checkpoint `0.3.8`.
+- Prior evidence carries historical source SHA-256 `385ee421a21d4751b2d7a1bc3e05c536b126e5413acfb629fe1f8d2317182474`; the original release file bytes were not independently re-fetched/rehashed in this session.
+- The operational ledger was reconciled against the canonical A–Z registry: 306/306 rows, 306 unique IDs, no missing/extra/duplicate IDs, 0 exact-wording mismatches.
+- Current counts recomputed from rows: DONE=24, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=277, NOT_APPLICABLE=0.
+- H02 and H03 are present and BLOCKED, with their append-only NOT_STARTED → BLOCKED transitions dated 2026-12-20. No new A–Z state transition occurred in this current remediation turn.
+- The current AUDIT-017 work mapping contains 148 unique canonical IDs.
+- The imported baseline is available in this operational ledger. Fresh re-verification of the original release-file bytes is not claimed.
+
+
+## NCVES Level 4 — DEP-01 v3.3 and Run #434 continuation checkpoint (2026-12-21)
+
+- Work mapping only; no A–Z state transition is claimed.
+- Relevant canonical items exercised in this continuation: E01, E02, E13–E16; F02–F04, F07, F09, F12; G03, G05–G09, G12–G15; R02, R03, R07–R12; S01–S10; V01, V05–V10; W02–W10; X03–X07, X10, X11, X15.
+- Exact implementation SHA: `8579fb219aa1b6b366deb6fe49f1f84717da0c6a`; PR #214 remains OPEN / DRAFT / NOT MERGED.
+- DEP-01 v3.3 validates the delegated decision container type before field access and rejects missing/malformed decision identity and actor fields. Adversarial regressions are included in Python regression 289/289 PASS.
+- Run #433 failure is preserved as diagnostic evidence: two tests still referenced the v3.2 manifest path and therefore compared stale workflow blob pins. Successor commit synchronized both test references and exact blob pins.
+- Preflight Run #434 / 50804750197 and Required PR Validation #132 / 50804763254: SUCCESS on exact SHA `8579fb219aa1b6b366deb6fe49f1f84717da0c6a`. Python 289/289; registry 89/89; preflight 250/250; Level-2 250/250; Level-3 250/250; source pins 84/84.
+- Artifact #17439591070: 829 entries, 1,872,791 bytes; GitHub digest and downloaded ZIP digest both `854e41ca431b1b9b42ddef5f9154f86587d97a30719602053a2a1d03cf8b697f`.
+- Functional classes remain 85 SUT_EXECUTED, 17 CONTROL_OBSERVED, 148 SOURCE_CAPTURE_ONLY. Independent semantic verdicts remain 0/250. DEP-01 overall remains BLOCKED; durable graph persistence is NOT TESTED; production trust root is unavailable.
+- State counts remain unchanged: DONE=24, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=277, NOT_APPLICABLE=0; 306/306 IDs reconciled. This checkpoint does not convert test/CI execution into item acceptance.
+
+
+## NCVES Level 4 — 250-case individual baseline and Run #448 (2026-12-21)
+
+**Mapping status:** CURRENT WORK MAPPED / NO A–Z STATE TRANSITIONS / NO COMPLETION CLAIMS.
+
+This increment materially exercised the following canonical A–Z capabilities. This is evidence of use in this task, not a claim that the broader item acceptance criteria are complete.
+
+- **E — Repository inspection:** E01, E02, E07, E08, E09, E10, E13, E14, E15, E16.
+- **F — Git operations:** F01, F03, F06, F07, F12.
+- **G — Actions and artifacts:** G01, G04, G05, G06, G07, G08, G09, G12, G13, G14, G15.
+- **H — Workflow dispatch:** H01 checked in workflow YAML; H02/H03 remain BLOCKED because no connected dispatch action is exposed. Push-triggered CI is not workflow_dispatch.
+- **S — Evidence provenance:** S01–S10 exercised through exact source SHA, CI checkout SHA, logs, artifacts, hash recomputation, and explicit separation of fact/inference and engineering/auditor authority.
+- **T — Reporting:** T01, T02, T05, T06, T07, T08, T09, T10.
+- **U — Authorization:** U01, U02, U05, U08, U09; no main/protected branch, merge, ruleset, secret or release mutation.
+- **V — Truthful claims:** V01, V03, V05, V06, V07, V08, V09, V10.
+- **W — Adversarial review and evidence:** W02, W03, W04, W05, W06, W07, W08, W09, W10.
+- **X — Engineering lifecycle:** X03, X04, X07, X10, X11, X12, X15.
+- **Y — Continuity:** Y01, Y02, Y03, Y04, Y05, Y06, Y08, Y09, Y10.
+- **Z — End-to-end workflow:** Z01, Z03, Z04, Z05, Z07, Z08, Z11, Z12, Z14, Z15.
+
+**Exact evidence:** EAX candidate SHA `c935410c5cf0ba8fb10248ada7882dc8f17c6b92`; Preflight Run #448 / `50837043978`; Required PR Validation #147 / `50837058455`; merge checkout SHA `755f0ead83a207a391c731d7ef1fab9ec5713c34`; artifact #17453910446 SHA-256 `68a74326f4bd0ecdca80fe48fbd3f0a394437bf6bc575da5cd6353ac6d470103`; individual baseline v0.3.
+
+**No A–Z state transition is claimed.** Counts remain DONE=24, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=277, NOT_APPLICABLE=0. H02/H03 remain BLOCKED.
+
+
+## Evidence batch — NCVES-L4-250-INDIVIDUAL-COMPLETION-001 / Run #454
+
+- Recorded UTC: 2026-12-21T18:55:00Z.
+- Scope: NCVES Rev0.3 Level 4 engineering evidence refresh; no product SUT implementation or A–Z package implementation was changed.
+- A–Z items exercised (not completed): D05, D06, D07, D08, E01, E02, E07, E08, E09, E13, E14, E15, E16, F03, F04, F06, F07, F12, G05, G06, G07, G08, G09, G12, G13, G14, G15, P01, P03, P04, P05, P06, P07, P08, P09, Q03, Q04, Q05, Q07, Q08, Q09, R01, R02, R03, R04, R05, R07, R08, R09, R10, R12, S01, S02, S03, S05, S06, S07, S08, S09, S10, T01, T02, T03, T04, T05, T06, T07, T08, T09, T10, U01, U02, U03, U08, U09, V01, V03, V05, V06, V07, V08, V09, V10, W03, W04, W06, W07, W08, W09, W10, X10, X12, X14, X15, Y01, Y02, Y03, Y04, Y05, Y06, Y07, Y08, Y09, Y10.
+- Evidence: EAX repository `2nw8m4zf5y-jpg/NAGAPLAS-EAX`, branch `engineering/ncves-l4-dep01-oracle-fail-closed-20261220`; evidence/handoff commit `433541124b66fd97d05b63b88b943c931f0c0775`; full preflight Run #454 / ID `50870079317` / exact checkout `c942dcadfafe4327556602abf0ae15fcaf0373b9`; Required PR Validation #157 / ID `50873461355` / merge checkout `8c2d6613bfd14b1728a119b33b832ff3d06b4398`; artifact #17468436348; SHA-256 `c67e6a468343c4f178cf3a40fdda740658ce8c8a925bd0317e9ec72533641708`; 250/250 case-evidence hashes and 250/250 fixture hashes independently rechecked.
+- State transitions in this batch: **0**. No A–Z item is promoted to DONE based solely on a single NCVES task; full item-specific acceptance conditions, fresh-session checks, dispatch, Native/Android build gates, independent audit or other required scope were not all established. Several item descriptions remain underspecified for closure.
+- Recomputed current state counts from all 306 rows: DONE 24; IMPLEMENTED_NOT_VERIFIED 2; BLOCKED 3; NOT_STARTED 277; NOT_APPLICABLE 0; total 306.
+- This is an append-only evidence refresh, not an item-state transition and not a claim that the 306-item program is complete.
+
+
+## Evidence batch — NCVES-L4-250-STRUCTURAL-SUT-RUN498-002
+
+- Recorded UTC: 2026-12-22T07:40:00Z.
+- Scope: NCVES Level 4 exact-SHA engineering evidence refresh; 148 NCGS/CG cases were moved from SOURCE_CAPTURE_ONLY to structural SUT execution. No A-Z item state changed.
+- A-Z items exercised (not completed): D05, D06, D07, D08, E01, E02, E07, E08, E09, E13, E14, E15, E16, F03, F04, F06, F07, F12, G05, G06, G07, G08, G09, G12, G13, G14, G15, P01, P03, P04, P05, P06, P07, P08, P09, Q03, Q04, Q05, Q07, Q08, Q09, R01, R02, R03, R04, R05, R07, R08, R09, R10, R12, S01, S02, S03, S05, S06, S07, S08, S09, S10, T01, T02, T03, T04, T05, T06, T07, T08, T09, T10, U01, U02, U03, U08, U09, V01, V03, V05, V06, V07, V08, V09, V10, W03, W04, W06, W07, W08, W09, W10, X10, X12, X14, X15, Y01, Y02, Y03, Y04, Y05, Y06, Y07, Y08, Y09, Y10.
+- Evidence: EAX branch `engineering/ncves-l4-dep01-oracle-fail-closed-20261220`; tested source SHA `c5827fb54616499e3df2e313fd6ab837abffa7ab`; docs-only branch head before this ledger update `19482eb139d0f8357a771235282fb22b221a5f27`; Run #498 / ID `51001412720`; Required PR Validation #184 on source SHA and #186 on the docs-only successor; GigaChat Issue Runner #1735.
+- Artifact #17522108535, 1,900,436 bytes, 831 ZIP entries; SHA-256 `80a639c003f33ab8b98d31e0f285a5023c7a69ac52b88b03f314cab1323d1f01`; downloaded and recomputed successfully. 250/250 case-evidence hashes and 250/250 fixture hashes verified.
+- Results: 320/320 Python regression; 89/89 registry; 31/31 F-022; 250/250 preflight; Level-2 250/250; Level-3 250/250; source pins 89/89.
+- Classification: SUT_EXECUTED 233; CONTROL_OBSERVED 17; SOURCE_CAPTURE_ONLY 0. Dispositions: 232 EXECUTED_PENDING_INDEPENDENT_ORACLE; 17 CONTROL_OBSERVED_PENDING_ORACLE; 1 DEP-01 BLOCKED.
+- Independent semantic verdicts 0/250; independent oracle authored/executed/verified 0/0/0; Auditor trust root BLOCKED; Owner acceptance NOT GRANTED.
+- State transitions in this batch: **0**. Counts remain DONE=24, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=277, NOT_APPLICABLE=0, total=306. H02/H03 remain BLOCKED because no workflow-dispatch action is exposed.
+- Current 250-case classification snapshot: `ncves/roadmap-rev03/records/NCVES_REV03_LEVEL4_250_CASE_CLASSIFICATION_SNAPSHOT_v0.1.json`, blob `e8888ca4f65f8b1317d57218c8fbbea1731558f4`. Full per-case evidence and fixture digests remain in the Run #498 artifact and are verified by the Level-2 replay report.
+
+This is an append-only evidence refresh, not an A-Z item-state transition or a claim that the 306-item program is complete.

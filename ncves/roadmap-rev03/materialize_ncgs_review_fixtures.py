@@ -33,13 +33,14 @@ def canonical(value: Any) -> bytes:
  return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
 
 def write_fixture(output_root: Path, record: dict[str, Any], payload: dict[str, Any], purpose: str, observation_scope: str = "EXACT_SOURCE_CAPTURE_ONLY") -> Path:
+ is_structural_sut = observation_scope == "NCGS_PRINCIPLE_COVERAGE_STRUCTURAL_ANALYSIS_ONLY"
  fixture = {
-  "fixture_id": f"FIXTURE-{record['test_id']}-SOURCE-CAPTURE-001",
+  "fixture_id": f"FIXTURE-{record['test_id']}-" + ("SUT-STRUCTURAL-ANALYSIS-001" if is_structural_sut else "SOURCE-CAPTURE-001"),
   "test_id": record["test_id"],
   "source_revision": record["source_revision"],
   "purpose": purpose,
   "preconditions": ["All included source artifacts match their exact pinned Git blob identities", "Fixture content is a source capture, not a semantic oracle result"],
-  "expected_observation": {"observation_scope":observation_scope,"semantic_verdict":"NOT_ISSUED","independent_oracle":"INDEPENDENT_AUDITOR_REQUIRED"},
+  "expected_observation": {"observation_scope":observation_scope,"semantic_verdict":"NOT_ISSUED","independent_oracle":"INDEPENDENT_AUDITOR_REQUIRED", **({"observation_type":"SUT_EXECUTION","execution_class":"SUT_EXECUTED"} if is_structural_sut else {})},
   "oracle_id": "INDEPENDENT_AUDITOR_REVIEW_REQUIRED_NOT_REGISTERED",
   "payload": payload,
   "payload_sha256": hashlib.sha256(canonical(payload)).hexdigest()
@@ -93,7 +94,7 @@ def build_fixtures(repo_root: Path, fixture_root: Path) -> list[Path]:
     "ncgs_blob_sha": actual["ncgs"],
     "roadmap_blob_sha": actual["roadmap"]
    }
-   materialized.append(write_fixture(output_root,record,payload,"Capture the exact NCGS principle text and roadmap source identity for independent coverage review; no completeness or semantic verdict is created."))
+   materialized.append(write_fixture(output_root,record,payload,"Execute NCVES principle-coverage structural analysis against exact NCGS and roadmap source ranges; no completeness or semantic verdict is created.","NCGS_PRINCIPLE_COVERAGE_STRUCTURAL_ANALYSIS_ONLY"))
   elif tid.startswith("NCVES-RM-ADV-"):
    entry = locators.get(tid)
    if entry is None:

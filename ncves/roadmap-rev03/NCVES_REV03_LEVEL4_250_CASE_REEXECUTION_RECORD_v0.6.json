@@ -1,0 +1,122 @@
+{
+  "schema_revision": "NCVES-REV03-LEVEL4-250-CASE-REEXECUTION-RECORD-0.6",
+  "record_id": "NCVES-REV03-L4-250-REEXEC-006",
+  "mission_id": "NCVES-L4-AUDIT017-FULL-REMEDIATION-001",
+  "created_utc": "2026-12-21T14:25:00Z",
+  "status": "ENGINEERING_250_CASE_PIPELINE_PASS_ON_EXACT_SHA_AUDITOR_EXECUTION_REQUIRED_LEVEL4_NOT_COMPLETE",
+  "classification": "NON_NORMATIVE_ENGINEERING_EXECUTION_CONTROL",
+  "predecessor_record": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_LEVEL4_250_CASE_REEXECUTION_RECORD_v0.5.json",
+    "blob_sha": "62dc0737987e488b99aa6d69a6a4453895342602"
+  },
+  "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+  "branch": "engineering/ncves-l4-dep01-oracle-fail-closed-20261220",
+  "exact_sha": "14c008b6699fe8332a47bec3f93beda9dd87e975",
+  "pull_request": {
+    "number": 214,
+    "state": "OPEN",
+    "draft": true,
+    "merged": false,
+    "head_sha": "14c008b6699fe8332a47bec3f93beda9dd87e975"
+  },
+  "previous_failed_run": {
+    "number": 420,
+    "id": 50800268000,
+    "exact_sha": "cbb451f45517d3d2ddf1e54412a8beb520e3034d",
+    "tests_run": 286,
+    "tests_failed": 2,
+    "root_cause": "Stale manifest v2.99 references in two regression tests; corrected in manifest v3.1 and retained as historical failure."
+  },
+  "successful_full_preflight": {
+    "number": 421,
+    "id": 50800488332,
+    "job_id": 156773069458,
+    "exact_sha": "14c008b6699fe8332a47bec3f93beda9dd87e975",
+    "conclusion": "SUCCESS",
+    "test_results": {
+      "python_regression": "286/286 PASS",
+      "registry_integration": "89/89 PASS",
+      "f022_adversarial_api": "STEP PASS",
+      "frozen_preflight": "250/250 PASS",
+      "level2_replay": "250/250 PASS",
+      "level3_boundary": "250/250 PASS",
+      "source_pins": "84/84 VERIFIED",
+      "fixture_payloads": "250/250 MATERIALIZED_AND_VALIDATED",
+      "case_evidence_hashes": "250/250 VERIFIED",
+      "case_observations_and_evidence": "250/250 PERSISTED",
+      "all_250_auditor_authority_gate": "PASS"
+    },
+    "generated_reports": {
+      "preflight_report_sha256": "1d68657f78ca86952fde26f2e833171328c08f4781bda9e60d83c62ea2ef0a9a",
+      "level2_case_pass_count": 250,
+      "level2_case_fail_count": 0,
+      "level3_case_pass_count": 250,
+      "level3_case_fail_count": 0,
+      "execution_class_counts": {
+        "SUT_EXECUTED": 85,
+        "CONTROL_OBSERVED": 17,
+        "SOURCE_CAPTURE_ONLY": 148
+      },
+      "functional_summary": {
+        "EXECUTED_PENDING_INDEPENDENT_ORACLE": 84,
+        "CONTROL_OBSERVED_PENDING_ORACLE": 17,
+        "BLOCKED": 1,
+        "SOURCE_CAPTURE_ONLY": 148
+      },
+      "auditor_trust_model_status": "BLOCKED_NO_VERIFIABLE_TRUST_ROOT",
+      "auditor_evidence_record_count": 0,
+      "independent_oracle_authored_count": 0,
+      "independent_oracle_executed_count": 0,
+      "independent_oracle_verified_count": 0,
+      "independent_verdicts_issued_count": 0,
+      "independently_accepted_count": 0,
+      "owner_acceptance_count": 0
+    },
+    "artifact": {
+      "id": 17437114523,
+      "entries": 829,
+      "size_bytes": 1872333,
+      "github_sha256": "b4fe82ed0fa031d8254929f9f7ac29ef544566d0b8d25855f926031fe4cdcb6e",
+      "downloaded_sha256": "b4fe82ed0fa031d8254929f9f7ac29ef544566d0b8d25855f926031fe4cdcb6e",
+      "digest_match": true
+    }
+  },
+  "required_pr_validation": {
+    "number": 119,
+    "id": 50800493918,
+    "exact_sha": "14c008b6699fe8332a47bec3f93beda9dd87e975",
+    "conclusion": "SUCCESS"
+  },
+  "active_manifest": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v3.1.json",
+    "revision": "3.1",
+    "blob_sha": "0fda5e626636ff64c09532f50e1956af1b703ce0"
+  },
+  "frozen_register": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json",
+    "blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+    "record_count": 250,
+    "independent_oracle_required_count": 250
+  },
+  "dep01": {
+    "graph_reference_verdict": "PASS",
+    "original_cyclic_edge_records": "VERIFIED_AT_PRODUCTION_FUNCTION_RETURN_BOUNDARY",
+    "durable_persistence": "NOT_TESTED",
+    "owner_authority_authenticated": false,
+    "overall_decision": "BLOCKED"
+  },
+  "disposition": {
+    "engineering_pipeline": "PASS_ON_EXACT_SHA",
+    "independent_semantic_verdicts": "0/250",
+    "level4": "NOT COMPLETE",
+    "next_phase": "Independent Auditor full 250-case semantic review, after production trust-root and external evidence registry provisioning"
+  },
+  "non_claims": [
+    "250/250 preflight, Level-2 and Level-3 passes are not 250 independent semantic verdicts.",
+    "SOURCE_CAPTURE_ONLY 148 records are not SUT functional executions.",
+    "CONTROL_OBSERVED 17 records are not semantic acceptance.",
+    "No Auditor-authored oracle, independent verdict, independent acceptance or Owner acceptance is claimed.",
+    "No production trust root or external evidence registry is provisioned.",
+    "No PR merge, protected/default branch write, release or deployment is claimed."
+  ]
+}

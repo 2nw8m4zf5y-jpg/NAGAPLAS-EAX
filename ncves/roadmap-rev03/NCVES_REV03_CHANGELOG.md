@@ -316,3 +316,42 @@ The frozen Master Test Register Rev0.3.2 and all 250 test definitions remain unc
 - Added handoff v2.2 and roadmap sync register v1.0. The successor records the live branch head, the exact Run #193 boundary, archive sequence 183, and the GigaChat trigger state. It also corrects the prior sync-register record-ID collision/self-reference by recording the exact predecessor path and blob SHA; historical records remain unchanged.
 - The 250 case classifications, frozen register v0.3.2, canonical Documents contracts, and owner decisions remain unchanged. Independent verification remains 0/250; PH-00 remains OPEN / BLOCKED; Normative Mode remains OFF.
 - A–Z completion ledger persistence remains BLOCKED: the operational ledger is absent and the published package baseline snapshot was unavailable. No item states were inferred or changed.
+
+
+## 2026-12-21 — AUDIT-017 remediation evidence, provenance correction and live governance reconciliation
+
+- Revalidated manifest v2.94 and exact code candidate `51ed50d841963978d61bc2e90d7b9e4673b4b9fc`. Preflight Run #411 and Required PR Validation #94 passed: 280/280 Python, 89/89 registry, 31/31 F-022, 250/250 preflight, Level-2 and Level-3; 82/82 source pins.
+- Downloaded artifact #17416910051 and recomputed SHA-256 `623d2e41d920ba4298c84b3f6397d74a4755319e42137f9a837097fcad6fc75a`; 829 ZIP entries; 250/250 functional evidence and 250/250 fixture hashes matched.
+- Confirmed three non-mocked DEP-01 graph-boundary adversarial regressions and 120 seeded differential graphs passed. These remain graph-projection tests only. Full original-edge record preservation remains `NOT_VERIFIED`; no production persistence API or complete source-record output was found.
+- Corrected the AUDIT-017 source blob transcription through append-only REPORT-026 and successor register v0.2. Actual Auditor report blob: `ccc6a257fca5191059a543448dffb8ca5bf20835`. The erroneous predecessor value remains in immutable REPORT-025/register v0.1.
+- Live F-023 readback: required status check and Last Push Approval are enabled; Code Owner Review remains disabled; strict freshness disabled; no CODEOWNERS file; no settings changed.
+- Documents PR #12 remains OPEN/DRAFT/NOT MERGED; REPORT-026, INDEX and LATEST are read back on the feature branch. Documents main remains unchanged. EAX PR #214 remains OPEN/DRAFT/NOT MERGED.
+- Updated successor work package, handoff, finding registers and A–Z work mapping. No normative contract, frozen test register, A–Z state, protected branch, secret, key, trust root or repository setting was changed. Independent Auditor verdicts and Owner acceptance remain pending.
+
+
+## 2026-12-21 — DEP-01 oracle independence and adversarial coverage matrix
+
+- Added `NCVES_REV03_DEP01_ORACLE_INDEPENDENCE_MATRIX_v0.1.md` (blob `0e4dc063647f42b7775657674fc519294b18b480`) to separate algorithmic distinction from data, execution, organizational, authority and cryptographic independence.
+- Confirmed the Engineering reference oracle uses pairwise reachability equivalence classes and does not call the production Tarjan SCC implementation. It shares the frozen fixture and owner-decision content and runs in the same Engineering CI pipeline; it is not an independent Auditor oracle.
+- Exact source pins on PR #214 HEAD `278aa38a31ed6155bcb47f3ed44b8991a3345506`: 82/82.
+- Required PR Validation #97 / ID `50776646583` / Job `156692333432`: SUCCESS on merge revision `5a5796e`; Python 280/280 and registry 89/89.
+- Coverage analysis identifies tested and untested cases. Gate 5 is PARTIAL; complete original-edge preservation remains NOT_VERIFIED. No unsupported domain semantics were invented.
+- Frozen Master Test Register v0.3.2 remains unchanged. No independent Auditor verdict or Owner acceptance is claimed.
+
+
+## 2026-12-21 — A–Z baseline reconciliation correction
+
+- Corrected the prior progress/handoff interpretation: the operational A–Z ledger contains the imported baseline provenance from private plugin release 0.3.25 (embedded checkpoint 0.3.8).
+- Reconciled the operational ledger against the canonical A–Z registry: 306/306 unique IDs, no missing/extra/duplicate IDs, exact wording mismatches 0.
+- Recomputed current states from the 306 rows: DONE 24; IMPLEMENTED_NOT_VERIFIED 2; BLOCKED 3; NOT_STARTED 277; NOT_APPLICABLE 0.
+- H02 and H03 remain BLOCKED with existing 2026-12-20 transitions. No new state transition occurred in this turn.
+- The historical source-file SHA is carried from prior evidence and was not recomputed in this session; do not claim fresh source-byte verification.
+- Superseding records: Work Package v0.7 and Engineer-to-Auditor Handoff v4.5.
+
+
+## 2026-12-21 — Progress ledger v2.0 and evidence index v1.4
+
+- Successor progress ledger v2.0 and evidence index v1.4 synchronize Run411 exact-code evidence, current PR Validation #99, REPORT-026, handoff v4.5, work package v0.7, oracle-independence matrix v0.1, F-023 live ruleset state, and the corrected A–Z baseline interpretation.
+- A–Z operational ledger: 306/306 canonical IDs, 0 wording mismatches, current state counts 24/2/3/277/0, 148 mapped IDs, no state transition in this turn. Imported baseline source bytes were not re-fetched/rehashed.
+- Archive stream readback verified through sequence 374; current turn archive append is pending in this snapshot.
+- NCVES Level 4 remains BLOCKED / NOT COMPLETE. Independent Auditor verdicts and Owner acceptance remain separate.

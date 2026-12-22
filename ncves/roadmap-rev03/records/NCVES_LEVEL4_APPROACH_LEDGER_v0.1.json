@@ -1,0 +1,3458 @@
+{
+  "ledger_id": "NCVES_LEVEL4_APPROACH_LEDGER",
+  "revision": "0.3",
+  "classification": "NON_NORMATIVE_APPEND_ONLY_ENGINEERING_ATTEMPT_INDEX",
+  "status": "PARTIAL_CI_AUDIT_RECONCILIATION_AND_METADATA_CORRECTION_INDEXED",
+  "append_only": true,
+  "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+  "branch": "engineering/ncves-l4-dep01-oracle-fail-closed-20261220",
+  "baseline_head_before_ledger_commit": "dcb6a933505a6c98ac093fa0703aacbb09eb647b",
+  "created_utc": "2026-12-22T18:00:00Z",
+  "policy": {
+    "stable_ids": "Each indexed attempt receives a stable ID derived from workflow class and immutable run number.",
+    "no_replay": "Do not repeat a failed approach unless new evidence or changed conditions are recorded.",
+    "missing_history": "Unknown legacy fields are explicitly marked NOT_CAPTURED; they are not reconstructed or invented.",
+    "source_of_truth": "The referenced CI failure ledger remains immutable and authoritative for its original run records."
+  },
+  "legacy_sources": [
+    {
+      "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+      "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+      "revision": "0.6",
+      "preflight_attempts": 41,
+      "pr_validation_attempts": 43,
+      "successful_retests": 9
+    }
+  ],
+  "coverage": {
+    "indexed_attempt_count": 89,
+    "preflight_attempts": 41,
+    "pr_validation_attempts": 43,
+    "additional_nonduplicated_successful_retests": 3,
+    "scope": "Legacy CI attempts, one AUDIT-023 evidence reconciliation and one append-only metadata correction; other non-CI engineering hypotheses and experiments remain UNKNOWN.",
+    "non_ci_approaches": 1,
+    "ledger_metadata_corrections": 1
+  },
+  "attempts": [
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00334",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 0
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 334,
+      "run_id": 50603783174,
+      "job_id": 156144412302,
+      "exact_sha": "7c08e644dfc95cd243ed170eb4685fe7586b8f17",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "7c08e644dfc95cd243ed170eb4685fe7586b8f17",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "BASELINE_ORACLE_DEFECT_REPRODUCED_AND_STALE_MANIFEST_TEST_REFERENCE",
+        "details": null
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50603783174",
+        "artifact_id": 17357215770,
+        "artifact_sha256": "522b72898b86354bcfdc5ef8605f434047cf52ad4747aba5f78f645b7c70d555",
+        "artifact_verified_from_download": true
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00336",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 1
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 336,
+      "run_id": 50604908871,
+      "job_id": 156147963220,
+      "exact_sha": "d9c44c1f5cde28032fdd5f53277cd8332ba78b1d",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "d9c44c1f5cde28032fdd5f53277cd8332ba78b1d",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "TEST_HARNESS_GIT_BLOB_PREIMAGE_SEPARATOR_BUG",
+        "details": null
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50604908871",
+        "artifact_id": 17356982791,
+        "artifact_sha256": "75234f1fa8fde012f6478702a964958776ead93218269795b27b5c5fece56694",
+        "artifact_verified_from_download": true
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00337",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 2
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 337,
+      "run_id": 50604971951,
+      "job_id": 156148144607,
+      "exact_sha": "d43525f5fbae3b53bf74f76226cdbdb2f727087a",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "d43525f5fbae3b53bf74f76226cdbdb2f727087a",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "SAME_TEST_HARNESS_GIT_BLOB_PREIMAGE_SEPARATOR_BUG",
+        "details": null
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50604971951",
+        "artifact_id": 17357586668,
+        "artifact_sha256": "3815268040a780b27bd42f403972f4e3d8003ddfda106e6fd89500c8a2f382c1",
+        "artifact_verified_from_download": true
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00338",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 3
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 338,
+      "run_id": 50605090077,
+      "job_id": 156148513634,
+      "exact_sha": "569c8df032d4c28c986dcd7c859a7d589244c186",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "569c8df032d4c28c986dcd7c859a7d589244c186",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "STALE_DEP01_FIXTURE_PAYLOAD_SHA256_IN_DISPOSITION_READINESS_AND_CI_RECORD",
+        "details": null
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50605090077",
+        "artifact_id": 17357745788,
+        "artifact_sha256": "4b6c30c4e3efcf33da52a435f706097a3b555f6cfbc9e1285e64e83b9c5cd9b5",
+        "artifact_verified_from_download": true
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00339",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 4
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 339,
+      "run_id": 50605217921,
+      "job_id": 156148910259,
+      "exact_sha": "26f7f8ec05a4afd118e6dff9dfdc51c8621790cc",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "26f7f8ec05a4afd118e6dff9dfdc51c8621790cc",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "REGRESSION_READ_OLDER_REGISTER_REVISIONS_INSTEAD_OF_SUCCESSORS",
+        "details": null
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50605217921",
+        "artifact_id": 17356994781,
+        "artifact_sha256": "926d737898e1ec00fe61c329ecf05201a0a1dcfc7ea086501c3247c3a362046e",
+        "artifact_verified_from_download": true
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00340",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 5
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 340,
+      "run_id": 50605275937,
+      "job_id": 156149088802,
+      "exact_sha": "d2126ae0994ff825cf76ac656a67fce084e8ef65",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "d2126ae0994ff825cf76ac656a67fce084e8ef65",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "REPOSITORY_RELATIVE_PATH_RESOLVED_TWICE_IN_TEST",
+        "details": null
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50605275937",
+        "artifact_id": 17356524814,
+        "artifact_sha256": "97738b93ca1e8dc295bcfd9b1b3376b7c71995bf1236bc038d8e8380f3632018",
+        "artifact_verified_from_download": true
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00341",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 6
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 341,
+      "run_id": 50605377488,
+      "job_id": 156149406430,
+      "exact_sha": "6fd699f9bba993592d644a7fe2432408924ae256",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "6fd699f9bba993592d644a7fe2432408924ae256",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "SAME_PREVIOUS_MANIFEST_PATH_RESOLUTION_BUG",
+        "details": null
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50605377488",
+        "artifact_id": 17357910674,
+        "artifact_sha256": "d2d3e7b1639bd9df095764eadeaa535e1dabcfae9a1526239c059e0c82d92961",
+        "artifact_verified_from_download": true
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00343",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 7
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 343,
+      "run_id": 50729571128,
+      "job_id": null,
+      "exact_sha": "3665eb351f59788f30c00bec52af7c040197613f",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "3665eb351f59788f30c00bec52af7c040197613f",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "DEP01_OBSERVATION_CONTRACT_AND_ACTIVE_MANIFEST_REFERENCE_MISMATCH",
+        "details": null
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50729571128",
+        "artifact_id": 17407733101,
+        "artifact_sha256": "sha256:9211ed9aadbefb2ea2b3ce560759fd090d757efd17e7df2ce1e5bc01d7373440",
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00345",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 8
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 345,
+      "run_id": 50729816791,
+      "job_id": null,
+      "exact_sha": "3d98220aca187b5481ae9d67e8f5f7d3539820af",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "3d98220aca187b5481ae9d67e8f5f7d3539820af",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "DEP01_ORACLE_OBSERVED_EDGE_ID_ASSERTION_AND_MUTATION_TEST_EXPECTATION_MISMATCH",
+        "details": null
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50729816791",
+        "artifact_id": 17407559303,
+        "artifact_sha256": "sha256:8063c970dcc1a6823f6a2626df5c54429ea8941f165de5622efb701f6698a230",
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00346",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 9
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 346,
+      "run_id": 50729968926,
+      "job_id": null,
+      "exact_sha": "a7285bc092eea2a318f5c6ccf8801f9f8ca5d3ea",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "a7285bc092eea2a318f5c6ccf8801f9f8ca5d3ea",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "DEP01_FUNCTIONAL_RUNNER_TEST_DOUBLE_AND_METADATA_ASSERTION_MISMATCH",
+        "details": null
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50729968926",
+        "artifact_id": 17407344280,
+        "artifact_sha256": "sha256:97fe5b89cfb6a3962df37753d1c50c43f897638a476e569cc69acf3bad241be2",
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00347",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 10
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 347,
+      "run_id": 50730083115,
+      "job_id": null,
+      "exact_sha": "c021a9e0b0ab27a3c6a2d2e5d565021e7ae4f4c3",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "c021a9e0b0ab27a3c6a2d2e5d565021e7ae4f4c3",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "LEVEL2_REPLAY_STILL_COMPARED_UNOBSERVABLE_DEP01_ORIGINAL_EDGE_FIELDS; 249_OF_250_REPLAY",
+        "details": null
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50730083115",
+        "artifact_id": 17408405720,
+        "artifact_sha256": "sha256:31a584ea706c4ac551c43a9205e2801c7ce188e4ad884e48200db350f3aa2ef9",
+        "artifact_verified_from_download": true
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00348",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 11
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 348,
+      "run_id": 50730279781,
+      "job_id": null,
+      "exact_sha": "cc6a74ca6f503784ea3ae7c2fe094bb3b83da0fd",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "cc6a74ca6f503784ea3ae7c2fe094bb3b83da0fd",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "SOURCE_PIN_COUNT_ASSERTION_STALE_78_VS_79",
+        "details": null
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50730279781",
+        "artifact_id": 17408540392,
+        "artifact_sha256": "sha256:01f4a9de9b854cda79b2e6e16c8394e8a4206ab202227686c904cd31694a7767",
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00349",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 12
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 349,
+      "run_id": 50730401717,
+      "job_id": null,
+      "exact_sha": "abd4972341e80106420b54d06b465aa08d2482c5",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "abd4972341e80106420b54d06b465aa08d2482c5",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "DUPLICATE_LEVEL2_VERIFIER_SOURCE_PIN_MISMATCH",
+        "details": null
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50730401717",
+        "artifact_id": 17407993544,
+        "artifact_sha256": "sha256:a11b3eb8a896d2b22ed9697c0e4309bb736294257899b67b9ea7d0200e3714cb",
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00353",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 13
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 353,
+      "run_id": 50740552158,
+      "job_id": null,
+      "exact_sha": "54af34806a23d0c00d4039539a6dc8e236ff2caa",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "54af34806a23d0c00d4039539a6dc8e236ff2caa",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "DEP01_REGRESSION_TEST_SOURCE_PIN_MISMATCH",
+        "details": "Manifest v2.77 pinned test_dep01_independent_oracle.py to 7ae9a125...; actual new test blob was aa601e16992aca2da3fd2c864e12013d889daecf."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50740552158",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00354",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 14
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 354,
+      "run_id": 50740751499,
+      "job_id": null,
+      "exact_sha": "9938452234a7403eba266459a3512ebc84e1dee5",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "9938452234a7403eba266459a3512ebc84e1dee5",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "TEST_FIXTURE_AUTHORITY_ACTIVE_MANIFEST_REFERENCE_MISMATCH",
+        "details": "test_fixture_authority.py retained v2.77 active-manifest references and old functional-test pin; corrected in manifest v2.79."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50740751499",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00407",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 15
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 407,
+      "run_id": 50749635052,
+      "job_id": 156603347623,
+      "exact_sha": "edd2c55c47852b96abdb9c5041f0f65fb2f063e3",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "edd2c55c47852b96abdb9c5041f0f65fb2f063e3",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "MANIFEST_SCHEMA_SYNTAX_ERROR",
+        "details": "Python syntax error: missing comma after the new binding schema definition."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50749635052",
+        "artifact_id": 17415896864,
+        "artifact_sha256": "sha256:57bcb2f7d5aac2d778a8a1454ea00c7a25852946c20d627ef41bc7dc4071a9e1",
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00408",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 16
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 408,
+      "run_id": 50749814211,
+      "job_id": 156603920484,
+      "exact_sha": "f60da48493a33f889a35d9f4f82d5a780ae504de",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "f60da48493a33f889a35d9f4f82d5a780ae504de",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "DEP01_TEST_BINDING_MISSING_EXECUTION_SCOPE",
+        "details": "test_dep01_observation_is_persisted_without_claiming_an_oracle_verdict failed because its DEP-01 binding omitted required GRAPH_PROJECTION_ONLY scope."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50749814211",
+        "artifact_id": 17416165826,
+        "artifact_sha256": "sha256:4c473054848e48ba7bc96b67b9822fae6b0f4933a7d1517c2f50ea0cb3807035",
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00409",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 17
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 409,
+      "run_id": 50750000702,
+      "job_id": 156604513980,
+      "exact_sha": "2a44df7ec3f7569d9631297300c9e673483253d4",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "2a44df7ec3f7569d9631297300c9e673483253d4",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "NEGATIVE_SCOPE_TEST_FIXTURE_ERROR",
+        "details": "test_missing_dep01_manifest_scope_blocks_before_adapter_execution accidentally supplied GRAPH_PROJECTION_ONLY; the negative fixture was corrected to omit the field."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50750000702",
+        "artifact_id": 17416350919,
+        "artifact_sha256": "sha256:c2ba789ef16dc934de70c98ab7381ff460556fa71e161623e855ac63464564f3",
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00410",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 18
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 410,
+      "run_id": 50750162898,
+      "job_id": 156605035354,
+      "exact_sha": "8e97cbf2bb955c4ced2886bfd512052b4928a17f",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "8e97cbf2bb955c4ced2886bfd512052b4928a17f",
+        "manifest_revision": "2.93"
+      },
+      "result": "success",
+      "reason_for_failure": null,
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50750162898",
+        "artifact_id": 17415208652,
+        "artifact_sha256": "sha256:df4cd33d0f0f4d79d3d532abf134e7eeb88816c9b7782eafe8dc71fb139db5b8",
+        "artifact_verified_from_download": true
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "SUCCESS",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00411",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 19
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 411,
+      "run_id": 50750970875,
+      "job_id": 156607604794,
+      "exact_sha": "51ed50d841963978d61bc2e90d7b9e4673b4b9fc",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "51ed50d841963978d61bc2e90d7b9e4673b4b9fc",
+        "manifest_revision": "2.94"
+      },
+      "result": "success",
+      "reason_for_failure": null,
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50750970875",
+        "artifact_id": 17416910051,
+        "artifact_sha256": "sha256:623d2e41d920ba4298c84b3f6397d74a4755319e42137f9a837097fcad6fc75a",
+        "artifact_verified_from_download": true
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "SUCCESS",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00412",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 20
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 412,
+      "run_id": 50787886061,
+      "job_id": 156730450247,
+      "exact_sha": "f410214beb2a12acc206c228912a35bbf679508b",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "f410214beb2a12acc206c228912a35bbf679508b",
+        "manifest_revision": "2.94"
+      },
+      "result": "success",
+      "reason_for_failure": null,
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50787886061",
+        "artifact_id": 17430699385,
+        "artifact_sha256": "sha256:29745593b7a6179c065236b07d7f59e7cebd54146be5bd49d8442eca69e86403",
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "SUCCESS",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00413",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 21
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 413,
+      "run_id": 50789188049,
+      "job_id": 156734830475,
+      "exact_sha": "aa13df8c24aba80ba58f4ffbb501ae4089b08cf4",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "aa13df8c24aba80ba58f4ffbb501ae4089b08cf4",
+        "manifest_revision": "2.95"
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "DEP01_SCOPE_EXPANSION_STALE_REGRESSION_GATES",
+        "details": "Eight Python regression failures after DEP-01 scope expansion: stale NOT_VERIFIED assertions, runner guard, fixture-authority manifest reference and source-pin reconciliation."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50789188049",
+        "artifact_id": 17432294194,
+        "artifact_sha256": "sha256:9bfc1166c2a70ba93d51a1d9bafeb4847005186ede45f9dcbb4284b63defdf00",
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00414",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 22
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 414,
+      "run_id": 50789759593,
+      "job_id": 156736737655,
+      "exact_sha": "3906677bd0743c2e5f6abd4059bd348e1db7a41d",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "3906677bd0743c2e5f6abd4059bd348e1db7a41d",
+        "manifest_revision": "2.96"
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "STALE_DEP01_TEST_AND_FIXTURE_AUTHORITY_REFERENCES",
+        "details": "Three regression failures and one error remained: stale DEP-01 test assertions, fixture-authority manifest pin reference and dependent crosswalk source pin."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50789759593",
+        "artifact_id": 17432562458,
+        "artifact_sha256": "sha256:0a709c822a05a795389ce10d9125b57be1485043c2f85aae81233b6436575246",
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00415",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 23
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 415,
+      "run_id": 50789990601,
+      "job_id": 156737510711,
+      "exact_sha": "aec2958e3b63c8a79b8c55f1763bbcd12a54a627",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "aec2958e3b63c8a79b8c55f1763bbcd12a54a627",
+        "manifest_revision": "2.97"
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "RUNNER_STUB_NEGATIVE_TEST_AND_SOURCE_PIN_COUNT",
+        "details": "Two regression failures and one error: DEP-01 fake adapter did not satisfy the new return-boundary gate, a deliberately dropped edge was expected to be preserved, and the active source-pin count was stale."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50789990601",
+        "artifact_id": 17432343138,
+        "artifact_sha256": "sha256:59bc50eb78c7d539047053479e54ed475bd4fc30717ed4987a0a1340ece3d91d",
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00416",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 24
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 416,
+      "run_id": 50790216989,
+      "job_id": 156738267292,
+      "exact_sha": "89a63ecdd0524eeac5fecc92ff88d6e79adec857",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "89a63ecdd0524eeac5fecc92ff88d6e79adec857",
+        "manifest_revision": "2.98"
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "LEVEL2_DEP01_PRESERVATION_GATE_STALE",
+        "details": "249/250 Level-2 replay cases passed; the remaining DEP-01 Level-2 gate still required the obsolete NOT_VERIFIED state. A dedicated return-boundary validator and regression test were added."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50790216989",
+        "artifact_id": 17433420982,
+        "artifact_sha256": "sha256:6d9fc63191b967c2f8928c5d0bc80e9e778b25f411a592ac41ffd6e2401e98d0",
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00417",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 25
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 417,
+      "run_id": 50790721505,
+      "job_id": 156739999096,
+      "exact_sha": "ba5d18c079c405920a242b22c1a7cc75abaf8127",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "ba5d18c079c405920a242b22c1a7cc75abaf8127",
+        "manifest_revision": "2.99"
+      },
+      "result": "success",
+      "reason_for_failure": null,
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50790721505",
+        "artifact_id": 17433880007,
+        "artifact_sha256": "sha256:84ef79d5d0c0cc84c748b7916a920890cf7cb8bdf45b51901d62fbaa02f9f66d",
+        "artifact_verified_from_download": true
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "SUCCESS",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00484",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 26
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 484,
+      "run_id": 50996331894,
+      "job_id": null,
+      "exact_sha": "98901f57c05d018ac09a0fcc9310c2eed3d838de",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "98901f57c05d018ac09a0fcc9310c2eed3d838de",
+        "manifest_revision": "4.18"
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "STALE_WORKFLOW_SOURCE_PIN_AND_TERMINAL_NEWLINE_FIXTURE_ASSUMPTION",
+        "details": "Workflow source pin and Level-4 gate pin did not match the workflow blob; the obligation adapter newline sentinel test still assumed the old source artifact had a terminal newline."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50996331894",
+        "artifact_id": 17520937793,
+        "artifact_sha256": "sha256:b1efdddbc7e35284d6a1f3da1a5773fe6b9b8bdaab0939b081c97c4c94786f9e",
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00485",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 27
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 485,
+      "run_id": 50996793813,
+      "job_id": null,
+      "exact_sha": "d86636814f61f7aff421a6e14edb2ca4843d7832",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "d86636814f61f7aff421a6e14edb2ca4843d7832",
+        "manifest_revision": "4.19"
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "SOURCE_PIN_COUNT_ASSERTION_STALE_88_VS_89",
+        "details": "Manifest contained 89 source pins while the regression inventory assertion expected 88."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50996793813",
+        "artifact_id": 17521475265,
+        "artifact_sha256": "sha256:ca1c48a3a95a373146edf7b3632aae59cf90051ef80b2738236e3e288c3ecbcb",
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00486",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 28
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 486,
+      "run_id": 50997062748,
+      "job_id": null,
+      "exact_sha": "e49b6670cd91af257854a68dde26a2f8600000ec",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "e49b6670cd91af257854a68dde26a2f8600000ec",
+        "manifest_revision": "4.20"
+      },
+      "result": "success",
+      "reason_for_failure": null,
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50997062748",
+        "artifact_id": 17521525474,
+        "artifact_sha256": "sha256:bb54e0755bd70b5b409b5ddea5a8f586f5e59c90fd6fed7baed2cc7433f78590",
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "SUCCESS",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00487",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 29
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 487,
+      "run_id": 50998215697,
+      "job_id": null,
+      "exact_sha": "f0b904d53bbee9343b789a1353cf68412056b946",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "f0b904d53bbee9343b789a1353cf68412056b946",
+        "manifest_revision": "4.21"
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "REGRESSION_PIN_GROUP_AND_OBLIGATION_DISPOSITION_ASSERTIONS_STALE",
+        "details": "test_functional_runner.py was mistakenly duplicated into implementation pins instead of updating its regression pin; the obligation adapter test expected SUT_EXECUTED rather than EXECUTED_PENDING_INDEPENDENT_ORACLE; pin count assertion was also stale."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50998215697",
+        "artifact_id": 17521468101,
+        "artifact_sha256": "sha256:84f0cf0bc4cb540429c5239c6917af965ad0b5cbbb8a2d0ab80db9cdeac7509e",
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00488",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 30
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 488,
+      "run_id": 50998354743,
+      "job_id": null,
+      "exact_sha": "46fea800f2854d18afc182e7e784450afe62f35a",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "46fea800f2854d18afc182e7e784450afe62f35a",
+        "manifest_revision": "4.22"
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "REGRESSION_PIN_GROUP_AND_OBLIGATION_DISPOSITION_ASSERTIONS_STALE",
+        "details": "Successor retained the same source-pin grouping and obligation disposition assertion defects; corrected in v4.23."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50998354743",
+        "artifact_id": 17521955791,
+        "artifact_sha256": "sha256:f53d1e03181565627c30fc43b3f1ec71bdc0e25e69d51aab92668db1957a0dbc",
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00489",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 31
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 489,
+      "run_id": 50998544427,
+      "job_id": null,
+      "exact_sha": "8593a51a6c1ac1083cacb59e24a6ac718e1f4047",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "8593a51a6c1ac1083cacb59e24a6ac718e1f4047",
+        "manifest_revision": "4.23"
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "PREDECESSOR_MANIFEST_BLOB_PIN_STALE",
+        "details": "Level-4 acceptance gate compared against an outdated predecessor manifest blob SHA."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50998544427",
+        "artifact_id": 17520793183,
+        "artifact_sha256": "sha256:f23955eb67e89ce1a218baff4361dd7ca370c0d004f701163cace97d776a3aaa",
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00490",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 32
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 490,
+      "run_id": 50998773240,
+      "job_id": null,
+      "exact_sha": "78b5017d63202fe482120563f5156f3f79127e5a",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "78b5017d63202fe482120563f5156f3f79127e5a",
+        "manifest_revision": "4.24"
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "PREDECESSOR_MANIFEST_BLOB_PIN_STALE",
+        "details": "Level-4 gate retained the older predecessor hash; corrected in v4.25/v4.26 succession."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50998773240",
+        "artifact_id": 17521724180,
+        "artifact_sha256": "sha256:bb991f25310773be2dc3ae72c411f17e4b1febe1e252f10a0c67675a70111b97",
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00491",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 33
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 491,
+      "run_id": 50999066354,
+      "job_id": null,
+      "exact_sha": "7eb6ccfd370e8cb418631e0859bba7d37fe15832",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "7eb6ccfd370e8cb418631e0859bba7d37fe15832",
+        "manifest_revision": "4.25"
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "PREDECESSOR_MANIFEST_BLOB_PIN_STALE",
+        "details": "Exact predecessor blob literal remained stale while principle adapter was aligned to atomization v0.4."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50999066354",
+        "artifact_id": 17521936530,
+        "artifact_sha256": "sha256:7c59b512c59a4f8a8bec3251f94cc31a0156b8b5103783de9410ab6238a7d6df",
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00492",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 34
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 492,
+      "run_id": 50999241243,
+      "job_id": null,
+      "exact_sha": "11af0b092d3f77e77582f63cc36c885ac7ce94d5",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "11af0b092d3f77e77582f63cc36c885ac7ce94d5",
+        "manifest_revision": "4.26"
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "OPTIONAL_REGISTER_FIELD_ASSUMED_REQUIRED",
+        "details": "Level-4 test required independence_boundary on every record, but the frozen register only defines that optional field for selected families."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50999241243",
+        "artifact_id": 17522215886,
+        "artifact_sha256": "sha256:a37ea97fe456c87418db9160b83f5d1805bef4c84829113cc2462d4ea6c71752",
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00493",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 35
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 493,
+      "run_id": 50999514237,
+      "job_id": null,
+      "exact_sha": "a21e2f8611f8945c93d79724f9e65ebb305e1495",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "a21e2f8611f8945c93d79724f9e65ebb305e1495",
+        "manifest_revision": "4.27"
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "PREDECESSOR_MANIFEST_BLOB_PIN_STALE",
+        "details": "Level-4 gate pointed to the correct predecessor path but retained an obsolete predecessor blob SHA."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50999514237",
+        "artifact_id": 17522805493,
+        "artifact_sha256": "sha256:4e25b6e0525cf85942463bc4a41d5cd86f1ce8bd844533e55872e51b02daed63",
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00494",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 36
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 494,
+      "run_id": 50999758108,
+      "job_id": null,
+      "exact_sha": "697b605e9c3ce91116a079f936f6d05f230c5e32",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "697b605e9c3ce91116a079f936f6d05f230c5e32",
+        "manifest_revision": "4.28"
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "ACTIVE_MANIFEST_REVISION_LITERAL_STALE",
+        "details": "Level-4 gate still asserted revision 4.22 after the manifest successor chain had advanced."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50999758108",
+        "artifact_id": 17520954530,
+        "artifact_sha256": "sha256:97dc08783cdc170083b72ce50d6889f635661f2846a19f1ba70a556a1fdfe4c1",
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00495",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 37
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 495,
+      "run_id": 51000035679,
+      "job_id": null,
+      "exact_sha": "41397a7f6cd68b459ed244d003801c1917b483aa",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "41397a7f6cd68b459ed244d003801c1917b483aa",
+        "manifest_revision": "4.29"
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "ZERO_COUNT_EXECUTION_CLASS_DROPPED_FROM_CLASS_VALIDATION",
+        "details": "SOURCE_CAPTURE_ONLY correctly reached zero, but the Counter omitted the zero-valued class key and the runner falsely rejected the manifest counts."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51000035679",
+        "artifact_id": 17522207785,
+        "artifact_sha256": "sha256:6006ae5926211b4e9b8737b076dd18a4f17bc536517fb915cbb9c4582c6bd150",
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00496",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 38
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 496,
+      "run_id": 51000520741,
+      "job_id": null,
+      "exact_sha": "177146b82df455680017681d6fd5a81ddaf764e9",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "177146b82df455680017681d6fd5a81ddaf764e9",
+        "manifest_revision": "4.30"
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "LEVEL2_VERIFIER_DUPLICATE_SOURCE_PIN_STALE",
+        "details": "The updated Level-2 verifier was pinned in execution configuration but its duplicate implementation-source pin remained stale."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51000520741",
+        "artifact_id": 17522702307,
+        "artifact_sha256": "sha256:f1c1b66abe81081170f91ab7fffd6606bfaf2107f9c5babdc7a79d76da3e562f",
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00497",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 39
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 497,
+      "run_id": 51001095742,
+      "job_id": null,
+      "exact_sha": "02673edf878a1f291dae9a0927cb9b2053e18088",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "02673edf878a1f291dae9a0927cb9b2053e18088",
+        "manifest_revision": "4.31"
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "LEVEL2_VERIFIER_DUPLICATE_SOURCE_PIN_STALE",
+        "details": "The implementation and execution-configuration source-pin entries for verify_level2_artifact_replay.py were not synchronized to the same exact blob."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51001095742",
+        "artifact_id": 17523510072,
+        "artifact_sha256": "sha256:8e4b005ebf9288bc052b13841b1c897a54e709fd7eaec4f538fdd5cfc3937a64",
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PREFLIGHT-00498",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "preflight_attempts",
+        "index": 40
+      },
+      "approach_type": "CI_PREFLIGHT",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 498,
+      "run_id": 51001412720,
+      "job_id": null,
+      "exact_sha": "c5827fb54616499e3df2e313fd6ab837abffa7ab",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "c5827fb54616499e3df2e313fd6ab837abffa7ab",
+        "manifest_revision": "4.32"
+      },
+      "result": "success",
+      "reason_for_failure": null,
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51001412720",
+        "artifact_id": 17522108535,
+        "artifact_sha256": "sha256:80a639c003f33ab8b98d31e0f285a5023c7a69ac52b88b03f314cab1323d1f01",
+        "artifact_verified_from_download": true
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "SUCCESS",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00039",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 0
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 39,
+      "run_id": 50603787613,
+      "job_id": 156144425376,
+      "exact_sha": "7c08e644dfc95cd243ed170eb4685fe7586b8f17",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "7c08e644dfc95cd243ed170eb4685fe7586b8f17",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "BASELINE_ORACLE_AND_MANIFEST_TEST_FAILURE",
+        "details": null
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50603787613",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00042",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 1
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 42,
+      "run_id": 50604913821,
+      "job_id": 156147976522,
+      "exact_sha": "d9c44c1f5cde28032fdd5f53277cd8332ba78b1d",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "d9c44c1f5cde28032fdd5f53277cd8332ba78b1d",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "TEST_HARNESS_GIT_BLOB_PREIMAGE_SEPARATOR_BUG",
+        "details": null
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50604913821",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00043",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 2
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 43,
+      "run_id": 50604978156,
+      "job_id": 156148161309,
+      "exact_sha": "d43525f5fbae3b53bf74f76226cdbdb2f727087a",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "d43525f5fbae3b53bf74f76226cdbdb2f727087a",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "TEST_HARNESS_GIT_BLOB_PREIMAGE_SEPARATOR_BUG",
+        "details": null
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50604978156",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00044",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 3
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 44,
+      "run_id": 50605095610,
+      "job_id": 156148530738,
+      "exact_sha": "569c8df032d4c28c986dcd7c859a7d589244c186",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "569c8df032d4c28c986dcd7c859a7d589244c186",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "STALE_DEP01_FIXTURE_PAYLOAD_SHA256",
+        "details": null
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50605095610",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00045",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 4
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 45,
+      "run_id": 50605223312,
+      "job_id": 156148927059,
+      "exact_sha": "26f7f8ec05a4afd118e6dff9dfdc51c8621790cc",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "26f7f8ec05a4afd118e6dff9dfdc51c8621790cc",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "REGRESSION_READ_OLDER_REGISTER_REVISIONS",
+        "details": null
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50605223312",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00046",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 5
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 46,
+      "run_id": 50605281470,
+      "job_id": 156149105893,
+      "exact_sha": "d2126ae0994ff825cf76ac656a67fce084e8ef65",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "d2126ae0994ff825cf76ac656a67fce084e8ef65",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "REPOSITORY_RELATIVE_PATH_RESOLUTION_BUG",
+        "details": null
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50605281470",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00047",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 6
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 47,
+      "run_id": 50605384202,
+      "job_id": 156149426369,
+      "exact_sha": "6fd699f9bba993592d644a7fe2432408924ae256",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "6fd699f9bba993592d644a7fe2432408924ae256",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "REPOSITORY_RELATIVE_PATH_RESOLUTION_BUG",
+        "details": null
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50605384202",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00056",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 7
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 56,
+      "run_id": 50729575838,
+      "job_id": null,
+      "exact_sha": "3665eb351f59788f30c00bec52af7c040197613f",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "3665eb351f59788f30c00bec52af7c040197613f",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "DEP01_OBSERVATION_CONTRACT_REGRESSION",
+        "details": null
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50729575838",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00058",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 8
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 58,
+      "run_id": 50729822142,
+      "job_id": null,
+      "exact_sha": "3d98220aca187b5481ae9d67e8f5f7d3539820af",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "3d98220aca187b5481ae9d67e8f5f7d3539820af",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "DEP01_ORACLE_AND_TEST_EXPECTATION_REGRESSION",
+        "details": null
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50729822142",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00059",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 9
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 59,
+      "run_id": 50729975714,
+      "job_id": null,
+      "exact_sha": "a7285bc092eea2a318f5c6ccf8801f9f8ca5d3ea",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "a7285bc092eea2a318f5c6ccf8801f9f8ca5d3ea",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "DEP01_FUNCTIONAL_RUNNER_AND_METADATA_ASSERTION_REGRESSION",
+        "details": null
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50729975714",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00060",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 10
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 60,
+      "run_id": 50730088074,
+      "job_id": null,
+      "exact_sha": "c021a9e0b0ab27a3c6a2d2e5d565021e7ae4f4c3",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "c021a9e0b0ab27a3c6a2d2e5d565021e7ae4f4c3",
+        "manifest_revision": null
+      },
+      "result": "success",
+      "reason_for_failure": null,
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50730088074",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "SUCCESS",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00061",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 11
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 61,
+      "run_id": 50730285504,
+      "job_id": null,
+      "exact_sha": "cc6a74ca6f503784ea3ae7c2fe094bb3b83da0fd",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "cc6a74ca6f503784ea3ae7c2fe094bb3b83da0fd",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "SOURCE_PIN_COUNT_ASSERTION_STALE",
+        "details": null
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50730285504",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00062",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 12
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 62,
+      "run_id": 50730405979,
+      "job_id": null,
+      "exact_sha": "abd4972341e80106420b54d06b465aa08d2482c5",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "abd4972341e80106420b54d06b465aa08d2482c5",
+        "manifest_revision": null
+      },
+      "result": "success",
+      "reason_for_failure": null,
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50730405979",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "SUCCESS",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00063",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 13
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 63,
+      "run_id": 50730497824,
+      "job_id": null,
+      "exact_sha": "04a165ea79d6bdd89aebdabe43afabd5579815a1",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "04a165ea79d6bdd89aebdabe43afabd5579815a1",
+        "manifest_revision": null
+      },
+      "result": "success",
+      "reason_for_failure": null,
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50730497824",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "SUCCESS",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00064",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 14
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 64,
+      "run_id": 50731091303,
+      "job_id": null,
+      "exact_sha": "fb3a558af03ed4d80b0bc3c6aad95df48b82ea10",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "fb3a558af03ed4d80b0bc3c6aad95df48b82ea10",
+        "manifest_revision": null
+      },
+      "result": "success",
+      "reason_for_failure": null,
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50731091303",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "SUCCESS",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00068",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 15
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 68,
+      "run_id": 50740957361,
+      "job_id": null,
+      "exact_sha": "9daffee4bc2ecd60472fb9634619a36dc0a136f2",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "9daffee4bc2ecd60472fb9634619a36dc0a136f2",
+        "manifest_revision": null
+      },
+      "result": "success",
+      "reason_for_failure": null,
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50740957361",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "SUCCESS",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00090",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 16
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 90,
+      "run_id": 50749642280,
+      "job_id": 156603369249,
+      "exact_sha": "edd2c55c47852b96abdb9c5041f0f65fb2f063e3",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "edd2c55c47852b96abdb9c5041f0f65fb2f063e3",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "MANIFEST_SCHEMA_SYNTAX_ERROR",
+        "details": "PR merge-ref validation reproduced the manifest schema syntax error."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50749642280",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00091",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 17
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 91,
+      "run_id": 50749821211,
+      "job_id": 156603942376,
+      "exact_sha": "f60da48493a33f889a35d9f4f82d5a780ae504de",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "f60da48493a33f889a35d9f4f82d5a780ae504de",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "DEP01_TEST_BINDING_MISSING_EXECUTION_SCOPE",
+        "details": "PR validation failed test_dep01_observation_is_persisted_without_claiming_an_oracle_verdict."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50749821211",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00092",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 18
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 92,
+      "run_id": 50750007281,
+      "job_id": 156604535235,
+      "exact_sha": "2a44df7ec3f7569d9631297300c9e673483253d4",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "2a44df7ec3f7569d9631297300c9e673483253d4",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "NEGATIVE_SCOPE_TEST_FIXTURE_ERROR",
+        "details": "PR validation failed because the negative scope test fixture supplied the scope it intended to omit."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50750007281",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00093",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 19
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 93,
+      "run_id": 50750168938,
+      "job_id": 156605055664,
+      "exact_sha": "8e97cbf2bb955c4ced2886bfd512052b4928a17f",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "8e97cbf2bb955c4ced2886bfd512052b4928a17f",
+        "manifest_revision": "2.93"
+      },
+      "result": "success",
+      "reason_for_failure": null,
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50750168938",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "SUCCESS",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00094",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 20
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 94,
+      "run_id": 50750977288,
+      "job_id": 156607624458,
+      "exact_sha": "51ed50d841963978d61bc2e90d7b9e4673b4b9fc",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "51ed50d841963978d61bc2e90d7b9e4673b4b9fc",
+        "manifest_revision": "2.94"
+      },
+      "result": "success",
+      "reason_for_failure": null,
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50750977288",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "SUCCESS",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00100",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 21
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 100,
+      "run_id": 50780328599,
+      "job_id": 156704777333,
+      "exact_sha": "64d08c4b9f89d1777c4b787b29910c3fa43925be",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "64d08c4b9f89d1777c4b787b29910c3fa43925be",
+        "manifest_revision": null
+      },
+      "result": "success",
+      "reason_for_failure": null,
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50780328599",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "SUCCESS",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00101",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 22
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 101,
+      "run_id": 50787893151,
+      "job_id": 156730473674,
+      "exact_sha": "f410214beb2a12acc206c228912a35bbf679508b",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "f410214beb2a12acc206c228912a35bbf679508b",
+        "manifest_revision": null
+      },
+      "result": "success",
+      "reason_for_failure": null,
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50787893151",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "SUCCESS",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00102",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 23
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 102,
+      "run_id": 50789194848,
+      "job_id": 156734854175,
+      "exact_sha": "aa13df8c24aba80ba58f4ffbb501ae4089b08cf4",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "aa13df8c24aba80ba58f4ffbb501ae4089b08cf4",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "STALE_DEP01_SCOPE_AND_PRESERVATION_ASSERTIONS",
+        "details": "Required PR validation reproduced stale DEP-01 scope and original-edge expectations."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50789194848",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00103",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 24
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 103,
+      "run_id": 50789767613,
+      "job_id": 156736763826,
+      "exact_sha": "3906677bd0743c2e5f6abd4059bd348e1db7a41d",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "3906677bd0743c2e5f6abd4059bd348e1db7a41d",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "STALE_DEP01_TEST_AND_CROSSWALK_PINS",
+        "details": "Required PR validation reproduced stale DEP-01 tests and AC crosswalk source identity."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50789767613",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00104",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 25
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 104,
+      "run_id": 50789999187,
+      "job_id": 156737540036,
+      "exact_sha": "aec2958e3b63c8a79b8c55f1763bbcd12a54a627",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "aec2958e3b63c8a79b8c55f1763bbcd12a54a627",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "RUNNER_STUB_AND_SOURCE_PIN_COUNT_MISMATCH",
+        "details": "Required PR validation reproduced the stale fake adapter contract and source-pin count."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50789999187",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00105",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 26
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 105,
+      "run_id": 50790226871,
+      "job_id": 156738300862,
+      "exact_sha": "89a63ecdd0524eeac5fecc92ff88d6e79adec857",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "89a63ecdd0524eeac5fecc92ff88d6e79adec857",
+        "manifest_revision": null
+      },
+      "result": "success",
+      "reason_for_failure": null,
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50790226871",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "SUCCESS",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00106",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 27
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 106,
+      "run_id": 50790728980,
+      "job_id": 156740023885,
+      "exact_sha": "ba5d18c079c405920a242b22c1a7cc75abaf8127",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "ba5d18c079c405920a242b22c1a7cc75abaf8127",
+        "manifest_revision": null
+      },
+      "result": "success",
+      "reason_for_failure": null,
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50790728980",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "SUCCESS",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00170",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 28
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 170,
+      "run_id": 50996339910,
+      "job_id": null,
+      "exact_sha": "98901f57c05d018ac09a0fcc9310c2eed3d838de",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "98901f57c05d018ac09a0fcc9310c2eed3d838de",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "STALE_WORKFLOW_SOURCE_PIN_AND_TERMINAL_NEWLINE_FIXTURE_ASSUMPTION",
+        "details": "PR-head validation exposed STALE_WORKFLOW_SOURCE_PIN_AND_TERMINAL_NEWLINE_FIXTURE_ASSUMPTION; the same failure is preserved in the matching push preflight attempt."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50996339910",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00171",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 29
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 171,
+      "run_id": 50996801007,
+      "job_id": null,
+      "exact_sha": "d86636814f61f7aff421a6e14edb2ca4843d7832",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "d86636814f61f7aff421a6e14edb2ca4843d7832",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "SOURCE_PIN_COUNT_ASSERTION_STALE_88_VS_89",
+        "details": "PR-head validation exposed SOURCE_PIN_COUNT_ASSERTION_STALE_88_VS_89; the same failure is preserved in the matching push preflight attempt."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50996801007",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00172",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 30
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 172,
+      "run_id": 50997070014,
+      "job_id": null,
+      "exact_sha": "e49b6670cd91af257854a68dde26a2f8600000ec",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "e49b6670cd91af257854a68dde26a2f8600000ec",
+        "manifest_revision": null
+      },
+      "result": "success",
+      "reason_for_failure": null,
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50997070014",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "SUCCESS",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00173",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 31
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 173,
+      "run_id": 50998223499,
+      "job_id": null,
+      "exact_sha": "f0b904d53bbee9343b789a1353cf68412056b946",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "f0b904d53bbee9343b789a1353cf68412056b946",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "REGRESSION_PIN_GROUP_AND_OBLIGATION_DISPOSITION_ASSERTIONS_STALE",
+        "details": "PR-head validation exposed REGRESSION_PIN_GROUP_AND_OBLIGATION_DISPOSITION_ASSERTIONS_STALE; the same failure is preserved in the matching push preflight attempt."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50998223499",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00174",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 32
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 174,
+      "run_id": 50998363571,
+      "job_id": null,
+      "exact_sha": "46fea800f2854d18afc182e7e784450afe62f35a",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "46fea800f2854d18afc182e7e784450afe62f35a",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "REGRESSION_PIN_GROUP_AND_OBLIGATION_DISPOSITION_ASSERTIONS_STALE",
+        "details": "PR-head validation exposed REGRESSION_PIN_GROUP_AND_OBLIGATION_DISPOSITION_ASSERTIONS_STALE; the same failure is preserved in the matching push preflight attempt."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50998363571",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00175",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 33
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 175,
+      "run_id": 50998553416,
+      "job_id": null,
+      "exact_sha": "8593a51a6c1ac1083cacb59e24a6ac718e1f4047",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "8593a51a6c1ac1083cacb59e24a6ac718e1f4047",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "PREDECESSOR_MANIFEST_BLOB_PIN_STALE",
+        "details": "PR-head validation exposed PREDECESSOR_MANIFEST_BLOB_PIN_STALE; the same failure is preserved in the matching push preflight attempt."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50998553416",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00176",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 34
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 176,
+      "run_id": 50998780391,
+      "job_id": null,
+      "exact_sha": "78b5017d63202fe482120563f5156f3f79127e5a",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "78b5017d63202fe482120563f5156f3f79127e5a",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "PREDECESSOR_MANIFEST_BLOB_PIN_STALE",
+        "details": "PR-head validation exposed PREDECESSOR_MANIFEST_BLOB_PIN_STALE; the same failure is preserved in the matching push preflight attempt."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50998780391",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00177",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 35
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 177,
+      "run_id": 50999074032,
+      "job_id": null,
+      "exact_sha": "7eb6ccfd370e8cb418631e0859bba7d37fe15832",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "7eb6ccfd370e8cb418631e0859bba7d37fe15832",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "PREDECESSOR_MANIFEST_BLOB_PIN_STALE",
+        "details": "PR-head validation exposed PREDECESSOR_MANIFEST_BLOB_PIN_STALE; the same failure is preserved in the matching push preflight attempt."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50999074032",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00178",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 36
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 178,
+      "run_id": 50999249218,
+      "job_id": null,
+      "exact_sha": "11af0b092d3f77e77582f63cc36c885ac7ce94d5",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "11af0b092d3f77e77582f63cc36c885ac7ce94d5",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "OPTIONAL_REGISTER_FIELD_ASSUMED_REQUIRED",
+        "details": "PR-head validation exposed OPTIONAL_REGISTER_FIELD_ASSUMED_REQUIRED; the same failure is preserved in the matching push preflight attempt."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50999249218",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00179",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 37
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 179,
+      "run_id": 50999521780,
+      "job_id": null,
+      "exact_sha": "a21e2f8611f8945c93d79724f9e65ebb305e1495",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "a21e2f8611f8945c93d79724f9e65ebb305e1495",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "PREDECESSOR_MANIFEST_BLOB_PIN_STALE",
+        "details": "PR-head validation exposed PREDECESSOR_MANIFEST_BLOB_PIN_STALE; the same failure is preserved in the matching push preflight attempt."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50999521780",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00180",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 38
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 180,
+      "run_id": 50999765207,
+      "job_id": null,
+      "exact_sha": "697b605e9c3ce91116a079f936f6d05f230c5e32",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "697b605e9c3ce91116a079f936f6d05f230c5e32",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "ACTIVE_MANIFEST_REVISION_LITERAL_STALE",
+        "details": "PR-head validation exposed ACTIVE_MANIFEST_REVISION_LITERAL_STALE; the same failure is preserved in the matching push preflight attempt."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50999765207",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00181",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 39
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 181,
+      "run_id": 51000042772,
+      "job_id": null,
+      "exact_sha": "41397a7f6cd68b459ed244d003801c1917b483aa",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "41397a7f6cd68b459ed244d003801c1917b483aa",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "ZERO_COUNT_EXECUTION_CLASS_DROPPED_FROM_CLASS_VALIDATION",
+        "details": "PR-head validation exposed ZERO_COUNT_EXECUTION_CLASS_DROPPED_FROM_CLASS_VALIDATION; the same failure is preserved in the matching push preflight attempt."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51000042772",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00182",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 40
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 182,
+      "run_id": 51000528170,
+      "job_id": null,
+      "exact_sha": "177146b82df455680017681d6fd5a81ddaf764e9",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "177146b82df455680017681d6fd5a81ddaf764e9",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "LEVEL2_VERIFIER_DUPLICATE_SOURCE_PIN_STALE",
+        "details": "PR-head validation exposed LEVEL2_VERIFIER_DUPLICATE_SOURCE_PIN_STALE; the same failure is preserved in the matching push preflight attempt."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51000528170",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00183",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 41
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 183,
+      "run_id": 51001103198,
+      "job_id": null,
+      "exact_sha": "02673edf878a1f291dae9a0927cb9b2053e18088",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "02673edf878a1f291dae9a0927cb9b2053e18088",
+        "manifest_revision": null
+      },
+      "result": "failure",
+      "reason_for_failure": {
+        "failure_class": "LEVEL2_VERIFIER_DUPLICATE_SOURCE_PIN_STALE",
+        "details": "PR-head validation exposed LEVEL2_VERIFIER_DUPLICATE_SOURCE_PIN_STALE; the same failure is preserved in the matching push preflight attempt."
+      },
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51001103198",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "FAILED",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-PR-00184",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "pr_validation_attempts",
+        "index": 42
+      },
+      "approach_type": "REQUIRED_PR_VALIDATION",
+      "workflow": "NCVES Required PR Validation",
+      "run_number": 184,
+      "run_id": 51001421412,
+      "job_id": null,
+      "exact_sha": "c5827fb54616499e3df2e313fd6ab837abffa7ab",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Required PR Validation",
+        "exact_head_sha": "c5827fb54616499e3df2e313fd6ab837abffa7ab",
+        "manifest_revision": null
+      },
+      "result": "success",
+      "reason_for_failure": null,
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51001421412",
+        "artifact_id": null,
+        "artifact_sha256": null,
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "SUCCESS",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-RETEST-00350",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "successful_retests",
+        "index": 0
+      },
+      "approach_type": "SUCCESSFUL_RETEST",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 350,
+      "run_id": 50730493343,
+      "job_id": null,
+      "exact_sha": "04a165ea79d6bdd89aebdabe43afabd5579815a1",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "04a165ea79d6bdd89aebdabe43afabd5579815a1",
+        "manifest_revision": null
+      },
+      "result": "SUCCESS",
+      "reason_for_failure": null,
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50730493343",
+        "artifact_id": 17408505544,
+        "artifact_sha256": "9e9c3c9dce19364fbf14176ad89a541419c8487c09e8e82619bf0768ba0ba577",
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "SUCCESS",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-RETEST-00351",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "successful_retests",
+        "index": 1
+      },
+      "approach_type": "SUCCESSFUL_RETEST",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 351,
+      "run_id": 50731086392,
+      "job_id": null,
+      "exact_sha": "fb3a558af03ed4d80b0bc3c6aad95df48b82ea10",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "fb3a558af03ed4d80b0bc3c6aad95df48b82ea10",
+        "manifest_revision": null
+      },
+      "result": "SUCCESS",
+      "reason_for_failure": null,
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50731086392",
+        "artifact_id": 17408311743,
+        "artifact_sha256": "3de26b558c7f66c4ff408cd9f2aeeddd5cb703fd88e378e2b0dc1609f714a838",
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "SUCCESS",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-RETEST-00355",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.6.json",
+        "blob_sha": "d42f5f5bf2a03ac43042e3dfb0f28219a295463d",
+        "array": "successful_retests",
+        "index": 2
+      },
+      "approach_type": "SUCCESSFUL_RETEST",
+      "workflow": "NCVES Rev0.3 Automated Source Preflight",
+      "run_number": 355,
+      "run_id": 50740952228,
+      "job_id": null,
+      "exact_sha": "9daffee4bc2ecd60472fb9634619a36dc0a136f2",
+      "hypothesis": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "technical_idea": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "conditions": {
+        "workflow": "NCVES Rev0.3 Automated Source Preflight",
+        "exact_head_sha": "9daffee4bc2ecd60472fb9634619a36dc0a136f2",
+        "manifest_revision": "2.79"
+      },
+      "result": "SUCCESS",
+      "reason_for_failure": null,
+      "raw_evidence": {
+        "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50740952228",
+        "artifact_id": 17412890001,
+        "artifact_sha256": "6bb2e1e7ed6b0909e2daf75917cc372640065a81b4f72e3ca53bc94855eeca57",
+        "artifact_verified_from_download": false
+      },
+      "affected_modules": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "risks": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "alternatives": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
+      "status": "SUCCESS",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-AUDIT023-RECON-001",
+      "source_record": {
+        "path": "Documents/ncves отчеты/аудитор-для-инженера/reports/20261222T154500Z-023_NCVES_LEVEL4_249_CASE_INDEPENDENT_AUDIT.md",
+        "blob_sha": "eea8994291aeda05f81fd8ebc72f9ee1a0d74264",
+        "array": "individual_case_verdicts",
+        "index": 0
+      },
+      "approach_type": "AUDIT_RECONCILIATION",
+      "workflow": "NCVES-AUDIT-023 / Run #512 to Run #498 exact evidence compatibility reconciliation",
+      "run_number": 512,
+      "run_id": 51050608744,
+      "job_id": 157621479901,
+      "exact_sha": "4647da9a781d3d350e11ab8cb7660f3b16a2ee4e",
+      "hypothesis": "The 84 Auditor expected-result verdicts can be preserved on the current PR #214 baseline if Run #512 observations and Run #498 observations are semantically identical under strict normalization and retain identical fixture bytes and source blob bindings.",
+      "technical_idea": "Download both immutable artifacts; recompute ZIP and embedded payload hashes; compare all 84 SUT observation structures; compare each fixture's actual bytes and source_blob_shas_verified map; normalize only run-specific output paths, function memory addresses, elapsed test duration and run-specific lifecycle event paths; preserve raw hashes and disclose normalized differences.",
+      "conditions": {
+        "auditor_target_sha": "7845a46b05cee520ce6f705521a86ad4abd0dde9",
+        "current_sut_sha": "c5827fb54616499e3df2e313fd6ab837abffa7ab",
+        "reconciliation_head": "4647da9a781d3d350e11ab8cb7660f3b16a2ee4e",
+        "auditor_manifest": "v4.27 / a2df830e3bc644ea344c42c70ed508f4d19c08af",
+        "current_manifest": "v4.32 / d8edbd76037eadde54de1ae70cec7a627a55c31d",
+        "case_scope": "84 SUT cases only; source-semantic and control cases reconciled separately"
+      },
+      "result": "84/84 SUT observations normalized-equivalent; 84/84 fixture SHA and actual fixture bytes matched; 84/84 source blob maps matched; 67/84 raw canonical observation hashes identical; 17/84 raw hashes differ only in documented transient metadata. AUDIT-023 contains 249/250 case-level verdicts; DEP-01 is excluded.",
+      "reason_for_failure": null,
+      "raw_evidence": {
+        "auditor_report_path": "ncves/roadmap-rev03/records/NCVES_REV03_AUDIT023_RECONCILIATION_MATRIX_v0.1.json",
+        "auditor_report_blob_sha": "eea8994291aeda05f81fd8ebc72f9ee1a0d74264",
+        "reconciliation_matrix_blob_sha": "d0cf166134f2a600dcb03a4c6aa3235f6e89b39e",
+        "run512_artifact_id": 17541919559,
+        "run512_artifact_sha256": "294274ecbd8f7c9e9cac871d6eae2be3b89133713fcb5a188d4c49519b56dd66",
+        "run512_supplemental_sha256": "e431203665709afd61b4c58f76dbb8994e6d5542ce08fd2b20231650f5f4330d",
+        "run498_artifact_id": 17522108535,
+        "run498_artifact_sha256": "80a639c003f33ab8b98d31e0f285a5023c7a69ac52b88b03f314cab1323d1f01"
+      },
+      "affected_modules": "NCVES Level 4 evidence custody, functional observations, independent Oracle readiness, case classification and audit provenance.",
+      "risks": "No Auditor SUT re-execution occurred; 17 raw observation hashes differ because of volatile run-specific metadata; 17 controls remain semantic-only; 148 structural cases still need functional Oracle; DEP-01 remains blocked; production Auditor Trust Root is absent.",
+      "alternatives": "(1) Re-execute all 84 cases under a new Auditor-controlled runner; (2) compare normalized saved observations with fixture/source identity; (3) discard all prior verdicts and rebuild.",
+      "why_alternative_better_or_worse": "Option 2 preserves independent Auditor work without changing or rewriting history because all 84 current observations match after narrowly defined transient-field normalization and all fixtures/source blob maps match. Option 1 remains necessary after any code, fixture or source change; option 3 discards valid source-level and observation-level work without evidence of semantic drift.",
+      "status": "RECONCILED_WITH_COMPATIBILITY_PROOF",
+      "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-AUDIT023-RECON-001-CORR-001",
+      "source_record": {
+        "path": "ncves/roadmap-rev03/records/NCVES_LEVEL4_APPROACH_LEDGER_v0.1.json",
+        "blob_sha": "9b323059b376ea97d289cfda2dd1a5b4e8bc1b23",
+        "array": "attempts",
+        "index": 87
+      },
+      "approach_type": "APPEND_ONLY_LEDGER_METADATA_CORRECTION",
+      "workflow": "NCVES Level 4 approach ledger metadata correction",
+      "run_number": 512,
+      "run_id": 51050608744,
+      "job_id": 157621479901,
+      "exact_sha": "28904cac93486cbb2384fca173bd0da3758bcc01",
+      "hypothesis": "The prior reconciliation attempt contains a path/blob association error in its source_record and raw_evidence.auditor_report_path fields; append-only correction must clarify the true report path without rewriting the prior record.",
+      "technical_idea": "Add a correction record linking the prior attempt ID to the exact Documents repository report path and its verified Git blob SHA; retain the earlier record byte-for-byte.",
+      "conditions": {
+        "prior_approach_id": "NCVES-L4-APP-AUDIT023-RECON-001",
+        "prior_ledger_revision": "0.2",
+        "prior_ledger_blob_sha": "9b323059b376ea97d289cfda2dd1a5b4e8bc1b23",
+        "report_repository": "2nw8m4zf5y-jpg/Documents"
+      },
+      "result": "Correct source location is Documents repository path `ncves отчеты/аудитор-для-инженера/reports/20261222T154500Z-023_NCVES_LEVEL4_249_CASE_INDEPENDENT_AUDIT.md` with report blob SHA eea8994291aeda05f81fd8ebc72f9ee1a0d74264. The prior record remains unchanged; this correction is the authoritative path-to-blob association.",
+      "reason_for_failure": {
+        "failure_class": "INCORRECT_SOURCE_RECORD_PATH_METADATA",
+        "details": "The prior attempt incorrectly used the reconciliation matrix path while retaining the AUDIT-023 report blob SHA. This correction does not change any audit finding, verdict, artifact hash or case record."
+      },
+      "raw_evidence": {
+        "prior_approach_id": "NCVES-L4-APP-AUDIT023-RECON-001",
+        "correct_report_repository": "2nw8m4zf5y-jpg/Documents",
+        "correct_report_path": "ncves отчеты/аудитор-для-инженера/reports/20261222T154500Z-023_NCVES_LEVEL4_249_CASE_INDEPENDENT_AUDIT.md",
+        "correct_report_blob_sha": "eea8994291aeda05f81fd8ebc72f9ee1a0d74264",
+        "reconciliation_matrix_path": "ncves/roadmap-rev03/records/NCVES_REV03_AUDIT023_RECONCILIATION_MATRIX_v0.1.json",
+        "reconciliation_matrix_blob_sha": "d0cf166134f2a600dcb03a4c6aa3235f6e89b39e"
+      },
+      "affected_modules": "Approach ledger evidence provenance and source-reference integrity.",
+      "risks": "The prior record remains historically inaccurate in its source_record path; consumers must follow this correction record for the authoritative path/blob pairing.",
+      "alternatives": "Rewrite the prior attempt in place; append a correction record.",
+      "why_alternative_better_or_worse": "Append-only correction preserves the historical record and makes the metadata error explicit; in-place rewrite would violate ledger history.",
+      "status": "CORRECTED_BY_APPEND_ONLY_RECORD",
+      "previous_attempt_ids": [
+        "NCVES-L4-APP-AUDIT023-RECON-001"
+      ]
+    }
+  ],
+  "supersedes": {
+    "path": "ncves/roadmap-rev03/records/NCVES_LEVEL4_APPROACH_LEDGER_v0.1.json",
+    "blob_sha": "9b323059b376ea97d289cfda2dd1a5b4e8bc1b23",
+    "revision": "0.2"
+  },
+  "revision_reason": "Append one correction record for the source path/blob association in the preceding AUDIT-023 reconciliation attempt. Preserve all prior 88 records unchanged."
+}

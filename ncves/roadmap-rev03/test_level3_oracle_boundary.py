@@ -1,9 +1,10 @@
 import unittest
+import json
 from verify_level3_oracle_boundary import (
-    EXPECTED_ORACLE_AUTHOR, is_auditor_lifecycle_claim,
-    validate_auditor_evidence_records, validate_control_observation,
-    validate_method_results, validate_source_capture, summarize_oracle_coverage,
-    validate_engineering_reference_oracle,
+    EXPECTED_ORACLE_AUTHOR, is_auditor_lifecycle_claim, validate_execution_scope_binding, validate_manifest_execution_scope_contract,
+    validate_auditor_evidence_records, validate_control_observation, validate_dep01_observation_provenance,
+    validate_engineering_reference_oracle, validate_method_results,
+    validate_source_capture, validate_structural_analysis_sut, summarize_oracle_coverage,
 )
 
 class Level3OracleBoundaryTests(unittest.TestCase):
@@ -32,6 +33,44 @@ class Level3OracleBoundaryTests(unittest.TestCase):
             self.assertEqual(summary[key], 0, key)
         self.assertEqual(summary["auditor_trust_model_status"], "BLOCKED_NO_VERIFIABLE_TRUST_ROOT")
         self.assertEqual(summary["untrusted_auditor_claim_count"], len(records))
+
+    def test_dep01_level3_rederives_identifiers_and_raw_record_preservation(self):
+        fixture = {
+            "expected_observation": {"strongly_connected_components": [["A", "B"]], "cyclic_edge_ids": ["edge-1"]},
+            "payload": {"edges": [{"relation_id": "edge-1", "source": {"node_id": "A"}, "target": {"node_id": "B"}}]},
+        }
+        observation = {
+            "sut_outputs": {"strongly_connected_components": [["A", "B"]], "original_edge_records": [{"relation_id": "edge-1", "source": {"node_id": "A"}, "target": {"node_id": "B"}}]},
+            "adapter_assessment": {"adapter_derived": {"derivation_origin": "ENGINEERING_ADAPTER_DERIVED_FROM_SUT_RETURNS_AND_FROZEN_FIXTURE", "original_edges_preserved": False}},
+        }
+        self.assertEqual(validate_dep01_observation_provenance(observation, fixture), [])
+        tampered = json.loads(json.dumps(observation))
+        tampered["sut_outputs"]["original_edge_records"][0]["relation_id"] = "forged"
+        errors = validate_dep01_observation_provenance(tampered, fixture)
+        self.assertTrue(any("raw-return-derived identifiers" in error for error in errors))
+        self.assertTrue(any("raw cyclic-edge records differ" in error for error in errors))
+
+    def test_dep01_scope_binding_is_machine_readable_and_fail_closed(self):
+        self.assertTrue(validate_execution_scope_binding("NCVES-RM-DEP-01", {
+            "test_id":"NCVES-RM-DEP-01","execution_class":"SUT_EXECUTED","execution_scope":"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"
+        }) == [])
+        invalid = [
+            {"test_id":"NCVES-RM-DEP-01","execution_class":"SUT_EXECUTED","note":"GRAPH_PROJECTION_ONLY"},
+            {"test_id":"NCVES-RM-DEP-01","execution_class":"SUT_EXECUTED","execution_scope":"FULL_RECORD_PRESERVATION"},
+            {"test_id":"NCVES-RM-DEP-01","execution_class":"CONTROL_OBSERVED","execution_scope":"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"},
+            {"test_id":"NCVES-RM-DEP-02","execution_class":"SUT_EXECUTED","execution_scope":"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"},
+        ]
+        for binding in invalid:
+            with self.subTest(binding=binding):
+                self.assertTrue(validate_execution_scope_binding(binding["test_id"], binding))
+
+    def test_legacy_note_only_manifest_cannot_pass_level3_scope_contract(self):
+        manifest = {"revision":"2.89","bindings":[
+            {"test_id":"NCVES-RM-DEP-01","execution_class":"SUT_EXECUTED","note":"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"}
+        ]}
+        errors = validate_manifest_execution_scope_contract(manifest)
+        self.assertTrue(any("compatibility policy" in error for error in errors))
+        self.assertTrue(any("structured execution_scope" in error for error in errors))
 
     def test_01_forged_role_and_all_lifecycle_booleans_fail_closed(self):
         payload = {"author_role": "Independent Auditor", "authored": True, "executed": True,
@@ -160,6 +199,26 @@ class Level3OracleBoundaryTests(unittest.TestCase):
                "normative_activation_allowed": True}}
         self.assertTrue(validate_control_observation(bad))
 
+    def test_structural_analysis_sut_executes_but_remains_pending_semantic_review(self):
+        good = {
+            "execution_class": "SUT_EXECUTED",
+            "observation_type": "SUT_EXECUTION",
+            "observation_scope": "NCGS_OBLIGATION_STRUCTURAL_ANALYSIS_ONLY",
+            "semantic_verdict": "NOT_ISSUED",
+            "independent_verification": "PENDING_INDEPENDENT_AUDITOR",
+            "functional_analysis": {
+                "decision": "STRUCTURE_VALIDATED_PENDING_SEMANTIC_REVIEW",
+                "validation_errors": [],
+                "semantic_verdict": "NOT_ISSUED",
+                "independent_verification": "PENDING_INDEPENDENT_AUDITOR",
+            },
+        }
+        self.assertEqual(validate_structural_analysis_sut("NCVES-RM-NCGS-OBL-0001", good), [])
+        bad = json.loads(json.dumps(good))
+        bad["semantic_verdict"] = "PASS"
+        bad["functional_analysis"]["decision"] = "ACCEPTED"
+        self.assertTrue(validate_structural_analysis_sut("NCVES-RM-NCGS-OBL-0001", bad))
+
     def test_source_capture_must_remain_pending_semantic_review(self):
         good = {"semantic_verdict": "NOT_ISSUED",
                 "independent_verification": "PENDING_INDEPENDENT_AUDITOR",
@@ -172,42 +231,51 @@ class Level3OracleBoundaryTests(unittest.TestCase):
                "semantic_verdict": "PASS", "independent_verification": "VERIFIED"}}
         self.assertTrue(validate_source_capture(bad))
 
-    def test_engineering_reference_graph_pass_remains_blocked_without_owner_authority(self):
-        row = {
-            "oracle_decision": "BLOCKED",
-            "independent_verification": "NOT VERIFIED — PENDING INDEPENDENT AUDITOR",
-        }
-        oracle = {
-            "decision": "BLOCKED",
-            "graph_verdict": "PASS",
-            "owner_authority_authenticated": False,
-            "authority_gaps": ["OWNER_AUTHORITY_NOT_AUTHENTICATED"],
-            "owner_decision_content_verified": True,
-            "common_mode_risks": ["shared frozen fixture"],
-        }
-        self.assertEqual(validate_engineering_reference_oracle(row, oracle), [])
-
-    def test_engineering_reference_oracle_rejects_graph_or_authority_promotion(self):
-        row = {
-            "oracle_decision": "PASS",
-            "independent_verification": "NOT VERIFIED — PENDING INDEPENDENT AUDITOR",
-        }
-        oracle = {
-            "decision": "PASS",
-            "graph_verdict": "FAIL",
-            "owner_authority_authenticated": True,
-            "authority_gaps": [],
-            "owner_decision_content_verified": True,
-            "common_mode_risks": ["shared frozen fixture"],
-        }
-        errors = validate_engineering_reference_oracle(row, oracle)
-        self.assertTrue(any("must remain BLOCKED" in error for error in errors))
-        self.assertTrue(any("graph verdict is not PASS" in error for error in errors))
-        self.assertTrue(any("incorrectly authenticates" in error for error in errors))
-
     def test_frozen_register_requires_independent_auditor_author(self):
         self.assertIn("Independent Auditor", EXPECTED_ORACLE_AUTHOR)
         self.assertIn("specification author only", EXPECTED_ORACLE_AUTHOR)
+
+
+    def _engineering_reference(self):
+        row = {
+            "oracle_decision": "BLOCKED",
+            "independent_verification": "NOT VERIFIED; separate Auditor execution required",
+        }
+        oracle = {
+            "graph_verdict": "PASS",
+            "decision": "BLOCKED",
+            "owner_decision_content_verified": True,
+            "owner_authority_authenticated": False,
+            "authority_gaps": ["OWNER_AUTHORITY_NOT_AUTHENTICATED"],
+            "independence_scope": "ALGORITHMIC_ONLY; NOT ROLE-INDEPENDENT OR OWNER-AUTHORITY-AUTHENTICATED",
+            "common_mode_risks": ["shared frozen fixture"],
+        }
+        return row, oracle
+
+    def test_engineering_reference_graph_pass_does_not_promote_overall_acceptance(self):
+        row, oracle = self._engineering_reference()
+        self.assertEqual(validate_engineering_reference_oracle(row, oracle), [])
+
+    def test_engineering_reference_rejects_overall_pass_without_owner_authority(self):
+        row, oracle = self._engineering_reference()
+        row["oracle_decision"] = "PASS"
+        oracle["decision"] = "PASS"
+        self.assertTrue(validate_engineering_reference_oracle(row, oracle))
+
+    def test_engineering_reference_rejects_graph_failure(self):
+        row, oracle = self._engineering_reference()
+        oracle["graph_verdict"] = "FAIL"
+        self.assertTrue(validate_engineering_reference_oracle(row, oracle))
+
+    def test_engineering_reference_rejects_owner_authority_promotion(self):
+        row, oracle = self._engineering_reference()
+        oracle["owner_authority_authenticated"] = True
+        self.assertTrue(validate_engineering_reference_oracle(row, oracle))
+
+    def test_engineering_reference_requires_explicit_authority_gap(self):
+        row, oracle = self._engineering_reference()
+        oracle["authority_gaps"] = []
+        self.assertTrue(validate_engineering_reference_oracle(row, oracle))
 
 if __name__ == "__main__":
     unittest.main()

@@ -27,48 +27,96 @@ def strongly_connected_components(
     on_stack: set[str] = set()
     cyclic: list[list[str]] = []
 
-    def visit(node: str) -> None:
-        nonlocal index
-        indices[node] = index
-        lowlinks[node] = index
+    # Iterative Tarjan traversal avoids RecursionError on valid large graphs.
+    for root in sorted(graph):
+        if root in indices:
+            continue
+        indices[root] = index
+        lowlinks[root] = index
         index += 1
-        stack.append(node)
-        on_stack.add(node)
+        stack.append(root)
+        on_stack.add(root)
+        frames: list[tuple[str, Any, str | None]] = [
+            (root, iter(sorted(graph[root])), None)
+        ]
 
-        for target in sorted(graph[node]):
+        while frames:
+            node, neighbours, parent = frames[-1]
+            try:
+                target = next(neighbours)
+            except StopIteration:
+                frames.pop()
+                if parent is not None:
+                    lowlinks[parent] = min(lowlinks[parent], lowlinks[node])
+                if lowlinks[node] == indices[node]:
+                    component: list[str] = []
+                    while True:
+                        member = stack.pop()
+                        on_stack.remove(member)
+                        component.append(member)
+                        if member == node:
+                            break
+                    component.sort()
+                    if len(component) > 1 or node in graph[node]:
+                        cyclic.append(component)
+                continue
+
             if target not in indices:
-                visit(target)
-                lowlinks[node] = min(lowlinks[node], lowlinks[target])
+                indices[target] = index
+                lowlinks[target] = index
+                index += 1
+                stack.append(target)
+                on_stack.add(target)
+                frames.append((target, iter(sorted(graph[target])), node))
             elif target in on_stack:
                 lowlinks[node] = min(lowlinks[node], indices[target])
-
-        if lowlinks[node] == indices[node]:
-            component: list[str] = []
-            while True:
-                member = stack.pop()
-                on_stack.remove(member)
-                component.append(member)
-                if member == node:
-                    break
-            component.sort()
-            if len(component) > 1 or node in graph[node]:
-                cyclic.append(component)
-
-    for node in sorted(graph):
-        if node not in indices:
-            visit(node)
 
     return sorted(cyclic)
 
 
+def _cyclic_edge_view(edge: Mapping[str, Any]) -> tuple[str, str, str]:
+    """Project either a registry edge or a full source edge without mutating it."""
+    if not isinstance(edge, Mapping):
+        raise ValueError("dependency edge must be a mapping")
+    if "source_node" in edge or "target_node" in edge:
+        edge_id = edge.get("id")
+        source = edge.get("source_node")
+        target = edge.get("target_node")
+    else:
+        edge_id = edge.get("relation_id", edge.get("id"))
+        source_record = edge.get("source")
+        target_record = edge.get("target")
+        if not isinstance(source_record, Mapping) or not isinstance(target_record, Mapping):
+            raise ValueError("dependency edge must provide normalized endpoints or source/target node records")
+        source = source_record.get("node_id")
+        target = target_record.get("node_id")
+    if not all(isinstance(value, str) and value for value in (edge_id, source, target)):
+        raise ValueError("dependency edge ID/source/target must be non-empty strings")
+    return edge_id, source, target
+
+
 def cyclic_edges(edges: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Return every original edge internal to a cyclic strongly connected component."""
-    nodes = {
-        str(value)
+    """Return original cyclic edge mappings unchanged.
+
+    Supports normalized registry edges (id/source_node/target_node) and full
+    source records (relation_id/source.node_id/target.node_id). Only the
+    internal SCC projection is normalized; returned values are the original
+    input mappings, including all nested metadata.
+    """
+    edge_views = [
+        (*_cyclic_edge_view(edge), edge)
         for edge in edges
-        for value in (edge["source_node"], edge["target_node"])
+    ]
+    nodes = {
+        node
+        for _, source, target, _ in edge_views
+        for node in (source, target)
     }
-    components = strongly_connected_components(nodes, edges)
+    projection = [
+        {"id": edge_id, "source_node": source, "target_node": target}
+        for edge_id, source, target, _ in edge_views
+    ]
+    components = strongly_connected_components(nodes, projection)
     component_by_node = {
         node: component
         for component in components
@@ -76,9 +124,9 @@ def cyclic_edges(edges: list[dict[str, Any]]) -> list[dict[str, Any]]:
     }
     return [
         edge
-        for edge in sorted(edges, key=lambda item: item["id"])
-        if component_by_node.get(str(edge["source_node"])) is not None
-        and component_by_node.get(str(edge["source_node"])) is component_by_node.get(str(edge["target_node"]))
+        for _, source, target, edge in sorted(edge_views, key=lambda item: item[0])
+        if component_by_node.get(source) is not None
+        and component_by_node.get(source) is component_by_node.get(target)
     ]
 
 

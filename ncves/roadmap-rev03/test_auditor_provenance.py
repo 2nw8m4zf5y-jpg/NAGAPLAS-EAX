@@ -46,7 +46,7 @@ def signed_event(pair,*,key_id="auditor-key-1",principal="auditor-principal-1",r
     stage="AUTHORED",sequence=1,previous=GENESIS_HASH,verdict=None,case="CASE-001",
     source=SOURCE,manifest=MANIFEST,register=REGISTER,timestamp=TIMESTAMP,evidence=ARTIFACT,event_id=None,trust_revision=1):
     digest=hashlib.sha256(evidence).hexdigest(); locator="artifacts/"+digest
-    event={"schema_revision":SCHEMA_REVISION,"event_id":event_id or f"event-{case}-{sequence}-{stage.lower()}",
+    event={"schema_revision":SCHEMA_REVISION,"event_id":event_id or f"event-{case}-{sequence}-{stage.lower().replace("_", "-")}",
         "case_id":case,"stage":stage,"actor_principal_id":principal,"actor_role":role,"key_id":key_id,
         "algorithm":"Ed25519","trust_root_id":"NCVES-TEST-ROOT","trust_root_revision":trust_revision,
         "source_commit_sha":source,"manifest_revision":"2.29","manifest_blob_sha":manifest,
@@ -59,7 +59,7 @@ def lifecycle_chain(auditor,stages=AUDITOR_STAGES,owner=None,verdict="PASS"):
     events,artifacts,previous=[],{},GENESIS_HASH
     for i,stage in enumerate(stages,1):
         event,locator,payload=signed_event(auditor,stage=stage,sequence=i,previous=previous,
-            verdict=verdict if stage=="VERDICT_ISSUED" else None,event_id=f"event-{i}-{stage.lower()}")
+            verdict=verdict if stage=="VERDICT_ISSUED" else None,event_id=f"event-{i}-{stage.lower().replace("_", "-")}")
         events.append(event); artifacts[locator]=payload; previous=event_hash(event)
     if owner:
         event,locator,payload=signed_event(owner,key_id="owner-key-1",principal="owner-principal-1",
@@ -467,5 +467,104 @@ class AuditorLifecycleTests(unittest.TestCase):
         result = validate(events, artifacts, self.root)
         self.assertEqual(result["auditor_trust_model_status"], "REJECTED_FAIL_CLOSED")
         self.assertTrue(any("not raw bytes" in e for e in result["auditor_evidence_errors"]))
+
+
+    def test_52_full_signed_lifecycle_for_all_250_frozen_cases(self):
+        # Test-only Ed25519 material exercises the complete 250-case lifecycle.
+        # It is deliberately not production Auditor authority or Owner acceptance.
+        register_path = Path(__file__).resolve().parent / "NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json"
+        cases = json.loads(register_path.read_text(encoding="utf-8"))["tests"]
+        case_ids = [case["test_id"] for case in cases]
+        self.assertEqual(len(cases), 250)
+        self.assertEqual(len(set(case_ids)), 250)
+        self.assertTrue(all(case.get("independent_oracle_required") is True for case in cases))
+        self.assertTrue(all(case.get("oracle_author") == AUTH for case in cases))
+
+        root = json.loads(json.dumps(self.root))
+        root["keys"][0]["allowed_case_ids"] = case_ids
+        events, artifacts, heads = [], {}, {}
+
+        for case_index, case_id in enumerate(case_ids, 1):
+            previous = GENESIS_HASH
+            for sequence, stage in enumerate(AUDITOR_STAGES, 1):
+                evidence = f"NCVES test-only Level-4 evidence:{case_index}:{case_id}:{stage}".encode("utf-8")
+                event, locator, payload = signed_event(
+                    self.auditor,
+                    stage=stage,
+                    sequence=sequence,
+                    previous=previous,
+                    verdict="PASS" if stage == "VERDICT_ISSUED" else None,
+                    case=case_id,
+                    source=SOURCE,
+                    manifest=MANIFEST,
+                    register=REGISTER,
+                    timestamp=TIMESTAMP,
+                    evidence=evidence,
+                    event_id=f"event-case-{case_index:03d}-{sequence}-{stage.lower().replace("_", "-")}",
+                )
+                event["manifest_revision"] = "3.9"
+                event["signature"] = self.auditor.sign(
+                    canonical_json_bytes({key: value for key, value in event.items() if key != "signature"})
+                )
+                events.append(event)
+                artifacts[locator] = payload
+                previous = event_hash(event)
+            heads[case_id] = previous
+
+        root["registry_heads"] = heads
+        repo_root = Path(__file__).resolve().parents[2]
+        with tempfile.TemporaryDirectory(prefix="ncves-level4-250-test-registry-") as temp:
+            registry = Path(temp)
+            (registry / "artifacts").mkdir()
+            events_path = registry / "events.json"
+            events_path.write_text(json.dumps(events), encoding="utf-8")
+            for locator, payload in artifacts.items():
+                (registry / locator).write_bytes(payload)
+
+            env = {
+                "NCVES_AUDITOR_TRUST_ROOT_JSON": json.dumps(root),
+                "NCVES_AUDITOR_TRUST_ROOT_SHA256": sha256_hex(canonical_json_bytes(root)),
+                "NCVES_AUDITOR_EVIDENCE_REGISTRY_PATH": str(registry),
+            }
+            with patch.dict(os.environ, env, clear=True):
+                result = lifecycle_from_environment(
+                    cases,
+                    repo_root,
+                    source_commit_sha=SOURCE,
+                    manifest_revision="3.9",
+                    manifest_blob_sha=MANIFEST,
+                    register_blob_sha=REGISTER,
+                )
+
+            self.assertEqual(result["auditor_trust_model_status"], "VERIFIED_EXTERNAL_ATTESTATION", json.dumps(result["auditor_evidence_errors"], ensure_ascii=False))
+            self.assertEqual(result["cases_assigned_to_auditor_oracle_authority_count"], 250)
+            self.assertEqual(result["auditor_evidence_record_count"], 1250)
+            for counter in COUNTER_KEYS:
+                self.assertEqual(result[counter], 250, counter)
+            self.assertEqual(result["owner_acceptance_count"], 0)
+
+            # A missing final event for one case must fail closed against the
+            # externally pinned registry head; no partial counters may survive.
+            events_path.write_text(json.dumps(events[:-1]), encoding="utf-8")
+            with patch.dict(os.environ, env, clear=True):
+                truncated = lifecycle_from_environment(
+                    cases,
+                    repo_root,
+                    source_commit_sha=SOURCE,
+                    manifest_revision="3.9",
+                    manifest_blob_sha=MANIFEST,
+                    register_blob_sha=REGISTER,
+                )
+            self.assertEqual(truncated["auditor_trust_model_status"], "REJECTED_FAIL_CLOSED")
+            self.assertTrue(any("final event hash differs" in error for error in truncated["auditor_evidence_errors"]))
+            for counter in COUNTER_KEYS:
+                self.assertEqual(truncated[counter], 0, counter)
+            self.assertEqual(truncated["owner_acceptance_count"], 0)
+
+        self.assertEqual(result["cases_assigned_to_auditor_oracle_authority_count"], 250)
+        self.assertEqual(result["auditor_evidence_record_count"], 1250)
+        for counter in COUNTER_KEYS:
+            self.assertEqual(result[counter], 250, counter)
+        self.assertEqual(result["owner_acceptance_count"], 0)
 
 if __name__=="__main__": unittest.main()

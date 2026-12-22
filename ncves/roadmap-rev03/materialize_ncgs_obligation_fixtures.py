@@ -7,10 +7,10 @@ from pathlib import Path
 from typing import Any
 
 REGISTER_REL = Path("ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json")
-ATOMIZATION_REL = Path("ncves/roadmap-rev03/NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.3.json")
+ATOMIZATION_REL = Path("ncves/roadmap-rev03/NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.4.json")
 SOURCE_REL = Path("ncves/roadmap-rev03/sources/SRC-NCGS-REV0.3.2.md")
 EXPECTED_REGISTER_BLOB = "d741c5604ab8c32c03fa821eda8a22b6624bafe9"
-EXPECTED_ATOMIZATION_BLOB = "418c4b42edc85e9ac9d38497041dd9c3bf74e93f"
+EXPECTED_ATOMIZATION_BLOB = "b423e6754103ccbbb1cc0f067bca36095e8f08e8"
 EXPECTED_SOURCE_BLOB = "2eab2b84e087d60aba96e736aa000d7ae119d95d"
 
 def git_blob_sha(data: bytes) -> str:
@@ -66,17 +66,19 @@ def build_fixtures(repo_root: Path, fixture_root: Path) -> list[Path]:
             "candidate": candidate
         }
         fixture = {
-            "fixture_id": f"FIXTURE-{test_id}-SOURCE-CAPTURE-001",
+            "fixture_id": f"FIXTURE-{test_id}-SUT-STRUCTURAL-ANALYSIS-001",
             "test_id": test_id,
             "source_revision": record["source_revision"],
-            "purpose": "Capture exact pinned NCGS source context and the existing engineering atomization candidate for independent semantic review; no expected semantic verdict is created.",
+            "purpose": "Execute the NCVES obligation structural-analysis SUT against the exact pinned NCGS source and engineering atomization candidate. Structural output only; no semantic verdict is created.",
             "preconditions": [
                 "Frozen successor register and exact source binding verified by Git blob identity",
                 "NCGS source snapshot and atomization artifact match their pinned Git blob identities",
                 "Candidate source line and context match the exact source snapshot"
             ],
             "expected_observation": {
-                "observation_scope": "SOURCE_AND_ENGINEERING_CANDIDATE_CAPTURE_ONLY",
+                "observation_scope": "NCGS_OBLIGATION_STRUCTURAL_ANALYSIS_ONLY",
+                "observation_type": "SUT_EXECUTION",
+                "execution_class": "SUT_EXECUTED",
                 "semantic_verdict": "NOT_ISSUED",
                 "independent_oracle": "INDEPENDENT_AUDITOR_REQUIRED"
             },
@@ -99,7 +101,7 @@ def main() -> int:
     parser.add_argument("--fixture-root", default="ncves/roadmap-rev03")
     args = parser.parse_args()
     paths = build_fixtures(Path(args.repo_root), Path(args.fixture_root))
-    print(json.dumps({"materialized_fixture_payloads": len(paths), "first": str(paths[0]) if paths else None, "last": str(paths[-1]) if paths else None, "classification": "SOURCE_OBSERVATION_ONLY_NO_SEMANTIC_VERDICT"}, ensure_ascii=False, indent=2))
+    print(json.dumps({"materialized_fixture_payloads": len(paths), "first": str(paths[0]) if paths else None, "last": str(paths[-1]) if paths else None, "classification": "SUT_STRUCTURAL_ANALYSIS_EXECUTED_PENDING_INDEPENDENT_ORACLE"}, ensure_ascii=False, indent=2))
     return 0
 
 if __name__ == "__main__":

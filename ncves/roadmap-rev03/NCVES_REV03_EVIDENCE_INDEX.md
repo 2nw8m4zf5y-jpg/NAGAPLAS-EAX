@@ -277,3 +277,61 @@ The consolidated package explicitly requests an owner disposition for the four-r
 - Engineering artifact recheck: evidence hashes 250/250; fixture identities 250/250; fixture raw hashes 250/250; payload hashes 250/250; evidence/fixture source revisions 250/250; oracle results null 250/250.
 - Independent verification remains 0/250; locator semantic support remains 0/17; NCVES remains incomplete.
 
+
+
+## Run #333 — exact-SHA engineering evidence and NCVES-REPORT-022
+
+- Exact implementation SHA: `318f0ac5081d65943c20fa3b4cf6fa493c1d37e6`; current feature-branch HEAD: `613ee6c8531b03d39dcc42ebc9f950a44118223f` (documentation/evidence-only successors).
+- Manifest v2.66: blob `6348a014f984f16617f03455e5b3dc025b85a5dd`; 72/72 source pins (25 implementation, 17 regression, 30 execution configuration).
+- Preflight Run #333: `50597941828`, SUCCESS; required PR validation #31 `50597945027` SUCCESS; documentation-only PR validation #33 `50598864707` SUCCESS.
+- Artifact #17354272408, ZIP SHA-256 `c815696f231af093accb2a823bd5de7037eb6efed105287df0b0cc17a885e946`; 829 entries.
+- 245 Python regression tests, 89 registry integration tests, F-022 31/31, frozen preflight 250/250, Level-2 250/250, Level-3 boundary 250/250.
+- Byte-level readback: 250/250 case evidence, 250/250 fixtures, 31/31 F-022 evidence, F-022 summary self-hash; five report hashes are corrected in CI evidence record v0.2. Record v0.1 is preserved but superseded (F-037).
+- Independent semantic acceptance 0/250; locator verdicts 0/17; Auditor trust root blocked; Owner acceptance not granted.
+- Findings F-035, F-036 and F-037 are engineering-corrected and await independent Auditor review; F-023 remains partial.
+- Engineer report: NCVES-REPORT-022, blob `c3dacbc5cf087ff8335fc0279598f0e3de59bb57`, publication commit `7728f433ea9a6005ad88c4864111cbf4dc447c6d`; Documents INDEX/LATEST readback verified at commit `df3509f49ab7f5575e5adb6ed25eba319625af6f`.
+- Latest EAX handoff: `NCVES_REV03_ENGINEERING_TO_AUDITOR_HANDOFF_v3.1.md`; Level-4 acceptance remains pending.
+
+Successor machine-readable index: `NCVES_REV03_EVIDENCE_INDEX_v0.5.json`, blob `0067801e1d556413f8828cafc958f0535ae72ae4`. Predecessor v0.4 is preserved.
+
+
+## Conversation archive continuity — turn 2026-12-20 Level-4 continuation
+
+- Conversation: `conv-20261216-engineer-activate-8c31d7f2`.
+- Turn: `turn-20261220-level4-continuation-03`.
+- Archive branch: `conversation-archive/bootstrap`; verified head `853ef48113024987a949438684510577d7927da2`.
+- Owner record #320: `rec-20261220-level4-continuation-owner-0320`, blob `962a3b204e777f9e7e2b5f56c2f459a34ceb3110`.
+- Engineer response #321: `rec-20261220-level4-continuation-engineer-0321`, blob `47337ad048017e4814e4a6dbdd50734a169111a3`.
+- Both records were fetched back and exact visible content plus predecessor linkage verified. The assistant record contains the complete concatenated visible response for this turn.
+- Machine-readable continuity successor: `NCVES_REV03_EVIDENCE_INDEX_v0.6.json`, blob `ea8b9ab1f46da3c420cbb911212e53f40d23cfbc`.
+
+
+## Level 4 Supreme Remediation 002 — Run 342
+
+- Exact source: `98ef09772b41932e51d980dcfd33e14f6e32df13`; manifest v2.75 blob `ba7e25f22ce9c1bc2493dd58f8ea2dea0d2ef0e4`.
+- CI evidence record: `NCVES_REV03_CI_EVIDENCE_RECORD_RUN342_v0.1.json`.
+- Failure attempt ledger: `NCVES_REV03_CI_FAILURE_ATTEMPT_LEDGER_v0.1.json`.
+- Artifact #17356923756 SHA-256 `93670baeb4762ffbad611b0dee63a1ea2b478f09d10996b0f2f95058120d6bbf`, downloaded and rehashed.
+- Results: 261/261 Python; 89/89 registry; 250/250 preflight; 250/250 Level-2; 250/250 Level-3; 31/31 F-022; 78/78 source pins.
+- AUD-022-F-001 and F-038 engineering-verified; Independent Auditor pending. F-023 partial; Level 4 remains BLOCKED.
+- Handoff: `NCVES_REV03_ENGINEERING_TO_AUDITOR_HANDOFF_v3.4.md` and `NCVES_REV03_DEP01_AUDITOR_HANDOFF_ADDENDUM_v0.2.md`.
+
+
+## NCVES Level 4 Supreme Remediation 002 — publication and archive readback
+
+- Documents report #023 and addendum #005 are on `engineer/ncves-level4-remediation-002-20261220`; PR #12 OPEN / DRAFT / NOT MERGED.
+- Documents branch head: `b1fe377a2f87e80a6df534fe0d797cca350f0c28`; publication commit `287d760ba8af9515762fb5cd90c3b040886187b0`; metadata/readback commit `b1fe377a2f87e80a6df534fe0d797cca350f0c28`.
+- Report #023 blob `9198e8d0fd1e54976936de2ea4038c5769664822`; addendum #005 blob `13b34e59e71f81de35c42a4798ef1babef287d71`; INDEX blob `903a57cbb2377a34c25736ca82b70e4497c34830`; LATEST blob `a4b089a88d793c1816a7cebd93af1286cc8bff52`. All read back.
+- EAX archive records 333–335 persisted and read back; archive commit `62c6c29c930a0c99958c8b7a02205e8300a08fd5`.
+- EAX branch candidate remains `98ef09772b41932e51d980dcfd33e14f6e32df13`; PR #214 OPEN / DRAFT / NOT MERGED.
+- Level 4 remains BLOCKED; independent semantic acceptance 0/250, locator support 0/17, F-023 partial, Owner acceptance not granted.
+
+
+## Required PR validation Run #51
+
+- PR #214 head `39e809e156737e7dca0a2982bba4dd285cc14a46`.
+- Run #51 / ID `50607380593`, job `156155683632`, SUCCESS.
+- Python regression 261/261; registry integration 89/89.
+- Checked PR merge ref; observed merge prefix `49ae08d`; full merge SHA not separately verified.
+- Documents PR #12 remains OPEN / DRAFT / NOT MERGED; report #023 and addendum #005 read back.
+- Level 4 remains BLOCKED.

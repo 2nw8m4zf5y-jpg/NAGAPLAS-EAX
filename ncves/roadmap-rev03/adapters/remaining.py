@@ -1,7 +1,11 @@
 """Source-grounded adapters for previously templated NCVES test families."""
 from __future__ import annotations
-import hashlib,importlib.util,io,json,re,sys,tempfile,unittest
+import base64,hashlib,importlib.util,inspect,io,json,math,re,sys,tempfile,unittest
+from dataclasses import asdict,is_dataclass
+from enum import Enum
+from functools import wraps
 from pathlib import Path
+from types import ModuleType
 from typing import Any
 ROADMAP=Path(__file__).resolve().parents[1];REPO_ROOT=ROADMAP.parents[1];CACHE={}
 if str(REPO_ROOT) not in sys.path: sys.path.insert(0,str(REPO_ROOT))
@@ -18,15 +22,134 @@ def load_test_module(path:str):
     spec=importlib.util.spec_from_file_location(name,file)
     if spec is None or spec.loader is None:raise ImportError(f"cannot load test module {path}")
     module=importlib.util.module_from_spec(spec);sys.modules[name]=module;spec.loader.exec_module(module);CACHE[path]=module;return module
+def _capture_value(value:Any,depth:int=0,key:str|None=None)->Any:
+    lowered=key.lower() if key is not None else ""
+    sensitive=(lowered in {"private_key","secret","password","token","api_key","authorization","authorization_header","credential"}
+               or lowered.endswith(("_private_key","_secret","_password","_token","_api_key","_authorization_header","_credential")))
+    if value is None or isinstance(value,(bool,int,str)):
+        raw=value.encode("utf-8") if isinstance(value,str) else repr(value).encode("utf-8")
+        if sensitive:return {"$redacted":True,"sha256":hashlib.sha256(raw).hexdigest(),"length":len(raw)}
+        return value
+    if isinstance(value,float):
+        return value if math.isfinite(value) else repr(value)
+    if isinstance(value,bytes):
+        return {"$bytes_base64":base64.b64encode(value).decode("ascii"),"sha256":hashlib.sha256(value).hexdigest(),"length":len(value)} if not sensitive else {"$redacted":True,"sha256":hashlib.sha256(value).hexdigest(),"length":len(value)}
+    if depth>=8:return {"$truncated":True,"type":type(value).__name__}
+    if isinstance(value,Path):return str(value)
+    if isinstance(value,Enum):return _capture_value(value.value,depth+1,key)
+    if is_dataclass(value):return _capture_value(asdict(value),depth+1,key)
+    if isinstance(value,dict):
+        items=list(value.items())[:500]
+        result={str(k):_capture_value(v,depth+1,str(k)) for k,v in items}
+        if len(value)>len(items):result["$truncated_items"]=len(value)-len(items)
+        return result
+    if isinstance(value,(list,tuple,set,frozenset)):
+        values=list(value)
+        if isinstance(value,(set,frozenset)):values=sorted(values,key=repr)
+        result=[_capture_value(v,depth+1) for v in values[:500]]
+        if len(values)>500:result.append({"$truncated_items":len(values)-500})
+        return result
+    if isinstance(value,ModuleType):return {"$module":value.__name__}
+    iso=getattr(value,"isoformat",None)
+    if callable(iso):
+        try:return iso()
+        except Exception:pass
+    raw=repr(value)
+    return {"$type":f"{type(value).__module__}.{type(value).__qualname__}","$repr":raw[:1000]}
+
+
+def _install_sut_call_capture(test_module:ModuleType)->tuple[list[dict[str,Any]],list[tuple[Any,str,Any]]]:
+    captured:list[dict[str,Any]]=[]
+    restorers:list[tuple[Any,str,Any]]=[]
+    counter=[0]
+    def wrap(owner:Any,attribute:str,function:Any)->None:
+        if not inspect.isfunction(function) or not getattr(function,"__module__","").startswith("ncves.engine."):
+            return
+        if getattr(function,"__ncves_capture_wrapper__",False):
+            return
+        @wraps(function)
+        def captured_call(*args:Any,**kwargs:Any)->Any:
+            index=counter[0];counter[0]+=1
+            try:
+                bound=inspect.signature(function).bind_partial(*args,**kwargs)
+                arguments={name:_capture_value(value,key=name) for name,value in bound.arguments.items()}
+            except (TypeError,ValueError):
+                arguments={"positional":_capture_value(args),"keyword":_capture_value(kwargs)}
+            event={"call_index":index,"module":function.__module__,"function":function.__qualname__,
+                   "arguments":arguments}
+            if not any(name not in {"self","cls"} for name in arguments):
+                for receiver_name in ("self","cls"):
+                    receiver=arguments.get(receiver_name)
+                    receiver_state=getattr(receiver,"__dict__",None) if receiver is not None else None
+                    if isinstance(receiver_state,dict):
+                        event["receiver_state"]=_capture_value(receiver_state,key="receiver_state")
+                defaults=function.__defaults__
+                kwdefaults=function.__kwdefaults__
+                event["function_defaults"]=_capture_value(defaults) if defaults else None
+                event["function_keyword_defaults"]=_capture_value(kwdefaults) if kwdefaults else None
+                global_inputs={}
+                for global_name in function.__code__.co_names:
+                    if global_name not in function.__globals__ or global_name in global_inputs:
+                        continue
+                    global_value=function.__globals__[global_name]
+                    if isinstance(global_value,(str,int,float,bool,bytes,dict,list,tuple,set,frozenset,Path)) or is_dataclass(global_value):
+                        global_inputs[global_name]=_capture_value(global_value,key=global_name)
+                    if len(global_inputs)>=50:
+                        break
+                event["function_global_inputs"]=global_inputs
+            try:
+                result=function(*args,**kwargs)
+                event["status"]="RETURNED"
+                event["result"]=_capture_value(result)
+                return result
+            except Exception as exc:
+                event["status"]="RAISED"
+                message=str(exc).encode("utf-8")
+                event["exception_type"]=type(exc).__name__
+                event["exception_message_sha256"]=hashlib.sha256(message).hexdigest()
+                event["exception_message_length"]=len(message)
+                raise
+            finally:
+                captured.append(event)
+        setattr(captured_call,"__ncves_capture_wrapper__",True)
+        restorers.append((owner,attribute,function))
+        setattr(owner,attribute,captured_call)
+
+    # Patch engine-module globals first so nested engine calls are observed.
+    for module_name,module in list(sys.modules.items()):
+        if not module_name.startswith("ncves.engine.") or not isinstance(module,ModuleType):
+            continue
+        for attribute,function in list(vars(module).items()):
+            if inspect.isfunction(function) and function.__module__.startswith("ncves.engine."):
+                wrap(module,attribute,function)
+    # Patch functions imported directly into the test module namespace.
+    for attribute,function in list(vars(test_module).items()):
+        wrap(test_module,attribute,function)
+    return captured,restorers
+
+
 def run_method(selector:dict[str,Any])->dict[str,Any]:
     module=load_test_module(selector["module_path"]);cls=getattr(module,selector["class_name"],None)
     if cls is None or not callable(getattr(cls,selector["method_name"],None)):raise ValueError(f"missing mapped test method {selector}")
-    stream=io.StringIO();result=unittest.TextTestRunner(stream=stream,verbosity=0).run(unittest.TestSuite([cls(selector["method_name"])]))
+    captured,restorers=_install_sut_call_capture(module)
+    stream=io.StringIO()
+    try:
+        result=unittest.TextTestRunner(stream=stream,verbosity=0).run(unittest.TestSuite([cls(selector["method_name"])]))
+    finally:
+        for owner,attribute,original in reversed(restorers):
+            setattr(owner,attribute,original)
+    captured.sort(key=lambda item:item["call_index"])
     skipped=getattr(result,"skipped",[])
     expected_failures=getattr(result,"expectedFailures",[])
     unexpected_successes=getattr(result,"unexpectedSuccesses",[])
     strict_success=(result.testsRun==1 and result.wasSuccessful() and not skipped and not expected_failures and not unexpected_successes)
-    return {"module_path":selector["module_path"],"class_name":selector["class_name"],"method_name":selector["method_name"],"tests_run":result.testsRun,"failures":len(result.failures),"errors":len(result.errors),"skipped":len(skipped),"expected_failures":len(expected_failures),"unexpected_successes":len(unexpected_successes),"assertions_passed":strict_success,"output":stream.getvalue()}
+    return {"module_path":selector["module_path"],"class_name":selector["class_name"],"method_name":selector["method_name"],
+            "tests_run":result.testsRun,"failures":len(result.failures),"errors":len(result.errors),"skipped":len(skipped),
+            "expected_failures":len(expected_failures),"unexpected_successes":len(unexpected_successes),
+            "assertions_passed":strict_success,"sut_call_capture_schema_version":1,
+            "sut_call_count":len(captured),"sut_call_capture_status":"CAPTURED" if captured else "NO_ENGINE_FUNCTION_CALLS_CAPTURED",
+            "sut_call_observations":captured,"output":stream.getvalue()}
+
 def verify_source_pins(payload:dict[str,Any])->dict[str,str]:
     verified={}
     for group in ("source_pins","control_pins"):
@@ -400,7 +523,7 @@ def observe_remaining(record:dict[str,Any],fixture:dict[str,Any],execution_conte
         if not isinstance(line,str) or not line.startswith("| "+p["requirement_id"]+" |"):raise ValueError("exact NCGS AC source line missing")
         selectors=p.get("method_selectors",[])
         if selectors:
-            cross=json.loads((ROADMAP/"NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v0.5.json").read_text(encoding="utf-8"))
+            cross=json.loads((ROADMAP/"NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v0.7.json").read_text(encoding="utf-8"))
             mappings=[x for x in cross["mappings"] if x["test_id"]==record["test_id"]]
             if len(mappings)!=1 or canonical(mappings[0]["method_selectors"])!=canonical(selectors):raise ValueError("AC crosswalk mapping mismatch")
             for path,sha in {**cross["test_modules"],**cross["engine_modules"]}.items():

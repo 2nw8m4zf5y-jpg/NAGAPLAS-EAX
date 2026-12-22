@@ -5,7 +5,7 @@ import argparse, hashlib, json, os, re
 from pathlib import Path
 from typing import Any
 
-SCHEMA_REVISION = "NCVES-FIXTURE-AUTHORITY-0.1"
+SCHEMA_REVISION = "NCVES-FIXTURE-AUTHORITY-0.2"
 EXPECTED_COUNT = 250
 CONTEXT_FIELDS = ("repository", "ref", "ref_name", "commit_sha", "run_id", "run_attempt")
 
@@ -56,6 +56,9 @@ def build_fixture_authority_manifest(register: dict[str, Any], adapter_manifest:
     for record in records:
         test_id = record["test_id"]
         binding = binding_by_id[test_id]
+        expected_scope = "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS" if test_id == "NCVES-RM-DEP-01" else None
+        if binding.get("execution_scope") != expected_scope:
+            raise ValueError(f"{test_id}: structured execution_scope differs from the reviewed case contract")
         fixture_reference = record.get("fixture")
         fixture_path = binding.get("fixture_path_override", fixture_reference)
         if not isinstance(fixture_reference, str) or not fixture_reference:
@@ -72,7 +75,8 @@ def build_fixture_authority_manifest(register: dict[str, Any], adapter_manifest:
         if not isinstance(fixture.get("expected_observation"), dict):
             raise ValueError(f"{test_id}: fixture expected_observation must be an object")
         fixtures.append({"test_id": test_id, "fixture_reference": fixture_reference,
-                         "fixture_path": fixture_path, "fixture_file_sha256": sha256(raw)})
+                         "fixture_path": fixture_path, "fixture_file_sha256": sha256(raw),
+                         "execution_scope": expected_scope})
     return {
         "schema_revision": SCHEMA_REVISION, "register_blob_sha": register_blob_sha,
         "adapter_manifest_revision": adapter_manifest.get("revision"),
@@ -81,7 +85,9 @@ def build_fixture_authority_manifest(register: dict[str, Any], adapter_manifest:
             "repository": execution_context["repository"], "ref": execution_context["ref"],
             "ref_name": execution_context["ref_name"], "commit_sha": execution_context["commit_sha"],
             "host_run_id": execution_context["run_id"], "run_attempt": execution_context["run_attempt"]},
-        "fixture_count": len(fixtures), "fixtures": fixtures}
+        "fixture_count": len(fixtures),
+        "execution_scope_counts": {"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS": sum(item["execution_scope"] == "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS" for item in fixtures)},
+        "fixtures": fixtures}
 
 def write_manifest(path: Path, manifest: dict[str, Any]) -> str:
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -121,10 +127,18 @@ def validate_fixture_authority_manifest(authority: dict[str, Any], register: dic
         entry = by_id.get(test_id)
         expected_reference = record.get("fixture")
         expected_path = binding_by_id[test_id].get("fixture_path_override", expected_reference)
+        expected_scope = "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS" if test_id == "NCVES-RM-DEP-01" else None
+        if binding_by_id[test_id].get("execution_scope") != expected_scope:
+            raise ValueError(f"{test_id}: active manifest execution_scope differs from the reviewed case contract")
         if entry is None or entry.get("fixture_reference") != expected_reference or entry.get("fixture_path") != expected_path:
             raise ValueError(f"{test_id}: fixture authority selection differs from frozen register/manifest")
+        if entry.get("execution_scope") != expected_scope:
+            raise ValueError(f"{test_id}: fixture authority execution_scope differs from active manifest")
         if not re.fullmatch(r"[0-9a-f]{64}", entry.get("fixture_file_sha256", "")):
             raise ValueError(f"{test_id}: fixture authority SHA-256 is malformed")
+    expected_scope_counts = {"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS": sum(binding.get("execution_scope") == "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS" for binding in bindings)}
+    if authority.get("execution_scope_counts") != expected_scope_counts:
+        raise ValueError("fixture authority execution_scope counts differ from active manifest")
     return by_id
 
 def main() -> int:

@@ -1,0 +1,115 @@
+{
+  "schema_revision": "NCVES-REV03-LEVEL4-250-CASE-REEXECUTION-RECORD-0.1",
+  "record_id": "NCVES-REV03-L4-250-REEXEC-001",
+  "mission_id": "NCVES-L4-AUDIT017-FULL-REMEDIATION-001",
+  "created_utc": "2026-12-21T11:07:00Z",
+  "status": "NOT_EXECUTED",
+  "classification": "NON_NORMATIVE_ENGINEERING_EXECUTION_CONTROL",
+  "purpose": "Fresh exact-SHA engineering re-execution of all 250 frozen NCVES Rev0.3.2 test records through the existing typed adapter pipeline and all configured Level-2, Level-3 and Level-4 fail-closed software gates before preparing an updated Auditor handoff.",
+  "baseline": {
+    "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+    "branch": "engineering/ncves-l4-dep01-oracle-fail-closed-20261220",
+    "parent_commit_sha": "64d08c4b9f89d1777c4b787b29910c3fa43925be",
+    "pull_request": 214,
+    "pull_request_state": "OPEN_DRAFT_NOT_MERGED",
+    "register_path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json",
+    "register_revision": "0.3.2",
+    "register_blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+    "manifest_path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.94.json",
+    "manifest_revision": "2.94",
+    "manifest_blob_sha": "12d22d1599db6cccc9e421af8283077e46089e43",
+    "predecessor_progress_ledger": "ncves/roadmap-rev03/records/NCVES_REV03_LEVEL4_PROGRESS_LEDGER_v2.0.json",
+    "predecessor_progress_ledger_blob_sha": "2b1fdcad9f94c3effdc504bb1d2a1a838c85dd83",
+    "predecessor_handoff": "ncves/roadmap-rev03/NCVES_REV03_ENGINEERING_TO_AUDITOR_HANDOFF_v4.5.md",
+    "predecessor_handoff_blob_sha": "5cc1f599bfbebc622a832f213e06533a7fa37d31"
+  },
+  "scope": {
+    "frozen_case_count": 250,
+    "required_manifest_binding_count": 250,
+    "typed_execution_classes": {
+      "SUT_EXECUTED": 85,
+      "CONTROL_OBSERVED": 17,
+      "SOURCE_CAPTURE_ONLY": 148
+    },
+    "classification_rule": "Preserve the frozen typed classification. Do not relabel source capture or control observation as SUT execution.",
+    "immutable_inputs": [
+      "Frozen Master Test Register v0.3.2",
+      "Owner-decision records and canonical source snapshots",
+      "Auditor-owned 250-case independent verdict register"
+    ],
+    "excluded_mutations": [
+      "No edits to the frozen Master Test Register",
+      "No edits to the Auditor-owned independent verdict register",
+      "No fabricated independent oracle or verdict",
+      "No main branch write, PR merge, release or deployment",
+      "No repository settings, secrets, credentials, signing keys or trust-root mutation"
+    ]
+  },
+  "acceptance_gates": [
+    {
+      "gate": "FUNCTIONAL_CASE_EXECUTION",
+      "requirement": "Process all 250 frozen records through the active manifest and persist one case-bound observation/evidence record for each.",
+      "expected": "250/250 observations; 250/250 persisted evidence; zero execution failures; exact 85/17/148 typed class counts."
+    },
+    {
+      "gate": "SOURCE_PREFLIGHT",
+      "requirement": "Run the frozen 250-case source/register preflight on this exact commit.",
+      "expected": "250/250 PASS."
+    },
+    {
+      "gate": "LEVEL_2",
+      "requirement": "Replay all 250 observations, fixture-authority bindings and evidence provenance.",
+      "expected": "250/250 PASS on the same exact source SHA and manifest/register identities."
+    },
+    {
+      "gate": "LEVEL_3",
+      "requirement": "Verify all 250 case boundaries, typed classifications, source pins, locator controls and non-promotion of engineering evidence to independent verdicts.",
+      "expected": "250/250 boundary PASS; 17 locator controls remain explicitly pending independent semantic verdict."
+    },
+    {
+      "gate": "LEVEL_4_SOFTWARE_LIFECYCLE",
+      "requirement": "Exercise the Auditor lifecycle implementation and verify production defaults fail closed without independently provisioned trust-root and registry inputs.",
+      "expected": "Lifecycle regression suite passes; trust model remains BLOCKED_NO_VERIFIABLE_TRUST_ROOT; all external Auditor verdict, independent acceptance and Owner acceptance counters remain zero."
+    },
+    {
+      "gate": "REGRESSION_AND_REGISTRY",
+      "requirement": "Run required PR validation on the updated PR head.",
+      "expected": "All configured Python regression and NCVES registry integration jobs pass; inspect terminal jobs and logs."
+    },
+    {
+      "gate": "ARTIFACT_PROVENANCE",
+      "requirement": "Verify the new run ID, head SHA, artifact identity, artifact SHA-256 and per-case evidence/fixture hashes where produced.",
+      "expected": "All provenance links bind to this exact execution SHA; no stale artifact is reused."
+    }
+  ],
+  "failure_policy": {
+    "preserve_failed_run_and_logs": true,
+    "identify_first_causal_failure": true,
+    "fix_within_authorized_feature_branch": true,
+    "add_regression_test_when_warranted": true,
+    "rerun_affected_gates_and_full_250_case_pipeline": true,
+    "never_weaken_assertions_or_reclassify_cases": true,
+    "stop_only_after_all_engineering_gates_pass_or_a_specific_external_authority_blocker_is_reached": true
+  },
+  "authority_boundary": {
+    "owner_authorized_scope": "Engineering implementation, correction, tests, commits and CI on the isolated feature branch.",
+    "owner_retained_decisions": [
+      "Protected branch changes",
+      "PR merge",
+      "Production trust provisioning",
+      "External key custody",
+      "Repository/organization settings",
+      "Independent Auditor verdicts",
+      "NCVES and Owner acceptance"
+    ],
+    "handoff_rule": "Prepare an updated Engineer-to-Auditor handoff only after the engineering-side 250-case and exact-SHA gates have passed. Independent Auditor must then independently execute/verify the 250 semantic oracles and issue its own verdicts."
+  },
+  "current_results": null,
+  "evidence_refs": [],
+  "non_claims": [
+    "This record does not claim that the fresh execution has run.",
+    "Engineering execution is not independent Auditor verification.",
+    "A green technical pipeline does not provision production trust or produce 250 independent semantic verdicts.",
+    "No NCVES acceptance or Owner acceptance is implied."
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "record_id": "NCVES-REV03-DOCUMENTS-PUBLICATION-REPORT023",
+  "revision": "0.1",
+  "created_utc": "2026-12-20T09:22:00Z",
+  "mission_id": "NCVES-L4-SUPREME-REMEDIATION-002",
+  "repository": "2nw8m4zf5y-jpg/Documents",
+  "main_sha": "5d5fbbc14e29de1a42ccd64293c5a2ae32e22716",
+  "branch": "engineer/ncves-level4-remediation-002-20261220",
+  "head_sha": "b1fe377a2f87e80a6df534fe0d797cca350f0c28",
+  "publication_commit": "287d760ba8af9515762fb5cd90c3b040886187b0",
+  "metadata_readback_commit": "b1fe377a2f87e80a6df534fe0d797cca350f0c28",
+  "report": {
+    "id": "NCVES-REPORT-023",
+    "path": "ncves отчеты/инженер-для-аудитора/reports/20261220T091500Z-023_NCVES_LEVEL4_SUPREME_REMEDIATION_002.md",
+    "blob_sha": "9198e8d0fd1e54976936de2ea4038c5769664822"
+  },
+  "addendum": {
+    "id": "NCVES-REPORT-022-ADDENDUM-005",
+    "path": "ncves отчеты/инженер-для-аудитора/reports/20261220T091500Z-022-ADDENDUM-005_LEVEL4_REMEDIATION_AND_EVIDENCE.md",
+    "blob_sha": "13b34e59e71f81de35c42a4798ef1babef287d71"
+  },
+  "index": {
+    "path": "ncves отчеты/инженер-для-аудитора/INDEX.md",
+    "blob_sha": "903a57cbb2377a34c25736ca82b70e4497c34830",
+    "readback": true
+  },
+  "latest": {
+    "path": "ncves отчеты/инженер-для-аудитора/LATEST.md",
+    "blob_sha": "a4b089a88d793c1816a7cebd93af1286cc8bff52",
+    "readback": true
+  },
+  "pull_request": {
+    "number": 12,
+    "url": "https://github.com/2nw8m4zf5y-jpg/Documents/pull/12",
+    "state": "OPEN",
+    "draft": true,
+    "merged": false,
+    "head_sha": "b1fe377a2f87e80a6df534fe0d797cca350f0c28",
+    "base": "main",
+    "base_sha": "5d5fbbc14e29de1a42ccd64293c5a2ae32e22716"
+  },
+  "readback": {
+    "report": true,
+    "addendum": true,
+    "index": true,
+    "latest": true,
+    "commit_metadata": true
+  },
+  "main_modified": false,
+  "merge_performed": false,
+  "owner_acceptance": "NOT_GRANTED"
+}

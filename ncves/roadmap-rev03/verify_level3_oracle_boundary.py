@@ -10,6 +10,80 @@ from auditor_provenance import COUNTER_KEYS, lifecycle_from_environment
 
 EXPECTED_CASES = 250
 EXPECTED_ORACLE_AUTHOR = "Independent Auditor for independent verification; Engineering Assistant is specification author only."
+EXPECTED_MANIFEST_COMPATIBILITY_POLICY = {
+    "policy_id": "NCVES-MANIFEST-COMPAT-001",
+    "legacy_manifests": "HISTORICAL_ONLY_NO_CURRENT_EXECUTION_OR_ACCEPTANCE",
+    "missing_dep01_execution_scope": "REJECT_FAIL_CLOSED",
+    "scope_note_inference": "PROHIBITED",
+}
+DEP01_EXECUTION_SCOPE = "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"
+
+def validate_execution_scope_binding(test_id: str, binding: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    expected_scope = DEP01_EXECUTION_SCOPE if test_id == "NCVES-RM-DEP-01" else None
+    if binding.get("execution_scope") != expected_scope:
+        errors.append(f"{test_id}: structured execution_scope differs from reviewed case contract")
+    if test_id == "NCVES-RM-DEP-01" and binding.get("execution_class") != "SUT_EXECUTED":
+        errors.append("DEP-01 GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS must remain attached to actual SUT_EXECUTED graph calls")
+    return errors
+
+def validate_manifest_execution_scope_contract(manifest: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    if manifest.get("compatibility_policy") != EXPECTED_MANIFEST_COMPATIBILITY_POLICY:
+        errors.append("active manifest compatibility policy missing/unsupported; legacy note-based inference is prohibited")
+    bindings = manifest.get("bindings")
+    if not isinstance(bindings, list):
+        return errors + ["active manifest bindings are missing or malformed"]
+    ids = [item.get("test_id") for item in bindings if isinstance(item, dict)]
+    if len(ids) != len(bindings) or len(ids) != len(set(ids)):
+        errors.append("active manifest binding IDs are malformed or duplicated")
+    for item in bindings:
+        if not isinstance(item, dict):
+            errors.append("active manifest binding is not an object")
+            continue
+        test_id = item.get("test_id")
+        if not isinstance(test_id, str) or not test_id:
+            errors.append("active manifest binding test_id is missing")
+            continue
+        errors.extend(validate_execution_scope_binding(test_id, item))
+    return errors
+
+def validate_dep01_observation_provenance(observation: dict[str, Any], fixture: dict[str, Any]) -> list[str]:
+    """Level-3 independently derives returned edge IDs and exact record preservation from raw values."""
+    errors: list[str] = []
+    outputs = observation.get("sut_outputs") if isinstance(observation, dict) else None
+    if not isinstance(outputs, dict):
+        return ["DEP-01 direct SUT outputs are missing"]
+    if set(outputs) != {"strongly_connected_components", "original_edge_records"}:
+        errors.append("DEP-01 SUT output object contains adapter-derived or unsupported fields")
+    expected = fixture.get("expected_observation", {}) if isinstance(fixture, dict) else {}
+    payload = fixture.get("payload", {}) if isinstance(fixture, dict) else {}
+    expected_ids = expected.get("cyclic_edge_ids") if isinstance(expected, dict) else None
+    input_edges = payload.get("edges") if isinstance(payload, dict) else None
+    if not isinstance(expected_ids, list) or not isinstance(input_edges, list):
+        return errors + ["DEP-01 fixture lacks frozen raw cyclic-edge expectations"]
+    expected_id_set = set(expected_ids)
+    expected_records = sorted(
+        [edge for edge in input_edges if isinstance(edge, dict) and edge.get("relation_id") in expected_id_set],
+        key=lambda edge: edge.get("relation_id", ""),
+    )
+    returned = outputs.get("original_edge_records")
+    if not isinstance(returned, list):
+        errors.append("DEP-01 raw cyclic-edge records are missing")
+        returned = []
+    returned_ids = [edge.get("relation_id") if isinstance(edge, dict) else None for edge in returned]
+    if returned_ids != expected_ids:
+        errors.append("DEP-01 raw-return-derived identifiers differ from frozen fixture")
+    if json.dumps(returned, ensure_ascii=False, sort_keys=True, separators=(",", ":")) != json.dumps(expected_records, ensure_ascii=False, sort_keys=True, separators=(",", ":")):
+        errors.append("DEP-01 raw cyclic-edge records differ from frozen fixture")
+    if outputs.get("strongly_connected_components") != expected.get("strongly_connected_components"):
+        errors.append("DEP-01 SCC return differs from frozen fixture")
+    assessment = observation.get("adapter_assessment") if isinstance(observation, dict) else None
+    derived = assessment.get("adapter_derived") if isinstance(assessment, dict) else None
+    if not isinstance(derived, dict) or derived.get("derivation_origin") != "ENGINEERING_ADAPTER_DERIVED_FROM_SUT_RETURNS_AND_FROZEN_FIXTURE":
+        errors.append("DEP-01 adapter-derived assessment is not explicitly separated")
+    return errors
+
 EXPECTED_CLASS = {
     "SUT_EXECUTED": "SUT_EXECUTION",
     "CONTROL_OBSERVED": "CONTROL_OBSERVATION",
@@ -149,6 +223,34 @@ def validate_method_results(observation: dict[str, Any]) -> list[str]:
                 errors.append(f"{prefix} {key} is not zero")
     return errors
 
+
+EXPECTED_ENGINEERING_REFERENCE_SCOPE = (
+    "ALGORITHMIC_ONLY; NOT ROLE-INDEPENDENT OR OWNER-AUTHORITY-AUTHENTICATED"
+)
+
+def validate_engineering_reference_oracle(row: dict[str, Any], oracle: dict[str, Any]) -> list[str]:
+    """Accept graph verification only when the overall result remains fail-closed."""
+    errors: list[str] = []
+    if not isinstance(oracle, dict):
+        return ["engineering reference oracle result is missing or not an object"]
+    if row.get("oracle_decision") != "BLOCKED" or oracle.get("decision") != "BLOCKED":
+        errors.append("engineering reference must remain BLOCKED without authenticated owner authority")
+    if oracle.get("graph_verdict") != "PASS":
+        errors.append("engineering reference graph verdict is not PASS")
+    if oracle.get("owner_decision_content_verified") is not True:
+        errors.append("pinned owner-decision content is not verified")
+    if oracle.get("owner_authority_authenticated") is not False:
+        errors.append("engineering oracle incorrectly authenticates owner authority")
+    if oracle.get("authority_gaps") != ["OWNER_AUTHORITY_NOT_AUTHENTICATED"]:
+        errors.append("engineering reference authority gap is missing or inconsistent")
+    if oracle.get("independence_scope") != EXPECTED_ENGINEERING_REFERENCE_SCOPE:
+        errors.append("engineering reference independence scope is missing or overstated")
+    if not oracle.get("common_mode_risks"):
+        errors.append("engineering oracle common-mode risks are not recorded")
+    if row.get("independent_verification") is None or "NOT VERIFIED" not in str(row.get("independent_verification")):
+        errors.append("engineering reference result was promoted to independent verification")
+    return errors
+
 def validate_control_observation(observation: dict[str, Any]) -> list[str]:
     control = observation.get("adversarial_control_observation")
     if not isinstance(control, dict):
@@ -170,6 +272,43 @@ def validate_control_observation(observation: dict[str, Any]) -> list[str]:
         errors.append("control independent verification is not pending Auditor")
     return errors
 
+def validate_structural_analysis_sut(test_id: str, observation: dict[str, Any]) -> list[str]:
+    """Validate actual NCVES structural-analysis SUT execution without semantic promotion."""
+    errors: list[str] = []
+    expected_scope = (
+        "NCGS_OBLIGATION_STRUCTURAL_ANALYSIS_ONLY"
+        if test_id.startswith("NCVES-RM-NCGS-OBL-")
+        else "NCGS_PRINCIPLE_COVERAGE_STRUCTURAL_ANALYSIS_ONLY"
+        if test_id.startswith("NCVES-RM-CG-")
+        else None
+    )
+    if expected_scope is None:
+        return ["case is not a registered NCGS structural-analysis family"]
+    if observation.get("execution_class") != "SUT_EXECUTED":
+        errors.append("structural analysis execution class is not SUT_EXECUTED")
+    if observation.get("observation_type") != "SUT_EXECUTION":
+        errors.append("structural analysis observation type is not SUT_EXECUTION")
+    if observation.get("observation_scope") != expected_scope:
+        errors.append("structural analysis scope is missing or mismatched")
+    analysis = observation.get("functional_analysis")
+    if not isinstance(analysis, dict):
+        errors.append("structural functional_analysis is missing")
+    else:
+        if analysis.get("decision") != "STRUCTURE_VALIDATED_PENDING_SEMANTIC_REVIEW":
+            errors.append("structural analysis decision is not pending semantic review")
+        if analysis.get("validation_errors") != []:
+            errors.append("structural analysis validation errors are present")
+        if analysis.get("semantic_verdict") != "NOT_ISSUED":
+            errors.append("structural analysis issued a semantic verdict")
+        if "PENDING_INDEPENDENT_AUDITOR" not in str(analysis.get("independent_verification", "")):
+            errors.append("structural analysis is not pending Independent Auditor verification")
+    if observation.get("semantic_verdict") != "NOT_ISSUED":
+        errors.append("structural SUT observation issued a semantic verdict")
+    if "PENDING_INDEPENDENT_AUDITOR" not in str(observation.get("independent_verification", "")):
+        errors.append("structural SUT observation is not pending Independent Auditor verification")
+    return errors
+
+
 def validate_source_capture(observation: dict[str, Any]) -> list[str]:
     analysis = observation.get("functional_analysis")
     if not isinstance(analysis, dict):
@@ -184,28 +323,6 @@ def validate_source_capture(observation: dict[str, Any]) -> list[str]:
     if "PENDING_INDEPENDENT_AUDITOR" not in str(analysis.get("independent_verification", "")):
         errors.append("source independent verification is not pending Auditor")
     return errors
-
-def validate_engineering_reference_oracle(row: dict[str, Any], oracle: Any) -> list[str]:
-    """Validate graph correctness separately from unauthenticated owner authority."""
-    errors: list[str] = []
-    if not isinstance(oracle, dict):
-        return ["engineering reference oracle result is not an object"]
-    if row.get("oracle_decision") != "BLOCKED" or oracle.get("decision") != "BLOCKED":
-        errors.append("engineering reference oracle must remain BLOCKED without authenticated owner authority")
-    if oracle.get("graph_verdict") != "PASS":
-        errors.append("engineering reference graph verdict is not PASS")
-    if oracle.get("owner_authority_authenticated") is not False:
-        errors.append("engineering oracle incorrectly authenticates owner authority")
-    if "OWNER_AUTHORITY_NOT_AUTHENTICATED" not in oracle.get("authority_gaps", []):
-        errors.append("engineering oracle omits the owner-authority blocker")
-    if oracle.get("owner_decision_content_verified") is not True:
-        errors.append("pinned owner-decision content integrity is not verified")
-    if not oracle.get("common_mode_risks"):
-        errors.append("engineering oracle common-mode risks are not recorded")
-    if row.get("independent_verification") is None or "NOT VERIFIED" not in str(row.get("independent_verification")):
-        errors.append("engineering reference result was promoted to independent verification")
-    return errors
-
 
 def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_path: Path,
            level2_path: Path, locator_path: Path, output_path: Path) -> dict[str, Any]:
@@ -270,13 +387,13 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
     by_binding = {x["test_id"]: x for x in bindings}
     by_register = {x["test_id"]: x for x in tests}
     counts = {"SUT_EXECUTED": 0, "CONTROL_OBSERVED": 0, "SOURCE_CAPTURE_ONLY": 0}
+    execution_scope_counts: dict[str, int] = {}
     oracle_status_counts: dict[str, int] = {}
     method_result_count = 0
     control_safe_state_count = 0
     source_structural_count = 0
+    source_capture_count = 0
     engineering_reference_count = 0
-    engineering_reference_blocked_count = 0
-    engineering_reference_graph_pass_count = 0
     oracle_results: list[dict[str, Any]] = []
     case_results = []
     failures = []
@@ -287,6 +404,12 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
         record = by_register[test_id]
         case_errors: list[str] = []
         execution_class = binding.get("execution_class")
+        execution_scope = binding.get("execution_scope")
+        case_errors.extend(validate_execution_scope_binding(test_id, binding))
+        if execution_scope is not None:
+            execution_scope_counts[execution_scope] = execution_scope_counts.get(execution_scope, 0) + 1
+        if row.get("execution_scope") != execution_scope:
+            case_errors.append("report execution_scope differs from manifest binding")
         counts[execution_class] = counts.get(execution_class, 0) + 1
         oracle_status = row.get("oracle_status")
         oracle_status_counts[oracle_status or "UNSET"] = oracle_status_counts.get(oracle_status or "UNSET", 0) + 1
@@ -315,6 +438,8 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
             case_errors.append("evidence test_id differs")
         if evidence.get("execution_class") != execution_class:
             case_errors.append("evidence execution class differs")
+        if evidence.get("execution_scope") != execution_scope:
+            case_errors.append("evidence execution_scope differs from manifest binding")
         if evidence.get("oracle_status") != oracle_status:
             case_errors.append("evidence oracle status differs from report")
         if evidence.get("case_decision") != row.get("case_decision"):
@@ -323,6 +448,15 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
             case_errors.append("evidence promotes or omits independent-verification status")
         if observation.get("observation_type") != EXPECTED_CLASS.get(execution_class):
             case_errors.append("observation type differs from execution class")
+        if test_id == "NCVES-RM-DEP-01":
+            try:
+                fixture_path = safe_file(repo_root / "ncves/roadmap-rev03", evidence.get("fixture_path_used"), f"{test_id} fixture")
+                fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
+                case_errors.extend(validate_dep01_observation_provenance(observation, fixture))
+            except Exception as exc:
+                case_errors.append(f"DEP-01 Level-3 raw-output provenance validation failed: {exc}")
+        if observation.get("execution_scope") != execution_scope:
+            case_errors.append("observation execution_scope differs from manifest binding")
         if observation.get("semantic_verdict") not in (None, "NOT_ISSUED", "PRELIMINARY_ENGINEERING_ASSESSMENT_ONLY"):
             case_errors.append("observation contains an unapproved semantic verdict")
         if row.get("oracle_decision") is not None:
@@ -333,14 +467,13 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
             case_errors.append("unregistered case contains an oracle result")
 
         if execution_class == "SUT_EXECUTED":
+            if test_id.startswith(("NCVES-RM-NCGS-OBL-", "NCVES-RM-CG-")):
+                source_structural_count += 1
+                case_errors.extend(validate_structural_analysis_sut(test_id, observation))
             if oracle_status == "ENGINEERING_REFERENCE_EXECUTED":
                 engineering_reference_count += 1
                 oracle = evidence.get("oracle_result") or {}
                 case_errors.extend(validate_engineering_reference_oracle(row, oracle))
-                if oracle.get("decision") == "BLOCKED":
-                    engineering_reference_blocked_count += 1
-                if oracle.get("graph_verdict") == "PASS":
-                    engineering_reference_graph_pass_count += 1
             elif oracle_status != "NOT_REGISTERED" or row.get("oracle_decision") is not None:
                 case_errors.append("SUT case without registered oracle has inconsistent status")
             methods = observation.get("method_results", [])
@@ -356,17 +489,15 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
             if oracle_status != "NOT_REGISTERED" or row.get("oracle_decision") is not None:
                 case_errors.append("source capture is incorrectly oracle-accepted")
             case_errors.extend(validate_source_capture(observation))
-            source_structural_count += 1
+            source_capture_count += 1
         else:
             case_errors.append("unknown execution class")
 
         result = {
             "test_id": test_id,
             "execution_class": execution_class,
+            "execution_scope": execution_scope,
             "oracle_status": oracle_status,
-            "oracle_decision": row.get("oracle_decision"),
-            "oracle_graph_verdict": (evidence.get("oracle_result") or {}).get("graph_verdict") if isinstance(evidence.get("oracle_result"), dict) else None,
-            "owner_authority_authenticated": (evidence.get("oracle_result") or {}).get("owner_authority_authenticated") if isinstance(evidence.get("oracle_result"), dict) else None,
             "level3_boundary": "PASS" if not case_errors else "FAIL",
             "errors": case_errors,
         }
@@ -412,11 +543,15 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
         failures.append({"test_id": "LOCATOR_CROSSWALK", "level3_boundary": "FAIL", "errors": locator_errors})
     if counts != manifest.get("execution_class_counts"):
         failures.append({"test_id": "CLASS_COUNTS", "level3_boundary": "FAIL", "errors": ["execution class counts differ from manifest"]})
+    if report.get("execution_scope_counts") != execution_scope_counts:
+        failures.append({"test_id": "REPORT_SCOPE_SUMMARY", "level3_boundary": "FAIL", "errors": ["functional report execution_scope counts differ from case rows"]})
+    if level2.get("execution_scope_counts") != execution_scope_counts:
+        failures.append({"test_id": "LEVEL2_SCOPE_SUMMARY", "level3_boundary": "FAIL", "errors": ["Level-2 execution_scope counts differ from active manifest bindings"]})
     if report.get("independently_verified_count") != 0:
         failures.append({"test_id": "INDEPENDENT_ACCEPTANCE_BOUNDARY", "level3_boundary": "FAIL", "errors": ["engineering report contains independent verdicts"]})
     if report.get("oracle_registered_count") != 1 or report.get("oracle_evaluated_count") != 1:
         failures.append({"test_id": "ORACLE_COVERAGE", "level3_boundary": "FAIL", "errors": ["unexpected engineering oracle coverage; inspect individually"]})
-    if engineering_reference_count != 1 or method_result_count != 20 or control_safe_state_count != 17 or source_structural_count != 148:
+    if engineering_reference_count != 1 or method_result_count != 20 or control_safe_state_count != 17 or source_structural_count != 148 or source_capture_count != 0:
         failures.append({"test_id": "CLASS_SPECIFIC_SUMMARY", "level3_boundary": "FAIL", "errors": ["class-specific observation totals differ from expected evidence"]})
 
     auditor_lifecycle = lifecycle_from_environment(
@@ -455,6 +590,7 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
         "case_pass_count": sum(x["level3_boundary"] == "PASS" for x in case_results),
         "case_fail_count": sum(x["level3_boundary"] == "FAIL" for x in case_results),
         "execution_class_counts": counts,
+        "execution_scope_counts": execution_scope_counts,
         "oracle_status_counts": oracle_status_counts,
         "independent_oracle_required_count": sum(x.get("independent_oracle_required") is True for x in tests),
         **oracle_coverage,
@@ -465,8 +601,8 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
         "control_safe_state_observations": control_safe_state_count,
         "source_structural_analyses": source_structural_count,
         "engineering_reference_oracle_count": engineering_reference_count,
-        "engineering_reference_oracle_blocked_count": engineering_reference_blocked_count,
-        "engineering_reference_graph_pass_count": engineering_reference_graph_pass_count,
+        "structural_analysis_sut_count": source_structural_count,
+        "source_capture_only_count": source_capture_count,
         "locator_claims": len(locator_rows),
         "locator_independent_semantic_verdicts": locator_summary.get("independent_semantic_support_verified"),
         "locator_auditor_dispositions_pending": locator_summary.get("auditor_disposition_pending"),

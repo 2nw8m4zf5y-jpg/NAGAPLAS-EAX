@@ -122,9 +122,9 @@ class NCGSSourceReviewFixtureTests(unittest.TestCase):
    for record in records:
     is_principle=record["test_id"].startswith("NCVES-RM-CG-")
     callable_name="observe_ncgs_principle" if is_principle else "observe_adversarial_locator"
-    expected_class="SOURCE_CAPTURE_ONLY" if is_principle else "CONTROL_OBSERVED"
-    expected_execution="SOURCE_CAPTURED" if is_principle else "CONTROL_OBSERVED"
-    expected_disposition="SOURCE_CAPTURE_ONLY" if is_principle else "CONTROL_OBSERVED_PENDING_ORACLE"
+    expected_class="SUT_EXECUTED" if is_principle else "CONTROL_OBSERVED"
+    expected_execution="EXECUTED" if is_principle else "CONTROL_OBSERVED"
+    expected_disposition="EXECUTED_PENDING_INDEPENDENT_ORACLE" if is_principle else "CONTROL_OBSERVED_PENDING_ORACLE"
     binding={"adapter":{"module":"adapters.ncgs_review","callable":callable_name},"oracle":None,"execution_class":expected_class}
     result=runner.execute_case(record,fixture_root,binding,Path(directory)/"evidence")
     self.assertEqual(result["functional_execution"],expected_execution,record["test_id"])

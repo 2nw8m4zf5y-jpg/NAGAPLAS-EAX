@@ -1,0 +1,56 @@
+{
+  "schema_revision": "NCVES-REV03-LEVEL4-250-CASE-REEXECUTION-RECORD-0.5",
+  "record_id": "NCVES-REV03-L4-250-REEXEC-005",
+  "mission_id": "NCVES-L4-AUDIT017-FULL-REMEDIATION-001",
+  "created_utc": "2026-12-21T14:15:00Z",
+  "status": "PREVIOUS_RUN_FAILED_TWO_STALE_SOURCE_PIN_TESTS_ROOT_CAUSE_IDENTIFIED_SUCCESSOR_PENDING",
+  "predecessor_record": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_LEVEL4_250_CASE_REEXECUTION_RECORD_v0.4.json",
+    "blob_sha": "8090703e623ba651ffd0e3046815624a5bcc5c8a"
+  },
+  "branch": "engineering/ncves-l4-dep01-oracle-fail-closed-20261220",
+  "parent_commit_sha": "cbb451f45517d3d2ddf1e54412a8beb520e3034d",
+  "failed_run": {
+    "number": 420,
+    "id": 50800268000,
+    "exact_sha": "cbb451f45517d3d2ddf1e54412a8beb520e3034d",
+    "tests_run": 286,
+    "tests_passed": 284,
+    "tests_failed": 2,
+    "root_cause": "Two legacy regression tests hardcoded the v2.99 manifest path and workflow blob SHA. The new all-250 authority test itself passed."
+  },
+  "corrections": [
+    {
+      "path": "ncves/roadmap-rev03/test_fixture_authority.py",
+      "blob_sha": "b09bc3871fca1a457bc3fb9eea7338c2bda0da2c",
+      "change": "Read the active v3.1 manifest for current workflow pin verification."
+    },
+    {
+      "path": "ncves/roadmap-rev03/test_functional_runner.py",
+      "blob_sha": "32ceefa9f209727a37f65046ef1ba96af599f2ea",
+      "change": "Use v3.1, assert 84 total source pins, and verify workflow/manifest references against the successor."
+    },
+    {
+      "path": ".github/workflows/ncves-rev03-preflight.yml",
+      "blob_sha": "6012f138b1f0b1be8abc9fa62ae68854d5269557",
+      "change": "Use manifest v3.1 and include its path in push filters."
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v3.1.json",
+      "blob_sha": "0fda5e626636ff64c09532f50e1956af1b703ce0",
+      "change": "Successor manifest pins updated tests and workflow."
+    }
+  ],
+  "required": {
+    "full_preflight": "PENDING",
+    "required_pr_validation": "PENDING",
+    "all_250_authority_gate": "MUST_PASS",
+    "source_pin_integrity": "MUST_PASS"
+  },
+  "non_claims": [
+    "The failed run is retained; no failure is hidden.",
+    "No semantic Auditor verdict is claimed.",
+    "No production trust root or registry is provisioned.",
+    "NCVES Level 4 remains NOT COMPLETE."
+  ]
+}

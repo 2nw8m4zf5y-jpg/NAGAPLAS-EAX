@@ -179,7 +179,7 @@ class AuditorPacketStatusTests(unittest.TestCase):
   self.assertEqual(status["independent_verification"],"UNKNOWN")
 
  def test_execution_summary_separates_execution_from_independent_verification(self):
-  report={"data":{"test_count":2,"executed_count":1,"independently_verified_count":0,"summary":{"EXECUTED_PENDING_INDEPENDENT_ORACLE":1,"BLOCKED":1},"results":[
+  report={"data":{"test_count":2,"executed_count":1,"independently_verified_count":0,"summary":{"EXECUTED_PENDING_INDEPENDENT_ORACLE":1,"BLOCKED":1},"execution_scope_counts":{"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS":1},"results":[
    {"test_id":"DEP","execution_class":"SUT_EXECUTED","functional_execution":"EXECUTED","disposition":"EXECUTED_PENDING_INDEPENDENT_ORACLE"},
    {"test_id":"GOV","execution_class":"NOT_EXECUTED","functional_execution":"NOT EXECUTED","disposition":"BLOCKED"}
   ]}}
@@ -190,6 +190,7 @@ class AuditorPacketStatusTests(unittest.TestCase):
   self.assertEqual(summary["not_executed"],1)
   self.assertEqual(summary["unclassified_dispositions"],0)
   self.assertTrue(summary["execution_count_matches_results"])
+  self.assertEqual(summary["execution_scope_counts"],{"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS":1})
   self.assertEqual(summary["independently_verified"],0)
   self.assertEqual(summary["execution_pass_pending_independent"],0)
 

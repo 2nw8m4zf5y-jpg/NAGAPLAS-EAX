@@ -11,6 +11,49 @@ from typing import Any
 from github_oidc_context import HostContextTrustError, acquire_host_context_capability, validate_context_shape, validate_report_context_binding, assert_same_host_context
 
 EXPECTED_COUNT = 250
+EXPECTED_MANIFEST_COMPATIBILITY_POLICY = {
+    "policy_id": "NCVES-MANIFEST-COMPAT-001",
+    "legacy_manifests": "HISTORICAL_ONLY_NO_CURRENT_EXECUTION_OR_ACCEPTANCE",
+    "missing_dep01_execution_scope": "REJECT_FAIL_CLOSED",
+    "scope_note_inference": "PROHIBITED",
+}
+DEP01_EXECUTION_SCOPE = "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"
+
+def initialize_execution_class_counts(declared_counts: dict[str, int]) -> dict[str, int]:
+    """Retain all manifest-declared execution classes, including zero-count classes."""
+    return {name: 0 for name in declared_counts}
+
+
+def validate_execution_scope_binding(test_id: str, binding: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    expected_scope = DEP01_EXECUTION_SCOPE if test_id == "NCVES-RM-DEP-01" else None
+    if binding.get("execution_scope") != expected_scope:
+        errors.append(f"{test_id}: structured execution_scope differs from reviewed case contract")
+    if test_id == "NCVES-RM-DEP-01" and binding.get("execution_class") != "SUT_EXECUTED":
+        errors.append("DEP-01 GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS must remain attached to actual SUT_EXECUTED graph calls")
+    return errors
+
+def validate_manifest_execution_scope_contract(manifest: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    if manifest.get("compatibility_policy") != EXPECTED_MANIFEST_COMPATIBILITY_POLICY:
+        errors.append("active manifest compatibility policy missing/unsupported; legacy note-based inference is prohibited")
+    bindings = manifest.get("bindings")
+    if not isinstance(bindings, list):
+        return errors + ["active manifest bindings are missing or malformed"]
+    ids = [item.get("test_id") for item in bindings if isinstance(item, dict)]
+    if len(ids) != len(bindings) or len(ids) != len(set(ids)):
+        errors.append("active manifest binding IDs are malformed or duplicated")
+    for item in bindings:
+        if not isinstance(item, dict):
+            errors.append("active manifest binding is not an object")
+            continue
+        test_id = item.get("test_id")
+        if not isinstance(test_id, str) or not test_id:
+            errors.append("active manifest binding test_id is missing")
+            continue
+        errors.extend(validate_execution_scope_binding(test_id, item))
+    return errors
+
 CLASS_TO_OBSERVATION = {
     "SUT_EXECUTED": "SUT_EXECUTION",
     "CONTROL_OBSERVED": "CONTROL_OBSERVATION",
@@ -40,6 +83,8 @@ def validate_fixture_authority_binding(record: dict[str, Any], binding: dict[str
         errors.append("fixture bytes differ from trusted fixture authority")
     if evidence.get("fixture_authority_manifest_sha256") != authority_manifest_sha256:
         errors.append("evidence fixture-authority manifest SHA-256 differs from report")
+    if authority.get("execution_scope") != binding.get("execution_scope"):
+        errors.append("fixture authority execution_scope differs from active manifest")
     return errors
 
 
@@ -116,6 +161,67 @@ def validate_manifest_identity(report: dict[str, Any], manifest_bytes: bytes,
 def canonical_json(value: Any) -> bytes:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
 
+DEP01_ADAPTER_DERIVED_EXPECTED_FIELDS = frozenset({
+    "disposition", "case_decision", "cycle_present", "cyclic_edge_ids", "original_edges",
+    "observed_edge_ids", "original_edges_preserved", "metadata_validation", "scope_limit",
+    "edge_deletion_permitted", "edge_relabeling_permitted",
+})
+
+def validate_dep01_original_edge_return_boundary(observation: dict[str, Any], fixture: dict[str, Any]) -> list[str]:
+    """Independently compare direct raw SUT returns with the frozen fixture; never trust adapter flags."""
+    errors: list[str] = []
+    if not isinstance(observation, dict):
+        return ["DEP-01 observation is not an object"]
+    outputs = observation.get("sut_outputs")
+    if not isinstance(outputs, dict):
+        return ["DEP-01 direct SUT output object is missing"]
+    if set(outputs) != {"strongly_connected_components", "original_edge_records"}:
+        errors.append("DEP-01 sut_outputs contains adapter-derived or unsupported fields")
+    expected = fixture.get("expected_observation", {}) if isinstance(fixture, dict) else {}
+    payload = fixture.get("payload", {}) if isinstance(fixture, dict) else {}
+    expected_ids = expected.get("cyclic_edge_ids") if isinstance(expected, dict) else None
+    input_edges = payload.get("edges") if isinstance(payload, dict) else None
+    if not isinstance(expected_ids, list) or not isinstance(input_edges, list):
+        return errors + ["DEP-01 frozen fixture lacks raw cyclic-edge expectations"]
+    expected_id_set = set(expected_ids)
+    expected_records = sorted(
+        [edge for edge in input_edges if isinstance(edge, dict) and edge.get("relation_id") in expected_id_set],
+        key=lambda edge: edge.get("relation_id", ""),
+    )
+    returned = outputs.get("original_edge_records")
+    if not isinstance(returned, list):
+        errors.append("DEP-01 raw cyclic-edge records were not returned")
+        returned = []
+    returned_ids = [edge.get("relation_id") if isinstance(edge, dict) else None for edge in returned]
+    if returned_ids != expected_ids:
+        errors.append("DEP-01 identifiers derived from raw returned records differ from the frozen fixture")
+    if json.dumps(returned, ensure_ascii=False, sort_keys=True, separators=(",", ":")) != json.dumps(expected_records, ensure_ascii=False, sort_keys=True, separators=(",", ":")):
+        errors.append("DEP-01 raw cyclic-edge records differ from the frozen fixture")
+    if outputs.get("strongly_connected_components") != expected.get("strongly_connected_components"):
+        errors.append("DEP-01 direct SCC return differs from the frozen fixture")
+    assessment = observation.get("adapter_assessment")
+    derived = assessment.get("adapter_derived") if isinstance(assessment, dict) else None
+    if not isinstance(derived, dict) or derived.get("derivation_origin") != "ENGINEERING_ADAPTER_DERIVED_FROM_SUT_RETURNS_AND_FROZEN_FIXTURE":
+        errors.append("DEP-01 adapter-derived values are not separately classified")
+    return errors
+
+
+def expected_observation_projection(test_id: str, expected: dict[str, Any],
+                                      execution_scope: str | None) -> dict[str, Any]:
+    """Project only direct production returns; adapter calculations are never SUT outputs."""
+    if test_id != "NCVES-RM-DEP-01":
+        if execution_scope is not None:
+            raise ValueError("non-DEP-01 case cannot declare DEP-01 execution_scope")
+        return expected
+    if execution_scope != DEP01_EXECUTION_SCOPE:
+        raise ValueError("DEP-01 replay requires binding-level GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS")
+    if not isinstance(expected, dict) or not isinstance(expected.get("strongly_connected_components"), list):
+        raise ValueError("DEP-01 expected observation must contain strongly_connected_components")
+    return {"execution_scope": execution_scope, "sut_outputs": {
+        "strongly_connected_components": expected["strongly_connected_components"]
+    }}
+
+
 def compare_expected_subset(expected: Any, actual: Any, path: str = "$") -> list[str]:
     """Independent strict recursive subset comparator; arrays retain exact length and order."""
     if isinstance(expected, dict):
@@ -175,6 +281,9 @@ def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path
         raise ValueError("; ".join(host_context_errors))
     manifest_bytes = manifest_path.read_bytes()
     manifest = json.loads(manifest_bytes.decode("utf-8"))
+    scope_contract_errors = validate_manifest_execution_scope_contract(manifest)
+    if scope_contract_errors:
+        raise ValueError("; ".join(scope_contract_errors))
     manifest_identity_errors = validate_manifest_identity(report, manifest_bytes, manifest)
     if manifest_identity_errors:
         raise ValueError("; ".join(manifest_identity_errors))
@@ -209,7 +318,7 @@ def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path
     if report.get("fixture_authority_manifest_sha256") != authority_sha256:
         raise ValueError("fixture authority manifest SHA-256 differs from functional report")
     authority_manifest = json.loads(authority_bytes.decode("utf-8"))
-    if authority_manifest.get("schema_revision") != "NCVES-FIXTURE-AUTHORITY-0.1":
+    if authority_manifest.get("schema_revision") != "NCVES-FIXTURE-AUTHORITY-0.2":
         raise ValueError("fixture authority schema revision is unsupported")
     if authority_manifest.get("register_blob_sha") != register_blob_sha:
         raise ValueError("fixture authority register blob differs from frozen register")
@@ -233,7 +342,8 @@ def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path
     authority_by_id = {item["test_id"]: item for item in authority_entries}
     record_by_id = {item["test_id"]: item for item in records}
     binding_by_id = {item["test_id"]: item for item in bindings}
-    class_counts: dict[str, int] = {}
+    class_counts: dict[str, int] = initialize_execution_class_counts(manifest.get("execution_class_counts", {}))
+    execution_scope_counts: dict[str, int] = {}
     per_case: list[dict[str, Any]] = []
     failures: list[dict[str, Any]] = []
     oracle_passes = oracle_evaluations = 0
@@ -245,6 +355,12 @@ def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path
         authority = authority_by_id[test_id]
         case_errors: list[str] = []
         case_class = binding.get("execution_class")
+        case_scope = binding.get("execution_scope")
+        case_errors.extend(validate_execution_scope_binding(test_id, binding))
+        if case_scope is not None:
+            execution_scope_counts[case_scope] = execution_scope_counts.get(case_scope, 0) + 1
+        if row.get("execution_scope") != case_scope:
+            case_errors.append("report execution_scope differs from manifest binding")
         class_counts[case_class] = class_counts.get(case_class, 0) + 1
         if row.get("execution_class") != case_class:
             case_errors.append("report execution class differs from manifest")
@@ -259,6 +375,8 @@ def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path
             case_errors.append("evidence test_id differs from report")
         if evidence.get("execution_class") != case_class:
             case_errors.append("evidence execution class differs from manifest")
+        if evidence.get("execution_scope") != case_scope:
+            case_errors.append("evidence execution_scope differs from manifest binding")
         if evidence.get("adapter_manifest_blob_sha") != report.get("adapter_manifest_blob_sha"):
             case_errors.append("evidence manifest blob differs from report")
         if evidence.get("register_blob_sha") != report.get("register_blob_sha"):
@@ -282,6 +400,8 @@ def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path
         else:
             if observation.get("execution_class") != case_class:
                 case_errors.append("observation execution class differs from manifest")
+            if observation.get("execution_scope") != case_scope:
+                case_errors.append("observation execution_scope differs from manifest binding")
             wanted_type = CLASS_TO_OBSERVATION.get(case_class)
             if observation.get("observation_type") != wanted_type:
                 case_errors.append("observation type differs from execution class")
@@ -289,6 +409,11 @@ def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path
             if not isinstance(expected, dict):
                 case_errors.append("fixture expected_observation is not an object")
             else:
+                if test_id == "NCVES-RM-DEP-01":
+                    case_errors.extend(validate_dep01_original_edge_return_boundary(observation, fixture))
+                    if any(field in observation for field in DEP01_ADAPTER_DERIVED_EXPECTED_FIELDS):
+                        case_errors.append("DEP-01 observation contains unsupported original-edge record claims")
+                    expected = expected_observation_projection(test_id, expected, case_scope)
                 case_errors.extend(compare_expected_subset(expected, observation))
             if case_class in ("CONTROL_OBSERVED", "SOURCE_CAPTURE_ONLY"):
                 if observation.get("semantic_verdict") != "NOT_ISSUED":
@@ -302,6 +427,7 @@ def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path
         case_result = {
             "test_id": test_id,
             "execution_class": case_class,
+            "execution_scope": case_scope,
             "level2_replay": "PASS" if not case_errors else "FAIL",
             "evidence_sha256": evidence_hash,
             "fixture_sha256": fixture_hash,
@@ -319,6 +445,10 @@ def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path
     }
     if any(class_counts.get(key, 0) != value for key, value in expected_counts.items()):
         failures.append({"test_id": "REPORT_SUMMARY", "level2_replay": "FAIL", "errors": ["execution class summary differs"]})
+    if report.get("execution_scope_counts") != execution_scope_counts:
+        failures.append({"test_id": "REPORT_SCOPE_SUMMARY", "level2_replay": "FAIL", "errors": ["execution scope summary differs from case rows"]})
+    if authority_manifest.get("execution_scope_counts") != execution_scope_counts:
+        failures.append({"test_id": "FIXTURE_AUTHORITY_SCOPE_SUMMARY", "level2_replay": "FAIL", "errors": ["fixture authority scope summary differs from manifest bindings"]})
     if report.get("adapter_observation_count") != expected_count or evidence_count != expected_count:
         failures.append({"test_id": "REPORT_SUMMARY", "level2_replay": "FAIL", "errors": ["adapter/evidence count is not 250"]})
     if report.get("oracle_evaluated_count") != oracle_evaluations or report.get("functional_pass_count") != oracle_passes:
@@ -342,6 +472,7 @@ def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path
         "case_pass_count": sum(item["level2_replay"] == "PASS" for item in per_case),
         "case_fail_count": sum(item["level2_replay"] == "FAIL" for item in per_case),
         "execution_class_counts": class_counts,
+        "execution_scope_counts": execution_scope_counts,
         "evidence_hashes_verified": evidence_count,
         "oracle_evaluated_count": oracle_evaluations,
         "engineering_reference_oracle_passes": oracle_passes,

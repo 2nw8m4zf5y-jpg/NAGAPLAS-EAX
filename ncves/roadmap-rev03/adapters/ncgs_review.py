@@ -13,13 +13,13 @@ ROADMAP_ROOT = REPO_ROOT / "ncves" / "roadmap-rev03"
 NCGS_PATH = ROADMAP_ROOT / "sources" / "SRC-NCGS-REV0.3.2.md"
 ROADMAP_PATH = ROADMAP_ROOT / "sources" / "SRC-NCVES-REV03.md"
 LOCATOR_PATH = ROADMAP_ROOT / "sources" / "SRC-NCVES-REV02-AUDIT-LOCATOR.md"
-ATOMIZATION_PATH = ROADMAP_ROOT / "NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.3.json"
+ATOMIZATION_PATH = ROADMAP_ROOT / "NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.4.json"
 CROSSWALK_PATH = ROADMAP_ROOT / "NCVES_REV03_LOCATOR_ENGINEERING_CROSSWALK_v0.2.json"
 EXPECTED_NCGS = "2eab2b84e087d60aba96e736aa000d7ae119d95d"
 EXPECTED_ROADMAP = "26466bc925c9cf2a4781671024bd00344413a4fe"
 EXPECTED_LOCATOR = "dbd076dd15215aa0b0efd5c434ae1be32c0c7970"
 EXPECTED_CROSSWALK = "1183654fc6a2bf8aba8f886a20b8e4daa5c2803e"
-EXPECTED_ATOMIZATION = "418c4b42edc85e9ac9d38497041dd9c3bf74e93f"
+EXPECTED_ATOMIZATION = "b423e6754103ccbbb1cc0f067bca36095e8f08e8"
 SEMANTIC_CROSSWALK_PATH = ROADMAP_ROOT / "NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.6.json"
 CANDIDATE_ROADMAP_PATH = ROADMAP_ROOT / "sources" / "SRC-NCVES-REV03-REV0.3.3.md"
 EXPECTED_SEMANTIC_CROSSWALK = "57ac30b84186660f2d47f8d3dbc636edb520a420"
@@ -62,10 +62,10 @@ def observe_ncgs_principle(record: dict[str, Any], fixture: dict[str, Any]) -> d
     if analysis["validation_errors"]:
         raise AssertionError("NCGS principle coverage analysis failed: " + json.dumps(analysis["validation_errors"], ensure_ascii=False))
     return {
-        "observation_scope": "EXACT_SOURCE_CAPTURE_ONLY",
+        "observation_scope": "NCGS_PRINCIPLE_COVERAGE_STRUCTURAL_ANALYSIS_ONLY",
         "independent_oracle": "INDEPENDENT_AUDITOR_REQUIRED",
-        "observation_type": "SOURCE_CAPTURE",
-        "execution_class": "SOURCE_CAPTURE_ONLY",
+        "observation_type": "SUT_EXECUTION",
+        "execution_class": "SUT_EXECUTED",
         "test_id": test_id,
         "principle_id": principle_id,
         "ncgs_blob_sha_verified": EXPECTED_NCGS,

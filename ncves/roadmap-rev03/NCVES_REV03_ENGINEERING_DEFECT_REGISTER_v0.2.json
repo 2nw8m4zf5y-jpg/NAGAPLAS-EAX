@@ -1,0 +1,90 @@
+{
+  "registry_id": "NCVES-REV03-ENGINEERING-DEFECT-REGISTER",
+  "revision": "0.2",
+  "classification": "NON_NORMATIVE_ENGINEERING_DEFECT_TRACKING",
+  "status": "OPEN_DEFECTS_TRACKED",
+  "created_at": "2026-12-22",
+  "predecessor": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_ENGINEERING_DEFECT_REGISTER_v0.1.json",
+    "blob_sha": "bab9a206811de50b86b2327127736063ad0ca2ab",
+    "revision": "0.1"
+  },
+  "defects": [
+    {
+      "defect_id": "NCVES-ENG-DEF-0001",
+      "severity": "MEDIUM",
+      "status": "RETEST_PENDING",
+      "title": "Terminal newline split sentinel was accepted as NCGS source line 1068",
+      "affected_test_ids": [
+        "NCVES-RM-NCGS-OBL-0138"
+      ],
+      "affected_files": [
+        "ncves/roadmap-rev03/adapters/ncgs_obligation.py",
+        "ncves/roadmap-rev03/materialize_ncgs_obligation_fixtures.py",
+        "ncves/roadmap-rev03/NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.3.json",
+        "ncves/roadmap-rev03/test_ncgs_obligation_adapter.py"
+      ],
+      "root_cause": "The obligation adapter used str.split('\\n'), retaining the terminal empty segment as a logical source line. The derived OBL-0138 context therefore included line 1068 even though the pinned Markdown source has 1067 logical lines.",
+      "reproduction": {
+        "source_blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
+        "logical_line_count": 1067,
+        "predecessor_atomization_blob_sha": "418c4b42edc85e9ac9d38497041dd9c3bf74e93f",
+        "predecessor_context_end_line": 1068
+      },
+      "correction": "Use splitlines() for source line indexing; create atomization successor v0.4 with only OBL-0138 context end_line and terminal entry corrected; pin the successor in the materializer, adapter, manifest and CI.",
+      "regression": "test_terminal_newline_sentinel_is_not_a_source_line",
+      "acceptance_conditions": [
+        "Exact-SHA CI passes the complete NCVES preflight and registry tests.",
+        "OBL-0138 context ends at logical source line 1067.",
+        "All 138 source-bound obligation fixtures materialize and pass structural analysis.",
+        "Frozen Master Test Register v0.3.2 and canonical NCGS source blobs remain unchanged.",
+        "No semantic verdict or Level-4 acceptance is inferred."
+      ],
+      "non_claims": [
+        "No NCGS normative text changed.",
+        "No frozen test record changed.",
+        "No semantic oracle or Independent Auditor verdict is issued.",
+        "No Level-4 or NCVES completion is claimed."
+      ]
+    },
+    {
+      "defect_id": "NCVES-ENG-DEF-0002",
+      "severity": "LOW",
+      "status": "FIXED_PENDING_RETEST",
+      "title": "Regression consumers still referenced superseded active manifest v4.17 after successor v4.18",
+      "affected_test_ids": [
+        "NCVES-RM-DEP-01",
+        "NCVES-RM-NCGS-OBL-0138",
+        "NCVES-RM-CG-01"
+      ],
+      "affected_files": [
+        "ncves/roadmap-rev03/test_functional_runner.py",
+        "ncves/roadmap-rev03/test_fixture_authority.py",
+        "ncves/roadmap-rev03/test_level4_acceptance_gate.py",
+        "ncves/roadmap-rev03/test_ncgs_obligation_adapter.py",
+        ".github/workflows/ncves-rev03-preflight.yml"
+      ],
+      "root_cause": "Three regression consumers hardcoded manifest v4.17 and therefore compared the v4.17 workflow pin against the v4.18 workflow bytes. The new source-line test also asserted a literal backslash-n instead of an actual terminal newline.",
+      "reproduction": {
+        "failed_run_id": 50996331894,
+        "failed_pr_run_id": 50996341847,
+        "head_sha": "98901f57c05d018ac09a0fcc9310c2eed3d838de",
+        "python_tests": 317,
+        "failed_tests": 4
+      },
+      "correction": "Update active-manifest consumers and workflow references to v4.19, bind predecessor v4.18 by exact blob, and correct the newline assertion.",
+      "regression": "Existing manifest successor, workflow pin, and terminal-newline tests.",
+      "acceptance_conditions": [
+        "Full preflight regression suite passes on one exact SHA.",
+        "PR validation regression and registry suites pass on the same head SHA.",
+        "All active manifest source pins equal actual Git blob identities.",
+        "No assertions or acceptance criteria are weakened."
+      ],
+      "non_claims": [
+        "Does not alter frozen test register.",
+        "Does not issue semantic verdicts.",
+        "Does not constitute Level-4 acceptance."
+      ]
+    }
+  ]
+}

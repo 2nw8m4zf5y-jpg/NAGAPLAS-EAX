@@ -1,0 +1,63 @@
+{
+  "schema_revision": "NCVES-REV03-LEVEL4-250-CASE-REEXECUTION-RECORD-1.2",
+  "record_id": "NCVES-REV03-L4-250-REEXEC-012",
+  "mission_id": "NCVES-L4-AUDIT017-FULL-REMEDIATION-001",
+  "created_utc": "2026-12-21T12:53:00Z",
+  "status": "RUN434_ENGINEERING_PIPELINE_PASS_ON_EXACT_SHA; LEVEL4_OVERALL_NOT_COMPLETE; MONOTONIC_SUCCESSOR_RECORD",
+  "predecessor_record": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_LEVEL4_250_CASE_REEXECUTION_RECORD_v1.1.json",
+    "blob_sha": "13036145abee0d858b7f36f90d9ad35e93f89ca6"
+  },
+  "lineage_note": "Monotonic successor to v1.1. Preserves prior Run #429 record and adds Run #434 exact-SHA evidence; no prior evidence overwritten.",
+  "exact_sha": "8579fb219aa1b6b366deb6fe49f1f84717da0c6a",
+  "branch": "engineering/ncves-l4-dep01-oracle-fail-closed-20261220",
+  "evidence_record_path": "ncves/roadmap-rev03/records/NCVES_REV03_CI_EVIDENCE_RECORD_RUN434_v0.1.json",
+  "run_434": {
+    "run_id": 50804750197,
+    "run_number": 434,
+    "conclusion": "SUCCESS",
+    "sha": "8579fb219aa1b6b366deb6fe49f1f84717da0c6a",
+    "python_tests": "289/289 PASS",
+    "registry_tests": "89/89 PASS",
+    "preflight": "250/250 PASS",
+    "level2": "250/250 PASS",
+    "level3": "250/250 PASS",
+    "source_pins": "84/84 VERIFIED",
+    "artifact_id": 17439591070,
+    "artifact_sha256": "854e41ca431b1b9b42ddef5f9154f86587d97a30719602053a2a1d03cf8b697f"
+  },
+  "required_pr_validation": {
+    "run_id": 50804763254,
+    "run_number": 132,
+    "conclusion": "SUCCESS",
+    "head_sha": "8579fb219aa1b6b366deb6fe49f1f84717da0c6a"
+  },
+  "active_manifest": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v3.3.json",
+    "blob_sha": "48f91771d2c6504f1b62c931943ee43ddf4f3663"
+  },
+  "typed_execution_classes": {
+    "SUT_EXECUTED": 85,
+    "CONTROL_OBSERVED": 17,
+    "SOURCE_CAPTURE_ONLY": 148
+  },
+  "functional_disposition": {
+    "EXECUTED_PENDING_INDEPENDENT_ORACLE": 84,
+    "CONTROL_OBSERVED_PENDING_ORACLE": 17,
+    "BLOCKED": 1,
+    "SOURCE_CAPTURE_ONLY": 148
+  },
+  "auditor_semantic_verdicts": 0,
+  "owner_acceptance": 0,
+  "trust_model": "BLOCKED_NO_VERIFIABLE_TRUST_ROOT",
+  "dep01_overall": "BLOCKED",
+  "engineering_pre_audit_verdict": "PASS",
+  "level4_overall_verdict": "NOT_COMPLETE_PENDING_INDEPENDENT_AUDITOR",
+  "non_claims": [
+    "250/250 preflight, Level-2 and Level-3 are not 250 independent semantic verdicts.",
+    "SUT_EXECUTED, CONTROL_OBSERVED and SOURCE_CAPTURE_ONLY remain distinct execution classes.",
+    "No independent Auditor semantic verdict or Owner acceptance is claimed.",
+    "No production Auditor trust root or external evidence registry is provisioned.",
+    "DEP-01 remains BLOCKED at the overall authority decision; durable persistence/reload was not tested."
+  ]
+}
