@@ -43,7 +43,7 @@ class NCGSObligationObservationTests(unittest.TestCase):
                 result = runner.execute_case(record, fixture_root, binding, Path(directory) / "evidence")
                 self.assertEqual(result["functional_execution"], "EXECUTED", test_id)
                 self.assertEqual(result["execution_class"], "SUT_EXECUTED", test_id)
-                self.assertEqual(result["disposition"], "SUT_EXECUTED", test_id)
+                self.assertEqual(result["disposition"], "EXECUTED_PENDING_INDEPENDENT_ORACLE", test_id)
                 evidence = json.loads(Path(result["evidence_path"]).read_text(encoding="utf-8"))
                 self.assertEqual(evidence["observation"]["semantic_verdict"], "NOT_ISSUED")
                 self.assertEqual(evidence["observation"]["functional_analysis"]["decision"], "STRUCTURE_VALIDATED_PENDING_SEMANTIC_REVIEW")
