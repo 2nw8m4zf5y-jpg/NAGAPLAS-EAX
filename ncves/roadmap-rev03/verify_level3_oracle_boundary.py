@@ -212,6 +212,44 @@ def safe_file(root: Path, relative: str, label: str) -> Path:
         raise ValueError(f"{label}: missing or out-of-root file {relative}")
     return resolved
 
+def count_crosswalk_method_selectors(crosswalk: dict[str, Any]) -> int:
+    mappings = crosswalk.get("mappings")
+    if not isinstance(mappings, list):
+        raise ValueError("active AC crosswalk mappings are missing or malformed")
+    total = 0
+    for index, mapping in enumerate(mappings):
+        if not isinstance(mapping, dict):
+            raise ValueError(f"active AC crosswalk mapping {index} is not an object")
+        selectors = mapping.get("method_selectors", [])
+        if not isinstance(selectors, list):
+            raise ValueError(f"active AC crosswalk mapping {index} method_selectors is not an array")
+        total += len(selectors)
+    return total
+
+
+def active_ac_crosswalk_method_count(repo_root: Path, manifest: dict[str, Any]) -> tuple[int | None, list[str]]:
+    pins = manifest.get("execution_configuration_source_pins")
+    if not isinstance(pins, dict):
+        return None, ["active manifest execution-configuration source pins are missing"]
+    candidates = []
+    for relative, expected_sha in pins.items():
+        match = re.search(r"NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v(\d+)\.(\d+)\.json$", relative)
+        if match:
+            candidates.append(((int(match.group(1)), int(match.group(2))), relative, expected_sha))
+    if not candidates:
+        return None, ["active manifest has no pinned AC engine-test crosswalk"]
+    _, relative, expected_sha = max(candidates, key=lambda item: item[0])
+    try:
+        path = safe_file(repo_root, relative, "active AC engine-test crosswalk")
+        raw = path.read_bytes()
+        actual_sha = git_blob_sha(raw)
+        if actual_sha != expected_sha:
+            return None, [f"active AC crosswalk source pin mismatch for {relative}: expected {expected_sha}, got {actual_sha}"]
+        crosswalk = json.loads(raw)
+        return count_crosswalk_method_selectors(crosswalk), []
+    except Exception as exc:
+        return None, [f"active AC crosswalk could not be verified: {exc}"]
+
 def validate_method_results(observation: dict[str, Any]) -> list[str]:
     errors: list[str] = []
     methods = observation.get("method_results", [])
@@ -553,8 +591,27 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
         failures.append({"test_id": "INDEPENDENT_ACCEPTANCE_BOUNDARY", "level3_boundary": "FAIL", "errors": ["engineering report contains independent verdicts"]})
     if report.get("oracle_registered_count") != 1 or report.get("oracle_evaluated_count") != 1:
         failures.append({"test_id": "ORACLE_COVERAGE", "level3_boundary": "FAIL", "errors": ["unexpected engineering oracle coverage; inspect individually"]})
-    if engineering_reference_count != 1 or method_result_count != 20 or control_safe_state_count != 17 or ncgs_structural_sut_count != 148 or source_capture_count != 0:
-        failures.append({"test_id": "CLASS_SPECIFIC_SUMMARY", "level3_boundary": "FAIL", "errors": ["class-specific observation totals differ from expected scoped SUT evidence"]})
+    expected_method_result_count, crosswalk_count_errors = active_ac_crosswalk_method_count(repo_root, manifest)
+    if crosswalk_count_errors:
+        failures.append({"test_id": "ACTIVE_AC_CROSSWALK", "level3_boundary": "FAIL", "errors": crosswalk_count_errors})
+    manifest_bindings = manifest.get("bindings", [])
+    expected_control_safe_state_count = sum(1 for item in manifest_bindings if item.get("execution_class") == "CONTROL_OBSERVED")
+    expected_ncgs_structural_sut_count = sum(1 for item in manifest_bindings if item.get("execution_scope") == STRUCTURAL_NCGS_SCOPE)
+    expected_source_capture_count = sum(1 for item in manifest_bindings if item.get("execution_class") == "SOURCE_CAPTURE_ONLY")
+    expected_engineering_reference_count = report.get("oracle_evaluated_count")
+    class_summary_errors = []
+    if engineering_reference_count != expected_engineering_reference_count:
+        class_summary_errors.append(f"engineering reference count expected {expected_engineering_reference_count}, observed {engineering_reference_count}")
+    if expected_method_result_count is not None and method_result_count != expected_method_result_count:
+        class_summary_errors.append(f"mapped method result count expected {expected_method_result_count} from active crosswalk, observed {method_result_count}")
+    if control_safe_state_count != expected_control_safe_state_count:
+        class_summary_errors.append(f"control safe-state count expected {expected_control_safe_state_count} from manifest bindings, observed {control_safe_state_count}")
+    if ncgs_structural_sut_count != expected_ncgs_structural_sut_count:
+        class_summary_errors.append(f"NCGS structural SUT count expected {expected_ncgs_structural_sut_count} from manifest bindings, observed {ncgs_structural_sut_count}")
+    if source_capture_count != expected_source_capture_count:
+        class_summary_errors.append(f"source-capture count expected {expected_source_capture_count} from manifest bindings, observed {source_capture_count}")
+    if class_summary_errors:
+        failures.append({"test_id": "CLASS_SPECIFIC_SUMMARY", "level3_boundary": "FAIL", "errors": class_summary_errors})
 
     auditor_lifecycle = lifecycle_from_environment(
         tests,
