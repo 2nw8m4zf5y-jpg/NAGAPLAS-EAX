@@ -242,6 +242,8 @@ class ADV01ExactGitDiffTests(unittest.TestCase):
    self.assertEqual(evaluate_adversarial_control("NCVES-RM-ADV-01",wrong_base,repo_root=root)["safe_state"],"BLOCKED")
    wrong_source=json.loads(json.dumps(scenario));wrong_source["pinned_source_sha"]="0"*40
    self.assertEqual(evaluate_adversarial_control("NCVES-RM-ADV-01",wrong_source,repo_root=root)["safe_state"],"BLOCKED")
+   wrong_current=json.loads(json.dumps(scenario));wrong_current["current_source_sha"]="0"*40
+   self.assertEqual(evaluate_adversarial_control("NCVES-RM-ADV-01",wrong_current,repo_root=root)["safe_state"],"BLOCKED")
    missing_diff=json.loads(json.dumps(scenario));missing_diff["source_diff"]=None
    self.assertIn("SOURCE_DIFF_BYTES_OR_REVISIONS_MISSING",evaluate_adversarial_control("NCVES-RM-ADV-01",missing_diff,repo_root=root)["validation_errors"])
    unsafe_path=json.loads(json.dumps(scenario));unsafe_path["source_diff"]["source_path"]="../NCGS.md"
