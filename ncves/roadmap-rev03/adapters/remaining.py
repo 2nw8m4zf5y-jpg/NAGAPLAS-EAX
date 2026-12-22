@@ -371,8 +371,19 @@ def evaluate_dep03_stage_sequence(events,node_bindings):
                     return {"decision":"FAIL","failed_stage":stage,"reason":"duplicate or out-of-order DEP-03 stage"}
                 return {"decision":"FAIL","failed_stage":stage,"reason":"unknown DEP-03 stage"}
 
-            binding=node_bindings.get(stage,{})
-            if event.get("source_id")!=binding.get("source_id") or event.get("source_blob_sha")!=binding.get("source_blob_sha"):
+            binding = node_bindings.get(stage) if isinstance(node_bindings, dict) else None
+            if (
+                not isinstance(binding, dict)
+                or not isinstance(binding.get("source_id"), str)
+                or not binding["source_id"].strip()
+                or not _is_git_sha1(binding.get("source_blob_sha"))
+            ):
+                return {
+                    "decision": "BLOCKED",
+                    "failed_stage": stage,
+                    "reason": "exact stage source binding is missing or malformed",
+                }
+            if event.get("source_id") != binding["source_id"] or event.get("source_blob_sha") != binding["source_blob_sha"]:
                 return {"decision":"FAIL","failed_stage":stage,"reason":"stage source identity/revision differs from the exact node binding"}
 
             if stage=="A":

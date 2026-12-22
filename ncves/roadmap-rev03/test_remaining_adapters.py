@@ -381,6 +381,19 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
    self.assertEqual(outcomes["repeated-b-stage"]["decision"],"FAIL")
    self.assertEqual(outcomes["b-source-identity-missing"]["decision"],"BLOCKED")
    self.assertEqual(outcomes["b-source-revision-mismatch"]["decision"],"FAIL")
+
+   # Missing or malformed source bindings must never compare equal to absent event fields.
+   valid_a = scenarios[0]["events"][0]
+   valid_b = scenarios[0]["events"][1]
+   self.assertEqual(evaluate_dep03_stage_sequence([valid_a],{})["decision"],"BLOCKED")
+   self.assertEqual(
+    evaluate_dep03_stage_sequence([valid_a,valid_b],{"A":payload["node_bindings"]["A"],"B":{}})["decision"],
+    "BLOCKED",
+   )
+   self.assertEqual(
+    evaluate_dep03_stage_sequence([valid_a],{"A":{**payload["node_bindings"]["A"],"source_blob_sha":"invalid"}})["decision"],
+    "BLOCKED",
+   )
    with self.assertRaises(ValueError):
     validate_dep03_stage_scenarios(scenarios[:-1])
    tampered=json.loads(json.dumps(fixture))
