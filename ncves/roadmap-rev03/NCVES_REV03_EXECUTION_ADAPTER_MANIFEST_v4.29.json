@@ -2764,8 +2764,7 @@
   "execution_classification_version": "1.2",
   "execution_class_counts": {
     "SUT_EXECUTED": 233,
-    "CONTROL_OBSERVED": 17,
-    "SOURCE_CAPTURE_ONLY": 0
+    "CONTROL_OBSERVED": 17
   },
   "oracle_registered_count": 1,
   "independent_verification_count": 0,
