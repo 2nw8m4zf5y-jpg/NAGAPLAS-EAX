@@ -9,6 +9,7 @@ from verify_level2_artifact_replay import (
     validate_manifest_identity, validate_execution_scope_binding, validate_manifest_execution_scope_contract,
     validate_fixture_authority_binding,
     validate_fixture_authority_schema_revision,
+    normalize_execution_class_counts,
     validate_evidence_execution_context,
     validate_context_shape,
     validate_acceptance_mode,
@@ -48,6 +49,25 @@ class FixtureAuthoritySchemaRevisionTests(unittest.TestCase):
                 candidate[field] = value
                 with self.assertRaises(ValueError):
                     validate_fixture_authority_schema_revision(candidate)
+
+
+
+class ExecutionClassSummaryNormalizationTests(unittest.TestCase):
+    def test_zero_count_classes_are_normalized_before_exact_comparison(self):
+        observed = {"SUT_EXECUTED": 233, "CONTROL_OBSERVED": 17}
+        declared = {"SUT_EXECUTED": 233, "CONTROL_OBSERVED": 17, "SOURCE_CAPTURE_ONLY": 0}
+        self.assertEqual(normalize_execution_class_counts(observed), normalize_execution_class_counts(declared))
+        self.assertEqual(normalize_execution_class_counts(observed), {
+            "SUT_EXECUTED": 233, "CONTROL_OBSERVED": 17, "SOURCE_CAPTURE_ONLY": 0
+        })
+
+    def test_unknown_classes_and_invalid_counts_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "unknown classes"):
+            normalize_execution_class_counts({"SUT_EXECUTED": 250, "UNRECOGNIZED": 0})
+        for value in (True, -1, "17", 1.5):
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError):
+                    normalize_execution_class_counts({"CONTROL_OBSERVED": value})
 
 
 class Level2ExpectedObservationReplayTests(unittest.TestCase):
