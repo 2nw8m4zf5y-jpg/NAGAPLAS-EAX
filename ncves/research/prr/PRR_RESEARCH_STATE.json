@@ -1,0 +1,50 @@
+{
+  "schema_version": "0.1.0",
+  "state_id": "NAGAPLAS-PRR-RESEARCH-STATE-001",
+  "revision": "0.1.0",
+  "campaign_target": 1000,
+  "hypotheses_registered": 0,
+  "hypotheses_unique": 0,
+  "experiments_executed": 0,
+  "independent_verdicts": 0,
+  "batches_completed": 0,
+  "campaign_status": "INITIALIZED_NOT_RUN",
+  "blockers": [
+    {
+      "blocker_id": "NCVES-L4-SUT-84",
+      "status": "PENDING_INDEPENDENT_ORACLE",
+      "detail": "84 frozen SUT_EXECUTED cases require Auditor-authored and Auditor-executed independent oracles."
+    },
+    {
+      "blocker_id": "NCVES-L4-NCGS-148",
+      "status": "PENDING_SEMANTIC_REVIEW",
+      "detail": "138 NCGS obligation candidates and 10 principles require independent semantic review; structural source capture is not semantic acceptance."
+    },
+    {
+      "blocker_id": "NCVES-L4-ADV-17",
+      "status": "PENDING_FUNCTIONAL_AUDIT",
+      "detail": "17 Auditor semantic-traceability dispositions already exist (0 PASS, 1 FAIL, 13 PARTIAL, 3 INDETERMINATE); independent functional execution verdicts remain 0/17."
+    },
+    {
+      "blocker_id": "NCVES-L4-DEP-01",
+      "status": "PARTIALLY_VERIFIED_ENGINEERING_ONLY",
+      "detail": "Engineering runner-local SQLite write/reload and original-edge checks pass; production replication, host-loss durability, external authority and Auditor acceptance remain unverified."
+    },
+    {
+      "blocker_id": "NCVES-L4-TRUST-ROOT",
+      "status": "BLOCKED",
+      "detail": "No externally provisioned Auditor key, separately controlled evidence registry or monotonic checkpoint is verified."
+    },
+    {
+      "blocker_id": "NCVES-L4-OWNER-ACCEPTANCE",
+      "status": "NOT_GRANTED",
+      "detail": "Owner acceptance is a separate decision and is absent."
+    },
+    {
+      "blocker_id": "NCVES-RDX-022",
+      "status": "RDX_INVALID",
+      "detail": "Auditor LATEST points to NCVES-AUDIT-022, whose receiving-role prompt was misaddressed; Engineering REPORT-031 is the latest outgoing handoff and still awaits Auditor re-audit."
+    }
+  ],
+  "last_checkpoint": "2026-12-22T12:07:43.719Z — NCVES-REPORT-031 / EAX head 7845a46b05cee520ce6f705521a86ad4abd0dde9"
+}

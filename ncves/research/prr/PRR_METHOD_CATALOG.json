@@ -1,0 +1,70 @@
+{
+  "schema_version": "0.1.0",
+  "catalog_id": "NAGAPLAS-PRR-METHOD-CATALOG-001",
+  "revision": "0.1.0",
+  "methods": [
+    {
+      "method_id": "PRR-METHOD-STATIC-SOURCE",
+      "family": "SOURCE_ANALYSIS",
+      "name": "Pinned source analysis",
+      "description": "Inspect exact source and contract context; preserve source path, commit and blob identities.",
+      "oracle_policy": "Engineering may prepare a candidate analysis; semantic acceptance requires an independently authored Auditor verdict."
+    },
+    {
+      "method_id": "PRR-METHOD-REFERENCE-ORACLE",
+      "family": "REFERENCE_ORACLE",
+      "name": "Independent reference oracle",
+      "description": "Derive expected results separately from the SUT implementation and disclose common-mode dependencies.",
+      "oracle_policy": "Auditor-owned for Level 4 acceptance; Engineering references are candidates only."
+    },
+    {
+      "method_id": "PRR-METHOD-PROPERTY",
+      "family": "PROPERTY_BASED",
+      "name": "Property-based testing",
+      "description": "Generate bounded input families and check explicit invariants with recorded generators and seeds.",
+      "oracle_policy": "The invariant and generator domain must be independently reviewable; finite samples are not universal proof."
+    },
+    {
+      "method_id": "PRR-METHOD-METAMORPHIC",
+      "family": "METAMORPHIC",
+      "name": "Metamorphic testing",
+      "description": "Apply declared transformations and verify independently specified relations between outputs.",
+      "oracle_policy": "Do not compare two SUT calls as the sole oracle."
+    },
+    {
+      "method_id": "PRR-METHOD-DIFFERENTIAL",
+      "family": "DIFFERENTIAL",
+      "name": "Differential testing",
+      "description": "Compare distinct implementations and disclose shared code, libraries, fixtures and assumptions.",
+      "oracle_policy": "Shared implementation or common fixtures reduce independence and must be declared."
+    },
+    {
+      "method_id": "PRR-METHOD-ADVERSARIAL",
+      "family": "ADVERSARIAL",
+      "name": "Adversarial and fail-closed testing",
+      "description": "Exercise malformed, stale, substituted, duplicated, incomplete and unauthorized inputs.",
+      "oracle_policy": "Expected safe state must be derived from the contract, not copied from SUT output."
+    },
+    {
+      "method_id": "PRR-METHOD-PERSISTENCE",
+      "family": "PERSISTENCE_RECOVERY",
+      "name": "Persistence and reload",
+      "description": "Verify persisted bytes and records across process boundaries, restart, corruption and recovery.",
+      "oracle_policy": "Engineering persistence evidence is not production durability or independent acceptance."
+    },
+    {
+      "method_id": "PRR-METHOD-SEMANTIC",
+      "family": "SEMANTIC_REVIEW",
+      "name": "Normative semantic review",
+      "description": "Review actor, modality, scope, conditions, exceptions, applicability, atomicity and source context.",
+      "oracle_policy": "Independent Auditor owns semantic verdicts; source capture and structural checks do not qualify."
+    },
+    {
+      "method_id": "PRR-METHOD-CRYPTO",
+      "family": "PROVENANCE_TRUST",
+      "name": "Cryptographic provenance",
+      "description": "Bind records to exact artifacts, key custody, signatures and independently controlled checkpoints.",
+      "oracle_policy": "A public-key file alone is not a trust root; key provenance and external custody must be verified."
+    }
+  ]
+}

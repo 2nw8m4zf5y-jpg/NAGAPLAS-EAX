@@ -1,0 +1,53 @@
+name: NCVES PRR Validation
+
+on:
+  push:
+    branches:
+      - engineering/ncves-prr-research-20261222
+    paths:
+      - "ncves/research/prr/**"
+      - "docs/engineering/assistant-completion-status.md"
+      - ".github/workflows/ncves-prr-validation.yml"
+  pull_request:
+    branches:
+      - engineering/ncves-uits-core-registry-20261222
+    paths:
+      - "ncves/research/prr/**"
+      - "ncves/uits/**"
+      - "docs/engineering/assistant-completion-status.md"
+      - ".github/workflows/ncves-prr-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ncves-prr-validation-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: PRR schema, identity, duplicate and registry validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout exact commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Set up Python 3.14
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.14"
+      - name: Install pinned NCVES validation dependencies
+        run: python -m pip install -r ncves/requirements-dev.txt
+      - name: Validate PRR Draft 2020-12 schema and registries
+        run: PYTHONPATH=. python -m ncves.research.prr.cli validate ncves/research/prr
+      - name: Compile UITS and PRR modules
+        run: python -m compileall -q ncves/uits ncves/research/prr
+      - name: Execute UITS regression suite
+        run: PYTHONPATH=. python -m unittest discover -s ncves/uits/tests -p "test_*.py" -v
+      - name: Execute PRR adversarial and duplicate tests
+        run: PYTHONPATH=. python -m unittest discover -s ncves/research/prr/tests -p "test_*.py" -v
