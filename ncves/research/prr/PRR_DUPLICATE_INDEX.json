@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1.0",
   "index_id": "native:sha256:b9c7945eeb5f40765e93e64939a5208af277e2b6b23d4783c101b8a376fcb736",
-  "revision": "0.5.0",
+  "revision": "0.6.0",
   "algorithm": "canonical SHA-256 + normalized mechanism/result fingerprints + same-blocker/family token Jaccard review; heuristic candidates require human disposition",
   "entries": [
     {
@@ -21,6 +21,12 @@
       "duplicate_fingerprint": "a80351c1b73cbc1fc94d096216652ef0e895b508c102797c6542949296417f5f",
       "solution_family": "ENGINEERING_REFERENCE_ORACLE_DIFFERENTIAL_REPLAY",
       "blocker_id": "native:sha256:8af05f2e912f775762be053a728dd85a8833adf62c6a05490a1eb3f76e97d918"
+    },
+    {
+      "hypothesis_id": "native:sha256:c05545aa71211ca8f73cd6a240c3cf5f522243dd508cb3fd5803be1a3ff9a551",
+      "duplicate_fingerprint": "a2254fb35a1fe504daf1742ece31648acc7721871407a39b931e6910c4c3725d",
+      "solution_family": "NCGS_EXACT_SOURCE_EXCERPT_FIDELITY",
+      "blocker_id": "native:sha256:9598f55cbc2cc37679fb4cc93ac2917cb1b79e8f788542cb18e6c3dcc77f3ae9"
     }
   ]
 }
