@@ -72,14 +72,25 @@
           "commit_sha": "1113768b9c7b049ee6660abfa6f4bdf8328eecff",
           "path": "ncves/research/prr/tests/test_dep01_concurrent_writer_hypothesis.py",
           "blob_sha": "159adc05afd221136890f917538dec0dff35fba0"
+        },
+        {
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "ref": "engineering/ncves-l4-dep01-oracle-fail-closed-20261220",
+          "commit_sha": "dcb6a933505a6c98ac093fa0703aacbb09eb647b",
+          "path": "ncves/roadmap-rev03/NCVES_REV03_DEP01_ORACLE_REMEDIATION_REPORT_v0.2.md",
+          "blob_sha": "5190f8317f062228a1d256eee5072b60bbbe5c1d"
+        },
+        {
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "ref": "engineering/ncves-l4-dep01-oracle-fail-closed-20261220",
+          "commit_sha": "dcb6a933505a6c98ac093fa0703aacbb09eb647b",
+          "path": "ncves/roadmap-rev03/NCVES_REV03_DEP01_ORACLE_INDEPENDENCE_MATRIX_v0.2.md",
+          "blob_sha": "954dd5d564dac33fb213267778b7ed272cfd0a7c"
         }
       ],
       "dependency_ids": [],
       "duplicate_fingerprint": "69329db591f0a8f40dfcde9b5c634eb89d1fe6803f51bf71db1b36230addf923",
-      "previous_attempt_ids": [
-        "native:sha256:3633ce11c3f4e266dbf60ede15f9696ba7222fd02b6da6066465e3841c5d3da0",
-        "native:sha256:9fbb6cd28702af44da3c7f78d506e350797e610a2cc608574a278afac23f64a3"
-      ],
+      "previous_attempt_ids": [],
       "confidence_assessment": {
         "level": "MEDIUM",
         "rationale": "The implementation has explicit SQLite transaction and durability settings; this is a new concurrency condition not covered by the prior sequential writer/readback tests. Confidence was set before the experiment."
