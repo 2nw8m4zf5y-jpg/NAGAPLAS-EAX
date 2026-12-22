@@ -8,7 +8,8 @@
       "name": "Pinned source analysis",
       "description": "Inspect exact source and contract context; preserve source path, commit and blob identities.",
       "oracle_policy": "Engineering may prepare a candidate analysis; semantic acceptance requires an independently authored Auditor verdict.",
-      "native_id": "SOURCE_ANALYSIS"
+      "native_id": "SOURCE_ANALYSIS",
+      "method_id": "native:sha256:7b3faf78d8353a88cc84a4d2de44ba78b2a3c281f1af389cedc4f9f27326f079"
     },
     {
       "method_id": "native:sha256:5f6a2d0eef0350a81f086868fb77261b27a9b923ae66215f14dca9a6c0f97f11",

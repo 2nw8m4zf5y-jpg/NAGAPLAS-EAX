@@ -52,3 +52,12 @@ The failed run is retained as negative evidence. Corrective CI must run on the n
 - Initial failing run `51056857385` remains retained as negative evidence; the idempotency/cycle-test correction resolved it.
 
 This report update also closes a discovered identity-model gap: registry, method, decision and blocker IDs are UITS-derived native references. The PRR namespace and source authority remain proposed and unregistered. The follow-up commit must receive its own exact-SHA CI before final branch verification.
+
+## 13. UITS metadata fail-closed finding
+
+- Run: `51057899993`
+- Source SHA: `852b0443e785483a11348b0e4bfc2be9f2d197d1`
+- Result: FAIL_CLOSED during registry validation; compile and tests were correctly skipped.
+- Cause: the first method catalogue entry used family label `SOURCE_ANALYSIS`, while the initial UITS reference map used `STATIC_SOURCE`. The resulting `method_id` was omitted by JSON serialization and Draft 2020-12 validation rejected the record.
+- Correction: assign the deterministic UITS native reference for the exact `SOURCE_ANALYSIS` native key. The validator also recomputes every registry, method and blocker identity from the UITS primitive, so missing or mismatched IDs remain fail-closed.
+- This failure is retained as negative evidence. Exact-SHA CI on the corrected commit remains pending.
