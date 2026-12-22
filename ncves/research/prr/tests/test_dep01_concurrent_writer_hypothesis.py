@@ -50,5 +50,44 @@ class DependencyStoreConcurrentWriterHypothesisTests(unittest.TestCase):
                     self.assertEqual(observed["record_count"], 1)
 
 
+    def test_committed_snapshot_survives_process_exit_before_post_commit_fsync(self):
+        # New crash-window experiment: exit immediately after SQLite COMMIT and connection close,
+        # before the store's explicit post-commit file/directory fsync.
+        child = """
+import json
+import os
+import sys
+from ncves.engine import dependency_store as store
+database, graph_id, payload_path = sys.argv[1:4]
+records = json.loads(open(payload_path, encoding="utf-8").read())
+store._fsync_path = lambda path: os._exit(73)
+store.write_snapshot(database, graph_id, records)
+raise SystemExit(99)
+"""
+        for round_number in range(10):
+            with self.subTest(round=round_number), tempfile.TemporaryDirectory(prefix="ncves-dep01-crash-window-") as tmp:
+                root = Path(tmp)
+                database = root / "crash-window.sqlite3"
+                graph_id = f"NCVES-RM-DEP-01:crash-window:{round_number}"
+                records = [{
+                    "relation_id": f"crash-edge-{round_number}",
+                    "source": {"node_id": "CRASH-SOURCE"},
+                    "target": {"node_id": "CRASH-TARGET"},
+                    "strict_prerequisite": True,
+                }]
+                payload_path = root / "records.json"
+                payload_path.write_text(json.dumps(records), encoding="utf-8")
+                process = subprocess.run(
+                    [sys.executable, "-c", child, str(database), graph_id, str(payload_path)],
+                    cwd=REPOSITORY_ROOT, capture_output=True, text=True, timeout=20, check=False,
+                )
+                self.assertEqual(process.returncode, 73, process.stderr)
+                self.assertTrue(database.is_file())
+                observed = read_snapshot(database, graph_id)
+                self.assertEqual(observed["records"], records)
+                self.assertEqual(observed["record_count"], 1)
+
+
+
 if __name__ == "__main__":
     unittest.main()
