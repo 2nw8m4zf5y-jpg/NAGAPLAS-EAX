@@ -3,6 +3,7 @@ import json
 from github_oidc_context import HostContextCapability, validate_report_context_binding
 from verify_level2_artifact_replay import (
     compare_expected_subset,
+    initialize_execution_class_counts,
     validate_dep01_original_edge_return_boundary,
     expected_observation_projection,
     git_blob_sha,
@@ -15,6 +16,11 @@ from verify_level2_artifact_replay import (
 )
 
 class Level2ExpectedObservationReplayTests(unittest.TestCase):
+    def test_declared_zero_execution_class_is_retained_in_level2_counts(self):
+        declared = {"SUT_EXECUTED": 233, "CONTROL_OBSERVED": 17, "SOURCE_CAPTURE_ONLY": 0}
+        self.assertEqual(initialize_execution_class_counts(declared),
+                         {"SUT_EXECUTED": 0, "CONTROL_OBSERVED": 0, "SOURCE_CAPTURE_ONLY": 0})
+
     def test_dep01_replay_projection_contains_only_production_sut_graph_outputs(self):
         expected = {
             "strongly_connected_components": [["A", "B"]],

@@ -19,6 +19,11 @@ EXPECTED_MANIFEST_COMPATIBILITY_POLICY = {
 }
 DEP01_EXECUTION_SCOPE = "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"
 
+def initialize_execution_class_counts(declared_counts: dict[str, int]) -> dict[str, int]:
+    """Retain all manifest-declared execution classes, including zero-count classes."""
+    return {name: 0 for name in declared_counts}
+
+
 def validate_execution_scope_binding(test_id: str, binding: dict[str, Any]) -> list[str]:
     errors: list[str] = []
     expected_scope = DEP01_EXECUTION_SCOPE if test_id == "NCVES-RM-DEP-01" else None
@@ -337,7 +342,7 @@ def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path
     authority_by_id = {item["test_id"]: item for item in authority_entries}
     record_by_id = {item["test_id"]: item for item in records}
     binding_by_id = {item["test_id"]: item for item in bindings}
-    class_counts: dict[str, int] = {}
+    class_counts: dict[str, int] = initialize_execution_class_counts(manifest.get("execution_class_counts", {}))
     execution_scope_counts: dict[str, int] = {}
     per_case: list[dict[str, Any]] = []
     failures: list[dict[str, Any]] = []

@@ -493,11 +493,15 @@ def run_register(register:dict[str,Any],fixture_root:Path,adapter_manifest:dict[
  run_context["fixture_authority_manifest_sha256"]=fixture_authority_digest
  results=[execute_case(record,fixture_root,bindings.get(record["test_id"]),evidence_root,manifest_blob_sha,register_blob_sha,run_context,fixture_authority_by_id.get(record["test_id"])) for record in records]
  counts={}
- class_counts={}
+ if adapter_manifest:
+  class_counts=count_execution_classes(results,adapter_manifest.get("execution_class_counts",{}))
+ else:
+  class_counts={}
+  for result in results:
+   cls=result.get("execution_class","NOT_EXECUTED")
+   class_counts[cls]=class_counts.get(cls,0)+1
  for result in results:
   counts[result["disposition"]]=counts.get(result["disposition"],0)+1
-  cls=result.get("execution_class","NOT_EXECUTED")
-  class_counts[cls]=class_counts.get(cls,0)+1
  sut=sum(x.get("execution_class")=="SUT_EXECUTED" for x in results)
  controls=sum(x.get("execution_class")=="CONTROL_OBSERVED" for x in results)
  captures=sum(x.get("execution_class")=="SOURCE_CAPTURE_ONLY" for x in results)
