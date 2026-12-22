@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import tempfile
 import unittest
 from pathlib import Path
@@ -137,6 +138,25 @@ class UITSCoreTests(unittest.TestCase):
                 store.register_native(key)
                 with self.assertRaises(AllocationDisabled):
                     store.allocate(key,namespace="PROD",enabled=True,production_enabled=True,owner_approval_ref="ODR-FAKE")
+
+
+    def test_pinned_documents_registry_snapshot_passes_read_only_pilot(self):
+        root=Path(__file__).parent/"fixtures"/"documents-registry-snapshot-20261222"
+        manifest=json.loads((root/"source_manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["commit_sha"],"35826645c4917ab79022333a25122a70d1e20cf0")
+        for name, binding in manifest["files"].items():
+            data=(root/name).read_bytes()
+            git_blob=hashlib.sha1(b"blob "+str(len(data)).encode()+b"\\0"+data).hexdigest()
+            self.assertEqual(git_blob,binding["blob_sha"],name)
+        with tempfile.TemporaryDirectory() as tmp:
+            report=run_read_only_pilot(root,Path(tmp)/"documents-registry-pilot.json")
+            self.assertEqual(report["status"],"PASS",report["validation_errors"])
+            self.assertTrue(report["input_unchanged"])
+            self.assertEqual(report["record_counts"]["authorities"],6)
+            self.assertEqual(report["record_counts"]["namespaces"],13)
+            self.assertEqual(report["record_counts"]["snapshots"],3)
+            self.assertEqual(report["record_counts"]["native_identities"],0)
+            self.assertEqual(report["record_counts"]["uits_identities"],0)
 
     def test_event_log_is_append_only(self):
         with tempfile.TemporaryDirectory() as tmp:
