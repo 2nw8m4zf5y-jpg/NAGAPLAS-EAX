@@ -5,7 +5,6 @@ import json
 from pathlib import Path
 from typing import Any
 from ncves.engine.adversarial_controls import evaluate_adversarial_control
-from ncves.engine.ncgs_requirement_analysis import analyze_principle_coverage
 from ncves.engine.locator_semantics import analyze_locator_support
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -56,14 +55,9 @@ def observe_ncgs_principle(record: dict[str, Any], fixture: dict[str, Any]) -> d
     if git_blob_sha(atomization_bytes) != EXPECTED_ATOMIZATION:
         raise ValueError("pinned NCGS atomization/coverage artifact mismatch")
     atomization = json.loads(atomization_bytes.decode("utf-8"))
-    analysis = analyze_principle_coverage(
-        test_id, principle_id, start, end, actual, atomization.get("coverage_targets", [])
-    )
-    if analysis["validation_errors"]:
-        raise AssertionError("NCGS principle coverage analysis failed: " + json.dumps(analysis["validation_errors"], ensure_ascii=False))
     return {
-        "observation_type": "SUT_EXECUTION",
-        "execution_class": "SUT_EXECUTED",
+        "observation_type": "SOURCE_CAPTURE",
+        "execution_class": "SOURCE_CAPTURE_ONLY",
         "test_id": test_id,
         "principle_id": principle_id,
         "ncgs_blob_sha_verified": EXPECTED_NCGS,
@@ -72,7 +66,6 @@ def observe_ncgs_principle(record: dict[str, Any], fixture: dict[str, Any]) -> d
         "source_line_start": start,
         "source_line_end": end,
         "source_lines": actual,
-        "functional_analysis": analysis,
         "semantic_verdict": "NOT_ISSUED",
         "independent_verification": "PENDING_INDEPENDENT_AUDITOR"
     }
@@ -117,8 +110,8 @@ def observe_adversarial_locator(record: dict[str, Any], fixture: dict[str, Any])
     if semantic_analysis["validation_errors"]:
         raise AssertionError("locator semantic source analysis failed: " + json.dumps(semantic_analysis["validation_errors"], ensure_ascii=False))
     return {
-        "observation_type": "SUT_EXECUTION",
-        "execution_class": "SUT_EXECUTED",
+        "observation_type": "CONTROL_OBSERVATION",
+        "execution_class": "CONTROL_OBSERVED",
         "test_id": test_id,
         "locator_blob_sha_verified": EXPECTED_LOCATOR,
         "crosswalk_blob_sha_verified": EXPECTED_CROSSWALK,

@@ -13,6 +13,7 @@ on:
       - "ncves/engine/governance_controls.py"
       - "ncves/roadmap-rev03/test_functional_runner.py"
       - "ncves/roadmap-rev03/test_*.py"
+      - "ncves/roadmap-rev03/oracles/**"
       - "ncves/roadmap-rev03/test_ncgs_obligation_adapter.py"
       - "ncves/roadmap-rev03/test_ncgs_review_adapter.py"
       - "ncves/roadmap-rev03/materialize_ncgs_review_fixtures.py"

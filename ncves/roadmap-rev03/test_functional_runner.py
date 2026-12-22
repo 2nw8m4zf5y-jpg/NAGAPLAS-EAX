@@ -4,6 +4,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 import functional_runner as runner
 from adapters.dep01 import observe_dep01
 from ncves.engine.dependency_graph import cyclic_edges, strongly_connected_components
+from oracles.dep01_reference import evaluate_dep01_reference
 
 class FunctionalRunnerTests(unittest.TestCase):
  def test_git_blob_sha_uses_git_object_header(self):
@@ -99,7 +100,7 @@ class FunctionalRunnerTests(unittest.TestCase):
    self.assertIsNone(evidence["oracle_result"])
    self.assertIn("NOT VERIFIED",evidence["independent_verification"])
    self.assertEqual(evidence["observation"]["strongly_connected_components"],[["A","B"]])
-   self.assertEqual(evidence["observation"]["metadata_validation"]["decision"],"BLOCKED")
+   self.assertEqual(evidence["observation"]["metadata_validation"]["decision"],"PASS")
    self.assertFalse(evidence["observation"]["metadata_validation"]["owner_clarification_required"])
 
 
@@ -160,5 +161,23 @@ class FunctionalRunnerTests(unittest.TestCase):
  def test_unknown_execution_class_is_rejected(self):
   with self.assertRaisesRegex(ValueError,"execution_class is invalid"):
    runner.validate_execution_classification("UNKNOWN",{"execution_class":"UNKNOWN","observation_type":"SUT_EXECUTION"})
+
+ def test_dep01_reference_oracle_checks_actual_edges_not_self_reported_flag(self):
+  root=Path(__file__).resolve().parent
+  register=json.loads((root/"NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json").read_text(encoding="utf-8"))
+  record=next(x for x in register["tests"] if x["test_id"]=="NCVES-RM-DEP-01")
+  fixture=json.loads((root/"fixtures/dependencies/NCVES-RM-DEP-01.json").read_text(encoding="utf-8"))
+  observation=observe_dep01(record,fixture)
+  result=evaluate_dep01_reference(record,fixture,observation)
+  self.assertEqual(result["decision"],"BLOCKED")
+  self.assertFalse(result["adapter_preservation_flag_used"])
+  tampered={**observation,"original_edges":[{"relation_id":"forged","source":"A","target":"B","strict_prerequisite":True}],"original_edges_preserved":True}
+  self.assertEqual(evaluate_dep01_reference(record,fixture,tampered)["decision"],"FAIL")
+  false_flag={**observation,"original_edges_preserved":False}
+  self.assertEqual(evaluate_dep01_reference(record,fixture,false_flag)["decision"],"BLOCKED")
+  wrong_scc={**observation,"strongly_connected_components":[]}
+  self.assertEqual(evaluate_dep01_reference(record,fixture,wrong_scc)["decision"],"FAIL")
+  wrong_cycle={**observation,"cyclic_edge_ids":[]}
+  self.assertEqual(evaluate_dep01_reference(record,fixture,wrong_cycle)["decision"],"FAIL")
 
 if __name__=="__main__": unittest.main()

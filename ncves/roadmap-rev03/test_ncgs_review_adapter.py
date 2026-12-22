@@ -30,6 +30,9 @@ class NCGSSourceReviewFixtureTests(unittest.TestCase):
    runner.validate_fixture(cg,cg_fixture)
    cg_obs=observe_ncgs_principle(cg,cg_fixture)
    self.assertEqual(cg_obs["semantic_verdict"],"NOT_ISSUED")
+   self.assertEqual(cg_obs["execution_class"],"SOURCE_CAPTURE_ONLY")
+   self.assertEqual(cg_obs["observation_type"],"SOURCE_CAPTURE")
+   self.assertNotIn("functional_analysis",cg_obs)
    self.assertTrue(any("approval of contract text" in x["text"] for x in cg_obs["source_lines"]))
 
    adv=next(x for x in register["tests"] if x["test_id"]=="NCVES-RM-ADV-01")
@@ -37,13 +40,15 @@ class NCGSSourceReviewFixtureTests(unittest.TestCase):
    runner.validate_fixture(adv,adv_fixture)
    adv_obs=observe_adversarial_locator(adv,adv_fixture)
    self.assertFalse(adv_obs["scenario_exact_match"])
+   self.assertEqual(adv_obs["execution_class"],"CONTROL_OBSERVED")
+   self.assertEqual(adv_obs["observation_type"],"CONTROL_OBSERVATION")
    self.assertEqual(adv_obs["semantic_verdict"],"NOT_ISSUED")
 
    binding={"adapter":{"module":"adapters.ncgs_review","callable":"observe_adversarial_locator"},"oracle":None}
    result=runner.execute_case(adv,fixture_root,binding,Path(directory)/"evidence")
-   self.assertEqual(result["functional_execution"],"EXECUTED")
-   self.assertEqual(result["execution_class"],"SUT_EXECUTED")
-   self.assertEqual(result["disposition"],"EXECUTED_PENDING_INDEPENDENT_ORACLE")
+   self.assertEqual(result["functional_execution"],"CONTROL_OBSERVED")
+   self.assertEqual(result["execution_class"],"CONTROL_OBSERVED")
+   self.assertEqual(result["disposition"],"CONTROL_OBSERVED_PENDING_ORACLE")
 
 
  def test_all_17_adversarial_scenarios_execute_safe_control_observations(self):
@@ -122,17 +127,20 @@ class NCGSSourceReviewFixtureTests(unittest.TestCase):
    for record in records:
     is_principle=record["test_id"].startswith("NCVES-RM-CG-")
     callable_name="observe_ncgs_principle" if is_principle else "observe_adversarial_locator"
-    binding={"adapter":{"module":"adapters.ncgs_review","callable":callable_name},"oracle":None,"execution_class":"SUT_EXECUTED"}
+    expected_class="SOURCE_CAPTURE_ONLY" if is_principle else "CONTROL_OBSERVED"
+    expected_execution="SOURCE_CAPTURED" if is_principle else "CONTROL_OBSERVED"
+    expected_disposition="SOURCE_CAPTURE_ONLY" if is_principle else "CONTROL_OBSERVED_PENDING_ORACLE"
+    binding={"adapter":{"module":"adapters.ncgs_review","callable":callable_name},"oracle":None,"execution_class":expected_class}
     result=runner.execute_case(record,fixture_root,binding,Path(directory)/"evidence")
-    self.assertEqual(result["functional_execution"],"EXECUTED",record["test_id"])
-    self.assertEqual(result["execution_class"],"SUT_EXECUTED",record["test_id"])
-    self.assertEqual(result["disposition"],"EXECUTED_PENDING_INDEPENDENT_ORACLE",record["test_id"])
+    self.assertEqual(result["functional_execution"],expected_execution,record["test_id"])
+    self.assertEqual(result["execution_class"],expected_class,record["test_id"])
+    self.assertEqual(result["disposition"],expected_disposition,record["test_id"])
     evidence=json.loads(Path(result["evidence_path"]).read_text(encoding="utf-8"))
     self.assertEqual(evidence["observation"]["semantic_verdict"],"NOT_ISSUED")
     self.assertIsNone(evidence["oracle_result"])
     if is_principle:
-     self.assertEqual(evidence["observation"]["functional_analysis"]["decision"],"STRUCTURE_VALIDATED_PENDING_SEMANTIC_REVIEW")
-     self.assertEqual(evidence["observation"]["functional_analysis"]["validation_errors"],[])
+     self.assertNotIn("functional_analysis",evidence["observation"])
+     self.assertEqual(evidence["observation"]["observation_type"],"SOURCE_CAPTURE")
     else:
      self.assertEqual(evidence["observation"]["adversarial_control_observation"]["safe_state"] not in (None,""),True)
      semantic=evidence["observation"]["locator_semantic_analysis"]
