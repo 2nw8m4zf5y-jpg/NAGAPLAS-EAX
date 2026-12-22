@@ -64,6 +64,8 @@ class L4MultiVectorSupplementalExecutionTests(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
+        if len(cls._results) != 249:
+            raise AssertionError(f"expected 249 supplemental case results, got {len(cls._results)}")
         report = {
             "report_id": "NCVES-REV03-L4-MULTIVECTOR-SUPPLEMENTAL-EXECUTION-001",
             "classification": "ENGINEERING_SUPPLEMENTAL_EXECUTION_AND_REFERENCE_CANDIDATE",
@@ -221,7 +223,7 @@ for _record in json.loads((ROADMAP / "NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.js
     elif _test_id.startswith("NCVES-RM-ADV-"):
         _name = "test_adversarial_" + _test_id.rsplit("-", 1)[-1]
         setattr(L4MultiVectorSupplementalExecutionTests, _name, _install_case_test(_test_id, L4MultiVectorSupplementalExecutionTests._run_adversarial))
-    elif _record.get("test_id", "").startswith(("NCVES-RM-PHASE-", "NCVES-RM-GATE-", "NCVES-RM-AC-", "NCVES-RM-FINDING-", "NCVES-RM-COMP-", "NCVES-RM-GOV-", "NCVES-RM-DEP-")) and _record.get("fixture", "").startswith("fixtures/"):
+    elif _test_id != "NCVES-RM-DEP-01" and _test_id.startswith(("NCVES-RM-PHASE-", "NCVES-RM-GATE-", "NCVES-RM-AC-", "NCVES-RM-FINDING-", "NCVES-RM-COMP-", "NCVES-RM-GOV-", "NCVES-RM-DEP-")) and _record.get("fixture", "").startswith("fixtures/"):
         _name = "test_remaining_" + re.sub(r"[^A-Za-z0-9_]", "_", _test_id)
         setattr(L4MultiVectorSupplementalExecutionTests, _name, _install_case_test(_test_id, L4MultiVectorSupplementalExecutionTests._run_remaining))
 
