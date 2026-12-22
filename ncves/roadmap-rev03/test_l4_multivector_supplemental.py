@@ -101,6 +101,9 @@ class L4MultiVectorSupplementalExecutionTests(unittest.TestCase):
         self.assertEqual(candidate["successor_candidate_scenario"], "NCGS changes during active NCVES research")
         self.assertEqual(candidate["parent_frozen_register"]["blob_sha"], "d741c5604ab8c32c03fa821eda8a22b6624bafe9")
         self.assertEqual(candidate["owner_accepted_diff"]["decision_record_blob_sha"], "73a920f2729572bf9a59a829b7b83ae72703a522")
+        owner_bytes = (ROADMAP / "NCVES-REV033-OWNER-DECISION-RECORD-003.md").read_bytes()
+        self.assertEqual(_blob_sha(owner_bytes), candidate["owner_accepted_diff"]["decision_record_blob_sha"])
+        self.assertIn("ACCEPT: CR-001", owner_bytes.decode("utf-8"))
         source_bytes = (ROADMAP / "sources" / "SRC-NCGS-REV0.3.2.md").read_bytes()
         self.assertEqual(_blob_sha(source_bytes), "2eab2b84e087d60aba96e736aa000d7ae119d95d")
         outcomes = []
@@ -188,8 +191,8 @@ class L4MultiVectorSupplementalExecutionTests(unittest.TestCase):
         candidate = fixture["payload"]["candidate"]
         reference = verify_obligation_candidate(record, candidate, self._source_lines)
         analysis = observation["functional_analysis"]
-        self.assertEqual(reference["decision"], analysis["decision"], test_id)
-        self.assertEqual(reference["validation_errors"], analysis["validation_errors"], test_id)
+        self.assertEqual(reference["decision"], analysis["decision"], test_id + ": " + ";".join(reference["validation_errors"]))
+        self.assertEqual(reference["validation_errors"], analysis["validation_errors"], test_id + ": reference=" + repr(reference["validation_errors"]) + " sut=" + repr(analysis["validation_errors"]))
         self.assertEqual(observation["execution_class"], "SOURCE_CAPTURE_ONLY", test_id)
         self.assertEqual(observation["semantic_verdict"], "NOT_ISSUED", test_id)
         self.assertEqual(observation["independent_verification"], "PENDING_INDEPENDENT_AUDITOR", test_id)
