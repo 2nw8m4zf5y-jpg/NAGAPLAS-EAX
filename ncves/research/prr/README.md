@@ -9,7 +9,7 @@ PRR is a non-normative research layer for NCVES. It records falsifiable hypothes
 - One proposed UITS namespace/object type is used; typed scopes distinguish record classes.
 - The proposed source authority and namespace are not registered or approved. IDs remain `PENDING_UITS_NAMESPACE_APPROVAL`.
 - No production registration, TEST/PROD allocation, NCVES status mutation, independent audit or owner acceptance is enabled.
-- Current campaign: 4 unique hypotheses, 6 executed Engineering experiments, 7 historical attempts, 0 independent verdicts. No 1000-hypothesis campaign is claimed.
+- Current campaign: 5 unique hypotheses, 7 executed Engineering experiments, 7 historical attempts, 0 independent verdicts. No 1000-hypothesis campaign is claimed.
 
 ## Commands
 
@@ -69,3 +69,8 @@ A separate non-normative research workflow mirrors the protected NCVES preflight
 ## NCGS exact source excerpt correction candidate
 
 `PRR_NCGS_EXACT_EXCERPT_RECONSTRUCTION_EVIDENCE_v0.1.json` records the source-bound reconstruction output. All 281 atom excerpts align uniquely with exact source-line substrings; 64 normalized excerpts were restored from the pinned source bytes, including identifiers such as `spec_hash`, `DERIVES_FROM`, `AT_RISK` and `submit_for_review`. The original v0.4 file is unchanged. 259 actor fields and 281 applicability statuses still require semantic review; no independent verdict is issued.
+
+
+## 148-case Independent Auditor semantic review packet
+
+`PRR_148_SEMANTIC_REVIEW_PACKET_EVIDENCE_v0.1.json` binds Run #11 and artifact #17560185103 to the exact source SHA. The generated packet includes all 148 frozen semantic cases (138 NCGS obligations and 10 principles), all 281 atoms, exact source contexts and the 64 excerpt corrections. All 148 verdicts remain pending; this is a structured read-only Auditor handoff, not semantic execution or acceptance. The packet preserves the distinction between source-review tasks and software SUT functions.
