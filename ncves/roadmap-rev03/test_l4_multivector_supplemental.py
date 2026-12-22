@@ -61,7 +61,7 @@ class L4MultiVectorSupplementalExecutionTests(unittest.TestCase):
         cls._register = json.loads((ROADMAP / "NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json").read_text(encoding="utf-8"))
         cls._records = {item["test_id"]: item for item in cls._register["tests"]}
         cls._source_lines = (ROADMAP / "sources" / "SRC-NCGS-REV0.3.2.md").read_text(encoding="utf-8").splitlines()
-        cls._atomization = json.loads((ROADMAP / "NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.3.json").read_text(encoding="utf-8"))
+        cls._atomization = json.loads((ROADMAP / "NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.4.json").read_text(encoding="utf-8"))
         cls._results: list[dict] = []
 
     @classmethod
