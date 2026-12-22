@@ -1,13 +1,19 @@
 {
   "schema_version": "0.1.0",
   "index_id": "native:sha256:b9c7945eeb5f40765e93e64939a5208af277e2b6b23d4783c101b8a376fcb736",
-  "revision": "0.2.0",
+  "revision": "0.3.0",
   "algorithm": "canonical SHA-256 + normalized mechanism/result fingerprints + same-blocker/family token Jaccard review; heuristic candidates require human disposition",
   "entries": [
     {
       "hypothesis_id": "native:sha256:c56da8cc5cb0778e5b4ee5705f21dba93e1bfc2ff3cdd72154dc0d839cf1752f",
       "duplicate_fingerprint": "69329db591f0a8f40dfcde9b5c634eb89d1fe6803f51bf71db1b36230addf923",
       "solution_family": "SQLITE_CONCURRENT_WRITER_INTEGRITY",
+      "blocker_id": "native:sha256:db14ca254899a8218e9394c283b3799c75d33a315d37880b4da9526d5be73399"
+    },
+    {
+      "hypothesis_id": "native:sha256:1a8721db6811bc7c3bbf0faecbe0c8fd58e962ffbbca208e9251556fd0ea0283",
+      "duplicate_fingerprint": "d129947d845426972923f9755db4400267118ba25f1537b0a4c2d01da41c28ce",
+      "solution_family": "SQLITE_COMMIT_CRASH_RECOVERY",
       "blocker_id": "native:sha256:db14ca254899a8218e9394c283b3799c75d33a315d37880b4da9526d5be73399"
     }
   ]
