@@ -83,6 +83,23 @@ def validate_fixture_authority_schema_revision(authority_manifest: dict[str, Any
         raise ValueError("fixture authority v0.3 fixtures must be an array")
 
 
+EXECUTION_CLASS_NAMES = ("SUT_EXECUTED", "CONTROL_OBSERVED", "SOURCE_CAPTURE_ONLY")
+
+def normalize_execution_class_counts(counts: dict[str, Any]) -> dict[str, int]:
+    if not isinstance(counts, dict):
+        raise ValueError("execution class counts must be an object")
+    unknown = set(counts) - set(EXECUTION_CLASS_NAMES)
+    if unknown:
+        raise ValueError("execution class counts contain unknown classes: " + ",".join(sorted(unknown)))
+    normalized: dict[str, int] = {}
+    for name in EXECUTION_CLASS_NAMES:
+        value = counts.get(name, 0)
+        if not isinstance(value, int) or isinstance(value, bool) or value < 0:
+            raise ValueError("execution class count must be a non-negative integer: " + name)
+        normalized[name] = value
+    return normalized
+
+
 def validate_fixture_authority_binding(record: dict[str, Any], binding: dict[str, Any],
                                        authority: dict[str, Any], evidence: dict[str, Any],
                                        actual_fixture_sha256: str,
@@ -471,7 +488,7 @@ def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path
         per_case.append(case_result)
         if case_errors:
             failures.append(case_result)
-    if class_counts != manifest.get("execution_class_counts"):
+    if normalize_execution_class_counts(class_counts) != normalize_execution_class_counts(manifest.get("execution_class_counts")):
         failures.append({"test_id": "MANIFEST", "level2_replay": "FAIL", "errors": ["execution class totals differ"]})
     expected_counts = {
         "SUT_EXECUTED": report.get("executed_count"),
