@@ -245,7 +245,7 @@ def validate_registry_package(root: str | Path) -> list[str]:
             errors.append(f"SHA_INDEX_FILE_MISSING:{name}")
             continue
         data = file_path.read_bytes()
-        actual_blob = hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\\0" + data).hexdigest()
+        actual_blob = hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
         if actual_blob != expected:
             errors.append(f"GIT_BLOB_SHA_MISMATCH:{name}:{expected}:{actual_blob}")
     return sorted(set(errors))

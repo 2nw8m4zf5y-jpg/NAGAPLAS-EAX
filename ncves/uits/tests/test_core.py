@@ -65,7 +65,7 @@ def write_registry(root: Path, bundle):
     sha_files={}
     for path in sorted(p for p in root.iterdir() if p.is_file()):
         data=path.read_bytes()
-        sha_files[path.name]=hashlib.sha1(b"blob "+str(len(data)).encode("ascii")+b"\\0"+data).hexdigest()
+        sha_files[path.name]=hashlib.sha1(b"blob "+str(len(data)).encode("ascii")+b"\0"+data).hexdigest()
     sha_index={"algorithm":"Git blob SHA-1","excludes":["GIT_BLOB_SHA_INDEX.json"],"files":sha_files}
     (root/"GIT_BLOB_SHA_INDEX.json").write_text(json.dumps(sha_index,sort_keys=True,indent=2)+"\n",encoding="utf-8")
 
@@ -162,7 +162,7 @@ class UITSCoreTests(unittest.TestCase):
         self.assertEqual(manifest["commit_sha"],"8b8b30d21953ba09507984d77fdb70b690b41a8f")
         for name, binding in manifest["files"].items():
             data=(root/name).read_bytes()
-            git_blob=hashlib.sha1(b"blob "+str(len(data)).encode()+b"\\0"+data).hexdigest()
+            git_blob=hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
             self.assertEqual(git_blob,binding["blob_sha"],name)
         with tempfile.TemporaryDirectory() as tmp:
             report=run_read_only_pilot(root,Path(tmp)/"documents-registry-pilot.json")
