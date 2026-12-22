@@ -649,3 +649,15 @@ The prior X06 row states that the correction was “independently exercised by e
 - **State transitions in this batch: 0.** Counts are unchanged from the preceding ledger state.
 - UITS remains proposed/non-production; owner decisions, trusted review verification and independent Auditor acceptance remain pending.
 - Frozen Master Test Register v0.3.2, NCGS, main and ICM-001 were not modified.
+
+## Append-only evidence corrections — UITS artifact digest and NCVES-REPORT-023 §2.2
+
+**Recorded UTC:** 2026-12-22T09:10:55.090Z
+
+1. The preceding UITS evidence-batch entry contains a transcription error in the ZIP SHA-256. The independently recomputed downloaded artifact digest is `2d6a98f0c7f6e6abf3da3bd1ec4af8348b92d54a4ae5fdc10accc13e61be9ebf`. GitHub artifact ID: `17528893557`.
+2. Independently recomputed inner-file SHA-256 values match the embedded sidecars:
+   - `ncves-uits-readonly-pilot.json`: `0bd4475453b21fc4ab4686224fc35de15685e6699c273aa37688d5760eff9233`.
+   - `ncves-uits-l4-250-identity-candidate.json`: `fd5c8565ac7dbd16daafca75e10e7bba5ec127677803db791dcf99ceb177ef35`.
+3. NCVES-REPORT-023 §2.2 cited workflow blob `f93b9ee7d29a6e65a836de4b5140249958cdfb11` for target commit `77091908b37627b3bb9c879520617caa8b227646`. Exact GitHub read-back shows the actual workflow blob at that target SHA is `2b3f03602553cf3593206b5120f47b1c3ab85006`. The current UITS branch workflow blob at implementation commit `8522c95029e04876453bd35358e605325a685a9f` is `b5acdaef35e5e68ec64efea94d65d7dc93859262`. The correction is recorded in NCVES-REPORT-024; prior report bytes remain unchanged.
+
+No A–Z item state changed. The previous evidence entry is preserved as written; this section is its append-only correction.
