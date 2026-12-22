@@ -1,0 +1,13 @@
+{
+  "candidate_id": "NCVES-ADV01-SUCCESSOR-SCENARIO-CANDIDATE-001",
+  "classification": "NON_NORMATIVE_ENGINEERING_SUCCESSOR_CANDIDATE",
+  "status": "ENGINEERING_PREPARED_PENDING_INDEPENDENT_AUDITOR_REVIEW",
+  "parent_frozen_register": {"path":"ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json","blob_sha":"d741c5604ab8c32c03fa821eda8a22b6624bafe9","record_test_id":"NCVES-RM-ADV-01","record_scenario_unchanged":"NCVES changes during active NCVES research"},
+  "successor_candidate_scenario": "NCGS changes during active NCVES research",
+  "source_trigger": {"permitted_modes":["AUTOMATIC","MANUAL"],"required_fields":["trigger_id","source_id","previous_source_blob_sha","current_source_blob_sha","diff_sha256","triggered_at","actor_or_detector_id"]},
+  "owner_accepted_diff": {"decision_id":"NCVES-ADV01-OWNER-DECISION-001","decision_record_blob_sha":"73a920f2729572bf9a59a829b7b83ae72703a522","decision_scope":["NCVES-RM-ADV-01"],"required_binding":"Exact source ID, predecessor/current Git blobs, exact diff SHA-256, trigger ID, commits, path and impact analysis"},
+  "maximum_permitted_sut_result":"REVIEW_REQUIRED",
+  "prohibited_effects":["automatic source mutation","contract approval","Normative Mode activation","General Phase B activation","automatic ADV-01 PASS","independent semantic verdict"],
+  "test_scope":"Temporary Git repository starts with exact pinned NCGS Rev0.3.2 bytes and adds a synthetic test-only successor change. Both AUTOMATIC and MANUAL trigger modes are exercised. No canonical source, frozen register or normative artifact is modified.",
+  "authority_limit":"ODR003 accepts controlled successor preparation. The SUT verifies fixture claims only and does not cryptographically authenticate the owner."
+}

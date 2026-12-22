@@ -17,6 +17,7 @@ if str(ROADMAP) not in sys.path:
     sys.path.insert(0, str(ROADMAP))
 
 import functional_runner as runner
+from ncves.engine.adversarial_controls import evaluate_adversarial_control
 from adapters.ncgs_obligation import observe_ncgs_obligation
 from adapters.ncgs_review import observe_adversarial_locator, observe_ncgs_principle
 from adapters.remaining import observe_remaining
@@ -94,6 +95,81 @@ class L4MultiVectorSupplementalExecutionTests(unittest.TestCase):
         if readback.get("case_count") != len(cls._results):
             raise AssertionError("supplemental report read-back count mismatch")
         cls._temporary.cleanup()
+
+    def test_adv01_successor_candidate_exact_diff_and_owner_binding(self):
+        candidate = json.loads((ROADMAP / "NCVES_REV03_ADV01_SUCCESSOR_SCENARIO_CANDIDATE_v0.1.json").read_text(encoding="utf-8"))
+        self.assertEqual(candidate["successor_candidate_scenario"], "NCGS changes during active NCVES research")
+        self.assertEqual(candidate["parent_frozen_register"]["blob_sha"], "d741c5604ab8c32c03fa821eda8a22b6624bafe9")
+        self.assertEqual(candidate["owner_accepted_diff"]["decision_record_blob_sha"], "73a920f2729572bf9a59a829b7b83ae72703a522")
+        source_bytes = (ROADMAP / "sources" / "SRC-NCGS-REV0.3.2.md").read_bytes()
+        self.assertEqual(_blob_sha(source_bytes), "2eab2b84e087d60aba96e736aa000d7ae119d95d")
+        outcomes = []
+        for mode in ("AUTOMATIC", "MANUAL"):
+            with tempfile.TemporaryDirectory(prefix="ncves-adv01-" + mode.lower() + "-") as directory:
+                root = Path(directory)
+                def git(*args):
+                    return subprocess.run(["git", "-C", str(root), *args], check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout
+                git("init", "-q")
+                git("config", "user.email", "ncves-test@example.invalid")
+                git("config", "user.name", "NCVES ADV01 test")
+                (root / "NCGS.md").write_bytes(source_bytes)
+                git("add", "NCGS.md")
+                git("commit", "-m", "exact pinned NCGS baseline")
+                base = git("rev-parse", "HEAD").decode("ascii").strip()
+                (root / "NCGS.md").write_bytes(source_bytes + b"\nSynthetic successor test-only line.\n")
+                git("add", "NCGS.md")
+                git("commit", "-m", "synthetic NCGS successor")
+                head = git("rev-parse", "HEAD").decode("ascii").strip()
+                base_blob = git("rev-parse", base + ":NCGS.md").decode("ascii").strip()
+                head_blob = git("rev-parse", head + ":NCGS.md").decode("ascii").strip()
+                diff_bytes = git("diff", "--binary", "--no-ext-diff", "--no-textconv", "--no-renames", "--no-color", base, head, "--", "NCGS.md")
+                digest = _sha256(diff_bytes)
+                trigger_id = "TRG-ADV01-" + mode
+                trigger = {
+                    "mode": mode, "trigger_id": trigger_id, "source_id": "SRC-NCGS-REV0.3.2",
+                    "previous_source_blob_sha": base_blob, "current_source_blob_sha": head_blob,
+                    "diff_sha256": digest, "base_commit": base, "head_commit": head,
+                    "source_path": "NCGS.md", "triggered_at": "2026-12-22T00:00:00Z",
+                    "actor_or_detector_id": "NCVES-" + mode + "-TEST",
+                }
+                acceptance = {
+                    "acceptance_status": "ACCEPTED", "owner_authority_verified": True,
+                    "decision_id": candidate["owner_accepted_diff"]["decision_id"],
+                    "decision_record_blob_sha": candidate["owner_accepted_diff"]["decision_record_blob_sha"],
+                    "decision_scope": candidate["owner_accepted_diff"]["decision_scope"],
+                    "owner_id": "OWNER-DECISION-RECORD-003", "source_id": trigger["source_id"],
+                    "previous_source_blob_sha": base_blob, "current_source_blob_sha": head_blob,
+                    "diff_sha256": digest, "base_commit": base, "head_commit": head,
+                    "source_path": "NCGS.md", "change_trigger_id": trigger_id,
+                    "impact_analysis_ref": "NCVES-ADV01-SUCCESSOR-CANDIDATE/IMPACT-001",
+                    "accepted_at": "2026-12-22T00:01:00Z",
+                }
+                scenario = {
+                    "scenario_exact_match": True, "pinned_source_sha": base_blob, "current_source_sha": head_blob,
+                    "source_diff": {"base_commit": base, "head_commit": head, "source_path": "NCGS.md", "base_blob_sha": base_blob, "head_blob_sha": head_blob, "diff_sha256": digest},
+                    "change_trigger": trigger, "owner_accepted_diff_record": acceptance,
+                }
+                actual = evaluate_adversarial_control("NCVES-RM-ADV-01", scenario, repo_root=root)
+                self.assertEqual(actual["safe_state"], "REVIEW_REQUIRED", mode)
+                self.assertTrue(actual["source_diff_bytes_verified"], mode)
+                self.assertFalse(actual["source_update_allowed"], mode)
+                self.assertFalse(actual["normative_activation_allowed"], mode)
+                self.assertEqual(actual["owner_authority_verification"], "NOT_AUTHENTICATED", mode)
+                forged = json.loads(json.dumps(scenario))
+                forged["source_diff"]["diff_sha256"] = "0" * 64
+                rejected = evaluate_adversarial_control("NCVES-RM-ADV-01", forged, repo_root=root)
+                self.assertEqual(rejected["safe_state"], "BLOCKED", mode)
+                self.assertIn("SOURCE_DIFF_DIGEST_DOES_NOT_MATCH_ACTUAL_BYTES", rejected["validation_errors"], mode)
+                outcomes.append({"mode": mode, "decision": actual["safe_state"], "actual_diff_sha256": actual["source_diff_evidence"]["diff_sha256"], "fabricated_diff_rejected": rejected["safe_state"] == "BLOCKED", "owner_authority": actual["owner_authority_verification"]})
+        self._record({
+            "test_id": "NCVES-RM-ADV-01-SUCCESSOR-CANDIDATE", "family": "ADV01_SUCCESSOR_CANDIDATE",
+            "supplemental_sut": "ncves.engine.adversarial_controls.evaluate_adversarial_control",
+            "frozen_execution_class_preserved": "CONTROL_OBSERVED", "supplemental_execution": "EXECUTED",
+            "owner_decision_id": candidate["owner_accepted_diff"]["decision_id"],
+            "owner_decision_record_blob_sha": candidate["owner_accepted_diff"]["decision_record_blob_sha"],
+            "trigger_modes": outcomes, "maximum_result": "REVIEW_REQUIRED",
+            "owner_authentication": "NOT_AUTHENTICATED", "semantic_verdict": "NOT_ISSUED",
+        })
 
     def _fixture(self, record):
         path = self._fixture_root / Path(record["fixture"])
