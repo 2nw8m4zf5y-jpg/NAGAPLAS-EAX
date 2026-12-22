@@ -312,7 +312,7 @@
 | `Y02` | `DONE` | Фиксация текущей ветки. | 2026-12-22: NOT_STARTED → DONE | Working branch engineering/ncves-prr-research-20261222; parent UITS branch f9bf6370ff74982efbdeffd99582edec02223033. |
 | `Y03` | `DONE` | Фиксация commit SHA. | 2026-12-22: NOT_STARTED → DONE | Code verification commit 228a2b2c56f6d9762798c06455aca5578ff7deb7. |
 | `Y04` | `DONE` | Фиксация последнего CI. | 2026-12-22: NOT_STARTED → DONE | Final push run 51059081316 and PR run 51059090747 both SUCCESS on exact code SHA. |
-| `Y05` | `DONE` | Фиксация незакрытых дефектов. | 2026-12-22: NOT_STARTED → DONE | Open blockers: UITS namespace approval, 84 independent oracles, 148 semantic/execution cases, 17 functional audits, DEP-01 external durability, auditor trust root, owner acceptance. |
+| `Y05` | `DONE` | Фиксация незакрытых дефектов. | 2026-12-22: NOT_STARTED → DONE | Open blockers: UITS namespace approval; 84 non-DEP-01 SUT cases need independent Oracles (DEP-01 is the 85th SUT_EXECUTED); 17 CONTROL_OBSERVED cases ADV-01..17 need independent functional verdicts; 148 SOURCE_CAPTURE_ONLY cases need execution/semantic review; DEP-01 external durability, Auditor trust root and Owner acceptance. |
 | `Y06` | `DONE` | Фиксация принятых решений. | 2026-12-22: NOT_STARTED → DONE | Recorded PRR/NCVES/UITS separation, one-object-type namespace, typed scopes, duplicate and authority gates. |
 | `Y07` | `DONE` | Фиксация отклонённых решений. | 2026-12-22: NOT_STARTED → DONE | Rejected parallel ID allocator, multiple object types in one namespace, similarity-only auto-duplicate decisions and artificial 1000 count. |
 | `Y08` | `DONE` | Фиксация заблокированных задач. | 2026-12-22: NOT_STARTED → DONE | Blocked: UITS registration, campaign execution, independent audit, trust-root verification, Level-4 acceptance and Level 5. |
@@ -689,15 +689,16 @@ Canonical rows: 306/306. Current counts remain DONE 44; IMPLEMENTED_NOT_VERIFIED
 - **Recorded:** 2026-12-22.
 - **Owner mandate:** PRR research architecture integrated with NCVES and UITS; up to 1000 unique hypotheses as a ceiling; evidence-first and no repetition.
 - **Branch:** `engineering/ncves-prr-research-20261222`.
-- **Tested code SHA:** `228a2b2c56f6d9762798c06455aca5578ff7deb7`.
+- **Tested implementation code SHA:** `228a2b2c56f6d9762798c06455aca5578ff7deb7`.
+- **Final verified registry/state SHA:** `d04d77348d36e36e0ba729c27700c90260f8190f`.
 - **Parent/base:** UITS branch `engineering/ncves-uits-core-registry-20261222` @ `f9bf6370ff74982efbdeffd99582edec02223033`.
-- **Draft PR:** #224 OPEN / NOT MERGED; 17 added files, 2248 additions, 0 deletions relative to the base.
-- **Final CI:** push Run #51059081316 SUCCESS; pull_request Run #51059090747 SUCCESS; both checked the exact code SHA above.
+- **Draft PR:** #224 OPEN / NOT MERGED; 18 changed files (17 additions, 1 modification), 2354 additions, 42 deletions relative to the base.
+- **Final CI:** push Run #51059860888 SUCCESS; pull_request Run #51059872034 SUCCESS; both checked exact branch head d04d77348d36e36e0ba729c27700c90260f8190f.
 - **Test evidence:** UITS regression suite 28/28 PASS; PRR suite 22/22 PASS; Draft 2020-12 schema and registry validation PASS; compileall PASS.
 - **Negative evidence retained:** Runs #51056857385, #51057899993, #51057915339, #51058882784 and #51058892951 failed closed during development; causes and corrections are in `ncves/research/prr/PRR_VALIDATION_REPORT.md`.
 - **Architecture:** PRR uses UITS `native_identity_ref()`, one proposed namespace/object type and typed scopes. The proposed authority/namespace are not registered or approved. No UITSStore registration, TEST/PROD allocation or parallel allocator.
 - **Registry state:** 0 hypotheses, 0 experiments, 0 independent verdicts. The 1000 target is not a claimed result.
 - **Protected invariants:** NCGS Rev0.3.2, Master Test Register v0.3.2, `main`, Normative Mode and General Phase B were not changed/opened. No merge or Level 5 transition.
-- **Unresolved:** UITS namespace approval; 84 independent Oracles; 148 SOURCE_CAPTURE_ONLY cases; 17 independent functional audits; DEP-01 external durability; Auditor trust root; Owner acceptance; Auditor re-audit of Engineering REPORT-031.
+- **Unresolved:** UITS namespace approval; 84 non-DEP-01 SUT cases require independent Oracles (DEP-01 is the 85th SUT_EXECUTED); 148 SOURCE_CAPTURE_ONLY cases; 17 CONTROL_OBSERVED cases ADV-01..17 require independent functional audits; DEP-01 external durability; Auditor trust root; Owner acceptance; Auditor re-audit of Engineering REPORT-031.
 - **Item transitions in this batch:** 40 items moved from NOT_STARTED to DONE: F06, F12, G05, G06, G07, G08, G09, G14, O01, O02, O03, R10, R11, S01, S05, S06, S09, U01, U02, U08, U09, V01, V03, V05, V06, V07, V08, V10, X11, X12, Y01, Y02, Y03, Y04, Y05, Y06, Y07, Y08, Y09, Y10. No A-Z item was marked complete for UITS namespace approval, hypothesis campaign execution, independent audit or Level-4 acceptance.
 - **State reconciliation:** DONE 84; IMPLEMENTED_NOT_VERIFIED 2; BLOCKED 3; NOT_STARTED 217; NOT_APPLICABLE 0; total 306.

@@ -53,5 +53,5 @@
       "detail": "Auditor LATEST points to NCVES-AUDIT-022, whose receiving-role prompt was misaddressed; Engineering REPORT-031 is the latest outgoing handoff and still awaits Auditor re-audit."
     }
   ],
-  "last_checkpoint": "2026-12-22T12:31:22Z — PRR UITS-compatible implementation candidate / source SHA 622479ce665bb78fb18112f30d5cc5344b0f9f49"
+  "last_checkpoint": "2026-12-22T12:38:30Z — frozen 250-case class clarification and exact-SHA verification; branch head d04d77348d36e36e0ba729c27700c90260f8190f"
 }

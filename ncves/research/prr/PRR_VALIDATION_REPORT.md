@@ -1,7 +1,7 @@
 # PRR Validation Report
 
 **Revision:** 0.1.0  
-**Status:** IMPLEMENTED_CANDIDATE / CODE_VERIFIED_ON_228A / UITS_NAMESPACE_APPROVAL_PENDING / CAMPAIGN_NOT_STARTED  
+**Status:** IMPLEMENTED_CANDIDATE / FINAL_HEAD_VERIFIED_ON_D04 / UITS_NAMESPACE_APPROVAL_PENDING / CAMPAIGN_NOT_STARTED  
 **Source base:** `engineering/ncves-uits-core-registry-20261222` @ `f9bf6370ff74982efbdeffd99582edec02223033`  
 **Scope:** PRR schemas, deterministic UITS identity adapter, duplicate screening, registry consistency and fail-closed authority checks.
 
@@ -70,18 +70,19 @@ UITS source inspection established that each namespace catalogue entry binds one
 - Failure: the method catalogue schema still required the removed `native_id` property after the data model had moved to `natural_key`.
 - Correction: schema now requires `method_id` (UITS ref) and `natural_key`; it no longer requires `native_id` in the catalogue record.
 - Earlier successful run `51058068947` validated the prior identity model only and is not accepted as verification of this corrected UITS-compatible model.
-- Final exact-SHA validation of the corrected model remains pending.
+- Final exact-SHA validation of the corrected model passed on branch head d04d77348d36e36e0ba729c27700c90260f8190f; push Run #51059860888 and pull_request Run #51059872034 both succeeded.
 
 ## 15. Final UITS-compatible implementation verification
 
-**Exact code SHA:** `228a2b2c56f6d9762798c06455aca5578ff7deb7`  
+**Final tested branch head SHA:** `d04d77348d36e36e0ba729c27700c90260f8190f`  
+**PRR implementation code SHA:** `228a2b2c56f6d9762798c06455aca5578ff7deb7`  
 **Draft PR:** #224 — `engineering/ncves-prr-research-20261222` → `engineering/ncves-uits-core-registry-20261222`  
 **PR state:** OPEN / DRAFT / NOT MERGED.
 
 | Verification | Run | Result |
 |---|---:|---|
-| Push workflow | `51059081316` | SUCCESS |
-| Pull-request workflow | `51059090747` | SUCCESS |
+| Push workflow | `51059860888` | SUCCESS |
+| Pull-request workflow | `51059872034` | SUCCESS |
 | UITS regression suite | both runs | 28/28 PASS |
 | PRR adversarial/duplicate suite | both runs | 22/22 PASS |
 | Draft 2020-12 schema + registry consistency | both runs | PASS |
@@ -98,7 +99,7 @@ The final tested identity model uses one proposed UITS namespace and one object 
 - Completed research batches: **0**.
 - The target 1000 remains a ceiling, not a claimed count.
 - NCVES Level 4 remains **NOT ACCEPTED**. PRR CI does not alter that state.
-- 84 non-DEP-01 SUT cases still require Auditor-authored independent Oracles; DEP-01 is separately tracked as the 85th SUT_EXECUTED case.
+- Frozen 250-row classification: 85 SUT_EXECUTED / 17 CONTROL_OBSERVED / 148 SOURCE_CAPTURE_ONLY. The 84 non-DEP-01 SUT cases still require Auditor-authored independent Oracles; DEP-01 is the 85th SUT_EXECUTED case and is tracked separately.
 - 148 SOURCE_CAPTURE_ONLY cases still require real execution where feasible and independent semantic review; the current evidence set identifies 138 obligation candidates plus 10 principles.
 - 17 CONTROL_OBSERVED cases (ADV-01..17) still require independent functional execution. Their existing semantic-traceability dispositions are 0 PASS, 1 FAIL, 13 PARTIAL and 3 INDETERMINATE.
 - DEP-01 engineering runner-local persistence/reload evidence is not production durability or independent acceptance.
@@ -115,4 +116,4 @@ These failures were not deleted or rewritten. Each correction is recorded in Git
 
 ## 18. Documentation checkpoint
 
-This report and the A–Z evidence-ledger update are documentation-only changes after the tested code SHA. They do not change PRR code, schemas, tests or workflow. The resulting branch head is separately checked by the PR #224 workflow. NCGS Rev0.3.2 and Master Test Register v0.3.2 remain unchanged.
+The final registry-state clarification and this report are validated on exact branch head d04d77348d36e36e0ba729c27700c90260f8190f. The subsequent report/ledger-only commit does not change PRR code, schema, tests, workflow or registry data; it receives a separate PR #224 CI check. NCGS Rev0.3.2 and Master Test Register v0.3.2 remain unchanged.
