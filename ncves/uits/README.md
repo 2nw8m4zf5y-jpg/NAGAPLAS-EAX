@@ -32,9 +32,11 @@ The Level-4 candidate generator verifies the exact frozen Master Test Register v
 
 - Input registry files are read-only; pilot report must be outside the input directory.
 - Pilot performs schema and semantic checks only. It does not allocate IDs, make mapping decisions, mutate a database, or write source repositories.
-- SQLite is an explicit persistent store supplied by the host. Event rows, identities, mappings, relationships and revision bindings reject UPDATE/DELETE through database triggers.
-- UITS IDs are scoped as `UITS-{NAMESPACE}-{SEQUENCE}`; allocation is atomic and idempotent for a qualified native identity.
+- SQLite is an explicit persistent store supplied by the host. Event rows, identities, mappings, relationships and revision bindings reject UPDATE/DELETE through database triggers. Every public write requires an authority/namespace/snapshot validation context and validates the complete proposed bundle inside a transaction before commit; any schema or semantic failure rolls back the write.
+- UITS IDs are scoped as `UITS-{NAMESPACE}-{SEQUENCE}`; allocation is atomic and idempotent for a qualified native identity. The cross-namespace idempotency policy remains owner-decision pending and is not changed by this remediation.
+- `native_id_pattern` is interpreted as a Python regular expression, compiled with flags=0 and applied with `re.fullmatch`; malformed expressions and non-matching IDs fail closed. No implicit anchors or case-insensitive flags are added. Descriptive catalogue strings that are not executable regexes cannot be used for native identity registration until the source authority supplies an approved executable pattern.
 - Allocator defaults OFF. TEST namespace can be used only when explicitly enabled by the caller.
 - PROD namespace requires an injected trusted owner-decision verifier, an approval reference, and the explicit production gate. No verifier is configured by this module; production allocation is therefore blocked by default.
+- `VERIFIED_MATCH` requires matching native/UITS qualified-key digests, an active candidate, structured versioned review provenance pinned to source snapshots, and an injected review verifier. No trusted review verifier is configured by this module, so verified mapping promotion fails closed by default.
 - Git/SQLite append-only controls do not establish WORM custody, cryptographic authorship, external trust-root independence or resistance to an administrator replacing the database file.
 - No source repository writes, migration, runtime activation, Level 4 register mutation, or owner/auditor acceptance are implied.

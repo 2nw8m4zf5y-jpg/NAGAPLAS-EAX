@@ -5,6 +5,7 @@ import hashlib
 import json
 import re
 import sqlite3
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
@@ -97,7 +98,7 @@ def _binding_matches(binding: dict[str, Any], snapshots: list[dict[str, Any]]) -
     return False
 
 
-def validate_bundle(bundle: dict[str, Any]) -> list[str]:
+def validate_bundle(bundle: dict[str, Any], *, review_verifier: Callable[[dict[str, Any]], bool] | None = None) -> list[str]:
     errors = validate_schema_meta()
     if errors:
         return errors
@@ -127,9 +128,19 @@ def validate_bundle(bundle: dict[str, Any]) -> list[str]:
         if authority is None: errors.append(f"DANGLING_AUTHORITY:{item['native_identity_ref']}")
         elif authority["repository"] and authority["repository"] != item["repository"]:
             errors.append(f"AUTHORITY_REPOSITORY_MISMATCH:{item['native_identity_ref']}")
-        if namespace is None: errors.append(f"DANGLING_NAMESPACE:{item['native_identity_ref']}")
-        elif namespace["object_type"] != item["object_type"]:
-            errors.append(f"NAMESPACE_OBJECT_TYPE_MISMATCH:{item['native_identity_ref']}")
+        if namespace is None:
+            errors.append(f"DANGLING_NAMESPACE:{item['native_identity_ref']}")
+        else:
+            if namespace["object_type"] != item["object_type"]:
+                errors.append(f"NAMESPACE_OBJECT_TYPE_MISMATCH:{item['native_identity_ref']}")
+            try:
+                native_id_pattern = re.compile(namespace["native_id_pattern"], flags=0)
+            except (re.error, TypeError):
+                errors.append(f"NATIVE_ID_PATTERN_INVALID:{item['native_identity_ref']}")
+            else:
+                # fullmatch anchors the whole identifier; no implicit flags are applied.
+                if native_id_pattern.fullmatch(item["native_id"]) is None:
+                    errors.append(f"NATIVE_ID_PATTERN_MISMATCH:{item['native_identity_ref']}")
         if item["native_identity_ref"] != native_identity_ref(item):
             errors.append(f"NATIVE_IDENTITY_DIGEST_MISMATCH:{item['native_identity_ref']}")
         key = tuple(native_identity_key(item).values())
@@ -139,16 +150,63 @@ def validate_bundle(bundle: dict[str, Any]) -> list[str]:
             errors.append(f"SOURCE_BINDING_NOT_IN_SNAPSHOT:{item['native_identity_ref']}")
 
     for item in r["mappings"]:
-        if item["native_identity_ref"] not in native: errors.append(f"MAPPING_DANGLING_NATIVE:{item['mapping_id']}")
+        native_record = native.get(item["native_identity_ref"])
+        if native_record is None:
+            errors.append(f"MAPPING_DANGLING_NATIVE:{item['mapping_id']}")
         candidate = item["candidate_uits_identity"]
-        if candidate is not None and candidate not in uits: errors.append(f"MAPPING_DANGLING_UITS:{item['mapping_id']}")
+        candidate_record = uits.get(candidate) if candidate is not None else None
+        if candidate is not None and candidate_record is None:
+            errors.append(f"MAPPING_DANGLING_UITS:{item['mapping_id']}")
         if any(not _binding_matches(b, r["snapshots"]) for b in item["source_bindings"]):
             errors.append(f"MAPPING_UNBOUND_SOURCE:{item['mapping_id']}")
-        if item["mapping_status"] == "VERIFIED_MATCH" and (candidate is None or not item["review"].get("independent_review_ref")):
-            errors.append(f"VERIFIED_MATCH_WITHOUT_INDEPENDENT_REVIEW:{item['mapping_id']}")
-        if item["mapping_status"] != "VERIFIED_MATCH" and item["review"].get("auto_promoted") is True:
+        review = item["review"]
+        if review["auto_promoted"] is True:
             errors.append(f"FORBIDDEN_AUTO_PROMOTION:{item['mapping_id']}")
-
+        if item["mapping_status"] == "VERIFIED_MATCH":
+            expected_digest = sha256(canonical_bytes(native_identity_key(native_record))) if native_record is not None else None
+            if candidate_record is None:
+                errors.append(f"VERIFIED_MATCH_WITHOUT_CANDIDATE:{item['mapping_id']}")
+            else:
+                if expected_digest is not None and candidate_record["identity_key_sha256"] != expected_digest:
+                    errors.append(f"VERIFIED_MATCH_IDENTITY_DIGEST_MISMATCH:{item['mapping_id']}")
+                if not candidate_record["uits_id"].startswith(f"UITS-{candidate_record['namespace']}-"):
+                    errors.append(f"VERIFIED_MATCH_NAMESPACE_MISMATCH:{item['mapping_id']}")
+                if candidate_record["status"] != "ACTIVE":
+                    errors.append(f"VERIFIED_MATCH_CANDIDATE_NOT_ACTIVE:{item['mapping_id']}")
+            if native_record is None:
+                errors.append(f"VERIFIED_MATCH_NATIVE_MISSING:{item['mapping_id']}")
+            else:
+                if review["target_native_identity_ref"] != native_record["native_identity_ref"]:
+                    errors.append(f"VERIFIED_MATCH_REVIEW_TARGET_MISMATCH:{item['mapping_id']}")
+                if expected_digest is not None and review["target_identity_key_sha256"] != expected_digest:
+                    errors.append(f"VERIFIED_MATCH_REVIEW_DIGEST_MISMATCH:{item['mapping_id']}")
+                if review["target_source_binding"] != native_record["source_binding"]:
+                    errors.append(f"VERIFIED_MATCH_REVIEW_SOURCE_MISMATCH:{item['mapping_id']}")
+                if not _binding_matches(review["target_source_binding"], r["snapshots"]):
+                    errors.append(f"VERIFIED_MATCH_REVIEW_TARGET_UNBOUND:{item['mapping_id']}")
+            if review["status"] != "VERIFIED" or review["verdict"] != "VERIFIED_MATCH":
+                errors.append(f"VERIFIED_MATCH_REVIEW_NOT_VERIFIED:{item['mapping_id']}")
+            if not review["review_id"] or not review["reviewer_identity"]:
+                errors.append(f"VERIFIED_MATCH_REVIEW_IDENTITY_MISSING:{item['mapping_id']}")
+            if review["review_source_binding"] is None or not _binding_matches(review["review_source_binding"], r["snapshots"]):
+                errors.append(f"VERIFIED_MATCH_REVIEW_SOURCE_UNBOUND:{item['mapping_id']}")
+            elif review["report_blob_sha"] != review["review_source_binding"]["blob_sha"]:
+                errors.append(f"VERIFIED_MATCH_REVIEW_BLOB_MISMATCH:{item['mapping_id']}")
+            if review["evidence_sha256"] is None or review["report_blob_sha"] is None:
+                errors.append(f"VERIFIED_MATCH_REVIEW_EVIDENCE_MISSING:{item['mapping_id']}")
+            if review["decision_scope"] != "NATIVE_IDENTITY_EQUIVALENCE" or not review["trust_binding_ref"]:
+                errors.append(f"VERIFIED_MATCH_REVIEW_TRUST_BINDING_MISSING:{item['mapping_id']}")
+            if review_verifier is None:
+                errors.append(f"VERIFIED_MATCH_REVIEW_VERIFIER_UNAVAILABLE:{item['mapping_id']}")
+            else:
+                try:
+                    trusted = review_verifier(review) is True
+                except Exception:
+                    trusted = False
+                if not trusted:
+                    errors.append(f"VERIFIED_MATCH_REVIEW_REJECTED:{item['mapping_id']}")
+        elif review["status"] == "VERIFIED":
+            errors.append(f"REVIEW_STATUS_MAPPING_MISMATCH:{item['mapping_id']}")
     known_refs = set(native) | {"uits:" + key for key in uits}
     for item in r["relationships"]:
         if item["source_ref"] not in known_refs: errors.append(f"RELATIONSHIP_DANGLING_SOURCE:{item['relationship_id']}")
@@ -157,8 +215,12 @@ def validate_bundle(bundle: dict[str, Any]) -> list[str]:
             errors.append(f"RELATIONSHIP_UNBOUND_SOURCE:{item['relationship_id']}")
     for item in r["revision_bindings"]:
         if item["identity_ref"] not in known_refs: errors.append(f"REVISION_BINDING_DANGLING_IDENTITY:{item['binding_id']}")
-        if item["supersedes_binding_id"] and item["supersedes_binding_id"] not in binding_ids:
-            errors.append(f"REVISION_BINDING_DANGLING_PREDECESSOR:{item['binding_id']}")
+        if item["supersedes_binding_id"]:
+            predecessor = binding_ids.get(item["supersedes_binding_id"])
+            if predecessor is None:
+                errors.append(f"REVISION_BINDING_DANGLING_PREDECESSOR:{item['binding_id']}")
+            elif predecessor["identity_ref"] != item["identity_ref"]:
+                errors.append(f"REVISION_BINDING_PREDECESSOR_IDENTITY_MISMATCH:{item['binding_id']}")
         if not _binding_matches(item["source_binding"], r["snapshots"]):
             errors.append(f"REVISION_BINDING_UNBOUND_SOURCE:{item['binding_id']}")
 
@@ -251,9 +313,9 @@ def validate_registry_package(root: str | Path) -> list[str]:
     return sorted(set(errors))
 
 
-def validate_registry_directory(root: str | Path) -> tuple[dict[str, Any], list[str]]:
+def validate_registry_directory(root: str | Path, *, review_verifier: Callable[[dict[str, Any]], bool] | None = None) -> tuple[dict[str, Any], list[str]]:
     bundle = load_registry_directory(root)
-    errors = validate_registry_package(root) + validate_schema_package(root) + validate_bundle(bundle)
+    errors = validate_registry_package(root) + validate_schema_package(root) + validate_bundle(bundle, review_verifier=review_verifier)
     return bundle, sorted(set(errors))
 
 
@@ -265,13 +327,13 @@ def _tree_sha256(root: Path) -> str:
     return digest.hexdigest()
 
 
-def run_read_only_pilot(input_dir: str | Path, output_file: str | Path) -> dict[str, Any]:
+def run_read_only_pilot(input_dir: str | Path, output_file: str | Path, *, review_verifier: Callable[[dict[str, Any]], bool] | None = None) -> dict[str, Any]:
     source, output = Path(input_dir).resolve(), Path(output_file).resolve()
     if not source.is_dir(): raise FileNotFoundError(source)
     if output == source or source in output.parents:
         raise ValueError("pilot output must be outside source registry")
     before = _tree_sha256(source)
-    bundle, errors = validate_registry_directory(source)
+    bundle, errors = validate_registry_directory(source, review_verifier=review_verifier)
     counts = {key: len(value) for key, value in bundle["records"].items()}
     after = _tree_sha256(source)
     report = {
@@ -294,10 +356,17 @@ class AllocationDisabled(RuntimeError):
 
 
 class UITSStore:
-    """SQLite persistence; immutable records and hash-chained append-only events."""
-    def __init__(self, path: str | Path, *, owner_approval_verifier: Callable[[str], bool] | None = None):
-        self.path, self.owner_approval_verifier = str(path), owner_approval_verifier
-        if self.path != ":memory:": Path(self.path).parent.mkdir(parents=True, exist_ok=True)
+    """SQLite persistence; every public write is validated before commit."""
+
+    def __init__(self, path: str | Path, *, validation_context: dict[str, Any] | None = None,
+                 owner_approval_verifier: Callable[[str], bool] | None = None,
+                 review_verifier: Callable[[dict[str, Any]], bool] | None = None):
+        self.path = str(path)
+        self.owner_approval_verifier = owner_approval_verifier
+        self.review_verifier = review_verifier
+        self.validation_context = self._normalize_validation_context(validation_context)
+        if self.path != ":memory:":
+            Path(self.path).parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(self.path, timeout=10, isolation_level=None)
         self.db.row_factory = sqlite3.Row
         self.db.execute("PRAGMA foreign_keys=ON")
@@ -327,30 +396,100 @@ class UITSStore:
         CREATE TRIGGER IF NOT EXISTS bindings_immutable_d BEFORE DELETE ON revision_bindings BEGIN SELECT RAISE(ABORT,'append-only revision binding'); END;
         """)
         version = self.db.execute("PRAGMA user_version").fetchone()[0]
-        if version not in (0, 1): raise RuntimeError(f"unsupported UITS DB schema version {version}")
+        if version not in (0, 1):
+            raise RuntimeError(f"unsupported UITS DB schema version {version}")
         self.db.execute("PRAGMA user_version=1")
 
-    def close(self): self.db.close()
+    @staticmethod
+    def _normalize_validation_context(context: dict[str, Any] | None) -> dict[str, list[dict[str, Any]]] | None:
+        if context is None:
+            return None
+        records = context.get("records", context)
+        required = ("authorities", "namespaces", "snapshots")
+        if not isinstance(records, dict) or any(not isinstance(records.get(key), list) for key in required):
+            raise ValueError("validation_context must provide authority, namespace and snapshot arrays")
+        return {key: list(records[key]) for key in required}
 
-    def __enter__(self): return self
+    def close(self):
+        self.db.close()
 
-    def __exit__(self, *_): self.close()
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.close()
+
+    @contextmanager
+    def _write_transaction(self):
+        self.db.execute("BEGIN IMMEDIATE")
+        try:
+            yield
+            errors = self.validate_current_state()
+            if errors:
+                raise ValueError("UITS write rejected by bundle validation: " + "; ".join(errors))
+            self.db.execute("COMMIT")
+        except Exception:
+            if self.db.in_transaction:
+                self.db.execute("ROLLBACK")
+            raise
+
+    def _bundle_from_store(self) -> dict[str, Any]:
+        if self.validation_context is None:
+            raise ValueError("registry validation context is required for writes")
+        records: dict[str, Any] = {
+            "authorities": list(self.validation_context["authorities"]),
+            "namespaces": list(self.validation_context["namespaces"]),
+            "snapshots": list(self.validation_context["snapshots"]),
+            "native_identities": [], "uits_identities": [], "mappings": [],
+            "relationships": [], "revision_bindings": [], "events": [],
+        }
+        for row in self.db.execute("SELECT native_ref,key_json,binding_json FROM native_identities ORDER BY native_ref"):
+            native = json.loads(row["key_json"])
+            native["native_identity_ref"] = row["native_ref"]
+            native["source_binding"] = json.loads(row["binding_json"])
+            records["native_identities"].append(native)
+        records["uits_identities"] = [
+            dict(row) for row in self.db.execute(
+                "SELECT uits_id,namespace,key_sha256 AS identity_key_sha256,created_at,status,allocation_mode "
+                "FROM uits_identities ORDER BY uits_id"
+            )
+        ]
+        for collection, table in (("mappings","mappings"),("relationships","relationships"),("revision_bindings","revision_bindings")):
+            records[collection] = [
+                json.loads(row["record_json"]) for row in self.db.execute(f"SELECT record_json FROM {table} ORDER BY rowid")
+            ]
+        records["events"] = [json.loads(row["event_json"]) for row in self.db.execute("SELECT event_json FROM events ORDER BY sequence")]
+        return {"schema_version":"0.1.0","registry_id":"NAGAPLAS-NCVES-CORE-REGISTRY-001",
+                "revision":"0.1.0-store","status":"PROPOSED_STORE_STATE","records":records}
+
+    def validate_current_state(self) -> list[str]:
+        if self.validation_context is None:
+            return ["REGISTRY_VALIDATION_CONTEXT_REQUIRED"]
+        try:
+            return validate_bundle(self._bundle_from_store(), review_verifier=self.review_verifier)
+        except (KeyError, TypeError, ValueError) as exc:
+            return [f"STORE_STATE_INVALID:{type(exc).__name__}:{exc}"]
 
     def register_native(self, record: dict[str, Any]) -> str:
         key = native_identity_key(record)
         ref = native_identity_ref(record)
-        binding = record["source_binding"]
+        binding = record.get("source_binding")
         required = {"repository","ref","commit_sha","path","blob_sha"}
-        if set(binding) != required: raise ValueError("invalid source binding fields")
+        if not isinstance(binding, dict) or set(binding) != required:
+            raise ValueError("invalid source binding fields")
         key_json, binding_json = canonical_bytes(key).decode(), canonical_bytes(binding).decode()
-        self.db.execute("INSERT OR IGNORE INTO native_identities VALUES(?,?,?,?)",(ref,sha256(canonical_bytes(key)),key_json,binding_json))
-        row = self.db.execute("SELECT key_json,binding_json FROM native_identities WHERE native_ref=?",(ref,)).fetchone()
-        if row["key_json"] != key_json or row["binding_json"] != binding_json:
-            raise ValueError("identity key collision or source revision changed; append a revision binding")
+        with self._write_transaction():
+            self.db.execute("INSERT OR IGNORE INTO native_identities VALUES(?,?,?,?)",
+                            (ref,sha256(canonical_bytes(key)),key_json,binding_json))
+            row = self.db.execute("SELECT key_json,binding_json FROM native_identities WHERE native_ref=?",(ref,)).fetchone()
+            if row is None:
+                raise ValueError("qualified identity key is already registered under a conflicting reference")
+            if row["key_json"] != key_json or row["binding_json"] != binding_json:
+                raise ValueError("identity key collision or source revision changed; append a revision binding")
         return ref
 
-    def append_event(self, event_type: str, target_ref: str, after_state: dict[str, Any], reason: str,
-                     actor: str="ncves-uits", actor_role: str="SYSTEM") -> dict[str, Any]:
+    def _append_event(self, event_type: str, target_ref: str, after_state: dict[str, Any], reason: str,
+                      actor: str="ncves-uits", actor_role: str="SYSTEM") -> dict[str, Any]:
         row = self.db.execute("SELECT sequence,event_hash FROM events ORDER BY sequence DESC LIMIT 1").fetchone()
         sequence = int(row["sequence"])+1 if row else 1
         previous = row["event_hash"] if row else None
@@ -363,61 +502,71 @@ class UITSStore:
                         (event["event_id"],event["event_hash"],canonical_bytes(event).decode()))
         return event
 
+    def append_event(self, event_type: str, target_ref: str, after_state: dict[str, Any], reason: str,
+                     actor: str="ncves-uits", actor_role: str="SYSTEM") -> dict[str, Any]:
+        with self._write_transaction():
+            event = self._append_event(event_type,target_ref,after_state,reason,actor,actor_role)
+        return event
+
     def allocate(self, record: dict[str, Any], *, namespace: str="TEST", enabled: bool=False,
                  production_enabled: bool=False, owner_approval_ref: str|None=None) -> str:
         namespace = namespace.upper()
-        if not re.fullmatch(r"[A-Z][A-Z0-9-]{0,15}",namespace): raise ValueError("invalid namespace")
-        if not enabled: raise AllocationDisabled("allocator disabled by default")
+        if not re.fullmatch(r"[A-Z][A-Z0-9-]{0,15}",namespace):
+            raise ValueError("invalid namespace")
+        if not enabled:
+            raise AllocationDisabled("allocator disabled by default")
         key = native_identity_key(record)
         ref = native_identity_ref(record)
-        if self.db.execute("SELECT 1 FROM native_identities WHERE native_ref=?",(ref,)).fetchone() is None:
-            raise ValueError("register native identity before allocating UITS identity")
         mode = "TEST"
         if namespace == "PROD":
             if not production_enabled or not owner_approval_ref or self.owner_approval_verifier is None:
                 raise AllocationDisabled("production allocation requires trusted owner-decision verifier")
-            if self.owner_approval_verifier(owner_approval_ref) is not True:
+            try:
+                approved = self.owner_approval_verifier(owner_approval_ref) is True
+            except Exception:
+                approved = False
+            if not approved:
                 raise AllocationDisabled("owner approval verification failed")
             mode = "PRODUCTION"
         elif production_enabled:
             raise ValueError("production gate only applies to PROD namespace")
-        self.db.execute("BEGIN IMMEDIATE")
-        try:
-            existing = self.db.execute("SELECT uits_id FROM uits_identities WHERE key_sha256=?",(sha256(canonical_bytes(key)),)).fetchone()
+        result: str
+        with self._write_transaction():
+            if self.db.execute("SELECT 1 FROM native_identities WHERE native_ref=?",(ref,)).fetchone() is None:
+                raise ValueError("register native identity before allocating UITS identity")
+            existing = self.db.execute("SELECT uits_id FROM uits_identities WHERE key_sha256=?",
+                                       (sha256(canonical_bytes(key)),)).fetchone()
             if existing:
-                self.db.execute("COMMIT"); return existing["uits_id"]
-            seq = self.db.execute("SELECT next_value FROM sequences WHERE namespace=?",(namespace,)).fetchone()
-            n = int(seq["next_value"]) if seq else 1
-            uits_id = f"UITS-{namespace}-{n:08d}"
-            self.db.execute("INSERT INTO sequences VALUES(?,?) ON CONFLICT(namespace) DO UPDATE SET next_value=excluded.next_value",(namespace,n+1))
-            self.db.execute("INSERT INTO uits_identities VALUES(?,?,?,?,?,?)",(uits_id,namespace,sha256(canonical_bytes(key)),datetime.now(timezone.utc).isoformat(),"ACTIVE",mode))
-            self.append_event("UITS_IDENTITY_ALLOCATED","uits:"+uits_id,{"uits_id":uits_id,"identity_key_sha256":sha256(canonical_bytes(key))},"atomic qualified identity allocation")
-            self.db.execute("COMMIT")
-            return uits_id
-        except Exception:
-            self.db.execute("ROLLBACK"); raise
+                result = existing["uits_id"]
+            else:
+                seq = self.db.execute("SELECT next_value FROM sequences WHERE namespace=?",(namespace,)).fetchone()
+                n = int(seq["next_value"]) if seq else 1
+                uits_id = f"UITS-{namespace}-{n:08d}"
+                self.db.execute("INSERT INTO sequences VALUES(?,?) ON CONFLICT(namespace) DO UPDATE SET next_value=excluded.next_value",
+                                (namespace,n+1))
+                identity_digest = sha256(canonical_bytes(key))
+                self.db.execute("INSERT INTO uits_identities VALUES(?,?,?,?,?,?)",
+                                (uits_id,namespace,identity_digest,datetime.now(timezone.utc).isoformat(),"ACTIVE",mode))
+                self._append_event("UITS_IDENTITY_ALLOCATED","uits:"+uits_id,
+                                   {"uits_id":uits_id,"identity_key_sha256":identity_digest},
+                                   "atomic qualified identity allocation")
+                result = uits_id
+        return result
 
     def append_mapping(self, record: dict[str, Any]) -> None:
-        if self.db.execute("SELECT 1 FROM native_identities WHERE native_ref=?",(record["native_identity_ref"],)).fetchone() is None:
-            raise ValueError("mapping native identity missing")
-        target=record["candidate_uits_identity"]
-        if target is not None and self.db.execute("SELECT 1 FROM uits_identities WHERE uits_id=?",(target,)).fetchone() is None:
-            raise ValueError("mapping UITS identity missing")
-        self.db.execute("INSERT INTO mappings VALUES(?,?,?,?)",(record["mapping_id"],record["native_identity_ref"],target,canonical_bytes(record).decode()))
+        with self._write_transaction():
+            self.db.execute("INSERT INTO mappings VALUES(?,?,?,?)",
+                            (record["mapping_id"],record["native_identity_ref"],record["candidate_uits_identity"],canonical_bytes(record).decode()))
 
     def append_relationship(self, record: dict[str, Any]) -> None:
-        known = {row[0] for row in self.db.execute("SELECT native_ref FROM native_identities")}
-        known.update("uits:" + row[0] for row in self.db.execute("SELECT uits_id FROM uits_identities"))
-        if record["source_ref"] not in known or record["target_ref"] not in known:
-            raise ValueError("relationship endpoint is not registered")
-        self.db.execute("INSERT INTO relationships VALUES(?,?,?,?)",(record["relationship_id"],record["source_ref"],record["target_ref"],canonical_bytes(record).decode()))
+        with self._write_transaction():
+            self.db.execute("INSERT INTO relationships VALUES(?,?,?,?)",
+                            (record["relationship_id"],record["source_ref"],record["target_ref"],canonical_bytes(record).decode()))
 
     def append_revision_binding(self, record: dict[str, Any]) -> None:
-        known = {row[0] for row in self.db.execute("SELECT native_ref FROM native_identities")}
-        known.update("uits:" + row[0] for row in self.db.execute("SELECT uits_id FROM uits_identities"))
-        if record["identity_ref"] not in known:
-            raise ValueError("revision binding identity is not registered")
-        self.db.execute("INSERT INTO revision_bindings VALUES(?,?,?)",(record["binding_id"],record["identity_ref"],canonical_bytes(record).decode()))
+        with self._write_transaction():
+            self.db.execute("INSERT INTO revision_bindings VALUES(?,?,?)",
+                            (record["binding_id"],record["identity_ref"],canonical_bytes(record).decode()))
 
     def verify_events(self) -> list[str]:
         errors=[]; previous=None
@@ -425,11 +574,11 @@ class UITSStore:
             event=json.loads(row["event_json"])
             if event["sequence"]!=seq: errors.append("EVENT_SEQUENCE_GAP:"+event["event_id"])
             if event["previous_event_hash"]!=previous: errors.append("EVENT_PREDECESSOR_MISMATCH:"+event["event_id"])
-            body={k:v for k,v in event.items() if k!="event_hash"}
+            body={key:value for key,value in event.items() if key!="event_hash"}
             if sha256(canonical_bytes(body))!=event["event_hash"]: errors.append("EVENT_HASH_MISMATCH:"+event["event_id"])
             previous=event["event_hash"]
         return errors
 
     def counts(self) -> dict[str,int]:
-        return {name:int(self.db.execute(f"SELECT COUNT(*) FROM {name}").fetchone()[0]) for name in
-                ("native_identities","uits_identities","mappings","relationships","revision_bindings","events")}
+        return {name:int(self.db.execute(f"SELECT COUNT(*) FROM {name}").fetchone()[0])
+                for name in ("native_identities","uits_identities","mappings","relationships","revision_bindings","events")}

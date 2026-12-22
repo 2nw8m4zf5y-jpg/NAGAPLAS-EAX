@@ -397,7 +397,104 @@
           }
         },
         "review": {
-          "type": "object"
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema_version",
+            "status",
+            "review_id",
+            "reviewer_identity",
+            "verdict",
+            "target_native_identity_ref",
+            "target_identity_key_sha256",
+            "target_source_binding",
+            "review_source_binding",
+            "evidence_sha256",
+            "report_blob_sha",
+            "decision_scope",
+            "trust_binding_ref",
+            "auto_promoted"
+          ],
+          "properties": {
+            "schema_version": {
+              "const": "0.1.0"
+            },
+            "status": {
+              "enum": [
+                "PENDING_INDEPENDENT_REVIEW",
+                "VERIFIED",
+                "REJECTED"
+              ]
+            },
+            "review_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "reviewer_identity": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "verdict": {
+              "enum": [
+                null,
+                "VERIFIED_MATCH",
+                "REJECTED",
+                "REVIEW_REQUIRED"
+              ]
+            },
+            "target_native_identity_ref": {
+              "type": "string",
+              "pattern": "^native:sha256:[0-9a-f]{64}$"
+            },
+            "target_identity_key_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "target_source_binding": {
+              "$ref": "#/$defs/source_binding"
+            },
+            "review_source_binding": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/source_binding"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "evidence_sha256": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "report_blob_sha": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "decision_scope": {
+              "type": "string",
+              "minLength": 1
+            },
+            "trust_binding_ref": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "auto_promoted": {
+              "type": "boolean"
+            }
+          }
         }
       }
     },

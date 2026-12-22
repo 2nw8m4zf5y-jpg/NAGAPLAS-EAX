@@ -79,7 +79,7 @@ def build_candidate(root: Path, output: Path) -> dict[str, Any]:
     namespace = {
         "namespace_id": "ncves-rm-test",
         "object_type": "TEST_CASE",
-        "native_id_pattern": "NCVES-RM-*",
+        "native_id_pattern": "^NCVES-RM-[A-Z0-9-]+$",
         "authority": "Frozen Master Test Register v0.3.2",
         "authority_class": "NORMATIVE_READ_ONLY",
     }
@@ -94,7 +94,8 @@ def build_candidate(root: Path, output: Path) -> dict[str, Any]:
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="ncves-uits-l4-250-") as directory:
         database = Path(directory) / "uits-test.sqlite"
-        with UITSStore(database) as store:
+        validation_context = {"authorities": [authority], "namespaces": [namespace], "snapshots": [snapshot]}
+        with UITSStore(database, validation_context=validation_context) as store:
             for index, item in enumerate(tests, start=1):
                 native = {
                     "source_authority_id": authority["authority_id"],
@@ -132,8 +133,19 @@ def build_candidate(root: Path, output: Path) -> dict[str, Any]:
                         "same UITS TEST allocator implementation",
                     ],
                     "review": {
-                        "independent_review_ref": None,
+                        "schema_version": "0.1.0",
                         "status": "PENDING_INDEPENDENT_REVIEW",
+                        "review_id": None,
+                        "reviewer_identity": None,
+                        "verdict": None,
+                        "target_native_identity_ref": native_ref,
+                        "target_identity_key_sha256": native_ref.split(":")[-1],
+                        "target_source_binding": binding,
+                        "review_source_binding": None,
+                        "evidence_sha256": None,
+                        "report_blob_sha": None,
+                        "decision_scope": "NATIVE_IDENTITY_EQUIVALENCE",
+                        "trust_binding_ref": None,
                         "auto_promoted": False,
                     },
                 }
