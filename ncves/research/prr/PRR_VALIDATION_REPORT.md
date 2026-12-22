@@ -122,7 +122,7 @@ The final registry-state clarification and this report are validated on exact br
 ## 19. Source-pinned historical attempt import and current registry validation
 
 - Historical attempt ledger: `PRR_HISTORICAL_ATTEMPT_LEDGER.json`, revision 0.1.0.
-- Historical records imported: **5**; each binds repository ref, commit SHA, path and Git blob SHA.
+- Historical records imported: **6**; each binds repository ref, commit SHA, path and Git blob SHA.
 - Imported classes: DEP-01 fixture-mirror false confidence; DEP-01 transient return-boundary-only evidence; NCGS source-anchor capture without semantic acceptance; ADV synthetic common-fixture reference-only check; PRR infrastructure without a campaign.
 - Each record carries a non-repeat rule. These are historical attempts, not hypotheses, experiments or independent verdicts.
 - Ledger schema: separate Draft 2020-12 schema; regression test verifies schema, source pins and UITS-native identity recomputation.
@@ -154,7 +154,7 @@ The final registry-state clarification and this report are validated on exact br
 - Registered / unique hypotheses: **2 / 2**.
 - Executed experiments: **3**.
 - Independent verdicts: **0**.
-- Historical attempt records: **5**.
+- Historical attempt records: **6**.
 - Completed 100-hypothesis batches: **0**.
 - Campaign target 1000 remains a ceiling. No artificial filler hypotheses were created.
 - NCVES Level 4 remains **NOT ACCEPTED**; Level 5 remains closed.
@@ -200,3 +200,20 @@ The final registry-state clarification and this report are validated on exact br
 - Completed 100-hypothesis batches: **0**.
 - UITS namespace/authority approval: PENDING.
 - NCVES Level 4: **NOT ACCEPTED**. Level 5 remains closed.
+
+
+## 26. 148-case semantic review triage
+
+**Artifact:** `PRR_148_SEMANTIC_REVIEW_TRIAGE_v0.1.json`  
+**Schema:** `PRR_148_SEMANTIC_REVIEW_TRIAGE_SCHEMA.json`
+
+- Frozen-register cases covered: **148/148** (138 NCGS obligation cases + 10 NCGS core-principle cases).
+- Exact source bindings: frozen Master Test Register v0.3.2, NCGS atomization v0.4 and canonical NCGS Rev0.3.2 snapshot; each binding includes exact commit and Git blob SHA.
+- Current atomization v0.4: 138 source candidates, 281 atoms, 60 candidate ambiguity flags, 64 atom ambiguity flags, 101 atoms with normative strength UNSPECIFIED, 259 atoms whose actor is not explicit in the candidate, 130 obligation cases with review questions, and 281/281 applicability statuses pending independent context review.
+- The 148 test procedures are semantic source-review tasks over the NCGS meta-contract. They are **not 148 software SUT functions**. Forcing them through a product-function runner would misclassify the test intent. The triage records explicitly classify them as `SEMANTIC_SOURCE_REVIEW_TASK_NOT_A_SOFTWARE_SUT_FUNCTIONAL_TEST`.
+- The artifact is preliminary Engineering triage only. It does not issue PASS/FAIL, normative interpretations, independent semantic verdicts or acceptance. All 148 independent verdicts remain PENDING.
+- A stale-baseline discrepancy was found: earlier source-anchor review v0.1 reported 283 atoms / 103 UNSPECIFIED from an older atomization version; current adapter/register uses v0.4 with 281 atoms / 101 UNSPECIFIED. Both source-bound records are retained; current counts are bound to v0.4 blob `3d906d58ecfb42e1aee48a48d3686554c4047d10`.
+- Historical attempt ledger now contains **6** records, including the stale atomization baseline finding and its non-repeat rule.
+- The new Draft 2020-12 schema and regression test validate all 148 unique test IDs, the 138/10 split, source bindings, review-only classification and zero independent verdicts.
+
+This triage makes the remaining work explicit: the Independent Auditor must perform the 148 semantic reviews from the pinned source, not merely rerun Engineering's parser or fixture generator.
