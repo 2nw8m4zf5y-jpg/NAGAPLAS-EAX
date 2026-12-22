@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1.0",
   "registry_id": "native:sha256:725ceaed82f8ed6c549374202e39693f1d5839b22f5ea76c13f70d081b4084ec",
-  "revision": "0.4.0",
+  "revision": "0.5.0",
   "status": "RESEARCH_ONLY_NOT_ACTIVE",
   "identity_system": "UITS",
   "hypotheses": [
@@ -245,6 +245,142 @@
       "rejection_reason": null,
       "next_action": "Run kernel/storage crash and production recovery tests only in an explicitly authorized durable environment; obtain independent Auditor reproduction. Do not equate process termination with host-loss durability.",
       "created_at": "2026-12-22T13:16:22Z"
+    },
+    {
+      "hypothesis_id": "native:sha256:defe650dc0b62b6da415fabb805c7e001632b016cf1fdd536ee74c337154d638",
+      "identity": {
+        "source_authority_id": "AUTH-NCVES-EAX-RESEARCH",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "namespace_id": "ncves-research-record",
+        "object_type": "NCVES_RESEARCH_RECORD",
+        "scope": "PRR@0.1.0/HYPOTHESIS",
+        "native_id": "PRR-REC-a7856ad4dbfdbf808d728db6b7bc1cb0d1a91958195ea373f370ff278516b0e7",
+        "native_identity_ref": "native:sha256:defe650dc0b62b6da415fabb805c7e001632b016cf1fdd536ee74c337154d638",
+        "registration_status": "PENDING_UITS_NAMESPACE_APPROVAL"
+      },
+      "problem_id": "native:sha256:b3533f5ff0c4db4fc9bc28660fea60f847efafedf1102ac3f308e1b8facc37e5",
+      "blocker_id": "native:sha256:8af05f2e912f775762be053a728dd85a8833adf62c6a05490a1eb3f76e97d918",
+      "function_ids": [],
+      "requirement_ids": [],
+      "contract_ids": [],
+      "test_ids": [],
+      "evidence_ids": [
+        "native:sha256:f77d380f61a332cba5a37fbb560a0bd982594933faa2a464c4c08f30400dea18"
+      ],
+      "experiment_ids": [
+        "native:sha256:bc5b02ea6a335e1594180205c0a0fdd3da750fec09fe935ac3e4769a11f37f17"
+      ],
+      "auditor_report_ids": [],
+      "research_batch_id": "native:sha256:b1bc396b5285b90a91a56445ee0b52033c01d4bd6394381eb6904bb2f336177b",
+      "solution_family": "ENGINEERING_REFERENCE_ORACLE_DIFFERENTIAL_REPLAY",
+      "hypothesis_title": "Engineering reference oracle cross-checks all 84 non-DEP-01 SUT observations",
+      "hypothesis_description": "A source-pinned Engineering reference function that imports neither production NCVES engine nor functional adapter can evaluate all 84 non-DEP-01 SUT observations against their frozen fixture inputs and report family-specific fail-closed invariants without mismatch.",
+      "proposed_mechanism": "Load the exact SHA-pinned Engineering reference oracle module, which imports neither the production NCVES engine nor the functional adapter, then evaluate each of the 84 current-head SUT observations against its frozen source-pinned fixture using family-specific fail-closed invariants.",
+      "assumptions": [
+        "The exact functional execution report, fixtures and persisted SUT observations belong to the same exact preflight run and source commit.",
+        "The reference function is Engineering-authored and does not import production engine or functional adapter code.",
+        "The fixture and observation share common-mode inputs; this is not an Independent Auditor oracle.",
+        "The replay excludes DEP-01, which is tracked by its separate oracle path."
+      ],
+      "expected_observable_result": "All 84 non-DEP-01 SUT observations match the Engineering reference oracle with zero validation errors across PHASE, GATE, AC, DEP, FINDING, COMP and GOV families.",
+      "falsification_criteria": [
+        "Any of the 84 cases is missing a fixture or persisted SUT observation.",
+        "Any case is rejected as an unsupported family.",
+        "Any candidate oracle comparison returns a mismatch or validation error.",
+        "The oracle source blob differs from the pinned source.",
+        "The oracle imports production engine or functional adapter code."
+      ],
+      "required_oracle": "Engineering candidate replay uses verify_remaining_candidate; the Independent Auditor must independently author or approve expected results, retrieve authoritative sources separately, and reproduce each case before issuing any independent verdict.",
+      "required_test_cases": [
+        "NCVES-RM-PHASE-00",
+        "NCVES-RM-GATE-*",
+        "NCVES-RM-AC-*",
+        "NCVES-RM-DEP-*",
+        "NCVES-RM-FINDING-*",
+        "NCVES-RM-COMP-*",
+        "NCVES-RM-GOV-*"
+      ],
+      "evidence_requirements": [
+        "Exact current-head workflow run and job IDs",
+        "Exact artifact ZIP SHA-256 and artifact ID",
+        "Functional execution report SHA-256 and frozen register/manifest blob SHAs",
+        "Exact reference oracle source blob SHA",
+        "Per-case SUT evidence and fixture SHA-256 values",
+        "84/84 result summary SHA-256"
+      ],
+      "source_references": [
+        {
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "ref": "engineering/ncves-audit020-adv01-owner-binding-20261222",
+          "commit_sha": "258a0b8ea8c6cfb9c4f381e1fe8011033c60e011",
+          "path": "ncves/roadmap-rev03/l4_reference_oracle.py",
+          "blob_sha": "70f1068d6d51b220c510917e541e2f8f7e9db6e6"
+        },
+        {
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "ref": "research/ncves-prr-history-import-20261222",
+          "commit_sha": "f9f75122cc26771e7686af73a623ae2995deb495",
+          "path": "ncves/research/prr/replay_84_engineering_oracle.py",
+          "blob_sha": "3b995c68b1488518255e606714dddae3a781226f"
+        },
+        {
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "ref": "engineering/ncves-audit020-adv01-owner-binding-20261222",
+          "commit_sha": "258a0b8ea8c6cfb9c4f381e1fe8011033c60e011",
+          "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.23.json",
+          "blob_sha": "6dd7b7de00c9ecb8092839cb758ed5b48ee1c45f"
+        },
+        {
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "ref": "engineering/ncves-audit020-adv01-owner-binding-20261222",
+          "commit_sha": "258a0b8ea8c6cfb9c4f381e1fe8011033c60e011",
+          "path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json",
+          "blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9"
+        }
+      ],
+      "dependency_ids": [],
+      "duplicate_fingerprint": "a80351c1b73cbc1fc94d096216652ef0e895b508c102797c6542949296417f5f",
+      "previous_attempt_ids": [],
+      "confidence_assessment": {
+        "level": "MEDIUM",
+        "rationale": "The candidate reference module imports neither production engine nor functional adapter and checks family-specific invariants. It still shares frozen fixture inputs and Engineering authorship, so the result is only a differential cross-check."
+      },
+      "evidence_strength": "MODERATE",
+      "feasibility_assessment": {
+        "status": "FEASIBLE",
+        "rationale": "The exact preflight artifact contains all 84 persisted SUT observations and their fixture bytes; the pinned reference module can evaluate them in a deterministic replay."
+      },
+      "regression_risk": "LOW",
+      "contract_compatibility": "PENDING_REVIEW",
+      "experiment_status": "EXECUTED",
+      "measured_result": {
+        "sut_cases_selected": 84,
+        "engineering_reference_matches": 84,
+        "engineering_reference_mismatches": 0,
+        "validation_errors": 0,
+        "family_counts": {
+          "PHASE": 14,
+          "GATE": 12,
+          "AC": 22,
+          "DEP": 2,
+          "FINDING": 10,
+          "COMP": 20,
+          "GOV": 4
+        },
+        "independent_verdicts": 0,
+        "scope_limit": "Engineering candidate reference replay over shared fixtures and SUT observations; no independent Auditor verdict."
+      },
+      "evidence_sha256": "0ed4109e2ae88921d05b9faa330aac867dd73ea4d4d802579f0370dbe3a24b3b",
+      "implementation_sha": "f9f75122cc26771e7686af73a623ae2995deb495",
+      "status": "SUPPORTED",
+      "independent_verdict": {
+        "status": "PENDING",
+        "auditor_report_id": null
+      },
+      "owner_acceptance": "NOT_REQUESTED",
+      "rejection_reason": null,
+      "next_action": "Provide the 84 per-case candidate outputs to the Independent Auditor for separate expected-result authorship, source retrieval and independent reproduction. Do not count this replay as 84 independent PASS verdicts.",
+      "created_at": "2026-12-22T13:34:28Z"
     }
   ]
 }
