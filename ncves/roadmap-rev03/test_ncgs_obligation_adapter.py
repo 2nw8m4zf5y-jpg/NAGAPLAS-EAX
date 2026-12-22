@@ -47,6 +47,7 @@ class NCGSObligationObservationTests(unittest.TestCase):
                 self.assertEqual(evidence["observation"]["functional_analysis"]["decision"], "STRUCTURE_VALIDATED_PENDING_SEMANTIC_REVIEW")
                 self.assertIsNone(evidence["oracle_result"])
                 if test_id.endswith("0138"):
+                    source_lines = (ROADMAP / "sources" / "SRC-NCGS-REV0.3.2.md").read_text(encoding="utf-8").splitlines()
                     self.assertEqual(fixture["payload"]["context_range"]["end_line"], 1067)
                     self.assertEqual(fixture["payload"]["context_range"]["lines"][-1]["line"], 1067)
                     self.assertEqual(fixture["payload"]["context_range"]["lines"][-1]["text"], source_lines[1066])

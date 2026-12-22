@@ -66,7 +66,7 @@ class L4MultiVectorSupplementalExecutionTests(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
-        if len(cls._results) != 249:
+        if len(cls._results) != 250:
             raise AssertionError(f"expected 250 supplemental case results, got {len(cls._results)}")
         report = {
             "report_id": "NCVES-REV03-L4-MULTIVECTOR-SUPPLEMENTAL-EXECUTION-001",
