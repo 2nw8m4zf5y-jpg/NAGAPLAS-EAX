@@ -210,6 +210,7 @@ class FunctionalRunnerTests(unittest.TestCase):
   uncovered=sorted(path for path in pinned if not any(fnmatch.fnmatchcase(path,pattern) for pattern in patterns))
   self.assertEqual(uncovered,[])
   self.assertIn("ncves/roadmap-rev03/fixture_authority.py",patterns)
+  self.assertIn("ncves/roadmap-rev03/materialize_remaining_fixtures.py",patterns)
   self.assertIn("ncves/roadmap-rev03/test_fixture_authority.py",patterns)
   self.assertIn("ncves/roadmap-rev03/auditor_provenance.py",patterns)
   self.assertIn("ncves/roadmap-rev03/test_auditor_provenance.py",patterns)
