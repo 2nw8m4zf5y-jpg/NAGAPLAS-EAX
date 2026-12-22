@@ -50,3 +50,8 @@ Exact canonical fingerprints are deterministic. Mechanism/result fingerprints de
 ## Exact-head 250-case research preflight
 
 A separate non-normative research workflow mirrors the protected NCVES preflight commands without changing the source-pinned protected workflow. Run #1 executed 250/250 structural preflight cases successfully and recorded 85 SUT executions, 17 control observations and 148 source-only semantic review tasks. Level 2 correctly rejected the research workflow's OIDC `workflow_ref`; this runner is not trusted and cannot issue Level-2 acceptance. The protected preflight workflow was restored to its exact pinned Git blob. A subsequent research run may execute Engineering candidate-oracle replay before the trust gate, but cannot bypass or satisfy that gate.
+
+
+## 84-case Engineering reference replay
+
+`PRR_84_ENGINEERING_ORACLE_REPLAY_v0.1.json` records 84/84 Engineering reference matches across seven SUT families. The exact reference module imports neither the production engine nor the functional adapter. However, the replay uses the same fixtures and observations as the Engineering runner and remains Engineering-authored. It is not an Independent Auditor oracle; independent verdicts remain 0/84. A separate Draft 2020-12 schema and regression test preserve this boundary.
