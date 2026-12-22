@@ -1,7 +1,7 @@
 # PRR Validation Report
 
 **Revision:** 0.1.0  
-**Status:** IMPLEMENTED_CANDIDATE / CODE_AND_REGISTRY_VERIFIED_ON_D04 / UITS_NAMESPACE_APPROVAL_PENDING / CAMPAIGN_IN_PROGRESS / 2 UNIQUE HYPOTHESES / 3 EXECUTED EXPERIMENTS  
+**Status:** IMPLEMENTED_CANDIDATE / CODE_AND_REGISTRY_VERIFIED_ON_D04 / UITS_NAMESPACE_APPROVAL_PENDING / CAMPAIGN_IN_PROGRESS / 3 UNIQUE HYPOTHESES / 4 EXECUTED EXPERIMENTS  
 **Source base:** `engineering/ncves-uits-core-registry-20261222` @ `f9bf6370ff74982efbdeffd99582edec02223033`  
 **Scope:** PRR schemas, deterministic UITS identity adapter, duplicate screening, registry consistency and fail-closed authority checks.
 
@@ -92,9 +92,9 @@ The final tested identity model uses one proposed UITS namespace and one object 
 
 ## 16. Campaign and Level-4 state
 
-- Registered hypotheses: **2**.
-- Unique hypotheses: **2**.
-- Executed experiments: **3**.
+- Registered hypotheses: **3**.
+- Unique hypotheses: **3**.
+- Executed experiments: **4**.
 - Independent verdicts: **0**.
 - Completed research batches: **0**.
 - The target 1000 remains a ceiling, not a claimed count.
@@ -151,8 +151,8 @@ The final registry-state clarification and this report are validated on exact br
 
 ## 21. Campaign counters and strict completion boundary
 
-- Registered / unique hypotheses: **2 / 2**.
-- Executed experiments: **3**.
+- Registered / unique hypotheses: **3 / 3**.
+- Executed experiments: **4**.
 - Independent verdicts: **0**.
 - Historical attempt records: **7**.
 - Completed 100-hypothesis batches: **0**.
@@ -251,8 +251,35 @@ This triage makes the remaining work explicit: the Independent Auditor must perf
 
 ## 29. Current counters after protected-workflow finding
 
-- Unique hypotheses: **2**.
-- Executed experiments: **3**.
+- Unique hypotheses: **3**.
+- Executed experiments: **4**.
 - Historical attempt records: **7**.
 - Independent verdicts: **0**.
+- NCVES Level 4: **NOT ACCEPTED**; Level 5 remains closed.
+
+
+## 30. Exact-head 84-case Engineering reference oracle replay
+
+- Hypothesis: `native:sha256:defe650dc0b62b6da415fabb805c7e001632b016cf1fdd536ee74c337154d638`.
+- Experiment: `native:sha256:bc5b02ea6a335e1594180205c0a0fdd3da750fec09fe935ac3e4769a11f37f17`.
+- Exact source commit: `f9f75122cc26771e7686af73a623ae2995deb495`.
+- Workflow Run #2 / `51070591910`; Job `157689864031`.
+- Artifact ID `17551649927`; ZIP SHA-256 `8d2266f9be6c1209321b559a5e69f85be388e7af9324f4dcc798e0cd55b57356`.
+- Functional execution report SHA-256 `41d339f4cb407630a6cdc9b568c95d0c67bec83ea63b62ebb646141df3174b5f`.
+- Exact Engineering reference oracle source: `l4_reference_oracle.py`, Git blob `70f1068d6d51b220c510917e541e2f8f7e9db6e6`; it imports neither the production engine nor the functional adapter.
+- Results: **84/84 Engineering reference matches**, 0 mismatches, 0 validation errors.
+- Family coverage: PHASE 14, GATE 12, AC 22, DEP 2, FINDING 10, COMP 20, GOV 4.
+- Committed result: `PRR_84_ENGINEERING_ORACLE_REPLAY_v0.1.json`, blob `f12d92841ed0002bff00554ebf16546ccd89267a`, SHA-256 `0ed4109e2ae88921d05b9faa330aac867dd73ea4d4d802579f0370dbe3a24b3b`.
+- The replay uses the same source-pinned fixtures and SUT observations as the Engineering runner. It is an Engineering differential cross-check, **not an Independent Auditor oracle**. Independent verdicts remain 0/84; all 84 require Auditor-authored or Auditor-approved expected results and independent reproduction.
+- The new Draft 2020-12 schema and regression test validate all 84 unique case records, family counts, exact source pins and the fail-closed independence boundary.
+- Exact PRR validation head `448c491f1ddc8e0f3a93a2dbe1c32c80cd810d19`, Run #78 / `51071693732`: SUCCESS; UITS 28/28 PASS; PRR 28/28 PASS; registry validator errors=[].
+
+## 31. Current research counters and acceptance boundary
+
+- Registered / unique hypotheses: **3 / 3**.
+- Executed experiments: **4**.
+- Historical attempt records: **7**.
+- Engineering reference oracle replayed: **84/84**.
+- Independent functional/semantic verdicts: **0**.
+- Level 2: NOT ACCEPTED under the non-authoritative research workflow identity.
 - NCVES Level 4: **NOT ACCEPTED**; Level 5 remains closed.
