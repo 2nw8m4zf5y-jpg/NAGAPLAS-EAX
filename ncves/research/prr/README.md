@@ -21,7 +21,7 @@ PYTHONPATH=. python -m unittest discover -s ncves/research/prr/tests -p "test_*.
 
 ## Historical attempt import
 
-`PRR_HISTORICAL_ATTEMPT_LEDGER.json` is an append-only, source-pinned import of prior NCVES engineering approaches. It records six verified historical approaches and their non-repeat rules. These records are not new hypotheses, experiments, independent verdicts or accepted outcomes. Each source is bound to an exact repository ref, commit SHA, path and Git blob SHA; each identity remains pending UITS namespace approval. The ledger has its own Draft 2020-12 schema and regression test.
+`PRR_HISTORICAL_ATTEMPT_LEDGER.json` is an append-only, source-pinned import of prior NCVES engineering approaches. It records seven verified historical approaches and their non-repeat rules. These records are not new hypotheses, experiments, independent verdicts or accepted outcomes. Each source is bound to an exact repository ref, commit SHA, path and Git blob SHA; each identity remains pending UITS namespace approval. The ledger has its own Draft 2020-12 schema and regression test.
 
 ## Duplicate policy
 
@@ -45,3 +45,8 @@ Exact canonical fingerprints are deterministic. Mechanism/result fingerprints de
 ## Level-4 semantic triage
 
 `PRR_148_SEMANTIC_REVIEW_TRIAGE_v0.1.json` maps all 148 frozen NCGS semantic-review cases (138 obligation cases and 10 core principles) to exact source-bound triage records. It deliberately classifies these as semantic source-review tasks, not software SUT function tests. All 148 independent verdicts remain pending. The separate Draft 2020-12 schema and regression test validate the case count, unique test IDs, source bindings and fail-closed review status.
+
+
+## Exact-head 250-case research preflight
+
+A separate non-normative research workflow mirrors the protected NCVES preflight commands without changing the source-pinned protected workflow. Run #1 executed 250/250 structural preflight cases successfully and recorded 85 SUT executions, 17 control observations and 148 source-only semantic review tasks. Level 2 correctly rejected the research workflow's OIDC `workflow_ref`; this runner is not trusted and cannot issue Level-2 acceptance. The protected preflight workflow was restored to its exact pinned Git blob. A subsequent research run may execute Engineering candidate-oracle replay before the trust gate, but cannot bypass or satisfy that gate.
