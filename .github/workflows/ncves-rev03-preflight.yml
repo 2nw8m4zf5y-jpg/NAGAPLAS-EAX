@@ -21,7 +21,6 @@ on:
       - engineering/ncves-audit015-f022-f023-level4-20261220
       - engineering/ncves-l4-dep01-oracle-fail-closed-20261220
       - engineering/ncves-audit020-adv01-owner-binding-20261222
-      - research/ncves-prr-history-import-20261222
       - engineering/ncves-f011-f014-remediation-20261219
     paths:
       - ".github/workflows/ncves-rev03-preflight.yml"
