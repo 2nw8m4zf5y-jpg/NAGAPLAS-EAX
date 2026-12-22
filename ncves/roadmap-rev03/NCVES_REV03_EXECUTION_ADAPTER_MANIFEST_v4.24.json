@@ -2655,7 +2655,7 @@
   "regression_test_source_pins": {
     "ncves/roadmap-rev03/test_functional_runner.py": "13a6e9cc96b57065272bc2a4d5cf86eacd4b9391",
     "ncves/roadmap-rev03/test_ncgs_obligation_adapter.py": "6dc253b6e94be8ef555b2a24844a75a6aa380534",
-    "ncves/roadmap-rev03/test_ncgs_review_adapter.py": "ef862758cf1fb02cb9dd482049aa6ef5ec6f3ec2",
+    "ncves/roadmap-rev03/test_ncgs_review_adapter.py": "7c59a84095fb54db10ed20b5ed0a002c345e6cd7",
     "ncves/roadmap-rev03/test_remaining_adapters.py": "b3f6d6e2df9af0b11a45dea15cf85f05f7426f8f",
     "ncves/roadmap-rev03/test_preflight_regressions.py": "878adfe422e64530ee67b8e9cb098c04573b40a4",
     "ncves/tests/test_ncgs_conformance.py": "1798299cc6697c5efce551d377874da09cd32540",
