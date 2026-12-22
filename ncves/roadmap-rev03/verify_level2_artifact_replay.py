@@ -62,6 +62,44 @@ CLASS_TO_OBSERVATION = {
     "SOURCE_CAPTURE_ONLY": "SOURCE_CAPTURE",
 }
 
+SUPPORTED_FIXTURE_AUTHORITY_SCHEMA_REVISION = "NCVES-FIXTURE-AUTHORITY-0.3"
+
+def validate_fixture_authority_schema_revision(authority_manifest: dict[str, Any]) -> None:
+    if not isinstance(authority_manifest, dict):
+        raise ValueError("fixture authority manifest must be an object")
+    if authority_manifest.get("schema_revision") != SUPPORTED_FIXTURE_AUTHORITY_SCHEMA_REVISION:
+        raise ValueError("fixture authority schema revision is unsupported")
+    required_fields = ("execution_context", "execution_scope_counts", "fixture_count", "fixtures")
+    missing = [field for field in required_fields if field not in authority_manifest]
+    if missing:
+        raise ValueError("fixture authority v0.3 required fields are missing: " + ",".join(missing))
+    if not isinstance(authority_manifest.get("execution_context"), dict):
+        raise ValueError("fixture authority v0.3 execution_context must be an object")
+    if not isinstance(authority_manifest.get("execution_scope_counts"), dict):
+        raise ValueError("fixture authority v0.3 execution_scope_counts must be an object")
+    if not isinstance(authority_manifest.get("fixture_count"), int) or isinstance(authority_manifest.get("fixture_count"), bool):
+        raise ValueError("fixture authority v0.3 fixture_count must be an integer")
+    if not isinstance(authority_manifest.get("fixtures"), list):
+        raise ValueError("fixture authority v0.3 fixtures must be an array")
+
+
+EXECUTION_CLASS_NAMES = ("SUT_EXECUTED", "CONTROL_OBSERVED", "SOURCE_CAPTURE_ONLY")
+
+def normalize_execution_class_counts(counts: dict[str, Any]) -> dict[str, int]:
+    if not isinstance(counts, dict):
+        raise ValueError("execution class counts must be an object")
+    unknown = set(counts) - set(EXECUTION_CLASS_NAMES)
+    if unknown:
+        raise ValueError("execution class counts contain unknown classes: " + ",".join(sorted(unknown)))
+    normalized: dict[str, int] = {}
+    for name in EXECUTION_CLASS_NAMES:
+        value = counts.get(name, 0)
+        if not isinstance(value, int) or isinstance(value, bool) or value < 0:
+            raise ValueError("execution class count must be a non-negative integer: " + name)
+        normalized[name] = value
+    return normalized
+
+
 def validate_fixture_authority_binding(record: dict[str, Any], binding: dict[str, Any],
                                        authority: dict[str, Any], evidence: dict[str, Any],
                                        actual_fixture_sha256: str,
@@ -326,8 +364,7 @@ def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path
     if report.get("fixture_authority_manifest_sha256") != authority_sha256:
         raise ValueError("fixture authority manifest SHA-256 differs from functional report")
     authority_manifest = json.loads(authority_bytes.decode("utf-8"))
-    if authority_manifest.get("schema_revision") != "NCVES-FIXTURE-AUTHORITY-0.2":
-        raise ValueError("fixture authority schema revision is unsupported")
+    validate_fixture_authority_schema_revision(authority_manifest)
     if authority_manifest.get("register_blob_sha") != register_blob_sha:
         raise ValueError("fixture authority register blob differs from frozen register")
     if authority_manifest.get("adapter_manifest_revision") != manifest.get("revision"):
@@ -451,7 +488,7 @@ def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path
         per_case.append(case_result)
         if case_errors:
             failures.append(case_result)
-    if class_counts != manifest.get("execution_class_counts"):
+    if normalize_execution_class_counts(class_counts) != normalize_execution_class_counts(manifest.get("execution_class_counts")):
         failures.append({"test_id": "MANIFEST", "level2_replay": "FAIL", "errors": ["execution class totals differ"]})
     expected_counts = {
         "SUT_EXECUTED": report.get("executed_count"),

@@ -8,11 +8,67 @@ from verify_level2_artifact_replay import (
     git_blob_sha,
     validate_manifest_identity, validate_execution_scope_binding, validate_manifest_execution_scope_contract,
     validate_fixture_authority_binding,
+    validate_fixture_authority_schema_revision,
+    normalize_execution_class_counts,
     validate_evidence_execution_context,
     validate_context_shape,
     validate_acceptance_mode,
     verify,
 )
+
+
+class FixtureAuthoritySchemaRevisionTests(unittest.TestCase):
+    def _v03(self):
+        return {
+            "schema_revision": "NCVES-FIXTURE-AUTHORITY-0.3",
+            "execution_context": {},
+            "execution_scope_counts": {},
+            "fixture_count": 250,
+            "fixtures": [],
+        }
+
+    def test_current_v03_schema_is_supported(self):
+        self.assertIsNone(validate_fixture_authority_schema_revision(self._v03()))
+
+    def test_legacy_or_unknown_schema_revisions_are_rejected(self):
+        for revision in ("NCVES-FIXTURE-AUTHORITY-0.2", "NCVES-FIXTURE-AUTHORITY-0.4", "unknown"):
+            with self.subTest(revision=revision):
+                with self.assertRaisesRegex(ValueError, "schema revision is unsupported"):
+                    validate_fixture_authority_schema_revision({**self._v03(), "schema_revision": revision})
+
+    def test_v03_required_fields_and_types_are_fail_closed(self):
+        for field in ("execution_context", "execution_scope_counts", "fixture_count", "fixtures"):
+            with self.subTest(missing=field):
+                candidate = self._v03()
+                candidate.pop(field)
+                with self.assertRaisesRegex(ValueError, "required fields are missing"):
+                    validate_fixture_authority_schema_revision(candidate)
+        for field, value in (("execution_context", []), ("execution_scope_counts", []), ("fixture_count", True), ("fixtures", {})):
+            with self.subTest(field=field):
+                candidate = self._v03()
+                candidate[field] = value
+                with self.assertRaises(ValueError):
+                    validate_fixture_authority_schema_revision(candidate)
+
+
+
+class ExecutionClassSummaryNormalizationTests(unittest.TestCase):
+    def test_zero_count_classes_are_normalized_before_exact_comparison(self):
+        observed = {"SUT_EXECUTED": 233, "CONTROL_OBSERVED": 17}
+        declared = {"SUT_EXECUTED": 233, "CONTROL_OBSERVED": 17, "SOURCE_CAPTURE_ONLY": 0}
+        self.assertEqual(normalize_execution_class_counts(observed), normalize_execution_class_counts(declared))
+        self.assertEqual(normalize_execution_class_counts(observed), {
+            "SUT_EXECUTED": 233, "CONTROL_OBSERVED": 17, "SOURCE_CAPTURE_ONLY": 0
+        })
+
+    def test_unknown_classes_and_invalid_counts_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "unknown classes"):
+            normalize_execution_class_counts({"SUT_EXECUTED": 250, "UNRECOGNIZED": 0})
+        for value in (True, -1, "17", 1.5):
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError):
+                    normalize_execution_class_counts({"CONTROL_OBSERVED": value})
+
 
 class Level2ExpectedObservationReplayTests(unittest.TestCase):
     def test_dep01_replay_projection_contains_only_production_sut_graph_outputs(self):

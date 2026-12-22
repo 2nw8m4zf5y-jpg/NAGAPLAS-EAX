@@ -471,8 +471,8 @@ def run_register(register:dict[str,Any],fixture_root:Path,adapter_manifest:dict[
    bindings[test_id]=item
   if set(bindings)!=set(record_ids): raise ValueError("adapter manifest test ID set does not exactly match the frozen register")
   if register_blob_sha and adapter_manifest.get("successor_register_blob_sha")!=register_blob_sha: raise ValueError("adapter manifest successor register blob SHA mismatch")
-  actual_classes={}
-  for item in bindings.values(): actual_classes[item["execution_class"]]=actual_classes.get(item["execution_class"],0)+1
+  actual_classes={"SUT_EXECUTED":0,"CONTROL_OBSERVED":0,"SOURCE_CAPTURE_ONLY":0}
+  for item in bindings.values(): actual_classes[item["execution_class"]]+=1
   if adapter_manifest.get("execution_class_counts")!=actual_classes: raise ValueError("adapter manifest execution class counts mismatch")
  run_context=_execution_context(execution_context)
  host_run_id=run_context.get("run_id")

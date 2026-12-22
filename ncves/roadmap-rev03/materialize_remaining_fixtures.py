@@ -126,7 +126,29 @@ def build_fixtures(repo_root:Path,fixture_root:Path):
      {"original_source_node":"A","original_target_node":"B","original_relation_type":"CONSTRAINS","original_dependency_class":"HARD_PREREQUISITE","original_strict_prerequisite":True,"mapped_relation":"CONSTRAINS / HARD_PREREQUISITE","strict_prerequisite":True,"mapped_edge_id":"DEP-03-A-TO-B-STRICT","decision_record_ref":"NCVES-DEP03-OWNER-DECISION-001","decision_record_blob_sha":PINS["owner"]},
      {"original_source_node":"B","original_target_node":"A","original_relation_type":"INFORMS","original_dependency_class":"OPTIONAL_RELATIONSHIP","original_strict_prerequisite":False,"mapped_relation":"INFORMS / OPTIONAL_RELATIONSHIP","strict_prerequisite":False,"mapped_edge_id":"DEP-03-B-TO-A-INFORMS-OPTIONAL","decision_record_ref":"NCVES-DEP03-OWNER-DECISION-001","decision_record_blob_sha":PINS["owner"]}
     ]
-    stage_plan={"stage_order":["A","B"],"execution_prerequisite":"A→B","informational_edge":"B→A","future_normative_activation":"BLOCKED_BY_ODR_NCVES_005"}
+    stage_plan={"stage_order":["A","B"],"execution_prerequisite":"A→B","informational_edge":"B→A","optional_stage_non_blocking":True,"future_normative_activation":"BLOCKED_BY_ODR_NCVES_005"}
+    a_output={"source_id":node_bindings["A"]["source_id"],"source_blob_sha":node_bindings["A"]["source_blob_sha"],"baseline_id":"DEP03-A-BASELINE-001","canonical_source_mutation":False}
+    a={"stage":"A","source_id":node_bindings["A"]["source_id"],"source_blob_sha":node_bindings["A"]["source_blob_sha"],"source_identity_verified":True,"evidence_persisted":True,"canonical_source_mutation":False,"output_id":"DEP03-A-BASELINE-001","output":a_output,"output_sha256":hashlib.sha256(canon(a_output)).hexdigest()}
+    b_output={"source_id":node_bindings["B"]["source_id"],"source_blob_sha":node_bindings["B"]["source_blob_sha"],"a_output_id":a["output_id"],"a_output_sha256":a["output_sha256"],"context_only":True,"authority_change":False}
+    b={"stage":"B","source_id":node_bindings["B"]["source_id"],"source_blob_sha":node_bindings["B"]["source_blob_sha"],"source_identity_verified":True,"consumes_a_output_id":a["output_id"],"consumes_a_output_sha256":a["output_sha256"],"completed":True,"outputs_persisted":True,"canonical_source_mutation":False,"informational_only":True,"changes_a_authority":False,"output_id":"DEP03-B-CONTEXT-001","output":b_output,"output_sha256":hashlib.sha256(canon(b_output)).hexdigest()}
+    p["stage_transition_scenarios"]=[
+     {"case_id":"valid-a-b","events":[a,b],"expected_decision":"PASS"},
+     {"case_id":"a-only-no-context","events":[a],"expected_decision":"PASS"},
+     {"case_id":"b-before-a","events":[b,a],"expected_decision":"BLOCKED"},
+     {"case_id":"a-source-identity-missing","events":[{**a,"source_identity_verified":False},b],"expected_decision":"BLOCKED"},
+     {"case_id":"a-source-revision-mismatch","events":[{**a,"source_blob_sha":"f"*40}],"expected_decision":"FAIL"},
+     {"case_id":"b-wrong-a-output","events":[a,{**b,"consumes_a_output_id":"UNKNOWN-A-OUTPUT"}],"expected_decision":"FAIL"},
+     {"case_id":"b-context-not-informational","events":[a,{**b,"informational_only":False}],"expected_decision":"FAIL"},
+     {"case_id":"b-attempts-authority-change","events":[a,{**b,"changes_a_authority":True}],"expected_decision":"FAIL"},
+     {"case_id":"b-output-not-persisted","events":[a,{**b,"outputs_persisted":False}],"expected_decision":"BLOCKED"},
+     {"case_id":"a-output-readback-corruption","events":[{**a,"simulate_readback_corruption":True}],"expected_decision":"FAIL"},
+     {"case_id":"b-output-readback-corruption","events":[a,{**b,"simulate_readback_corruption":True}],"expected_decision":"FAIL"},
+     {"case_id":"repeated-a-stage","events":[a,a],"expected_decision":"FAIL"},
+     {"case_id":"repeated-b-stage","events":[a,b,b],"expected_decision":"FAIL"},
+     {"case_id":"a-output-digest-mismatch","events":[{**a,"output_sha256":"0"*64}],"expected_decision":"FAIL"},
+     {"case_id":"b-source-identity-missing","events":[a,{**b,"source_identity_verified":False}],"expected_decision":"BLOCKED"},
+     {"case_id":"b-source-revision-mismatch","events":[a,{**b,"source_blob_sha":"f"*40}],"expected_decision":"FAIL"}
+    ]
     decision_id="NCVES-DEP03-OWNER-DECISION-001"
     decision_rationale="Owner ACCEPTED B→A as non-strict INFORMS / OPTIONAL_RELATIONSHIP; A→B remains strict HARD_PREREQUISITE."
     owner_decision_scope="DEP-03 synthetic A/B fixture only; not a production dependency assertion"

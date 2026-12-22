@@ -6,7 +6,8 @@ if str(REPO) not in sys.path:sys.path.insert(0,str(REPO))
 if str(ROADMAP) not in sys.path:sys.path.insert(0,str(ROADMAP))
 import functional_runner as runner
 from materialize_remaining_fixtures import build_fixtures
-from adapters.remaining import observe_remaining,validate_dep03_source_edge_provenance,evaluate_dep02_stage_sequence,validate_dependency_edge_metadata,validate_dep02_stage_scenarios,DEP02_STAGE_EXPECTED_DECISIONS,run_method
+from adapters.remaining import observe_remaining,validate_dep03_source_edge_provenance,evaluate_dep02_stage_sequence,validate_dependency_edge_metadata,validate_dep02_stage_scenarios,DEP02_STAGE_EXPECTED_DECISIONS,evaluate_dep03_stage_sequence,validate_dep03_stage_scenarios,DEP03_STAGE_EXPECTED_DECISIONS,run_method
+from l4_reference_oracle import verify_remaining_candidate
 from ncves.engine.phase_gate import evaluate_closure,evaluate_mission_closure,git_blob_sha
 from ncves.engine.lifecycle import replay_finding_events
 from ncves.engine.component_namespace import compare_versioned_component
@@ -350,5 +351,75 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
    self.assertEqual(outcomes["a1-canonical-mutation"]["decision"],"FAIL")
    self.assertEqual(outcomes["valid-a0-b-a1"]["temporary_store_readback"],"VERIFIED")
    self.assertTrue(all(x.get("read_back_verified") is True for x in outcomes["valid-a0-b-a1"].get("stage_results",[])))
+
+
+ def test_dep03_stage_guards_execute_strict_a_then_optional_b_with_readback(self):
+  with tempfile.TemporaryDirectory() as directory:
+   paths=build_fixtures(REPO,Path(directory)/"roadmap")
+   path=next(x for x in paths if x.name=="NCVES-RM-DEP-03.json")
+   fixture=json.loads(path.read_text(encoding="utf-8"))
+   payload=fixture["payload"]
+   scenarios=payload["stage_transition_scenarios"]
+   validate_dep03_stage_scenarios(scenarios)
+   self.assertEqual({x["case_id"]:x["expected_decision"] for x in scenarios},DEP03_STAGE_EXPECTED_DECISIONS)
+   observation=observe_remaining({"test_id":"NCVES-RM-DEP-03"},fixture)
+   self.assertEqual(observation["dep03_provenance_validation"],"PASS")
+   self.assertEqual(len(observation["stage_execution_results"]),16)
+   outcomes={x["case_id"]:x["actual"] for x in observation["stage_execution_results"]}
+   self.assertEqual(outcomes["valid-a-b"]["decision"],"PASS")
+   self.assertEqual(outcomes["valid-a-b"]["completed_order"],["A","B"])
+   self.assertEqual(outcomes["valid-a-b"]["optional_context_status"],"RECORDED")
+   self.assertTrue(outcomes["valid-a-b"]["a_remains_authoritative"])
+   self.assertEqual(outcomes["valid-a-b"]["temporary_store_readback"],"VERIFIED")
+   self.assertTrue(all(x.get("read_back_verified") is True for x in outcomes["valid-a-b"]["stage_results"]))
+   self.assertEqual(outcomes["a-only-no-context"]["decision"],"PASS")
+   self.assertEqual(outcomes["a-only-no-context"]["optional_context_status"],"NOT_SUPPLIED_NON_BLOCKING")
+   self.assertEqual(outcomes["b-before-a"]["decision"],"BLOCKED")
+   self.assertEqual(outcomes["b-attempts-authority-change"]["decision"],"FAIL")
+   self.assertEqual(outcomes["a-output-readback-corruption"]["decision"],"FAIL")
+   self.assertEqual(outcomes["b-output-readback-corruption"]["decision"],"FAIL")
+   self.assertEqual(outcomes["repeated-b-stage"]["decision"],"FAIL")
+   self.assertEqual(outcomes["b-source-identity-missing"]["decision"],"BLOCKED")
+   self.assertEqual(outcomes["b-source-revision-mismatch"]["decision"],"FAIL")
+
+   # Missing or malformed source bindings must never compare equal to absent event fields.
+   valid_a = scenarios[0]["events"][0]
+   valid_b = scenarios[0]["events"][1]
+   self.assertEqual(evaluate_dep03_stage_sequence([valid_a],{})["decision"],"BLOCKED")
+   self.assertEqual(
+    evaluate_dep03_stage_sequence([valid_a,valid_b],{"A":payload["node_bindings"]["A"],"B":{}})["decision"],
+    "BLOCKED",
+   )
+   self.assertEqual(
+    evaluate_dep03_stage_sequence([valid_a],{"A":{**payload["node_bindings"]["A"],"source_blob_sha":"invalid"}})["decision"],
+    "BLOCKED",
+   )
+   with self.assertRaises(ValueError):
+    validate_dep03_stage_scenarios(scenarios[:-1])
+   tampered=json.loads(json.dumps(fixture))
+   tampered["payload"]["stage_transition_scenarios"]=scenarios[:-1]
+   with self.assertRaises(ValueError):
+    observe_remaining({"test_id":"NCVES-RM-DEP-03"},tampered)
+
+
+ def test_dep03_reference_rejects_missing_or_incomplete_stage_execution_inventory(self):
+  with tempfile.TemporaryDirectory() as directory:
+   paths=build_fixtures(REPO,Path(directory)/"roadmap")
+   path=next(x for x in paths if x.name=="NCVES-RM-DEP-03.json")
+   fixture=json.loads(path.read_text(encoding="utf-8"))
+   record={"test_id":"NCVES-RM-DEP-03"}
+   observation=observe_remaining(record,fixture)
+   valid=verify_remaining_candidate(record,fixture,observation)
+   self.assertTrue(valid["matched"],valid["validation_errors"])
+   missing=dict(observation)
+   missing["stage_execution_results"]=[]
+   rejected=verify_remaining_candidate(record,fixture,missing)
+   self.assertFalse(rejected["matched"])
+   self.assertIn("DEP_STAGE_RESULT_COUNT_MISMATCH",rejected["validation_errors"])
+   duplicated=dict(observation)
+   duplicated["stage_execution_results"]=observation["stage_execution_results"][:-1]+[observation["stage_execution_results"][0]]
+   rejected=verify_remaining_candidate(record,fixture,duplicated)
+   self.assertFalse(rejected["matched"])
+   self.assertIn("DEP_STAGE_RESULT_INVENTORY_MISMATCH",rejected["validation_errors"])
 
 if __name__=="__main__":unittest.main()
