@@ -3,6 +3,12 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from pathlib import Path
 import copy
+import json
+import math
+import random
+import shutil
+import struct
+import subprocess
 import unittest
 
 from jsonschema import Draft202012Validator, FormatChecker
@@ -658,6 +664,95 @@ class NCGSPackageValidationTests(unittest.TestCase):
         result = validate_ncgs_package(package, schema, {"C-1@1.0": spec})
         self.assertEqual(result["status"], "BLOCKED")
         self.assertTrue(any("AUTHORITY_VERIFIER_UNAVAILABLE" in x for x in result["blockers"]))
+
+
+
+
+class NCGSRFC8785CorpusTests(unittest.TestCase):
+    CORPUS_PATH = Path(__file__).resolve().parent / "rfc8785_vectors" / "official_corpus_v1.json"
+
+    def test_upstream_reference_corpus(self):
+        corpus = json.loads(self.CORPUS_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(corpus["source_commit_sha"], "32a48195b9b20fe67b1795e39e4509f14d860b45")
+        self.assertEqual(corpus["license"], "Apache-2.0")
+        self.assertEqual(len(corpus["cases"]), 6)
+        for case in corpus["cases"]:
+            with self.subTest(case=case["name"]):
+                value = json.loads(case["input_json"])
+                expected = case["expected_canonical_json"].encode("utf-8")
+                self.assertEqual(jcs_bytes(value), expected)
+
+    def test_rfc8785_appendix_b_binary64_vectors(self):
+        vectors = (
+            ("0000000000000000", "0"),
+            ("8000000000000000", "0"),
+            ("0000000000000001", "5e-324"),
+            ("8000000000000001", "-5e-324"),
+            ("7fefffffffffffff", "1.7976931348623157e+308"),
+            ("ffefffffffffffff", "-1.7976931348623157e+308"),
+            ("4340000000000000", "9007199254740992"),
+            ("c340000000000000", "-9007199254740992"),
+            ("4430000000000000", "295147905179352830000"),
+            ("44b52d02c7e14af5", "9.999999999999997e+22"),
+            ("44b52d02c7e14af6", "1e+23"),
+            ("44b52d02c7e14af7", "1.0000000000000001e+23"),
+            ("444b1ae4d6e2ef4e", "999999999999999700000"),
+            ("444b1ae4d6e2ef4f", "999999999999999900000"),
+            ("444b1ae4d6e2ef50", "1e+21"),
+            ("3eb0c6f7a0b5ed8c", "9.999999999999997e-7"),
+            ("3eb0c6f7a0b5ed8d", "0.000001"),
+            ("41b3de4355555553", "333333333.3333332"),
+            ("41b3de4355555554", "333333333.33333325"),
+            ("41b3de4355555555", "333333333.3333333"),
+            ("41b3de4355555556", "333333333.3333334"),
+            ("41b3de4355555557", "333333333.33333343"),
+            ("becbf647612f3696", "-0.0000033333333333333333"),
+            ("43143ff3c1cb0959", "1424953923781206.2"),
+        )
+        for bits, expected in vectors:
+            value = struct.unpack(">d", bytes.fromhex(bits))[0]
+            with self.subTest(ieee754=bits):
+                self.assertEqual(jcs_bytes(value).decode("utf-8"), expected)
+
+    def test_rfc8785_rejects_non_json_numbers_and_unpaired_surrogates(self):
+        for value in (float("nan"), float("inf"), float("-inf")):
+            with self.subTest(value=repr(value)):
+                with self.assertRaises(NCGSValidationError):
+                    jcs_bytes(value)
+        for value in ("\ud800", "\udfff", {"\ud800": "value"}, {"key": "\udfff"}):
+            with self.subTest(value=repr(value)):
+                with self.assertRaises(NCGSValidationError):
+                    jcs_bytes(value)
+
+    def test_1024_deterministic_binary64_values_match_ecmascript(self):
+        self.assertIsNotNone(shutil.which("node"), "Node.js is required for the independent ECMAScript number oracle")
+        rng = random.Random(0x8785)
+        values = []
+        while len(values) < 1024:
+            bits = rng.getrandbits(64)
+            value = struct.unpack(">d", bits.to_bytes(8, "big"))[0]
+            if math.isfinite(value):
+                values.append(value)
+        payload = json.dumps(values, separators=(",", ":"), allow_nan=False)
+        oracle = r'''
+const fs = require("node:fs");
+const values = JSON.parse(fs.readFileSync(0, "utf8"));
+process.stdout.write(JSON.stringify(values.map((value) => JSON.stringify(value))));
+'''
+        completed = subprocess.run(
+            ["node", "-e", oracle],
+            input=payload,
+            text=True,
+            capture_output=True,
+            check=True,
+            timeout=30,
+        )
+        expected = json.loads(completed.stdout)
+        self.assertEqual(len(expected), 1024)
+        for index, (value, canonical) in enumerate(zip(values, expected)):
+            with self.subTest(index=index):
+                self.assertEqual(jcs_bytes(value).decode("utf-8"), canonical)
+
 
 
 

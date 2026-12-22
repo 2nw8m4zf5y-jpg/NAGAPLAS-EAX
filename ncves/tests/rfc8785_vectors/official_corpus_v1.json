@@ -1,0 +1,63 @@
+{
+  "corpus_id": "NCVES-AC017-RFC8785-REFERENCE-CORPUS-001",
+  "source_repository": "cyberphone/json-canonicalization",
+  "source_commit_sha": "32a48195b9b20fe67b1795e39e4509f14d860b45",
+  "license": "Apache-2.0",
+  "source_license_blob_sha": "591211595aaa8d4b842a3aff2fcf26e32dc7f747",
+  "cases": [
+    {
+      "name": "arrays",
+      "input_source_path": "testdata/input/arrays.json",
+      "input_source_blob_sha": "20e62263c430a205944284778973c7633d5879b1",
+      "output_source_path": "testdata/output/arrays.json",
+      "output_source_blob_sha": "5efb93db77cb8aaeffcda0c9bf7c474d5183360b",
+      "input_json": "[\n  56,\n  {\n    \"d\": true,\n    \"10\": null,\n    \"1\": [ ]\n  }\n]",
+      "expected_canonical_json": "[56,{\"1\":[],\"10\":null,\"d\":true}]"
+    },
+    {
+      "name": "french",
+      "input_source_path": "testdata/input/french.json",
+      "input_source_blob_sha": "4ff6d3de24ce8a488a205ac97f04c480cbc38ab8",
+      "output_source_path": "testdata/output/french.json",
+      "output_source_blob_sha": "2e15cd1b22fe2723596e4ba513e0e269a56939c6",
+      "input_json": "{\n  \"peach\": \"This sorting order\",\n  \"péché\": \"is wrong according to French\",\n  \"pêche\": \"but canonicalization MUST\",\n  \"sin\":   \"ignore locale\"\n}",
+      "expected_canonical_json": "{\"peach\":\"This sorting order\",\"péché\":\"is wrong according to French\",\"pêche\":\"but canonicalization MUST\",\"sin\":\"ignore locale\"}"
+    },
+    {
+      "name": "structures",
+      "input_source_path": "testdata/input/structures.json",
+      "input_source_blob_sha": "eb71efb84cf0bb9a022d0c3cbe1e286f0000f824",
+      "output_source_path": "testdata/output/structures.json",
+      "output_source_blob_sha": "dc21e2424e9cc4c84e4cc1114826f3d146bd6156",
+      "input_json": "{\n  \"1\": {\"f\": {\"f\": \"hi\",\"F\": 5} ,\"\\n\": 56.0},\n  \"10\": { },\n  \"\": \"empty\",\n  \"a\": { },\n  \"111\": [ {\"e\": \"yes\",\"E\": \"no\" } ],\n  \"A\": { }\n}",
+      "expected_canonical_json": "{\"\":\"empty\",\"1\":{\"\\n\":56,\"f\":{\"F\":5,\"f\":\"hi\"}},\"10\":{},\"111\":[{\"E\":\"no\",\"e\":\"yes\"}],\"A\":{},\"a\":{}}"
+    },
+    {
+      "name": "unicode",
+      "input_source_path": "testdata/input/unicode.json",
+      "input_source_blob_sha": "4b5bc7699670c930aab223a46114c2c5c3e612cd",
+      "output_source_path": "testdata/output/unicode.json",
+      "output_source_blob_sha": "ee60fd121be2f97943e77eb16294c211a915faa7",
+      "input_json": "{\n  \"Unnormalized Unicode\":\"A\\u030a\"\n}",
+      "expected_canonical_json": "{\"Unnormalized Unicode\":\"Å\"}"
+    },
+    {
+      "name": "values",
+      "input_source_path": "testdata/input/values.json",
+      "input_source_blob_sha": "f7712c2fbb73d7afd30e14a15d8c5a2791ce1cd9",
+      "output_source_path": "testdata/output/values.json",
+      "output_source_blob_sha": "29b720b6e754a0dd9c4dbddac69bdc5cd3ab8792",
+      "input_json": "{\n  \"numbers\": [333333333.33333329, 1E30, 4.50, 2e-3, 0.000000000000000000000000001],\n  \"string\": \"\\u20ac$\\u000F\\u000aA'\\u0042\\u0022\\u005c\\\\\\\"\\/\",\n  \"literals\": [null, true, false]\n}",
+      "expected_canonical_json": "{\"literals\":[null,true,false],\"numbers\":[333333333.3333333,1e+30,4.5,0.002,1e-27],\"string\":\"€$\\u000f\\nA'B\\\"\\\\\\\\\\\"/\"}"
+    },
+    {
+      "name": "weird",
+      "input_source_path": "testdata/input/weird.json",
+      "input_source_blob_sha": "53fabe67bc60bb1897a91c9387caf4b8abb5ef29",
+      "output_source_path": "testdata/output/weird.json",
+      "output_source_blob_sha": "62c83a333e3141f9e16767a7829debbd34bfa913",
+      "input_json": "{\n  \"\\u20ac\": \"Euro Sign\",\n  \"\\r\": \"Carriage Return\",\n  \"\\u000a\": \"Newline\",\n  \"1\": \"One\",\n  \"\\u0080\": \"Control\\u007f\",\n  \"\\ud83d\\ude02\": \"Smiley\",\n  \"\\u00f6\": \"Latin Small Letter O With Diaeresis\",\n  \"\\ufb33\": \"Hebrew Letter Dalet With Dagesh\",\n  \"</script>\": \"Browser Challenge\"\n}",
+      "expected_canonical_json": "{\"\\n\":\"Newline\",\"\\r\":\"Carriage Return\",\"1\":\"One\",\"</script>\":\"Browser Challenge\",\"\":\"Control\",\"ö\":\"Latin Small Letter O With Diaeresis\",\"€\":\"Euro Sign\",\"😂\":\"Smiley\",\"דּ\":\"Hebrew Letter Dalet With Dagesh\"}"
+    }
+  ]
+}
