@@ -93,6 +93,15 @@
         },
         "atomization_v0_4_blob_sha": {
           "const": "3d906d58ecfb42e1aee48a48d3686554c4047d10"
+        },
+        "adapter_manifest_revision": {
+          "const": "4.24"
+        },
+        "semantic_crosswalk_blob_sha": {
+          "const": "ef07bedf183e941233f5c99b6dd19a209e768e23"
+        },
+        "candidate_roadmap_blob_sha": {
+          "const": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a"
         }
       }
     },
@@ -259,6 +268,15 @@
           "validation_errors": {
             "type": "array",
             "maxItems": 0
+          },
+          "source_binding_verified": {
+            "const": true
+          },
+          "semantic_crosswalk_blob_sha_verified": {
+            "const": "ef07bedf183e941233f5c99b6dd19a209e768e23"
+          },
+          "candidate_roadmap_blob_sha_verified": {
+            "const": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a"
           }
         }
       }
