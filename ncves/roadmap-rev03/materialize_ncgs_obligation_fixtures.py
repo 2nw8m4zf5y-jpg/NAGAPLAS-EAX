@@ -66,17 +66,19 @@ def build_fixtures(repo_root: Path, fixture_root: Path) -> list[Path]:
             "candidate": candidate
         }
         fixture = {
-            "fixture_id": f"FIXTURE-{test_id}-SOURCE-CAPTURE-001",
+            "fixture_id": f"FIXTURE-{test_id}-SUT-STRUCTURAL-ANALYSIS-001",
             "test_id": test_id,
             "source_revision": record["source_revision"],
-            "purpose": "Capture exact pinned NCGS source context and the existing engineering atomization candidate for independent semantic review; no expected semantic verdict is created.",
+            "purpose": "Execute the NCVES obligation structural-analysis SUT against the exact pinned NCGS source and engineering atomization candidate. Structural output only; no semantic verdict is created.",
             "preconditions": [
                 "Frozen successor register and exact source binding verified by Git blob identity",
                 "NCGS source snapshot and atomization artifact match their pinned Git blob identities",
                 "Candidate source line and context match the exact source snapshot"
             ],
             "expected_observation": {
-                "observation_scope": "SOURCE_AND_ENGINEERING_CANDIDATE_CAPTURE_ONLY",
+                "observation_scope": "NCGS_OBLIGATION_STRUCTURAL_ANALYSIS_ONLY",
+                "observation_type": "SUT_EXECUTION",
+                "execution_class": "SUT_EXECUTED",
                 "semantic_verdict": "NOT_ISSUED",
                 "independent_oracle": "INDEPENDENT_AUDITOR_REQUIRED"
             },
@@ -99,7 +101,7 @@ def main() -> int:
     parser.add_argument("--fixture-root", default="ncves/roadmap-rev03")
     args = parser.parse_args()
     paths = build_fixtures(Path(args.repo_root), Path(args.fixture_root))
-    print(json.dumps({"materialized_fixture_payloads": len(paths), "first": str(paths[0]) if paths else None, "last": str(paths[-1]) if paths else None, "classification": "SOURCE_OBSERVATION_ONLY_NO_SEMANTIC_VERDICT"}, ensure_ascii=False, indent=2))
+    print(json.dumps({"materialized_fixture_payloads": len(paths), "first": str(paths[0]) if paths else None, "last": str(paths[-1]) if paths else None, "classification": "SUT_STRUCTURAL_ANALYSIS_EXECUTED_PENDING_INDEPENDENT_ORACLE"}, ensure_ascii=False, indent=2))
     return 0
 
 if __name__ == "__main__":

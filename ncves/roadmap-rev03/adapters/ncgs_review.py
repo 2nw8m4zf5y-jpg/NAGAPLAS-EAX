@@ -62,10 +62,10 @@ def observe_ncgs_principle(record: dict[str, Any], fixture: dict[str, Any]) -> d
     if analysis["validation_errors"]:
         raise AssertionError("NCGS principle coverage analysis failed: " + json.dumps(analysis["validation_errors"], ensure_ascii=False))
     return {
-        "observation_scope": "EXACT_SOURCE_CAPTURE_ONLY",
+        "observation_scope": "NCGS_PRINCIPLE_COVERAGE_STRUCTURAL_ANALYSIS_ONLY",
         "independent_oracle": "INDEPENDENT_AUDITOR_REQUIRED",
-        "observation_type": "SOURCE_CAPTURE",
-        "execution_class": "SOURCE_CAPTURE_ONLY",
+        "observation_type": "SUT_EXECUTION",
+        "execution_class": "SUT_EXECUTED",
         "test_id": test_id,
         "principle_id": principle_id,
         "ncgs_blob_sha_verified": EXPECTED_NCGS,

@@ -53,8 +53,8 @@ def validate_execution_classification(expected_class:str, observation:dict[str,A
 
 
 CASE_FAMILY_REGISTRY=(
- (re.compile(r"^NCVES-RM-NCGS-OBL-(\d{4})$"),1,138,{"module":"adapters.ncgs_obligation","callable":"observe_ncgs_obligation"},"SOURCE_CAPTURE_ONLY"),
- (re.compile(r"^NCVES-RM-CG-(\d{2})$"),1,10,{"module":"adapters.ncgs_review","callable":"observe_ncgs_principle"},"SOURCE_CAPTURE_ONLY"),
+ (re.compile(r"^NCVES-RM-NCGS-OBL-(\d{4})$"),1,138,{"module":"adapters.ncgs_obligation","callable":"observe_ncgs_obligation"},"SUT_EXECUTED"),
+ (re.compile(r"^NCVES-RM-CG-(\d{2})$"),1,10,{"module":"adapters.ncgs_review","callable":"observe_ncgs_principle"},"SUT_EXECUTED"),
  (re.compile(r"^NCVES-RM-ADV-(\d{2})$"),1,17,{"module":"adapters.ncgs_review","callable":"observe_adversarial_locator"},"CONTROL_OBSERVED"),
  (re.compile(r"^NCVES-RM-PHASE-(\d{2})$"),0,13,{"module":"adapters.remaining","callable":"observe_remaining"},"SUT_EXECUTED"),
  (re.compile(r"^NCVES-RM-GATE-(\d{2})$"),1,12,{"module":"adapters.remaining","callable":"observe_remaining"},"SUT_EXECUTED"),

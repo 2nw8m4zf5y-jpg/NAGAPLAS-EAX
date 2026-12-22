@@ -24,7 +24,7 @@ class NCGSObligationObservationTests(unittest.TestCase):
             paths = build_fixtures(ROOT, fixture_root)
             self.assertEqual(len(paths), 138)
             register = json.loads((ROADMAP / "NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json").read_text(encoding="utf-8"))
-            binding = {"adapter": {"module": "adapters.ncgs_obligation", "callable": "observe_ncgs_obligation"}, "execution_class": "SOURCE_CAPTURE_ONLY", "oracle": None}
+            binding = {"adapter": {"module": "adapters.ncgs_obligation", "callable": "observe_ncgs_obligation"}, "execution_class": "SUT_EXECUTED", "oracle": None}
             records = [item for item in register["tests"] if item["test_id"].startswith("NCVES-RM-NCGS-OBL-")]
             self.assertEqual(len(records), 138)
             for record in records:
@@ -33,15 +33,17 @@ class NCGSObligationObservationTests(unittest.TestCase):
                 runner.validate_fixture(record, fixture)
                 observation = observe_ncgs_obligation(record, fixture)
                 self.assertTrue(observation["source_line_exact_match"], test_id)
-                self.assertEqual(observation["execution_class"], "SOURCE_CAPTURE_ONLY", test_id)
+                self.assertEqual(observation["execution_class"], "SUT_EXECUTED", test_id)
+                self.assertEqual(observation["observation_type"], "SUT_EXECUTION", test_id)
+                self.assertEqual(observation["observation_scope"], "NCGS_OBLIGATION_STRUCTURAL_ANALYSIS_ONLY", test_id)
                 self.assertEqual(observation["functional_analysis"]["decision"], "STRUCTURE_VALIDATED_PENDING_SEMANTIC_REVIEW", test_id)
                 self.assertEqual(observation["functional_analysis"]["validation_errors"], [], test_id)
                 self.assertEqual(observation["semantic_verdict"], "NOT_ISSUED")
                 self.assertEqual(observation["independent_verification"], "PENDING_INDEPENDENT_AUDITOR")
                 result = runner.execute_case(record, fixture_root, binding, Path(directory) / "evidence")
-                self.assertEqual(result["functional_execution"], "SOURCE_CAPTURED", test_id)
-                self.assertEqual(result["execution_class"], "SOURCE_CAPTURE_ONLY", test_id)
-                self.assertEqual(result["disposition"], "SOURCE_CAPTURE_ONLY", test_id)
+                self.assertEqual(result["functional_execution"], "EXECUTED", test_id)
+                self.assertEqual(result["execution_class"], "SUT_EXECUTED", test_id)
+                self.assertEqual(result["disposition"], "SUT_EXECUTED", test_id)
                 evidence = json.loads(Path(result["evidence_path"]).read_text(encoding="utf-8"))
                 self.assertEqual(evidence["observation"]["semantic_verdict"], "NOT_ISSUED")
                 self.assertEqual(evidence["observation"]["functional_analysis"]["decision"], "STRUCTURE_VALIDATED_PENDING_SEMANTIC_REVIEW")

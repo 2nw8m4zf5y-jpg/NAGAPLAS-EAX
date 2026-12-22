@@ -4,7 +4,7 @@ from verify_level3_oracle_boundary import (
     EXPECTED_ORACLE_AUTHOR, is_auditor_lifecycle_claim, validate_execution_scope_binding, validate_manifest_execution_scope_contract,
     validate_auditor_evidence_records, validate_control_observation, validate_dep01_observation_provenance,
     validate_engineering_reference_oracle, validate_method_results,
-    validate_source_capture, summarize_oracle_coverage,
+    validate_source_capture, validate_structural_analysis_sut, summarize_oracle_coverage,
 )
 
 class Level3OracleBoundaryTests(unittest.TestCase):
@@ -198,6 +198,26 @@ class Level3OracleBoundaryTests(unittest.TestCase):
                "adversarial_control_observation": {"safe_state": "APPROVED", "reason": "",
                "normative_activation_allowed": True}}
         self.assertTrue(validate_control_observation(bad))
+
+    def test_structural_analysis_sut_executes_but_remains_pending_semantic_review(self):
+        good = {
+            "execution_class": "SUT_EXECUTED",
+            "observation_type": "SUT_EXECUTION",
+            "observation_scope": "NCGS_OBLIGATION_STRUCTURAL_ANALYSIS_ONLY",
+            "semantic_verdict": "NOT_ISSUED",
+            "independent_verification": "PENDING_INDEPENDENT_AUDITOR",
+            "functional_analysis": {
+                "decision": "STRUCTURE_VALIDATED_PENDING_SEMANTIC_REVIEW",
+                "validation_errors": [],
+                "semantic_verdict": "NOT_ISSUED",
+                "independent_verification": "PENDING_INDEPENDENT_AUDITOR",
+            },
+        }
+        self.assertEqual(validate_structural_analysis_sut("NCVES-RM-NCGS-OBL-0001", good), [])
+        bad = json.loads(json.dumps(good))
+        bad["semantic_verdict"] = "PASS"
+        bad["functional_analysis"]["decision"] = "ACCEPTED"
+        self.assertTrue(validate_structural_analysis_sut("NCVES-RM-NCGS-OBL-0001", bad))
 
     def test_source_capture_must_remain_pending_semantic_review(self):
         good = {"semantic_verdict": "NOT_ISSUED",

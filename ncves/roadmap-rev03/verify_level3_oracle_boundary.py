@@ -272,6 +272,43 @@ def validate_control_observation(observation: dict[str, Any]) -> list[str]:
         errors.append("control independent verification is not pending Auditor")
     return errors
 
+def validate_structural_analysis_sut(test_id: str, observation: dict[str, Any]) -> list[str]:
+    """Validate actual NCVES structural-analysis SUT execution without semantic promotion."""
+    errors: list[str] = []
+    expected_scope = (
+        "NCGS_OBLIGATION_STRUCTURAL_ANALYSIS_ONLY"
+        if test_id.startswith("NCVES-RM-NCGS-OBL-")
+        else "NCGS_PRINCIPLE_COVERAGE_STRUCTURAL_ANALYSIS_ONLY"
+        if test_id.startswith("NCVES-RM-CG-")
+        else None
+    )
+    if expected_scope is None:
+        return ["case is not a registered NCGS structural-analysis family"]
+    if observation.get("execution_class") != "SUT_EXECUTED":
+        errors.append("structural analysis execution class is not SUT_EXECUTED")
+    if observation.get("observation_type") != "SUT_EXECUTION":
+        errors.append("structural analysis observation type is not SUT_EXECUTION")
+    if observation.get("observation_scope") != expected_scope:
+        errors.append("structural analysis scope is missing or mismatched")
+    analysis = observation.get("functional_analysis")
+    if not isinstance(analysis, dict):
+        errors.append("structural functional_analysis is missing")
+    else:
+        if analysis.get("decision") != "STRUCTURE_VALIDATED_PENDING_SEMANTIC_REVIEW":
+            errors.append("structural analysis decision is not pending semantic review")
+        if analysis.get("validation_errors") != []:
+            errors.append("structural analysis validation errors are present")
+        if analysis.get("semantic_verdict") != "NOT_ISSUED":
+            errors.append("structural analysis issued a semantic verdict")
+        if "PENDING_INDEPENDENT_AUDITOR" not in str(analysis.get("independent_verification", "")):
+            errors.append("structural analysis is not pending Independent Auditor verification")
+    if observation.get("semantic_verdict") != "NOT_ISSUED":
+        errors.append("structural SUT observation issued a semantic verdict")
+    if "PENDING_INDEPENDENT_AUDITOR" not in str(observation.get("independent_verification", "")):
+        errors.append("structural SUT observation is not pending Independent Auditor verification")
+    return errors
+
+
 def validate_source_capture(observation: dict[str, Any]) -> list[str]:
     analysis = observation.get("functional_analysis")
     if not isinstance(analysis, dict):
@@ -355,6 +392,7 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
     method_result_count = 0
     control_safe_state_count = 0
     source_structural_count = 0
+    source_capture_count = 0
     engineering_reference_count = 0
     oracle_results: list[dict[str, Any]] = []
     case_results = []
@@ -429,6 +467,9 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
             case_errors.append("unregistered case contains an oracle result")
 
         if execution_class == "SUT_EXECUTED":
+            if test_id.startswith(("NCVES-RM-NCGS-OBL-", "NCVES-RM-CG-")):
+                source_structural_count += 1
+                case_errors.extend(validate_structural_analysis_sut(test_id, observation))
             if oracle_status == "ENGINEERING_REFERENCE_EXECUTED":
                 engineering_reference_count += 1
                 oracle = evidence.get("oracle_result") or {}
@@ -448,7 +489,7 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
             if oracle_status != "NOT_REGISTERED" or row.get("oracle_decision") is not None:
                 case_errors.append("source capture is incorrectly oracle-accepted")
             case_errors.extend(validate_source_capture(observation))
-            source_structural_count += 1
+            source_capture_count += 1
         else:
             case_errors.append("unknown execution class")
 
@@ -510,7 +551,7 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
         failures.append({"test_id": "INDEPENDENT_ACCEPTANCE_BOUNDARY", "level3_boundary": "FAIL", "errors": ["engineering report contains independent verdicts"]})
     if report.get("oracle_registered_count") != 1 or report.get("oracle_evaluated_count") != 1:
         failures.append({"test_id": "ORACLE_COVERAGE", "level3_boundary": "FAIL", "errors": ["unexpected engineering oracle coverage; inspect individually"]})
-    if engineering_reference_count != 1 or method_result_count != 20 or control_safe_state_count != 17 or source_structural_count != 148:
+    if engineering_reference_count != 1 or method_result_count != 20 or control_safe_state_count != 17 or source_structural_count != 148 or source_capture_count != 0:
         failures.append({"test_id": "CLASS_SPECIFIC_SUMMARY", "level3_boundary": "FAIL", "errors": ["class-specific observation totals differ from expected evidence"]})
 
     auditor_lifecycle = lifecycle_from_environment(
@@ -560,6 +601,8 @@ def verify(repo_root: Path, report_path: Path, manifest_path: Path, register_pat
         "control_safe_state_observations": control_safe_state_count,
         "source_structural_analyses": source_structural_count,
         "engineering_reference_oracle_count": engineering_reference_count,
+        "structural_analysis_sut_count": source_structural_count,
+        "source_capture_only_count": source_capture_count,
         "locator_claims": len(locator_rows),
         "locator_independent_semantic_verdicts": locator_summary.get("independent_semantic_support_verified"),
         "locator_auditor_dispositions_pending": locator_summary.get("auditor_disposition_pending"),
