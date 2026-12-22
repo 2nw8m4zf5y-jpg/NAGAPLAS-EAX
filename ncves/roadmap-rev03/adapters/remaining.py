@@ -333,7 +333,9 @@ DEP03_STAGE_EXPECTED_DECISIONS={
     "b-output-readback-corruption":"FAIL",
     "repeated-a-stage":"FAIL",
     "repeated-b-stage":"FAIL",
-    "a-output-digest-mismatch":"FAIL"
+    "a-output-digest-mismatch":"FAIL",
+    "b-source-identity-missing":"BLOCKED",
+    "b-source-revision-mismatch":"FAIL"
 }
 
 def validate_dep03_stage_scenarios(scenarios):
