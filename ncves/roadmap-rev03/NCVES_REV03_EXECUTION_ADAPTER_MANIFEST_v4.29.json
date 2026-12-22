@@ -2760,7 +2760,7 @@
     "blob_sha": "065110ca7e9070130494847a618cb8d6c5d3cc69",
     "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.28.json"
   },
-  "revision_reason": "Successor v4.29 adds actual file-backed execution of the DEP-03 strict A→B prerequisite and optional B→A informational context stages, with exact source/output bindings, read-back verification and a fixed 16-scenario fail-closed set. It also repairs the v4.28 integration regression by aligning supplemental evidence tests with the active SUT_EXECUTED / STRUCTURAL_NCGS_TRACEABILITY_ONLY classification while preserving the frozen register's original SOURCE_CAPTURE_ONLY classification. The v4.29 source-pin refresh also binds the live-parent versions of the NCGS obligation materializer and Level-2 replay verifier; the earlier AUDIT-023 report remains bound to its own historical SHA and is not retroactively extended.",
+  "revision_reason": "Successor v4.29 adds actual file-backed execution of the DEP-03 strict A→B prerequisite and optional B→A informational context stages, with exact source/output bindings, read-back verification and a fixed 16-scenario fail-closed set. It also repairs the v4.28 integration regression by aligning supplemental evidence tests with the active SUT_EXECUTED / STRUCTURAL_NCGS_TRACEABILITY_ONLY classification while preserving the frozen register's original SOURCE_CAPTURE_ONLY classification. The v4.29 source-pin refresh also binds the live-parent versions of the NCGS obligation materializer and Level-2 replay verifier; the earlier AUDIT-023 report remains bound to its own historical SHA and is not retroactively extended. The Level-2 replay verifier now validates the current fixture-authority schema revision v0.3 and its required execution-context, scope-count, fixture-count and fixture-array fields; v0.2/unknown revisions and malformed v0.3 shapes remain fail-closed.",
   "execution_classification_version": "1.2",
   "execution_class_counts": {
     "SUT_EXECUTED": 233,
@@ -2796,7 +2796,7 @@
     "ncves/roadmap-rev03/NCVES_REV03_AUDITOR_LIFECYCLE_SCHEMA_v0.2.json": "dc186a9f88991bef01a38e78df5ee82bc6f22d60",
     "ncves/roadmap-rev03/fixture_authority.py": "0e7da81c8b5b8035cf9572ac201b00baec264780",
     "ncves/roadmap-rev03/github_oidc_context.py": "fbc7353419c149ccdec53b06807800977caa9a32",
-    "ncves/roadmap-rev03/verify_level2_artifact_replay.py": "262d72d84ff1bb2025045a95b7f6a1eca84a1bde",
+    "ncves/roadmap-rev03/verify_level2_artifact_replay.py": "bb583f0b8a8dc6bec2cf4fc71c6bd9268d6629d8",
     "ncves/engine/dependency_store.py": "066841fab01b7864fb0688224fd5142349fd6605",
     "ncves/roadmap-rev03/materialize_ncgs_obligation_fixtures.py": "462970b21e54e39389603de9539e9bc517c7132c",
     "ncves/roadmap-rev03/l4_reference_oracle.py": "07c51da3cfaeda5ffe50d8f5444afd68e176082e"
@@ -2812,7 +2812,7 @@
     "ncves/roadmap-rev03/test_dep_blocker_fixtures.py": "66db586e4ce6543b4d2405b6c8ff8bec90ff19c1",
     "ncves/roadmap-rev03/dep01_independent_oracle.py": "1cb9163b269104940776b448c6cd647aaedc6bcb",
     "ncves/tests/test_candidate_register_integrity.py": "577d9b5e883d87dfb7feade73d98ce439c9a05e2",
-    "ncves/roadmap-rev03/test_level2_artifact_replay.py": "4d1bfecb3f41d8740916c784128f7011a4deb8cf",
+    "ncves/roadmap-rev03/test_level2_artifact_replay.py": "0484d75a5be0a513d7c2042a9aa3d176e55d1ff3",
     "ncves/roadmap-rev03/test_level3_oracle_boundary.py": "33108be4bf10ade1f93c6eb7768aa7f32d141bff",
     "ncves/roadmap-rev03/test_auditor_provenance.py": "9750b6b9708532caf9c6df9073a541e0de49402a",
     "ncves/roadmap-rev03/test_fixture_authority.py": "3f05e0954da5442c27a79c0e92c7ce7ed6cd73ba",
@@ -2847,7 +2847,7 @@
     "ncves/roadmap-rev03/sources/NCVES_RM_PHASE00_SOURCE_RECOVERY_SNAPSHOT_v0.1.json": "2d62690f9e06d86066db275ee783c681de45a3d2",
     "ncves/roadmap-rev03/NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v0.5.json": "0e9a7fa5937d9b698594cf20deb72fcef81f6b9c",
     "ncves/roadmap-rev03/NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.9.json": "ef07bedf183e941233f5c99b6dd19a209e768e23",
-    "ncves/roadmap-rev03/verify_level2_artifact_replay.py": "262d72d84ff1bb2025045a95b7f6a1eca84a1bde",
+    "ncves/roadmap-rev03/verify_level2_artifact_replay.py": "bb583f0b8a8dc6bec2cf4fc71c6bd9268d6629d8",
     "ncves/roadmap-rev03/verify_level3_oracle_boundary.py": "0148659a938acee33113173e3de24467020d508a",
     "ncves/roadmap-rev03/NCVES_REV03_ORACLE_TRUST_MODEL_F010_v1.0.md": "220fea62a810b08333502c4f0f7283652029cdf9",
     "ncves/roadmap-rev03/NCVES_REV03_LEVEL4_AUDITOR_TRUST_PROVISIONING_v0.1.md": "40018f01ab749744e53bdea1beb1beac180486bc",
@@ -3093,6 +3093,7 @@
     "preserved": "Frozen Master Test Register v0.3.2 and all 250 Test IDs; NCGS Rev0.3.2 source bytes; Normative Mode OFF; General Phase B CLOSED; no independent semantic or Auditor verdicts; no Owner acceptance.",
     "semantic_verdict": "NOT_ISSUED",
     "independent_verification": "PENDING_INDEPENDENT_AUDITOR",
-    "production_dependency_claim": "NONE; DEP-03 stage events are synthetic Engineering test-harness scenarios only."
+    "production_dependency_claim": "NONE; DEP-03 stage events are synthetic Engineering test-harness scenarios only.",
+    "level2_fixture_authority_schema": "Supports exactly NCVES-FIXTURE-AUTHORITY-0.3 with required field/type checks; no signature, workflow trust, or Auditor identity gate is relaxed."
   }
 }
