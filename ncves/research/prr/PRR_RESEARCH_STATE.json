@@ -14,7 +14,7 @@
       "blocker_id": "native:sha256:8af05f2e912f775762be053a728dd85a8833adf62c6a05490a1eb3f76e97d918",
       "source_native_id": "NCVES-L4-SUT-84",
       "status": "PENDING_INDEPENDENT_ORACLE",
-      "detail": "84 frozen SUT_EXECUTED cases require Auditor-authored and Auditor-executed independent oracles."
+      "detail": "84 non-DEP-01 SUT cases require Auditor-authored independent oracles; DEP-01 is the 85th SUT_EXECUTED case in the frozen 250-row register and is tracked separately."
     },
     {
       "blocker_id": "native:sha256:9598f55cbc2cc37679fb4cc93ac2917cb1b79e8f788542cb18e6c3dcc77f3ae9",
@@ -26,7 +26,7 @@
       "blocker_id": "native:sha256:484d6b05abeafa1bbac4ea98433f62730340ca429558a384a8a7fdb217651221",
       "source_native_id": "NCVES-L4-ADV-17",
       "status": "PENDING_FUNCTIONAL_AUDIT",
-      "detail": "17 Auditor semantic-traceability dispositions already exist (0 PASS, 1 FAIL, 13 PARTIAL, 3 INDETERMINATE); independent functional execution verdicts remain 0/17."
+      "detail": "17 CONTROL_OBSERVED cases (ADV-01..17): 17/17 semantic-traceability dispositions issued (0 PASS, 1 FAIL, 13 PARTIAL, 3 INDETERMINATE); independent functional execution verdicts remain 0/17."
     },
     {
       "blocker_id": "native:sha256:db14ca254899a8218e9394c283b3799c75d33a315d37880b4da9526d5be73399",

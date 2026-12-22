@@ -98,9 +98,9 @@ The final tested identity model uses one proposed UITS namespace and one object 
 - Completed research batches: **0**.
 - The target 1000 remains a ceiling, not a claimed count.
 - NCVES Level 4 remains **NOT ACCEPTED**. PRR CI does not alter that state.
-- 84 SUT_EXECUTED cases still require independent Oracles.
+- 84 non-DEP-01 SUT cases still require Auditor-authored independent Oracles; DEP-01 is separately tracked as the 85th SUT_EXECUTED case.
 - 148 SOURCE_CAPTURE_ONLY cases still require real execution where feasible and independent semantic review; the current evidence set identifies 138 obligation candidates plus 10 principles.
-- 17 ADV cases still require independent functional execution. Their existing semantic-traceability dispositions are 0 PASS, 1 FAIL, 13 PARTIAL and 3 INDETERMINATE.
+- 17 CONTROL_OBSERVED cases (ADV-01..17) still require independent functional execution. Their existing semantic-traceability dispositions are 0 PASS, 1 FAIL, 13 PARTIAL and 3 INDETERMINATE.
 - DEP-01 engineering runner-local persistence/reload evidence is not production durability or independent acceptance.
 - Auditor trust root and Owner acceptance remain blocked/absent.
 - Auditor LATEST still points to invalid RDX report 022; Engineering REPORT-031 awaits independent re-audit.
