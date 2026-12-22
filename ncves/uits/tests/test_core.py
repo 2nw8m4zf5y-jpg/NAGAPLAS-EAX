@@ -40,6 +40,101 @@ def validation_context(bundle):
     return {key: records[key] for key in ("authorities", "namespaces", "snapshots")}
 
 
+
+def operational_fixture_bundle():
+    """Synthetic non-production fixture with ambiguity, conflict and revision history."""
+    bundle = sample_bundle()
+    records = bundle["records"]
+    native_one = records["native_identities"][0]
+    binding_two = {
+        "repository": "fixture/repo",
+        "ref": "refs/heads/test",
+        "commit_sha": "a" * 40,
+        "path": "spec/F002.md",
+        "blob_sha": "f" * 40,
+    }
+    records["snapshots"][0]["objects"].append({"path": binding_two["path"], "blob_sha": binding_two["blob_sha"]})
+    native_two = {**native_one, "native_id": "F002", "source_binding": binding_two}
+    native_two["native_identity_ref"] = native_identity_ref(native_two)
+    records["native_identities"].append(native_two)
+    uits_two = {
+        "uits_id": "UITS-TEST-00000002",
+        "namespace": "TEST",
+        "identity_key_sha256": native_two["native_identity_ref"].split(":")[-1],
+        "created_at": "2026-01-02T00:00:00Z",
+        "status": "ACTIVE",
+        "allocation_mode": "TEST",
+    }
+    records["uits_identities"].append(uits_two)
+    records["mappings"].extend([
+        {
+            "mapping_id": "MAP-FIXTURE-AMBIGUOUS",
+            "native_identity_ref": native_two["native_identity_ref"],
+            "mapping_status": "AMBIGUOUS",
+            "candidate_uits_identity": None,
+            "source_bindings": [binding_two],
+            "evidence_refs": ["EVD-AMBIGUITY-001"],
+            "common_mode_dependencies": ["synthetic fixture"],
+            "review": review_record(native_two, binding_two),
+        },
+        {
+            "mapping_id": "MAP-FIXTURE-CONFLICT",
+            "native_identity_ref": native_two["native_identity_ref"],
+            "mapping_status": "CONFLICT",
+            "candidate_uits_identity": "UITS-TEST-00000001",
+            "source_bindings": [binding_two],
+            "evidence_refs": ["EVD-CONFLICT-001"],
+            "common_mode_dependencies": ["synthetic fixture"],
+            "review": review_record(native_two, binding_two),
+        },
+    ])
+    records["relationships"].append({
+        "relationship_id": "REL-FIXTURE-CONFLICT",
+        "type": "CONFLICTS_WITH",
+        "source_ref": native_one["native_identity_ref"],
+        "target_ref": native_two["native_identity_ref"],
+        "authority_class": "SOURCE_OWNED_READ_ONLY",
+        "source_binding": native_one["source_binding"],
+        "review_status": "PENDING",
+    })
+    records["revision_bindings"].extend([
+        {
+            "binding_id": "BIND-FIXTURE-SUCCESSOR",
+            "identity_ref": native_one["native_identity_ref"],
+            "source_binding": native_one["source_binding"],
+            "valid_from": "2026-01-02T00:00:00Z",
+            "supersedes_binding_id": "BIND-FIXTURE-001",
+            "status": "CURRENT",
+        },
+        {
+            "binding_id": "BIND-FIXTURE-NATIVE-002",
+            "identity_ref": native_two["native_identity_ref"],
+            "source_binding": binding_two,
+            "valid_from": "2026-01-02T00:00:00Z",
+            "supersedes_binding_id": None,
+            "status": "CURRENT",
+        },
+    ])
+    def add_event(sequence, previous_hash, event_type, target_ref):
+        body = {
+            "event_id": f"UITS-EVT-{sequence:08d}",
+            "sequence": sequence,
+            "event_type": event_type,
+            "target_ref": target_ref,
+            "actor": "claimed-auditor-fixture",
+            "actor_role": "AUDITOR",
+            "timestamp": "2026-01-02T00:00:00Z",
+            "previous_event_hash": previous_hash,
+            "after_state": {"fixture": True},
+            "reason": "synthetic non-production coverage fixture",
+        }
+        digest = hashlib.sha256(json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()
+        records["events"].append({**body, "event_hash": digest})
+        return digest
+    first_hash = add_event(1, None, "FIXTURE_SEEDED", native_one["native_identity_ref"])
+    add_event(2, first_hash, "FIXTURE_CONFLICT_RECORDED", native_two["native_identity_ref"])
+    return bundle
+
 def write_registry(root: Path, bundle):
     r=bundle["records"]
     wrappers={
@@ -282,5 +377,45 @@ class UITSCoreTests(unittest.TestCase):
             with UITSStore(path,validation_context=context) as reopened:
                 self.assertEqual(reopened.validate_current_state(),[])
                 self.assertEqual(reopened.counts(),{"native_identities":1,"uits_identities":1,"mappings":1,"relationships":1,"revision_bindings":1,"events":2})
+
+
+    def test_nonproduction_fixture_covers_ambiguity_conflict_relationship_revisions_and_events(self):
+        bundle = operational_fixture_bundle()
+        self.assertEqual(validate_bundle(bundle), [])
+        records = bundle["records"]
+        self.assertEqual(len(records["native_identities"]), 2)
+        self.assertEqual({item["mapping_status"] for item in records["mappings"]}, {"PROBABLE_MATCH", "AMBIGUOUS", "CONFLICT"})
+        self.assertEqual(len(records["relationships"]), 2)
+        self.assertEqual(len(records["revision_bindings"]), 3)
+        self.assertEqual(len(records["events"]), 2)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "registry"
+            report = run_read_only_pilot(root, Path(tmp) / "pilot.json") if False else None
+            write_registry(root, bundle)
+            report = run_read_only_pilot(root, Path(tmp) / "pilot.json")
+            self.assertEqual(report["status"], "PASS")
+            self.assertEqual(report["record_counts"]["native_identities"], 2)
+            self.assertEqual(report["record_counts"]["mappings"], 3)
+            self.assertEqual(report["record_counts"]["revision_bindings"], 3)
+
+    def test_atomic_batch_rolls_back_all_writes_when_final_validation_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bundle = sample_bundle()
+            native = bundle["records"]["native_identities"][0]
+            with UITSStore(Path(tmp) / "batch.sqlite", validation_context=validation_context(bundle)) as store:
+                with self.assertRaisesRegex(ValueError, "RELATIONSHIP_UNBOUND_SOURCE"):
+                    with store.atomic_batch():
+                        store.register_native(native)
+                        store.append_relationship({
+                            "relationship_id": "REL-BATCH-INVALID",
+                            "type": "DERIVED_FROM",
+                            "source_ref": native["native_identity_ref"],
+                            "target_ref": "missing:target",
+                            "authority_class": "UITS_MAPPING_OWNED",
+                            "source_binding": {**native["source_binding"], "commit_sha": "e" * 40},
+                            "review_status": "PENDING",
+                        })
+                self.assertEqual(store.counts()["native_identities"], 0)
+                self.assertEqual(store.counts()["relationships"], 0)
 
 if __name__=="__main__": unittest.main()

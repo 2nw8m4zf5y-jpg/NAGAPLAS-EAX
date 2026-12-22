@@ -96,83 +96,84 @@ def build_candidate(root: Path, output: Path) -> dict[str, Any]:
         database = Path(directory) / "uits-test.sqlite"
         validation_context = {"authorities": [authority], "namespaces": [namespace], "snapshots": [snapshot]}
         with UITSStore(database, validation_context=validation_context) as store:
-            for index, item in enumerate(tests, start=1):
-                native = {
-                    "source_authority_id": authority["authority_id"],
-                    "repository": REPOSITORY,
-                    "namespace_id": namespace["namespace_id"],
-                    "object_type": namespace["object_type"],
-                    "scope": REGISTER_SCOPE,
-                    "native_id": item["test_id"],
-                    "source_binding": binding,
-                }
-                native_ref = store.register_native(native)
-                store.append_event(
-                    "NATIVE_IDENTITY_REGISTERED",
-                    "native:" + native_ref,
-                    {"native_id": item["test_id"], "source_blob_sha": REGISTER_BLOB_SHA},
-                    "register exact frozen native NCVES test identity",
-                )
-                uits_id = store.allocate(native, namespace="TEST", enabled=True)
-                if store.allocate(native, namespace="TEST", enabled=True) != uits_id:
-                    raise AssertionError(f"non-idempotent allocation for {item['test_id']}")
-                mapping = {
-                    "mapping_id": f"MAP-NCVES-L4-CASE-{index:04d}",
-                    "native_identity_ref": native_ref,
-                    "mapping_status": "NOT_REVIEWED",
-                    "candidate_uits_identity": uits_id,
-                    "source_bindings": [binding],
-                    "evidence_refs": [
-                        "NCVES-AUDIT-020:024780163cd66f21495c23ddca58a96624d51de3",
-                        "NCVES-REPORT-023:89e3bfdef9beb19bc9af1cb3a06dfbb79188b3a9",
-                        "NCVES-REPORT-023-ADDENDUM-004:d5be22ce5b99ae357538bd2b9384ffdc7cc5fea6",
-                    ],
-                    "common_mode_dependencies": [
-                        "shared frozen-register source bytes",
-                        "Engineering-authored identity candidate generator",
-                        "same UITS TEST allocator implementation",
-                    ],
-                    "review": {
-                        "schema_version": "0.1.0",
-                        "status": "PENDING_INDEPENDENT_REVIEW",
-                        "review_id": None,
-                        "reviewer_identity": None,
-                        "verdict": None,
-                        "target_native_identity_ref": native_ref,
-                        "target_identity_key_sha256": native_ref.split(":")[-1],
-                        "target_source_binding": binding,
-                        "review_source_binding": None,
-                        "evidence_sha256": None,
-                        "report_blob_sha": None,
-                        "decision_scope": "NATIVE_IDENTITY_EQUIVALENCE",
-                        "trust_binding_ref": None,
-                        "auto_promoted": False,
-                    },
-                }
-                store.append_mapping(mapping)
-                store.append_event(
-                    "IDENTITY_MAPPING_PROPOSED",
-                    "native:" + native_ref,
-                    {"mapping_id": mapping["mapping_id"], "candidate_uits_identity": uits_id, "mapping_status": "NOT_REVIEWED"},
-                    "append non-authoritative TEST namespace mapping candidate",
-                )
-                relationship = {
-                    "relationship_id": f"REL-NCVES-L4-CASE-{index:04d}",
-                    "type": "ALIASES_CANDIDATE",
-                    "source_ref": native_ref,
-                    "target_ref": "uits:" + uits_id,
-                    "authority_class": "UITS_MAPPING_OWNED",
-                    "source_binding": binding,
-                    "review_status": "PENDING",
-                }
-                store.append_relationship(relationship)
-                store.append_event(
-                    "RELATIONSHIP_PROPOSED",
-                    "native:" + native_ref,
-                    {"relationship_id": relationship["relationship_id"], "target_ref": relationship["target_ref"]},
-                    "append non-authoritative identity relationship candidate",
-                )
-
+            with store.atomic_batch():
+                for index, item in enumerate(tests, start=1):
+                    native = {
+                        "source_authority_id": authority["authority_id"],
+                        "repository": REPOSITORY,
+                        "namespace_id": namespace["namespace_id"],
+                        "object_type": namespace["object_type"],
+                        "scope": REGISTER_SCOPE,
+                        "native_id": item["test_id"],
+                        "source_binding": binding,
+                    }
+                    native_ref = store.register_native(native)
+                    store.append_event(
+                        "NATIVE_IDENTITY_REGISTERED",
+                        "native:" + native_ref,
+                        {"native_id": item["test_id"], "source_blob_sha": REGISTER_BLOB_SHA},
+                        "register exact frozen native NCVES test identity",
+                    )
+                    uits_id = store.allocate(native, namespace="TEST", enabled=True)
+                    if store.allocate(native, namespace="TEST", enabled=True) != uits_id:
+                        raise AssertionError(f"non-idempotent allocation for {item['test_id']}")
+                    mapping = {
+                        "mapping_id": f"MAP-NCVES-L4-CASE-{index:04d}",
+                        "native_identity_ref": native_ref,
+                        "mapping_status": "NOT_REVIEWED",
+                        "candidate_uits_identity": uits_id,
+                        "source_bindings": [binding],
+                        "evidence_refs": [
+                            "NCVES-AUDIT-020:024780163cd66f21495c23ddca58a96624d51de3",
+                            "NCVES-REPORT-023:89e3bfdef9beb19bc9af1cb3a06dfbb79188b3a9",
+                            "NCVES-REPORT-023-ADDENDUM-004:d5be22ce5b99ae357538bd2b9384ffdc7cc5fea6",
+                        ],
+                        "common_mode_dependencies": [
+                            "shared frozen-register source bytes",
+                            "Engineering-authored identity candidate generator",
+                            "same UITS TEST allocator implementation",
+                        ],
+                        "review": {
+                            "schema_version": "0.1.0",
+                            "status": "PENDING_INDEPENDENT_REVIEW",
+                            "review_id": None,
+                            "reviewer_identity": None,
+                            "verdict": None,
+                            "target_native_identity_ref": native_ref,
+                            "target_identity_key_sha256": native_ref.split(":")[-1],
+                            "target_source_binding": binding,
+                            "review_source_binding": None,
+                            "evidence_sha256": None,
+                            "report_blob_sha": None,
+                            "decision_scope": "NATIVE_IDENTITY_EQUIVALENCE",
+                            "trust_binding_ref": None,
+                            "auto_promoted": False,
+                        },
+                    }
+                    store.append_mapping(mapping)
+                    store.append_event(
+                        "IDENTITY_MAPPING_PROPOSED",
+                        "native:" + native_ref,
+                        {"mapping_id": mapping["mapping_id"], "candidate_uits_identity": uits_id, "mapping_status": "NOT_REVIEWED"},
+                        "append non-authoritative TEST namespace mapping candidate",
+                    )
+                    relationship = {
+                        "relationship_id": f"REL-NCVES-L4-CASE-{index:04d}",
+                        "type": "ALIASES_CANDIDATE",
+                        "source_ref": native_ref,
+                        "target_ref": "uits:" + uits_id,
+                        "authority_class": "UITS_MAPPING_OWNED",
+                        "source_binding": binding,
+                        "review_status": "PENDING",
+                    }
+                    store.append_relationship(relationship)
+                    store.append_event(
+                        "RELATIONSHIP_PROPOSED",
+                        "native:" + native_ref,
+                        {"relationship_id": relationship["relationship_id"], "target_ref": relationship["target_ref"]},
+                        "append non-authoritative identity relationship candidate",
+                    )
+    
             native_records = []
             for row in store.db.execute("SELECT native_ref,key_json,binding_json FROM native_identities ORDER BY key_json"):
                 record = json.loads(row["key_json"])

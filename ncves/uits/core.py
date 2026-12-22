@@ -364,6 +364,8 @@ class UITSStore:
         self.path = str(path)
         self.owner_approval_verifier = owner_approval_verifier
         self.review_verifier = review_verifier
+        self._batch_depth = 0
+        self._batch_failed = False
         self.validation_context = self._normalize_validation_context(validation_context)
         if self.path != ":memory:":
             Path(self.path).parent.mkdir(parents=True, exist_ok=True)
@@ -421,6 +423,13 @@ class UITSStore:
 
     @contextmanager
     def _write_transaction(self):
+        if self._batch_depth:
+            try:
+                yield
+            except Exception:
+                self._batch_failed = True
+                raise
+            return
         self.db.execute("BEGIN IMMEDIATE")
         try:
             yield
@@ -432,6 +441,40 @@ class UITSStore:
             if self.db.in_transaction:
                 self.db.execute("ROLLBACK")
             raise
+
+    @contextmanager
+    def atomic_batch(self):
+        """Group public writes into one validated transaction for bulk TEST fixtures."""
+        if self._batch_depth:
+            self._batch_depth += 1
+            try:
+                yield
+            except Exception:
+                self._batch_failed = True
+                raise
+            finally:
+                self._batch_depth -= 1
+            return
+        self.db.execute("BEGIN IMMEDIATE")
+        self._batch_depth = 1
+        self._batch_failed = False
+        try:
+            yield
+            if self._batch_failed:
+                raise RuntimeError("UITS batch aborted after a failed write")
+            self._batch_depth = 0
+            errors = self.validate_current_state()
+            if errors:
+                raise ValueError("UITS batch rejected by bundle validation: " + "; ".join(errors))
+            self.db.execute("COMMIT")
+        except Exception:
+            self._batch_depth = 0
+            if self.db.in_transaction:
+                self.db.execute("ROLLBACK")
+            raise
+        finally:
+            self._batch_depth = 0
+            self._batch_failed = False
 
     def _bundle_from_store(self) -> dict[str, Any]:
         if self.validation_context is None:
