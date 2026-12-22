@@ -2831,7 +2831,7 @@
     ".github/workflows/ncves-rev03-preflight.yml": "3cab7632e10d7c7cffed80f5a1320a11c552f125",
     "ncves/roadmap-rev03/NCVES_REV03_ADV01_CHANGE_REQUEST_001_ADDENDUM_v0.1.md": "80bbe748d65c37a66b3767bf7a11c7191256cd0c",
     "ncves/roadmap-rev03/NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.3.json": "418c4b42edc85e9ac9d38497041dd9c3bf74e93f",
-    "ncves/roadmap-rev03/materialize_ncgs_obligation_fixtures.py": "44487e3662b127c1725e755e375cdf85b739e3aa",
+    "ncves/roadmap-rev03/materialize_ncgs_obligation_fixtures.py": "462970b21e54e39389603de9539e9bc517c7132c",
     "ncves/roadmap-rev03/NCVES-REV033-OWNER-DECISION-RECORD-001.md": "a6771548737126a3d2919cd195610a3bb2870f7c",
     "ncves/roadmap-rev03/NCVES-REV033-OWNER-DECISION-RECORD-002.md": "a2d29fe985b9d06b502cf9aeb9a525a51e307961",
     "ncves/roadmap-rev03/NCVES_REV03_FINDINGS_CORRECTION_REGISTER_v0.1.json": "3fd1f9e7d2e037b327539fccc1e95f2e1b421b9a",
