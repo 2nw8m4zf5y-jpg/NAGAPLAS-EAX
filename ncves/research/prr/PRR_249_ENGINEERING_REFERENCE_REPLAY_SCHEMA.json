@@ -48,7 +48,10 @@
         "adapter_manifest_blob_sha",
         "fixture_authority_manifest_sha256",
         "ncgs_source_blob_sha",
-        "atomization_v0_4_blob_sha"
+        "atomization_v0_4_blob_sha",
+        "adapter_manifest_revision",
+        "semantic_crosswalk_blob_sha",
+        "candidate_roadmap_blob_sha"
       ],
       "properties": {
         "repository": {
@@ -278,7 +281,28 @@
           "candidate_roadmap_blob_sha_verified": {
             "const": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a"
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "case_class": {
+                  "const": "CONTROL_SAFE_STATE_REFERENCE_ONLY"
+                }
+              },
+              "required": [
+                "case_class"
+              ]
+            },
+            "then": {
+              "required": [
+                "source_binding_verified",
+                "semantic_crosswalk_blob_sha_verified",
+                "candidate_roadmap_blob_sha_verified"
+              ]
+            }
+          }
+        ]
       }
     }
   }
