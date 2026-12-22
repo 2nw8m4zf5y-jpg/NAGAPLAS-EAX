@@ -1,7 +1,7 @@
 # PRR Validation Report
 
 **Revision:** 0.1.0  
-**Status:** IMPLEMENTED_CANDIDATE / CI NOT YET EXECUTED  
+**Status:** IMPLEMENTED_CANDIDATE / INITIAL_CI_FAILED / CORRECTION_PENDING  
 **Source base:** `engineering/ncves-uits-core-registry-20261222` @ `f9bf6370ff74982efbdeffd99582edec02223033`  
 **Scope:** PRR schemas, deterministic UITS identity adapter, duplicate screening, registry consistency and fail-closed authority checks.
 
@@ -23,3 +23,18 @@
 ## Explicit non-claims
 
 No hypotheses or experiments have been registered or executed by this initial implementation. The 1000 target is not a count. No independent Auditor verdict, trust-root validation, Level-4 acceptance or Owner acceptance is claimed.
+
+## 11. Initial exact-SHA CI attempt and correction
+
+- Workflow: NCVES PRR Validation
+- Run ID: `51056857385`
+- Initial source SHA: `c9b8398958c3a4da51eee0c7a63ddd2d89c349b4`
+- Job: `157642809745`
+- Schema validation: PASS.
+- Python compile: PASS.
+- Parent UITS regression suite: 28/28 PASS.
+- PRR tests: 18/19 PASS, 1 FAIL.
+
+The failing test incorrectly expected two identical hypothesis inputs to receive different identities. The observed equality is correct UITS deterministic identity behavior, not an implementation defect. The test has been corrected to assert idempotent identity for identical inputs and to create distinct hypothesis inputs when testing dependency-cycle rejection. The cycle test now exercises the full registry validator. A new test covers experiment/evidence cross-link append operations.
+
+The failed run is retained as negative evidence. Corrective CI must run on the new exact head SHA before validation can be marked PASS.

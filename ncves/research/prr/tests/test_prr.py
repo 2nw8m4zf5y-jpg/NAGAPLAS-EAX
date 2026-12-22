@@ -198,14 +198,76 @@ class PRRTests(unittest.TestCase):
             _, errors = validate_directory(root)
             self.assertTrue(any("HYPOTHESIS_IDENTITY_REF_MISMATCH" in error or "HYPOTHESIS_UITS_NATIVE_REF_MISMATCH" in error for error in errors))
 
-    def test_dependency_cycle_is_rejected(self):
+    def test_same_native_key_is_idempotent(self):
         first = complete_hypothesis()
         second = complete_hypothesis()
-        second["hypothesis_id"] = second["identity"]["native_identity_ref"]
+        self.assertEqual(first["hypothesis_id"], second["hypothesis_id"])
+
+    def test_dependency_cycle_is_rejected(self):
+        first = complete_hypothesis()
+        second = build_hypothesis_record(
+            problem_id=first["problem_id"], blocker_id=first["blocker_id"],
+            research_batch_id=first["research_batch_id"], solution_family="PERSISTENCE_RECOVERY",
+            hypothesis_title="Alternative persisted-state verifier",
+            hypothesis_description="A different mechanism checks persistence independently.",
+            proposed_mechanism="Use a separately implemented canonical event replay and compare the replayed state with the durable store.",
+            expected_observable_result="The independent event replay and durable store expose the same complete state.",
+            falsification_criteria=["A replayed event is absent or altered in the durable store."],
+            required_oracle="Auditor-authored event replay oracle.",
+            required_test_cases=["event-replay","missing-event"],
+            evidence_requirements=["Pinned event log","Durable store digest"],
+            source_references=[source_ref()],
+            created_at="2026-12-22T12:01:00Z",
+        )
         self.assertNotEqual(first["hypothesis_id"], second["hypothesis_id"])
         first["dependency_ids"] = [second["hypothesis_id"]]
         second["dependency_ids"] = [first["hypothesis_id"]]
-        self.assertEqual(first["dependency_ids"][0], second["hypothesis_id"])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for path in ROOT.iterdir():
+                if path.is_file() and path.suffix == ".json":
+                    (root / path.name).write_bytes(path.read_bytes())
+            master_path = root / "PRR_MASTER_REGISTRY.json"
+            master = json.loads(master_path.read_text(encoding="utf-8"))
+            master["hypotheses"] = [first, second]
+            master_path.write_text(json.dumps(master), encoding="utf-8")
+            duplicate_path = root / "PRR_DUPLICATE_INDEX.json"
+            duplicate = json.loads(duplicate_path.read_text(encoding="utf-8"))
+            duplicate["entries"] = [
+                {"hypothesis_id":item["hypothesis_id"],"duplicate_fingerprint":item["duplicate_fingerprint"],
+                 "solution_family":item["solution_family"],"blocker_id":item["blocker_id"]}
+                for item in (first, second)
+            ]
+            duplicate_path.write_text(json.dumps(duplicate), encoding="utf-8")
+            state_path = root / "PRR_RESEARCH_STATE.json"
+            state = json.loads(state_path.read_text(encoding="utf-8"))
+            state["hypotheses_registered"] = 2
+            state["hypotheses_unique"] = 2
+            state_path.write_text(json.dumps(state), encoding="utf-8")
+            _, errors = validate_directory(root)
+            self.assertTrue(any("HYPOTHESIS_DEPENDENCY_CYCLE" in error for error in errors))
+
+    def test_append_experiment_and_evidence_update_hypothesis_links(self):
+        from ncves.research.prr.core import append_evidence, append_experiment
+        hypothesis = complete_hypothesis()
+        experiment = build_experiment_record(
+            hypothesis_id=hypothesis["hypothesis_id"], source_commit_sha=COMMIT,
+            changed_files=["ncves/uits/core.py"], execution_environment="Python 3.14 / Ubuntu",
+            input_sha256=DIGEST, expected_result="The declared independent result is observed",
+            actual_result="The declared independent result is observed", log_refs=["run:1/job:1"],
+            artifact_refs=["artifact:1"], result_sha256="d"*64, status="PASSED",
+            executed_at="2026-12-22T12:10:00Z")
+        experiment_register = {"experiments":[]}
+        append_experiment(experiment_register, hypothesis, experiment)
+        evidence = build_evidence_record(
+            kind="CI_LOG", repository="fixture/repo", ref="refs/heads/test",
+            commit_sha=COMMIT, path="logs/run.txt", blob_sha=BLOB, evidence_sha256=DIGEST,
+            source_version="1.0", claim="The exact CI log is retained.",
+            independence_status="ENGINEERING", captured_at="2026-12-22T12:10:00Z")
+        evidence_ledger = {"records":[]}
+        append_evidence(evidence_ledger, hypothesis, evidence)
+        self.assertEqual(hypothesis["experiment_ids"], [experiment["experiment_id"]])
+        self.assertEqual(hypothesis["evidence_ids"], [evidence["evidence_id"]])
 
     def test_non_finite_json_values_are_rejected_by_canonical_encoder(self):
         from ncves.research.prr.core import canonical_bytes
