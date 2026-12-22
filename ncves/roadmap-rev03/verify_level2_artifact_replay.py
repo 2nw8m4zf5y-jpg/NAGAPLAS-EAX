@@ -73,6 +73,14 @@ def validate_fixture_authority_schema_revision(authority_manifest: dict[str, Any
     missing = [field for field in required_fields if field not in authority_manifest]
     if missing:
         raise ValueError("fixture authority v0.3 required fields are missing: " + ",".join(missing))
+    if not isinstance(authority_manifest.get("execution_context"), dict):
+        raise ValueError("fixture authority v0.3 execution_context must be an object")
+    if not isinstance(authority_manifest.get("execution_scope_counts"), dict):
+        raise ValueError("fixture authority v0.3 execution_scope_counts must be an object")
+    if not isinstance(authority_manifest.get("fixture_count"), int) or isinstance(authority_manifest.get("fixture_count"), bool):
+        raise ValueError("fixture authority v0.3 fixture_count must be an integer")
+    if not isinstance(authority_manifest.get("fixtures"), list):
+        raise ValueError("fixture authority v0.3 fixtures must be an array")
 
 
 def validate_fixture_authority_binding(record: dict[str, Any], binding: dict[str, Any],
