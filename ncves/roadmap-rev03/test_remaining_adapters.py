@@ -7,6 +7,7 @@ if str(ROADMAP) not in sys.path:sys.path.insert(0,str(ROADMAP))
 import functional_runner as runner
 from materialize_remaining_fixtures import build_fixtures
 from adapters.remaining import observe_remaining,validate_dep03_source_edge_provenance,evaluate_dep02_stage_sequence,validate_dependency_edge_metadata,validate_dep02_stage_scenarios,DEP02_STAGE_EXPECTED_DECISIONS,evaluate_dep03_stage_sequence,validate_dep03_stage_scenarios,DEP03_STAGE_EXPECTED_DECISIONS,run_method
+from l4_reference_oracle import verify_remaining_candidate
 from ncves.engine.phase_gate import evaluate_closure,evaluate_mission_closure,git_blob_sha
 from ncves.engine.lifecycle import replay_finding_events
 from ncves.engine.component_namespace import compare_versioned_component
@@ -384,5 +385,26 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
    tampered["payload"]["stage_transition_scenarios"]=scenarios[:-1]
    with self.assertRaises(ValueError):
     observe_remaining({"test_id":"NCVES-RM-DEP-03"},tampered)
+
+
+ def test_dep03_reference_rejects_missing_or_incomplete_stage_execution_inventory(self):
+  with tempfile.TemporaryDirectory() as directory:
+   paths=build_fixtures(REPO,Path(directory)/"roadmap")
+   path=next(x for x in paths if x.name=="NCVES-RM-DEP-03.json")
+   fixture=json.loads(path.read_text(encoding="utf-8"))
+   record={"test_id":"NCVES-RM-DEP-03"}
+   observation=observe_remaining(record,fixture)
+   valid=verify_remaining_candidate(record,fixture,observation)
+   self.assertTrue(valid["matched"],valid["validation_errors"])
+   missing=dict(observation)
+   missing["stage_execution_results"]=[]
+   rejected=verify_remaining_candidate(record,fixture,missing)
+   self.assertFalse(rejected["matched"])
+   self.assertIn("DEP_STAGE_RESULT_COUNT_MISMATCH",rejected["validation_errors"])
+   duplicated=dict(observation)
+   duplicated["stage_execution_results"]=observation["stage_execution_results"][:-1]+[observation["stage_execution_results"][0]]
+   rejected=verify_remaining_candidate(record,fixture,duplicated)
+   self.assertFalse(rejected["matched"])
+   self.assertIn("DEP_STAGE_RESULT_INVENTORY_MISMATCH",rejected["validation_errors"])
 
 if __name__=="__main__":unittest.main()
