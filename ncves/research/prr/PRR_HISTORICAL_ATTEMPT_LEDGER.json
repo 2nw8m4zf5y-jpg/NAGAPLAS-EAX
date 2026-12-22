@@ -160,10 +160,36 @@
       "non_repeat_rule": "Never reuse semantic atomization counts without binding them to the exact atomization revision and Git blob SHA. Treat older reports as historical evidence, not current counts.",
       "related_blocker": "NCVES-L4-NCGS-148",
       "import_status": "HISTORICAL_IMPORT_SOURCE_PINNED_NOT_INDEPENDENTLY_AUDITED"
+    },
+    {
+      "attempt_id": "native:sha256:db9390a5c609be990482c6136e005193ce3b83dce81d9748566497721c5cb171",
+      "identity": {
+        "source_authority_id": "AUTH-NCVES-EAX-RESEARCH",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "namespace_id": "ncves-research-record",
+        "object_type": "NCVES_RESEARCH_RECORD",
+        "scope": "PRR@0.1.0/HISTORICAL_ATTEMPT",
+        "native_id": "PRR-REC-bc293e37f4ea6a78f0ace82050a271c5f0a7c343f48660320b0bb4ed8b600334",
+        "native_identity_ref": "native:sha256:db9390a5c609be990482c6136e005193ce3b83dce81d9748566497721c5cb171",
+        "registration_status": "PENDING_UITS_NAMESPACE_APPROVAL"
+      },
+      "natural_key": "PROTECTED_PREFLIGHT_WORKFLOW_SOURCE_PIN_ENFORCED",
+      "classification": "GOVERNANCE_GATE_ENFORCED",
+      "source_ref": {
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "ref": "research/ncves-prr-history-import-20261222",
+        "commit_sha": "b027fb88e37f95d95dc1cfac434c8f8d69bfc4ec",
+        "path": ".github/workflows/ncves-rev03-preflight.yml",
+        "blob_sha": "1dbeccfeedc7820b63ad3d16fc1e965f0c7135f2"
+      },
+      "observed_outcome": "An attempt to add the PRR research branch and an oracle step directly to the pinned NCVES preflight workflow caused source-identity regression failures. The acceptance and fixture-authority tests rejected the changed workflow Git blob (1dbeccfeedc7820b63ad3d16fc1e965f0c7135f2) because the active manifest pins the original workflow blob e9a46dd6833e89c4a3e7ebe8837bf34c9796754c. The workflow was restored to the exact pinned blob; no protected manifest or normative contract was weakened.",
+      "non_repeat_rule": "Never alter the pinned NCVES preflight workflow in a research branch without an approved versioned successor to its source pins. Use a separate explicitly non-normative research runner and preserve the original workflow identity.",
+      "related_blocker": "NCVES-L4-TRUSTED-WORKFLOW-IDENTITY",
+      "import_status": "HISTORICAL_IMPORT_SOURCE_PINNED_NOT_INDEPENDENTLY_AUDITED"
     }
   ],
   "import_summary": {
-    "records_imported": 6,
+    "records_imported": 7,
     "hypotheses_created": 0,
     "experiments_created": 0,
     "independent_verdicts": 0,
