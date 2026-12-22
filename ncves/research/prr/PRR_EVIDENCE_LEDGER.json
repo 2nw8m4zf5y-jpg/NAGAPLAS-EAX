@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1.0",
   "registry_id": "native:sha256:6b55f87817b9d749209146bad262c4676199ec773c605d94821855cf8e2d510b",
-  "revision": "0.6.0",
+  "revision": "0.7.0",
   "records": [
     {
       "evidence_id": "native:sha256:42566fc2e914bb9dad2fca7d13bc7f059fb34edb87d71ed14904c8a013660311",
@@ -146,6 +146,30 @@
       "claim": "Exact-head Run #9 reconstructed all 281 NCGS atom excerpts as unique source substrings; 64 were corrected from source bytes, with no semantic or independent Auditor verdict.",
       "independence_status": "ENGINEERING",
       "captured_at": "2026-12-22T14:30:21Z"
+    },
+    {
+      "evidence_id": "native:sha256:7e86b43954aa0cfdd1e5e70482fca8725e08681ff9f57756aa21a00faa6c94e1",
+      "identity": {
+        "source_authority_id": "AUTH-NCVES-EAX-RESEARCH",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "namespace_id": "ncves-research-record",
+        "object_type": "NCVES_RESEARCH_RECORD",
+        "scope": "PRR@0.1.0/EVIDENCE",
+        "native_id": "PRR-EVD-61d3362266bd087ec97b87e007e42d4ca03e3440fb59ab201daf886a222cd311",
+        "native_identity_ref": "native:sha256:7e86b43954aa0cfdd1e5e70482fca8725e08681ff9f57756aa21a00faa6c94e1",
+        "registration_status": "PENDING_UITS_NAMESPACE_APPROVAL"
+      },
+      "kind": "AUDITOR_SEMANTIC_REVIEW_PACKET",
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "ref": "research/ncves-prr-history-import-20261222",
+      "commit_sha": "01489ec17f91d0d7458f97b1cf103e97c27cf985",
+      "path": "ncves/research/prr/PRR_148_SEMANTIC_REVIEW_PACKET_EVIDENCE_v0.1.json",
+      "blob_sha": "6964cdd62c246c664e92d11bd9d10700ffed585a",
+      "sha256": "f5aa3936ac8a8f640a58fe5a4d284a86ecf82f0205040cc602c8f13dea12a665",
+      "source_version": "PRR_148_SEMANTIC_REVIEW_PACKET_EVIDENCE_v0.1",
+      "claim": "Run #11 produced a source-bound, schema-validated Auditor packet for all 148 frozen semantic cases and 281 atoms. All 148 verdicts remain pending; this is a handoff artifact, not semantic acceptance.",
+      "independence_status": "ENGINEERING",
+      "captured_at": "2026-12-22T14:49:54Z"
     }
   ]
 }
