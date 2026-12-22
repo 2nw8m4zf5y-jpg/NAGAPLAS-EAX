@@ -209,9 +209,52 @@ def validate_schema_package(root: str | Path) -> list[str]:
     return sorted(set(errors))
 
 
+def validate_registry_package(root: str | Path) -> list[str]:
+    """Reconcile the package manifest, INDEX, Git blob SHA index and actual bytes."""
+    base = Path(root).resolve()
+    errors: list[str] = []
+    try:
+        manifest = json.loads((base / "registry_manifest.json").read_text(encoding="utf-8"))
+        index = json.loads((base / "INDEX.json").read_text(encoding="utf-8"))
+        sha_index = json.loads((base / "GIT_BLOB_SHA_INDEX.json").read_text(encoding="utf-8"))
+    except Exception as exc:
+        return [f"PACKAGE_CONTROL_FILE_INVALID:{type(exc).__name__}:{exc}"]
+    if manifest.get("artifact_id") != "NAGAPLAS-NCVES-CORE-REGISTRY-001" or manifest.get("revision") != "0.1.0":
+        errors.append("PACKAGE_MANIFEST_ID_OR_REVISION_MISMATCH")
+    if manifest.get("production_allocation_enabled") is not False:
+        errors.append("PRODUCTION_ALLOCATION_MUST_REMAIN_DISABLED")
+    if manifest.get("source_writeback_enabled") is not False or manifest.get("runtime_consumption_enabled") is not False:
+        errors.append("SOURCE_WRITEBACK_OR_RUNTIME_MUST_REMAIN_DISABLED")
+    if manifest.get("read_only_pilot_enabled") is not True:
+        errors.append("READ_ONLY_PILOT_NOT_AUTHORIZED_IN_MANIFEST")
+    actual = {p.name for p in base.iterdir() if p.is_file()}
+    index_paths = [Path(item["path"]).name for item in index.get("files", [])]
+    if len(index_paths) != len(set(index_paths)):
+        errors.append("INDEX_DUPLICATE_PATH")
+    if set(index_paths) != actual - {"INDEX.json"}:
+        errors.append("INDEX_MEMBERSHIP_MISMATCH")
+    sha_paths = [Path(path).name for path in sha_index.get("files", {})]
+    if len(sha_paths) != len(set(sha_paths)):
+        errors.append("SHA_INDEX_DUPLICATE_PATH")
+    if set(sha_paths) != actual - {"GIT_BLOB_SHA_INDEX.json"}:
+        errors.append("SHA_INDEX_MEMBERSHIP_MISMATCH")
+    for path, expected in sha_index.get("files", {}).items():
+        name = Path(path).name
+        file_path = base / name
+        if not file_path.is_file():
+            errors.append(f"SHA_INDEX_FILE_MISSING:{name}")
+            continue
+        data = file_path.read_bytes()
+        actual_blob = hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\\0" + data).hexdigest()
+        if actual_blob != expected:
+            errors.append(f"GIT_BLOB_SHA_MISMATCH:{name}:{expected}:{actual_blob}")
+    return sorted(set(errors))
+
+
 def validate_registry_directory(root: str | Path) -> tuple[dict[str, Any], list[str]]:
     bundle = load_registry_directory(root)
-    return bundle, sorted(set(validate_schema_package(root) + validate_bundle(bundle)))
+    errors = validate_registry_package(root) + validate_schema_package(root) + validate_bundle(bundle)
+    return bundle, sorted(set(errors))
 
 
 def _tree_sha256(root: Path) -> str:
