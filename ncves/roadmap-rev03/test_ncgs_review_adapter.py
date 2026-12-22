@@ -23,10 +23,10 @@ class NCGSSourceReviewFixtureTests(unittest.TestCase):
   manifest=json.loads((ROADMAP/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.24.json").read_text(encoding="utf-8"))
   crosswalk=ROADMAP/"NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.9.json"
   data=crosswalk.read_bytes()
-  actual=__import__("hashlib").sha1(b"blob "+str(len(data)).encode("ascii")+b"\\0"+data).hexdigest()
+  actual=__import__("hashlib").sha1(b"blob "+str(len(data)).encode("ascii")+b"\0"+data).hexdigest()
   declared=manifest["locator_semantic_assessment"]
   self.assertEqual(declared["crosswalk_path"],"ncves/roadmap-rev03/NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.9.json")
-  self.assertEqual(declared["crosswalk_git_blob_sha"],"ef07bedf183e941233f5c99b6dd19a209e768e23")
+  self.assertEqual(declared["crosswalk_blob_sha"],"ef07bedf183e941233f5c99b6dd19a209e768e23")
   self.assertEqual(actual,declared["crosswalk_git_blob_sha"])
   self.assertEqual(SEMANTIC_CROSSWALK_PATH.name,"NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.9.json")
   self.assertEqual(EXPECTED_SEMANTIC_CROSSWALK,declared["crosswalk_git_blob_sha"])
