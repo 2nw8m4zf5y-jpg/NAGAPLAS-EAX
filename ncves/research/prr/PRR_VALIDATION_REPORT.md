@@ -1,7 +1,7 @@
 # PRR Validation Report
 
 **Revision:** 0.1.0  
-**Status:** IMPLEMENTED_CANDIDATE / INITIAL_CI_FAILED / CODE_CI_PASS_ON_E374 / FINAL_HEAD_RECHECK_PENDING  
+**Status:** IMPLEMENTED_CANDIDATE / UITS_NAMESPACE_MODEL_CORRECTED / FINAL_HEAD_CI_PENDING  
 **Source base:** `engineering/ncves-uits-core-registry-20261222` @ `f9bf6370ff74982efbdeffd99582edec02223033`  
 **Scope:** PRR schemas, deterministic UITS identity adapter, duplicate screening, registry consistency and fail-closed authority checks.
 
@@ -61,3 +61,13 @@ This report update also closes a discovered identity-model gap: registry, method
 - Cause: the first method catalogue entry used family label `SOURCE_ANALYSIS`, while the initial UITS reference map used `STATIC_SOURCE`. The resulting `method_id` was omitted by JSON serialization and Draft 2020-12 validation rejected the record.
 - Correction: assign the deterministic UITS native reference for the exact `SOURCE_ANALYSIS` native key. The validator also recomputes every registry, method and blocker identity from the UITS primitive, so missing or mismatched IDs remain fail-closed.
 - This failure is retained as negative evidence. Exact-SHA CI on the corrected commit remains pending.
+
+## 14. Single-object-type UITS correction and validation follow-up
+
+UITS source inspection established that each namespace catalogue entry binds one `object_type`; the validator rejects mismatches. PRR was corrected to one generic `NCVES_RESEARCH_RECORD` object type, one proposed namespace, and distinct typed scopes. Registry, method and blocker identities now use the same UITS-derived key shape. The formal namespace proposal is recorded in `PRR_UITS_NAMESPACE_PROPOSAL.md`; no UITS source registry was modified.
+
+- Run `51058892951`, source SHA `b5d032a31bffac821035763fb17b31ca4dc41235`: FAIL_CLOSED.
+- Failure: the method catalogue schema still required the removed `native_id` property after the data model had moved to `natural_key`.
+- Correction: schema now requires `method_id` (UITS ref) and `natural_key`; it no longer requires `native_id` in the catalogue record.
+- Earlier successful run `51058068947` validated the prior identity model only and is not accepted as verification of this corrected UITS-compatible model.
+- Final exact-SHA validation of the corrected model remains pending.

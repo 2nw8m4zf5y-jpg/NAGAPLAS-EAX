@@ -719,11 +719,11 @@
             "type": "object",
             "required": [
               "method_id",
+              "natural_key",
               "family",
               "name",
               "description",
-              "oracle_policy",
-              "native_id"
+              "oracle_policy"
             ],
             "properties": {
               "method_id": {
@@ -745,7 +745,7 @@
                 "type": "string",
                 "minLength": 1
               },
-              "native_id": {
+              "natural_key": {
                 "type": "string",
                 "minLength": 1
               }
