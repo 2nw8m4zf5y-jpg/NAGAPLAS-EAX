@@ -1,8 +1,8 @@
 {
   "ledger_id": "NCVES_LEVEL4_APPROACH_LEDGER",
-  "revision": "0.1",
+  "revision": "0.2",
   "classification": "NON_NORMATIVE_APPEND_ONLY_ENGINEERING_ATTEMPT_INDEX",
-  "status": "PARTIAL_LEGACY_CI_ATTEMPTS_INDEXED",
+  "status": "PARTIAL_CI_AND_AUDIT_RECONCILIATION_INDEXED",
   "append_only": true,
   "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
   "branch": "engineering/ncves-l4-dep01-oracle-fail-closed-20261220",
@@ -25,11 +25,12 @@
     }
   ],
   "coverage": {
-    "indexed_attempt_count": 87,
+    "indexed_attempt_count": 88,
     "preflight_attempts": 41,
     "pr_validation_attempts": 43,
     "additional_nonduplicated_successful_retests": 3,
-    "scope": "Legacy CI attempts only; non-CI engineering hypotheses and experiments are not represented in the source ledger and remain UNKNOWN."
+    "scope": "Legacy CI attempts plus one AUDIT-023 evidence reconciliation; non-CI engineering hypotheses and experiments beyond this reconciliation remain UNKNOWN.",
+    "non_ci_approaches": 1
   },
   "attempts": [
     {
@@ -3358,8 +3359,55 @@
       "why_alternative_better_or_worse": "NOT_CAPTURED_IN_LEGACY_CI_LEDGER",
       "status": "SUCCESS",
       "previous_attempt_ids": []
+    },
+    {
+      "approach_id": "NCVES-L4-APP-AUDIT023-RECON-001",
+      "source_record": {
+        "path": "Documents/ncves отчеты/аудитор-для-инженера/reports/20261222T154500Z-023_NCVES_LEVEL4_249_CASE_INDEPENDENT_AUDIT.md",
+        "blob_sha": "eea8994291aeda05f81fd8ebc72f9ee1a0d74264",
+        "array": "individual_case_verdicts",
+        "index": 0
+      },
+      "approach_type": "AUDIT_RECONCILIATION",
+      "workflow": "NCVES-AUDIT-023 / Run #512 to Run #498 exact evidence compatibility reconciliation",
+      "run_number": 512,
+      "run_id": 51050608744,
+      "job_id": 157621479901,
+      "exact_sha": "4647da9a781d3d350e11ab8cb7660f3b16a2ee4e",
+      "hypothesis": "The 84 Auditor expected-result verdicts can be preserved on the current PR #214 baseline if Run #512 observations and Run #498 observations are semantically identical under strict normalization and retain identical fixture bytes and source blob bindings.",
+      "technical_idea": "Download both immutable artifacts; recompute ZIP and embedded payload hashes; compare all 84 SUT observation structures; compare each fixture's actual bytes and source_blob_shas_verified map; normalize only run-specific output paths, function memory addresses, elapsed test duration and run-specific lifecycle event paths; preserve raw hashes and disclose normalized differences.",
+      "conditions": {
+        "auditor_target_sha": "7845a46b05cee520ce6f705521a86ad4abd0dde9",
+        "current_sut_sha": "c5827fb54616499e3df2e313fd6ab837abffa7ab",
+        "reconciliation_head": "4647da9a781d3d350e11ab8cb7660f3b16a2ee4e",
+        "auditor_manifest": "v4.27 / a2df830e3bc644ea344c42c70ed508f4d19c08af",
+        "current_manifest": "v4.32 / d8edbd76037eadde54de1ae70cec7a627a55c31d",
+        "case_scope": "84 SUT cases only; source-semantic and control cases reconciled separately"
+      },
+      "result": "84/84 SUT observations normalized-equivalent; 84/84 fixture SHA and actual fixture bytes matched; 84/84 source blob maps matched; 67/84 raw canonical observation hashes identical; 17/84 raw hashes differ only in documented transient metadata. AUDIT-023 contains 249/250 case-level verdicts; DEP-01 is excluded.",
+      "reason_for_failure": null,
+      "raw_evidence": {
+        "auditor_report_path": "ncves/roadmap-rev03/records/NCVES_REV03_AUDIT023_RECONCILIATION_MATRIX_v0.1.json",
+        "auditor_report_blob_sha": "eea8994291aeda05f81fd8ebc72f9ee1a0d74264",
+        "reconciliation_matrix_blob_sha": "d0cf166134f2a600dcb03a4c6aa3235f6e89b39e",
+        "run512_artifact_id": 17541919559,
+        "run512_artifact_sha256": "294274ecbd8f7c9e9cac871d6eae2be3b89133713fcb5a188d4c49519b56dd66",
+        "run512_supplemental_sha256": "e431203665709afd61b4c58f76dbb8994e6d5542ce08fd2b20231650f5f4330d",
+        "run498_artifact_id": 17522108535,
+        "run498_artifact_sha256": "80a639c003f33ab8b98d31e0f285a5023c7a69ac52b88b03f314cab1323d1f01"
+      },
+      "affected_modules": "NCVES Level 4 evidence custody, functional observations, independent Oracle readiness, case classification and audit provenance.",
+      "risks": "No Auditor SUT re-execution occurred; 17 raw observation hashes differ because of volatile run-specific metadata; 17 controls remain semantic-only; 148 structural cases still need functional Oracle; DEP-01 remains blocked; production Auditor Trust Root is absent.",
+      "alternatives": "(1) Re-execute all 84 cases under a new Auditor-controlled runner; (2) compare normalized saved observations with fixture/source identity; (3) discard all prior verdicts and rebuild.",
+      "why_alternative_better_or_worse": "Option 2 preserves independent Auditor work without changing or rewriting history because all 84 current observations match after narrowly defined transient-field normalization and all fixtures/source blob maps match. Option 1 remains necessary after any code, fixture or source change; option 3 discards valid source-level and observation-level work without evidence of semantic drift.",
+      "status": "RECONCILED_WITH_COMPATIBILITY_PROOF",
+      "previous_attempt_ids": []
     }
   ],
-  "supersedes": null,
-  "revision_reason": "Create the dedicated append-only NCVES Level 4 approach index required by the execution mandate. Import stable references to legacy CI attempts without modifying their source ledger; leave unavailable hypothesis, module, risk and alternative data explicitly unknown."
+  "supersedes": {
+    "path": "ncves/roadmap-rev03/records/NCVES_LEVEL4_APPROACH_LEDGER_v0.1.json",
+    "blob_sha": "9d25026b0c308c9694c46fdca405c48416b51889",
+    "revision": "0.1"
+  },
+  "revision_reason": "Append one stable AUDIT-023 reconciliation attempt. All 87 legacy CI references are preserved byte-for-byte; the new record captures the 84-case normalized observation comparison and evidence custody. No prior attempt is overwritten."
 }
