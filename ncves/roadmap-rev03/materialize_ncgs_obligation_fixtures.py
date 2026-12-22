@@ -7,10 +7,10 @@ from pathlib import Path
 from typing import Any
 
 REGISTER_REL = Path("ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json")
-ATOMIZATION_REL = Path("ncves/roadmap-rev03/NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.3.json")
+ATOMIZATION_REL = Path("ncves/roadmap-rev03/NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.4.json")
 SOURCE_REL = Path("ncves/roadmap-rev03/sources/SRC-NCGS-REV0.3.2.md")
 EXPECTED_REGISTER_BLOB = "d741c5604ab8c32c03fa821eda8a22b6624bafe9"
-EXPECTED_ATOMIZATION_BLOB = "418c4b42edc85e9ac9d38497041dd9c3bf74e93f"
+EXPECTED_ATOMIZATION_BLOB = "3d906d58ecfb42e1aee48a48d3686554c4047d10"
 EXPECTED_SOURCE_BLOB = "2eab2b84e087d60aba96e736aa000d7ae119d95d"
 
 def git_blob_sha(data: bytes) -> str:

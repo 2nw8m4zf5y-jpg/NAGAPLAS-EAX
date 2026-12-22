@@ -47,20 +47,32 @@ class NCGSObligationObservationTests(unittest.TestCase):
                 self.assertEqual(evidence["observation"]["functional_analysis"]["decision"], "STRUCTURE_VALIDATED_PENDING_SEMANTIC_REVIEW")
                 self.assertIsNone(evidence["oracle_result"])
                 if test_id.endswith("0138"):
-                    self.assertEqual(fixture["payload"]["context_range"]["lines"][-1]["line"], 1068)
-                    self.assertEqual(fixture["payload"]["context_range"]["lines"][-1]["text"], "")
+                    source_lines = (ROADMAP / "sources" / "SRC-NCGS-REV0.3.2.md").read_text(encoding="utf-8").splitlines()
+                    self.assertEqual(fixture["payload"]["context_range"]["end_line"], 1067)
+                    self.assertEqual(fixture["payload"]["context_range"]["lines"][-1]["line"], 1067)
+                    self.assertEqual(fixture["payload"]["context_range"]["lines"][-1]["text"], source_lines[1066])
 
     def test_obligation_analyzer_rejects_atom_index_mismatch(self):
         register = json.loads((ROADMAP / "NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json").read_text(encoding="utf-8"))
         record = next(item for item in register["tests"] if item["test_id"] == "NCVES-RM-NCGS-OBL-0001")
-        atomization = json.loads((ROADMAP / "NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.3.json").read_text(encoding="utf-8"))
+        atomization = json.loads((ROADMAP / "NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.4.json").read_text(encoding="utf-8"))
         candidate = next(item for item in atomization["candidates"] if item["test_id"] == record["test_id"])
-        source_lines = (ROADMAP / "sources" / "SRC-NCGS-REV0.3.2.md").read_text(encoding="utf-8").split("\n")
+        source_lines = (ROADMAP / "sources" / "SRC-NCGS-REV0.3.2.md").read_text(encoding="utf-8").splitlines()
         corrupted = json.loads(json.dumps(candidate))
         corrupted["atom_ids"] = []
         result = analyze_obligation_candidate(record, corrupted, source_lines)
         self.assertEqual(result["decision"], "STRUCTURE_REJECTED")
         self.assertIn("ATOM_ID_INDEX_MISMATCH", result["validation_errors"])
+
+    def test_legacy_v03_trailing_newline_context_is_rejected_by_logical_line_oracle(self):
+        register = json.loads((ROADMAP / "NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json").read_text(encoding="utf-8"))
+        record = next(item for item in register["tests"] if item["test_id"] == "NCVES-RM-NCGS-OBL-0138")
+        legacy = json.loads((ROADMAP / "NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.3.json").read_text(encoding="utf-8"))
+        candidate = next(item for item in legacy["candidates"] if item["test_id"] == record["test_id"])
+        source_lines = (ROADMAP / "sources" / "SRC-NCGS-REV0.3.2.md").read_text(encoding="utf-8").splitlines()
+        result = analyze_obligation_candidate(record, candidate, source_lines)
+        self.assertEqual(result["decision"], "STRUCTURE_REJECTED")
+        self.assertIn("CONTEXT_RANGE_INVALID", result["validation_errors"])
 
     def test_adapter_rejects_source_line_tampering_even_with_recomputed_fixture_hash(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -76,7 +88,7 @@ class NCGSObligationObservationTests(unittest.TestCase):
 
 
     def test_obligation_0021_numbered_hierarchy_member_is_not_an_active_requirement(self):
-        atomization = json.loads((ROADMAP / "NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.3.json").read_text(encoding="utf-8"))
+        atomization = json.loads((ROADMAP / "NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.4.json").read_text(encoding="utf-8"))
         candidate = next(item for item in atomization["candidates"] if item["test_id"] == "NCVES-RM-NCGS-OBL-0021")
         self.assertEqual(candidate["candidate_disposition"], "TABLE_OR_ENUMERATION_FRAGMENT")
         self.assertEqual(candidate["status"], "CONTEXT_DISPOSITION_PENDING_AUDITOR_REVIEW")

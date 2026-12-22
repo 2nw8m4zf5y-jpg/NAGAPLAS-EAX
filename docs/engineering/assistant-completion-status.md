@@ -571,3 +571,22 @@ This increment materially exercised the following canonical A–Z capabilities. 
 - State transitions in this batch: **0**. No A–Z item is promoted to DONE based solely on a single NCVES task; full item-specific acceptance conditions, fresh-session checks, dispatch, Native/Android build gates, independent audit or other required scope were not all established. Several item descriptions remain underspecified for closure.
 - Recomputed current state counts from all 306 rows: DONE 24; IMPLEMENTED_NOT_VERIFIED 2; BLOCKED 3; NOT_STARTED 277; NOT_APPLICABLE 0; total 306.
 - This is an append-only evidence refresh, not an item-state transition and not a claim that the 306-item program is complete.
+
+
+## Evidence batch — NCVES-AUDIT-020 / MULTIVECTOR-LEVEL4-20261222
+
+- Recorded UTC: 2026-12-22.
+- **Mapping only; A–Z state transitions: 0.** No item is promoted to DONE based on one NCVES task or a successful CI.
+- Canonical items exercised: **E:** E01, E02, E07–E10, E13–E16; **F:** F01–F08, F12; **G:** G01, G03–G09, G12–G15; **H:** H01–H03; **O:** O01–O03, O09–O15; **P:** P01, P03–P10; **R:** R01–R05, R07–R12; **S:** S01–S10; **T:** T01–T10; **U:** U01–U03, U08–U09; **V:** V01, V03, V05–V10; **W:** W02–W10; **X:** X03, X04, X07, X10–X12, X15; **Y:** Y01–Y06, Y08–Y10; **Z:** Z01, Z03–Z05, Z07–Z08, Z11–Z12, Z14–Z15.
+- Exact EAX branch: `engineering/ncves-audit020-adv01-owner-binding-20261222`; tested head: `df755b53724984b923828cf363328940d7aad2a3`.
+- Active execution manifest v4.22 blob: `e793aafa00a833d669b8678e6aae44c9008d2133`; source-pin entries: 93. Successor atomization v0.4 blob: `3d906d58ecfb42e1aee48a48d3686554c4047d10`.
+- Preflight Run #474 / `50975579944`: SUCCESS on exact head SHA. Regression suite 567/567; registry integration 89/89; frozen-record preflight 250/250; Level-2 replay PASS; Level-3 oracle-boundary PASS.
+- Artifact #17512542835: 1,906,284 bytes; downloaded ZIP SHA-256 `362e3706738c9932d1a6198e530a11925f4b5bec1c0958b761a9dc04790eb448`; recomputed digest matched GitHub artifact metadata.
+- Supplemental report `NCVES_REV03_L4_MULTIVECTOR_SUPPLEMENTAL_EXECUTION_v0.1.json`: 250 unique per-case results; SHA-256 `b442697bedfbbea6800a26ddfbb791525d9c89c2c4bf9b9bc534fd0993ac5ef2`. Breakdown: 138 obligation structural SUT checks; 10 principle source-coverage checks; 17 ADV control SUT checks; 84 remaining SUT/reference-candidate checks; one ADV-01 successor-only exact-diff test. All 250 supplemental checks executed. **Semantic verdicts: 0; independent acceptances: 0.**
+- Official frozen-register classes remain unchanged: 85 `SUT_EXECUTED`, 17 `CONTROL_OBSERVED`, 148 `SOURCE_CAPTURE_ONLY`. The supplemental structural SUT calls do not promote source-capture cases to functional PASS.
+- Defect `NCVES-L4-SOURCE-CONTEXT-001`: legacy NCGS-OBL-0138 context included a phantom terminal line due `split("\\n")`. Successor atomization v0.4 and adapter `splitlines()` correct the boundary; a regression explicitly rejects the legacy v0.3 candidate. Frozen register and NCGS source are unchanged.
+- ADV-01 successor candidate exercises AUTOMATIC and MANUAL triggers against actual synthetic Git diff bytes; fabricated diff rejected; maximum SUT state `REVIEW_REQUIRED`; owner authority remains `NOT_AUTHENTICATED`. Frozen ADV-01 record remains unchanged and is not PASS.
+- DEP-01 current functional evidence SHA-256 `943582898bf8cd45401d2825fca2aabba0ad02212e28545ea0ee197f51f65d44` records exact edge-record preservation and SQLite file-backed writer termination / separate-process reload. This proves runner-local persistence/reload, not replicated production durability or independent Auditor authority. Overall DEP-01 decision remains BLOCKED pending owner authority.
+- EAX Draft PR #219 targets `engineering/ncves-l4-dep01-oracle-fail-closed-20261220`; OPEN / DRAFT / NOT MERGED. Required PR validation was not run because that target base is not in the currently configured PR workflow trigger list. No merge/release/main mutation.
+- Prior failed CI attempts were preserved, not hidden: Run #471 exposed the source-line boundary defect; Run #472 exposed harness assertions; Run #473 exposed the pin-count assertion. Run #474 is the first fully successful run after corrections.
+- Current A–Z counts remain DONE=24, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=277, NOT_APPLICABLE=0; total 306. Imported baseline provenance and its prior source-hash caveat remain unchanged.
