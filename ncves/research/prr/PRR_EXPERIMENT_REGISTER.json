@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1.0",
   "registry_id": "native:sha256:3d6759a9d748aebabd5748186dfb03e868f02d8902bcbb39e4fa5888c5fe17bd",
-  "revision": "0.5.0",
+  "revision": "0.6.0",
   "experiments": [
     {
       "experiment_id": "native:sha256:f791fa959c118295cafd8a840ee37dda432be1fea3856fa1d59b4e82c2d82104",
@@ -132,6 +132,79 @@
       "result_sha256": "0ed4109e2ae88921d05b9faa330aac867dd73ea4d4d802579f0370dbe3a24b3b",
       "status": "PASSED",
       "executed_at": "2026-12-22T13:34:28Z"
+    },
+    {
+      "experiment_id": "native:sha256:6dcee196abbb703530742ce49d90e0a0eb67c75c8ea483e8becdc97ce41cc358",
+      "identity": {
+        "source_authority_id": "AUTH-NCVES-EAX-RESEARCH",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "namespace_id": "ncves-research-record",
+        "object_type": "NCVES_RESEARCH_RECORD",
+        "scope": "PRR@0.1.0/EXPERIMENT",
+        "native_id": "PRR-EXP-4cf628a664ed7a18e1a2aeea0a5bf3c574e256b236fc9e651cdfe9e17c42db23",
+        "native_identity_ref": "native:sha256:6dcee196abbb703530742ce49d90e0a0eb67c75c8ea483e8becdc97ce41cc358",
+        "registration_status": "PENDING_UITS_NAMESPACE_APPROVAL"
+      },
+      "hypothesis_id": "native:sha256:defe650dc0b62b6da415fabb805c7e001632b016cf1fdd536ee74c337154d638",
+      "source_commit_sha": "3617b3829f53c7d368fdd8ca2fb7099f0729683d",
+      "changed_files": [
+        "ncves/research/prr/replay_249_engineering_reference.py",
+        "ncves/research/prr/PRR_249_ENGINEERING_REFERENCE_REPLAY_SCHEMA.json",
+        ".github/workflows/ncves-prr-research-preflight.yml"
+      ],
+      "execution_environment": "GitHub Actions ubuntu-latest; Python 3.14.11; exact-head non-normative research preflight; 249-case reference replay over frozen fixtures and captured observations",
+      "input_sha256": "01d73c77f18d68ced3a630382d820a5eab81ff0ad7e353e9c6ae9386f99b4e0c",
+      "expected_result": "The 84 non-DEP-01 SUT observations match the Engineering reference candidate with zero mismatches; additional control and NCGS structural checks are reported separately and never counted as independent verdicts.",
+      "actual_result": "249/249 candidate reference matches: 84/84 SUT reference comparisons, 17/17 control safe-state comparisons and 148/148 NCGS structural/source-reference checks; zero mismatches. Independent verdicts remain 0. The Level-2 workflow trust gate correctly rejected the non-authorized research workflow and Level-3 remained blocked.",
+      "log_refs": [
+        "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51082609991",
+        "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51082609991/job/157731443747"
+      ],
+      "artifact_refs": [
+        "GitHub Actions artifact 17557226554; ZIP SHA-256 de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16",
+        "generated-preflight/NCVES_REV03_ENGINEERING_REFERENCE_REPLAY_249_v0.1.json; SHA-256 ede13399df949153035d97767c869c64815360ce9269d6a8de763de0d8adc1e5",
+        "ncves/research/prr/PRR_249_REFERENCE_REPLAY_EVIDENCE_v0.1.json; Git blob c2bf379729bbd951f0543690e812cb9bb92da0b6"
+      ],
+      "result_sha256": "ede13399df949153035d97767c869c64815360ce9269d6a8de763de0d8adc1e5",
+      "status": "PASSED",
+      "executed_at": "2026-12-22T14:30:20Z"
+    },
+    {
+      "experiment_id": "native:sha256:5a0e98669436313c9761d9f1d8dd60d05a582d340a9e25718a81a6d236a8ba22",
+      "identity": {
+        "source_authority_id": "AUTH-NCVES-EAX-RESEARCH",
+        "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "namespace_id": "ncves-research-record",
+        "object_type": "NCVES_RESEARCH_RECORD",
+        "scope": "PRR@0.1.0/EXPERIMENT",
+        "native_id": "PRR-EXP-eb4b59f11a02070ef22d579bf0cf55e469a7d4c73b3e346327cca717bccab39d",
+        "native_identity_ref": "native:sha256:5a0e98669436313c9761d9f1d8dd60d05a582d340a9e25718a81a6d236a8ba22",
+        "registration_status": "PENDING_UITS_NAMESPACE_APPROVAL"
+      },
+      "hypothesis_id": "native:sha256:c05545aa71211ca8f73cd6a240c3cf5f522243dd508cb3fd5803be1a3ff9a551",
+      "source_commit_sha": "3617b3829f53c7d368fdd8ca2fb7099f0729683d",
+      "changed_files": [
+        "ncves/research/prr/reconstruct_ncgs_exact_excerpts.py",
+        "ncves/research/prr/PRR_NCGS_EXACT_EXCERPT_RECONSTRUCTION_SCHEMA.json",
+        "ncves/research/prr/tests/test_ncgs_exact_excerpt_reconstruction.py",
+        ".github/workflows/ncves-prr-research-preflight.yml"
+      ],
+      "execution_environment": "GitHub Actions ubuntu-latest; Python 3.14.11; exact NCGS 0.3.2 source blob and atomization v0.4 blob; non-normative research preflight",
+      "input_sha256": "edb8536dfb6cd304fe9d5040775163889d231af41dad98502df082ea600b2ce3",
+      "expected_result": "All 281 atom excerpts are uniquely restored from their exact pinned source lines; 64 altered excerpts are corrected; no source candidate line or normative-keyword line is missing.",
+      "actual_result": "PASS: 281/281 unique alignments, 138/138 exact candidate lines, 113/113 explicit normative-keyword lines covered, 64 excerpts restored from source, 0 unresolved; all 5 dedicated regression tests passed. 259 actor fields and 281 applicability statuses remain unresolved for semantic review.",
+      "log_refs": [
+        "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51082609991",
+        "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51082609991/job/157731443747"
+      ],
+      "artifact_refs": [
+        "GitHub Actions artifact 17557226554; ZIP SHA-256 de251d703f550d7d48cbca0a572f5ebce874a921dc9f1f1e6f6aaaadf8f03d16",
+        "generated-preflight/NCVES_REV03_NCGS_EXACT_EXCERPT_RECONSTRUCTION_v0.1.json; SHA-256 ae737d38ca17634bbe929af35fc9433c91e3d3d27f5bada703414e713f70912a",
+        "ncves/research/prr/PRR_NCGS_EXACT_EXCERPT_RECONSTRUCTION_EVIDENCE_v0.1.json; Git blob 5f7292d3a969af4b68a2624a44c5223d22b98d55"
+      ],
+      "result_sha256": "ae737d38ca17634bbe929af35fc9433c91e3d3d27f5bada703414e713f70912a",
+      "status": "PASSED",
+      "executed_at": "2026-12-22T14:30:20Z"
     }
   ]
 }
