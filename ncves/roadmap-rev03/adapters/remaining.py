@@ -404,6 +404,8 @@ def evaluate_dep03_stage_sequence(events,node_bindings):
                 a_readback=json.loads(a_bytes.decode("utf-8"))
                 if event.get("consumes_a_output_id")!=state["A"]["output_id"] or event.get("consumes_a_output_sha256")!=state["A"]["output_sha256"]:
                     return {"decision":"FAIL","failed_stage":"B","reason":"B must consume the exact A output identity and digest"}
+                if event.get("source_identity_verified") is not True:
+                    return {"decision":"BLOCKED","failed_stage":"B","reason":"B source identity must be verified before context use"}
                 if event.get("completed") is not True or event.get("outputs_persisted") is not True:
                     return {"decision":"BLOCKED","failed_stage":"B","reason":"B completion and persisted context output are required"}
                 if event.get("canonical_source_mutation") is not False or event.get("informational_only") is not True or event.get("changes_a_authority") is not False:
