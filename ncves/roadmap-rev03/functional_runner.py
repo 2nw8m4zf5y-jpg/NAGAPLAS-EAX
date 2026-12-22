@@ -442,6 +442,15 @@ def verify_manifest_source_pins(manifest:dict[str,Any],repo_root:Path=REPOSITORY
     }
 
 
+def count_execution_classes(bindings, declared_counts):
+ """Count all declared classes, retaining explicit zero-count classes."""
+ counts = {name: 0 for name in declared_counts}
+ for item in bindings:
+  name = item["execution_class"]
+  counts[name] = counts.get(name, 0) + 1
+ return counts
+
+
 def run_register(register:dict[str,Any],fixture_root:Path,adapter_manifest:dict[str,Any]|None,evidence_root:Path,register_blob_sha:str|None=None,manifest_blob_sha:str|None=None,execution_context:dict[str,Any]|None=None,fixture_authority_manifest:dict[str,Any]|None=None,fixture_authority_manifest_sha256:str|None=None)->dict[str,Any]:
  records=register.get("tests")
  if not isinstance(records,list) or len(records)!=250: raise ValueError("runner requires exactly 250 frozen test records")
@@ -465,8 +474,7 @@ def run_register(register:dict[str,Any],fixture_root:Path,adapter_manifest:dict[
    bindings[test_id]=item
   if set(bindings)!=set(record_ids): raise ValueError("adapter manifest test ID set does not exactly match the frozen register")
   if register_blob_sha and adapter_manifest.get("successor_register_blob_sha")!=register_blob_sha: raise ValueError("adapter manifest successor register blob SHA mismatch")
-  actual_classes={}
-  for item in bindings.values(): actual_classes[item["execution_class"]]=actual_classes.get(item["execution_class"],0)+1
+  actual_classes=count_execution_classes(bindings.values(),adapter_manifest.get("execution_class_counts",{}))
   if adapter_manifest.get("execution_class_counts")!=actual_classes: raise ValueError("adapter manifest execution class counts mismatch")
  run_context=_execution_context(execution_context)
  host_run_id=run_context.get("run_id")
