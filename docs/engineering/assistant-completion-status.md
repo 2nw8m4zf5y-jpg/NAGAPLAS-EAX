@@ -661,3 +661,24 @@ The prior X06 row states that the correction was “independently exercised by e
 3. NCVES-REPORT-023 §2.2 cited workflow blob `f93b9ee7d29a6e65a836de4b5140249958cdfb11` for target commit `77091908b37627b3bb9c879520617caa8b227646`. Exact GitHub read-back shows the actual workflow blob at that target SHA is `2b3f03602553cf3593206b5120f47b1c3ab85006`. The current UITS branch workflow blob at implementation commit `8522c95029e04876453bd35358e605325a685a9f` is `b5acdaef35e5e68ec64efea94d65d7dc93859262`. The correction is recorded in NCVES-REPORT-024; prior report bytes remain unchanged.
 
 No A–Z item state changed. The previous evidence entry is preserved as written; this section is its append-only correction.
+
+## Append-only evidence batch — final AUD-021 UITS exact-SHA retest
+
+**Recorded UTC:** 2026-12-22T09:13:25.449Z
+**Test commit:** `b06139831200e20881e839a868f13558a445019f`
+**PR #220:** OPEN / DRAFT / NOT MERGED.
+**Exact-SHA Actions:** Push Run #26 / ID `51019128025`, PR Run #27 / ID `51019138460`; attempt 1; both SUCCESS on the exact test commit. UITS job `157514400127`.
+**Tests:** 28/28 PASS. Draft 2020-12 schema meta-validation, Python compile, UITS adversarial/persistence tests, pinned-source read-only pilot and 250-case TEST candidate build all passed.
+**Artifact:** ID `17529258798`; `ncves-uits-l4-identity-candidate-a9a3c0f3c8a6891b93cec38b3f2c387037f4b92b`.
+- Downloaded ZIP SHA-256: `0e6d6c952e69d50f99aad6ec00348afc8d51e044514fd0b94ee72709edb84a92`.
+- Pilot JSON SHA-256: `82c68d4688db1ea14199f0ae2e5c8d35e95b7f0376910c0886082ea27234fd32`.
+- Candidate JSON SHA-256: `97a4acfef418f305a4b76d955b6f862f32fde8e9038aa4df6bd6741cf01dedcd`.
+- ZIP and both inner-file sidecars were independently recomputed and matched.
+
+**Observed non-production candidate:** 250 unique native identities; 250 unique UITS TEST IDs; 250 NOT_REVIEWED mappings; 250 relationships; 1,000 hash-chained events; all reviews PENDING_INDEPENDENT_REVIEW; no automatic promotion. The source-registry read-only pilot remained unchanged with 6 authorities, 13 namespaces, 3 snapshots and zero native/UITS identities, mappings, relationships, revision bindings or events.
+
+**Additional negative coverage:** stale review-source binding, false trusted-review verifier, mismatched candidate digest/namespace/status, caller-claimed AUDITOR event role without a trusted review verifier, malformed/out-of-range native ID patterns, missing revision predecessor, cross-identity predecessor, unbound source/relationship and batch rollback. A synthetic non-production fixture covers PROBABLE_MATCH / AMBIGUOUS / CONFLICT, relationships, a revision successor and events.
+
+### State reconciliation
+
+Canonical rows: 306/306. Current counts remain DONE 44; IMPLEMENTED_NOT_VERIFIED 2; BLOCKED 3; NOT_STARTED 257; NOT_APPLICABLE 0. **No item-state transitions in this batch.** X06 remains qualified as Engineering-side verification only; independent Auditor acceptance is not claimed.
