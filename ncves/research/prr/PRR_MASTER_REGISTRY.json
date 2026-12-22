@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1.0",
   "registry_id": "native:sha256:725ceaed82f8ed6c549374202e39693f1d5839b22f5ea76c13f70d081b4084ec",
-  "revision": "0.3.0",
+  "revision": "0.4.0",
   "status": "RESEARCH_ONLY_NOT_ACTIVE",
   "identity_system": "UITS",
   "hypotheses": [
@@ -24,10 +24,12 @@
       "contract_ids": [],
       "test_ids": [],
       "evidence_ids": [
-        "native:sha256:42566fc2e914bb9dad2fca7d13bc7f059fb34edb87d71ed14904c8a013660311"
+        "native:sha256:42566fc2e914bb9dad2fca7d13bc7f059fb34edb87d71ed14904c8a013660311",
+        "native:sha256:1df416eef8f14842d206cce6b0c08fd1d4ff643a7149327bc3cb23316ef71d6f"
       ],
       "experiment_ids": [
-        "native:sha256:f791fa959c118295cafd8a840ee37dda432be1fea3856fa1d59b4e82c2d82104"
+        "native:sha256:f791fa959c118295cafd8a840ee37dda432be1fea3856fa1d59b4e82c2d82104",
+        "native:sha256:f74d04ca0b196fe950370d8c27e801b9c20e1291971f30c16dcbff01ee02a881"
       ],
       "auditor_report_ids": [],
       "research_batch_id": "native:sha256:dbdd2fda726b6cac9fc0efa9d8364d4ebbd012cd05e546a533102f57cfce0e07",
@@ -111,7 +113,15 @@
         "failed_writes": 0,
         "lost_snapshots": 0,
         "result": "PASS",
-        "scope_limit": "Engineering CI filesystem concurrency test only; does not establish production replication, host-loss durability, external trust or independent Auditor acceptance."
+        "scope_limit": "Engineering CI filesystem concurrency test only; does not establish production replication, host-loss durability, external trust or independent Auditor acceptance.",
+        "synchronized_contention_experiment": {
+          "rounds": 10,
+          "writers_per_round": 2,
+          "minimum_lock_wait_seconds": 0.1,
+          "successful_writes": 20,
+          "exact_readbacks": 20,
+          "scope_limit": "Runner-local SQLite lock serialization only."
+        }
       },
       "evidence_sha256": "867957d59947119c6a9708ce1c5bf563ced571535dd907896edd821d66a826a8",
       "implementation_sha": "1113768b9c7b049ee6660abfa6f4bdf8328eecff",
@@ -122,7 +132,7 @@
       },
       "owner_acceptance": "NOT_REQUESTED",
       "rejection_reason": null,
-      "next_action": "Seek independent reproduction on a separately controlled environment; do not treat runner-local concurrency as production durability.",
+      "next_action": "Obtain independent Auditor reproduction and test actual host/storage failure semantics in an authorized durable environment.",
       "created_at": "2026-12-22T13:10:33Z"
     },
     {
