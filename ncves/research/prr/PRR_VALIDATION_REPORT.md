@@ -217,3 +217,18 @@ The final registry-state clarification and this report are validated on exact br
 - The new Draft 2020-12 schema and regression test validate all 148 unique test IDs, the 138/10 split, source bindings, review-only classification and zero independent verdicts.
 
 This triage makes the remaining work explicit: the Independent Auditor must perform the 148 semantic reviews from the pinned source, not merely rerun Engineering's parser or fixture generator.
+
+
+## 27. Final exact-head validation for historical import, DEP-01 experiments and 148-case triage
+
+- Research branch: `research/ncves-prr-history-import-20261222`.
+- Exact source head validated: `458459e239d45f70906d05fca89a0f85c18903e1`.
+- Push workflow Run #61 / `51068717581`: **SUCCESS**.
+- Registry/schema validator: **PASS**, `errors=[]`.
+- UITS regression suite: **28/28 PASS**.
+- PRR suite: **27/27 PASS**.
+- Historical attempt ledger: six records; separate Draft 2020-12 schema test PASS.
+- 148-case semantic triage: 148 unique test IDs; 138 obligation + 10 principle cases; exact source bindings; all remain Engineering pre-triage / independent review pending.
+- DEP-01 research: 2 unique hypotheses, 3 executed experiments, all Engineering-supported only; independent verdicts 0.
+- PR #225 remains OPEN / DRAFT / NOT MERGED, stacked on PR #224.
+- NCVES Level 4 remains **NOT ACCEPTED**; Level 5 remains closed.
