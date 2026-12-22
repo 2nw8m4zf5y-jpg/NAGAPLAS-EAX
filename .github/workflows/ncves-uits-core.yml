@@ -1,0 +1,46 @@
+name: NCVES UITS Core Verification
+
+on:
+  push:
+    branches:
+      - engineering/ncves-uits-core-registry-20261222
+    paths:
+      - "ncves/uits/**"
+      - ".github/workflows/ncves-uits-core.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "ncves/uits/**"
+      - ".github/workflows/ncves-uits-core.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ncves-uits-core-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: UITS schema, semantic, persistence and read-only pilot tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout exact commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Set up Python 3.14
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.14"
+      - name: Install pinned NCVES validation dependencies
+        run: python -m pip install -r ncves/requirements-dev.txt
+      - name: Validate Draft 2020-12 schema meta-schema
+        run: PYTHONPATH=. python -m ncves.uits.cli check-schemas
+      - name: Compile UITS implementation
+        run: python -m compileall -q ncves/uits
+      - name: Execute UITS adversarial and persistence tests
+        run: PYTHONPATH=. python -m unittest discover -s ncves/uits/tests -p "test_*.py" -v
