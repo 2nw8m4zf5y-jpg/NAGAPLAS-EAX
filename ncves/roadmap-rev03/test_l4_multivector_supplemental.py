@@ -2,14 +2,21 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 ROADMAP = Path(__file__).resolve().parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+if str(ROADMAP) not in sys.path:
+    sys.path.insert(0, str(ROADMAP))
 
+import functional_runner as runner
 from adapters.ncgs_obligation import observe_ncgs_obligation
 from adapters.ncgs_review import observe_adversarial_locator, observe_ncgs_principle
 from adapters.remaining import observe_remaining
@@ -60,6 +67,9 @@ class L4MultiVectorSupplementalExecutionTests(unittest.TestCase):
         report = {
             "report_id": "NCVES-REV03-L4-MULTIVECTOR-SUPPLEMENTAL-EXECUTION-001",
             "classification": "ENGINEERING_SUPPLEMENTAL_EXECUTION_AND_REFERENCE_CANDIDATE",
+            "source_commit_sha": os.environ.get("GITHUB_SHA", "LOCAL_UNPINNED"),
+            "test_source_blob_sha": _blob_sha(Path(__file__).read_bytes()),
+            "oracle_source_blob_sha": _blob_sha((ROADMAP / "l4_reference_oracle.py").read_bytes()),
             "frozen_register_mutated": False,
             "normative_mode": "OFF",
             "general_phase_b": "CLOSED",
@@ -86,7 +96,9 @@ class L4MultiVectorSupplementalExecutionTests(unittest.TestCase):
     def _fixture(self, record):
         path = self._fixture_root / Path(record["fixture"])
         raw = path.read_bytes()
-        return json.loads(raw.decode("utf-8")), _sha256(raw)
+        fixture = json.loads(raw.decode("utf-8"))
+        runner.validate_fixture(record, fixture)
+        return fixture, _sha256(raw)
 
     def _record(self, item):
         self.__class__._results.append(item)
