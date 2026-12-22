@@ -136,7 +136,13 @@ class Adv01SourceScenarioRegressionTests(unittest.TestCase):
         self.assertEqual(new_scenario, "NCGS changes during active NCVES research")
         self.assertEqual(old_without_scenario, new_without_scenario)
         self.assertEqual(candidate["freeze"]["state"], "NOT FROZEN")
-        self.assertEqual(candidate["change_control"]["authorized_decision"], "PENDING_OWNER_DECISION")
+        self.assertEqual(candidate["change_control"]["authorized_decision"], "ACCEPT_FOR_SUCCESSOR_PREPARATION")
+        owner_record = (preflight.ROOT / "NCVES-REV033-OWNER-DECISION-RECORD-003.md").read_text(encoding="utf-8")
+        self.assertIn("NCVES-ADV01-OWNER-DECISION-001", owner_record)
+        self.assertIn("ACCEPT: CR-001 and its engineering addendum", owner_record)
+        successor_addendum = (preflight.ROOT / "NCVES_REV03_ADV01_CHANGE_REQUEST_001_ADDENDUM_v0.2.md").read_text(encoding="utf-8")
+        self.assertIn("ACCEPTED FOR SUCCESSOR PREPARATION", successor_addendum)
+        self.assertIn("NOT AN ACCEPTANCE OF THE SUCCESSOR REGISTER", successor_addendum)
 
 class AuditorPacketStatusTests(unittest.TestCase):
  def test_packet_uses_materialized_fixture_and_sut_observation(self):
