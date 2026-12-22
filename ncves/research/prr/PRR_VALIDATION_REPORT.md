@@ -1,7 +1,7 @@
 # PRR Validation Report
 
 **Revision:** 0.1.0  
-**Status:** IMPLEMENTED_CANDIDATE / UITS_NAMESPACE_MODEL_CORRECTED / FINAL_HEAD_CI_PENDING  
+**Status:** IMPLEMENTED_CANDIDATE / CODE_VERIFIED_ON_228A / UITS_NAMESPACE_APPROVAL_PENDING / CAMPAIGN_NOT_STARTED  
 **Source base:** `engineering/ncves-uits-core-registry-20261222` @ `f9bf6370ff74982efbdeffd99582edec02223033`  
 **Scope:** PRR schemas, deterministic UITS identity adapter, duplicate screening, registry consistency and fail-closed authority checks.
 
@@ -9,16 +9,16 @@
 
 | Check | Required | Current result |
 |---|---|---|
-| JSON parse | All PRR JSON files | NOT EXECUTED |
-| Draft 2020-12 meta-schema | PRR schema | NOT EXECUTED |
-| Registry schema validation | All registries | NOT EXECUTED |
-| UITS identity recomputation | All identity records | NOT EXECUTED |
-| Cross-registry references | Hypotheses, experiments, evidence, duplicate index | NOT EXECUTED |
-| Duplicate detection | Exact, structural, similarity and justified retest | NOT EXECUTED |
-| Negative tests | Invalid IDs, dangling refs, stale SHA, unauthorized verdicts, cycles | NOT EXECUTED |
-| Append-only history | Decision log and Git history | NOT EXECUTED |
-| NCVES/UITS boundary tests | No normative mutation or parallel allocator | NOT EXECUTED |
-| Exact-SHA CI | PRR workflow | NOT EXECUTED |
+| JSON parse | All PRR JSON files | PASS (PRR validation workflow) |
+| Draft 2020-12 meta-schema | PRR schema | PASS |
+| Registry schema validation | All registries | PASS |
+| UITS identity recomputation | All registry, method and blocker IDs recomputed with UITS primitive | PASS |
+| Cross-registry references | Empty production registries plus populated adversarial fixtures | PASS |
+| Duplicate detection | Exact, mechanism/result, similarity review and justified retest | PASS (22 tests) |
+| Negative tests | Invalid IDs, identity tampering, malformed SHA, unauthorized verdicts and dependency cycles; stale-repository binding checks remain incomplete | PARTIAL |
+| Append-only history | Git commit history and append-only decision entries; runtime immutability enforcement not implemented | PARTIAL |
+| NCVES/UITS boundary tests | One-object-type namespace model; no allocator, registration or NCVES status mutation | PASS (candidate scope) |
+| Exact-SHA CI | Push and pull_request runs on exact code SHA 228a2b2c56f6d9762798c06455aca5578ff7deb7 | PASS |
 
 ## Explicit non-claims
 
@@ -71,3 +71,48 @@ UITS source inspection established that each namespace catalogue entry binds one
 - Correction: schema now requires `method_id` (UITS ref) and `natural_key`; it no longer requires `native_id` in the catalogue record.
 - Earlier successful run `51058068947` validated the prior identity model only and is not accepted as verification of this corrected UITS-compatible model.
 - Final exact-SHA validation of the corrected model remains pending.
+
+## 15. Final UITS-compatible implementation verification
+
+**Exact code SHA:** `228a2b2c56f6d9762798c06455aca5578ff7deb7`  
+**Draft PR:** #224 — `engineering/ncves-prr-research-20261222` → `engineering/ncves-uits-core-registry-20261222`  
+**PR state:** OPEN / DRAFT / NOT MERGED.
+
+| Verification | Run | Result |
+|---|---:|---|
+| Push workflow | `51059081316` | SUCCESS |
+| Pull-request workflow | `51059090747` | SUCCESS |
+| UITS regression suite | both runs | 28/28 PASS |
+| PRR adversarial/duplicate suite | both runs | 22/22 PASS |
+| Draft 2020-12 schema + registry consistency | both runs | PASS |
+| Python compileall | both runs | PASS |
+
+The final tested identity model uses one proposed UITS namespace and one object type (`NCVES_RESEARCH_RECORD`), with record-specific scopes. This corrects the earlier incompatible multi-object-type design. The proposed authority and namespace are still absent from the pinned UITS catalogues; every identity remains `PENDING_UITS_NAMESPACE_APPROVAL`. No `UITSStore.register_native()`, TEST allocation or PROD allocation was invoked.
+
+## 16. Campaign and Level-4 state
+
+- Registered hypotheses: **0**.
+- Unique hypotheses: **0**.
+- Executed experiments: **0**.
+- Independent verdicts: **0**.
+- Completed research batches: **0**.
+- The target 1000 remains a ceiling, not a claimed count.
+- NCVES Level 4 remains **NOT ACCEPTED**. PRR CI does not alter that state.
+- 84 SUT_EXECUTED cases still require independent Oracles.
+- 148 SOURCE_CAPTURE_ONLY cases still require real execution where feasible and independent semantic review; the current evidence set identifies 138 obligation candidates plus 10 principles.
+- 17 ADV cases still require independent functional execution. Their existing semantic-traceability dispositions are 0 PASS, 1 FAIL, 13 PARTIAL and 3 INDETERMINATE.
+- DEP-01 engineering runner-local persistence/reload evidence is not production durability or independent acceptance.
+- Auditor trust root and Owner acceptance remain blocked/absent.
+- Auditor LATEST still points to invalid RDX report 022; Engineering REPORT-031 awaits independent re-audit.
+
+## 17. Historical negative runs retained
+
+- `51056857385`: test incorrectly expected non-idempotent UITS identity for identical input.
+- `51057899993` / `51057915339`: method ID omitted because the family key was mismatched.
+- `51058882784` / `51058892951`: schema still required obsolete `native_id` after method records moved to `natural_key`.
+
+These failures were not deleted or rewritten. Each correction is recorded in Git history and this report. The later exact-SHA runs above validate the corrected one-object-type model.
+
+## 18. Documentation checkpoint
+
+This report and the A–Z evidence-ledger update are documentation-only changes after the tested code SHA. They do not change PRR code, schemas, tests or workflow. The resulting branch head is separately checked by the PR #224 workflow. NCGS Rev0.3.2 and Master Test Register v0.3.2 remain unchanged.
