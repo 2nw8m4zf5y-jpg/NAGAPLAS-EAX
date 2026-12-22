@@ -59,7 +59,7 @@ Each native ID is derived from the record kind and its natural key. UITS remains
 The proposed source authority `AUTH-NCVES-EAX-RESEARCH` and namespace are absent from the pinned UITS authority/namespace catalogues, which remain `PROPOSED_NOT_APPROVED`. No `UITSStore.register_native()`, TEST allocation or PROD allocation is enabled. Registration requires a separately approved UITS source revision and exact source bindings.
 
 
-## native:sha256:4f7c4c6b67a79f3b4a1f2c7a6a1e5d90f0f3f6c2c9b8a7d6e5f4c3b2a1908e7d — First DEP-01 concurrency experiment
+## native:sha256:3a9e0124f8724c2dbb5c953b0b2f0e69cb2f78efd5ef615a940652ef19fc5b75 — First DEP-01 concurrency experiment
 
 - **Status:** ENGINEERING-SUPPORTED / INDEPENDENT REVIEW PENDING.
 - **Hypothesis ID:** `native:sha256:c56da8cc5cb0778e5b4ee5705f21dba93e1bfc2ff3cdd72154dc0d839cf1752f`.
