@@ -175,8 +175,43 @@ def validate_bundle(bundle: dict[str, Any]) -> list[str]:
     return sorted(set(errors))
 
 
+def validate_schema_package(root: str | Path) -> list[str]:
+    """Meta-validate every schema embedded in the Documents registry schema bundle."""
+    path = Path(root).resolve() / "registry_schemas.json"
+    if not path.is_file():
+        return ["SCHEMA_PACKAGE_MISSING:registry_schemas.json"]
+    try:
+        package = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return [f"SCHEMA_PACKAGE_INVALID_JSON:{type(exc).__name__}:{exc}"]
+    if not isinstance(package, dict) or package.get("schema_version") != "0.1.0" or package.get("draft") != "2020-12" or not isinstance(package.get("schemas"), dict):
+        return ["SCHEMA_PACKAGE_INVALID_SHAPE"]
+    errors: list[str] = []
+    ids: set[str] = set()
+    for name, schema in sorted(package["schemas"].items()):
+        if not isinstance(schema, dict):
+            errors.append(f"SCHEMA_PACKAGE_ENTRY_NOT_OBJECT:{name}")
+            continue
+        try:
+            Draft202012Validator.check_schema(schema)
+        except SchemaError as exc:
+            errors.append(f"SCHEMA_PACKAGE_META_INVALID:{name}:{exc.message}")
+            continue
+        schema_id = schema.get("$id")
+        if not isinstance(schema_id, str) or not schema_id:
+            errors.append(f"SCHEMA_PACKAGE_ID_MISSING:{name}")
+        elif schema_id in ids:
+            errors.append(f"SCHEMA_PACKAGE_DUPLICATE_ID:{schema_id}")
+        else:
+            ids.add(schema_id)
+        if schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
+            errors.append(f"SCHEMA_PACKAGE_DRAFT_MISMATCH:{name}")
+    return sorted(set(errors))
+
+
 def validate_registry_directory(root: str | Path) -> tuple[dict[str, Any], list[str]]:
-    return (bundle := load_registry_directory(root)), validate_bundle(bundle)
+    bundle = load_registry_directory(root)
+    return bundle, sorted(set(validate_schema_package(root) + validate_bundle(bundle)))
 
 
 def _tree_sha256(root: Path) -> str:
@@ -230,6 +265,8 @@ class UITSStore:
         self.db.executescript("""
         CREATE TABLE IF NOT EXISTS sequences(namespace TEXT PRIMARY KEY,next_value INTEGER NOT NULL CHECK(next_value>0));
         CREATE TABLE IF NOT EXISTS native_identities(native_ref TEXT PRIMARY KEY,key_sha256 TEXT UNIQUE NOT NULL,key_json TEXT NOT NULL,binding_json TEXT NOT NULL);
+        CREATE TRIGGER IF NOT EXISTS native_immutable_u BEFORE UPDATE ON native_identities BEGIN SELECT RAISE(ABORT,'immutable native identity'); END;
+        CREATE TRIGGER IF NOT EXISTS native_immutable_d BEFORE DELETE ON native_identities BEGIN SELECT RAISE(ABORT,'immutable native identity'); END;
         CREATE TABLE IF NOT EXISTS uits_identities(uits_id TEXT PRIMARY KEY,namespace TEXT NOT NULL,key_sha256 TEXT UNIQUE NOT NULL,created_at TEXT NOT NULL,status TEXT NOT NULL,allocation_mode TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS mappings(mapping_id TEXT PRIMARY KEY,native_ref TEXT NOT NULL REFERENCES native_identities(native_ref),uits_id TEXT REFERENCES uits_identities(uits_id),record_json TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS relationships(relationship_id TEXT PRIMARY KEY,source_ref TEXT NOT NULL,target_ref TEXT NOT NULL,record_json TEXT NOT NULL);
@@ -322,9 +359,17 @@ class UITSStore:
         self.db.execute("INSERT INTO mappings VALUES(?,?,?,?)",(record["mapping_id"],record["native_identity_ref"],target,canonical_bytes(record).decode()))
 
     def append_relationship(self, record: dict[str, Any]) -> None:
+        known = {row[0] for row in self.db.execute("SELECT native_ref FROM native_identities")}
+        known.update("uits:" + row[0] for row in self.db.execute("SELECT uits_id FROM uits_identities"))
+        if record["source_ref"] not in known or record["target_ref"] not in known:
+            raise ValueError("relationship endpoint is not registered")
         self.db.execute("INSERT INTO relationships VALUES(?,?,?,?)",(record["relationship_id"],record["source_ref"],record["target_ref"],canonical_bytes(record).decode()))
 
     def append_revision_binding(self, record: dict[str, Any]) -> None:
+        known = {row[0] for row in self.db.execute("SELECT native_ref FROM native_identities")}
+        known.update("uits:" + row[0] for row in self.db.execute("SELECT uits_id FROM uits_identities"))
+        if record["identity_ref"] not in known:
+            raise ValueError("revision binding identity is not registered")
         self.db.execute("INSERT INTO revision_bindings VALUES(?,?,?)",(record["binding_id"],record["identity_ref"],canonical_bytes(record).decode()))
 
     def verify_events(self) -> list[str]:
