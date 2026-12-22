@@ -4,8 +4,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
-import sys
-import zipfile
+import os
 from pathlib import Path
 from typing import Any
 
@@ -33,37 +32,33 @@ def load_oracle():
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--artifact", required=True)
+    parser.add_argument("--root", required=True, help="NCVES Rev0.3 roadmap root containing generated-preflight and fixtures")
+    parser.add_argument("--output", required=True)
     args = parser.parse_args()
-    artifact_path = Path(args.artifact)
-    artifact_bytes = artifact_path.read_bytes()
-    artifact_sha = sha256(artifact_bytes)
-    if artifact_sha != "68a74326f4bd0ecdca80fe48fbd3f0a394437bf6bc575da5cd6353ac6d470103":
-        raise RuntimeError(f"Run #448 artifact digest mismatch: {artifact_sha}")
+    root = Path(args.root).resolve()
+    report_path = root / "generated-preflight" / "NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json"
+    report_bytes = report_path.read_bytes()
+    report = json.loads(report_bytes)
 
     oracle, oracle_bytes, oracle_blob = load_oracle()
-    with zipfile.ZipFile(artifact_path) as archive:
-        report_path = "generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json"
-        report_bytes = archive.read(report_path)
-        report = json.loads(report_bytes)
-        results: list[dict[str, Any]] = []
-        for item in report["results"]:
-            if item.get("execution_class") != "SUT_EXECUTED" or item.get("test_id") == "NCVES-RM-DEP-01":
-                continue
-            fixture_path = item["fixture_path_used"]
-            fixture = json.loads(archive.read(fixture_path))
-            evidence_path = f"generated-preflight/functional-evidence/{item['run_id']}/{item['test_id']}.json"
-            evidence = json.loads(archive.read(evidence_path))
-            observation = evidence["observation"]
-            result = oracle.verify_remaining_candidate({"test_id": item["test_id"]}, fixture, observation)
-            results.append({
-                "test_id": item["test_id"],
-                "family": fixture.get("payload", {}).get("family"),
-                "sut_case_decision": item.get("case_decision"),
-                "sut_evidence_sha256": item.get("evidence_sha256"),
-                "fixture_sha256": item.get("fixture_file_sha256"),
-                **result,
-            })
+    results: list[dict[str, Any]] = []
+    for item in report["results"]:
+        if item.get("execution_class") != "SUT_EXECUTED" or item.get("test_id") == "NCVES-RM-DEP-01":
+            continue
+        fixture_path = root / item["fixture_path_used"]
+        fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
+        evidence_path = root / "generated-preflight" / "functional-evidence" / item["run_id"] / f"{item['test_id']}.json"
+        evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
+        observation = evidence["observation"]
+        result = oracle.verify_remaining_candidate({"test_id": item["test_id"]}, fixture, observation)
+        results.append({
+            "test_id": item["test_id"],
+            "family": fixture.get("payload", {}).get("family"),
+            "sut_case_decision": item.get("case_decision"),
+            "sut_evidence_sha256": item.get("evidence_sha256"),
+            "fixture_sha256": item.get("fixture_file_sha256"),
+            **result,
+        })
 
     summary = {
         "sut_cases_selected": len(results),
@@ -83,13 +78,12 @@ def main() -> int:
         "status": "ENGINEERING_REPLAY_COMPLETE_PENDING_INDEPENDENT_AUDITOR",
         "execution_source": {
             "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
-            "workflow_run_id": 50837043978,
-            "workflow_run_number": 448,
-            "source_commit_sha": "c935410c5cf0ba8fb10248ada7882dc8f17c6b92",
-            "artifact_id": 17453910446,
-            "artifact_sha256": artifact_sha,
-            "report_path": report_path,
-            "report_sha256": sha256(report_bytes),
+            "github_workflow_run_id": os.environ.get("GITHUB_RUN_ID"),
+            "github_workflow_run_number": os.environ.get("GITHUB_RUN_NUMBER"),
+            "source_commit_sha": os.environ.get("GITHUB_SHA"),
+            "functional_report_path": "ncves/roadmap-rev03/generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json",
+            "functional_report_sha256": sha256(report_bytes),
+            "functional_run_id": report.get("run_id"),
             "frozen_register_blob_sha": report.get("register_blob_sha"),
             "adapter_manifest_blob_sha": report.get("adapter_manifest_blob_sha"),
             "fixture_authority_manifest_sha256": report.get("fixture_authority_manifest_sha256"),
@@ -115,7 +109,12 @@ def main() -> int:
         "owner_acceptance": "NOT_REQUESTED",
         "results": results,
     }
+    output_path = Path(args.output)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_bytes = (json.dumps(output, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    output_path.write_bytes(output_bytes)
     print("PRR_84_ORACLE_REPLAY_JSON=" + json.dumps(output, ensure_ascii=False, sort_keys=True, separators=(",", ":")))
+    print("PRR_84_ORACLE_REPLAY_SHA256=" + sha256(output_bytes))
     if len(results) != 84 or summary["engineering_reference_mismatches"] != 0:
         return 1
     return 0
