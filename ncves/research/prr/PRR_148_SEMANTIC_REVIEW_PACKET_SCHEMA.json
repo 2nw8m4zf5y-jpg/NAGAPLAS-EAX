@@ -1,0 +1,440 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nagaplas:ncves:prr:148-semantic-review-packet:0.1.0",
+  "title": "NCVES 148-Case Independent Semantic Review Packet",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "artifact_id",
+    "classification",
+    "status",
+    "authority",
+    "source_baseline",
+    "method",
+    "summary",
+    "review_policy",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "artifact_id": {
+      "const": "NCVES-PRR-148-INDEPENDENT-SEMANTIC-REVIEW-PACKET-002"
+    },
+    "classification": {
+      "const": "NON_NORMATIVE_ENGINEERING_AUDITOR_WORK_PACKET"
+    },
+    "status": {
+      "const": "READY_FOR_INDEPENDENT_REVIEW_PENDING"
+    },
+    "authority": {
+      "type": "string"
+    },
+    "source_baseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "source_path",
+        "source_git_blob_sha",
+        "atomization_path",
+        "atomization_git_blob_sha",
+        "triage_path",
+        "triage_git_blob_sha",
+        "reconstruction_sha256"
+      ],
+      "properties": {
+        "repository": {
+          "const": "2nw8m4zf5y-jpg/NAGAPLAS-EAX"
+        },
+        "source_path": {
+          "type": "string"
+        },
+        "source_git_blob_sha": {
+          "const": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
+        },
+        "atomization_path": {
+          "type": "string"
+        },
+        "atomization_git_blob_sha": {
+          "const": "3d906d58ecfb42e1aee48a48d3686554c4047d10"
+        },
+        "triage_path": {
+          "type": "string"
+        },
+        "triage_git_blob_sha": {
+          "const": "f0166832a24d41573dc43ca9b11bb9354cd2de32"
+        },
+        "reconstruction_sha256": {
+          "const": "ae737d38ca17634bbe929af35fc9433c91e3d3d27f5bada703414e713f70912a"
+        }
+      }
+    },
+    "method": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "semantic_interpretation_performed",
+        "independent_source_retrieval_performed",
+        "independent_verdicts_issued"
+      ],
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "semantic_interpretation_performed": {
+          "const": false
+        },
+        "independent_source_retrieval_performed": {
+          "const": false
+        },
+        "independent_verdicts_issued": {
+          "const": false
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_cases",
+        "obligation_cases",
+        "principle_cases",
+        "atoms_included",
+        "corrected_excerpt_records",
+        "unresolved_excerpt_records",
+        "actor_unspecified_atoms",
+        "applicability_pending_atoms",
+        "independent_semantic_verdicts"
+      ],
+      "properties": {
+        "total_cases": {
+          "const": 148
+        },
+        "obligation_cases": {
+          "const": 138
+        },
+        "principle_cases": {
+          "const": 10
+        },
+        "atoms_included": {
+          "const": 281
+        },
+        "corrected_excerpt_records": {
+          "const": 64
+        },
+        "unresolved_excerpt_records": {
+          "const": 0
+        },
+        "actor_unspecified_atoms": {
+          "const": 259
+        },
+        "applicability_pending_atoms": {
+          "const": 281
+        },
+        "independent_semantic_verdicts": {
+          "const": 0
+        }
+      }
+    },
+    "review_policy": {
+      "type": "object",
+      "required": [
+        "allowed_independent_verdicts",
+        "required_per_case",
+        "prohibited"
+      ],
+      "properties": {
+        "allowed_independent_verdicts": {
+          "const": [
+            "PASS",
+            "FAIL",
+            "PARTIAL",
+            "INDETERMINATE",
+            "BLOCKED"
+          ]
+        },
+        "required_per_case": {
+          "type": "array",
+          "minItems": 6,
+          "items": {
+            "type": "string"
+          }
+        },
+        "prohibited": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "records": {
+      "type": "array",
+      "minItems": 148,
+      "maxItems": 148,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "test_id",
+              "requirement_id",
+              "case_type",
+              "source_candidate_id",
+              "source_locator",
+              "candidate_source_line",
+              "candidate_disposition",
+              "candidate_ambiguity_flag",
+              "context_range",
+              "source_context_lines",
+              "atom_ids",
+              "atom_count",
+              "atom_records",
+              "review_questions",
+              "test_oracle",
+              "execution_interpretation",
+              "engineering_structural_result",
+              "independent_verdict",
+              "next_action"
+            ],
+            "properties": {
+              "test_id": {
+                "type": "string"
+              },
+              "requirement_id": {
+                "type": "string"
+              },
+              "case_type": {
+                "const": "NCGS_OBLIGATION_SEMANTIC_REVIEW"
+              },
+              "source_candidate_id": {
+                "type": "string"
+              },
+              "source_locator": {
+                "type": "object"
+              },
+              "candidate_source_line": {
+                "type": "string"
+              },
+              "candidate_disposition": {
+                "type": "string"
+              },
+              "candidate_ambiguity_flag": {
+                "type": "boolean"
+              },
+              "context_range": {
+                "type": "object",
+                "required": [
+                  "start_line",
+                  "end_line"
+                ],
+                "properties": {
+                  "start_line": {
+                    "type": "integer"
+                  },
+                  "end_line": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "source_context_lines": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "line",
+                    "text"
+                  ],
+                  "properties": {
+                    "line": {
+                      "type": "integer"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "atom_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "atom_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "atom_records": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "atom_id",
+                    "source_line",
+                    "previous_excerpt",
+                    "engineering_reconstructed_exact_source_excerpt",
+                    "previous_excerpt_sha256",
+                    "exact_source_excerpt_sha256",
+                    "normative_strength",
+                    "actor",
+                    "action",
+                    "object",
+                    "conditions",
+                    "exceptions",
+                    "applicability",
+                    "applicability_status"
+                  ],
+                  "properties": {
+                    "atom_id": {
+                      "type": "string"
+                    },
+                    "source_line": {
+                      "type": "integer"
+                    },
+                    "previous_excerpt": {
+                      "type": "string"
+                    },
+                    "engineering_reconstructed_exact_source_excerpt": {
+                      "type": "string"
+                    },
+                    "previous_excerpt_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "exact_source_excerpt_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "normative_strength": {},
+                    "actor": {},
+                    "actor_status": {},
+                    "action": {},
+                    "object": {},
+                    "conditions": {},
+                    "exceptions": {},
+                    "applicability": {},
+                    "applicability_status": {},
+                    "ambiguity_flags": {
+                      "type": "array"
+                    }
+                  }
+                }
+              },
+              "review_questions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "test_oracle": {
+                "type": "object"
+              },
+              "execution_interpretation": {
+                "const": "SEMANTIC_SOURCE_REVIEW_TASK_NOT_A_SOFTWARE_SUT_FUNCTIONAL_TEST"
+              },
+              "engineering_structural_result": {
+                "const": "STRUCTURE_VALIDATED_PENDING_SEMANTIC_REVIEW"
+              },
+              "independent_verdict": {
+                "const": "PENDING_INDEPENDENT_AUDITOR"
+              },
+              "next_action": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "test_id",
+              "requirement_id",
+              "case_type",
+              "principle_id",
+              "source_locator",
+              "source_section_end_line",
+              "source_section_line_count",
+              "source_section_excerpt",
+              "source_context_lines",
+              "coverage_target_status",
+              "test_oracle",
+              "execution_interpretation",
+              "engineering_structural_result",
+              "independent_verdict",
+              "next_action"
+            ],
+            "properties": {
+              "test_id": {
+                "type": "string"
+              },
+              "requirement_id": {
+                "type": "string"
+              },
+              "case_type": {
+                "const": "NCGS_CORE_PRINCIPLE_SEMANTIC_REVIEW"
+              },
+              "principle_id": {
+                "type": "string"
+              },
+              "source_locator": {
+                "type": "object"
+              },
+              "source_section_end_line": {
+                "type": "integer"
+              },
+              "source_section_line_count": {
+                "type": "integer"
+              },
+              "source_section_excerpt": {
+                "type": "string"
+              },
+              "source_context_lines": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "line",
+                    "text"
+                  ],
+                  "properties": {
+                    "line": {
+                      "type": "integer"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "coverage_target_status": {
+                "type": "string"
+              },
+              "test_oracle": {
+                "type": "object"
+              },
+              "execution_interpretation": {
+                "const": "SEMANTIC_SOURCE_REVIEW_TASK_NOT_A_SOFTWARE_SUT_FUNCTIONAL_TEST"
+              },
+              "engineering_structural_result": {
+                "const": "STRUCTURE_VALIDATED_PENDING_SEMANTIC_REVIEW"
+              },
+              "independent_verdict": {
+                "const": "PENDING_INDEPENDENT_AUDITOR"
+              },
+              "next_action": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
