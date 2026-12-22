@@ -1,10 +1,12 @@
 import unittest
 import json
+from pathlib import Path
 from verify_level3_oracle_boundary import (
     EXPECTED_ORACLE_AUTHOR, is_auditor_lifecycle_claim, validate_execution_scope_binding, validate_manifest_execution_scope_contract,
     validate_auditor_evidence_records, validate_control_observation, validate_dep01_observation_provenance,
     validate_engineering_reference_oracle, validate_method_results,
     validate_source_capture, validate_ncgs_structural_sut, summarize_oracle_coverage,
+    count_crosswalk_method_selectors,
 )
 
 class Level3OracleBoundaryTests(unittest.TestCase):
@@ -271,6 +273,22 @@ class Level3OracleBoundaryTests(unittest.TestCase):
         row, oracle = self._engineering_reference()
         oracle["authority_gaps"] = []
         self.assertTrue(validate_engineering_reference_oracle(row, oracle))
+
+    def test_crosswalk_method_count_is_derived_from_mapped_selectors(self):
+        crosswalk = {"mappings": [
+            {"method_selectors": [{"method": "one"}, {"method": "two"}]},
+            {"method_selectors": [{"method": "three"}]},
+        ]}
+        self.assertEqual(count_crosswalk_method_selectors(crosswalk), 3)
+
+    def test_crosswalk_method_count_rejects_malformed_mappings(self):
+        with self.assertRaises(ValueError):
+            count_crosswalk_method_selectors({"mappings": "not-an-array"})
+
+    def test_active_ac017_crosswalk_has_24_mapped_method_selectors(self):
+        path = Path(__file__).with_name("NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v0.8.json")
+        crosswalk = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(count_crosswalk_method_selectors(crosswalk), 24)
 
 if __name__ == "__main__":
     unittest.main()
