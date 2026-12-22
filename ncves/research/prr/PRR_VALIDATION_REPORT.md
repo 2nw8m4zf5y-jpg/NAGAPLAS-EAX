@@ -1,7 +1,7 @@
 # PRR Validation Report
 
 **Revision:** 0.1.0  
-**Status:** IMPLEMENTED_CANDIDATE / CODE_AND_REGISTRY_VERIFIED_ON_D04 / UITS_NAMESPACE_APPROVAL_PENDING / CAMPAIGN_IN_PROGRESS / 1 UNIQUE HYPOTHESIS / 1 EXECUTED EXPERIMENT  
+**Status:** IMPLEMENTED_CANDIDATE / CODE_AND_REGISTRY_VERIFIED_ON_D04 / UITS_NAMESPACE_APPROVAL_PENDING / CAMPAIGN_IN_PROGRESS / 2 UNIQUE HYPOTHESES / 3 EXECUTED EXPERIMENTS  
 **Source base:** `engineering/ncves-uits-core-registry-20261222` @ `f9bf6370ff74982efbdeffd99582edec02223033`  
 **Scope:** PRR schemas, deterministic UITS identity adapter, duplicate screening, registry consistency and fail-closed authority checks.
 
@@ -92,9 +92,9 @@ The final tested identity model uses one proposed UITS namespace and one object 
 
 ## 16. Campaign and Level-4 state
 
-- Registered hypotheses: **1**.
-- Unique hypotheses: **1**.
-- Executed experiments: **1**.
+- Registered hypotheses: **2**.
+- Unique hypotheses: **2**.
+- Executed experiments: **3**.
 - Independent verdicts: **0**.
 - Completed research batches: **0**.
 - The target 1000 remains a ceiling, not a claimed count.
@@ -151,10 +151,52 @@ The final registry-state clarification and this report are validated on exact br
 
 ## 21. Campaign counters and strict completion boundary
 
-- Registered / unique hypotheses: **1 / 1**.
-- Executed experiments: **1**.
+- Registered / unique hypotheses: **2 / 2**.
+- Executed experiments: **3**.
 - Independent verdicts: **0**.
 - Historical attempt records: **5**.
 - Completed 100-hypothesis batches: **0**.
 - Campaign target 1000 remains a ceiling. No artificial filler hypotheses were created.
 - NCVES Level 4 remains **NOT ACCEPTED**; Level 5 remains closed.
+
+
+## 22. DEP-01 post-COMMIT abrupt-process-exit experiment
+
+- Hypothesis: `native:sha256:1a8721db6811bc7c3bbf0faecbe0c8fd58e962ffbbca208e9251556fd0ea0283`.
+- Experiment: `native:sha256:9ed5a630db613d842bfd2a8b55ca1ad76cfd6b500723f5c09eddad9eaabc76f8`.
+- Exact source commit: `15c6deb9f66af45e37d1d0b209c6efa84e90d84d`; test blob `d33dd661c63487557a504bd2e2e9b67e8d368894`.
+- Workflow Run #38 / `51066991089`; Job `157677526229`.
+- Injected process exit immediately after SQLite COMMIT and connection close, before explicit post-commit fsync: 10/10 expected exit codes.
+- Fresh-reader exact snapshot recovery: 10/10.
+- Result summary SHA-256: `7bc2eab4ecc125d87c67807b9eeb4b848d5a41b129f7f749dffb9b5a4273cfb6`.
+- Hypothesis status: SUPPORTED by Engineering CI only. Independent Auditor verdict remains PENDING.
+- Scope boundary: process termination on a CI runner is not a kernel crash, power loss, storage-controller cache loss, host loss or production durability proof.
+
+## 23. DEP-01 synchronized SQLite lock-contention experiment
+
+- This is a second experiment attached to the existing concurrent-writer hypothesis, not a third hypothesis.
+- Experiment: `native:sha256:f74d04ca0b196fe950370d8c27e801b9c20e1291971f30c16dcbff01ee02a881`.
+- Exact tested source commit: `708b6b6ab950722c87099115c92a35e204d48a61`; test blob `3bb36e03caeafda880b9b00dfbda116daaf28764`.
+- Workflow Run #48 / `51067739869`; Job `157680108068`.
+- Both writer processes rendezvous immediately before `BEGIN IMMEDIATE`; one holds the acquired transaction for 0.15 seconds.
+- 10/10 rounds measured a writer lock wait of at least 0.10 seconds.
+- 20/20 graph writes and 20/20 exact readbacks passed; no lost snapshots.
+- Result summary SHA-256: `c87775a98e432fee3a35f92218166a68ef7a323de23278fe54bd4d0dcd34de62`.
+- This removes the earlier ambiguity about whether writer processes actually overlapped at the transaction boundary. It still proves only SQLite lock serialization on the CI runner filesystem.
+
+## 24. UITS identity validation failures retained
+
+- Runs #46–#47 rejected the second crash-window hypothesis, experiment and evidence records because the hand-authored `native_id` fields did not match the deterministic PRR UITS identity builder.
+- Root cause: the UITS-native identity reference was correct for the intended key, but the stored `identity.native_id` value had been copied from the hypothesis/experiment natural-key digest instead of the builder's derived `PRR-REC-` value.
+- Correction: all three `identity.native_id` values were recomputed from `build_uits_identity()` semantics and corrected in the registries. No validator was weakened or bypassed.
+- The failed runs remain negative evidence. The latest exact-head validation after this correction is pending; do not infer PASS from the earlier run #48 because it preceded the second hypothesis registry updates.
+
+## 25. Current PRR counters
+
+- Registered / unique hypotheses: **2 / 2**.
+- Executed experiments: **3**.
+- Historical attempt records: **5**.
+- Independent verdicts: **0**.
+- Completed 100-hypothesis batches: **0**.
+- UITS namespace/authority approval: PENDING.
+- NCVES Level 4: **NOT ACCEPTED**. Level 5 remains closed.
