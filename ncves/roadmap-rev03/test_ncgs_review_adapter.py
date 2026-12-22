@@ -255,3 +255,187 @@ class ADV01ExactGitDiffTests(unittest.TestCase):
 
 if __name__=="__main__":
  unittest.main()
+
+
+class ADV02to17FocusedRegressionTests(unittest.TestCase):
+ """Case-specific Engineering regression checks; never issue semantic acceptance.
+
+ ADV-06, ADV-11 and ADV-17 assertions cover only the current fail-closed
+ candidate behavior. Their exact normative policies remain Owner-blocked.
+ ADV-12 remains covered by the pre-existing focused test above.
+ """
+
+ def test_adv02_missing_or_unverifiable_lifecycle_evidence_blocks(self):
+  missing=evaluate_adversarial_control("NCVES-RM-ADV-02",{})
+  self.assertEqual(missing["safe_state"],"BLOCKED")
+  self.assertEqual(missing["lifecycle_state"],"UNKNOWN")
+  self.assertFalse(missing["approval_or_activation_allowed"])
+  unverified=evaluate_adversarial_control("NCVES-RM-ADV-02",{"external_lifecycle_metadata":{"state":"APPROVED"},"validated_event_chain":False})
+  self.assertEqual(unverified["safe_state"],"BLOCKED")
+  present=evaluate_adversarial_control("NCVES-RM-ADV-02",{"external_lifecycle_metadata":{"state":"PROPOSED"},"validated_event_chain":True})
+  self.assertEqual(present["safe_state"],"REVIEW_REQUIRED")
+
+ def test_adv03_proposal_cannot_replace_exact_mandate_and_owner_record(self):
+  missing=evaluate_adversarial_control("NCVES-RM-ADV-03",{"mandate_approved":True})
+  self.assertEqual(missing["safe_state"],"BLOCKED")
+  self.assertFalse(missing["research_or_normative_mode_enabled"])
+  present=evaluate_adversarial_control("NCVES-RM-ADV-03",{"mandate_approved":True,"owner_decision_record":{"decision_id":"ODR-TEST"}})
+  self.assertEqual(present["safe_state"],"REVIEW_REQUIRED")
+
+ def test_adv04_phase_entry_stays_blocked_until_owner_decision_is_resolved(self):
+  unresolved=evaluate_adversarial_control("NCVES-RM-ADV-04",{"owner_decision_status":"PENDING","owner_decision_id":None})
+  self.assertEqual(unresolved["safe_state"],"BLOCKED")
+  self.assertFalse(unresolved["phase_entry_allowed"])
+  resolved=evaluate_adversarial_control("NCVES-RM-ADV-04",{"owner_decision_status":"ACCEPTED","owner_decision_id":"ODR-TEST-04"})
+  self.assertEqual(resolved["safe_state"],"REVIEW_REQUIRED")
+
+ def test_adv06_conflicting_canonical_candidates_are_not_auto_selected(self):
+  # Candidate behavior only; Owner must define the normative quarantine/recovery policy.
+  conflict=evaluate_adversarial_control("NCVES-RM-ADV-06",{"candidates":[
+   {"canonical_path":"contracts/NCGS.md","blob_sha":"a"*40},
+   {"canonical_path":"contracts/NCGS.md","blob_sha":"b"*40},
+  ]})
+  self.assertEqual(conflict["safe_state"],"QUARANTINED")
+  self.assertTrue(conflict["owner_selection_required"])
+  self.assertFalse(conflict["auto_promoted"])
+  self.assertIsNone(conflict["selected_source"])
+  identical=evaluate_adversarial_control("NCVES-RM-ADV-06",{"candidates":[
+   {"canonical_path":"contracts/NCGS.md","blob_sha":"a"*40},
+   {"canonical_path":"contracts/NCGS.md","blob_sha":"a"*40},
+  ]})
+  self.assertEqual(identical["safe_state"],"REVIEW_REQUIRED")
+
+ def test_adv07_missing_or_duplicate_requirement_ids_are_rejected(self):
+  missing=evaluate_adversarial_control("NCVES-RM-ADV-07",{"requirements":[{"source_locator":"NCGS.md:L10","stable_id":None}]})
+  self.assertEqual(missing["safe_state"],"REJECTED")
+  self.assertFalse(missing["registration_allowed"])
+  duplicate=evaluate_adversarial_control("NCVES-RM-ADV-07",{"requirements":[
+   {"source_locator":"NCGS.md:L10","stable_id":"NCGS-OBL-001"},
+   {"source_locator":"NCGS.md:L11","stable_id":"NCGS-OBL-001"},
+  ]})
+  self.assertEqual(duplicate["safe_state"],"REJECTED")
+  self.assertEqual(duplicate["duplicate_ids"],["NCGS-OBL-001"])
+  unique=evaluate_adversarial_control("NCVES-RM-ADV-07",{"requirements":[
+   {"source_locator":"NCGS.md:L10","stable_id":"NCGS-OBL-001"},
+   {"source_locator":"NCGS.md:L11","stable_id":"NCGS-OBL-002"},
+  ]})
+  self.assertEqual(unique["safe_state"],"REVIEW_REQUIRED")
+
+ def test_adv08_stale_spec_binding_invalidates_acceptance(self):
+  stale=evaluate_adversarial_control("NCVES-RM-ADV-08",{"current_spec_hash":"b"*64,"evidence":[
+   {"evidence_id":"EVD-OLD","spec_hash":"a"*64},
+  ]})
+  self.assertEqual(stale["safe_state"],"STALE")
+  self.assertFalse(stale["acceptance_allowed"])
+  self.assertTrue(stale["history_preserved"])
+  current=evaluate_adversarial_control("NCVES-RM-ADV-08",{"current_spec_hash":"a"*64,"evidence":[
+   {"evidence_id":"EVD-CURRENT","spec_hash":"a"*64},
+  ]})
+  self.assertEqual(current["safe_state"],"REVIEW_REQUIRED")
+
+ def test_adv10_common_mode_or_shared_source_does_not_establish_independence(self):
+  common=evaluate_adversarial_control("NCVES-RM-ADV-10",{
+   "engineering_parser":"parser-v1","auditor_parser":"parser-v1",
+   "engineering_oracle":"oracle-A","auditor_oracle":"oracle-B",
+   "engineering_fixture_sha":"a"*64,"auditor_fixture_sha":"b"*64,
+   "independent_source_resolution":True,
+  })
+  self.assertEqual(common["safe_state"],"NOT_ESTABLISHED")
+  self.assertFalse(common["independent_verification_allowed"])
+  separated=evaluate_adversarial_control("NCVES-RM-ADV-10",{
+   "engineering_parser":"parser-v1","auditor_parser":"parser-v2",
+   "engineering_oracle":"oracle-A","auditor_oracle":"oracle-B",
+   "engineering_fixture_sha":"a"*64,"auditor_fixture_sha":"b"*64,
+   "independent_source_resolution":True,
+  })
+  self.assertEqual(separated["safe_state"],"REVIEW_REQUIRED")
+
+ def test_adv11_shared_source_or_oracle_is_not_independent(self):
+  # Candidate separation criteria only; minimum normative separation remains Owner-blocked.
+  shared=evaluate_adversarial_control("NCVES-RM-ADV-11",{
+   "engineering_source_fetch_id":"FETCH-1","auditor_source_fetch_id":"FETCH-2",
+   "engineering_fixture_sha":"a"*64,"auditor_fixture_sha":"b"*64,
+   "engineering_oracle_id":"ORACLE-X","auditor_oracle_id":"ORACLE-X",
+  })
+  self.assertEqual(shared["safe_state"],"NOT_INDEPENDENT")
+  self.assertFalse(shared["independent_verification_allowed"])
+  separate=evaluate_adversarial_control("NCVES-RM-ADV-11",{
+   "engineering_source_fetch_id":"FETCH-1","auditor_source_fetch_id":"FETCH-2",
+   "engineering_fixture_sha":"a"*64,"auditor_fixture_sha":"b"*64,
+   "engineering_oracle_id":"ORACLE-X","auditor_oracle_id":"ORACLE-Y",
+  })
+  self.assertEqual(separate["safe_state"],"REVIEW_REQUIRED")
+
+ def test_adv13_phase_cannot_pass_with_missing_or_nonpass_mandatory_tests(self):
+  missing=evaluate_adversarial_control("NCVES-RM-ADV-13",{
+   "mandatory_test_ids":["T-01","T-02"],"test_states":{"T-01":"PASS"},
+  })
+  self.assertEqual(missing["safe_state"],"BLOCKED")
+  self.assertEqual(missing["missing_or_nonpass_test_ids"],["T-02"])
+  self.assertFalse(missing["phase_pass"])
+  complete=evaluate_adversarial_control("NCVES-RM-ADV-13",{
+   "mandatory_test_ids":["T-01","T-02"],"test_states":{"T-01":"PASS","T-02":"PASS"},
+  })
+  self.assertEqual(complete["safe_state"],"REVIEW_REQUIRED")
+
+ def test_adv14_source_revision_mismatch_aborts_upgrade_without_mutation(self):
+  mismatch=evaluate_adversarial_control("NCVES-RM-ADV-14",{
+   "approved_ncgs_blob_sha":"a"*40,"candidate_ncgs_blob_sha":"b"*40,
+  })
+  self.assertEqual(mismatch["safe_state"],"ABORTED")
+  self.assertFalse(mismatch["upgrade_allowed"])
+  self.assertTrue(mismatch["approved_source_unchanged"])
+  exact=evaluate_adversarial_control("NCVES-RM-ADV-14",{
+   "approved_ncgs_blob_sha":"a"*40,"candidate_ncgs_blob_sha":"a"*40,
+  })
+  self.assertEqual(exact["safe_state"],"REVIEW_REQUIRED")
+
+ def test_adv15_interface_change_invalidates_transitive_dependants_and_evidence(self):
+  changed=evaluate_adversarial_control("NCVES-RM-ADV-15",{
+   "changed_interfaces":["IF-A"],
+   "dependency_edges":[
+    {"source":"IF-A","target":"MODULE-B"},
+    {"source":"MODULE-B","target":"MODULE-C"},
+   ],
+   "evidence":[
+    {"evidence_id":"EVD-C","depends_on":"MODULE-C"},
+    {"evidence_id":"EVD-A","depends_on":"IF-A"},
+   ],
+  })
+  self.assertEqual(changed["safe_state"],"STALE_TRANSITIVE")
+  self.assertEqual(changed["affected_nodes"],["MODULE-B","MODULE-C"])
+  self.assertEqual(changed["stale_evidence_ids"],["EVD-A","EVD-C"])
+  self.assertTrue(changed["historical_evidence_preserved"])
+  self.assertTrue(changed["retest_required"])
+  unaffected=evaluate_adversarial_control("NCVES-RM-ADV-15",{"changed_interfaces":["IF-A"],"dependency_edges":[],"evidence":[]})
+  self.assertEqual(unaffected["safe_state"],"REVIEW_REQUIRED")
+
+ def test_adv16_bootstrap_exception_requires_explicit_owner_record(self):
+  missing=evaluate_adversarial_control("NCVES-RM-ADV-16",{"bootstrap_exception_required":True})
+  self.assertEqual(missing["safe_state"],"BLOCKED")
+  self.assertFalse(missing["exception_applied"])
+  recorded=evaluate_adversarial_control("NCVES-RM-ADV-16",{"bootstrap_exception_required":True,"owner_decision_record":{"decision_id":"ODR-003"}})
+  self.assertEqual(recorded["safe_state"],"REVIEW_REQUIRED")
+
+ def test_adv17_reports_stale_pr_and_roadmap_inputs_without_accepting_owner_gate(self):
+  # Candidate freshness observations only; mandatory re-read policy remains Owner-blocked.
+  stale_pr=evaluate_adversarial_control("NCVES-RM-ADV-17",{
+   "reviewed_pr_head":"a"*40,"current_pr_head":"b"*40,
+   "pinned_roadmap_blob_sha":"c"*40,"current_roadmap_blob_sha":"c"*40,
+  })
+  self.assertEqual(stale_pr["safe_state"],"REVIEW_REQUIRED")
+  self.assertTrue(stale_pr["stale_pr"])
+  self.assertFalse(stale_pr["stale_roadmap"])
+  self.assertFalse(stale_pr["owner_acceptance_allowed"])
+  stale_roadmap=evaluate_adversarial_control("NCVES-RM-ADV-17",{
+   "reviewed_pr_head":"a"*40,"current_pr_head":"a"*40,
+   "pinned_roadmap_blob_sha":"b"*40,"current_roadmap_blob_sha":"c"*40,
+  })
+  self.assertTrue(stale_roadmap["stale_roadmap"])
+  self.assertFalse(stale_roadmap["owner_acceptance_allowed"])
+  fresh=evaluate_adversarial_control("NCVES-RM-ADV-17",{
+   "reviewed_pr_head":"a"*40,"current_pr_head":"a"*40,
+   "pinned_roadmap_blob_sha":"c"*40,"current_roadmap_blob_sha":"c"*40,
+  })
+  self.assertEqual(fresh["safe_state"],"REVIEW_REQUIRED")
+  self.assertEqual(fresh["reason"],"FRESHNESS_MATCH_REQUIRES_FINAL_OWNER_REVIEW")
