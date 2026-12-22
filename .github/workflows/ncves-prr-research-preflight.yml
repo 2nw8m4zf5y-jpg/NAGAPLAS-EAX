@@ -11,6 +11,9 @@ on:
       - "ncves/research/prr/replay_84_engineering_oracle.py"
       - "ncves/research/prr/replay_249_engineering_reference.py"
       - "ncves/research/prr/reconstruct_ncgs_exact_excerpts.py"
+      - "ncves/research/prr/build_148_semantic_review_packet.py"
+      - "ncves/research/prr/PRR_148_SEMANTIC_REVIEW_PACKET_SCHEMA.json"
+      - "ncves/research/prr/tests/test_148_semantic_review_packet.py"
       - "ncves/research/prr/verify_research_level2_fail_closed.py"
       - "ncves/research/prr/verify_research_level3_fail_closed.py"
       - "ncves/research/prr/PRR_NCGS_EXACT_EXCERPT_RECONSTRUCTION_SCHEMA.json"
@@ -120,6 +123,16 @@ jobs:
           --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_NCGS_EXACT_EXCERPT_RECONSTRUCTION_v0.1.json
       - name: Run exact NCGS excerpt reconstruction regression tests
         run: PYTHONPATH=. python -m unittest ncves.research.prr.tests.test_ncgs_exact_excerpt_reconstruction -v
+      - name: Build source-bound 148-case semantic review packet for Independent Auditor
+        run: >-
+          PYTHONPATH=. python -m ncves.research.prr.build_148_semantic_review_packet
+          --source ncves/roadmap-rev03/sources/SRC-NCGS-REV0.3.2.md
+          --atomization ncves/roadmap-rev03/NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.4.json
+          --triage ncves/research/prr/PRR_148_SEMANTIC_REVIEW_TRIAGE_v0.1.json
+          --reconstruction ncves/roadmap-rev03/generated-preflight/NCVES_REV03_NCGS_EXACT_EXCERPT_RECONSTRUCTION_v0.1.json
+          --output ncves/roadmap-rev03/generated-preflight/NCVES_REV03_148_SEMANTIC_REVIEW_PACKET_v0.1.json
+      - name: Run 148-case semantic review packet regression tests
+        run: PYTHONPATH=. python -m unittest ncves.research.prr.tests.test_148_semantic_review_packet -v
       - name: Assert Level-2 rejects the non-authorized research workflow identity (expected fail-closed)
         run: >-
           PYTHONPATH=. python -m ncves.research.prr.verify_research_level2_fail_closed
