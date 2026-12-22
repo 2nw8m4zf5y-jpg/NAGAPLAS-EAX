@@ -310,3 +310,17 @@ This triage makes the remaining work explicit: the Independent Auditor must perf
 - v0.4 was not modified. The reconstruction is a separate non-normative candidate overlay; no normative interpretation was changed.
 - Dedicated tests: 5/5 PASS; full Run #9 also passed 567 roadmap tests, 89 PRR tests and 250 Level-4 acceptance tests.
 - Remaining semantic gaps: 259 actor fields remain unspecified; 281 applicability statuses remain pending; independent semantic verdicts remain 0. The source-fidelity correction does not itself accept any of the 148 cases.
+
+
+## 34. Exact-head PRR registry and evidence validation after 249-case replay and NCGS excerpt correction
+
+- Exact branch head validated: `70b7459b5a0422f9aa5ec0b2d13fdba3189a5a6f`.
+- PRR Validation Run #108 / `51085371696`: **SUCCESS**.
+- Job: `157741051558`.
+- Registry/Draft 2020-12 validation: **PASS**, `errors=[]`.
+- UITS regression suite: **28/28 PASS**.
+- PRR adversarial/duplicate suite: **33/33 PASS**.
+- Python module compilation: PASS.
+- Validated state: 4 unique hypotheses, 6 executed experiments, 7 historical attempts, 0 independent verdicts.
+- New hypothesis #4, both new experiments, both evidence records, UITS-derived identity references and duplicate-index entry passed registry consistency and identity recomputation.
+- PR #225 remains OPEN / DRAFT / NOT MERGED. The PRR validation does not confer Auditor trust, independent verdicts, UITS namespace approval or Level-4 acceptance.
