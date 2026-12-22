@@ -2,15 +2,15 @@
   "protocol_version": "0.1.0",
   "record_id": "EAX-UITS-006",
   "conversation_id": "conv-20261222-uits-integration-001",
-  "turn_id": "NCVES-UITS-CORE-REGISTRY-20261222-02",
+  "turn_id": "NCVES-UITS-FULL-AUDIT-20261222-01",
   "sequence": 6,
   "actor": "owner",
   "role": "user",
   "record_kind": "user_message",
   "source_plugin": "chatgpt-owner",
-  "created_at": "2026-12-22T06:22:00Z",
+  "created_at": "2026-12-22T06:23:12.089Z",
   "previous_record_id": "EAX-UITS-005",
   "previous_record_blob_sha": "fbe0c2f540756f14e02e767be554c82e026d20d4",
   "content_format": "text/markdown",
-  "content": "JSON parse проверен, но полная проверка JSON Schema по метасхеме и семантическая межреестровая валидация ещё не запускались. Код `ncves/uits/`, allocator, база данных и read-only pilot не реализованы.\nИсправь это"
+  "content": "[$nagaplas-engineering-assistant](app://plugins_6b11b626bd048191996b666340cee27c) проведи полноценную проверку ncves и uits"
 }
