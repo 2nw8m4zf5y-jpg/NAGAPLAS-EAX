@@ -65,7 +65,7 @@ def main() -> int:
         raise RuntimeError("functional report adapter manifest blob does not match v4.24")
     semantic_binding = manifest["locator_semantic_assessment"]
     expected_semantic_crosswalk_blob = semantic_binding["crosswalk_blob_sha"]
-    expected_candidate_roadmap_blob = semantic_binding["candidate_roadmap_source"]["blob_sha"]
+    expected_candidate_roadmap_blob = semantic_binding["candidate_roadmap_blob_sha"]
     if expected_semantic_crosswalk_blob != "ef07bedf183e941233f5c99b6dd19a209e768e23":
         raise RuntimeError("manifest semantic crosswalk pin is not v0.9")
     if expected_candidate_roadmap_blob != "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a":
