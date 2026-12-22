@@ -120,7 +120,7 @@ class L4MultiVectorSupplementalExecutionTests(unittest.TestCase):
         cls._register_path = ROADMAP / "NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json"
         cls._register_bytes = cls._register_path.read_bytes()
         cls._register = json.loads(cls._register_bytes.decode("utf-8"))
-        cls._manifest_path = ROADMAP / "NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.24.json"
+        cls._manifest_path = ROADMAP / "NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.25.json"
         cls._manifest_bytes = cls._manifest_path.read_bytes()
         cls._manifest = json.loads(cls._manifest_bytes.decode("utf-8"))
         cls._records = {item["test_id"]: item for item in cls._register["tests"]}
