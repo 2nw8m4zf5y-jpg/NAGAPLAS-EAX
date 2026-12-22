@@ -462,4 +462,45 @@ class UITSCoreTests(unittest.TestCase):
         bundle["records"]["native_identities"][0]["native_id"] = "F1000"
         self.assertTrue(any(e.startswith("NATIVE_ID_PATTERN_MISMATCH") for e in validate_bundle(bundle)))
 
+
+    def test_verified_match_rejects_stale_review_source(self):
+        bundle = sample_bundle()
+        native = bundle["records"]["native_identities"][0]
+        mapping = bundle["records"]["mappings"][0]
+        review_binding = {"repository":"fixture/repo","ref":"refs/heads/test","commit_sha":"a"*40,"path":"audit/NCVES-AUDIT-TEST.md","blob_sha":"d"*40}
+        mapping["mapping_status"] = "VERIFIED_MATCH"
+        mapping["review"] = {
+            "schema_version":"0.1.0","status":"VERIFIED","review_id":"REV-STALE",
+            "reviewer_identity":"claimed-reviewer","verdict":"VERIFIED_MATCH",
+            "target_native_identity_ref":native["native_identity_ref"],
+            "target_identity_key_sha256":native["native_identity_ref"].split(":")[-1],
+            "target_source_binding":native["source_binding"],
+            "review_source_binding":{**review_binding,"commit_sha":"f"*40},
+            "evidence_sha256":"e"*64,"report_blob_sha":"d"*40,
+            "decision_scope":"NATIVE_IDENTITY_EQUIVALENCE","trust_binding_ref":"TRUST-TEST",
+            "auto_promoted":False
+        }
+        errors = validate_bundle(bundle, review_verifier=lambda _: True)
+        self.assertTrue(any(e.startswith("VERIFIED_MATCH_REVIEW_SOURCE_UNBOUND") for e in errors))
+
+    def test_event_actor_role_claim_does_not_authorize_verified_mapping(self):
+        bundle = operational_fixture_bundle()
+        native = bundle["records"]["native_identities"][0]
+        mapping = bundle["records"]["mappings"][0]
+        mapping["mapping_status"] = "VERIFIED_MATCH"
+        mapping["review"] = {
+            "schema_version":"0.1.0","status":"VERIFIED","review_id":"REV-CLAIM",
+            "reviewer_identity":"claimed-auditor-fixture","verdict":"VERIFIED_MATCH",
+            "target_native_identity_ref":native["native_identity_ref"],
+            "target_identity_key_sha256":native["native_identity_ref"].split(":")[-1],
+            "target_source_binding":native["source_binding"],
+            "review_source_binding":{"repository":"fixture/repo","ref":"refs/heads/test","commit_sha":"a"*40,"path":"audit/NCVES-AUDIT-TEST.md","blob_sha":"d"*40},
+            "evidence_sha256":"e"*64,"report_blob_sha":"d"*40,
+            "decision_scope":"NATIVE_IDENTITY_EQUIVALENCE","trust_binding_ref":"CLAIMED-TRUST",
+            "auto_promoted":False
+        }
+        self.assertEqual(bundle["records"]["events"][0]["actor_role"], "AUDITOR")
+        errors = validate_bundle(bundle)
+        self.assertTrue(any(e.startswith("VERIFIED_MATCH_REVIEW_VERIFIER_UNAVAILABLE") for e in errors))
+
 if __name__=="__main__": unittest.main()
