@@ -2760,7 +2760,7 @@
     "blob_sha": "065110ca7e9070130494847a618cb8d6c5d3cc69",
     "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.28.json"
   },
-  "revision_reason": "Successor v4.29 adds actual file-backed execution of the DEP-03 strict A→B prerequisite and optional B→A informational context stages, with exact source/output bindings, read-back verification and a fixed 16-scenario fail-closed set. It also repairs the v4.28 integration regression by aligning supplemental evidence tests with the active SUT_EXECUTED / STRUCTURAL_NCGS_TRACEABILITY_ONLY classification while preserving the frozen register's original SOURCE_CAPTURE_ONLY classification.",
+  "revision_reason": "Successor v4.29 adds actual file-backed execution of the DEP-03 strict A→B prerequisite and optional B→A informational context stages, with exact source/output bindings, read-back verification and a fixed 16-scenario fail-closed set. It also repairs the v4.28 integration regression by aligning supplemental evidence tests with the active SUT_EXECUTED / STRUCTURAL_NCGS_TRACEABILITY_ONLY classification while preserving the frozen register's original SOURCE_CAPTURE_ONLY classification. The v4.29 source-pin refresh also binds the live-parent versions of the NCGS obligation materializer and Level-2 replay verifier; the earlier AUDIT-023 report remains bound to its own historical SHA and is not retroactively extended.",
   "execution_classification_version": "1.2",
   "execution_class_counts": {
     "SUT_EXECUTED": 233,
@@ -2847,7 +2847,7 @@
     "ncves/roadmap-rev03/sources/NCVES_RM_PHASE00_SOURCE_RECOVERY_SNAPSHOT_v0.1.json": "2d62690f9e06d86066db275ee783c681de45a3d2",
     "ncves/roadmap-rev03/NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v0.5.json": "0e9a7fa5937d9b698594cf20deb72fcef81f6b9c",
     "ncves/roadmap-rev03/NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.9.json": "ef07bedf183e941233f5c99b6dd19a209e768e23",
-    "ncves/roadmap-rev03/verify_level2_artifact_replay.py": "1e890a40d705e4c2fe08345ef9396dd58f0f5208",
+    "ncves/roadmap-rev03/verify_level2_artifact_replay.py": "262d72d84ff1bb2025045a95b7f6a1eca84a1bde",
     "ncves/roadmap-rev03/verify_level3_oracle_boundary.py": "0148659a938acee33113173e3de24467020d508a",
     "ncves/roadmap-rev03/NCVES_REV03_ORACLE_TRUST_MODEL_F010_v1.0.md": "220fea62a810b08333502c4f0f7283652029cdf9",
     "ncves/roadmap-rev03/NCVES_REV03_LEVEL4_AUDITOR_TRUST_PROVISIONING_v0.1.md": "40018f01ab749744e53bdea1beb1beac180486bc",
