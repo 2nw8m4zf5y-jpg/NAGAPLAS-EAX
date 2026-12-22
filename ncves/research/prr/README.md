@@ -9,7 +9,7 @@ PRR is a non-normative research layer for NCVES. It records falsifiable hypothes
 - One proposed UITS namespace/object type is used; typed scopes distinguish record classes.
 - The proposed source authority and namespace are not registered or approved. IDs remain `PENDING_UITS_NAMESPACE_APPROVAL`.
 - No production registration, TEST/PROD allocation, NCVES status mutation, independent audit or owner acceptance is enabled.
-- Initial campaign counts are zero. No 1000-hypothesis campaign is claimed.
+- Current campaign: 3 unique hypotheses, 4 executed Engineering experiments, 7 historical attempts, 0 independent verdicts. No 1000-hypothesis campaign is claimed.
 
 ## Commands
 
@@ -55,3 +55,8 @@ A separate non-normative research workflow mirrors the protected NCVES preflight
 ## 84-case Engineering reference replay
 
 `PRR_84_ENGINEERING_ORACLE_REPLAY_v0.1.json` records 84/84 Engineering reference matches across seven SUT families. The exact reference module imports neither the production engine nor the functional adapter. However, the replay uses the same fixtures and observations as the Engineering runner and remains Engineering-authored. It is not an Independent Auditor oracle; independent verdicts remain 0/84. A separate Draft 2020-12 schema and regression test preserve this boundary.
+
+
+## Independent Auditor handoff
+
+`PRR_INDEPENDENT_AUDITOR_HANDOFF_v0.1.md` provides exact source pins and separate review instructions for the 84 SUT cases, 17 control observations, 148 NCGS semantic-review cases, DEP-01 durability and the trusted workflow boundary. Engineering candidate outputs are explicitly not independent verdicts.
