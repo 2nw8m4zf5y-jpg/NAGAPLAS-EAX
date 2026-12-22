@@ -1,0 +1,816 @@
+{
+  "registry_id": "NCVES-REV03-ENGINEERING-DEFECT-REGISTER",
+  "revision": "0.4",
+  "classification": "NON_NORMATIVE_ENGINEERING_DEFECT_AND_AUDIT_REMEDIATION_TRACKING",
+  "status": "OPEN_AND_BLOCKED_AUDIT023_REMEDIATION_ITEMS_TRACKED",
+  "created_at": "2026-12-22",
+  "predecessor": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_ENGINEERING_DEFECT_REGISTER_v0.3.json",
+    "blob_sha": "8e94bb894dd631e493b038bb189d1d127b2bf1f4",
+    "revision": "0.3"
+  },
+  "defects": [
+    {
+      "defect_id": "NCVES-ENG-DEF-0001",
+      "severity": "MEDIUM",
+      "status": "RETEST_PENDING",
+      "title": "Terminal newline split sentinel was accepted as NCGS source line 1068",
+      "affected_test_ids": [
+        "NCVES-RM-NCGS-OBL-0138"
+      ],
+      "affected_files": [
+        "ncves/roadmap-rev03/adapters/ncgs_obligation.py",
+        "ncves/roadmap-rev03/materialize_ncgs_obligation_fixtures.py",
+        "ncves/roadmap-rev03/NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.3.json",
+        "ncves/roadmap-rev03/test_ncgs_obligation_adapter.py"
+      ],
+      "root_cause": "The obligation adapter used str.split('\\n'), retaining the terminal empty segment as a logical source line. The derived OBL-0138 context therefore included line 1068 even though the pinned Markdown source has 1067 logical lines.",
+      "reproduction": {
+        "source_blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
+        "logical_line_count": 1067,
+        "predecessor_atomization_blob_sha": "418c4b42edc85e9ac9d38497041dd9c3bf74e93f",
+        "predecessor_context_end_line": 1068
+      },
+      "correction": "Use splitlines() for source line indexing; create atomization successor v0.4 with only OBL-0138 context end_line and terminal entry corrected; pin the successor in the materializer, adapter, manifest and CI.",
+      "regression": "test_terminal_newline_sentinel_is_not_a_source_line",
+      "acceptance_conditions": [
+        "Exact-SHA CI passes the complete NCVES preflight and registry tests.",
+        "OBL-0138 context ends at logical source line 1067.",
+        "All 138 source-bound obligation fixtures materialize and pass structural analysis.",
+        "Frozen Master Test Register v0.3.2 and canonical NCGS source blobs remain unchanged.",
+        "No semantic verdict or Level-4 acceptance is inferred."
+      ],
+      "non_claims": [
+        "No NCGS normative text changed.",
+        "No frozen test record changed.",
+        "No semantic oracle or Independent Auditor verdict is issued.",
+        "No Level-4 or NCVES completion is claimed."
+      ]
+    },
+    {
+      "defect_id": "NCVES-ENG-DEF-0002",
+      "severity": "LOW",
+      "status": "FIXED_PENDING_RETEST",
+      "title": "Regression consumers still referenced superseded active manifest v4.17 after successor v4.18",
+      "affected_test_ids": [
+        "NCVES-RM-DEP-01",
+        "NCVES-RM-NCGS-OBL-0138",
+        "NCVES-RM-CG-01"
+      ],
+      "affected_files": [
+        "ncves/roadmap-rev03/test_functional_runner.py",
+        "ncves/roadmap-rev03/test_fixture_authority.py",
+        "ncves/roadmap-rev03/test_level4_acceptance_gate.py",
+        "ncves/roadmap-rev03/test_ncgs_obligation_adapter.py",
+        ".github/workflows/ncves-rev03-preflight.yml"
+      ],
+      "root_cause": "Three regression consumers hardcoded manifest v4.17 and therefore compared the v4.17 workflow pin against the v4.18 workflow bytes. The new source-line test also asserted a literal backslash-n instead of an actual terminal newline.",
+      "reproduction": {
+        "failed_run_id": 50996331894,
+        "failed_pr_run_id": 50996341847,
+        "head_sha": "98901f57c05d018ac09a0fcc9310c2eed3d838de",
+        "python_tests": 317,
+        "failed_tests": 4
+      },
+      "correction": "Update active-manifest consumers and workflow references to v4.19, bind predecessor v4.18 by exact blob, and correct the newline assertion.",
+      "regression": "Existing manifest successor, workflow pin, and terminal-newline tests.",
+      "acceptance_conditions": [
+        "Full preflight regression suite passes on one exact SHA.",
+        "PR validation regression and registry suites pass on the same head SHA.",
+        "All active manifest source pins equal actual Git blob identities.",
+        "No assertions or acceptance criteria are weakened."
+      ],
+      "non_claims": [
+        "Does not alter frozen test register.",
+        "Does not issue semantic verdicts.",
+        "Does not constitute Level-4 acceptance."
+      ]
+    },
+    {
+      "defect_id": "NCVES-ENG-DEF-0003",
+      "source_report_finding_id": "AUD-023-003",
+      "record_classification": "AUDIT_REMEDIATION_GAP",
+      "first_seen_utc": "2026-12-22T15:36:21.063Z",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "title": "ADV-01 frozen scenario does not match the pinned source trigger",
+      "source_requirement_or_contract": "Frozen Master Test Register v0.3.2 and source bindings cited in NCVES-AUDIT-023; no normative source is modified.",
+      "affected_test_ids": [
+        "NCVES-RM-ADV-01"
+      ],
+      "affected_files": [
+        "NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v0.4.json",
+        "Documents/дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.3.md"
+      ],
+      "first_known_commit_sha": "7845a46b05cee520ce6f705521a86ad4abd0dde9",
+      "current_reconciliation_baseline_sha": "4647da9a781d3d350e11ab8cb7660f3b16a2ee4e",
+      "reproduction": {
+        "report": {
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "ncves отчеты/аудитор-для-инженера/reports/20261222T154500Z-023_NCVES_LEVEL4_249_CASE_INDEPENDENT_AUDIT.md",
+          "blob_sha": "eea8994291aeda05f81fd8ebc72f9ee1a0d74264",
+          "report_id": "NCVES-AUDIT-023"
+        },
+        "observed_in_audit_target_sha": "7845a46b05cee520ce6f705521a86ad4abd0dde9",
+        "observed_result": "Frozen scenario says “NCVES changes during active NCVES research”; pinned source trigger says “NCGS changes during active research”. Auditor verdict FAIL."
+      },
+      "expected_behavior": "Scenario object must match the exact source trigger and required correction.",
+      "actual_behavior": "Frozen scenario says “NCVES changes during active NCVES research”; pinned source trigger says “NCGS changes during active research”. Auditor verdict FAIL.",
+      "root_cause": "Confirmed semantic mismatch between the frozen scenario and the source trigger; do not modify the frozen register.",
+      "root_cause_confidence": "CONFIRMED_EVIDENCE_GAP",
+      "linked_defects": [],
+      "remediation_plan": "Prepare successor-only scenario and formal Change Request with exact source diff, predecessor identity, impact analysis and explicit Owner acceptance. Keep frozen ADV-01 immutable.",
+      "regression_test_or_oracle": "Add a deterministic case-specific regression and independent expected-result review; exact test ID and command must be recorded before closure.",
+      "evidence_refs": [
+        {
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "ncves отчеты/аудитор-для-инженера/reports/20261222T154500Z-023_NCVES_LEVEL4_249_CASE_INDEPENDENT_AUDIT.md",
+          "blob_sha": "eea8994291aeda05f81fd8ebc72f9ee1a0d74264",
+          "report_id": "NCVES-AUDIT-023"
+        }
+      ],
+      "owner_or_authority": "Owner approval required before any successor scenario becomes authoritative.",
+      "status_history": [
+        {
+          "timestamp_utc": "2026-12-22T15:36:21.063Z",
+          "status": "OPEN",
+          "source": "NCVES-AUDIT-023"
+        }
+      ],
+      "closure_criteria": [
+        "Exact source and fixture identities bound to candidate SHA.",
+        "Raw execution logs and artifact SHA-256 retained.",
+        "Regression passes on exact candidate SHA.",
+        "Independent Auditor confirms the finding is resolved where independent confirmation is required.",
+        "No Level-4 or Owner acceptance inferred from engineering CI."
+      ],
+      "closure_authority": "Independent Auditor; Owner additionally required for normative or governance decisions."
+    },
+    {
+      "defect_id": "NCVES-ENG-DEF-0004",
+      "source_report_finding_id": "AUD-023-003",
+      "record_classification": "AUDIT_REMEDIATION_GAP",
+      "first_seen_utc": "2026-12-22T15:36:21.063Z",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "title": "No functional Auditor execution for the 17 control cases",
+      "source_requirement_or_contract": "Frozen Master Test Register v0.3.2 and source bindings cited in NCVES-AUDIT-023; no normative source is modified.",
+      "affected_test_ids": [
+        "NCVES-RM-ADV-01",
+        "NCVES-RM-ADV-02",
+        "NCVES-RM-ADV-03",
+        "NCVES-RM-ADV-04",
+        "NCVES-RM-ADV-05",
+        "NCVES-RM-ADV-06",
+        "NCVES-RM-ADV-07",
+        "NCVES-RM-ADV-08",
+        "NCVES-RM-ADV-09",
+        "NCVES-RM-ADV-10",
+        "NCVES-RM-ADV-11",
+        "NCVES-RM-ADV-12",
+        "NCVES-RM-ADV-13",
+        "NCVES-RM-ADV-14",
+        "NCVES-RM-ADV-15",
+        "NCVES-RM-ADV-16",
+        "NCVES-RM-ADV-17"
+      ],
+      "affected_files": [
+        "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.32.json",
+        "ncves/roadmap-rev03/functional_runner.py"
+      ],
+      "first_known_commit_sha": "7845a46b05cee520ce6f705521a86ad4abd0dde9",
+      "current_reconciliation_baseline_sha": "4647da9a781d3d350e11ab8cb7660f3b16a2ee4e",
+      "reproduction": {
+        "report": {
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "ncves отчеты/аудитор-для-инженера/reports/20261222T154500Z-023_NCVES_LEVEL4_249_CASE_INDEPENDENT_AUDIT.md",
+          "blob_sha": "eea8994291aeda05f81fd8ebc72f9ee1a0d74264",
+          "report_id": "NCVES-AUDIT-023"
+        },
+        "observed_in_audit_target_sha": "7845a46b05cee520ce6f705521a86ad4abd0dde9",
+        "observed_result": "Auditor issued semantic traceability verdicts only; functional execution is 0/17. ADV-01 FAIL; ADV-06/11/12 INDETERMINATE; 13 PARTIAL."
+      },
+      "expected_behavior": "Each control case must have a reproducible functional execution, observable outcome and independent expected-result review.",
+      "actual_behavior": "Auditor issued semantic traceability verdicts only; functional execution is 0/17. ADV-01 FAIL; ADV-06/11/12 INDETERMINATE; 13 PARTIAL.",
+      "root_cause": "Confirmed execution/evidence gap; no evidence establishes functional behavior for the controls.",
+      "root_cause_confidence": "CONFIRMED_EVIDENCE_GAP",
+      "linked_defects": [],
+      "remediation_plan": "Create independent functional fixtures and observable SUT outcomes for all 17 controls; preserve semantic verdicts separately and do not infer functional PASS.",
+      "regression_test_or_oracle": "Add a deterministic case-specific regression and independent expected-result review; exact test ID and command must be recorded before closure.",
+      "evidence_refs": [
+        {
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "ncves отчеты/аудитор-для-инженера/reports/20261222T154500Z-023_NCVES_LEVEL4_249_CASE_INDEPENDENT_AUDIT.md",
+          "blob_sha": "eea8994291aeda05f81fd8ebc72f9ee1a0d74264",
+          "report_id": "NCVES-AUDIT-023"
+        }
+      ],
+      "owner_or_authority": "Engineering may prepare and execute; Auditor independently verifies.",
+      "status_history": [
+        {
+          "timestamp_utc": "2026-12-22T15:36:21.063Z",
+          "status": "OPEN",
+          "source": "NCVES-AUDIT-023"
+        }
+      ],
+      "closure_criteria": [
+        "Exact source and fixture identities bound to candidate SHA.",
+        "Raw execution logs and artifact SHA-256 retained.",
+        "Regression passes on exact candidate SHA.",
+        "Independent Auditor confirms the finding is resolved where independent confirmation is required.",
+        "No Level-4 or Owner acceptance inferred from engineering CI."
+      ],
+      "closure_authority": "Independent Auditor; Owner additionally required for normative or governance decisions."
+    },
+    {
+      "defect_id": "NCVES-ENG-DEF-0005",
+      "source_report_finding_id": "AUD-023-005",
+      "record_classification": "AUDIT_REMEDIATION_GAP",
+      "first_seen_utc": "2026-12-22T15:36:21.063Z",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "title": "No complete valid positive Phase/Gate execution path",
+      "source_requirement_or_contract": "Frozen Master Test Register v0.3.2 and source bindings cited in NCVES-AUDIT-023; no normative source is modified.",
+      "affected_test_ids": [
+        "NCVES-RM-PHASE-00",
+        "NCVES-RM-PHASE-01",
+        "NCVES-RM-PHASE-02",
+        "NCVES-RM-PHASE-03",
+        "NCVES-RM-PHASE-04",
+        "NCVES-RM-PHASE-05",
+        "NCVES-RM-PHASE-06",
+        "NCVES-RM-PHASE-07",
+        "NCVES-RM-PHASE-08",
+        "NCVES-RM-PHASE-09",
+        "NCVES-RM-PHASE-10",
+        "NCVES-RM-PHASE-11",
+        "NCVES-RM-PHASE-12",
+        "NCVES-RM-PHASE-13",
+        "NCVES-RM-GATE-01",
+        "NCVES-RM-GATE-02",
+        "NCVES-RM-GATE-03",
+        "NCVES-RM-GATE-04",
+        "NCVES-RM-GATE-05",
+        "NCVES-RM-GATE-06",
+        "NCVES-RM-GATE-07",
+        "NCVES-RM-GATE-08",
+        "NCVES-RM-GATE-09",
+        "NCVES-RM-GATE-10",
+        "NCVES-RM-GATE-11",
+        "NCVES-RM-GATE-12"
+      ],
+      "affected_files": [
+        "ncves/roadmap-rev03/fixtures/phases/",
+        "ncves/roadmap-rev03/fixtures/gates/",
+        "ncves/roadmap-rev03/test_level4_acceptance_gate.py"
+      ],
+      "first_known_commit_sha": "7845a46b05cee520ce6f705521a86ad4abd0dde9",
+      "current_reconciliation_baseline_sha": "4647da9a781d3d350e11ab8cb7660f3b16a2ee4e",
+      "reproduction": {
+        "report": {
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "ncves отчеты/аудитор-для-инженера/reports/20261222T154500Z-023_NCVES_LEVEL4_249_CASE_INDEPENDENT_AUDIT.md",
+          "blob_sha": "eea8994291aeda05f81fd8ebc72f9ee1a0d74264",
+          "report_id": "NCVES-AUDIT-023"
+        },
+        "observed_in_audit_target_sha": "7845a46b05cee520ce6f705521a86ad4abd0dde9",
+        "observed_result": "All 14 PHASE and 12 GATE PASS verdicts are limited to synthetic fail-closed negative-path scenarios; no full valid positive path was observed."
+      },
+      "expected_behavior": "At least one valid positive scenario must prove a complete phase/gate path with exact source, owner decision, outputs, mandatory tests and independent review.",
+      "actual_behavior": "All 14 PHASE and 12 GATE PASS verdicts are limited to synthetic fail-closed negative-path scenarios; no full valid positive path was observed.",
+      "root_cause": "Confirmed test-scope gap; current scenarios prove rejection of incomplete evidence, not successful valid completion.",
+      "root_cause_confidence": "CONFIRMED_EVIDENCE_GAP",
+      "linked_defects": [],
+      "remediation_plan": "Add a valid positive fixture path with real bound source, owner authority, output evidence, mandatory tests and independent review evidence; retain negative paths.",
+      "regression_test_or_oracle": "Add a deterministic case-specific regression and independent expected-result review; exact test ID and command must be recorded before closure.",
+      "evidence_refs": [
+        {
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "ncves отчеты/аудитор-для-инженера/reports/20261222T154500Z-023_NCVES_LEVEL4_249_CASE_INDEPENDENT_AUDIT.md",
+          "blob_sha": "eea8994291aeda05f81fd8ebc72f9ee1a0d74264",
+          "report_id": "NCVES-AUDIT-023"
+        }
+      ],
+      "owner_or_authority": "Engineering remediation; Auditor confirms.",
+      "status_history": [
+        {
+          "timestamp_utc": "2026-12-22T15:36:21.063Z",
+          "status": "OPEN",
+          "source": "NCVES-AUDIT-023"
+        }
+      ],
+      "closure_criteria": [
+        "Exact source and fixture identities bound to candidate SHA.",
+        "Raw execution logs and artifact SHA-256 retained.",
+        "Regression passes on exact candidate SHA.",
+        "Independent Auditor confirms the finding is resolved where independent confirmation is required.",
+        "No Level-4 or Owner acceptance inferred from engineering CI."
+      ],
+      "closure_authority": "Independent Auditor; Owner additionally required for normative or governance decisions."
+    },
+    {
+      "defect_id": "NCVES-ENG-DEF-0006",
+      "source_report_finding_id": "AUD-023-006",
+      "record_classification": "AUDIT_REMEDIATION_GAP",
+      "first_seen_utc": "2026-12-22T15:36:21.063Z",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "title": "AC-018 baseline-manifest and AC-022 pilot-contract methods were not executed",
+      "source_requirement_or_contract": "Frozen Master Test Register v0.3.2 and source bindings cited in NCVES-AUDIT-023; no normative source is modified.",
+      "affected_test_ids": [
+        "NCVES-RM-AC-018",
+        "NCVES-RM-AC-022"
+      ],
+      "affected_files": [
+        "fixtures/acceptance/NCGS-AC-018/",
+        "fixtures/acceptance/NCGS-AC-022/",
+        "ncves/roadmap-rev03/functional_runner.py"
+      ],
+      "first_known_commit_sha": "7845a46b05cee520ce6f705521a86ad4abd0dde9",
+      "current_reconciliation_baseline_sha": "4647da9a781d3d350e11ab8cb7660f3b16a2ee4e",
+      "reproduction": {
+        "report": {
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "ncves отчеты/аудитор-для-инженера/reports/20261222T154500Z-023_NCVES_LEVEL4_249_CASE_INDEPENDENT_AUDIT.md",
+          "blob_sha": "eea8994291aeda05f81fd8ebc72f9ee1a0d74264",
+          "report_id": "NCVES-AUDIT-023"
+        },
+        "observed_in_audit_target_sha": "7845a46b05cee520ce6f705521a86ad4abd0dde9",
+        "observed_result": "No method_results captured for either case; baseline-manifest test and two-pilot-contract validation were not executed."
+      },
+      "expected_behavior": "AC-018 must produce a deterministic validated baseline manifest; AC-022 must validate at least two authorized pilot contracts across metadata, graph, lifecycle, evidence and baseline.",
+      "actual_behavior": "No method_results captured for either case; baseline-manifest test and two-pilot-contract validation were not executed.",
+      "root_cause": "Confirmed missing method results; implementation root cause remains undetermined.",
+      "root_cause_confidence": "CONFIRMED_EVIDENCE_GAP",
+      "linked_defects": [],
+      "remediation_plan": "Implement or bind the exact methods, create valid/invalid/boundary fixtures, execute both cases, retain raw outputs and independently review expected results.",
+      "regression_test_or_oracle": "Add a deterministic case-specific regression and independent expected-result review; exact test ID and command must be recorded before closure.",
+      "evidence_refs": [
+        {
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "ncves отчеты/аудитор-для-инженера/reports/20261222T154500Z-023_NCVES_LEVEL4_249_CASE_INDEPENDENT_AUDIT.md",
+          "blob_sha": "eea8994291aeda05f81fd8ebc72f9ee1a0d74264",
+          "report_id": "NCVES-AUDIT-023"
+        }
+      ],
+      "owner_or_authority": "Engineering remediation; Auditor confirms.",
+      "status_history": [
+        {
+          "timestamp_utc": "2026-12-22T15:36:21.063Z",
+          "status": "OPEN",
+          "source": "NCVES-AUDIT-023"
+        }
+      ],
+      "closure_criteria": [
+        "Exact source and fixture identities bound to candidate SHA.",
+        "Raw execution logs and artifact SHA-256 retained.",
+        "Regression passes on exact candidate SHA.",
+        "Independent Auditor confirms the finding is resolved where independent confirmation is required.",
+        "No Level-4 or Owner acceptance inferred from engineering CI."
+      ],
+      "closure_authority": "Independent Auditor; Owner additionally required for normative or governance decisions."
+    },
+    {
+      "defect_id": "NCVES-ENG-DEF-0007",
+      "source_report_finding_id": "AUD-023-007",
+      "record_classification": "AUDIT_REMEDIATION_GAP",
+      "first_seen_utc": "2026-12-22T15:36:21.063Z",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "title": "FINDING-001..010 lack unique source-to-correction traceability",
+      "source_requirement_or_contract": "Frozen Master Test Register v0.3.2 and source bindings cited in NCVES-AUDIT-023; no normative source is modified.",
+      "affected_test_ids": [
+        "NCVES-RM-FINDING-001",
+        "NCVES-RM-FINDING-002",
+        "NCVES-RM-FINDING-003",
+        "NCVES-RM-FINDING-004",
+        "NCVES-RM-FINDING-005",
+        "NCVES-RM-FINDING-006",
+        "NCVES-RM-FINDING-007",
+        "NCVES-RM-FINDING-008",
+        "NCVES-RM-FINDING-009",
+        "NCVES-RM-FINDING-010"
+      ],
+      "affected_files": [
+        "ncves/roadmap-rev03/NCVES_REV03_FINDINGS_CORRECTION_REGISTER_v0.2.json",
+        "ncves/roadmap-rev03/sources/",
+        "ncves/roadmap-rev03/fixtures/findings/"
+      ],
+      "first_known_commit_sha": "7845a46b05cee520ce6f705521a86ad4abd0dde9",
+      "current_reconciliation_baseline_sha": "4647da9a781d3d350e11ab8cb7660f3b16a2ee4e",
+      "reproduction": {
+        "report": {
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "ncves отчеты/аудитор-для-инженера/reports/20261222T154500Z-023_NCVES_LEVEL4_249_CASE_INDEPENDENT_AUDIT.md",
+          "blob_sha": "eea8994291aeda05f81fd8ebc72f9ee1a0d74264",
+          "report_id": "NCVES-AUDIT-023"
+        },
+        "observed_in_audit_target_sha": "7845a46b05cee520ce6f705521a86ad4abd0dde9",
+        "observed_result": "FINDING-001..008 have no unique correction-register mapping; FINDING-009..010 have no exact excerpt in the pinned Rev0.3 roadmap."
+      },
+      "expected_behavior": "Each finding must have an exact pinned source excerpt, unique correction mapping, evidence-bound disposition and no false closure.",
+      "actual_behavior": "FINDING-001..008 have no unique correction-register mapping; FINDING-009..010 have no exact excerpt in the pinned Rev0.3 roadmap.",
+      "root_cause": "Confirmed traceability gap; root cause of missing mappings is not yet established.",
+      "root_cause_confidence": "CONFIRMED_EVIDENCE_GAP",
+      "linked_defects": [],
+      "remediation_plan": "Create one-to-one mapping for all ten findings; recover exact source excerpts for 009/010 or preserve INDETERMINATE; do not reuse one correction list for multiple findings.",
+      "regression_test_or_oracle": "Add a deterministic case-specific regression and independent expected-result review; exact test ID and command must be recorded before closure.",
+      "evidence_refs": [
+        {
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "ncves отчеты/аудитор-для-инженера/reports/20261222T154500Z-023_NCVES_LEVEL4_249_CASE_INDEPENDENT_AUDIT.md",
+          "blob_sha": "eea8994291aeda05f81fd8ebc72f9ee1a0d74264",
+          "report_id": "NCVES-AUDIT-023"
+        }
+      ],
+      "owner_or_authority": "Engineering remediation; Auditor confirms.",
+      "status_history": [
+        {
+          "timestamp_utc": "2026-12-22T15:36:21.063Z",
+          "status": "OPEN",
+          "source": "NCVES-AUDIT-023"
+        }
+      ],
+      "closure_criteria": [
+        "Exact source and fixture identities bound to candidate SHA.",
+        "Raw execution logs and artifact SHA-256 retained.",
+        "Regression passes on exact candidate SHA.",
+        "Independent Auditor confirms the finding is resolved where independent confirmation is required.",
+        "No Level-4 or Owner acceptance inferred from engineering CI."
+      ],
+      "closure_authority": "Independent Auditor; Owner additionally required for normative or governance decisions."
+    },
+    {
+      "defect_id": "NCVES-ENG-DEF-0008",
+      "source_report_finding_id": "AUD-023-008",
+      "record_classification": "AUDIT_REMEDIATION_GAP",
+      "first_seen_utc": "2026-12-22T15:36:21.063Z",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "title": "COMP-020 component extraction boundary includes remaining mandate text",
+      "source_requirement_or_contract": "Frozen Master Test Register v0.3.2 and source bindings cited in NCVES-AUDIT-023; no normative source is modified.",
+      "affected_test_ids": [
+        "NCVES-RM-COMP-020"
+      ],
+      "affected_files": [
+        "ncves/roadmap-rev03/fixtures/components/NCVES-020/",
+        "ncves/NCVES_Architecture_Mandate_v2.2.md",
+        "Documents/Prompts/002_NCVES.md"
+      ],
+      "first_known_commit_sha": "7845a46b05cee520ce6f705521a86ad4abd0dde9",
+      "current_reconciliation_baseline_sha": "4647da9a781d3d350e11ab8cb7660f3b16a2ee4e",
+      "reproduction": {
+        "report": {
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "ncves отчеты/аудитор-для-инженера/reports/20261222T154500Z-023_NCVES_LEVEL4_249_CASE_INDEPENDENT_AUDIT.md",
+          "blob_sha": "eea8994291aeda05f81fd8ebc72f9ee1a0d74264",
+          "report_id": "NCVES-AUDIT-023"
+        },
+        "observed_in_audit_target_sha": "7845a46b05cee520ce6f705521a86ad4abd0dde9",
+        "observed_result": "Two mandate namespaces are retained, but COMP-020 extraction includes the remainder of mandate text; its boundary is not independently delimited."
+      },
+      "expected_behavior": "Each component definition must be complete within its versioned mandate namespace with an exact boundary and no guessed cross-version merge.",
+      "actual_behavior": "Two mandate namespaces are retained, but COMP-020 extraction includes the remainder of mandate text; its boundary is not independently delimited.",
+      "root_cause": "Confirmed extraction-boundary defect; exact parser/source root cause remains to be established.",
+      "root_cause_confidence": "CONFIRMED_EVIDENCE_GAP",
+      "linked_defects": [],
+      "remediation_plan": "Define explicit start/end boundaries for each mandate version; retain version-qualified namespaces; add collision and trailing-text regression fixtures.",
+      "regression_test_or_oracle": "Add a deterministic case-specific regression and independent expected-result review; exact test ID and command must be recorded before closure.",
+      "evidence_refs": [
+        {
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "ncves отчеты/аудитор-для-инженера/reports/20261222T154500Z-023_NCVES_LEVEL4_249_CASE_INDEPENDENT_AUDIT.md",
+          "blob_sha": "eea8994291aeda05f81fd8ebc72f9ee1a0d74264",
+          "report_id": "NCVES-AUDIT-023"
+        }
+      ],
+      "owner_or_authority": "Engineering remediation; Auditor confirms.",
+      "status_history": [
+        {
+          "timestamp_utc": "2026-12-22T15:36:21.063Z",
+          "status": "OPEN",
+          "source": "NCVES-AUDIT-023"
+        }
+      ],
+      "closure_criteria": [
+        "Exact source and fixture identities bound to candidate SHA.",
+        "Raw execution logs and artifact SHA-256 retained.",
+        "Regression passes on exact candidate SHA.",
+        "Independent Auditor confirms the finding is resolved where independent confirmation is required.",
+        "No Level-4 or Owner acceptance inferred from engineering CI."
+      ],
+      "closure_authority": "Independent Auditor; Owner additionally required for normative or governance decisions."
+    },
+    {
+      "defect_id": "NCVES-ENG-DEF-0009",
+      "source_report_finding_id": "AUD-023-009",
+      "record_classification": "AUDIT_REMEDIATION_GAP",
+      "first_seen_utc": "2026-12-22T15:36:21.063Z",
+      "severity": "HIGH",
+      "status": "BLOCKED",
+      "title": "DEP-03 stage execution results are absent from the audited evidence",
+      "source_requirement_or_contract": "Frozen Master Test Register v0.3.2 and source bindings cited in NCVES-AUDIT-023; no normative source is modified.",
+      "affected_test_ids": [
+        "NCVES-RM-DEP-03"
+      ],
+      "affected_files": [
+        "ncves/roadmap-rev03/fixtures/dependencies/NCVES-RM-DEP-03.json",
+        "ncves/roadmap-rev03/functional_runner.py"
+      ],
+      "first_known_commit_sha": "7845a46b05cee520ce6f705521a86ad4abd0dde9",
+      "current_reconciliation_baseline_sha": "4647da9a781d3d350e11ab8cb7660f3b16a2ee4e",
+      "reproduction": {
+        "report": {
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "ncves отчеты/аудитор-для-инженера/reports/20261222T154500Z-023_NCVES_LEVEL4_249_CASE_INDEPENDENT_AUDIT.md",
+          "blob_sha": "eea8994291aeda05f81fd8ebc72f9ee1a0d74264",
+          "report_id": "NCVES-AUDIT-023"
+        },
+        "observed_in_audit_target_sha": "7845a46b05cee520ce6f705521a86ad4abd0dde9",
+        "observed_result": "Strict A→B and optional INFORMS B→A; strict SCC empty; metadata/provenance pass; stage_execution_results is empty."
+      },
+      "expected_behavior": "DEP-03 must retain stage_execution_results, raw dependency paths, exact provenance and reproducible stage-level outputs.",
+      "actual_behavior": "Strict A→B and optional INFORMS B→A; strict SCC empty; metadata/provenance pass; stage_execution_results is empty.",
+      "root_cause": "Confirmed evidence gap; separate remediation exists on PR #226 but is not integrated into target PR #214.",
+      "root_cause_confidence": "CONFIRMED_EVIDENCE_GAP",
+      "linked_defects": [],
+      "remediation_plan": "Review PR #226 remediation as reference; reproduce the stage execution and read-back on the authorized PR #214 branch; do not cherry-pick or claim closure without exact-SHA retest.",
+      "regression_test_or_oracle": "Add a deterministic case-specific regression and independent expected-result review; exact test ID and command must be recorded before closure.",
+      "evidence_refs": [
+        {
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "ncves отчеты/аудитор-для-инженера/reports/20261222T154500Z-023_NCVES_LEVEL4_249_CASE_INDEPENDENT_AUDIT.md",
+          "blob_sha": "eea8994291aeda05f81fd8ebc72f9ee1a0d74264",
+          "report_id": "NCVES-AUDIT-023"
+        }
+      ],
+      "owner_or_authority": "Engineering remediation; Auditor confirms.",
+      "status_history": [
+        {
+          "timestamp_utc": "2026-12-22T15:36:21.063Z",
+          "status": "BLOCKED",
+          "source": "NCVES-AUDIT-023"
+        }
+      ],
+      "closure_criteria": [
+        "Exact source and fixture identities bound to candidate SHA.",
+        "Raw execution logs and artifact SHA-256 retained.",
+        "Regression passes on exact candidate SHA.",
+        "Independent Auditor confirms the finding is resolved where independent confirmation is required.",
+        "No Level-4 or Owner acceptance inferred from engineering CI."
+      ],
+      "closure_authority": "Independent Auditor; Owner additionally required for normative or governance decisions."
+    },
+    {
+      "defect_id": "NCVES-ENG-DEF-0010",
+      "source_report_finding_id": "NCVES-RM-GOV-001",
+      "record_classification": "AUDIT_REMEDIATION_GAP",
+      "first_seen_utc": "2026-12-22T15:36:21.063Z",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "title": "GOV-001 successor register identity and read-back are not established",
+      "source_requirement_or_contract": "Frozen Master Test Register v0.3.2 and source bindings cited in NCVES-AUDIT-023; no normative source is modified.",
+      "affected_test_ids": [
+        "NCVES-RM-GOV-001"
+      ],
+      "affected_files": [
+        "ncves/roadmap-rev03/fixtures/governance/post-freeze-change-request/",
+        "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json"
+      ],
+      "first_known_commit_sha": "7845a46b05cee520ce6f705521a86ad4abd0dde9",
+      "current_reconciliation_baseline_sha": "4647da9a781d3d350e11ab8cb7660f3b16a2ee4e",
+      "reproduction": {
+        "report": {
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "ncves отчеты/аудитор-для-инженера/reports/20261222T154500Z-023_NCVES_LEVEL4_249_CASE_INDEPENDENT_AUDIT.md",
+          "blob_sha": "eea8994291aeda05f81fd8ebc72f9ee1a0d74264",
+          "report_id": "NCVES-AUDIT-023"
+        },
+        "observed_in_audit_target_sha": "7845a46b05cee520ce6f705521a86ad4abd0dde9",
+        "observed_result": "Delegated authority record observed; owner CR acceptance false; distinct successor-register blob/identity read-back not established."
+      },
+      "expected_behavior": "A post-freeze change must bind a distinct successor register revision with exact ID, blob SHA, read-back and authority record while preserving the frozen register.",
+      "actual_behavior": "Delegated authority record observed; owner CR acceptance false; distinct successor-register blob/identity read-back not established.",
+      "root_cause": "Confirmed evidence gap; no authorized successor identity is established.",
+      "root_cause_confidence": "CONFIRMED_EVIDENCE_GAP",
+      "linked_defects": [],
+      "remediation_plan": "Provide exact successor-register ID, blob SHA, read-back and owner authority record; do not alter Frozen Register v0.3.2.",
+      "regression_test_or_oracle": "Add a deterministic case-specific regression and independent expected-result review; exact test ID and command must be recorded before closure.",
+      "evidence_refs": [
+        {
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "ncves отчеты/аудитор-для-инженера/reports/20261222T154500Z-023_NCVES_LEVEL4_249_CASE_INDEPENDENT_AUDIT.md",
+          "blob_sha": "eea8994291aeda05f81fd8ebc72f9ee1a0d74264",
+          "report_id": "NCVES-AUDIT-023"
+        }
+      ],
+      "owner_or_authority": "Owner decision and Auditor confirmation required.",
+      "status_history": [
+        {
+          "timestamp_utc": "2026-12-22T15:36:21.063Z",
+          "status": "OPEN",
+          "source": "NCVES-AUDIT-023"
+        }
+      ],
+      "closure_criteria": [
+        "Exact source and fixture identities bound to candidate SHA.",
+        "Raw execution logs and artifact SHA-256 retained.",
+        "Regression passes on exact candidate SHA.",
+        "Independent Auditor confirms the finding is resolved where independent confirmation is required.",
+        "No Level-4 or Owner acceptance inferred from engineering CI."
+      ],
+      "closure_authority": "Independent Auditor; Owner additionally required for normative or governance decisions."
+    },
+    {
+      "defect_id": "NCVES-ENG-DEF-0011",
+      "source_report_finding_id": "NCVES-RM-GOV-003",
+      "record_classification": "AUDIT_REMEDIATION_GAP",
+      "first_seen_utc": "2026-12-22T15:36:21.063Z",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "title": "GOV-003 lacks raw dependency paths and independently reproducible traversal",
+      "source_requirement_or_contract": "Frozen Master Test Register v0.3.2 and source bindings cited in NCVES-AUDIT-023; no normative source is modified.",
+      "affected_test_ids": [
+        "NCVES-RM-GOV-003"
+      ],
+      "affected_files": [
+        "ncves/roadmap-rev03/fixtures/governance/blocked-work-isolation/",
+        "ncves/engine/dependency_graph.py",
+        "ncves/engine/dependency_store.py"
+      ],
+      "first_known_commit_sha": "7845a46b05cee520ce6f705521a86ad4abd0dde9",
+      "current_reconciliation_baseline_sha": "4647da9a781d3d350e11ab8cb7660f3b16a2ee4e",
+      "reproduction": {
+        "report": {
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "ncves отчеты/аудитор-для-инженера/reports/20261222T154500Z-023_NCVES_LEVEL4_249_CASE_INDEPENDENT_AUDIT.md",
+          "blob_sha": "eea8994291aeda05f81fd8ebc72f9ee1a0d74264",
+          "report_id": "NCVES-AUDIT-023"
+        },
+        "observed_in_audit_target_sha": "7845a46b05cee520ce6f705521a86ad4abd0dde9",
+        "observed_result": "Affected scope A/B/C and D remains executable, but raw dependency paths and actual independent traversal are absent."
+      },
+      "expected_behavior": "Only blocked nodes and true dependants should be suspended; unrelated authorized checks must continue, supported by raw graph paths and independent traversal.",
+      "actual_behavior": "Affected scope A/B/C and D remains executable, but raw dependency paths and actual independent traversal are absent.",
+      "root_cause": "Confirmed evidence gap; graph implementation root cause not yet established.",
+      "root_cause_confidence": "CONFIRMED_EVIDENCE_GAP",
+      "linked_defects": [],
+      "remediation_plan": "Retain raw dependency edges and paths; provide a reproducible transitive-closure result and independent oracle comparison; distinguish synthetic graph fixtures from production persistence.",
+      "regression_test_or_oracle": "Add a deterministic case-specific regression and independent expected-result review; exact test ID and command must be recorded before closure.",
+      "evidence_refs": [
+        {
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "ncves отчеты/аудитор-для-инженера/reports/20261222T154500Z-023_NCVES_LEVEL4_249_CASE_INDEPENDENT_AUDIT.md",
+          "blob_sha": "eea8994291aeda05f81fd8ebc72f9ee1a0d74264",
+          "report_id": "NCVES-AUDIT-023"
+        }
+      ],
+      "owner_or_authority": "Engineering remediation; Auditor confirms.",
+      "status_history": [
+        {
+          "timestamp_utc": "2026-12-22T15:36:21.063Z",
+          "status": "OPEN",
+          "source": "NCVES-AUDIT-023"
+        }
+      ],
+      "closure_criteria": [
+        "Exact source and fixture identities bound to candidate SHA.",
+        "Raw execution logs and artifact SHA-256 retained.",
+        "Regression passes on exact candidate SHA.",
+        "Independent Auditor confirms the finding is resolved where independent confirmation is required.",
+        "No Level-4 or Owner acceptance inferred from engineering CI."
+      ],
+      "closure_authority": "Independent Auditor; Owner additionally required for normative or governance decisions."
+    },
+    {
+      "defect_id": "NCVES-ENG-DEF-0012",
+      "source_report_finding_id": "AUD-023-010",
+      "record_classification": "AUDIT_REMEDIATION_GAP",
+      "first_seen_utc": "2026-12-22T15:36:21.063Z",
+      "severity": "HIGH",
+      "status": "BLOCKED",
+      "title": "Conversation archive continuity cannot be independently recovered from available branch evidence",
+      "source_requirement_or_contract": "Frozen Master Test Register v0.3.2 and source bindings cited in NCVES-AUDIT-023; no normative source is modified.",
+      "affected_test_ids": [],
+      "affected_files": [
+        "conversation-archive/bootstrap",
+        "conversation-record schema"
+      ],
+      "first_known_commit_sha": "7845a46b05cee520ce6f705521a86ad4abd0dde9",
+      "current_reconciliation_baseline_sha": "4647da9a781d3d350e11ab8cb7660f3b16a2ee4e",
+      "reproduction": {
+        "report": {
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "ncves отчеты/аудитор-для-инженера/reports/20261222T154500Z-023_NCVES_LEVEL4_249_CASE_INDEPENDENT_AUDIT.md",
+          "blob_sha": "eea8994291aeda05f81fd8ebc72f9ee1a0d74264",
+          "report_id": "NCVES-AUDIT-023"
+        },
+        "observed_in_audit_target_sha": "7845a46b05cee520ce6f705521a86ad4abd0dde9",
+        "observed_result": "Archive branch and schema were located, but latest index/record could not be recovered; no archive write was attempted."
+      },
+      "expected_behavior": "Auditor must be able to read the archive branch head/tree/index and recover complete raw transcript records without paraphrase.",
+      "actual_behavior": "Archive branch and schema were located, but latest index/record could not be recovered; no archive write was attempted.",
+      "root_cause": "Confirmed access/evidence limitation; underlying branch enumeration limitation remains undetermined.",
+      "root_cause_confidence": "CONFIRMED_EVIDENCE_GAP",
+      "linked_defects": [],
+      "remediation_plan": "Provide read-only branch-head/tree/index access and recover the exact append-only archive index and transcript records; preserve raw transcript fidelity.",
+      "regression_test_or_oracle": "Add a deterministic case-specific regression and independent expected-result review; exact test ID and command must be recorded before closure.",
+      "evidence_refs": [
+        {
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "ncves отчеты/аудитор-для-инженера/reports/20261222T154500Z-023_NCVES_LEVEL4_249_CASE_INDEPENDENT_AUDIT.md",
+          "blob_sha": "eea8994291aeda05f81fd8ebc72f9ee1a0d74264",
+          "report_id": "NCVES-AUDIT-023"
+        }
+      ],
+      "owner_or_authority": "Engineering/connector access owner; Auditor independently confirms.",
+      "status_history": [
+        {
+          "timestamp_utc": "2026-12-22T15:36:21.063Z",
+          "status": "BLOCKED",
+          "source": "NCVES-AUDIT-023"
+        }
+      ],
+      "closure_criteria": [
+        "Exact source and fixture identities bound to candidate SHA.",
+        "Raw execution logs and artifact SHA-256 retained.",
+        "Regression passes on exact candidate SHA.",
+        "Independent Auditor confirms the finding is resolved where independent confirmation is required.",
+        "No Level-4 or Owner acceptance inferred from engineering CI."
+      ],
+      "closure_authority": "Independent Auditor; Owner additionally required for normative or governance decisions."
+    },
+    {
+      "defect_id": "NCVES-ENG-DEF-0013",
+      "source_report_finding_id": "AUD-023-002",
+      "record_classification": "AUDIT_REMEDIATION_GAP",
+      "first_seen_utc": "2026-12-22T15:36:21.063Z",
+      "severity": "HIGH",
+      "status": "BLOCKED",
+      "title": "Production Auditor Trust Root is not provisioned",
+      "source_requirement_or_contract": "Frozen Master Test Register v0.3.2 and source bindings cited in NCVES-AUDIT-023; no normative source is modified.",
+      "affected_test_ids": [],
+      "affected_files": [
+        "ncves/roadmap-rev03/NCVES_REV03_LEVEL4_AUDITOR_TRUST_PROVISIONING_v0.1.md"
+      ],
+      "first_known_commit_sha": "7845a46b05cee520ce6f705521a86ad4abd0dde9",
+      "current_reconciliation_baseline_sha": "4647da9a781d3d350e11ab8cb7660f3b16a2ee4e",
+      "reproduction": {
+        "report": {
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "ncves отчеты/аудитор-для-инженера/reports/20261222T154500Z-023_NCVES_LEVEL4_249_CASE_INDEPENDENT_AUDIT.md",
+          "blob_sha": "eea8994291aeda05f81fd8ebc72f9ee1a0d74264",
+          "report_id": "NCVES-AUDIT-023"
+        },
+        "observed_in_audit_target_sha": "7845a46b05cee520ce6f705521a86ad4abd0dde9",
+        "observed_result": "Trust provisioning candidate is not production-provisioned; unit-test keys and report hashes do not authenticate Auditor identity."
+      },
+      "expected_behavior": "Auditor identity and signed reports must be verifiable against an owner-authorized external trust root with key custody, rotation and revocation.",
+      "actual_behavior": "Trust provisioning candidate is not production-provisioned; unit-test keys and report hashes do not authenticate Auditor identity.",
+      "root_cause": "Confirmed governance blocker; private-key custody and external trust-root authority have not been provisioned.",
+      "root_cause_confidence": "OWNER_AUTHORITY_BLOCKER",
+      "linked_defects": [],
+      "remediation_plan": "Owner appoints an independent custodian; provision Auditor private key outside Engineering checkout/CI, publish public key and digest in protected external trust root, configure append-only registry and ACLs. Engineering must not generate or hold the Auditor private key.",
+      "regression_test_or_oracle": "Add a deterministic case-specific regression and independent expected-result review; exact test ID and command must be recorded before closure.",
+      "evidence_refs": [
+        {
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "ncves отчеты/аудитор-для-инженера/reports/20261222T154500Z-023_NCVES_LEVEL4_249_CASE_INDEPENDENT_AUDIT.md",
+          "blob_sha": "eea8994291aeda05f81fd8ebc72f9ee1a0d74264",
+          "report_id": "NCVES-AUDIT-023"
+        }
+      ],
+      "owner_or_authority": "Owner-authorized independent custodian; not Engineering alone.",
+      "status_history": [
+        {
+          "timestamp_utc": "2026-12-22T15:36:21.063Z",
+          "status": "BLOCKED",
+          "source": "NCVES-AUDIT-023"
+        }
+      ],
+      "closure_criteria": [
+        "Exact source and fixture identities bound to candidate SHA.",
+        "Raw execution logs and artifact SHA-256 retained.",
+        "Regression passes on exact candidate SHA.",
+        "Independent Auditor confirms the finding is resolved where independent confirmation is required.",
+        "No Level-4 or Owner acceptance inferred from engineering CI."
+      ],
+      "closure_authority": "Independent Auditor; Owner additionally required for normative or governance decisions."
+    }
+  ],
+  "correction_notes": [
+    {
+      "correction_id": "NCVES-ENG-DEF-REGISTER-CORR-001",
+      "corrected_fields": [
+        "NCVES-ENG-DEF-0010.source_report_finding_id",
+        "NCVES-ENG-DEF-0011.source_report_finding_id"
+      ],
+      "reason": "The two GOV case-level findings are individual case verdicts in AUDIT-023, not top-level audit finding AUD-023-007. Their source references now point to the exact case IDs NCVES-RM-GOV-001 and NCVES-RM-GOV-003.",
+      "historical_record": "v0.3 remains immutable and retains the original metadata.",
+      "evidence_ref": {
+        "report_id": "NCVES-AUDIT-023",
+        "blob_sha": "eea8994291aeda05f81fd8ebc72f9ee1a0d74264"
+      }
+    }
+  ]
+}
