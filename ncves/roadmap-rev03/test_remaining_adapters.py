@@ -364,7 +364,7 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
    self.assertEqual({x["case_id"]:x["expected_decision"] for x in scenarios},DEP03_STAGE_EXPECTED_DECISIONS)
    observation=observe_remaining({"test_id":"NCVES-RM-DEP-03"},fixture)
    self.assertEqual(observation["dep03_provenance_validation"],"PASS")
-   self.assertEqual(len(observation["stage_execution_results"]),14)
+   self.assertEqual(len(observation["stage_execution_results"]),16)
    outcomes={x["case_id"]:x["actual"] for x in observation["stage_execution_results"]}
    self.assertEqual(outcomes["valid-a-b"]["decision"],"PASS")
    self.assertEqual(outcomes["valid-a-b"]["completed_order"],["A","B"])
@@ -379,6 +379,8 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
    self.assertEqual(outcomes["a-output-readback-corruption"]["decision"],"FAIL")
    self.assertEqual(outcomes["b-output-readback-corruption"]["decision"],"FAIL")
    self.assertEqual(outcomes["repeated-b-stage"]["decision"],"FAIL")
+   self.assertEqual(outcomes["b-source-identity-missing"]["decision"],"BLOCKED")
+   self.assertEqual(outcomes["b-source-revision-mismatch"]["decision"],"FAIL")
    with self.assertRaises(ValueError):
     validate_dep03_stage_scenarios(scenarios[:-1])
    tampered=json.loads(json.dumps(fixture))
