@@ -15,17 +15,24 @@ EXPECTED_MANIFEST_COMPATIBILITY_POLICY = {
     "policy_id": "NCVES-MANIFEST-COMPAT-001",
     "legacy_manifests": "HISTORICAL_ONLY_NO_CURRENT_EXECUTION_OR_ACCEPTANCE",
     "missing_dep01_execution_scope": "REJECT_FAIL_CLOSED",
+    "missing_ncgs_structural_execution_scope": "REJECT_FAIL_CLOSED",
     "scope_note_inference": "PROHIBITED",
 }
 DEP01_EXECUTION_SCOPE = "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"
+STRUCTURAL_NCGS_SCOPE = "STRUCTURAL_NCGS_TRACEABILITY_ONLY"
 
 def validate_execution_scope_binding(test_id: str, binding: dict[str, Any]) -> list[str]:
     errors: list[str] = []
-    expected_scope = DEP01_EXECUTION_SCOPE if test_id == "NCVES-RM-DEP-01" else None
+    if test_id == "NCVES-RM-DEP-01":
+        expected_scope = DEP01_EXECUTION_SCOPE
+    elif re.fullmatch(r"NCVES-RM-NCGS-OBL-\d{4}", test_id) or re.fullmatch(r"NCVES-RM-CG-\d{2}", test_id):
+        expected_scope = STRUCTURAL_NCGS_SCOPE
+    else:
+        expected_scope = None
     if binding.get("execution_scope") != expected_scope:
         errors.append(f"{test_id}: structured execution_scope differs from reviewed case contract")
-    if test_id == "NCVES-RM-DEP-01" and binding.get("execution_class") != "SUT_EXECUTED":
-        errors.append("DEP-01 GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS must remain attached to actual SUT_EXECUTED graph calls")
+    if expected_scope is not None and binding.get("execution_class") != "SUT_EXECUTED":
+        errors.append(f"{test_id}: {expected_scope} must remain attached to actual SUT_EXECUTED calls")
     return errors
 
 def validate_manifest_execution_scope_contract(manifest: dict[str, Any]) -> list[str]:
@@ -201,12 +208,18 @@ def validate_dep01_original_edge_return_boundary(observation: dict[str, Any], fi
     return errors
 
 
+def required_execution_scope_for_replay(test_id: str) -> str | None:
+    if re.fullmatch(r"NCVES-RM-NCGS-OBL-\d{4}", test_id) or re.fullmatch(r"NCVES-RM-CG-\d{2}", test_id):
+        return STRUCTURAL_NCGS_SCOPE
+    return None
+
+
 def expected_observation_projection(test_id: str, expected: dict[str, Any],
                                       execution_scope: str | None) -> dict[str, Any]:
     """Project only direct production returns; adapter calculations are never SUT outputs."""
     if test_id != "NCVES-RM-DEP-01":
-        if execution_scope is not None:
-            raise ValueError("non-DEP-01 case cannot declare DEP-01 execution_scope")
+        if execution_scope != required_execution_scope_for_replay(test_id):
+            raise ValueError("case execution_scope differs from its reviewed structural scope")
         return expected
     if execution_scope != DEP01_EXECUTION_SCOPE:
         raise ValueError("DEP-01 replay requires binding-level GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS")
@@ -413,6 +426,13 @@ def verify(repo_root: Path, report_path: Path, fixture_root: Path, manifest_path
             if case_class in ("CONTROL_OBSERVED", "SOURCE_CAPTURE_ONLY"):
                 if observation.get("semantic_verdict") != "NOT_ISSUED":
                     case_errors.append("non-SUT semantic verdict was improperly promoted")
+            if case_scope == STRUCTURAL_NCGS_SCOPE:
+                if case_class != "SUT_EXECUTED" or row.get("oracle_status") != "NOT_REGISTERED" or row.get("oracle_decision") is not None:
+                    case_errors.append("NCGS structural SUT execution must remain unaccepted by an unregistered Auditor oracle")
+                if observation.get("semantic_verdict") != "NOT_ISSUED":
+                    case_errors.append("NCGS structural SUT execution improperly issued a semantic verdict")
+                if "PENDING_INDEPENDENT_AUDITOR" not in str(observation.get("independent_verification", "")):
+                    case_errors.append("NCGS structural SUT execution is not pending Independent Auditor verification")
         oracle_decision = row.get("oracle_decision")
         if oracle_decision is not None:
             oracle_evaluations += 1

@@ -93,7 +93,7 @@ def build_fixtures(repo_root: Path, fixture_root: Path) -> list[Path]:
     "ncgs_blob_sha": actual["ncgs"],
     "roadmap_blob_sha": actual["roadmap"]
    }
-   materialized.append(write_fixture(output_root,record,payload,"Capture the exact NCGS principle text and roadmap source identity for independent coverage review; no completeness or semantic verdict is created."))
+   materialized.append(write_fixture(output_root,record,payload,"Execute deterministic structural traceability analysis for the exact NCGS principle source and coverage target; completeness and semantic meaning remain reserved for independent Auditor review.","STRUCTURAL_NCGS_TRACEABILITY_ONLY"))
   elif tid.startswith("NCVES-RM-ADV-"):
    entry = locators.get(tid)
    if entry is None:
@@ -135,7 +135,7 @@ def main() -> int:
  parser.add_argument("--fixture-root",default="ncves/roadmap-rev03")
  args=parser.parse_args()
  paths=build_fixtures(Path(args.repo_root),Path(args.fixture_root))
- print(json.dumps({"materialized_fixture_payloads":len(paths),"ncgs_principles":10,"adversarial_locators":17,"classification":"SOURCE_OBSERVATION_ONLY_NO_SEMANTIC_VERDICT"},ensure_ascii=False,indent=2))
+ print(json.dumps({"materialized_fixture_payloads":len(paths),"ncgs_principles":10,"adversarial_locators":17,"classification":"STRUCTURAL_SUT_EXECUTION_NO_SEMANTIC_VERDICT"},ensure_ascii=False,indent=2))
  return 0
 
 if __name__=="__main__":

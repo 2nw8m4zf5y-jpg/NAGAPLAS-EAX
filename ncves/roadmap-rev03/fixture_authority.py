@@ -5,7 +5,7 @@ import argparse, hashlib, json, os, re
 from pathlib import Path
 from typing import Any
 
-SCHEMA_REVISION = "NCVES-FIXTURE-AUTHORITY-0.2"
+SCHEMA_REVISION = "NCVES-FIXTURE-AUTHORITY-0.3"
 EXPECTED_COUNT = 250
 CONTEXT_FIELDS = ("repository", "ref", "ref_name", "commit_sha", "run_id", "run_attempt")
 
@@ -29,6 +29,14 @@ def safe_fixture(root: Path, relative: str) -> Path:
     if not resolved.is_relative_to(root_resolved) or not resolved.is_file():
         raise ValueError(f"fixture missing or outside fixture root: {relative}")
     return resolved
+
+def expected_execution_scope(test_id: str) -> str | None:
+    if test_id == "NCVES-RM-DEP-01":
+        return "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"
+    if re.fullmatch(r"NCVES-RM-NCGS-OBL-\d{4}", test_id) or re.fullmatch(r"NCVES-RM-CG-\d{2}", test_id):
+        return "STRUCTURAL_NCGS_TRACEABILITY_ONLY"
+    return None
+
 
 def build_fixture_authority_manifest(register: dict[str, Any], adapter_manifest: dict[str, Any],
         fixture_root: Path, register_blob_sha: str, adapter_manifest_blob_sha: str,
@@ -56,7 +64,7 @@ def build_fixture_authority_manifest(register: dict[str, Any], adapter_manifest:
     for record in records:
         test_id = record["test_id"]
         binding = binding_by_id[test_id]
-        expected_scope = "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS" if test_id == "NCVES-RM-DEP-01" else None
+        expected_scope = expected_execution_scope(test_id)
         if binding.get("execution_scope") != expected_scope:
             raise ValueError(f"{test_id}: structured execution_scope differs from the reviewed case contract")
         fixture_reference = record.get("fixture")
@@ -86,7 +94,10 @@ def build_fixture_authority_manifest(register: dict[str, Any], adapter_manifest:
             "ref_name": execution_context["ref_name"], "commit_sha": execution_context["commit_sha"],
             "host_run_id": execution_context["run_id"], "run_attempt": execution_context["run_attempt"]},
         "fixture_count": len(fixtures),
-        "execution_scope_counts": {"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS": sum(item["execution_scope"] == "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS" for item in fixtures)},
+        "execution_scope_counts": {
+            scope: sum(item["execution_scope"] == scope for item in fixtures)
+            for scope in sorted({item["execution_scope"] for item in fixtures if item["execution_scope"] is not None})
+        },
         "fixtures": fixtures}
 
 def write_manifest(path: Path, manifest: dict[str, Any]) -> str:
@@ -127,7 +138,7 @@ def validate_fixture_authority_manifest(authority: dict[str, Any], register: dic
         entry = by_id.get(test_id)
         expected_reference = record.get("fixture")
         expected_path = binding_by_id[test_id].get("fixture_path_override", expected_reference)
-        expected_scope = "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS" if test_id == "NCVES-RM-DEP-01" else None
+        expected_scope = expected_execution_scope(test_id)
         if binding_by_id[test_id].get("execution_scope") != expected_scope:
             raise ValueError(f"{test_id}: active manifest execution_scope differs from the reviewed case contract")
         if entry is None or entry.get("fixture_reference") != expected_reference or entry.get("fixture_path") != expected_path:
@@ -136,7 +147,10 @@ def validate_fixture_authority_manifest(authority: dict[str, Any], register: dic
             raise ValueError(f"{test_id}: fixture authority execution_scope differs from active manifest")
         if not re.fullmatch(r"[0-9a-f]{64}", entry.get("fixture_file_sha256", "")):
             raise ValueError(f"{test_id}: fixture authority SHA-256 is malformed")
-    expected_scope_counts = {"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS": sum(binding.get("execution_scope") == "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS" for binding in bindings)}
+    expected_scope_counts = {
+        scope: sum(binding.get("execution_scope") == scope for binding in bindings)
+        for scope in sorted({binding.get("execution_scope") for binding in bindings if binding.get("execution_scope") is not None})
+    }
     if authority.get("execution_scope_counts") != expected_scope_counts:
         raise ValueError("fixture authority execution_scope counts differ from active manifest")
     return by_id

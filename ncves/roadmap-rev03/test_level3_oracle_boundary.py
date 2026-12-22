@@ -4,7 +4,7 @@ from verify_level3_oracle_boundary import (
     EXPECTED_ORACLE_AUTHOR, is_auditor_lifecycle_claim, validate_execution_scope_binding, validate_manifest_execution_scope_contract,
     validate_auditor_evidence_records, validate_control_observation, validate_dep01_observation_provenance,
     validate_engineering_reference_oracle, validate_method_results,
-    validate_source_capture, summarize_oracle_coverage,
+    validate_source_capture, validate_ncgs_structural_sut, summarize_oracle_coverage,
 )
 
 class Level3OracleBoundaryTests(unittest.TestCase):
@@ -71,6 +71,21 @@ class Level3OracleBoundaryTests(unittest.TestCase):
         errors = validate_manifest_execution_scope_contract(manifest)
         self.assertTrue(any("compatibility policy" in error for error in errors))
         self.assertTrue(any("structured execution_scope" in error for error in errors))
+
+    def test_ncgs_structural_sut_scope_is_fail_closed_and_nonsemantic(self):
+        valid = {"execution_class": "SUT_EXECUTED", "observation_type": "SUT_EXECUTION",
+            "execution_scope": "STRUCTURAL_NCGS_TRACEABILITY_ONLY",
+            "observation_scope": "STRUCTURAL_NCGS_TRACEABILITY_ONLY",
+            "independent_oracle": "INDEPENDENT_AUDITOR_REQUIRED",
+            "semantic_verdict": "NOT_ISSUED", "independent_verification": "PENDING_INDEPENDENT_AUDITOR",
+            "functional_analysis": {"decision": "STRUCTURE_VALIDATED_PENDING_SEMANTIC_REVIEW",
+                "validation_errors": [], "semantic_verdict": "NOT_ISSUED",
+                "independent_verification": "PENDING_INDEPENDENT_AUDITOR", "candidate_id": "NCGS-OBL-0001"}}
+        self.assertEqual(validate_ncgs_structural_sut(valid, "NCVES-RM-NCGS-OBL-0001"), [])
+        forged = json.loads(json.dumps(valid)); forged["semantic_verdict"] = "PASS"
+        self.assertTrue(validate_ncgs_structural_sut(forged, "NCVES-RM-NCGS-OBL-0001"))
+        missing_scope = json.loads(json.dumps(valid)); missing_scope.pop("execution_scope")
+        self.assertTrue(validate_ncgs_structural_sut(missing_scope, "NCVES-RM-NCGS-OBL-0001"))
 
     def test_01_forged_role_and_all_lifecycle_booleans_fail_closed(self):
         payload = {"author_role": "Independent Auditor", "authored": True, "executed": True,

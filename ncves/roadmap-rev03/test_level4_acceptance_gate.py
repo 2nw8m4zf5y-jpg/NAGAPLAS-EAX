@@ -19,13 +19,13 @@ from ncves.engine.phase_gate import git_blob_sha
 
 BASELINE_PATH = ROADMAP / "records" / "NCVES_REV03_LEVEL4_250_CASE_INDIVIDUAL_BASELINE_v0.3.1.json"
 REGISTER_PATH = ROADMAP / "NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json"
-MANIFEST_PATH = ROADMAP / "NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.23.json"
-PREDECESSOR_MANIFEST_PATH = ROADMAP / "NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.22.json"
+MANIFEST_PATH = ROADMAP / "NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.28.json"
+PREDECESSOR_MANIFEST_PATH = ROADMAP / "NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.27.json"
 WORKFLOW_PATH = REPO_ROOT / ".github" / "workflows" / "ncves-rev03-preflight.yml"
 
 EXPECTED_BASELINE_BLOB = "ae15d78d2d56d011b673a9ffd65173130e3161d5"
 EXPECTED_REGISTER_BLOB = "d741c5604ab8c32c03fa821eda8a22b6624bafe9"
-EXPECTED_PREDECESSOR_MANIFEST_BLOB = "e793aafa00a833d669b8678e6aae44c9008d2133"
+EXPECTED_PREDECESSOR_MANIFEST_BLOB = "a2df830e3bc644ea344c42c70ed508f4d19c08af"
 EXPECTED_RUN_ID = 50837043978
 EXPECTED_SOURCE_SHA = "c935410c5cf0ba8fb10248ada7882dc8f17c6b92"
 EXPECTED_ARTIFACT_ID = 17453910446
@@ -104,7 +104,7 @@ class Level4AcceptanceGateTests(unittest.TestCase):
                 self.assertEqual(item["independent_verification_status"], "NOT VERIFIED")
                 self.assertEqual(item["audit_status"], "AUDIT_PENDING")
 
-    def test_148_source_only_obligations_and_principles_are_not_sut_runs(self):
+    def test_historical_baseline_retains_original_source_only_classification(self):
         source_only = [
             item for item in self.records
             if item["current_execution_disposition"] == "SOURCE_CAPTURE_ONLY"
@@ -169,20 +169,48 @@ class Level4AcceptanceGateTests(unittest.TestCase):
                 self.assertTrue(item["evidence"]["sha256_recomputed_and_matched"])
                 self.assertTrue(item["evidence"]["readback_verified"])
 
+    def test_current_manifest_executes_all_148_structural_cases_without_semantic_acceptance(self):
+        by_id = {item["test_id"]: item for item in self.manifest["bindings"]}
+        structural = [item for item in by_id.values() if item["test_id"].startswith(("NCVES-RM-NCGS-OBL-", "NCVES-RM-CG-"))]
+        self.assertEqual(len(structural), 148)
+        self.assertEqual(Counter(item["execution_class"] for item in structural), {"SUT_EXECUTED": 148})
+        self.assertEqual(Counter(item["execution_scope"] for item in structural), {"STRUCTURAL_NCGS_TRACEABILITY_ONLY": 148})
+        self.assertTrue(all(item.get("oracle") is None for item in structural))
+        self.assertEqual(self.manifest["independent_verification_count"], 0)
+        self.assertEqual(self.manifest["oracle_registered_count"], 1)
+        self.assertIn("NOT COMPLETE", self.manifest["completion_claim"])
+        self.assertEqual(self.manifest["successor_register_blob_sha"], EXPECTED_REGISTER_BLOB)
+
     def test_manifest_successor_preserves_case_bindings_and_pins_this_gate(self):
         self.assertNotEqual(MANIFEST_PATH, PREDECESSOR_MANIFEST_PATH)
         self.assertEqual(git_blob_sha(self.predecessor_manifest_bytes), EXPECTED_PREDECESSOR_MANIFEST_BLOB)
-        self.assertEqual(self.manifest["revision"], "4.23")
+        self.assertEqual(self.manifest["revision"], "4.28")
         self.assertEqual(
             self.manifest["predecessor"],
             {
-                "revision": "4.22",
+                "revision": "4.27",
                 "blob_sha": EXPECTED_PREDECESSOR_MANIFEST_BLOB,
-                "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.22.json",
+                "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.27.json",
             },
         )
-        self.assertEqual(self.manifest["bindings"], self.predecessor_manifest["bindings"])
-        self.assertEqual(self.manifest["execution_class_counts"], self.predecessor_manifest["execution_class_counts"])
+        self.assertEqual([x["test_id"] for x in self.manifest["bindings"]], [x["test_id"] for x in self.predecessor_manifest["bindings"]])
+        old_by_id = {x["test_id"]: x for x in self.predecessor_manifest["bindings"]}
+        new_by_id = {x["test_id"]: x for x in self.manifest["bindings"]}
+        structural_ids = {x["test_id"] for x in self.manifest["bindings"] if x["test_id"].startswith(("NCVES-RM-NCGS-OBL-", "NCVES-RM-CG-"))}
+        self.assertEqual(len(structural_ids), 148)
+        for test_id, old in old_by_id.items():
+            new = new_by_id[test_id]
+            self.assertEqual(new["adapter"], old["adapter"], test_id)
+            self.assertEqual(new.get("oracle"), old.get("oracle"), test_id)
+            if test_id in structural_ids:
+                self.assertEqual(old["execution_class"], "SOURCE_CAPTURE_ONLY", test_id)
+                self.assertEqual(new["execution_class"], "SUT_EXECUTED", test_id)
+                self.assertEqual(new["execution_scope"], "STRUCTURAL_NCGS_TRACEABILITY_ONLY", test_id)
+                self.assertIsNone(new.get("oracle"), test_id)
+            else:
+                self.assertEqual(new, old, test_id)
+        self.assertEqual(self.manifest["execution_class_counts"], {"SUT_EXECUTED": 233, "CONTROL_OBSERVED": 17, "SOURCE_CAPTURE_ONLY": 0})
+        self.assertEqual(self.manifest["execution_scope_counts"], {"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS": 1, "STRUCTURAL_NCGS_TRACEABILITY_ONLY": 148})
         self.assertEqual(self.manifest["oracle_registered_count"], 1)
         self.assertEqual(self.manifest["independent_verification_count"], 0)
         self.assertIn("NOT COMPLETE", self.manifest["completion_claim"])

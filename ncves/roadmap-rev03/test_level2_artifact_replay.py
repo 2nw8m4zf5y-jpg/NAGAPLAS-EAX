@@ -60,6 +60,20 @@ class Level2ExpectedObservationReplayTests(unittest.TestCase):
             with self.subTest(binding=binding):
                 self.assertTrue(any(expected in error for error in validate_execution_scope_binding(binding["test_id"], binding)))
 
+    def test_ncgs_structural_scope_is_required_and_remains_nonsemantic(self):
+        valid = {"test_id": "NCVES-RM-NCGS-OBL-0001", "execution_class": "SUT_EXECUTED",
+                 "execution_scope": "STRUCTURAL_NCGS_TRACEABILITY_ONLY"}
+        self.assertEqual(validate_execution_scope_binding(valid["test_id"], valid), [])
+        missing = dict(valid); missing.pop("execution_scope")
+        self.assertTrue(validate_execution_scope_binding(missing["test_id"], missing))
+        wrong_scope = dict(valid, execution_scope="GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS")
+        self.assertTrue(validate_execution_scope_binding(wrong_scope["test_id"], wrong_scope))
+        wrong_class = dict(valid, execution_class="SOURCE_CAPTURE_ONLY")
+        self.assertTrue(validate_execution_scope_binding(wrong_class["test_id"], wrong_class))
+        expected = {"observation_scope": "STRUCTURAL_NCGS_TRACEABILITY_ONLY",
+                    "semantic_verdict": "NOT_ISSUED", "independent_oracle": "INDEPENDENT_AUDITOR_REQUIRED"}
+        self.assertEqual(expected_observation_projection("NCVES-RM-NCGS-OBL-0001", expected, "STRUCTURAL_NCGS_TRACEABILITY_ONLY"), expected)
+
     def test_legacy_manifest_without_structured_scope_is_not_currently_executable(self):
         manifest = {"revision":"2.89","bindings":[{"test_id":"NCVES-RM-DEP-01","execution_class":"SUT_EXECUTED","note":"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"}]}
         errors = validate_manifest_execution_scope_contract(manifest)
