@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nagaplas:ncves:prr:ncgs-exact-excerpt-reconstruction:0.1.0",
+  "title": "NCVES PRR NCGS Exact Source Excerpt Reconstruction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "artifact_id",
+    "classification",
+    "status",
+    "authority",
+    "source_baseline",
+    "predecessor",
+    "method",
+    "summary",
+    "independence",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "artifact_id": {
+      "const": "NCVES-PRR-NCGS-EXACT-EXCERPT-RECONSTRUCTION-001"
+    },
+    "classification": {
+      "const": "NON_NORMATIVE_ENGINEERING_SOURCE_FIDELITY_CORRECTION_CANDIDATE"
+    },
+    "status": {
+      "const": "RECONSTRUCTED_PENDING_INDEPENDENT_AUDITOR"
+    },
+    "authority": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_baseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "path",
+        "revision",
+        "git_blob_sha"
+      ],
+      "properties": {
+        "repository": {
+          "const": "2nw8m4zf5y-jpg/NAGAPLAS-EAX"
+        },
+        "path": {
+          "type": "string"
+        },
+        "revision": {
+          "const": "0.3.2"
+        },
+        "git_blob_sha": {
+          "const": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
+        }
+      }
+    },
+    "predecessor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "revision",
+        "git_blob_sha"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "revision": {
+          "const": "0.4"
+        },
+        "git_blob_sha": {
+          "const": "3d906d58ecfb42e1aee48a48d3686554c4047d10"
+        }
+      }
+    },
+    "method": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "normalization_is_alignment_only",
+        "output_is_source_substring",
+        "guessing_or_semantic_rewrite"
+      ],
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "normalization_is_alignment_only": {
+          "const": true
+        },
+        "output_is_source_substring": {
+          "const": true
+        },
+        "guessing_or_semantic_rewrite": {
+          "const": false
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_count",
+        "candidate_source_lines_exact",
+        "normative_keyword_source_lines",
+        "uncovered_normative_keyword_source_lines",
+        "atom_count",
+        "unique_atom_ids",
+        "unique_normalized_matches",
+        "changed_excerpt_count",
+        "unresolved_excerpt_count"
+      ],
+      "properties": {
+        "candidate_count": {
+          "const": 138
+        },
+        "candidate_source_lines_exact": {
+          "const": 138
+        },
+        "normative_keyword_source_lines": {
+          "const": 113
+        },
+        "uncovered_normative_keyword_source_lines": {
+          "const": 0
+        },
+        "atom_count": {
+          "const": 281
+        },
+        "unique_atom_ids": {
+          "const": 281
+        },
+        "unique_normalized_matches": {
+          "const": 281
+        },
+        "changed_excerpt_count": {
+          "const": 64
+        },
+        "unresolved_excerpt_count": {
+          "const": 0
+        }
+      }
+    },
+    "independence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "independent_semantic_verdicts",
+        "independent_auditor_review"
+      ],
+      "properties": {
+        "status": {
+          "const": "ENGINEERING_RECONSTRUCTION_ONLY"
+        },
+        "independent_semantic_verdicts": {
+          "const": 0
+        },
+        "independent_auditor_review": {
+          "const": "PENDING"
+        }
+      }
+    },
+    "records": {
+      "type": "array",
+      "minItems": 281,
+      "maxItems": 281,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "atom_id",
+          "source_candidate_id",
+          "source_line",
+          "previous_excerpt",
+          "exact_source_excerpt",
+          "previous_excerpt_sha256",
+          "exact_source_excerpt_sha256",
+          "normalized_match_count",
+          "changed"
+        ],
+        "properties": {
+          "atom_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_candidate_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "previous_excerpt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exact_source_excerpt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "previous_excerpt_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "exact_source_excerpt_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "normalized_match_count": {
+            "const": 1
+          },
+          "changed": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}
