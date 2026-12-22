@@ -41,6 +41,25 @@ def validation_context(bundle):
 
 
 
+def review_record(native, binding):
+    return {
+        "schema_version": "0.1.0",
+        "status": "PENDING_INDEPENDENT_REVIEW",
+        "review_id": None,
+        "reviewer_identity": None,
+        "verdict": None,
+        "target_native_identity_ref": native["native_identity_ref"],
+        "target_identity_key_sha256": native_identity_ref(native).split(":")[-1],
+        "target_source_binding": binding,
+        "review_source_binding": None,
+        "evidence_sha256": None,
+        "report_blob_sha": None,
+        "decision_scope": "NATIVE_IDENTITY_EQUIVALENCE",
+        "trust_binding_ref": None,
+        "auto_promoted": False,
+    }
+
+
 def operational_fixture_bundle():
     """Synthetic non-production fixture with ambiguity, conflict and revision history."""
     bundle = sample_bundle()
@@ -90,12 +109,12 @@ def operational_fixture_bundle():
     ])
     records["relationships"].append({
         "relationship_id": "REL-FIXTURE-CONFLICT",
-        "type": "CONFLICTS_WITH",
+        "type": "ALIASES_CANDIDATE",
         "source_ref": native_one["native_identity_ref"],
         "target_ref": native_two["native_identity_ref"],
         "authority_class": "SOURCE_OWNED_READ_ONLY",
         "source_binding": native_one["source_binding"],
-        "review_status": "PENDING",
+        "review_status": "DISPUTED",
     })
     records["revision_bindings"].extend([
         {
@@ -306,6 +325,10 @@ class UITSCoreTests(unittest.TestCase):
         b["records"]["uits_identities"][0]["identity_key_sha256"]="0"*64
         self.assertTrue(any(e.startswith("VERIFIED_MATCH_IDENTITY_DIGEST_MISMATCH") for e in validate_bundle(b,review_verifier=lambda _:True)))
         b["records"]["uits_identities"][0]["identity_key_sha256"]=native["native_identity_ref"].split(":")[-1]
+        b["records"]["uits_identities"][0]["namespace"]="OTHER"
+        self.assertTrue(any(e.startswith("VERIFIED_MATCH_NAMESPACE_MISMATCH") for e in validate_bundle(b,review_verifier=lambda _:True)))
+        b["records"]["uits_identities"][0]["namespace"]="TEST"
+        self.assertTrue(any(e.startswith("VERIFIED_MATCH_REVIEW_REJECTED") for e in validate_bundle(b,review_verifier=lambda _:False)))
         b["records"]["uits_identities"][0]["status"]="RETIRED"
         self.assertTrue(any(e.startswith("VERIFIED_MATCH_CANDIDATE_NOT_ACTIVE") for e in validate_bundle(b,review_verifier=lambda _:True)))
         b["records"]["uits_identities"][0]["status"]="ACTIVE"
@@ -390,7 +413,6 @@ class UITSCoreTests(unittest.TestCase):
         self.assertEqual(len(records["events"]), 2)
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "registry"
-            report = run_read_only_pilot(root, Path(tmp) / "pilot.json") if False else None
             write_registry(root, bundle)
             report = run_read_only_pilot(root, Path(tmp) / "pilot.json")
             self.assertEqual(report["status"], "PASS")
@@ -417,5 +439,27 @@ class UITSCoreTests(unittest.TestCase):
                         })
                 self.assertEqual(store.counts()["native_identities"], 0)
                 self.assertEqual(store.counts()["relationships"], 0)
+
+
+    def test_revision_predecessor_must_belong_to_same_identity(self):
+        bundle = operational_fixture_bundle()
+        native_two = bundle["records"]["native_identities"][1]
+        bundle["records"]["revision_bindings"].append({
+            "binding_id": "BIND-CROSS-IDENTITY",
+            "identity_ref": native_two["native_identity_ref"],
+            "source_binding": native_two["source_binding"],
+            "valid_from": "2026-01-03T00:00:00Z",
+            "supersedes_binding_id": "BIND-FIXTURE-001",
+            "status": "CURRENT",
+        })
+        self.assertTrue(any(
+            e.startswith("REVISION_BINDING_PREDECESSOR_IDENTITY_MISMATCH")
+            for e in validate_bundle(bundle)
+        ))
+
+    def test_native_id_pattern_rejects_out_of_range_length(self):
+        bundle = sample_bundle()
+        bundle["records"]["native_identities"][0]["native_id"] = "F1000"
+        self.assertTrue(any(e.startswith("NATIVE_ID_PATTERN_MISMATCH") for e in validate_bundle(bundle)))
 
 if __name__=="__main__": unittest.main()
