@@ -13,9 +13,9 @@ from ncves.engine.ncgs_requirement_analysis import analyze_obligation_candidate
 REPO_ROOT = Path(__file__).resolve().parents[3]
 ROADMAP_ROOT = REPO_ROOT / "ncves" / "roadmap-rev03"
 SOURCE_PATH = ROADMAP_ROOT / "sources" / "SRC-NCGS-REV0.3.2.md"
-ATOMIZATION_PATH = ROADMAP_ROOT / "NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.3.json"
+ATOMIZATION_PATH = ROADMAP_ROOT / "NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.4.json"
 EXPECTED_SOURCE_BLOB = "2eab2b84e087d60aba96e736aa000d7ae119d95d"
-EXPECTED_ATOMIZATION_BLOB = "418c4b42edc85e9ac9d38497041dd9c3bf74e93f"
+EXPECTED_ATOMIZATION_BLOB = "b423e6754103ccbbb1cc0f067bca36095e8f08e8"
 
 def git_blob_sha(data: bytes) -> str:
     return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
@@ -38,7 +38,7 @@ def observe_ncgs_obligation(record: dict[str, Any], fixture: dict[str, Any]) -> 
     atom_blob = git_blob_sha(atom_bytes)
     if atom_blob != EXPECTED_ATOMIZATION_BLOB or payload.get("atomization_blob_sha") != atom_blob:
         raise ValueError("engineering atomization Git blob SHA mismatch")
-    source_lines = source_bytes.decode("utf-8").split("\n")
+    source_lines = source_bytes.decode("utf-8").splitlines()
     line_number = payload.get("source_line")
     if not isinstance(line_number, int) or not 1 <= line_number <= len(source_lines):
         raise ValueError("source line is outside the pinned document")

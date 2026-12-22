@@ -1,0 +1,47 @@
+{
+  "registry_id": "NCVES-REV03-ENGINEERING-DEFECT-REGISTER",
+  "revision": "0.1",
+  "classification": "NON_NORMATIVE_ENGINEERING_DEFECT_TRACKING",
+  "status": "OPEN_DEFECT_RECORDED_REMEDIATION_CANDIDATE_CI_PENDING",
+  "created_at": "2026-12-22",
+  "predecessor": null,
+  "defects": [
+    {
+      "defect_id": "NCVES-ENG-DEF-0001",
+      "severity": "MEDIUM",
+      "status": "REMEDIATION_IMPLEMENTED_CI_PENDING",
+      "title": "Terminal newline split sentinel was accepted as NCGS source line 1068",
+      "affected_test_ids": [
+        "NCVES-RM-NCGS-OBL-0138"
+      ],
+      "affected_files": [
+        "ncves/roadmap-rev03/adapters/ncgs_obligation.py",
+        "ncves/roadmap-rev03/materialize_ncgs_obligation_fixtures.py",
+        "ncves/roadmap-rev03/NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.3.json",
+        "ncves/roadmap-rev03/test_ncgs_obligation_adapter.py"
+      ],
+      "root_cause": "The obligation adapter used str.split('\\n'), retaining the terminal empty segment as a logical source line. The derived OBL-0138 context therefore included line 1068 even though the pinned Markdown source has 1067 logical lines.",
+      "reproduction": {
+        "source_blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
+        "logical_line_count": 1067,
+        "predecessor_atomization_blob_sha": "418c4b42edc85e9ac9d38497041dd9c3bf74e93f",
+        "predecessor_context_end_line": 1068
+      },
+      "correction": "Use splitlines() for source line indexing; create atomization successor v0.4 with only OBL-0138 context end_line and terminal entry corrected; pin the successor in the materializer, adapter, manifest and CI.",
+      "regression": "test_terminal_newline_sentinel_is_not_a_source_line",
+      "acceptance_conditions": [
+        "Exact-SHA CI passes the complete NCVES preflight and registry tests.",
+        "OBL-0138 context ends at logical source line 1067.",
+        "All 138 source-bound obligation fixtures materialize and pass structural analysis.",
+        "Frozen Master Test Register v0.3.2 and canonical NCGS source blobs remain unchanged.",
+        "No semantic verdict or Level-4 acceptance is inferred."
+      ],
+      "non_claims": [
+        "No NCGS normative text changed.",
+        "No frozen test record changed.",
+        "No semantic oracle or Independent Auditor verdict is issued.",
+        "No Level-4 or NCVES completion is claimed."
+      ]
+    }
+  ]
+}

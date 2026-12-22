@@ -47,13 +47,34 @@ class NCGSObligationObservationTests(unittest.TestCase):
                 self.assertEqual(evidence["observation"]["functional_analysis"]["decision"], "STRUCTURE_VALIDATED_PENDING_SEMANTIC_REVIEW")
                 self.assertIsNone(evidence["oracle_result"])
                 if test_id.endswith("0138"):
-                    self.assertEqual(fixture["payload"]["context_range"]["lines"][-1]["line"], 1068)
-                    self.assertEqual(fixture["payload"]["context_range"]["lines"][-1]["text"], "")
+                    self.assertEqual(fixture["payload"]["context_range"]["end_line"], 1067)
+                    self.assertEqual(fixture["payload"]["context_range"]["lines"][-1]["line"], 1067)
+                    self.assertEqual(fixture["payload"]["context_range"]["lines"][-1]["text"], "Rev0.3.2 is a corrective clarification of Rev0.3.1. Its predecessor bytes remain preserved in Git history under blob `3d11af10bd26cc26ca5cd3a1fe55aee54f1a9c7c`. This amendment resolves the conflict between the generic document-control checklist in §9 and the immutable normative identity rules in §24.4 and §28.2. It does not establish an approval decision, activate NCGS or authorize implementation.")
+
+
+    def test_terminal_newline_sentinel_is_not_a_source_line(self):
+        source = (ROADMAP / "sources" / "SRC-NCGS-REV0.3.2.md").read_text(encoding="utf-8")
+        source_lines = source.splitlines()
+        self.assertTrue(source.endswith("\\n"))
+        self.assertEqual(len(source_lines), 1067)
+        atomization = json.loads((ROADMAP / "NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.4.json").read_text(encoding="utf-8"))
+        candidate = next(item for item in atomization["candidates"] if item["test_id"] == "NCVES-RM-NCGS-OBL-0138")
+        self.assertEqual(candidate["context_range"]["end_line"], 1067)
+        self.assertEqual(candidate["context_range"]["lines"][-1]["line"], 1067)
+        self.assertNotIn(1068, [item["line"] for item in candidate["context_range"]["lines"]])
+        record = json.loads((ROADMAP / "NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json").read_text(encoding="utf-8"))
+        record = next(item for item in record["tests"] if item["test_id"] == "NCVES-RM-NCGS-OBL-0138")
+        corrupted = json.loads(json.dumps(candidate))
+        corrupted["context_range"]["end_line"] = 1068
+        corrupted["context_range"]["lines"].append({"line": 1068, "text": ""})
+        result = analyze_obligation_candidate(record, corrupted, source_lines)
+        self.assertEqual(result["decision"], "STRUCTURE_REJECTED")
+        self.assertIn("CONTEXT_RANGE_INVALID", result["validation_errors"])
 
     def test_obligation_analyzer_rejects_atom_index_mismatch(self):
         register = json.loads((ROADMAP / "NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json").read_text(encoding="utf-8"))
         record = next(item for item in register["tests"] if item["test_id"] == "NCVES-RM-NCGS-OBL-0001")
-        atomization = json.loads((ROADMAP / "NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.3.json").read_text(encoding="utf-8"))
+        atomization = json.loads((ROADMAP / "NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.4.json").read_text(encoding="utf-8"))
         candidate = next(item for item in atomization["candidates"] if item["test_id"] == record["test_id"])
         source_lines = (ROADMAP / "sources" / "SRC-NCGS-REV0.3.2.md").read_text(encoding="utf-8").split("\n")
         corrupted = json.loads(json.dumps(candidate))
@@ -76,7 +97,7 @@ class NCGSObligationObservationTests(unittest.TestCase):
 
 
     def test_obligation_0021_numbered_hierarchy_member_is_not_an_active_requirement(self):
-        atomization = json.loads((ROADMAP / "NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.3.json").read_text(encoding="utf-8"))
+        atomization = json.loads((ROADMAP / "NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.4.json").read_text(encoding="utf-8"))
         candidate = next(item for item in atomization["candidates"] if item["test_id"] == "NCVES-RM-NCGS-OBL-0021")
         self.assertEqual(candidate["candidate_disposition"], "TABLE_OR_ENUMERATION_FRAGMENT")
         self.assertEqual(candidate["status"], "CONTEXT_DISPOSITION_PENDING_AUDITOR_REVIEW")
