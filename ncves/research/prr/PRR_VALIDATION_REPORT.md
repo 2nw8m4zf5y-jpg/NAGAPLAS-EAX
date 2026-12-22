@@ -1,7 +1,7 @@
 # PRR Validation Report
 
 **Revision:** 0.1.0  
-**Status:** IMPLEMENTED_CANDIDATE / CODE_AND_REGISTRY_VERIFIED_ON_D04 / UITS_NAMESPACE_APPROVAL_PENDING / CAMPAIGN_NOT_STARTED  
+**Status:** IMPLEMENTED_CANDIDATE / CODE_AND_REGISTRY_VERIFIED_ON_D04 / UITS_NAMESPACE_APPROVAL_PENDING / CAMPAIGN_IN_PROGRESS / 1 UNIQUE HYPOTHESIS / 1 EXECUTED EXPERIMENT  
 **Source base:** `engineering/ncves-uits-core-registry-20261222` @ `f9bf6370ff74982efbdeffd99582edec02223033`  
 **Scope:** PRR schemas, deterministic UITS identity adapter, duplicate screening, registry consistency and fail-closed authority checks.
 
@@ -92,9 +92,9 @@ The final tested identity model uses one proposed UITS namespace and one object 
 
 ## 16. Campaign and Level-4 state
 
-- Registered hypotheses: **0**.
-- Unique hypotheses: **0**.
-- Executed experiments: **0**.
+- Registered hypotheses: **1**.
+- Unique hypotheses: **1**.
+- Executed experiments: **1**.
 - Independent verdicts: **0**.
 - Completed research batches: **0**.
 - The target 1000 remains a ceiling, not a claimed count.
@@ -117,3 +117,44 @@ These failures were not deleted or rewritten. Each correction is recorded in Git
 ## 18. Documentation checkpoint
 
 The final registry-state clarification and this report are validated on exact branch head d04d77348d36e36e0ba729c27700c90260f8190f. The subsequent report/ledger-only commit does not change PRR code, schema, tests, workflow or registry data; it receives a separate PR #224 CI check. NCGS Rev0.3.2 and Master Test Register v0.3.2 remain unchanged.
+
+
+## 19. Source-pinned historical attempt import and current registry validation
+
+- Historical attempt ledger: `PRR_HISTORICAL_ATTEMPT_LEDGER.json`, revision 0.1.0.
+- Historical records imported: **5**; each binds repository ref, commit SHA, path and Git blob SHA.
+- Imported classes: DEP-01 fixture-mirror false confidence; DEP-01 transient return-boundary-only evidence; NCGS source-anchor capture without semantic acceptance; ADV synthetic common-fixture reference-only check; PRR infrastructure without a campaign.
+- Each record carries a non-repeat rule. These are historical attempts, not hypotheses, experiments or independent verdicts.
+- Ledger schema: separate Draft 2020-12 schema; regression test verifies schema, source pins and UITS-native identity recomputation.
+- PRR research branch: `research/ncves-prr-history-import-20261222`.
+- Exact validated head: `19b62f0d3eea8c2ebbf796b406114aad7f6671b2`.
+- Workflow Run #34 / `51066578278`: SUCCESS.
+- UITS regression: 28/28 PASS.
+- PRR tests: 24/24 PASS, including historical ledger validation and the concurrent-writer experiment.
+- Registry validation: PASS, errors=[]; all source refs and identity cross-links validated.
+- Earlier failed runs remain in GitHub Actions history. Distinct causes were: historical-ledger test root pointed at the tests directory; concurrent subprocess test used the wrong repository root; generic historical attempt IDs were incorrectly placed in `previous_attempt_ids` (which the validator correctly reserves for prior hypothesis records); and an existing identity test hardcoded a one-hypothesis count after the live registry was populated. Each cause was corrected and the final exact-head run passed. No failure was deleted or re-labelled as success.
+
+## 20. First registered DEP-01 hypothesis and experiment
+
+**Hypothesis:** `native:sha256:c56da8cc5cb0778e5b4ee5705f21dba93e1bfc2ff3cdd72154dc0d839cf1752f` — concurrent SQLite writers preserve independent graph snapshots.
+
+**Experiment:** `native:sha256:f791fa959c118295cafd8a840ee37dda432be1fea3856fa1d59b4e82c2d82104`.
+
+- Exact tested source commit: `1113768b9c7b049ee6660abfa6f4bdf8328eecff`.
+- Test file blob: `159adc05afd221136890f917538dec0dff35fba0`.
+- Workflow Run #26 / `51065774731`; Job `157673371502`.
+- Ten independent rounds, two concurrent writer processes per round.
+- 20/20 writes succeeded; 20/20 exact readbacks succeeded; no failed writes and no lost snapshots.
+- Result summary file: `PRR_EXPERIMENT_RESULT_DEP01_CONCURRENT_WRITERS_001.json`, blob `49defb026d6b554c9287aef10d0cf1e67c45d2b6`, SHA-256 `867957d59947119c6a9708ce1c5bf563ced571535dd907896edd821d66a826a8`.
+- Hypothesis status: **SUPPORTED by Engineering evidence only**. Independent verdict remains PENDING; owner acceptance NOT_REQUESTED.
+- Scope limit: runner-local SQLite concurrency. This does not prove host-loss durability, production replication, external trust-root custody, semantic correctness or Level-4 acceptance.
+
+## 21. Campaign counters and strict completion boundary
+
+- Registered / unique hypotheses: **1 / 1**.
+- Executed experiments: **1**.
+- Independent verdicts: **0**.
+- Historical attempt records: **5**.
+- Completed 100-hypothesis batches: **0**.
+- Campaign target 1000 remains a ceiling. No artificial filler hypotheses were created.
+- NCVES Level 4 remains **NOT ACCEPTED**; Level 5 remains closed.
