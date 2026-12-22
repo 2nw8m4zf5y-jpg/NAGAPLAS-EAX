@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nagaplas:ncves:prr:148-semantic-triage:0.1.0",
+  "title": "NCVES Level 4 148 Semantic Review Triage",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "artifact_id",
+    "revision",
+    "classification",
+    "status",
+    "source_bindings",
+    "summary",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "artifact_id": {
+      "const": "NCVES-L4-148-SEMANTIC-REVIEW-TRIAGE-001"
+    },
+    "revision": {
+      "const": "0.1.0"
+    },
+    "classification": {
+      "const": "NON_NORMATIVE_ENGINEERING_TRIAGE_NOT_INDEPENDENT_AUDIT"
+    },
+    "status": {
+      "const": "PRELIMINARY_TRIAGE_COMPLETE_INDEPENDENT_REVIEW_PENDING"
+    },
+    "source_bindings": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "repository",
+          "ref",
+          "commit_sha",
+          "path",
+          "blob_sha"
+        ],
+        "properties": {
+          "repository": {
+            "type": "string"
+          },
+          "ref": {
+            "type": "string"
+          },
+          "commit_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "path": {
+            "type": "string"
+          },
+          "blob_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_cases",
+        "obligation_cases",
+        "principle_cases",
+        "source_candidates",
+        "atoms",
+        "candidate_ambiguity_flags",
+        "atom_ambiguity_flags",
+        "atoms_unspecified_normative_strength",
+        "atoms_actor_not_explicit",
+        "obligation_cases_with_review_questions",
+        "applicability_pending_atoms",
+        "independent_verdicts"
+      ],
+      "properties": {
+        "total_cases": {
+          "const": 148
+        },
+        "obligation_cases": {
+          "const": 138
+        },
+        "principle_cases": {
+          "const": 10
+        },
+        "source_candidates": {
+          "const": 138
+        },
+        "atoms": {
+          "const": 281
+        },
+        "candidate_ambiguity_flags": {
+          "const": 60
+        },
+        "atom_ambiguity_flags": {
+          "const": 64
+        },
+        "atoms_unspecified_normative_strength": {
+          "const": 101
+        },
+        "atoms_actor_not_explicit": {
+          "const": 259
+        },
+        "obligation_cases_with_review_questions": {
+          "const": 130
+        },
+        "applicability_pending_atoms": {
+          "const": 281
+        },
+        "independent_verdicts": {
+          "const": 0
+        }
+      }
+    },
+    "records": {
+      "type": "array",
+      "minItems": 148,
+      "maxItems": 148,
+      "items": {
+        "type": "object",
+        "required": [
+          "test_id",
+          "requirement_id",
+          "case_type",
+          "source_locator",
+          "test_oracle",
+          "execution_interpretation",
+          "triage_status",
+          "independent_verdict",
+          "next_action"
+        ],
+        "properties": {
+          "test_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requirement_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "case_type": {
+            "enum": [
+              "NCGS_OBLIGATION_SEMANTIC_REVIEW",
+              "NCGS_CORE_PRINCIPLE_SEMANTIC_REVIEW"
+            ]
+          },
+          "source_locator": {
+            "type": "object"
+          },
+          "test_oracle": {
+            "type": "object"
+          },
+          "execution_interpretation": {
+            "const": "SEMANTIC_SOURCE_REVIEW_TASK_NOT_A_SOFTWARE_SUT_FUNCTIONAL_TEST"
+          },
+          "triage_status": {
+            "const": "PRELIMINARY_ENGINEERING_TRIAGE_ONLY"
+          },
+          "independent_verdict": {
+            "const": "PENDING_INDEPENDENT_AUDITOR"
+          },
+          "next_action": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}
