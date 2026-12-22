@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261222-ncves-data-driven-assistant-0416",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261222-ncves-data-driven-arch-001",
+  "sequence": 416,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-22T19:47:54.304Z",
+  "previous_record_id": "rec-20261222-ncves-data-driven-assistant-0415",
+  "previous_record_blob_sha": "d0adfdda337669149396d8a42241fb8de2e700ae",
+  "content_format": "text/markdown",
+  "content": "### Предварительный архитектурный диагноз\n\nУже обнаружена существенная деталь: **NCVES частично реализует Data-Driven Pipeline.** Переписывать систему с нуля на основании первоначальной гипотезы нельзя.\n\nВ манифесте v4.31 обнаружено:\n\n| Показатель | Фактическое значение |\n|---|---:|\n| Case IDs | 250 |\n| SUT_EXECUTED в конфигурации | 233 |\n| CONTROL_OBSERVED | 17 |\n| SOURCE_CAPTURE_ONLY | 0 |\n| Уникальные adapter bindings | 5 |\n| Oracle bindings | 1 |\n| Независимые проверки в манифесте | 0 |\n\nПри этом 138 NCGS-кандидатов и 10 принципов используют структурный анализ, а не полноценное семантическое подтверждение.\n\nЕсть два крупных участка специализированной логики:\n\n- `ncves/engine/ncgs_conformance.py` — 1428 строк.\n- `ncves/roadmap-rev03/adapters/remaining.py` — 882 строки.\n\nУниверсальный `functional_runner.py` уже существует и содержит 575 строк.\n\n**Первая рабочая гипотеза:** перспективнее исследовать гибридную архитектуру, чем пытаться превратить весь NCVES в один универсальный обработчик.\n\nЭто пока архитектурная гипотеза, не окончательный вердикт.\n\n### Обнаружен реальный CI-блокер\n\n<badge color=\"danger\">CI FAILURE</badge> Run #570 на SHA `ae32131ac74a1f1f638f4ad23434371693789027`.\n\nПричина: несовпадение SHA источника `verify_level3_oracle_boundary.py` с записью в manifest v4.31.\n\n- Регрессионные тесты до этого этапа прошли.\n- Registry integration прошла.\n- Выполнение функционального runner завершилось ошибкой.\n- Этапы preflight 250/250, Level 2 и Level 3 были пропущены.\n\nЭто подтверждённый дефект привязки источников, а не доказательство неисправности всего архитектурного ядра."
+}

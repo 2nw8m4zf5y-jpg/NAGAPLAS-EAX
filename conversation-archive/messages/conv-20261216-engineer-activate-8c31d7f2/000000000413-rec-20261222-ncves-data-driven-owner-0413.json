@@ -1,0 +1,19 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261222-ncves-data-driven-owner-0413",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261222-ncves-data-driven-arch-001",
+  "sequence": 413,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-22T19:47:54.304Z",
+  "previous_record_id": "rec-20261222-ncves-level4-archive-status-0412",
+  "previous_record_blob_sha": "62c405f97838197673bc4172fc4cb570d57617f2",
+  "content_format": "text/markdown",
+  "content": "[$nagaplas-engineering-assistant](app://plugins_6b11b626bd048191996b666340cee27c) прими этот промт!",
+  "attachment_refs": [
+    "file_00000000def48210ac9af6a1df358d7e"
+  ]
+}
