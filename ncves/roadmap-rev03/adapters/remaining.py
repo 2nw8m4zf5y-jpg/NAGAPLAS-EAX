@@ -318,6 +318,121 @@ def validate_dep02_stage_scenarios(scenarios):
             raise ValueError("DEP-02 stage-transition expected decision/events mismatch: "+case_id)
     return True
 
+
+DEP03_STAGE_EXPECTED_DECISIONS={
+    "valid-a-b":"PASS",
+    "a-only-no-context":"PASS",
+    "b-before-a":"BLOCKED",
+    "a-source-identity-missing":"BLOCKED",
+    "a-source-revision-mismatch":"FAIL",
+    "b-wrong-a-output":"FAIL",
+    "b-context-not-informational":"FAIL",
+    "b-attempts-authority-change":"FAIL",
+    "b-output-not-persisted":"BLOCKED",
+    "a-output-readback-corruption":"FAIL",
+    "b-output-readback-corruption":"FAIL",
+    "repeated-a-stage":"FAIL",
+    "repeated-b-stage":"FAIL",
+    "a-output-digest-mismatch":"FAIL"
+}
+
+def validate_dep03_stage_scenarios(scenarios):
+    if not isinstance(scenarios,list) or len(scenarios)!=len(DEP03_STAGE_EXPECTED_DECISIONS):
+        raise ValueError("DEP-03 must contain the complete 14-case A -> B optional-context stage set")
+    by_id={item.get("case_id"):item for item in scenarios if isinstance(item,dict)}
+    if len(by_id)!=len(scenarios) or set(by_id)!=set(DEP03_STAGE_EXPECTED_DECISIONS):
+        raise ValueError("DEP-03 stage-transition case IDs are missing, duplicated or unexpected")
+    for case_id,expected in DEP03_STAGE_EXPECTED_DECISIONS.items():
+        item=by_id[case_id]
+        if item.get("expected_decision")!=expected or not isinstance(item.get("events"),list):
+            raise ValueError("DEP-03 stage-transition expected decision/events mismatch: "+case_id)
+    return True
+
+def evaluate_dep03_stage_sequence(events,node_bindings):
+    """Execute A prerequisite then optional B context with real temporary-file write/read-back."""
+    if not isinstance(events,list):
+        return {"decision":"FAIL","reason":"DEP-03 stage events must be a list"}
+    with tempfile.TemporaryDirectory(prefix="ncves-dep03-stage-") as temporary:
+        store=Path(temporary)
+        order=["A","B"]
+        state={}
+        results=[]
+        for index,event in enumerate(events):
+            if not isinstance(event,dict):
+                return {"decision":"FAIL","reason":"DEP-03 stage event must be an object"}
+            stage=event.get("stage")
+            expected=order[index] if index<len(order) else None
+            if stage!=expected:
+                if stage=="B" and "A" not in state:
+                    return {"decision":"BLOCKED","failed_stage":"B","reason":"B requires the strict A -> B prerequisite"}
+                if stage in order[:index] or expected is None:
+                    return {"decision":"FAIL","failed_stage":stage,"reason":"duplicate or out-of-order DEP-03 stage"}
+                return {"decision":"FAIL","failed_stage":stage,"reason":"unknown DEP-03 stage"}
+
+            binding=node_bindings.get(stage,{})
+            if event.get("source_id")!=binding.get("source_id") or event.get("source_blob_sha")!=binding.get("source_blob_sha"):
+                return {"decision":"FAIL","failed_stage":stage,"reason":"stage source identity/revision differs from the exact node binding"}
+
+            if stage=="A":
+                if event.get("source_identity_verified") is not True or event.get("evidence_persisted") is not True:
+                    return {"decision":"BLOCKED","failed_stage":"A","reason":"A source identity and persisted evidence are required"}
+                if event.get("canonical_source_mutation") is not False:
+                    return {"decision":"FAIL","failed_stage":"A","reason":"A must not mutate canonical source"}
+                output=event.get("output")
+                if not isinstance(output,dict) or not event.get("output_id"):
+                    return {"decision":"BLOCKED","failed_stage":"A","reason":"A baseline output identity and content are required"}
+                digest=hashlib.sha256(canonical(output)).hexdigest()
+                if event.get("output_sha256")!=digest:
+                    return {"decision":"FAIL","failed_stage":"A","reason":"A output digest does not match its content"}
+                if output.get("source_id")!=binding.get("source_id") or output.get("source_blob_sha")!=binding.get("source_blob_sha") or output.get("canonical_source_mutation") is not False:
+                    return {"decision":"FAIL","failed_stage":"A","reason":"A output does not bind the exact immutable source baseline"}
+                readback=_persist_and_readback_stage_output(store,"A",output,digest,event.get("simulate_readback_corruption") is True)
+                if readback is None:
+                    return {"decision":"FAIL","failed_stage":"A","reason":"A temporary evidence write/read-back or digest verification failed"}
+                state["A"]={"source_id":binding["source_id"],"source_blob_sha":binding["source_blob_sha"],"output_id":event["output_id"],"output_sha256":digest}
+                results.append({"stage":"A","decision":"PASS","read_back_verified":True,"output_sha256":digest})
+
+            elif stage=="B":
+                if "A" not in state:
+                    return {"decision":"BLOCKED","failed_stage":"B","reason":"B requires persisted and readable A evidence"}
+                a_path=store/"A.json"
+                if not a_path.is_file():
+                    return {"decision":"BLOCKED","failed_stage":"B","reason":"B requires persisted A baseline evidence"}
+                a_bytes=a_path.read_bytes()
+                if hashlib.sha256(a_bytes).hexdigest()!=state["A"]["output_sha256"]:
+                    return {"decision":"FAIL","failed_stage":"B","reason":"A persisted evidence changed before B"}
+                a_readback=json.loads(a_bytes.decode("utf-8"))
+                if event.get("consumes_a_output_id")!=state["A"]["output_id"] or event.get("consumes_a_output_sha256")!=state["A"]["output_sha256"]:
+                    return {"decision":"FAIL","failed_stage":"B","reason":"B must consume the exact A output identity and digest"}
+                if event.get("completed") is not True or event.get("outputs_persisted") is not True:
+                    return {"decision":"BLOCKED","failed_stage":"B","reason":"B completion and persisted context output are required"}
+                if event.get("canonical_source_mutation") is not False or event.get("informational_only") is not True or event.get("changes_a_authority") is not False:
+                    return {"decision":"FAIL","failed_stage":"B","reason":"B must remain optional INFORMS context and cannot alter A authority or canonical source"}
+                output=event.get("output")
+                if not isinstance(output,dict) or not event.get("output_id"):
+                    return {"decision":"BLOCKED","failed_stage":"B","reason":"B context output identity and content are required"}
+                if output.get("source_id")!=binding.get("source_id") or output.get("source_blob_sha")!=binding.get("source_blob_sha") or output.get("a_output_id")!=state["A"]["output_id"] or output.get("a_output_sha256")!=state["A"]["output_sha256"] or output.get("context_only") is not True or output.get("authority_change") is not False:
+                    return {"decision":"FAIL","failed_stage":"B","reason":"B output is not bound to A and explicitly non-authoritative"}
+                digest=hashlib.sha256(canonical(output)).hexdigest()
+                if event.get("output_sha256")!=digest:
+                    return {"decision":"FAIL","failed_stage":"B","reason":"B output digest does not match its content"}
+                readback=_persist_and_readback_stage_output(store,"B",output,digest,event.get("simulate_readback_corruption") is True)
+                if readback is None:
+                    return {"decision":"FAIL","failed_stage":"B","reason":"B temporary evidence write/read-back or digest verification failed"}
+                state["B"]={"output_id":event["output_id"],"output_sha256":digest,"context_only":True}
+                results.append({"stage":"B","decision":"PASS","read_back_verified":True,"output_sha256":digest,"informational_only":True})
+
+        if "A" not in state:
+            return {"decision":"BLOCKED","failed_stage":"A","reason":"strict prerequisite stage A was not executed"}
+        return {
+            "decision":"PASS",
+            "stage_results":results,
+            "completed_order":[item["stage"] for item in results],
+            "optional_context_status":"RECORDED" if "B" in state else "NOT_SUPPLIED_NON_BLOCKING",
+            "a_remains_authoritative":True,
+            "temporary_store_readback":"VERIFIED"
+        }
+
 def _observe_phase00_recovery(record:dict[str,Any],payload:dict[str,Any],pins:dict[str,str],execution_context:dict[str,Any]|None=None)->dict[str,Any]:
     snapshot=payload.get("phase_recovery_snapshot")
     if not isinstance(snapshot,dict) or snapshot.get("artifact_id")!="NCVES-RM-PHASE-00-SOURCE-RECOVERY-SNAPSHOT":
@@ -715,7 +830,18 @@ def observe_remaining(record, fixture, execution_context:dict[str,Any]|None=None
     payload=fixture["payload"]; decision=payload["explicit_owner_decision"]
     validate_dependency_edge_metadata(record["test_id"],payload,decision["decision_id"],decision["source_blob_sha"])
     stage_results=[]
-    if record["test_id"]=="NCVES-RM-DEP-03": validate_dep03_source_edge_provenance(payload["edges"],payload.get("source_edge_provenance"),decision["decision_id"],decision["source_blob_sha"])
+    if record["test_id"]=="NCVES-RM-DEP-03":
+        validate_dep03_source_edge_provenance(payload["edges"],payload.get("source_edge_provenance"),decision["decision_id"],decision["source_blob_sha"])
+        plan=payload.get("stage_plan",{})
+        if plan.get("stage_order")!=["A","B"] or plan.get("execution_prerequisite")!="A→B" or plan.get("informational_edge")!="B→A" or plan.get("optional_stage_non_blocking") is not True:
+            raise ValueError("DEP-03 stage plan does not preserve strict A→B and optional B→A semantics")
+        scenarios=payload.get("stage_transition_scenarios")
+        validate_dep03_stage_scenarios(scenarios)
+        for scenario in scenarios:
+            actual=evaluate_dep03_stage_sequence(scenario.get("events",[]),payload["node_bindings"])
+            if actual.get("decision")!=scenario.get("expected_decision"):
+                raise AssertionError("DEP-03 stage guard "+scenario.get("case_id","<unknown>")+" expected "+str(scenario.get("expected_decision"))+", got "+str(actual))
+            stage_results.append({"case_id":scenario["case_id"],"expected_decision":scenario["expected_decision"],"actual":actual})
     else:
         scenarios=payload.get("stage_transition_scenarios")
         validate_dep02_stage_scenarios(scenarios)
