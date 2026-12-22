@@ -26,6 +26,7 @@ on:
       - engineering/ncves-audit023-ac017-rfc8785-corpus-v5-20261222
       - engineering/ncves-audit023-ac017-rfc8785-corpus-v6-20261222
       - engineering/ncves-audit023-ac017-rfc8785-corpus-v7-20261222
+      - engineering/ncves-audit023-ac017-rfc8785-corpus-v8-20261222
       - engineering/ncves-f011-f014-remediation-20261219
     paths:
       - ".github/workflows/ncves-rev03-preflight.yml"
