@@ -20,8 +20,8 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
    self.assertEqual(owner_matrix["revision"],"0.4")
    self.assertEqual(owner_matrix["decision_status"].startswith("DEP-02 AND DEP-03 OWNER DECISIONS ACCEPTED"),True)
    self.assertEqual(owner_matrix["count"],34)
-   manifest=json.loads((ROADMAP/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.3.json").read_text())
-   self.assertEqual(manifest["revision"],"2.3")
+   manifest=json.loads((ROADMAP/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.4.json").read_text())
+   self.assertEqual(manifest["revision"],"2.4")
    self.assertEqual(manifest["execution_class_counts"],{"SUT_EXECUTED":85,"CONTROL_OBSERVED":17,"SOURCE_CAPTURE_ONLY":148})
    records={x["test_id"]:x for x in register["tests"]};bindings={x["test_id"]:x for x in manifest["bindings"]}
    self.assertEqual(sum(1 for x in register["tests"] if "{" in x["fixture"]),82)
@@ -152,26 +152,44 @@ class RemainingNCVESTemplateTests(unittest.TestCase):
   self.assertEqual(result["unqualified_cross_version_merge"],"REJECTED")
   self.assertEqual(result["active_namespace_selection"],"NO_SINGLE_SUCCESSOR_SELECTED_BY_ODR001")
   self.assertEqual(result["owner_decision_status"],"RECORDED_OPTION_C")
- def test_owner_decision_guard_requires_exact_actor_scope_and_record_blob(self):
+ def test_ac013_and_ac021_have_distinct_exact_regression_selectors(self):
+  crosswalk=json.loads((ROADMAP/"NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v0.4.json").read_text(encoding="utf-8"))
+  mappings={x["test_id"]:x for x in crosswalk["mappings"]}
+  ac13=mappings["NCVES-RM-AC-013"]["method_selectors"]
+  ac21=mappings["NCVES-RM-AC-021"]["method_selectors"]
+  self.assertNotEqual(ac13,ac21)
+  self.assertNotEqual(ac13[0]["method_name"],ac21[0]["method_name"])
+  self.assertEqual(mappings["NCVES-RM-AC-013"]["mapping_review"],"PENDING_INDEPENDENT_AUDITOR")
+  self.assertEqual(mappings["NCVES-RM-AC-021"]["mapping_review"],"PENDING_INDEPENDENT_AUDITOR")
+ def test_owner_decision_guard_requires_exact_pinned_matrix_item_and_record_blob(self):
   self.assertEqual(evaluate_owner_decision("T",None,None)["decision"],"BLOCKED")
   record=b"Decision ID: D\\nDecision actor: DELEGATED_ENGINEERING_AUTHORITY\\nDecision: ACCEPT\\nScope: T\\n"
   blob=git_blob_sha(record)
-  matrix={"test_id":"T","decision_id":"D","allowed_actor":"DELEGATED_ENGINEERING_AUTHORITY","authority_kind":"DELEGATED","allowed_decisions":["ACCEPT"],"scope":"T","source_blob_sha":"a"*40,"record_blob_sha":blob,"record_required_text":["Decision ID: D","Decision actor: DELEGATED_ENGINEERING_AUTHORITY","Decision: ACCEPT","Scope: T"]}
+  matrix={"matrix_item_id":"SYNTHETIC-T-D","test_id":"T","decision_id":"D","allowed_actor":"DELEGATED_ENGINEERING_AUTHORITY","authority_kind":"DELEGATED","allowed_decisions":["ACCEPT"],"scope":"T","source_blob_sha":"a"*40,"record_blob_sha":blob,"record_required_text":["Decision ID: D","Decision actor: DELEGATED_ENGINEERING_AUTHORITY","Decision: ACCEPT","Scope: T"]}
+  matrix_bytes=json.dumps({"decision_bindings":[matrix]},sort_keys=True,separators=(",",":")).encode()
+  matrix_sha=git_blob_sha(matrix_bytes)
   explicit={"test_id":"T","decision_id":"D","actor":"DELEGATED_ENGINEERING_AUTHORITY","decision":"ACCEPT","scope":"T","source_blob_sha":"a"*40,"record_blob_sha":blob,"rationale":"bounded delegated acceptance"}
-  result=evaluate_owner_decision("T",matrix,explicit,record)
+  self.assertEqual(evaluate_owner_decision("T",matrix,explicit,record)["decision"],"BLOCKED")
+  result=evaluate_owner_decision("T",matrix,explicit,record,matrix_document_bytes=matrix_bytes,expected_matrix_blob_sha=matrix_sha)
   self.assertEqual(result["decision"],"OBSERVED_DELEGATED_AUTHORITY_DECISION")
   self.assertEqual(result["authority_kind"],"DELEGATED")
+  self.assertEqual(result["matrix_item_id"],"SYNTHETIC-T-D")
+  self.assertEqual(result["matrix_blob_sha"],matrix_sha)
   bad_actor={**explicit,"actor":"ENGINEERING"}
-  self.assertEqual(evaluate_owner_decision("T",matrix,bad_actor,record)["decision"],"FAIL")
+  self.assertEqual(evaluate_owner_decision("T",matrix,bad_actor,record,matrix_document_bytes=matrix_bytes,expected_matrix_blob_sha=matrix_sha)["decision"],"FAIL")
   bad_scope={**explicit,"scope":"OTHER"}
-  self.assertEqual(evaluate_owner_decision("T",matrix,bad_scope,record)["decision"],"FAIL")
+  self.assertEqual(evaluate_owner_decision("T",matrix,bad_scope,record,matrix_document_bytes=matrix_bytes,expected_matrix_blob_sha=matrix_sha)["decision"],"FAIL")
   bad_blob={**matrix,"record_blob_sha":"0"*40}
-  self.assertEqual(evaluate_owner_decision("T",bad_blob,explicit,record)["decision"],"FAIL")
+  self.assertEqual(evaluate_owner_decision("T",bad_blob,explicit,record,matrix_document_bytes=matrix_bytes,expected_matrix_blob_sha=matrix_sha)["decision"],"FAIL")
+  tampered_matrix=matrix_bytes+b" "
+  self.assertEqual(evaluate_owner_decision("T",matrix,explicit,record,matrix_document_bytes=tampered_matrix,expected_matrix_blob_sha=matrix_sha)["decision"],"FAIL")
   owner_record=b"Decision authority: OWNER\\nDecision ID: D2\\nDecision: DEFER\\nScope: T2\\n"
   owner_blob=git_blob_sha(owner_record)
-  owner_matrix={"test_id":"T2","decision_id":"D2","allowed_actor":"OWNER","authority_kind":"OWNER","allowed_decisions":["DEFER"],"scope":"T2","source_blob_sha":"b"*40,"record_blob_sha":owner_blob,"record_required_text":["Decision authority: OWNER","Decision ID: D2","Decision: DEFER","Scope: T2"]}
+  owner_matrix={"matrix_item_id":"SYNTHETIC-T2-D2","test_id":"T2","decision_id":"D2","allowed_actor":"OWNER","authority_kind":"OWNER","allowed_decisions":["DEFER"],"scope":"T2","source_blob_sha":"b"*40,"record_blob_sha":owner_blob,"record_required_text":["Decision authority: OWNER","Decision ID: D2","Decision: DEFER","Scope: T2"]}
+  owner_matrix_bytes=json.dumps({"decision_bindings":[owner_matrix]},sort_keys=True,separators=(",",":")).encode()
+  owner_matrix_sha=git_blob_sha(owner_matrix_bytes)
   owner_explicit={"test_id":"T2","decision_id":"D2","actor":"OWNER","decision":"DEFER","scope":"T2","source_blob_sha":"b"*40,"record_blob_sha":owner_blob,"rationale":"owner deferred activation"}
-  self.assertEqual(evaluate_owner_decision("T2",owner_matrix,owner_explicit,owner_record)["decision"],"OBSERVED_OWNER_DECISION")
+  self.assertEqual(evaluate_owner_decision("T2",owner_matrix,owner_explicit,owner_record,matrix_document_bytes=owner_matrix_bytes,expected_matrix_blob_sha=owner_matrix_sha)["decision"],"OBSERVED_OWNER_DECISION")
  def test_blocked_work_scope_follows_only_explicit_strict_edges(self):
   edges=[{"source_node":"A","target_node":"B","strict_prerequisite":True},{"source_node":"B","target_node":"C","strict_prerequisite":True},{"source_node":"A","target_node":"D","strict_prerequisite":False}]
   self.assertEqual(affected_dependants(["A"],edges),["A","B","C"])

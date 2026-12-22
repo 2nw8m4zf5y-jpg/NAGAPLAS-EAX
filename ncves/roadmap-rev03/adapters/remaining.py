@@ -299,6 +299,17 @@ def observe_remaining(record:dict[str,Any],fixture:dict[str,Any],execution_conte
         return {**base,"scope":"VERSIONED_COMPONENT_SOURCE_COMPARISON_WITH_RECORDED_ODR001_BOUNDARY","component_result":result,"owner_decision_status":p["owner_decision_status"]}
     if family=="GOV":
         c=p["governance_case"]
+        matrix_pin=p["control_pins"]["matrix"]
+        matrix_path=REPO_ROOT/matrix_pin["path"]
+        matrix_bytes=matrix_path.read_bytes()
+        matrix_blob_sha=git_blob_sha(matrix_bytes)
+        if matrix_blob_sha!=matrix_pin["blob_sha"]:raise AssertionError("GOV owner-decision matrix blob pin mismatch")
+        matrix_document=json.loads(matrix_bytes)
+        decision_bindings=matrix_document.get("decision_bindings",[])
+        def exact_decision_binding(test_id:str,decision_id:str)->dict[str,Any]:
+            matches=[x for x in decision_bindings if isinstance(x,dict) and x.get("test_id")==test_id and x.get("decision_id")==decision_id]
+            if len(matches)!=1:raise AssertionError(f"exact owner-decision matrix binding missing or duplicated: {test_id}/{decision_id}")
+            return matches[0]
         if c["kind"]=="POST_FREEZE_CR":
             frozen=REPO_ROOT/"ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER.json"
             successor=REPO_ROOT/"ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json"
@@ -310,10 +321,9 @@ def observe_remaining(record:dict[str,Any],fixture:dict[str,Any],execution_conte
             if git_blob_sha(frozen.read_bytes())!="92368014d371a1a1ac90daca9be4af2d2c8762c6":raise AssertionError("frozen register changed")
             if git_blob_sha(successor.read_bytes())!="d741c5604ab8c32c03fa821eda8a22b6624bafe9":raise AssertionError("successor register changed")
             cr_id="NCVES-CR-REV03-TEST-REGISTER-QUALITY-001"
-            source_blob=p["register_blob_sha"]
-            matrix_item={"test_id":record["test_id"],"decision_id":cr_id,"allowed_actor":"DELEGATED_ENGINEERING_AUTHORITY","authority_kind":"DELEGATED","allowed_decisions":["ACCEPT"],"scope":cr_id,"source_blob_sha":source_blob,"record_blob_sha":owner_blob,"record_required_text":[cr_id,"DELEGATED_ENGINEERING_AUTHORITY","Decision:** **ACCEPT**"]}
-            explicit={"test_id":record["test_id"],"decision_id":cr_id,"actor":"DELEGATED_ENGINEERING_AUTHORITY","decision":"ACCEPT","scope":cr_id,"source_blob_sha":source_blob,"record_blob_sha":owner_blob,"rationale":"Quality-only successor-register correction; no semantic change to the frozen register."}
-            decision=evaluate_owner_decision(record["test_id"],matrix_item,explicit,owner_bytes)
+            matrix_item=exact_decision_binding(record["test_id"],cr_id)
+            explicit={"test_id":record["test_id"],"decision_id":cr_id,"actor":matrix_item["allowed_actor"],"decision":matrix_item["allowed_decisions"][0],"scope":matrix_item["scope"],"source_blob_sha":matrix_item["source_blob_sha"],"record_blob_sha":matrix_item["record_blob_sha"],"rationale":"Quality-only successor-register correction; no semantic change to the frozen register."}
+            decision=evaluate_owner_decision(record["test_id"],matrix_item,explicit,owner_bytes,matrix_document_bytes=matrix_bytes,expected_matrix_blob_sha=matrix_blob_sha)
             if decision["decision"]!="OBSERVED_DELEGATED_AUTHORITY_DECISION":raise AssertionError("GOV-001 delegated authority binding failed: "+str(decision))
             result={"decision":"OBSERVED_DELEGATED_AUTHORITY_DECISION","frozen_register_immutable":True,"successor_register_pinned":True,"owner_cr_acceptance_present":False,"delegated_cr_acceptance_present":True,"authority_kind":"DELEGATED","owner_decision":decision}
         elif c["kind"]=="FINITE_CLOSURE":
@@ -334,15 +344,11 @@ def observe_remaining(record:dict[str,Any],fixture:dict[str,Any],execution_conte
             odr_blob=git_blob_sha(odr_bytes)
             if odr_blob!=odr_pin["blob_sha"]:raise AssertionError("GOV-004 owner decision record blob pin mismatch")
             source_blob=p["source_pins"]["SRC-NCGS-REV0.3.2"]["blob_sha"]
-            specs=[
-                ("ODR-NCVES-004","AUTHORIZE","NCGS Rev0.3.2 only; bounded non-normative Research Mode; no production enforcement; General Phase B remains CLOSED; Normative Mode remains OFF.",["ODR-NCVES-004","AUTHORIZE a bounded, non-normative Research Mode for one pilot only.","Contract/source: NCGS Rev0.3.2 only.","General Phase B remains CLOSED","Normative Mode remains OFF"]),
-                ("ODR-NCVES-005","DEFER","Normative Mode remains OFF; General Phase B remains CLOSED; future activation requires all ODR-005 gates and fresh explicit owner approval.",["ODR-NCVES-005","DEFER activation now; establish a mandatory gated path for any future activation.","Normative Mode is NOT ACTIVATED","General Phase B remains CLOSED"])
-            ]
             verified=[]
-            for decision_id,value,scope,anchors in specs:
-                matrix_item={"test_id":record["test_id"],"decision_id":decision_id,"allowed_actor":"OWNER","authority_kind":"OWNER","allowed_decisions":[value],"scope":scope,"source_blob_sha":source_blob,"record_blob_sha":odr_blob,"record_required_text":anchors}
-                explicit={"test_id":record["test_id"],"decision_id":decision_id,"actor":"OWNER","decision":value,"scope":scope,"source_blob_sha":source_blob,"record_blob_sha":odr_blob,"rationale":"Exact owner decision retained within the bounded NCGS Rev0.3.2 research scope."}
-                observed=evaluate_owner_decision(record["test_id"],matrix_item,explicit,odr_bytes)
+            for decision_id in expected_refs:
+                matrix_item=exact_decision_binding(record["test_id"],decision_id)
+                explicit={"test_id":record["test_id"],"decision_id":decision_id,"actor":matrix_item["allowed_actor"],"decision":matrix_item["allowed_decisions"][0],"scope":matrix_item["scope"],"source_blob_sha":matrix_item["source_blob_sha"],"record_blob_sha":matrix_item["record_blob_sha"],"rationale":"Exact owner decision retained within the bounded NCGS Rev0.3.2 research scope."}
+                observed=evaluate_owner_decision(record["test_id"],matrix_item,explicit,odr_bytes,matrix_document_bytes=matrix_bytes,expected_matrix_blob_sha=matrix_blob_sha)
                 if observed["decision"]!="OBSERVED_OWNER_DECISION":raise AssertionError("GOV-004 owner decision binding failed: "+str(observed))
                 verified.append(observed)
             result={"decision":"OBSERVED_OWNER_DECISIONS_PENDING_INDEPENDENT_ORACLE","owner_decision_refs":expected_refs,"verified_owner_decisions":verified,"record_blob_sha":odr_blob,"research_scope":"NCGS Rev0.3.2 only","general_phase_b":"CLOSED","normative_mode":"OFF","independent_authority_review":"PENDING"}

@@ -3,13 +3,35 @@ from __future__ import annotations
 from collections import deque
 from ncves.engine.phase_gate import git_blob_sha
 from typing import Any
-def evaluate_owner_decision(test_id:str,matrix_item:dict[str,Any]|None,explicit_record:dict[str,Any]|None,record_bytes:bytes|None=None)->dict[str,Any]:
-    """Verify exact test, authority, scope, source and persisted record identity."""
+def evaluate_owner_decision(test_id:str,matrix_item:dict[str,Any]|None,explicit_record:dict[str,Any]|None,record_bytes:bytes|None=None,*,matrix_document_bytes:bytes|None=None,expected_matrix_blob_sha:str|None=None)->dict[str,Any]:
+    """Verify the exact pinned matrix artifact, exact matrix row and persisted decision record."""
     if not isinstance(matrix_item,dict):
         return {"decision":"BLOCKED","reason":"no exact owner-decision matrix item is registered"}
     if not isinstance(explicit_record,dict):
         return {"decision":"BLOCKED","reason":"no explicit owner decision record exists for this exact test/scope"}
-    matrix_fields={"test_id","decision_id","allowed_actor","authority_kind","allowed_decisions","scope","source_blob_sha","record_blob_sha","record_required_text"}
+    if not isinstance(matrix_document_bytes,bytes) or not isinstance(expected_matrix_blob_sha,str):
+        return {"decision":"BLOCKED","reason":"exact owner-decision matrix artifact bytes and pinned blob SHA are required"}
+    actual_matrix_blob_sha=git_blob_sha(matrix_document_bytes)
+    if actual_matrix_blob_sha!=expected_matrix_blob_sha:
+        return {"decision":"FAIL","reason":"owner-decision matrix artifact blob SHA mismatch","expected":expected_matrix_blob_sha,"actual":actual_matrix_blob_sha}
+    import json
+    try:
+        matrix_document=json.loads(matrix_document_bytes.decode("utf-8"))
+    except (UnicodeDecodeError,json.JSONDecodeError):
+        return {"decision":"FAIL","reason":"owner-decision matrix artifact is not valid UTF-8 JSON"}
+    bindings=matrix_document.get("decision_bindings") if isinstance(matrix_document,dict) else None
+    if not isinstance(bindings,list):
+        return {"decision":"BLOCKED","reason":"owner-decision matrix has no exact decision_bindings registry"}
+    matrix_item_id=matrix_item.get("matrix_item_id")
+    if not isinstance(matrix_item_id,str) or not matrix_item_id:
+        return {"decision":"BLOCKED","reason":"matrix_item_id is required"}
+    matches=[row for row in bindings if isinstance(row,dict) and row.get("matrix_item_id")==matrix_item_id]
+    if len(matches)!=1:
+        return {"decision":"FAIL","reason":"matrix item ID is missing or non-unique in the pinned matrix","matrix_item_id":matrix_item_id,"matches":len(matches)}
+    canonical=lambda value:json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(",",":"))
+    if canonical(matches[0])!=canonical(matrix_item):
+        return {"decision":"FAIL","reason":"caller-supplied matrix item differs from the exact row in the pinned matrix","matrix_item_id":matrix_item_id}
+    matrix_fields={"matrix_item_id","test_id","decision_id","allowed_actor","authority_kind","allowed_decisions","scope","source_blob_sha","record_blob_sha","record_required_text"}
     missing_matrix=sorted(matrix_fields-set(matrix_item))
     if missing_matrix:
         return {"decision":"BLOCKED","reason":"owner decision matrix evidence incomplete","missing_fields":missing_matrix}
@@ -52,7 +74,7 @@ def evaluate_owner_decision(test_id:str,matrix_item:dict[str,Any]|None,explicit_
     if missing_anchors:
         return {"decision":"FAIL","reason":"owner decision record does not contain its exact binding anchors","missing_anchors":missing_anchors}
     observed="OBSERVED_OWNER_DECISION" if actor=="OWNER" else "OBSERVED_DELEGATED_AUTHORITY_DECISION"
-    return {"decision":observed,"test_id":test_id,"decision_id":explicit_record["decision_id"],"actor":actor,"authority_kind":authority,"value":explicit_record["decision"],"scope":explicit_record["scope"],"source_blob_sha":explicit_record["source_blob_sha"],"record_blob_sha":actual}
+    return {"decision":observed,"test_id":test_id,"matrix_item_id":matrix_item["matrix_item_id"],"matrix_blob_sha":actual_matrix_blob_sha,"decision_id":explicit_record["decision_id"],"actor":actor,"authority_kind":authority,"value":explicit_record["decision"],"scope":explicit_record["scope"],"source_blob_sha":explicit_record["source_blob_sha"],"record_blob_sha":actual}
 def affected_dependants(blocked_nodes:list[str],edges:list[dict[str,Any]])->list[str]:
     graph:dict[str,set[str]]={}
     for edge in edges:
