@@ -1,0 +1,68 @@
+{
+  "schema_version": "0.1.0",
+  "artifact_id": "NAGAPLAS-NCVES-SNAPSHOT-001",
+  "status": "OBSERVED_BASELINE_REFERENCES_REQUIRING_REFRESH_BEFORE_PILOT",
+  "snapshots": [
+    {
+      "snapshot_key": "SNAP-EAX-20261222-01",
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "ref": "engineering/ncves-audit020-adv01-owner-binding-20261222",
+      "commit_sha": "258a0b8ea8c6cfb9c4f381e1fe8011033c60e011",
+      "objects": [
+        {
+          "path": "ncves/engine/registry.py",
+          "blob_sha": "72af07ce236d2371ce78a14de1425d6b137df362"
+        },
+        {
+          "path": "ncves/engine/component_namespace.py",
+          "blob_sha": "ebd4aaba5667ad9c2cf0823ce7bb90ecdc198829"
+        },
+        {
+          "path": "ncves/engine/dependency_store.py",
+          "blob_sha": "066841fab01b7864fb0688224fd5142349fd6605"
+        },
+        {
+          "path": "ncves/engine/lifecycle.py",
+          "blob_sha": "54279ad9fcd878a08be74e4243a77a7abf4b391f"
+        },
+        {
+          "path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json",
+          "blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9"
+        },
+        {
+          "path": "ncves/roadmap-rev03/sources/SRC-NCGS-REV0.3.2.md",
+          "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
+        }
+      ]
+    },
+    {
+      "snapshot_key": "SNAP-DOCS-20261222-01",
+      "repository": "2nw8m4zf5y-jpg/Documents",
+      "ref": "roadmaps/uits-identity-traceability-20261222",
+      "commit_sha": "148d8baeb43230efc7d256e5404e1be8a0800d3d",
+      "objects": [
+        {
+          "path": "contracts/canonical/NAGAPLAS_120_Functions_Product_Contract_Rev0.1.md",
+          "blob_sha": "c504d649af99aed094ec24cf3153dc9f4869e57a"
+        },
+        {
+          "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+          "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
+        }
+      ]
+    },
+    {
+      "snapshot_key": "SNAP-BIMOB-20261222-01",
+      "repository": "2nw8m4zf5y-jpg/Bimob",
+      "ref": "d7bc5752015162b7674d4a92c52bb139fd0d5a7c",
+      "commit_sha": "d7bc5752015162b7674d4a92c52bb139fd0d5a7c",
+      "objects": [
+        {
+          "path": "NAGAPLAS_Features_F001_F120.csv",
+          "blob_sha": "99f260655d43cbde6d8274053b17bd922e706d9e"
+        }
+      ]
+    }
+  ],
+  "freshness_policy": "These exact commit/blob pairs were re-fetched during registry preparation. Re-fetch before every pilot; historical pins do not imply latest source state."
+}

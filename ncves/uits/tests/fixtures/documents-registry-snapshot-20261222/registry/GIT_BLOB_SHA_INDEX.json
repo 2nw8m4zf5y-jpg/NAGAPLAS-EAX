@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.1.0",
+  "artifact_id": "NAGAPLAS-NCVES-CORE-REGISTRY-SHA-INDEX-001",
+  "algorithm": "Git blob SHA-1",
+  "excludes": [
+    "GIT_BLOB_SHA_INDEX.json"
+  ],
+  "files": {
+    "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/event_log.jsonl": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+    "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/identity_mapping_registry.json": "95f11991c04c196b5da5477db80b795c604eb776",
+    "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/INDEX.json": "dba4c7d30da3576a7e8f0393fcd01b8be6915421",
+    "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/namespace_catalogue.json": "dbcca987036f99dab5fd2a5ff08f588742f39bc6",
+    "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/native_identity_registry.json": "d3218874b17a6e1cc8444bd096169109617cb698",
+    "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/README.md": "23b27c94f28d1e18693d4a4fdd86da73c194a94f",
+    "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/registry_manifest.json": "106841b755b4bc40cf7e20376b044bf1a1582012",
+    "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/registry_schemas.json": "6125e136a716da727cac5fa089239b638e2daaa6",
+    "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/relationship_registry.json": "fe7c2b813cec5d9b4909b3e793b3c438a2def68d",
+    "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/revision_binding_registry.json": "86df9a2b121101d50b1434752b7c20077fb45765",
+    "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/source_authority_registry.json": "03268158cc806bac5aa09ced5070681701063978",
+    "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/source_snapshot_registry.json": "58083506f4546ab722bcd49c4996fceffdea3138",
+    "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/uits_identity_registry.json": "d86b3588704191f25f1fa804bbd983c3fa4b0add",
+    "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/VALIDATION_AND_SYNC.md": "2f08429c9b1a9309b6c81e5c32ca2eb4f43c78d8"
+  }
+}

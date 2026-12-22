@@ -141,9 +141,10 @@ class UITSCoreTests(unittest.TestCase):
 
 
     def test_pinned_documents_registry_snapshot_passes_read_only_pilot(self):
-        root=Path(__file__).parent/"fixtures"/"documents-registry-snapshot-20261222"
-        manifest=json.loads((root/"source_manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["commit_sha"],"35826645c4917ab79022333a25122a70d1e20cf0")
+        fixture_root=Path(__file__).parent/"fixtures"/"documents-registry-snapshot-20261222"
+        root=fixture_root/"registry"
+        manifest=json.loads((fixture_root/"source_manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["commit_sha"],"8b8b30d21953ba09507984d77fdb70b690b41a8f")
         for name, binding in manifest["files"].items():
             data=(root/name).read_bytes()
             git_blob=hashlib.sha1(b"blob "+str(len(data)).encode()+b"\\0"+data).hexdigest()

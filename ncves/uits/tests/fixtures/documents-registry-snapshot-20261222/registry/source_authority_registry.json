@@ -1,0 +1,43 @@
+{
+  "schema_version": "0.1.0",
+  "artifact_id": "NAGAPLAS-NCVES-AUTH-001",
+  "status": "PROPOSED_NOT_APPROVED",
+  "authorities": [
+    {
+      "authority_id": "AUTH-NAGAPLAS-EAX",
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "role": "NCVES engineering source",
+      "write_policy": "UITS code proposal only"
+    },
+    {
+      "authority_id": "AUTH-NAGAPLAS-DOCUMENTS",
+      "repository": "2nw8m4zf5y-jpg/Documents",
+      "role": "Private contract, roadmap and registry documents",
+      "write_policy": "Feature branch only"
+    },
+    {
+      "authority_id": "AUTH-NAGAPLAS-BIMOB",
+      "repository": "2nw8m4zf5y-jpg/Bimob",
+      "role": "Product/application source",
+      "write_policy": "Read-only"
+    },
+    {
+      "authority_id": "AUTH-NCGS",
+      "repository": "2nw8m4zf5y-jpg/Documents",
+      "role": "Normative NCGS source",
+      "write_policy": "Read-only protected baseline"
+    },
+    {
+      "authority_id": "AUTH-OWNER",
+      "repository": null,
+      "role": "Owner decisions and approvals",
+      "write_policy": "Owner-only; never inferred"
+    },
+    {
+      "authority_id": "AUTH-AUDITOR",
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "role": "Independent audit records",
+      "write_policy": "Auditor-owned"
+    }
+  ]
+}

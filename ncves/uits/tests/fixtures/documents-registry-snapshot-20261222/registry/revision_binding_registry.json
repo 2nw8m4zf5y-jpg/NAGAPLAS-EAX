@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "registry_id": "NCVES-UITS-REVISION-BINDINGS-REGISTRY-001",
+  "status": "EMPTY_BOOTSTRAP_NOT_ACTIVE",
+  "records": [],
+  "record_count": 0,
+  "allocation_enabled": false,
+  "auto_promotion": false
+}

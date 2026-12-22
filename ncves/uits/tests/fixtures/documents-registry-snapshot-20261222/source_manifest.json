@@ -1,7 +1,8 @@
 {
   "repository": "2nw8m4zf5y-jpg/Documents",
   "ref": "roadmaps/uits-identity-traceability-20261222",
-  "commit_sha": "35826645c4917ab79022333a25122a70d1e20cf0",
+  "commit_sha": "8b8b30d21953ba09507984d77fdb70b690b41a8f",
+  "registry_path": "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/",
   "files": {
     "source_authority_registry.json": {
       "source_path": "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/source_authority_registry.json",
@@ -42,6 +43,26 @@
     "event_log.jsonl": {
       "source_path": "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/event_log.jsonl",
       "blob_sha": "8b137891791fe96927ad78e64b0aad7bded08bdc"
+    },
+    "README.md": {
+      "source_path": "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/README.md",
+      "blob_sha": "23b27c94f28d1e18693d4a4fdd86da73c194a94f"
+    },
+    "registry_manifest.json": {
+      "source_path": "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/registry_manifest.json",
+      "blob_sha": "106841b755b4bc40cf7e20376b044bf1a1582012"
+    },
+    "INDEX.json": {
+      "source_path": "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/INDEX.json",
+      "blob_sha": "dba4c7d30da3576a7e8f0393fcd01b8be6915421"
+    },
+    "GIT_BLOB_SHA_INDEX.json": {
+      "source_path": "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/GIT_BLOB_SHA_INDEX.json",
+      "blob_sha": "ba999d3c69131d87d771794c925f0c28d1d45dc7"
+    },
+    "VALIDATION_AND_SYNC.md": {
+      "source_path": "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/VALIDATION_AND_SYNC.md",
+      "blob_sha": "2f08429c9b1a9309b6c81e5c32ca2eb4f43c78d8"
     }
   }
 }
