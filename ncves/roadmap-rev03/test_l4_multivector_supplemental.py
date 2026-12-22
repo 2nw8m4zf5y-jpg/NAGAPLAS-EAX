@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -66,7 +67,7 @@ class L4MultiVectorSupplementalExecutionTests(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         if len(cls._results) != 249:
-            raise AssertionError(f"expected 249 supplemental case results, got {len(cls._results)}")
+            raise AssertionError(f"expected 250 supplemental case results, got {len(cls._results)}")
         report = {
             "report_id": "NCVES-REV03-L4-MULTIVECTOR-SUPPLEMENTAL-EXECUTION-001",
             "classification": "ENGINEERING_SUPPLEMENTAL_EXECUTION_AND_REFERENCE_CANDIDATE",
