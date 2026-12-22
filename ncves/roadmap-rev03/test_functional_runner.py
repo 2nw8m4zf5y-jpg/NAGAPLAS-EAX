@@ -516,4 +516,13 @@ class FunctionalRunnerTests(unittest.TestCase):
   self.assertEqual(report["independently_accepted_count"],0)
   self.assertEqual(report["owner_acceptance_count"],0)
 
+  def test_duplicate_source_pin_paths_have_one_exact_blob_sha(self):
+   manifest=json.loads((Path(__file__).resolve().parent/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.31.json").read_text(encoding="utf-8"))
+   grouped={}
+   for group in ("implementation_source_pins","regression_test_source_pins","execution_configuration_source_pins"):
+    for path,sha in manifest[group].items():
+     grouped.setdefault(path,set()).add(sha)
+   mismatches={path:sorted(shas) for path,shas in grouped.items() if len(shas)!=1}
+   self.assertEqual(mismatches,{})
+
 if __name__=="__main__": unittest.main()
