@@ -1,0 +1,18 @@
+{
+  "experiment": "DEP01_COMMIT_CRASH_WINDOW_001",
+  "workflow_run_id": 51066991089,
+  "workflow_run_number": 38,
+  "job_id": 157677526229,
+  "source_commit_sha": "15c6deb9f66af45e37d1d0b209c6efa84e90d84d",
+  "test_file_blob_sha": "d33dd661c63487557a504bd2e2e9b67e8d368894",
+  "execution_environment": "GitHub Actions ubuntu-latest; Python 3.14.11; SQLite runtime; 10 independent rounds",
+  "test": "test_committed_snapshot_survives_process_exit_before_post_commit_fsync",
+  "expected": "Each writer process terminates with exit code 73 immediately after SQLite COMMIT and connection close but before explicit post-commit file fsync; a new reader then recovers the exact committed snapshot.",
+  "actual": "PASS: all 10 writer processes terminated at the injected post-commit boundary and all 10 exact snapshots were readable with matching records and payload digests.",
+  "rounds": 10,
+  "expected_crash_exit_code": 73,
+  "successful_crash_injections": 10,
+  "exact_readbacks": 10,
+  "failed_readbacks": 0,
+  "scope_limit": "Process termination after SQLite COMMIT on a GitHub Actions runner only. Does not simulate kernel crash, power loss, storage-controller cache loss, host loss, replication or production durability."
+}
