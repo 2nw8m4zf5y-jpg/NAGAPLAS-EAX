@@ -1,0 +1,124 @@
+{
+  "schema_version": "0.1.0",
+  "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+  "branch": "research/ncves-prr-history-import-20261222",
+  "source_commit_sha": "4b69da97803802c4c790e280365fb8fef8cf1ef2",
+  "workflow": {
+    "name": "NCVES PRR Research Preflight (Non-Normative Mirror)",
+    "run_id": "51086963879",
+    "run_number": 11,
+    "job_id": "157746603209",
+    "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51086963879",
+    "conclusion": "SUCCESS"
+  },
+  "artifact": {
+    "artifact_id": 17560185103,
+    "name": "ncves-prr-research-preflight-4b69da97803802c4c790e280365fb8fef8cf1ef2",
+    "zip_sha256": "65897341677638e9d0e643a50c99cd35d47994bd3c6bf62bc7949bd203f9584b",
+    "size_bytes": 2014159,
+    "retention_days": 30
+  },
+  "functional_execution_report": {
+    "path": "generated-preflight/NCVES_REV03_FUNCTIONAL_EXECUTION_REPORT_v0.3.json",
+    "sha256": "99aa1f9540662ad40a0c6bb2f2292853f98f5b3f23e12a5a86b58bf06445031e",
+    "frozen_register_blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+    "adapter_manifest_blob_sha": "6dd7b7de00c9ecb8092839cb758ed5b48ee1c45f",
+    "fixture_authority_manifest_sha256": "f1e9baba32f953216e25e894cc9b2a1aed9fc6a53694615cb43355e0137c580b",
+    "execution_class_counts": {
+      "SUT_EXECUTED": 85,
+      "CONTROL_OBSERVED": 17,
+      "SOURCE_CAPTURE_ONLY": 148
+    },
+    "auditor_trust_model_status": "UNAVAILABLE_FAIL_CLOSED"
+  },
+  "test_results": {
+    "roadmap_tests": 567,
+    "prr_tests": 89,
+    "level4_preflight_tests": 250,
+    "exact_excerpt_tests": 5,
+    "semantic_packet_tests": 5,
+    "all_passed": true
+  },
+  "trust_boundary": {
+    "level2": "EXPECTED_FAIL_CLOSED_WORKFLOW_REF_MISMATCH",
+    "level3": "EXPECTED_BLOCKED_NO_LEVEL2_REPORT",
+    "auditor_trust_root": "UNAVAILABLE_FAIL_CLOSED",
+    "independent_verdicts": 0,
+    "owner_acceptance": "NOT_REQUESTED"
+  },
+  "normative_changes": {
+    "main_modified": false,
+    "ncgs_rev032_modified": false,
+    "frozen_master_test_register_modified": false,
+    "normative_mode_enabled": false,
+    "general_phase_b_opened": false,
+    "merge_performed": false
+  },
+  "replay_249": {
+    "path": "generated-preflight/NCVES_REV03_ENGINEERING_REFERENCE_REPLAY_249_v0.1.json",
+    "sha256": "0b16b93eacee4a01252f8034869f4212b6ddb5f8ee8f0b72d208fcf2b6200a64",
+    "summary": {
+      "candidate_cases_replayed": 249,
+      "total_matched": 249,
+      "total_mismatched": 0,
+      "independent_verdicts": 0,
+      "classes": {
+        "SUT_ENGINEERING_REFERENCE": {
+          "count": 84,
+          "matched": 84,
+          "mismatched": 0
+        },
+        "CONTROL_SAFE_STATE_REFERENCE_ONLY": {
+          "count": 17,
+          "matched": 17,
+          "mismatched": 0
+        },
+        "NCGS_OBLIGATION_STRUCTURAL_REFERENCE_ONLY": {
+          "count": 138,
+          "matched": 138,
+          "mismatched": 0
+        },
+        "NCGS_PRINCIPLE_STRUCTURAL_REFERENCE_ONLY": {
+          "count": 10,
+          "matched": 10,
+          "mismatched": 0
+        }
+      }
+    },
+    "schema_validation": "PASS_DRAFT_2020_12"
+  },
+  "exact_excerpt_reconstruction": {
+    "path": "generated-preflight/NCVES_REV03_NCGS_EXACT_EXCERPT_RECONSTRUCTION_v0.1.json",
+    "sha256": "ae737d38ca17634bbe929af35fc9433c91e3d3d27f5bada703414e713f70912a",
+    "summary": {
+      "candidate_count": 138,
+      "candidate_source_lines_exact": 138,
+      "normative_keyword_source_lines": 113,
+      "uncovered_normative_keyword_source_lines": 0,
+      "atom_count": 281,
+      "unique_atom_ids": 281,
+      "unique_normalized_matches": 281,
+      "changed_excerpt_count": 64,
+      "unresolved_excerpt_count": 0
+    }
+  },
+  "semantic_review_packet_148": {
+    "path": "generated-preflight/NCVES_REV03_148_SEMANTIC_REVIEW_PACKET_v0.1.json",
+    "sha256": "6c0c82dd5020aaf143342dec673f2851c29d7548d298f330f2bccfc2cf836bfd",
+    "summary": {
+      "total_cases": 148,
+      "obligation_cases": 138,
+      "principle_cases": 10,
+      "atoms_included": 281,
+      "corrected_excerpt_records": 64,
+      "unresolved_excerpt_records": 0,
+      "actor_unspecified_atoms": 259,
+      "applicability_pending_atoms": 281,
+      "independent_semantic_verdicts": 0
+    },
+    "case_ids_unique": true,
+    "atom_ids_unique": true,
+    "all_verdicts": "PENDING_INDEPENDENT_AUDITOR",
+    "schema_validation": "PASS_DRAFT_2020_12"
+  }
+}
