@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-043",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-L4-PHASE0-CONT-20261223-04",
+  "sequence": 43,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-23T16:40:30Z",
+  "previous_record_id": "EAX-NCVES-042",
+  "previous_record_blob_sha": "fcd4ebba5568a2b6f9a7070226441ca302844fd6",
+  "content_format": "text/markdown",
+  "content": "```text\nПродолжил мандат в PHASE 0. Продуктовый код, NCGS, Frozen Register, main, PR #20 и PR #226 не изменял.\n\n1. Исторические CI-артефакты PR #226\n- 42/42 ZIP скачаны и проверены по фактическим байтам.\n- 42/42 SHA-256 совпали с GitHub artifact digest.\n- 42/42 ZIP CRC PASS.\n- 8 779 entries; 8 704 JSON-файла разобраны; ошибок 0.\n- EAX inventory: commit 3d178dcebd67f2d3f8d071fafa8ecfdcf0a8a95a; blob 495b351afd8c3156134945e9832a220a6f8e68c1.\n\n2. DEP-01: уточнение продуктовой архитектуры\n- На PR #20 head f4dc2b262f322b1d0834d9ef7b7e71c11e1853ba DependencyGraph.kt найден только в core/src/test/..., blob 3d600b9a5bc037bc7051942d468d2920b9160ea8.\n- Production Project (blob da83a0e5c3f95077852fe4693fa1ab7b0c241d96) содержит CAD entities и wall joins, но не generic dependency-edge collection.\n- CanonicalProjectJson (blob 0355363d37c6f3a6ad97f1eda5369a8dab340495) не кодирует и не декодирует dependency graph.\n- Следовательно, app-private NAS storage с fsync/atomic rename существует, но текущая production-модель и сериализатор не сохраняют NCVES A→B/B→A graph records через ProjectRepository. Это дополнительное подтверждение REPORT-051, а не закрытие DEP-01.\n\n3. Документы для аудитора\n- REPORT-052: ncves отчеты/инженер-для-аудитора/reports/20261223T163600Z-052_NCVES_DEP01_PRODUCTION_GRAPH_SCOPE_ADDENDUM.md\n- Blob: 1539471145099ba2a8a64c0ad00d68296cfdb727.\n- Commit публикации: 70cfe9dad5da0b1b6de61df18e61b3c4d6f12b5b.\n- Commit исправления metadata: a0adf8ca547991e199c0c3a62aebd815438790af.\n- REPORT-052, INDEX и LATEST прочитаны обратно; RDX RECEIVING ROLE PROMPT подтверждён.\n- Documents branch HEAD: a0adf8ca547991e199c0c3a62aebd815438790af.\n\nВЕРДИКТ:\n- PHASE 0: IN PROGRESS.\n- NCVES LEVEL 4: NOT ACCEPTED.\n- LEVEL 5: CLOSED.\n- DEP-01: BLOCKED / NOT VERIFIED / NOT ACCEPTED.\n- Android process-death/reopen: NOT EXECUTED.\n- Независимый аудитор: NOT EXECUTED; REPORT-052 подготовлен для READ-ONLY проверки.\n- Следующий шаг: независимый аудит REPORT-051/052. Phase 1 не открывать.\n```"
+}
