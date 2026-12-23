@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nagaplas.invalid/ncves/data-driven-core/v0.2/acceptance-suite.schema.json",
+  "title": "NCVES Data-Driven Core Acceptance Suite v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "suite_id",
+    "status",
+    "baseline_commit_sha",
+    "tests"
+  ],
+  "properties": {
+    "suite_id": {
+      "const": "NCVES-DDC-ACCEPTANCE-v0.2"
+    },
+    "status": {
+      "const": "SPECIFICATION_ONLY_NOT_EXECUTED"
+    },
+    "baseline_commit_sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "tests": {
+      "type": "object",
+      "minProperties": 20,
+      "propertyNames": {
+        "pattern": "^DDC-[0-9]{3}$"
+      },
+      "patternProperties": {
+        "^DDC-[0-9]{3}$": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "area",
+            "scenario",
+            "given",
+            "when",
+            "then",
+            "expected"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^DDC-[0-9]{3}$"
+            },
+            "area": {
+              "type": "string",
+              "minLength": 1
+            },
+            "scenario": {
+              "type": "string",
+              "minLength": 1
+            },
+            "given": {
+              "type": "string",
+              "minLength": 1
+            },
+            "when": {
+              "type": "string",
+              "minLength": 1
+            },
+            "then": {
+              "type": "string",
+              "minLength": 1
+            },
+            "expected": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}
