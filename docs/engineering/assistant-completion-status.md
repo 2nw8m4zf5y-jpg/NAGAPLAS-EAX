@@ -636,3 +636,40 @@ No state changed in this batch. The ledger remains 306 unique canonical IDs:
 | **Total** | **306** |
 
 The package-root `COMPLETION-STATUS.md` baseline snapshot was unavailable through the installed skill resource in this session. The existing operational ledger's recorded import provenance and counts were preserved; no baseline hash was recomputed or invented.
+
+
+## Task evidence batch — NCVES AUDIT-025 remediation continuation (2026-12-23)
+
+**Disposition:** Evidence mapping only. No A–Z item state transitions. The canonical acceptance criteria remain broader than this remediation task.
+
+**Exact evidence anchors:**
+- EAX remediation branch: `engineering/ncves-audit025-remediation-20261223`.
+- Exact tested commit: `cea933ece29e826fa12a0f4403e523ac003dd6f5`.
+- Draft PR #240: OPEN / DRAFT / NOT MERGED; base `engineering/ncves-audit023-dep03-stage-remediation-20261222`; no main changes.
+- Exact-head CI Run #5: `51275276834`, SUCCESS; 95/95 NCVES tests and process-level lifecycle concurrency regression passed.
+- Status projection artifact: GitHub Actions artifact ID `17637602839`; JSON SHA-256 `3618dd3fd2d599688895055a900f8be368e337e9e2f2d5e60dc43b43589eb546`; uploaded ZIP SHA-256 `fa2b1644680c07a1f9c87fc752bc6c6e73914c4167330be9a6e898fb7e336a45`. Retention is 90 days; this is not WORM.
+- Run #559 source artifact ID `17570546023`; downloaded ZIP SHA-256 `0259a9b37de0dd98abc4e13baa8ed135f1a08caf2f27fa8b5d97e0313e139aef`.
+- DDC REV4 base archive SHA-256 `14f220c8650aaf87528fc891de663f9d696072d3af32a52fe6f69583e9ddb0a4`; patch SHA-256 `c6ca24450d4384b6349eafd67a456b4c742d9daf2147daf9c82bd6767a3ab6d9`; rebuilt final archive SHA-256 `9f91810cc591515e1d6953949f50cb47e3ef832757f243bc8d75b8a8e3a00f90`.
+- DDC REV4 verification: 26/26 unit and remediation tests PASS; 20/20 runtime scenarios PASS; 28 acceptance scenarios: 20 PASS, 8 BLOCKED, 0 FAIL; DDC-013 repeated 10 times, 10/10 PASS.
+- Run #559 status reconciliation: 250 Test IDs; 224 Requirement IDs; 0 Function IDs; 233 SUT_EXECUTED and 17 CONTROL_OBSERVED as execution classes; dispositions 232 EXECUTED_PENDING_INDEPENDENT_ORACLE, 17 CONTROL_OBSERVED_PENDING_ORACLE, 1 BLOCKED. The single blocked case is `NCVES-RM-DEP-01`, which is also a SUT execution. These are separate dimensions, not a count contradiction. 148 cases have structural traceability-only execution scope.
+- Oracle state remains 0 independent verdicts / 250; 249 cases NOT_REGISTERED and one ENGINEERING_REFERENCE_EXECUTED. Locator semantic verdicts 0/17; Owner acceptances 0.
+- DEF-001 lifecycle candidate still fails the active crosswalk v0.7 source pin: current lifecycle blob `5e7e974aea06b8b2adc60b64042eef0cba681547`, pinned blob `54279ad9fcd878a08be74e4243a77a7abf4b391f`. No protected adapter/crosswalk/runner was changed; integration remains BLOCKED.
+- DEF-002/004/005/006 have DDC REV4 implementation and passing local regression evidence, pending independent audit. DEF-003 server-side atomic CAS/COMPLIANCE retention remains unverified without a provisioned external registry. DEF-008 production trust root and separate external registry remain unprovisioned. DEP-01 remains BLOCKED because runner-local persistence does not prove product-owned persistence.
+- Level 4 remains NOT_ACCEPTED; Level 5 remains CLOSED.
+
+### Items exercised, state unchanged
+
+E01, E02, E07, E08, E09, E13, E14; F01, F02, F03, F04, F07; G05, G06, G07, G08, G09, G12, G13, G14, G15; O01, O02, O03, O09, O11, O12, O14; R01–R12; S01–S10; V01, V03, V05, V06, V07, V09, V10; Y01–Y10; Z03, Z07, Z11, Z12, Z14, Z15.
+
+### A–Z state-count reconciliation
+
+No state changed in this batch. The ledger remains 306 unique canonical IDs:
+
+| State | Count |
+|---|---:|
+| DONE | 24 |
+| IMPLEMENTED_NOT_VERIFIED | 2 |
+| BLOCKED | 3 |
+| NOT_STARTED | 277 |
+| NOT_APPLICABLE | 0 |
+| **Total** | **306** |
