@@ -60,7 +60,39 @@
         "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
       ],
       "expected_fixture_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
-      "expected_observation_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      "expected_observation_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "records": {
+        "case_spec": {
+          "case_id": "CASE-1",
+          "source_pins": [
+            {
+              "content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            }
+          ]
+        },
+        "run_context": {
+          "run_id": "RUN-1"
+        },
+        "fixture_snapshot": {
+          "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "observation": {
+          "case_id": "CASE-1",
+          "fixture_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "run_id": "RUN-1"
+        },
+        "oracle_result": {
+          "case_id": "CASE-1",
+          "run_id": "RUN-1",
+          "input_bindings": {
+            "source_pin_content_sha256": [
+              "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            ],
+            "fixture_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "observation_sha256": "850277d7853ac52958a4e278b1190c784fbe5db38cf4655e7de8db262afac4e7"
+          }
+        }
+      }
     }
   ],
   "negative": [
@@ -120,7 +152,37 @@
         "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
       ],
       "expected_fixture_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
-      "expected_observation_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      "expected_observation_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "records": {
+        "case_spec": {
+          "case_id": "CASE-1",
+          "source_pins": [
+            {
+              "content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            }
+          ]
+        },
+        "run_context": {
+          "run_id": "RUN-1"
+        },
+        "fixture_snapshot": {
+          "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "observation": {
+          "case_id": "CASE-1",
+          "fixture_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "run_id": "RUN-1"
+        },
+        "oracle_result": {
+          "case_id": "CASE-1",
+          "run_id": "RUN-1",
+          "input_bindings": {
+            "source_pin_content_sha256": [],
+            "fixture_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "observation_sha256": "850277d7853ac52958a4e278b1190c784fbe5db38cf4655e7de8db262afac4e7"
+          }
+        }
+      }
     },
     {
       "id": "NEG-ORACLE-002",
@@ -134,7 +196,39 @@
         "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
       ],
       "expected_fixture_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
-      "expected_observation_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      "expected_observation_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "records": {
+        "case_spec": {
+          "case_id": "CASE-1",
+          "source_pins": [
+            {
+              "content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            }
+          ]
+        },
+        "run_context": {
+          "run_id": "RUN-1"
+        },
+        "fixture_snapshot": {
+          "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "observation": {
+          "case_id": "CASE-1",
+          "fixture_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "run_id": "RUN-1"
+        },
+        "oracle_result": {
+          "case_id": "CASE-1",
+          "run_id": "RUN-1",
+          "input_bindings": {
+            "source_pin_content_sha256": [
+              "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            ],
+            "fixture_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "observation_sha256": "850277d7853ac52958a4e278b1190c784fbe5db38cf4655e7de8db262afac4e7"
+          }
+        }
+      }
     }
   ]
 }
