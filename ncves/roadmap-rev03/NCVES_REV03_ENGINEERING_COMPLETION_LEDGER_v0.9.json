@@ -1,0 +1,78 @@
+{
+  "ledger_id": "NCVES-REV033-ENGINEERING-COMPLETION-LEDGER-001",
+  "revision": "0.9",
+  "classification": "NON_NORMATIVE_APPEND_ONLY_ENGINEERING_EVIDENCE_SUCCESSOR",
+  "previous_revision": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_ENGINEERING_COMPLETION_LEDGER_v0.8.json",
+    "blob_sha": "0e1362efb66a21926e23eda71c0523b377cebf7e"
+  },
+  "mission_id": "NCVES-REV033-ENGINEERING-REMEDIATION-001",
+  "tested_implementation_sha": "116970806a89b029f398b2fc3bba032c068bbc42",
+  "ci": {
+    "run_id": 50252393968,
+    "run_number": 51,
+    "conclusion": "SUCCESS",
+    "regression_tests": "52/52 PASS",
+    "registry_integration": "80/80 PASS",
+    "structural_preflight": "250/250 PASS",
+    "functional_execution": "250/250 EXECUTED_PENDING_INDEPENDENT_ORACLE",
+    "functional_pass": 0,
+    "functional_fail": 0,
+    "independent_verification": "0/250",
+    "artifact_id": 17206956743,
+    "artifact_sha256": "327b1857c06480efec06a4ed4143139c86d2a253e6d5e2fa8f73e796d3085700"
+  },
+  "work_packages": [
+    {
+      "id": "WP-07",
+      "name": "AUD-DEP-01 edge-level metadata",
+      "engineering_status": "ENGINEERING_TESTS_PASS",
+      "auditor_status": "PENDING",
+      "evidence": "Run #51; edge metadata negative tests; DEP-02/03 evidence"
+    },
+    {
+      "id": "WP-08",
+      "name": "AUD-DEP-02 DEP-03 provenance",
+      "engineering_status": "ENGINEERING_TESTS_PASS; 10/10 corruption variants rejected",
+      "auditor_status": "PENDING",
+      "evidence": "test_dep03_provenance_rejects_ten_independent_corruptions"
+    },
+    {
+      "id": "WP-09",
+      "name": "AUD-DEP-03 DEP-02 stage execution",
+      "engineering_status": "ENGINEERING_TESTS_PASS; 9 transition scenarios executed",
+      "auditor_status": "PENDING",
+      "evidence": "test_dep02_stage_guards_accept_valid_sequence_and_reject_invalid_transitions"
+    },
+    {
+      "id": "WP-10",
+      "name": "250 frozen test SUT observations",
+      "engineering_status": "250/250 EXECUTED_PENDING_INDEPENDENT_ORACLE",
+      "auditor_status": "0/250 independently verified",
+      "evidence": "Functional report v0.2 SHA-256 d65ee46a567f711ce8e7075ef1927bb16bf56b6fe143f5f9e55c31fcea8113ce"
+    },
+    {
+      "id": "WP-11",
+      "name": "17 locator semantic claims",
+      "engineering_status": "17/17 content integrity; semantic verdicts not issued",
+      "auditor_status": "0/17 independently supported; 17 pending",
+      "evidence": "Locator workpaper v0.2 SHA-256 b192a7485744ad36dba8f887e17aaa7002888308ea303df08a2d9c90075da514"
+    }
+  ],
+  "locator_current_state": {
+    "content_integrity": "17/17",
+    "semantic_support_independently_verified": "0/17",
+    "pending": "17/17",
+    "latest_bounded_audit": "17/17 PARTIALLY_CONFIRMED; 0 PASS"
+  },
+  "governance": {
+    "pr163": "OPEN / DRAFT / NOT MERGED",
+    "canonical_ncgs_modified": false,
+    "frozen_register_modified": false,
+    "main_modified": false,
+    "normative_mode": "OFF",
+    "general_phase_b": "CLOSED",
+    "ncves_completion": "NOT CLAIMED"
+  },
+  "independent_audit_handoff": "NCVES_REV03_ENGINEERING_TO_AUDITOR_HANDOFF_v0.7.md"
+}

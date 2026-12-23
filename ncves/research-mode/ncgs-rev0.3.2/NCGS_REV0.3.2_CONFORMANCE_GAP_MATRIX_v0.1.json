@@ -1,0 +1,330 @@
+{
+  "schema_version": "1.0",
+  "artifact_id": "NCGS_REV0.3.2_CONFORMANCE_GAP_MATRIX",
+  "revision": "0.1",
+  "classification": "NON_NORMATIVE_RESEARCH / ENGINEERING_GAP_MAP / NOT_ACCEPTANCE_EVIDENCE",
+  "source_baseline": {
+    "repository": "2nw8m4zf5y-jpg/Documents",
+    "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+    "revision": "0.3.2",
+    "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+    "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
+  },
+  "governing_scope": "NCGS Rev0.3.2 is the owner-designated engineering reference for NCVES alignment under ODR-NCVES-004. This matrix does not assert that NCGS is owner-approved or ACTIVE.",
+  "implementation_snapshot": {
+    "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+    "branch": "research/ncves-roadmap-rev02-20261217",
+    "commit": "70421a50cce3bd171c22a69b8b94a4cc6ad792b1",
+    "ci_run_id": 50226925937,
+    "ci_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50226925937",
+    "registry_and_ncgs_unit_tests": 53,
+    "preflight_structural_cases": 250,
+    "preflight_functional_executed": 1,
+    "preflight_independent_verification": 0
+  },
+  "source_state": {
+    "header_repository_location": "contracts/NCGS/",
+    "observed_canonical_path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+    "metadata_sidecar_expected": "contracts/NCGS/NAGAPLAS-CGF-001.meta.json",
+    "metadata_sidecar_observed": "NOT FOUND",
+    "lifecycle_events_expected": "contracts/NCGS/events/",
+    "lifecycle_events_observed": "NOT FOUND",
+    "current_lifecycle_state": "UNKNOWN / NOT VERIFIED",
+    "reason": "NCGS §0 and §27 prohibit inferring approval or activation without validated metadata sidecar and append-only lifecycle-event records."
+  },
+  "blockers": [
+    {
+      "id": "NCGS-SOURCE-PATH-001",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "description": "The NCGS header says repository location contracts/NCGS/, while the observed canonical file is under contracts/canonical/."
+    },
+    {
+      "id": "NCGS-LIFECYCLE-001",
+      "severity": "BLOCKING",
+      "status": "OPEN",
+      "description": "Required NCGS metadata sidecar and append-only lifecycle events are absent; current lifecycle/approval/activation cannot be verified."
+    },
+    {
+      "id": "NCGS-AC018-ODR002",
+      "severity": "BLOCKING",
+      "status": "OWNER_DECISION_REQUIRED",
+      "description": "AC-018 is blocked/ambiguous by ODR-NCVES-002 and depends on prior independent PASS criteria."
+    },
+    {
+      "id": "NCGS-AC022-ODR004",
+      "severity": "BLOCKING",
+      "status": "OWNER_DECISION_REQUIRED",
+      "description": "AC-022 requires two representative pilot contracts while ODR-NCVES-004 permits only one NCGS pilot; do not select a second contract without explicit owner authorization."
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion_id": "NCGS-AC-001",
+      "source_locator": {
+        "line": 588,
+        "section": "19 / 24.9",
+        "text": "| NCGS-AC-001 | Every contract has a unique stable ID and revision | Contract index/schema validation | NOT EXECUTED |"
+      },
+      "test_id": "NCVES-RM-AC-001",
+      "engineering_status": "PARTIAL",
+      "gap": "Contract-record schema is present; duplicate/current-revision index validation and live metadata sidecars are not yet complete.",
+      "acceptance_status": "NOT EXECUTED / NOT INDEPENDENTLY ACCEPTED"
+    },
+    {
+      "criterion_id": "NCGS-AC-002",
+      "source_locator": {
+        "line": 589,
+        "section": "19 / 24.9",
+        "text": "| NCGS-AC-002 | Every contract has one current lifecycle state and separate execution/evidence states | Metadata validation | NOT EXECUTED |"
+      },
+      "test_id": "NCVES-RM-AC-002",
+      "engineering_status": "PARTIAL",
+      "gap": "Lifecycle projection and separate execution/verification/integration/delivery/owner-acceptance fields are present; no live signed event chain for NCGS.",
+      "acceptance_status": "NOT EXECUTED / NOT INDEPENDENTLY ACCEPTED"
+    },
+    {
+      "criterion_id": "NCGS-AC-003",
+      "source_locator": {
+        "line": 590,
+        "section": "19 / 24.9",
+        "text": "| NCGS-AC-003 | Every approved requirement has a source/owner decision and owning contract | Traceability audit | NOT EXECUTED |"
+      },
+      "test_id": "NCVES-RM-AC-003",
+      "engineering_status": "NOT_IMPLEMENTED",
+      "gap": "Requirement-level owner decision and owning-contract binding is not yet enforced end-to-end.",
+      "acceptance_status": "NOT EXECUTED / NOT INDEPENDENTLY ACCEPTED"
+    },
+    {
+      "criterion_id": "NCGS-AC-004",
+      "source_locator": {
+        "line": 591,
+        "section": "19 / 24.9",
+        "text": "| NCGS-AC-004 | Parent/child links are bidirectional | Graph consistency test | NOT EXECUTED |"
+      },
+      "test_id": "NCVES-RM-AC-004",
+      "engineering_status": "IMPLEMENTED_UNIT_TESTED",
+      "gap": "Parent/child reciprocity and dangling links are checked in validate_contract_graph; unit test passed.",
+      "acceptance_status": "NOT EXECUTED / NOT INDEPENDENTLY ACCEPTED"
+    },
+    {
+      "criterion_id": "NCGS-AC-005",
+      "source_locator": {
+        "line": 592,
+        "section": "19 / 24.9",
+        "text": "| NCGS-AC-005 | Typed relationships and dependencies are used; untyped dependency ambiguity is visible | Contract graph validation | NOT EXECUTED |"
+      },
+      "test_id": "NCVES-RM-AC-005",
+      "engineering_status": "IMPLEMENTED_UNIT_TESTED",
+      "gap": "Typed relationship types and separate dependency classes are implemented; only HARD_PREREQUISITE cycles are blocking.",
+      "acceptance_status": "NOT EXECUTED / NOT INDEPENDENTLY ACCEPTED"
+    },
+    {
+      "criterion_id": "NCGS-AC-006",
+      "source_locator": {
+        "line": 593,
+        "section": "19 / 24.9",
+        "text": "| NCGS-AC-006 | Conflicts are recorded and affected scope is blocked when material | Conflict workflow test | NOT EXECUTED |"
+      },
+      "test_id": "NCVES-RM-AC-006",
+      "engineering_status": "NOT_IMPLEMENTED",
+      "gap": "Conflict records, severity, affected-scope blocking and owner resolution workflow are missing.",
+      "acceptance_status": "NOT EXECUTED / NOT INDEPENDENTLY ACCEPTED"
+    },
+    {
+      "criterion_id": "NCGS-AC-007",
+      "source_locator": {
+        "line": 594,
+        "section": "19 / 24.9",
+        "text": "| NCGS-AC-007 | Approval, implementation authorization, verification and owner acceptance are separate | Lifecycle state-machine tests | NOT EXECUTED |"
+      },
+      "test_id": "NCVES-RM-AC-007",
+      "engineering_status": "PARTIAL",
+      "gap": "Decision states are separated in contract metadata; lifecycle owner-only approval guard exists. Full integration/acceptance workflow remains incomplete.",
+      "acceptance_status": "NOT EXECUTED / NOT INDEPENDENTLY ACCEPTED"
+    },
+    {
+      "criterion_id": "NCGS-AC-008",
+      "source_locator": {
+        "line": 595,
+        "section": "19 / 24.9",
+        "text": "| NCGS-AC-008 | Version changes preserve history and include impact analysis | Change-control review | NOT EXECUTED |"
+      },
+      "test_id": "NCVES-RM-AC-008",
+      "engineering_status": "NOT_IMPLEMENTED",
+      "gap": "Change records and transitive impact-analysis workflow are missing.",
+      "acceptance_status": "NOT EXECUTED / NOT INDEPENDENTLY ACCEPTED"
+    },
+    {
+      "criterion_id": "NCGS-AC-009",
+      "source_locator": {
+        "line": 596,
+        "section": "19 / 24.9",
+        "text": "| NCGS-AC-009 | Verification claims bind to exact evidence and source identity | Evidence provenance audit | NOT EXECUTED |"
+      },
+      "test_id": "NCVES-RM-AC-009",
+      "engineering_status": "PARTIAL",
+      "gap": "Evidence bundle binds exact contract/revision/spec_hash/requirement and artifact SHA; end-to-end immutable evidence store is not integrated.",
+      "acceptance_status": "NOT EXECUTED / NOT INDEPENDENTLY ACCEPTED"
+    },
+    {
+      "criterion_id": "NCGS-AC-010",
+      "source_locator": {
+        "line": 597,
+        "section": "19 / 24.9",
+        "text": "| NCGS-AC-010 | Repository structure separates normative text, sources, schemas, tests and evidence | Repository inspection | NOT EXECUTED |"
+      },
+      "test_id": "NCVES-RM-AC-010",
+      "engineering_status": "PARTIAL",
+      "gap": "EAX separates schemas, engine, tests and research evidence; canonical Documents-side contract family layout and metadata remain absent.",
+      "acceptance_status": "NOT EXECUTED / NOT INDEPENDENTLY ACCEPTED"
+    },
+    {
+      "criterion_id": "NCGS-AC-011",
+      "source_locator": {
+        "line": 598,
+        "section": "19 / 24.9",
+        "text": "| NCGS-AC-011 | No existing contract is retroactively approved by NCGS publication | Status and approval audit | NOT EXECUTED |"
+      },
+      "test_id": "NCVES-RM-AC-011",
+      "engineering_status": "PARTIAL",
+      "gap": "No approval is inferred from Markdown; explicit retroactive-approval prohibition is not yet a complete validator rule.",
+      "acceptance_status": "NOT EXECUTED / NOT INDEPENDENTLY ACCEPTED"
+    },
+    {
+      "criterion_id": "NCGS-AC-012",
+      "source_locator": {
+        "line": 599,
+        "section": "19 / 24.9",
+        "text": "| NCGS-AC-012 | Contract exceptions are scoped, approved, time-bounded and traceable | Deviation workflow test | NOT EXECUTED |"
+      },
+      "test_id": "NCVES-RM-AC-012",
+      "engineering_status": "NOT_IMPLEMENTED",
+      "gap": "Deviation/waiver record schema, time bounds and approval workflow are missing.",
+      "acceptance_status": "NOT EXECUTED / NOT INDEPENDENTLY ACCEPTED"
+    },
+    {
+      "criterion_id": "NCGS-AC-013",
+      "source_locator": {
+        "line": 600,
+        "section": "19 / 24.9",
+        "text": "| NCGS-AC-013 | AI/automation cannot self-approve requirements, claim owner acceptance or bypass change gates | Role/authorization tests | NOT EXECUTED |"
+      },
+      "test_id": "NCVES-RM-AC-013",
+      "engineering_status": "PARTIAL",
+      "gap": "Owner-only transition and human-attestation checks exist; authenticated identity, signature verification and full AI tool provenance enforcement remain incomplete.",
+      "acceptance_status": "NOT EXECUTED / NOT INDEPENDENTLY ACCEPTED"
+    },
+    {
+      "criterion_id": "NCGS-AC-014",
+      "source_locator": {
+        "line": 601,
+        "section": "19 / 24.9",
+        "text": "| NCGS-AC-014 | The contract registry schema validates representative valid and invalid records | JSON Schema Draft 2020-12 validation | NOT EXECUTED |"
+      },
+      "test_id": "NCVES-RM-AC-014",
+      "engineering_status": "IMPLEMENTED_UNIT_TESTED",
+      "gap": "Draft 2020-12 derived schema validation and invalid dependency fixture test passed.",
+      "acceptance_status": "NOT EXECUTED / NOT INDEPENDENTLY ACCEPTED"
+    },
+    {
+      "criterion_id": "NCGS-AC-015",
+      "source_locator": {
+        "line": 602,
+        "section": "19 / 24.9",
+        "text": "| NCGS-AC-015 | A sample end-to-end traceability chain can be followed from source to owner acceptance without invented links | Demonstration audit | NOT EXECUTED |"
+      },
+      "test_id": "NCVES-RM-AC-015",
+      "engineering_status": "NOT_IMPLEMENTED",
+      "gap": "Complete source-to-requirement-to-contract-to-implementation-to-test-to-evidence-to-delivery-to-owner-acceptance chain is not yet generated.",
+      "acceptance_status": "NOT EXECUTED / NOT INDEPENDENTLY ACCEPTED"
+    },
+    {
+      "criterion_id": "NCGS-AC-016",
+      "source_locator": {
+        "line": 786,
+        "section": "19 / 24.9",
+        "text": "| NCGS-AC-016 | Every lifecycle transition is checked against the transition table and append-only event chain | State-machine tests and event-chain evidence | NOT EXECUTED |"
+      },
+      "test_id": "NCVES-RM-AC-016",
+      "engineering_status": "PARTIAL",
+      "gap": "Transition table and event-chain validator exist; exhaustive positive/negative state/event/target matrix and rejected-transition preservation are not yet complete.",
+      "acceptance_status": "NOT EXECUTED / NOT INDEPENDENTLY ACCEPTED"
+    },
+    {
+      "criterion_id": "NCGS-AC-017",
+      "source_locator": {
+        "line": 787,
+        "section": "19 / 24.9",
+        "text": "| NCGS-AC-017 | spec_hash, meta_hash and event hashes are deterministic across environments | RFC 8785 vectors and cross-platform hash tests | NOT EXECUTED |"
+      },
+      "test_id": "NCVES-RM-AC-017",
+      "engineering_status": "PARTIAL",
+      "gap": "RFC 8785 JCS and spec_hash/meta_hash/event_hash primitives exist; cross-platform conformance vectors are not yet complete.",
+      "acceptance_status": "NOT EXECUTED / NOT INDEPENDENTLY ACCEPTED"
+    },
+    {
+      "criterion_id": "NCGS-AC-018",
+      "source_locator": {
+        "line": 788,
+        "section": "19 / 24.9",
+        "text": "| NCGS-AC-018 | A deterministic baseline manifest is generated and validated for the initial approved contract set | Baseline manifest and validator output | NOT EXECUTED |"
+      },
+      "test_id": "NCVES-RM-AC-018",
+      "engineering_status": "BLOCKED_BY_OWNER_DECISION",
+      "gap": "Manifest builder exists, but no initial approved contract set or trusted lifecycle records exist; ODR-NCVES-002 keeps AC-018 blocked/ambiguous and NCGS §24.10 prerequisites are unmet.",
+      "acceptance_status": "NOT EXECUTED / NOT INDEPENDENTLY ACCEPTED"
+    },
+    {
+      "criterion_id": "NCGS-AC-019",
+      "source_locator": {
+        "line": 789,
+        "section": "19 / 24.9",
+        "text": "| NCGS-AC-019 | Revoked evidence no longer satisfies current requirements; historical records remain intact | Evidence-revocation workflow tests | NOT EXECUTED |"
+      },
+      "test_id": "NCVES-RM-AC-019",
+      "engineering_status": "PARTIAL",
+      "gap": "Evidence revocation projection preserves historical records; signed revocation authority and full gate recomputation are not integrated.",
+      "acceptance_status": "NOT EXECUTED / NOT INDEPENDENTLY ACCEPTED"
+    },
+    {
+      "criterion_id": "NCGS-AC-020",
+      "source_locator": {
+        "line": 790,
+        "section": "19 / 24.9",
+        "text": "| NCGS-AC-020 | Delegations are scope/time checked, cryptographically verified and revocable | Delegation authorization and revocation tests | NOT EXECUTED |"
+      },
+      "test_id": "NCVES-RM-AC-020",
+      "engineering_status": "PARTIAL",
+      "gap": "Scope/time/capability checks and signature-verifier interface exist; trusted key registry and cryptographic verifier are not configured.",
+      "acceptance_status": "NOT EXECUTED / NOT INDEPENDENTLY ACCEPTED"
+    },
+    {
+      "criterion_id": "NCGS-AC-021",
+      "source_locator": {
+        "line": 791,
+        "section": "19 / 24.9",
+        "text": "| NCGS-AC-021 | AI artifacts require valid provenance and exact human review attestation before approval | AI provenance and anti-rubber-stamping tests | NOT EXECUTED |"
+      },
+      "test_id": "NCVES-RM-AC-021",
+      "engineering_status": "PARTIAL",
+      "gap": "AI provenance and exact human-attestation validation exist; authenticated reviewer identity and signed attestation evidence are not present.",
+      "acceptance_status": "NOT EXECUTED / NOT INDEPENDENTLY ACCEPTED"
+    },
+    {
+      "criterion_id": "NCGS-AC-022",
+      "source_locator": {
+        "line": 792,
+        "section": "19 / 24.9",
+        "text": "| NCGS-AC-022 | At least two representative pilot contracts pass metadata, graph, lifecycle, evidence and baseline validation | Pilot validation report | NOT EXECUTED |"
+      },
+      "test_id": "NCVES-RM-AC-022",
+      "engineering_status": "BLOCKED_BY_SCOPE_CONFLICT",
+      "gap": "NCGS requires at least two representative pilot contracts; ODR-NCVES-004 authorizes only the NCGS Rev0.3.2 pilot. No second contract is selected or inspected.",
+      "acceptance_status": "NOT EXECUTED / NOT INDEPENDENTLY ACCEPTED"
+    }
+  ],
+  "independent_review": "PENDING",
+  "owner_approval": "NOT REQUESTED",
+  "normative_mode": "OFF"
+}

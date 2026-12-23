@@ -1,0 +1,111 @@
+{
+  "schema_version": "0.2",
+  "manifest_id": "NCVES-REV03-SOURCE-SNAPSHOT-MANIFEST-002",
+  "classification": "NON_NORMATIVE_RESEARCH_EVIDENCE",
+  "frozen_register_path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER.json",
+  "frozen_register_blob_sha": "92368014d371a1a1ac90daca9be4af2d2c8762c6",
+  "sources": [
+    {
+      "source_id": "SRC-NCVES-REV03",
+      "repository": "2nw8m4zf5y-jpg/Documents",
+      "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+      "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+      "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe",
+      "snapshot_path": "ncves/roadmap-rev03/sources/SRC-NCVES-REV03.md",
+      "verification": "EXACT_GITHUB_BLOB_READBACK"
+    },
+    {
+      "source_id": "SRC-NCGS-REV0.3.2",
+      "repository": "2nw8m4zf5y-jpg/Documents",
+      "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+      "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+      "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
+      "snapshot_path": "ncves/roadmap-rev03/sources/SRC-NCGS-REV0.3.2.md",
+      "verification": "EXACT_GITHUB_BLOB_READBACK"
+    },
+    {
+      "source_id": "SRC-NCVES-REV02-AUDIT",
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "path": "ncves/отчет аудитора/NCVES_REV02_FULL_INDEPENDENT_ROADMAP_AUDIT_v1.0.md",
+      "commit_sha": "278b958fdaf94af4df22229d13db14652939454c",
+      "blob_sha": "4e90855f1923f4f8ba47f6d3d836f3400c7a62c3",
+      "snapshot_path": "ncves/roadmap-rev03/sources/SRC-NCVES-REV02-AUDIT.md",
+      "verification": "EXACT_GITHUB_BLOB_READBACK"
+    },
+    {
+      "source_id": "SRC-NCVES-MANDATE-V1.0",
+      "repository": "2nw8m4zf5y-jpg/Documents",
+      "path": "Prompts/002_NCVES.md",
+      "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+      "blob_sha": "cdd575404e3501025fb6ebb32f206177e1c6e140",
+      "snapshot_path": "ncves/roadmap-rev03/sources/SRC-NCVES-MANDATE-V1.0.md",
+      "verification": "EXACT_GITHUB_BLOB_READBACK"
+    },
+    {
+      "source_id": "SRC-NCVES-MANDATE-V2.2",
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "path": "ncves/NCVES_Architecture_Mandate_v2.2.md",
+      "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+      "blob_sha": "ca403eef0038da3d074d17f020893925d98ba2b2",
+      "snapshot_path": "ncves/roadmap-rev03/sources/SRC-NCVES-MANDATE-V2.2.md",
+      "verification": "EXACT_GITHUB_BLOB_READBACK"
+    },
+    {
+      "source_id": "SRC-NCVES-PHASE-GATE-SPEC-v0.2",
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "path": "ncves/roadmap-rev02/NCVES_PHASE_GATE_ACCEPTANCE_SPEC_v0.2.md",
+      "commit_sha": "c8e2655b1bdcfde2eec54f4d8671d011a280a33c",
+      "blob_sha": "9c203d4d1f5612e6d57e73712152ca579c88affd",
+      "snapshot_path": "ncves/roadmap-rev03/sources/SRC-NCVES-PHASE-GATE-SPEC-v0.2.md",
+      "verification": "EXACT_GITHUB_BLOB_READBACK",
+      "binding_role": "SUPPLEMENTAL_PHASE_GATE_ACCEPTANCE_SPECIFICATION",
+      "status": "DRAFT / NOT APPROVED"
+    }
+  ],
+  "locator_only_sources": [
+    {
+      "source_id": "SRC-NCVES-REV02-AUDIT-LOCATOR",
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+      "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+      "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+      "snapshot_path": "ncves/roadmap-rev03/sources/SRC-NCVES-REV02-AUDIT-LOCATOR.md",
+      "binding_role": "LOCATOR_ONLY_SUPPLEMENT",
+      "locator_aliases": [
+        "NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md"
+      ],
+      "note": "Supplemental source locator for 17 frozen adversarial source_locator entries; it does not alter their frozen source_bindings."
+    }
+  ],
+  "supersedes": {
+    "path": "ncves/roadmap-rev03/sources/NCVES_REV03_SOURCE_SNAPSHOT_MANIFEST.json",
+    "blob_sha": "5da41c0d4ec0752bfaad0b9953a76e2f2177aa9a",
+    "manifest_id": "NCVES-REV03-SOURCE-SNAPSHOT-MANIFEST-001"
+  },
+  "register_lineage": [
+    {
+      "revision": "0.3.1",
+      "status": "FROZEN",
+      "path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER.json",
+      "blob_sha": "92368014d371a1a1ac90daca9be4af2d2c8762c6"
+    },
+    {
+      "revision": "0.3.2",
+      "status": "FROZEN_SUCCESSOR",
+      "path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json",
+      "blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9"
+    },
+    {
+      "revision": "0.3.3",
+      "status": "DRAFT_CANDIDATE_NOT_APPROVED",
+      "path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.3_CANDIDATE.json",
+      "blob_sha": "74460ed6246e738b0dc15fcc8320343a95ca989e"
+    }
+  ],
+  "status": "DRAFT / NOT APPROVED",
+  "notes": [
+    "Manifest v0.2 adds the exact source pin and read-back snapshot for the detailed Phase/Gate acceptance specification explicitly referenced by the Rev0.3 roadmap.",
+    "The Phase/Gate specification is DRAFT / NOT APPROVED; binding it improves test provenance and specification completeness but grants no normative or owner authority.",
+    "The original frozen v0.3.1 register pointer is preserved. Register lineage separately records frozen v0.3.2 and the v0.3.3 successor candidate."
+  ]
+}

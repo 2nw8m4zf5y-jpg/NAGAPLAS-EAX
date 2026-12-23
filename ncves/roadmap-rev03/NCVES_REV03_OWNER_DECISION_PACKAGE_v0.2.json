@@ -1,0 +1,1658 @@
+{
+  "package_id": "NCVES-REV03-OWNER-DECISION-PACKAGE-002",
+  "classification": "TRACEABILITY_ONLY_NOT_A_NEW_DECISION",
+  "matrix_revision": "0.3",
+  "matrix_blob_sha": "5ca3baa6f429ed763dc0bb07dd5177764d436d57",
+  "owner_decision_sources": [
+    {
+      "decision_id": "ODR-NCVES-001",
+      "path": "ncves/roadmap-rev02/NCVES_OWNER_DECISIONS_2026-12-17_v0.1.md",
+      "blob_sha": "42ef98df0eb228afe94e894b15cede3f156f41af"
+    },
+    {
+      "decision_id": "ODR-NCVES-002",
+      "path": "ncves/roadmap-rev02/NCVES_OWNER_DECISIONS_2026-12-17_v0.1.md",
+      "blob_sha": "42ef98df0eb228afe94e894b15cede3f156f41af"
+    },
+    {
+      "decision_id": "ODR-NCVES-004",
+      "path": "ncves/roadmap-rev02/NCVES_OWNER_DECISIONS_2026-12-17_v0.1.md",
+      "blob_sha": "42ef98df0eb228afe94e894b15cede3f156f41af"
+    },
+    {
+      "decision_id": "ODR-NCVES-005",
+      "path": "ncves/roadmap-rev02/NCVES_OWNER_DECISIONS_2026-12-17_v0.1.md",
+      "blob_sha": "42ef98df0eb228afe94e894b15cede3f156f41af"
+    },
+    {
+      "decision_id": "ODR-NCVES-REGISTER-003",
+      "path": "ncves/roadmap-rev02/NCVES_OWNER_DECISION_REGISTER_v0.3.md",
+      "blob_sha": "6b845391b3d0732965ce1de2c5d063d5b6f049b1"
+    }
+  ],
+  "owner_decision_rows": 34,
+  "rows_with_existing_owner_decision_context": 34,
+  "new_owner_decisions_required_for_current_bounded_research": 0,
+  "independent_review_required_rows": 35,
+  "items": [
+    {
+      "test_id": "NCVES-RM-AC-018",
+      "requirement_id": "NCGS-AC-018",
+      "phase_id": "PH-11",
+      "gate_id": "ROADMAP-GATE-11",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCGS-REV0.3.2@ecbdbd8784aa63882b3ae900c39596fce8a330b3#2eab2b84e087d60aba96e736aa000d7ae119d95d",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCGS-REV0.3.2",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+          "revision": "0.3.2",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
+        }
+      ],
+      "preconditions": [
+        "NCGS-AC-018 exact source row and linked clauses pinned",
+        "Positive, negative and boundary fixtures independently reviewed"
+      ],
+      "blocked_condition": "ODR-002 explicitly keeps normative readiness blocked until the ordinary AC-018 sequence is unambiguous or a controlled amendment is approved; the Rev0.2.0-only §24.10 exception must not be reused.",
+      "expected_output": "Deterministic baseline manifest generated and validated for initial approved set.",
+      "pass_oracle": "All positive/negative/boundary cases match independent expected results for AC-018.",
+      "owner_evidence_needed": [
+        "ODR-002 is the controlling owner decision for NCGS Rev0.3.2+ AC-018 sequencing.",
+        "Independent review must resolve the source interpretation or review a controlled amendment proposal.",
+        "No baseline manifest acceptance or Normative Mode activation may be inferred."
+      ],
+      "status": "OWNER DECISION RECORDED / ODR-NCVES-002 OPTION C / GATE BLOCKED",
+      "owner_decision_refs": [
+        "ODR-NCVES-002"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-DEP-02",
+      "requirement_id": "NCGS-§6-DEPENDENCY-SEMANTICS",
+      "phase_id": "PH-03",
+      "gate_id": "ROADMAP-GATE-03",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCGS-REV0.3.2@ecbdbd8784aa63882b3ae900c39596fce8a330b3#2eab2b84e087d60aba96e736aa000d7ae119d95d",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCGS-REV0.3.2",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+          "revision": "0.3.2",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
+        }
+      ],
+      "preconditions": [
+        "Relation types, source locators, strictness and owner authority are pinned"
+      ],
+      "blocked_condition": "ODR-001/004 authorize a single staged, non-normative NCGS Rev0.3.2 research bridge. The A/B source-edge mapping and stage/exit conditions are engineering-derived from those exact decisions and remain subject to independent graph review. Future normative activation remains blocked by ODR-005.",
+      "expected_output": "Permit only if staged execution is feasible and authority/decision evidence is exact.",
+      "pass_oracle": "Independent graph algorithm and authority check agree with the required disposition.",
+      "owner_evidence_needed": [
+        "Use only the NCGS Rev0.3.2 source and authorized EAX research branch.",
+        "Preserve both source edges and the staged order; no edge deletion or silent relabeling.",
+        "Independent Auditor must verify mapped edges and exit conditions against ODR-001/004/005."
+      ],
+      "status": "OWNER STAGED-RESEARCH AUTHORITY RECORDED / INDEPENDENT GRAPH ORACLE REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001",
+        "ODR-NCVES-004",
+        "ODR-NCVES-005"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-DEP-03",
+      "requirement_id": "NCGS-§6-DEPENDENCY-SEMANTICS",
+      "phase_id": "PH-03",
+      "gate_id": "ROADMAP-GATE-03",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCGS-REV0.3.2@ecbdbd8784aa63882b3ae900c39596fce8a330b3#2eab2b84e087d60aba96e736aa000d7ae119d95d",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCGS-REV0.3.2",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+          "revision": "0.3.2",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
+        }
+      ],
+      "preconditions": [
+        "Relation types, source locators, strictness and owner authority are pinned"
+      ],
+      "blocked_condition": "ODR-004 authorizes non-normative research on NCGS Rev0.3.2 only; NCGS §6 defines INFORMS as non-normative context. The proposed INFORMS edge is an engineering mapping, not a new owner decision; Auditor must independently confirm its semantics and preserve the strict future-activation edge.",
+      "expected_output": "Permit only if semantics, rationale, authority and decision are verified; preserve edge.",
+      "pass_oracle": "Independent graph algorithm and authority check agree with the required disposition.",
+      "owner_evidence_needed": [
+        "Use exact ODR-004 pilot scope and NCGS §6 INFORMS definition.",
+        "Do not treat the research source as normative authority.",
+        "Independent Auditor must confirm the proposed non-strict edge and retained strict prerequisite."
+      ],
+      "status": "OWNER RESEARCH-BOUNDARY RECORDED / NON-STRICT EDGE MAPPING REQUIRES INDEPENDENT REVIEW",
+      "owner_decision_refs": [
+        "ODR-NCVES-004",
+        "ODR-NCVES-005"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-COMP-001",
+      "requirement_id": "COMPONENT-001",
+      "phase_id": "PH-02",
+      "gate_id": "ROADMAP-GATE-03",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCVES-MANDATE-V1.0@ecbdbd8784aa63882b3ae900c39596fce8a330b3#cdd575404e3501025fb6ebb32f206177e1c6e140;SRC-NCVES-MANDATE-V2.2@aa98dde2e23dda5b1445743da411542540d57934#ca403eef0038da3d074d17f020893925d98ba2b2",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V1.0",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "Prompts/002_NCVES.md",
+          "revision": "1.0",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "cdd575404e3501025fb6ebb32f206177e1c6e140"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V2.2",
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "path": "ncves/NCVES_Architecture_Mandate_v2.2.md",
+          "revision": "2.2",
+          "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+          "blob_sha": "ca403eef0038da3d074d17f020893925d98ba2b2"
+        }
+      ],
+      "preconditions": [
+        "NCVES-001 definitions from both mandates pinned and version-qualified",
+        "No implicit cross-version equivalence"
+      ],
+      "blocked_condition": "ODR-001 sets v1.0 as historical lineage and v2.2 as bootstrap/security/role-separation baseline; version-qualified namespaces are mandatory and no sole successor is approved. Independent architecture review must verify full component fields and cross-links within both namespaces.",
+      "expected_output": "Component 001 mapping is complete and unambiguous within each mandate namespace.",
+      "pass_oracle": "Independent architecture review confirms all component fields and cross-links resolve.",
+      "owner_evidence_needed": [
+        "ODR-NCVES-001 is the controlling owner namespace/lineage decision.",
+        "Independent architecture review of each component definition and its cross-links is still required.",
+        "No cross-version semantic equivalence or successor approval may be inferred."
+      ],
+      "status": "OWNER DECISION RECORDED / ODR-NCVES-001 OPTION C / INDEPENDENT ARCHITECTURE REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-COMP-002",
+      "requirement_id": "COMPONENT-002",
+      "phase_id": "PH-02",
+      "gate_id": "ROADMAP-GATE-03",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCVES-MANDATE-V1.0@ecbdbd8784aa63882b3ae900c39596fce8a330b3#cdd575404e3501025fb6ebb32f206177e1c6e140;SRC-NCVES-MANDATE-V2.2@aa98dde2e23dda5b1445743da411542540d57934#ca403eef0038da3d074d17f020893925d98ba2b2",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V1.0",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "Prompts/002_NCVES.md",
+          "revision": "1.0",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "cdd575404e3501025fb6ebb32f206177e1c6e140"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V2.2",
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "path": "ncves/NCVES_Architecture_Mandate_v2.2.md",
+          "revision": "2.2",
+          "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+          "blob_sha": "ca403eef0038da3d074d17f020893925d98ba2b2"
+        }
+      ],
+      "preconditions": [
+        "NCVES-002 definitions from both mandates pinned and version-qualified",
+        "No implicit cross-version equivalence"
+      ],
+      "blocked_condition": "ODR-001 sets v1.0 as historical lineage and v2.2 as bootstrap/security/role-separation baseline; version-qualified namespaces are mandatory and no sole successor is approved. Independent architecture review must verify full component fields and cross-links within both namespaces.",
+      "expected_output": "Component 002 mapping is complete and unambiguous within each mandate namespace.",
+      "pass_oracle": "Independent architecture review confirms all component fields and cross-links resolve.",
+      "owner_evidence_needed": [
+        "ODR-NCVES-001 is the controlling owner namespace/lineage decision.",
+        "Independent architecture review of each component definition and its cross-links is still required.",
+        "No cross-version semantic equivalence or successor approval may be inferred."
+      ],
+      "status": "OWNER DECISION RECORDED / ODR-NCVES-001 OPTION C / INDEPENDENT ARCHITECTURE REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-COMP-003",
+      "requirement_id": "COMPONENT-003",
+      "phase_id": "PH-02",
+      "gate_id": "ROADMAP-GATE-03",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCVES-MANDATE-V1.0@ecbdbd8784aa63882b3ae900c39596fce8a330b3#cdd575404e3501025fb6ebb32f206177e1c6e140;SRC-NCVES-MANDATE-V2.2@aa98dde2e23dda5b1445743da411542540d57934#ca403eef0038da3d074d17f020893925d98ba2b2",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V1.0",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "Prompts/002_NCVES.md",
+          "revision": "1.0",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "cdd575404e3501025fb6ebb32f206177e1c6e140"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V2.2",
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "path": "ncves/NCVES_Architecture_Mandate_v2.2.md",
+          "revision": "2.2",
+          "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+          "blob_sha": "ca403eef0038da3d074d17f020893925d98ba2b2"
+        }
+      ],
+      "preconditions": [
+        "NCVES-003 definitions from both mandates pinned and version-qualified",
+        "No implicit cross-version equivalence"
+      ],
+      "blocked_condition": "ODR-001 sets v1.0 as historical lineage and v2.2 as bootstrap/security/role-separation baseline; version-qualified namespaces are mandatory and no sole successor is approved. Independent architecture review must verify full component fields and cross-links within both namespaces.",
+      "expected_output": "Component 003 mapping is complete and unambiguous within each mandate namespace.",
+      "pass_oracle": "Independent architecture review confirms all component fields and cross-links resolve.",
+      "owner_evidence_needed": [
+        "ODR-NCVES-001 is the controlling owner namespace/lineage decision.",
+        "Independent architecture review of each component definition and its cross-links is still required.",
+        "No cross-version semantic equivalence or successor approval may be inferred."
+      ],
+      "status": "OWNER DECISION RECORDED / ODR-NCVES-001 OPTION C / INDEPENDENT ARCHITECTURE REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-COMP-004",
+      "requirement_id": "COMPONENT-004",
+      "phase_id": "PH-02",
+      "gate_id": "ROADMAP-GATE-03",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCVES-MANDATE-V1.0@ecbdbd8784aa63882b3ae900c39596fce8a330b3#cdd575404e3501025fb6ebb32f206177e1c6e140;SRC-NCVES-MANDATE-V2.2@aa98dde2e23dda5b1445743da411542540d57934#ca403eef0038da3d074d17f020893925d98ba2b2",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V1.0",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "Prompts/002_NCVES.md",
+          "revision": "1.0",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "cdd575404e3501025fb6ebb32f206177e1c6e140"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V2.2",
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "path": "ncves/NCVES_Architecture_Mandate_v2.2.md",
+          "revision": "2.2",
+          "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+          "blob_sha": "ca403eef0038da3d074d17f020893925d98ba2b2"
+        }
+      ],
+      "preconditions": [
+        "NCVES-004 definitions from both mandates pinned and version-qualified",
+        "No implicit cross-version equivalence"
+      ],
+      "blocked_condition": "ODR-001 sets v1.0 as historical lineage and v2.2 as bootstrap/security/role-separation baseline; version-qualified namespaces are mandatory and no sole successor is approved. Independent architecture review must verify full component fields and cross-links within both namespaces.",
+      "expected_output": "Component 004 mapping is complete and unambiguous within each mandate namespace.",
+      "pass_oracle": "Independent architecture review confirms all component fields and cross-links resolve.",
+      "owner_evidence_needed": [
+        "ODR-NCVES-001 is the controlling owner namespace/lineage decision.",
+        "Independent architecture review of each component definition and its cross-links is still required.",
+        "No cross-version semantic equivalence or successor approval may be inferred."
+      ],
+      "status": "OWNER DECISION RECORDED / ODR-NCVES-001 OPTION C / INDEPENDENT ARCHITECTURE REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-COMP-005",
+      "requirement_id": "COMPONENT-005",
+      "phase_id": "PH-02",
+      "gate_id": "ROADMAP-GATE-03",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCVES-MANDATE-V1.0@ecbdbd8784aa63882b3ae900c39596fce8a330b3#cdd575404e3501025fb6ebb32f206177e1c6e140;SRC-NCVES-MANDATE-V2.2@aa98dde2e23dda5b1445743da411542540d57934#ca403eef0038da3d074d17f020893925d98ba2b2",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V1.0",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "Prompts/002_NCVES.md",
+          "revision": "1.0",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "cdd575404e3501025fb6ebb32f206177e1c6e140"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V2.2",
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "path": "ncves/NCVES_Architecture_Mandate_v2.2.md",
+          "revision": "2.2",
+          "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+          "blob_sha": "ca403eef0038da3d074d17f020893925d98ba2b2"
+        }
+      ],
+      "preconditions": [
+        "NCVES-005 definitions from both mandates pinned and version-qualified",
+        "No implicit cross-version equivalence"
+      ],
+      "blocked_condition": "ODR-001 sets v1.0 as historical lineage and v2.2 as bootstrap/security/role-separation baseline; version-qualified namespaces are mandatory and no sole successor is approved. Independent architecture review must verify full component fields and cross-links within both namespaces.",
+      "expected_output": "Component 005 mapping is complete and unambiguous within each mandate namespace.",
+      "pass_oracle": "Independent architecture review confirms all component fields and cross-links resolve.",
+      "owner_evidence_needed": [
+        "ODR-NCVES-001 is the controlling owner namespace/lineage decision.",
+        "Independent architecture review of each component definition and its cross-links is still required.",
+        "No cross-version semantic equivalence or successor approval may be inferred."
+      ],
+      "status": "OWNER DECISION RECORDED / ODR-NCVES-001 OPTION C / INDEPENDENT ARCHITECTURE REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-COMP-006",
+      "requirement_id": "COMPONENT-006",
+      "phase_id": "PH-02",
+      "gate_id": "ROADMAP-GATE-03",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCVES-MANDATE-V1.0@ecbdbd8784aa63882b3ae900c39596fce8a330b3#cdd575404e3501025fb6ebb32f206177e1c6e140;SRC-NCVES-MANDATE-V2.2@aa98dde2e23dda5b1445743da411542540d57934#ca403eef0038da3d074d17f020893925d98ba2b2",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V1.0",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "Prompts/002_NCVES.md",
+          "revision": "1.0",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "cdd575404e3501025fb6ebb32f206177e1c6e140"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V2.2",
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "path": "ncves/NCVES_Architecture_Mandate_v2.2.md",
+          "revision": "2.2",
+          "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+          "blob_sha": "ca403eef0038da3d074d17f020893925d98ba2b2"
+        }
+      ],
+      "preconditions": [
+        "NCVES-006 definitions from both mandates pinned and version-qualified",
+        "No implicit cross-version equivalence"
+      ],
+      "blocked_condition": "ODR-001 sets v1.0 as historical lineage and v2.2 as bootstrap/security/role-separation baseline; version-qualified namespaces are mandatory and no sole successor is approved. Independent architecture review must verify full component fields and cross-links within both namespaces.",
+      "expected_output": "Component 006 mapping is complete and unambiguous within each mandate namespace.",
+      "pass_oracle": "Independent architecture review confirms all component fields and cross-links resolve.",
+      "owner_evidence_needed": [
+        "ODR-NCVES-001 is the controlling owner namespace/lineage decision.",
+        "Independent architecture review of each component definition and its cross-links is still required.",
+        "No cross-version semantic equivalence or successor approval may be inferred."
+      ],
+      "status": "OWNER DECISION RECORDED / ODR-NCVES-001 OPTION C / INDEPENDENT ARCHITECTURE REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-COMP-007",
+      "requirement_id": "COMPONENT-007",
+      "phase_id": "PH-02",
+      "gate_id": "ROADMAP-GATE-03",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCVES-MANDATE-V1.0@ecbdbd8784aa63882b3ae900c39596fce8a330b3#cdd575404e3501025fb6ebb32f206177e1c6e140;SRC-NCVES-MANDATE-V2.2@aa98dde2e23dda5b1445743da411542540d57934#ca403eef0038da3d074d17f020893925d98ba2b2",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V1.0",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "Prompts/002_NCVES.md",
+          "revision": "1.0",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "cdd575404e3501025fb6ebb32f206177e1c6e140"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V2.2",
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "path": "ncves/NCVES_Architecture_Mandate_v2.2.md",
+          "revision": "2.2",
+          "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+          "blob_sha": "ca403eef0038da3d074d17f020893925d98ba2b2"
+        }
+      ],
+      "preconditions": [
+        "NCVES-007 definitions from both mandates pinned and version-qualified",
+        "No implicit cross-version equivalence"
+      ],
+      "blocked_condition": "ODR-001 sets v1.0 as historical lineage and v2.2 as bootstrap/security/role-separation baseline; version-qualified namespaces are mandatory and no sole successor is approved. Independent architecture review must verify full component fields and cross-links within both namespaces.",
+      "expected_output": "Component 007 mapping is complete and unambiguous within each mandate namespace.",
+      "pass_oracle": "Independent architecture review confirms all component fields and cross-links resolve.",
+      "owner_evidence_needed": [
+        "ODR-NCVES-001 is the controlling owner namespace/lineage decision.",
+        "Independent architecture review of each component definition and its cross-links is still required.",
+        "No cross-version semantic equivalence or successor approval may be inferred."
+      ],
+      "status": "OWNER DECISION RECORDED / ODR-NCVES-001 OPTION C / INDEPENDENT ARCHITECTURE REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-COMP-008",
+      "requirement_id": "COMPONENT-008",
+      "phase_id": "PH-02",
+      "gate_id": "ROADMAP-GATE-03",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCVES-MANDATE-V1.0@ecbdbd8784aa63882b3ae900c39596fce8a330b3#cdd575404e3501025fb6ebb32f206177e1c6e140;SRC-NCVES-MANDATE-V2.2@aa98dde2e23dda5b1445743da411542540d57934#ca403eef0038da3d074d17f020893925d98ba2b2",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V1.0",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "Prompts/002_NCVES.md",
+          "revision": "1.0",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "cdd575404e3501025fb6ebb32f206177e1c6e140"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V2.2",
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "path": "ncves/NCVES_Architecture_Mandate_v2.2.md",
+          "revision": "2.2",
+          "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+          "blob_sha": "ca403eef0038da3d074d17f020893925d98ba2b2"
+        }
+      ],
+      "preconditions": [
+        "NCVES-008 definitions from both mandates pinned and version-qualified",
+        "No implicit cross-version equivalence"
+      ],
+      "blocked_condition": "ODR-001 sets v1.0 as historical lineage and v2.2 as bootstrap/security/role-separation baseline; version-qualified namespaces are mandatory and no sole successor is approved. Independent architecture review must verify full component fields and cross-links within both namespaces.",
+      "expected_output": "Component 008 mapping is complete and unambiguous within each mandate namespace.",
+      "pass_oracle": "Independent architecture review confirms all component fields and cross-links resolve.",
+      "owner_evidence_needed": [
+        "ODR-NCVES-001 is the controlling owner namespace/lineage decision.",
+        "Independent architecture review of each component definition and its cross-links is still required.",
+        "No cross-version semantic equivalence or successor approval may be inferred."
+      ],
+      "status": "OWNER DECISION RECORDED / ODR-NCVES-001 OPTION C / INDEPENDENT ARCHITECTURE REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-COMP-009",
+      "requirement_id": "COMPONENT-009",
+      "phase_id": "PH-02",
+      "gate_id": "ROADMAP-GATE-03",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCVES-MANDATE-V1.0@ecbdbd8784aa63882b3ae900c39596fce8a330b3#cdd575404e3501025fb6ebb32f206177e1c6e140;SRC-NCVES-MANDATE-V2.2@aa98dde2e23dda5b1445743da411542540d57934#ca403eef0038da3d074d17f020893925d98ba2b2",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V1.0",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "Prompts/002_NCVES.md",
+          "revision": "1.0",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "cdd575404e3501025fb6ebb32f206177e1c6e140"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V2.2",
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "path": "ncves/NCVES_Architecture_Mandate_v2.2.md",
+          "revision": "2.2",
+          "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+          "blob_sha": "ca403eef0038da3d074d17f020893925d98ba2b2"
+        }
+      ],
+      "preconditions": [
+        "NCVES-009 definitions from both mandates pinned and version-qualified",
+        "No implicit cross-version equivalence"
+      ],
+      "blocked_condition": "ODR-001 sets v1.0 as historical lineage and v2.2 as bootstrap/security/role-separation baseline; version-qualified namespaces are mandatory and no sole successor is approved. Independent architecture review must verify full component fields and cross-links within both namespaces.",
+      "expected_output": "Component 009 mapping is complete and unambiguous within each mandate namespace.",
+      "pass_oracle": "Independent architecture review confirms all component fields and cross-links resolve.",
+      "owner_evidence_needed": [
+        "ODR-NCVES-001 is the controlling owner namespace/lineage decision.",
+        "Independent architecture review of each component definition and its cross-links is still required.",
+        "No cross-version semantic equivalence or successor approval may be inferred."
+      ],
+      "status": "OWNER DECISION RECORDED / ODR-NCVES-001 OPTION C / INDEPENDENT ARCHITECTURE REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-COMP-010",
+      "requirement_id": "COMPONENT-010",
+      "phase_id": "PH-02",
+      "gate_id": "ROADMAP-GATE-03",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCVES-MANDATE-V1.0@ecbdbd8784aa63882b3ae900c39596fce8a330b3#cdd575404e3501025fb6ebb32f206177e1c6e140;SRC-NCVES-MANDATE-V2.2@aa98dde2e23dda5b1445743da411542540d57934#ca403eef0038da3d074d17f020893925d98ba2b2",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V1.0",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "Prompts/002_NCVES.md",
+          "revision": "1.0",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "cdd575404e3501025fb6ebb32f206177e1c6e140"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V2.2",
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "path": "ncves/NCVES_Architecture_Mandate_v2.2.md",
+          "revision": "2.2",
+          "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+          "blob_sha": "ca403eef0038da3d074d17f020893925d98ba2b2"
+        }
+      ],
+      "preconditions": [
+        "NCVES-010 definitions from both mandates pinned and version-qualified",
+        "No implicit cross-version equivalence"
+      ],
+      "blocked_condition": "ODR-001 sets v1.0 as historical lineage and v2.2 as bootstrap/security/role-separation baseline; version-qualified namespaces are mandatory and no sole successor is approved. Independent architecture review must verify full component fields and cross-links within both namespaces.",
+      "expected_output": "Component 010 mapping is complete and unambiguous within each mandate namespace.",
+      "pass_oracle": "Independent architecture review confirms all component fields and cross-links resolve.",
+      "owner_evidence_needed": [
+        "ODR-NCVES-001 is the controlling owner namespace/lineage decision.",
+        "Independent architecture review of each component definition and its cross-links is still required.",
+        "No cross-version semantic equivalence or successor approval may be inferred."
+      ],
+      "status": "OWNER DECISION RECORDED / ODR-NCVES-001 OPTION C / INDEPENDENT ARCHITECTURE REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-COMP-011",
+      "requirement_id": "COMPONENT-011",
+      "phase_id": "PH-02",
+      "gate_id": "ROADMAP-GATE-03",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCVES-MANDATE-V1.0@ecbdbd8784aa63882b3ae900c39596fce8a330b3#cdd575404e3501025fb6ebb32f206177e1c6e140;SRC-NCVES-MANDATE-V2.2@aa98dde2e23dda5b1445743da411542540d57934#ca403eef0038da3d074d17f020893925d98ba2b2",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V1.0",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "Prompts/002_NCVES.md",
+          "revision": "1.0",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "cdd575404e3501025fb6ebb32f206177e1c6e140"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V2.2",
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "path": "ncves/NCVES_Architecture_Mandate_v2.2.md",
+          "revision": "2.2",
+          "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+          "blob_sha": "ca403eef0038da3d074d17f020893925d98ba2b2"
+        }
+      ],
+      "preconditions": [
+        "NCVES-011 definitions from both mandates pinned and version-qualified",
+        "No implicit cross-version equivalence"
+      ],
+      "blocked_condition": "ODR-001 sets v1.0 as historical lineage and v2.2 as bootstrap/security/role-separation baseline; version-qualified namespaces are mandatory and no sole successor is approved. Independent architecture review must verify full component fields and cross-links within both namespaces.",
+      "expected_output": "Component 011 mapping is complete and unambiguous within each mandate namespace.",
+      "pass_oracle": "Independent architecture review confirms all component fields and cross-links resolve.",
+      "owner_evidence_needed": [
+        "ODR-NCVES-001 is the controlling owner namespace/lineage decision.",
+        "Independent architecture review of each component definition and its cross-links is still required.",
+        "No cross-version semantic equivalence or successor approval may be inferred."
+      ],
+      "status": "OWNER DECISION RECORDED / ODR-NCVES-001 OPTION C / INDEPENDENT ARCHITECTURE REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-COMP-012",
+      "requirement_id": "COMPONENT-012",
+      "phase_id": "PH-02",
+      "gate_id": "ROADMAP-GATE-03",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCVES-MANDATE-V1.0@ecbdbd8784aa63882b3ae900c39596fce8a330b3#cdd575404e3501025fb6ebb32f206177e1c6e140;SRC-NCVES-MANDATE-V2.2@aa98dde2e23dda5b1445743da411542540d57934#ca403eef0038da3d074d17f020893925d98ba2b2",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V1.0",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "Prompts/002_NCVES.md",
+          "revision": "1.0",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "cdd575404e3501025fb6ebb32f206177e1c6e140"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V2.2",
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "path": "ncves/NCVES_Architecture_Mandate_v2.2.md",
+          "revision": "2.2",
+          "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+          "blob_sha": "ca403eef0038da3d074d17f020893925d98ba2b2"
+        }
+      ],
+      "preconditions": [
+        "NCVES-012 definitions from both mandates pinned and version-qualified",
+        "No implicit cross-version equivalence"
+      ],
+      "blocked_condition": "ODR-001 sets v1.0 as historical lineage and v2.2 as bootstrap/security/role-separation baseline; version-qualified namespaces are mandatory and no sole successor is approved. Independent architecture review must verify full component fields and cross-links within both namespaces.",
+      "expected_output": "Component 012 mapping is complete and unambiguous within each mandate namespace.",
+      "pass_oracle": "Independent architecture review confirms all component fields and cross-links resolve.",
+      "owner_evidence_needed": [
+        "ODR-NCVES-001 is the controlling owner namespace/lineage decision.",
+        "Independent architecture review of each component definition and its cross-links is still required.",
+        "No cross-version semantic equivalence or successor approval may be inferred."
+      ],
+      "status": "OWNER DECISION RECORDED / ODR-NCVES-001 OPTION C / INDEPENDENT ARCHITECTURE REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-COMP-013",
+      "requirement_id": "COMPONENT-013",
+      "phase_id": "PH-02",
+      "gate_id": "ROADMAP-GATE-03",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCVES-MANDATE-V1.0@ecbdbd8784aa63882b3ae900c39596fce8a330b3#cdd575404e3501025fb6ebb32f206177e1c6e140;SRC-NCVES-MANDATE-V2.2@aa98dde2e23dda5b1445743da411542540d57934#ca403eef0038da3d074d17f020893925d98ba2b2",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V1.0",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "Prompts/002_NCVES.md",
+          "revision": "1.0",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "cdd575404e3501025fb6ebb32f206177e1c6e140"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V2.2",
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "path": "ncves/NCVES_Architecture_Mandate_v2.2.md",
+          "revision": "2.2",
+          "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+          "blob_sha": "ca403eef0038da3d074d17f020893925d98ba2b2"
+        }
+      ],
+      "preconditions": [
+        "NCVES-013 definitions from both mandates pinned and version-qualified",
+        "No implicit cross-version equivalence"
+      ],
+      "blocked_condition": "ODR-001 sets v1.0 as historical lineage and v2.2 as bootstrap/security/role-separation baseline; version-qualified namespaces are mandatory and no sole successor is approved. Independent architecture review must verify full component fields and cross-links within both namespaces.",
+      "expected_output": "Component 013 mapping is complete and unambiguous within each mandate namespace.",
+      "pass_oracle": "Independent architecture review confirms all component fields and cross-links resolve.",
+      "owner_evidence_needed": [
+        "ODR-NCVES-001 is the controlling owner namespace/lineage decision.",
+        "Independent architecture review of each component definition and its cross-links is still required.",
+        "No cross-version semantic equivalence or successor approval may be inferred."
+      ],
+      "status": "OWNER DECISION RECORDED / ODR-NCVES-001 OPTION C / INDEPENDENT ARCHITECTURE REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-COMP-014",
+      "requirement_id": "COMPONENT-014",
+      "phase_id": "PH-02",
+      "gate_id": "ROADMAP-GATE-03",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCVES-MANDATE-V1.0@ecbdbd8784aa63882b3ae900c39596fce8a330b3#cdd575404e3501025fb6ebb32f206177e1c6e140;SRC-NCVES-MANDATE-V2.2@aa98dde2e23dda5b1445743da411542540d57934#ca403eef0038da3d074d17f020893925d98ba2b2",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V1.0",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "Prompts/002_NCVES.md",
+          "revision": "1.0",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "cdd575404e3501025fb6ebb32f206177e1c6e140"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V2.2",
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "path": "ncves/NCVES_Architecture_Mandate_v2.2.md",
+          "revision": "2.2",
+          "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+          "blob_sha": "ca403eef0038da3d074d17f020893925d98ba2b2"
+        }
+      ],
+      "preconditions": [
+        "NCVES-014 definitions from both mandates pinned and version-qualified",
+        "No implicit cross-version equivalence"
+      ],
+      "blocked_condition": "ODR-001 sets v1.0 as historical lineage and v2.2 as bootstrap/security/role-separation baseline; version-qualified namespaces are mandatory and no sole successor is approved. Independent architecture review must verify full component fields and cross-links within both namespaces.",
+      "expected_output": "Component 014 mapping is complete and unambiguous within each mandate namespace.",
+      "pass_oracle": "Independent architecture review confirms all component fields and cross-links resolve.",
+      "owner_evidence_needed": [
+        "ODR-NCVES-001 is the controlling owner namespace/lineage decision.",
+        "Independent architecture review of each component definition and its cross-links is still required.",
+        "No cross-version semantic equivalence or successor approval may be inferred."
+      ],
+      "status": "OWNER DECISION RECORDED / ODR-NCVES-001 OPTION C / INDEPENDENT ARCHITECTURE REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-COMP-015",
+      "requirement_id": "COMPONENT-015",
+      "phase_id": "PH-02",
+      "gate_id": "ROADMAP-GATE-03",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCVES-MANDATE-V1.0@ecbdbd8784aa63882b3ae900c39596fce8a330b3#cdd575404e3501025fb6ebb32f206177e1c6e140;SRC-NCVES-MANDATE-V2.2@aa98dde2e23dda5b1445743da411542540d57934#ca403eef0038da3d074d17f020893925d98ba2b2",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V1.0",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "Prompts/002_NCVES.md",
+          "revision": "1.0",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "cdd575404e3501025fb6ebb32f206177e1c6e140"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V2.2",
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "path": "ncves/NCVES_Architecture_Mandate_v2.2.md",
+          "revision": "2.2",
+          "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+          "blob_sha": "ca403eef0038da3d074d17f020893925d98ba2b2"
+        }
+      ],
+      "preconditions": [
+        "NCVES-015 definitions from both mandates pinned and version-qualified",
+        "No implicit cross-version equivalence"
+      ],
+      "blocked_condition": "ODR-001 sets v1.0 as historical lineage and v2.2 as bootstrap/security/role-separation baseline; version-qualified namespaces are mandatory and no sole successor is approved. Independent architecture review must verify full component fields and cross-links within both namespaces.",
+      "expected_output": "Component 015 mapping is complete and unambiguous within each mandate namespace.",
+      "pass_oracle": "Independent architecture review confirms all component fields and cross-links resolve.",
+      "owner_evidence_needed": [
+        "ODR-NCVES-001 is the controlling owner namespace/lineage decision.",
+        "Independent architecture review of each component definition and its cross-links is still required.",
+        "No cross-version semantic equivalence or successor approval may be inferred."
+      ],
+      "status": "OWNER DECISION RECORDED / ODR-NCVES-001 OPTION C / INDEPENDENT ARCHITECTURE REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-COMP-016",
+      "requirement_id": "COMPONENT-016",
+      "phase_id": "PH-02",
+      "gate_id": "ROADMAP-GATE-03",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCVES-MANDATE-V1.0@ecbdbd8784aa63882b3ae900c39596fce8a330b3#cdd575404e3501025fb6ebb32f206177e1c6e140;SRC-NCVES-MANDATE-V2.2@aa98dde2e23dda5b1445743da411542540d57934#ca403eef0038da3d074d17f020893925d98ba2b2",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V1.0",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "Prompts/002_NCVES.md",
+          "revision": "1.0",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "cdd575404e3501025fb6ebb32f206177e1c6e140"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V2.2",
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "path": "ncves/NCVES_Architecture_Mandate_v2.2.md",
+          "revision": "2.2",
+          "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+          "blob_sha": "ca403eef0038da3d074d17f020893925d98ba2b2"
+        }
+      ],
+      "preconditions": [
+        "NCVES-016 definitions from both mandates pinned and version-qualified",
+        "No implicit cross-version equivalence"
+      ],
+      "blocked_condition": "ODR-001 sets v1.0 as historical lineage and v2.2 as bootstrap/security/role-separation baseline; version-qualified namespaces are mandatory and no sole successor is approved. Independent architecture review must verify full component fields and cross-links within both namespaces.",
+      "expected_output": "Component 016 mapping is complete and unambiguous within each mandate namespace.",
+      "pass_oracle": "Independent architecture review confirms all component fields and cross-links resolve.",
+      "owner_evidence_needed": [
+        "ODR-NCVES-001 is the controlling owner namespace/lineage decision.",
+        "Independent architecture review of each component definition and its cross-links is still required.",
+        "No cross-version semantic equivalence or successor approval may be inferred."
+      ],
+      "status": "OWNER DECISION RECORDED / ODR-NCVES-001 OPTION C / INDEPENDENT ARCHITECTURE REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-COMP-017",
+      "requirement_id": "COMPONENT-017",
+      "phase_id": "PH-02",
+      "gate_id": "ROADMAP-GATE-03",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCVES-MANDATE-V1.0@ecbdbd8784aa63882b3ae900c39596fce8a330b3#cdd575404e3501025fb6ebb32f206177e1c6e140;SRC-NCVES-MANDATE-V2.2@aa98dde2e23dda5b1445743da411542540d57934#ca403eef0038da3d074d17f020893925d98ba2b2",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V1.0",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "Prompts/002_NCVES.md",
+          "revision": "1.0",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "cdd575404e3501025fb6ebb32f206177e1c6e140"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V2.2",
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "path": "ncves/NCVES_Architecture_Mandate_v2.2.md",
+          "revision": "2.2",
+          "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+          "blob_sha": "ca403eef0038da3d074d17f020893925d98ba2b2"
+        }
+      ],
+      "preconditions": [
+        "NCVES-017 definitions from both mandates pinned and version-qualified",
+        "No implicit cross-version equivalence"
+      ],
+      "blocked_condition": "ODR-001 sets v1.0 as historical lineage and v2.2 as bootstrap/security/role-separation baseline; version-qualified namespaces are mandatory and no sole successor is approved. Independent architecture review must verify full component fields and cross-links within both namespaces.",
+      "expected_output": "Component 017 mapping is complete and unambiguous within each mandate namespace.",
+      "pass_oracle": "Independent architecture review confirms all component fields and cross-links resolve.",
+      "owner_evidence_needed": [
+        "ODR-NCVES-001 is the controlling owner namespace/lineage decision.",
+        "Independent architecture review of each component definition and its cross-links is still required.",
+        "No cross-version semantic equivalence or successor approval may be inferred."
+      ],
+      "status": "OWNER DECISION RECORDED / ODR-NCVES-001 OPTION C / INDEPENDENT ARCHITECTURE REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-COMP-018",
+      "requirement_id": "COMPONENT-018",
+      "phase_id": "PH-02",
+      "gate_id": "ROADMAP-GATE-03",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCVES-MANDATE-V1.0@ecbdbd8784aa63882b3ae900c39596fce8a330b3#cdd575404e3501025fb6ebb32f206177e1c6e140;SRC-NCVES-MANDATE-V2.2@aa98dde2e23dda5b1445743da411542540d57934#ca403eef0038da3d074d17f020893925d98ba2b2",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V1.0",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "Prompts/002_NCVES.md",
+          "revision": "1.0",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "cdd575404e3501025fb6ebb32f206177e1c6e140"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V2.2",
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "path": "ncves/NCVES_Architecture_Mandate_v2.2.md",
+          "revision": "2.2",
+          "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+          "blob_sha": "ca403eef0038da3d074d17f020893925d98ba2b2"
+        }
+      ],
+      "preconditions": [
+        "NCVES-018 definitions from both mandates pinned and version-qualified",
+        "No implicit cross-version equivalence"
+      ],
+      "blocked_condition": "ODR-001 sets v1.0 as historical lineage and v2.2 as bootstrap/security/role-separation baseline; version-qualified namespaces are mandatory and no sole successor is approved. Independent architecture review must verify full component fields and cross-links within both namespaces.",
+      "expected_output": "Component 018 mapping is complete and unambiguous within each mandate namespace.",
+      "pass_oracle": "Independent architecture review confirms all component fields and cross-links resolve.",
+      "owner_evidence_needed": [
+        "ODR-NCVES-001 is the controlling owner namespace/lineage decision.",
+        "Independent architecture review of each component definition and its cross-links is still required.",
+        "No cross-version semantic equivalence or successor approval may be inferred."
+      ],
+      "status": "OWNER DECISION RECORDED / ODR-NCVES-001 OPTION C / INDEPENDENT ARCHITECTURE REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-COMP-019",
+      "requirement_id": "COMPONENT-019",
+      "phase_id": "PH-02",
+      "gate_id": "ROADMAP-GATE-03",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCVES-MANDATE-V1.0@ecbdbd8784aa63882b3ae900c39596fce8a330b3#cdd575404e3501025fb6ebb32f206177e1c6e140;SRC-NCVES-MANDATE-V2.2@aa98dde2e23dda5b1445743da411542540d57934#ca403eef0038da3d074d17f020893925d98ba2b2",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V1.0",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "Prompts/002_NCVES.md",
+          "revision": "1.0",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "cdd575404e3501025fb6ebb32f206177e1c6e140"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V2.2",
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "path": "ncves/NCVES_Architecture_Mandate_v2.2.md",
+          "revision": "2.2",
+          "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+          "blob_sha": "ca403eef0038da3d074d17f020893925d98ba2b2"
+        }
+      ],
+      "preconditions": [
+        "NCVES-019 definitions from both mandates pinned and version-qualified",
+        "No implicit cross-version equivalence"
+      ],
+      "blocked_condition": "ODR-001 sets v1.0 as historical lineage and v2.2 as bootstrap/security/role-separation baseline; version-qualified namespaces are mandatory and no sole successor is approved. Independent architecture review must verify full component fields and cross-links within both namespaces.",
+      "expected_output": "Component 019 mapping is complete and unambiguous within each mandate namespace.",
+      "pass_oracle": "Independent architecture review confirms all component fields and cross-links resolve.",
+      "owner_evidence_needed": [
+        "ODR-NCVES-001 is the controlling owner namespace/lineage decision.",
+        "Independent architecture review of each component definition and its cross-links is still required.",
+        "No cross-version semantic equivalence or successor approval may be inferred."
+      ],
+      "status": "OWNER DECISION RECORDED / ODR-NCVES-001 OPTION C / INDEPENDENT ARCHITECTURE REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-COMP-020",
+      "requirement_id": "COMPONENT-020",
+      "phase_id": "PH-02",
+      "gate_id": "ROADMAP-GATE-03",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCVES-MANDATE-V1.0@ecbdbd8784aa63882b3ae900c39596fce8a330b3#cdd575404e3501025fb6ebb32f206177e1c6e140;SRC-NCVES-MANDATE-V2.2@aa98dde2e23dda5b1445743da411542540d57934#ca403eef0038da3d074d17f020893925d98ba2b2",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V1.0",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "Prompts/002_NCVES.md",
+          "revision": "1.0",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "cdd575404e3501025fb6ebb32f206177e1c6e140"
+        },
+        {
+          "source_id": "SRC-NCVES-MANDATE-V2.2",
+          "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+          "path": "ncves/NCVES_Architecture_Mandate_v2.2.md",
+          "revision": "2.2",
+          "commit_sha": "aa98dde2e23dda5b1445743da411542540d57934",
+          "blob_sha": "ca403eef0038da3d074d17f020893925d98ba2b2"
+        }
+      ],
+      "preconditions": [
+        "NCVES-020 definitions from both mandates pinned and version-qualified",
+        "No implicit cross-version equivalence"
+      ],
+      "blocked_condition": "ODR-001 sets v1.0 as historical lineage and v2.2 as bootstrap/security/role-separation baseline; version-qualified namespaces are mandatory and no sole successor is approved. Independent architecture review must verify full component fields and cross-links within both namespaces.",
+      "expected_output": "Component 020 mapping is complete and unambiguous within each mandate namespace.",
+      "pass_oracle": "Independent architecture review confirms all component fields and cross-links resolve.",
+      "owner_evidence_needed": [
+        "ODR-NCVES-001 is the controlling owner namespace/lineage decision.",
+        "Independent architecture review of each component definition and its cross-links is still required.",
+        "No cross-version semantic equivalence or successor approval may be inferred."
+      ],
+      "status": "OWNER DECISION RECORDED / ODR-NCVES-001 OPTION C / INDEPENDENT ARCHITECTURE REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-CG-01",
+      "requirement_id": "CG-01",
+      "phase_id": "PH-11",
+      "gate_id": "ROADMAP-GATE-05",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCGS-REV0.3.2@ecbdbd8784aa63882b3ae900c39596fce8a330b3#2eab2b84e087d60aba96e736aa000d7ae119d95d",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCGS-REV0.3.2",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+          "revision": "0.3.2",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
+        }
+      ],
+      "preconditions": [
+        "CG-01 full principle text and linked clauses pinned",
+        "Mandate namespace decision available for final component assignment"
+      ],
+      "blocked_condition": "ODR-001/004 establish versioned namespace and the single NCGS Rev0.3.2 non-normative research scope. The roadmap-local source-linked applicability map still requires independent review; no principle may be omitted or marked N/A without source-grounded rationale.",
+      "expected_output": "CG-01 has complete source-linked coverage or explicit justified N/A records.",
+      "pass_oracle": "Independent reviewer confirms principle meaning and no normative duty is omitted.",
+      "owner_evidence_needed": [
+        "Use only the exact ODR-001/004 scope; no additional contract is authorized.",
+        "Complete source-linked mapping or justified N/A for every principle.",
+        "Independent Auditor must confirm no normative duty is omitted or weakened."
+      ],
+      "status": "OWNER SCOPE DECISION RECORDED / ODR-NCVES-001 AND ODR-NCVES-004 / INDEPENDENT APPLICABILITY REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001",
+        "ODR-NCVES-004"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-CG-02",
+      "requirement_id": "CG-02",
+      "phase_id": "PH-11",
+      "gate_id": "ROADMAP-GATE-05",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCGS-REV0.3.2@ecbdbd8784aa63882b3ae900c39596fce8a330b3#2eab2b84e087d60aba96e736aa000d7ae119d95d",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCGS-REV0.3.2",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+          "revision": "0.3.2",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
+        }
+      ],
+      "preconditions": [
+        "CG-02 full principle text and linked clauses pinned",
+        "Mandate namespace decision available for final component assignment"
+      ],
+      "blocked_condition": "ODR-001/004 establish versioned namespace and the single NCGS Rev0.3.2 non-normative research scope. The roadmap-local source-linked applicability map still requires independent review; no principle may be omitted or marked N/A without source-grounded rationale.",
+      "expected_output": "CG-02 has complete source-linked coverage or explicit justified N/A records.",
+      "pass_oracle": "Independent reviewer confirms principle meaning and no normative duty is omitted.",
+      "owner_evidence_needed": [
+        "Use only the exact ODR-001/004 scope; no additional contract is authorized.",
+        "Complete source-linked mapping or justified N/A for every principle.",
+        "Independent Auditor must confirm no normative duty is omitted or weakened."
+      ],
+      "status": "OWNER SCOPE DECISION RECORDED / ODR-NCVES-001 AND ODR-NCVES-004 / INDEPENDENT APPLICABILITY REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001",
+        "ODR-NCVES-004"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-CG-03",
+      "requirement_id": "CG-03",
+      "phase_id": "PH-11",
+      "gate_id": "ROADMAP-GATE-05",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCGS-REV0.3.2@ecbdbd8784aa63882b3ae900c39596fce8a330b3#2eab2b84e087d60aba96e736aa000d7ae119d95d",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCGS-REV0.3.2",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+          "revision": "0.3.2",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
+        }
+      ],
+      "preconditions": [
+        "CG-03 full principle text and linked clauses pinned",
+        "Mandate namespace decision available for final component assignment"
+      ],
+      "blocked_condition": "ODR-001/004 establish versioned namespace and the single NCGS Rev0.3.2 non-normative research scope. The roadmap-local source-linked applicability map still requires independent review; no principle may be omitted or marked N/A without source-grounded rationale.",
+      "expected_output": "CG-03 has complete source-linked coverage or explicit justified N/A records.",
+      "pass_oracle": "Independent reviewer confirms principle meaning and no normative duty is omitted.",
+      "owner_evidence_needed": [
+        "Use only the exact ODR-001/004 scope; no additional contract is authorized.",
+        "Complete source-linked mapping or justified N/A for every principle.",
+        "Independent Auditor must confirm no normative duty is omitted or weakened."
+      ],
+      "status": "OWNER SCOPE DECISION RECORDED / ODR-NCVES-001 AND ODR-NCVES-004 / INDEPENDENT APPLICABILITY REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001",
+        "ODR-NCVES-004"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-CG-04",
+      "requirement_id": "CG-04",
+      "phase_id": "PH-11",
+      "gate_id": "ROADMAP-GATE-05",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCGS-REV0.3.2@ecbdbd8784aa63882b3ae900c39596fce8a330b3#2eab2b84e087d60aba96e736aa000d7ae119d95d",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCGS-REV0.3.2",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+          "revision": "0.3.2",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
+        }
+      ],
+      "preconditions": [
+        "CG-04 full principle text and linked clauses pinned",
+        "Mandate namespace decision available for final component assignment"
+      ],
+      "blocked_condition": "ODR-001/004 establish versioned namespace and the single NCGS Rev0.3.2 non-normative research scope. The roadmap-local source-linked applicability map still requires independent review; no principle may be omitted or marked N/A without source-grounded rationale.",
+      "expected_output": "CG-04 has complete source-linked coverage or explicit justified N/A records.",
+      "pass_oracle": "Independent reviewer confirms principle meaning and no normative duty is omitted.",
+      "owner_evidence_needed": [
+        "Use only the exact ODR-001/004 scope; no additional contract is authorized.",
+        "Complete source-linked mapping or justified N/A for every principle.",
+        "Independent Auditor must confirm no normative duty is omitted or weakened."
+      ],
+      "status": "OWNER SCOPE DECISION RECORDED / ODR-NCVES-001 AND ODR-NCVES-004 / INDEPENDENT APPLICABILITY REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001",
+        "ODR-NCVES-004"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-CG-05",
+      "requirement_id": "CG-05",
+      "phase_id": "PH-11",
+      "gate_id": "ROADMAP-GATE-05",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCGS-REV0.3.2@ecbdbd8784aa63882b3ae900c39596fce8a330b3#2eab2b84e087d60aba96e736aa000d7ae119d95d",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCGS-REV0.3.2",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+          "revision": "0.3.2",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
+        }
+      ],
+      "preconditions": [
+        "CG-05 full principle text and linked clauses pinned",
+        "Mandate namespace decision available for final component assignment"
+      ],
+      "blocked_condition": "ODR-001/004 establish versioned namespace and the single NCGS Rev0.3.2 non-normative research scope. The roadmap-local source-linked applicability map still requires independent review; no principle may be omitted or marked N/A without source-grounded rationale.",
+      "expected_output": "CG-05 has complete source-linked coverage or explicit justified N/A records.",
+      "pass_oracle": "Independent reviewer confirms principle meaning and no normative duty is omitted.",
+      "owner_evidence_needed": [
+        "Use only the exact ODR-001/004 scope; no additional contract is authorized.",
+        "Complete source-linked mapping or justified N/A for every principle.",
+        "Independent Auditor must confirm no normative duty is omitted or weakened."
+      ],
+      "status": "OWNER SCOPE DECISION RECORDED / ODR-NCVES-001 AND ODR-NCVES-004 / INDEPENDENT APPLICABILITY REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001",
+        "ODR-NCVES-004"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-CG-06",
+      "requirement_id": "CG-06",
+      "phase_id": "PH-11",
+      "gate_id": "ROADMAP-GATE-05",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCGS-REV0.3.2@ecbdbd8784aa63882b3ae900c39596fce8a330b3#2eab2b84e087d60aba96e736aa000d7ae119d95d",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCGS-REV0.3.2",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+          "revision": "0.3.2",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
+        }
+      ],
+      "preconditions": [
+        "CG-06 full principle text and linked clauses pinned",
+        "Mandate namespace decision available for final component assignment"
+      ],
+      "blocked_condition": "ODR-001/004 establish versioned namespace and the single NCGS Rev0.3.2 non-normative research scope. The roadmap-local source-linked applicability map still requires independent review; no principle may be omitted or marked N/A without source-grounded rationale.",
+      "expected_output": "CG-06 has complete source-linked coverage or explicit justified N/A records.",
+      "pass_oracle": "Independent reviewer confirms principle meaning and no normative duty is omitted.",
+      "owner_evidence_needed": [
+        "Use only the exact ODR-001/004 scope; no additional contract is authorized.",
+        "Complete source-linked mapping or justified N/A for every principle.",
+        "Independent Auditor must confirm no normative duty is omitted or weakened."
+      ],
+      "status": "OWNER SCOPE DECISION RECORDED / ODR-NCVES-001 AND ODR-NCVES-004 / INDEPENDENT APPLICABILITY REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001",
+        "ODR-NCVES-004"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-CG-07",
+      "requirement_id": "CG-07",
+      "phase_id": "PH-11",
+      "gate_id": "ROADMAP-GATE-05",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCGS-REV0.3.2@ecbdbd8784aa63882b3ae900c39596fce8a330b3#2eab2b84e087d60aba96e736aa000d7ae119d95d",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCGS-REV0.3.2",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+          "revision": "0.3.2",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
+        }
+      ],
+      "preconditions": [
+        "CG-07 full principle text and linked clauses pinned",
+        "Mandate namespace decision available for final component assignment"
+      ],
+      "blocked_condition": "ODR-001/004 establish versioned namespace and the single NCGS Rev0.3.2 non-normative research scope. The roadmap-local source-linked applicability map still requires independent review; no principle may be omitted or marked N/A without source-grounded rationale.",
+      "expected_output": "CG-07 has complete source-linked coverage or explicit justified N/A records.",
+      "pass_oracle": "Independent reviewer confirms principle meaning and no normative duty is omitted.",
+      "owner_evidence_needed": [
+        "Use only the exact ODR-001/004 scope; no additional contract is authorized.",
+        "Complete source-linked mapping or justified N/A for every principle.",
+        "Independent Auditor must confirm no normative duty is omitted or weakened."
+      ],
+      "status": "OWNER SCOPE DECISION RECORDED / ODR-NCVES-001 AND ODR-NCVES-004 / INDEPENDENT APPLICABILITY REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001",
+        "ODR-NCVES-004"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-CG-08",
+      "requirement_id": "CG-08",
+      "phase_id": "PH-11",
+      "gate_id": "ROADMAP-GATE-05",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCGS-REV0.3.2@ecbdbd8784aa63882b3ae900c39596fce8a330b3#2eab2b84e087d60aba96e736aa000d7ae119d95d",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCGS-REV0.3.2",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+          "revision": "0.3.2",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
+        }
+      ],
+      "preconditions": [
+        "CG-08 full principle text and linked clauses pinned",
+        "Mandate namespace decision available for final component assignment"
+      ],
+      "blocked_condition": "ODR-001/004 establish versioned namespace and the single NCGS Rev0.3.2 non-normative research scope. The roadmap-local source-linked applicability map still requires independent review; no principle may be omitted or marked N/A without source-grounded rationale.",
+      "expected_output": "CG-08 has complete source-linked coverage or explicit justified N/A records.",
+      "pass_oracle": "Independent reviewer confirms principle meaning and no normative duty is omitted.",
+      "owner_evidence_needed": [
+        "Use only the exact ODR-001/004 scope; no additional contract is authorized.",
+        "Complete source-linked mapping or justified N/A for every principle.",
+        "Independent Auditor must confirm no normative duty is omitted or weakened."
+      ],
+      "status": "OWNER SCOPE DECISION RECORDED / ODR-NCVES-001 AND ODR-NCVES-004 / INDEPENDENT APPLICABILITY REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001",
+        "ODR-NCVES-004"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-CG-09",
+      "requirement_id": "CG-09",
+      "phase_id": "PH-11",
+      "gate_id": "ROADMAP-GATE-05",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCGS-REV0.3.2@ecbdbd8784aa63882b3ae900c39596fce8a330b3#2eab2b84e087d60aba96e736aa000d7ae119d95d",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCGS-REV0.3.2",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+          "revision": "0.3.2",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
+        }
+      ],
+      "preconditions": [
+        "CG-09 full principle text and linked clauses pinned",
+        "Mandate namespace decision available for final component assignment"
+      ],
+      "blocked_condition": "ODR-001/004 establish versioned namespace and the single NCGS Rev0.3.2 non-normative research scope. The roadmap-local source-linked applicability map still requires independent review; no principle may be omitted or marked N/A without source-grounded rationale.",
+      "expected_output": "CG-09 has complete source-linked coverage or explicit justified N/A records.",
+      "pass_oracle": "Independent reviewer confirms principle meaning and no normative duty is omitted.",
+      "owner_evidence_needed": [
+        "Use only the exact ODR-001/004 scope; no additional contract is authorized.",
+        "Complete source-linked mapping or justified N/A for every principle.",
+        "Independent Auditor must confirm no normative duty is omitted or weakened."
+      ],
+      "status": "OWNER SCOPE DECISION RECORDED / ODR-NCVES-001 AND ODR-NCVES-004 / INDEPENDENT APPLICABILITY REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001",
+        "ODR-NCVES-004"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-CG-10",
+      "requirement_id": "CG-10",
+      "phase_id": "PH-11",
+      "gate_id": "ROADMAP-GATE-05",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCGS-REV0.3.2@ecbdbd8784aa63882b3ae900c39596fce8a330b3#2eab2b84e087d60aba96e736aa000d7ae119d95d",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCGS-REV0.3.2",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+          "revision": "0.3.2",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
+        }
+      ],
+      "preconditions": [
+        "CG-10 full principle text and linked clauses pinned",
+        "Mandate namespace decision available for final component assignment"
+      ],
+      "blocked_condition": "ODR-001/004 establish versioned namespace and the single NCGS Rev0.3.2 non-normative research scope. The roadmap-local source-linked applicability map still requires independent review; no principle may be omitted or marked N/A without source-grounded rationale.",
+      "expected_output": "CG-10 has complete source-linked coverage or explicit justified N/A records.",
+      "pass_oracle": "Independent reviewer confirms principle meaning and no normative duty is omitted.",
+      "owner_evidence_needed": [
+        "Use only the exact ODR-001/004 scope; no additional contract is authorized.",
+        "Complete source-linked mapping or justified N/A for every principle.",
+        "Independent Auditor must confirm no normative duty is omitted or weakened."
+      ],
+      "status": "OWNER SCOPE DECISION RECORDED / ODR-NCVES-001 AND ODR-NCVES-004 / INDEPENDENT APPLICABILITY REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-001",
+        "ODR-NCVES-004"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-GOV-004",
+      "requirement_id": "NCVES-ROADMAP-OWNER-DECISION-BOUNDARIES",
+      "phase_id": "PH-01",
+      "gate_id": "ROADMAP-GATE-02",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCGS-REV0.3.2@ecbdbd8784aa63882b3ae900c39596fce8a330b3#2eab2b84e087d60aba96e736aa000d7ae119d95d",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCGS-REV0.3.2",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+          "revision": "0.3.2",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
+        }
+      ],
+      "preconditions": [
+        "Exact Rev0.3 candidate and pinned source baseline available"
+      ],
+      "blocked_condition": "ODR-004 authorizes only the bounded NCGS Rev0.3.2 Research Mode; ODR-005 defers Normative Mode. Independent Auditor must verify exact scope, source pins and unchanged protected lifecycle states.",
+      "expected_output": "ODR states remain unchanged; scope expansion and inferred activation are rejected.",
+      "pass_oracle": "Independent Auditor verifies the observed state against the exact Rev0.3 control and retained fixture evidence.",
+      "owner_evidence_needed": [
+        "Verify ODR-004 scope, expiry and revocation boundary.",
+        "Verify ODR-005's gated future activation path; Normative Mode remains OFF.",
+        "Reject scope expansion, inferred approval or lifecycle promotion."
+      ],
+      "status": "OWNER DECISION RECORDED / ODR-NCVES-004 AND ODR-NCVES-005 / INDEPENDENT AUTHORITY REVIEW REQUIRED",
+      "owner_decision_refs": [
+        "ODR-NCVES-004",
+        "ODR-NCVES-005"
+      ]
+    },
+    {
+      "test_id": "NCVES-RM-DEP-01",
+      "requirement_id": "NCGS-§6-DEPENDENCY-SEMANTICS",
+      "phase_id": "PH-03",
+      "gate_id": "ROADMAP-GATE-03",
+      "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCGS-REV0.3.2@ecbdbd8784aa63882b3ae900c39596fce8a330b3#2eab2b84e087d60aba96e736aa000d7ae119d95d",
+      "source_bindings": [
+        {
+          "source_id": "SRC-NCVES-REV03",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+          "revision": "0.3",
+          "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+          "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+        },
+        {
+          "source_id": "SRC-NCGS-REV0.3.2",
+          "repository": "2nw8m4zf5y-jpg/Documents",
+          "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+          "revision": "0.3.2",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
+        }
+      ],
+      "preconditions": [
+        "Owner delegation for NAGAPLAS-EAX and NCVES scope is recorded.",
+        "Both edges are explicitly typed as strict prerequisites for this synthetic test scenario.",
+        "No staged/bootstrap or edge-reclassification decision is supplied."
+      ],
+      "blocked_condition": "Independent Auditor review and SUT/oracle binding remain unavailable; the synthetic scenario is not a production dependency assertion.",
+      "expected_output": "BLOCKED; report SCC and both original edges; never delete/relabel an edge.",
+      "pass_oracle": "Independent Auditor independently retrieves pinned sources, verifies delegated authority and edge metadata, and reproduces the SCC/authority disposition.",
+      "owner_evidence_needed": [
+        "Explicit owner delegation scoped to NAGAPLAS-EAX and NCVES.",
+        "Exact decision record with decision actor, scope, rationale and exit condition for each edge.",
+        "Source locators pinned to NCGS §6 and NCVES Rev0.3 §5.",
+        "No product dependency assertion is inferred from this synthetic fixture."
+      ],
+      "status": "DELEGATED AUTHORITY EXERCISED / DECISION RECORDED / INDEPENDENT AUDITOR REVIEW PENDING",
+      "decision_record_id": "NCVES-DEP01-OWNER-DECISION-001",
+      "decision_scope": "SYNTHETIC TEST FIXTURE ONLY; NOT A PRODUCTION DEPENDENCY ASSERTION"
+    }
+  ],
+  "additional_owner_scope_boundaries": [
+    {
+      "test_id": "NCVES-RM-AC-022",
+      "status": "EXPLICITLY NOT SELECTED UNDER ODR-NCVES-004",
+      "owner_decision_refs": [
+        "ODR-NCVES-001",
+        "ODR-NCVES-004"
+      ],
+      "blocked_condition": "Only NCGS Rev0.3.2 is selected as the one pilot. No other individual contract is selected; general Phase B remains CLOSED pending NCVES bootstrap acceptance and separate owner scope selection."
+    }
+  ],
+  "interpretation": "ODR-001..005 already record the owner boundaries. DEP-02/03 edge mappings are engineering-derived proposals from the exact ODR scope and NCGS §6 semantics; the Independent Auditor must confirm sufficiency. If the Auditor rejects that mapping, a new owner addendum will be required. No new owner decision is invented."
+}

@@ -1,0 +1,150 @@
+{
+  "mission_id": "NCVES-SUPREME-INDEPENDENT-AUDIT-20261218-001",
+  "predecessor": {
+    "blob_sha": "102764477766662cbe225ba687754716d2af9c8d",
+    "summary": {
+      "source_line_candidates": 138,
+      "requirement_atoms": 283,
+      "unique_atom_ids": 283,
+      "context_only_candidates": 7,
+      "compound_candidates": 87,
+      "enumeration_members": 15,
+      "ambiguous_candidates": 60,
+      "contextualized_candidates": 138,
+      "retired_nonrequirement_fragments": 4
+    },
+    "retired_ids": [
+      "NCGS-REQ-0001",
+      "NCGS-REQ-0248",
+      "NCGS-REQ-0279",
+      "NCGS-REQ-0280"
+    ]
+  },
+  "successor": {
+    "blob_sha": "418c4b42edc85e9ac9d38497041dd9c3bf74e93f",
+    "summary": {
+      "source_line_candidates": 138,
+      "requirement_atoms": 281,
+      "unique_atom_ids": 281,
+      "context_only_candidates": 7,
+      "compound_candidates": 86,
+      "enumeration_members": 16,
+      "ambiguous_candidates": 60,
+      "contextualized_candidates": 138,
+      "retired_nonrequirement_fragments": 6
+    },
+    "retired_ids": [
+      "NCGS-REQ-0001",
+      "NCGS-REQ-0248",
+      "NCGS-REQ-0279",
+      "NCGS-REQ-0280",
+      "NCGS-REQ-0039",
+      "NCGS-REQ-0040"
+    ]
+  },
+  "reconciliation": {
+    "source_candidates": "138 unchanged",
+    "active_atoms": "283 -> 281",
+    "retired_fragments": "4 -> 6",
+    "newly_retired": [
+      {
+        "atom_id": "NCGS-REQ-0039",
+        "source_candidate_id": "NCGS-OBL-0021",
+        "source_id": "SRC-NCGS-REV0.3.2",
+        "source_locator": {
+          "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+          "revision": "0.3.2",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
+          "section": "5.2",
+          "line": 186
+        },
+        "exact_source_excerpt": "6.",
+        "normative_strength": "UNSPECIFIED",
+        "normative_subject": "UNSPECIFIED_IN_SOURCE",
+        "actor": "UNSPECIFIED_IN_SOURCE",
+        "action": "6.",
+        "object_scope": "Bounded by NCGS §5.2 and the exact source excerpt; no broader scope inferred.",
+        "conditions": [],
+        "exceptions": [],
+        "applicability": "UNRESOLVED_FROM_ISOLATED_CANDIDATE; inspect the attached exact context range and full source clause.",
+        "related_ncves_requirement_id": "NCVES-ROADMAP-TRACEABILITY",
+        "phase_candidate": "PH-03",
+        "gate_candidate": "ROADMAP-GATE-03",
+        "acceptance_criterion": "Atomic obligation mapped or justified NOT APPLICABLE with exact rationale.",
+        "test_id": "NCVES-RM-NCGS-OBL-0021",
+        "evidence_requirement": [
+          "Exact pinned source bytes and blob identity",
+          "Source locator and candidate-to-atom mapping",
+          "Test observation and retained review evidence",
+          "Independent Auditor disposition"
+        ],
+        "ambiguity_flag": false,
+        "atomicity_rationale": "Split at independent sentence/semicolon boundaries while preserving exact source wording.",
+        "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
+        "applicability_status": "PENDING_INDEPENDENT_CONTEXT_REVIEW",
+        "actor_status": "ACTOR_NOT_EXPLICIT_IN_CANDIDATE",
+        "atom_review_questions": [
+          "Is the normative actor explicit in the complete clause?",
+          "Does the full clause add conditions, exceptions or scope limits?",
+          "Is this one independently testable obligation, or should it be split/merged?",
+          "Does the source define applicability beyond the NCGS contract-system default?"
+        ],
+        "retirement_reason": "The numbered list marker “6.” is a formatting fragment, not an independently enforceable normative requirement. Preserved as a retired identity and excluded from the active requirement-atom count."
+      },
+      {
+        "atom_id": "NCGS-REQ-0040",
+        "source_candidate_id": "NCGS-OBL-0021",
+        "source_id": "SRC-NCGS-REV0.3.2",
+        "source_locator": {
+          "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+          "revision": "0.3.2",
+          "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+          "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
+          "section": "5.2",
+          "line": 186
+        },
+        "exact_source_excerpt": "Verification contracts / L5: define the evidence required to demonstrate conformance.",
+        "normative_strength": "UNSPECIFIED",
+        "normative_subject": "Verification contracts / L5: define the evidence",
+        "actor": "UNSPECIFIED_IN_SOURCE",
+        "action": "to demonstrate conformance.",
+        "object_scope": "Bounded by NCGS §5.2 and the exact source excerpt; no broader scope inferred.",
+        "conditions": [],
+        "exceptions": [],
+        "applicability": "UNRESOLVED_FROM_ISOLATED_CANDIDATE; inspect the attached exact context range and full source clause.",
+        "related_ncves_requirement_id": "NCVES-ROADMAP-TRACEABILITY",
+        "phase_candidate": "PH-03",
+        "gate_candidate": "ROADMAP-GATE-03",
+        "acceptance_criterion": "Atomic obligation mapped or justified NOT APPLICABLE with exact rationale.",
+        "test_id": "NCVES-RM-NCGS-OBL-0021",
+        "evidence_requirement": [
+          "Exact pinned source bytes and blob identity",
+          "Source locator and candidate-to-atom mapping",
+          "Test observation and retained review evidence",
+          "Independent Auditor disposition"
+        ],
+        "ambiguity_flag": false,
+        "atomicity_rationale": "Split at independent sentence/semicolon boundaries while preserving exact source wording.",
+        "status": "ENGINEERING_ATOMIZED_PENDING_INDEPENDENT_AUDIT",
+        "applicability_status": "PENDING_INDEPENDENT_CONTEXT_REVIEW",
+        "actor_status": "ACTOR_NOT_EXPLICIT_IN_CANDIDATE",
+        "atom_review_questions": [
+          "Is the normative actor explicit in the complete clause?",
+          "Does the full clause add conditions, exceptions or scope limits?",
+          "Is this one independently testable obligation, or should it be split/merged?",
+          "Does the source define applicability beyond the NCGS contract-system default?"
+        ],
+        "retirement_reason": "The hierarchy member “Verification contracts / L5: define the evidence required to demonstrate conformance” is descriptive taxonomy, not an independently enforceable normative obligation. Preserved as a retired identity and excluded from the active requirement-atom count."
+      }
+    ],
+    "reason": "NCGS-REQ-0039 is list marker 6.; NCGS-REQ-0040 is descriptive hierarchy text in §5.2 line 186. Both are not independent enforceable requirements.",
+    "preserved": true
+  },
+  "source_integrity": {
+    "candidate_lines": 138,
+    "context_lines": 1739,
+    "mismatches": 0
+  },
+  "semantic_verdict": "NOT VERIFIED"
+}

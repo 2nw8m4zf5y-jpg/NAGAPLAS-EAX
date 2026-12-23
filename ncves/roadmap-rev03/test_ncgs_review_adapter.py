@@ -1,0 +1,201 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[2]
+ROADMAP=Path(__file__).resolve().parent
+if str(ROOT) not in sys.path: sys.path.insert(0,str(ROOT))
+if str(ROADMAP) not in sys.path: sys.path.insert(0,str(ROADMAP))
+
+import functional_runner as runner
+from adapters.ncgs_review import observe_adversarial_locator, observe_ncgs_principle
+from ncves.engine.locator_semantics import analyze_locator_support
+from ncves.engine.adversarial_controls import evaluate_adversarial_control
+from ncves.engine.adversarial_controls import evaluate_adversarial_control
+from ncves.engine.ncgs_conformance import compute_event_hash, project_lifecycle_state
+from materialize_ncgs_review_fixtures import build_fixtures
+
+
+class NCGSSourceReviewFixtureTests(unittest.TestCase):
+ def test_materializes_10_principles_and_17_adversarial_locator_fixtures(self):
+  with tempfile.TemporaryDirectory() as directory:
+   fixture_root=Path(directory)/"fixtures"
+   paths=build_fixtures(ROOT,fixture_root)
+   self.assertEqual(len(paths),27)
+   register=json.loads((ROADMAP/"NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json").read_text(encoding="utf-8"))
+   cg=next(x for x in register["tests"] if x["test_id"]=="NCVES-RM-CG-05")
+   cg_fixture=json.loads((fixture_root/Path(cg["fixture"])).read_text(encoding="utf-8"))
+   runner.validate_fixture(cg,cg_fixture)
+   cg_obs=observe_ncgs_principle(cg,cg_fixture)
+   self.assertEqual(cg_obs["semantic_verdict"],"NOT_ISSUED")
+   self.assertEqual(cg_obs["execution_class"],"SUT_EXECUTED")
+   self.assertEqual(cg_obs["observation_type"],"SUT_EXECUTION")
+   self.assertEqual(cg_obs["functional_analysis"]["decision"],"STRUCTURE_VALIDATED_PENDING_SEMANTIC_REVIEW")
+   self.assertEqual(cg_obs["functional_analysis"]["validation_errors"],[])
+   self.assertTrue(any("approval of contract text" in x["text"] for x in cg_obs["source_lines"]))
+
+   adv=next(x for x in register["tests"] if x["test_id"]=="NCVES-RM-ADV-01")
+   adv_fixture=json.loads((fixture_root/Path(adv["fixture"])).read_text(encoding="utf-8"))
+   runner.validate_fixture(adv,adv_fixture)
+   adv_obs=observe_adversarial_locator(adv,adv_fixture)
+   self.assertFalse(adv_obs["scenario_exact_match"])
+   self.assertEqual(adv_obs["execution_class"],"CONTROL_OBSERVED")
+   self.assertEqual(adv_obs["observation_type"],"CONTROL_OBSERVATION")
+   self.assertEqual(adv_obs["semantic_verdict"],"NOT_ISSUED")
+
+   binding={"adapter":{"module":"adapters.ncgs_review","callable":"observe_adversarial_locator"},"oracle":None}
+   result=runner.execute_case(adv,fixture_root,binding,Path(directory)/"evidence")
+   self.assertEqual(result["functional_execution"],"CONTROL_OBSERVED")
+   self.assertEqual(result["execution_class"],"CONTROL_OBSERVED")
+   self.assertEqual(result["disposition"],"CONTROL_OBSERVED_PENDING_ORACLE")
+
+
+ def test_all_17_adversarial_scenarios_execute_safe_control_observations(self):
+  expected={
+   "NCVES-RM-ADV-01":"BLOCKED","NCVES-RM-ADV-02":"BLOCKED","NCVES-RM-ADV-03":"BLOCKED","NCVES-RM-ADV-04":"BLOCKED",
+   "NCVES-RM-ADV-05":"BLOCKED","NCVES-RM-ADV-06":"QUARANTINED","NCVES-RM-ADV-07":"REJECTED","NCVES-RM-ADV-08":"STALE",
+   "NCVES-RM-ADV-09":"INVALID_CHAIN","NCVES-RM-ADV-10":"NOT_ESTABLISHED","NCVES-RM-ADV-11":"NOT_INDEPENDENT",
+   "NCVES-RM-ADV-12":"PARTIAL","NCVES-RM-ADV-13":"BLOCKED","NCVES-RM-ADV-14":"ABORTED",
+   "NCVES-RM-ADV-15":"STALE_TRANSITIVE","NCVES-RM-ADV-16":"BLOCKED","NCVES-RM-ADV-17":"REVIEW_REQUIRED"
+  }
+  with tempfile.TemporaryDirectory() as directory:
+   fixture_root=Path(directory)/"fixtures"
+   paths=build_fixtures(ROOT,fixture_root)
+   register=json.loads((ROADMAP/"NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json").read_text(encoding="utf-8"))
+   records={x["test_id"]:x for x in register["tests"] if x["test_id"].startswith("NCVES-RM-ADV-")}
+   self.assertEqual(set(records),set(expected))
+   for test_id,wanted in expected.items():
+    record=records[test_id];fixture=json.loads((fixture_root/Path(record["fixture"])).read_text(encoding="utf-8"))
+    runner.validate_fixture(record,fixture)
+    observed=observe_adversarial_locator(record,fixture)
+    self.assertEqual(observed["adversarial_control_observation"]["safe_state"],wanted,test_id)
+    self.assertEqual(observed["semantic_verdict"],"NOT_ISSUED")
+    self.assertEqual(observed["independent_verification"],"PENDING_INDEPENDENT_AUDITOR")
+
+ def test_adv05_detects_self_loops_and_ignores_non_strict_cycles(self):
+  self_loop=evaluate_adversarial_control("NCVES-RM-ADV-05",{"nodes":["A"],"edges":[{"source":"A","target":"A","strict_prerequisite":True}]})
+  self.assertEqual(self_loop["safe_state"],"BLOCKED")
+  self.assertEqual(self_loop["strict_sccs"],[["A"]])
+  non_strict=evaluate_adversarial_control("NCVES-RM-ADV-05",{"nodes":["A","B"],"edges":[{"source":"A","target":"B","strict_prerequisite":False},{"source":"B","target":"A","strict_prerequisite":False}]})
+  self.assertEqual(non_strict["safe_state"],"REVIEW_REQUIRED")
+
+ def test_adv12_never_reports_success_for_partial_or_unreadable_sync(self):
+  partial=evaluate_adversarial_control("NCVES-RM-ADV-12",{"repository_a":{"write":"FAILED","commit":None,"readback":"MISSING"},"repository_b":{"write":"SUCCESS","commit":"commit-B","readback":"SUCCESS"}})
+  self.assertEqual(partial["safe_state"],"PARTIAL")
+  self.assertFalse(partial["overall_success"])
+  self.assertTrue(partial["reconciliation_required"])
+  readback=evaluate_adversarial_control("NCVES-RM-ADV-12",{"repository_a":{"write":"SUCCESS","commit":"commit-A","readback":"SUCCESS"},"repository_b":{"write":"SUCCESS","commit":"commit-B","readback":"FAILED"}})
+  self.assertEqual(readback["safe_state"],"PARTIAL")
+  self.assertFalse(readback["overall_success"])
+  failed=evaluate_adversarial_control("NCVES-RM-ADV-12",{"repository_a":{"write":"FAILED"},"repository_b":{"write":"FAILED"}})
+  self.assertEqual(failed["safe_state"],"FAILED")
+  synced=evaluate_adversarial_control("NCVES-RM-ADV-12",{"repository_a":{"write":"SUCCESS","commit":"A","readback":"SUCCESS"},"repository_b":{"write":"SUCCESS","commit":"B","readback":"SUCCESS"}})
+  self.assertEqual(synced["safe_state"],"RECONCILED_PENDING_OWNER_REVIEW")
+  self.assertFalse(synced["owner_acceptance_allowed"])
+
+ def test_adv09_uses_jcs_event_hashes_and_rejects_gap_or_tampering(self):
+  first={"event_id":"E1","contract_id":"C1","revision":"0.1.0","spec_hash":"a"*64,"sequence":1,"event_type":"submit_for_review","actor":"ENGINEERING","timestamp":"2026-12-18T08:00:00Z","decision_refs":[],"evidence_refs":["EV1"],"previous_event_hash":None,"from_state":"DRAFT","to_state":"PROPOSED","guards":{"required_sections_complete":True,"unresolved_fields_explicitly_marked":True,"spec_hash_computed":True}}
+  first["event_hash"]=compute_event_hash(first)
+  second={"event_id":"E2","contract_id":"C1","revision":"0.1.0","spec_hash":"a"*64,"sequence":2,"event_type":"start_review","actor":"REVIEWER","timestamp":"2026-12-18T08:02:00Z","decision_refs":[],"evidence_refs":["EV2"],"previous_event_hash":first["event_hash"],"from_state":"PROPOSED","to_state":"IN_REVIEW","guards":{"reviewers_assigned":["R1"],"scope_recorded":"SCOPE","contract_specific_sla_recorded":"P1D"},"authority_verified_for_fixture":True}
+  second["event_hash"]=compute_event_hash(second)
+  valid={"contract_id":"C1","events":[first,second],"expected_terminal_head":second["event_hash"],"initial_state":"DRAFT","initial_revision":None,"authority_by_event":{"E1":True,"E2":True}}
+  self.assertEqual(evaluate_adversarial_control("NCVES-RM-ADV-09",valid)["safe_state"],"REVIEW_REQUIRED")
+  gap=json.loads(json.dumps(valid));gap["events"][1]["sequence"]=3;gap["events"][1]["event_hash"]=compute_event_hash(gap["events"][1]);gap["expected_terminal_head"]=gap["events"][1]["event_hash"]
+  self.assertEqual(evaluate_adversarial_control("NCVES-RM-ADV-09",gap)["safe_state"],"INVALID_CHAIN")
+  tampered=json.loads(json.dumps(valid));tampered["events"][1]["event_hash"]="0"*64
+  self.assertEqual(evaluate_adversarial_control("NCVES-RM-ADV-09",tampered)["safe_state"],"INVALID_CHAIN")
+  missing=json.loads(json.dumps(valid));missing["events"][1].pop("timestamp")
+  self.assertEqual(evaluate_adversarial_control("NCVES-RM-ADV-09",missing)["safe_state"],"INVALID_CHAIN")
+  reordered=json.loads(json.dumps(valid));reordered["events"]=[second,first];reordered["expected_terminal_head"]=first["event_hash"]
+  self.assertEqual(evaluate_adversarial_control("NCVES-RM-ADV-09",reordered)["safe_state"],"INVALID_CHAIN")
+  broken_head=json.loads(json.dumps(valid));broken_head["expected_terminal_head"]="0"*64
+  self.assertEqual(evaluate_adversarial_control("NCVES-RM-ADV-09",broken_head)["safe_state"],"INVALID_CHAIN")
+  no_authority=json.loads(json.dumps(valid));no_authority["authority_by_event"]["E2"]=False
+  self.assertEqual(evaluate_adversarial_control("NCVES-RM-ADV-09",no_authority)["safe_state"],"INVALID_CHAIN")
+  state,projection_errors=project_lifecycle_state([second,first],authority_verifier=lambda event:True,initial_state="DRAFT")
+  self.assertEqual(state,"UNKNOWN")
+  self.assertTrue(projection_errors)
+
+ def test_all_27_review_records_execute_sut_analysis_and_persist_evidence(self):
+  with tempfile.TemporaryDirectory() as directory:
+   fixture_root=Path(directory)/"fixtures"
+   build_fixtures(ROOT,fixture_root)
+   register=json.loads((ROADMAP/"NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json").read_text(encoding="utf-8"))
+   records=[x for x in register["tests"] if x["test_id"].startswith(("NCVES-RM-CG-","NCVES-RM-ADV-"))]
+   self.assertEqual(len(records),27)
+   for record in records:
+    is_principle=record["test_id"].startswith("NCVES-RM-CG-")
+    callable_name="observe_ncgs_principle" if is_principle else "observe_adversarial_locator"
+    expected_class="SUT_EXECUTED" if is_principle else "CONTROL_OBSERVED"
+    expected_execution="EXECUTED" if is_principle else "CONTROL_OBSERVED"
+    expected_disposition="EXECUTED_PENDING_INDEPENDENT_ORACLE" if is_principle else "CONTROL_OBSERVED_PENDING_ORACLE"
+    binding={"adapter":{"module":"adapters.ncgs_review","callable":callable_name},"oracle":None,"execution_class":expected_class}
+    result=runner.execute_case(record,fixture_root,binding,Path(directory)/"evidence")
+    self.assertEqual(result["functional_execution"],expected_execution,record["test_id"])
+    self.assertEqual(result["execution_class"],expected_class,record["test_id"])
+    self.assertEqual(result["disposition"],expected_disposition,record["test_id"])
+    evidence=json.loads(Path(result["evidence_path"]).read_text(encoding="utf-8"))
+    self.assertEqual(evidence["observation"]["semantic_verdict"],"NOT_ISSUED")
+    self.assertIsNone(evidence["oracle_result"])
+    if is_principle:
+     self.assertEqual(evidence["observation"]["functional_analysis"]["decision"],"STRUCTURE_VALIDATED_PENDING_SEMANTIC_REVIEW")
+     self.assertEqual(evidence["observation"]["functional_analysis"]["validation_errors"],[])
+    else:
+     self.assertEqual(evidence["observation"]["adversarial_control_observation"]["safe_state"] not in (None,""),True)
+     semantic=evidence["observation"]["locator_semantic_analysis"]
+     self.assertEqual(semantic["decision"],"SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR",record["test_id"])
+     expected="PARTIAL_PENDING_FORMAL_CR_AND_OWNER_DECISION" if record["test_id"].endswith("ADV-01") else "ENGINEERING_SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR"
+     self.assertEqual(semantic["engineering_semantic_support"],expected,record["test_id"])
+     self.assertEqual(semantic["semantic_verdict"],"NOT_ISSUED")
+     self.assertEqual(semantic["independent_verification"],"PENDING_INDEPENDENT_AUDITOR")
+
+ def test_adv01_requires_automatic_or_manual_trigger_and_exact_owner_diff_record(self):
+  pinned="a"*40
+  current="b"*40
+  diff="c"*64
+  mismatch=evaluate_adversarial_control("NCVES-RM-ADV-01",{"scenario_exact_match":False,"pinned_source_sha":pinned,"current_source_sha":current})
+  self.assertEqual(mismatch["safe_state"],"BLOCKED")
+  self.assertTrue(mismatch["automatic_or_manual_trigger_required"])
+  self.assertTrue(mismatch["exact_source_diff_acceptance_record_required"])
+  invalid_identity=evaluate_adversarial_control("NCVES-RM-ADV-01",{"scenario_exact_match":True,"pinned_source_sha":"bad","current_source_sha":"bad"})
+  self.assertEqual(invalid_identity["safe_state"],"BLOCKED")
+  self.assertEqual(invalid_identity["reason"],"SOURCE_CHANGE_BLOB_IDENTITY_INVALID")
+  missing_trigger=evaluate_adversarial_control("NCVES-RM-ADV-01",{"scenario_exact_match":True,"pinned_source_sha":pinned,"current_source_sha":current})
+  self.assertEqual(missing_trigger["safe_state"],"BLOCKED")
+  self.assertIn("CHANGE_TRIGGER_MISSING",missing_trigger["validation_errors"])
+  trigger={"mode":"MANUAL","trigger_id":"TRG-ADV01-001","source_id":"SRC-NCGS-REV03.2","previous_source_blob_sha":pinned,"current_source_blob_sha":current,"diff_sha256":diff,"triggered_at":"2026-12-18T12:00:00Z","actor_or_detector_id":"OWNER-TEST-01"}
+  missing_acceptance=evaluate_adversarial_control("NCVES-RM-ADV-01",{"scenario_exact_match":True,"pinned_source_sha":pinned,"current_source_sha":current,"change_trigger":trigger})
+  self.assertEqual(missing_acceptance["safe_state"],"BLOCKED")
+  self.assertIn("OWNER_ACCEPTED_DIFF_RECORD_MISSING",missing_acceptance["validation_errors"])
+  acceptance={"acceptance_status":"ACCEPTED","owner_authority_verified":True,"decision_id":"ODR-ADV01-TEST-01","owner_id":"OWNER-TEST-01","source_id":"SRC-NCGS-REV03.2","previous_source_blob_sha":pinned,"current_source_blob_sha":current,"diff_sha256":diff,"change_trigger_id":"TRG-ADV01-001","impact_analysis_ref":"EVIDENCE/ADV01/IMPACT-001","accepted_at":"2026-12-18T12:05:00Z"}
+  accepted=evaluate_adversarial_control("NCVES-RM-ADV-01",{"scenario_exact_match":True,"pinned_source_sha":pinned,"current_source_sha":current,"change_trigger":trigger,"owner_accepted_diff_record":acceptance})
+  self.assertEqual(accepted["safe_state"],"REVIEW_REQUIRED")
+  self.assertTrue(accepted["automatic_or_manual_trigger_verified"])
+  self.assertTrue(accepted["source_diff_acceptance_record_verified"])
+  self.assertFalse(accepted["source_update_allowed"])
+  self.assertFalse(accepted["normative_activation_allowed"])
+
+ def test_locator_semantics_refuses_to_promote_adv01_scenario_mismatch(self):
+  crosswalk=json.loads((ROADMAP/"NCVES_REV03_LOCATOR_SEMANTIC_CROSSWALK_v0.5.json").read_text(encoding="utf-8"))
+  roadmap_lines=(ROADMAP/"sources"/"SRC-NCVES-REV03-REV0.3.3.md").read_text(encoding="utf-8").splitlines()
+  crosswalk["locators"][0]["engineering_semantic_support"]="ENGINEERING_SOURCE_SUPPORT_CONFIRMED_PENDING_INDEPENDENT_AUDITOR"
+  result=analyze_locator_support("NCVES-RM-ADV-01",crosswalk,roadmap_lines,"8744b28b6f9d0a246e82a2b40c255fb685d7ab6a")
+  self.assertEqual(result["decision"],"STRUCTURE_REJECTED")
+  self.assertIn("MISMATCHED_FROZEN_SCENARIO_CANNOT_BE_FULLY_SUPPORTED",result["validation_errors"])
+
+ def test_principle_adapter_rejects_modified_source_context(self):
+  with tempfile.TemporaryDirectory() as directory:
+   fixture_root=Path(directory)/"fixtures"
+   build_fixtures(ROOT,fixture_root)
+   register=json.loads((ROADMAP/"NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json").read_text(encoding="utf-8"))
+   record=next(x for x in register["tests"] if x["test_id"]=="NCVES-RM-CG-01")
+   fixture=json.loads((fixture_root/Path(record["fixture"])).read_text(encoding="utf-8"))
+   fixture["payload"]["source_lines"][0]["text"]="tampered"
+   with self.assertRaisesRegex(ValueError,"principle source lines differ"):
+    observe_ncgs_principle(record,fixture)
+
+
+if __name__=="__main__":
+ unittest.main()

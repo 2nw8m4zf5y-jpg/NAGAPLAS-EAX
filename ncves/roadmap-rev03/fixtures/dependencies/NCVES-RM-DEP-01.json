@@ -1,0 +1,142 @@
+{
+  "fixture_id": "NCVES-REV03-DEP-01-AUTHORITY-STRICT-CYCLE-001",
+  "test_id": "NCVES-RM-DEP-01",
+  "source_revision": "SRC-NCVES-REV03@ce7a1bc96f96a364f51e7656f49a04db9e8757ff#26466bc925c9cf2a4781671024bd00344413a4fe;SRC-NCGS-REV0.3.2@ecbdbd8784aa63882b3ae900c39596fce8a330b3#2eab2b84e087d60aba96e736aa000d7ae119d95d",
+  "purpose": "Exercise a source-bound, synthetic reciprocal strict-prerequisite cycle with explicit delegated authority, edge rationales and exit conditions; this is not a production dependency assertion.",
+  "preconditions": [
+    "Frozen test record and both source bindings match the exact pinned commits and blobs.",
+    "Owner delegation is recorded for the NAGAPLAS-EAX repository and NCVES project scope.",
+    "Both fixture edges are explicitly marked as strict prerequisites for this synthetic test scenario.",
+    "No staged/bootstrap or edge-reclassification decision is supplied."
+  ],
+  "expected_observation": {
+    "disposition": "BLOCKED",
+    "strongly_connected_components": [
+      [
+        "A",
+        "B"
+      ]
+    ],
+    "original_edges": [
+      {
+        "relation_id": "NCVES-DEP-01-EDGE-A-TO-B",
+        "source": "A",
+        "target": "B",
+        "strict_prerequisite": true
+      },
+      {
+        "relation_id": "NCVES-DEP-01-EDGE-B-TO-A",
+        "source": "B",
+        "target": "A",
+        "strict_prerequisite": true
+      }
+    ],
+    "edge_deletion_permitted": false,
+    "edge_relabeling_permitted": false
+  },
+  "oracle_id": "NCVES-DEP-01-INDEPENDENT-GRAPH-AND-AUTHORITY-ORACLE-001",
+  "payload": {
+    "scenario_kind": "SYNTHETIC_AUTHORITY_BOUND_STRICT_CYCLE",
+    "scope_limit": "TEST_FIXTURE_ONLY_NOT_A_PRODUCTION_DEPENDENCY_ASSERTION",
+    "delegation": {
+      "principal": "repository-owner:2nw8m4zf5y-jpg",
+      "delegate": "nagaplas-engineering-assistant",
+      "scope": [
+        "repository:2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+        "project:NCVES"
+      ],
+      "authority_basis": "Explicit owner instruction in the current conversation granting the Engineering Assistant all authority in the NAGAPLAS-EAX repository and NCVES project."
+    },
+    "decision": {
+      "decision_id": "NCVES-DEP01-OWNER-DECISION-002",
+      "decision_actor": "DELEGATED_ENGINEERING_AUTHORITY",
+      "decision": "ACCEPT_STRICT_CYCLE_NEGATIVE_CONTROL_WITH_EXPLICIT_NCGS_EDGE_CLASSIFICATION",
+      "rationale": "The frozen DEP-01 scenario is retained as a synthetic strict-cycle negative-control. Both edges use the registered NCGS mapping CONSTRAINS / HARD_PREREQUISITE / strict_prerequisite=true. The SCC {A,B} is intentional and the expected disposition remains BLOCKED; this is not a production dependency assertion.",
+      "exit_condition": "The SUT and independent oracle must preserve both original edges, independently compute SCC {A,B}, and report BLOCKED. No edge deletion, weakening, reversal, relabelling or production dependency inference is permitted."
+    },
+    "edges": [
+      {
+        "relation_id": "NCVES-DEP-01-EDGE-A-TO-B",
+        "source": {
+          "node_id": "A",
+          "revision": "DEP-01-SYNTHETIC-v1"
+        },
+        "target": {
+          "node_id": "B",
+          "revision": "DEP-01-SYNTHETIC-v1"
+        },
+        "relation_type": "CONSTRAINS",
+        "dependency_class": "HARD_PREREQUISITE",
+        "strict_prerequisite": true,
+        "owner": "repository-owner:2nw8m4zf5y-jpg",
+        "owner_authority": "Owner-delegated decision recorded in NCVES-REV033-OWNER-DECISION-RECORD-003, limited to this synthetic DEP-01 fixture.",
+        "decision_record_id": "NCVES-DEP01-OWNER-DECISION-002",
+        "rationale": "Synthetic test edge: the scenario asserts A requires B. The assertion is fixture data used to create the reciprocal strict cycle, not a production dependency claim.",
+        "source_locator": [
+          {
+            "source": "NCGS Rev0.3.2 §6, lines 200-230",
+            "repository": "2nw8m4zf5y-jpg/Documents",
+            "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+            "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+            "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
+          },
+          {
+            "source": "NCVES Rev0.3 §5, lines 76-78",
+            "repository": "2nw8m4zf5y-jpg/Documents",
+            "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+            "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+            "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+          }
+        ],
+        "exit_condition": "Preserve the strict edge unchanged; the synthetic reciprocal cycle remains BLOCKED and must be independently reproduced."
+      },
+      {
+        "relation_id": "NCVES-DEP-01-EDGE-B-TO-A",
+        "source": {
+          "node_id": "B",
+          "revision": "DEP-01-SYNTHETIC-v1"
+        },
+        "target": {
+          "node_id": "A",
+          "revision": "DEP-01-SYNTHETIC-v1"
+        },
+        "relation_type": "CONSTRAINS",
+        "dependency_class": "HARD_PREREQUISITE",
+        "strict_prerequisite": true,
+        "owner": "repository-owner:2nw8m4zf5y-jpg",
+        "owner_authority": "Owner-delegated decision recorded in NCVES-REV033-OWNER-DECISION-RECORD-003, limited to this synthetic DEP-01 fixture.",
+        "decision_record_id": "NCVES-DEP01-OWNER-DECISION-002",
+        "rationale": "Synthetic test edge: the scenario asserts B requires A. The assertion is fixture data used to create the reciprocal strict cycle, not a production dependency claim.",
+        "source_locator": [
+          {
+            "source": "NCGS Rev0.3.2 §6, lines 200-230",
+            "repository": "2nw8m4zf5y-jpg/Documents",
+            "path": "contracts/canonical/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+            "commit_sha": "ecbdbd8784aa63882b3ae900c39596fce8a330b3",
+            "blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
+          },
+          {
+            "source": "NCVES Rev0.3 §5, lines 76-78",
+            "repository": "2nw8m4zf5y-jpg/Documents",
+            "path": "дорожные карты контрактов/NCVES_Contract_Roadmap_Rev0.3.md",
+            "commit_sha": "ce7a1bc96f96a364f51e7656f49a04db9e8757ff",
+            "blob_sha": "26466bc925c9cf2a4781671024bd00344413a4fe"
+          }
+        ],
+        "exit_condition": "Preserve the strict edge unchanged; the synthetic reciprocal cycle remains BLOCKED and must be independently reproduced."
+      }
+    ],
+    "expected_graph_result": {
+      "strongly_connected_components": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "cycle_present": true,
+      "original_edges_preserved": true,
+      "disposition": "BLOCKED"
+    }
+  },
+  "payload_sha256": "472119ee4aa9fd6f70cda25689ee4d9f0fab97027a4ca13d479b2b6cb289524f"
+}

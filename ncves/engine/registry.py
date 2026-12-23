@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from typing import Any
 from jsonschema import Draft202012Validator, FormatChecker
+from .dependency_graph import cyclic_edges as _dependency_cyclic_edges
 
 SCHEMA_PATH = Path(__file__).resolve().parents[1] / "schemas" / "registry.schema.json"
 GROUPS = ("sources", "requirements", "dependencies", "findings", "tests", "evidence", "audits", "decisions")
@@ -20,30 +21,7 @@ def _pointer(path: Any) -> str:
 
 def _cyclic_edges(edges: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Return every edge that belongs to at least one directed cycle."""
-    graph: dict[str, list[str]] = {}
-    for edge in edges:
-        graph.setdefault(edge["source_node"], []).append(edge["target_node"])
-    for targets in graph.values():
-        targets.sort()
-
-    def reaches(start: str, goal: str) -> bool:
-        pending = [start]
-        visited: set[str] = set()
-        while pending:
-            node = pending.pop()
-            if node == goal:
-                return True
-            if node in visited:
-                continue
-            visited.add(node)
-            pending.extend(reversed(graph.get(node, [])))
-        return False
-
-    cyclic = []
-    for edge in sorted(edges, key=lambda item: item["id"]):
-        if edge["source_node"] == edge["target_node"] or reaches(edge["target_node"], edge["source_node"]):
-            cyclic.append(edge)
-    return cyclic
+    return _dependency_cyclic_edges(edges)
 
 def _same_identity(left: dict[str, Any], right: dict[str, Any]) -> bool:
     return left.get("kind") == right.get("kind") and left.get("value") == right.get("value")

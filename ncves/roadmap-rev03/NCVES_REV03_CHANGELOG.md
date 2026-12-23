@@ -1,0 +1,215 @@
+# NCVES Rev0.3 Candidate Change Log
+
+**Status:** DRAFT / NOT APPROVED / NON-NORMATIVE  
+**Predecessor:** Documents NCVES Rev0.2, commit e016c4923b16b19e846d21858c8e5036fd332ffd, blob a79866f5957abde0403c0044ffb5f7b8233fb0f2  
+**Candidate:** Documents NCVES Rev0.3, commit ce7a1bc96f96a364f51e7656f49a04db9e8757ff, blob 26466bc925c9cf2a4781671024bd00344413a4fe
+
+## Finding-to-change summary
+
+- AUD-001: corrected ODR-001…005 and Research/Normative Mode state in §§0, 2, 11, 12 and 16. No owner decision changed or expanded.
+- AUD-002: preserved historical 246-test v0.2 register and created a frozen 250-test Rev0.3 successor with exact source bindings, explicit roadmap-local mapping, per-test oracle metadata and separate execution states.
+- AUD-003: created a derived atomization artifact with a disposition for all 138 source-line candidates, stable atom IDs, exact source excerpts, context locators and pending independent semantic review.
+- AUD-004: added register freeze and post-freeze Change Request controls in §§8 and 18.
+- AUD-005: added observation/oracle author/source, assumptions, independence boundary and common-mode metadata in §9 and every test record.
+- AUD-006: added typed blocked-work isolation and finite remediation in §§5, 6 and 19.
+- AUD-007: replaced reliance on stale Rev0.2 authoring validation with exact-SHA Rev0.3 validation and read-back evidence.
+- AUD-008: preserved as an external NCGS lifecycle prerequisite; no roadmap rewrite, NCGS source edit or AC-018 promotion is made.
+
+## Non-claims
+
+No NCGS source changed. AC-018 remains BLOCKED / NOT EXECUTED. Normative Mode remains OFF. Rev0.3 is not approved, canonical or independently verified. All 250 Master Test Register tests remain NOT EXECUTED.
+
+
+## Engineering execution synchronization 001
+
+On 2026-12-17, the Rev0.3 roadmap candidate was advanced to a separate non-normative synchronization addendum (Documents commit `a50a4abdd241502c938f482876ccf1b86aff7cdf`, blob `e4f5cd67555388df5ab2697d377d7afc4274bb26`; PR #8 remains DRAFT). The addendum records:
+- CI run #11 on code SHA `f88d9d3c289608e40987764dc0453bfc00544923`: 18/18 regression PASS; strict preflight 246 PASS / 4 expected GOV metadata FAIL; CI conclusion FAILURE.
+- Functional readiness: 250 BLOCKED, 0 executed, 0 independently verified.
+- Fixture inventory: 250 references, 0 payloads, 0 SUT adapters.
+- Provisional readiness categories: A0/B1/C21/D56/E34/F138.
+- F-001…F-008 dispositions and pending Auditor/owner boundaries.
+
+This is an evidence/status synchronization only. The frozen test register and its original source snapshot remain unchanged. No phase/Gate PASS, owner approval, NCGS amendment or Normative Mode activation is implied.
+
+
+## CI evidence synchronization — run #14
+
+CI run #14 (`50066092414`) executed on exact EAX HEAD `ca2123afe4815ec556e1de90788b91bbe6574758`. Regression tests passed 18/18; strict preflight discovered/executed all 250 records and failed exactly four GOV records missing `independent_oracle_required`; readiness mode reported 250 BLOCKED and 0 functional executions. Artifact ID `17121953903` and ZIP SHA-256 `6acb69c8d96a0dce35aab346127238c8ff8334c770abeeefedcc0d8b4b5a3bf8` were independently verified. No frozen-register change or acceptance weakening was made. See `ncves/roadmap-rev03/NCVES_REV03_CI_EVIDENCE_RUN_14_v0.1.md`.
+
+
+## NCVES Rev0.3.3 controlled engineering remediation handoff
+
+- Engineering remediation and consolidated owner-decision package: `ncves/roadmap-rev03/NCVES_REV033_ENGINEERING_REMEDIATION_AND_OWNER_DECISION_PACKAGE_v0.1.md`.
+- F-007 derived atom correction record: `ncves/roadmap-rev03/NCVES_REV033_F007_DERIVED_ATOM_CORRECTION_001.md`.
+- Derived atomization JSON corrected only for `NCGS-REQ-0004`: `ncves/roadmap-rev03/NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION.json`.
+- Correction changes subject/action/condition only; actor, MUST NOT strength, object scope and independent-review state are preserved.
+- GOV Change Request remains PROPOSED / NOT APPROVED / NOT APPLIED. Frozen register Rev0.3.1 remains unchanged.
+- DEP-01 remains BLOCKED / OWNER DECISION REQUIRED; no fixture created.
+- 250-row recommendations remain unapplied; AC-018, ODR-NCVES-002 and Normative Mode states unchanged.
+
+
+## Controlled remediation persistence record
+
+- Sync record: `ncves/roadmap-rev03/NCVES_REV033_REMEDIATION_SYNC_RECORD_v0.1.json` (initially persisted in follow-on commit; see its artifact identities and validation matrix).
+- Consolidated package blob at remediation commit `4e939daf0a393679da1d2ed67732caa83cea26b3`: `a22523d17e447a6f08b93f80fcb1fefc38f3040a`.
+- F-007 correction record blob: `c3adb06cf5a1c92538e71f9901c518d2ee68b89d`.
+- Corrected derived atomization blob: `102764477766662cbe225ba687754716d2af9c8d`.
+- Frozen register and source manifest were read back at their original blob identities. No new CI run was triggered because the workflow path filter excludes documentation-only paths; CI #14 remains bound to its exact historical tested SHA.
+
+
+## Owner decision package clarification — readiness classification approval boundary
+
+The consolidated owner package now includes an explicit ACCEPT / REJECT / DEFER decision for the four auditor-recommended readiness transitions. The proposal remains unapplied. It affects only a new derived readiness/disposition revision; the frozen Master Test Register remains unchanged. Updated package blob: `53324488e886fa0e00fbb686357cea9b9b28691c`.
+
+
+## 2026-12-17 — Owner-authorized NCVES Rev0.3.3 continuation
+
+- Recorded acceptance of `NCVES-CR-REV03-TEST-REGISTER-QUALITY-001` and created immutable Master Test Register successor Rev0.3.2; frozen Rev0.3.1 remains unchanged.
+- Added test-specific oracle metadata/procedures for GOV-001…GOV-004 and rebound preflight to the successor while independently pinning the original frozen parent.
+- Recorded delegated DEP-01 authority for the synthetic A↔B strict-cycle scenario and created its source-bound fixture. The expected observation remains BLOCKED; no product dependency is asserted.
+- Applied the owner-approved readiness changes, then advanced DEP-01 from E to F after its authority/fixture inputs were recorded; independent Auditor review and SUT/oracle binding remain pending.
+- No functional test execution, independent verification, normative change or Gate PASS is claimed.
+
+
+## CI run #16 — corrective failure retained
+
+- Push workflow run `50091619765` tested exact commit `fc2ce30fea417c511743e7b484b4dc0d48a5a3c9` and failed before preflight execution.
+- Root cause: `test_preflight_regressions.py` placed a new test method after the module-level `unittest.main()`, producing `IndentationError: unexpected indent` at line 31.
+- Corrective action: move the method into the test class before the module-level entry point. The failed run is retained; no failure is suppressed. A new push-triggered retest is required.
+
+
+## CI run #18 — successor preflight verified
+
+- Workflow run `50092618848` (#18) completed SUCCESS on exact code SHA `9d0a9a9eb33390a04b11e97ccfe7ff4e8fefd3e8`.
+- Regression suite: 21/21 PASS. Strict successor preflight: 250/250 PASS, 0 failed.
+- DEP-01 fixture schema and canonical payload hash validated; fixture inventory reports 1 materialized, 167 missing concrete payloads, 82 template references, 0 invalid.
+- Functional execution remains 0/250; independent verification remains 0/250; locator semantic support remains 0/17.
+- Artifact ID `17133828313`, ZIP SHA-256 `2aa48c1a96954f4376bd34f93974fdb6ecb2779d7c2dca2bb0ee052d93e5ada7`; generated preflight report SHA-256 `977312461ef8008f8a82dc26743be65fc6d45e8ebf6f39301d226001287724a8`.
+
+
+## 2026-12-17 — Owner-authorized execution reconciliation v0.5
+
+- Reconciled the 250-row readiness matrix and disposition register against successor Master Test Register Rev0.3.2.
+- Corrected GOV-001…004 derived rows: all four successor records contain `independent_oracle_required: true`; structural status is complete; independent review remains pending.
+- Published fixture-readiness register v0.2 recording DEP-01 synthetic fixture validation by CI #18; this does not assert a production dependency or functional execution.
+- Added regression coverage for matrix/disposition/register consistency, owner-approved categories, DEP-01 fixture identity and non-promotion of execution states.
+- CI #18 remains bound to code SHA `9d0a9a9eb33390a04b11e97ccfe7ff4e8fefd3e8`; the new regression is scheduled for CI #19.
+
+
+## CI run #19 — regression harness defect and bounded correction
+
+- Run `50103197877` tested exact HEAD `3e6f039aed483d5ea2630a9d33d1fc5d68053509` and failed in the new cross-artifact regression before the 250-case preflight ran.
+- Exact failure: `NameError: name 'ROOT' is not defined` in `test_preflight_regressions.py`; the regression module imports `run_preflight` as `preflight` and has no module-level `ROOT`.
+- Correction: resolve the artifact directory through `preflight.ROOT`; no production runner, register, expected result or assertion was weakened.
+- Failed run is retained. A fresh push-triggered CI run is required to verify the correction.
+
+
+## CI run #20 — second regression-harness defect and correction
+
+- Run `50103474606` tested exact commit `09a44c0f9bd7845adb686f46207e45ef6a97b620` and failed in the new cross-artifact regression before the 250-case preflight ran.
+- Exact failure: `NameError: name 'REGISTER_BLOB' is not defined`; the regression module imports `run_preflight` as `preflight`, so the constants must be referenced through that module.
+- Correction: changed the new regression to use `preflight.REGISTER_BLOB` and `preflight.COUNT`. No acceptance assertions were weakened.
+- Run #19 and #20 remain retained as failed attempts; a new push-triggered CI run is required.
+
+
+## CI run #21 — regression test fixture access correction
+
+- Run `50103650070` tested exact SHA `6d55eac9efa147f4521ae4f9f17adb6529cd22cb` and failed in the newly added matrix-consistency regression before the 250-case preflight.
+- Exact failure: `AttributeError: 'PreflightRegressionTests' object has no attribute 'register'`; the test register belongs to the `run_preflight` module's `Preflight` class, not the regression test instance.
+- Correction: load the successor register JSON from `preflight.REGISTER` within the regression test and use that local object. No assertions were relaxed.
+- Runs #19–#21 remain retained; the next push-triggered run is required.
+
+
+## CI run #22 — owner-authorized cross-artifact verification
+
+- Run `50103953269` completed SUCCESS on exact SHA `3b1733af97efc7d45c31df952d7122922d2ba73b`.
+- Regression suite: **22/22 PASS**, including the new successor-register/readiness/disposition/DEP-01 cross-artifact consistency test.
+- Strict source/register preflight: **250/250 PASS**, 0 failed.
+- Readiness-only functional report: 250 BLOCKED; 0 executed; 0 independently verified.
+- Fixture inventory: 1 materialized, 167 missing concrete, 82 templates, 0 invalid.
+- Artifact ID `17138792099`; ZIP SHA-256 `c1250db95bcf94a00f93934d0159af662f9c2ae8933121cfc3ed6b0b825d360b`. Downloaded and independently rehashed; member hashes recorded in the owner-authorized handoff v0.2.
+- CI #19–#21 harness defects and corrections remain in history; no failed attempt was deleted or hidden.
+
+
+## CI run #24 — first bounded SUT observation and SCC regression expansion
+
+- Added deterministic SCC analysis and routed registry cycle detection through it.
+- Added a DEP-01 SUT adapter and observation-only runner mode; no independent oracle is registered and no PASS is issued.
+- Added four graph edge-case regressions: acyclic graph, self-loop, disjoint SCCs/bridge edge, and overlapping cycles.
+- CI run `50113839932` on exact SHA `5b308a7dbdd5f3c58cf8af12cb4e16e941e38eea`: **28/28 regression tests PASS**, **250/250 structural preflight PASS**.
+- Functional runner: **1/250 executed pending independent oracle**, **249 BLOCKED**; independent verification **0/250**.
+- Artifact `17142279229`, ZIP SHA-256 `f30cdb34b7c1644fd1f409cb613c1717f846110775d8e0d90eb48782657c0932`; DEP-01 evidence SHA-256 `372cdb6ce33c2a3122839c2689e7997ebe5effa453ba49544b0f02a7fa97111d`.
+- Locator crosswalk identified a material ADV-01 mismatch: the register scenario says NCVES changes, while source line 553 says NCGS changes. No frozen-register edit was made; Auditor/Change Request disposition is required.
+
+
+## CI run #25 — registry integration test execution
+
+- Updated Rev03 workflow path filters to include `ncves/engine/**`, `ncves/tests/**` and `ncves/requirements-dev.txt`.
+- Added pinned dependency installation and execution of `ncves/tests/test_registry.py`.
+- CI run `50116468525` on exact SHA `a94d918d19ce97ffde166c8d00a5a1db000ca747`: runner suite **28/28 PASS**, registry integration suite **31/31 PASS**, structural/source-identity preflight **250/250 PASS**.
+- Functional runner: **1/250 executed pending independent oracle**, **249 BLOCKED**; independent verification **0/250**.
+- Artifact `17146300466`, ZIP SHA-256 `9dd315fd8a3e4787781331b7f0d8f6d9ae333a78980663765703efd22203fdf2`; DEP-01 evidence SHA-256 `9765412d60467ddc6b394cc2de78aa32b1d855a056ae6bea09efe00e76d5cf86`.
+
+
+## CI run #43 — source-observation adapters, concrete fixtures and Auditor handoff
+
+- Added source-observation adapters for all 138 NCGS obligation candidates, 17 adversarial locator/crosswalk entries, and 10 NCGS principles. DEP-01's existing SCC observation remains bound. Manifest v0.4 contains 166 bindings; every oracle remains null.
+- Added reproducible materializers for 138 NCGS obligation fixtures, 17 ADV locator fixtures, 10 CG principle fixtures, and 2 DEP-02/03 owner-blocker fixtures. Together with the existing DEP-01 fixture, CI artifact #17199839054 contains 168 concrete payloads; all 168 payload hashes were verified. No concrete payload is missing; 82 template references remain unexpanded.
+- Fixed the NCGS-OBL-0138 source-context bug by preserving the terminal empty line with `split("\\n")`; added a regression that exercises OBL-0138. Fixed the DEP blocker regression to assert `functional_execution=NOT EXECUTED` and `disposition=BLOCKED`, matching the runner contract.
+- CI #39 failed on adapter repository-root resolution; corrected in SHA `1f4a896a7fe907f9082d9b785c7ad62d1f05cec7`. CI #42 failed on the test assertion vocabulary; both that assertion and the OBL-0138 context handling were corrected in SHA `c779f4c066f656b74d050a66fe67aaf3679c4bde`. Failed runs remain preserved.
+- CI #43 `50238623687` on exact SHA `c779f4c066f656b74d050a66fe67aaf3679c4bde`: 41/41 regression tests PASS; 80/80 registry integration tests PASS; 250/250 structural/source preflight PASS; 166 source observations persisted pending independent oracle; 84 remain BLOCKED; 0 functional PASS/FAIL; 0 independent verification.
+- Artifact ZIP SHA-256 `642a4d71f2f014d9940f00622d2039ebf241fb03dcd99a7dfaf8cb37d108dc9d`; functional report SHA-256 `e7eddb18f61b9e30a38e69b09e58d795182a0730eb16cb922a7cf4d1dbe8df12`.
+- ADV-01 mismatch remains explicit: frozen scenario says NCVES changes, source locator says NCGS changes. Auditor disposition pending. DEP-02/03 remain owner-blocked; no edges or owner decisions invented. No normative source or frozen test register was changed.
+- Engineering-to-Auditor handoff v0.3 and derived fixture/disposition/completion ledgers were persisted. PR #163 remains OPEN / DRAFT / NOT MERGED.
+
+
+## 2026-12-18 — DEP-02 / DEP-03 owner decisions and graph fixture correction
+
+- Added immutable owner decision addendum `NCVES-REV033-OWNER-DECISION-RECORD-002.md` (blob `a2d29fe985b9d06b502cf9aeb9a525a51e307961`).
+- DEP-02 ACCEPT: stage-expanded strict graph `A0 → B → A1`; both original conceptual edge directions remain preserved as provenance; no canonical NCGS mutation; future Normative Mode remains blocked by ODR-NCVES-005.
+- DEP-03 ACCEPT: `A → B` remains strict `HARD_PREREQUISITE`; `B → A` is non-strict `INFORMS / OPTIONAL_RELATIONSHIP`.
+- Added owner decision evidence matrix v0.4 and package v0.3; added candidate register v0.3.5 and readiness/disposition candidates v0.9. Frozen register Rev0.3.1 and successor Rev0.3.2 remain unchanged.
+- Updated source-pinned fixture materializers, graph observer, regression tests, adapter manifest v0.7 and CI workflow to enforce the exact decisions.
+- Scope remains synthetic test fixtures only. Functional execution on the resulting SHA and independent Auditor graph verification remain separate gates; no PASS, phase/Gate closure, production dependency, Normative Mode activation, or NCVES completion is claimed.
+
+
+## 2026-12-18 — CI run 48 failure and correction
+
+- Run #48 / 50246478933 on implementation SHA `76073a485783d5da4dd21b1fb12d863fb4034d4a` failed at the Python test-discovery stage because a literal escaped newline remained in `test_remaining_adapters.py`; the module could not import. 42 tests completed successfully before discovery stopped; no fixture materialization, functional execution, or registry integration ran in that attempt.
+- Preserved the failed run and log. Corrected the test source by replacing the escaped newline tokens with actual line breaks. No assertions were weakened or removed.
+- Updated the workflow step label to identify the new accepted owner-decision evidence fixtures rather than the superseded blocker-fixture description.
+- A new push-triggered run is required; run 48 remains a recorded FAILED attempt and is not overwritten.
+
+
+## 2026-12-18 — CI run 49 successful; DEP-02/03 observations persisted
+
+- Exact tested source SHA: `035369036f7156b391dadbfdc930832d4f31dcdf`; PR #163 remains OPEN / DRAFT / NOT MERGED.
+- Run #49 (50246632908) SUCCESS: regression 49/49, registry integration 80/80, frozen preflight 250/250.
+- Functional source-grounded observations: 250/250 EXECUTED_PENDING_INDEPENDENT_ORACLE; 0 functional PASS, 0 FAIL, 0 independently verified.
+- Fixture inventory: 250 materialized, 0 missing, 82/82 frozen templates resolved, 0 invalid.
+- Artifact 17204441619 SHA-256 `d0a0251de474bd7601c79db90e7210a1e18233a78ee52ee1172b02db6e02fc7f`; 507 files; downloaded bytes matched the reported artifact digest.
+- DEP-02 evidence SHA-256 `764d800015d419a185dfe3115690c2f8384bbd4eb262ac9446d5512d8498b8df`: stage order A0→B→A1; both strict stage edges preserved; SCC empty; original directions retained as provenance.
+- DEP-03 evidence SHA-256 `aa78a450f92c3defdc63b4276ace759382c8a04aa168cf8f8fe951e8443d28a3`: A→B strict HARD_PREREQUISITE; B→A non-strict INFORMS / OPTIONAL_RELATIONSHIP; SCC empty.
+- These are Engineering observations only. Independent Auditor verification remains required. Locator semantic support remains 0/17. Normative Mode OFF; general Phase B CLOSED.
+
+
+## 2026-12-18 — DEP metadata/provenance and adversarial controls
+
+- Hardened AUD-DEP-01 and AUD-DEP-02 validators; expanded DEP-02 A0->B->A1 stage execution to 19 scenarios with persisted read-back.
+- Added/strengthened 17 bounded adversarial SUT control observations, including SCC self-loop handling, JCS lifecycle event-chain validation and bidirectional partial cross-repository synchronization failure handling.
+- CI Run #64 passed on exact SHA 912e090eecbb541343820d626b380c62d18a1c3c.
+- No independent semantic verdict or NCVES completion is claimed.
+
+
+## 2026-12-18 — CI #66 artifact integrity and locator crosswalk v0.2
+
+- CI #66 passed on implementation SHA 1efd9b2f16b018897499b025e88eceeeb4c83be0: 57/57 regression, 80/80 registry integration and 250/250 structural preflight.
+- Independently recomputed the downloaded artifact ZIP SHA-256 and all 250 evidence, fixture identity and payload hashes; all matched.
+- Published locator engineering crosswalk v0.2 with 17 candidate clause references and 17 SUT safe-state observations. No semantic verdicts were issued.
+
+
+## 2026-12-18 — Documents PR #8 §22.12 and 250-case integrity sync
+
+- Appended §22.12 to Documents PR #8 with CI #66 and 250-case artifact integrity evidence.
+- Cross-repository sync record v0.2 and Auditor handoff v1.0 added.
+- No canonical NCGS or frozen Rev0.3.2 register changes; no NCVES completion claimed.

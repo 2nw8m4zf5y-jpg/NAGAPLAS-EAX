@@ -1,0 +1,131 @@
+{
+  "record_id": "NCVES-REV033-ADV01-CHANGE-TRACEABILITY-001",
+  "revision": "0.1",
+  "classification": "NON_NORMATIVE_POST_FREEZE_CHANGE_CONTROL_TRACEABILITY",
+  "mission_id": "NCVES-REV033-POST-AUDIT-REMEDIATION-001",
+  "status": "PROPOSED / PENDING_OWNER_DECISION / NOT_APPLIED",
+  "change_request_id": "NCVES-CR-REV033-ADV01-SOURCE-SCENARIO-001",
+  "finding": {
+    "audit_id": "AUD-01",
+    "finding_id": "AUD-ADV01-SOURCE-MISMATCH",
+    "crosswalk_id": "LOCATOR-MISMATCH-ADV-01",
+    "severity": "HIGH",
+    "category": "SOURCE_MISMATCH"
+  },
+  "source": {
+    "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+    "path": "ncves/отчет аудитора/NCVES_RM_AUDIT_001_Independent_Audit_Report_v1.0.md",
+    "commit_sha": "8e83647e618dbdcdc81d3e50f1647b872025004a",
+    "blob_sha": "dbd076dd15215aa0b0efd5c434ae1be32c0c7970",
+    "section": "§15",
+    "line": 553,
+    "exact_trigger": "NCGS changes during active NCVES research"
+  },
+  "frozen_predecessor": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json",
+    "revision": "0.3.2",
+    "blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+    "state": "FROZEN / IMMUTABLE",
+    "test_id": "NCVES-RM-ADV-01",
+    "previous_scenario": "NCVES changes during active NCVES research"
+  },
+  "proposed_successor": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.3_CANDIDATE.json",
+    "revision": "0.3.3",
+    "blob_sha": "74460ed6246e738b0dc15fcc8320343a95ca989e",
+    "state": "DRAFT / NOT APPROVED / NOT FROZEN",
+    "predecessor_revision": "0.3.2",
+    "predecessor_blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+    "test_count": 250,
+    "corrected_scenario": "NCGS changes during active NCVES research"
+  },
+  "proposed_diff": {
+    "test_id": "NCVES-RM-ADV-01",
+    "field": "scenario",
+    "before": "NCVES changes during active NCVES research",
+    "after": "NCGS changes during active NCVES research",
+    "test_definition_fields_changed": [
+      "scenario"
+    ],
+    "test_ids_added": 0,
+    "test_ids_removed": 0,
+    "other_test_definition_fields_changed": false
+  },
+  "dependency_scope": {
+    "requirement_id": "AUDIT-COUNTEREXAMPLE-01",
+    "test_id": "NCVES-RM-ADV-01",
+    "phase_id": "PH-07",
+    "gate_id": "ROADMAP-GATE-08",
+    "evidence_path": "evidence/ADV-01/"
+  },
+  "dependent_artifacts": [
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_LOCATOR_ENGINEERING_CROSSWALK_v0.1.json",
+      "blob_sha": "43c5670bc2d4b051dd22879cb85f5e1919e17c1c",
+      "relationship": "Contains the ADV-01 scenario/source mismatch; preserved historical crosswalk."
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_FINDINGS_CORRECTION_REGISTER_v0.1.json",
+      "blob_sha": "3fd1f9e7d2e037b327539fccc1e95f2e1b421b9a",
+      "relationship": "F-002/F-003 source/locator integrity controls cover ADV-01 among ADV-01…ADV-17."
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_FUNCTIONAL_EXECUTION_READINESS_MATRIX_v0.7.json",
+      "blob_sha": "c091f40fd228fedb6c1c654831c48fe670654706",
+      "relationship": "Current derived readiness record remains bound to frozen Rev0.3.2, PH-07, Gate-08."
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_TEST_DISPOSITION_REGISTER_v0.7.json",
+      "blob_sha": "c328f3cd7364401a3206de2c4a924739450ce767",
+      "relationship": "Current derived disposition remains bound to frozen Rev0.3.2."
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_ENGINEERING_COMPLETION_LEDGER_v0.6.json",
+      "blob_sha": "8969b4b5ebc897685258c5f5f1357202ef04b880",
+      "relationship": "WP-05 records the preliminary 16/17 locator alignment and ADV-01 mismatch."
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_EVIDENCE_INDEX.md",
+      "blob_sha": "7ccbb82f1640972643c3ae4d4811e6ce2d9bf6f9",
+      "relationship": "CI #24/#25 evidence index keeps ADV-01 mismatch open."
+    }
+  ],
+  "prior_evidence": {
+    "execution_status": "NOT EXECUTED",
+    "result_status": "NOT OBSERVED",
+    "independent_verification_status": "NOT VERIFIED",
+    "invalidated_results": 0,
+    "retroactive_promotions": 0,
+    "note": "DEP-01 observation and Auditor verification are separate and unaffected."
+  },
+  "regression": {
+    "path": "ncves/roadmap-rev03/test_preflight_regressions.py",
+    "test_names": [
+      "test_adv01_original_mismatch_is_rejected_and_candidate_is_aligned",
+      "test_adv01_successor_changes_only_scenario_and_preserves_test_ids"
+    ],
+    "status": "IMPLEMENTED_IN_THIS_CHANGE_SET; CI_PENDING"
+  },
+  "root_cause": {
+    "status": "UNKNOWN",
+    "note": "A copy/transcription error is plausible but not independently established; detailed audit finding controls."
+  },
+  "owner_decision": "PENDING",
+  "acceptance_conditions": [
+    "Owner explicitly accepts this CR.",
+    "Exact source and predecessor blob identities verified.",
+    "Only ADV-01 scenario changes within the test definition.",
+    "Original frozen Rev0.3.2 remains unchanged.",
+    "All 250 test IDs remain unchanged.",
+    "Regression rejects original mismatch and accepts candidate.",
+    "No prior evidence is promoted or rewritten.",
+    "Independent Auditor reviews the exact successor candidate and evidence."
+  ],
+  "non_claims": [
+    "Candidate is not frozen or approved.",
+    "No ADV-01 functional execution is claimed.",
+    "No functional PASS or independent verification PASS is claimed for ADV-01.",
+    "No Phase/Gate PASS or NCVES completion is claimed.",
+    "Canonical NCGS and frozen Rev0.3.2 are unchanged."
+  ]
+}

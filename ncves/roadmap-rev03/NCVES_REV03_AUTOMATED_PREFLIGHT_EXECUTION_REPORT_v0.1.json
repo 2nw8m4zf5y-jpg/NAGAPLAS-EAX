@@ -1,0 +1,71 @@
+{
+  "report_id": "NCVES-REV03-AUTOMATED-PREFLIGHT-EXECUTION-REPORT-001",
+  "revision": "0.1",
+  "classification": "NON_NORMATIVE_AUTOMATED_SOURCE_TRACEABILITY_PREFLIGHT_EVIDENCE",
+  "created_at": "2026-12-17T11:16:22Z",
+  "source": {
+    "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+    "branch": "research/ncves-roadmap-rev02-20261217",
+    "head_sha": "83bf0cd57a20b133006901f5dc86123c5eb1c3ae",
+    "register_path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER.json",
+    "register_blob_sha": "92368014d371a1a1ac90daca9be4af2d2c8762c6"
+  },
+  "workflow": {
+    "name": "NCVES Rev0.3 Automated Source Preflight",
+    "path": ".github/workflows/ncves-rev03-preflight.yml",
+    "run_id": 50040179254,
+    "run_number": 5,
+    "run_url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50040179254",
+    "conclusion": "SUCCESS",
+    "job": "250-record source and fixture-specification preflight",
+    "job_conclusion": "SUCCESS",
+    "executed_head_sha": "83bf0cd57a20b133006901f5dc86123c5eb1c3ae",
+    "python": "3.14.10"
+  },
+  "summary": {
+    "declared_register_tests": 250,
+    "automated_preflight_cases_discovered": 250,
+    "automated_preflight_cases_executed": 250,
+    "automated_preflight_passed": 250,
+    "automated_preflight_failed": 0,
+    "automated_preflight_skipped": 0,
+    "functional_tests_executed": 0,
+    "functional_tests_passed": 0,
+    "functional_tests_failed": 0,
+    "functional_tests_not_executed": 250,
+    "independent_auditor_reviews_pending": 250,
+    "fixture_payloads_materialized": 0,
+    "ncgs_obligation_line_locators_checked": 138,
+    "adversarial_audit_source_locators_checked": 17
+  },
+  "artifact": {
+    "id": 17109061881,
+    "name": "ncves-rev03-preflight-83bf0cd57a20b133006901f5dc86123c5eb1c3ae",
+    "size_in_bytes": 40446,
+    "github_reported_sha256": "daa74c019dd288a41d76ebb8370b6b6f5187df0e0c5b8fbc27d3f4126b8767e6",
+    "locally_downloaded_archive_sha256": "daa74c019dd288a41d76ebb8370b6b6f5187df0e0c5b8fbc27d3f4126b8767e6",
+    "files": [
+      {
+        "name": "NCVES_REV03_AUTOMATED_PREFLIGHT_REPORT.json",
+        "size_in_bytes": 1146,
+        "sha256": "c2a48227e16e35f17c6f3b93e5eb36b2b12e9d285cb86b4f0c2f511f7f55acca"
+      },
+      {
+        "name": "NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.1.json",
+        "size_in_bytes": 663447,
+        "sha256": "08c405594e89dfb2ea1ead6ad5ca3fbc9487826f346a9d2ac607e95502bf72d6",
+        "test_count": 250,
+        "unique_test_ids": 250
+      }
+    ],
+    "retention_expires_at": "2027-01-16T11:16:21Z",
+    "download_and_readback": "VERIFIED"
+  },
+  "limitations": [
+    "These 250 cases are automated source/fixture-specification preflight checks, not the 250 semantic acceptance procedures.",
+    "No functional test is counted as executed or passed.",
+    "No fixture payload was fabricated or materialized.",
+    "The review packet is a non-authoritative navigation aid; the Independent Auditor must independently retrieve and assess the exact source pins and oracles.",
+    "AC-018 remains BLOCKED; Normative Mode remains OFF; owner acceptance is NOT GRANTED."
+  ]
+}

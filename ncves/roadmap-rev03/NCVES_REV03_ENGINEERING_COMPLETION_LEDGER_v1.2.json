@@ -1,0 +1,145 @@
+{
+  "ledger_id": "NCVES-REV033-ENGINEERING-COMPLETION-LEDGER-001",
+  "revision": "1.2",
+  "classification": "NON_NORMATIVE_APPEND_ONLY_ENGINEERING_EVIDENCE_SUCCESSOR",
+  "previous_revision": {
+    "path": "ncves/roadmap-rev03/NCVES_REV03_ENGINEERING_COMPLETION_LEDGER_v1.1.json",
+    "blob_sha": "24203ea602eee93891561486213e8d0b016c032b",
+    "revision": "1.1"
+  },
+  "mission_id": "NCVES-REV033-ENGINEERING-REMEDIATION-003",
+  "tested_implementation_sha": "b02867f36b7b7b4cacd4b3ddc6869bec32794864",
+  "ci": {
+    "current_attempt": {
+      "run_id": 50297631943,
+      "run_number": 135,
+      "attempt": 2,
+      "head_sha": "b02867f36b7b7b4cacd4b3ddc6869bec32794864",
+      "conclusion": "FAILURE_BEFORE_STEPS",
+      "logs_url": null,
+      "steps": null,
+      "artifacts": [],
+      "tests_executed": false,
+      "classification": "ENVIRONMENT_OR_RUNNER_STARTUP_BLOCKER_UNKNOWN",
+      "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50297631943"
+    },
+    "last_completed_reference": {
+      "run_id": 50293441684,
+      "run_number": 94,
+      "head_sha": "f4745eb1cd30ee1b7dfb2d05aea31d1ab8d7d16a",
+      "conclusion": "SUCCESS",
+      "structural_preflight": "250/250 PASS",
+      "manifest_revision": "0.8",
+      "execution_class_counts": {
+        "SUT_EXECUTED": 23,
+        "CONTROL_OBSERVED": 62,
+        "SOURCE_CAPTURE_ONLY": 165
+      },
+      "scope": "HISTORICAL_ONLY_NOT_V1.0_VERIFICATION",
+      "url": "https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/50293441684"
+    },
+    "current_sha_functional_execution": "NOT EXECUTED / NOT VERIFIED",
+    "independent_verification": "0/250",
+    "functional_pass": "NOT CLAIMED",
+    "artifact_id": null,
+    "artifact_sha256": null
+  },
+  "work_packages": [
+    {
+      "id": "WP-07",
+      "name": "AUD-DEP-01 edge-level metadata",
+      "engineering_status": "ENGINEERING_TESTS_PASS",
+      "auditor_status": "PENDING",
+      "evidence": "Run #51; edge metadata negative tests; DEP-02/03 evidence"
+    },
+    {
+      "id": "WP-08",
+      "name": "AUD-DEP-02 DEP-03 provenance",
+      "engineering_status": "ENGINEERING_TESTS_PASS; 10/10 corruption variants rejected",
+      "auditor_status": "PENDING",
+      "evidence": "test_dep03_provenance_rejects_ten_independent_corruptions"
+    },
+    {
+      "id": "WP-09",
+      "name": "AUD-DEP-03 DEP-02 stage execution",
+      "engineering_status": "ENGINEERING_TESTS_PASS; 9 transition scenarios executed",
+      "auditor_status": "PENDING",
+      "evidence": "test_dep02_stage_guards_accept_valid_sequence_and_reject_invalid_transitions"
+    },
+    {
+      "id": "WP-10",
+      "name": "250 frozen test SUT observations",
+      "engineering_status": "IMPLEMENTED_NOT_VERIFIED: v1.0 binds all 250 records to SUT_EXECUTED; current-SHA CI run #135 failed before any step.",
+      "auditor_status": "PENDING",
+      "evidence": "Manifest v1.0 blob 18e878cf073a4413fe60ed9dda1033bb964b575e; 250 unique ID-set equality; 30/30 source pins read-back verified. Current CI #135 failed before steps; functional execution not run on current SHA.",
+      "previous_engineering_status": "IMPLEMENTED_NOT_VERIFIED: v1.0 binds all 250 records to SUT_EXECUTED; current-SHA CI did not start any step."
+    },
+    {
+      "id": "WP-11",
+      "name": "17 locator semantic claims",
+      "engineering_status": "ENGINEERING SOURCE-SUPPORT ANALYSIS IMPLEMENTED: 17/17; 16 supported pending independent Auditor, ADV-01 partial pending formal CR and owner decision.",
+      "auditor_status": "0/17 independently verified; all pending",
+      "evidence": "Locator semantic crosswalk v0.3 blob 622371b8a21aa8fb4380baeb86413945eb6c6157; candidate roadmap Rev0.3.3 blob 8744b28b6f9d0a246e82a2b40c255fb685d7ab6a; exact rows §22.11.3 lines 704–720.",
+      "previous_engineering_status": "ENGINEERING_SOURCE_SUPPORT_ANALYSIS_IMPLEMENTED: 17/17; 16 supported pending independent Auditor, ADV-01 partial pending formal CR and owner decision."
+    },
+    {
+      "id": "WP-12",
+      "name": "Current-SHA CI execution and source-pinned regression",
+      "engineering_status": "BLOCKED: GitHub Actions run #135 failed before any job step; no logs or artifacts available.",
+      "auditor_status": "PENDING",
+      "evidence": "Run 50297631943, attempt 2, head SHA b02867f36b7b7b4cacd4b3ddc6869bec32794864."
+    }
+  ],
+  "locator_current_state": {
+    "content_integrity": "17/17 original locator records retained",
+    "engineering_semantic_assessments": "17/17",
+    "engineering_source_support_confirmed": "16/17",
+    "partial_pending_formal_cr_and_owner_decision": "1/17 (ADV-01)",
+    "semantic_support_independently_verified": "0/17",
+    "pending_independent_auditor": "17/17",
+    "candidate_roadmap": "Rev0.3.3 DRAFT / NOT APPROVED; owner acceptance NOT GRANTED"
+  },
+  "governance": {
+    "pr163": "OPEN / DRAFT / NOT MERGED",
+    "canonical_ncgs_modified": false,
+    "frozen_register_modified": false,
+    "main_modified": false,
+    "normative_mode": "OFF",
+    "general_phase_b": "CLOSED",
+    "ncves_completion": "NOT CLAIMED",
+    "documents_candidate_modified": false,
+    "owner_acceptance": "NOT GRANTED",
+    "independent_audit": "PENDING"
+  },
+  "independent_audit_handoff": "NCVES_REV03_ENGINEERING_TO_AUDITOR_HANDOFF_v1.6.md",
+  "implementation_evidence": {
+    "execution_manifest_path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v1.0.json",
+    "execution_manifest_blob_sha": "18e878cf073a4413fe60ed9dda1033bb964b575e",
+    "frozen_register_blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+    "implementation_source_pin_count": 17,
+    "regression_test_source_pin_count": 7,
+    "execution_configuration_source_pin_count": 6,
+    "source_pins_readback": "30/30 MATCH",
+    "binding_count": 250,
+    "unique_binding_count": 250,
+    "register_id_set_match": true,
+    "execution_class_counts": {
+      "SUT_EXECUTED": 250,
+      "CONTROL_OBSERVED": 0,
+      "SOURCE_CAPTURE_ONLY": 0
+    },
+    "tests_on_current_sha": "NOT EXECUTED",
+    "implementation_code_sha": "e839371784a5058df4b11b57d8cb86a5fdee09c6",
+    "last_ci_triggering_source_sha": "b02867f36b7b7b4cacd4b3ddc6869bec32794864"
+  },
+  "final_branch_head": "88e4a2d9813727350947f9ccfa74ec29023aee74",
+  "conversation_archive": {
+    "status": "BLOCKED",
+    "reason": "Required committed schema conversation-archive/protocol/conversation-record.schema.json is absent from conversation-archive/bootstrap; no alternate write destination used."
+  },
+  "global_az_completion_ledger": {
+    "status": "BLOCKED",
+    "reason": "Package-root COMPLETION-STATUS.md and docs/engineering/assistant-completion-status.md are unavailable; prior 306-item states cannot be safely reconstructed."
+  },
+  "final_branch_head_before_ledger_update": "d9a080b3e2422b1dcc201eba28f73bcdda6ce27a"
+}

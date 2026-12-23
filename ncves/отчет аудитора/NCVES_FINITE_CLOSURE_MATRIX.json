@@ -1,0 +1,77 @@
+{
+  "mission_id": "NCVES-SUPREME-INDEPENDENT-AUDIT-20261218-001",
+  "overall_verdict": "NOT_VERIFIED",
+  "items": [
+    {
+      "id": "CLOSE-01",
+      "status": "TOOLING_BLOCKER",
+      "requirement": "Current-HEAD CI and regression suite",
+      "action": "Run existing suite on exact 5ba6648 without changing assertions.",
+      "exit": "NCVES workflow run with exact head_sha and complete logs/artifacts."
+    },
+    {
+      "id": "CLOSE-02",
+      "status": "ORACLE_DEFICIENCY",
+      "requirement": "250 independent case verdicts",
+      "action": "Derive independent oracle for every frozen case and execute against exact SUT.",
+      "exit": "250 case-level verdicts with raw evidence, counterexamples and independence basis."
+    },
+    {
+      "id": "CLOSE-03",
+      "status": "PARTIALLY_VERIFIED",
+      "requirement": "17 locator semantic verdicts",
+      "action": "Complete ADV-01 roadmap row and byte-level diff guard.",
+      "exit": "17 semantic verdicts; ADV-01 source/diff identities byte-verified."
+    },
+    {
+      "id": "CLOSE-04",
+      "status": "NOT_VERIFIED",
+      "requirement": "138 NCGS candidates / 281 atoms",
+      "action": "Complete full contextual semantic review.",
+      "exit": "138 candidate and 281 atom verdicts."
+    },
+    {
+      "id": "CLOSE-05",
+      "status": "NOT EXECUTED",
+      "requirement": "DEP-01/02/03 current implementation",
+      "action": "Run DEP-01 plus all 19 DEP-02 and 14 DEP-03 variants on exact SHA.",
+      "exit": "Current-SHA execution and independent oracles agree."
+    },
+    {
+      "id": "CLOSE-06",
+      "status": "DOCUMENTATION_CORRECTION",
+      "requirement": "AC-018/AC-022 decision integration",
+      "action": "Update successor crosswalk/matrix to ODR003; preserve old artifacts.",
+      "exit": "ODR003 reflected; external lifecycle and five pilot dimensions verified."
+    },
+    {
+      "id": "CLOSE-07",
+      "status": "OWNER_DECISION / TOOLING_BLOCKER",
+      "requirement": "NCGS lifecycle / normative readiness",
+      "action": "Obtain separate owner authorization before Documents-side lifecycle/trust implementation.",
+      "exit": "Sidecars, signed events, trusted key registry and independent conformance verified."
+    },
+    {
+      "id": "CLOSE-08",
+      "status": "ENGINEERING_REMEDIATION",
+      "requirement": "ADV-01 exact diff guard",
+      "action": "Hash actual source diff and verify actual source blobs.",
+      "exit": "Fabricated hashes fail; exact bytes yield REVIEW_REQUIRED only."
+    },
+    {
+      "id": "CLOSE-09",
+      "status": "ENGINEERING_REMEDIATION",
+      "requirement": "Execution class accuracy",
+      "action": "Correct classes to 85/17/148.",
+      "exit": "Manifest, adapters, runner, tests and reports reconcile."
+    },
+    {
+      "id": "CLOSE-10",
+      "status": "TEST_DEFICIENCY",
+      "requirement": "Finding lifecycle mapping",
+      "action": "Map 10 lifecycle cases to correction findings and retest.",
+      "exit": "All cases mapped and independently verified; no simulated closure."
+    }
+  ],
+  "protected": "No frozen register or canonical NCGS changes; Normative Mode OFF; General Phase B CLOSED; no PR merge; no production dependency assertions from synthetic fixtures."
+}
