@@ -4,39 +4,149 @@
   "title": "NCVES OracleResult v0.1",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "case_id", "run_id", "oracle_id", "oracle_version", "oracle_role", "verdict", "method_ref", "input_digests", "rationale", "independence_assessment", "evaluated_at"],
+  "required": [
+    "schema_version",
+    "case_id",
+    "run_id",
+    "oracle_id",
+    "oracle_version",
+    "oracle_role",
+    "verdict",
+    "method_ref",
+    "input_digests",
+    "rationale",
+    "independence_assessment",
+    "evaluated_at"
+  ],
   "properties": {
-    "schema_version": {"const": "0.1.0"},
-    "case_id": {"$ref": "common.schema.json#/$defs/caseId"},
-    "run_id": {"type": "string", "minLength": 1},
-    "oracle_id": {"type": "string", "minLength": 1},
-    "oracle_version": {"type": "string", "minLength": 1},
-    "oracle_role": {"type": "string", "enum": ["ENGINEERING_REFERENCE", "INDEPENDENT_AUDITOR"]},
-    "verdict": {"$ref": "common.schema.json#/$defs/oracleVerdict"},
-    "method_ref": {"type": "string", "minLength": 1},
-    "input_digests": {"type": "array", "minItems": 1, "items": {"$ref": "common.schema.json#/$defs/sha256"}},
-    "rationale": {"type": "string", "minLength": 1},
-    "counterexamples": {"type": "array", "items": {"type": "string"}},
-    "limitations": {"type": "array", "items": {"type": "string"}},
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "case_id": {
+      "$ref": "common.schema.json#/$defs/caseId"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "oracle_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "oracle_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "oracle_role": {
+      "type": "string",
+      "enum": [
+        "ENGINEERING_REFERENCE",
+        "INDEPENDENT_AUDITOR"
+      ]
+    },
+    "verdict": {
+      "$ref": "common.schema.json#/$defs/oracleVerdict"
+    },
+    "method_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input_digests": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "common.schema.json#/$defs/sha256"
+      }
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "counterexamples": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "independence_assessment": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["algorithmic", "implementation", "interpretation", "role", "execution_trust"],
+      "required": [
+        "algorithmic",
+        "implementation",
+        "interpretation",
+        "role",
+        "execution_trust"
+      ],
       "properties": {
-        "algorithmic": {"$ref": "common.schema.json#/$defs/independenceDimension"},
-        "implementation": {"$ref": "common.schema.json#/$defs/independenceDimension"},
-        "interpretation": {"$ref": "common.schema.json#/$defs/independenceDimension"},
-        "role": {"$ref": "common.schema.json#/$defs/independenceDimension"},
-        "execution_trust": {"$ref": "common.schema.json#/$defs/independenceDimension"}
+        "algorithmic": {
+          "$ref": "common.schema.json#/$defs/independenceDimension"
+        },
+        "implementation": {
+          "$ref": "common.schema.json#/$defs/independenceDimension"
+        },
+        "interpretation": {
+          "$ref": "common.schema.json#/$defs/independenceDimension"
+        },
+        "role": {
+          "$ref": "common.schema.json#/$defs/independenceDimension"
+        },
+        "execution_trust": {
+          "$ref": "common.schema.json#/$defs/independenceDimension"
+        }
       }
     },
-    "evidence_refs": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/artifactRef"}},
-    "evaluated_at": {"type": "string", "format": "date-time"}
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/artifactRef"
+      }
+    },
+    "evaluated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
   },
   "allOf": [
     {
-      "if": {"properties": {"oracle_role": {"const": "ENGINEERING_REFERENCE"}}, "required": ["oracle_role"]},
-      "then": {"properties": {"independence_assessment": {"properties": {"role": {"enum": ["PARTIAL", "NOT_PROVEN", "NOT_APPLICABLE"]}, "execution_trust": {"enum": ["PARTIAL", "NOT_PROVEN", "NOT_APPLICABLE"]}}}}
+      "if": {
+        "properties": {
+          "oracle_role": {
+            "const": "ENGINEERING_REFERENCE"
+          }
+        },
+        "required": [
+          "oracle_role"
+        ]
+      },
+      "then": {
+        "properties": {
+          "independence_assessment": {
+            "properties": {
+              "role": {
+                "enum": [
+                  "PARTIAL",
+                  "NOT_PROVEN",
+                  "NOT_APPLICABLE"
+                ]
+              },
+              "execution_trust": {
+                "enum": [
+                  "PARTIAL",
+                  "NOT_PROVEN",
+                  "NOT_APPLICABLE"
+                ]
+              }
+            }
+          }
+        }
+      }
     }
   ]
 }
