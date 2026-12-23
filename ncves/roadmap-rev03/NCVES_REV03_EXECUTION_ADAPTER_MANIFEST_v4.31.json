@@ -2821,7 +2821,7 @@
     "ncves/roadmap-rev03/run_f022_adversarial_tests.py": "5ff8541c7aa8714e675ca46ea53040bd1e962508",
     "ncves/roadmap-rev03/test_dep01_independent_oracle.py": "0ca14ddd95ee2b9284865fafc5672abf766f1864",
     "ncves/roadmap-rev03/test_level4_250_case_authority_gate.py": "335d253e851f55700bbea58a9372161cf7f990aa",
-    "ncves/roadmap-rev03/test_level4_acceptance_gate.py": "f25fd44dca3c0dca2e09b3aaf3d33479237385a4",
+    "ncves/roadmap-rev03/test_level4_acceptance_gate.py": "6c38fb1baec50bc19d6e6d6560a737d700cca65a",
     "ncves/roadmap-rev03/test_dep01_persistence.py": "72b33be4064a7e78e588f55e352d73f40d0ca81b",
     "ncves/roadmap-rev03/test_remaining_sut_call_capture.py": "ca43f720b8d37d4967334eca3f80dfcb399db96e",
     "ncves/roadmap-rev03/test_l4_multivector_supplemental.py": "a776ff4d5b1a0e837ed6225bfe7fb7a8281a1fb8",
@@ -3122,22 +3122,6 @@
       "No Independent Auditor oracle or verdict is created.",
       "Temporary-directory read-back does not prove production durability.",
       "Level 4 remains NOT ACCEPTED and Level 5 remains CLOSED."
-    ]
-  },
-  "successor_change_summary_v4_31": {
-    "defect": "NCVES-AUD-DEF-001",
-    "changes": [
-      "Cross-thread and cross-process exclusive lock for each finding event store.",
-      "Atomic whole-log replacement after fsync; readers observe old or complete new event history.",
-      "Create-only atomic evidence publication; matching orphan evidence is reusable on retry.",
-      "Idempotent replay for an already committed event_id with identical event and evidence identity.",
-      "Regression tests cover thread/process conflicts, crash between evidence and event publication, and exact replay."
-    ],
-    "verification_scope": "ENGINEERING_IMPLEMENTATION_PENDING_INDEPENDENT_AUDIT",
-    "limitations": [
-      "Production OWNER/AUDITOR actor authentication remains a separate trust-root blocker.",
-      "The lifecycle source pin changed only through this successor manifest; no SHA checks were weakened.",
-      "Exact-SHA full regression execution is pending."
     ]
   }
 }
