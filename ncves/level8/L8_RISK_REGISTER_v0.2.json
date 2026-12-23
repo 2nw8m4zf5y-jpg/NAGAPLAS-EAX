@@ -1,0 +1,43 @@
+{
+  "schema_version": "0.1.0",
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "revision": "0.2",
+  "risks": [
+    {
+      "id": "R-009",
+      "severity": "HIGH",
+      "status": "RESOLVED_ENGINEERING_VERIFIED_INDEPENDENT_REVIEW_PENDING",
+      "risk": "Level-3 baseline failure on SHA 8b9fcc.",
+      "mitigation": "Run #325 passed Level 3 250/250 on exact SHA e3bcb after three corrective commits.",
+      "remaining": "Independent Auditor review and production trust remain pending."
+    },
+    {
+      "id": "R-008",
+      "severity": "CRITICAL",
+      "status": "OPEN",
+      "risk": "Engineering evidence mistaken for independent Auditor evidence.",
+      "mitigation": "Separate principals, trust roots, storage permissions and independent execution."
+    },
+    {
+      "id": "R-010",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "risk": "No real contract selected for Level 8 processing.",
+      "mitigation": "Synthetic-only datasets until explicit owner-selected source identity and scope."
+    },
+    {
+      "id": "R-012",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "risk": "Main ruleset does not require the NCVES PR validation check.",
+      "mitigation": "No production trust claim; owner-authorized policy decision only."
+    },
+    {
+      "id": "R-015",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "risk": "84 target and 85 explicit independent-oracle-required flags are not reconciled normatively.",
+      "mitigation": "Preserve both values and request owner clarification before acceptance."
+    }
+  ]
+}

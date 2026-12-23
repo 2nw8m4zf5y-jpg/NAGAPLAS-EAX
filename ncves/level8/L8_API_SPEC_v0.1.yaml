@@ -1,0 +1,159 @@
+openapi: 3.1.0
+info:
+  title: NCVES Level 8 Contract Research API
+  version: 0.1.0
+  description: >
+    Design-only API specification. No Level 8 HTTP service is implemented.
+    All operations must enforce the same schema, identity, owner authority,
+    lifecycle, evidence and exact-SHA checks as the CLI.
+servers:
+  - url: https://ncves.invalid/api/v1
+    description: Placeholder only; not a live endpoint.
+security:
+  - bearerAuth: []
+paths:
+  /ingestions:
+    post:
+      operationId: createIngestion
+      summary: Register an approved source ingestion job
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IngestionRequest'
+      responses:
+        '202': {description: Accepted for bounded processing}
+        '400': {description: Invalid source metadata or limits}
+        '403': {description: Source is not authorized}
+        '409': {description: Duplicate or conflicting source identity}
+  /ingestions/{ingestionId}:
+    get:
+      operationId: getIngestion
+      parameters:
+        - in: path
+          name: ingestionId
+          required: true
+          schema: {type: string}
+      responses:
+        '200': {description: Current ingestion state and warnings}
+        '404': {description: Unknown ingestion}
+  /sources/{sourceId}/extract:
+    post:
+      operationId: extractRequirements
+      summary: Extract source-anchored requirement candidates
+      parameters:
+        - in: path
+          name: sourceId
+          required: true
+          schema: {type: string}
+      responses:
+        '202': {description: Extraction task accepted}
+        '409': {description: Source revision is stale or already superseded}
+  /requirements:
+    get:
+      operationId: listRequirements
+      parameters:
+        - in: query
+          name: sourceId
+          schema: {type: string}
+        - in: query
+          name: state
+          schema: {type: string}
+        - in: query
+          name: cursor
+          schema: {type: string}
+      responses:
+        '200': {description: Paginated canonical requirement records and sidecars}
+  /requirements/{requirementId}:
+    get:
+      operationId: getRequirement
+      parameters:
+        - in: path
+          name: requirementId
+          required: true
+          schema: {type: string}
+      responses:
+        '200': {description: Requirement, lineage, dependencies, research, tests and evidence}
+        '404': {description: Unknown requirement}
+  /dependencies/validate:
+    post:
+      operationId: validateDependencyGraph
+      summary: Validate typed edges, provenance and relation-specific cycles
+      responses:
+        '200': {description: Graph validation report}
+        '422': {description: Invalid endpoints, edge type or prohibited cycle}
+  /research-tasks:
+    post:
+      operationId: createResearchTask
+      summary: Create a finite requirement-scoped research task
+      responses:
+        '202': {description: Research task queued}
+        '403': {description: Source or research scope not authorized}
+  /work-packages:
+    post:
+      operationId: createWorkPackage
+      summary: Create a finite dependency-aware work package
+      responses:
+        '201': {description: Work package created}
+        '422': {description: Missing acceptance criteria or dependencies}
+  /work-packages/{workPackageId}/claim:
+    post:
+      operationId: claimWorkPackage
+      summary: Claim task with lease epoch and fencing token
+      responses:
+        '200': {description: Lease granted}
+        '409': {description: Task already leased or stale state}
+  /work-packages/{workPackageId}/complete:
+    post:
+      operationId: completeWorkPackage
+      summary: Submit isolated worker result for coordinator validation
+      responses:
+        '202': {description: Result received for aggregation}
+        '409': {description: Fencing token or baseline SHA is stale}
+  /evidence/verify:
+    post:
+      operationId: verifyEvidence
+      summary: Verify artifact identity, source bindings and freshness
+      responses:
+        '200': {description: Verification report}
+        '422': {description: Integrity or provenance failure}
+  /changes/invalidate:
+    post:
+      operationId: invalidateDependants
+      summary: Invalidate dependent research, tests and evidence after a source change
+      responses:
+        '202': {description: Invalidation plan created}
+  /checkpoints:
+    post:
+      operationId: createCheckpoint
+      summary: Publish an exact-SHA recovery checkpoint
+      responses:
+        '201': {description: Checkpoint published}
+  /recovery/validate:
+    post:
+      operationId: validateRecovery
+      summary: Reconcile persisted state against live repository HEAD
+      responses:
+        '200': {description: Recovery reconciliation report}
+        '409': {description: Inconsistent or unverifiable checkpoint}
+  /health:
+    get:
+      operationId: getHealth
+      responses:
+        '200': {description: Component health, queues and blockers}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    IngestionRequest:
+      type: object
+      additionalProperties: false
+      required: [sourceId, sourceRevision, sourceSha256, format]
+      properties:
+        sourceId: {type: string, pattern: '^SRC-'}
+        sourceRevision: {type: string}
+        sourceSha256: {type: string, pattern: '^[0-9a-f]{64}$'}
+        format: {enum: [MARKDOWN, TXT, JSON, CSV, XML, PDF, DOCX, XLSX]}

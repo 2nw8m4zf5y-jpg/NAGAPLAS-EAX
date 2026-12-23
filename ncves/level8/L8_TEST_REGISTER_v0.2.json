@@ -1,0 +1,38 @@
+{
+  "schema_version": "0.1.0",
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "revision": "0.2",
+  "source_sha": "e3bcb669516a0c0baffee960bd1f73497ffce58f",
+  "tests": [
+    {
+      "id": "BL-012",
+      "name": "Level1-3 exact-SHA reconciliation",
+      "status": "PASS",
+      "run_id": "50592984764",
+      "head_sha": "e3bcb669516a0c0baffee960bd1f73497ffce58f",
+      "result": {
+        "level1": "250/250 PASS",
+        "level2": "250/250 PASS",
+        "level3": "250/250 PASS",
+        "source_pins": "72/72",
+        "independent_verdicts": "0/250",
+        "auditor_trust": "BLOCKED_NO_VERIFIABLE_TRUST_ROOT"
+      }
+    },
+    {
+      "id": "BL-013",
+      "name": "85/84 SUT oracle mapping",
+      "status": "PASS_WITH_OWNER_DECISION",
+      "counts": {
+        "SUT_EXECUTED": 85,
+        "CONTROL_OBSERVED": 17,
+        "SOURCE_CAPTURE_ONLY": 148,
+        "general_sut_cases": 84,
+        "special_dep01": 1
+      },
+      "all_85_register_flags_require_independent_oracle": true,
+      "dep01_excluded": false,
+      "acceptance_denominator": "REQUIRES_OWNER_DECISION"
+    }
+  ]
+}

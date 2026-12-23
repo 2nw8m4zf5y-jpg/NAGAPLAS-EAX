@@ -1,0 +1,182 @@
+{
+  "schema_version": "0.1.0",
+  "registry_id": "NCVES-L8-CAPABILITY-REGISTRY-001",
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "revision": "0.1",
+  "status": "BASELINE",
+  "baseline_source": {
+    "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+    "branch": "engineering/ncves-audit015-f022-f023-level4-20261220",
+    "commit_sha": "8b9fcc966409a896888649954861f8577fd90204"
+  },
+  "benchmark_targets": {
+    "requirement_counts": [
+      120,
+      500,
+      1000,
+      5000
+    ],
+    "classification": "VALIDATION_TARGETS_NOT_OBSERVED_DOCUMENT_COUNTS"
+  },
+  "capabilities": [
+    {
+      "id": "L8-CAP-001",
+      "name": "Source ingestion and original-byte custody",
+      "status": "MISSING",
+      "gap": "No generic bounded multi-format ingestion subsystem."
+    },
+    {
+      "id": "L8-CAP-002",
+      "name": "Secure multi-format parsing",
+      "status": "MISSING",
+      "gap": "No parser isolation, archive/decompression limits, macro suppression or format-specific adapters."
+    },
+    {
+      "id": "L8-CAP-003",
+      "name": "Normative requirement extraction",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "NCGS-specific atomization exists; no general multi-contract extractor with measured precision/recall."
+    },
+    {
+      "id": "L8-CAP-004",
+      "name": "Atomicity and parent-child lineage",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "NCGS atomicity analysis exists; generic split/merge lineage and stable identity migration are absent."
+    },
+    {
+      "id": "L8-CAP-005",
+      "name": "Stable persistent requirement registry",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "Typed schema and validator exist; no persistent transactional registry service."
+    },
+    {
+      "id": "L8-CAP-006",
+      "name": "Typed dependency graph",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "Cycle detection and NCGS typed relations exist; general graph event/provenance lifecycle is incomplete."
+    },
+    {
+      "id": "L8-CAP-007",
+      "name": "Contradiction and ambiguity analysis",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "Conflict records exist; no general semantic contradiction detector or formal satisfiability engine."
+    },
+    {
+      "id": "L8-CAP-008",
+      "name": "Research provenance and applicability",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "Pinned source snapshots exist; no generic requirement-scoped research orchestration."
+    },
+    {
+      "id": "L8-CAP-009",
+      "name": "Autonomous research orchestration",
+      "status": "MISSING",
+      "gap": "No bounded research queue or requirement-scoped coordinator."
+    },
+    {
+      "id": "L8-CAP-010",
+      "name": "Bounded parallel worker execution",
+      "status": "MISSING",
+      "gap": "CI workflows are not a worker scheduler; leases, fencing, backpressure and recovery are absent."
+    },
+    {
+      "id": "L8-CAP-011",
+      "name": "Finite dependency-aware work packages",
+      "status": "MISSING",
+      "gap": "A–Z operational ledger is not a general requirement-to-work-package engine."
+    },
+    {
+      "id": "L8-CAP-012",
+      "name": "Requirement lifecycle state machine",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "Finding/contract/phase gates exist; unified requirement lifecycle and durable events are incomplete."
+    },
+    {
+      "id": "L8-CAP-013",
+      "name": "Defect lifecycle and regression linkage",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "Finding registers and guards exist; no unified defect service spanning requirements, tests and evidence."
+    },
+    {
+      "id": "L8-CAP-014",
+      "name": "Change impact propagation",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "Transitive impact functions exist; automatic invalidation is absent."
+    },
+    {
+      "id": "L8-CAP-015",
+      "name": "Stale-result invalidation and scheduling",
+      "status": "MISSING",
+      "gap": "Freshness labels exist; no automatic dependency-aware invalidation engine."
+    },
+    {
+      "id": "L8-CAP-016",
+      "name": "Evidence integrity and trust integration",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "Exact-SHA, OIDC and fail-closed checks exist; production trust root and external registry are not provisioned."
+    },
+    {
+      "id": "L8-CAP-017",
+      "name": "Independent Auditor integration",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "Auditor role/handoff exist; verdicts 0/250 and locators 0/17; production trust unavailable."
+    },
+    {
+      "id": "L8-CAP-018",
+      "name": "Persistent cross-chat Level 8 recovery",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "EAX archive exists; Level 8 state recovery testing remains pending."
+    },
+    {
+      "id": "L8-CAP-019",
+      "name": "Capacity and quality benchmarks",
+      "status": "MISSING",
+      "gap": "No 120/500/1000/5000 contract-size benchmarks."
+    },
+    {
+      "id": "L8-CAP-020",
+      "name": "Parser and research security",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "Some fail-closed/OIDC controls exist; parser sandbox/resource limits are absent."
+    },
+    {
+      "id": "L8-CAP-021",
+      "name": "Operational observability",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "CI logs/artifacts exist; no queue/worker telemetry."
+    },
+    {
+      "id": "L8-CAP-022",
+      "name": "Service/API boundary",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "CLI exists; no stable Level 8 service API."
+    },
+    {
+      "id": "L8-CAP-023",
+      "name": "Schema evolution and compatibility",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "Versioned schemas exist; no Level 8 migration matrix or compatibility suite."
+    },
+    {
+      "id": "L8-CAP-024",
+      "name": "Cross-chat state reconciliation",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "EAX continuity exists; Level 8 state reconciler is not implemented."
+    }
+  ],
+  "status_counts": {
+    "EXISTING_AND_VERIFIED": 0,
+    "EXISTING_BUT_NOT_VERIFIED": 0,
+    "PARTIALLY_IMPLEMENTED": 17,
+    "MISSING": 7,
+    "BLOCKED": 0,
+    "UNKNOWN": 0,
+    "REQUIRES_OWNER_DECISION": 0
+  },
+  "notes": [
+    "Status describes Level 8 capability completeness, not the mere existence of related files.",
+    "Existing components require exact-SHA compatibility review before integration.",
+    "No real contract has been ingested under this mission.",
+    "Capacity points are targets, not observed contract facts."
+  ]
+}

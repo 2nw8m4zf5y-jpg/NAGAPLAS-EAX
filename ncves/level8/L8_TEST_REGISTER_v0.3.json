@@ -1,0 +1,208 @@
+{
+  "schema_version": "0.1.0",
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "revision": "0.3",
+  "source_sha": "20df4e420ef39df5c0bc985cc45986c2f54308a1",
+  "tests": [
+    {
+      "id": "BL-012",
+      "name": "Level1-3 exact-SHA reconciliation",
+      "status": "PASS",
+      "run_id": "50592984764",
+      "head_sha": "e3bcb669516a0c0baffee960bd1f73497ffce58f",
+      "result": {
+        "level1": "250/250 PASS",
+        "level2": "250/250 PASS",
+        "level3": "250/250 PASS",
+        "source_pins": "72/72",
+        "independent_verdicts": "0/250",
+        "auditor_trust": "BLOCKED_NO_VERIFIABLE_TRUST_ROOT"
+      }
+    },
+    {
+      "id": "BL-013",
+      "name": "85/84 SUT oracle mapping",
+      "status": "PASS_WITH_OWNER_DECISION",
+      "counts": {
+        "SUT_EXECUTED": 85,
+        "CONTROL_OBSERVED": 17,
+        "SOURCE_CAPTURE_ONLY": 148,
+        "general_sut_cases": 84,
+        "special_dep01": 1
+      },
+      "all_85_register_flags_require_independent_oracle": true,
+      "dep01_excluded": false,
+      "acceptance_denominator": "REQUIRES_OWNER_DECISION"
+    },
+    {
+      "id": "L8-SCH-001",
+      "name": "all_registered_schemas_are_valid_draft_2020_12",
+      "status": "PASS",
+      "run_id": "50595527883",
+      "head_sha": "20df4e420ef39df5c0bc985cc45986c2f54308a1"
+    },
+    {
+      "id": "L8-SCH-002",
+      "name": "valid_synthetic_bundle_passes_schema_and_cross_reference_validation",
+      "status": "PASS",
+      "run_id": "50595527883",
+      "head_sha": "20df4e420ef39df5c0bc985cc45986c2f54308a1"
+    },
+    {
+      "id": "L8-SCH-003",
+      "name": "schema_registry_has_twelve_unique_file_and_schema_ids",
+      "status": "PASS",
+      "run_id": "50595527883",
+      "head_sha": "20df4e420ef39df5c0bc985cc45986c2f54308a1"
+    },
+    {
+      "id": "L8-SCH-004",
+      "name": "source_hash_must_be_sha256_width",
+      "status": "PASS",
+      "run_id": "50595527883",
+      "head_sha": "20df4e420ef39df5c0bc985cc45986c2f54308a1"
+    },
+    {
+      "id": "L8-SCH-005",
+      "name": "source_path_traversal_is_rejected",
+      "status": "PASS",
+      "run_id": "50595527883",
+      "head_sha": "20df4e420ef39df5c0bc985cc45986c2f54308a1"
+    },
+    {
+      "id": "L8-SCH-006",
+      "name": "complete_source_cannot_have_unprocessed_content",
+      "status": "PASS",
+      "run_id": "50595527883",
+      "head_sha": "20df4e420ef39df5c0bc985cc45986c2f54308a1"
+    },
+    {
+      "id": "L8-SCH-007",
+      "name": "owner_approved_source_requires_owner_decision_reference",
+      "status": "PASS",
+      "run_id": "50595527883",
+      "head_sha": "20df4e420ef39df5c0bc985cc45986c2f54308a1"
+    },
+    {
+      "id": "L8-SCH-008",
+      "name": "unapproved_source_cannot_be_complete",
+      "status": "PASS",
+      "run_id": "50595527883",
+      "head_sha": "20df4e420ef39df5c0bc985cc45986c2f54308a1"
+    },
+    {
+      "id": "L8-SCH-009",
+      "name": "compound_requirement_requires_children",
+      "status": "PASS",
+      "run_id": "50595527883",
+      "head_sha": "20df4e420ef39df5c0bc985cc45986c2f54308a1"
+    },
+    {
+      "id": "L8-SCH-010",
+      "name": "confidence_cannot_exceed_one",
+      "status": "PASS",
+      "run_id": "50595527883",
+      "head_sha": "20df4e420ef39df5c0bc985cc45986c2f54308a1"
+    },
+    {
+      "id": "L8-SCH-011",
+      "name": "research_worker_cannot_claim_independent_verification",
+      "status": "PASS",
+      "run_id": "50595527883",
+      "head_sha": "20df4e420ef39df5c0bc985cc45986c2f54308a1"
+    },
+    {
+      "id": "L8-SCH-012",
+      "name": "claimed_work_package_requires_lease",
+      "status": "PASS",
+      "run_id": "50595527883",
+      "head_sha": "20df4e420ef39df5c0bc985cc45986c2f54308a1"
+    },
+    {
+      "id": "L8-SCH-013",
+      "name": "independent_work_package_requires_auditor_and_verdict",
+      "status": "PASS",
+      "run_id": "50595527883",
+      "head_sha": "20df4e420ef39df5c0bc985cc45986c2f54308a1"
+    },
+    {
+      "id": "L8-SCH-014",
+      "name": "owner_acceptance_event_requires_owner_actor",
+      "status": "PASS",
+      "run_id": "50595527883",
+      "head_sha": "20df4e420ef39df5c0bc985cc45986c2f54308a1"
+    },
+    {
+      "id": "L8-SCH-015",
+      "name": "independent_evidence_requires_auditor_and_external_attestation",
+      "status": "PASS",
+      "run_id": "50595527883",
+      "head_sha": "20df4e420ef39df5c0bc985cc45986c2f54308a1"
+    },
+    {
+      "id": "L8-SCH-016",
+      "name": "independently_closed_defect_requires_auditor_verdict",
+      "status": "PASS",
+      "run_id": "50595527883",
+      "head_sha": "20df4e420ef39df5c0bc985cc45986c2f54308a1"
+    },
+    {
+      "id": "L8-SCH-017",
+      "name": "checkpoint_commit_must_be_exact_sha1_width",
+      "status": "PASS",
+      "run_id": "50595527883",
+      "head_sha": "20df4e420ef39df5c0bc985cc45986c2f54308a1"
+    },
+    {
+      "id": "L8-SCH-018",
+      "name": "accepted_worker_result_requires_coordinator_commit",
+      "status": "PASS",
+      "run_id": "50595527883",
+      "head_sha": "20df4e420ef39df5c0bc985cc45986c2f54308a1"
+    },
+    {
+      "id": "L8-SCH-019",
+      "name": "complete_extraction_requires_zero_unprocessed_content",
+      "status": "PASS",
+      "run_id": "50595527883",
+      "head_sha": "20df4e420ef39df5c0bc985cc45986c2f54308a1"
+    },
+    {
+      "id": "L8-SCH-020",
+      "name": "source_hash_mismatch_invalidates_extraction_bundle",
+      "status": "PASS",
+      "run_id": "50595527883",
+      "head_sha": "20df4e420ef39df5c0bc985cc45986c2f54308a1"
+    },
+    {
+      "id": "L8-SCH-021",
+      "name": "event_hash_tampering_is_rejected",
+      "status": "PASS",
+      "run_id": "50595527883",
+      "head_sha": "20df4e420ef39df5c0bc985cc45986c2f54308a1"
+    }
+  ],
+  "executions": [
+    {
+      "id": "L8-CI-001",
+      "workflow": "NCVES Level 8 Schema and Contract Validation",
+      "run_id": "50595421613",
+      "run_number": 1,
+      "head_sha": "086d00b842ee63d4aeac10d75fca3838c235ffb9",
+      "status": "FAIL",
+      "failed_test": "test_compound_requirement_requires_children",
+      "remediation_commit": "20df4e420ef39df5c0bc985cc45986c2f54308a1"
+    },
+    {
+      "id": "L8-CI-002",
+      "workflow": "NCVES Level 8 Schema and Contract Validation",
+      "run_id": "50595527883",
+      "run_number": 4,
+      "job_id": "156118591912",
+      "head_sha": "20df4e420ef39df5c0bc985cc45986c2f54308a1",
+      "status": "PASS",
+      "level8_tests": "21/21",
+      "complete_engine_tests": "110/110"
+    }
+  ]
+}

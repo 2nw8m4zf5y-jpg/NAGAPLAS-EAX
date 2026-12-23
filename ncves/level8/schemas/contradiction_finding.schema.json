@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.nagaplas.invalid/ncves/l8/contradiction-finding.schema.json",
+  "title": "NCVES L8 Contradiction and Ambiguity Finding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "finding_id",
+    "finding_type",
+    "affected_requirement_ids",
+    "source_passages",
+    "severity",
+    "explanation",
+    "confidence",
+    "required_authority",
+    "status",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "finding_id": {
+      "type": "string",
+      "pattern": "^FND-[A-Z0-9][A-Z0-9._-]{2,127}$"
+    },
+    "finding_type": {
+      "enum": [
+        "DIRECT_CONTRADICTION",
+        "INDIRECT_CONTRADICTION",
+        "DEFINITION_CONFLICT",
+        "PRIORITY_CONFLICT",
+        "CONSTRAINT_CONFLICT",
+        "IMPOSSIBLE_COMBINATION",
+        "ACCEPTANCE_CONFLICT",
+        "AMBIGUITY",
+        "MISSING_DEFINITION",
+        "CIRCULAR_DEPENDENCY",
+        "TERMINOLOGY_INCONSISTENCY",
+        "VERSION_CONFLICT"
+      ]
+    },
+    "affected_requirement_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^REQ-[A-Z0-9][A-Z0-9._-]{2,127}$"
+      },
+      "minItems": 2,
+      "uniqueItems": true
+    },
+    "source_passages": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requirement_id",
+          "source_id",
+          "source_sha256",
+          "locator",
+          "fragment_sha256"
+        ],
+        "properties": {
+          "requirement_id": {
+            "type": "string",
+            "pattern": "^REQ-[A-Z0-9][A-Z0-9._-]{2,127}$"
+          },
+          "source_id": {
+            "type": "string",
+            "pattern": "^SRC-[A-Z0-9][A-Z0-9._-]{2,127}$"
+          },
+          "source_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "locator": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "heading": {
+                "type": "string"
+              },
+              "page": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "paragraph": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "table": {
+                "type": "string"
+              },
+              "row": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "cell": {
+                "type": "string"
+              },
+              "line_start": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "line_end": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "anchor": {
+                "type": "string"
+              }
+            }
+          },
+          "fragment_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "excerpt": {
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      }
+    },
+    "severity": {
+      "enum": [
+        "CRITICAL",
+        "HIGH",
+        "MEDIUM",
+        "LOW",
+        "INFO"
+      ]
+    },
+    "explanation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 5000
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "impact": {
+      "type": "string",
+      "maxLength": 3000
+    },
+    "recommended_resolution": {
+      "type": "string",
+      "maxLength": 3000
+    },
+    "required_authority": {
+      "enum": [
+        "ENGINEERING_REVIEW",
+        "AUDITOR_REVIEW",
+        "OWNER_DECISION"
+      ]
+    },
+    "status": {
+      "enum": [
+        "CANDIDATE",
+        "RESEARCH_REQUIRED",
+        "CONFIRMED",
+        "NEEDS_OWNER_DECISION",
+        "RESOLVED_BY_OWNER",
+        "REJECTED",
+        "INVALIDATED"
+      ]
+    },
+    "owner_decision_ref": {
+      "type": "string",
+      "pattern": "^DEC-[A-Z0-9][A-Z0-9._-]{2,127}$"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^EVD-[A-Z0-9][A-Z0-9._-]{2,127}$"
+      },
+      "uniqueItems": true
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "RESOLVED_BY_OWNER"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "owner_decision_ref"
+        ],
+        "properties": {
+          "required_authority": {
+            "const": "OWNER_DECISION"
+          }
+        }
+      }
+    }
+  ]
+}

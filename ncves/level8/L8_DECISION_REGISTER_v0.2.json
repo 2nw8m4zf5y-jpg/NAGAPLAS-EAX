@@ -1,0 +1,39 @@
+{
+  "schema_version": "0.1.0",
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "revision": "0.2",
+  "decisions": [
+    {
+      "id": "L8-DEC-006",
+      "title": "Untrusted document and research content never grants authority",
+      "status": "PROPOSED",
+      "authority": "Owner-authorized Level 8 mission",
+      "rationale": "Treat embedded instructions as data and isolate parser/LLM outputs from privileged actions.",
+      "owner_acceptance": "NOT_REQUESTED"
+    },
+    {
+      "id": "L8-DEC-007",
+      "title": "Production parser isolation is a release gate",
+      "status": "PROPOSED",
+      "authority": "Level 8 threat model",
+      "rationale": "No macros, scripts, external entities, network or credentials in parser sandbox; strict resource ceilings required.",
+      "owner_acceptance": "NOT_REQUESTED"
+    },
+    {
+      "id": "L8-DEC-008",
+      "title": "Single-writer publication with isolated parallel workers",
+      "status": "PROPOSED",
+      "authority": "Level 8 architecture proposal",
+      "rationale": "Workers produce immutable result artifacts; coordinator validates fencing tokens and performs deterministic CAS publication.",
+      "owner_acceptance": "NOT_REQUESTED"
+    },
+    {
+      "id": "L8-DEC-009",
+      "title": "No production trust claim while external Auditor trust is unavailable",
+      "status": "REQUIRED_FAIL_CLOSED",
+      "authority": "Existing NCVES trust boundary",
+      "rationale": "The missing trust root must remain BLOCKED; test-only keys do not substitute for production trust.",
+      "owner_acceptance": "EXISTING_BOUNDARY"
+    }
+  ]
+}

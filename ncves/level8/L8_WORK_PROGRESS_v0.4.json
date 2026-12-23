@@ -1,0 +1,133 @@
+{
+  "schema_version": "0.1.0",
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "revision": "0.4",
+  "status": "L8_DEVELOPMENT_IN_PROGRESS_DEPENDENCIES_BLOCKED",
+  "baseline": {
+    "branch": "engineering/ncves-audit015-f022-f023-level4-20261220",
+    "commit_sha": "e3bcb669516a0c0baffee960bd1f73497ffce58f"
+  },
+  "l8_branch": "engineering/ncves-l8-autonomous-contract-research-20261220",
+  "completed_phases": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "active_phase": 5,
+  "next_authorized_task": "L8-WP-004-SCHEMAS",
+  "work_packages": [
+    {
+      "id": "L8-WP-001",
+      "title": "Foundation baseline and reconciliation",
+      "status": "COMPLETED",
+      "publication_commit": "e7365e80f0f1df731cc19ff2e9e62ebb0bf1c3f5"
+    },
+    {
+      "id": "L8-WP-002",
+      "title": "Capability gap/dependency analysis",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "L8-WP-003",
+      "title": "Security threat model and trust boundaries",
+      "status": "COMPLETED",
+      "deliverables": [
+        "L8_SECURITY_THREAT_MODEL_v0.1.md",
+        "L8_SECURITY_CONTROL_MATRIX_v0.1.json"
+      ],
+      "publication_commit": "bebd07bf14ed07befc9b3953b8e0848603413f9b"
+    },
+    {
+      "id": "L8-WP-004",
+      "title": "Architecture and versioned data contracts",
+      "status": "IN_PROGRESS",
+      "design_deliverables": [
+        "L8_ARCHITECTURE_SPEC_v0.1.md",
+        "L8_DATA_CONTRACTS_v0.1.md",
+        "L8_API_SPEC_v0.1.yaml",
+        "L8_EVENT_MODEL_v0.1.md",
+        "L8_FAILURE_RECOVERY_SPEC_v0.1.md",
+        "L8_COMPATIBILITY_SPEC_v0.1.md",
+        "L8_CAPACITY_BENCHMARK_SPEC_v0.1.md",
+        "L8_MIGRATION_PLAN_v0.1.md",
+        "L8_OPERATIONAL_RUNBOOK_v0.1.md",
+        "L8_AUDITOR_HANDOFF_SPEC_v0.1.md",
+        "L8_OWNER_ACCEPTANCE_SPEC_v0.1.md"
+      ],
+      "remaining": [
+        "Versioned JSON Schemas",
+        "Schema registry and validation",
+        "Architecture regression review"
+      ]
+    },
+    {
+      "id": "L8-WP-005",
+      "title": "Ingestion and extraction vertical slice",
+      "status": "PENDING"
+    },
+    {
+      "id": "L8-WP-006",
+      "title": "Registry and graph extension",
+      "status": "PENDING"
+    },
+    {
+      "id": "L8-WP-007",
+      "title": "Contradiction and research orchestration",
+      "status": "PENDING"
+    },
+    {
+      "id": "L8-WP-008",
+      "title": "Work packages, lifecycle, invalidation and recovery",
+      "status": "PENDING"
+    },
+    {
+      "id": "L8-WP-009",
+      "title": "Capacity and adversarial validation",
+      "status": "PENDING"
+    },
+    {
+      "id": "L8-WP-010",
+      "title": "Independent audit and owner acceptance",
+      "status": "BLOCKED_FOUNDATION_TRUST_AND_LEVEL4"
+    }
+  ],
+  "baseline_reconciliation": {
+    "previous_sha": "8b9fcc966409a896888649954861f8577fd90204",
+    "current_sha": "e3bcb669516a0c0baffee960bd1f73497ffce58f",
+    "run_id": "50592984764",
+    "level1_3": "250/250 PASS",
+    "independent_semantic_verdicts": 0,
+    "owner_acceptance": "NOT_GRANTED"
+  },
+  "no_claims": [
+    "No Level 8 implementation completed.",
+    "No real contract ingested.",
+    "No capacity benchmark executed.",
+    "No independent Level 8 audit."
+  ],
+  "reconciliation_commit_sha": "246136baf0110a0082eb61173b583b4deee5adcd",
+  "readback": {
+    "files_verified": 11,
+    "blob_sha_matches": 11,
+    "json_records_parsed": 9,
+    "branch_head": "246136baf0110a0082eb61173b583b4deee5adcd"
+  },
+  "security_status": "DESIGN_DEFINED_IMPLEMENTATION_INCOMPLETE_NOT_PRODUCTION_APPROVED",
+  "security_publication_commit_sha": "bebd07bf14ed07befc9b3953b8e0848603413f9b",
+  "security_readback": {
+    "files_verified": 8,
+    "blob_shas_matched": 8,
+    "json_records_parsed": 6,
+    "branch_head": "bebd07bf14ed07befc9b3953b8e0848603413f9b"
+  },
+  "architecture_status": "SPECIFICATION_DRAFTED_SCHEMAS_AND_VALIDATION_PENDING",
+  "architecture_spec_commit_sha": "b43c561658eafd0e69aa3e50b5bc0334bedec711",
+  "architecture_readback": {
+    "files_verified": 16,
+    "blob_sha_matches": 16,
+    "json_records_parsed": 3,
+    "api_yaml_machine_validation": "NOT_EXECUTED",
+    "branch_head": "b43c561658eafd0e69aa3e50b5bc0334bedec711"
+  }
+}

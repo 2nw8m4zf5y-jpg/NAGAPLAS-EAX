@@ -1,0 +1,307 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.nagaplas.invalid/ncves/l8/research-result.schema.json",
+  "title": "NCVES L8 Requirement Research Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "research_id",
+    "requirement_id",
+    "research_question",
+    "task_spec_sha256",
+    "producer_role",
+    "sources",
+    "research_state",
+    "limitations",
+    "confidence",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "research_id": {
+      "type": "string",
+      "pattern": "^RSR-[A-Z0-9][A-Z0-9._-]{2,127}$"
+    },
+    "requirement_id": {
+      "type": "string",
+      "pattern": "^REQ-[A-Z0-9][A-Z0-9._-]{2,127}$"
+    },
+    "research_question": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 3000
+    },
+    "task_spec_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "producer_role": {
+      "enum": [
+        "ENGINEERING",
+        "LLM_WORKER",
+        "AUDITOR",
+        "SYSTEM",
+        "OWNER"
+      ]
+    },
+    "model_identity": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "prompt_spec_version": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "tool_versions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 128
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_type",
+          "source_identity",
+          "authority",
+          "retrieved_at",
+          "content_sha256",
+          "applicability"
+        ],
+        "properties": {
+          "source_type": {
+            "enum": [
+              "INTERNAL_CONTRACT",
+              "ENGINEERING_SPEC",
+              "STANDARD",
+              "VENDOR_DOC",
+              "SCIENTIFIC_PUBLICATION",
+              "REPOSITORY_SOURCE",
+              "WEB_SOURCE"
+            ]
+          },
+          "source_identity": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "authority": {
+            "enum": [
+              "NORMATIVE_OWNER_SOURCE",
+              "OFFICIAL_STANDARD",
+              "OFFICIAL_VENDOR",
+              "PEER_REVIEWED",
+              "REPOSITORY_EVIDENCE",
+              "SECONDARY_SOURCE",
+              "UNKNOWN"
+            ]
+          },
+          "source_version": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "retrieved_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "content_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "applicability": {
+            "enum": [
+              "DIRECT",
+              "PARTIAL",
+              "BACKGROUND_ONLY",
+              "NOT_APPLICABLE",
+              "UNKNOWN"
+            ]
+          },
+          "supporting_passages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "locator",
+                "excerpt"
+              ],
+              "properties": {
+                "locator": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "section": {
+                      "type": "string"
+                    },
+                    "heading": {
+                      "type": "string"
+                    },
+                    "page": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "paragraph": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "table": {
+                      "type": "string"
+                    },
+                    "row": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "cell": {
+                      "type": "string"
+                    },
+                    "line_start": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "line_end": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "anchor": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "excerpt": {
+                  "type": "string",
+                  "maxLength": 500
+                }
+              }
+            }
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 1000
+            }
+          }
+        }
+      }
+    },
+    "research_state": {
+      "enum": [
+        "HYPOTHESIS",
+        "RESEARCH_FINDING",
+        "PROVEN_BY_SOURCE",
+        "IMPLEMENTATION_VERIFIED",
+        "INDEPENDENTLY_VERIFIED",
+        "OWNER_ACCEPTED",
+        "REJECTED",
+        "INVALIDATED"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 2000
+      }
+    },
+    "unresolved_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 2000
+      }
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "independent_verdict_ref": {
+      "type": "string",
+      "pattern": "^AUD-[A-Z0-9][A-Z0-9._-]{2,127}$"
+    },
+    "owner_decision_ref": {
+      "type": "string",
+      "pattern": "^DEC-[A-Z0-9][A-Z0-9._-]{2,127}$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "invalidated_by_sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "research_state": {
+            "const": "INDEPENDENTLY_VERIFIED"
+          }
+        },
+        "required": [
+          "research_state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "producer_role": {
+            "const": "AUDITOR"
+          }
+        },
+        "required": [
+          "independent_verdict_ref"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "research_state": {
+            "const": "OWNER_ACCEPTED"
+          }
+        },
+        "required": [
+          "research_state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "producer_role": {
+            "const": "OWNER"
+          }
+        },
+        "required": [
+          "owner_decision_ref"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "research_state": {
+            "const": "INVALIDATED"
+          }
+        },
+        "required": [
+          "research_state"
+        ]
+      },
+      "then": {
+        "required": [
+          "invalidated_by_sha"
+        ]
+      }
+    }
+  ]
+}

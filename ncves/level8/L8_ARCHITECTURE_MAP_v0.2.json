@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.1.0",
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "revision": "0.2",
+  "baseline_sha": "e3bcb669516a0c0baffee960bd1f73497ffce58f",
+  "changed_source_pins": [
+    {
+      "path": "ncves/roadmap-rev03/verify_level3_oracle_boundary.py",
+      "blob_sha": "82811881ee037820189155582e61e4f70930980e",
+      "meaning": "Level-3 verifier after DEP-01 authority-boundary correction."
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.64.json",
+      "blob_sha": "48544c18a4589e2e44d055ae039458de82f77b76",
+      "meaning": "Manifest used by Run #325."
+    }
+  ],
+  "reuse_invariants": [
+    "Graph PASS does not authenticate owner authority.",
+    "Do not modify frozen 250-case register to resolve accounting.",
+    "Do not duplicate registry, evidence or EAX archive.",
+    "No real contract ingestion before owner source selection."
+  ]
+}

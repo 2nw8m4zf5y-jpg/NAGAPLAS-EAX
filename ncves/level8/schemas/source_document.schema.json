@@ -1,0 +1,361 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.nagaplas.invalid/ncves/l8/source-document.schema.json",
+  "title": "NCVES L8 Source Document Ingestion Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "ingestion_id",
+    "source_id",
+    "source_origin",
+    "original_filename",
+    "mime_type",
+    "format",
+    "byte_size",
+    "raw_sha256",
+    "source_repository",
+    "source_path",
+    "source_revision",
+    "retrieved_at",
+    "parser_id",
+    "parser_version",
+    "resource_limits",
+    "status",
+    "warnings",
+    "unprocessed_content"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "ingestion_id": {
+      "type": "string",
+      "pattern": "^ING-[A-Z0-9][A-Z0-9._-]{2,127}$"
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^SRC-[A-Z0-9][A-Z0-9._-]{2,127}$"
+    },
+    "source_origin": {
+      "enum": [
+        "OWNER_APPROVED",
+        "SYNTHETIC_FIXTURE",
+        "UNAPPROVED"
+      ]
+    },
+    "original_filename": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "mime_type": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "format": {
+      "enum": [
+        "MARKDOWN",
+        "TXT",
+        "JSON",
+        "CSV",
+        "XML",
+        "PDF",
+        "DOCX",
+        "XLSX",
+        "UNSUPPORTED"
+      ]
+    },
+    "byte_size": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 52428800
+    },
+    "raw_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "source_repository": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "source_path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+    },
+    "source_revision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "value"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "GIT_COMMIT",
+            "GIT_BLOB",
+            "VERSION_TAG",
+            "UPLOADED_SNAPSHOT"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      }
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "retrieved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "parser_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "parser_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "resource_limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_input_bytes",
+        "max_expanded_bytes",
+        "max_pages",
+        "max_rows",
+        "max_cells",
+        "max_depth",
+        "timeout_seconds",
+        "memory_mib"
+      ],
+      "properties": {
+        "max_input_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 52428800
+        },
+        "max_expanded_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 104857600
+        },
+        "max_pages": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "max_rows": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "max_cells": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5000000
+        },
+        "max_depth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128
+        },
+        "timeout_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 900
+        },
+        "memory_mib": {
+          "type": "integer",
+          "minimum": 32,
+          "maximum": 8192
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "DISCOVERED",
+        "SOURCE_CAPTURED",
+        "PARSE_QUEUED",
+        "PARSING",
+        "COMPLETE",
+        "PARTIAL",
+        "FAILED",
+        "REJECTED",
+        "BLOCKED"
+      ]
+    },
+    "access_classification": {
+      "enum": [
+        "PUBLIC",
+        "INTERNAL",
+        "CONFIDENTIAL",
+        "RESTRICTED"
+      ]
+    },
+    "owner_authorization_ref": {
+      "type": "string",
+      "pattern": "^DEC-[A-Z0-9][A-Z0-9._-]{2,127}$"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        }
+      }
+    },
+    "unprocessed_content": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "content_type",
+          "reason"
+        ],
+        "properties": {
+          "content_type": {
+            "enum": [
+              "TABLE",
+              "FOOTNOTE",
+              "APPENDIX",
+              "DIAGRAM",
+              "EMBEDDED_IMAGE",
+              "CROSS_REFERENCE",
+              "MACRO",
+              "ATTACHMENT",
+              "OTHER"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        }
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "output_type",
+          "sha256"
+        ],
+        "properties": {
+          "output_type": {
+            "enum": [
+              "TEXT",
+              "STRUCTURE",
+              "TABLES",
+              "IMAGES",
+              "METADATA",
+              "EXTRACTION"
+            ]
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "relative_path": {
+            "type": "string",
+            "maxLength": 1024
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "COMPLETE"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "warnings": {
+            "maxItems": 0
+          },
+          "unprocessed_content": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source_origin": {
+            "const": "OWNER_APPROVED"
+          }
+        },
+        "required": [
+          "source_origin"
+        ]
+      },
+      "then": {
+        "required": [
+          "owner_authorization_ref"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source_origin": {
+            "const": "UNAPPROVED"
+          }
+        },
+        "required": [
+          "source_origin"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "enum": [
+              "BLOCKED",
+              "REJECTED"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

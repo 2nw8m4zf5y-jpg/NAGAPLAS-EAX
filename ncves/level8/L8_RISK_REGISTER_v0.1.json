@@ -1,0 +1,91 @@
+{
+  "schema_version": "0.1.0",
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "revision": "0.1",
+  "risks": [
+    {
+      "id": "R-001",
+      "severity": "CRITICAL",
+      "risk": "Prompt injection or malicious embedded instructions in untrusted source documents.",
+      "mitigation": "Treat source content as data; isolate parsers; adversarial tests; no document-driven authority changes."
+    },
+    {
+      "id": "R-002",
+      "severity": "CRITICAL",
+      "risk": "Parser resource exhaustion and archive/decompression bombs.",
+      "mitigation": "Sandboxing and strict size/depth/time/CPU/memory/decompression ceilings."
+    },
+    {
+      "id": "R-003",
+      "severity": "HIGH",
+      "risk": "Requirement extraction misses, duplicates, splits or changes normative meaning.",
+      "mitigation": "Exact source anchors, parent-child lineage, golden datasets, precision/recall and independent review."
+    },
+    {
+      "id": "R-004",
+      "severity": "HIGH",
+      "risk": "Unstable requirement identity after edits.",
+      "mitigation": "Versioned immutable records, deterministic matching, explicit supersession; never silently reuse IDs."
+    },
+    {
+      "id": "R-005",
+      "severity": "HIGH",
+      "risk": "LLM research or confidence is mistaken for normative truth.",
+      "mitigation": "Separate hypothesis, research finding, source proof, implementation verification, independent verdict and owner acceptance."
+    },
+    {
+      "id": "R-006",
+      "severity": "HIGH",
+      "risk": "Concurrent workers create duplicate IDs or conflicting writes.",
+      "mitigation": "Idempotency keys, optimistic concurrency, leases, fencing tokens, append-only events and recovery."
+    },
+    {
+      "id": "R-007",
+      "severity": "CRITICAL",
+      "risk": "Stale evidence remains accepted after a source or implementation change.",
+      "mitigation": "Dependency-aware invalidation and exact revision bindings; reject stale evidence."
+    },
+    {
+      "id": "R-008",
+      "severity": "CRITICAL",
+      "risk": "Engineering evidence is mistaken for independent Auditor evidence.",
+      "mitigation": "Separate principals, trust roots, storage permissions and independent execution."
+    },
+    {
+      "id": "R-009",
+      "severity": "HIGH",
+      "risk": "Level 3 baseline currently fails one case on exact SHA 8b9fcc.",
+      "mitigation": "Keep integrated acceptance blocked; identify and remediate on a separate authorized foundation branch."
+    },
+    {
+      "id": "R-010",
+      "severity": "HIGH",
+      "risk": "No real contract has been selected for general Level 8 processing.",
+      "mitigation": "Synthetic-only datasets until explicit owner-selected source identity and scope."
+    },
+    {
+      "id": "R-011",
+      "severity": "MEDIUM",
+      "risk": "NCGS-specific logic is incorrectly generalized.",
+      "mitigation": "Separate generic interfaces from NCGS adapters; compatibility review."
+    },
+    {
+      "id": "R-012",
+      "severity": "HIGH",
+      "risk": "Main ruleset does not require the NCVES PR validation check.",
+      "mitigation": "Record partial governance; no production trust claim; owner-authorized policy decision only."
+    },
+    {
+      "id": "R-013",
+      "severity": "HIGH",
+      "risk": "Capacity claims are extrapolated from small datasets.",
+      "mitigation": "Benchmark each target size independently and publish measured resource ceilings."
+    },
+    {
+      "id": "R-014",
+      "severity": "MEDIUM",
+      "risk": "Cross-chat handoff becomes stale.",
+      "mitigation": "Repository-first recovery, exact HEAD reconciliation, read-back and append-only correction."
+    }
+  ]
+}

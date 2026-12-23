@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.nagaplas.invalid/ncves/l8/extraction-summary.schema.json",
+  "title": "NCVES L8 Document Extraction Completeness Summary",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source_id",
+    "source_sha256",
+    "parser_id",
+    "parser_version",
+    "status",
+    "metrics",
+    "unprocessed_content_count",
+    "warnings_count",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^SRC-[A-Z0-9][A-Z0-9._-]{2,127}$"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "parser_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "parser_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "status": {
+      "enum": [
+        "COMPLETE",
+        "PARTIAL",
+        "FAILED",
+        "BLOCKED"
+      ]
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "raw_byte_custody",
+        "text_extraction",
+        "structure_extraction",
+        "requirement_identification",
+        "semantic_classification",
+        "source_location",
+        "dependency_extraction"
+      ],
+      "properties": {
+        "raw_byte_custody": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "text_extraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "structure_extraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "requirement_identification": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "semantic_classification": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "source_location": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "dependency_extraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "unprocessed_content_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "warnings_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "unprocessed_locators": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 1024
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reviewed_by": {
+      "enum": [
+        "ENGINEERING",
+        "AUDITOR",
+        "OWNER"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "COMPLETE"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "unprocessed_content_count": {
+            "const": 0
+          },
+          "warnings_count": {
+            "const": 0
+          },
+          "metrics": {
+            "properties": {
+              "raw_byte_custody": {
+                "const": 1
+              },
+              "text_extraction": {
+                "const": 1
+              },
+              "structure_extraction": {
+                "const": 1
+              },
+              "source_location": {
+                "const": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

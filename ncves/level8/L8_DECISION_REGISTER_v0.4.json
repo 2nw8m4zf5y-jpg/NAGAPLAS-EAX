@@ -1,0 +1,129 @@
+{
+  "schema_version": "0.1.0",
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "revision": "0.4",
+  "decisions": [
+    {
+      "id": "L8-DEC-006",
+      "title": "Untrusted document and research content never grants authority",
+      "status": "PROPOSED",
+      "authority": "Owner-authorized Level 8 mission",
+      "rationale": "Treat embedded instructions as data and isolate parser/LLM outputs from privileged actions.",
+      "owner_acceptance": "NOT_REQUESTED"
+    },
+    {
+      "id": "L8-DEC-007",
+      "title": "Production parser isolation is a release gate",
+      "status": "PROPOSED",
+      "authority": "Level 8 threat model",
+      "rationale": "No macros, scripts, external entities, network or credentials in parser sandbox; strict resource ceilings required.",
+      "owner_acceptance": "NOT_REQUESTED"
+    },
+    {
+      "id": "L8-DEC-008",
+      "title": "Single-writer publication with isolated parallel workers",
+      "status": "PROPOSED",
+      "authority": "Level 8 architecture proposal",
+      "rationale": "Workers produce immutable result artifacts; coordinator validates fencing tokens and performs deterministic CAS publication.",
+      "owner_acceptance": "NOT_REQUESTED"
+    },
+    {
+      "id": "L8-DEC-009",
+      "title": "No production trust claim while external Auditor trust is unavailable",
+      "status": "REQUIRED_FAIL_CLOSED",
+      "authority": "Existing NCVES trust boundary",
+      "rationale": "The missing trust root must remain BLOCKED; test-only keys do not substitute for production trust.",
+      "owner_acceptance": "EXISTING_BOUNDARY"
+    },
+    {
+      "id": "L8-DEC-010",
+      "title": "Level 8 begins with additive sidecar schemas",
+      "status": "PROPOSED",
+      "authority": "Architecture design",
+      "rationale": "Preserve registry.schema v0.1.0 and reuse canonical SRC/REQ/DEP/FND/TST/EVD/AUD/DEC identities.",
+      "owner_acceptance": "NOT_REQUESTED"
+    },
+    {
+      "id": "L8-DEC-011",
+      "title": "Repository/CLI is the first operational interface",
+      "status": "PROPOSED",
+      "authority": "Architecture design",
+      "rationale": "Avoid an unimplemented network service while establishing deterministic repository operations.",
+      "owner_acceptance": "NOT_REQUESTED"
+    },
+    {
+      "id": "L8-DEC-012",
+      "title": "Single-writer coordinator with isolated parallel workers",
+      "status": "PROPOSED",
+      "authority": "Architecture design",
+      "rationale": "Workers return immutable results; coordinator validates fencing tokens and publishes one deterministic CAS commit.",
+      "owner_acceptance": "NOT_REQUESTED"
+    },
+    {
+      "id": "L8-DEC-013",
+      "title": "Git commits are not WORM evidence storage",
+      "status": "REQUIRED_FAIL_CLOSED",
+      "authority": "Evidence/trust boundary",
+      "rationale": "Exact SHA and append-only repository records do not substitute for external WORM and monotonic trust infrastructure.",
+      "owner_acceptance": "EXISTING_BOUNDARY"
+    },
+    {
+      "id": "L8-DEC-014",
+      "title": "Additive Level 8 sidecar schema dialect",
+      "status": "ENGINEERING_IMPLEMENTED_PENDING_INDEPENDENT_REVIEW",
+      "decision": "Use JSON Schema Draft 2020-12 for Level 8 sidecar records; do not mutate the existing canonical NCVES registry schema v0.1.0.",
+      "rationale": "Preserves existing registry compatibility while enabling versioned ingestion, extraction, graph, research, work-package, lifecycle, evidence, defect and checkpoint contracts.",
+      "evidence_refs": [
+        "EV-057",
+        "EV-058",
+        "EV-069"
+      ]
+    },
+    {
+      "id": "L8-DEC-015",
+      "title": "Fail-closed source-origin authorization",
+      "status": "ENGINEERING_IMPLEMENTED_PENDING_INDEPENDENT_REVIEW",
+      "decision": "Production source documents must be OWNER_APPROVED with a canonical owner-accepted decision reference; SYNTHETIC_FIXTURE is test-only; UNAPPROVED sources remain BLOCKED or REJECTED.",
+      "rationale": "Prevents an ingested document from granting itself authority and keeps synthetic fixtures separate from normative sources.",
+      "evidence_refs": [
+        "EV-058",
+        "EV-070"
+      ]
+    },
+    {
+      "id": "L8-DEC-016",
+      "title": "RFC 8785 event hash chain",
+      "status": "ENGINEERING_IMPLEMENTED_PENDING_INDEPENDENT_REVIEW",
+      "decision": "Lifecycle event payloads and event envelopes are hashed with RFC 8785 canonical JSON and SHA-256; prior-event hashes link each aggregate's append-only sequence.",
+      "rationale": "Avoids ambiguous serialization when reproducing event digests.",
+      "evidence_refs": [
+        "EV-064",
+        "EV-070",
+        "EV-073"
+      ]
+    },
+    {
+      "id": "L8-DEC-017",
+      "title": "Reuse canonical NCVES graph and registry validators",
+      "status": "ENGINEERING_IMPLEMENTED_PENDING_INDEPENDENT_REVIEW",
+      "decision": "Level 8 cross-reference validation reuses ncves.engine.registry.validate_registry and ncves.engine.dependency_graph cycle routines; it does not create a competing canonical registry.",
+      "rationale": "Preserves the accepted Level 1-7 foundation and makes the L8 validation layer additive.",
+      "evidence_refs": [
+        "EV-070",
+        "EV-071"
+      ]
+    },
+    {
+      "id": "L8-DEC-018",
+      "title": "Schema validation is not runtime completion",
+      "status": "ENGINEERING_GOVERNANCE_RULE",
+      "decision": "Schema, fixture and CI validation prove only data-contract and validator behavior. They do not prove ingestion, extraction, research, worker orchestration, persistence service, production trust or capacity.",
+      "rationale": "Prevents schema-only work from being misreported as an operational Autonomous Contract Research Engine.",
+      "evidence_refs": [
+        "EV-056",
+        "EV-070",
+        "EV-071"
+      ]
+    }
+  ]
+}

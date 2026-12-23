@@ -1,0 +1,380 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.nagaplas.invalid/ncves/l8/work-package.schema.json",
+  "title": "NCVES L8 Finite Work Package",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "work_package_id",
+    "objective",
+    "scope",
+    "baseline",
+    "requirement_ids",
+    "dependencies",
+    "risks",
+    "implementation_plan",
+    "acceptance_criteria",
+    "test_plan",
+    "evidence_plan",
+    "owner",
+    "status",
+    "attempt",
+    "idempotency_key",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "work_package_id": {
+      "type": "string",
+      "pattern": "^WPK-[A-Z0-9][A-Z0-9._-]{2,127}$"
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "scope": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      },
+      "minItems": 1
+    },
+    "baseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "branch",
+        "commit_sha"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "branch": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "commit_sha": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        }
+      }
+    },
+    "requirement_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^REQ-[A-Z0-9][A-Z0-9._-]{2,127}$"
+      },
+      "uniqueItems": true
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^WPK-[A-Z0-9][A-Z0-9._-]{2,127}$"
+      },
+      "uniqueItems": true
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 1000
+      }
+    },
+    "implementation_plan": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000
+      },
+      "minItems": 1
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000
+      },
+      "minItems": 1
+    },
+    "test_plan": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000
+      },
+      "minItems": 1
+    },
+    "evidence_plan": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000
+      },
+      "minItems": 1
+    },
+    "owner": {
+      "enum": [
+        "ENGINEERING",
+        "AUDITOR",
+        "OWNER"
+      ]
+    },
+    "status": {
+      "enum": [
+        "DISCOVERED",
+        "READY",
+        "QUEUED",
+        "CLAIMED",
+        "IN_PROGRESS",
+        "BLOCKED",
+        "FAILED",
+        "COMPLETED_PENDING_VERIFICATION",
+        "ENGINEERING_VERIFIED",
+        "INDEPENDENTLY_VERIFIED",
+        "OWNER_ACCEPTED",
+        "CLOSED",
+        "CANCELLED",
+        "DEAD_LETTER"
+      ]
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "idempotency_key": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{32,64}$"
+    },
+    "lease": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "worker_id",
+        "lease_epoch",
+        "fencing_token",
+        "issued_at",
+        "expires_at",
+        "run_id",
+        "attempt"
+      ],
+      "properties": {
+        "worker_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "lease_epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "fencing_token": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "issued_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "worker_result_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 1024
+      }
+    },
+    "result_ref": {
+      "type": "string",
+      "maxLength": 1024
+    },
+    "commit_sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "verification_actor": {
+      "enum": [
+        "ENGINEERING",
+        "AUDITOR",
+        "OWNER"
+      ]
+    },
+    "verification_evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^EVD-[A-Z0-9][A-Z0-9._-]{2,127}$"
+      },
+      "uniqueItems": true
+    },
+    "independent_verdict_ref": {
+      "type": "string",
+      "pattern": "^AUD-[A-Z0-9][A-Z0-9._-]{2,127}$"
+    },
+    "owner_decision_ref": {
+      "type": "string",
+      "pattern": "^DEC-[A-Z0-9][A-Z0-9._-]{2,127}$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "CLAIMED",
+              "IN_PROGRESS"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "lease"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "COMPLETED_PENDING_VERIFICATION"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "result_ref",
+          "commit_sha"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ENGINEERING_VERIFIED"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "result_ref",
+          "commit_sha",
+          "verification_actor",
+          "verification_evidence_refs"
+        ],
+        "properties": {
+          "verification_actor": {
+            "const": "ENGINEERING"
+          },
+          "verification_evidence_refs": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "INDEPENDENTLY_VERIFIED"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "result_ref",
+          "commit_sha",
+          "verification_actor",
+          "verification_evidence_refs",
+          "independent_verdict_ref"
+        ],
+        "properties": {
+          "verification_actor": {
+            "const": "AUDITOR"
+          },
+          "verification_evidence_refs": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "OWNER_ACCEPTED"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "result_ref",
+          "commit_sha",
+          "verification_actor",
+          "owner_decision_ref"
+        ],
+        "properties": {
+          "verification_actor": {
+            "const": "OWNER"
+          }
+        }
+      }
+    }
+  ]
+}

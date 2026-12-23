@@ -1,0 +1,248 @@
+{
+  "schema_version": "0.1.0",
+  "registry_id": "NCVES-L8-CAPABILITY-REGISTRY-001",
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "revision": "0.2",
+  "status": "UPDATED_AFTER_SCHEMA_VALIDATION",
+  "baseline_source": {
+    "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+    "branch": "engineering/ncves-audit015-f022-f023-level4-20261220",
+    "commit_sha": "8b9fcc966409a896888649954861f8577fd90204"
+  },
+  "benchmark_targets": {
+    "requirement_counts": [
+      120,
+      500,
+      1000,
+      5000
+    ],
+    "classification": "VALIDATION_TARGETS_NOT_OBSERVED_DOCUMENT_COUNTS"
+  },
+  "capabilities": [
+    {
+      "id": "L8-CAP-001",
+      "name": "Source ingestion and original-byte custody",
+      "status": "MISSING",
+      "gap": "No generic bounded multi-format ingestion subsystem."
+    },
+    {
+      "id": "L8-CAP-002",
+      "name": "Secure multi-format parsing",
+      "status": "MISSING",
+      "gap": "No parser isolation, archive/decompression limits, macro suppression or format-specific adapters."
+    },
+    {
+      "id": "L8-CAP-003",
+      "name": "Normative requirement extraction",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "Requirement extraction sidecar is schema-validated; no source parser or normative candidate extractor exists.",
+      "evidence_refs": [
+        "EV-059"
+      ]
+    },
+    {
+      "id": "L8-CAP-004",
+      "name": "Atomicity and parent-child lineage",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "NCGS atomicity analysis exists; generic split/merge lineage and stable identity migration are absent."
+    },
+    {
+      "id": "L8-CAP-005",
+      "name": "Stable persistent requirement registry",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "Canonical IDs and 12 sidecar schemas validate; persistent transactional registry service is not implemented.",
+      "evidence_refs": [
+        "EV-057",
+        "EV-070"
+      ]
+    },
+    {
+      "id": "L8-CAP-006",
+      "name": "Typed dependency graph",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "Typed edge schema and relation-aware cycle checks validate; persistent graph lifecycle is incomplete.",
+      "evidence_refs": [
+        "EV-060",
+        "EV-070"
+      ]
+    },
+    {
+      "id": "L8-CAP-007",
+      "name": "Contradiction and ambiguity analysis",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "Contradiction/ambiguity finding schema exists; no automated semantic contradiction analyzer.",
+      "evidence_refs": [
+        "EV-061"
+      ]
+    },
+    {
+      "id": "L8-CAP-008",
+      "name": "Research provenance and applicability",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "Research result schema records authority/applicability; no research provider orchestration.",
+      "evidence_refs": [
+        "EV-062"
+      ]
+    },
+    {
+      "id": "L8-CAP-009",
+      "name": "Autonomous research orchestration",
+      "status": "MISSING",
+      "gap": "No bounded research queue or requirement-scoped coordinator."
+    },
+    {
+      "id": "L8-CAP-010",
+      "name": "Bounded parallel worker execution",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "Worker result and fencing-token contracts are schema-validated; no runtime scheduler, lease store or worker pool exists.",
+      "evidence_refs": [
+        "EV-063",
+        "EV-068",
+        "EV-070"
+      ]
+    },
+    {
+      "id": "L8-CAP-011",
+      "name": "Finite dependency-aware work packages",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "Finite work-package contract and validation exist; package planning/execution engine is not implemented.",
+      "evidence_refs": [
+        "EV-063"
+      ]
+    },
+    {
+      "id": "L8-CAP-012",
+      "name": "Requirement lifecycle state machine",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "Lifecycle event schema and RFC8785 hash validation exist; authorized transition engine is not implemented.",
+      "evidence_refs": [
+        "EV-064",
+        "EV-070"
+      ]
+    },
+    {
+      "id": "L8-CAP-013",
+      "name": "Defect lifecycle and regression linkage",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "Defect lifecycle extension schema exists; unified defect service and automated regression linkage are absent.",
+      "evidence_refs": [
+        "EV-066"
+      ]
+    },
+    {
+      "id": "L8-CAP-014",
+      "name": "Change impact propagation",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "Transitive impact functions exist; automatic invalidation is absent."
+    },
+    {
+      "id": "L8-CAP-015",
+      "name": "Stale-result invalidation and scheduling",
+      "status": "MISSING",
+      "gap": "Freshness labels exist; no automatic dependency-aware invalidation engine."
+    },
+    {
+      "id": "L8-CAP-016",
+      "name": "Evidence integrity and trust integration",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "Evidence extension and event hash validation exist; external trust root/WORM registry remain blocked.",
+      "evidence_refs": [
+        "EV-064",
+        "EV-065"
+      ]
+    },
+    {
+      "id": "L8-CAP-017",
+      "name": "Independent Auditor integration",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "Auditor role constraints are encoded in schemas; separate runtime Auditor service/verdict trust is absent.",
+      "evidence_refs": [
+        "EV-064",
+        "EV-065"
+      ]
+    },
+    {
+      "id": "L8-CAP-018",
+      "name": "Persistent cross-chat Level 8 recovery",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "Checkpoint schema and persistent handoff records exist; automated recovery/reconciliation engine is not implemented.",
+      "evidence_refs": [
+        "EV-067",
+        "EV-075"
+      ]
+    },
+    {
+      "id": "L8-CAP-019",
+      "name": "Capacity and quality benchmarks",
+      "status": "MISSING",
+      "gap": "No 120/500/1000/5000 contract-size benchmarks."
+    },
+    {
+      "id": "L8-CAP-020",
+      "name": "Parser and research security",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "Source-origin, resource-limit and authority contracts are defined; parser sandbox is not implemented.",
+      "evidence_refs": [
+        "EV-058"
+      ]
+    },
+    {
+      "id": "L8-CAP-021",
+      "name": "Operational observability",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "Dedicated CI validation workflow exists; live queue/worker observability is absent.",
+      "evidence_refs": [
+        "EV-072"
+      ]
+    },
+    {
+      "id": "L8-CAP-022",
+      "name": "Service/API boundary",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "OpenAPI contract is specified; no Level 8 HTTP service is implemented.",
+      "evidence_refs": []
+    },
+    {
+      "id": "L8-CAP-023",
+      "name": "Schema evolution and compatibility",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "12 versioned schemas and validator are CI-validated; migration and dual-read compatibility engine are absent.",
+      "evidence_refs": [
+        "EV-057",
+        "EV-070",
+        "EV-071"
+      ]
+    },
+    {
+      "id": "L8-CAP-024",
+      "name": "Cross-chat state reconciliation",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "gap": "Cross-chat state is persisted; automated live-HEAD reconciliation and recovery tests remain pending.",
+      "evidence_refs": [
+        "EV-075"
+      ]
+    }
+  ],
+  "status_counts": {
+    "EXISTING_AND_VERIFIED": 0,
+    "EXISTING_BUT_NOT_VERIFIED": 0,
+    "PARTIALLY_IMPLEMENTED": 19,
+    "MISSING": 5,
+    "BLOCKED": 0,
+    "UNKNOWN": 0,
+    "REQUIRES_OWNER_DECISION": 0
+  },
+  "notes": [
+    "Status describes Level 8 capability completeness, not the mere existence of related files.",
+    "Existing components require exact-SHA compatibility review before integration.",
+    "No real contract has been ingested under this mission.",
+    "Capacity points are targets, not observed contract facts."
+  ],
+  "last_verified_increment": {
+    "commit_sha": "20df4e420ef39df5c0bc985cc45986c2f54308a1",
+    "run_id": "50595527883",
+    "schemas": 12,
+    "level8_tests": 21,
+    "total_engine_tests": 110
+  }
+}

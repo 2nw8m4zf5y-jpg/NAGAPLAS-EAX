@@ -1,0 +1,101 @@
+{
+  "schema_version": "0.1.0",
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "revision": "0.3",
+  "current_upstream": {
+    "branch": "engineering/ncves-audit015-f022-f023-level4-20261220",
+    "commit_sha": "e3bcb669516a0c0baffee960bd1f73497ffce58f"
+  },
+  "evidence": [
+    {
+      "id": "EV-030",
+      "type": "CI_RUN",
+      "run_id": "50592984764",
+      "run_number": 325,
+      "head_sha": "e3bcb669516a0c0baffee960bd1f73497ffce58f",
+      "conclusion": "success",
+      "meaning": "L1 250/250; L2 250/250; L3 250/250; source pins 72/72; independent verdicts 0/250."
+    },
+    {
+      "id": "EV-031",
+      "type": "CI_RUN",
+      "run_id": "50592988906",
+      "run_number": 24,
+      "head_sha": "e3bcb669516a0c0baffee960bd1f73497ffce58f",
+      "conclusion": "success",
+      "meaning": "PR validation workflow."
+    },
+    {
+      "id": "EV-032",
+      "type": "CI_RUN",
+      "run_id": "50592988910",
+      "run_number": 1535,
+      "head_sha": "e3bcb669516a0c0baffee960bd1f73497ffce58f",
+      "conclusion": "success",
+      "meaning": "GigaChat Issue Runner; not independent semantic audit."
+    },
+    {
+      "id": "EV-033",
+      "type": "GIT_COMMIT",
+      "ref": "c17e173f1a0492f7f63dd8b4116b355baf415d6e",
+      "meaning": "DEP-01 graph PASS separated from authority BLOCKED."
+    },
+    {
+      "id": "EV-034",
+      "type": "GIT_COMMIT",
+      "ref": "e1da5f5a4348795dc88d96d0f46275a043be4a36",
+      "meaning": "Manifest source-pin coverage alignment."
+    },
+    {
+      "id": "EV-035",
+      "type": "GIT_COMMIT",
+      "ref": "e3bcb669516a0c0baffee960bd1f73497ffce58f",
+      "meaning": "Level-3 source-pin verifier correction; Run #325 passes."
+    },
+    {
+      "id": "EV-036",
+      "type": "MANIFEST",
+      "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.64.json",
+      "blob_sha": "48544c18a4589e2e44d055ae039458de82f77b76"
+    },
+    {
+      "id": "EV-037",
+      "type": "FROZEN_REGISTER",
+      "path": "ncves/roadmap-rev03/NCVES_REV03_MASTER_TEST_REGISTER_v0.3.2.json",
+      "blob_sha": "d741c5604ab8c32c03fa821eda8a22b6624bafe9"
+    },
+    {
+      "id": "EV-038",
+      "type": "ENGINEERING_LEDGER",
+      "path": "ncves/roadmap-rev03/NCVES_REV03_ENGINEERING_COMPLETION_LEDGER_v2.4.json",
+      "blob_sha": "6b22ebce785451486d458d47d8328f9d41bf3246"
+    },
+    {
+      "id": "EV-039",
+      "type": "ORACLE_REGISTRY",
+      "path": "ncves/roadmap-rev03/NCVES_REV03_INDEPENDENT_ORACLE_REGISTRY_v0.2.json",
+      "blob_sha": "5de0c72fa5c5ccf06bb89b1f7176af64f6dfd2cb"
+    },
+    {
+      "id": "EV-040",
+      "type": "SECURITY_THREAT_MODEL",
+      "path": "ncves/level8/L8_SECURITY_THREAT_MODEL_v0.1.md",
+      "blob_sha": "a3e805857b43b59b81e1b26c2d11fa18f00e6f5d",
+      "meaning": "18-threat security model and required trust boundaries."
+    },
+    {
+      "id": "EV-041",
+      "type": "SECURITY_CONTROL_MATRIX",
+      "path": "ncves/level8/L8_SECURITY_CONTROL_MATRIX_v0.1.json",
+      "blob_sha": "4086a6076297e716e462f91a4a8a888c85717969",
+      "meaning": "20 controls and 22 validation tests; implementation gaps explicit."
+    },
+    {
+      "id": "EV-042",
+      "type": "DECISION_REGISTER",
+      "path": "ncves/level8/L8_DECISION_REGISTER_v0.2.json",
+      "blob_sha": "d53cec8efa236103fcf60ff8322d9d840b523a72",
+      "meaning": "Security and trust-boundary proposals; no new normative owner decision."
+    }
+  ]
+}

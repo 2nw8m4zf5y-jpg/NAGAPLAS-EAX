@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.nagaplas.invalid/ncves/l8/defect-extension.schema.json",
+  "title": "NCVES L8 Defect/Finding Lifecycle Extension",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "finding_id",
+    "affected_requirement_ids",
+    "severity",
+    "reproduction",
+    "expected_result",
+    "observed_result",
+    "root_cause_status",
+    "remediation_plan",
+    "regression_test_refs",
+    "status",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "finding_id": {
+      "type": "string",
+      "pattern": "^FND-[A-Z0-9][A-Z0-9._-]{2,127}$"
+    },
+    "affected_requirement_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^REQ-[A-Z0-9][A-Z0-9._-]{2,127}$"
+      },
+      "uniqueItems": true
+    },
+    "severity": {
+      "enum": [
+        "CRITICAL",
+        "HIGH",
+        "MEDIUM",
+        "LOW",
+        "INFO"
+      ]
+    },
+    "priority": {
+      "enum": [
+        "P0",
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ]
+    },
+    "reproduction": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000
+      },
+      "minItems": 1
+    },
+    "expected_result": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 3000
+    },
+    "observed_result": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 3000
+    },
+    "root_cause_status": {
+      "enum": [
+        "UNKNOWN",
+        "HYPOTHESIS",
+        "CONFIRMED",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "root_cause": {
+      "type": "string",
+      "maxLength": 5000
+    },
+    "affected_components": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "uniqueItems": true
+    },
+    "remediation_plan": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000
+      },
+      "minItems": 1
+    },
+    "regression_test_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^TST-[A-Z0-9][A-Z0-9._-]{2,127}$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "verification_evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^EVD-[A-Z0-9][A-Z0-9._-]{2,127}$"
+      },
+      "uniqueItems": true
+    },
+    "closure_verification_role": {
+      "enum": [
+        "ENGINEERING",
+        "AUDITOR"
+      ]
+    },
+    "independent_verdict_ref": {
+      "type": "string",
+      "pattern": "^AUD-[A-Z0-9][A-Z0-9._-]{2,127}$"
+    },
+    "status": {
+      "enum": [
+        "OPEN",
+        "INVESTIGATING",
+        "REMEDIATION_IN_PROGRESS",
+        "FIXED_PENDING_RETEST",
+        "ENGINEERING_VERIFIED_CLOSED",
+        "INDEPENDENTLY_VERIFIED_CLOSED",
+        "REOPENED",
+        "REJECTED",
+        "DEFERRED",
+        "BLOCKED"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "closed_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ENGINEERING_VERIFIED_CLOSED"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "verification_evidence_refs",
+          "closed_at",
+          "closure_verification_role"
+        ],
+        "properties": {
+          "verification_evidence_refs": {
+            "minItems": 1
+          },
+          "closure_verification_role": {
+            "const": "ENGINEERING"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "INDEPENDENTLY_VERIFIED_CLOSED"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "verification_evidence_refs",
+          "closed_at",
+          "closure_verification_role",
+          "independent_verdict_ref"
+        ],
+        "properties": {
+          "verification_evidence_refs": {
+            "minItems": 1
+          },
+          "closure_verification_role": {
+            "const": "AUDITOR"
+          }
+        }
+      }
+    }
+  ]
+}

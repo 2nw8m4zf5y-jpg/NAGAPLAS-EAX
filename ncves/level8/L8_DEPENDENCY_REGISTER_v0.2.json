@@ -1,0 +1,72 @@
+{
+  "schema_version": "0.1.0",
+  "mission_id": "NCVES-L8-AUTONOMOUS-CONTRACT-RESEARCH-001",
+  "revision": "0.2",
+  "current_upstream_sha": "e3bcb669516a0c0baffee960bd1f73497ffce58f",
+  "dependencies": [
+    {
+      "id": "DEP-001",
+      "name": "Level 1",
+      "status": "EXISTING_AND_VERIFIED",
+      "evidence": "EV-030"
+    },
+    {
+      "id": "DEP-002",
+      "name": "Level 2",
+      "status": "EXISTING_AND_VERIFIED",
+      "evidence": "EV-030"
+    },
+    {
+      "id": "DEP-003",
+      "name": "Level 3",
+      "status": "EXISTING_AND_VERIFIED",
+      "evidence": "EV-030",
+      "limitation": "Trust root remains blocked; semantic verdicts remain zero."
+    },
+    {
+      "id": "DEP-004",
+      "name": "Level 4",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": "EV-039",
+      "limitation": "0/250 independent verdicts; 0/17 locator verdicts."
+    },
+    {
+      "id": "DEP-005",
+      "name": "Levels 5-7",
+      "status": "MISSING"
+    },
+    {
+      "id": "DEP-006",
+      "name": "Production Auditor trust root/external registry",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "DEP-007",
+      "name": "Main repository governance",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "limitation": "Active ruleset lacks required status checks."
+    },
+    {
+      "id": "DEP-008",
+      "name": "Real contract source selection",
+      "status": "REQUIRES_OWNER_DECISION"
+    },
+    {
+      "id": "DEP-009",
+      "name": "Controlled benchmark datasets",
+      "status": "MISSING"
+    },
+    {
+      "id": "DEP-010",
+      "name": "Persistent Level 8 recovery",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "limitation": "Initial records published; restart/reconciliation test pending."
+    },
+    {
+      "id": "DEP-011",
+      "name": "85/84 SUT oracle denominator",
+      "status": "REQUIRES_OWNER_DECISION",
+      "evidence": "EV-036;EV-037;EV-038"
+    }
+  ]
+}
