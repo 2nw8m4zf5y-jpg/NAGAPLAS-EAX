@@ -9,6 +9,8 @@ from typing import Any, Iterator
 def _exclusive_store_lock(store: Path) -> Iterator[None]:
  """Serialize lifecycle read/validate/write across threads and processes.
 
+ AUDIT-025 regression: the entire transition is guarded, not merely the final append.
+
  The lock file is deliberately stable and is never unlinked: unlinking a lock
  inode while another process has it open can split writers across inodes.
  OS locks are released automatically when a process exits or crashes.
