@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nagaplas.invalid/ncves/data-driven-core/v0.2/common.schema.json",
+  "title": "NCVES Data-Driven Core common definitions",
+  "type": "object",
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "gitSha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "caseId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "executionClass": {
+      "type": "string",
+      "enum": [
+        "SUT_EXECUTED",
+        "CONTROL_OBSERVED",
+        "SOURCE_CAPTURE_ONLY"
+      ]
+    },
+    "executionStatus": {
+      "type": "string",
+      "enum": [
+        "NOT_STARTED",
+        "BLOCKED",
+        "EXECUTED",
+        "ERROR"
+      ]
+    },
+    "oracleVerdict": {
+      "type": "string",
+      "enum": [
+        "NOT_RUN",
+        "BLOCKED",
+        "PASS",
+        "FAIL"
+      ]
+    },
+    "auditorStatus": {
+      "type": "string",
+      "enum": [
+        "NOT_SUBMITTED",
+        "BLOCKED",
+        "VERIFIED",
+        "REJECTED"
+      ]
+    },
+    "ownerStatus": {
+      "type": "string",
+      "enum": [
+        "NOT_REQUESTED",
+        "BLOCKED",
+        "ACCEPTED",
+        "REJECTED"
+      ]
+    },
+    "freshness": {
+      "type": "string",
+      "enum": [
+        "CURRENT",
+        "STALE",
+        "INVALIDATED"
+      ]
+    },
+    "independenceDimension": {
+      "type": "string",
+      "enum": [
+        "PROVEN",
+        "PARTIAL",
+        "NOT_PROVEN",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "sourcePin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "path",
+        "git_blob_sha"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string",
+          "minLength": 3
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "git_blob_sha": {
+          "$ref": "#/$defs/gitBlobSha"
+        },
+        "content_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "artifactRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sha256",
+        "media_type",
+        "byte_length",
+        "logical_role"
+      ],
+      "properties": {
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "media_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "byte_length": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "logical_role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uri": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actor_id",
+        "role"
+      ],
+      "properties": {
+        "actor_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "ENGINEERING",
+            "ORACLE",
+            "AUDITOR",
+            "OWNER",
+            "SYSTEM"
+          ]
+        },
+        "key_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "gitBlobSha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    }
+  }
+}
