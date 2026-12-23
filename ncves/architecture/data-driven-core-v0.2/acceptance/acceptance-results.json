@@ -1,0 +1,155 @@
+{
+  "suite_id": "NCVES-DDC-ACCEPTANCE-v0.2",
+  "execution_status": "EXECUTED_WITH_BLOCKERS",
+  "acceptance_status": "BLOCKED",
+  "scenario_count": 28,
+  "counts": {
+    "PASS": 1,
+    "REJECT_RECORD": 6,
+    "REJECT_SUITE": 1,
+    "BLOCKED": 20,
+    "FAIL": 0
+  },
+  "results": [
+    {
+      "id": "DDC-001",
+      "status": "BLOCKED",
+      "detail": "No production DDC Core adapter resolver/invoker; legacy Rev0.3 runner is not v0.2 Core."
+    },
+    {
+      "id": "DDC-002",
+      "status": "BLOCKED",
+      "detail": "No production DDC Core allowlist resolver."
+    },
+    {
+      "id": "DDC-003",
+      "status": "BLOCKED",
+      "detail": "No production DDC Core CaseSpec source-pin gate."
+    },
+    {
+      "id": "DDC-004",
+      "status": "BLOCKED",
+      "detail": "No production DDC Core fixture-freeze orchestrator/evidence store."
+    },
+    {
+      "id": "DDC-005",
+      "status": "BLOCKED",
+      "detail": "No production DDC Core execution-class/scope gate."
+    },
+    {
+      "id": "DDC-006",
+      "status": "BLOCKED",
+      "detail": "No production DDC Core required-domain-scope binding validator."
+    },
+    {
+      "id": "DDC-007",
+      "status": "REJECT_RECORD",
+      "detail": "Observation schema rejects an unauthorized Auditor verdict field."
+    },
+    {
+      "id": "DDC-008",
+      "status": "BLOCKED",
+      "detail": "No DDC Core readiness aggregator."
+    },
+    {
+      "id": "DDC-009",
+      "status": "BLOCKED",
+      "detail": "No DDC Core Auditor-counter derivation."
+    },
+    {
+      "id": "DDC-010",
+      "status": "REJECT_RECORD",
+      "detail": "OracleResult schema rejects a missing required source-pin binding."
+    },
+    {
+      "id": "DDC-011",
+      "status": "BLOCKED",
+      "detail": "No DDC Core immutable Observation/Oracle execution boundary."
+    },
+    {
+      "id": "DDC-012",
+      "status": "BLOCKED",
+      "detail": "No production content-addressed immutable EvidenceStore."
+    },
+    {
+      "id": "DDC-013",
+      "status": "BLOCKED",
+      "detail": "No production trusted-head event-chain verifier."
+    },
+    {
+      "id": "DDC-014",
+      "status": "BLOCKED",
+      "detail": "No production EvidenceStore publication/read-back implementation."
+    },
+    {
+      "id": "DDC-015",
+      "status": "BLOCKED",
+      "detail": "No DDC Core freshness/invalidation engine."
+    },
+    {
+      "id": "DDC-016",
+      "status": "BLOCKED",
+      "detail": "No operational Auditor trust-root service or Core verifier to exercise fail-closed behavior."
+    },
+    {
+      "id": "DDC-017",
+      "status": "BLOCKED",
+      "detail": "No externally provisioned Auditor trust root, signer identity, or registry-head verifier."
+    },
+    {
+      "id": "DDC-018",
+      "status": "BLOCKED",
+      "detail": "No DDC Core overall-status/Owner authority aggregator."
+    },
+    {
+      "id": "DDC-019",
+      "status": "BLOCKED",
+      "detail": "No production evidence-store persistence/reload implementation or independent reader."
+    },
+    {
+      "id": "DDC-020",
+      "status": "BLOCKED",
+      "detail": "No DDC Core batch executor with per-case terminal evidence."
+    },
+    {
+      "id": "DDC-021",
+      "status": "BLOCKED",
+      "detail": "No DDC Core attempt/idempotency store."
+    },
+    {
+      "id": "DDC-022",
+      "status": "BLOCKED",
+      "detail": "No DDC Core execution path for end-to-end normative-source immutability."
+    },
+    {
+      "id": "DDC-023",
+      "status": "REJECT_RECORD",
+      "detail": "CaseSpec schema rejects FUNCTIONAL scope under SOURCE_CAPTURE_ONLY."
+    },
+    {
+      "id": "DDC-024",
+      "status": "REJECT_RECORD",
+      "detail": "Genesis event schema rejects a non-null predecessor."
+    },
+    {
+      "id": "DDC-025",
+      "status": "REJECT_RECORD",
+      "detail": "Non-genesis event schema rejects a null predecessor."
+    },
+    {
+      "id": "DDC-026",
+      "status": "REJECT_SUITE",
+      "detail": "Semantic suite validator rejects map-key/embedded-ID mismatch."
+    },
+    {
+      "id": "DDC-027",
+      "status": "REJECT_RECORD",
+      "detail": "Cross-record validator rejects missing source-pin digest binding."
+    },
+    {
+      "id": "DDC-028",
+      "status": "PASS",
+      "detail": "Strict mypy optional-field probe: Success: no issues found in 1 source file."
+    }
+  ]
+}

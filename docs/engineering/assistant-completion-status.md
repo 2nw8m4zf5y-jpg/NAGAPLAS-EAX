@@ -587,3 +587,18 @@ This increment materially exercised the following canonical A–Z capabilities. 
 - Current 250-case classification snapshot: `ncves/roadmap-rev03/records/NCVES_REV03_LEVEL4_250_CASE_CLASSIFICATION_SNAPSHOT_v0.1.json`, blob `e8888ca4f65f8b1317d57218c8fbbea1731558f4`. Full per-case evidence and fixture digests remain in the Run #498 artifact and are verified by the Level-2 replay report.
 
 This is an append-only evidence refresh, not an A-Z item-state transition or a claim that the 306-item program is complete.
+
+
+## Evidence batch — NCVES DDC v0.2 complete-record validation and acceptance execution
+
+- Recorded UTC: 2026-12-23T03:47:52.811Z.
+- Scope: DDC v0.2 specification record validation, JSON Schema reference resolution, and execution of the 28 declared acceptance scenarios. This is an evidence/work mapping only.
+- A–Z items exercised (not completed): E01, E02, E07, E08, E09, E13, E14, E15, E16; F01, F03, F05, F06, F07, F08, F12; G01, G04, G05, G06, G07, G08, G09, G12, G13, G14, G15; O03, O10, O11, O14; Q03, Q08; R01, R02, R03, R04, R05, R07, R08, R09, R10, R12; S01, S02, S03, S04, S05, S06, S07, S08, S09; T01, T02, T03, T04, T05, T06, T07, T08, T09, T10; U01, U02, U08, U09; V01, V05, V06, V07, V10; W03, W04, W07, W08, W09, W10; X03, X04, X05, X06, X07, X10, X11, X12, X15; Y01, Y02, Y03, Y04, Y05, Y08, Y10; Z03, Z04, Z05, Z07, Z08, Z11, Z12, Z14, Z15.
+- Exact tested source: EAX branch `research/ncves-data-driven-core-v0.2.2-20261223`, commit `d9c2af3f81a19b5d1d10ac7ff9d90fd03e50caa7`; GitHub Actions run `51240710830`, SUCCESS; Python 3.12.16; jsonschema 4.23.0; referencing 0.37.0; mypy 1.15.0.
+- Results: 8/8 Draft 2020-12 schemas valid; 37/37 discovered `$ref` references resolved; 7/7 complete positive record instances accepted; 7/7 complete negative record mutations rejected; 6 positive and 8 negative legacy fixtures passed; 28/28 scenario IDs received results.
+- Acceptance outcomes: PASS=1; REJECT_RECORD=6; REJECT_SUITE=1; BLOCKED=20; FAIL=0. The 20 BLOCKED scenarios require production DDC Core components or operational trust services not present in the target. They are not successful fail-closed tests. Production DDC Core acceptance remains BLOCKED.
+- Evidence report: `ncves/architecture/data-driven-core-v0.2/review/VALIDATION-REVIEW-006.md`, blob `2794048f295c673be15cd6aeaacb3d083f668ec8`. Machine-readable scenario results: `ncves/architecture/data-driven-core-v0.2/acceptance/acceptance-results.json`, blob `b4a422a7412e29717756ebd4996135b2c9d81a5d`.
+- Workflow artifact #17624560609, 3,440 bytes; GitHub digest and downloaded/recomputed ZIP digest both `8d802b81e4d81f3f480eb2bbc622399ac8ee62753b38baee43ca67e6c2386d19`. Archive contains scenario JSON, acceptance log, environment, validator log, and mypy log; all five files were read.
+- A–Z state transitions in this batch: **0**. Counts remain DONE=24, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=277, NOT_APPLICABLE=0; 306/306 rows and unique IDs confirmed immediately before this append.
+- No NCVES production Runner or adapter implementation was changed. No NCGS, frozen Master Test Register v0.3.2, `main`, or protected product branch was changed. PR #237 remains OPEN / DRAFT / NOT MERGED.
+- This is an append-only evidence refresh, not an item-state transition, not independent Auditor acceptance, and not a claim that the 306-item program or NCVES Level 4 is complete.

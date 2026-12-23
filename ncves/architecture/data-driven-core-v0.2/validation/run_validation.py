@@ -175,16 +175,17 @@ def validate_legacy_fixtures(data):
             if "raw_json" in f:
                 try:
                     json.loads(f["raw_json"], object_pairs_hook=unique_pairs)
-                    ok = False
+                    duplicate = False
                 except ValueError:
-                    ok = True
+                    duplicate = True
+                return duplicate if not positive else not duplicate
             else:
                 ok = f["key"] == f["test"]["id"]
         elif rule == "V-04":
             if positive:
-                ok = "content_sha256" not in f["source_pin"] and "uri" not in f["artifact_ref"]
+                return "content_sha256" not in f["source_pin"] and "uri" not in f["artifact_ref"]
             else:
-                ok = not bool(sha.fullmatch(f["source_pin"].get("content_sha256", "")))
+                return not bool(sha.fullmatch(f["source_pin"].get("content_sha256", "")))
         elif rule == "V-05":
             ok = oracle_valid(f["records"])
         else:
