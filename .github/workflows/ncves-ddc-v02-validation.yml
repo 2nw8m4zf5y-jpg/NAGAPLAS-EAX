@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - research/ncves-data-driven-core-v0.2-20261223
+      - research/ncves-data-driven-core-v0.2.1-20261223
     paths:
       - "ncves/architecture/data-driven-core-v0.2/**"
       - ".github/workflows/ncves-ddc-v02-validation.yml"
@@ -17,7 +18,7 @@ concurrency:
 
 jobs:
   validate:
-    name: DDC v0.2 committed-byte validator
+    name: DDC v0.2 committed-byte and type validation
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -32,7 +33,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install pinned validator dependency
+      - name: Install pinned validation dependencies
         run: python -m pip install --disable-pip-version-check -r ncves/architecture/data-driven-core-v0.2/validation/requirements.txt
 
       - name: Record exact validation inputs
@@ -45,14 +46,21 @@ jobs:
             python --version
             python -m pip freeze
             sha256sum ncves/architecture/data-driven-core-v0.2/validation/run_validation.py
-            sha256sum ncves/architecture/data-driven-core-v0.2/validation/fixtures.json
-            sha256sum ncves/architecture/data-driven-core-v0.2/validation/requirements.txt
+            sha256sum ncves/architecture/data-driven-core-v0.2/interfaces/ports.pyi
+            sha256sum ncves/architecture/data-driven-core-v0.2/validation/typecheck_probe.py
           } | tee validation-evidence/environment.txt
 
-      - name: Execute committed v0.2 validator
+      - name: Execute committed schema and semantic validator
         run: |
           set -o pipefail
           python ncves/architecture/data-driven-core-v0.2/validation/run_validation.py 2>&1 | tee validation-evidence/validator.log
+
+      - name: Type-check the committed TypedDict contracts
+        env:
+          MYPYPATH: ncves/architecture/data-driven-core-v0.2/interfaces
+        run: |
+          set -o pipefail
+          python -m mypy --strict --no-incremental ncves/architecture/data-driven-core-v0.2/validation/typecheck_probe.py 2>&1 | tee validation-evidence/mypy.log
 
       - name: Upload exact-SHA validation evidence
         if: always()

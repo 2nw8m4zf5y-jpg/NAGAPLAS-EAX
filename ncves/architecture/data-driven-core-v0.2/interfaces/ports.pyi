@@ -1,12 +1,14 @@
 from __future__ import annotations
 
-from datetime import datetime
 from typing import Literal, Mapping, NotRequired, Protocol, Sequence, TypedDict
 
 ExecutionClass = Literal["SUT_EXECUTED", "CONTROL_OBSERVED", "SOURCE_CAPTURE_ONLY"]
 OracleRole = Literal["ENGINEERING_REFERENCE", "INDEPENDENT_AUDITOR"]
 OracleVerdict = Literal["NOT_RUN", "BLOCKED", "PASS", "FAIL"]
 IndependenceDimension = Literal["PROVEN", "PARTIAL", "NOT_PROVEN", "NOT_APPLICABLE"]
+RequiredIndependenceDimension = Literal[
+    "algorithmic", "implementation", "interpretation", "role", "execution_trust"
+]
 
 class ExecutionScope(TypedDict):
     scope_id: str
@@ -25,6 +27,23 @@ class ArtifactRef(TypedDict):
     logical_role: str
     uri: NotRequired[str]
 
+class AdapterBinding(TypedDict):
+    adapter_id: str
+    adapter_version: str
+    entrypoint: str
+    allowed_observation_types: Sequence[str]
+
+class OraclePolicy(TypedDict):
+    required: bool
+    oracle_family: str
+    minimum_role: OracleRole
+    required_independence_dimensions: NotRequired[Sequence[RequiredIndependenceDimension]]
+
+class FixturePolicy(TypedDict):
+    selection_rule: str
+    freeze_before_execution: Literal[True]
+    allowed_media_types: NotRequired[Sequence[str]]
+
 class CaseSpec(TypedDict):
     schema_version: Literal["0.2.0"]
     case_id: str
@@ -32,12 +51,16 @@ class CaseSpec(TypedDict):
     execution_class: ExecutionClass
     execution_scope: Sequence[ExecutionScope]
     source_pins: Sequence[SourcePin]
-    adapter_binding: Mapping[str, object]
-    oracle_policy: Mapping[str, object]
-    fixture_policy: Mapping[str, object]
+    adapter_binding: AdapterBinding
+    oracle_policy: OraclePolicy
+    fixture_policy: FixturePolicy
+    preconditions: NotRequired[Sequence[str]]
+    procedure_ref: NotRequired[str]
+    acceptance_criteria: NotRequired[Sequence[str]]
+    supersedes_case_spec_sha256: NotRequired[str]
 
 class RunContext(TypedDict):
-    schema_version: Literal["0.1.0"]
+    schema_version: Literal["0.2.0"]
     run_id: str
     attempt: int
     repository: str
@@ -47,28 +70,32 @@ class RunContext(TypedDict):
     manifest_sha256: str
     runner_version: str
     started_at: str
+    environment_digest: NotRequired[str]
+    workflow_run_id: NotRequired[str]
 
 class FixtureSnapshot(TypedDict):
-    schema_version: Literal["0.1.0"]
+    schema_version: Literal["0.2.0"]
     fixture_id: str
     sha256: str
     byte_length: int
     media_type: str
     authority_manifest_sha256: str
     frozen_at: str
+    logical_path: NotRequired[str]
 
 class Observation(TypedDict):
-    schema_version: Literal["0.1.0"]
+    schema_version: Literal["0.2.0"]
     case_id: str
     run_id: str
     execution_class: ExecutionClass
-    execution_scope: Sequence[str]
+    execution_scope: Sequence[ExecutionScope]
     observation_type: str
     sut_outputs: Mapping[str, object]
     adapter_diagnostics: Mapping[str, object]
     source_commit_sha: str
     fixture_sha256: str
     observed_at: str
+    artifact_refs: NotRequired[Sequence[ArtifactRef]]
 
 class IndependenceAssessment(TypedDict):
     algorithmic: IndependenceDimension
@@ -83,7 +110,7 @@ class OracleInputBindings(TypedDict):
     observation_sha256: str
 
 class OracleResult(TypedDict):
-    schema_version: Literal["0.1.0"]
+    schema_version: Literal["0.2.0"]
     case_id: str
     run_id: str
     oracle_id: str
@@ -91,10 +118,13 @@ class OracleResult(TypedDict):
     oracle_role: OracleRole
     verdict: OracleVerdict
     method_ref: str
-    input_bindings: OracleInputBindings
     rationale: str
     independence_assessment: IndependenceAssessment
     evaluated_at: str
+    input_bindings: OracleInputBindings
+    counterexamples: NotRequired[Sequence[str]]
+    limitations: NotRequired[Sequence[str]]
+    evidence_refs: NotRequired[Sequence[ArtifactRef]]
 
 class Adapter(Protocol):
     def observe(
