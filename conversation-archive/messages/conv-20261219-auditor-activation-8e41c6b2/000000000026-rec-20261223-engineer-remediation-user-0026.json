@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261223-engineer-remediation-user-0026",
+  "conversation_id": "conv-20261219-auditor-activation-8e41c6b2",
+  "turn_id": "turn-20261223-engineer-remediation-058",
+  "sequence": 26,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-23T20:24:26.346Z",
+  "previous_record_id": "rec-20261223-ncves-audit025-report056-assistant-0025",
+  "previous_record_blob_sha": "f27de3fc9c061763afda9d38c65a63bb3ca804a2",
+  "content_format": "text/markdown",
+  "content": "Продолжай мандат!"
+}
