@@ -590,3 +590,49 @@ This increment materially exercised the following canonical A–Z capabilities. 
 - EAX Draft PR #219 targets `engineering/ncves-l4-dep01-oracle-fail-closed-20261220`; OPEN / DRAFT / NOT MERGED. Required PR validation was not run because that target base is not in the currently configured PR workflow trigger list. No merge/release/main mutation.
 - Prior failed CI attempts were preserved, not hidden: Run #471 exposed the source-line boundary defect; Run #472 exposed harness assertions; Run #473 exposed the pin-count assertion. Run #474 is the first fully successful run after corrections.
 - Current A–Z counts remain DONE=24, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=277, NOT_APPLICABLE=0; total 306. Imported baseline provenance and its prior source-hash caveat remain unchanged.
+
+
+## Task evidence batch — NCVES AUDIT-025 remediation (2026-12-23)
+
+**Disposition:** Evidence mapping only. No A–Z item state was advanced by this NCVES task. The canonical A–Z acceptance criteria are broader than the one NCVES remediation run; use of a capability in this task is not treated as proof that the corresponding plugin capability is fully accepted.
+
+**Evidence anchors:**
+- Documents feature branch: `engineering/ncves-audit025-remediation-20261223-final`.
+- Documents reports: NCVES-REPORT-037, NCVES-REPORT-038, NCVES-REPORT-039.
+- EAX candidate branch: `engineering/ncves-audit025-def001-lifecycle-serialization-20261223`, head `e1b25c5e613ffaeb93fd4f0d17e0ac4c73c66b9a`.
+- EAX preflight run #577: `51262048449`, exact head SHA above, 583 tests, 22 source-pin errors; protected Rev0.3 adapter/crosswalk was not changed.
+- PR #238 was closed without merge.
+- DDC REV4 archive SHA-256: `9f91810cc591515e1d6953949f50cb47e3ef832757f243bc8d75b8a8e3a00f90`.
+- DDC REV4 local tests: 26 unit/regression PASS; 20 runtime PASS; 28-ID acceptance 20 PASS / 8 BLOCKED / 0 FAIL.
+- Conversation archive recovery: `conversation-archive/bootstrap`, conversation `conv-20261216-engineer-activate-8c31d7f2`, prior sequence 442 recovered. Current-turn raw-message archival is tracked separately and is not claimed complete until exact append-only records are committed and read back.
+
+### Items exercised, state unchanged
+
+| Item IDs | Evidence exercised | Why no state transition |
+|---|---|---|
+| E01, E02, E07, E08, E09, E10, E13, E14, E15, E16 | Repository metadata/tree, workflow YAML, reports/docs, tests/configs, commits, branches, PR, freshness checks. | One task/session does not prove every repository-reading and freshness acceptance condition. |
+| F01, F02, F03, F04, F05, F06, F07, F08, F09, F12 | Feature-branch creation, source diff, commit inspection, PR creation/update/closure, task-fit review. | PR was closed without merge; full lifecycle acceptance and protected-branch verification are not established. |
+| G05, G06, G07, G08, G09, G14, G15 | Workflow history, run status, jobs/steps/logs, exact head SHA and test-vs-preflight distinction. | This was one specific preflight run, not full Actions capability acceptance or a successful application build. |
+| H06, H07, H08, H09, H10 | Exact SHA run selection, run ID retrieval, monitoring, final failure and error inspection. | No workflow was dispatched in this task; dispatch capability remains untested. |
+| I11, I12 | Engineering reports generated; source-pin/preflight failures distinguished from DDC local test outcomes. | No Native C++/CMake/CTest/Kotlin/Android build cycle was performed. |
+| O01, O02, O03, O09, O11, O12, O14 | Local unit/integration-style/regression probes, independent-Oracle challenge, clean rebuild, negative control and repeat checks. | The NCVES DDC suite is not the full NAGAPLAS application test program; independent Oracle acceptance remains absent. |
+| R01, R02, R03, R04, R07, R08, R09, R10, R11, R12 | Bounded work packages, baseline capture, allowed-change boundary, feature branches, diffs, tests, analysis, PR and reports. | The task is partial; no Level-4 acceptance or Owner approval. |
+| S01, S02, S03, S04, S05, S06, S07, S08, S09, S10 | Source provenance, exact SHA, CI SHA, timestamps, fact/inference separation, raw logs, results, PR/CI references, Oracle independence challenge. | External trust and independent custody are not established; the evidence is Engineering-generated pending Auditor verification. |
+| V01, V03, V05, V06, V07, V09, V10 | No green-CI overclaim, no frozen test/contract edits, failures retained, unverified code labelled, results tied to logs, Oracle limitations explicit. | These are task-level safeguards, not proof of the complete plugin acceptance suite. |
+| Y01, Y02, Y03, Y04, Y05, Y06, Y07, Y08, Y09, Y10 | Task/branch/commit/CI/defect/decision/blocker state recorded; archive history recovered and checked. | Current-turn exact transcript archive and a fresh-session recovery test remain pending. |
+| Z03, Z07, Z11, Z12, Z14, Z15 | Repository MCP, workflow logs, tests, PR workflow, archive recovery and final report generation. | This is one observed workflow, not a fresh-session end-to-end capability acceptance. |
+
+### A–Z state-count reconciliation
+
+No state changed in this batch. The ledger remains 306 unique canonical IDs:
+
+| State | Count |
+|---|---:|
+| DONE | 24 |
+| IMPLEMENTED_NOT_VERIFIED | 2 |
+| BLOCKED | 3 |
+| NOT_STARTED | 277 |
+| NOT_APPLICABLE | 0 |
+| **Total** | **306** |
+
+The package-root `COMPLETION-STATUS.md` baseline snapshot was unavailable through the installed skill resource in this session. The existing operational ledger's recorded import provenance and counts were preserved; no baseline hash was recomputed or invented.
