@@ -85,11 +85,11 @@ jobs:
               "ref": os.environ["GITHUB_REF"],
           }
           output = Path("/tmp/NCVES_REV03_LEVEL4_STATUS_PROJECTION_v0.1.json")
-          payload = (json.dumps(projection, sort_keys=True, indent=2) + "\\n").encode("utf-8")
+          payload = (json.dumps(projection, sort_keys=True, indent=2) + "\n").encode("utf-8")
           output.write_bytes(payload)
           projection_sha = hashlib.sha256(payload).hexdigest()
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as handle:
-              handle.write("projection_sha=" + projection_sha + "\\n")
+              handle.write("projection_sha=" + projection_sha + "\n")
           print("PROJECTION_SHA256=" + projection_sha)
           print(json.dumps(projection, sort_keys=True, indent=2))
           PY

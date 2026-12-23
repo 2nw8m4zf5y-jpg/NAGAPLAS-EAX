@@ -241,7 +241,10 @@ def build_level4_status_projection(
                 "control_observed": classes.get("CONTROL_OBSERVED", 0),
                 "source_capture_only": classes.get("SOURCE_CAPTURE_ONLY", 0),
                 "dispositions": dict(dispositions),
-                "execution_scopes": dict(scopes),
+                "execution_scopes": [
+                    {"scope": key, "count": count}
+                    for key, count in sorted(scopes.items(), key=lambda item: (item[0] is not None, str(item[0])))
+                ],
                 "evidence_hashes_verified": evidence_verified,
                 "fixture_hashes_verified": fixtures_verified,
             },

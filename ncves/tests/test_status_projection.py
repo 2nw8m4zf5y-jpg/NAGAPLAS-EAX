@@ -46,7 +46,7 @@ class StatusProjectionTests(unittest.TestCase):
                 "test_id": test_id, "requirement_id": f"REQ-{i+1}",
                 "evidence_path": evidence_path, "evidence_sha256": digest,
                 "execution_class": "SUT_EXECUTED",
-                "execution_scope": None,
+                "execution_scope": "STRUCTURAL_NCGS_TRACEABILITY_ONLY" if i == 1 else None,
                 "functional_disposition": "BLOCKED" if i == 2 else "EXECUTED_PENDING_INDEPENDENT_ORACLE",
                 "fixture_reference": fixture_path, "fixture_file_sha256": fixture_digest,
                 "oracle_status": "ENGINEERING_REFERENCE_EXECUTED" if i == 2 else "NOT_REGISTERED",
@@ -54,7 +54,7 @@ class StatusProjectionTests(unittest.TestCase):
             results.append({
                 "test_id": test_id, "execution_class": "SUT_EXECUTED",
                 "disposition": "BLOCKED" if i == 2 else "EXECUTED_PENDING_INDEPENDENT_ORACLE",
-                "execution_scope": None, "evidence_sha256": digest,
+                "execution_scope": "STRUCTURAL_NCGS_TRACEABILITY_ONLY" if i == 1 else None, "evidence_sha256": digest,
                 "oracle_status": "ENGINEERING_REFERENCE_EXECUTED" if i == 2 else "NOT_REGISTERED",
             })
         fixture_manifest = {
@@ -136,6 +136,10 @@ class StatusProjectionTests(unittest.TestCase):
             self.assertEqual(result["cases"]["execution_class_counts"]["SUT_EXECUTED"], 3)
             self.assertEqual(result["cases"]["disposition_counts"]["BLOCKED"], 1)
             self.assertEqual(result["cases"]["blocked_test_ids"], ["TEST-003"])
+            self.assertEqual(result["cases"]["execution_scopes"], [
+                {"scope": None, "count": 2},
+                {"scope": "STRUCTURAL_NCGS_TRACEABILITY_ONLY", "count": 1},
+            ])
             self.assertEqual(result["oracle"]["independent_verdicts"], 0)
             self.assertEqual(result["source"]["artifact_entry_count_delta"], 0)
 
