@@ -1,0 +1,20 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261223-ncves-engineer-assistant-0446",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261223-ncves-audit025-remediation-072645",
+  "sequence": 446,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-23T07:31:14.501Z",
+  "previous_record_id": "rec-20261223-ncves-engineer-owner-0445",
+  "previous_record_blob_sha": "5b20e79646ea8baccdd12b42eb2a93635f0a4a28",
+  "content_format": "text/markdown",
+  "content": "REPORT-041 опубликован в Documents feature branch.\n\nCI: 95/95 PASS. DDC REV4: 26/26 unit tests, 20/20 runtime; 8 acceptance scenarios BLOCKED.\n\n[Скачать DDC REV4](sandbox:/mnt/data/ncves-ddc-audit025/NCVES-DDC-Core-v0.2.4-FINAL-REV4.tar.gz)\n\nPR #240 оставлен Draft, без слияния. Level 4 остаётся NOT ACCEPTED: DEP-01, DEF-003/008 и независимые Oracle для 250 кейсов не закрыты.",
+  "attachment_refs": [
+    "sandbox:/mnt/data/ncves-ddc-audit025/NCVES-DDC-Core-v0.2.4-FINAL-REV4.tar.gz"
+  ],
+  "redactions": []
+}
