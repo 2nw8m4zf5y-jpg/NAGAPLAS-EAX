@@ -76,7 +76,9 @@
         "zip_entries": 833,
         "json_files": 822,
         "json_parse_errors": 0,
-        "crc": "CLEAN"
+        "crc": "CLEAN",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -114,7 +116,9 @@
         "zip_entries": 538,
         "json_files": 537,
         "json_parse_errors": 0,
-        "crc": "CLEAN"
+        "crc": "CLEAN",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -147,8 +151,10 @@
         "size_bytes": 2046348,
         "github_digest": "sha256:08bfd4539d7e5f2bd638b6cf024a7c969edab65e6fddd66b1e67c6a90e9d34f6",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "08bfd4539d7e5f2bd638b6cf024a7c969edab65e6fddd66b1e67c6a90e9d34f6",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -181,8 +187,10 @@
         "size_bytes": 1176550,
         "github_digest": "sha256:c2cc6a3bf2dd978c0b45ce1e6f1b261721d4efb62d1562a8d0961c81653442d7",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "c2cc6a3bf2dd978c0b45ce1e6f1b261721d4efb62d1562a8d0961c81653442d7",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -215,8 +223,10 @@
         "size_bytes": 1176577,
         "github_digest": "sha256:1a428898fa275557ab22caa012d07e57bbef64179a5606fa8490c30d8486a555",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "1a428898fa275557ab22caa012d07e57bbef64179a5606fa8490c30d8486a555",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -254,7 +264,9 @@
         "zip_entries": 832,
         "json_files": 821,
         "json_parse_errors": 0,
-        "crc": "CLEAN"
+        "crc": "CLEAN",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -287,8 +299,10 @@
         "size_bytes": 1176417,
         "github_digest": "sha256:eddb0dd89b8bee8308c17f194c3d717625c066c3af8a04bd13cbd0466cbc11ef",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "eddb0dd89b8bee8308c17f194c3d717625c066c3af8a04bd13cbd0466cbc11ef",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -321,8 +335,10 @@
         "size_bytes": 1176453,
         "github_digest": "sha256:efd65c457f14135b5b507d899c6074e5fa96f3cd739d27df91755bdd106914d8",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "efd65c457f14135b5b507d899c6074e5fa96f3cd739d27df91755bdd106914d8",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -355,8 +371,10 @@
         "size_bytes": 1176458,
         "github_digest": "sha256:cb42b38d2540e56309fff0ff4bdeadbe00c53c0f712c3406c0350bbda42bddce",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "cb42b38d2540e56309fff0ff4bdeadbe00c53c0f712c3406c0350bbda42bddce",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -394,7 +412,9 @@
         "zip_entries": 831,
         "json_files": 820,
         "json_parse_errors": 0,
-        "crc": "CLEAN"
+        "crc": "CLEAN",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -427,8 +447,10 @@
         "size_bytes": 147442,
         "github_digest": "sha256:d00d9e958cc342114b0910c947a0b9cec6550f476d03be6df57588017c19f619",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "d00d9e958cc342114b0910c947a0b9cec6550f476d03be6df57588017c19f619",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -466,7 +488,9 @@
         "zip_entries": 3,
         "json_files": 2,
         "json_parse_errors": 0,
-        "crc": "CLEAN"
+        "crc": "CLEAN",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -499,8 +523,10 @@
         "size_bytes": 147450,
         "github_digest": "sha256:18b7a1202ce1a8382f0fccbdd304bd8f0766bb92090a75a22456c7c79a36db88",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "18b7a1202ce1a8382f0fccbdd304bd8f0766bb92090a75a22456c7c79a36db88",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -533,8 +559,10 @@
         "size_bytes": 147453,
         "github_digest": "sha256:e78551837b2c682f0f120ce103fb3ac983c316660161d67dda26ed883140f498",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "e78551837b2c682f0f120ce103fb3ac983c316660161d67dda26ed883140f498",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -567,8 +595,10 @@
         "size_bytes": 147449,
         "github_digest": "sha256:1fbffa606ded36d2843fc1ca4302e11898dff2d175d2eadc327c8fb3eec8cd14",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "1fbffa606ded36d2843fc1ca4302e11898dff2d175d2eadc327c8fb3eec8cd14",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -601,8 +631,10 @@
         "size_bytes": 1176654,
         "github_digest": "sha256:88170a9668ad4f50419c67e403789f6f3d8cdceb6e3005b57bd434e334cf980e",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "88170a9668ad4f50419c67e403789f6f3d8cdceb6e3005b57bd434e334cf980e",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -635,8 +667,10 @@
         "size_bytes": 1176432,
         "github_digest": "sha256:2f8159ee4af23536877d83f55a27d4525e71657e3de2d3c849695c2888671a68",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "2f8159ee4af23536877d83f55a27d4525e71657e3de2d3c849695c2888671a68",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -669,8 +703,10 @@
         "size_bytes": 1176171,
         "github_digest": "sha256:cae0ca58878da41e3a6a6e19622318e0cb45d25463cf01f920e66cb5dfa42726",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "cae0ca58878da41e3a6a6e19622318e0cb45d25463cf01f920e66cb5dfa42726",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -703,8 +739,10 @@
         "size_bytes": 1176228,
         "github_digest": "sha256:7a3167697bb7a242a9b24497670460447b80aca73dd6ebeb94ffd804995a0712",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "7a3167697bb7a242a9b24497670460447b80aca73dd6ebeb94ffd804995a0712",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -737,8 +775,10 @@
         "size_bytes": 147461,
         "github_digest": "sha256:1c013ba53de1587b9868dc386de271c9c297b74babbbc8cfb6001d9f486f1f91",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "1c013ba53de1587b9868dc386de271c9c297b74babbbc8cfb6001d9f486f1f91",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -771,8 +811,10 @@
         "size_bytes": 147456,
         "github_digest": "sha256:d66a36b17db4797a7865b0f9ab90feb197121b963bbcd8a850ce6e815898fe94",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "d66a36b17db4797a7865b0f9ab90feb197121b963bbcd8a850ce6e815898fe94",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -805,8 +847,10 @@
         "size_bytes": 147447,
         "github_digest": "sha256:b601f92a678af0c34a6bc2e418be43822e435ceb4e1d9dfaebea0b5a4642a4cc",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "b601f92a678af0c34a6bc2e418be43822e435ceb4e1d9dfaebea0b5a4642a4cc",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -839,8 +883,10 @@
         "size_bytes": 147449,
         "github_digest": "sha256:20fbf5b0286243760a81fc783a1ac70c7420dc1ee9506475cc64f1708f34df78",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "20fbf5b0286243760a81fc783a1ac70c7420dc1ee9506475cc64f1708f34df78",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -873,8 +919,10 @@
         "size_bytes": 147449,
         "github_digest": "sha256:f4da8c3634179a21fff5934084b454c0385043071fc69305847390f2a8d2f53c",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "f4da8c3634179a21fff5934084b454c0385043071fc69305847390f2a8d2f53c",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -907,8 +955,10 @@
         "size_bytes": 2434,
         "github_digest": "sha256:e3788d572a46be04bab87aa3c837e2ca9595cbfb84961315609e7e34eb3092bd",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "e3788d572a46be04bab87aa3c837e2ca9595cbfb84961315609e7e34eb3092bd",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -941,8 +991,10 @@
         "size_bytes": 147405,
         "github_digest": "sha256:1acb31cfc8641dac2a442e17e6a3c505be2718f0f88d5cf8b50ec51f8607e3c9",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "1acb31cfc8641dac2a442e17e6a3c505be2718f0f88d5cf8b50ec51f8607e3c9",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -975,8 +1027,10 @@
         "size_bytes": 147425,
         "github_digest": "sha256:1b2a7951a5c74968b50862be26d43091f8bbedfb594a47d7f0753b8b1ec8404c",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "1b2a7951a5c74968b50862be26d43091f8bbedfb594a47d7f0753b8b1ec8404c",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -1009,8 +1063,10 @@
         "size_bytes": 147420,
         "github_digest": "sha256:47effdf012481fa7e5fa39bbabe60f44e87b58d68ac0f05c8210a4ef061ac49b",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "47effdf012481fa7e5fa39bbabe60f44e87b58d68ac0f05c8210a4ef061ac49b",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -1043,8 +1099,10 @@
         "size_bytes": 147418,
         "github_digest": "sha256:65f6da7d7fad969d4d1d754b6c10a31c6bf69dd09849235c9f8df664bd67596f",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "65f6da7d7fad969d4d1d754b6c10a31c6bf69dd09849235c9f8df664bd67596f",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -1077,8 +1135,10 @@
         "size_bytes": 147412,
         "github_digest": "sha256:a443f4887eee2f5f9aa6395487ed2de967fb673a91592ef34ba22f1c934940a6",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "a443f4887eee2f5f9aa6395487ed2de967fb673a91592ef34ba22f1c934940a6",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -1111,8 +1171,10 @@
         "size_bytes": 147421,
         "github_digest": "sha256:9db11d5e7e0a176cc23267e5cb02ff80f0892c498c8da24fc059667bbcd2b0bf",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "9db11d5e7e0a176cc23267e5cb02ff80f0892c498c8da24fc059667bbcd2b0bf",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -1145,8 +1207,10 @@
         "size_bytes": 147420,
         "github_digest": "sha256:7597300e54fd6a8a8448da52493a7e72cf4cf799b9e85b8447e725c95f1c25fe",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "7597300e54fd6a8a8448da52493a7e72cf4cf799b9e85b8447e725c95f1c25fe",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -1179,8 +1243,10 @@
         "size_bytes": 147420,
         "github_digest": "sha256:8da4e92f6fd379051876c4caa8eca3f3e716035ca1a5f265df333e584493812a",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "8da4e92f6fd379051876c4caa8eca3f3e716035ca1a5f265df333e584493812a",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -1213,8 +1279,10 @@
         "size_bytes": 147408,
         "github_digest": "sha256:a71ee6a29dfaa6a7c39cb9939137ac860a21e788c93accd42f8d3bd32be1f4dd",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "a71ee6a29dfaa6a7c39cb9939137ac860a21e788c93accd42f8d3bd32be1f4dd",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -1247,8 +1315,10 @@
         "size_bytes": 147460,
         "github_digest": "sha256:9b6b339c290da2c511acaabc5154cf4d6715c60441eddd8ca981bdfaaf986216",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "9b6b339c290da2c511acaabc5154cf4d6715c60441eddd8ca981bdfaaf986216",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -1281,8 +1351,10 @@
         "size_bytes": 147417,
         "github_digest": "sha256:9e0b5237cc8d5b94864080bad13de2350e17642cf57c77d6f50aeeb845128990",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "9e0b5237cc8d5b94864080bad13de2350e17642cf57c77d6f50aeeb845128990",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -1315,8 +1387,10 @@
         "size_bytes": 2434,
         "github_digest": "sha256:4b5f8a1be5401f77e223ede825ee6ba2cc5826aa6794f3c087d647d47a5f2856",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "4b5f8a1be5401f77e223ede825ee6ba2cc5826aa6794f3c087d647d47a5f2856",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -1349,8 +1423,10 @@
         "size_bytes": 2434,
         "github_digest": "sha256:ef05dacfeedccc104a61ec75b96c330e8b06915a3af070a41f976b1e3c16c576",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "ef05dacfeedccc104a61ec75b96c330e8b06915a3af070a41f976b1e3c16c576",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -1370,8 +1446,10 @@
         "size_bytes": 2434,
         "github_digest": "sha256:9e9b6fb0f500eda94965d7efdbc680ad9c9ec97cca03507798ccf60d879e8e2d",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "9e9b6fb0f500eda94965d7efdbc680ad9c9ec97cca03507798ccf60d879e8e2d",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -1404,8 +1482,10 @@
         "size_bytes": 2434,
         "github_digest": "sha256:60a21e9d5a5ee4861d8e33401078add99c0b048e22169ba27740c5082544bd47",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "60a21e9d5a5ee4861d8e33401078add99c0b048e22169ba27740c5082544bd47",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -1438,8 +1518,10 @@
         "size_bytes": 2434,
         "github_digest": "sha256:9041cb672ef9a3bd6fc88b872f6d2a21701a3700735ad24cb240cc4bee14419e",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "9041cb672ef9a3bd6fc88b872f6d2a21701a3700735ad24cb240cc4bee14419e",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     },
@@ -1472,10 +1554,24 @@
         "size_bytes": 2434,
         "github_digest": "sha256:2603f75590c600935f5d5a6abf42f473c4d61137d9a61fbd6572b897a7c180b7",
         "expired": false,
-        "downloaded": false,
-        "recomputed_sha256": null
+        "downloaded": true,
+        "recomputed_sha256": "2603f75590c600935f5d5a6abf42f473c4d61137d9a61fbd6572b897a7c180b7",
+        "byte_verification": "VERIFIED",
+        "zip_crc": "PASS"
       },
       "analysis_job_expected": null
     }
-  ]
+  ],
+  "phase0_artifact_byte_verification": {
+    "status": "VERIFIED",
+    "artifacts_total": 42,
+    "downloaded": 42,
+    "sha256_matches": 42,
+    "zip_crc_pass": 42,
+    "zip_entries_total": 8779,
+    "json_files_parsed": 8704,
+    "json_parse_errors": 0,
+    "method": "GitHub artifact download; SHA-256 recomputed from actual ZIP bytes; compared to exact artifact digest metadata; ZIP CRC tested; every .json member parsed",
+    "verified_at": "2026-12-23"
+  }
 }
