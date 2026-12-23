@@ -2826,7 +2826,7 @@
     "ncves/roadmap-rev03/test_remaining_sut_call_capture.py": "ca43f720b8d37d4967334eca3f80dfcb399db96e",
     "ncves/roadmap-rev03/test_l4_multivector_supplemental.py": "41a8c15bc9500ff8a485bc258f9b501b2168d1f0",
     "ncves/roadmap-rev03/l4_reference_oracle.py": "07c51da3cfaeda5ffe50d8f5444afd68e176082e",
-    "ncves/roadmap-rev03/test_250_case_forensic_matrix.py": "7d42eaa08cafa05858927a99a3b1e78f7a50df34"
+    "ncves/roadmap-rev03/test_250_case_forensic_matrix.py": "9f7199be57366aa7712a816341f507bc430349cd"
   },
   "execution_configuration_source_pins": {
     "ncves/roadmap-rev03/sources/SRC-NCVES-REV03-REV0.3.3.md": "8744b28b6f9d0a246e82a2b40c255fb685d7ab6a",

@@ -21,7 +21,7 @@ class ForensicMatrixTests(unittest.TestCase):
             "source_bindings":[],"expected_output":"expected","pass_oracle":"pass","fail_oracle":"fail",
             "blocked_condition":"blocked","assumptions":[]
         }]}
-        self.manifest = {"revision":"4.30","bindings":[{
+        self.manifest = {"revision":"4.32","bindings":[{
             "test_id":"CASE-001","adapter":{"module":"adapters.example","callable":"observe"},
             "oracle":None,"execution_class":"SUT_EXECUTED","execution_scope":None
         }]}
@@ -51,7 +51,7 @@ class ForensicMatrixTests(unittest.TestCase):
         self.evidence_path.write_text(json.dumps(self.evidence),encoding="utf-8")
         self.report={"register_blob_sha":self.authority["register_blob_sha"],
             "adapter_manifest_blob_sha":self.authority["adapter_manifest_blob_sha"],
-            "fixture_authority_manifest_sha256":self.authority_sha,"register_revision":"0.3.2",
+            "fixture_authority_manifest_sha256":self.authority_sha,"register_revision":"0.3.2","test_count":1,
             "execution_context":{"repository":"2nw8m4zf5y-jpg/NAGAPLAS-EAX","ref":"refs/heads/test",
                 "commit_sha":self.commit,"host_run_id":"123","run_attempt":"1"},
             "results":[{"test_id":"CASE-001","functional_execution":"EXECUTED",
