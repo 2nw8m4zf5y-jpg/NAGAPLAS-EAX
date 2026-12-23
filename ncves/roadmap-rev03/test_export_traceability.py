@@ -10,6 +10,9 @@ class LosslessTraceabilityExportTests(unittest.TestCase):
   cls.manifest_raw=(cls.root/"NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v2.6.json").read_bytes()
   cls.register=json.loads(cls.register_raw.decode("utf-8"))
   cls.export=exporter.build_export(cls.register_raw,cls.manifest_raw)
+  cls.output_dir=cls.root/"generated-preflight"/"traceability-export"
+  cls.hashes=exporter.write_exports(cls.export,cls.output_dir/"NCVES_REV03_LOSSLESS_TRACEABILITY_250_v1.0.json",cls.output_dir/"NCVES_REV03_LOSSLESS_TRACEABILITY_250_v1.0.csv")
+  print("NCVES_LOSSLESS_TRACEABILITY_EXPORT "+json.dumps({"json_path":str(cls.output_dir/"NCVES_REV03_LOSSLESS_TRACEABILITY_250_v1.0.json"),"csv_path":str(cls.output_dir/"NCVES_REV03_LOSSLESS_TRACEABILITY_250_v1.0.csv"),**cls.hashes}))
 
  def test_export_contains_250_unique_register_and_manifest_cases(self):
   self.assertEqual(len(self.export["cases"]),250)
@@ -28,6 +31,12 @@ class LosslessTraceabilityExportTests(unittest.TestCase):
 
  def test_json_round_trip_preserves_full_objects(self):
   self.assertEqual(json.loads(exporter.render_json(self.export)),self.export)
+
+ def test_ci_export_files_are_written_and_read_back(self):
+  self.assertTrue((self.output_dir/"NCVES_REV03_LOSSLESS_TRACEABILITY_250_v1.0.json").is_file())
+  self.assertTrue((self.output_dir/"NCVES_REV03_LOSSLESS_TRACEABILITY_250_v1.0.csv").is_file())
+  self.assertEqual(self.hashes["json_sha256"],__import__("hashlib").sha256((self.output_dir/"NCVES_REV03_LOSSLESS_TRACEABILITY_250_v1.0.json").read_bytes()).hexdigest())
+  self.assertEqual(self.hashes["csv_sha256"],__import__("hashlib").sha256((self.output_dir/"NCVES_REV03_LOSSLESS_TRACEABILITY_250_v1.0.csv").read_bytes()).hexdigest())
 
  def test_wrong_register_bytes_fail_exact_blob_pin(self):
   with self.assertRaisesRegex(ValueError,"Frozen Register blob mismatch"): exporter.build_export(self.register_raw+b" ",self.manifest_raw)

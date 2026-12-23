@@ -50,18 +50,26 @@ def parse_csv_round_trip(csv_text:str)->list[dict[str,Any]]:
   rows.append({"test_id":row["test_id"],"register_record":record,"manifest_binding":binding})
  return rows
 
+def write_exports(export:dict[str,Any],json_output:str|Path,csv_output:str|Path)->dict[str,str]:
+ jp=Path(json_output); cp=Path(csv_output)
+ jp.parent.mkdir(parents=True,exist_ok=True); cp.parent.mkdir(parents=True,exist_ok=True)
+ jd=render_json(export).encode("utf-8"); cd=render_csv(export).encode("utf-8")
+ jp.write_bytes(jd); cp.write_bytes(cd)
+ if jp.read_bytes()!=jd or cp.read_bytes()!=cd: raise IOError("Traceability export read-back mismatch")
+ restored=parse_csv_round_trip(cp.read_text(encoding="utf-8"))
+ if restored!=export["cases"]: raise AssertionError("CSV round-trip differs from full source objects")
+ if json.loads(jp.read_text(encoding="utf-8"))!=export: raise AssertionError("JSON read-back differs from full source object")
+ return {"json_sha256":hashlib.sha256(jd).hexdigest(),"csv_sha256":hashlib.sha256(cd).hexdigest()}
+
+
 def main()->int:
  parser=argparse.ArgumentParser(description="Create a lossless, SHA-pinned NCVES 250-case traceability export.")
  parser.add_argument("--register",required=True); parser.add_argument("--manifest",required=True)
  parser.add_argument("--json-output",required=True); parser.add_argument("--csv-output",required=True)
  args=parser.parse_args(); export=build_export(Path(args.register).read_bytes(),Path(args.manifest).read_bytes())
- jp=Path(args.json_output); cp=Path(args.csv_output); jp.parent.mkdir(parents=True,exist_ok=True); cp.parent.mkdir(parents=True,exist_ok=True)
- jd=render_json(export).encode("utf-8"); cd=render_csv(export).encode("utf-8"); jp.write_bytes(jd); cp.write_bytes(cd)
- if jp.read_bytes()!=jd or cp.read_bytes()!=cd: raise IOError("Traceability export read-back mismatch")
- if parse_csv_round_trip(cp.read_text(encoding="utf-8"))!=export["cases"]: raise AssertionError("CSV round-trip differs from full source objects")
+ hashes=write_exports(export,args.json_output,args.csv_output)
  print(json.dumps({"case_count":len(export["cases"]),"source_bindings_total":export["summary"]["source_bindings_total"],
-  "source_locators_present":export["summary"]["source_locators_present"],"json_sha256":hashlib.sha256(jd).hexdigest(),
-  "csv_sha256":hashlib.sha256(cd).hexdigest()},indent=2))
+  "source_locators_present":export["summary"]["source_locators_present"],**hashes},indent=2))
  return 0
 
 if __name__=="__main__": raise SystemExit(main())
