@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261223-ncves-engineer-assistant-0455",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261223-ncves-level4-master-engineering-0449",
+  "sequence": 455,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-23T08:55:11.936Z",
+  "previous_record_id": "rec-20261223-ncves-engineer-assistant-0454",
+  "previous_record_blob_sha": "62c4cd0af0ebd2a936ae4912c6e8a21a112ec2f7",
+  "content_format": "text/markdown",
+  "content": "EAX transcript archive: ARCHIVED / VERIFIED. Records 449–454 were appended to conversation-archive/bootstrap and read back with exact content and predecessor-chain verification. Archive commit: 782f228ea0a44f5ce2034207467f7872471be911."
+}
