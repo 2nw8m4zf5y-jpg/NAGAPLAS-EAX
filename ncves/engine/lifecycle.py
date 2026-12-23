@@ -20,7 +20,7 @@ def _exclusive_store_lock(store: Path) -> Iterator[None]:
    import msvcrt
    lock_file.seek(0, os.SEEK_END)
    if lock_file.tell() == 0:
-    lock_file.write(b"\\0")
+    lock_file.write(b"\0")
     lock_file.flush()
    lock_file.seek(0)
    msvcrt.locking(lock_file.fileno(), msvcrt.LK_LOCK, 1)
@@ -162,7 +162,7 @@ def append_finding_event(store_path:str|Path,event:dict[str,Any],evidence_bytes:
    core={"event_id":event["event_id"],"test_id":expected_test_id,"finding_id":event.get("finding_id"),"sequence":current["event_count"]+1,"initial_state":initial_state,"from_state":from_state,"to_state":to_state,"actor":actor,"source_blob_sha":expected_source_blob_sha,"evidence_path":evidence_path_text,"evidence_sha256":evidence_sha,"evidence_class":evidence_class,"test_harness":test_harness,"scenario_variant":event.get("scenario_variant"),"previous_event_hash":current.get("last_event_hash")}
    record={**core,"event_hash":_sha256(_canonical(core))}
    with store.open("ab") as handle:
-    handle.write(_canonical(record)+b"\\n"); handle.flush(); os.fsync(handle.fileno())
+    handle.write(_canonical(record)+b"\n"); handle.flush(); os.fsync(handle.fileno())
    readback=replay_finding_events(store,expected_test_id,expected_source_blob_sha,initial_state)
    if readback.get("decision")!="PASS" or readback.get("current_state")!=to_state: return {"decision":"FAIL","reason":"append-only event read-back failed","readback":readback}
    return {"decision":"PASS","event_hash":record["event_hash"],"event_count":readback["event_count"],"current_state":readback["current_state"],"readback_verified":True,"store_sha256":readback["store_sha256"],"evidence_sha256":evidence_sha,"evidence_class":evidence_class,"test_harness":test_harness}
