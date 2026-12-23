@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261223-ncves-ddc-assistant-0421",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261223-ncves-data-driven-core-spec-003",
+  "sequence": 421,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-23T03:03:41.083Z",
+  "previous_record_id": "rec-20261223-ncves-ddc-owner-0420",
+  "previous_record_blob_sha": "d4c7beeccc049715252c72213974ef5ea236d03c",
+  "content_format": "text/markdown",
+  "content": "Готово. Создал отдельную исследовательскую ветку:\n\n`research/ncves-data-driven-core-v0.1-20261223`\n\n**Базовый SHA:** `2fa3f03f1caade645a657dee930ca90507c3366a` (PR #214).  \n**Текущий SHA спецификации:** `3cecd89cad332c548fb2b87dea0615db2f94af63`.\n\n[Открыть спецификацию Data-Driven Core v0.1](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/blob/research/ncves-data-driven-core-v0.1-20261223/ncves/architecture/data-driven-core-v0.1/README.md)\n\nВетка содержит:\n- архитектурную спецификацию и lifecycle;\n- 8 JSON Schema: CaseSpec, RunContext, FixtureSnapshot, Observation, OracleResult, EvidenceEvent, общие определения и схема acceptance suite;\n- типизированные интерфейсы адаптера, Oracle, Evidence Store и Authority Verifier в `interfaces/ports.pyi`;\n- 22 конечных acceptance-сценария с идентификаторами DDC-001…DDC-022.\n\n**Проверки артефакта:** все 9 JSON-файлов успешно разобраны; проверены 31 локальная ссылка схем и уникальность/структура всех 22 тестов. Полная Draft 2020-12 metaschema-валидация и поведенческий прогон acceptance tests пока не выполнялись. В наборе явно указан статус `SPECIFICATION_ONLY_NOT_EXECUTED`.\n\nКод Runner и адаптеров не менял. PR #214 не изменял, PR не открывал, merge не выполнял. `main`, NCGS и frozen Master Test Register не затронуты. Спецификация остаётся DRAFT / NOT APPROVED и не разрешает рефакторинг."
+}

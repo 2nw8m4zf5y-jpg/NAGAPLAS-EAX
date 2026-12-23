@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261223-ncves-ddc-owner-0420",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261223-ncves-data-driven-core-spec-003",
+  "sequence": 420,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-23T03:03:41.083Z",
+  "previous_record_id": "rec-20261223-ncves-data-driven-assistant-0419",
+  "previous_record_blob_sha": "147da13f972ade3d22474cad0797ab446ffc5e1f",
+  "content_format": "text/markdown",
+  "content": "Следующий безопасный артефакт — отдельная архитектурная спецификация Data-Driven Core v0.1 с JSON Schema, интерфейсами и конечными acceptance tests."
+}
