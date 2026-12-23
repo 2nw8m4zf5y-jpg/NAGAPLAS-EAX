@@ -1,0 +1,64 @@
+name: NCVES DDC v0.2 Specification Validation
+
+on:
+  push:
+    branches:
+      - research/ncves-data-driven-core-v0.2-20261223
+    paths:
+      - "ncves/architecture/data-driven-core-v0.2/**"
+      - ".github/workflows/ncves-ddc-v02-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ncves-ddc-v02-validation-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: DDC v0.2 committed-byte validator
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact pushed revision
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned validator dependency
+        run: python -m pip install --disable-pip-version-check -r ncves/architecture/data-driven-core-v0.2/validation/requirements.txt
+
+      - name: Record exact validation inputs
+        run: |
+          mkdir -p validation-evidence
+          {
+            echo "repository=${GITHUB_REPOSITORY}"
+            echo "ref=${GITHUB_REF}"
+            echo "commit=${GITHUB_SHA}"
+            python --version
+            python -m pip freeze
+            sha256sum ncves/architecture/data-driven-core-v0.2/validation/run_validation.py
+            sha256sum ncves/architecture/data-driven-core-v0.2/validation/fixtures.json
+            sha256sum ncves/architecture/data-driven-core-v0.2/validation/requirements.txt
+          } | tee validation-evidence/environment.txt
+
+      - name: Execute committed v0.2 validator
+        run: |
+          set -o pipefail
+          python ncves/architecture/data-driven-core-v0.2/validation/run_validation.py 2>&1 | tee validation-evidence/validator.log
+
+      - name: Upload exact-SHA validation evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ncves-ddc-v02-validation-${{ github.sha }}
+          path: validation-evidence/
+          if-no-files-found: warn
+          retention-days: 30
