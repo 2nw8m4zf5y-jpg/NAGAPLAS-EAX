@@ -33,8 +33,10 @@
     "preflight_runs": 42,
     "artifacts_found": 42,
     "expired": 0,
-    "downloaded_and_recomputed": 5,
-    "github_digest_recomputed_matches": 5
+    "downloaded_and_recomputed": 42,
+    "github_digest_recomputed_matches": 42,
+    "summary_reconciled_at": "2026-12-23",
+    "summary_reconciliation_note": "Corrected stale checkpoint counters from 5 to 42 after all remaining 37 artifacts were downloaded and all 42 actual ZIP byte digests, CRCs and JSON members were independently rechecked."
   },
   "notes": [
     "GigaChat workflow analyze job has an explicit github.event_name != 'pull_request' guard; all 41 GigaChat runs are pull_request events, so the analysis job is skipped by construction.",
