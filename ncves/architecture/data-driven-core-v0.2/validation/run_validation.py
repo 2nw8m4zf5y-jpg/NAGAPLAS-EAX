@@ -175,9 +175,10 @@ def validate_legacy_fixtures(data):
             if "raw_json" in f:
                 try:
                     json.loads(f["raw_json"], object_pairs_hook=unique_pairs)
-                    ok = False
+                    duplicate = False
                 except ValueError:
-                    ok = True
+                    duplicate = True
+                return duplicate if not positive else not duplicate
             else:
                 ok = f["key"] == f["test"]["id"]
         elif rule == "V-04":
