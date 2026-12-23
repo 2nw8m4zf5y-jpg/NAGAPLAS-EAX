@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-037",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-L4-PHASE0-CONT-20261223-02",
+  "sequence": 37,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-23T15:25:44.054Z",
+  "previous_record_id": "EAX-NCVES-036",
+  "previous_record_blob_sha": "367b177754d26d53b11cd65ee2a789e79aa34d23",
+  "content_format": "text/markdown",
+  "content": "```text\nПродолжил PHASE 0. Продукт, NCGS, Frozen Register и main не изменялись.\n\nПодтверждено:\n- PR #226: 83 запуска. 42 preflight: 2 успешных, 40 неуспешных; 41 GigaChat workflow.\n- Все 41 GigaChat-запуск были pull_request. Условие workflow пропускает analyze для PR. Фактических GigaChat-анализов: 0/41. Зелёный CI подтверждает только синтаксис и регрессионные тесты.\n- 40 preflight-сбоев: 28 regression, 10 SUT-observation, 2 Level-2.\n- Run #553 исправлен: 250/250 case replay PASS, но общий Level-2 FAIL из-за несовпадения агрегированных execution-class totals. Ошибочная атрибуция в REPORT-047 исправлена новым отчётом.\n- Артефакты: 42/42 индексированы; 5 скачаны и перепроверены по SHA-256; 37 ещё не скачаны.\n- Source pins: 96/96 уникальных файлов Git blob проверены, SHA-256 вычислен.\n- Run #581: 250/250 evidence и fixture hashes совпали; независимых семантических вердиктов 0/250.\n\nСохранено:\n- EAX: research/ncves-phase0-baseline-20261223, commit 80c8d2faaddd83ade7adaa262c22685e9fad2589. Добавлены полный индекс 83 запусков/42 артефактов и разбор PR #226.\n- Documents: NCVES-REPORT-048, blob d52170fab11179dff358b32b391a04462217b51d; commit публикации 6be10082f162381fa124483e02aa7d19ce33b1f0. Полный RECEIVING ROLE PROMPT включён; RDX handoff проверен. INDEX и LATEST перечитаны.\n\nВердикт: PHASE 0 IN PROGRESS. PHASE 1 не открывать. Level 4 NOT ACCEPTED; Level 5 CLOSED.\n\nОсталось: проверить 37 артефактов, получить независимый аудит, доказать product-owned DEP-01 persistence/reload, разрешить trust-root блокер и разобраться с противоречием счётчиков v4.32. Защита Documents main остаётся UNKNOWN.\n```"
+}

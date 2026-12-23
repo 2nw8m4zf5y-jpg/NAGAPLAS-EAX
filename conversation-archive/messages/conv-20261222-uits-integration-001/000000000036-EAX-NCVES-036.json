@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-036",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-L4-PHASE0-CONT-20261223-02",
+  "sequence": 36,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-23T15:25:44.054Z",
+  "previous_record_id": "EAX-NCVES-035",
+  "previous_record_blob_sha": "846c156ab33d861bb2d7c5cd7ed2b885bf544c97",
+  "content_format": "text/markdown",
+  "content": "Продолжай мандат!"
+}
