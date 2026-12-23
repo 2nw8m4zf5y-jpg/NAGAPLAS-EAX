@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261223-ncves-engineer-assistant-0462",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261223-ncves-level4-master-mandate-0456",
+  "sequence": 462,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-23T10:48:24Z",
+  "previous_record_id": "rec-20261223-ncves-engineer-assistant-0461",
+  "previous_record_blob_sha": "12b377c5dc0b8298913395db92e0eccb924ce3be",
+  "content_format": "text/markdown",
+  "content": "```text\nEAX CONVERSATION ARCHIVE: ARCHIVED / VERIFIED\n\nRepository: 2nw8m4zf5y-jpg/NAGAPLAS-EAX\nBranch: conversation-archive/bootstrap\nConversation ID: conv-20261216-engineer-activate-8c31d7f2\nRecords: 456–461\nArchive commit: 6b22fafa422de57949e8e69f048d7b6247e06360\n\nRead-back verification:\n- All six records fetched from the archive branch.\n- Record blob SHAs matched the create_blob results.\n- Sequence numbers 456–461 verified.\n- Predecessor record IDs and blob SHAs verified.\n- Full content lengths and required schema fields verified.\n```"
+}
