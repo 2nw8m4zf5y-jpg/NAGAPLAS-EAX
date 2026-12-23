@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261223-ncgs-roadmap-assistant-0431",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261223-ncgs-roadmap-001",
+  "sequence": 431,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-23T03:43:28.778Z",
+  "previous_record_id": "rec-20261223-ncgs-roadmap-owner-0430",
+  "previous_record_blob_sha": "7352460df3d69a94b766636e7b37898992c15133",
+  "content_format": "text/markdown",
+  "content": "Готово. Создал отдельную дорожную карту завершения и ратификации NCGS.\n\n**Файл:** `дорожные карты контрактов/NCGS_Contract_Roadmap_Rev0.1.md`\n\n[Открыть дорожную карту на GitHub](https://github.com/2nw8m4zf5y-jpg/Documents/blob/roadmaps/ncgs-contract-roadmap-20261223/%D0%B4%D0%BE%D1%80%D0%BE%D0%B6%D0%BD%D1%8B%D0%B5%20%D0%BA%D0%B0%D1%80%D1%82%D1%8B%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%D0%BE%D0%B2/NCGS_Contract_Roadmap_Rev0.1.md)\n\n**Что заложено в дорожную карту:**\n- Зафиксирована текущая основа NCGS Rev0.3.2, blob `2eab2b84e087d60aba96e736aa000d7ae119d95d`.\n- Определена целевая версия NCGS Rev1.0.0 как первая полностью проверенная и утверждённая стабильная версия, а не «последняя навсегда».\n- Разбита работа на 11 последовательных фаз: от сверки источников и требований до независимого аудита, решения владельца и активации.\n- Все 22 критерия NCGS-AC-001…022 сохранены и распределены по фазам с требованиями к доказательствам.\n- Отдельно учтены реестр контрактов, метаданные, граф зависимостей, жизненный цикл, хеширование, доказательства, отзыв доказательств, делегирование, AI-attestation, пилотные контракты и CI.\n- Зафиксированы расхождение канонических путей и отсутствие metadata/event-файлов в проверенном дереве `main`.\n- Исключение AC-018 из Rev0.2.0 не переносится автоматически на Rev0.3.2 или Rev1.0.0.\n\n**Результат Git:**\n- Ветка: `roadmaps/ncgs-contract-roadmap-20261223`\n- Commit: `bbe24e14eb02e729a2ec1759ae851487fc888851`\n- Blob файла: `8007fb40a02511ede4f7982f754ce5b2814bdcb6`\n- Файл повторно прочитан из GitHub; blob совпал.\n- Полное дерево ветки проверено: 16 записей, без усечения; исходные файлы и NCVES roadmap-кандидаты сохранены.\n\n**Статус:** `DRAFT / PROPOSED / NOT APPROVED`. NCGS Rev0.3.2 не изменялся, `main` не изменялся, слияние и независимый аудит не выполнялись. Утверждение и активация NCGS пока не доказаны: в проверенном дереве `main` отсутствуют указанные в §27 metadata sidecar и lifecycle events, а исходные 22 критерия отмечены как `NOT EXECUTED`.\n\nЭто готовый кандидат дорожной карты, но не утверждение самого NCGS."
+}

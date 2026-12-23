@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261223-ncgs-roadmap-owner-0430",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261223-ncgs-roadmap-001",
+  "sequence": 430,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-23T03:43:28.778Z",
+  "previous_record_id": "rec-20261223-ncves-ddc-assistant-0429",
+  "previous_record_blob_sha": "1846dfab4021f85502ec63bd9c5b8b51d603f62a",
+  "content_format": "text/markdown",
+  "content": "Создай канонический файл дорожной карты в папке дорожных карт, для ncgs, только учитывай нынешнюю версию, и каким должен быть финальная версия ncgs,"
+}
