@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261223-engineer-remediation-archive-status-0030",
+  "conversation_id": "conv-20261219-auditor-activation-8e41c6b2",
+  "turn_id": "turn-20261223-engineer-remediation-060",
+  "sequence": 30,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-23T20:45:12.192Z",
+  "previous_record_id": "rec-20261223-engineer-remediation-assistant-0029",
+  "previous_record_blob_sha": "d444d6be1906c9559ef62c99d2e68042c2477033",
+  "content_format": "text/markdown",
+  "content": "```text\nEAX ARCHIVE: ARCHIVED / VERIFIED\nConversation ID: conv-20261219-auditor-activation-8e41c6b2\nRecords: sequence 028 (owner) and 029 (engineer).\nBranch: conversation-archive/bootstrap\nCurrent branch head: 6f8ee357c5cecc42923919b3407653901e5a572b\nCapture fidelity: HOST-SUPPLIED TEXT ONLY.\n```"
+}
