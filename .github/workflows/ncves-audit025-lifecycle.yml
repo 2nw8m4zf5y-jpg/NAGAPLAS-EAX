@@ -54,9 +54,13 @@ jobs:
           echo "Downloaded Run 559 artifact SHA:"
           sha256sum /tmp/ncves-run559.zip
       - name: Generate exact-SHA Level-4 status projection
+        id: generate_projection
         run: |
           PYTHONPATH=. python - <<'PY'
-          import importlib.util, json
+          import hashlib
+          import importlib.util
+          import json
+          import os
           from pathlib import Path
           spec = importlib.util.spec_from_file_location(
               "ncves_status_projection", "ncves/roadmap-rev03/status_projection.py")
@@ -72,7 +76,44 @@ jobs:
               expected_case_count=250,
               reported_artifact_file_count=829,
           )
-          Path("/tmp/NCVES_REV03_LEVEL4_STATUS_PROJECTION_v0.1.json").write_text(
-              json.dumps(projection, sort_keys=True, indent=2) + "\\n", encoding="utf-8")
+          projection["projection_execution"] = {
+              "repository": os.environ["GITHUB_REPOSITORY"],
+              "commit_sha": os.environ["GITHUB_SHA"],
+              "workflow": os.environ["GITHUB_WORKFLOW"],
+              "workflow_run_id": os.environ["GITHUB_RUN_ID"],
+              "workflow_run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "ref": os.environ["GITHUB_REF"],
+          }
+          output = Path("/tmp/NCVES_REV03_LEVEL4_STATUS_PROJECTION_v0.1.json")
+          payload = (json.dumps(projection, sort_keys=True, indent=2) + "\\n").encode("utf-8")
+          output.write_bytes(payload)
+          projection_sha = hashlib.sha256(payload).hexdigest()
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as handle:
+              handle.write("projection_sha=" + projection_sha + "\\n")
+          print("PROJECTION_SHA256=" + projection_sha)
           print(json.dumps(projection, sort_keys=True, indent=2))
           PY
+      - name: Upload evidence-derived Level-4 status projection
+        id: upload_projection
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ncves-level4-status-projection-${{ github.sha }}
+          path: /tmp/NCVES_REV03_LEVEL4_STATUS_PROJECTION_v0.1.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Record status projection provenance
+        env:
+          PROJECTION_SHA: ${{ steps.generate_projection.outputs.projection_sha }}
+          ARTIFACT_ID: ${{ steps.upload_projection.outputs.artifact-id }}
+          ARTIFACT_URL: ${{ steps.upload_projection.outputs.artifact-url }}
+          ARTIFACT_DIGEST: ${{ steps.upload_projection.outputs.artifact-digest }}
+        run: |
+          {
+            echo "## Level-4 status projection"
+            echo "- Projection SHA-256: $PROJECTION_SHA"
+            echo "- Projection artifact ID: $ARTIFACT_ID"
+            echo "- Projection artifact URL: $ARTIFACT_URL"
+            echo "- Uploaded artifact SHA-256: $ARTIFACT_DIGEST"
+            echo "- Source code SHA: $GITHUB_SHA"
+            echo "- Workflow run: $GITHUB_RUN_ID"
+          } >> "$GITHUB_STEP_SUMMARY"

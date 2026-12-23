@@ -32,7 +32,7 @@ class StatusProjectionTests(unittest.TestCase):
         fixtures = {}
         tests = []
         results = []
-        for i in range(2):
+        for i in range(3):
             test_id = f"TEST-{i+1:03d}"
             evidence_path = f"ncves/roadmap-rev03/generated-preflight/functional-evidence/{test_id}.json"
             fixture_path = f"fixtures/concrete/{test_id}.json"
@@ -45,19 +45,23 @@ class StatusProjectionTests(unittest.TestCase):
             tests.append({
                 "test_id": test_id, "requirement_id": f"REQ-{i+1}",
                 "evidence_path": evidence_path, "evidence_sha256": digest,
+                "execution_class": "SUT_EXECUTED",
+                "execution_scope": None,
+                "functional_disposition": "BLOCKED" if i == 2 else "EXECUTED_PENDING_INDEPENDENT_ORACLE",
                 "fixture_reference": fixture_path, "fixture_file_sha256": fixture_digest,
-                "oracle_status": "NOT_REGISTERED",
+                "oracle_status": "ENGINEERING_REFERENCE_EXECUTED" if i == 2 else "NOT_REGISTERED",
             })
             results.append({
                 "test_id": test_id, "execution_class": "SUT_EXECUTED",
-                "disposition": "EXECUTED_PENDING_INDEPENDENT_ORACLE",
+                "disposition": "BLOCKED" if i == 2 else "EXECUTED_PENDING_INDEPENDENT_ORACLE",
                 "execution_scope": None, "evidence_sha256": digest,
+                "oracle_status": "ENGINEERING_REFERENCE_EXECUTED" if i == 2 else "NOT_REGISTERED",
             })
         fixture_manifest = {
             "adapter_manifest_blob_sha": manifest_sha,
             "register_blob_sha": register_sha,
             "adapter_manifest_revision": "4.30",
-            "fixture_count": 2,
+            "fixture_count": 3,
         }
         fixture_manifest_bytes = canonical(fixture_manifest)
         fixture_manifest_sha = hashlib.sha256(fixture_manifest_bytes).hexdigest()
@@ -68,20 +72,20 @@ class StatusProjectionTests(unittest.TestCase):
                 "commit_sha": source_sha, "host_run_id": host_run,
                 "run_id": "runner-run-001", "runner_id": "TEST-RUNNER",
             },
-            "execution_class_counts": {"SUT_EXECUTED": 2},
-            "summary": {"EXECUTED_PENDING_INDEPENDENT_ORACLE": 2},
-            "executed_count": 2, "control_observation_count": 0,
+            "execution_class_counts": {"SUT_EXECUTED": 3},
+            "summary": {"EXECUTED_PENDING_INDEPENDENT_ORACLE": 2, "BLOCKED": 1},
+            "executed_count": 3, "control_observation_count": 0,
             "oracle_evaluated_count": 1, "results": results,
         }
         level2 = {
             "source_commit": source_sha, "manifest_blob_sha": manifest_sha,
-            "register_blob_sha": register_sha, "case_count": 2,
-            "case_pass_count": 2, "status": "PASS",
+            "register_blob_sha": register_sha, "case_count": 3,
+            "case_pass_count": 3, "status": "PASS",
         }
         level3 = {
             "source_commit": source_sha, "manifest_git_blob_sha": manifest_sha,
-            "register_git_blob_sha": register_sha, "case_count": 2,
-            "case_pass_count": 2, "status": "PASS",
+            "register_git_blob_sha": register_sha, "case_count": 3,
+            "case_pass_count": 3, "status": "PASS",
             "engineering_reference_oracle_count": 1,
             "independent_verdicts_issued_count": 0, "owner_acceptance_count": 0,
         }
@@ -110,6 +114,7 @@ class StatusProjectionTests(unittest.TestCase):
         return archive_path, {
             "source": source_sha, "manifest": manifest_sha, "register": register_sha,
             "host": host_run, "archive_sha": hashlib.sha256(archive_path.read_bytes()).hexdigest(),
+            "artifact_entry_count": len(members),
         }
 
     def test_valid_artifact_derives_not_accepted_status(self):
@@ -120,16 +125,54 @@ class StatusProjectionTests(unittest.TestCase):
                 expected_source_commit_sha=pins["source"],
                 expected_manifest_blob_sha=pins["manifest"],
                 expected_register_blob_sha=pins["register"],
-                expected_host_run_id=pins["host"], expected_case_count=2,
-                reported_artifact_file_count=99,
+                expected_host_run_id=pins["host"], expected_case_count=3,
+                reported_artifact_file_count=pins["artifact_entry_count"],
             )
             self.assertEqual(result["level4_status"], "NOT_ACCEPTED")
-            self.assertEqual(result["cases"]["evidence_hashes_verified"], 2)
-            self.assertEqual(result["cases"]["fixture_hashes_verified"], 2)
+            self.assertEqual(result["cases"]["evidence_hashes_verified"], 3)
+            self.assertEqual(result["cases"]["fixture_hashes_verified"], 3)
             self.assertEqual(result["cases"]["function_ids"], 0)
+            self.assertEqual(result["cases"]["sut_executed"], 3)
+            self.assertEqual(result["cases"]["execution_class_counts"]["SUT_EXECUTED"], 3)
+            self.assertEqual(result["cases"]["disposition_counts"]["BLOCKED"], 1)
+            self.assertEqual(result["cases"]["blocked_test_ids"], ["TEST-003"])
             self.assertEqual(result["oracle"]["independent_verdicts"], 0)
             self.assertEqual(result["source"]["artifact_entry_count_delta"], 0)
 
+    def test_reported_artifact_file_count_delta_is_observational(self):
+        with tempfile.TemporaryDirectory() as temp:
+            archive, pins = self.make_archive(Path(temp))
+            result = MODULE.build_level4_status_projection(
+                archive, expected_archive_sha256=pins["archive_sha"],
+                expected_source_commit_sha=pins["source"],
+                expected_manifest_blob_sha=pins["manifest"],
+                expected_register_blob_sha=pins["register"],
+                expected_host_run_id=pins["host"], expected_case_count=3,
+                reported_artifact_file_count=99,
+            )
+            self.assertEqual(result["source"]["artifact_entry_count_delta"], pins["artifact_entry_count"] - 99)
+            self.assertEqual(result["level4_status"], "NOT_ACCEPTED")
+
+    def test_packet_disposition_mismatch_fails_closed(self):
+        with tempfile.TemporaryDirectory() as temp:
+            archive, pins = self.make_archive(Path(temp))
+            tampered = Path(temp) / "tampered-packet.zip"
+            with zipfile.ZipFile(archive) as source, zipfile.ZipFile(tampered, "w") as target:
+                for item in source.infolist():
+                    raw = source.read(item.filename)
+                    if item.filename.endswith("NCVES_REV03_AUDITOR_REVIEW_PACKET_v0.6.json"):
+                        packet = json.loads(raw)
+                        packet["tests"][2]["functional_disposition"] = "EXECUTED_PENDING_INDEPENDENT_ORACLE"
+                        raw = canonical(packet)
+                    target.writestr(item.filename, raw)
+            with self.assertRaises(MODULE.ProjectionError):
+                MODULE.build_level4_status_projection(
+                    tampered, expected_archive_sha256=hashlib.sha256(tampered.read_bytes()).hexdigest(),
+                    expected_source_commit_sha=pins["source"],
+                    expected_manifest_blob_sha=pins["manifest"],
+                    expected_register_blob_sha=pins["register"],
+                    expected_host_run_id=pins["host"], expected_case_count=3,
+                )
     def test_wrong_archive_sha_fails_closed(self):
         with tempfile.TemporaryDirectory() as temp:
             archive, pins = self.make_archive(Path(temp))
@@ -139,7 +182,7 @@ class StatusProjectionTests(unittest.TestCase):
                     expected_source_commit_sha=pins["source"],
                     expected_manifest_blob_sha=pins["manifest"],
                     expected_register_blob_sha=pins["register"],
-                    expected_host_run_id=pins["host"], expected_case_count=2,
+                    expected_host_run_id=pins["host"], expected_case_count=3,
                 )
 
     def test_changed_evidence_bytes_fail_closed(self):
@@ -158,7 +201,7 @@ class StatusProjectionTests(unittest.TestCase):
                     expected_source_commit_sha=pins["source"],
                     expected_manifest_blob_sha=pins["manifest"],
                     expected_register_blob_sha=pins["register"],
-                    expected_host_run_id=pins["host"], expected_case_count=2,
+                    expected_host_run_id=pins["host"], expected_case_count=3,
                 )
 
 

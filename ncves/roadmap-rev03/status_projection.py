@@ -139,6 +139,14 @@ def build_level4_status_projection(
         function_ids = set()
         for test_id, item in packet_by_id.items():
             result = result_by_id[test_id]
+            _require(item.get("execution_class") == result.get("execution_class"),
+                     f"{test_id}: packet/result execution class mismatch")
+            _require(item.get("execution_scope") == result.get("execution_scope"),
+                     f"{test_id}: packet/result execution scope mismatch")
+            _require(item.get("functional_disposition") == result.get("disposition"),
+                     f"{test_id}: packet/result disposition mismatch")
+            _require(item.get("oracle_status") == result.get("oracle_status"),
+                     f"{test_id}: packet/result oracle status mismatch")
             _require(item.get("requirement_id"), f"{test_id}: Requirement ID missing")
             requirement_ids.add(item["requirement_id"])
             if item.get("function_id"):
@@ -226,6 +234,9 @@ def build_level4_status_projection(
                 "test_ids": expected_case_count,
                 "unique_requirement_ids": len(requirement_ids),
                 "function_ids": len(function_ids),
+                "execution_class_counts": dict(sorted(classes.items())),
+                "disposition_counts": dict(sorted(dispositions.items())),
+                "blocked_test_ids": sorted(x["test_id"] for x in results if x.get("disposition") == "BLOCKED"),
                 "sut_executed": classes.get("SUT_EXECUTED", 0),
                 "control_observed": classes.get("CONTROL_OBSERVED", 0),
                 "source_capture_only": classes.get("SOURCE_CAPTURE_ONLY", 0),
