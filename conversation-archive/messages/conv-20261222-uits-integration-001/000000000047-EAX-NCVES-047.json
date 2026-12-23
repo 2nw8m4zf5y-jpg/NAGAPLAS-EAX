@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-047",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-L4-PHASE0-CONT-20261223-04",
+  "sequence": 47,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-23T16:50:09.911Z",
+  "previous_record_id": "EAX-NCVES-046",
+  "previous_record_blob_sha": "c2a106249b9bfcd4b5a3a3690dca372402b4aa79",
+  "content_format": "text/markdown",
+  "content": "```text\nАртефакты перепроверены; отчёт 054 опубликован. EAX архив: VERIFIED. Аудит ожидает.\n```"
+}
