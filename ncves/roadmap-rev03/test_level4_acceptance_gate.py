@@ -184,11 +184,11 @@ class Level4AcceptanceGateTests(unittest.TestCase):
     def test_manifest_successor_preserves_case_bindings_and_pins_this_gate(self):
         self.assertNotEqual(MANIFEST_PATH, PREDECESSOR_MANIFEST_PATH)
         self.assertEqual(git_blob_sha(self.predecessor_manifest_bytes), EXPECTED_PREDECESSOR_MANIFEST_BLOB)
-        self.assertEqual(self.manifest["revision"], "4.30")
+        self.assertEqual(self.manifest["revision"], "4.32")
         self.assertEqual(
             self.manifest["predecessor"],
             {
-                "revision": "4.29",
+                "revision": "4.30",
                 "blob_sha": EXPECTED_PREDECESSOR_MANIFEST_BLOB,
                 "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.30.json",
             },
