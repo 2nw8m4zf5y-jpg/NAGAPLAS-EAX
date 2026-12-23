@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261223-ncves-level9-owner-0426",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261223-ncves-level9-roadmap-006",
+  "sequence": 426,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-23T03:27:59.060Z",
+  "previous_record_id": "rec-20261223-ncves-ddc-assistant-0425",
+  "previous_record_blob_sha": "91a3439138d194363fb9a6577eb61160d41f0060",
+  "content_format": "text/markdown",
+  "content": "Создай папку в папке дорожные карты, назови уровни ncves, создай канонический файл дорожной карты уровня 9, выясни, как построить NCVES, используя лучшие проверенные инженерные практики всех времен и всех компании мира, создай максимально эффективную дорожную карту, не забывай главную цель ncves, исследование контрактов и дорожных карт не только для nagaplas, а для всех моих проектов."
+}
