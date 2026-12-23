@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261223-ncves-ddc-assistant-0433",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261223-ncves-ddc-acceptance-008",
+  "sequence": 433,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-23T03:48:31.291Z",
+  "previous_record_id": "rec-20261223-ncves-ddc-owner-0432",
+  "previous_record_blob_sha": "b9ab34cd986baa94ea746bfbf31f1946001d305b",
+  "content_format": "text/markdown",
+  "content": "Выполнил проверку схем и запустил все 28 сценариев. Результат сохранён в отдельной ветке, без изменения защищённых источников.\n\n## Результаты проверки\n\n- **8/8** JSON Schema Draft 2020-12 прошли проверку метасхемы.\n- **37/37** ссылок `$ref` разрешены.\n- **7/7** полных положительных экземпляров прошли валидацию.\n- **7/7** отрицательных экземпляров корректно отклонены.\n- Дополнительно прошли **6 положительных и 8 отрицательных** прежних целевых фикстур.\n- Strict mypy 1.15.0: PASS.\n\n## 28 acceptance-сценариев\n\n| Результат | Количество |\n|---|---:|\n| PASS | 1 |\n| REJECT_RECORD | 6 |\n| REJECT_SUITE | 1 |\n| BLOCKED | 20 |\n| FAIL | 0 |\n\nВажно: 20 сценариев заблокированы отсутствием production DDC Core и внешней инфраструктуры доверия. Это **не** успешное прохождение проверок fail-closed. Единственный PASS — DDC-028, строгая проверка TypedDict. Семь отклонений проверяют негативные случаи схем и семантического валидатора.\n\n## Доказательства\n\n- GitHub Actions: [Run 51240710830 — SUCCESS](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51240710830).\n- Точный tested SHA: `d9c2af3f81a19b5d1d10ac7ff9d90fd03e50caa7`.\n- Отчёт: [VALIDATION-REVIEW-006.md](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/blob/research/ncves-data-driven-core-v0.2.2-20261223/ncves/architecture/data-driven-core-v0.2/review/VALIDATION-REVIEW-006.md).\n- Машиночитаемые результаты: [acceptance-results.json](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/blob/research/ncves-data-driven-core-v0.2.2-20261223/ncves/architecture/data-driven-core-v0.2/acceptance/acceptance-results.json).\n- CI artifact #17624560609: 3 440 байт; SHA-256 `8d802b81e4d81f3f480eb2bbc622399ac8ee62753b38baee43ca67e6c2386d19`. Архив скачан, его хеш пересчитан и совпал с GitHub.\n\n## Сохранение и статус\n\n- A–Z operational ledger обновлён append-only записью. Повторно проверены 306/306 строк и уникальных ID. Состояния не менялись: DONE=24, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=277, NOT_APPLICABLE=0.\n- Ветка: `research/ncves-data-driven-core-v0.2.2-20261223`.\n- Текущий HEAD после публикации отчёта и ledger: `187933a82180fc0c8b1cc21efccc5d4390518a65`.\n- PR #237 остаётся OPEN / DRAFT / NOT MERGED.\n- `main`, NCGS, frozen Master Test Register v0.3.2, NCVES Rev0.3 Runner и adapters не изменялись.\n\n**Вердикт: CONDITIONAL.** Проверка спецификации и record-контрактов прошла. Полная acceptance-приёмка DDC Core остаётся BLOCKED: 20 сценариев требуют реальной реализации и внешних trust-компонентов. Level 4 не объявляется завершённым; Level 5 не разрешён."
+}
