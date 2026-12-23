@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261223-ncves-data-driven-owner-0418",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261223-ncves-data-driven-core-arch-002",
+  "sequence": 418,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-23T02:56:26.854Z",
+  "previous_record_id": "rec-20261222-ncves-data-driven-assistant-final-0417",
+  "previous_record_blob_sha": "6d769277c1adccda248eb52e43801a55c25e029b",
+  "content_format": "text/markdown",
+  "content": "Исследуй архитектуру единого Data-Driven Core, определи минимальную общую модель исполнения, независимых Oracle и хранения доказательств."
+}
