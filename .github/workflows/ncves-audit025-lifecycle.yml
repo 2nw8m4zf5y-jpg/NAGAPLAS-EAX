@@ -7,10 +7,13 @@ on:
     paths:
       - "ncves/engine/lifecycle.py"
       - "ncves/tests/test_lifecycle_concurrency.py"
+      - "ncves/roadmap-rev03/status_projection.py"
+      - "ncves/tests/test_status_projection.py"
       - ".github/workflows/ncves-audit025-lifecycle.yml"
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: ncves-audit025-lifecycle-${{ github.sha }}
@@ -39,3 +42,37 @@ jobs:
         run: PYTHONPATH=. python -m unittest ncves.tests.test_lifecycle_concurrency -v
       - name: Execute full NCVES registry integration suite
         run: PYTHONPATH=. python -m unittest discover -s ncves/tests -p "test_*.py" -v
+      - name: Download immutable Run 559 evidence artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --silent --show-error --location \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/17570546023/zip" \
+            -o /tmp/ncves-run559.zip
+          echo "Downloaded Run 559 artifact SHA:"
+          sha256sum /tmp/ncves-run559.zip
+      - name: Generate exact-SHA Level-4 status projection
+        run: |
+          PYTHONPATH=. python - <<'PY'
+          import importlib.util, json
+          from pathlib import Path
+          spec = importlib.util.spec_from_file_location(
+              "ncves_status_projection", "ncves/roadmap-rev03/status_projection.py")
+          module = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(module)
+          projection = module.build_level4_status_projection(
+              "/tmp/ncves-run559.zip",
+              expected_archive_sha256="0259a9b37de0dd98abc4e13baa8ed135f1a08caf2f27fa8b5d97e0313e139aef",
+              expected_source_commit_sha="6631e94d88d456b7568437b046994fae8203d777",
+              expected_manifest_blob_sha="3ddeac4af3b14136f63f4f7699109e38e434c89e",
+              expected_register_blob_sha="d741c5604ab8c32c03fa821eda8a22b6624bafe9",
+              expected_host_run_id="51112947612",
+              expected_case_count=250,
+              reported_artifact_file_count=829,
+          )
+          Path("/tmp/NCVES_REV03_LEVEL4_STATUS_PROJECTION_v0.1.json").write_text(
+              json.dumps(projection, sort_keys=True, indent=2) + "\\n", encoding="utf-8")
+          print(json.dumps(projection, sort_keys=True, indent=2))
+          PY
