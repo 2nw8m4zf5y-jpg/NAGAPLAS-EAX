@@ -147,6 +147,45 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "oracle_role": {
+            "const": "INDEPENDENT_AUDITOR"
+          },
+          "verdict": {
+            "const": "PASS"
+          }
+        },
+        "required": [
+          "oracle_role",
+          "verdict"
+        ]
+      },
+      "then": {
+        "properties": {
+          "independence_assessment": {
+            "properties": {
+              "algorithmic": {
+                "const": "PROVEN"
+              },
+              "implementation": {
+                "const": "PROVEN"
+              },
+              "interpretation": {
+                "const": "PROVEN"
+              },
+              "role": {
+                "const": "PROVEN"
+              },
+              "execution_trust": {
+                "const": "PROVEN"
+              }
+            }
+          }
+        }
+      }
     }
   ]
 }
