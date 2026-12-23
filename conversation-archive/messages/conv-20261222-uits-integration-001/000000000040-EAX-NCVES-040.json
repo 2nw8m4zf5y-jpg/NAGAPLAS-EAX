@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-040",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-L4-PHASE0-CONT-20261223-03",
+  "sequence": 40,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-23T15:47:03.785Z",
+  "previous_record_id": "EAX-NCVES-039",
+  "previous_record_blob_sha": "1bed5a5d0bce2e69242cb46059291f6d191e273c",
+  "content_format": "text/markdown",
+  "content": "```text\nДополнительно обнаружил важную часть DEP-01, которую нельзя игнорировать.\n\nВ продуктовой ветке Bimob `feature/nagaplas-foundation-001` уже есть реальный Android-механизм хранения проектов:\n- PrivateFileAtomicStorage;\n- запись через временный файл, fsync и атомарное переименование;\n- проверка чтения после записи;\n- ProjectRepository для сохранения и загрузки NAS-проекта;\n- восстановление проекта по устойчивому projectId.\n\nЭто уже не runner-local SQLite. Но PR #20 остаётся Draft, а исходный код и JVM-тесты сами по себе ещё не доказывают восстановление после реального завершения Android-процесса. Проверяю именно эту границу, не объявляя DEP-01 закрытым.\n```"
+}
