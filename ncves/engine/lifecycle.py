@@ -128,3 +128,12 @@ def append_finding_event(store_path:str|Path,event:dict[str,Any],evidence_bytes:
   if readback.get("decision")!="PASS" or readback.get("current_state")!=to_state: return {"decision":"FAIL","reason":"append-only event read-back failed","readback":readback}
   return {"decision":"PASS","event_hash":record["event_hash"],"event_count":readback["event_count"],"current_state":readback["current_state"],"readback_verified":True,"store_sha256":readback["store_sha256"],"evidence_sha256":evidence_sha,"evidence_class":evidence_class,"test_harness":test_harness}
  except Exception as exc: return {"decision":"FAIL","reason":f"finding event persistence failed: {exc}"}
+
+
+# AUDIT-025 DEF-001: all lifecycle writers use an inter-process lock and atomic log publication.
+def append_finding_event(store_path, event, evidence_bytes, expected_test_id, expected_source_blob_sha, initial_state, test_harness=False):
+    from .lifecycle_atomic import append_finding_event_atomic
+    return append_finding_event_atomic(
+        store_path, event, evidence_bytes, expected_test_id,
+        expected_source_blob_sha, initial_state, test_harness
+    )
