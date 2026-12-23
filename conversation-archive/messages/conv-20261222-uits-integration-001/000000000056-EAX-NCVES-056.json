@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-056",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-AUDIT025-AUDITOR-MANDATE-20261223-05",
+  "sequence": 56,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-23T18:38:36.843Z",
+  "previous_record_id": "EAX-NCVES-055",
+  "previous_record_blob_sha": "82961aacb5e0ac13a6147c31f7d983792af1aa89",
+  "content_format": "text/markdown",
+  "content": "Напиши мандат для аудитора"
+}
