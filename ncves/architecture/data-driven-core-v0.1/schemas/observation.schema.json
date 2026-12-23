@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nagaplas.invalid/ncves/data-driven-core/v0.1/observation.schema.json",
+  "title": "NCVES Observation v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "case_id", "run_id", "execution_class", "execution_scope", "observation_type", "sut_outputs", "adapter_diagnostics", "source_commit_sha", "fixture_sha256", "observed_at"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "case_id": {"$ref": "common.schema.json#/$defs/caseId"},
+    "run_id": {"type": "string", "minLength": 1},
+    "execution_class": {"$ref": "common.schema.json#/$defs/executionClass"},
+    "execution_scope": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "observation_type": {"type": "string", "minLength": 1},
+    "sut_outputs": {"type": "object"},
+    "adapter_diagnostics": {"type": "object"},
+    "source_commit_sha": {"$ref": "common.schema.json#/$defs/gitSha"},
+    "fixture_sha256": {"$ref": "common.schema.json#/$defs/sha256"},
+    "artifact_refs": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/artifactRef"}},
+    "observed_at": {"type": "string", "format": "date-time"}
+  },
+  "not": {
+    "anyOf": [
+      {"required": ["auditor_verdict"]},
+      {"required": ["owner_acceptance"]},
+      {"required": ["independent_semantic_pass"]}
+    ]
+  }
+}

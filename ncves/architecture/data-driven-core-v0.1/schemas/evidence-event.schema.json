@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nagaplas.invalid/ncves/data-driven-core/v0.1/evidence-event.schema.json",
+  "title": "NCVES EvidenceEvent v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "event_id", "sequence", "event_type", "case_id", "run_id", "actor", "occurred_at", "source_commit_sha", "payload_sha256", "previous_event_sha256"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "event_id": {"type": "string", "minLength": 1},
+    "sequence": {"type": "integer", "minimum": 0},
+    "event_type": {"type": "string", "enum": ["RUN_STARTED", "FIXTURE_FROZEN", "ADAPTER_COMPLETED", "OBSERVATION_RECORDED", "ORACLE_COMPLETED", "AUDITOR_VERIFIED", "AUDITOR_REJECTED", "OWNER_ACCEPTED", "OWNER_REJECTED", "EVIDENCE_INVALIDATED"]},
+    "case_id": {"$ref": "common.schema.json#/$defs/caseId"},
+    "run_id": {"type": "string", "minLength": 1},
+    "actor": {"$ref": "common.schema.json#/$defs/actor"},
+    "occurred_at": {"type": "string", "format": "date-time"},
+    "source_commit_sha": {"$ref": "common.schema.json#/$defs/gitSha"},
+    "payload_sha256": {"$ref": "common.schema.json#/$defs/sha256"},
+    "previous_event_sha256": {"oneOf": [{"type": "null"}, {"$ref": "common.schema.json#/$defs/sha256"}]},
+    "artifact_refs": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/artifactRef"}},
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "key_id", "signature_base64", "trust_root_sha256"],
+      "properties": {
+        "algorithm": {"const": "Ed25519"},
+        "key_id": {"type": "string", "minLength": 1},
+        "signature_base64": {"type": "string", "minLength": 1},
+        "trust_root_sha256": {"$ref": "common.schema.json#/$defs/sha256"}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"event_type": {"enum": ["AUDITOR_VERIFIED", "AUDITOR_REJECTED"]}, "actor": {"properties": {"role": {"const": "AUDITOR"}}}}, "required": ["event_type", "actor"]},
+      "then": {"required": ["signature"]}
+    },
+    {
+      "if": {"properties": {"event_type": {"enum": ["OWNER_ACCEPTED", "OWNER_REJECTED"]}, "actor": {"properties": {"role": {"const": "OWNER"}}}}, "required": ["event_type", "actor"]},
+      "then": {"required": ["signature"]}
+    }
+  ]
+}
