@@ -40,8 +40,9 @@
   },
   "notes": [
     "GigaChat workflow analyze job has an explicit github.event_name != 'pull_request' guard; all 41 GigaChat runs are pull_request events, so the analysis job is skipped by construction.",
-    "For the 42 preflight artifacts, GitHub artifact digests are indexed. Only the five listed sample artifacts were downloaded and independently rehashed in this review; do not imply all 42 ZIP digests were recomputed.",
-    "All run records are from the GitHub Actions branch query; the PR is open/draft/unmerged at observation time."
+    "All 42 preflight artifacts were downloaded; actual ZIP-byte SHA-256 was recomputed for each and matched its corresponding GitHub artifact digest. All 42 ZIP CRC checks passed and all 8,704 JSON members parsed with zero errors. This supersedes the earlier five-sample-only checkpoint note.",
+    "Artifact byte integrity and parseability do not establish functional execution, independent Oracle validity, semantic correctness or acceptance.",
+    "All run records are from the GitHub Actions branch query; PR #226 was open/draft/unmerged at observation time."
   ],
   "runs": [
     {
@@ -1575,5 +1576,50 @@
     "json_parse_errors": 0,
     "method": "GitHub artifact download; SHA-256 recomputed from actual ZIP bytes; compared to exact artifact digest metadata; ZIP CRC tested; every .json member parsed",
     "verified_at": "2026-12-23"
+  },
+  "artifact_content_classification": {
+    "artifacts_total": 42,
+    "total_downloaded_bytes": 23035640,
+    "zip_entry_distribution": {
+      "1": 7,
+      "3": 21,
+      "538": 10,
+      "831": 1,
+      "832": 1,
+      "833": 2
+    },
+    "fixture_only_single_json_artifacts": 7,
+    "supplemental_execution_reports_present": 35,
+    "supplemental_execution_report_shape": {
+      "case_count": 250,
+      "frozen_case_result_count": 249,
+      "successor_candidate_result_count": 1,
+      "engineering_independent_oracles_authored": 0,
+      "engineering_independent_oracles_executed": 0,
+      "engineering_independent_verdicts_issued": 0,
+      "engineering_semantic_verdicts_issued": 0
+    },
+    "functional_execution_report_v0_1_present": 14,
+    "functional_execution_report_v0_1_disposition": {
+      "summary": {
+        "BLOCKED": 250
+      },
+      "execution_class_counts": {
+        "NOT_EXECUTED": 250
+      }
+    },
+    "functional_execution_report_v0_3_present": 4,
+    "functional_execution_report_v0_3_disposition": {
+      "summary": {
+        "EXECUTED_PENDING_INDEPENDENT_ORACLE": 232,
+        "CONTROL_OBSERVED_PENDING_ORACLE": 17,
+        "BLOCKED": 1
+      },
+      "execution_class_counts": {
+        "SUT_EXECUTED": 233,
+        "CONTROL_OBSERVED": 17
+      }
+    },
+    "interpretation": "Historical artifact integrity is verified. These artifacts do not provide independent semantic verdicts or Level 4 acceptance."
   }
 }
