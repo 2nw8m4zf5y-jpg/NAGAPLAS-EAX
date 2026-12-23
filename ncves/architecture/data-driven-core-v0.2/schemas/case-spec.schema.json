@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nagaplas.invalid/ncves/data-driven-core/v0.2/case-spec.schema.json",
+  "title": "NCVES CaseSpec v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "case_id",
+    "requirement_refs",
+    "execution_class",
+    "execution_scope",
+    "source_pins",
+    "adapter_binding",
+    "oracle_policy",
+    "fixture_policy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.2.0"
+    },
+    "case_id": {
+      "$ref": "common.schema.json#/$defs/caseId"
+    },
+    "requirement_refs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "execution_class": {
+      "$ref": "common.schema.json#/$defs/executionClass"
+    },
+    "execution_scope": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scope_id",
+          "scope_kind"
+        ],
+        "properties": {
+          "scope_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope_kind": {
+            "type": "string",
+            "enum": [
+              "STRUCTURAL",
+              "CONTROL",
+              "FUNCTIONAL"
+            ]
+          }
+        }
+      }
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "procedure_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_pins": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "common.schema.json#/$defs/sourcePin"
+      }
+    },
+    "adapter_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "adapter_id",
+        "adapter_version",
+        "entrypoint",
+        "allowed_observation_types"
+      ],
+      "properties": {
+        "adapter_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*$"
+        },
+        "adapter_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entrypoint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "allowed_observation_types": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "oracle_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "oracle_family",
+        "minimum_role"
+      ],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "oracle_family": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minimum_role": {
+          "type": "string",
+          "enum": [
+            "ENGINEERING_REFERENCE",
+            "INDEPENDENT_AUDITOR"
+          ]
+        },
+        "required_independence_dimensions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "algorithmic",
+              "implementation",
+              "interpretation",
+              "role",
+              "execution_trust"
+            ]
+          }
+        }
+      }
+    },
+    "fixture_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "selection_rule",
+        "freeze_before_execution"
+      ],
+      "properties": {
+        "selection_rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "freeze_before_execution": {
+          "const": true
+        },
+        "allowed_media_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "supersedes_case_spec_sha256": {
+      "$ref": "common.schema.json#/$defs/sha256"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "execution_class": {
+            "const": "SOURCE_CAPTURE_ONLY"
+          }
+        },
+        "required": [
+          "execution_class"
+        ]
+      },
+      "then": {
+        "properties": {
+          "execution_scope": {
+            "not": {
+              "contains": {
+                "properties": {
+                  "scope_kind": {
+                    "const": "FUNCTIONAL"
+                  }
+                },
+                "required": [
+                  "scope_kind"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
