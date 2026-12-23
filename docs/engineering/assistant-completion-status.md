@@ -621,3 +621,22 @@ Evidence anchors:
 - No source-code remediation commit, merge, main write, protected contract edit, or Owner/Auditor acceptance was made in this batch.
 
 No A–Z state transitions are claimed. Recomputed counts from all 306 ledger rows remain: DONE=24; IMPLEMENTED_NOT_VERIFIED=2; BLOCKED=3; NOT_STARTED=277; NOT_APPLICABLE=0; total=306. The ledger remains a work-mapping and evidence record, not a claim that the 306-item program is complete.
+
+
+## Evidence batch — NCVES REPORT-044 defect/source investigation (2026-12-23T08:52:22.047Z)
+
+**Mapping only; A–Z state transitions: 0.** The work below is evidence review and test execution; no broader item acceptance is inferred.
+
+- **Architecture/persistence mapping:** J02, J03, J04, J05, J10; reviewed all 15 ncves/engine Python files for dependency_store consumers and traced the DEP-01 adapter/Oracle boundary.
+- **Evidence/test mapping:** O01, O02, O03, O09, O10, O11, O14, O15; reran 26 unit/regression tests, 20 runtime scenarios, DDC-013 10/10, and the 28-case acceptance suite (20 PASS / 8 BLOCKED / 0 FAIL).
+- **Actions/evidence mapping:** G05, G06, G12, G13, G14, G15; inspected exact-head jobs and raw logs for workflow runs 51275276834 and 51262048449.
+- **Critical review and reporting:** S01–S10, T01, T02, T05–T10, U01, U02, U08, U09, V01, V05–V10, W02–W10, X03, X04, X07, X10, X12, X15, Y01–Y06, Y08–Y10, Z03, Z04, Z08, Z11, Z14, Z15.
+
+Exact evidence anchors:
+- Documents REPORT-044 blob 0cc7e4b7364b5dfbb86b9ea0e2a01a780036ab3b; publication commit 865461e4e8964f90d976280c115d7498b7b8e260.
+- DEF-001 candidate run 51275276834 / job 158389513977: raw log says 95 tests, 1.904s, OK. Atomic candidate run 51262048449 / job 158346233088: source pin mismatch for ncves/engine/lifecycle.py; 22 preflight errors; downstream integration and Level-2/3 stages skipped.
+- DEP-01 adapter blob 1381e92b4ebe88af7d3cad7eff301ca3b5d88ed3; Oracle blob 1cb9163b269104940776b448c6cd647aaedc6bcb; dependency_store.py blob 066841fab01b7864fb0688224fd5142349fd6605. No production engine consumer was found in the 15 engine files; the test adapter invokes the CLI and writes under runner-generated evidence.
+- DDC REV4: 26/26 unit/regression PASS; 20/20 runtime PASS; DDC-013 10/10 PASS; acceptance 20 PASS / 8 BLOCKED / 0 FAIL. Raw local verification evidence SHA-256 077ae69b019f57a54843bb832608cc1f23a1bf95635ea123147e62ee66a8a2e3.
+- No source-code change, defect closure, independent audit acceptance, or Owner acceptance is claimed.
+
+Recomputed A–Z counts remain DONE=24; IMPLEMENTED_NOT_VERIFIED=2; BLOCKED=3; NOT_STARTED=277; NOT_APPLICABLE=0; total=306. No item was promoted to DONE.
