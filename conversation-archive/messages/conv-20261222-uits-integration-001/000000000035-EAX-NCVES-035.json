@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-035",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-L4-PHASE0-CONT-20261223-01",
+  "sequence": 35,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-23T15:04:13.142Z",
+  "previous_record_id": "EAX-NCVES-034",
+  "previous_record_blob_sha": "bb868d084b89b65677007826935455fb6d690955",
+  "content_format": "text/markdown",
+  "content": "Мандат продолжается. PHASE 0 выполнена частично, закрытие не подтверждено.\n\nПроверено:\n- 96 уникальных source-файлов получены с точного commit; Git blob SHA совпали 96/96, SHA-256 вычислен для всех 96.\n- В манифесте v4.32 найдено противоречие: реальные группы 30/24/45 (99 записей, 96 уникальных путей), а change summary заявляет 31/25/46.\n- PR #226: 83 запуска; 42 preflight (2 успешных, 40 неуспешных), 41 GigaChat Issue Runner reported success. 40 preflight failures: 28 regression-test, 10 SUT-observation, 2 Level-2 replay.\n- Run #581: исходный ZIP проверен, SHA-256 822e1a3c607da883ff1fbb3772b196466fc6a2c287d4218b04ead6d59c0ba274; 250/250 fixture и 250/250 evidence hashes совпали.\n- Семантические вердикты: NOT_ISSUED 250/250; независимые Oracle verdicts 0/250. DEP-01 остаётся BLOCKED: проверена runner-local SQLite persistence, но не product-owned NAGAPLAS persistence/reload.\n\nСохранено:\n- NAGAPLAS-EAX branch research/ncves-phase0-baseline-20261223, commit 4f863f93b5b658a6b10f6a32dc11c5e67ecbdb50. В нём отчёт PHASE0-BASELINE-RECOVERY-001 и шесть JSON-частей SHA-256 inventory.\n- Documents branch engineering/ncves-l4-master-mandate-20261223, HEAD 3d632f8c521f359cc67c8f53d25773e5dc265ebf. Опубликован NCVES-REPORT-047, INDEX и LATEST перечитаны.\n- Main обеих репозиториев не изменялся. NCGS Rev0.3.2 и Frozen Master Test Register v0.3.2 не изменялись.\n\nRDX: REPORT-047 помечен ENGINEERING_STATUS_ONLY / NOT_RDX_HANDOFF. Предыдущий handoff остаётся INVALID из-за отсутствующего полного RECEIVING ROLE PROMPT и метаданных обмена. Trust root, независимая Oracle authority, product persistence и effective Documents main protection остаются нерешёнными/неподтверждёнными. Не все 41 GigaChat artifacts независимо просмотрены.\n\nВердикт: PHASE 0 IN PROGRESS / INSUFFICIENT EVIDENCE. PHASE 1 не открывать; Level 4 NOT ACCEPTED; Level 5 CLOSED. Продолжение только в пределах PHASE 0."
+}

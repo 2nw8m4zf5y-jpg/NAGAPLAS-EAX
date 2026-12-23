@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-032",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-L4-PHASE0-CONT-20261223-01",
+  "sequence": 32,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-23T15:04:13.142Z",
+  "previous_record_id": "EAX-NCVES-031",
+  "previous_record_blob_sha": "050e059a128d34fe3f8f21c548a5746022591c15",
+  "content_format": "text/markdown",
+  "content": "Продолжаю PHASE 0. Новые изменения в продукт и нормативные документы не вношу."
+}

@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-033",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-L4-PHASE0-CONT-20261223-01",
+  "sequence": 33,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-23T15:04:13.142Z",
+  "previous_record_id": "EAX-NCVES-032",
+  "previous_record_blob_sha": "2e38f54f4afb2f809b5107267aacbd5cafb4453d",
+  "content_format": "text/markdown",
+  "content": "PR #226: 83 CI-запуска подтверждены. Из 42 preflight успешны только 2; 40 завершились ошибкой. Выявлены три класса сбоев: регрессии тестов, несовпадение source pins и отказ Level 2 из-за версии схемы. Проверяю точные причины и артефакты."
+}

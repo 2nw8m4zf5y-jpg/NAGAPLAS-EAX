@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-034",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-L4-PHASE0-CONT-20261223-01",
+  "sequence": 34,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-23T15:04:13.142Z",
+  "previous_record_id": "EAX-NCVES-033",
+  "previous_record_blob_sha": "53309b8ce6f3278ad2b73187d7b31c0c826e12c1",
+  "content_format": "text/markdown",
+  "content": "96 уникальных source-файлов повторно проверены: Git blob SHA совпал в 96/96 случаях, SHA-256 вычислен для всех 96. В манифесте обнаружено отдельное противоречие: фактические группы 30/24/45, а текст v4.32 заявляет 31/25/46."
+}
