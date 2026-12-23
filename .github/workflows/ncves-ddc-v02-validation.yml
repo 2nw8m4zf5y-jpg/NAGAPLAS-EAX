@@ -9,6 +9,12 @@ on:
     paths:
       - "ncves/architecture/data-driven-core-v0.2/**"
       - ".github/workflows/ncves-ddc-v02-validation.yml"
+  pull_request:
+    branches:
+      - research/ncves-data-driven-core-v0.2.1-20261223
+    paths:
+      - "ncves/architecture/data-driven-core-v0.2/**"
+      - ".github/workflows/ncves-ddc-v02-validation.yml"
 
 permissions:
   contents: read
