@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261223-ncves-ddc-owner-0422",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261223-ncves-ddc-validation-004",
+  "sequence": 422,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-23T03:09:07.106Z",
+  "previous_record_id": "rec-20261223-ncves-ddc-assistant-0421",
+  "previous_record_blob_sha": "4373c1dcbd9dbda64df47200e287d0eaac6bae26",
+  "content_format": "text/markdown",
+  "content": "Продолжай!"
+}

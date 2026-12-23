@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261223-ncves-ddc-assistant-0423",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261223-ncves-ddc-validation-004",
+  "sequence": 423,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-23T03:09:07.106Z",
+  "previous_record_id": "rec-20261223-ncves-ddc-owner-0422",
+  "previous_record_blob_sha": "ac2860f0526de6c4297c0361d6623545f1e21d55",
+  "content_format": "text/markdown",
+  "content": "Продолжил проверку Data-Driven Core v0.1.\n\n**Результат проверки**\n- 8/8 структур JSON Schema прошли Draft 2020-12 metaschema checks.\n- Граф ссылок схем разрешился без ошибок.\n- Adversarial schema probes выявили пять проблем: обход запрета функционального scope для SOURCE_CAPTURE_ONLY; отсутствие проверки согласованности sequence/predecessor в event chain; отсутствие гарантии уникальности ID тестов; расхождение optionality между TypedDict и JSON Schema; отсутствие cross-record проверки обязательных Oracle input digests.\n\n**Отчёт проверки:** [Открыть VALIDATION-REVIEW-001](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/blob/research/ncves-data-driven-core-v0.1-20261223/ncves/architecture/data-driven-core-v0.1/review/VALIDATION-REVIEW-001.md)\n\n**Ветка:** research/ncves-data-driven-core-v0.1-20261223\n**Новый HEAD:** 4ce24dbe3a7564565f9370a6e5844b14b7642bc7\n\n**Вердикт:** CONDITIONAL. Спецификация остаётся DRAFT / NOT APPROVED. 22 behavioral acceptance scenarios не запускались; type-checking и CI не запускались. Сами сценарии остаются SPECIFICATION_ONLY_NOT_EXECUTED.\n\nRunner, adapters, NCGS, frozen Master Test Register, PR #214 и main не изменялись. Рефакторинг реализации не разрешён.\n\nСледующий безопасный этап: устранить пять замечаний в отдельной ревизии спецификации, добавить положительные и отрицательные fixtures, затем повторно проверить точные committed bytes."
+}
