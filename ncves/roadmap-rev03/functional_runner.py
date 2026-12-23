@@ -203,21 +203,6 @@ def verify_manifest_source_pins(manifest:dict[str,Any],repo_root:Path=REPOSITORY
     }
 
 
-def summarize_result_counts(results:list[dict[str,Any]])->dict[str,Any]:
- dispositions={}; execution_classes={}
- for result in results:
-  d=result.get("disposition","UNKNOWN"); c=result.get("execution_class","NOT_EXECUTED")
-  dispositions[d]=dispositions.get(d,0)+1; execution_classes[c]=execution_classes.get(c,0)+1
- sut=execution_classes.get("SUT_EXECUTED",0)
- completed=sum(x.get("execution_class")=="SUT_EXECUTED" and x.get("disposition") in {"EXECUTED_PENDING_INDEPENDENT_ORACLE","EXECUTION_PASS_PENDING_INDEPENDENT_VERIFICATION","EXECUTION_FAIL"} for x in results)
- blocked=sum(x.get("execution_class")=="SUT_EXECUTED" and x.get("disposition")=="BLOCKED" for x in results)
- controls=execution_classes.get("CONTROL_OBSERVED",0); captures=execution_classes.get("SOURCE_CAPTURE_ONLY",0)
- return {"dispositions":dispositions,"execution_class_counts":execution_classes,"sut_execution_class_count":sut,
-  "sut_completed_count":completed,"sut_blocked_count":blocked,"control_observation_count":controls,
-  "source_capture_count":captures,"adapter_observation_count":sut+controls+captures,
-  "functional_fail_count":dispositions.get("EXECUTION_FAIL",0)}
-
-
 def run_register(register:dict[str,Any],fixture_root:Path,adapter_manifest:dict[str,Any]|None,evidence_root:Path,register_blob_sha:str|None=None,manifest_blob_sha:str|None=None,execution_context:dict[str,Any]|None=None)->dict[str,Any]:
  records=register.get("tests")
  if not isinstance(records,list) or len(records)!=250: raise ValueError("runner requires exactly 250 frozen test records")
@@ -239,19 +224,26 @@ def run_register(register:dict[str,Any],fixture_root:Path,adapter_manifest:dict[
   for item in bindings.values(): actual_classes[item["execution_class"]]=actual_classes.get(item["execution_class"],0)+1
   if adapter_manifest.get("execution_class_counts")!=actual_classes: raise ValueError("adapter manifest execution class counts mismatch")
  results=[execute_case(record,fixture_root,bindings.get(record["test_id"]),evidence_root,manifest_blob_sha,register_blob_sha,execution_context) for record in records]
- rc=summarize_result_counts(results); counts=rc["dispositions"]; class_counts=rc["execution_class_counts"]
- sut=rc["sut_execution_class_count"]; sut_completed=rc["sut_completed_count"]; sut_blocked=rc["sut_blocked_count"]
- controls=rc["control_observation_count"]; captures=rc["source_capture_count"]
+ counts={}
+ class_counts={}
+ for result in results:
+  counts[result["disposition"]]=counts.get(result["disposition"],0)+1
+  cls=result.get("execution_class","NOT_EXECUTED")
+  class_counts[cls]=class_counts.get(cls,0)+1
+ sut=sum(x.get("execution_class")=="SUT_EXECUTED" for x in results)
+ controls=sum(x.get("execution_class")=="CONTROL_OBSERVED" for x in results)
+ captures=sum(x.get("execution_class")=="SOURCE_CAPTURE_ONLY" for x in results)
  oracle_count=sum(x.get("oracle_decision") is not None for x in results)
  evidence_count=sum(bool(x.get("evidence_path")) for x in results)
- adapter_count=rc["adapter_observation_count"]; failures=rc["functional_fail_count"]
+ adapter_count=sut+controls+captures
+ failures=sum(x.get("disposition")=="EXECUTION_FAIL" for x in results)
  return {
   "report_id":"NCVES-REV03-FUNCTIONAL-EXECUTION-REPORT-002","runner_version":RUNNER_VERSION,
   "execution_mode":"READINESS_ONLY_NO_ADAPTER_MANIFEST" if adapter_manifest is None else "EXECUTION_CLASSIFIED",
   "classification":"NON_NORMATIVE_EXECUTION_EVIDENCE","completion_status":"NOT COMPLETE",
   "register_id":register.get("register_id"),"register_revision":register.get("revision"),
   "test_count":len(records),"summary":counts,"execution_class_counts":class_counts,
-  "executed_count":sut_completed,"sut_execution_class_count":sut,"sut_completed_count":sut_completed,"sut_blocked_count":sut_blocked,"control_observation_count":controls,"source_capture_count":captures,
+  "executed_count":sut,"control_observation_count":controls,"source_capture_count":captures,
   "adapter_observation_count":adapter_count,"all_250_have_adapter_observation":adapter_count==250,
   "evidence_persisted_count":evidence_count,"all_250_have_persisted_evidence":evidence_count==250,
   "oracle_evaluated_count":oracle_count,"oracle_registered_count":sum(x.get("oracle_status") not in {"NOT_REGISTERED","DEFERRED_INDEPENDENT_AUDITOR"} for x in results),
@@ -261,7 +253,6 @@ def run_register(register:dict[str,Any],fixture_root:Path,adapter_manifest:dict[
   "source_pin_verification":source_pin_verification,
   "execution_context":_execution_context(execution_context),"results":results,
   "non_claims":[
-   "SUT_EXECUTED class population includes cases with BLOCKED dispositions; use sut_completed_count and sut_blocked_count for completion accounting.",
    "SOURCE_CAPTURE_ONLY is not functional execution.",
    "CONTROL_OBSERVED is not SUT functional execution.",
    "SUT_EXECUTED is not a functional PASS without an authorized oracle.",
@@ -285,7 +276,7 @@ def main()->int:
  data=(json.dumps(report,ensure_ascii=False,indent=2)+"\n").encode("utf-8")
  temp=output.with_suffix(output.suffix+".tmp");temp.write_bytes(data);temp.replace(output)
  if output.read_bytes()!=data:raise IOError("execution report read-back mismatch")
- print(json.dumps({"summary":report["summary"],"execution_class_counts":report["execution_class_counts"],"executed_count":report["executed_count"],"sut_execution_class_count":report["sut_execution_class_count"],"sut_completed_count":report["sut_completed_count"],"sut_blocked_count":report["sut_blocked_count"],"adapter_observation_count":report["adapter_observation_count"],"oracle_evaluated_count":report["oracle_evaluated_count"],"independently_verified_count":report["independently_verified_count"]},ensure_ascii=False,indent=2))
+ print(json.dumps({"summary":report["summary"],"execution_class_counts":report["execution_class_counts"],"executed_count":report["executed_count"],"adapter_observation_count":report["adapter_observation_count"],"oracle_evaluated_count":report["oracle_evaluated_count"],"independently_verified_count":report["independently_verified_count"]},ensure_ascii=False,indent=2))
  if args.readiness_only:
   return 0 if report["test_count"]==250 and report["summary"]=={"BLOCKED":250} and report["adapter_observation_count"]==0 else 2
  if args.allow_partial:

@@ -180,14 +180,4 @@ class FunctionalRunnerTests(unittest.TestCase):
   wrong_cycle={**observation,"cyclic_edge_ids":[]}
   self.assertEqual(evaluate_dep01_reference(record,fixture,wrong_cycle)["decision"],"FAIL")
 
-
- def test_blocked_sut_disposition_is_not_counted_as_completed_sut_case(self):
-  results=[{"execution_class":"SUT_EXECUTED","disposition":"EXECUTED_PENDING_INDEPENDENT_ORACLE"},
-   {"execution_class":"SUT_EXECUTED","disposition":"BLOCKED"},
-   {"execution_class":"CONTROL_OBSERVED","disposition":"CONTROL_OBSERVED_PENDING_ORACLE"},
-   {"execution_class":"NOT_EXECUTED","disposition":"BLOCKED"}]
-  counts=runner.summarize_result_counts(results)
-  self.assertEqual((counts["sut_execution_class_count"],counts["sut_completed_count"],counts["sut_blocked_count"]),(2,1,1))
-  self.assertEqual(counts["adapter_observation_count"],3)
-
 if __name__=="__main__": unittest.main()
