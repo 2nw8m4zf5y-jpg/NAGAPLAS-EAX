@@ -1,0 +1,140 @@
+{
+  "fixture_set": "NCVES-DDC-v0.2-positive-negative",
+  "status": "FIXTURES_FOR_VALIDATOR_NOT_EXECUTION_EVIDENCE",
+  "positive": [
+    {
+      "id": "POS-SCOPE-001",
+      "rule": "V-01",
+      "execution_class": "SOURCE_CAPTURE_ONLY",
+      "execution_scope": [
+        {
+          "scope_id": "source-trace",
+          "scope_kind": "STRUCTURAL"
+        }
+      ]
+    },
+    {
+      "id": "POS-EVENT-001",
+      "rule": "V-02",
+      "sequence": 0,
+      "previous_event_sha256": null
+    },
+    {
+      "id": "POS-EVENT-002",
+      "rule": "V-02",
+      "sequence": 1,
+      "previous_event_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "POS-SUITE-001",
+      "rule": "V-03",
+      "key": "DDC-001",
+      "test": {
+        "id": "DDC-001"
+      }
+    },
+    {
+      "id": "POS-OPTIONAL-001",
+      "rule": "V-04",
+      "source_pin": {
+        "repository": "owner/repo",
+        "path": "src/a",
+        "git_blob_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "artifact_ref": {
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "media_type": "application/json",
+        "byte_length": 2,
+        "logical_role": "fixture"
+      }
+    },
+    {
+      "id": "POS-ORACLE-001",
+      "rule": "V-05",
+      "source_pin_content_sha256": [
+        "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      ],
+      "fixture_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "observation_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "expected_source_pin_content_sha256": [
+        "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      ],
+      "expected_fixture_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "expected_observation_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    }
+  ],
+  "negative": [
+    {
+      "id": "NEG-SCOPE-001",
+      "rule": "V-01",
+      "execution_class": "SOURCE_CAPTURE_ONLY",
+      "execution_scope": [
+        {
+          "scope_id": "semantic-run",
+          "scope_kind": "FUNCTIONAL"
+        }
+      ]
+    },
+    {
+      "id": "NEG-EVENT-001",
+      "rule": "V-02",
+      "sequence": 0,
+      "previous_event_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "NEG-EVENT-002",
+      "rule": "V-02",
+      "sequence": 1,
+      "previous_event_sha256": null
+    },
+    {
+      "id": "NEG-SUITE-001",
+      "rule": "V-03",
+      "key": "DDC-001",
+      "test": {
+        "id": "DDC-002"
+      }
+    },
+    {
+      "id": "NEG-SUITE-002",
+      "rule": "V-03",
+      "raw_json": "{\"tests\":{\"DDC-001\":{},\"DDC-001\":{}}}"
+    },
+    {
+      "id": "NEG-OPTIONAL-001",
+      "rule": "V-04",
+      "source_pin": {
+        "repository": "owner/repo",
+        "path": "src/a",
+        "git_blob_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "content_sha256": "not-a-digest"
+      }
+    },
+    {
+      "id": "NEG-ORACLE-001",
+      "rule": "V-05",
+      "source_pin_content_sha256": [],
+      "fixture_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "observation_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "expected_source_pin_content_sha256": [
+        "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      ],
+      "expected_fixture_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "expected_observation_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    },
+    {
+      "id": "NEG-ORACLE-002",
+      "rule": "V-05",
+      "source_pin_content_sha256": [
+        "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      ],
+      "fixture_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "observation_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "expected_source_pin_content_sha256": [
+        "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      ],
+      "expected_fixture_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "expected_observation_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    }
+  ]
+}
