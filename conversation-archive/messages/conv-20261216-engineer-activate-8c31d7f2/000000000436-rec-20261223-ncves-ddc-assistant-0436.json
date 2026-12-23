@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261223-ncves-ddc-assistant-0436",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261223-ncves-ddc-runtime-009",
+  "sequence": 436,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-23T04:02:19.988Z",
+  "previous_record_id": "rec-20261223-ncves-ddc-assistant-0435",
+  "previous_record_blob_sha": null,
+  "content_format": "text/markdown",
+  "content": "Подготовил локальный implementation package **NCVES DDC Core v0.2.3**. В нём реализованы оркестратор, проверка source pins, allowlist адаптеров и Oracle, заморозка fixture до SUT-вызова, content-addressed evidence store, append-only event chain, freshness, batch/retry, раздельные Auditor/Owner authority и HTTPS object-lock adapter.\n\n**Локальная проверка: 20/20 runtime-сценариев PASS.** Включены отдельные проверки для DDC-001…006, 008…009 и 011…022. DDC-016 проверяет fail-closed при отсутствии trust root; DDC-017 проверяет Ed25519 подпись, внешне закреплённый trust-root digest, signer identity/role и registry head; DDC-018 проверяет отдельный Owner key после Auditor PASS.\n\n**Ограничение доставки:** код пока не внесён в NAGAPLAS-EAX. Созданная ветка `research/ncves-ddc-core-runtime-v0.2.3-20261223` не получила commit; PR и GitHub Actions для этого пакета не запускались. Поэтому это локально проверенный пакет, а не внедрение, подтверждённое GitHub CI.\n\n**Production trust остаётся BLOCKED:** DDC-017/018 использовали только временные тестовые Ed25519-ключи и временный внешний каталог. Реальный Auditor trust root, его out-of-band SHA-256 pin, постоянный внешний registry и его учётные данные не предоставлены. HTTPS object-lock adapter проверен тестовым transport double, но не реальным удалённым WORM-сервисом. Локальный каталог вне checkout сам по себе не доказывает независимое хранение или WORM.\n\n`main`, NCGS, frozen Master Test Register v0.3.2 и NCVES Rev0.3 Runner/adapters не изменялись. Level 4 не принят; Level 5 не разрешён."
+}
