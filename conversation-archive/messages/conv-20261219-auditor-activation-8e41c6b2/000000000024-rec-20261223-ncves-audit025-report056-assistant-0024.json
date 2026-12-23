@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261223-ncves-audit025-report056-assistant-0024",
+  "conversation_id": "conv-20261219-auditor-activation-8e41c6b2",
+  "turn_id": "turn-20261223-ncves-audit025-report056",
+  "sequence": 24,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-23T19:19:00.374Z",
+  "previous_record_id": "rec-20261223-ncves-audit025-report056-assistant-0023",
+  "previous_record_blob_sha": "c39d6be1ab770e174a821088029332bdb15a956b",
+  "content_format": "text/markdown",
+  "content": "```text\n10. ПРОВЕРКА ИСТОРИЧЕСКОЙ НЕПРЕРЫВНОСТИ\n\nEAX conversation archive восстановлен.\n\nПроверено:\n- 20 последовательных записей.\n- Sequence 001–020 без пропусков.\n- Все predecessor_record_id совпадают.\n- Все predecessor blob SHA совпадают.\n- Последняя запись: sequence 020.\n- Последний blob:\n  b235f31b2bc02205a1f9867babf96dc584892f5c\n\n11. ДОПОЛНИТЕЛЬНОЕ РАСХОЖДЕНИЕ В 17 CONTROL CASES\n\nВсе 17 locator targets существуют в EAX PR163 HEAD.\n\nОднако:\n- В register они не имеют полного repository/path/commit/blob binding.\n- Все 17 предыдущей оценкой обозначены как ожидающие независимого semantic review.\n- Указанная в прежнем отчёте формула 16/17 support + 1 partial не воспроизводится из case-level evidence.\n- Сам цитируемый §15 содержит 11 COVERED и 6 PARTIAL.\n\nЭто не доказывает неправильность всех 17 controls. Это доказывает, что агрегированное утверждение 16/17 пока не имеет достаточной прослеживаемой основы.\n\n12. ORACLE TRUST\n\nНа точном EAX HEAD обнаружен:\n\n`NCVES_TRUST_ROOT_REGISTRY_v0.1.json`\n\nСтатус:\n`BLOCKED_NO_VERIFIABLE_TRUST_ROOT`\n\n- Trusted public keys: 0.\n- Owner key: отсутствует.\n- Auditor key: отсутствует.\n- Signature verification: unavailable.\n\nDEP-01 reference helper существует, но не зарегистрирован в manifest v2.6.\n\nAC-001 Oracle candidate найден в старом source snapshot aab640. Он относится к NON_NORMATIVE_ENGINEERING_EVIDENCE, имеет недостаточную semantic source mapping и не выдаёт acceptance. В текущем PR163 target он не зарегистрирован.\n\nСледовательно, ни один из этих артефактов не позволяет объявить независимую Oracle-архитектуру установленной.\n```"
+}

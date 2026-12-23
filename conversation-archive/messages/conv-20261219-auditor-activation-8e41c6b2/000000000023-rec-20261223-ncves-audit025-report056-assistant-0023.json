@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261223-ncves-audit025-report056-assistant-0023",
+  "conversation_id": "conv-20261219-auditor-activation-8e41c6b2",
+  "turn_id": "turn-20261223-ncves-audit025-report056",
+  "sequence": 23,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-23T19:19:00.374Z",
+  "previous_record_id": "rec-20261223-ncves-audit025-report056-assistant-0022",
+  "previous_record_blob_sha": "9b5fb22be9cf5a0ed75e9aa4dbc42ef6b5719370",
+  "content_format": "text/markdown",
+  "content": "```text\n8. НЕЗАВИСИМОЕ ПОДТВЕРЖДЕНИЕ CI RUN #51010838013\n\nНайден и проверен конкретный run на точном SHA 647216f4.\n\nWorkflow:\n- Run ID: 51010838013\n- Attempt: 1\n- Job: Structural, identity and regression preflight\n- Artifact ID: 17525633336\n- Artifact SHA-256:\n  be72be32f52c3067f4aec9d77c2edc9a7982d1a83a8a5668cb6f423f3d359d60\n\nАрхив скачан. SHA-256 пересчитан независимо. Совпадение подтверждено.\n\nРезультаты проверки оригинального ZIP:\n- 250 уникальных evidence records.\n- 250/250 IDs соответствуют runner results.\n- 250/250 evidence SHA-256 совпадают с фактическими bytes.\n- 250/250 fixture SHA-256 совпадают.\n- Все 250 evidence привязаны к run 51010838013.\n- Все 250 привязаны к commit 647216f4.\n- Все 250 указывают manifest blob 99fed84f...\n- Все 250 указывают register blob d741c560...\n- Oracle evaluated: 0.\n- Independently verified: 0.\n\nДополнительно независимо перепроверены все 46 уникальных source-pin файлов manifest v2.6. Все 46 Git blob SHA совпали.\n\nРеальное распределение результатов:\n- 232 EXECUTED_PENDING_INDEPENDENT_ORACLE.\n- 17 CONTROL_OBSERVED_PENDING_ORACLE.\n- 1 BLOCKED: DEP-01.\n\nИтак, REPORT-056 был прав относительно отсутствия Oracle, но его описание исполнения неполно: DEP-01 уже имеет SUT observation, однако его disposition остаётся BLOCKED.\n\n250/250 evidence integrity VERIFIED.\n250/250 semantic acceptance NOT ISSUED.\n\n9. ПРОВЕРКА FALSE-PASS\n\nПодтверждено:\n- `--allow-partial` возвращает exit code 0 без Oracle verdicts.\n- DEP-01 может оставаться BLOCKED.\n- `functional_pass_count = 0`.\n- `completion_status = NOT COMPLETE`.\n\nПри этом workflow Run #51010838013 завершился SUCCESS, а preflight report содержит `preflight_status = PASS`.\n\nНо отчёт явно ограничивает этот PASS структурной и source-identity проверкой. Доказательств, что Level 4 был фактически представлен как ACCEPTED, нет.\n\nВердикт:\n- Partial runner semantics: CONDITIONAL, соответствует ограниченному режиму наблюдений.\n- Level 4 false acceptance: NOT REPRODUCED.\n- Green-status interpretation risk: CONFIRMED.\n\nДополнительная проблема: `run_preflight.py` дважды сообщает `REVIEW_PACKET_GENERATION_ERROR: 'engineering_semantic_rationale'`. Review packet и locator workpaper отсутствуют в опубликованном CI artifact, но итоговый preflight всё равно PASS. Это подтверждённый дефект полноты preflight deliverables, не доказательство Level 4 acceptance.\n```"
+}

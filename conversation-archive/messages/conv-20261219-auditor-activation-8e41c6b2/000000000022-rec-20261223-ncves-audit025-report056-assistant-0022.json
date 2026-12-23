@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261223-ncves-audit025-report056-assistant-0022",
+  "conversation_id": "conv-20261219-auditor-activation-8e41c6b2",
+  "turn_id": "turn-20261223-ncves-audit025-report056",
+  "sequence": 22,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-23T19:19:00.374Z",
+  "previous_record_id": "rec-20261223-ncves-audit025-report056-user-0021",
+  "previous_record_blob_sha": "5a88ad47da3cca50a3b522d834c63bfac92abb4d",
+  "content_format": "text/markdown",
+  "content": "```text\n6. ВАЖНОЕ ПРОТИВОРЕЧИЕ В FROZEN REGISTER\n\nОбнаружено расхождение, которое нельзя игнорировать.\n\nFrozen Register v0.3.2 содержит:\n- executionSummary.tests_total = 250\n- executed = 0\n- passed = 0\n- failed = 0\n- not_executed = 250\n- execution_status = ALL TESTS NOT EXECUTED\n\nПри этом Manifest v2.6 классифицирует:\n- SUT_EXECUTED = 233\n- CONTROL_OBSERVED = 17\n\nЭто разные измерения, но REPORT-056 недостаточно чётко их разделяет.\n\nSUT_EXECUTED в manifest означает класс адаптера, а не автоматически доказанное выполнение всех 233 испытаний.\n\nБез конкретного workflow run, attempt, job, artifacts и read-back нельзя подтвердить фактическое исполнение 250 наблюдений на SHA 647216f4.\n\n7. Дополнительная проблема преобразования данных\n\nCSV и JSON содержат по 250 строк и совпадают между собой.\n\nОднако они не являются полными копиями Frozen Register:\n- отсутствуют полные source_bindings;\n- отсутствуют процедуры и preconditions;\n- отсутствуют fixture и evidence_path;\n- отсутствуют execution_status и mapping_status;\n- отсутствуют evidence_identity и часть других полей.\n\nПоэтому полную сохранность полей при преобразовании подтвердить нельзя.\n\nЭто отдельный вопрос целостности traceability package, а не доказательство повреждения самого Frozen Register.\n```"
+}
