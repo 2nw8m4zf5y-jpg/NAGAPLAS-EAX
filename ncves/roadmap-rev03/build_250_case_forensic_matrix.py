@@ -115,6 +115,14 @@ def build_matrix(repo_root, fixture_root, register_path, manifest_path, report_p
         raise ValueError("unexpected execution repository")
     if report.get("register_revision") != register.get("revision"):
         raise ValueError("report/register revision mismatch")
+    if manifest.get("revision") != "4.32":
+        raise ValueError("active execution adapter manifest is not v4.32")
+    if report.get("test_count") != expected_count or authority.get("fixture_count") != expected_count:
+        raise ValueError("report or fixture authority declared case count mismatch")
+    if report.get("independent_verdicts_issued_count", 0) != 0:
+        raise ValueError("engineering runner must not issue Independent Auditor verdicts")
+    if report.get("independently_accepted_count", 0) != 0 or report.get("owner_acceptance_count", 0) != 0:
+        raise ValueError("engineering runner must not issue Auditor or Owner acceptance")
 
     arrays = [
         (register.get("tests"), "register"),
@@ -208,7 +216,7 @@ def build_matrix(repo_root, fixture_root, register_path, manifest_path, report_p
             unresolved.append("INDEPENDENT_ORACLE_NOT_REGISTERED")
         unresolved.append("INDEPENDENT_SEMANTIC_VERDICT_NOT_ISSUED")
         if spec.get("independent_oracle_required") is True:
-            unresolved.append("FROZEN_REGISTER_ASSIGNs_INDEPENDENT_ORACLE_AUTHORITY_TO_INDEPENDENT_AUDITOR")
+            unresolved.append("FROZEN_REGISTER_ASSIGNMENT_REQUIRES_INDEPENDENT_AUDITOR_AUTHORED_ORACLE")
         expected = {
             "expected_output": spec.get("expected_output"),
             "pass_oracle": spec.get("pass_oracle"),
@@ -246,9 +254,10 @@ def build_matrix(repo_root, fixture_root, register_path, manifest_path, report_p
             "oracle_identity": canonical({
                 "oracle_id": oracle_id, "oracle_type": oracle_type,
                 "module": oracle_binding.get("module"), "callable": oracle_binding.get("callable"),
+                "authorized_oracle_author": spec.get("oracle_author"),
                 "independence_method": oracle_binding.get("independence_method"),
             }),
-            "oracle_implementation_revision": manifest_sha if oracle_id != "NOT_REGISTERED" else "NOT_REGISTERED",
+            "oracle_implementation_revision": expected_commit if oracle_id != "NOT_REGISTERED" else "NOT_REGISTERED",
             "oracle_independence_classification": independence,
             "semantic_verdict": "NOT_ISSUED",
             "evidence_path": evidence_rel,

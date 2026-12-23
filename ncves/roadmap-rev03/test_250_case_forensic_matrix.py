@@ -3,7 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from build_250_case_forensic_matrix import build_matrix, git_blob_sha, sha256
+from build_250_case_forensic_matrix import build_matrix, git_blob_sha, sha256, unique_index
 
 class ForensicMatrixTests(unittest.TestCase):
     def setUp(self):
@@ -72,6 +72,9 @@ class ForensicMatrixTests(unittest.TestCase):
 
     def test_sut_pass_never_becomes_semantic_verdict(self):
         rows, summary=self.build()
+        actual = json.loads(rows[0]["actual_result_summary"])
+        self.assertEqual(actual["case_decision"], "PASS")
+        self.assertEqual(actual["observation"]["semantic_verdict"], "NOT_ISSUED")
         self.assertEqual(rows[0]["semantic_verdict"],"NOT_ISSUED")
         self.assertEqual(rows[0]["comparison_result"],"NOT_INDEPENDENTLY_COMPARED")
         self.assertEqual(rows[0]["execution_scope"],"UNDECLARED")
@@ -84,10 +87,8 @@ class ForensicMatrixTests(unittest.TestCase):
             self.build()
 
     def test_duplicate_register_ids_fail(self):
-        self.register["tests"].append(dict(self.register["tests"][0]))
-        self.register_path.write_text(json.dumps(self.register),encoding="utf-8")
-        with self.assertRaisesRegex(ValueError,"duplicate test IDs"):
-            self.build()
+        with self.assertRaisesRegex(ValueError, "duplicate test IDs"):
+            unique_index([{"test_id": "CASE-001"}, {"test_id": "CASE-001"}], "register")
 
 if __name__ == "__main__":
     unittest.main()
