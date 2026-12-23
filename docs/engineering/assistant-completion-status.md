@@ -80,11 +80,11 @@
 | `E14` | `NOT_STARTED` | Чтение веток. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `E15` | `NOT_STARTED` | Чтение PR и комментариев. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `E16` | `NOT_STARTED` | Проверка актуальности полученных данных. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `F01` | `NOT_STARTED` | Просмотр веток. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `F02` | `NOT_STARTED` | Сравнение веток. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `F03` | `NOT_STARTED` | Просмотр коммитов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `F01` | `DONE` | Просмотр веток. | EAX and Documents branch refs created from exact verified parent commits; live refs read back. | See evidence batch NCVES-L4-MASTER-ENGINEERING-MANDATE-2026-12-23. |
+| `F02` | `DONE` | Сравнение веток. | EAX and Documents branch refs created from exact verified parent commits; live refs read back. | See evidence batch NCVES-L4-MASTER-ENGINEERING-MANDATE-2026-12-23. |
+| `F03` | `DONE` | Просмотр коммитов. | EAX and Documents branch refs created from exact verified parent commits; live refs read back. | See evidence batch NCVES-L4-MASTER-ENGINEERING-MANDATE-2026-12-23. |
 | `F04` | `NOT_STARTED` | Анализ diff. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `F05` | `NOT_STARTED` | Создание рабочей ветки. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `F05` | `DONE` | Создание рабочей ветки. | EAX and Documents branch refs created from exact verified parent commits; live refs read back. | See evidence batch NCVES-L4-MASTER-ENGINEERING-MANDATE-2026-12-23. |
 | `F06` | `NOT_STARTED` | Подготовка изменений. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `F07` | `NOT_STARTED` | Создание коммита. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `F08` | `NOT_STARTED` | Создание PR. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
@@ -590,3 +590,17 @@ This increment materially exercised the following canonical A–Z capabilities. 
 - EAX Draft PR #219 targets `engineering/ncves-l4-dep01-oracle-fail-closed-20261220`; OPEN / DRAFT / NOT MERGED. Required PR validation was not run because that target base is not in the currently configured PR workflow trigger list. No merge/release/main mutation.
 - Prior failed CI attempts were preserved, not hidden: Run #471 exposed the source-line boundary defect; Run #472 exposed harness assertions; Run #473 exposed the pin-count assertion. Run #474 is the first fully successful run after corrections.
 - Current A–Z counts remain DONE=24, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=277, NOT_APPLICABLE=0; total 306. Imported baseline provenance and its prior source-hash caveat remain unchanged.
+
+## Evidence batch — NCVES-L4-MASTER-ENGINEERING-MANDATE-2026-12-23
+
+- Recorded UTC: 2026-12-23T10:48:24Z.
+- Scope: repository baseline recovery, branch comparison, commit inspection, and isolated working-branch creation for NCVES Level 4. No product source implementation was changed in this evidence batch.
+- Canonical A–Z items completed: F01 (branch listing), F02 (branch comparison), F03 (commit inspection), F05 (working branch creation). F04 remains NOT_STARTED because a complete file-level diff review was not performed.
+- F01/F02/F03 evidence: NAGAPLAS-EAX branches and commit objects read from GitHub; Candidate A and Candidate B compared against the exact Run #559 baseline 6631e94d88d456b7568437b046994fae8203d777.
+- F05 evidence:
+  - EAX branch engineering/ncves-l4-master-mandate-20261223 read back at 6631e94d88d456b7568437b046994fae8203d777.
+  - Documents branch engineering/ncves-l4-master-mandate-20261223 read back at 23c5d2082073c6350ccd410597255c5c13d33923.
+  - Both branches were created from the selected, explicitly recorded baseline commits; no force update, protected branch write, merge, release or deployment.
+- State transitions in this batch: 4. F01, F02, F03 and F05 changed from NOT_STARTED to DONE based on their individual, directly observed acceptance conditions. No other A–Z item is promoted.
+- Recomputed current counts: DONE=28, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=273, NOT_APPLICABLE=0; total 306.
+- NCVES Level 4 remains NOT ACCEPTED. Independent Oracle verdicts remain 0/250. Owner acceptance remains NOT GRANTED.
