@@ -1,0 +1,125 @@
+{
+  "schema": "NCVES-SOURCE-SHA256-INVENTORY-1.0",
+  "source_repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+  "source_ref": "engineering/ncves-l4-master-mandate-20261223",
+  "source_commit": "aab6406972044428e6981d88fd54c68876e7bdb9",
+  "manifest_git_blob_sha": "5387b65e28ecb7d0af38d9cd98def9c67079f058",
+  "part": 6,
+  "parts": 6,
+  "entry_count": 16,
+  "all_git_blobs_verified": true,
+  "entries": [
+    {
+      "path": ".github/workflows/ncves-required-pr-validation.yml",
+      "git_blob_sha": "238ee4a05b9b6d191686172fe8b9d6d708ce05fd",
+      "sha256": "21a687db1823c5a14992501b576ed50b36b760e4b0d389dbc1b8d9705126803a",
+      "byte_length": 1481,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_TEST_DISPOSITION_REGISTER_v0.9.json",
+      "git_blob_sha": "68be82459ac4a50d73188071b28b18dd9f002ff5",
+      "sha256": "27463467a3a092190928c8253b4058b6adbde838053bcc931521e0b98f895252",
+      "byte_length": 628100,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_FIXTURE_READINESS_REGISTER_v0.5.json",
+      "git_blob_sha": "38e5e59a87bb74a249ecf411799d3fbd940b95a7",
+      "sha256": "f010a69251d0caa6a411a7b3d697f06f35402e9b614e6629de50ddcee9dc3cf2",
+      "byte_length": 442103,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_CI_EVIDENCE_RECORD_RUN335_v0.1.json",
+      "git_blob_sha": "8eb1dee8e35f7c5031a0b4b60bb0ff891bddad68",
+      "sha256": "7defe6ab86d62df6b95ecdd8e2764a7572a422895301a3010f7e075c798bdbb8",
+      "byte_length": 11154,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_CI_EVIDENCE_RECORD_RUN335_v0.2.json",
+      "git_blob_sha": "9b66a1914907eb616355749a7f710b666e40b820",
+      "sha256": "c2d62cf0a6cbda3aafc399601a3ff446c80efc8e8ab10eb350d924b5c3be1201",
+      "byte_length": 11818,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_TEST_DISPOSITION_REGISTER_v0.10.json",
+      "git_blob_sha": "6328400d5d440eb717f8148f06fb134e33b9b058",
+      "sha256": "c8266efb6dc66e5434bda14c101f2b98a3169fd076bc881f4da1181f45517215",
+      "byte_length": 628769,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_FIXTURE_READINESS_REGISTER_v0.6.json",
+      "git_blob_sha": "180f5bc69e2d95456f79dd884482c769d4535ed2",
+      "sha256": "1bd1ca41d07057503fc1115820039090c58f20974bc49bb3088e786b5e085314",
+      "byte_length": 442770,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_TEST_DISPOSITION_REGISTER_v0.11.json",
+      "git_blob_sha": "486e090aa2296d490e67fee924d4a65e2103bca7",
+      "sha256": "070481420391408e7061fffedbdf2d391580949c890988a7f7fa4340c99ce453",
+      "byte_length": 630070,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_FIXTURE_READINESS_REGISTER_v0.7.json",
+      "git_blob_sha": "4d1e2b99fd46ca923dedf6af69015d43440fa570",
+      "sha256": "20b146df05f5b37666990a680148d5e05ad4a6c6855c310777eeb3e1d3b91cab",
+      "byte_length": 443760,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_CI_EVIDENCE_RECORD_RUN350_v0.1.json",
+      "git_blob_sha": "9fe68f441cceb342c433971910ca5a68737e683c",
+      "sha256": "a4b5eb6b89d285c86d806f24495eae9efbe60f72d0a4ed07c0eb757baecbafe5",
+      "byte_length": 7418,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_AC_ENGINE_TEST_CROSSWALK_v0.7.json",
+      "git_blob_sha": "d78fa06c213f54444964812860647700f95733e5",
+      "sha256": "c12052471a4b06eae6f44c66f28a2abd60e727dcef8e92663cacfc9d9518ed63",
+      "byte_length": 15400,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_NCGS_REQUIREMENT_ATOMIZATION_v0.4.json",
+      "git_blob_sha": "3d906d58ecfb42e1aee48a48d3686554c4047d10",
+      "sha256": "7612b21bfd267533f320ef07f5f3dde4fad07c825d6939b5ee21150251762c81",
+      "byte_length": 1378150,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_ADV01_SUCCESSOR_SCENARIO_CANDIDATE_v0.1.json",
+      "git_blob_sha": "6adac47d32b4141762feb8b3ba2c9ea092ef59eb",
+      "sha256": "195bcd928d52a6a115f0948c8aeb24ebc2a097fdc7ddbea33311a2f1f2a7e952",
+      "byte_length": 1752,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.26.json",
+      "git_blob_sha": "f101afd2ac462372c878d241a3bc1047b8109f1f",
+      "sha256": "14948d397d964045916f7807a08161d68115518706a99e84fb9854a2199d69b9",
+      "byte_length": 135230,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.29.json",
+      "git_blob_sha": "2aca0d18d0d5e031e8e2e6f87c154b27d64b0f5c",
+      "sha256": "386486bb99ba471bca5918840fa31676c3d98041a4527969b31f9d0387409cd4",
+      "byte_length": 167951,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/NCVES_REV03_EXECUTION_ADAPTER_MANIFEST_v4.30.json",
+      "git_blob_sha": "3ddeac4af3b14136f63f4f7699109e38e434c89e",
+      "sha256": "fcfdd863235386c17ff27bcff0a7d473a9d5b40748bfb46041f56a5f106393f4",
+      "byte_length": 168964,
+      "verified_git_blob": true
+    }
+  ]
+}

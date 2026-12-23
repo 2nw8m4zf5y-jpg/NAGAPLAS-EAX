@@ -1,0 +1,125 @@
+{
+  "schema": "NCVES-SOURCE-SHA256-INVENTORY-1.0",
+  "source_repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+  "source_ref": "engineering/ncves-l4-master-mandate-20261223",
+  "source_commit": "aab6406972044428e6981d88fd54c68876e7bdb9",
+  "manifest_git_blob_sha": "5387b65e28ecb7d0af38d9cd98def9c67079f058",
+  "part": 1,
+  "parts": 6,
+  "entry_count": 16,
+  "all_git_blobs_verified": true,
+  "entries": [
+    {
+      "path": "ncves/roadmap-rev03/adapters/dep01.py",
+      "git_blob_sha": "1381e92b4ebe88af7d3cad7eff301ca3b5d88ed3",
+      "sha256": "3e71e068f0000d8684f0e7ac811c57bc016f2ae48e89dcf303be651a7b8ea50e",
+      "byte_length": 18019,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/adapters/ncgs_obligation.py",
+      "git_blob_sha": "1d7b7ae619bf01e513d3e4f4a180404a67f1393a",
+      "sha256": "816f716bf2b0ebafba468b0ce5829b96d23cebcbc9cff47e6ff639a44ab7abbb",
+      "byte_length": 4962,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/adapters/ncgs_review.py",
+      "git_blob_sha": "61869051da2f364e10466b9d514cc9a00de1397c",
+      "sha256": "1a82c178e5abc2e3fa17b0ea274f44a6a873f6c0b9853a4efd7f9866783a6982",
+      "byte_length": 8510,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/adapters/remaining.py",
+      "git_blob_sha": "099d8e054da43c0e6c7a471320ddbbc183aa9fea",
+      "sha256": "6c528002ecb2759c70385118327f8c599551a06843309b5c6f651bcfc6cb2836",
+      "byte_length": 69856,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/engine/ncgs_requirement_analysis.py",
+      "git_blob_sha": "69bdafb05cbc3ad4630a99aceb08e1b88fff7d04",
+      "sha256": "47bef6f8e3be7707c1fa42666ee60edacea6699d090ff9421bb86cf06ad26d7d",
+      "byte_length": 11774,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/engine/adversarial_controls.py",
+      "git_blob_sha": "ed1f61d4fc8fa8fd0b98f4eb0012f7fe0bfd1e0b",
+      "sha256": "f4879544878b9d85aa502d0062e85ab3d3f491ff80022747f0f095dcb763646a",
+      "byte_length": 23659,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/engine/phase_gate.py",
+      "git_blob_sha": "ffe81bcf89daee2691a49f976f278e3e2a0261f1",
+      "sha256": "44b185378e96791c0e6d84f96f58d26bf443726a72ea05d2409bfd94a8f30379",
+      "byte_length": 12786,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/engine/lifecycle.py",
+      "git_blob_sha": "54279ad9fcd878a08be74e4243a77a7abf4b391f",
+      "sha256": "193fe8c4c8470cef248262a870533522ee1d51cd5d62304c36b3e896e147d0fc",
+      "byte_length": 13158,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/engine/component_namespace.py",
+      "git_blob_sha": "ebd4aaba5667ad9c2cf0823ce7bb90ecdc198829",
+      "sha256": "6e247d42079935495c92ad11ab914dad661f97330ba68e21e1439b126bdfe503",
+      "byte_length": 1323,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/engine/governance_controls.py",
+      "git_blob_sha": "2ebe6e860aa43f334692c8c7086b90663abaab93",
+      "sha256": "d129ea46ca1a29f663e5721bacdc39dfbc14a3bd7cba742fac68e18ae3e3839b",
+      "byte_length": 5635,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/engine/dependency_graph.py",
+      "git_blob_sha": "3bde06cccebd25a7fa9971d2b4335c0a0bddc114",
+      "sha256": "011551fb603d4ead2aad5a746c85f083e0e573c7e01f043453901d304d1d8384",
+      "byte_length": 10211,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/engine/ncgs_conformance.py",
+      "git_blob_sha": "d07988811cca001bc61f251182799fc8aa2649d2",
+      "sha256": "2824b7d97effd2ffa372e7b70d4ff9275e789254e1d62d1cca2620bd24a79bc2",
+      "byte_length": 63512,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/engine/registry.py",
+      "git_blob_sha": "72af07ce236d2371ce78a14de1425d6b137df362",
+      "sha256": "e4238dd8a03aa7bbd7002ef83ff671b16097378cab18d0f6c48884c6eb6cd716",
+      "byte_length": 8436,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/engine/test_gate.py",
+      "git_blob_sha": "c9fcc0bab49b22cfb414667229d2ee02633ecaa3",
+      "sha256": "76129974808056baaf18c351748f7a6dcc3bb0595a71508b08d85cb91c91ddbb",
+      "byte_length": 1418,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/functional_runner.py",
+      "git_blob_sha": "34357a0048379d1eb0b6d4d53d9a845274db145d",
+      "sha256": "ecfd497406f1c46182ece3cba1e29d24e0f47d693f2e11a9ecb747ae654279a6",
+      "byte_length": 41677,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/engine/locator_semantics.py",
+      "git_blob_sha": "c46d97c7e34006bfcd8d55c878fd95917484b185",
+      "sha256": "745b350efa371915becdd546ffe788c0579c283979acaf596b14846e59de7878",
+      "byte_length": 6186,
+      "verified_git_blob": true
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "schema": "NCVES-SOURCE-SHA256-INVENTORY-1.0",
+  "source_repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+  "source_ref": "engineering/ncves-l4-master-mandate-20261223",
+  "source_commit": "aab6406972044428e6981d88fd54c68876e7bdb9",
+  "manifest_git_blob_sha": "5387b65e28ecb7d0af38d9cd98def9c67079f058",
+  "part": 3,
+  "parts": 6,
+  "entry_count": 16,
+  "all_git_blobs_verified": true,
+  "entries": [
+    {
+      "path": "ncves/roadmap-rev03/test_ncgs_review_adapter.py",
+      "git_blob_sha": "192a52fb0e724b7d0d07b3995ce4aff5120084da",
+      "sha256": "bbf606919b113483e6191161ce1f1e316e651cb13d8162b2bffa1fe0d0bbcaee",
+      "byte_length": 21488,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/test_remaining_adapters.py",
+      "git_blob_sha": "9faa84918b9b96464516ac780c835531ccdd5460",
+      "sha256": "95177331764f5251a1317593dadc70bf8008f6a73423650c083539afb8f07a09",
+      "byte_length": 32760,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/test_preflight_regressions.py",
+      "git_blob_sha": "878adfe422e64530ee67b8e9cb098c04573b40a4",
+      "sha256": "ee5095ecef28685a83409f0705cd19961c2b51fde9d8b4ca1804aec008b2e072",
+      "byte_length": 15758,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/tests/test_ncgs_conformance.py",
+      "git_blob_sha": "1798299cc6697c5efce551d377874da09cd32540",
+      "sha256": "da02b26cf17f59bd531c900e65a7ffc58324c9c3d42a1351cdf523e21b81e2f3",
+      "byte_length": 34301,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/tests/test_registry.py",
+      "git_blob_sha": "9dae89af0ccb77b21a30276b928c921536fee20a",
+      "sha256": "11b05e7de00bf716e174f6531f416ec4ff11ab7a610d9742c166cc901b7d934b",
+      "byte_length": 11680,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/test_dep_blocker_fixtures.py",
+      "git_blob_sha": "66db586e4ce6543b4d2405b6c8ff8bec90ff19c1",
+      "sha256": "8c664b6dea1042f96329eaf0226df62fb9ffde834583c36161ef090c5150b43d",
+      "byte_length": 4132,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/dep01_independent_oracle.py",
+      "git_blob_sha": "1cb9163b269104940776b448c6cd647aaedc6bcb",
+      "sha256": "88ea6d8316cd4467d2236fab92a606a8b6f2b9a0563a7b57c0b4de6074138eeb",
+      "byte_length": 24358,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/tests/test_candidate_register_integrity.py",
+      "git_blob_sha": "577d9b5e883d87dfb7feade73d98ce439c9a05e2",
+      "sha256": "d6075d661ac41379049a2d8464f8dc78bafc7f9518a1318e42f2689bed3e7fda",
+      "byte_length": 8556,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/test_level2_artifact_replay.py",
+      "git_blob_sha": "d18cdb7961c8f62d72b3f9d3e12f3f023ec513b9",
+      "sha256": "aeacfc1a668e19a19697ee6a4ec606531b594534b6b94ffbc273ae8cde1ffc91",
+      "byte_length": 19345,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/test_level3_oracle_boundary.py",
+      "git_blob_sha": "33108be4bf10ade1f93c6eb7768aa7f32d141bff",
+      "sha256": "eabcf12864950078295b285bc24835131e1c6c26ce87c5536ea57eeee5b055bc",
+      "byte_length": 16784,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/test_auditor_provenance.py",
+      "git_blob_sha": "9750b6b9708532caf9c6df9073a541e0de49402a",
+      "sha256": "5e981b56a6e206f43bc54661ce75c19f784ed117222ce8ee31f548373c5acc70",
+      "byte_length": 35740,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/test_fixture_authority.py",
+      "git_blob_sha": "4e580fe6576c10b2b34a8de7f44cdfeca14802b1",
+      "sha256": "8893c83a8db29ee29ed2d7633cb8e589194bf12cec3f5eaa4a86355eb832e84d",
+      "byte_length": 15206,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/test_level2_api_trust.py",
+      "git_blob_sha": "c4b83a0de3abf8ea8ad8e8f27fe6251b3d74e804",
+      "sha256": "453933833642385640fd6b176b78f4ad4ce57168176b1d86ba2a6a7611a44b3a",
+      "byte_length": 21288,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/run_f022_adversarial_tests.py",
+      "git_blob_sha": "5ff8541c7aa8714e675ca46ea53040bd1e962508",
+      "sha256": "3648c8c9ff55193c119aac4b64b7fc10777872ab85e9737c40a10d7e2eb97f1e",
+      "byte_length": 9261,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/test_dep01_independent_oracle.py",
+      "git_blob_sha": "0ca14ddd95ee2b9284865fafc5672abf766f1864",
+      "sha256": "38119bef44d6d0c6e5860fc0053a8f978ed87709cd8a470654992f9454bf175e",
+      "byte_length": 27342,
+      "verified_git_blob": true
+    },
+    {
+      "path": "ncves/roadmap-rev03/test_level4_250_case_authority_gate.py",
+      "git_blob_sha": "335d253e851f55700bbea58a9372161cf7f990aa",
+      "sha256": "d36b9d6baafd173dd4bbe174e3ade9fd5cb6e504529f55ac5839fe7ea33f6bf0",
+      "byte_length": 2438,
+      "verified_git_blob": true
+    }
+  ]
+}
