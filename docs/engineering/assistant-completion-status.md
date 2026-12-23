@@ -16,10 +16,10 @@
 
 | State | Imported baseline | Current ledger |
 |---|---:|---:|
-| `DONE` | 24 | 24 |
+| `DONE` | 24 | 31 |
 | `IMPLEMENTED_NOT_VERIFIED` | 2 | 2 |
 | `BLOCKED` | 1 | 3 |
-| `NOT_STARTED` | 279 | 277 |
+| `NOT_STARTED` | 279 | 270 |
 | `NOT_APPLICABLE` | 0 | 0 |
 | **Total** | **306** | **306** |
 
@@ -76,14 +76,14 @@
 | `E10` | `NOT_STARTED` | Чтение конфигураций. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `E11` | `NOT_STARTED` | Поиск по коду. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `E12` | `NOT_STARTED` | Поиск по истории изменений. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `E13` | `NOT_STARTED` | Чтение конкретных коммитов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `E13` | `DONE` | Чтение конкретных коммитов. | NCVES-L4-P0-BASELINE-RECOVERY-2026-12-23 | GitHub commit objects read for EAX baseline 6631e94, EAX head 15e65, Documents recovery history 5dafc74/c5a203/5dafc74/b902a80; exact commit metadata inspected. |
 | `E14` | `NOT_STARTED` | Чтение веток. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `E15` | `NOT_STARTED` | Чтение PR и комментариев. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `E16` | `NOT_STARTED` | Проверка актуальности полученных данных. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `E16` | `DONE` | Проверка актуальности полученных данных. | NCVES-L4-P0-BASELINE-RECOVERY-2026-12-23 | Live repository metadata, branch refs, current file read-backs and exact commit comparisons checked; no stale branch claim used as current evidence. |
 | `F01` | `DONE` | Просмотр веток. | EAX and Documents branch refs created from exact verified parent commits; live refs read back. | See evidence batch NCVES-L4-MASTER-ENGINEERING-MANDATE-2026-12-23. |
 | `F02` | `DONE` | Сравнение веток. | EAX and Documents branch refs created from exact verified parent commits; live refs read back. | See evidence batch NCVES-L4-MASTER-ENGINEERING-MANDATE-2026-12-23. |
 | `F03` | `DONE` | Просмотр коммитов. | EAX and Documents branch refs created from exact verified parent commits; live refs read back. | See evidence batch NCVES-L4-MASTER-ENGINEERING-MANDATE-2026-12-23. |
-| `F04` | `NOT_STARTED` | Анализ diff. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `F04` | `DONE` | Анализ diff. | NCVES-L4-P0-BASELINE-RECOVERY-2026-12-23 | Compared Documents 5dafc74 to b902a80: 132 changed paths, 131 removed and one modified. Compared 5dafc74 to recovery commit 7e55a75: zero removed/added paths; only engineering LATEST differs. |
 | `F05` | `DONE` | Создание рабочей ветки. | EAX and Documents branch refs created from exact verified parent commits; live refs read back. | See evidence batch NCVES-L4-MASTER-ENGINEERING-MANDATE-2026-12-23. |
 | `F06` | `NOT_STARTED` | Подготовка изменений. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `F07` | `NOT_STARTED` | Создание коммита. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
@@ -603,4 +603,19 @@ This increment materially exercised the following canonical A–Z capabilities. 
   - Both branches were created from the selected, explicitly recorded baseline commits; no force update, protected branch write, merge, release or deployment.
 - State transitions in this batch: 4. F01, F02, F03 and F05 changed from NOT_STARTED to DONE based on their individual, directly observed acceptance conditions. No other A–Z item is promoted.
 - Recomputed current counts: DONE=28, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=273, NOT_APPLICABLE=0; total 306.
+- NCVES Level 4 remains NOT ACCEPTED. Independent Oracle verdicts remain 0/250. Owner acceptance remains NOT GRANTED.
+
+
+## Evidence batch — NCVES-L4-P0-BASELINE-RECOVERY-2026-12-23
+
+- Recorded UTC: 2026-12-23T11:35:00Z.
+- Scope: live repository/branch/commit freshness verification and Documents branch integrity diff/recovery. No product SUT code, NCGS, or Frozen Master Test Register was changed.
+- Canonical A–Z item transitions:
+  - E13: NOT_STARTED -> DONE. Acceptance: specific GitHub commit objects were fetched and inspected. Evidence: EAX baseline 6631e94d88d456b7568437b046994fae8203d777; EAX branch commit 15e65b7724aa863b8944bb51efa02f243737b7bc; Documents history commits 5dafc74aa57d3cb5b9486ea74f411a1890509a1, c5a203206548c52533e5304cb284ec4eea6b48ee, and b902a80e1f7c0a261e4df067daeb31b5741044a1.
+  - E16: NOT_STARTED -> DONE. Acceptance: live repository metadata, existing branch refs, file read-backs, and current commit comparisons were checked. No stale branch claim was accepted without a live read.
+  - F04: NOT_STARTED -> DONE. Acceptance: complete commit comparison and file-level disposition for the Documents deletion/recovery were performed. Compare 5dafc74 -> b902a80 returned 132 changed paths (131 removed, one modified). Compare 5dafc74 -> recovery commit 7e55a75 returned zero removed and zero added paths; only engineering LATEST differs.
+- State transitions in this batch: 3.
+- Recomputed state counts from all 306 ledger rows: DONE=31; IMPLEMENTED_NOT_VERIFIED=2; BLOCKED=3; NOT_STARTED=270; NOT_APPLICABLE=0; total=306.
+- P0 Documents restoration report: NCVES-REPORT-046, blob 7d5bf98980893397ab92465f2d32001724c000ae, publication commit fad64181e03dec9a3fc3d659a9a7b12ce8e7a38e; INDEX update commit 3bb8215a82fbd4588a5cdb8431f7469f10b635be; LATEST update commit 8792cb6bf7fa5dd5a553196a59c50ccc217420fb.
+- No A–Z item is promoted based only on the broad NCVES result. E13, E16 and F04 are closed solely against their individual acceptance conditions.
 - NCVES Level 4 remains NOT ACCEPTED. Independent Oracle verdicts remain 0/250. Owner acceptance remains NOT GRANTED.
