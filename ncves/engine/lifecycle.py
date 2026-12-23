@@ -1,8 +1,43 @@
 """Append-only finding lifecycle event store with exact evidence binding and read-back."""
 from __future__ import annotations
 import hashlib, json, os, re
+from contextlib import contextmanager
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
+
+@contextmanager
+def _exclusive_store_lock(store: Path) -> Iterator[None]:
+ """Serialize lifecycle read/validate/write across threads and processes.
+
+ AUDIT-025 regression: the entire transition is guarded, not merely the final append.
+
+ The lock file is deliberately stable and is never unlinked: unlinking a lock
+ inode while another process has it open can split writers across inodes.
+ OS locks are released automatically when a process exits or crashes.
+ """
+ store.parent.mkdir(parents=True, exist_ok=True)
+ lock_path = store.with_name(store.name + ".lock")
+ with lock_path.open("a+b") as lock_file:
+  if os.name == "nt":
+   import msvcrt
+   lock_file.seek(0, os.SEEK_END)
+   if lock_file.tell() == 0:
+    lock_file.write(b"\0")
+    lock_file.flush()
+   lock_file.seek(0)
+   msvcrt.locking(lock_file.fileno(), msvcrt.LK_LOCK, 1)
+   try:
+    yield
+   finally:
+    lock_file.seek(0)
+    msvcrt.locking(lock_file.fileno(), msvcrt.LK_UNLCK, 1)
+  else:
+   import fcntl
+   fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+   try:
+    yield
+   finally:
+    fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
 
 ALLOWED = {
  "NEW":{"ACKNOWLEDGED":{"ENGINEERING","AUDITOR"}},
@@ -105,26 +140,32 @@ def append_finding_event(store_path:str|Path,event:dict[str,Any],evidence_bytes:
  if evidence_record.get("test_id")!=expected_test_id or evidence_record.get("source_blob_sha")!=expected_source_blob_sha or evidence_record.get("finding_id")!=event.get("finding_id") or evidence_record.get("evidence_class")!=evidence_class or evidence_record.get("scenario_variant")!=event.get("scenario_variant"):
   return {"decision":"FAIL","reason":"evidence payload test/finding/source/class/scenario identity mismatch"}
  store=Path(store_path); store.parent.mkdir(parents=True,exist_ok=True)
- current=replay_finding_events(store,expected_test_id,expected_source_blob_sha,initial_state)
- if current.get("decision")!="PASS": return {"decision":"FAIL","reason":"existing event chain is invalid: "+str(current.get("reason"))}
  from_state=event.get("from_state"); to_state=event.get("to_state"); actor=event.get("actor")
- if from_state!=current.get("current_state"): return {"decision":"FAIL","reason":"event from_state does not match persisted lifecycle state"}
  evidence_path_text=event.get("evidence_path")
  if not isinstance(evidence_path_text,str) or not evidence_path_text.strip(): return {"decision":"BLOCKED","reason":"event evidence_path is required"}
  try: evidence_path=_safe_evidence_path(store.parent,evidence_path_text)
  except Exception as exc: return {"decision":"FAIL","reason":str(exc)}
  allowed,reason=check_finding_transition(from_state,to_state,actor,[evidence_path_text])
  if not allowed: return {"decision":"BLOCKED","reason":reason}
- if evidence_path.exists(): return {"decision":"FAIL","reason":"append-only evidence path already exists"}
  try:
-  evidence_path.parent.mkdir(parents=True,exist_ok=True)
-  with evidence_path.open("xb") as handle: handle.write(evidence_bytes); handle.flush(); os.fsync(handle.fileno())
-  evidence_readback=evidence_path.read_bytes()
-  if evidence_readback!=evidence_bytes or _sha256(evidence_readback)!=evidence_sha: return {"decision":"FAIL","reason":"finding evidence write/read-back or digest verification failed"}
-  core={"event_id":event["event_id"],"test_id":expected_test_id,"finding_id":event.get("finding_id"),"sequence":current["event_count"]+1,"initial_state":initial_state,"from_state":from_state,"to_state":to_state,"actor":actor,"source_blob_sha":expected_source_blob_sha,"evidence_path":evidence_path_text,"evidence_sha256":evidence_sha,"evidence_class":evidence_class,"test_harness":test_harness,"scenario_variant":event.get("scenario_variant"),"previous_event_hash":current.get("last_event_hash")}
-  record={**core,"event_hash":_sha256(_canonical(core))}
-  with store.open("ab") as handle: handle.write(_canonical(record)+b"\n"); handle.flush(); os.fsync(handle.fileno())
-  readback=replay_finding_events(store,expected_test_id,expected_source_blob_sha,initial_state)
-  if readback.get("decision")!="PASS" or readback.get("current_state")!=to_state: return {"decision":"FAIL","reason":"append-only event read-back failed","readback":readback}
-  return {"decision":"PASS","event_hash":record["event_hash"],"event_count":readback["event_count"],"current_state":readback["current_state"],"readback_verified":True,"store_sha256":readback["store_sha256"],"evidence_sha256":evidence_sha,"evidence_class":evidence_class,"test_harness":test_harness}
+  # The replay, stale-state check, evidence publication and event append must
+  # share one interprocess critical section. Locking only the final append
+  # would still permit two writers to reserve the same sequence/head.
+  with _exclusive_store_lock(store):
+   current=replay_finding_events(store,expected_test_id,expected_source_blob_sha,initial_state)
+   if current.get("decision")!="PASS": return {"decision":"FAIL","reason":"existing event chain is invalid: "+str(current.get("reason"))}
+   if from_state!=current.get("current_state"): return {"decision":"CONFLICT","reason":"event from_state is stale; lifecycle changed before this append","current_state":current.get("current_state"),"event_count":current.get("event_count")}
+   if evidence_path.exists(): return {"decision":"FAIL","reason":"append-only evidence path already exists"}
+   evidence_path.parent.mkdir(parents=True,exist_ok=True)
+   with evidence_path.open("xb") as handle:
+    handle.write(evidence_bytes); handle.flush(); os.fsync(handle.fileno())
+   evidence_readback=evidence_path.read_bytes()
+   if evidence_readback!=evidence_bytes or _sha256(evidence_readback)!=evidence_sha: return {"decision":"FAIL","reason":"finding evidence write/read-back or digest verification failed"}
+   core={"event_id":event["event_id"],"test_id":expected_test_id,"finding_id":event.get("finding_id"),"sequence":current["event_count"]+1,"initial_state":initial_state,"from_state":from_state,"to_state":to_state,"actor":actor,"source_blob_sha":expected_source_blob_sha,"evidence_path":evidence_path_text,"evidence_sha256":evidence_sha,"evidence_class":evidence_class,"test_harness":test_harness,"scenario_variant":event.get("scenario_variant"),"previous_event_hash":current.get("last_event_hash")}
+   record={**core,"event_hash":_sha256(_canonical(core))}
+   with store.open("ab") as handle:
+    handle.write(_canonical(record)+b"\n"); handle.flush(); os.fsync(handle.fileno())
+   readback=replay_finding_events(store,expected_test_id,expected_source_blob_sha,initial_state)
+   if readback.get("decision")!="PASS" or readback.get("current_state")!=to_state: return {"decision":"FAIL","reason":"append-only event read-back failed","readback":readback}
+   return {"decision":"PASS","event_hash":record["event_hash"],"event_count":readback["event_count"],"current_state":readback["current_state"],"readback_verified":True,"store_sha256":readback["store_sha256"],"evidence_sha256":evidence_sha,"evidence_class":evidence_class,"test_harness":test_harness}
  except Exception as exc: return {"decision":"FAIL","reason":f"finding event persistence failed: {exc}"}
