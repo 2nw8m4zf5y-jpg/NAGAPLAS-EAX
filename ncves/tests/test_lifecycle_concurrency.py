@@ -47,8 +47,7 @@ class FindingLifecycleConcurrencyTests(unittest.TestCase):
     def test_two_processes_cannot_append_the_same_transition_twice(self):
         # Linux CI uses fork so both children execute the same checked-out source.
         # The test is intentionally process-based: a thread lock alone is insufficient.
-        if "fork" not in multiprocessing.get_all_start_methods():
-            self.skipTest("POSIX process-lock test requires fork; run on Linux CI")
+        self.assertIn("fork", multiprocessing.get_all_start_methods())
         context = multiprocessing.get_context("fork")
         for iteration in range(10):
             with self.subTest(iteration=iteration), tempfile.TemporaryDirectory() as directory:
