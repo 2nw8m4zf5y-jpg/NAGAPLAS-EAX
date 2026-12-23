@@ -3,27 +3,203 @@
   "status": "SPECIFICATION_ONLY_NOT_EXECUTED",
   "baseline_commit_sha": "2fa3f03f1caade645a657dee930ca90507c3366a",
   "tests": [
-    {"id":"DDC-001","area":"contract","scenario":"Every adapter is invoked through the same three-argument observe interface","given":"A registered adapter with the v0.1 contract","when":"The Core resolves and invokes the adapter","then":"One Observation is returned and no signature introspection or legacy fallback is used","expected":"PASS"},
-    {"id":"DDC-002","area":"contract","scenario":"Unknown adapter identifiers are rejected","given":"A CaseSpec referencing an adapter outside the allowlist","when":"Binding resolution occurs","then":"Execution is blocked before import or invocation","expected":"BLOCKED"},
-    {"id":"DDC-003","area":"pins","scenario":"Implementation source pin mismatch","given":"A source blob SHA differs from the frozen CaseSpec pin","when":"Pre-execution pin verification runs","then":"No fixture is executed and no SUT observation is emitted","expected":"BLOCKED"},
-    {"id":"DDC-004","area":"fixtures","scenario":"Fixture is frozen before SUT execution","given":"A fixture selected by the authority manifest","when":"The orchestrator begins a run","then":"Exact fixture bytes and digest are persisted before adapter invocation","expected":"PASS"},
-    {"id":"DDC-005","area":"classification","scenario":"SOURCE_CAPTURE_ONLY cannot be promoted to functional execution","given":"A source-capture-only CaseSpec","when":"An adapter attempts to emit a functional SUT execution observation","then":"The Core rejects the class/scope mismatch","expected":"BLOCKED"},
-    {"id":"DDC-006","area":"classification","scenario":"Execution class does not imply execution scope","given":"A SUT_EXECUTED CaseSpec without the required domain scope","when":"The binding is validated","then":"The Core rejects missing required scope and does not infer it","expected":"BLOCKED"},
-    {"id":"DDC-007","area":"observation","scenario":"Observation cannot carry Auditor or Owner verdicts","given":"An Observation containing auditor_verdict or owner_acceptance","when":"Observation schema validation runs","then":"The record is rejected","expected":"FAIL"},
-    {"id":"DDC-008","area":"semantics","scenario":"Structural traceability is not semantic acceptance","given":"A structural NCGS observation with semantic_verdict NOT_ISSUED","when":"The generic result aggregator computes readiness","then":"Oracle remains NOT_RUN or BLOCKED and no semantic PASS is emitted","expected":"PASS"},
-    {"id":"DDC-009","area":"oracle","scenario":"Engineering reference Oracle is not counted as Auditor verification","given":"An OracleResult with oracle_role ENGINEERING_REFERENCE and verdict PASS","when":"Auditor counters are derived","then":"Auditor verified count remains unchanged","expected":"PASS"},
-    {"id":"DDC-010","area":"oracle","scenario":"Oracle inputs are bound to exact source and fixture digests","given":"An OracleResult missing one required input digest","when":"Oracle result validation runs","then":"The result is rejected","expected":"FAIL"},
-    {"id":"DDC-011","area":"oracle","scenario":"Oracle cannot mutate the frozen observation","given":"A persisted Observation and a running Oracle","when":"Oracle evaluation completes","then":"Observation digest remains byte-identical","expected":"PASS"},
-    {"id":"DDC-012","area":"evidence","scenario":"Evidence artifacts are immutable and content-addressed","given":"An existing artifact at a SHA-256 address","when":"A different byte sequence is published to the same address","then":"Publication fails and the original bytes remain unchanged","expected":"FAIL"},
-    {"id":"DDC-013","area":"evidence","scenario":"Event chain rejects reordering or mutation","given":"A trusted registry head and a sequence of valid events","when":"An event is reordered or payload bytes change","then":"Chain/head verification fails closed","expected":"FAIL"},
-    {"id":"DDC-014","area":"evidence","scenario":"Read-back verifies exact published bytes","given":"An artifact and event are published","when":"The store reads them back","then":"Recomputed digest and byte length must exactly match","expected":"PASS"},
-    {"id":"DDC-015","area":"freshness","scenario":"Source change invalidates dependent evidence","given":"A previously valid run whose source commit no longer matches the required pin","when":"Freshness is recalculated","then":"Downstream Oracle/Auditor/Owner states become STALE or INVALIDATED per policy","expected":"PASS"},
-    {"id":"DDC-016","area":"trust","scenario":"Missing Auditor trust root fails closed","given":"No externally provisioned verifiable Auditor trust root","when":"Auditor verification is requested","then":"Auditor status is BLOCKED and no signature is accepted","expected":"BLOCKED"},
-    {"id":"DDC-017","area":"trust","scenario":"Auditor signature is checked against external trust root","given":"A signed Auditor event and a separately provisioned trust root","when":"The event is verified","then":"Signature, key identity, trust-root digest, registry head and role authorization are all checked","expected":"PASS"},
-    {"id":"DDC-018","area":"authority","scenario":"Owner acceptance is distinct from Auditor verification","given":"An Auditor-verified case without Owner action","when":"Overall status is derived","then":"Owner remains NOT_REQUESTED and overall acceptance is not granted","expected":"PASS"},
-    {"id":"DDC-019","area":"persistence","scenario":"Persistence/reload is verified by an independent reader","given":"A committed evidence snapshot","when":"A separate reader process reopens the store","then":"All required records and digests match exactly","expected":"PASS"},
-    {"id":"DDC-020","area":"batching","scenario":"One failed case does not erase other case evidence","given":"A batch with multiple independent Case IDs and one adapter failure","when":"The batch completes","then":"Each case has its own terminal state and immutable evidence; no aggregate PASS hides the failure","expected":"PASS"},
-    {"id":"DDC-021","area":"idempotency","scenario":"Retry creates a new attempt without overwriting prior evidence","given":"A case run already has attempt 1 evidence","when":"The same case is retried","then":"Attempt 2 is appended and attempt 1 remains byte-identical","expected":"PASS"},
-    {"id":"DDC-022","area":"governance","scenario":"No schema or runner action mutates frozen normative sources","given":"The Core executes a case using the frozen register and NCGS","when":"The run completes","then":"The normative source digests remain unchanged","expected":"PASS"}
+    {
+      "id": "DDC-001",
+      "area": "contract",
+      "scenario": "Every adapter is invoked through the same three-argument observe interface",
+      "given": "A registered adapter with the v0.1 contract",
+      "when": "The Core resolves and invokes the adapter",
+      "then": "One Observation is returned and no signature introspection or legacy fallback is used",
+      "expected": "PASS"
+    },
+    {
+      "id": "DDC-002",
+      "area": "contract",
+      "scenario": "Unknown adapter identifiers are rejected",
+      "given": "A CaseSpec referencing an adapter outside the allowlist",
+      "when": "Binding resolution occurs",
+      "then": "Execution is blocked before import or invocation",
+      "expected": "BLOCKED"
+    },
+    {
+      "id": "DDC-003",
+      "area": "pins",
+      "scenario": "Implementation source pin mismatch",
+      "given": "A source blob SHA differs from the frozen CaseSpec pin",
+      "when": "Pre-execution pin verification runs",
+      "then": "No fixture is executed and no SUT observation is emitted",
+      "expected": "BLOCKED"
+    },
+    {
+      "id": "DDC-004",
+      "area": "fixtures",
+      "scenario": "Fixture is frozen before SUT execution",
+      "given": "A fixture selected by the authority manifest",
+      "when": "The orchestrator begins a run",
+      "then": "Exact fixture bytes and digest are persisted before adapter invocation",
+      "expected": "PASS"
+    },
+    {
+      "id": "DDC-005",
+      "area": "classification",
+      "scenario": "SOURCE_CAPTURE_ONLY cannot be promoted to functional execution",
+      "given": "A source-capture-only CaseSpec",
+      "when": "An adapter attempts to emit a functional SUT execution observation",
+      "then": "The Core rejects the class/scope mismatch",
+      "expected": "BLOCKED"
+    },
+    {
+      "id": "DDC-006",
+      "area": "classification",
+      "scenario": "Execution class does not imply execution scope",
+      "given": "A SUT_EXECUTED CaseSpec without the required domain scope",
+      "when": "The binding is validated",
+      "then": "The Core rejects missing required scope and does not infer it",
+      "expected": "BLOCKED"
+    },
+    {
+      "id": "DDC-007",
+      "area": "observation",
+      "scenario": "Observation cannot carry Auditor or Owner verdicts",
+      "given": "An Observation containing auditor_verdict or owner_acceptance",
+      "when": "Observation schema validation runs",
+      "then": "The record is rejected",
+      "expected": "REJECT_RECORD"
+    },
+    {
+      "id": "DDC-008",
+      "area": "semantics",
+      "scenario": "Structural traceability is not semantic acceptance",
+      "given": "A structural NCGS observation with semantic_verdict NOT_ISSUED",
+      "when": "The generic result aggregator computes readiness",
+      "then": "Oracle remains NOT_RUN or BLOCKED and no semantic PASS is emitted",
+      "expected": "PASS"
+    },
+    {
+      "id": "DDC-009",
+      "area": "oracle",
+      "scenario": "Engineering reference Oracle is not counted as Auditor verification",
+      "given": "An OracleResult with oracle_role ENGINEERING_REFERENCE and verdict PASS",
+      "when": "Auditor counters are derived",
+      "then": "Auditor verified count remains unchanged",
+      "expected": "PASS"
+    },
+    {
+      "id": "DDC-010",
+      "area": "oracle",
+      "scenario": "Oracle inputs are bound to exact source and fixture digests",
+      "given": "An OracleResult missing one required input digest",
+      "when": "Oracle result validation runs",
+      "then": "The result is rejected",
+      "expected": "REJECT_RECORD"
+    },
+    {
+      "id": "DDC-011",
+      "area": "oracle",
+      "scenario": "Oracle cannot mutate the frozen observation",
+      "given": "A persisted Observation and a running Oracle",
+      "when": "Oracle evaluation completes",
+      "then": "Observation digest remains byte-identical",
+      "expected": "PASS"
+    },
+    {
+      "id": "DDC-012",
+      "area": "evidence",
+      "scenario": "Evidence artifacts are immutable and content-addressed",
+      "given": "An existing artifact at a SHA-256 address",
+      "when": "A different byte sequence is published to the same address",
+      "then": "Publication fails and the original bytes remain unchanged",
+      "expected": "REJECT_IMMUTABLE_ADDRESS_CONFLICT"
+    },
+    {
+      "id": "DDC-013",
+      "area": "evidence",
+      "scenario": "Event chain rejects reordering or mutation",
+      "given": "A trusted registry head and a sequence of valid events",
+      "when": "An event is reordered or payload bytes change",
+      "then": "Chain/head verification fails closed",
+      "expected": "FAIL_CLOSED"
+    },
+    {
+      "id": "DDC-014",
+      "area": "evidence",
+      "scenario": "Read-back verifies exact published bytes",
+      "given": "An artifact and event are published",
+      "when": "The store reads them back",
+      "then": "Recomputed digest and byte length must exactly match",
+      "expected": "PASS"
+    },
+    {
+      "id": "DDC-015",
+      "area": "freshness",
+      "scenario": "Source change invalidates dependent evidence",
+      "given": "A previously valid run whose source commit no longer matches the required pin",
+      "when": "Freshness is recalculated",
+      "then": "Downstream Oracle/Auditor/Owner states become STALE or INVALIDATED per policy",
+      "expected": "PASS"
+    },
+    {
+      "id": "DDC-016",
+      "area": "trust",
+      "scenario": "Missing Auditor trust root fails closed",
+      "given": "No externally provisioned verifiable Auditor trust root",
+      "when": "Auditor verification is requested",
+      "then": "Auditor status is BLOCKED and no signature is accepted",
+      "expected": "BLOCKED"
+    },
+    {
+      "id": "DDC-017",
+      "area": "trust",
+      "scenario": "Auditor signature is checked against external trust root",
+      "given": "A signed Auditor event and a separately provisioned trust root",
+      "when": "The event is verified",
+      "then": "Signature, key identity, trust-root digest, registry head and role authorization are all checked",
+      "expected": "PASS"
+    },
+    {
+      "id": "DDC-018",
+      "area": "authority",
+      "scenario": "Owner acceptance is distinct from Auditor verification",
+      "given": "An Auditor-verified case without Owner action",
+      "when": "Overall status is derived",
+      "then": "Owner remains NOT_REQUESTED and overall acceptance is not granted",
+      "expected": "PASS"
+    },
+    {
+      "id": "DDC-019",
+      "area": "persistence",
+      "scenario": "Persistence/reload is verified by an independent reader",
+      "given": "A committed evidence snapshot",
+      "when": "A separate reader process reopens the store",
+      "then": "All required records and digests match exactly",
+      "expected": "PASS"
+    },
+    {
+      "id": "DDC-020",
+      "area": "batching",
+      "scenario": "One failed case does not erase other case evidence",
+      "given": "A batch with multiple independent Case IDs and one adapter failure",
+      "when": "The batch completes",
+      "then": "Each case has its own terminal state and immutable evidence; no aggregate PASS hides the failure",
+      "expected": "PASS"
+    },
+    {
+      "id": "DDC-021",
+      "area": "idempotency",
+      "scenario": "Retry creates a new attempt without overwriting prior evidence",
+      "given": "A case run already has attempt 1 evidence",
+      "when": "The same case is retried",
+      "then": "Attempt 2 is appended and attempt 1 remains byte-identical",
+      "expected": "PASS"
+    },
+    {
+      "id": "DDC-022",
+      "area": "governance",
+      "scenario": "No schema or runner action mutates frozen normative sources",
+      "given": "The Core executes a case using the frozen register and NCGS",
+      "when": "The run completes",
+      "then": "The normative source digests remain unchanged",
+      "expected": "PASS"
+    }
   ]
 }
