@@ -1,0 +1,446 @@
+{
+  "fixture_set": "DDC-v0.2-complete-record-instances",
+  "status": "DRAFT_VALIDATION_FIXTURES",
+  "positive": {
+    "case-spec.schema.json": {
+      "schema_version": "0.2.0",
+      "case_id": "CASE-DDC-001",
+      "requirement_refs": [
+        "REQ-001"
+      ],
+      "execution_class": "SUT_EXECUTED",
+      "execution_scope": [
+        {
+          "scope_id": "scope-struct",
+          "scope_kind": "STRUCTURAL"
+        }
+      ],
+      "source_pins": [
+        {
+          "repository": "owner/repo",
+          "path": "src/module.py",
+          "git_blob_sha": "cccccccccccccccccccccccccccccccccccccccc",
+          "content_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        }
+      ],
+      "adapter_binding": {
+        "adapter_id": "adapter.sample",
+        "adapter_version": "1.0.0",
+        "entrypoint": "sample:observe",
+        "allowed_observation_types": [
+          "JSON"
+        ]
+      },
+      "oracle_policy": {
+        "required": true,
+        "oracle_family": "sample",
+        "minimum_role": "ENGINEERING_REFERENCE"
+      },
+      "fixture_policy": {
+        "selection_rule": "authority-manifest",
+        "freeze_before_execution": true
+      }
+    },
+    "run-context.schema.json": {
+      "schema_version": "0.2.0",
+      "run_id": "RUN-DDC-001",
+      "attempt": 1,
+      "repository": "owner/repo",
+      "git_ref": "refs/heads/test",
+      "commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "register_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "manifest_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "runner_version": "0.2.0",
+      "started_at": "2026-12-23T00:00:00Z"
+    },
+    "fixture-snapshot.schema.json": {
+      "schema_version": "0.2.0",
+      "fixture_id": "FIX-DDC-001",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "byte_length": 12,
+      "media_type": "application/json",
+      "authority_manifest_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "frozen_at": "2026-12-23T00:00:00Z"
+    },
+    "observation.schema.json": {
+      "schema_version": "0.2.0",
+      "case_id": "CASE-DDC-001",
+      "run_id": "RUN-DDC-001",
+      "execution_class": "SUT_EXECUTED",
+      "execution_scope": [
+        {
+          "scope_id": "scope-struct",
+          "scope_kind": "STRUCTURAL"
+        }
+      ],
+      "observation_type": "JSON",
+      "sut_outputs": {
+        "result": "observed"
+      },
+      "adapter_diagnostics": {},
+      "source_commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "fixture_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "observed_at": "2026-12-23T00:00:00Z"
+    },
+    "oracle-result.schema.json": {
+      "schema_version": "0.2.0",
+      "case_id": "CASE-DDC-001",
+      "run_id": "RUN-DDC-001",
+      "oracle_id": "oracle.sample",
+      "oracle_version": "1.0.0",
+      "oracle_role": "ENGINEERING_REFERENCE",
+      "verdict": "PASS",
+      "method_ref": "methods/sample.md",
+      "rationale": "Reference evaluation only.",
+      "independence_assessment": {
+        "algorithmic": "PARTIAL",
+        "implementation": "PARTIAL",
+        "interpretation": "PARTIAL",
+        "role": "NOT_PROVEN",
+        "execution_trust": "NOT_PROVEN"
+      },
+      "evaluated_at": "2026-12-23T00:00:00Z",
+      "input_bindings": {
+        "source_pin_content_sha256": [
+          "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        ],
+        "fixture_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "observation_sha256": "65f742585f00b70e194a0331e8677884e4ca664413bf02a0d4803fcf5a323672"
+      }
+    },
+    "evidence-event.schema.json": {
+      "schema_version": "0.2.0",
+      "event_id": "EVT-DDC-001",
+      "sequence": 0,
+      "event_type": "RUN_STARTED",
+      "case_id": "CASE-DDC-001",
+      "run_id": "RUN-DDC-001",
+      "actor": {
+        "actor_id": "engineer",
+        "role": "ENGINEERING"
+      },
+      "occurred_at": "2026-12-23T00:00:00Z",
+      "source_commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "payload_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "previous_event_sha256": null
+    },
+    "acceptance-suite.schema.json": {
+      "suite_id": "NCVES-DDC-ACCEPTANCE-v0.2",
+      "status": "SPECIFICATION_ONLY_NOT_EXECUTED",
+      "baseline_commit_sha": "3cecd89cad332c548fb2b87dea0615db2f94af63",
+      "tests": {
+        "DDC-001": {
+          "id": "DDC-001",
+          "area": "contract",
+          "scenario": "Every adapter is invoked through the same three-argument observe interface",
+          "given": "A registered adapter with the v0.1 contract",
+          "when": "The Core resolves and invokes the adapter",
+          "then": "One Observation is returned and no signature introspection or legacy fallback is used",
+          "expected": "PASS"
+        },
+        "DDC-002": {
+          "id": "DDC-002",
+          "area": "contract",
+          "scenario": "Unknown adapter identifiers are rejected",
+          "given": "A CaseSpec referencing an adapter outside the allowlist",
+          "when": "Binding resolution occurs",
+          "then": "Execution is blocked before import or invocation",
+          "expected": "BLOCKED"
+        },
+        "DDC-003": {
+          "id": "DDC-003",
+          "area": "pins",
+          "scenario": "Implementation source pin mismatch",
+          "given": "A source blob SHA differs from the frozen CaseSpec pin",
+          "when": "Pre-execution pin verification runs",
+          "then": "No fixture is executed and no SUT observation is emitted",
+          "expected": "BLOCKED"
+        },
+        "DDC-004": {
+          "id": "DDC-004",
+          "area": "fixtures",
+          "scenario": "Fixture is frozen before SUT execution",
+          "given": "A fixture selected by the authority manifest",
+          "when": "The orchestrator begins a run",
+          "then": "Exact fixture bytes and digest are persisted before adapter invocation",
+          "expected": "PASS"
+        },
+        "DDC-005": {
+          "id": "DDC-005",
+          "area": "classification",
+          "scenario": "SOURCE_CAPTURE_ONLY cannot be promoted to functional execution",
+          "given": "A source-capture-only CaseSpec",
+          "when": "An adapter attempts to emit a functional SUT execution observation",
+          "then": "The Core rejects the class/scope mismatch",
+          "expected": "BLOCKED"
+        },
+        "DDC-006": {
+          "id": "DDC-006",
+          "area": "classification",
+          "scenario": "Execution class does not imply execution scope",
+          "given": "A SUT_EXECUTED CaseSpec without the required domain scope",
+          "when": "The binding is validated",
+          "then": "The Core rejects missing required scope and does not infer it",
+          "expected": "BLOCKED"
+        },
+        "DDC-007": {
+          "id": "DDC-007",
+          "area": "observation",
+          "scenario": "Observation cannot carry Auditor or Owner verdicts",
+          "given": "An Observation containing auditor_verdict or owner_acceptance",
+          "when": "Observation schema validation runs",
+          "then": "The record is rejected",
+          "expected": "REJECT_RECORD"
+        },
+        "DDC-008": {
+          "id": "DDC-008",
+          "area": "semantics",
+          "scenario": "Structural traceability is not semantic acceptance",
+          "given": "A structural NCGS observation with semantic_verdict NOT_ISSUED",
+          "when": "The generic result aggregator computes readiness",
+          "then": "Oracle remains NOT_RUN or BLOCKED and no semantic PASS is emitted",
+          "expected": "PASS"
+        },
+        "DDC-009": {
+          "id": "DDC-009",
+          "area": "oracle",
+          "scenario": "Engineering reference Oracle is not counted as Auditor verification",
+          "given": "An OracleResult with oracle_role ENGINEERING_REFERENCE and verdict PASS",
+          "when": "Auditor counters are derived",
+          "then": "Auditor verified count remains unchanged",
+          "expected": "PASS"
+        },
+        "DDC-010": {
+          "id": "DDC-010",
+          "area": "oracle",
+          "scenario": "Oracle inputs are bound to exact source and fixture digests",
+          "given": "An OracleResult missing one required input digest",
+          "when": "Oracle result validation runs",
+          "then": "The result is rejected",
+          "expected": "REJECT_RECORD"
+        },
+        "DDC-011": {
+          "id": "DDC-011",
+          "area": "oracle",
+          "scenario": "Oracle cannot mutate the frozen observation",
+          "given": "A persisted Observation and a running Oracle",
+          "when": "Oracle evaluation completes",
+          "then": "Observation digest remains byte-identical",
+          "expected": "PASS"
+        },
+        "DDC-012": {
+          "id": "DDC-012",
+          "area": "evidence",
+          "scenario": "Evidence artifacts are immutable and content-addressed",
+          "given": "An existing artifact at a SHA-256 address",
+          "when": "A different byte sequence is published to the same address",
+          "then": "Publication fails and the original bytes remain unchanged",
+          "expected": "REJECT_IMMUTABLE_ADDRESS_CONFLICT"
+        },
+        "DDC-013": {
+          "id": "DDC-013",
+          "area": "evidence",
+          "scenario": "Event chain rejects reordering or mutation",
+          "given": "A trusted registry head and a sequence of valid events",
+          "when": "An event is reordered or payload bytes change",
+          "then": "Chain/head verification fails closed",
+          "expected": "FAIL_CLOSED"
+        },
+        "DDC-014": {
+          "id": "DDC-014",
+          "area": "evidence",
+          "scenario": "Read-back verifies exact published bytes",
+          "given": "An artifact and event are published",
+          "when": "The store reads them back",
+          "then": "Recomputed digest and byte length must exactly match",
+          "expected": "PASS"
+        },
+        "DDC-015": {
+          "id": "DDC-015",
+          "area": "freshness",
+          "scenario": "Source change invalidates dependent evidence",
+          "given": "A previously valid run whose source commit no longer matches the required pin",
+          "when": "Freshness is recalculated",
+          "then": "Downstream Oracle/Auditor/Owner states become STALE or INVALIDATED per policy",
+          "expected": "PASS"
+        },
+        "DDC-016": {
+          "id": "DDC-016",
+          "area": "trust",
+          "scenario": "Missing Auditor trust root fails closed",
+          "given": "No externally provisioned verifiable Auditor trust root",
+          "when": "Auditor verification is requested",
+          "then": "Auditor status is BLOCKED and no signature is accepted",
+          "expected": "BLOCKED"
+        },
+        "DDC-017": {
+          "id": "DDC-017",
+          "area": "trust",
+          "scenario": "Auditor signature is checked against external trust root",
+          "given": "A signed Auditor event and a separately provisioned trust root",
+          "when": "The event is verified",
+          "then": "Signature, key identity, trust-root digest, registry head and role authorization are all checked",
+          "expected": "PASS"
+        },
+        "DDC-018": {
+          "id": "DDC-018",
+          "area": "authority",
+          "scenario": "Owner acceptance is distinct from Auditor verification",
+          "given": "An Auditor-verified case without Owner action",
+          "when": "Overall status is derived",
+          "then": "Owner remains NOT_REQUESTED and overall acceptance is not granted",
+          "expected": "PASS"
+        },
+        "DDC-019": {
+          "id": "DDC-019",
+          "area": "persistence",
+          "scenario": "Persistence/reload is verified by an independent reader",
+          "given": "A committed evidence snapshot",
+          "when": "A separate reader process reopens the store",
+          "then": "All required records and digests match exactly",
+          "expected": "PASS"
+        },
+        "DDC-020": {
+          "id": "DDC-020",
+          "area": "batching",
+          "scenario": "One failed case does not erase other case evidence",
+          "given": "A batch with multiple independent Case IDs and one adapter failure",
+          "when": "The batch completes",
+          "then": "Each case has its own terminal state and immutable evidence; no aggregate PASS hides the failure",
+          "expected": "PASS"
+        },
+        "DDC-021": {
+          "id": "DDC-021",
+          "area": "idempotency",
+          "scenario": "Retry creates a new attempt without overwriting prior evidence",
+          "given": "A case run already has attempt 1 evidence",
+          "when": "The same case is retried",
+          "then": "Attempt 2 is appended and attempt 1 remains byte-identical",
+          "expected": "PASS"
+        },
+        "DDC-022": {
+          "id": "DDC-022",
+          "area": "governance",
+          "scenario": "No schema or runner action mutates frozen normative sources",
+          "given": "The Core executes a case using the frozen register and NCGS",
+          "when": "The run completes",
+          "then": "The normative source digests remain unchanged",
+          "expected": "PASS"
+        },
+        "DDC-023": {
+          "id": "DDC-023",
+          "area": "classification",
+          "scenario": "SOURCE_CAPTURE_ONLY rejects every FUNCTIONAL scope kind",
+          "given": "A source-capture CaseSpec",
+          "when": "A FUNCTIONAL scope is declared",
+          "then": "The CaseSpec is rejected",
+          "expected": "REJECT_RECORD"
+        },
+        "DDC-024": {
+          "id": "DDC-024",
+          "area": "events",
+          "scenario": "Genesis event requires null predecessor",
+          "given": "An event with sequence zero",
+          "when": "A non-null predecessor is supplied",
+          "then": "The event is rejected",
+          "expected": "REJECT_RECORD"
+        },
+        "DDC-025": {
+          "id": "DDC-025",
+          "area": "events",
+          "scenario": "Non-genesis event requires predecessor digest",
+          "given": "An event with sequence greater than zero",
+          "when": "The predecessor is null",
+          "then": "The event is rejected",
+          "expected": "REJECT_RECORD"
+        },
+        "DDC-026": {
+          "id": "DDC-026",
+          "area": "suite",
+          "scenario": "Acceptance test map key must equal test id",
+          "given": "A suite keyed by DDC-001",
+          "when": "The embedded test id is DDC-002",
+          "then": "The semantic validator rejects it",
+          "expected": "REJECT_SUITE"
+        },
+        "DDC-027": {
+          "id": "DDC-027",
+          "area": "oracle",
+          "scenario": "Oracle input bindings must match exact source and observation records",
+          "given": "A CaseSpec, FixtureSnapshot and Observation",
+          "when": "An OracleResult omits a required source digest",
+          "then": "The cross-record validator rejects it",
+          "expected": "REJECT_RECORD"
+        },
+        "DDC-028": {
+          "id": "DDC-028",
+          "area": "types",
+          "scenario": "Optional schema fields remain optional in TypedDict",
+          "given": "A SourcePin without content_sha256 and ArtifactRef without uri",
+          "when": "The records are schema-validated",
+          "then": "Both are accepted; invalid supplied digests are rejected",
+          "expected": "PASS"
+        }
+      }
+    }
+  },
+  "negative_mutations": {
+    "case-spec.schema.json": {
+      "path": [
+        "execution_class"
+      ],
+      "value": "SOURCE_CAPTURE_ONLY",
+      "also": {
+        "path": [
+          "execution_scope",
+          0,
+          "scope_kind"
+        ],
+        "value": "FUNCTIONAL"
+      }
+    },
+    "run-context.schema.json": {
+      "path": [
+        "commit_sha"
+      ],
+      "value": "not-a-git-sha"
+    },
+    "fixture-snapshot.schema.json": {
+      "path": [
+        "sha256"
+      ],
+      "value": "invalid"
+    },
+    "observation.schema.json": {
+      "path": [
+        "auditor_verdict"
+      ],
+      "value": "VERIFIED"
+    },
+    "oracle-result.schema.json": {
+      "path": [
+        "input_bindings"
+      ],
+      "value": {
+        "fixture_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "observation_sha256": "65f742585f00b70e194a0331e8677884e4ca664413bf02a0d4803fcf5a323672"
+      }
+    },
+    "evidence-event.schema.json": {
+      "path": [
+        "sequence"
+      ],
+      "value": 1,
+      "also": {
+        "path": [
+          "previous_event_sha256"
+        ],
+        "value": null
+      }
+    },
+    "acceptance-suite.schema.json": {
+      "semantic_key": "DDC-001",
+      "embedded_id": "DDC-002"
+    }
+  }
+}

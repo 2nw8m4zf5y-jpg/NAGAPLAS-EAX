@@ -5,6 +5,7 @@ on:
     branches:
       - research/ncves-data-driven-core-v0.2-20261223
       - research/ncves-data-driven-core-v0.2.1-20261223
+      - research/ncves-data-driven-core-v0.2.2-20261223
     paths:
       - "ncves/architecture/data-driven-core-v0.2/**"
       - ".github/workflows/ncves-ddc-v02-validation.yml"
@@ -13,12 +14,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: ncves-ddc-v02-validation-${{ github.sha }}
+  group: ncves-ddc-v02-validation-\${{ github.sha }}
   cancel-in-progress: false
 
 jobs:
   validate:
-    name: DDC v0.2 committed-byte and type validation
+    name: DDC v0.2 schema, records and acceptance scenarios
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -40,33 +41,42 @@ jobs:
         run: |
           mkdir -p validation-evidence
           {
-            echo "repository=${GITHUB_REPOSITORY}"
-            echo "ref=${GITHUB_REF}"
-            echo "commit=${GITHUB_SHA}"
+            echo "repository=\${GITHUB_REPOSITORY}"
+            echo "ref=\${GITHUB_REF}"
+            echo "commit=\${GITHUB_SHA}"
             python --version
             python -m pip freeze
             sha256sum ncves/architecture/data-driven-core-v0.2/validation/run_validation.py
-            sha256sum ncves/architecture/data-driven-core-v0.2/interfaces/ports.pyi
-            sha256sum ncves/architecture/data-driven-core-v0.2/validation/typecheck_probe.py
+            sha256sum ncves/architecture/data-driven-core-v0.2/validation/record-instances.json
+            sha256sum ncves/architecture/data-driven-core-v0.2/acceptance/acceptance-tests.json
           } | tee validation-evidence/environment.txt
 
-      - name: Execute committed schema and semantic validator
+      - name: Execute full schema, reference and record-instance validation
+        working-directory: ncves/architecture/data-driven-core-v0.2/validation
         run: |
           set -o pipefail
-          python ncves/architecture/data-driven-core-v0.2/validation/run_validation.py 2>&1 | tee validation-evidence/validator.log
+          python run_validation.py 2>&1 | tee "$GITHUB_WORKSPACE/validation-evidence/validator.log"
 
-      - name: Type-check the committed TypedDict contracts
-        env:
-          MYPYPATH: ncves/architecture/data-driven-core-v0.2/interfaces
+      - name: Execute all 28 DDC acceptance scenarios
+        working-directory: ncves/architecture/data-driven-core-v0.2
         run: |
           set -o pipefail
-          python -m mypy --strict --no-incremental ncves/architecture/data-driven-core-v0.2/validation/typecheck_probe.py 2>&1 | tee validation-evidence/mypy.log
+          python acceptance/run_acceptance.py 2>&1 | tee "$GITHUB_WORKSPACE/validation-evidence/acceptance.log"
+          cp acceptance/acceptance-results.json "$GITHUB_WORKSPACE/validation-evidence/acceptance-results.json"
+
+      - name: Type-check committed TypedDict contracts
+        working-directory: ncves/architecture/data-driven-core-v0.2
+        env:
+          MYPYPATH: interfaces
+        run: |
+          set -o pipefail
+          python -m mypy --strict --no-incremental validation/typecheck_probe.py 2>&1 | tee "$GITHUB_WORKSPACE/validation-evidence/mypy.log"
 
       - name: Upload exact-SHA validation evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: ncves-ddc-v02-validation-${{ github.sha }}
+          name: ncves-ddc-v02-validation-\${{ github.sha }}
           path: validation-evidence/
           if-no-files-found: warn
           retention-days: 30
