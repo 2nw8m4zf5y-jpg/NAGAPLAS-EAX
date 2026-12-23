@@ -220,4 +220,46 @@ class GeneratedArtifactNamingTests(unittest.TestCase):
   self.assertEqual(preflight.LOCATOR_FILENAME,"NCVES_REV03_LOCATOR_SEMANTIC_REVIEW_v0.3.json")
   self.assertEqual(preflight.REPORT_FILENAME,"NCVES_REV03_AUTOMATED_PREFLIGHT_REPORT_v0.5.json")
 
+
+ def test_missing_rationale_is_preserved_as_unknown_not_invented(self):
+  fields=preflight.semantic_rationale_fields({"test_id":"NCVES-RM-ADV-02"})
+  self.assertIsNone(fields["engineering_semantic_rationale"])
+  self.assertEqual(fields["engineering_semantic_rationale_status"],"UNKNOWN_MISSING")
+
+ def test_review_artifacts_fail_closed_when_missing_or_incomplete(self):
+  self.assertEqual(len(preflight.review_artifact_errors(None,None)),2)
+  errors=preflight.review_artifact_errors({"tests":[{} for _ in range(249)]},{"locator_count":16,"locators":[{} for _ in range(16)]})
+  self.assertEqual(len(errors),2)
+  self.assertEqual(preflight.review_artifact_errors({"tests":[{} for _ in range(250)]},{"locator_count":17,"locators":[{} for _ in range(17)]}),[])
+
+ def test_functional_summary_separates_blocked_sut_from_completed_sut(self):
+  report={"data":{"test_count":3,"executed_count":2,"execution_class_counts":{"SUT_EXECUTED":2,"CONTROL_OBSERVED":1},
+   "summary":{"EXECUTED_PENDING_INDEPENDENT_ORACLE":1,"BLOCKED":1,"CONTROL_OBSERVED_PENDING_ORACLE":1},
+   "results":[{"execution_class":"SUT_EXECUTED","disposition":"EXECUTED_PENDING_INDEPENDENT_ORACLE"},
+    {"execution_class":"SUT_EXECUTED","disposition":"BLOCKED"},{"execution_class":"CONTROL_OBSERVED","disposition":"CONTROL_OBSERVED_PENDING_ORACLE"}]}}
+  summary=preflight.functional_execution_summary(report,3)
+  self.assertEqual((summary["sut_class_count"],summary["sut_completed_count"],summary["sut_blocked_count"]),(2,1,1))
+  self.assertFalse(summary["execution_count_matches_results"])
+
+ def test_functional_execution_gate_rejects_zero_one_and_249_oracle_verdicts(self):
+  base={"report_available":True,"adapter_observations":250,"evidence_persisted_count":250,"oracle_evaluated":250,
+   "independently_verified":250,"blocked":0,"not_executed":0,"unclassified_dispositions":0,
+   "execution_pending_independent_oracle":0,"control_observed_pending_oracle":0,"source_capture_only":0,
+   "execution_pass_pending_independent":0,"functional_fail_count":0,"execution_fail_pending_independent":0,
+   "execution_count_matches_results":True,"execution_class_count_matches_results":True,
+   "execution_class_population_matches_expected":True,"disposition_count_matches_results":True}
+  self.assertEqual(preflight.functional_execution_gate(base,250)["status"],"PASS")
+  for count in (0,1,249):
+   result=preflight.functional_execution_gate({**base,"oracle_evaluated":count,"independently_verified":count},250)
+   self.assertEqual(result["status"],"INCOMPLETE")
+
+ def test_functional_execution_gate_rejects_any_blocked_case(self):
+  base={"report_available":True,"adapter_observations":250,"evidence_persisted_count":250,"oracle_evaluated":250,
+   "independently_verified":250,"blocked":1,"not_executed":0,"unclassified_dispositions":0,
+   "execution_pending_independent_oracle":0,"control_observed_pending_oracle":0,"source_capture_only":0,
+   "execution_pass_pending_independent":0,"functional_fail_count":0,"execution_fail_pending_independent":0,
+   "execution_count_matches_results":True,"execution_class_count_matches_results":True,
+   "execution_class_population_matches_expected":True,"disposition_count_matches_results":True}
+  self.assertEqual(preflight.functional_execution_gate(base,250)["status"],"INCOMPLETE")
+
 if __name__=="__main__": unittest.main()

@@ -249,40 +249,73 @@ def packet_test_status(test_id, fixture_inventory, functional_report):
 
 def functional_execution_summary(functional_report, declared_count):
  if functional_report is None:
-  return {"report_available":False,"executed":0,"control_observed":0,"source_captured":0,"adapter_observations":0,"not_sut_executed":declared_count,"execution_pending_independent_oracle":0,"control_observed_pending_oracle":0,"source_capture_only":0,"execution_pass_pending_independent":0,"execution_fail_pending_independent":0,"blocked":0,"not_executed":declared_count,"unclassified_dispositions":0,"execution_count_matches_results":False,"disposition_count_matches_results":False,"oracle_evaluated":0,"independently_verified":0,"execution_class_counts":{},"status":"UNKNOWN_REPORT_NOT_AVAILABLE"}
- data=functional_report.get("data",{})
- results=data.get("results",[])
+  return {"report_available":False,"executed":0,"sut_class_count":0,"sut_completed_count":0,"sut_blocked_count":0,
+   "control_observed":0,"source_captured":0,"adapter_observations":0,"evidence_persisted_count":0,
+   "not_sut_executed":declared_count,"execution_pending_independent_oracle":0,"control_observed_pending_oracle":0,
+   "source_capture_only":0,"execution_pass_pending_independent":0,"execution_fail_pending_independent":0,
+   "blocked":0,"not_executed":declared_count,"unclassified_dispositions":0,"execution_count_matches_results":False,
+   "execution_class_count_matches_results":False,"execution_class_population_matches_expected":False,
+   "disposition_count_matches_results":False,"oracle_evaluated":0,"independently_verified":0,
+   "functional_fail_count":0,"execution_class_counts":{},"status":"UNKNOWN_REPORT_NOT_AVAILABLE"}
+ data=functional_report.get("data",{}); results=data.get("results",[])
  dispositions=[x.get("disposition","UNKNOWN") for x in results]
- executed_rows=sum(x.get("execution_class")=="SUT_EXECUTED" for x in results)
- control_rows=sum(x.get("execution_class")=="CONTROL_OBSERVED" for x in results)
- source_rows=sum(x.get("execution_class")=="SOURCE_CAPTURE_ONLY" for x in results)
- not_executed=sum(x.get("execution_class","NOT_EXECUTED")=="NOT_EXECUTED" for x in results)
+ classes=[x.get("execution_class","NOT_EXECUTED") for x in results]
+ sut_rows=sum(x=="SUT_EXECUTED" for x in classes); control_rows=sum(x=="CONTROL_OBSERVED" for x in classes)
+ source_rows=sum(x=="SOURCE_CAPTURE_ONLY" for x in classes); not_executed=sum(x=="NOT_EXECUTED" for x in classes)
  pending=sum(x=="EXECUTED_PENDING_INDEPENDENT_ORACLE" for x in dispositions)
  control_pending=sum(x=="CONTROL_OBSERVED_PENDING_ORACLE" for x in dispositions)
  source_capture=sum(x=="SOURCE_CAPTURE_ONLY" for x in dispositions)
  pass_pending=sum(x=="EXECUTION_PASS_PENDING_INDEPENDENT_VERIFICATION" for x in dispositions)
- fail_pending=sum(x=="EXECUTION_FAIL" for x in dispositions)
- blocked=sum(x=="BLOCKED" for x in dispositions)
+ fail_pending=sum(x=="EXECUTION_FAIL" for x in dispositions); blocked=sum(x=="BLOCKED" for x in dispositions)
  known={"EXECUTED_PENDING_INDEPENDENT_ORACLE","CONTROL_OBSERVED_PENDING_ORACLE","SOURCE_CAPTURE_ONLY","EXECUTION_PASS_PENDING_INDEPENDENT_VERIFICATION","EXECUTION_FAIL","BLOCKED","NOT_EXECUTED_EVIDENCE_NOT_PERSISTED"}
  unclassified=sum(x not in known for x in dispositions)
- class_counts=data.get("execution_class_counts",{})
- executed=int(data.get("executed_count",executed_rows))
- adapter_observations=int(data.get("adapter_observation_count",executed_rows+control_rows+source_rows))
- return {
-  "report_available":True,"executed":executed,"control_observed":int(data.get("control_observation_count",control_rows)),
-  "source_captured":int(data.get("source_capture_count",source_rows)),"adapter_observations":adapter_observations,
-  "not_sut_executed":int(data.get("test_count",declared_count))-executed,
-  "execution_pending_independent_oracle":pending,"control_observed_pending_oracle":control_pending,
-  "source_capture_only":source_capture,"execution_pass_pending_independent":pass_pending,
-  "execution_fail_pending_independent":fail_pending,"blocked":blocked,"not_executed":not_executed,
-  "unclassified_dispositions":unclassified,"execution_count_matches_results":executed==executed_rows,
-  "disposition_count_matches_results":len(dispositions)==(sum(data.get("summary",{}).values()) if data.get("summary") else len(results)),
-  "oracle_evaluated":int(data.get("oracle_evaluated_count",sum(x.get("oracle_decision") is not None for x in results))),
-  "independently_verified":int(data.get("independently_verified_count",0)),
-  "execution_class_counts":class_counts,"all_250_have_adapter_observation":data.get("all_250_have_adapter_observation",False),
-  "evidence_persisted_count":int(data.get("evidence_persisted_count",0)),
-  "status":data.get("execution_mode","UNKNOWN"),
- }
+ sut_completed=sum(c=="SUT_EXECUTED" and d in {"EXECUTED_PENDING_INDEPENDENT_ORACLE","EXECUTION_PASS_PENDING_INDEPENDENT_VERIFICATION","EXECUTION_FAIL"} for c,d in zip(classes,dispositions))
+ sut_blocked=sum(c=="SUT_EXECUTED" and d=="BLOCKED" for c,d in zip(classes,dispositions))
+ class_counts={}
+ for c in classes: class_counts[c]=class_counts.get(c,0)+1
+ adapter_observations=sut_rows+control_rows+source_rows
+ evidence_count=int(data.get("evidence_persisted_count",sum(bool(x.get("evidence_path")) for x in results)))
+ oracle_count=int(data.get("oracle_evaluated_count",sum(x.get("oracle_decision") is not None for x in results)))
+ independent_count=int(data.get("independently_verified_count",0))
+ failures=int(data.get("functional_fail_count",fail_pending))
+ summary_counts=data.get("summary",{}); reported_classes=data.get("execution_class_counts",{})
+ reported_executed=int(data.get("executed_count",sut_completed))
+ return {"report_available":True,"executed":sut_completed,"sut_class_count":sut_rows,
+  "sut_completed_count":sut_completed,"sut_blocked_count":sut_blocked,"control_observed":control_rows,
+  "source_captured":source_rows,"adapter_observations":adapter_observations,"evidence_persisted_count":evidence_count,
+  "not_sut_executed":declared_count-sut_completed,"execution_pending_independent_oracle":pending,
+  "control_observed_pending_oracle":control_pending,"source_capture_only":source_capture,
+  "execution_pass_pending_independent":pass_pending,"execution_fail_pending_independent":fail_pending,
+  "blocked":blocked,"not_executed":not_executed,"unclassified_dispositions":unclassified,
+  "execution_count_matches_results":reported_executed==sut_completed,
+  "execution_class_count_matches_results":not reported_classes or reported_classes==class_counts,
+  "execution_class_population_matches_expected":class_counts=={"SUT_EXECUTED":233,"CONTROL_OBSERVED":17},
+  "disposition_count_matches_results":len(dispositions)==declared_count and (not summary_counts or sum(summary_counts.values())==len(dispositions)),
+  "oracle_evaluated":oracle_count,"independently_verified":independent_count,"functional_fail_count":failures,
+  "execution_class_counts":class_counts,"status":data.get("execution_mode","UNKNOWN")}
+
+
+def functional_execution_gate(summary,declared_count):
+ checks=[
+  ("functional execution report available",summary.get("report_available") is True),
+  ("all adapter observations present",summary.get("adapter_observations")==declared_count),
+  ("all evidence records persisted",summary.get("evidence_persisted_count")==declared_count),
+  ("all Oracle evaluations present",summary.get("oracle_evaluated")==declared_count),
+  ("all independent verifications present",summary.get("independently_verified")==declared_count),
+  ("no blocked dispositions",summary.get("blocked")==0),
+  ("no unexecuted cases",summary.get("not_executed")==0),
+  ("no unclassified dispositions",summary.get("unclassified_dispositions")==0),
+  ("no pending SUT Oracle decisions",summary.get("execution_pending_independent_oracle")==0),
+  ("no pending control Oracle decisions",summary.get("control_observed_pending_oracle")==0),
+  ("no source-capture-only cases",summary.get("source_capture_only")==0),
+  ("no pending independent PASS decisions",summary.get("execution_pass_pending_independent")==0),
+  ("no execution failures",summary.get("functional_fail_count")==0 and summary.get("execution_fail_pending_independent")==0),
+  ("SUT completion count reconciles",summary.get("execution_count_matches_results") is True),
+  ("execution-class count reconciles",summary.get("execution_class_count_matches_results") is True),
+  ("frozen execution-class population reconciles",summary.get("execution_class_population_matches_expected") is True),
+  ("case disposition count reconciles",summary.get("disposition_count_matches_results") is True)]
+ failures=[label for label,ok in checks if not ok]
+ return {"status":"PASS" if not failures else "INCOMPLETE","failures":failures}
 
 
 def engineering_preflight_status(record:dict[str,Any],sources:dict[str,Any])->str:
@@ -294,6 +327,22 @@ def engineering_preflight_status(record:dict[str,Any],sources:dict[str,Any])->st
   if source.get("commit_sha")!=binding.get("commit_sha") or source.get("blob_sha")!=binding.get("blob_sha"):
    return "SOURCE_BINDING_MISMATCH"
  return "SOURCE_BINDINGS_PRESENT"
+
+def semantic_rationale_fields(semantic:dict[str,Any])->dict[str,Any]:
+ rationale=semantic.get("engineering_semantic_rationale")
+ present=isinstance(rationale,str) and bool(rationale.strip())
+ return {"engineering_semantic_rationale":rationale if present else None,
+         "engineering_semantic_rationale_status":"PRESENT" if present else "UNKNOWN_MISSING"}
+
+
+def review_artifact_errors(packet,locreg)->list[str]:
+ errors=[]
+ if not isinstance(packet,dict) or not isinstance(packet.get("tests"),list) or len(packet["tests"])!=COUNT:
+  errors.append("required Auditor review packet must contain exactly 250 case entries")
+ if not isinstance(locreg,dict) or not isinstance(locreg.get("locators"),list) or len(locreg["locators"])!=17 or locreg.get("locator_count")!=17:
+  errors.append("required locator semantic workpaper must contain exactly 17 case entries")
+ return errors
+
 
 def review_packet(fixture_inventory=None, functional_report=None):
  if fixture_inventory is None: fixture_inventory=fixture_payload_inventory()
@@ -313,7 +362,7 @@ def review_packet(fixture_inventory=None, functional_report=None):
    excerpts.append({"source_id":loc["source_id"],"line_start":loc["line_start"],"line_end":loc["line_end"],"text":loc["excerpt"],"excerpt_role":"LOCATOR_ONLY_NAVIGATION","semantic_support":loc["semantic_support"]})
    semantic=semantic_by_id.get(tid)
    need(semantic is not None,f"{tid}: missing Rev0.3.3 semantic support assessment.")
-   locator_reviews.append({"test_id":tid,"scenario":record.get("scenario"),"required_correction":record.get("required_correction"),"source_binding_count":len(record["source_bindings"]),"locator":{k:v for k,v in loc.items() if k!="excerpt"},"exact_excerpt":loc["excerpt"],"candidate_control_locator":semantic["candidate_control_locator"],"candidate_control_text":semantic["candidate_control_text"],"candidate_roadmap_source":semantic["candidate_roadmap_source"],"engineering_semantic_support":semantic["engineering_semantic_support"],"engineering_semantic_rationale":semantic["engineering_semantic_rationale"],"semantic_verdict":"PRELIMINARY_ENGINEERING_ASSESSMENT_ONLY","independent_semantic_support_verified":False,"claim_support_disposition":"PENDING_INDEPENDENT_AUDITOR"})
+   locator_reviews.append({"test_id":tid,"scenario":record.get("scenario"),"required_correction":record.get("required_correction"),"source_binding_count":len(record["source_bindings"]),"locator":{k:v for k,v in loc.items() if k!="excerpt"},"exact_excerpt":loc["excerpt"],"candidate_control_locator":semantic["candidate_control_locator"],"candidate_control_text":semantic["candidate_control_text"],"candidate_roadmap_source":semantic["candidate_roadmap_source"],"engineering_semantic_support":semantic["engineering_semantic_support"],**semantic_rationale_fields(semantic),"semantic_verdict":"PRELIMINARY_ENGINEERING_ASSESSMENT_ONLY","independent_semantic_support_verified":False,"claim_support_disposition":"PENDING_INDEPENDENT_AUDITOR"})
   else:
    for binding in record["source_bindings"]:
     source=Preflight.sources[binding["source_id"]]; lines=source["lines"]
@@ -373,17 +422,20 @@ def main():
  suite=unittest.defaultTestLoader.loadTestsFromTestCase(Preflight); discovered=suite.countTestCases()
  result=unittest.TextTestRunner(verbosity=2).run(suite) if discovered==COUNT else None
  failures=[] if result is None else [{"test":test.id(),"message":message} for test,message in result.failures+result.errors]
- packet=locreg=None
- try: packet,locreg=review_packet()
- except Exception as exc: print(f"REVIEW_PACKET_GENERATION_ERROR: {exc}",file=sys.stderr)
+ packet=locreg=None; packet_generation_error=None
  executed=0 if result is None else result.testsRun; passed=0 if result is None else executed-len(failures)
  fixture_inventory=fixture_payload_inventory() if result is not None else {"materialized":0,"missing_concrete":0,"template_references":0,"invalid":[],"items":{}}
  functional_report=load_functional_execution_report()
  functional_summary=functional_execution_summary(functional_report,COUNT)
  failures.extend({"test":"fixture_inventory:"+item["test_id"],"message":item["error"]} for item in fixture_inventory["invalid"])
  try: packet,locreg=review_packet(fixture_inventory,functional_report)
- except Exception as exc: print(f"REVIEW_PACKET_GENERATION_ERROR: {exc}",file=sys.stderr)
- report={"report_id":"NCVES-REV03-AUTOMATED-PREFLIGHT-005","revision":"0.5","classification":"NON_NORMATIVE_STRUCTURAL_AND_SOURCE_IDENTITY_PREFLIGHT","source":{"register_path":str(REGISTER.relative_to(REPO)),"register_blob_sha":REGISTER_BLOB,"manifest_path":str(MANIFEST.relative_to(REPO)),"manifest_blob_sha":MANIFEST_BLOB},"summary":{"declared_register_tests":COUNT,"automated_preflight_cases_discovered":discovered,"automated_preflight_cases_executed":executed,"automated_preflight_passed":passed,"automated_preflight_failed":len(failures),"automated_preflight_skipped":0 if result is None else len(result.skipped),"functional_tests_executed":functional_summary["executed"],"functional_tests_passed":0,"functional_tests_failed":0,"functional_tests_not_executed":functional_summary["not_executed"],"functional_tests_not_sut_executed":functional_summary["not_sut_executed"],"functional_tests_control_observed":functional_summary["control_observed"],"functional_tests_source_captured":functional_summary["source_captured"],"functional_tests_adapter_observations":functional_summary["adapter_observations"],"functional_tests_oracle_evaluated":functional_summary["oracle_evaluated"],"functional_execution_class_counts":functional_summary["execution_class_counts"],"functional_execution_pending_independent_oracle":functional_summary["execution_pending_independent_oracle"],"functional_execution_control_observed_pending_oracle":functional_summary["control_observed_pending_oracle"],"functional_execution_source_capture_only":functional_summary["source_capture_only"],"functional_execution_pass_pending_independent":functional_summary["execution_pass_pending_independent"],"functional_execution_fail_pending_independent":functional_summary["execution_fail_pending_independent"],"functional_execution_blocked":functional_summary["blocked"],"functional_execution_unclassified":functional_summary["unclassified_dispositions"],"independently_verified":functional_summary["independently_verified"],"functional_execution_report_available":functional_summary["report_available"],"functional_execution_report_sha256":None if functional_report is None else functional_report["sha256"],"locator_content_integrity_checked":0 if locreg is None else locreg["content_integrity_verified"],"locator_semantic_support_verified":0,"locator_semantic_support_pending":0 if locreg is None else locreg["semantic_support_pending"],"navigation_excerpt_missing":0 if packet is None else packet["navigation_excerpt_missing_count"],"fixture_payloads_materialized":fixture_inventory["materialized"],"fixture_payloads_missing_concrete":fixture_inventory["missing_concrete"],"fixture_template_references":fixture_inventory["template_references"],"frozen_template_references":fixture_inventory.get("frozen_template_references",0),"resolved_template_references":fixture_inventory.get("resolved_template_references",0),"fixture_payloads_invalid":len(fixture_inventory["invalid"])},"preflight_status":"PASS" if result is not None and result.wasSuccessful() and executed==COUNT and not fixture_inventory["invalid"] else "FAIL","failures":failures,"limitations":["Structural/source-identity preflight is distinct from functional execution and independent verification.","Functional execution fields are derived from the exact generated functional execution report when available; absence of that report is UNKNOWN, not NOT EXECUTED.","SUT_EXECUTED, CONTROL_OBSERVED and SOURCE_CAPTURE_ONLY are separate classes; none establishes independent verification or owner acceptance.","Fixture inventory counts only concrete payloads that pass source-revision and canonical payload-hash validation; materialization does not imply functional execution.","The Independent Auditor retains independent semantic and oracle authority.","The frozen register is immutable; missing mandatory metadata requires an approved Change Request and new revision.","AC-018 remains BLOCKED / AMBIGUOUS; ODR-NCVES-002 remains BLOCKED; Normative Mode remains OFF."]}
+ except Exception as exc:
+  packet_generation_error=f"{type(exc).__name__}: {exc}"
+  print(f"REVIEW_PACKET_GENERATION_ERROR: {packet_generation_error}",file=sys.stderr)
+ review_errors=review_artifact_errors(packet,locreg)
+ failures.extend({"test":"required_review_artifact","message":message} for message in review_errors)
+ functional_gate=functional_execution_gate(functional_summary,COUNT)
+ report={"report_id":"NCVES-REV03-AUTOMATED-PREFLIGHT-005","revision":"0.5","classification":"NON_NORMATIVE_STRUCTURAL_AND_SOURCE_IDENTITY_PREFLIGHT","source":{"register_path":str(REGISTER.relative_to(REPO)),"register_blob_sha":REGISTER_BLOB,"manifest_path":str(MANIFEST.relative_to(REPO)),"manifest_blob_sha":MANIFEST_BLOB},"summary":{"declared_register_tests":COUNT,"automated_preflight_cases_discovered":discovered,"automated_preflight_cases_executed":executed,"automated_preflight_passed":passed,"automated_preflight_failed":len(failures),"automated_preflight_skipped":0 if result is None else len(result.skipped),"functional_tests_executed":functional_summary["executed"],"functional_tests_sut_classified":functional_summary["sut_class_count"],"functional_tests_sut_completed":functional_summary["sut_completed_count"],"functional_tests_sut_blocked":functional_summary["sut_blocked_count"],"functional_tests_passed":0,"functional_tests_failed":0,"functional_tests_not_executed":functional_summary["not_executed"],"functional_tests_not_sut_executed":functional_summary["not_sut_executed"],"functional_tests_control_observed":functional_summary["control_observed"],"functional_tests_source_captured":functional_summary["source_captured"],"functional_tests_adapter_observations":functional_summary["adapter_observations"],"functional_tests_oracle_evaluated":functional_summary["oracle_evaluated"],"functional_execution_class_counts":functional_summary["execution_class_counts"],"functional_execution_pending_independent_oracle":functional_summary["execution_pending_independent_oracle"],"functional_execution_control_observed_pending_oracle":functional_summary["control_observed_pending_oracle"],"functional_execution_source_capture_only":functional_summary["source_capture_only"],"functional_execution_pass_pending_independent":functional_summary["execution_pass_pending_independent"],"functional_execution_fail_pending_independent":functional_summary["execution_fail_pending_independent"],"functional_execution_blocked":functional_summary["blocked"],"functional_execution_unclassified":functional_summary["unclassified_dispositions"],"independently_verified":functional_summary["independently_verified"],"functional_execution_report_available":functional_summary["report_available"],"functional_evidence_persisted_count":functional_summary["evidence_persisted_count"],"functional_execution_report_sha256":None if functional_report is None else functional_report["sha256"],"locator_content_integrity_checked":0 if locreg is None else locreg["content_integrity_verified"],"locator_semantic_support_verified":0,"locator_semantic_support_pending":0 if locreg is None else locreg["semantic_support_pending"],"navigation_excerpt_missing":0 if packet is None else packet["navigation_excerpt_missing_count"],"fixture_payloads_materialized":fixture_inventory["materialized"],"fixture_payloads_missing_concrete":fixture_inventory["missing_concrete"],"fixture_template_references":fixture_inventory["template_references"],"frozen_template_references":fixture_inventory.get("frozen_template_references",0),"resolved_template_references":fixture_inventory.get("resolved_template_references",0),"fixture_payloads_invalid":len(fixture_inventory["invalid"])},"preflight_status":"PASS" if result is not None and result.wasSuccessful() and executed==COUNT and not fixture_inventory["invalid"] and not review_errors else "FAIL","review_packet_generation_status":"PASS" if not review_errors else "FAIL","review_packet_generation_error":packet_generation_error,"functional_execution_gate_status":functional_gate["status"],"functional_execution_gate_failures":functional_gate["failures"],"workflow_status":"SUCCESS" if result is not None and result.wasSuccessful() and executed==COUNT and not fixture_inventory["invalid"] and not review_errors and functional_gate["status"]=="PASS" else "FAIL","failures":failures,"limitations":["Structural/source-identity preflight is distinct from functional execution and independent verification.","Functional execution fields are derived from the exact generated functional execution report when available; absence of that report is UNKNOWN, not NOT EXECUTED.","SUT_EXECUTED, CONTROL_OBSERVED and SOURCE_CAPTURE_ONLY are separate classes; none establishes independent verification or owner acceptance.","Fixture inventory counts only concrete payloads that pass source-revision and canonical payload-hash validation; materialization does not imply functional execution.","The Independent Auditor retains independent semantic and oracle authority.","The frozen register is immutable; missing mandatory metadata requires an approved Change Request and new revision.","AC-018 remains BLOCKED / AMBIGUOUS; ODR-NCVES-002 remains BLOCKED; Normative Mode remains OFF."]}
  hashes={}
  if packet is not None: hashes[PACKET_FILENAME]=write_verified_json(output,PACKET_FILENAME,packet)
  if locreg is not None: hashes[LOCATOR_FILENAME]=write_verified_json(output,LOCATOR_FILENAME,locreg)
@@ -391,6 +443,8 @@ def main():
  report_sha=write_verified_json(output,REPORT_FILENAME,report)
  print(json.dumps(report,ensure_ascii=False,indent=2))
  print(f"NCVES_REV03_PREFLIGHT_{report['preflight_status']} discovered={discovered} executed={executed} failed={len(failures)} report_sha256={report_sha}")
- return 0 if report["preflight_status"]=="PASS" else 1
+ print(f"NCVES_REV03_FUNCTIONAL_EXECUTION_GATE_{functional_gate['status']} failures={len(functional_gate['failures'])}")
+ print(f"NCVES_REV03_WORKFLOW_{report['workflow_status']}")
+ return 0 if report["workflow_status"]=="SUCCESS" else 1
 
 if __name__=="__main__": raise SystemExit(main())
