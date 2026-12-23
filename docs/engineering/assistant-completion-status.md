@@ -590,3 +590,34 @@ This increment materially exercised the following canonical A–Z capabilities. 
 - EAX Draft PR #219 targets `engineering/ncves-l4-dep01-oracle-fail-closed-20261220`; OPEN / DRAFT / NOT MERGED. Required PR validation was not run because that target base is not in the currently configured PR workflow trigger list. No merge/release/main mutation.
 - Prior failed CI attempts were preserved, not hidden: Run #471 exposed the source-line boundary defect; Run #472 exposed harness assertions; Run #473 exposed the pin-count assertion. Run #474 is the first fully successful run after corrections.
 - Current A–Z counts remain DONE=24, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=277, NOT_APPLICABLE=0; total 306. Imported baseline provenance and its prior source-hash caveat remain unchanged.
+
+
+## Evidence batch — NCVES AUDIT-025 baseline recheck / REPORT-043 (2026-12-23T08:47:07.804Z)
+
+**Mapping only; A–Z state transitions: 0.** No item is promoted to DONE by this NCVES baseline verification or by local DDC test results.
+
+Canonical items exercised in this batch:
+- **E:** E01, E02, E13, E14, E15, E16.
+- **F:** F01, F03, F07, F12.
+- **G:** G01, G05, G06, G12, G13, G14, G15.
+- **O:** O01, O02, O03, O09, O10, O11, O14, O15.
+- **P:** P03, P04, P05, P06, P07, P08, P10.
+- **R:** R02, R03, R04, R09, R10, R12.
+- **S:** S01–S10.
+- **T:** T01, T02, T05, T06, T07, T08, T09, T10.
+- **U:** U01, U02, U08, U09.
+- **V:** V01, V05, V06, V07, V08, V09, V10.
+- **W:** W02–W10.
+- **X:** X03, X04, X07, X10, X12, X15.
+- **Y:** Y01, Y02, Y03, Y04, Y05, Y06, Y08, Y09, Y10.
+- **Z:** Z03, Z04, Z08, Z11, Z14, Z15.
+
+Evidence anchors:
+- Documents REPORT-043 blob a1f3d1ac87005837d3db19ae2afae75b3a36450d; publication commit 0a534a57161e4da2cabdeae73704832584c5b54b; metadata read-back commits follow in Documents feature branch.
+- AUDIT-025 and addendum exact Git blobs: 1bdc6b786cbef935d3accf7b6c29bf681a9c1094 and f35a7e9629141a9bd44b47176b5c524c72554766.
+- Run #559 artifact SHA-256 0259a9b37de0dd98abc4e13baa8ed135f1a08caf2f27fa8b5d97e0313e139aef; 250/250 evidence and 250/250 fixture hashes verified; independent Oracles 0/250.
+- DDC REV4 archive SHA-256 9f91810cc591515e1d6953949f50cb47e3ef832757f243bc8d75b8a8e3a00f90; 26/26 unit/regression and 20/20 runtime tests pass; 8 acceptance scenarios remain BLOCKED.
+- EAX tested lifecycle candidate SHA cea933ece29e826fa12a0f4403e523ac003dd6f5; CI Run #5 / 51275276834 SUCCESS / 95 tests. Separate atomic candidate SHA e1b25c5e613ffaeb93fd4f0d17e0ac4c73c66b9a remains blocked at the protected source-pin gate.
+- No source-code remediation commit, merge, main write, protected contract edit, or Owner/Auditor acceptance was made in this batch.
+
+No A–Z state transitions are claimed. Recomputed counts from all 306 ledger rows remain: DONE=24; IMPLEMENTED_NOT_VERIFIED=2; BLOCKED=3; NOT_STARTED=277; NOT_APPLICABLE=0; total=306. The ledger remains a work-mapping and evidence record, not a claim that the 306-item program is complete.
