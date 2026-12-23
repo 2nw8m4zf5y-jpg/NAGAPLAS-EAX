@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261223-ncves-engineer-assistant-0459",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261223-ncves-level4-master-mandate-0456",
+  "sequence": 459,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-23T10:48:24Z",
+  "previous_record_id": "rec-20261223-ncves-engineer-assistant-0458",
+  "previous_record_blob_sha": "e66f43a94151096482131a2edb3c49b790ab7544",
+  "content_format": "text/markdown",
+  "content": "## B. Нормативная база\n\nПодтверждено:\n\n- NCGS Rev0.3.2 существует в Documents.\n- Git blob: `2eab2b84e087d60aba96e736aa000d7ae119d95d`.\n- Frozen Master Test Register v0.3.2 существует в EAX.\n- Его blob: `d741c5604ab8c32c03fa821eda8a22b6624bafe9`.\n- В реестре ровно 250 уникальных Test ID.\n- Реестр имеет статус FROZEN.\n- Он классифицирован как NON_NORMATIVE_ENGINEERING_TEST_SPECIFICATION.\n- Normative Mode OFF.\n- General Phase B CLOSED.\n- Level 5 CLOSED.\n\nВ Documents отсутствуют обнаруженные мной metadata sidecar и append-only lifecycle events для подтверждения нормативной активации NCGS. Поэтому существование документа подтверждено, но его активный нормативный статус не доказан.\n\n## C. Первичная картина 250 кейсов\n\n<badge color=\"warning\">Независимая приёмка: 0/250</badge>\n\nФактические данные Run #559:\n\n- 250/250 структурных и source-identity проверок пройдены.\n- 233 SUT_EXECUTED.\n- 17 CONTROL_OBSERVED.\n- 148 кейсов используют `STRUCTURAL_NCGS_TRACEABILITY_ONLY`.\n- 0 независимых Oracle verdicts.\n- 0/17 независимых семантических verdicts.\n\nRun #559: [GitHub Actions](https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/actions/runs/51112947612).\n\nКритически важно: 250/250 preflight PASS не означает 250/250 функциональных PASS. Это разные уровни доказательств."
+}

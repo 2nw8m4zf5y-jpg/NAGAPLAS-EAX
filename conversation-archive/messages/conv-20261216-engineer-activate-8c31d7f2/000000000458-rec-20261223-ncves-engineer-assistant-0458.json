@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261223-ncves-engineer-assistant-0458",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261223-ncves-level4-master-mandate-0456",
+  "sequence": 458,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-23T10:48:24Z",
+  "previous_record_id": "rec-20261223-ncves-engineer-assistant-0457",
+  "previous_record_blob_sha": "8f5f5361223c79a07ef2ff7bfc1700d8cbaeb37e",
+  "content_format": "text/markdown",
+  "content": "## A. Фактический baseline\n\nУстановлено важное различие между тремя состояниями EAX:\n\n| Объект | Commit | Результат |\n|---|---|---|\n| Run #559 baseline | `6631e94d88d456b7568437b046994fae8203d777` | Preflight SUCCESS |\n| Candidate A | `cea933ece29e826fa12a0f4403e523ac003dd6f5` | 95/95 тестов, но source-pin blocker |\n| Candidate B | `e1b25c5e613ffaeb93fd4f0d17e0ac4c73c66b9a` | Preflight FAILURE |\n\nCandidate A и B имеют общий исходный commit `6631e94`, но содержат разные изменения.\n\n**Моё решение: RECOMMEND.** Использовать `6631e94` как исходную точку нового инженерного рабочего контура. Кандидаты A и B сохранить отдельно для сравнения. Ни один не интегрировать автоматически.\n\nПричина: Candidate A не прошёл действующий source-pin gate, а Candidate B получил 22 ошибки preflight из-за несовпадения закреплённой идентичности `lifecycle.py`.\n\nЭто не повод ослаблять проверку SHA. Она как раз обнаружила проблему."
+}
