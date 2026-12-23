@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-054",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-AUDIT025-HANDOFF-20261223-04",
+  "sequence": 54,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-23T18:37:06.361Z",
+  "previous_record_id": "EAX-NCVES-053",
+  "previous_record_blob_sha": "e2a254144e3d4d6c18acf745bde33d63a8be4763",
+  "content_format": "text/markdown",
+  "content": "Дальше аудитору?"
+}
