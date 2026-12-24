@@ -5,7 +5,7 @@ import argparse, hashlib, json, os, re
 from pathlib import Path
 from typing import Any
 
-SCHEMA_REVISION = "NCVES-FIXTURE-AUTHORITY-0.3"
+SCHEMA_REVISION = "NCVES-FIXTURE-AUTHORITY-0.4"
 EXPECTED_COUNT = 250
 CONTEXT_FIELDS = ("repository", "ref", "ref_name", "commit_sha", "run_id", "run_attempt")
 
@@ -35,8 +35,25 @@ def expected_execution_scope(test_id: str) -> str | None:
         return "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"
     if re.fullmatch(r"NCVES-RM-NCGS-OBL-\d{4}", test_id) or re.fullmatch(r"NCVES-RM-CG-\d{2}", test_id):
         return "STRUCTURAL_NCGS_TRACEABILITY_ONLY"
+    if re.fullmatch(r"NCVES-RM-ADV-(?:0[1-9]|1[0-7])", test_id):
+        return "SOURCE_CAPTURE_PLUS_SYNTHETIC_CONTROL_OBSERVATION"
+    if test_id == "NCVES-RM-PHASE-00":
+        return "PH-00_SOURCE_RECOVERY_AND_FAIL_CLOSED_CLOSURE_PROBE"
+    if re.fullmatch(r"NCVES-RM-PHASE-(?:0[1-9]|1[0-3])", test_id) or re.fullmatch(r"NCVES-RM-GATE-(?:0[1-9]|1[0-2])", test_id):
+        return "PHASE_GATE_POLICY_ENGINE_ONLY_NOT_PHASE_GATE_ACCEPTANCE"
+    if re.fullmatch(r"NCVES-RM-AC-(?:00[1-9]|01[0-7]|019|020|021)", test_id):
+        return "ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_NOT_FULL_AC_ACCEPTANCE"
+    if re.fullmatch(r"NCVES-RM-AC-(?:018|022)", test_id):
+        return "OWNER_DECISION_BOUNDARY_SUT_GUARD_NOT_ACCEPTANCE"
+    if re.fullmatch(r"NCVES-RM-FINDING-(?:00[1-9]|010)", test_id):
+        return "APPEND_ONLY_FINDING_LIFECYCLE_HARNESS_NOT_AUDITOR_DISPOSITION"
+    if re.fullmatch(r"NCVES-RM-COMP-(?:00[1-9]|01[0-9]|020)", test_id):
+        return "VERSIONED_COMPONENT_SOURCE_COMPARISON_WITH_RECORDED_ODR001_BOUNDARY"
+    if re.fullmatch(r"NCVES-RM-GOV-00[1-4]", test_id):
+        return "GOVERNANCE_CONTROL_SCENARIO_NOT_NORMATIVE_APPROVAL"
+    if re.fullmatch(r"NCVES-RM-DEP-0[23]", test_id):
+        return "OWNER_ACCEPTED_SYNTHETIC_DEPENDENCY_SCENARIO_PENDING_INDEPENDENT_AUDITOR"
     return None
-
 
 def build_fixture_authority_manifest(register: dict[str, Any], adapter_manifest: dict[str, Any],
         fixture_root: Path, register_blob_sha: str, adapter_manifest_blob_sha: str,

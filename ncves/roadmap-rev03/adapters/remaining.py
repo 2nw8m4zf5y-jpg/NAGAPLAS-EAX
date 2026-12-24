@@ -841,6 +841,10 @@ def observe_remaining(record:dict[str,Any],fixture:dict[str,Any],execution_conte
 _observe_remaining_before_dep_audit_guards=observe_remaining
 def observe_remaining(record, fixture, execution_context:dict[str,Any]|None=None):
     observation=_observe_remaining_before_dep_audit_guards(record,fixture,execution_context=execution_context)
+    scope=observation.get("scope")
+    if not isinstance(scope,str) or not scope:
+        raise ValueError("adapter observation is missing its explicit case execution scope")
+    observation["execution_scope"]=scope
     if fixture.get("test_id") not in {"NCVES-RM-DEP-02","NCVES-RM-DEP-03"}: return observation
     payload=fixture["payload"]; decision=payload["explicit_owner_decision"]
     validate_dependency_edge_metadata(record["test_id"],payload,decision["decision_id"],decision["source_blob_sha"])

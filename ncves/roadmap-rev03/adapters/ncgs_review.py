@@ -124,6 +124,7 @@ def observe_adversarial_locator(record: dict[str, Any], fixture: dict[str, Any])
         "independent_oracle": "INDEPENDENT_AUDITOR_REQUIRED",
         "observation_type": "CONTROL_OBSERVATION",
         "execution_class": "CONTROL_OBSERVED",
+        "execution_scope": "SOURCE_CAPTURE_PLUS_SYNTHETIC_CONTROL_OBSERVATION",
         "test_id": test_id,
         "locator_blob_sha_verified": EXPECTED_LOCATOR,
         "crosswalk_blob_sha_verified": EXPECTED_CROSSWALK,

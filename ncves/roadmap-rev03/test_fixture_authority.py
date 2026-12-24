@@ -1,6 +1,6 @@
 import hashlib, json, tempfile, unittest
 from pathlib import Path
-from fixture_authority import build_fixture_authority_manifest, validate_fixture_authority_manifest, sha256, canonical_json
+from fixture_authority import build_fixture_authority_manifest, validate_fixture_authority_manifest, expected_execution_scope, sha256, canonical_json
 
 class FixtureAuthorityTests(unittest.TestCase):
     def setUp(self):
@@ -33,6 +33,24 @@ class FixtureAuthorityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"context differs"):
             validate_fixture_authority_manifest(authority,self.register,self.manifest,"b"*40,"c"*40,stale,1)
 
+
+    def test_every_registered_case_family_has_an_explicit_scope(self):
+        expected = {
+            "NCVES-RM-ADV-01": "SOURCE_CAPTURE_PLUS_SYNTHETIC_CONTROL_OBSERVATION",
+            "NCVES-RM-PHASE-00": "PH-00_SOURCE_RECOVERY_AND_FAIL_CLOSED_CLOSURE_PROBE",
+            "NCVES-RM-PHASE-01": "PHASE_GATE_POLICY_ENGINE_ONLY_NOT_PHASE_GATE_ACCEPTANCE",
+            "NCVES-RM-GATE-12": "PHASE_GATE_POLICY_ENGINE_ONLY_NOT_PHASE_GATE_ACCEPTANCE",
+            "NCVES-RM-AC-001": "ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_NOT_FULL_AC_ACCEPTANCE",
+            "NCVES-RM-AC-018": "OWNER_DECISION_BOUNDARY_SUT_GUARD_NOT_ACCEPTANCE",
+            "NCVES-RM-FINDING-010": "APPEND_ONLY_FINDING_LIFECYCLE_HARNESS_NOT_AUDITOR_DISPOSITION",
+            "NCVES-RM-COMP-020": "VERSIONED_COMPONENT_SOURCE_COMPARISON_WITH_RECORDED_ODR001_BOUNDARY",
+            "NCVES-RM-GOV-004": "GOVERNANCE_CONTROL_SCENARIO_NOT_NORMATIVE_APPROVAL",
+            "NCVES-RM-DEP-02": "OWNER_ACCEPTED_SYNTHETIC_DEPENDENCY_SCENARIO_PENDING_INDEPENDENT_AUDITOR",
+            "NCVES-RM-DEP-03": "OWNER_ACCEPTED_SYNTHETIC_DEPENDENCY_SCENARIO_PENDING_INDEPENDENT_AUDITOR",
+        }
+        for test_id, scope in expected.items():
+            self.assertEqual(expected_execution_scope(test_id), scope, test_id)
+        self.assertIsNone(expected_execution_scope("CASE-001"))
 
     def test_dep01_execution_scope_is_frozen_into_fixture_authority(self):
         fixture = {"test_id":"NCVES-RM-DEP-01","source_revision":"SRC-DEP01","payload":{"edges":[]},"expected_observation":{}}
