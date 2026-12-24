@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-060",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-ENGINEER-ACTIVATE-20261224-01",
+  "sequence": 60,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-24T04:43:00Z",
+  "previous_record_id": "EAX-NCVES-059",
+  "previous_record_blob_sha": "5698ab14747d5432b2f6df4bfee9ca3ba51b620e",
+  "content_format": "text/markdown",
+  "content": "[$nagaplas-engineering-assistant](app://plugins_6b11b626bd048191996b666340cee27c)"
+}
