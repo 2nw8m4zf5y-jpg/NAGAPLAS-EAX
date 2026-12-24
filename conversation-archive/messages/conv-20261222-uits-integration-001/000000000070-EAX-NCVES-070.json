@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-070",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-UNIVERSAL-SYSTEM-CONTRACT-REVISION-20261224-01",
+  "sequence": 70,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-24T08:05:54.163Z",
+  "previous_record_id": "EAX-NCVES-069",
+  "previous_record_blob_sha": "919a001346c16bb4e32dac997748846d977a95ff",
+  "content_format": "text/markdown",
+  "content": "Прокачай этот контракт прямо как бы прокачивали мировые исследовательские компании как nasa Microsoft и так далее!\n```text\nNCVES UNIVERSAL SYSTEM CONTRACT\nВерсия: Rev0.1.0\nСтатус: DRAFT / INDEPENDENT REVIEW REQUIRED\n\nКОНТРАКТ ДЛЯ АУДИТОРА:\n\nhttps://github.com/2nw8m4zf5y-jpg/NCVES/blob/main/specifications/NCVES_UNIVERSAL_SYSTEM_CONTRACT_Rev0.1.0.md\n\nCommit:\n6e09ce3561e8cd12d7c221c7cd948921cf4f8d5b\n\nBlob:\n120407d9cd749348f0de242bd045beba831f4d7b\n\nПередавай аудитору эту редакцию целиком.\n```"
+}
