@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-PILOT-001-A",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "NCGS-750-PILOT-001-20261224-T01",
+  "sequence": 2,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-24T10:53:58.795Z",
+  "previous_record_id": "EAX-NCGS-PILOT-001-U",
+  "previous_record_blob_sha": "de59f7f322a2375835eb0c49f61073f9a51f1bde",
+  "content_format": "text/markdown",
+  "content": "```text\nПилотный аудит завершён.\n\nВЕРДИКТ: PASS WITH LIMITATIONS.\n\n1. Структурная проверка всех 750 ID:\n- 750 уникальных последовательных ID;\n- 750/750 source_line-якорей содержат соответствующий ID;\n- один корень, нет отсутствующих parent_id и обнаруженных циклов;\n- 750/750 записей имеют ровно 10 статусных полей;\n- 0 расхождений legacy_id_index;\n- все 7 kind прошли проверку формы строк.\nЭто не семантический PASS для всех 750.\n\n2. Семантический пилот:\n- Группа 1, ID 000001–000025: 18 PASS, 7 PASS WITH LIMITATIONS.\n- Группа 2, ID 000026–000050: 21 PASS, 4 PASS WITH LIMITATIONS.\nВсе 50 якорей, kind, parent_id и excerpts сопоставлены с исходными Markdown-объектами. Явного семантического противоречия в этих двух группах не обнаружено.\n\nАтомарность соответствует заявленной модели «один ID на Markdown-объект». Составные блоки 000002, 000003 и 000049 не являются ошибкой этой модели, но их отдельные поля/положения нельзя независимо отслеживать без дополнительного разбиения.\n\n3. Подтверждены предварительные находки:\n- PRELIM-001: подтверждены 7 не-AC объектов со статусом NOT_EXECUTED.\n- PRELIM-002: подтверждён PENDING_COMMIT при фактическом Git blob SHA контракта d1983a983ff990945a1f584d8500b99d34e9824f; content_sha256 остаётся NOT_COMPUTED.\n\n4. Открытые находки:\n- F-001: словари статусов и их применимость не согласованы между §§8.2, 12.2 и 30.3.\n- F-002: legacy_ids смешивает 32 настоящих legacy aliases с 14 внешними/domain references.\n- F-003: семь не-AC объектов ошибочно получили NOT_EXECUTED.\n- F-004: target.git_blob_sha не привязан к уже существующему blob.\n- F-005: правила сокращения и нормализации excerpt не определены.\n\nМетод групп по 25 пригоден с ограничениями: проверять родительский и соседний контекст и проводить отдельную межгрупповую проверку.\n\nОТЧЁТЫ СОХРАНЕНЫ И ПРОЧИТАНЫ ОБРАТНО:\nDocuments branch: audit/ncgs-rev040-pilot-20261224\nCommit: 24106015a402721da80b5344af1d038423e512a8\n\nОтчёт:\nncves отчеты/аудиты/20261224_NCGS_REV040_INDEPENDENT_PILOT_AUDIT_001.md\nGit blob SHA: 0128eef2653f37d2a7f53a6ebd0a155c9bc712aa\n\nТестовый реестр, 50 строк:\nncves отчеты/аудиты/20261224_NCGS_REV040_INDEPENDENT_PILOT_TEST_REGISTER_001.csv\nGit blob SHA: 8519aa4441ea5aecd0b59df77db2a448c0e12db3\n\nRead-back обоих файлов: точное совпадение с сохранённым содержимым.\n\nВажно: аудит-ветка создана от main SHA e5fd351a61c0d891a599222ccce6af5866523fd8. Во время работы main независимо продвинулся до 7ca1255018e1678167617e77ae92d791eaa0223b. Аудитор main не изменял; merge/rebase не выполнялись.\n\nСемантическая проверка ID 51–750 не проводилась. Rev0.4.0 не утверждён и не принят этим пилотом.\n```"
+}
