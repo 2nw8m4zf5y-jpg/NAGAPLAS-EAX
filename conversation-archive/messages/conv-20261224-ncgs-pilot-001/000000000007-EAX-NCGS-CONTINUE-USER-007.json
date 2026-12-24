@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-CONTINUE-USER-007",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-NCGS-CONTINUE-20261224-007",
+  "sequence": 7,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-24T11:20:00Z",
+  "previous_record_id": "EAX-NCGS-BATCH004-AUDITOR-006",
+  "previous_record_blob_sha": "8bee501d017fa992de4a974055b86fd82a5c9af7",
+  "content_format": "text/markdown",
+  "content": "[$nagaplas-engineering-assistant](app://plugins_6b11b626bd048191996b666340cee27c) продолжай ncgs и ничего не упускай при каждом ответе синхронизируй все файлы!"
+}
