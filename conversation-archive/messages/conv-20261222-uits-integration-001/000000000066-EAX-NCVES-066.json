@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-066",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-UNIVERSAL-ROADMAP-REVISION-20261224-02",
+  "sequence": 66,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-24T06:34:41.702Z",
+  "previous_record_id": "EAX-NCVES-065",
+  "previous_record_blob_sha": "2aa006d30335fd8a794bd775d0e3c7bc66ee690e",
+  "content_format": "text/markdown",
+  "content": "Обнови дорожную карту с этими улучшениями!"
+}
