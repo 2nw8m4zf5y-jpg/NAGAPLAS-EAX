@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261224-engineer-owner-0478",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261224-ncves-ph00-continuation-0478",
+  "sequence": 478,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-24T08:57:10.000Z",
+  "previous_record_id": "rec-20261224-engineer-assistant-0477",
+  "previous_record_blob_sha": "8d7d225b10f30b244708763fb6b31f9a351f9947",
+  "content_format": "text/markdown",
+  "content": "Отлично продолжай"
+}
