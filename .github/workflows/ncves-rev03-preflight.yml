@@ -1,4 +1,5 @@
 name: NCVES Rev0.3 Automated Source Preflight
+# Exact-SHA validation is enabled for the scope-contract remediation branch.
 # Remediation branch is included for exact-SHA engineering verification.
 
 on:
