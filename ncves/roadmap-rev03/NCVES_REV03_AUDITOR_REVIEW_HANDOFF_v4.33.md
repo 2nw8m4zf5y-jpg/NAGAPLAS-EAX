@@ -5,7 +5,8 @@
 **Defect candidate:** NCVES-L4-CASE-SCOPE-DECLARATION-001  
 **Pull request:** https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/pull/241  
 **Base:** engineering/ncves-l4-master-mandate-20261223 @ aab6406972044428e6981d88fd54c68876e7bdb9  
-**Head:** engineering/ncves-l4-scope-contract-20261224 @ db78e0938482a734f11fa4e9daab3450dca6e40c
+**Implementation code commit (before this handoff record):** db78e0938482a734f11fa4e9daab3450dca6e40c
+**Current PR head:** use the live head SHA shown on PR #241; this handoff record is committed on top, so it deliberately avoids a self-referential head SHA.
 
 ## Auditor role
 
