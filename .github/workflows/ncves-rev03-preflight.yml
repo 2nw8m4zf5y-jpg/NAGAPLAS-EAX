@@ -6,6 +6,7 @@ on:
   push:
     branches:
       - engineering/ncves-l4-master-mandate-20261223
+      - engineering/ncves-l4-scope-contract-20261224
       - research/ncves-roadmap-rev02-20261217
       - engineering/ncves-supreme-remediation-20261218
       - engineering/ncves-ph00-runner-fix-20261219
