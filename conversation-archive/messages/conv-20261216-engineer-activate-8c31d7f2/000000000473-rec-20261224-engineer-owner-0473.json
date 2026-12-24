@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261224-engineer-owner-0473",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261224-ncves-clean-start-0473",
+  "sequence": 473,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-24T08:37:01.377Z",
+  "previous_record_id": "rec-20261224-engineer-assistant-0472",
+  "previous_record_blob_sha": "22cffe462cf9d49b9f1aa2d0186a3bf090a3754b",
+  "content_format": "text/markdown",
+  "content": "Это не старая программа а новая! Мы начинаем не с 4 уровня, а с нуля по контракту, начинай!"
+}
