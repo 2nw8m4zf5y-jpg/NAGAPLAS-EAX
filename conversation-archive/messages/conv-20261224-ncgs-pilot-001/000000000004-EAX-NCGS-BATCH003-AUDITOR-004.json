@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-BATCH003-AUDITOR-004",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "NCGS-750-BATCH-003-AUDIT-20261224-T02",
+  "sequence": 4,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-24T11:11:08.478Z",
+  "previous_record_id": "EAX-NCGS-BATCH003-USER-003",
+  "previous_record_blob_sha": "9798a9d64308cfeb5e1534e43c45d436933b9e10",
+  "content_format": "text/markdown",
+  "content": "```text\nГРУППА 03 — НЕЗАВИСИМЫЙ ВЕРДИКТ: FAIL\n\nИтог по 25 ID:\n- 21 PASS\n- 3 PASS WITH LIMITATIONS\n- 1 FAIL\n\nFAIL: NCGS-000064.\nПункт объединяет интеграцию и поставку в одно решение, хотя:\n- NCGS-000060 требует отдельно фиксировать каждое решение;\n- §11.1 разделяет этапы INTEGRATION и DELIVERY;\n- §30.3 ведёт integration_status и delivery_status раздельно.\nЭто внутреннее противоречие, а не только редакционная неточность.\n\nОграничения:\n- NCGS-000056 и 000058: F-001, словарь статусов и полномочия не согласованы.\n- NCGS-000074: точный утверждённый архитектурный источник C++20 Core не подтверждён.\nНайденный контракт F001–F120 имеет статус PROPOSED / NOT OWNER-APPROVED;\nADR-006 Rev3.1 также является неутверждённым кандидатом.\n\nНовые аудиторские находки:\n- F-006: разделить решения об интеграции и поставке либо определить два независимых результата внутри составного gate.\n- F-007: указать точный approved contract ID, revision, requirement ID и approval record для полномочий C++20 Core.\n\nF-001–F-005 остаются открытыми. Эта группа их не закрывает.\n\nСТРУКТУРНАЯ ПРОВЕРКА: 25/25\n- ID и source_line уникальны;\n- маркеры, kind, parent_id и excerpts сопоставлены 25/25;\n- десять статусных полей присутствуют у всех 25 записей.\n\nОТЧЁТ СОХРАНЁН И ПРОЧИТАН ОБРАТНО:\nРепозиторий: 2nw8m4zf5y-jpg/Documents\nВетка: audit/ncgs-rev040-batch003-auditor-20261224\nCommit: df0e22b0e91e519acce22eee5590895178de78fc\n\nОтчёт:\nncves отчеты/аудиты/20261224_NCGS_REV040_GROUP03_INDEPENDENT_AUDIT_001.md\nGit blob SHA: 12e8b61afc898c9978ac5f2f7688dfcc96464dc3\n\nРеестр 25 объектов:\nncves отчеты/аудиты/20261224_NCGS_REV040_GROUP03_INDEPENDENT_AUDIT_TEST_REGISTER_001.csv\nGit blob SHA: 0e8953b92ccdfb619b4470c0f0c870df044ec049\n\nRead-back обоих файлов: точное совпадение.\n\nКандидатный контракт, реестр, main и инженерные файлы не изменялись.\nСемантическая проверка ID 76–750 не проводилась.\nГруппа 04 (NCGS-000076–NCGS-000100) может передаваться на следующий независимый аудит;\nF-006 и F-007 остаются открытыми и должны сохраняться в общем реестре дефектов.\n\nEAX conversation archive: ARCHIVED / VERIFIED.\n```"
+}
