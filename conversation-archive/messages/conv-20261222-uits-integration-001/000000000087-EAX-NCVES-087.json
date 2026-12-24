@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-087",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-AUDIT029-ENGINEERING-REMEDIATION-20261224-01",
+  "sequence": 87,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-24T20:24:00Z",
+  "previous_record_id": "EAX-NCVES-086",
+  "previous_record_blob_sha": "7503e951e31f96d2f300560e4e9aabb69404b4a4",
+  "content_format": "text/markdown",
+  "content": "```plaintext\nАудит NCVES PH-00 завершён. Отчёт NCVES-AUDIT-029 опубликован.\n\nВЕРДИКТ: AUDIT COMPLETE / AUDIT FAILED в пределах handoff.\nPH-00: IN_PROGRESS / NOT ACCEPTED.\nNCVES-GATE-00: OPEN / NOT ACCEPTED.\nPH-01: переход НЕ АВТОРИЗОВАН.\nPH-09: NOT_STARTED.\n\nОткрыты четыре finding:\n- F-001 MEDIUM: мандат Rev0.2.1 содержит неверный self-path и устаревшее описание текущей редакции.\n- F-002 MEDIUM: Batch 02 session-log addendum отсутствует в Documents. Это блокирует подтверждение полной синхронизации.\n- F-003 LOW: scope addendum ссылается на некорректную матрицу Rev0.2.0 вместо Rev0.2.1.\n- F-004 LOW: synthesis сохраняет устаревшее описание дефекта предыдущего мандата.\n\nОбе версии Batch 02 сохранены. 38/38 PH-00 кандидатов покрыты исследовательскими материалами и матрицами. Но это не приёмка требований. CI #66/#67 успешны только для структурных проверок; 0/55 acceptance tests исполнено, 0/15 Owner Decisions записано. Внешняя проверка всех URL первоисточников и независимые Oracle не выполнены.\n\nОтчёт:\nDocuments/ncves отчеты/аудитор-для-инженера/reports/20261224T200400Z-029_NCVES_PH00_CONTINUITY_MANDATE_AUDIT_Rev0.1.0.md\nGit blob SHA: ca971c91ae06e6f3319c8e8d79a257b93307f6ac\nPublication commit: 4016f7314016a9534b41e55a4fba92ca05860869\nMetadata correction commit: 25af168fcb0185705858c16a713f04714d940114\nDocuments main after publication metadata: 629d6e526aa466e90324ac4a9f84f8abbcefb833\n\nПять отчётных артефактов и publication correction 001 прочитаны обратно; blob SHA совпали. INDEX и LATEST обновлены и проверены. NCVES main, инженерные ветки, PR, контракт, roadmap и реестры не изменялись.\n\nNCVES-AUDIT-028 остаётся AUDIT FAILED / OPEN. Его девять findings не закрыты.\n\nEAX: FAILED / CONTENT_MISMATCH. Пользовательская запись EAX-NCVES-082 и частичный ответ EAX-NCVES-084 совпали при read-back. Запись EAX-NCVES-083 содержит лишнее предложение, которого не было в показанном частичном ответе; EAX-NCVES-085 был сохранён как черновик, но не был показан пользователю. Неизменяемые записи не исправлялись. Точный текущий итоговый ответ сохранён отдельно в EAX-NCVES-086 и проверен; весь архивный поток этой реплики нельзя считать полностью достоверной стенограммой.\n```"
+}

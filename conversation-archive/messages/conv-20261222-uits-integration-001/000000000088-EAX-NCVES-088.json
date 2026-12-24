@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-088",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-AUDIT029-ENGINEERING-REMEDIATION-20261224-01",
+  "sequence": 88,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-24T20:24:30Z",
+  "previous_record_id": "EAX-NCVES-087",
+  "previous_record_blob_sha": "e87f98c612294b6722ed96d75b1b23adeec42e4b",
+  "content_format": "text/markdown",
+  "content": "```plaintext\nNCVES-AUDIT-029: инженерное исправление F-001–F-004 опубликовано на отдельной рабочей ветке.\n\nВыполнено:\n- F-001: создан successor-мандат Rev0.2.2 с правильным self-path и актуальным описанием редакции.\n  Documents/мандаты/NCVES_UNIFIED_RESEARCH_ENGINEERING_AUDIT_MANDATE_Rev0.2.2.md\n  Blob: a57ea0568acd5e323d82c90d06318bedb57dba7d\n- F-002: Batch 02 session-log addendum скопирован в Documents без изменения исходного содержимого.\n  Blob совпадает с NCVES source: 8ef57a62084224b5e9075a884bacbadebd83f536\n- F-003: добавлен append-only Scope Reconciliation Addendum 002 с правильной ссылкой на Coverage Matrix Rev0.2.1.\n  Общий blob NCVES/Documents: 3362dc774c8db50c2144915941ef31cb57176ef0\n- F-004: добавлен append-only Synthesis Addendum 001, отделяющий исторический дефект Rev0.2.0 от self-identification дефекта Rev0.2.1.\n  Общий blob NCVES/Documents: 7cb8963482485b57e73bdf13f65c92f6fc98cbfa\n\nОтчёт инженера:\nNCVES/research/PH00/NCVES_PH00_AUDIT029_ENGINEERING_REMEDIATION_REPORT_Rev0.1.0_DRAFT.md\nDocuments/ncves отчеты/инженер-для-аудитора/reports/20261224T232500Z-037_NCVES_AUDIT029_ENGINEERING_REMEDIATION.md\nОбщий blob: 01992193a59fce8a8188bc15d869f38cb3f673e8\n\nСинхронизация и read-back:\n- NCVES verification: research/PH00/NCVES_PH00_AUDIT029_ENGINEERING_SYNC_VERIFICATION_001.md\n- Documents verification: ncves отчеты/инженер-для-аудитора/reports/20261224T232700Z-037-ADDENDUM-001_AUDIT029_SYNC_VERIFICATION.md\nОбщий blob: 4ed17da49399315e1051044dd8f2c47e244260c1\n\nРабочая ветка:\nengineering/ncves-ph00-audit029-remediation-20261224\n\nИтоговые HEAD:\n- NCVES: 17a0ebc4f14229d3ac01481cc2ce11a53f8ac468\n- Documents: 7a782ae1e484d2e3391d29aeac3979cc7a0766b4\n\nmain не изменялись:\n- NCVES main: 6e09ce3561e8cd12d7c221c7cd948921cf4f8d5b\n- Documents main на момент последней проверки: 1365f9ca15cfd9ccdc3ce5731075688a3b063da5. Это отличается от снимка 629d6e... в отчёте аудитора; причина последующего продвижения main не установлена. Наша работа выполнялась только в отдельной ветке.\n\nСтатус:\n- F-001–F-004: ENGINEERING CORRECTIONS RECORDED / AUDITOR RETEST PENDING.\n- NCVES-AUDIT-028: AUDIT FAILED / OPEN; девять findings не закрыты.\n- PH-00: IN_PROGRESS / NOT ACCEPTED.\n- NCVES-GATE-00: OPEN / NOT ACCEPTED.\n- PH-01: NOT AUTHORIZED.\n- PH-09: NOT_STARTED.\n- CI и acceptance tests для этой remediation-ветки не запускались.\n- Owner approval не присваивалось.\n\nСледующий шаг по мандату: передать точные HEAD и blob SHA независимому аудитору для READ-ONLY retest. Инженерные исправления не закрывают findings самостоятельно.\n```"
+}
