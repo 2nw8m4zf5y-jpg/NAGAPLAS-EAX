@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-075",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-PH00-INDEPENDENT-AUDIT-20261224-01",
+  "sequence": 75,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-24T09:20:01Z",
+  "previous_record_id": "EAX-NCVES-074",
+  "previous_record_blob_sha": "942b62f48ff995cfc6e58afa6f1126a7f4b68b2c",
+  "content_format": "text/markdown",
+  "content": "Аудит NCVES PH-00 начат. Проверка проводится независимо. Аудит завершён. Отчёт опубликован. EAX: ARCHIVED / VERIFIED."
+}
