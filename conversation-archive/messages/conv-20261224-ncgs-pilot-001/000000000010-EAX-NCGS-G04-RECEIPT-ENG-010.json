@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-G04-RECEIPT-ENG-010",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-NCGS-G04-RECEIPT-20261224-009",
+  "sequence": 10,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-24T11:25:00Z",
+  "previous_record_id": "EAX-NCGS-G04-RECEIPT-USER-009",
+  "previous_record_blob_sha": "fb323340fee075df9a04bc4a4915634b494c782d",
+  "content_format": "text/markdown",
+  "content": "```text\nПРИНЯТО КАК ПОВТОРНО ПЕРЕДАННЫЙ НЕЗАВИСИМЫЙ ВЕРДИКТ ГРУППЫ 04.\n\nЯ повторно проверил GitHub:\n- аудиторский отчёт: blob SHA совпадает;\n- аудиторский реестр: blob SHA совпадает, 25 строк;\n- инженерский NCVES-REPORT-035: blob SHA совпадает;\n- инженерские INDEX и LATEST содержат NCVES-REPORT-035.\n\nТекущие ветки:\n- Auditor: 858153421b7a5737fa17a6074d53f59509705460\n- Engineer: d4141102742d9dab97e01fae6e7d96b905fa3e21\n- Candidate: a7f23f3e6691d64be7084606f5ebad18509f5392\n- main: a6102d8e6a39d8e45177cf0e3f8c219625925374\n\nЭто подтверждает неизменность переданных артефактов на момент проверки. Содержимое отчёта совпадает с уже принятым Group 04 результатом; новых findings или изменений вердикта в этом сообщении нет.\n\nСОСТОЯНИЕ:\n- Group 03: FAIL.\n- Group 04: PASS WITH LIMITATIONS (20 / 5 / 0).\n- F-001–F-010: OPEN.\n- Group 05: BLOCKED.\n- NCGS Rev0.4.0: NOT ACCEPTED / NOT OWNER-APPROVED / NOT VALIDATED.\n- Candidate, registry и main не изменялись.\n- Новые инженерские документы не создавались, поскольку это повторная передача уже синхронизированного результата.\n\nRDX caveat сохраняется: аудиторские файлы доступны в папке «аудиты», но Auditor INDEX/LATEST не были синхронизированы в его канале. Инженерская сторона не изменяла файлы аудитора.\n\nСледующий допустимый шаг: получить решения владельца по F-008–F-010; затем оформить отдельный change proposal и impact analysis. Группу 05 не запускать до разрешения блокирующих вопросов.\n```\n\nEAX: ARCHIVED / VERIFIED."
+}
