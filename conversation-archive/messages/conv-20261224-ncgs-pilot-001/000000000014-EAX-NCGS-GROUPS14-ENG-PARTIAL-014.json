@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-GROUPS14-ENG-PARTIAL-014",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-NCGS-GROUPS14-20261224-013",
+  "sequence": 14,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-24T12:38:42.701Z",
+  "previous_record_id": "EAX-NCGS-GROUPS14-USER-013",
+  "previous_record_blob_sha": "5db093437cb3ddaae96ba4da0aa2b3b1464bce05",
+  "content_format": "text/markdown",
+  "content": "Принято. Беру группы 1–4 как единый пакет исправлений: F-001–F-010, включая замечания по отдельным ID.\n\nРаботать буду **только в кандидатной ветке Rev0.4.0**. `main`, NCGS Rev0.3.2, замороженный реестр и отчёты аудитора останутся нетронутыми. Исправление инженером не будет автоматически означать закрытие аудиторского дефекта: после изменений потребуется независимый повторный аудит.\n\nЕсть одно важное ограничение: недостающий утверждённый архитектурный источник для F-007 нельзя «исправить» выдуманной ссылкой. Если его нет в репозитории, зафиксирую это как блокировку, а не подменю доказательство догадкой."
+}
