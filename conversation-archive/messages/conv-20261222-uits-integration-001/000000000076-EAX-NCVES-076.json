@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-076",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-PH00-RESEARCH-BATCH02-20261224-T01",
+  "sequence": 76,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-24T11:14:21.791Z",
+  "previous_record_id": "EAX-NCVES-075",
+  "previous_record_blob_sha": "32c7c3b506d6c125f76f000c6709d51a02140e42",
+  "content_format": "text/markdown",
+  "content": "[$nagaplas-engineering-assistant](app://plugins_6b11b626bd048191996b666340cee27c) продолжай, строго синхронизируй при каждом ответе файлы! Ничего не теряй!"
+}
