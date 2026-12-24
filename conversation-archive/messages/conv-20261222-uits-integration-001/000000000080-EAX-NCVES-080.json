@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-080",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-AUDIT-MANDATE-B15-B16-20261224-T01",
+  "sequence": 80,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-24T19:03:17.208Z",
+  "previous_record_id": "EAX-NCVES-079",
+  "previous_record_blob_sha": "6908cf60170c6e581a09ae39c40530eee4e543af",
+  "content_format": "text/markdown",
+  "content": "Синхронизируй все результаты с физическими файлами, всегда так делай! Напиши правильный мандат аудитору по последним отчетам!"
+}
