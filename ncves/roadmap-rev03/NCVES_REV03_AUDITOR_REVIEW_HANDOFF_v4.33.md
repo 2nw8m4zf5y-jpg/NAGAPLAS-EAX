@@ -41,6 +41,14 @@ The v4.33 scope inventory has 250 bindings and 250 scope assignments:
 
 The previous forensic matrix marked 101 cases as UNDECLARED because their manifest bindings had no structured scope, even though their per-case adapter observations described bounded scopes. This change converts those descriptions into explicit, family-specific, manifest-pinned constraints. It does not expand the claimed behavior.
 
+## Function and scenario gap package
+
+The following non-normative candidate files were added for case-level audit:
+- `ncves/roadmap-rev03/research/NCVES_REV03_TEST_TO_FUNCTION_SCENARIO_CROSSWALK_v0.1.json` — blob `e9b5627bcb7ece5b124f63cc5cefb658f449fe2c`; 250 case records, source-derived callable references, scenario models and explicit mapping limitations.
+- `ncves/roadmap-rev03/research/NCVES_REV03_FUNCTION_SCENARIO_GAP_REPORT_v0.1.md` — blob `01564f9046aa0f46721d60da772b2d5e8a338b7c`.
+
+The frozen register has 250 complete high-level test specifications, but no `function_id` or `scenario_id` in any record; all 250 remain `execution_status=NOT EXECUTED`, `result_status=NOT OBSERVED`, `independent_verification_status=NOT VERIFIED`, and require an independent Oracle. The recovered explicit multi-scenario bundles total 166: PHASE 65, GATE 36, FINDING 30, DEP-02 19, DEP-03 16. The 138 NCGS and 10 CG cases are structural analyses, not semantic functional scenarios.
+
 ## Required independent audit
 
 1. Re-fetch the exact PR head and verify every changed blob against the v4.33 source-pin inventory.
