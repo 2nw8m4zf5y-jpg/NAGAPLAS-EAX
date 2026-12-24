@@ -39,7 +39,7 @@ class NCGSSourceReviewFixtureTests(unittest.TestCase):
    self.assertFalse(adv_obs["scenario_exact_match"])
    self.assertEqual(adv_obs["semantic_verdict"],"NOT_ISSUED")
 
-   binding={"adapter":{"module":"adapters.ncgs_review","callable":"observe_adversarial_locator"},"oracle":None,"execution_class":"CONTROL_OBSERVED"}
+   binding={"adapter":{"module":"adapters.ncgs_review","callable":"observe_adversarial_locator"},"oracle":None,"execution_class":"CONTROL_OBSERVED","execution_scope":"SOURCE_CAPTURE_PLUS_SYNTHETIC_CONTROL_OBSERVATION"}
    result=runner.execute_case(adv,fixture_root,binding,Path(directory)/"evidence")
    self.assertEqual(result["functional_execution"],"CONTROL_OBSERVED")
    self.assertEqual(result["execution_class"],"CONTROL_OBSERVED")

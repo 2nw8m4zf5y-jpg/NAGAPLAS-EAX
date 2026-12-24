@@ -13,8 +13,8 @@ from ncves.engine.phase_gate import git_blob_sha
 from auditor_provenance import lifecycle_from_environment
 from fixture_authority import validate_fixture_authority_manifest
 
-RUNNER_VERSION="0.3.7"
-RUNNER_ID="NCVES-FUNCTIONAL-RUNNER-0.3.7"
+RUNNER_VERSION="0.3.8"
+RUNNER_ID="NCVES-FUNCTIONAL-RUNNER-0.3.8"
 REQUIRED_FIXTURE_FIELDS={"fixture_id","test_id","source_revision","purpose","preconditions","expected_observation","oracle_id","payload","payload_sha256"}
 
 EXECUTION_OBSERVATION_TYPES={
@@ -24,8 +24,9 @@ EXECUTION_OBSERVATION_TYPES={
 }
 
 MANIFEST_COMPATIBILITY_POLICY={
- "policy_id":"NCVES-MANIFEST-COMPAT-001",
+ "policy_id":"NCVES-MANIFEST-COMPAT-002",
  "legacy_manifests":"HISTORICAL_ONLY_NO_CURRENT_EXECUTION_OR_ACCEPTANCE",
+ "all_case_execution_scope_required":"REJECT_FAIL_CLOSED",
  "missing_dep01_execution_scope":"REJECT_FAIL_CLOSED",
  "missing_ncgs_structural_execution_scope":"REJECT_FAIL_CLOSED",
  "scope_note_inference":"PROHIBITED",
@@ -36,8 +37,25 @@ def required_execution_scope(test_id:str)->str|None:
   return "GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"
  if re.fullmatch(r"NCVES-RM-NCGS-OBL-\d{4}",test_id) or re.fullmatch(r"NCVES-RM-CG-\d{2}",test_id):
   return "STRUCTURAL_NCGS_TRACEABILITY_ONLY"
+ if re.fullmatch(r"NCVES-RM-ADV-(?:0[1-9]|1[0-7])",test_id):
+  return "SOURCE_CAPTURE_PLUS_SYNTHETIC_CONTROL_OBSERVATION"
+ if test_id=="NCVES-RM-PHASE-00":
+  return "PH-00_SOURCE_RECOVERY_AND_FAIL_CLOSED_CLOSURE_PROBE"
+ if re.fullmatch(r"NCVES-RM-PHASE-(?:0[1-9]|1[0-3])",test_id) or re.fullmatch(r"NCVES-RM-GATE-(?:0[1-9]|1[0-2])",test_id):
+  return "PHASE_GATE_POLICY_ENGINE_ONLY_NOT_PHASE_GATE_ACCEPTANCE"
+ if re.fullmatch(r"NCVES-RM-AC-(?:00[1-9]|01[0-7]|019|020|021)",test_id):
+  return "ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_NOT_FULL_AC_ACCEPTANCE"
+ if re.fullmatch(r"NCVES-RM-AC-(?:018|022)",test_id):
+  return "OWNER_DECISION_BOUNDARY_SUT_GUARD_NOT_ACCEPTANCE"
+ if re.fullmatch(r"NCVES-RM-FINDING-(?:00[1-9]|010)",test_id):
+  return "APPEND_ONLY_FINDING_LIFECYCLE_HARNESS_NOT_AUDITOR_DISPOSITION"
+ if re.fullmatch(r"NCVES-RM-COMP-(?:00[1-9]|01[0-9]|020)",test_id):
+  return "VERSIONED_COMPONENT_SOURCE_COMPARISON_WITH_RECORDED_ODR001_BOUNDARY"
+ if re.fullmatch(r"NCVES-RM-GOV-00[1-4]",test_id):
+  return "GOVERNANCE_CONTROL_SCENARIO_NOT_NORMATIVE_APPROVAL"
+ if re.fullmatch(r"NCVES-RM-DEP-0[23]",test_id):
+  return "OWNER_ACCEPTED_SYNTHETIC_DEPENDENCY_SCENARIO_PENDING_INDEPENDENT_AUDITOR"
  return None
-
 def validate_execution_classification(expected_class:str, observation:dict[str,Any], expected_scope:str|None=None)->None:
  """Fail closed unless class, observation type and the manifest-pinned scope all match."""
  expected_type=EXECUTION_OBSERVATION_TYPES.get(expected_class)
@@ -89,22 +107,22 @@ def required_execution_class(test_id:str)->str:
 
 EXECUTION_MANIFEST_SCHEMA={
  "type":"object",
- "required":["schema_version","manifest_id","revision","bindings","execution_class_counts","source_pin_policy","implementation_source_pins","regression_test_source_pins","execution_configuration_source_pins","compatibility_policy"],
+ "required":["schema_version","manifest_id","revision","bindings","execution_class_counts","execution_scope_counts","source_pin_policy","implementation_source_pins","regression_test_source_pins","execution_configuration_source_pins","compatibility_policy"],
  "properties":{
   "schema_version":{"type":"string","minLength":1},
   "manifest_id":{"type":"string","minLength":1},
   "revision":{"type":"string","minLength":1},
   "source_pin_policy":{"type":"string","minLength":1},
-  "compatibility_policy":{"type":"object","required":["policy_id","legacy_manifests","missing_dep01_execution_scope","missing_ncgs_structural_execution_scope","scope_note_inference"],"properties":{"policy_id":{"const":"NCVES-MANIFEST-COMPAT-001"},"legacy_manifests":{"const":"HISTORICAL_ONLY_NO_CURRENT_EXECUTION_OR_ACCEPTANCE"},"missing_dep01_execution_scope":{"const":"REJECT_FAIL_CLOSED"},"missing_ncgs_structural_execution_scope":{"const":"REJECT_FAIL_CLOSED"},"scope_note_inference":{"const":"PROHIBITED"}},"additionalProperties":False},
-  "bindings":{"type":"array","minItems":250,"maxItems":250,"items":{"type":"object","required":["test_id","adapter","execution_class"],"properties":{"test_id":{"type":"string","minLength":1},"adapter":{"type":"object","required":["module","callable"],"properties":{"module":{"type":"string","minLength":1},"callable":{"type":"string","minLength":1}}},"execution_class":{"enum":["SUT_EXECUTED","CONTROL_OBSERVED","SOURCE_CAPTURE_ONLY"]},"execution_scope":{"enum":["GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS","STRUCTURAL_NCGS_TRACEABILITY_ONLY"]},"oracle":{"type":["object","null"]}},"allOf":[{"if":{"properties":{"test_id":{"const":"NCVES-RM-DEP-01"}},"required":["test_id"]},"then":{"required":["execution_scope"],"properties":{"execution_class":{"const":"SUT_EXECUTED"},"execution_scope":{"const":"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"}}}},{"if":{"properties":{"test_id":{"pattern":"^NCVES-RM-NCGS-OBL-\\d{4}$"}},"required":["test_id"]},"then":{"required":["execution_scope"],"properties":{"execution_class":{"const":"SUT_EXECUTED"},"execution_scope":{"const":"STRUCTURAL_NCGS_TRACEABILITY_ONLY"}}}},{"if":{"properties":{"test_id":{"pattern":"^NCVES-RM-CG-\\d{2}$"}},"required":["test_id"]},"then":{"required":["execution_scope"],"properties":{"execution_class":{"const":"SUT_EXECUTED"},"execution_scope":{"const":"STRUCTURAL_NCGS_TRACEABILITY_ONLY"}}}},{"if":{"properties":{"test_id":{"not":{"anyOf":[{"const":"NCVES-RM-DEP-01"},{"pattern":"^NCVES-RM-NCGS-OBL-\\d{4}$"},{"pattern":"^NCVES-RM-CG-\\d{2}$"}]}}},"required":["test_id"]},"then":{"not":{"required":["execution_scope"]}}}]}},
+  "compatibility_policy":{"type":"object","required":["policy_id","legacy_manifests","all_case_execution_scope_required","missing_dep01_execution_scope","missing_ncgs_structural_execution_scope","scope_note_inference"],"properties":{"policy_id":{"const":"NCVES-MANIFEST-COMPAT-002"},"legacy_manifests":{"const":"HISTORICAL_ONLY_NO_CURRENT_EXECUTION_OR_ACCEPTANCE"},"all_case_execution_scope_required":{"const":"REJECT_FAIL_CLOSED"},"missing_dep01_execution_scope":{"const":"REJECT_FAIL_CLOSED"},"missing_ncgs_structural_execution_scope":{"const":"REJECT_FAIL_CLOSED"},"scope_note_inference":{"const":"PROHIBITED"}},"additionalProperties":False},
+  "bindings":{"type":"array","minItems":250,"maxItems":250,"items":{"type":"object","required":["test_id","adapter","execution_class","execution_scope"],"properties":{"test_id":{"type":"string","minLength":1},"adapter":{"type":"object","required":["module","callable"],"properties":{"module":{"type":"string","minLength":1},"callable":{"type":"string","minLength":1}}},"execution_class":{"enum":["SUT_EXECUTED","CONTROL_OBSERVED","SOURCE_CAPTURE_ONLY"]},"execution_scope":{"enum":["GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS","STRUCTURAL_NCGS_TRACEABILITY_ONLY","SOURCE_CAPTURE_PLUS_SYNTHETIC_CONTROL_OBSERVATION","PH-00_SOURCE_RECOVERY_AND_FAIL_CLOSED_CLOSURE_PROBE","PHASE_GATE_POLICY_ENGINE_ONLY_NOT_PHASE_GATE_ACCEPTANCE","ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_NOT_FULL_AC_ACCEPTANCE","OWNER_DECISION_BOUNDARY_SUT_GUARD_NOT_ACCEPTANCE","APPEND_ONLY_FINDING_LIFECYCLE_HARNESS_NOT_AUDITOR_DISPOSITION","VERSIONED_COMPONENT_SOURCE_COMPARISON_WITH_RECORDED_ODR001_BOUNDARY","GOVERNANCE_CONTROL_SCENARIO_NOT_NORMATIVE_APPROVAL","OWNER_ACCEPTED_SYNTHETIC_DEPENDENCY_SCENARIO_PENDING_INDEPENDENT_AUDITOR"]},"oracle":{"type":["object","null"]}},"allOf":[{"if":{"properties":{"test_id":{"pattern":"^NCVES-RM-DEP-01$"}},"required":["test_id"]},"then":{"properties":{"execution_scope":{"const":"GRAPH_PROJECTION_AND_CYCLIC_EDGE_RECORDS"}}},{"if":{"properties":{"test_id":{"pattern":"^NCVES-RM-NCGS-OBL-\\d{4}$"}},"required":["test_id"]},"then":{"properties":{"execution_scope":{"const":"STRUCTURAL_NCGS_TRACEABILITY_ONLY"}}},{"if":{"properties":{"test_id":{"pattern":"^NCVES-RM-CG-\\d{2}$"}},"required":["test_id"]},"then":{"properties":{"execution_scope":{"const":"STRUCTURAL_NCGS_TRACEABILITY_ONLY"}}},{"if":{"properties":{"test_id":{"pattern":"^NCVES-RM-ADV-(0[1-9]|1[0-7])$"}},"required":["test_id"]},"then":{"properties":{"execution_scope":{"const":"SOURCE_CAPTURE_PLUS_SYNTHETIC_CONTROL_OBSERVATION"}}},{"if":{"properties":{"test_id":{"pattern":"^NCVES-RM-PHASE-00$"}},"required":["test_id"]},"then":{"properties":{"execution_scope":{"const":"PH-00_SOURCE_RECOVERY_AND_FAIL_CLOSED_CLOSURE_PROBE"}}},{"if":{"properties":{"test_id":{"pattern":"^NCVES-RM-PHASE-(0[1-9]|1[0-3])$"}},"required":["test_id"]},"then":{"properties":{"execution_scope":{"const":"PHASE_GATE_POLICY_ENGINE_ONLY_NOT_PHASE_GATE_ACCEPTANCE"}}},{"if":{"properties":{"test_id":{"pattern":"^NCVES-RM-GATE-(0[1-9]|1[0-2])$"}},"required":["test_id"]},"then":{"properties":{"execution_scope":{"const":"PHASE_GATE_POLICY_ENGINE_ONLY_NOT_PHASE_GATE_ACCEPTANCE"}}},{"if":{"properties":{"test_id":{"pattern":"^NCVES-RM-AC-(00[1-9]|01[0-7]|019|020|021)$"}},"required":["test_id"]},"then":{"properties":{"execution_scope":{"const":"ONE_EXISTING_ENGINE_REGRESSION_METHOD_REPLAY_NOT_FULL_AC_ACCEPTANCE"}}},{"if":{"properties":{"test_id":{"pattern":"^NCVES-RM-AC-(018|022)$"}},"required":["test_id"]},"then":{"properties":{"execution_scope":{"const":"OWNER_DECISION_BOUNDARY_SUT_GUARD_NOT_ACCEPTANCE"}}},{"if":{"properties":{"test_id":{"pattern":"^NCVES-RM-FINDING-(00[1-9]|010)$"}},"required":["test_id"]},"then":{"properties":{"execution_scope":{"const":"APPEND_ONLY_FINDING_LIFECYCLE_HARNESS_NOT_AUDITOR_DISPOSITION"}}},{"if":{"properties":{"test_id":{"pattern":"^NCVES-RM-COMP-(00[1-9]|01[0-9]|020)$"}},"required":["test_id"]},"then":{"properties":{"execution_scope":{"const":"VERSIONED_COMPONENT_SOURCE_COMPARISON_WITH_RECORDED_ODR001_BOUNDARY"}}},{"if":{"properties":{"test_id":{"pattern":"^NCVES-RM-GOV-00[1-4]$"}},"required":["test_id"]},"then":{"properties":{"execution_scope":{"const":"GOVERNANCE_CONTROL_SCENARIO_NOT_NORMATIVE_APPROVAL"}}},{"if":{"properties":{"test_id":{"pattern":"^NCVES-RM-DEP-0[23]$"}},"required":["test_id"]},"then":{"properties":{"execution_scope":{"const":"OWNER_ACCEPTED_SYNTHETIC_DEPENDENCY_SCENARIO_PENDING_INDEPENDENT_AUDITOR"}}}]}},
   "execution_class_counts":{"type":"object","required":["SUT_EXECUTED","CONTROL_OBSERVED","SOURCE_CAPTURE_ONLY"],"properties":{"SUT_EXECUTED":{"type":"integer","minimum":0},"CONTROL_OBSERVED":{"type":"integer","minimum":0},"SOURCE_CAPTURE_ONLY":{"type":"integer","minimum":0}},"additionalProperties":False},
+  "execution_scope_counts":{"type":"object","minProperties":1,"additionalProperties":{"type":"integer","minimum":0}},
   "implementation_source_pins":{"type":"object","minProperties":1,"additionalProperties":{"type":"string","pattern":"^[0-9a-f]{40}$"}},
   "regression_test_source_pins":{"type":"object","minProperties":1,"additionalProperties":{"type":"string","pattern":"^[0-9a-f]{40}$"}},
   "execution_configuration_source_pins":{"type":"object","minProperties":1,"additionalProperties":{"type":"string","pattern":"^[0-9a-f]{40}$"}}
  },
  "additionalProperties":True
 }
-
 def validate_manifest_schema(manifest:dict[str,Any])->None:
  import jsonschema
  jsonschema.validate(instance=manifest,schema=EXECUTION_MANIFEST_SCHEMA)
