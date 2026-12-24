@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-RESEARCH-ENG-012",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-NCGS-RESEARCH-20261224-011",
+  "sequence": 12,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-24T12:20:37.772Z",
+  "previous_record_id": "EAX-NCGS-RESEARCH-USER-011",
+  "previous_record_blob_sha": "21d271202a808b410a2bac9f09146efd775bb24e",
+  "content_format": "text/markdown",
+  "content": "```text\nИССЛЕДОВАНИЕ ПРОДОЛЖЕНО И СОХРАНЕНО.\n\nНовый отчёт:\nncves отчеты/исследования/20261224T121959Z_NCGS_REV040_F008_F010_DECISION_RESEARCH_001.md\nGit blob SHA: abe333eb56a939f0c23a61b97ced0e0843f987af\n\nКонтрольная точка:\nncves отчеты/исследования/20261224_NCGS_REV040_CONTINUATION_CHECKPOINT_003.md\nGit blob SHA: 9242e74673790f075f39bd2ca07c919b85fad7e9\n\nDocuments:\n- Ветка: audit/ncgs-rev040-batches-20261224\n- Новый HEAD: 0fa5b0139334379537a52bd0e038402cd374eeb7\n- Оба файла повторно прочитаны из GitHub; blob SHA совпадают.\n\nГЛАВНЫЕ РЕЗУЛЬТАТЫ:\n\n1. F-008: подготовлены три модели разделения Deviation и Waiver. Наиболее чёткая — Deviation сохраняет достижение критерия требования альтернативным способом; Waiver временно разрешает несоответствие. Это предложение, не решение владельца.\n\n2. F-009: предложено разделить предметную классификацию и применимость по уровням. Предварительная модель: primary_subject_family, refinement_levels[] и CROSS_CUTTING как отдельный признак применимости. Требуется решение владельца.\n\n3. F-010: предложены качественные критерии обоснования split/merge без произвольной числовой формулы.\n\n4. Группа 05:\n- 101–110: напрямую затронуты F-009;\n- 111–118: напрямую затронуты F-009;\n- 119–125: в текущем ограниченном анализе прямая зависимость от F-009 не установлена, но аудиторского вердикта нет.\n\nОФИЦИАЛЬНЫЙ СТАТУС:\n- F-001–F-010: OPEN.\n- Group 03: FAIL.\n- Group 04: PASS WITH LIMITATIONS (20 / 5 / 0).\n- Group 05: BLOCKED.\n- NCGS Rev0.4.0: DRAFT / NOT OWNER-APPROVED / NOT VALIDATED / NOT ACCEPTED.\n- Кандидат, реестр, main, NCGS Rev0.3.2, замороженный реестр функций и файлы аудитора не изменялись.\n\nRDX-синхронизация аудиторского канала всё ещё заблокирована: Auditor должен обновить собственные INDEX/LATEST. Инженер не менял принадлежащие аудитору файлы.\n\nРЕКОМЕНДУЕМЫЙ СЛЕДУЮЩИЙ ШАГ:\nзафиксировать решения владельца по F-008, F-009 и F-010; затем подготовить точный change proposal, schema/registry delta и регрессионные тесты для независимой проверки. Группу 05 до прохождения этого шлюза не запускать.\n\nEAX: ARCHIVED / VERIFIED.\n```"
+}
